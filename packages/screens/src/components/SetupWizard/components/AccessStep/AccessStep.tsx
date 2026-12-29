@@ -5,7 +5,7 @@ import { Callout } from '@ValenceUI/Callout';
 import { Icon } from '@ValenceUI/Icon';
 import { Switch } from '@ValenceUI/Switch';
 import { Link } from '@ValenceUI/Link';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { SetupStepFrame } from '@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame';
 import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
 import { TELEMETRY_DOCS } from '@ValenceScreens/admin/TELEMETRY_DOCS';
@@ -52,11 +52,11 @@ const AccessStep = ({
 
   return (
     <SetupStepFrame
-      title={say('common.access')}
-      lead={say('screens.setupWizard.accessStep.valenceOnlyAcceptsSignInsFrom')}
+      title={t('common.access')}
+      lead={t('screens.setupWizard.accessStep.valenceOnlyAcceptsSignInsFrom')}
       back={
         <Button variant="ghost" disabled={isCreating} onClick={onBack}>
-          {say('common.back')}
+          {t('common.back')}
         </Button>
       }
       actions={
@@ -67,13 +67,13 @@ const AccessStep = ({
           disabled={origins.length === 0}
           onClick={onCreate}
         >
-          {say('screens.setupWizard.accessStep.createMyAccount')}
+          {t('screens.setupWizard.accessStep.createMyAccount')}
         </Button>
       }
     >
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-semibold text-text">
-          {say('screens.setupWizard.trustedOrigins')}
+          {t('screens.setupWizard.trustedOrigins')}
         </h2>
 
         <OriginList
@@ -86,7 +86,7 @@ const AccessStep = ({
 
       <section className="flex flex-col gap-2">
         <Switch
-          label={say('screens.setupWizard.thisServerIsReachedOverHTTPS')}
+          label={t('screens.setupWizard.thisServerIsReachedOverHTTPS')}
           isOn={cookieSecure}
           onToggle={() => {
             onCookieSecureChange(!cookieSecure);
@@ -100,14 +100,14 @@ const AccessStep = ({
         >
           <Icon of={cookieSecure ? LockIcon : UnlockIcon} size={16} className="mt-0.5 shrink-0" />
           {cookieSecure
-            ? say('screens.setupWizard.secureCookiesWillBeUsedLogin')
-            : say('screens.setupWizard.cookiesWillNotBeMarkedSecure')}
+            ? t('screens.setupWizard.secureCookiesWillBeUsedLogin')
+            : t('screens.setupWizard.cookiesWillNotBeMarkedSecure')}
         </p>
       </section>
 
       <section className="flex flex-col gap-2">
         <Switch
-          label={say('common.shareAnonymousUsageStatistics')}
+          label={t('common.shareAnonymousUsageStatistics')}
           isOn={sharesUsageStatistics && !isTelemetryOffByEnvironment}
           disabled={isTelemetryOffByEnvironment}
           onToggle={() => {
@@ -118,12 +118,12 @@ const AccessStep = ({
 
         <p id={statisticsId} className="text-sm leading-relaxed text-text-muted">
           {isTelemetryOffByEnvironment ? (
-            say('common.anonymousStatisticsAreTurnedOffByTheEnvironment')
+            t('common.anonymousStatisticsAreTurnedOffByTheEnvironment')
           ) : (
             <Sentence
               words="screens.setupWizard.accessStep.onceADayValenceSendsAFewAnonymousCountsLink"
               fillings={{
-                link: <Link href={TELEMETRY_DOCS}>{say('common.whatIsSentAndWhy')}</Link>,
+                link: <Link href={TELEMETRY_DOCS}>{t('common.whatIsSentAndWhy')}</Link>,
               }}
             />
           )}
@@ -134,9 +134,9 @@ const AccessStep = ({
         <Callout
           tone="warning"
           icon={AlertIcon}
-          title={say('screens.setupWizard.accessStep.thisBrowserReachedItOverPlainHttp')}
+          title={t('screens.setupWizard.accessStep.thisBrowserReachedItOverPlainHttp')}
         >
-          {say('screens.setupWizard.accessStep.signingInHereStopsWorking')}
+          {t('screens.setupWizard.accessStep.signingInHereStopsWorking')}
         </Callout>
       ) : null}
 

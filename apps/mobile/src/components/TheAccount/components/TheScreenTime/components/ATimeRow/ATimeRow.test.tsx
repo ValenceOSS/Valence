@@ -2,12 +2,12 @@ import { fireEvent, render, screen, userEvent } from '@testing-library/react-nat
 import { Platform } from 'react-native';
 import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
 import { theColours } from '@ValenceMobile/theme/theColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ATimeRow } from './ATimeRow';
 
-const STARTS = say('screens.householdProfiles.bedtimeStarts');
+const STARTS = t('screens.householdProfiles.bedtimeStarts');
 
-const CLASH = say('screens.householdProfiles.bedtimeCannotStartAndEndTogether');
+const CLASH = t('screens.householdProfiles.bedtimeCannotStartAndEndTogether');
 
 /**
  * The system's own time picker, found by what the time is.
@@ -66,8 +66,8 @@ describe('ATimeRow', () => {
 
   describe('where the phone has no such picker', () => {
     const was = Platform.OS;
-    const earlier = say('phone.theScreenTime.fieldEarlier', { field: STARTS });
-    const later = say('phone.theScreenTime.fieldLater', { field: STARTS });
+    const earlier = t('phone.theScreenTime.fieldEarlier', { field: STARTS });
+    const later = t('phone.theScreenTime.fieldLater', { field: STARTS });
 
     beforeEach(() => {
       Platform.OS = 'android';

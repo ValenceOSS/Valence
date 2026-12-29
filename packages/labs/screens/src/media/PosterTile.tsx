@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { Link } from '@ValenceLabs/core/components/Link/Link';
 import type { Film } from '@ValenceLabs/screens/media/Film.types';
 import { opener } from '@ValenceLabs/screens/media/opener';
@@ -15,7 +15,7 @@ const PosterTile = ({ film, caption = true, onOpen }: PosterTileProps) => (
     look="bare"
     className="mx-tile"
     href={film.href}
-    aria-label={say('phone.theVideoRemote.aRemoteChoice.labelValue', {
+    aria-label={t('phone.theVideoRemote.aRemoteChoice.labelValue', {
       label: film.title,
       value: film.year,
     })}

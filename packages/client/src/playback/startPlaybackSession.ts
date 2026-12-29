@@ -1,5 +1,6 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
+import { t } from '@ValenceI18n/t';
 import { z } from 'zod';
 import { PlaybackPlanSchema } from '@ValenceContracts/schemas/PlaybackPlan';
 import { TranscodeReuseSchema } from '@ValenceContracts/schemas/TranscodeReuse';
@@ -7,7 +8,6 @@ import { KeptCopySchema } from '@ValenceContracts/schemas/KeptCopy';
 import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
 import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
 import type { QualityPreference } from './qualityPreference';
-import { say } from '@ValenceI18n/say';
 import type { Converted } from '@ValenceContracts/schemas/Converted';
 import { PlaybackProblemSchema } from '@ValenceContracts/schemas/PlaybackProblem';
 import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
@@ -27,7 +27,7 @@ const StartedSessionSchema = z.object({
   delivery: DeliverySchema,
   mode: z.string(),
   plan: PlaybackPlanSchema,
-  warnings: z.array(SaidSchema).default([]),
+  warnings: z.array(MessageSchema).default([]),
   reuse: TranscodeReuseSchema.nullable().default(null),
   keptCopies: z.array(KeptCopySchema).default([]),
   playsEpisodesGapless: z.boolean().optional(),
@@ -129,7 +129,7 @@ const startPlaybackSession = async (
   if (response === null) {
     return {
       kind: 'failed',
-      reason: say('common.theServerCouldNotBeReached'),
+      reason: t('common.theServerCouldNotBeReached'),
       problem: 'unreachable',
     };
   }
@@ -141,7 +141,7 @@ const startPlaybackSession = async (
       kind: 'failed',
       reason: body.success
         ? body.data.error
-        : say('client.playback.startPlaybackSession.valenceAskedForSomethingTheServer', {
+        : t('client.playback.startPlaybackSession.valenceAskedForSomethingTheServer', {
             status: response.status.toString(),
           }),
       problem:
@@ -156,7 +156,7 @@ const startPlaybackSession = async (
   if (!parsed.success) {
     return {
       kind: 'failed',
-      reason: say('client.playback.startPlaybackSession.theServerSentAResponseValence'),
+      reason: t('client.playback.startPlaybackSession.theServerSentAResponseValence'),
       problem: 'unknown',
     };
   }
@@ -274,39 +274,39 @@ const describeWhy = (plan: PlaybackPlan): string[] => {
 
   if (plan.video.kind === 'transcode') {
     reasons.push(
-      say('client.playback.startPlaybackSession.videoDetail', {
-        detail: sayAgain(plan.video.reason.detail),
+      t('client.playback.startPlaybackSession.videoDetail', {
+        detail: translateMessage(plan.video.reason.detail),
       }),
     );
   }
 
   if (plan.audio.kind === 'transcode') {
     reasons.push(
-      say('client.playback.startPlaybackSession.audioDetail', {
-        detail: sayAgain(plan.audio.reason.detail),
+      t('client.playback.startPlaybackSession.audioDetail', {
+        detail: translateMessage(plan.audio.reason.detail),
       }),
     );
   }
 
   if (plan.container.kind === 'remux') {
     reasons.push(
-      say('client.playback.startPlaybackSession.containerDetail', {
-        detail: sayAgain(plan.container.reason.detail),
+      t('client.playback.startPlaybackSession.containerDetail', {
+        detail: translateMessage(plan.container.reason.detail),
       }),
     );
   }
 
   if (plan.subtitles.kind === 'burnIn') {
     reasons.push(
-      say('client.playback.startPlaybackSession.subtitlesDetail', {
-        detail: sayAgain(plan.subtitles.reason.detail),
+      t('client.playback.startPlaybackSession.subtitlesDetail', {
+        detail: translateMessage(plan.subtitles.reason.detail),
       }),
     );
   }
 
   return reasons.length > 0
     ? reasons
-    : [say('client.playback.startPlaybackSession.playingWithoutAnyConversion')];
+    : [t('client.playback.startPlaybackSession.playingWithoutAnyConversion')];
 };
 
 export type { StartedSession, StartOutcome };

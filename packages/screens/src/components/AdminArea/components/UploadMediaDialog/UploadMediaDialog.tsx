@@ -35,18 +35,17 @@ import { speedOfUpload } from './speedOfUpload';
 import type { UploadSample } from './speedOfUpload';
 import type { BadgeTone } from '@ValenceUI/Badge.types';
 import type { QueuedUpload, UploadMediaDialogProps, UploadStatus } from './UploadMediaDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const MOST_SKIPPED_NAMED = 12;
 
 const FIGURE_SPACE = '\u2007';
 
 const STATUS_WORDS: Record<UploadStatus, { label: string; tone: BadgeTone }> = {
-  waiting: { label: say('common.waiting'), tone: 'quiet' },
-  uploading: { label: say('screens.adminArea.uploadMediaDialog.uploading'), tone: 'busy' },
-  done: { label: say('screens.adminArea.uploadMediaDialog.uploaded'), tone: 'success' },
-  failed: { label: say('common.failed'), tone: 'danger' },
+  waiting: { label: t('common.waiting'), tone: 'quiet' },
+  uploading: { label: t('screens.adminArea.uploadMediaDialog.uploading'), tone: 'busy' },
+  done: { label: t('screens.adminArea.uploadMediaDialog.uploaded'), tone: 'success' },
+  failed: { label: t('common.failed'), tone: 'danger' },
 };
 
 /**
@@ -200,7 +199,7 @@ const UploadMediaDialog = ({
         const said =
           error instanceof Error
             ? error.message
-            : say('screens.adminArea.uploadMediaDialog.theFileCouldNotBeUploaded');
+            : t('screens.adminArea.uploadMediaDialog.theFileCouldNotBeUploaded');
 
         if (isStopped()) {
           change(item.id, 'waiting');
@@ -209,7 +208,7 @@ const UploadMediaDialog = ({
             item.id,
             'failed',
             canCarryOn
-              ? say('screens.adminArea.uploadMediaDialog.saidPressUploadToCarryOn', { said })
+              ? t('screens.adminArea.uploadMediaDialog.saidPressUploadToCarryOn', { said })
               : said,
           );
         }
@@ -224,11 +223,12 @@ const UploadMediaDialog = ({
     const failed = isStopped() ? 0 : items.filter((one) => one.status !== 'done').length - uploaded;
 
     tellOutcome(
-      sayCount('screens.adminArea.uploadMediaDialog.uploadedCountFilesToName', uploaded, {
+      t('screens.adminArea.uploadMediaDialog.uploadedCountFilesToName', {
         name: library.name,
+        count: uploaded,
       }),
       uploaded === 0 || failed > 0
-        ? sayCount('screens.adminArea.uploadMediaDialog.countFilesCouldNotBeUploaded', failed)
+        ? t('screens.adminArea.uploadMediaDialog.countFilesCouldNotBeUploaded', { count: failed })
         : null,
     );
 
@@ -269,7 +269,7 @@ const UploadMediaDialog = ({
   }, []);
   const folderPicker = (className: string) => (
     <FilePicker
-      label={say('screens.adminArea.uploadMediaDialog.chooseAFolderToUpload')}
+      label={t('screens.adminArea.uploadMediaDialog.chooseAFolderToUpload')}
       variant="secondary"
       size="sm"
       disabled={isUploading}
@@ -277,22 +277,21 @@ const UploadMediaDialog = ({
       onPickMany={add}
       className={className}
     >
-      {say('screens.adminArea.uploadMediaDialog.chooseAFolder')}
+      {t('screens.adminArea.uploadMediaDialog.chooseAFolder')}
       <Icon of={FolderIcon} size={14} />
     </FilePicker>
   );
   const skippedNote =
     skipped.length === 0 ? null : (
       <Tooltip
-        label={say('screens.adminArea.uploadMediaDialog.skippedFiles')}
+        label={t('screens.adminArea.uploadMediaDialog.skippedFiles')}
         detail={[
           ...skipped.slice(0, MOST_SKIPPED_NAMED),
           ...(skipped.length > MOST_SKIPPED_NAMED
             ? [
-                sayCount(
-                  'screens.adminArea.uploadMediaDialog.andCountMoreFiles',
-                  skipped.length - MOST_SKIPPED_NAMED,
-                ),
+                t('screens.adminArea.uploadMediaDialog.andCountMoreFiles', {
+                  count: skipped.length - MOST_SKIPPED_NAMED,
+                }),
               ]
             : []),
         ].join('\n')}
@@ -304,8 +303,8 @@ const UploadMediaDialog = ({
         >
           <Icon of={InfoIcon} size={14} />
           {skipped.length === 1
-            ? say('screens.adminArea.uploadMediaDialog.n1FileWasLeftOutBecause')
-            : sayCount('screens.adminArea.uploadMediaDialog.filesLeftOut', skipped.length)}
+            ? t('screens.adminArea.uploadMediaDialog.n1FileWasLeftOutBecause')
+            : t('screens.adminArea.uploadMediaDialog.filesLeftOut', { count: skipped.length })}
         </span>
       </Tooltip>
     );
@@ -317,25 +316,25 @@ const UploadMediaDialog = ({
   }, [currentId]);
 
   return (
-    <DialogCompanion label={say('common.uploadMedia')} isOpen={library !== null} onClose={close}>
+    <DialogCompanion label={t('common.uploadMedia')} isOpen={library !== null} onClose={close}>
       <DialogTitle
         size="compact"
         title={
           into !== ''
-            ? say('screens.adminArea.uploadMediaDialog.uploadToName', {
+            ? t('screens.adminArea.uploadMediaDialog.uploadToName', {
                 name: into.split('/').at(-1) ?? into,
               })
             : library === null
-              ? say('screens.adminArea.uploadMediaDialog.uploadToALibrary')
-              : say('screens.adminArea.uploadMediaDialog.uploadToName', { name: library.name })
+              ? t('screens.adminArea.uploadMediaDialog.uploadToALibrary')
+              : t('screens.adminArea.uploadMediaDialog.uploadToName', { name: library.name })
         }
         {...(into === ''
           ? {}
           : {
               detail:
                 library === null
-                  ? say('screens.adminArea.uploadMediaDialog.inTheLibraryAtPath', { path: into })
-                  : say('screens.adminArea.uploadMediaDialog.inNameAtPath', {
+                  ? t('screens.adminArea.uploadMediaDialog.inTheLibraryAtPath', { path: into })
+                  : t('screens.adminArea.uploadMediaDialog.inNameAtPath', {
                       name: library.name,
                       path: into,
                     }),
@@ -346,7 +345,7 @@ const UploadMediaDialog = ({
         {items.length === 0 ? (
           <>
             <FilePicker
-              label={say('screens.adminArea.uploadMediaDialog.chooseFilesToUpload')}
+              label={t('screens.adminArea.uploadMediaDialog.chooseFilesToUpload')}
               isDropZone
               disabled={isUploading}
               accept={acceptList}
@@ -355,17 +354,17 @@ const UploadMediaDialog = ({
               <Icon of={FileArrowUpIcon} size={28} />
 
               <span className="text-base font-medium text-text">
-                {say('screens.adminArea.uploadMediaDialog.dropFilesOrFoldersHere')}
+                {t('screens.adminArea.uploadMediaDialog.dropFilesOrFoldersHere')}
               </span>
 
-              <span>{say('screens.adminArea.uploadMediaDialog.orPressToChooseFiles')}</span>
+              <span>{t('screens.adminArea.uploadMediaDialog.orPressToChooseFiles')}</span>
 
               <span className="mt-1 max-w-full text-xs text-text-muted">
                 {library === null
-                  ? say('screens.adminArea.uploadMediaDialog.thisLibraryTakesExtensions', {
+                  ? t('screens.adminArea.uploadMediaDialog.thisLibraryTakesExtensions', {
                       extensions: shownExtensions,
                     })
-                  : say('screens.adminArea.uploadMediaDialog.nameTakesExtensions', {
+                  : t('screens.adminArea.uploadMediaDialog.nameTakesExtensions', {
                       name: library.name,
                       extensions: shownExtensions,
                     })}
@@ -374,7 +373,7 @@ const UploadMediaDialog = ({
 
             <div className="flex items-center justify-between gap-3">
               <span className="text-xs text-text-muted">
-                {say('screens.adminArea.uploadMediaDialog.foldersKeepTheFoldersTheyWere')}
+                {t('screens.adminArea.uploadMediaDialog.foldersKeepTheFoldersTheyWere')}
               </span>
 
               {folderPicker('shrink-0')}
@@ -383,7 +382,7 @@ const UploadMediaDialog = ({
         ) : (
           <div className="flex items-stretch gap-2">
             <FilePicker
-              label={say('screens.adminArea.uploadMediaDialog.chooseFilesToUpload')}
+              label={t('screens.adminArea.uploadMediaDialog.chooseFilesToUpload')}
               isDropZone
               disabled={isUploading}
               accept={acceptList}
@@ -394,9 +393,9 @@ const UploadMediaDialog = ({
 
               <span className="min-w-0 truncate">
                 <span className="font-medium text-text">
-                  {say('screens.adminArea.uploadMediaDialog.dropFilesOrFoldersHere')}
+                  {t('screens.adminArea.uploadMediaDialog.dropFilesOrFoldersHere')}
                 </span>{' '}
-                {say('screens.adminArea.uploadMediaDialog.orPressToChooseFiles')}
+                {t('screens.adminArea.uploadMediaDialog.orPressToChooseFiles')}
               </span>
             </FilePicker>
 
@@ -406,16 +405,15 @@ const UploadMediaDialog = ({
 
         {unfinished.length === 0 || isUploading ? null : (
           <section
-            aria-label={say('screens.adminArea.uploadMediaDialog.unfinishedUploads')}
+            aria-label={t('screens.adminArea.uploadMediaDialog.unfinishedUploads')}
             className="flex flex-col gap-1.5"
           >
             <p className="text-xs text-text-muted">
               {unfinished.length === 1
-                ? say('screens.adminArea.uploadMediaDialog.oneUploadWasLeftUnfinishedChoose')
-                : sayCount(
-                    'screens.adminArea.uploadMediaDialog.uploadsLeftUnfinished',
-                    unfinished.length,
-                  )}
+                ? t('screens.adminArea.uploadMediaDialog.oneUploadWasLeftUnfinishedChoose')
+                : t('screens.adminArea.uploadMediaDialog.uploadsLeftUnfinished', {
+                    count: unfinished.length,
+                  })}
             </p>
 
             <ul className="flex flex-col gap-1">
@@ -434,7 +432,7 @@ const UploadMediaDialog = ({
                     <Button
                       variant="ghost"
                       size="xs"
-                      label={say('screens.adminArea.uploadMediaDialog.forgetPath', {
+                      label={t('screens.adminArea.uploadMediaDialog.forgetPath', {
                         path: upload.path,
                       })}
                       onClick={() => {
@@ -443,7 +441,7 @@ const UploadMediaDialog = ({
                         });
                       }}
                     >
-                      {say('common.forget')}
+                      {t('common.forget')}
                     </Button>
                   </span>
                 </li>
@@ -462,21 +460,20 @@ const UploadMediaDialog = ({
                   <div className="flex items-baseline justify-between gap-3 text-sm">
                     <span className="font-medium text-text">
                       {current === null
-                        ? sayCount(
-                            'screens.adminArea.uploadMediaDialog.uploadedDoneOfCount',
-                            items.length,
-                            { done: done.toString() },
-                          )
+                        ? t('screens.adminArea.uploadMediaDialog.uploadedDoneOfCount', {
+                            done: done.toString(),
+                            count: items.length,
+                          })
                         : items.length === 1
-                          ? say('screens.adminArea.uploadMediaDialog.uploading')
-                          : say('screens.adminArea.uploadMediaDialog.uploadingFileAtOfCount', {
+                          ? t('screens.adminArea.uploadMediaDialog.uploading')
+                          : t('screens.adminArea.uploadMediaDialog.uploadingFileAtOfCount', {
                               at: (items.indexOf(current) + 1).toString(),
                               count: items.length.toString(),
                             })}
                     </span>
 
                     <span className="shrink-0 tabular-nums text-xs text-text-muted">
-                      {say('common.doneOfTotal', {
+                      {t('common.doneOfTotal', {
                         done: formatBytes(sentBytes, 2),
                         total: formatBytes(totalBytes, 2),
                       })}
@@ -484,7 +481,7 @@ const UploadMediaDialog = ({
                   </div>
 
                   <ProgressBar
-                    label={say('screens.adminArea.uploadMediaDialog.uploaded')}
+                    label={t('screens.adminArea.uploadMediaDialog.uploaded')}
                     value={sentBytes}
                     max={Math.max(totalBytes, 1)}
                     isFull
@@ -494,7 +491,7 @@ const UploadMediaDialog = ({
                     <span className="h-4 tabular-nums text-xs text-text-muted">
                       {speed === null || speed <= 0
                         ? null
-                        : say('screens.adminArea.uploadMediaDialog.speedAndTimeLeft', {
+                        : t('screens.adminArea.uploadMediaDialog.speedAndTimeLeft', {
                             speed: formatBytes(speed),
                             timeLeft: describeTimeToGo(leftBytes / speed),
                           })}
@@ -503,15 +500,16 @@ const UploadMediaDialog = ({
                 </>
               ) : (
                 <span className="text-sm font-medium text-text">
-                  {sayCount('screens.adminArea.uploadMediaDialog.countFilesOfSize', items.length, {
+                  {t('screens.adminArea.uploadMediaDialog.countFilesOfSize', {
                     size: formatBytes(totalBytes),
+                    count: items.length,
                   })}
                 </span>
               )}
             </div>
 
             <ul
-              aria-label={say('screens.adminArea.uploadMediaDialog.filesToUpload')}
+              aria-label={t('screens.adminArea.uploadMediaDialog.filesToUpload')}
               className="valence-rail flex max-h-80 flex-col overflow-y-auto p-2"
             >
               {groups.map((group) => (
@@ -554,7 +552,7 @@ const UploadMediaDialog = ({
                               className="tabular-nums"
                             >
                               {item.status === 'uploading'
-                                ? say('screens.adminArea.uploadMediaDialog.uploadingPercent', {
+                                ? t('screens.adminArea.uploadMediaDialog.uploadingPercent', {
                                     percent: Math.min(99, Math.floor((arrived[item.id] ?? 0) * 100))
                                       .toString()
                                       .padStart(2, FIGURE_SPACE),
@@ -566,7 +564,7 @@ const UploadMediaDialog = ({
 
                         {item.status === 'uploading' && items.length > 1 ? (
                           <ProgressBar
-                            label={say('screens.adminArea.uploadMediaDialog.uploading')}
+                            label={t('screens.adminArea.uploadMediaDialog.uploading')}
                             value={(arrived[item.id] ?? 0) * 100}
                             isFull
                             isThin
@@ -597,18 +595,17 @@ const UploadMediaDialog = ({
               <DoneMark />
             ) : (
               <span aria-hidden>
-                <Spinner size="sm" label={say('common.working')} />
+                <Spinner size="sm" label={t('common.working')} />
               </span>
             )}
             {scan === 'done'
-              ? sayCount(
-                  'screens.adminArea.uploadMediaDialog.countFilesUploadedAndScannedIntoName',
-                  done,
-                  { name: library.name },
-                )
-              : sayCount(
+              ? t('screens.adminArea.uploadMediaDialog.countFilesUploadedAndScannedIntoName', {
+                  name: library.name,
+                  count: done,
+                })
+              : t(
                   'screens.adminArea.uploadMediaDialog.countFilesUploadedTheLibraryIsBeingScanned',
-                  done,
+                  { count: done },
                 )}
           </p>
         )}
@@ -618,15 +615,15 @@ const UploadMediaDialog = ({
         dismiss={
           isUploading
             ? {
-                label: say('common.stop'),
+                label: t('common.stop'),
                 onChoose: () => {
                   stopping.current?.abort();
                 },
               }
-            : { label: hasFinished ? say('common.close') : say('common.cancel'), onChoose: close }
+            : { label: hasFinished ? t('common.close') : t('common.cancel'), onChoose: close }
         }
         confirm={{
-          label: say('common.upload'),
+          label: t('common.upload'),
           onChoose: () => {
             void send();
           },

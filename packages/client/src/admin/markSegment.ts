@@ -2,7 +2,7 @@ import { changeOnServer } from '@ValenceClient/query/changeOnServer';
 import { SegmentMarkerListSchema } from '@ValenceContracts/schemas/SegmentMarker';
 import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
 import type { SegmentMarkerList, SegmentSpan } from '@ValenceContracts/schemas/SegmentMarker';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Sets by hand where a file's intro, recap, credits or preview runs, or that it has none, on the
@@ -32,7 +32,7 @@ const markSegment = async (
           isWholeSeason,
         },
       },
-      say('client.admin.markSegment.theMarkerCouldNotBeSaved'),
+      t('client.admin.markSegment.theMarkerCouldNotBeSaved'),
     ),
   );
 

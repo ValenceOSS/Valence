@@ -8,7 +8,7 @@ import { cn } from '@ValenceUI/cn';
 import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
 import { filterMenuGroupOf } from '@ValenceUI/filterMenuGroupOf';
 import type { FilterBarMenu, FilterBarProps } from './FilterBar.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ROOM_TO_SPARE_PX = 48;
 
@@ -122,7 +122,7 @@ const FilterBar = ({
               <>
                 <Icon of={ListFilterIcon} size={16} />
                 <span className="whitespace-nowrap">
-                  {menus.length === 0 ? say('common.filters') : say('ui.filterBar.filterAndSort')}
+                  {menus.length === 0 ? t('common.filters') : t('ui.filterBar.filterAndSort')}
                 </span>
                 {selected.size === 0 ? null : (
                   <Badge tone="bright" size="tally">

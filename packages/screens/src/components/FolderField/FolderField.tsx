@@ -5,7 +5,7 @@ import { Icon } from '@ValenceUI/Icon';
 import { TextField } from '@ValenceUI/TextField';
 import { FolderBrowser } from '@ValenceScreens/components/AdminArea/components/FolderBrowser/FolderBrowser';
 import type { FolderFieldProps } from './FolderField.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A folder on the server, typed or found: the path in a field with a way to browse the server's
@@ -54,7 +54,7 @@ const FolderField = ({
                   }}
                 >
                   <Icon of={FolderIcon} size={14} />
-                  {say('screens.adminArea.addLibraryDialog.browse')}
+                  {t('screens.adminArea.addLibraryDialog.browse')}
                 </Button>
               ),
             })}

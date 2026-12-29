@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { RequestLogEntry } from '@ValenceContracts/schemas/MediaRequest';
 import type { RequestLogTone } from '@ValenceClient/requests/RequestLogTone';
 
@@ -50,7 +50,7 @@ const NONE_WOULD_DO = [
  * @param said - The line.
  * @returns The codes, outermost first.
  */
-const codesIn = (said: Said): string[] => [
+const codesIn = (said: Message): string[] => [
   ...(said.code === null ? [] : [said.code]),
   ...Object.values(said.values).flatMap((value) =>
     typeof value === 'object' ? codesIn(value) : [],

@@ -20,7 +20,7 @@ import { lineFor } from '@ValenceTv/theme/lineFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { WatchedTitle } from '@ValenceClient/history/groupHistory';
 import type { WatchHistoryProps } from './WatchHistory.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const ACROSS = 3;
@@ -84,17 +84,17 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood }: WatchHistoryProps) => {
 
   const clearEverything = useCallback(() => {
     Alert.alert(
-      say('tv.watchHistory.clearYourWatchHistory'),
-      say('tv.watchHistory.everythingYouHaveWatchedIsRemoved'),
+      t('tv.watchHistory.clearYourWatchHistory'),
+      t('tv.watchHistory.everythingYouHaveWatchedIsRemoved'),
       [
-        { text: say('common.keepIt'), style: 'cancel' },
+        { text: t('common.keepIt'), style: 'cancel' },
         {
-          text: say('common.forgetEverything'),
+          text: t('common.forgetEverything'),
           style: 'destructive',
           onPress: () => {
             void forgetHistory()
               .catch(() => {
-                Alert.alert(say('client.history.fetchHistory.yourHistoryCouldNotBeCleared'));
+                Alert.alert(t('client.history.fetchHistory.yourHistoryCouldNotBeCleared'));
               })
               .finally(() => {
                 void cache.invalidateQueries({ queryKey: viewingQueries.history().queryKey });
@@ -120,7 +120,7 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood }: WatchHistoryProps) => {
   if (history.isError && watched.length === 0) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.empty}>{say('common.whatItHasDoneCouldNotBeRead')}</Text>
+        <Text style={styles.empty}>{t('common.whatItHasDoneCouldNotBeRead')}</Text>
       </View>
     );
   }
@@ -128,7 +128,7 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood }: WatchHistoryProps) => {
   if (watched.length === 0) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.empty}>{say('tv.watchHistory.whatYouWatchShowsUpHere')}</Text>
+        <Text style={styles.empty}>{t('tv.watchHistory.whatYouWatchShowsUpHere')}</Text>
       </View>
     );
   }
@@ -148,10 +148,10 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood }: WatchHistoryProps) => {
           onEndReachedThreshold={1}
           ListHeaderComponent={
             <View style={styles.head}>
-              <Text style={styles.title}>{say('common.watchHistory')}</Text>
+              <Text style={styles.title}>{t('common.watchHistory')}</Text>
 
               <Button
-                label={say('common.forgetEverything')}
+                label={t('common.forgetEverything')}
                 icon={Bin}
                 isIconAfter
                 variant="soft"
@@ -164,7 +164,7 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood }: WatchHistoryProps) => {
               <ActivityIndicator color={tokens.colours.muted} />
             ) : hasNextPage ? null : (
               <Text style={styles.note}>
-                {say('phone.theAccount.theHistory.viewingsAreForgottenAutomaticallyAfterA')}
+                {t('phone.theAccount.theHistory.viewingsAreForgottenAutomaticallyAfterA')}
               </Text>
             )
           }

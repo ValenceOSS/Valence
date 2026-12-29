@@ -1,7 +1,7 @@
 import { Copy as CopyIcon, TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { SecretShownOnceProps } from './SecretShownOnce.types';
 
 /**
@@ -37,12 +37,12 @@ const SecretShownOnce = ({ warning, details, copied, onCopy }: SecretShownOncePr
           tooltip={false}
           {...(detail.name === null
             ? {}
-            : { 'aria-label': say('screens.appPasswordsPanel.copyName', { name: detail.name }) })}
+            : { 'aria-label': t('screens.appPasswordsPanel.copyName', { name: detail.name }) })}
           onClick={() => {
             onCopy(detail.id, detail.value);
           }}
         >
-          {copied === detail.id ? say('common.copied') : say('common.copy')}
+          {copied === detail.id ? t('common.copied') : t('common.copy')}
         </Button>
       </span>
     ))}

@@ -11,7 +11,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { sendAPhoto } from '@ValenceMobile/platform/sendAPhoto';
 import type { Avatar, ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
 import type { ASetUpTheHouseholdProps } from './ASetUpTheHousehold.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const HOUSEHOLD = 'household';
 
@@ -56,7 +56,7 @@ const ASetUpTheHousehold = ({ household, onDone }: ASetUpTheHouseholdProps) => {
 
     if (turnedDown !== null || saved === null) {
       setIsSaving(false);
-      setRefusal(turnedDown ?? say('screens.householdOnboarding.thatNameCouldNotBeSaved'));
+      setRefusal(turnedDown ?? t('screens.householdOnboarding.thatNameCouldNotBeSaved'));
 
       return;
     }
@@ -68,16 +68,16 @@ const ASetUpTheHousehold = ({ household, onDone }: ASetUpTheHouseholdProps) => {
 
   return (
     <Screen scrolls>
-      <Words size="title">{say('server.email.composeLinkEmail.setUpYourAccount')}</Words>
+      <Words size="title">{t('server.email.composeLinkEmail.setUpYourAccount')}</Words>
 
       {step === 'name' ? (
         <View style={styles.step}>
-          <Words size="heading">{say('screens.accountArea.profileSettings.displayName')}</Words>
+          <Words size="heading">{t('screens.accountArea.profileSettings.displayName')}</Words>
           <Words tone="muted">
-            {say('screens.householdOnboarding.everybodyWhoWatchesHereSharesThis')}
+            {t('screens.householdOnboarding.everybodyWhoWatchesHereSharesThis')}
           </Words>
           <TextField
-            label={say('common.name')}
+            label={t('common.name')}
             value={name}
             onValueChange={setName}
             isLabelHidden
@@ -91,14 +91,12 @@ const ASetUpTheHousehold = ({ household, onDone }: ASetUpTheHouseholdProps) => {
               setStep('picture');
             }}
           >
-            {say('common.continue')}
+            {t('common.continue')}
           </Button>
         </View>
       ) : (
         <View style={styles.step}>
-          <Words tone="muted">
-            {say('screens.householdOnboarding.giveTheHouseholdAPictureOr')}
-          </Words>
+          <Words tone="muted">{t('screens.householdOnboarding.giveTheHouseholdAPictureOr')}</Words>
           <View style={styles.face}>
             <AFace profile={face} picked={picked} isLarge />
             <Button
@@ -108,7 +106,7 @@ const ASetUpTheHousehold = ({ household, onDone }: ASetUpTheHouseholdProps) => {
                 setIsEditing(true);
               }}
             >
-              {say('common.changePicture')}
+              {t('common.changePicture')}
             </Button>
           </View>
 
@@ -120,7 +118,7 @@ const ASetUpTheHousehold = ({ household, onDone }: ASetUpTheHouseholdProps) => {
               void finish();
             }}
           >
-            {say('screens.householdOnboarding.finish')}
+            {t('screens.householdOnboarding.finish')}
           </Button>
         </View>
       )}

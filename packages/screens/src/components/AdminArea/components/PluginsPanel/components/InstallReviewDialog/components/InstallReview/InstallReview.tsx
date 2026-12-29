@@ -14,7 +14,7 @@ import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { Section } from '@ValenceLabs/core/components/Section/Section';
 import { PluginPermissionList } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/PluginPermissionList/PluginPermissionList';
 import { TrustBadge } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/TrustBadge/TrustBadge';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { InstallReviewProps } from './InstallReview.types';
 
 /**
@@ -42,28 +42,28 @@ const InstallReview = ({
     ...preview.plugin.downloadClients.map((client) => ({
       key: `client:${client.id}`,
       title: client.title,
-      detail: say('screens.pluginsPanel.installReviewDialog.aDownloadClientThatDownloadsOn'),
+      detail: t('screens.pluginsPanel.installReviewDialog.aDownloadClientThatDownloadsOn'),
     })),
     ...preview.plugin.sources.map((source) => ({
       key: `source:${source.id}`,
       title: source.title,
-      detail: say('screens.pluginsPanel.installReviewDialog.aSourceThatPlaysFilmsStraight'),
+      detail: t('screens.pluginsPanel.installReviewDialog.aSourceThatPlaysFilmsStraight'),
     })),
   ];
 
   return (
     <>
       <DialogHeader
-        closeLabel={say('common.close')}
+        closeLabel={t('common.close')}
         actions={<TrustBadge trust={preview.trust} isAsking />}
       >
         <DialogTitle>
-          {say('screens.pluginsPanel.installReviewDialog.installName', {
+          {t('screens.pluginsPanel.installReviewDialog.installName', {
             name: preview.plugin.name,
           })}
         </DialogTitle>
         <DialogSubtitle>
-          {say('screens.pluginsPanel.installReviewDialog.versionVersionByAuthor', {
+          {t('screens.pluginsPanel.installReviewDialog.versionVersionByAuthor', {
             version: preview.plugin.version,
             author: preview.plugin.author,
           })}
@@ -74,21 +74,19 @@ const InstallReview = ({
         <div className="flex flex-col gap-5">
           {isUnsigned ? (
             <Alert
-              title={say(
-                'screens.pluginsPanel.installReviewDialog.valenceCannotVouchForThisPlugin',
-              )}
+              title={t('screens.pluginsPanel.installReviewDialog.valenceCannotVouchForThisPlugin')}
               tone="error"
               icon={TriangleAlertIcon}
             >
-              {say('screens.pluginsPanel.installReviewDialog.itIsNotSignedByThe')}
+              {t('screens.pluginsPanel.installReviewDialog.itIsNotSignedByThe')}
             </Alert>
           ) : isTrusted ? (
             <Alert
-              title={say('screens.pluginsPanel.installReviewDialog.signedByAKeyYouTrust')}
+              title={t('screens.pluginsPanel.installReviewDialog.signedByAKeyYouTrust')}
               tone="quiet"
               icon={ShieldCheckIcon}
             >
-              {say('screens.pluginsPanel.installReviewDialog.valenceHasNotCheckedThisPlugin')}
+              {t('screens.pluginsPanel.installReviewDialog.valenceHasNotCheckedThisPlugin')}
             </Alert>
           ) : null}
 
@@ -98,7 +96,7 @@ const InstallReview = ({
 
           {preview.replacesVersion === null ? null : (
             <p className="text-sm text-muted">
-              {say(
+              {t(
                 'screens.pluginsPanel.installReviewDialog.thisReplacesVersionReplacesVersionKeepingIts',
                 { replacesVersion: preview.replacesVersion },
               )}
@@ -111,15 +109,15 @@ const InstallReview = ({
 
           {preview.plugin.isSuitableForChildren ? (
             <Alert
-              title={say('screens.pluginsPanel.installReviewDialog.suitableForChildren')}
+              title={t('screens.pluginsPanel.installReviewDialog.suitableForChildren')}
               tone="quiet"
             >
-              {say('screens.pluginsPanel.installReviewDialog.childrenCanUseIt')}
+              {t('screens.pluginsPanel.installReviewDialog.childrenCanUseIt')}
             </Alert>
           ) : null}
 
           {adds.length === 0 ? null : (
-            <Section title={say('screens.pluginsPanel.installReviewDialog.itAdds')} size="quiet">
+            <Section title={t('screens.pluginsPanel.installReviewDialog.itAdds')} size="quiet">
               <List>
                 {adds.map((added) => (
                   <ListRow key={added.key} title={added.title} description={added.detail} />
@@ -130,7 +128,7 @@ const InstallReview = ({
 
           {isUnsigned ? (
             <Checkbox
-              label={say('screens.pluginsPanel.installReviewDialog.iUnderstandThisPluginIsNot')}
+              label={t('screens.pluginsPanel.installReviewDialog.iUnderstandThisPluginIsNot')}
               checked={isUnderstood}
               onCheckedChange={(checked) => {
                 onUnderstood(checked);
@@ -141,11 +139,11 @@ const InstallReview = ({
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: onCancel }}
+        dismiss={{ label: t('common.cancel'), onChoose: onCancel }}
         confirm={{
           label: isUnsigned
-            ? say('screens.pluginsPanel.installReviewDialog.installAnyway')
-            : say('common.install'),
+            ? t('screens.pluginsPanel.installReviewDialog.installAnyway')
+            : t('common.install'),
           destructive: isUnsigned,
           loading: isInstalling,
           disabled: isUnsigned && !isUnderstood,

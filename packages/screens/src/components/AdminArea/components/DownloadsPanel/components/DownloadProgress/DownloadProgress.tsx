@@ -2,7 +2,7 @@ import { cn } from '@ValenceUI/cn';
 import { FormattedNumber } from '@ValenceUI/FormattedNumber';
 import { ProgressBar } from '@ValenceUI/ProgressBar';
 import type { DownloadProgressProps } from './DownloadProgress.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * How far one download has got, the same in Valence's own queue and in a connected app's: the share
@@ -54,7 +54,7 @@ const DownloadProgress = ({
 
     {hasBar ? (
       <ProgressBar
-        label={label ?? say('common.howFarTitleHasDownloaded', { title })}
+        label={label ?? t('common.howFarTitleHasDownloaded', { title })}
         value={isMeasuring ? null : Math.round(progress * 1000) / 10}
         tone={tone}
         isFull

@@ -19,7 +19,7 @@ import { rampVolume } from '@ValenceScreens/playback/rampVolume';
 import { claimSound } from '@ValenceScreens/playback/soundOwner';
 import { useIsMusicOn } from '@ValenceScreens/music/useIsMusicOn';
 import type { MediaPreviewProps, PreviewAbsence } from './MediaPreview.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { glassOnArtwork } from '@ValenceScreens/components/PlayWithRestart/glassOnArtwork';
 
 const SETTLE_MILLISECONDS = 2600;
@@ -33,9 +33,9 @@ const SETTLE_MILLISECONDS = 2600;
  */
 const previewUrl = (mediaId: string): string => `/api/media/${mediaId}/preview`;
 
-const PREVIEW_PENDING = say('screens.mediaPreview.previewIsBeingMadeCheckBack');
+const PREVIEW_PENDING = t('screens.mediaPreview.previewIsBeingMadeCheckBack');
 
-const PREVIEW_ABSENT = say('screens.mediaPreview.noPreviewAvailable');
+const PREVIEW_ABSENT = t('screens.mediaPreview.noPreviewAvailable');
 
 const LOOK_EVERY_MILLISECONDS = 250;
 
@@ -383,7 +383,7 @@ const MediaPreview = ({
       )}
 
       <VideoSurface
-        label={say('screens.adminArea.mediaTitlePage.showInTheApp')}
+        label={t('screens.adminArea.mediaTitlePage.showInTheApp')}
         videoRef={videoRef}
         className={`valence-preview h-full w-full object-cover transition-opacity duration-700 ${
           isShowingFrame ? 'opacity-0' : 'opacity-100'
@@ -457,7 +457,7 @@ const MediaPreview = ({
             <Button
               {...controlLook}
               icon={PlayFilledIcon}
-              label={say('screens.mediaPreview.playThePreview')}
+              label={t('screens.mediaPreview.playThePreview')}
               onClick={() => {
                 startRef.current?.();
               }}
@@ -470,8 +470,8 @@ const MediaPreview = ({
               icon={isPaused ? PlayFilledIcon : PauseFilledIcon}
               label={
                 isPaused
-                  ? say('screens.mediaPreview.playThePreview')
-                  : say('screens.mediaPreview.pauseThePreview')
+                  ? t('screens.mediaPreview.playThePreview')
+                  : t('screens.mediaPreview.pauseThePreview')
               }
               onClick={() => {
                 const element = videoRef.current;
@@ -496,8 +496,8 @@ const MediaPreview = ({
                 icon={isMuted ? VolumeOffIcon : VolumeIcon}
                 label={
                   isMuted
-                    ? say('screens.mediaPreview.turnSoundOn')
-                    : say('screens.mediaPreview.turnSoundOff')
+                    ? t('screens.mediaPreview.turnSoundOn')
+                    : t('screens.mediaPreview.turnSoundOff')
                 }
                 onClick={() => {
                   const element = videoRef.current;

@@ -43,9 +43,8 @@ import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
 import type { ReadingProgress } from '@ValenceContracts/schemas/Book';
 import { TheChaptersToHear } from './components/TheChaptersToHear/TheChaptersToHear';
 import type { ABookProps } from './ABook.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { sayCount } from '@ValenceI18n/sayCount';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { APluginPanels } from '@ValenceMobile/components/APluginPanels/APluginPanels';
 
@@ -88,18 +87,18 @@ const howFarInto = (read: ReadingProgress | undefined, pageCount: number | null)
   }
 
   if (read.isFinished) {
-    return say('common.read');
+    return t('common.read');
   }
 
   if (read.fraction !== null) {
-    return say('common.percentRead', { percent: Math.round(read.fraction * 100).toString() });
+    return t('common.percentRead', { percent: Math.round(read.fraction * 100).toString() });
   }
 
   const page = (read.pageNumber ?? 0) + 1;
 
   return pageCount === null
-    ? say('phone.aBook.pagePage', { page: page.toString() })
-    : say('phone.aBook.pagePageOfPageCount', {
+    ? t('phone.aBook.pagePage', { page: page.toString() })
+    : t('phone.aBook.pagePageOfPageCount', {
         page: page.toString(),
         pageCount: pageCount.toString(),
       });
@@ -161,7 +160,7 @@ const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => 
   if (read.data === undefined || read.data === null) {
     return (
       <Screen centres onBack={onBack}>
-        <Words tone="danger">{say('common.thatBookCouldNotBeRead')}</Words>
+        <Words tone="danger">{t('common.thatBookCouldNotBeRead')}</Words>
       </Screen>
     );
   }
@@ -185,17 +184,17 @@ const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => 
     book.authors === null || book.authors.length === 0 ? null : book.authors.join(', ');
   const details = [
     book.year === null ? null : book.year.toString(),
-    ordered.length > 1 ? sayCount('common.count.chapters', ordered.length) : null,
+    ordered.length > 1 ? t('common.count.chapters', { count: ordered.length }) : null,
     tracks.length === 0
       ? null
       : describeLength(tracks.reduce((all, track) => all + track.durationSeconds, 0)),
     ordered.length === 0 && toHear.length > 1
-      ? sayCount('common.count.chapters', toHear.length)
+      ? t('common.count.chapters', { count: toHear.length })
       : null,
   ].filter((fact) => fact !== null);
   const facts = byline === null ? details : [byline, ...details];
   const places = [
-    where === null ? null : isFinished ? say('common.finished') : describeReadingPlace(where),
+    where === null ? null : isFinished ? t('common.finished') : describeReadingPlace(where),
     partway === undefined ? null : partway.detail,
   ].filter((place) => place !== null);
 
@@ -209,10 +208,10 @@ const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => 
       icon={BookOpenFilled}
       says={
         isStarted
-          ? say('common.continueReading')
+          ? t('common.continueReading')
           : isFinished
-            ? say('common.readAgain')
-            : say('common.read')
+            ? t('common.readAgain')
+            : t('common.read')
       }
       watched={isStarted ? (where.fraction ?? null) : null}
       onPress={() => {
@@ -230,7 +229,7 @@ const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => 
     <APlayButton icon={HeadphonesFilled} says={listenLabel(heard.data)} onPress={listenToIt} />
   ) : (
     <Words tone="muted" isCentred>
-      {say('common.nothingInThisBookYetScanning')}
+      {t('common.nothingInThisBookYetScanning')}
     </Words>
   );
 
@@ -242,7 +241,7 @@ const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => 
   const shareAction = mayShare ? (
     <ARoundAction
       icon={Share}
-      says={say('common.share')}
+      says={t('common.share')}
       onPress={() => {
         setSharing({ kind: 'book', book });
       }}
@@ -320,10 +319,12 @@ const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => 
     <>
       {ordered.length > 1 ? (
         <View style={styles.chapters}>
-          <Words size="heading">{say('common.chapters')}</Words>
+          <Words size="heading">{t('common.chapters')}</Words>
           {ordered.map((chapter) => {
             const note = [
-              chapter.pageCount === null ? null : sayCount('common.count.pages', chapter.pageCount),
+              chapter.pageCount === null
+                ? null
+                : t('common.count.pages', { count: chapter.pageCount }),
               howFarInto(held.get(chapter.id), chapter.pageCount),
             ]
               .filter((part) => part !== null)
@@ -333,7 +334,7 @@ const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => 
               <Button
                 key={chapter.id}
                 tone="bare"
-                label={say('common.readTitle', { title: chapter.title })}
+                label={t('common.readTitle', { title: chapter.title })}
                 onPress={() => {
                   onRead(book.id, chapter.id, false);
                 }}
@@ -356,7 +357,7 @@ const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => 
       {toHear.length > 1 ? (
         <View style={styles.chapters}>
           <Words size="heading">
-            {ordered.length > 1 ? say('phone.aBook.audiobookChapters') : say('common.chapters')}
+            {ordered.length > 1 ? t('phone.aBook.audiobookChapters') : t('common.chapters')}
           </Words>
           <TheChaptersToHear
             book={book}
@@ -387,7 +388,7 @@ const ABook = ({ bookId, onRead, onListen, onAskAbout, onBack }: ABookProps) => 
       {chapterLists}
       {hasChapters ? <AHairline /> : null}
       <View style={styles.about}>
-        <Words size="heading">{say('common.about')}</Words>
+        <Words size="heading">{t('common.about')}</Words>
         {about}
       </View>
       {afterAbout}

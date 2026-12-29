@@ -3,7 +3,7 @@ import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { GifPicker } from '@ValenceLabs/core/components/GifPicker/GifPicker';
 import { gifQueries } from '@ValenceClient/query/gifQueries';
 import { useSettledValue } from '@ValenceClient/profiles/useSettledValue';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { GifSearchProps } from './GifSearch.types';
 
 const SETTLES_AFTER = 300;
@@ -45,11 +45,11 @@ const GifSearch = ({ onPick }: GifSearchProps) => {
         }
       }}
       labels={{
-        search: say('screens.faceEditor.gifs.searchKlipy'),
-        trending: say('screens.faceEditor.gifs.trending'),
-        nothingFound: say('screens.faceEditor.gifs.nothingFound'),
-        more: say('common.showMore'),
-        unreachable: say('error.gifs.unreachable'),
+        search: t('screens.faceEditor.gifs.searchKlipy'),
+        trending: t('screens.faceEditor.gifs.trending'),
+        nothingFound: t('screens.faceEditor.gifs.nothingFound'),
+        more: t('common.showMore'),
+        unreachable: t('error.gifs.unreachable'),
       }}
     />
   );

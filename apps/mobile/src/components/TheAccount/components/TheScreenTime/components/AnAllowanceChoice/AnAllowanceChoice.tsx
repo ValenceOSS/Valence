@@ -9,7 +9,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { ADurationWheels } from '@ValenceMobile/components/ADurationWheels/ADurationWheels';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AnAllowanceChoiceProps } from './AnAllowanceChoice.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MOST_HOURS = 24;
 
@@ -44,7 +44,7 @@ const AnAllowanceChoice = ({ title, value, onChange }: AnAllowanceChoiceProps) =
   const colours = useTheColours();
   const [isOpen, setIsOpen] = useState(false);
   const [chosen, setChosen] = useState(value ?? FIRST);
-  const said = value === null ? say('common.noLimit') : hoursInWords(value / 60);
+  const said = value === null ? t('common.noLimit') : hoursInWords(value / 60);
 
   const keep = (minutes: number | null) => {
     setIsOpen(false);
@@ -92,7 +92,7 @@ const AnAllowanceChoice = ({ title, value, onChange }: AnAllowanceChoiceProps) =
                   keep(null);
                 }}
               >
-                {say('common.noLimit')}
+                {t('common.noLimit')}
               </Button>
             </View>
             <View style={styles.button}>
@@ -103,7 +103,7 @@ const AnAllowanceChoice = ({ title, value, onChange }: AnAllowanceChoiceProps) =
                   keep(chosen);
                 }}
               >
-                {say('common.done')}
+                {t('common.done')}
               </Button>
             </View>
           </View>

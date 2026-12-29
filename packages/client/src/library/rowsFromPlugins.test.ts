@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { aMediaSummary } from '@ValenceClient/testing/aMediaSummary';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { rowsFromPlugins } from './rowsFromPlugins';
 
 const LIBRARY = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
@@ -27,7 +27,7 @@ describe('rowsFromPlugins', () => {
     ).toEqual([
       {
         id: 'plugin:gentle:calm',
-        title: say('client.library.useHomeRows.titleFromPluginName', {
+        title: t('client.library.useHomeRows.titleFromPluginName', {
           title: 'Calm',
           pluginName: 'Gentle picks',
         }),

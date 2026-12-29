@@ -2,7 +2,7 @@ import { ArrowUpRight as ArrowUpRightIcon } from '@keyline-icons/react/fill';
 import { Icon } from '@ValenceUI/Icon';
 import { cn } from '@ValenceUI/cn';
 import { NavLink } from '@ValenceUI/SiteNav/NavLink';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { NavEntryProps } from './NavEntry.types';
 
 const ENTRY_CLASS =
@@ -46,8 +46,8 @@ const NavEntry = ({ item, here, InSiteLink, size, onChoose, onAim }: NavEntryPro
         <Icon of={item.icon} size={20} />
       </span>
       <span className="flex min-w-0 flex-col gap-1">
-        <span className={LABEL_CLASSES[size]}>{say(item.label)}</span>
-        <span className="text-sm leading-snug text-text-muted">{say(item.detail)}</span>
+        <span className={LABEL_CLASSES[size]}>{t(item.label)}</span>
+        <span className="text-sm leading-snug text-text-muted">{t(item.detail)}</span>
       </span>
       {isAway ? (
         <Icon

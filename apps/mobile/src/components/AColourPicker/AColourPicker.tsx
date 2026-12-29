@@ -10,7 +10,7 @@ import { TextField } from '@ValenceMobile/components/TextField/TextField';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { HUES } from '@ValenceMobile/pictures/HUES';
 import type { AColourPickerProps } from './AColourPicker.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const HEX = /^#[0-9a-f]{6}$/iu;
 
@@ -123,7 +123,7 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
       <View
         accessible
         accessibilityRole="adjustable"
-        accessibilityLabel={say('common.shade')}
+        accessibilityLabel={t('common.shade')}
         style={styles.field}
         {...dragged(({ nativeEvent }) => {
           move({
@@ -176,7 +176,7 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
       <View
         accessible
         accessibilityRole="adjustable"
-        accessibilityLabel={say('common.hue')}
+        accessibilityLabel={t('common.hue')}
         style={styles.strip}
         {...dragged(({ nativeEvent }) => {
           move({ ...hsv, hue: along(nativeEvent.locationX, width) * 359.9 });
@@ -207,7 +207,7 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
         <View style={[styles.sample, { backgroundColor: shown, borderColor: colours.border }]} />
         <View style={styles.hex}>
           <TextField
-            label={say('common.hexCode')}
+            label={t('common.hexCode')}
             isLabelHidden
             value={typed}
             onValueChange={(next) => {

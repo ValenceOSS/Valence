@@ -6,7 +6,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ACopyableProps } from './ACopyable.types';
 
 const SAID_FOR = 2000;
@@ -53,7 +53,7 @@ const ACopyable = ({ value, name }: ACopyableProps) => {
   return (
     <Button
       tone="bare"
-      label={say('screens.appPasswordsPanel.copyName', { name })}
+      label={t('screens.appPasswordsPanel.copyName', { name })}
       onPress={() => {
         void setStringAsync(value)
           .then((isSet) => {
@@ -72,7 +72,7 @@ const ACopyable = ({ value, name }: ACopyableProps) => {
         <View style={styles.told}>
           <Icon of={isCopied ? Check : Copy} size={16} colour={colours.textMuted} />
           <Words size="small" tone="muted">
-            {isCopied ? say('common.copied') : say('common.copy')}
+            {isCopied ? t('common.copied') : t('common.copy')}
           </Words>
         </View>
       </View>

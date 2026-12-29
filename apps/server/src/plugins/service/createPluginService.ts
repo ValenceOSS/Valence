@@ -1,6 +1,8 @@
 import { asPersonLooking } from '@ValenceServer/plugins/broker/asPersonLooking';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { t } from '@ValenceI18n/t';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { readPluginPackage } from '@ValenceSDK/package/readPluginPackage';
 import { sha256Of } from '@ValenceSDK/package/sha256Of';
@@ -64,8 +66,6 @@ import type {
 import type { CreatePluginRuntimeOptions } from '@ValenceServer/plugins/runtime/createPluginRuntime';
 import type { PluginViewer } from './PluginViewer';
 import type { TrustedKeys } from '@ValenceServer/plugins/keys/createTrustedKeys';
-import { say } from '@ValenceI18n/say';
-import { saying } from '@ValenceI18n/saying';
 import { accountPageAddress } from '@ValenceServer/plugins/service/accountPageAddress';
 import { createContributionCalls } from './createContributionCalls';
 import { createPluginRoutes } from '@ValenceServer/plugins/routes/createPluginRoutes';
@@ -899,9 +899,7 @@ const createPluginService = ({
 
       return null;
     } catch (error) {
-      return error instanceof Error && error.message !== ''
-        ? error.message
-        : say('common.itFailed');
+      return error instanceof Error && error.message !== '' ? error.message : t('common.itFailed');
     }
   };
 
@@ -992,12 +990,12 @@ const createPluginService = ({
     trust: PluginTrust,
     accountId: string,
     extraWarnings: string[],
-  ): Promise<InstallPreview | { problem: Said }> => {
+  ): Promise<InstallPreview | { problem: Message }> => {
     const { manifest } = plugin;
 
     if (!satisfiesApiRange(manifest.apiVersion, apiVersion)) {
       return {
-        problem: saying('server.service.pluginService.nameWasWrittenForPluginAPI', {
+        problem: toMessage('server.service.pluginService.nameWasWrittenForPluginAPI', {
           plugin: manifest.name,
           wanted: manifest.apiVersion,
           offered: apiVersion,
@@ -1009,7 +1007,7 @@ const createPluginService = ({
 
     if (existing?.trust === 'official' && trust !== 'official') {
       return {
-        problem: saying('server.service.pluginService.anUnsignedPackageCannotReplaceOfficial', {
+        problem: toMessage('server.service.pluginService.anUnsignedPackageCannotReplaceOfficial', {
           plugin: existing.manifest.name,
         }),
       };
@@ -1028,7 +1026,7 @@ const createPluginService = ({
       ...extraWarnings,
       ...(existing !== null && compareVersions(manifest.version, existing.version) < 0
         ? [
-            say('server.service.pluginService.versionIsOlderThanTheInstalled', {
+            t('server.service.pluginService.versionIsOlderThanTheInstalled', {
               version: manifest.version,
               installed: existing.version,
             }),
@@ -1037,7 +1035,7 @@ const createPluginService = ({
       ...(widened.length === 0
         ? []
         : [
-            say('server.service.pluginService.thisVersionAsksForMoreThan', {
+            t('server.service.pluginService.thisVersionAsksForMoreThan', {
               permissions: widened.map((each) => each.kind).join(', '),
             }),
           ]),
@@ -1104,10 +1102,10 @@ const createPluginService = ({
         ? null
         : {
             surface: serviceNotice(
-              say('server.service.pluginService.nameIsBeingUpdated', {
+              t('server.service.pluginService.nameIsBeingUpdated', {
                 name: record.manifest.name,
               }),
-              say('server.service.pluginService.tryAgainInAMoment'),
+              t('server.service.pluginService.tryAgainInAMoment'),
             ),
             navigate: null,
           };
@@ -1196,10 +1194,10 @@ const createPluginService = ({
         );
 
         return serviceNotice(
-          say('server.service.pluginService.nameIsNotAnswering', {
+          t('server.service.pluginService.nameIsNotAnswering', {
             name: record.manifest.name,
           }),
-          say('server.service.pluginService.tryAgainInAMoment'),
+          t('server.service.pluginService.tryAgainInAMoment'),
         );
       }
     };
@@ -1216,8 +1214,8 @@ const createPluginService = ({
     ) {
       return {
         surface: serviceNotice(
-          say('server.plugins.thatAccountWasNotConnected'),
-          say('server.service.pluginService.aChildCannotConnectAnAccount'),
+          t('server.plugins.thatAccountWasNotConnected'),
+          t('server.service.pluginService.aChildCannotConnectAnAccount'),
         ),
         navigate: null,
       };
@@ -1277,10 +1275,10 @@ const createPluginService = ({
 
       return {
         surface: serviceNotice(
-          say('server.service.pluginService.nameCouldNotDoThat', {
+          t('server.service.pluginService.nameCouldNotDoThat', {
             name: record.manifest.name,
           }),
-          say('server.service.pluginService.tryAgainInAMoment'),
+          t('server.service.pluginService.tryAgainInAMoment'),
         ),
         navigate: null,
       };
@@ -1346,7 +1344,7 @@ const createPluginService = ({
     previewFromCatalogue: async (
       id: string,
       accountId: string,
-    ): Promise<InstallPreview | { problem: Said }> => {
+    ): Promise<InstallPreview | { problem: Message }> => {
       const read = await catalogue.read();
       const listed = read.catalogue?.plugins.find((each) => each.id === id);
       const entry =
@@ -1354,7 +1352,8 @@ const createPluginService = ({
 
       if (entry === undefined) {
         return {
-          problem: read.problem ?? saying('server.service.pluginService.theCatalogueHasNoPluginBy'),
+          problem:
+            read.problem ?? toMessage('server.service.pluginService.theCatalogueHasNoPluginBy'),
         };
       }
 
@@ -1367,7 +1366,7 @@ const createPluginService = ({
       const opened = readPluginPackage(fetched.bytes);
 
       if (!opened.ok) {
-        return { problem: sayVerbatim(opened.problem) };
+        return { problem: verbatimMessage(opened.problem) };
       }
 
       if (
@@ -1375,7 +1374,7 @@ const createPluginService = ({
         opened.plugin.manifest.version !== entry.version
       ) {
         return {
-          problem: saying('server.service.pluginService.nameIsNotThePluginThe', {
+          problem: toMessage('server.service.pluginService.nameIsNotThePluginThe', {
             name: entry.name,
           }),
         };
@@ -1387,11 +1386,11 @@ const createPluginService = ({
       bytes: Uint8Array,
       signature: string | null,
       accountId: string,
-    ): Promise<InstallPreview | { problem: Said }> => {
+    ): Promise<InstallPreview | { problem: Message }> => {
       const opened = readPluginPackage(bytes);
 
       if (!opened.ok) {
-        return { problem: sayVerbatim(opened.problem) };
+        return { problem: verbatimMessage(opened.problem) };
       }
 
       const read = signature === null ? null : readSignatureFile(signature);
@@ -1404,31 +1403,31 @@ const createPluginService = ({
         signedBy === null ? 'unsigned' : Object.hasOwn(keys, signedBy) ? 'official' : 'trusted',
         accountId,
         signature !== null && signedBy === null
-          ? [say('server.service.pluginService.theSignatureThatCameWithIt')]
+          ? [t('server.service.pluginService.theSignatureThatCameWithIt')]
           : [],
       );
     },
     install: async (
       asked: { token: string; permissionsHash: string; acceptUnsigned: boolean },
       accountId: string,
-    ): Promise<InstalledPlugin | { refused: Said }> => {
+    ): Promise<InstalledPlugin | { refused: Message }> => {
       const waiting = pending.get(asked.token);
 
       if (waiting === undefined || waiting.expiresAt < now() || waiting.accountId !== accountId) {
         return {
-          refused: saying('server.service.pluginService.thatPreviewHasExpiredLookAt'),
+          refused: toMessage('server.service.pluginService.thatPreviewHasExpiredLookAt'),
         };
       }
 
       if (waiting.permissionsHash !== asked.permissionsHash) {
         return {
-          refused: saying('server.service.pluginService.thePermissionsAcceptedAreNotThe'),
+          refused: toMessage('server.service.pluginService.thePermissionsAcceptedAreNotThe'),
         };
       }
 
       if (waiting.trust === 'unsigned' && !asked.acceptUnsigned) {
         return {
-          refused: saying('server.service.pluginService.anUnsignedPluginIsOnlyInstalled'),
+          refused: toMessage('server.service.pluginService.anUnsignedPluginIsOnlyInstalled'),
         };
       }
 
@@ -1438,12 +1437,12 @@ const createPluginService = ({
 
       const done = await exclusively(
         manifest.id,
-        async (): Promise<{ saved: InstalledRecord } | { refused: Said }> => {
+        async (): Promise<{ saved: InstalledRecord } | { refused: Message }> => {
           const existing = await store.read(manifest.id);
 
           if (existing?.trust === 'official' && waiting.trust !== 'official') {
             return {
-              refused: saying(
+              refused: toMessage(
                 'server.service.pluginService.anUnsignedPackageCannotReplaceOfficial',
                 {
                   plugin: existing.manifest.name,
@@ -1499,7 +1498,7 @@ const createPluginService = ({
             announce({ pluginId: manifest.id, change: isBack ? 'updated' : 'disabled' });
 
             return {
-              refused: saying(
+              refused: toMessage(
                 isBack
                   ? 'server.service.pluginService.nameVersionCouldNotBringIts'
                   : 'server.service.pluginService.nameVersionCouldNotBringItsAndWasTurnedOff',
@@ -1515,7 +1514,7 @@ const createPluginService = ({
           const saved = await store.read(manifest.id);
 
           if (saved === null) {
-            return { refused: saying('server.service.pluginService.thePluginCouldNotBeKept') };
+            return { refused: toMessage('server.service.pluginService.thePluginCouldNotBeKept') };
           }
 
           log('info', `plugin ${manifest.id}: installed ${manifest.version} (${waiting.trust})`);
@@ -1536,10 +1535,10 @@ const createPluginService = ({
         isEnabled?: boolean | undefined;
         settings?: Record<string, string | boolean | number | null> | undefined;
       },
-    ): Promise<InstalledPlugin | { refused: Said } | null> => {
+    ): Promise<InstalledPlugin | { refused: Message } | null> => {
       const done = await exclusively(
         id,
-        async (): Promise<{ saved: InstalledRecord } | { refused: Said } | null> => {
+        async (): Promise<{ saved: InstalledRecord } | { refused: Message } | null> => {
           const record = await store.read(id);
 
           if (record === null) {
@@ -1609,10 +1608,10 @@ const createPluginService = ({
 
       return done === null || 'refused' in done ? done : summarise(done.saved, null);
     },
-    rollback: async (id: string): Promise<InstalledPlugin | { refused: Said } | null> => {
+    rollback: async (id: string): Promise<InstalledPlugin | { refused: Message } | null> => {
       const done = await exclusively(
         id,
-        async (): Promise<{ saved: InstalledRecord } | { refused: Said } | null> => {
+        async (): Promise<{ saved: InstalledRecord } | { refused: Message } | null> => {
           const record = await store.read(id);
 
           if (record === null) {
@@ -1620,14 +1619,16 @@ const createPluginService = ({
           }
 
           if (record.previousVersion === null) {
-            return { refused: saying('server.service.pluginService.noEarlierVersionOfThisPlugin') };
+            return {
+              refused: toMessage('server.service.pluginService.noEarlierVersionOfThisPlugin'),
+            };
           }
 
           runtime.stop(id);
           forgetHomeRows(id);
 
           if (!(await store.restorePrevious(id))) {
-            return { refused: saying('common.theEarlierVersionCouldNotBe') };
+            return { refused: toMessage('common.theEarlierVersionCouldNotBe') };
           }
 
           const saved = await store.read(id);
@@ -2084,7 +2085,7 @@ const createPluginService = ({
       pluginId: string,
       providerId: string,
       asked: { ticket: string | null; viewer: PluginViewer | null; returnTo: string },
-    ): Promise<{ location: string; browser: string } | { problem: Said }> => {
+    ): Promise<{ location: string; browser: string } | { problem: Message }> => {
       const ticket =
         asked.ticket === null ? null : tickets.redeem(asked.ticket, pluginId, providerId);
 
@@ -2092,26 +2093,26 @@ const createPluginService = ({
         (asked.ticket !== null && ticket === null) ||
         (ticket !== null && asked.viewer !== null && asked.viewer.accountId !== ticket.accountId)
       ) {
-        return { problem: saying('server.service.pluginService.thatLinkHasExpiredGoBack') };
+        return { problem: toMessage('server.service.pluginService.thatLinkHasExpiredGoBack') };
       }
 
       const profileId = ticket?.profileId ?? asked.viewer?.profileId ?? null;
 
       if (profileId === null) {
-        return { problem: saying('server.service.pluginService.signInToValenceFirst') };
+        return { problem: toMessage('server.service.pluginService.signInToValenceFirst') };
       }
 
       const record = await store.read(pluginId);
 
       if (record === null || !record.isEnabled || (await readGrownUp(profileId)) === null) {
-        return { problem: saying('server.service.pluginService.thereIsNoSuchPlugin') };
+        return { problem: toMessage('server.service.pluginService.thereIsNoSuchPlugin') };
       }
 
       const found = credentialsFor(record, providerId);
 
       if (found === null) {
         return {
-          problem: saying('server.service.pluginService.nameHasNoAccountCalledProviderId', {
+          problem: toMessage('server.service.pluginService.nameHasNoAccountCalledProviderId', {
             name: record.manifest.name,
             providerId,
           }),
@@ -2120,7 +2121,7 @@ const createPluginService = ({
 
       if (found.credentials === null) {
         return {
-          problem: saying('server.service.pluginService.anAdministratorHasNotGivenName', {
+          problem: toMessage('server.service.pluginService.anAdministratorHasNotGivenName', {
             plugin: record.manifest.name,
             service: found.provider.name,
           }),

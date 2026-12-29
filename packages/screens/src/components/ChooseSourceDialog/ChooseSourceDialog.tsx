@@ -12,8 +12,7 @@ import { Skeleton } from '@ValenceUI/Skeleton';
 import { describeStreamOffer } from '@ValenceClient/streams/describeStreamOffer';
 import { groupStreamOffers } from '@ValenceClient/streams/groupStreamOffers';
 import type { StreamGroupId } from '@ValenceClient/streams/groupStreamOffers';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { ChooseSourceDialogProps } from './ChooseSourceDialog.types';
 
 const MOST_PER_GROUP = 8;
@@ -58,29 +57,29 @@ const ChooseSourceDialog = ({
 
   return (
     <Dialog
-      label={say('screens.chooseSourceDialog.sourcesForTitle', { title })}
+      label={t('screens.chooseSourceDialog.sourcesForTitle', { title })}
       isOpen={isOpen}
       onClose={onClose}
     >
       <DialogTitle
-        title={say('common.playName', { name: title })}
+        title={t('common.playName', { name: title })}
         detail={
           isAnyReady || found.length === 0
-            ? say('screens.chooseSourceDialog.instantSourcesStartStraightAway')
-            : say('screens.chooseSourceDialog.noneCanStartStraightAway')
+            ? t('screens.chooseSourceDialog.instantSourcesStartStraightAway')
+            : t('screens.chooseSourceDialog.noneCanStartStraightAway')
         }
       />
 
       <DialogContent>
         {isFailed ? (
           <CouldNotRead
-            said={say('screens.chooseSourceDialog.couldNotLookForSources')}
+            said={t('screens.chooseSourceDialog.couldNotLookForSources')}
             onTryAgain={onTryAgain}
           />
         ) : isLooking ? (
           <div aria-busy className="flex flex-col gap-2">
             <p className="text-sm text-text-muted">
-              {say('screens.chooseSourceDialog.lookingForSources')}
+              {t('screens.chooseSourceDialog.lookingForSources')}
             </p>
             {[0, 1, 2].map((row) => (
               <Skeleton key={row} shape="soft" className="h-14 w-full" />
@@ -89,11 +88,11 @@ const ChooseSourceDialog = ({
         ) : found.length === 0 ? (
           <NothingHere
             of={CloudOffIcon}
-            title={say('screens.chooseSourceDialog.noSourcesFound')}
-            detail={say('screens.chooseSourceDialog.noneOfTheSourcesHaveThis')}
+            title={t('screens.chooseSourceDialog.noSourcesFound')}
+            detail={t('screens.chooseSourceDialog.noneOfTheSourcesHaveThis')}
             action={
               <Button variant="secondary" onClick={onTryAgain}>
-                {say('common.tryAgain')}
+                {t('common.tryAgain')}
               </Button>
             }
           />
@@ -119,8 +118,8 @@ const ChooseSourceDialog = ({
                             disabled={isPlaying}
                             aria-label={
                               offer.id === bestId
-                                ? `${say('screens.chooseSourceDialog.playSummaryFromSource', { summary, source: offer.sourceName })} · ${say('screens.chooseSourceDialog.bestMatch')}`
-                                : say('screens.chooseSourceDialog.playSummaryFromSource', {
+                                ? `${t('screens.chooseSourceDialog.playSummaryFromSource', { summary, source: offer.sourceName })} · ${t('screens.chooseSourceDialog.bestMatch')}`
+                                : t('screens.chooseSourceDialog.playSummaryFromSource', {
                                     summary,
                                     source: offer.sourceName,
                                   })
@@ -133,7 +132,7 @@ const ChooseSourceDialog = ({
                               <span className="font-medium">{summary}</span>
                               {offer.id === bestId ? (
                                 <Badge tone="accent" size="sm">
-                                  {say('screens.chooseSourceDialog.bestMatch')}
+                                  {t('screens.chooseSourceDialog.bestMatch')}
                                 </Badge>
                               ) : null}
                             </span>
@@ -156,7 +155,7 @@ const ChooseSourceDialog = ({
                         setShownMore(new Set([...shownMore, group.id]));
                       }}
                     >
-                      {say('common.showMore')}
+                      {t('common.showMore')}
                     </Button>
                   ) : null}
                 </section>
@@ -171,11 +170,10 @@ const ChooseSourceDialog = ({
                 }}
               >
                 {isShowingLater
-                  ? say('screens.chooseSourceDialog.hideSourcesThatDownloadFirst')
-                  : sayCount(
-                      'screens.chooseSourceDialog.count.showSourcesThatDownloadFirst',
-                      laterCount,
-                    )}
+                  ? t('screens.chooseSourceDialog.hideSourcesThatDownloadFirst')
+                  : t('screens.chooseSourceDialog.count.showSourcesThatDownloadFirst', {
+                      count: laterCount,
+                    })}
               </Button>
             ) : null}
           </div>

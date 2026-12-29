@@ -9,7 +9,7 @@ import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { describeRemoval } from '@ValenceClient/plugins/describeRemoval';
 import { pluginQueries } from '@ValenceClient/query/pluginQueries';
 import type { RemovePluginDialogProps } from './RemovePluginDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks before removing a plugin, listing what goes with it — what it kept, the accounts people
@@ -35,8 +35,8 @@ const RemovePluginDialog = ({
   });
   const title =
     plugin === null
-      ? say('screens.pluginsPanel.removePluginDialog.removeThisPlugin')
-      : say('common.removeName', { name: plugin.name });
+      ? t('screens.pluginsPanel.removePluginDialog.removeThisPlugin')
+      : t('common.removeName', { name: plugin.name });
   const lines = removal.data === undefined ? [] : describeRemoval(removal.data);
 
   return (
@@ -49,23 +49,23 @@ const RemovePluginDialog = ({
         }
       }}
     >
-      <DialogHeader closeLabel={say('common.close')}>
+      <DialogHeader closeLabel={t('common.close')}>
         <DialogTitle>{title}</DialogTitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-3 text-sm text-muted">
-          <p>{say('screens.pluginsPanel.removePluginDialog.itStopsAtOnceAndCannot')}</p>
+          <p>{t('screens.pluginsPanel.removePluginDialog.itStopsAtOnceAndCannot')}</p>
 
           {removal.isPending ? (
             <Spinner
               size="sm"
-              label={say('screens.pluginsPanel.removePluginDialog.findingWhatGoesWithIt')}
+              label={t('screens.pluginsPanel.removePluginDialog.findingWhatGoesWithIt')}
             />
           ) : removal.isError ? (
-            <p>{say('screens.pluginsPanel.removePluginDialog.valenceCouldNotSayWhatIt')}</p>
+            <p>{t('screens.pluginsPanel.removePluginDialog.valenceCouldNotSayWhatIt')}</p>
           ) : lines.length === 0 ? (
-            <p>{say('screens.pluginsPanel.removePluginDialog.itKeptNothingAndNobodyConnected')}</p>
+            <p>{t('screens.pluginsPanel.removePluginDialog.itKeptNothingAndNobodyConnected')}</p>
           ) : (
             <ul className="flex list-disc flex-col gap-1.5 ps-5 text-text">
               {lines.map((line) => (
@@ -75,15 +75,15 @@ const RemovePluginDialog = ({
           )}
 
           {plugin?.isEnabled === true ? (
-            <p>{say('screens.pluginsPanel.removePluginDialog.turningItOffInsteadKeepsAll')}</p>
+            <p>{t('screens.pluginsPanel.removePluginDialog.turningItOffInsteadKeepsAll')}</p>
           ) : null}
         </div>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: onClose, disabled: isBusy }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose, disabled: isBusy }}
         confirm={{
-          label: say('common.removeIt'),
+          label: t('common.removeIt'),
           destructive: true,
           loading: isBusy,
           onChoose: onConfirm,
@@ -92,7 +92,7 @@ const RemovePluginDialog = ({
           ? {
               lead: (
                 <Button variant="ghost" shape="pill" disabled={isBusy} onClick={onTurnOff}>
-                  {say('screens.pluginsPanel.removePluginDialog.turnItOff')}
+                  {t('screens.pluginsPanel.removePluginDialog.turnItOff')}
                 </Button>
               ),
             }

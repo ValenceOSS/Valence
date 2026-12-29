@@ -11,7 +11,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { TheHiddenKindProps } from './TheHiddenKind.types';
 
 const styles = StyleSheet.create({
@@ -44,7 +44,7 @@ const TheHiddenKind = ({ kind }: TheHiddenKindProps) => {
     <AGroup>
       {titles.length === 0 ? (
         <View style={styles.row}>
-          <Words tone="muted">{say('phone.theAccount.theHidden.nothingHidden')}</Words>
+          <Words tone="muted">{t('phone.theAccount.theHidden.nothingHidden')}</Words>
         </View>
       ) : (
         titles.map((entry) => {
@@ -56,14 +56,14 @@ const TheHiddenKind = ({ kind }: TheHiddenKindProps) => {
                 <Words lines={2}>{entry.title}</Words>
                 {hidden === null ? null : (
                   <Words size="small" tone="muted">
-                    {say('common.hiddenHiddenAt', { hiddenAt: hidden })}
+                    {t('common.hiddenHiddenAt', { hiddenAt: hidden })}
                   </Words>
                 )}
               </View>
 
               <Button
                 tone="bare"
-                label={say('common.bringTitleBack', { title: entry.title })}
+                label={t('common.bringTitleBack', { title: entry.title })}
                 onPress={() => {
                   hiding.show({ kind: entry.kind, subjectId: entry.subjectId });
                 }}

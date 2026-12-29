@@ -7,7 +7,7 @@ import { nameEpisodeOnTheWay } from '@ValenceClient/requests/nameEpisodeOnTheWay
 import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
 import { MissingEpisodeDialog } from './components/MissingEpisodeDialog/MissingEpisodeDialog';
 import type { MissingRowProps } from './MissingRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * An episode the catalogue says exists and this library does not have, drawn in place among the ones
@@ -48,7 +48,7 @@ const MissingRow = ({
   const [isReading, setIsReading] = useState(false);
   const named =
     title === undefined
-      ? say('screens.showDialog.missingRow.episodeEpisodeNumber', {
+      ? t('screens.showDialog.missingRow.episodeEpisodeNumber', {
           episodeNumber: episodeNumber.toString(),
         })
       : `${episodeNumber.toString()}. ${title}`;
@@ -97,7 +97,7 @@ const MissingRow = ({
             <Button
               variant="secondary"
               icon={InfoIcon}
-              label={say('common.aboutTitle', { title: title ?? named })}
+              label={t('common.aboutTitle', { title: title ?? named })}
               onClick={() => {
                 setIsReading(true);
               }}

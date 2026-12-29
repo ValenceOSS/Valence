@@ -9,8 +9,7 @@ import { DialogTitle } from '@ValenceUI/DialogTitle';
 import { TagField } from '@ValenceUI/TagField';
 import { notify } from '@ValenceUI/notify';
 import type { AddTagsDialogProps } from './AddTagsDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Adds tags to every title chosen at once, keeping the tags each already has, offering the tags in
@@ -40,18 +39,16 @@ const AddTagsDialog = ({ targets, libraryId, onClose, onDone }: AddTagsDialogPro
 
   return (
     <Dialog
-      label={sayCount('screens.adminArea.addTagsDialog.count.addTagsToTitles', count)}
+      label={t('screens.adminArea.addTagsDialog.count.addTagsToTitles', { count })}
       isOpen={targets !== null}
       onClose={close}
       holdsOutsideClicks={tags.length > 0}
     >
-      <DialogTitle
-        title={sayCount('screens.adminArea.addTagsDialog.count.addTagsToTitles', count)}
-      />
+      <DialogTitle title={t('screens.adminArea.addTagsDialog.count.addTagsToTitles', { count })} />
 
       <DialogContent>
         <TagField
-          label={say('screens.adminArea.titleDetails.tags')}
+          label={t('screens.adminArea.titleDetails.tags')}
           values={tags}
           onValuesChange={setTags}
           {...(suggestions.data === undefined ? {} : { suggestions: suggestions.data.values })}
@@ -61,7 +58,7 @@ const AddTagsDialog = ({ targets, libraryId, onClose, onDone }: AddTagsDialogPro
       <DialogFooter
         dismiss={{ onChoose: close }}
         confirm={{
-          label: say('common.add'),
+          label: t('common.add'),
           isDisabled: tags.length === 0,
           isLoading: isSaving,
           onChoose: () => {

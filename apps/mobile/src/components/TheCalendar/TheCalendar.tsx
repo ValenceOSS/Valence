@@ -32,7 +32,7 @@ import { ACalendarDaySheet } from '@ValenceMobile/components/TheCalendar/compone
 import { ACalendarEntry } from '@ValenceMobile/components/TheCalendar/components/ACalendarEntry/ACalendarEntry';
 import { ACalendarMonth } from '@ValenceMobile/components/TheCalendar/components/ACalendarMonth/ACalendarMonth';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
 import type { TheCalendarProps } from './TheCalendar.types';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
@@ -119,7 +119,7 @@ const TheCalendar = ({ onOpen, onBack, header, onScrolled }: TheCalendarProps) =
   const subscribe = (
     <AGlassCircle
       of={CalendarPlus}
-      label={say('common.addToCalendar')}
+      label={t('common.addToCalendar')}
       onPress={() => {
         setIsSubscribing(true);
       }}
@@ -152,7 +152,7 @@ const TheCalendar = ({ onOpen, onBack, header, onScrolled }: TheCalendarProps) =
       }}
       afterRows={
         <>
-          {asked.isError ? <Words tone="danger">{say('common.thoseCouldNotBeRead')}</Words> : null}
+          {asked.isError ? <Words tone="danger">{t('common.thoseCouldNotBeRead')}</Words> : null}
 
           <ACalendarSubscribeSheet
             isOpen={isSubscribing}
@@ -176,7 +176,7 @@ const TheCalendar = ({ onOpen, onBack, header, onScrolled }: TheCalendarProps) =
       {header}
       {header === undefined ? (
         <View style={styles.month}>
-          <Words size="title">{say('common.calendar')}</Words>
+          <Words size="title">{t('common.calendar')}</Words>
           {subscribe}
         </View>
       ) : null}
@@ -184,11 +184,11 @@ const TheCalendar = ({ onOpen, onBack, header, onScrolled }: TheCalendarProps) =
       <View style={styles.views}>
         <View style={styles.viewsRow}>
           <SegmentedRow
-            label={say('common.calendarViews')}
+            label={t('common.calendarViews')}
             items={[
-              { id: 'month', label: say('common.month') },
-              { id: 'timeline', label: say('common.timeline') },
-              { id: 'upcoming', label: say('common.upcoming') },
+              { id: 'month', label: t('common.month') },
+              { id: 'timeline', label: t('common.timeline') },
+              { id: 'upcoming', label: t('common.upcoming') },
             ]}
             value={view}
             onSelect={(id) => {
@@ -210,19 +210,19 @@ const TheCalendar = ({ onOpen, onBack, header, onScrolled }: TheCalendarProps) =
                   setDay(today);
                 }}
               >
-                {say('common.today')}
+                {t('common.today')}
               </Button>
             )}
             <AGlassCircle
               of={ChevronLeft}
-              label={say('common.previous')}
+              label={t('common.previous')}
               onPress={() => {
                 setDay(addDays(day, -7));
               }}
             />
             <AGlassCircle
               of={ChevronRight}
-              label={say('common.next')}
+              label={t('common.next')}
               onPress={() => {
                 setDay(addDays(day, 7));
               }}
@@ -243,8 +243,8 @@ const TheCalendar = ({ onOpen, onBack, header, onScrolled }: TheCalendarProps) =
               {entries.length === 0 ? (
                 <ANothingHere
                   of={CalendarIcon}
-                  title={say('common.nothingComesOutOnTheseDays')}
-                  detail={say('common.episodesAndRequestsAppearHere')}
+                  title={t('common.nothingComesOutOnTheseDays')}
+                  detail={t('common.episodesAndRequestsAppearHere')}
                 />
               ) : null}
             </>
@@ -257,7 +257,7 @@ const TheCalendar = ({ onOpen, onBack, header, onScrolled }: TheCalendarProps) =
           <View style={styles.month}>
             <Button
               tone="bare"
-              label={say('common.goToADay')}
+              label={t('common.goToADay')}
               onPress={() => {
                 setIsPicking(true);
               }}
@@ -275,19 +275,19 @@ const TheCalendar = ({ onOpen, onBack, header, onScrolled }: TheCalendarProps) =
                     setDay(today);
                   }}
                 >
-                  {say('common.today')}
+                  {t('common.today')}
                 </Button>
               )}
               <AGlassCircle
                 of={ChevronLeft}
-                label={say('common.previous')}
+                label={t('common.previous')}
                 onPress={() => {
                   setDay(`${addDays(first, -1).slice(0, 7)}-01`);
                 }}
               />
               <AGlassCircle
                 of={ChevronRight}
-                label={say('common.next')}
+                label={t('common.next')}
                 onPress={() => {
                   setDay(`${addDays(first, 31).slice(0, 7)}-01`);
                 }}
@@ -310,7 +310,7 @@ const TheCalendar = ({ onOpen, onBack, header, onScrolled }: TheCalendarProps) =
               ) : onTheDay.length === 0 ? (
                 <View style={styles.quiet}>
                   <Words size="small" tone="muted" isCentred>
-                    {say('common.noReleases')}
+                    {t('common.noReleases')}
                   </Words>
                 </View>
               ) : (
@@ -326,8 +326,8 @@ const TheCalendar = ({ onOpen, onBack, header, onScrolled }: TheCalendarProps) =
       ) : entries.length === 0 ? (
         <ANothingHere
           of={CalendarIcon}
-          title={say('common.nothingComesOutOnTheseDays')}
-          detail={say('common.episodesAndRequestsAppearHere')}
+          title={t('common.nothingComesOutOnTheseDays')}
+          detail={t('common.episodesAndRequestsAppearHere')}
         />
       ) : null}
     </Screen>

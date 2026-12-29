@@ -1,5 +1,5 @@
 import type { StatsSummaryProps } from './StatsSummary.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The handful of figures that answer most questions about a stream at a glance, as a strip of small
@@ -9,7 +9,7 @@ import { say } from '@ValenceI18n/say';
  */
 const StatsSummary = ({ items }: StatsSummaryProps) => (
   <dl
-    aria-label={say('screens.streamStats.statsSummary.atAGlance')}
+    aria-label={t('screens.streamStats.statsSummary.atAGlance')}
     className="grid grid-cols-3 gap-1.5"
   >
     {items.map((item) => (

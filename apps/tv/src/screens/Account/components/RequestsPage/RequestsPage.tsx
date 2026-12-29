@@ -16,7 +16,7 @@ import { lineFor } from '@ValenceTv/theme/lineFor';
 import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { RequestsPageProps } from './RequestsPage.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WATCHABLE_KINDS = new Set(['film', 'series']);
@@ -59,18 +59,18 @@ const RequestsPage = ({ onOpen, onTop, onBelow, isReady }: RequestsPageProps) =>
   const goingOf = (request: MediaRequest) => progressOfRequest(request, progress.data ?? []);
 
   return (
-    <AccountPane title={say('common.requests')}>
+    <AccountPane title={t('common.requests')}>
       {requests.isPending || !isReady ? (
         <>
           <ShelfSkeleton hasName {...REQUEST_POSTER} />
           <ShelfSkeleton hasName {...REQUEST_POSTER} />
         </>
       ) : requests.isError && requests.data === undefined ? (
-        <Text style={styles.nothing}>{say('common.thoseCouldNotBeRead')}</Text>
+        <Text style={styles.nothing}>{t('common.thoseCouldNotBeRead')}</Text>
       ) : shelves.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.nothing}>{say('tv.requestsPage.nothingHasBeenAskedForYet')}</Text>
-          <Text style={styles.hint}>{say('tv.requestsPage.findSomethingInSearchAndRequest')}</Text>
+          <Text style={styles.nothing}>{t('tv.requestsPage.nothingHasBeenAskedForYet')}</Text>
+          <Text style={styles.hint}>{t('tv.requestsPage.findSomethingInSearchAndRequest')}</Text>
         </View>
       ) : (
         shelves.map(({ shelf, requests: onIt }, at) => (

@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { render, userEvent } from '@testing-library/react-native';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
@@ -24,8 +24,8 @@ describe('TheNotifications', () => {
         {
           id: '00000000-0000-4000-8000-0000000000d1',
           event: 'media.added',
-          title: sayVerbatim('Dune is here'),
-          body: sayVerbatim('Added to Books.'),
+          title: verbatimMessage('Dune is here'),
+          body: verbatimMessage('Added to Books.'),
           link: '/?book=dune',
           picture: null,
           createdAt: '2026-09-23T10:00:00.000Z',
@@ -53,8 +53,8 @@ describe('TheNotifications', () => {
         {
           id: '00000000-0000-4000-8000-0000000000d2',
           event: 'party.invited',
-          title: sayVerbatim('Jo asked you to watch Dune'),
-          body: sayVerbatim('Join them.'),
+          title: verbatimMessage('Jo asked you to watch Dune'),
+          body: verbatimMessage('Join them.'),
           link: '/watch/dune?party=p-1',
           picture: null,
           createdAt: '2026-09-23T10:00:00.000Z',

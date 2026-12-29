@@ -1,9 +1,9 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { StartedSession } from '@ValenceClient/playback/startPlaybackSession';
 
 const AS_IT_IS = {
   code: 'ClientSupportsSource',
-  detail: sayVerbatim('Kept on this device.'),
+  detail: verbatimMessage('Kept on this device.'),
 } as const;
 
 /**

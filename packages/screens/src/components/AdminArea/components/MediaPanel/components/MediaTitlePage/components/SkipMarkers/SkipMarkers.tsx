@@ -11,8 +11,7 @@ import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
 import type { SegmentMarkerList } from '@ValenceContracts/schemas/SegmentMarker';
 import { SkipMarkerRow } from './components/SkipMarkerRow/SkipMarkerRow';
 import type { SkipMarkersProps } from './SkipMarkers.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const SHOWN: readonly SegmentKind[] = ['intro', 'credits', 'recap', 'preview'];
 
@@ -47,14 +46,14 @@ const SkipMarkers = ({ mediaId, isEpisode = false }: SkipMarkersProps) => {
       setEditing(null);
       notify.worked(
         answer.files > 1
-          ? sayCount('screens.adminArea.skipMarkers.savedOnEpisodes', answer.files)
-          : say('screens.adminArea.skipMarkers.markersSaved'),
+          ? t('screens.adminArea.skipMarkers.savedOnEpisodes', { count: answer.files })
+          : t('screens.adminArea.skipMarkers.markersSaved'),
       );
     } catch (error) {
       notify.failed(
         error instanceof Error
           ? error.message
-          : say('client.admin.markSegment.theMarkerCouldNotBeSaved'),
+          : t('client.admin.markSegment.theMarkerCouldNotBeSaved'),
       );
     } finally {
       setBusy(null);
@@ -62,10 +61,10 @@ const SkipMarkers = ({ mediaId, isEpisode = false }: SkipMarkersProps) => {
   };
 
   return (
-    <PanelCard title={say('screens.adminArea.skipMarkers.skipMarkers')}>
+    <PanelCard title={t('screens.adminArea.skipMarkers.skipMarkers')}>
       <div className="flex flex-col gap-3">
         <p className="font-body text-xs text-text-muted">
-          {say('screens.adminArea.skipMarkers.whereThePlayerOffersToSkip')}
+          {t('screens.adminArea.skipMarkers.whereThePlayerOffersToSkip')}
         </p>
         <ul className="flex flex-col gap-2">
           {SHOWN.flatMap((kind) => {

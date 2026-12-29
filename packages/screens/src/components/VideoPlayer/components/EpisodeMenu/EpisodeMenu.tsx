@@ -23,7 +23,7 @@ import { Equaliser } from '@ValenceScreens/components/Equaliser/Equaliser';
 import { PLAYER_MENU_OFFSET } from '@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET';
 import { gatherSeasons } from './gatherSeasons';
 import type { EpisodeMenuProps } from './EpisodeMenu.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NO_SEASON = 'none';
 
@@ -35,7 +35,7 @@ const NO_SEASON = 'none';
  * @returns What to call it.
  */
 const headingOf = (seasonNumber: number | null): string =>
-  seasonNumber === null ? say('common.episodes') : nameSeason(seasonNumber);
+  seasonNumber === null ? t('common.episodes') : nameSeason(seasonNumber);
 
 /**
  * Offers every episode of the programme without leaving the player, one season at a time, laid
@@ -102,8 +102,8 @@ const EpisodeMenu = ({
 
   return (
     <Popover
-      label={say('common.episodes')}
-      title={playing?.seriesTitle ?? say('common.episodes')}
+      label={t('common.episodes')}
+      title={playing?.seriesTitle ?? t('common.episodes')}
       open={isOpen}
       onOpenChange={show}
       side="top"
@@ -117,7 +117,7 @@ const EpisodeMenu = ({
               <Button
                 variant="ghost"
                 size="sm"
-                aria-label={say('screens.seasonChooser.seasons')}
+                aria-label={t('screens.seasonChooser.seasons')}
                 tooltip={false}
               >
                 {headingOf(season?.seasonNumber ?? null)}
@@ -148,7 +148,7 @@ const EpisodeMenu = ({
           size="lg"
           shape="pill"
           icon={isOpen ? ListVideoFilled : ListVideo}
-          label={say('common.episodes')}
+          label={t('common.episodes')}
           pressed={isOpen}
           disabled={isDisabled}
         />
@@ -216,14 +216,14 @@ const EpisodeMenu = ({
                     <span className="flex items-center gap-1.5 truncate text-xs font-normal text-muted tabular-nums">
                       {isOn ? (
                         <Equaliser
-                          label={say('common.nowPlaying')}
+                          label={t('common.nowPlaying')}
                           isMoving={isPlaying}
                           className="text-text"
                         />
                       ) : null}
                       {number === null
                         ? null
-                        : say('screens.showDialog.missingRow.episodeEpisodeNumber', {
+                        : t('screens.showDialog.missingRow.episodeEpisodeNumber', {
                             episodeNumber: number,
                           })}
                     </span>
@@ -239,7 +239,7 @@ const EpisodeMenu = ({
                         of={CircleCheckFilled}
                         size={16}
                         tone="success"
-                        label={say('common.watched')}
+                        label={t('common.watched')}
                       />
                     ) : (
                       describeLength(episode.durationSeconds)

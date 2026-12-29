@@ -1,7 +1,8 @@
 import { cuesOfScript } from './cuesOfScript';
 import { isStyledSubtitle } from '@ValenceContracts/functions/isStyledSubtitle';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { readdir, readFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { toWebVtt } from '@ValenceCore/functions/toWebVtt';
@@ -16,7 +17,6 @@ import {
 import { trackId } from './SubtitleService';
 import type { SubtitleService, SubtitleTrack } from './SubtitleService';
 import type { SidecarFile, SidecarSubtitle } from './findSidecarSubtitles';
-import { saying } from '@ValenceI18n/saying';
 import { readStackPart } from '@ValenceServer/library/naming/readStackPart';
 import type { MediaPart } from '@ValenceServer/transcoder/TranscoderClient';
 import { joinAdvancedSubStation } from './joinAdvancedSubStation';
@@ -36,7 +36,7 @@ type FoundSubtitle = SidecarSubtitle & {
 
 type CreateSidecarSubtitleServiceOptions = {
   media: MediaPathLookup;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
 };
 
 /**
@@ -190,8 +190,8 @@ const createSidecarSubtitleService = ({
       onProblem?.(
         track.path,
         error instanceof Error
-          ? sayVerbatim(describeFailure(error))
-          : saying('server.subtitles.sidecarSubtitleService.unreadable'),
+          ? verbatimMessage(describeFailure(error))
+          : toMessage('server.subtitles.sidecarSubtitleService.unreadable'),
       );
 
       return null;
@@ -340,7 +340,7 @@ const createSidecarSubtitleService = ({
       for (const picture of found.pictures) {
         onProblem?.(
           picture.path,
-          saying('server.subtitles.sidecarSubtitleService.aSubtitleHeldAsPicturesRather'),
+          toMessage('server.subtitles.sidecarSubtitleService.aSubtitleHeldAsPicturesRather'),
         );
       }
 

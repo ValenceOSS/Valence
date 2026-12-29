@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -121,7 +121,7 @@ describe('InstalledPluginCard', () => {
           plugin={aPlugin({
             trust: 'unsigned',
             state: 'failed',
-            problem: sayVerbatim('It ran out of memory.'),
+            problem: verbatimMessage('It ran out of memory.'),
             settings: [],
             iconUrl: 'https://evil.example/x.png',
           })}

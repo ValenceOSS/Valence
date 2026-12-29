@@ -2,7 +2,7 @@ import type { Surface } from '@ValenceSDK/surface/SurfaceSchema';
 import { SurfaceSchema } from '@ValenceSDK/surface/SurfaceSchema';
 import type { SurfaceAction } from '@ValenceSDK/surface/SurfaceActionSchema';
 import type { SurfaceBlock } from '@ValenceSDK/surface/SurfaceBlockSchema';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What an action asks the plugin for, the same whichever order its payload was written in.
@@ -67,7 +67,7 @@ const settle = (blocks: readonly SurfaceBlock[], pressed: ReadonlySet<string>): 
     ...settled,
     ...actions.map((action): SurfaceBlock => ({
       type: 'button',
-      label: say('common.save'),
+      label: t('common.save'),
       action,
       tone: 'secondary',
     })),

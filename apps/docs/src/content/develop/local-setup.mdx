@@ -258,28 +258,28 @@ pnpm --filter @valence/docs build
 
 ## Root scripts
 
-| Command                            | What it does                                                                                                                       |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm build`                       | `turbo run build` across every package and app                                                                                     |
-| `pnpm dev`                         | `turbo run dev`, see above                                                                                                         |
-| `pnpm test`                        | `turbo run test`, every package                                                                                                    |
-| `pnpm test:serial`                 | The same, one package at a time, which is what the pre-push hook runs                                                              |
-| `pnpm test:coverage`               | The same, passing `--coverage`                                                                                                     |
-| `pnpm typecheck`                   | `turbo run typecheck`                                                                                                              |
-| `pnpm lint`                        | `oxlint`, type-aware, then the comment checker                                                                                     |
-| `pnpm lint:fix`                    | The same with `--fix`                                                                                                              |
-| `pnpm format`, `pnpm format:check` | oxfmt over the whole tree                                                                                                          |
-| `pnpm branch:check`                | Checks the current branch name                                                                                                     |
-| `pnpm db:check`                    | Checks the Drizzle snapshots still describe the schema                                                                             |
-| `pnpm rust:check`                  | `cargo clippy --all-targets -- -D warnings` and `cargo fmt --check`                                                                |
-| `pnpm rust:test`                   | `cargo test`                                                                                                                       |
-| `pnpm fixtures:sync`               | Builds the media fixture corpus                                                                                                    |
-| `pnpm library:fill`                | Makes tiny stand-in films, episodes, music, spoken books and books, named as you ask, for a library to scan                        |
-| `pnpm xtream:fake`                 | Runs a stand-in Xtream provider with live test-pattern channels, for working on live TV                                            |
-| `pnpm ffmpeg:sync`                 | Fetches Valence's FFmpeg build                                                                                                     |
-| `pnpm i18n:write`                  | Sorts `strings-en.json`, copies new strings into every other language and regenerates `ENGLISH.ts`. Run it after changing a string |
-| `pnpm decoders:build`              | Builds `packages/browser-decoders` to WebAssembly                                                                                  |
-| `pnpm brand:render`                | Renders every icon and logo from the sources in `assets/`                                                                          |
+| Command                            | What it does                                                                                                      |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `pnpm build`                       | `turbo run build` across every package and app                                                                    |
+| `pnpm dev`                         | `turbo run dev`, see above                                                                                        |
+| `pnpm test`                        | `turbo run test`, every package                                                                                   |
+| `pnpm test:serial`                 | The same, one package at a time, which is what the pre-push hook runs                                             |
+| `pnpm test:coverage`               | The same, passing `--coverage`                                                                                    |
+| `pnpm typecheck`                   | `turbo run typecheck`                                                                                             |
+| `pnpm lint`                        | `oxlint`, type-aware, then the comment checker                                                                    |
+| `pnpm lint:fix`                    | The same with `--fix`                                                                                             |
+| `pnpm format`, `pnpm format:check` | oxfmt over the whole tree                                                                                         |
+| `pnpm branch:check`                | Checks the current branch name                                                                                    |
+| `pnpm db:check`                    | Checks the Drizzle snapshots still describe the schema                                                            |
+| `pnpm rust:check`                  | `cargo clippy --all-targets -- -D warnings` and `cargo fmt --check`                                               |
+| `pnpm rust:test`                   | `cargo test`                                                                                                      |
+| `pnpm fixtures:sync`               | Builds the media fixture corpus                                                                                   |
+| `pnpm library:fill`                | Makes tiny stand-in films, episodes, music, spoken books and books, named as you ask, for a library to scan       |
+| `pnpm xtream:fake`                 | Runs a stand-in Xtream provider with live test-pattern channels, for working on live TV                           |
+| `pnpm ffmpeg:sync`                 | Fetches Valence's FFmpeg build                                                                                    |
+| `pnpm i18n:write`                  | Sorts `en.json` and `notes.json` and copies new strings into every other language. Run it after changing a string |
+| `pnpm decoders:build`              | Builds `packages/browser-decoders` to WebAssembly                                                                 |
+| `pnpm brand:render`                | Renders every icon and logo from the sources in `assets/`                                                         |
 
 Turbo's `build` and `typecheck` tasks depend on `^build`, so a package's dependencies build first. Remember that `packages/screens` typechecks against the built output of `packages/ui`, so rebuild the UI package with `pnpm --filter @valence/ui build` before trusting a type error in screens.
 

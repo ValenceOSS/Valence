@@ -1,5 +1,5 @@
 import { Alert } from 'react-native';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks somebody to confirm a press a plugin marked as needing it, in the television's own alert,
@@ -11,11 +11,11 @@ import { say } from '@ValenceI18n/say';
 const askToConfirmOnTv = (question: string): Promise<boolean> =>
   new Promise((settle) => {
     Alert.alert(
-      say('common.areYouSure'),
+      t('common.areYouSure'),
       question,
       [
-        { text: say('common.cancel'), style: 'cancel', onPress: () => settle(false) },
-        { text: say('common.continue'), onPress: () => settle(true) },
+        { text: t('common.cancel'), style: 'cancel', onPress: () => settle(false) },
+        { text: t('common.continue'), onPress: () => settle(true) },
       ],
       { cancelable: true, onDismiss: () => settle(false) },
     );

@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
@@ -364,7 +364,7 @@ describe('createJobQueue', () => {
     const queue: JobQueue = aQueue({
       handlers: {
         [CHECK_DISK]: (jobId) => {
-          queue.reportProgress(jobId, sayVerbatim('checking'), 1, 2);
+          queue.reportProgress(jobId, verbatimMessage('checking'), 1, 2);
 
           return gate.passed;
         },
@@ -378,7 +378,7 @@ describe('createJobQueue', () => {
 
     await vi.waitFor(() => {
       expect(queue.readProgress(id ?? '')).toEqual({
-        phase: sayVerbatim('checking'),
+        phase: verbatimMessage('checking'),
         processed: 1,
         total: 2,
         item: null,
@@ -387,7 +387,7 @@ describe('createJobQueue', () => {
     expect(queue.listRunning()).toEqual([expect.objectContaining({ jobId: id, kind: CHECK_DISK })]);
     expect(onProgress).toHaveBeenCalledWith({
       jobId: id,
-      phase: sayVerbatim('checking'),
+      phase: verbatimMessage('checking'),
       processed: 1,
       total: 2,
       item: null,
@@ -415,7 +415,7 @@ describe('createJobQueue', () => {
     expect(onFinished).toHaveBeenCalledWith(
       expect.objectContaining({
         jobId: id,
-        reason: sayVerbatim('the disk is gone'),
+        reason: verbatimMessage('the disk is gone'),
         wasStopped: false,
       }),
     );

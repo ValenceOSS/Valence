@@ -5,7 +5,7 @@ import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
 import { DiscoveredAudiobookTile } from '@ValenceScreens/components/DiscoveredAudiobookTile/DiscoveredAudiobookTile';
 import type { AudiobookShelf } from '@ValenceContracts/schemas/AudiobookDiscovery';
 import type { AudiobookDiscoverRowsProps } from './AudiobookDiscoverRows.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What a shelf of discovered audiobooks is headed: what it holds, and for one about a book, a
@@ -17,19 +17,19 @@ import { say } from '@ValenceI18n/say';
 const headingOf = ({ kind, about }: AudiobookShelf): string => {
   switch (kind) {
     case 'nextInSeries':
-      return say('common.nextInYourSeries');
+      return t('common.nextInYourSeries');
     case 'upcoming':
-      return say('screens.audiobookDiscover.comingSoonInYourSeries');
+      return t('screens.audiobookDiscover.comingSoonInYourSeries');
     case 'becauseYouFinished':
-      return say('screens.audiobookDiscover.becauseYouFinished', { title: about ?? '' });
+      return t('screens.audiobookDiscover.becauseYouFinished', { title: about ?? '' });
     case 'narrator':
-      return say('screens.audiobookDiscover.moreReadBy', { name: about ?? '' });
+      return t('screens.audiobookDiscover.moreReadBy', { name: about ?? '' });
     case 'author':
-      return say('common.moreFromName', { name: about ?? '' });
+      return t('common.moreFromName', { name: about ?? '' });
     case 'similarSeries':
-      return say('common.seriesLikeYours');
+      return t('common.seriesLikeYours');
     case 'trending':
-      return say('common.popularAudiobooks');
+      return t('common.popularAudiobooks');
   }
 };
 
@@ -50,7 +50,7 @@ const AudiobookDiscoverRows = ({ kinds, onOpen }: AudiobookDiscoverRowsProps) =>
   );
 
   if (found.isPending && kinds === undefined) {
-    return <Spinner center="area" label={say('screens.audiobookDiscover.findingAudiobooks')} />;
+    return <Spinner center="area" label={t('screens.audiobookDiscover.findingAudiobooks')} />;
   }
 
   return (

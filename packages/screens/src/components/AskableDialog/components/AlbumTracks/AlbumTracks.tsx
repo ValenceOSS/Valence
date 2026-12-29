@@ -1,7 +1,7 @@
 import { Clock as ClockIcon } from '@keyline-icons/react';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { HoverHighlight } from '@ValenceLabs/core/components/HoverHighlight/HoverHighlight';
 import { useSlidingHighlight } from '@ValenceLabs/core/functions/useSlidingHighlight';
 import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowColumns';
@@ -35,7 +35,7 @@ const AlbumTracks = ({ tracks, label, artist, onArtist, onRequest }: AlbumTracks
     <div ref={containerRef} className="relative" onPointerMove={follow} onPointerLeave={clear}>
       <div aria-hidden className={cn(TRACK_HEADING, columns)}>
         <span className="flex size-8 items-center justify-center">#</span>
-        <span>{say('common.title')}</span>
+        <span>{t('common.title')}</span>
         <span />
         <span className="flex justify-end">
           <Icon of={ClockIcon} size={14} />
@@ -49,7 +49,7 @@ const AlbumTracks = ({ tracks, label, artist, onArtist, onRequest }: AlbumTracks
         <div key={disc} className="flex flex-col">
           {discs.length < 2 ? null : (
             <p className={'px-3 pb-1 pt-3 text-[0.8125rem] font-medium text-muted'}>
-              {say('screens.albumTracks.discNumber', { number: disc })}
+              {t('screens.albumTracks.discNumber', { number: disc })}
             </p>
           )}
           <ul className="flex flex-col">

@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -10,8 +10,8 @@ import type { ScanEntry } from '@ValenceScreens/components/AdminArea/scanCoordin
 const DEFINITIONS: JobDefinition[] = [
   {
     kind: 'library.scan',
-    label: sayVerbatim('Scan for changes'),
-    description: sayVerbatim('Finds new, changed and removed files.'),
+    label: verbatimMessage('Scan for changes'),
+    description: verbatimMessage('Finds new, changed and removed files.'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -21,8 +21,8 @@ const DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: 'library.regeneratePreviews',
-    label: sayVerbatim('Generate missing previews'),
-    description: sayVerbatim('Renders preview clips for items that have none.'),
+    label: verbatimMessage('Generate missing previews'),
+    description: verbatimMessage('Renders preview clips for items that have none.'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -32,8 +32,10 @@ const DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: 'library.reset',
-    label: sayVerbatim('Reset and rebuild'),
-    description: sayVerbatim('Deletes everything in every library, then scans it from nothing.'),
+    label: verbatimMessage('Reset and rebuild'),
+    description: verbatimMessage(
+      'Deletes everything in every library, then scans it from nothing.',
+    ),
     needsLibrary: true,
     destructive: true,
     takesParts: false,
@@ -148,8 +150,8 @@ describe('JobRunner', () => {
         definitions={[
           {
             kind: 'library.clearParts',
-            label: sayVerbatim('Clear and refresh'),
-            description: sayVerbatim('Erases the chosen parts of a library.'),
+            label: verbatimMessage('Clear and refresh'),
+            description: verbatimMessage('Erases the chosen parts of a library.'),
             needsLibrary: true,
             destructive: true,
             takesParts: true,
@@ -189,8 +191,8 @@ describe('JobRunner', () => {
         definitions={[
           {
             kind: 'history.prune',
-            label: sayVerbatim('Prune old watch history'),
-            description: sayVerbatim('Deletes watch history older than a year.'),
+            label: verbatimMessage('Prune old watch history'),
+            description: verbatimMessage('Deletes watch history older than a year.'),
             needsLibrary: false,
             destructive: true,
             takesParts: false,
@@ -555,8 +557,8 @@ describe('JobRunner', () => {
       ...DEFINITIONS,
       {
         kind: 'server.checkTranscoder',
-        label: sayVerbatim('Check the transcoder'),
-        description: sayVerbatim('Asks the transcoder whether it is still answering.'),
+        label: verbatimMessage('Check the transcoder'),
+        description: verbatimMessage('Asks the transcoder whether it is still answering.'),
         needsLibrary: false,
         destructive: false,
         takesParts: false,
@@ -607,8 +609,8 @@ describe('JobRunner', () => {
       ...DEFINITIONS,
       {
         kind: 'catalogue.rematch',
-        label: sayVerbatim('Re-match against the catalogue'),
-        description: sayVerbatim('Retries metadata matching for every item on the server.'),
+        label: verbatimMessage('Re-match against the catalogue'),
+        description: verbatimMessage('Retries metadata matching for every item on the server.'),
         needsLibrary: false,
         destructive: false,
         takesParts: false,
@@ -645,8 +647,8 @@ describe('JobRunner', () => {
       ...DEFINITIONS,
       {
         kind: 'catalogue.rematch',
-        label: sayVerbatim('Re-match against the catalogue'),
-        description: sayVerbatim('Retries metadata matching for every item on the server.'),
+        label: verbatimMessage('Re-match against the catalogue'),
+        description: verbatimMessage('Retries metadata matching for every item on the server.'),
         needsLibrary: false,
         destructive: false,
         takesParts: false,

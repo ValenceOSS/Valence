@@ -1,7 +1,7 @@
 import { NOTHING_JUDGED } from '@ValenceRequests/downloads/NOTHING_JUDGED';
 import type { FilesJudged } from '@ValenceRequests/downloads/FilesJudged';
 import type { FilingBoard } from '@ValenceRequests/downloads/FilingBoard';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it, vi } from 'vitest';
 import { createMemoryRecordStore } from '@ValenceRequests/stores/createMemoryRecordStore';
 import { aDownloadClient } from '@ValenceRequests/testing/aDownloadClient';
@@ -344,7 +344,7 @@ describe('createDownloadQueue', () => {
     it('throws out a torrent whose videos are not what was asked for, saying why', async () => {
       const judgeFiles = vi.fn(() =>
         Promise.resolve<FilesJudged>({
-          refusal: sayVerbatim(
+          refusal: verbatimMessage(
             'Its file, Dune.1080p.mkv, is 1080p, which this profile doesn’t allow',
           ),
           skipping: [],
@@ -666,7 +666,7 @@ describe('createDownloadQueue', () => {
       const failing = (error: Error) =>
         aQueue({ fetchRelease: () => Promise.reject(error) }).queue.send(SEND);
 
-      expect(await failing(new IndexerFailure(sayVerbatim('The site returned 410')))).toEqual({
+      expect(await failing(new IndexerFailure(verbatimMessage('The site returned 410')))).toEqual({
         refused: 'The site returned 410',
         problemCode: null,
         isTheRelease: true,
@@ -674,7 +674,7 @@ describe('createDownloadQueue', () => {
       expect(
         await failing(
           new IndexerFailure(
-            sayVerbatim('The site’s Cloudflare refuses this address outright'),
+            verbatimMessage('The site’s Cloudflare refuses this address outright'),
             'CloudflareRefusesAddress',
           ),
         ),
@@ -699,17 +699,17 @@ describe('createDownloadQueue', () => {
       const refusing = anAdapter();
 
       refusing.add.mockRejectedValueOnce(
-        new DownloadClientFailure(sayVerbatim('qBittorrent rejected the torrent')),
+        new DownloadClientFailure(verbatimMessage('qBittorrent rejected the torrent')),
       );
       refusing.add.mockRejectedValueOnce(new Error('boom'));
       refusing.add.mockRejectedValueOnce(
         new DownloadClientFailure(
-          sayVerbatim('Couldn’t connect to qBittorrent'),
+          verbatimMessage('Couldn’t connect to qBittorrent'),
           'DownloadClientUnreachable',
         ),
       );
       refusing.add.mockRejectedValueOnce(
-        new DownloadClientFailure(sayVerbatim('Nobody sharing it is about'), null, true),
+        new DownloadClientFailure(verbatimMessage('Nobody sharing it is about'), null, true),
       );
 
       const { queue } = aQueue({ adapter: refusing });
@@ -808,7 +808,7 @@ describe('createDownloadQueue', () => {
       const { queue, events } = aQueue({
         sent: [aSentDownload()],
         adapter: anAdapter([
-          anItem({ state: 'failed', problem: sayVerbatim('qBittorrent can’t find its files') }),
+          anItem({ state: 'failed', problem: verbatimMessage('qBittorrent can’t find its files') }),
         ]),
       });
 
@@ -818,7 +818,7 @@ describe('createDownloadQueue', () => {
       expect(await events.pending()).toEqual([
         expect.objectContaining({
           kind: 'failed',
-          problem: sayVerbatim('qBittorrent can’t find its files'),
+          problem: verbatimMessage('qBittorrent can’t find its files'),
         }),
       ]);
     });
@@ -910,7 +910,7 @@ describe('createDownloadQueue', () => {
       const unreachable = anAdapter();
 
       unreachable.list.mockRejectedValueOnce(
-        new DownloadClientFailure(sayVerbatim('Couldn’t connect to qBittorrent')),
+        new DownloadClientFailure(verbatimMessage('Couldn’t connect to qBittorrent')),
       );
       unreachable.list.mockRejectedValueOnce(new Error('boom'));
 
@@ -1014,7 +1014,7 @@ describe('createDownloadQueue', () => {
       const refusing = anAdapter();
 
       refusing.pause.mockRejectedValueOnce(
-        new DownloadClientFailure(sayVerbatim('qBittorrent returned 409')),
+        new DownloadClientFailure(verbatimMessage('qBittorrent returned 409')),
       );
       refusing.pause.mockRejectedValueOnce(new Error('boom'));
 
@@ -1090,7 +1090,7 @@ describe('createDownloadQueue', () => {
       const refusing = anAdapter();
 
       refusing.remove.mockRejectedValueOnce(
-        new DownloadClientFailure(sayVerbatim('Couldn’t connect to qBittorrent')),
+        new DownloadClientFailure(verbatimMessage('Couldn’t connect to qBittorrent')),
       );
       refusing.remove.mockRejectedValueOnce(new Error('boom'));
 

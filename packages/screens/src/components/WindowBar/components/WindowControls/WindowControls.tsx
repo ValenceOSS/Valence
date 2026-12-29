@@ -7,7 +7,7 @@ import {
   X as CloseIcon,
 } from '@keyline-icons/react';
 import type { WindowControlsProps } from './WindowControls.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MINIMISE_GLYPH = 13;
 
@@ -45,7 +45,7 @@ const WindowControls = ({ isMaximised, onMinimise, onMaximise, onClose }: Window
     <Button
       variant="plain"
       tooltip={false}
-      aria-label={say('screens.windowBar.minimise')}
+      aria-label={t('screens.windowBar.minimise')}
       onClick={onMinimise}
       className={BLOCK}
     >
@@ -56,7 +56,7 @@ const WindowControls = ({ isMaximised, onMinimise, onMaximise, onClose }: Window
       variant="plain"
       tooltip={false}
       aria-label={
-        isMaximised ? say('screens.windowBar.restoreDown') : say('screens.windowBar.maximise')
+        isMaximised ? t('screens.windowBar.restoreDown') : t('screens.windowBar.maximise')
       }
       onClick={onMaximise}
       className={BLOCK}
@@ -72,7 +72,7 @@ const WindowControls = ({ isMaximised, onMinimise, onMaximise, onClose }: Window
     <Button
       variant="plain"
       tooltip={false}
-      aria-label={say('common.close')}
+      aria-label={t('common.close')}
       onClick={onClose}
       className={CLOSE}
     >

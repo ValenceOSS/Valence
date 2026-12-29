@@ -4,7 +4,7 @@ import { linkingQueries } from '@ValenceClient/query/linkingQueries';
 import { serverPictureUrl } from '@ValenceClient/linking/serverPictureUrl';
 import type { CatalogueStanding } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { MediaCardOrigin } from '@ValenceUI/MediaCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The mark a card for a title to ask for carries where a linked server already has it, as a set of
@@ -32,7 +32,7 @@ const useStandingOrigin = () => {
         initial: name.trim().slice(0, 1).toUpperCase(),
         colour,
         ink: colour.startsWith('#') ? inkFor(colour) : 'light',
-        label: say('common.fromName', { name }),
+        label: t('common.fromName', { name }),
         pictureUrl: face === undefined ? null : serverPictureUrl(face.id, face.pictureAt),
       },
     };

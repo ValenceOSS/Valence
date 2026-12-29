@@ -2,7 +2,7 @@ import { useAccountPanels } from '@ValenceMobile/components/TheAccount/useAccoun
 import { accountPageDetail } from '@ValenceClient/accounts/accountPageDetail';
 import { useQuery } from '@tanstack/react-query';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { StringKey } from '@ValenceI18n/StringKey';
 import { downloadQueries } from '@ValenceClient/query/downloadQueries';
 import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
@@ -92,12 +92,12 @@ const useAccountPanelHead = (panel: string): { title: string; detail: string | n
 
   if (kind === 'profile') {
     const name =
-      household.data?.profiles.find((one) => one.id === profileId)?.name ?? say('common.profile');
+      household.data?.profiles.find((one) => one.id === profileId)?.name ?? t('common.profile');
     const page = part === undefined ? undefined : PROFILE_PAGES.get(part);
 
     return page === undefined
       ? { title: name, detail: accountPageDetail(panel) }
-      : { title: say(page.title), detail: say(page.detail, { name }) };
+      : { title: t(page.title), detail: t(page.detail, { name }) };
   }
 
   const hiddenKind = kind === 'hidden' ? LibraryKindSchema.safeParse(profileId) : null;
@@ -115,15 +115,15 @@ const useAccountPanelHead = (panel: string): { title: string; detail: string | n
       return { title: named, detail: client };
     }
 
-    return { title: say('common.devices'), detail: null };
+    return { title: t('common.devices'), detail: null };
   }
 
   if (appPluginId !== null) {
     return {
       title:
         contributions.data?.apps.find((app) => app.pluginId === appPluginId)?.pluginName ??
-        say('screens.appPasswordsPanel.appPasswords'),
-      detail: say('screens.appPasswordsPanel.appPasswords'),
+        t('screens.appPasswordsPanel.appPasswords'),
+      detail: t('screens.appPasswordsPanel.appPasswords'),
     };
   }
 
@@ -132,7 +132,7 @@ const useAccountPanelHead = (panel: string): { title: string; detail: string | n
       (one) => one.seriesId === showKey || one.seriesTitle === showKey,
     );
 
-    return { title: show?.seriesTitle ?? say('common.shows'), detail: accountPageDetail(panel) };
+    return { title: show?.seriesTitle ?? t('common.shows'), detail: accountPageDetail(panel) };
   }
 
   const fixed = PAGE_TITLES.get(panel);
@@ -140,8 +140,8 @@ const useAccountPanelHead = (panel: string): { title: string; detail: string | n
   return {
     title:
       fixed === undefined
-        ? (panels.find((one) => one.id === panel)?.label ?? say('common.account'))
-        : say(fixed),
+        ? (panels.find((one) => one.id === panel)?.label ?? t('common.account'))
+        : t(fixed),
     detail: accountPageDetail(panel),
   };
 };

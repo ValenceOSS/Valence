@@ -22,7 +22,7 @@ import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfte
 import { AskableMusicTile } from '@ValenceScreens/components/RequestsPage/components/AskableMusicTile/AskableMusicTile';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { MissingSongDialogProps } from './MissingSongDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Requests a song not in the library: on its own, where the server can fetch one, filed with its
@@ -64,7 +64,7 @@ const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDia
       : albumNamed(albums, song.album);
   const namedAsking = named === null ? null : askingOf(named);
   const opened = useRef<string | null>(null);
-  const heading = isSong ? say('common.requestThisSong') : say('common.requestItsAlbum');
+  const heading = isSong ? t('common.requestThisSong') : t('common.requestItsAlbum');
 
   const close = useCallback(() => {
     setChoice('song');
@@ -92,7 +92,7 @@ const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDia
 
       if (outcome.kind === 'asked') {
         reread();
-        worked(say('common.titleIsRequested', { title: asked.title }));
+        worked(t('common.titleIsRequested', { title: asked.title }));
         close();
       } else if (outcome.kind === 'notAlone' && !isOnItsAlbum) {
         setIsNotAlone(true);
@@ -101,7 +101,7 @@ const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDia
         setRefusal(
           outcome.kind === 'refused'
             ? outcome.message
-            : say('error.server.thatSongCannotBeFoundOnItsOwn'),
+            : t('error.server.thatSongCannotBeFoundOnItsOwn'),
         );
       }
     });
@@ -123,7 +123,7 @@ const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDia
           <DialogHeader>
             <DialogTitle>{heading}</DialogTitle>
             <DialogSubtitle>
-              {say(
+              {t(
                 isSong ? 'common.titleByArtistIsMissing' : 'common.titleByArtistIsNotInYourLibrary',
                 { title: song.title, artist: song.artist },
               )}
@@ -134,15 +134,15 @@ const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDia
             <div className="flex flex-col gap-4">
               {maySongs && !isOnItsAlbum ? (
                 <ToggleGroup
-                  label={say('common.songsOrWholeAlbums')}
+                  label={t('common.songsOrWholeAlbums')}
                   size="sm"
                   value={choice}
                   onValueChange={(id) => {
                     setChoice(id === 'album' ? 'album' : 'song');
                   }}
                 >
-                  <Toggle value="song">{say('common.thisSong')}</Toggle>
-                  <Toggle value="album">{say('common.wholeAlbum')}</Toggle>
+                  <Toggle value="song">{t('common.thisSong')}</Toggle>
+                  <Toggle value="album">{t('common.wholeAlbum')}</Toggle>
                 </ToggleGroup>
               ) : null}
 
@@ -150,8 +150,8 @@ const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDia
                 <>
                   <p className="text-sm text-muted">
                     {song.album === null
-                      ? say('common.requestsTitleOnItsOwn', { title: song.title })
-                      : say('common.requestsTitleOnItsOwnFiledWithAlbum', {
+                      ? t('common.requestsTitleOnItsOwn', { title: song.title })
+                      : t('common.requestsTitleOnItsOwnFiledWithAlbum', {
                           title: song.title,
                           album: song.album,
                         })}
@@ -165,7 +165,7 @@ const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDia
               ) : (
                 <>
                   {isNotAlone ? (
-                    <Alert title={say('error.server.thatSongCannotBeFoundOnItsOwn')} />
+                    <Alert title={t('error.server.thatSongCannotBeFoundOnItsOwn')} />
                   ) : null}
                   {found.isError ? (
                     <p role="alert" className="text-sm text-muted">
@@ -174,11 +174,11 @@ const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDia
                   ) : albums === undefined || named !== null ? (
                     <Spinner
                       size="sm"
-                      label={say('screens.missingSongDialog.lookingForItsAlbum')}
+                      label={t('screens.missingSongDialog.lookingForItsAlbum')}
                       center="area"
                     />
                   ) : albums.length === 0 ? (
-                    <p className="text-sm text-muted">{say('common.noAlbumWasFoundForIt')}</p>
+                    <p className="text-sm text-muted">{t('common.noAlbumWasFoundForIt')}</p>
                   ) : (
                     <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                       {albums.map((album) => (
@@ -200,11 +200,11 @@ const MissingSongDialog = ({ song, albumMusicBrainzId, onClose }: MissingSongDia
           </DialogContent>
 
           <DialogFooter
-            dismiss={{ label: say('common.cancel'), onChoose: close }}
+            dismiss={{ label: t('common.cancel'), onChoose: close }}
             {...(isSong
               ? {
                   confirm: {
-                    label: say('common.requestThisSong'),
+                    label: t('common.requestThisSong'),
                     loading: isAsking,
                     onChoose: () => {
                       send(song);

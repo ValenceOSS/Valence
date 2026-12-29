@@ -6,10 +6,8 @@ import type { JobRunFilter } from '@ValenceContracts/schemas/JobRun';
 import type { JobRunMixProps } from './JobRunMix.types';
 import { Fragment } from 'react';
 import type { ReactNode } from 'react';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { sayCountParts } from '@ValenceI18n/sayCountParts';
-import { sayParts } from '@ValenceI18n/sayParts';
+import { t } from '@ValenceI18n/t';
+import { tParts } from '@ValenceI18n/tParts';
 
 const SEGMENTS = [
   {
@@ -137,14 +135,14 @@ const JobRunMix = ({
 
   return (
     <section
-      aria-label={say('screens.observabilityPage.jobRunMix.howTheJobRunsStand')}
+      aria-label={t('screens.observabilityPage.jobRunMix.howTheJobRunsStand')}
       className="flex flex-col gap-3 px-1"
     >
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         {running === undefined ? null : (
           <Figure
             filter="running"
-            label={sayCount('screens.observabilityPage.jobRunMix.countRunningNow', running)}
+            label={t('screens.observabilityPage.jobRunMix.countRunningNow', { count: running })}
             chosen={chosen}
             onChoose={onChoose}
           >
@@ -156,13 +154,17 @@ const JobRunMix = ({
               )}
             />
             {besideTheNumber(
-              sayCountParts('screens.observabilityPage.jobRunMix.countRunningNow', running, {
-                count: (
-                  <span className="text-lg font-semibold tabular-nums text-text">
-                    <FormattedNumber value={running} />
-                  </span>
-                ),
-              }),
+              tParts(
+                'screens.observabilityPage.jobRunMix.countRunningNow',
+                {
+                  count: (
+                    <span className="text-lg font-semibold tabular-nums text-text">
+                      <FormattedNumber value={running} />
+                    </span>
+                  ),
+                },
+                running,
+              ),
             )}
           </Figure>
         )}
@@ -171,28 +173,32 @@ const JobRunMix = ({
           <Figure
             key={segment.id}
             filter={segment.id}
-            label={sayCount(segment.counted, counts[segment.id])}
+            label={t(segment.counted, { count: counts[segment.id] })}
             chosen={chosen}
             onChoose={onChoose}
           >
             <span aria-hidden className={cn('size-2 rounded-full', segment.dot)} />
             {besideTheNumber(
-              sayCountParts(segment.counted, counts[segment.id], {
-                count: (
-                  <span
-                    className={cn(
-                      'text-lg font-semibold tabular-nums',
-                      segment.id === 'failed' && failed > 0
-                        ? 'text-error'
-                        : segment.id === 'withIssues' && issues > 0
-                          ? 'text-warning'
-                          : 'text-text',
-                    )}
-                  >
-                    <FormattedNumber value={counts[segment.id]} />
-                  </span>
-                ),
-              }),
+              tParts(
+                segment.counted,
+                {
+                  count: (
+                    <span
+                      className={cn(
+                        'text-lg font-semibold tabular-nums',
+                        segment.id === 'failed' && failed > 0
+                          ? 'text-error'
+                          : segment.id === 'withIssues' && issues > 0
+                            ? 'text-warning'
+                            : 'text-text',
+                      )}
+                    >
+                      <FormattedNumber value={counts[segment.id]} />
+                    </span>
+                  ),
+                },
+                counts[segment.id],
+              ),
             )}
           </Figure>
         ))}
@@ -207,7 +213,7 @@ const JobRunMix = ({
         {succeeded === null ? null : (
           <p className="ms-auto flex items-center gap-2">
             {besideTheNumber(
-              sayParts('screens.observabilityPage.jobRunMix.succeededPercent', {
+              tParts('screens.observabilityPage.jobRunMix.succeededPercent', {
                 percent: (
                   <span className="text-lg font-semibold tabular-nums text-text">
                     <FormattedNumber value={succeeded} suffix="%" />
@@ -223,7 +229,7 @@ const JobRunMix = ({
         role="img"
         aria-label={
           withIssues === undefined
-            ? say(
+            ? t(
                 'screens.observabilityPage.jobRunMix.completedCompletedFailedFailedStoppedStopped',
                 {
                   completed: completed.toString(),
@@ -231,7 +237,7 @@ const JobRunMix = ({
                   stopped: stopped.toString(),
                 },
               )
-            : say('screens.observabilityPage.jobRunMix.completedWithIssuesFailedStopped', {
+            : t('screens.observabilityPage.jobRunMix.completedWithIssuesFailedStopped', {
                 completed: completed.toString(),
                 withIssues: withIssues.toString(),
                 failed: failed.toString(),

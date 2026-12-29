@@ -1,5 +1,5 @@
 import type { About } from '@ValenceContracts/schemas/About';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Names the release and commit a server says it runs, as the half of a build line that is about the
@@ -24,12 +24,12 @@ const describeTheServer = (about: About | null): string | null => {
       : about.commit;
 
   if (about.version === undefined) {
-    return commit === null ? null : say('client.about.describeTheServer.serverCommit', { commit });
+    return commit === null ? null : t('client.about.describeTheServer.serverCommit', { commit });
   }
 
   return commit === null || about.version.includes(commit)
-    ? say('client.about.describeTheServer.serverVersion', { version: about.version })
-    : say('client.about.describeTheServer.serverVersionCommit', { version: about.version, commit });
+    ? t('client.about.describeTheServer.serverVersion', { version: about.version })
+    : t('client.about.describeTheServer.serverVersionCommit', { version: about.version, commit });
 };
 
 export { describeTheServer };

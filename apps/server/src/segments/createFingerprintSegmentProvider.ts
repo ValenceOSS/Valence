@@ -1,4 +1,5 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
 import { agreeRange } from '@ValenceCore/functions/findSharedAudio';
 import { printsInOrder } from './printsInOrder';
@@ -7,7 +8,6 @@ import type { SegmentCandidate, SegmentProvider } from './SegmentProvider';
 import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
 import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
 import type { AudioMatcher } from './AudioMatcher';
-import { saying } from '@ValenceI18n/saying';
 import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
 
 const LONGEST_WINDOW_SECONDS = 600;
@@ -34,7 +34,7 @@ type CreateFingerprintSegmentProviderOptions = {
   transcoder: Transcoder;
   matcher: AudioMatcher;
   atOnce?: number;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
 };
 
 /**
@@ -137,7 +137,7 @@ const createFingerprintSegmentProvider = ({
           item.path,
           error instanceof Error
             ? reasonOfMediaServiceFailure(error)
-            : saying('server.segments.fingerprintSegmentProvider.couldNotBeListenedTo'),
+            : toMessage('server.segments.fingerprintSegmentProvider.couldNotBeListenedTo'),
         );
 
         return null;

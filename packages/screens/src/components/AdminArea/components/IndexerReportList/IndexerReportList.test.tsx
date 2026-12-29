@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { IndexerReportList } from './IndexerReportList';
@@ -21,7 +21,7 @@ describe('IndexerReportList', () => {
             indexerName: 'AnimeTracker',
             found: 0,
             tookMs: 30_000,
-            problem: sayVerbatim('Timed out'),
+            problem: verbatimMessage('Timed out'),
             problemCode: null,
           },
         ]}

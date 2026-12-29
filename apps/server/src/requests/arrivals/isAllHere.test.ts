@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { isAllHere } from './isAllHere';
 import type { RequestItem } from '@ValenceContracts/schemas/MediaRequest';
 
@@ -14,7 +14,7 @@ const episode = (state: RequestItem['state'], isFollowed = true, season = 2): Ep
 
 const left = (): Episode => ({
   ...episode('failed'),
-  problem: saying('common.noLongerInTheLibrary'),
+  problem: toMessage('common.noLongerInTheLibrary'),
 });
 
 const series = (...items: Episode[]) => ({

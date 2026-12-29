@@ -1,16 +1,16 @@
 import { withOpacity } from '@ValenceClient/playback/captionStyle';
 import type { CaptionStyle } from '@ValenceClient/playback/captionStyle';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { CAPTION_WEIGHT_VALUES } from '@ValenceClient/playback/CAPTION_WEIGHT_VALUES';
 
 const SANS = 'system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
 const FONT_FAMILIES = {
   sans: SANS,
-  serif: say('common.georgiaTimesNewRomanSerif'),
+  serif: t('common.georgiaTimesNewRomanSerif'),
   mono: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
   typewriter: '"Courier New", Courier, "Nimbus Mono PS", monospace',
-  casual: say('screens.playback.captionStyle.comicSansMSChalkboardSECursive'),
+  casual: t('screens.playback.captionStyle.comicSansMSChalkboardSECursive'),
   script: '"Snell Roundhand", "Segoe Script", "Brush Script MT", cursive',
   smallCapitals: SANS,
   condensed: '"Arial Narrow", "Roboto Condensed", "Avenir Next Condensed", sans-serif',

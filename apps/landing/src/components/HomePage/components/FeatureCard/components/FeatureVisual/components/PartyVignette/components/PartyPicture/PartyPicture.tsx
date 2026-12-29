@@ -3,8 +3,7 @@ import { PanelCard } from '@ValenceUI/PanelCard';
 import { SharedTimeline } from '@ValenceUI/SharedTimeline';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { TOGETHER_WITHIN_SECONDS } from '@ValenceCore/functions/whoIsHoldingUp';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { ShowcaseFace } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseFace/ShowcaseFace';
 import type { PartyPictureProps } from './PartyPicture.types';
 
@@ -28,13 +27,13 @@ const PartyPicture = ({ isInSync = false }: PartyPictureProps) => {
 
   return (
     <PanelCard
-      title={sayCount('common.partyPanel.countInTheParty', PEOPLE.length)}
+      title={t('common.partyPanel.countInTheParty', { count: PEOPLE.length })}
       isFlush
       className="w-[17rem]"
     >
       <div className="px-5 pb-6 pt-12">
         <SharedTimeline
-          label={say('screens.partyPanel.whereEverybodyIs')}
+          label={t('screens.partyPanel.whereEverybodyIs')}
           durationSeconds={RUNS_FOR}
           inSyncSeconds={TOGETHER_WITHIN_SECONDS}
           filledSeconds={ROOM_IS_AT}
@@ -43,8 +42,8 @@ const PartyPicture = ({ isInSync = false }: PartyPictureProps) => {
           status={
             <Badge size="sm" tone={isInSync ? 'success' : 'warning'}>
               {isInSync
-                ? say('common.inSync')
-                : say('screens.partyPanel.nameIsSecondsBehind', {
+                ? t('common.inSync')
+                : t('screens.partyPanel.nameIsSecondsBehind', {
                     name: 'Ruth',
                     seconds: RUTH_IS_BEHIND_BY.toFixed(1),
                   })}
@@ -55,7 +54,7 @@ const PartyPicture = ({ isInSync = false }: PartyPictureProps) => {
             atSeconds: atOf(name),
             name,
             face: <ShowcaseFace name={name} className="size-10 text-base" />,
-            label: say('screens.partyPanel.nameAtPosition', {
+            label: t('screens.partyPanel.nameAtPosition', {
               name,
               position: formatDuration(atOf(name)),
             }),

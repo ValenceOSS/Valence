@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type {
   Notification,
   NotificationEvent,
@@ -9,8 +9,8 @@ import type {
 
 type NewNotification = {
   event: NotificationEvent;
-  title: Said;
-  body: Said;
+  title: Message;
+  body: Message;
   link: string | null;
   picture?: NotificationPicture | null;
 };

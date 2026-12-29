@@ -16,7 +16,7 @@ import type { GuardFor } from '@ValenceRequests/network/GuardFor';
 import { isSameOriginOrUpgrade } from '@ValenceRequests/network/isSameOriginOrUpgrade';
 import { safeFileName } from '@ValenceCore/functions/safeFileName';
 import type { IndexerCapabilities, Release } from '@ValenceContracts/schemas/Indexer';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 type ArchiveFetch = (
   url: string,
@@ -136,7 +136,7 @@ const createAnnasArchive = (
       });
     } catch {
       throw new IndexerFailure(
-        saying('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
+        toMessage('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
       );
     }
   };
@@ -181,8 +181,8 @@ const createAnnasArchive = (
 
       throw new IndexerFailure(
         isBotCheck(response)
-          ? saying('requests.annas.annasArchive.aBotCheckStoodInTheWay')
-          : saying('requests.annas.annasArchive.theAccountKeyWasRefused'),
+          ? toMessage('requests.annas.annasArchive.aBotCheckStoodInTheWay')
+          : toMessage('requests.annas.annasArchive.theAccountKeyWasRefused'),
       );
     }
 
@@ -195,7 +195,7 @@ const createAnnasArchive = (
 
   const browse = async (archive: Archive, session: Session, address: string): Promise<string> => {
     if (solver === null) {
-      throw new IndexerFailure(saying('requests.annas.annasArchive.aBotCheckStoodInTheWay'));
+      throw new IndexerFailure(toMessage('requests.annas.annasArchive.aBotCheckStoodInTheWay'));
     }
 
     await wait(archive);
@@ -214,7 +214,7 @@ const createAnnasArchive = (
       throw error instanceof IndexerFailure
         ? error
         : new IndexerFailure(
-            saying('requests.cardigann.siteClient.theBrowserThatGetsPastCloudflares'),
+            toMessage('requests.cardigann.siteClient.theBrowserThatGetsPastCloudflares'),
             'CloudflareCheckFailed',
           );
     }
@@ -224,7 +224,7 @@ const createAnnasArchive = (
 
     if (solution.status < 200 || solution.status >= 300) {
       throw new IndexerFailure(
-        saying('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
+        toMessage('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
           status: solution.status.toString(),
         }),
       );
@@ -262,7 +262,7 @@ const createAnnasArchive = (
 
         if (!isSameOriginOrUpgrade(originOf(archive), current.toString())) {
           throw new IndexerFailure(
-            saying('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
+            toMessage('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
           );
         }
 
@@ -273,7 +273,7 @@ const createAnnasArchive = (
         await response.body?.cancel().catch(() => undefined);
 
         throw new IndexerFailure(
-          saying('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
+          toMessage('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
             status: response.status.toString(),
           }),
         );
@@ -282,7 +282,7 @@ const createAnnasArchive = (
       return new TextDecoder().decode(await readBodyOrFail(response, MOST_PAGE_BYTES));
     }
 
-    throw new IndexerFailure(saying('requests.annas.annasArchive.tooManyRedirects'));
+    throw new IndexerFailure(toMessage('requests.annas.annasArchive.tooManyRedirects'));
   };
 
   return {
@@ -372,7 +372,7 @@ const createAnnasArchive = (
       const md5 = /\/md5\/([a-f0-9]{32})(?:[/?#]|$)/.exec(url)?.[1];
 
       if (md5 === undefined) {
-        throw new IndexerFailure(saying('requests.annas.annasArchive.thatIsNotABookOnAnnas'));
+        throw new IndexerFailure(toMessage('requests.annas.annasArchive.thatIsNotABookOnAnnas'));
       }
 
       const kept = library === null ? null : await library.books.find(md5);
@@ -386,13 +386,13 @@ const createAnnasArchive = (
 
         if (torrent === null) {
           throw new IndexerFailure(
-            saying('requests.annas.annasArchive.itsTorrentIsNoLongerOffered'),
+            toMessage('requests.annas.annasArchive.itsTorrentIsNoLongerOffered'),
           );
         }
 
         if (new URL(torrent.url).origin !== originOf(archive)) {
           throw new IndexerFailure(
-            saying('requests.annas.annasArchive.itsTorrentIsNoLongerOffered'),
+            toMessage('requests.annas.annasArchive.itsTorrentIsNoLongerOffered'),
           );
         }
 
@@ -402,7 +402,7 @@ const createAnnasArchive = (
           await answer.body?.cancel().catch(() => undefined);
 
           throw new IndexerFailure(
-            saying('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
+            toMessage('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
               status: answer.status.toString(),
             }),
           );
@@ -423,7 +423,9 @@ const createAnnasArchive = (
       }
 
       if (archive.apiKey === '') {
-        throw new IndexerFailure(saying('requests.annas.annasArchive.downloadingNeedsAMembersKey'));
+        throw new IndexerFailure(
+          toMessage('requests.annas.annasArchive.downloadingNeedsAMembersKey'),
+        );
       }
 
       const address = new URL('/dyn/api/fast_download.json', originOf(archive));
@@ -442,10 +444,10 @@ const createAnnasArchive = (
 
         throw new IndexerFailure(
           /member/i.test(reason)
-            ? saying('requests.annas.annasArchive.downloadingNeedsAMembersKey')
+            ? toMessage('requests.annas.annasArchive.downloadingNeedsAMembersKey')
             : /key/i.test(reason)
-              ? saying('requests.annas.annasArchive.theAccountKeyWasRefused')
-              : saying('requests.annas.annasArchive.noDownloadLinkWasGiven', {
+              ? toMessage('requests.annas.annasArchive.theAccountKeyWasRefused')
+              : toMessage('requests.annas.annasArchive.noDownloadLinkWasGiven', {
                   status: response.status.toString(),
                 }),
         );

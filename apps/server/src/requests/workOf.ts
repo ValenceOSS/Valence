@@ -1,5 +1,5 @@
 import { hasRequestFailed } from '@ValenceContracts/functions/hasRequestFailed';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { DownloadClientState, QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import type { RequestsWork } from '@ValenceContracts/schemas/Requests';
@@ -52,7 +52,7 @@ const workOf = (
         .filter((client) => !client.isReachable)
         .map((client) => ({
           name: client.name,
-          problem: client.problem ?? saying('server.requests.workOf.itIsNotAnswering'),
+          problem: client.problem ?? toMessage('server.requests.workOf.itIsNotAnswering'),
         })),
     },
   };

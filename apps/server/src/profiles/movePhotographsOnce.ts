@@ -1,6 +1,6 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 type PhotographFileSystem = {
   list: (directory: string) => Promise<string[]>;
@@ -13,7 +13,7 @@ type MovePhotographsOnceOptions = {
   from: string;
   to: string;
   files: PhotographFileSystem;
-  onProblem?: (name: string, reason: Said) => void;
+  onProblem?: (name: string, reason: Message) => void;
 };
 
 /**
@@ -66,8 +66,8 @@ const movePhotographsOnce = async ({
       onProblem?.(
         name,
         error instanceof Error
-          ? sayVerbatim(error.message)
-          : saying('server.profiles.movePhotographsOnce.itCouldNotBeMoved'),
+          ? verbatimMessage(error.message)
+          : toMessage('server.profiles.movePhotographsOnce.itCouldNotBeMoved'),
       );
     }
   }

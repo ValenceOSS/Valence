@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
 import { createArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
 import { anArrApp } from '@ValenceRequests/arrApps/testing/anArrApp';
@@ -359,7 +359,7 @@ describe('createHandOffWorker', () => {
       place: () =>
         isRefusing
           ? Promise.reject(
-              new ArrAppFailure(sayVerbatim('Couldn’t connect to Radarr'), 'ArrAppUnreachable'),
+              new ArrAppFailure(verbatimMessage('Couldn’t connect to Radarr'), 'ArrAppUnreachable'),
             )
           : Promise.resolve(12),
     });
@@ -386,7 +386,7 @@ describe('createHandOffWorker', () => {
       others: [second],
       place: () =>
         Promise.reject(
-          new ArrAppFailure(sayVerbatim('Couldn’t connect to Radarr'), 'ArrAppUnreachable'),
+          new ArrAppFailure(verbatimMessage('Couldn’t connect to Radarr'), 'ArrAppUnreachable'),
         ),
     });
 
@@ -408,7 +408,7 @@ describe('createHandOffWorker', () => {
     const { worker, placing } = aWorker({
       others: [second],
       place: () =>
-        Promise.reject(new ArrAppFailure(sayVerbatim('Radarr returned HTTP 400'), null, 400)),
+        Promise.reject(new ArrAppFailure(verbatimMessage('Radarr returned HTTP 400'), null, 400)),
     });
 
     await worker.step();
@@ -420,7 +420,7 @@ describe('createHandOffWorker', () => {
     const { worker, requests } = aWorker({
       request: aMediaRequest({ handOff: HAND_OFF, handOffId: 12 }),
       sees: () => {
-        throw new ArrAppFailure(sayVerbatim('Radarr returned HTTP 404'), null, 404);
+        throw new ArrAppFailure(verbatimMessage('Radarr returned HTTP 404'), null, 404);
       },
     });
 
@@ -511,7 +511,7 @@ describe('createHandOffWorker', () => {
   it('says what went wrong where the app could not list releases, and nothing for one it has not', async () => {
     const { worker } = aWorker({
       request: aMediaRequest({ handOff: HAND_OFF, handOffId: 12 }),
-      releases: () => Promise.reject(new ArrAppFailure(sayVerbatim('Indexers are down'))),
+      releases: () => Promise.reject(new ArrAppFailure(verbatimMessage('Indexers are down'))),
     });
 
     expect(await worker.releasesFor(aMediaRequest().id)).toMatchObject({

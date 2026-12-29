@@ -7,16 +7,16 @@ import { useTheBook } from '@ValenceMobile/hooks/useTheBook';
 import { TheChapterLines } from '@ValenceMobile/components/TheListeningPlayer/components/TheChapterLines/TheChapterLines';
 import type { ListeningPanel } from '@ValenceClient/books/listeningChoices';
 import type { TheChoicesProps } from './TheChoices.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   choices: { gap: 4 },
 });
 
 const TITLES: Record<ListeningPanel, string> = {
-  speed: say('common.speed'),
-  sleep: say('common.sleepTimer'),
-  chapters: say('common.chapters'),
+  speed: t('common.speed'),
+  sleep: t('common.sleepTimer'),
+  chapters: t('common.chapters'),
 };
 
 /**

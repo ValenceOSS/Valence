@@ -14,7 +14,7 @@ import { lineFor } from '@ValenceTv/theme/lineFor';
 import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { CalendarPageProps } from './CalendarPage.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const UPCOMING_DAYS = 60;
@@ -41,18 +41,18 @@ const CalendarPage = ({ onOpen, onTop, onBelow, isReady }: CalendarPageProps) =>
   const [reach, setReach] = useState(DAYS_AT_A_TIME);
 
   return (
-    <AccountPane title={say('common.calendar')}>
+    <AccountPane title={t('common.calendar')}>
       {asked.isPending || !isReady ? (
         <>
           <ShelfSkeleton hasName {...CALENDAR_PICTURE} />
           <ShelfSkeleton hasName {...CALENDAR_PICTURE} />
         </>
       ) : asked.isError ? (
-        <Text style={styles.nothing}>{say('common.thoseCouldNotBeRead')}</Text>
+        <Text style={styles.nothing}>{t('common.thoseCouldNotBeRead')}</Text>
       ) : days.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.nothing}>{say('common.nothingComesOutOnTheseDays')}</Text>
-          <Text style={styles.hint}>{say('common.episodesAndRequestsAppearHere')}</Text>
+          <Text style={styles.nothing}>{t('common.nothingComesOutOnTheseDays')}</Text>
+          <Text style={styles.hint}>{t('common.episodesAndRequestsAppearHere')}</Text>
         </View>
       ) : (
         days.slice(0, reach).map((day, at) => (

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { say } from '@ValenceI18n/say';
-import { speakLanguage } from '@ValenceI18n/speakLanguage';
+import { t } from '@ValenceI18n/t';
+import { switchLanguage } from '@ValenceI18n/switchLanguage';
 import { aStillPlatform } from '@ValenceClient/platform/aStillPlatform';
 import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
 import { changeLanguage } from './changeLanguage';
@@ -13,7 +13,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  speakLanguage('en');
+  switchLanguage('en');
   forgetPlatform();
   vi.unstubAllGlobals();
 });
@@ -28,14 +28,14 @@ describe('changeLanguage', () => {
 
     expect(await changeLanguage('fr')).toBe('fr');
     expect(chosenLanguageHere()).toBe('fr');
-    expect(say('common.cancel')).toBe('Annuler');
+    expect(t('common.cancel')).toBe('Annuler');
     expect(NEW_WORDS.told).toBeGreaterThan(told);
   });
 
   it('goes back to following the device, which here speaks English', async () => {
     expect(await changeLanguage('device')).toBe('en');
     expect(chosenLanguageHere()).toBeNull();
-    expect(say('common.cancel')).toBe('Cancel');
+    expect(t('common.cancel')).toBe('Cancel');
   });
 
   it('speaks English where the server cannot send the words', async () => {
@@ -45,6 +45,6 @@ describe('changeLanguage', () => {
     );
 
     expect(await changeLanguage('de')).toBe('de');
-    expect(say('common.cancel')).toBe('Cancel');
+    expect(t('common.cancel')).toBe('Cancel');
   });
 });

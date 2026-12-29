@@ -13,7 +13,7 @@ import { GuideAddressesSchema } from '@ValenceContracts/schemas/LiveTv';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { GuideSuggestions } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/GuideSuggestions/GuideSuggestions';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { LiveGuideDialogProps } from './LiveGuideDialog.types';
 
 /**
@@ -40,7 +40,7 @@ const LiveGuideDialog = ({ source, onClose, onChanged }: LiveGuideDialogProps) =
     const parsed = GuideAddressesSchema.safeParse(guides);
 
     if (source === null || !parsed.success) {
-      setProblem(say('screens.adminArea.liveTvPanel.thoseAreNotAllAddresses'));
+      setProblem(t('screens.adminArea.liveTvPanel.thoseAreNotAllAddresses'));
 
       return;
     }
@@ -51,7 +51,7 @@ const LiveGuideDialog = ({ source, onClose, onChanged }: LiveGuideDialogProps) =
       .then((sent) => {
         if (
           tellOutcome(
-            say('screens.adminArea.liveTvPanel.readNameCountChannels', {
+            t('screens.adminArea.liveTvPanel.readNameCountChannels', {
               name: source.name,
               count: String(sent.value?.channelCount ?? 0),
             }),
@@ -69,18 +69,18 @@ const LiveGuideDialog = ({ source, onClose, onChanged }: LiveGuideDialogProps) =
 
   return (
     <Dialog
-      label={say('screens.adminArea.liveTvPanel.guideAddresses')}
+      label={t('screens.adminArea.liveTvPanel.guideAddresses')}
       isOpen={source !== null}
       onClose={onClose}
     >
-      <DialogTitle title={say('screens.adminArea.liveTvPanel.guideAddresses')}>
-        <Button isIconOnly variant="ghost" label={say('common.close')} size="sm" onClick={onClose}>
+      <DialogTitle title={t('screens.adminArea.liveTvPanel.guideAddresses')}>
+        <Button isIconOnly variant="ghost" label={t('common.close')} size="sm" onClick={onClose}>
           <Icon of={XIcon} size={16} />
         </Button>
       </DialogTitle>
 
       <Form
-        label={say('screens.adminArea.liveTvPanel.guideAddresses')}
+        label={t('screens.adminArea.liveTvPanel.guideAddresses')}
         onSubmit={(event) => {
           event.preventDefault();
           save();
@@ -90,10 +90,10 @@ const LiveGuideDialog = ({ source, onClose, onChanged }: LiveGuideDialogProps) =
         <DialogContent>
           <div className="flex flex-col gap-4">
             <TextField
-              label={say('screens.adminArea.liveTvPanel.guideAddresses')}
+              label={t('screens.adminArea.liveTvPanel.guideAddresses')}
               value={guides}
               onValueChange={setGuides}
-              description={say('screens.adminArea.liveTvPanel.oneOrMoreXmltvGuides')}
+              description={t('screens.adminArea.liveTvPanel.oneOrMoreXmltvGuides')}
             />
             <GuideSuggestions
               chosen={guides}
@@ -111,7 +111,7 @@ const LiveGuideDialog = ({ source, onClose, onChanged }: LiveGuideDialogProps) =
 
         <DialogFooter
           dismiss={{ onChoose: onClose }}
-          confirm={{ label: say('common.save'), isSubmit: true, isLoading: isSaving }}
+          confirm={{ label: t('common.save'), isSubmit: true, isLoading: isSaving }}
         />
       </Form>
     </Dialog>

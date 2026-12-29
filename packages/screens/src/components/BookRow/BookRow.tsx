@@ -8,7 +8,7 @@ import { placeInSeries } from '@ValenceClient/books/placeInSeries';
 import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
 import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
 import type { BookRowProps } from './BookRow.types';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const SQUARE_LANES =
   '[--rail-lane:var(--music-lane,1rem)] sm:[--rail-lane:var(--music-lane,1.5rem)]';
@@ -67,7 +67,7 @@ const BookRow = ({
               shape="poster"
               {...(first === undefined ? {} : { imageUrl: bookCoverUrl(first.id) })}
               {...(origin === undefined ? {} : { marks: [origin] })}
-              subtitle={[sayCount('common.count.books', series.books.length), ...authors].join(
+              subtitle={[t('common.count.books', { count: series.books.length }), ...authors].join(
                 ' · ',
               )}
               onSelect={() => {

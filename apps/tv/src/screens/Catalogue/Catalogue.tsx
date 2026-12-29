@@ -28,7 +28,7 @@ import { useHandOff } from '@ValenceTv/navigation/useHandOff';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { CatalogueProps } from './Catalogue.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const EVERYWHERE = 'everywhere';
@@ -36,7 +36,7 @@ const ACROSS = 6;
 
 const RESTS_AFTER_MS = 600;
 
-const TITLES = { films: say('common.films'), shows: say('common.shows') } as const;
+const TITLES = { films: t('common.films'), shows: t('common.shows') } as const;
 
 /**
  * Every film, or every programme, as a wall of posters in the order chosen above it, as the web's
@@ -104,7 +104,7 @@ const CataloguePage = ({ kind, watchable, onOpen, onFeature, upTo }: CataloguePr
   );
   const wheres = useMemo(
     () =>
-      libraryOptionsFor(shown, faces.data ?? [], EVERYWHERE, say('common.all')).filter(
+      libraryOptionsFor(shown, faces.data ?? [], EVERYWHERE, t('common.all')).filter(
         (option) =>
           option.id === EVERYWHERE ||
           option.id === WHERE_CHOICE.here ||
@@ -168,7 +168,7 @@ const CataloguePage = ({ kind, watchable, onOpen, onFeature, upTo }: CataloguePr
     return (
       <View style={styles.waiting}>
         <Text style={styles.empty}>
-          {kind === 'films' ? say('common.noFilmsYet') : say('common.noShowsYet')}
+          {kind === 'films' ? t('common.noFilmsYet') : t('common.noShowsYet')}
         </Text>
       </View>
     );
@@ -223,8 +223,8 @@ const CataloguePage = ({ kind, watchable, onOpen, onFeature, upTo }: CataloguePr
               {items.length === 0 ? (
                 <Text style={styles.empty}>
                   {(everything.data ?? []).length === 0
-                    ? say('common.nothingMatchesThose')
-                    : say('common.youHaveWatchedEverythingHere')}
+                    ? t('common.nothingMatchesThose')
+                    : t('common.youHaveWatchedEverythingHere')}
                 </Text>
               ) : null}
             </>

@@ -5,7 +5,7 @@ import { APageScrubber } from '@ValenceMobile/components/APageScrubber/APageScru
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { AReaderRailProps } from './AReaderRail.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const OUTLINES = {
   buttons: 'rgba(0, 110, 255, 0.28)',
@@ -73,10 +73,10 @@ const AReaderRail = ({
       ]}
     >
       <View style={[styles.buttons, buttonsAcross, outline(OUTLINES.buttons)]}>
-        <AGlassCircle of={ChevronLeft} label={say('common.back')} onPress={onBack} ink={ink} />
+        <AGlassCircle of={ChevronLeft} label={t('common.back')} onPress={onBack} ink={ink} />
         <AGlassCircle
           of={List}
-          label={say('common.contentsAndSettings')}
+          label={t('common.contentsAndSettings')}
           onPress={onPanel}
           ink={ink}
         />
@@ -109,7 +109,7 @@ const AReaderRail = ({
         ) : (
           <AGlassCircle
             of={ArrowRight}
-            label={say('common.nextChapter')}
+            label={t('common.nextChapter')}
             onPress={onReadOn}
             ink={ink}
           />

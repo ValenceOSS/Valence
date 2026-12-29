@@ -1,12 +1,12 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { t } from '@ValenceI18n/t';
 import type { Logger } from './Logger';
-import { say } from '@ValenceI18n/say';
 
 type JobEventLog = {
   started: (entry: { kind: string; jobId: string; subject: string | null }) => void;
   progress: (entry: {
     jobId: string;
-    phase: Said;
+    phase: Message;
     processed: number;
     total: number;
     item: string | null;
@@ -14,12 +14,12 @@ type JobEventLog = {
   finished: (entry: {
     kind: string;
     jobId: string;
-    reason: Said | null;
+    reason: Message | null;
     wasStopped?: boolean;
   }) => void;
 };
 
-type Run = { kind: string | null; startedAtMs: number; phase: Said | null; step: number };
+type Run = { kind: string | null; startedAtMs: number; phase: Message | null; step: number };
 
 const STEPS = 10;
 
@@ -65,7 +65,7 @@ const createJobEventLog = (
 
       const context = run.kind === null ? { jobId } : { jobId, jobKind: run.kind };
       const name =
-        run.kind === null ? say('server.logging.jobEventLog.aBackgroundJob') : labelFor(run.kind);
+        run.kind === null ? t('server.logging.jobEventLog.aBackgroundJob') : labelFor(run.kind);
 
       if (item !== null) {
         log.debug('jobs', `${phase.message}: ${item}`, { context });

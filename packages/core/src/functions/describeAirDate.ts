@@ -1,5 +1,5 @@
 import { formatCalendarDate } from './formatCalendarDate';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -25,20 +25,20 @@ const describeAirDate = (airDate: string, today: string): string => {
   const days = Math.round((aired - now) / DAY_MS);
 
   if (days < 0) {
-    return say('core.describeAirDate.airedAirDate', { airDate: formatCalendarDate(airDate) });
+    return t('core.describeAirDate.airedAirDate', { airDate: formatCalendarDate(airDate) });
   }
 
   if (days === 0) {
-    return say('core.describeAirDate.airsToday');
+    return t('core.describeAirDate.airsToday');
   }
 
   if (days === 1) {
-    return say('core.describeAirDate.airsTomorrow');
+    return t('core.describeAirDate.airsTomorrow');
   }
 
   return days <= SAID_IN_DAYS_UNTIL
-    ? say('core.describeAirDate.airsInDaysDays', { days: days.toString() })
-    : say('core.describeAirDate.airsAirDate', { airDate: formatCalendarDate(airDate) });
+    ? t('core.describeAirDate.airsInDaysDays', { days: days.toString() })
+    : t('core.describeAirDate.airsAirDate', { airDate: formatCalendarDate(airDate) });
 };
 
 export { describeAirDate };

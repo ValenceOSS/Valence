@@ -8,7 +8,7 @@ import { TextField } from '@ValenceUI/TextField';
 import { ARR_IMPORT_SOURCE_NAMES } from '@ValenceContracts/constants/ARR_IMPORT_SOURCE_NAMES';
 import { ARR_IMPORT_SOURCE_KINDS } from '@ValenceContracts/schemas/ArrImport';
 import type { ArrSourcesFormProps } from './ArrSourcesForm.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const USUAL_ADDRESSES = {
   radarr: 'http://radarr:7878',
@@ -47,7 +47,7 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
           <div className="flex flex-wrap items-center justify-between gap-2">
             {isSeerr ? (
               <SegmentedRow
-                label={say('screens.importWizard.arrImportStep.whichRequestApp')}
+                label={t('screens.importWizard.arrImportStep.whichRequestApp')}
                 size="xs"
                 items={SEERR_KINDS}
                 value={row.kind}
@@ -69,14 +69,14 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
                 }}
               >
                 <Icon of={BinFilledIcon} size={14} />
-                {say('common.forgetName', { name })}
+                {t('common.forgetName', { name })}
               </Button>
             ) : null}
           </div>
 
           <div className="grid gap-2 sm:grid-cols-2">
             <TextField
-              label={say('screens.importWizard.arrImportStep.nameAddress', { name })}
+              label={t('screens.importWizard.arrImportStep.nameAddress', { name })}
               type="url"
               autoComplete="url"
               size="sm"
@@ -88,7 +88,7 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
               }}
             />
             <TextField
-              label={say('screens.importWizard.arrImportStep.nameApiKey', { name })}
+              label={t('screens.importWizard.arrImportStep.nameApiKey', { name })}
               type="password"
               size="sm"
               autoComplete="new-password"
@@ -104,12 +104,12 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
     })}
 
     <ActionMenu
-      label={say('screens.importWizard.arrImportStep.addAnotherApp')}
+      label={t('screens.importWizard.arrImportStep.addAnotherApp')}
       isDisabled={isDisabled}
       trigger={
         <span className="flex items-center gap-1.5 text-sm">
           <Icon of={PlusIcon} size={14} />
-          {say('screens.importWizard.arrImportStep.addAnotherApp')}
+          {t('screens.importWizard.arrImportStep.addAnotherApp')}
         </span>
       }
       groups={[

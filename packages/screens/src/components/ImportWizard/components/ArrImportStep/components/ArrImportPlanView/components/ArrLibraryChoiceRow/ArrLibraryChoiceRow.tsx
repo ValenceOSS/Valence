@@ -2,7 +2,7 @@ import { Badge } from '@ValenceUI/Badge';
 import { SegmentedRow } from '@ValenceUI/SegmentedRow';
 import type { ArrLibraryChoice } from '@ValenceContracts/schemas/ArrImport';
 import type { ArrLibraryChoiceRowProps } from './ArrLibraryChoiceRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * One library an app fills, and who fulfils its requests from now on: the app, which keeps doing
@@ -23,9 +23,9 @@ const ArrLibraryChoiceRow = ({
 }: ArrLibraryChoiceRowProps) => {
   const app = library.appName;
   const items: { id: ArrLibraryChoice; label: string }[] = [
-    { id: 'handOff', label: say('screens.importWizard.arrImportStep.handToApp', { app }) },
-    { id: 'takeOver', label: say('screens.importWizard.arrImportStep.valenceDownloads') },
-    { id: 'leave', label: say('screens.importWizard.arrImportStep.leaveAsItIs') },
+    { id: 'handOff', label: t('screens.importWizard.arrImportStep.handToApp', { app }) },
+    { id: 'takeOver', label: t('screens.importWizard.arrImportStep.valenceDownloads') },
+    { id: 'leave', label: t('screens.importWizard.arrImportStep.leaveAsItIs') },
   ];
 
   return (
@@ -33,20 +33,20 @@ const ArrLibraryChoiceRow = ({
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium text-text">{library.libraryName}</span>
         <span className="text-xs text-text-muted">
-          {say('screens.importWizard.arrImportStep.filledByAppFrom', {
+          {t('screens.importWizard.arrImportStep.filledByAppFrom', {
             app,
             folders: library.rootFolders.join(', '),
           })}
         </span>
         {library.isGuessed ? (
           <Badge size="sm" tone="warning">
-            {say('screens.importWizard.arrImportStep.matchedByNameOnly')}
+            {t('screens.importWizard.arrImportStep.matchedByNameOnly')}
           </Badge>
         ) : null}
       </div>
 
       <SegmentedRow
-        label={say('screens.importWizard.arrImportStep.whoFulfilsLibrary', {
+        label={t('screens.importWizard.arrImportStep.whoFulfilsLibrary', {
           library: library.libraryName,
         })}
         size="xs"
@@ -61,15 +61,15 @@ const ArrLibraryChoiceRow = ({
 
       <p className="text-xs text-text-muted">
         {choice === 'handOff'
-          ? say('screens.importWizard.arrImportStep.handOffExplained', { app })
+          ? t('screens.importWizard.arrImportStep.handOffExplained', { app })
           : choice === 'takeOver'
             ? library.profileName === null
-              ? say('screens.importWizard.arrImportStep.takeOverExplained', { app })
-              : say('screens.importWizard.arrImportStep.takeOverWithProfileExplained', {
+              ? t('screens.importWizard.arrImportStep.takeOverExplained', { app })
+              : t('screens.importWizard.arrImportStep.takeOverWithProfileExplained', {
                   app,
                   profile: library.profileName,
                 })
-            : say('screens.importWizard.arrImportStep.leaveExplained')}
+            : t('screens.importWizard.arrImportStep.leaveExplained')}
       </p>
     </div>
   );

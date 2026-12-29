@@ -13,7 +13,7 @@ import { groupRecordingsByDay } from '@ValenceClient/live/groupRecordingsByDay';
 import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { liveQueries } from '@ValenceClient/query/liveQueries';
 import { FONTS } from '@ValenceNative/theme/FONTS';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { TheCatchUpProps } from './TheCatchUp.types';
 
 const CARD_WIDE = 240;
@@ -117,12 +117,12 @@ const TheCatchUp = ({
   const isPlayingThatDay = shown === playingDay;
 
   return (
-    <APlayerPanel label={say('screens.liveTvPage.catchUp')} onClose={onClose} isAlongTheFoot>
+    <APlayerPanel label={t('screens.liveTvPage.catchUp')} onClose={onClose} isAlongTheFoot>
       <View>
         <View style={styles.top}>
           {days.length > 1 ? (
             <AChoiceMenu
-              label={say('screens.liveTvPage.catchUp')}
+              label={t('screens.liveTvPage.catchUp')}
               isDark
               items={days.map((one, at) => ({ id: at.toString(), label: one.day }))}
               value={shown.toString()}
@@ -131,13 +131,13 @@ const TheCatchUp = ({
               }}
             />
           ) : (
-            <Text style={styles.heading}>{day?.day ?? say('screens.liveTvPage.catchUp')}</Text>
+            <Text style={styles.heading}>{day?.day ?? t('screens.liveTvPage.catchUp')}</Text>
           )}
 
           {playing === null ? null : (
-            <Button tone="bare" label={say('screens.liveTvPage.backToLive')} onPress={onBackToLive}>
+            <Button tone="bare" label={t('screens.liveTvPage.backToLive')} onPress={onBackToLive}>
               <View style={styles.backToLiveRoom}>
-                <Text style={styles.backToLive}>{say('screens.liveTvPage.backToLive')}</Text>
+                <Text style={styles.backToLive}>{t('screens.liveTvPage.backToLive')}</Text>
               </View>
             </Button>
           )}
@@ -148,9 +148,9 @@ const TheCatchUp = ({
             <ASpinner colour={colours.text} />
           </View>
         ) : recordings.isError ? (
-          <Text style={styles.said}>{say('common.thatCouldNotBeRead')}</Text>
+          <Text style={styles.said}>{t('common.thatCouldNotBeRead')}</Text>
         ) : day === undefined ? (
-          <Text style={styles.said}>{say('screens.liveTvPage.nothingToCatchUpOnYet')}</Text>
+          <Text style={styles.said}>{t('screens.liveTvPage.nothingToCatchUpOnYet')}</Text>
         ) : (
           <ScrollView
             ref={row}
@@ -200,7 +200,7 @@ const TheCatchUp = ({
                         importantForAccessibility={isPlaying ? 'auto' : 'no-hide-descendants'}
                       >
                         <Icon of={Play} size={16} colour={colours.text} />
-                        <Text style={styles.nowLabel}>{say('phone.watching.playingNow')}</Text>
+                        <Text style={styles.nowLabel}>{t('phone.watching.playingNow')}</Text>
                       </View>
                     </View>
                   </Button>

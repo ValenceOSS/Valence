@@ -79,8 +79,7 @@ import type {
 import type { ActionMenuGroup, ActionMenuItem } from '@ValenceUI/ActionMenu.types';
 import type { TitleFact } from './components/TitleDetails/TitleDetails.types';
 import type { TitlePageProps } from './TitlePage.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const ON_ITS_WAY_EVERY_MS = 5000;
 
@@ -211,23 +210,23 @@ const TitlePage = ({
       : [];
 
   if (catalogue.isPending) {
-    return <Spinner isCentered size="sm" label={say('screens.adminArea.cataloguePanel.reading')} />;
+    return <Spinner isCentered size="sm" label={t('screens.adminArea.cataloguePanel.reading')} />;
   }
 
   if (entry === null) {
     return (
       <div className="flex flex-col items-center gap-3 py-16 text-center">
         <p className="text-sm text-text-muted">
-          {say('screens.adminArea.titlePage.thatTitleIsNoLongerHere')}
+          {t('screens.adminArea.titlePage.thatTitleIsNoLongerHere')}
         </p>
         <Button variant="secondary" size="sm" onClick={onBack}>
-          {say('screens.adminArea.titlePage.backToTheCatalogue')}
+          {t('screens.adminArea.titlePage.backToTheCatalogue')}
         </Button>
       </div>
     );
   }
 
-  const failedToSay = say('screens.adminArea.titlePage.thatCouldNotBeDone');
+  const failedToSay = t('screens.adminArea.titlePage.thatCouldNotBeDone');
 
   const follow = (seasonsAsked: number[] | null = null) => {
     const asked = askOfEntry(entry, seasonsAsked);
@@ -235,7 +234,7 @@ const TitlePage = ({
     if (asked !== null) {
       act(
         async () => ({ refusal: (await askForMedia(asked)).refusal }),
-        say('screens.adminArea.titlePage.followingName', { name: entry.title }),
+        t('screens.adminArea.titlePage.followingName', { name: entry.title }),
         failedToSay,
       );
     }
@@ -259,7 +258,7 @@ const TitlePage = ({
         async () => ({
           refusal: (await followRequestItems(request.id, itemIds, isFollowed)).refusal,
         }),
-        say(
+        t(
           isFollowed
             ? 'screens.adminArea.titlePage.followingName'
             : 'screens.adminArea.titlePage.noLongerFollowingName',
@@ -286,7 +285,7 @@ const TitlePage = ({
             })
           ).refusal,
         }),
-        say('screens.adminArea.titlePage.followingName', { name: nameSeason(season.season) }),
+        t('screens.adminArea.titlePage.followingName', { name: nameSeason(season.season) }),
         failedToSay,
       );
     }
@@ -298,7 +297,7 @@ const TitlePage = ({
         async () => ({
           refusal: (await followRequestItems(request.id, [item.id], isFollowed)).refusal,
         }),
-        say(
+        t(
           isFollowed
             ? 'screens.adminArea.titlePage.followingName'
             : 'screens.adminArea.titlePage.noLongerFollowingName',
@@ -327,7 +326,7 @@ const TitlePage = ({
         }
 
         notify.worked(
-          say('screens.adminArea.titlePage.stoppedTitle', { title: download.releaseTitle }),
+          t('screens.adminArea.titlePage.stoppedTitle', { title: download.releaseTitle }),
         );
         setStopping(null);
 
@@ -356,7 +355,7 @@ const TitlePage = ({
           return;
         }
 
-        notify.worked(say('screens.adminArea.downloadsPanel.removedTitle', { title: entry.title }));
+        notify.worked(t('screens.adminArea.downloadsPanel.removedTitle', { title: entry.title }));
         setIsRemoving(false);
       })
       .then(reread)
@@ -372,7 +371,7 @@ const TitlePage = ({
       : [
           {
             id: 'artwork',
-            label: say('common.artwork'),
+            label: t('common.artwork'),
             icon: <Icon of={ImageFilledIcon} size={15} />,
             onChoose: () => {
               onChooseArtwork({
@@ -395,8 +394,8 @@ const TitlePage = ({
             items: [
               {
                 id: 'edit',
-                label: say('common.edit'),
-                detail: say('screens.adminArea.titlePage.itsQualityLibraryAndSeasons'),
+                label: t('common.edit'),
+                detail: t('screens.adminArea.titlePage.itsQualityLibraryAndSeasons'),
                 icon: <Icon of={PenFilledIcon} size={15} />,
                 onChoose: () => {
                   setIsEditing(true);
@@ -405,14 +404,14 @@ const TitlePage = ({
               ...artwork,
               {
                 id: 'fulfil',
-                label: say('screens.adminArea.titlePage.markAsAdded'),
-                detail: say('screens.adminArea.titlePage.sayItIsHereAlready'),
+                label: t('screens.adminArea.titlePage.markAsAdded'),
+                detail: t('screens.adminArea.titlePage.sayItIsHereAlready'),
                 icon: <Icon of={CheckFilledIcon} size={15} />,
                 isDisabled: request.approval !== 'approved' || entry.status === 'library',
                 onChoose: () => {
                   act(
                     async () => ({ refusal: (await fulfilMediaRequest(request.id)).refusal }),
-                    say('screens.adminArea.titlePage.markedTitleAsAdded', { title: entry.title }),
+                    t('screens.adminArea.titlePage.markedTitleAsAdded', { title: entry.title }),
                     failedToSay,
                   );
                 },
@@ -423,7 +422,7 @@ const TitlePage = ({
             items: [
               {
                 id: 'remove',
-                label: say('common.forget'),
+                label: t('common.forget'),
                 icon: <Icon of={BinFilledIcon} size={15} />,
                 isDestructive: true,
                 onChoose: () => {
@@ -441,7 +440,7 @@ const TitlePage = ({
 
     act(
       async () => ({ refusal: (await retryMediaRequest(request.id, scope)).refusal }),
-      say('screens.adminArea.titlePage.searchingForTitle', { title: nameSearchScope(scope) }),
+      t('screens.adminArea.titlePage.searchingForTitle', { title: nameSearchScope(scope) }),
       failedToSay,
     );
   };
@@ -459,7 +458,7 @@ const TitlePage = ({
             follow();
           }}
         >
-          {say('common.follow')}
+          {t('common.follow')}
         </Button>
       )
     ) : (
@@ -473,12 +472,12 @@ const TitlePage = ({
               onClick={() => {
                 act(
                   async () => ({ refusal: (await approveMediaRequest(request.id)).refusal }),
-                  say('common.approvedTitle', { title: entry.title }),
+                  t('common.approvedTitle', { title: entry.title }),
                   failedToSay,
                 );
               }}
             >
-              {say('common.approve')}
+              {t('common.approve')}
             </Button>
 
             <Button
@@ -488,7 +487,7 @@ const TitlePage = ({
                 setIsDeclining(true);
               }}
             >
-              {say('screens.adminArea.titlePage.declineEllipsis')}
+              {t('screens.adminArea.titlePage.declineEllipsis')}
             </Button>
           </>
         ) : (
@@ -499,13 +498,13 @@ const TitlePage = ({
             onClick={() => {
               act(
                 async () => ({ refusal: (await retryMediaRequest(request.id)).refusal }),
-                say('screens.adminArea.titlePage.searchingForTitle', { title: entry.title }),
+                t('screens.adminArea.titlePage.searchingForTitle', { title: entry.title }),
                 failedToSay,
               );
             }}
           >
             <Icon of={SearchFilledIcon} size={15} />
-            {say('screens.adminArea.titlePage.searchMissing')}
+            {t('screens.adminArea.titlePage.searchMissing')}
           </Button>
         )}
 
@@ -518,7 +517,7 @@ const TitlePage = ({
             }}
           >
             <Icon of={SearchListFilledIcon} size={15} />
-            {say('screens.adminArea.titlePage.interactiveSearch')}
+            {t('screens.adminArea.titlePage.interactiveSearch')}
           </Button>
         )}
 
@@ -542,7 +541,7 @@ const TitlePage = ({
           ))}
 
         <ActionMenu
-          label={say('common.actionsForTitle', { title: entry.title })}
+          label={t('common.actionsForTitle', { title: entry.title })}
           groups={menu}
           className="lg:hidden"
         />
@@ -555,15 +554,15 @@ const TitlePage = ({
     ...(known?.genres.slice(0, 2) ?? []),
     ...(kind === 'film' && known?.runtimeMinutes !== null && known?.runtimeMinutes !== undefined
       ? [
-          say('screens.adminArea.titlePage.minutesLong', {
+          t('screens.adminArea.titlePage.minutesLong', {
             minutes: known.runtimeMinutes.toString(),
           }),
         ]
       : []),
     ...(kind === 'album' && tracks.length > 0
       ? [
-          sayCount('common.count.tracks', tracks.length),
-          say('screens.adminArea.titlePage.minutesLong', {
+          t('common.count.tracks', { count: tracks.length }),
+          t('screens.adminArea.titlePage.minutesLong', {
             minutes: Math.round(
               tracks.reduce((sum, track) => sum + (track.seconds ?? 0), 0) / SECONDS_PER_MINUTE,
             ).toString(),
@@ -571,11 +570,11 @@ const TitlePage = ({
         ]
       : []),
     ...(kind === 'series' && seasons.some((one) => one.season > 0)
-      ? [sayCount('common.count.seasons', seasons.filter((one) => one.season > 0).length)]
+      ? [t('common.count.seasons', { count: seasons.filter((one) => one.season > 0).length })]
       : []),
     ...(entry.total > 1
       ? [
-          say('screens.adminArea.titlePage.heldOfTotal', {
+          t('screens.adminArea.titlePage.heldOfTotal', {
             held: entry.held.toString(),
             total: entry.total.toString(),
           }),
@@ -591,22 +590,22 @@ const TitlePage = ({
       ? []
       : [
           {
-            label: say('common.quality'),
-            value: request.profileName ?? say('common.theLibrarysOwnProfile'),
+            label: t('common.quality'),
+            value: request.profileName ?? t('common.theLibrarysOwnProfile'),
           },
           {
-            label: say('screens.adminArea.titlePage.fetching'),
+            label: t('screens.adminArea.titlePage.fetching'),
             value: request.isPickedByHand
-              ? say('screens.adminArea.titlePage.onlyWhatYouPick')
-              : say('screens.adminArea.titlePage.automatically'),
+              ? t('screens.adminArea.titlePage.onlyWhatYouPick')
+              : t('screens.adminArea.titlePage.automatically'),
           },
         ]),
-    ...(libraryName === null ? [] : [{ label: say('common.library'), value: libraryName }]),
+    ...(libraryName === null ? [] : [{ label: t('common.library'), value: libraryName }]),
     ...(files.data?.folder === null || files.data?.folder === undefined
       ? []
       : [
           {
-            label: say('screens.observabilityPage.jobHistory.folder'),
+            label: t('screens.observabilityPage.jobHistory.folder'),
             value:
               onOpenFolder === undefined ? (
                 files.data.folder
@@ -623,7 +622,7 @@ const TitlePage = ({
       ? []
       : [
           {
-            label: say('screens.adminArea.mediaRequestsPanel.dateRequested'),
+            label: t('screens.adminArea.mediaRequestsPanel.dateRequested'),
             value: new Date(request.createdAt).toLocaleDateString(undefined, {
               dateStyle: 'medium',
             }),
@@ -644,25 +643,25 @@ const TitlePage = ({
     )[0];
   const tallest = best?.height ?? 0;
   const diskFacts: TitleFact[] = [
-    { label: say('common.files'), value: onDisk.length.toString() },
+    { label: t('common.files'), value: onDisk.length.toString() },
     ...(sizeOnDisk === 0
       ? []
-      : [{ label: say('common.size'), value: <FormattedBytes bytes={sizeOnDisk} /> }]),
+      : [{ label: t('common.size'), value: <FormattedBytes bytes={sizeOnDisk} /> }]),
     ...(tallest === 0
       ? []
       : [
           {
-            label: say('screens.adminArea.askForMediaDialog.theBestByItsQuality'),
+            label: t('screens.adminArea.askForMediaDialog.theBestByItsQuality'),
             value:
               best?.step?.label ??
-              say('screens.adminArea.titlePage.heightP', { height: tallest.toString() }),
+              t('screens.adminArea.titlePage.heightP', { height: tallest.toString() }),
           },
         ]),
     ...(kind !== 'film' || onDisk[0] === undefined
       ? []
       : [
           {
-            label: say('screens.adminArea.addLibraryDialog.path'),
+            label: t('screens.adminArea.addLibraryDialog.path'),
             value:
               onOpenFolder === undefined ? (
                 onDisk[0].path
@@ -683,7 +682,7 @@ const TitlePage = ({
     <div className="flex flex-col gap-4">
       <Button variant="ghost" size="sm" onClick={onBack} className="self-start">
         <Icon of={ChevronLeftIcon} size={15} />
-        {say('common.catalogue')}
+        {t('common.catalogue')}
       </Button>
 
       <TitleHero
@@ -712,16 +711,16 @@ const TitlePage = ({
           onDecide={(choice) => {
             const named =
               choice === 'switch'
-                ? (request.profileAsk?.profileName ?? say('common.aHigherProfile'))
-                : (request.profileName ?? say('common.itsLibrarysProfile'));
+                ? (request.profileAsk?.profileName ?? t('common.aHigherProfile'))
+                : (request.profileName ?? t('common.itsLibrarysProfile'));
 
             act(
               async () => ({ refusal: (await decideProfileAsk(request.id, { choice })).refusal }),
               choice === 'both'
-                ? say('screens.adminArea.titlePage.gettingBothVersions')
+                ? t('screens.adminArea.titlePage.gettingBothVersions')
                 : choice === 'switch'
-                  ? say('screens.adminArea.titlePage.switchedToProfile', { profile: named })
-                  : say('screens.adminArea.titlePage.keptProfile', { profile: named }),
+                  ? t('screens.adminArea.titlePage.switchedToProfile', { profile: named })
+                  : t('screens.adminArea.titlePage.keptProfile', { profile: named }),
               failedToSay,
             );
           }}
@@ -736,7 +735,7 @@ const TitlePage = ({
           onDecide={(asins) => {
             act(
               async () => ({ refusal: (await decideNarration(request.id, asins)).refusal }),
-              say('screens.adminArea.titlePage.narrationAskCard.chose'),
+              t('screens.adminArea.titlePage.narrationAskCard.chose'),
               failedToSay,
             );
           }}
@@ -745,7 +744,7 @@ const TitlePage = ({
 
       {request === null || (request.animeQuestions ?? []).length === 0 ? null : (
         <section
-          aria-label={say('screens.adminArea.titlePage.animeQuestionCard.questions')}
+          aria-label={t('screens.adminArea.titlePage.animeQuestionCard.questions')}
           className="flex flex-col gap-3"
         >
           {(request.animeQuestions ?? []).map((question) => (
@@ -763,7 +762,7 @@ const TitlePage = ({
                       })
                     ).refusal,
                   }),
-                  say('screens.adminArea.titlePage.animeQuestionCard.answered'),
+                  t('screens.adminArea.titlePage.animeQuestionCard.answered'),
                   failedToSay,
                 );
               }}
@@ -772,7 +771,7 @@ const TitlePage = ({
                   async () => ({
                     refusal: (await dismissAnimeQuestion(request.id, question.id)).refusal,
                   }),
-                  say('screens.adminArea.titlePage.animeQuestionCard.letGo'),
+                  t('screens.adminArea.titlePage.animeQuestionCard.letGo'),
                   failedToSay,
                 );
               }}
@@ -786,7 +785,7 @@ const TitlePage = ({
       )}
 
       {kind === 'album' && tracks.length > 0 ? (
-        <PanelCard title={say('screens.adminArea.titlePage.trackTable.tracks')} isFlush>
+        <PanelCard title={t('screens.adminArea.titlePage.trackTable.tracks')} isFlush>
           <TrackTable
             tracks={tracks}
             files={files.data?.files ?? []}
@@ -822,7 +821,7 @@ const TitlePage = ({
               async () => ({
                 refusal: (await changeMediaRequest(request.id, { animeAudio })).refusal,
               }),
-              say('screens.adminArea.titlePage.animeSettingsCard.speechChanged'),
+              t('screens.adminArea.titlePage.animeSettingsCard.speechChanged'),
               failedToSay,
             );
           }}
@@ -831,7 +830,7 @@ const TitlePage = ({
               async () => ({
                 refusal: (await changeMediaRequest(request.id, { preferredGroup })).refusal,
               }),
-              say('screens.adminArea.titlePage.animeSettingsCard.groupChanged'),
+              t('screens.adminArea.titlePage.animeSettingsCard.groupChanged'),
               failedToSay,
             );
           }}
@@ -840,7 +839,7 @@ const TitlePage = ({
               async () => ({
                 refusal: (await changeMediaRequest(request.id, { courOrder })).refusal,
               }),
-              say('screens.adminArea.titlePage.animeSettingsCard.coursChanged'),
+              t('screens.adminArea.titlePage.animeSettingsCard.coursChanged'),
               failedToSay,
             );
           }}
@@ -859,7 +858,7 @@ const TitlePage = ({
               async () => ({
                 refusal: (await changeMediaRequest(request.id, { indexerIds })).refusal,
               }),
-              say('screens.adminArea.titlePage.indexerChoiceCard.indexersChanged'),
+              t('screens.adminArea.titlePage.indexerChoiceCard.indexersChanged'),
               failedToSay,
             );
           }}
@@ -894,7 +893,7 @@ const TitlePage = ({
                   refusal: (await changeMediaRequest(request.id, { followsNewSeasons: isOn }))
                     .refusal,
                 }),
-                say(
+                t(
                   isOn
                     ? 'screens.adminArea.titlePage.newSeasonsOfTitleAreFetched'
                     : 'screens.adminArea.titlePage.newSeasonsOfTitleAreNoLonger',
@@ -922,7 +921,7 @@ const TitlePage = ({
                   })
                 ).refusal,
               }),
-              say('screens.adminArea.titlePage.seriesBookList.booksChanged'),
+              t('screens.adminArea.titlePage.seriesBookList.booksChanged'),
               failedToSay,
             );
           }}
@@ -931,7 +930,7 @@ const TitlePage = ({
               async () => ({
                 refusal: (await changeMediaRequest(request.id, { keepsOneNarrator })).refusal,
               }),
-              say('screens.adminArea.titlePage.seriesBookList.booksChanged'),
+              t('screens.adminArea.titlePage.seriesBookList.booksChanged'),
               failedToSay,
             );
           }}
@@ -940,7 +939,7 @@ const TitlePage = ({
               async () => ({
                 refusal: (await changeMediaRequest(request.id, { followsNewSeasons })).refusal,
               }),
-              say('screens.adminArea.titlePage.seriesBookList.booksChanged'),
+              t('screens.adminArea.titlePage.seriesBookList.booksChanged'),
               failedToSay,
             );
           }}
@@ -948,7 +947,7 @@ const TitlePage = ({
       ) : null}
 
       {kind === 'book' && request !== null && request.items.length > 0 ? (
-        <PanelCard title={say('screens.adminArea.profileEditor.formats')}>
+        <PanelCard title={t('screens.adminArea.profileEditor.formats')}>
           <BookFormats
             items={request.items}
             approval={request.approval}
@@ -959,7 +958,7 @@ const TitlePage = ({
 
       {kind === 'artist' && request !== null && request.items.length > 0 ? (
         <ItemList
-          title={say('common.albums')}
+          title={t('common.albums')}
           request={request}
           items={request.items}
           isFollowing={isBusy}
@@ -969,13 +968,13 @@ const TitlePage = ({
 
       <div className="grid gap-4 lg:grid-cols-2">
         <TitleDetails
-          title={say('common.details')}
+          title={t('common.details')}
           facts={details}
           {...(request === null
             ? {}
             : {
                 action: {
-                  label: say('common.edit'),
+                  label: t('common.edit'),
                   onPress: () => {
                     setIsEditing(true);
                   },
@@ -984,19 +983,19 @@ const TitlePage = ({
         />
 
         {isHeldOnDisk ? (
-          <TitleDetails title={say('screens.adminArea.titlePage.onDisk')} facts={diskFacts} />
+          <TitleDetails title={t('screens.adminArea.titlePage.onDisk')} facts={diskFacts} />
         ) : null}
       </div>
 
       {request === null ? null : (
         <>
-          <PanelCard title={say('screens.adminArea.adminSections.activity')}>
+          <PanelCard title={t('screens.adminArea.adminSections.activity')}>
             <div className="max-h-96 overflow-y-auto">
               <RequestHistoryTab request={request} />
             </div>
           </PanelCard>
 
-          <PanelCard title={say('screens.adminArea.requestDetailDialog.neverAgain')}>
+          <PanelCard title={t('screens.adminArea.requestDetailDialog.neverAgain')}>
             <RequestBlocklistTab
               request={request}
               onLifted={() => {

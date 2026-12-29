@@ -7,7 +7,7 @@ import { useProfileChange } from '@ValenceClient/profiles/useProfileChange';
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
 import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
 import { Words } from '@ValenceMobile/components/Words/Words';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   asks: { flex: 1, gap: 4 },
@@ -34,19 +34,19 @@ const TheSeasonalRows = () => {
       <AGroup>
         <View style={styles.row}>
           <View style={styles.asks}>
-            <Words>{say('screens.accountArea.profileSettings.seasonalRows')}</Words>
+            <Words>{t('screens.accountArea.profileSettings.seasonalRows')}</Words>
             <Words size="small" tone="muted">
-              {say('screens.accountArea.profileSettings.showsChristmasFilmsOnTheHomePage')}
+              {t('screens.accountArea.profileSettings.showsChristmasFilmsOnTheHomePage')}
             </Words>
           </View>
           <Toggle
-            label={say('screens.accountArea.profileSettings.seasonalRows')}
+            label={t('screens.accountArea.profileSettings.seasonalRows')}
             isOn={profile.showsSeasonalRows}
             onToggle={(isOn) => {
               setRefusal(null);
               void change({ showsSeasonalRows: isOn }).then((isKept) => {
                 if (!isKept) {
-                  setRefusal(say('common.thoseChangesWereNotSaved'));
+                  setRefusal(t('common.thoseChangesWereNotSaved'));
                 }
               });
             }}

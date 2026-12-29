@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { fetchProfileScreenTime } from '@ValenceClient/screenTime/fetchProfileScreenTime';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ProfileScreenTime, ScreenTimeRules } from '@ValenceContracts/schemas/ScreenTime';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
@@ -119,7 +119,7 @@ describe('ProfileScreenTimeDialog', () => {
     expect(within(dialog).getByRole('heading', { name: 'Screen time' })).toBeInTheDocument();
     expect(
       within(dialog).getByText(
-        say('screens.householdProfiles.dailyLimitsAndBedtimeForName', { name: 'Kid' }),
+        t('screens.householdProfiles.dailyLimitsAndBedtimeForName', { name: 'Kid' }),
       ),
     ).toBeInTheDocument();
     expect(read).toHaveBeenCalledWith(KID.id, undefined);

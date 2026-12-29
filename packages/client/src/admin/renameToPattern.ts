@@ -1,7 +1,7 @@
 import { changeOnServer } from '@ValenceClient/query/changeOnServer';
 import { PatternRenameResultSchema } from '@ValenceContracts/schemas/PatternRename';
 import type { PatternRenameResult } from '@ValenceContracts/schemas/PatternRename';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Renames files to their library's naming pattern.
@@ -19,7 +19,7 @@ const renameToPattern = async (
     await changeOnServer(
       '/api/media/rename',
       { method: 'POST', json: { mediaIds: [...mediaIds], whenTaken } },
-      say('common.theServerCouldNotBeReached'),
+      t('common.theServerCouldNotBeReached'),
     ),
   );
 

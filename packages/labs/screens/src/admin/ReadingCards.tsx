@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp, Info } from '@keyline-icons/react';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { CardStat } from '@ValenceLabs/graphs/components/CardStat/CardStat';
@@ -11,13 +11,13 @@ const ReadingCards = ({ readings }: Pick<AdminScreenProps, 'readings'>) => {
   return (
     <div className="sa-readings">
       <Card
-        title={say('screens.adminArea.processor')}
+        title={t('screens.adminArea.processor')}
         actions={
           <Button
             variant="ghost"
             size="xs"
             icon={Info}
-            label={say('labsScreens.admin.aboutProcessor')}
+            label={t('labsScreens.admin.aboutProcessor')}
           />
         }
       >
@@ -25,18 +25,18 @@ const ReadingCards = ({ readings }: Pick<AdminScreenProps, 'readings'>) => {
           value={processor.value}
           trend={processor.trend}
           trendMax={100}
-          trendLabel={say('screens.adminArea.overviewPanel.processorUseOverTheLastMinute')}
+          trendLabel={t('screens.adminArea.overviewPanel.processorUseOverTheLastMinute')}
           tone="accent"
         />
       </Card>
       <Card
-        title={say('screens.adminArea.memory')}
+        title={t('screens.adminArea.memory')}
         actions={
           <Button
             variant="ghost"
             size="xs"
             icon={Info}
-            label={say('labsScreens.admin.aboutMemory')}
+            label={t('labsScreens.admin.aboutMemory')}
           />
         }
       >
@@ -44,18 +44,18 @@ const ReadingCards = ({ readings }: Pick<AdminScreenProps, 'readings'>) => {
           value={memory.value}
           trend={memory.trend}
           trendMax={60}
-          trendLabel={say('labsScreens.admin.memoryOverTheLastMinute')}
+          trendLabel={t('labsScreens.admin.memoryOverTheLastMinute')}
           tone="success"
         />
       </Card>
       <Card
-        title={say('screens.adminArea.graphics')}
+        title={t('screens.adminArea.graphics')}
         actions={
           <Button
             variant="ghost"
             size="xs"
             icon={Info}
-            label={say('labsScreens.admin.aboutGraphics')}
+            label={t('labsScreens.admin.aboutGraphics')}
           />
         }
       >
@@ -63,36 +63,36 @@ const ReadingCards = ({ readings }: Pick<AdminScreenProps, 'readings'>) => {
           value={graphics.value}
           trend={graphics.trend}
           trendMax={100}
-          trendLabel={say('labsScreens.admin.graphicsOverTheLastMinute')}
+          trendLabel={t('labsScreens.admin.graphicsOverTheLastMinute')}
           tone="warning"
         />
       </Card>
       <Card
-        title={say('screens.adminArea.storage')}
+        title={t('screens.adminArea.storage')}
         actions={
           <Button
             variant="ghost"
             size="xs"
             icon={Info}
-            label={say('labsScreens.admin.aboutStorage')}
+            label={t('labsScreens.admin.aboutStorage')}
           />
         }
       >
         <CardStat
           value={storage.value}
           trend={storage.trend}
-          trendLabel={say('labsScreens.admin.diskReadsOverTheLastMinute')}
+          trendLabel={t('labsScreens.admin.diskReadsOverTheLastMinute')}
           tone="quiet"
         />
       </Card>
       <Card
-        title={say('common.network')}
+        title={t('common.network')}
         actions={
           <Button
             variant="ghost"
             size="xs"
             icon={Info}
-            label={say('labsScreens.admin.aboutNetwork')}
+            label={t('labsScreens.admin.aboutNetwork')}
           />
         }
       >
@@ -109,9 +109,9 @@ const ReadingCards = ({ readings }: Pick<AdminScreenProps, 'readings'>) => {
               </span>
             </>
           }
-          detail={say('screens.adminArea.networkFigure.streamingAt', { speed: network.streaming })}
+          detail={t('screens.adminArea.networkFigure.streamingAt', { speed: network.streaming })}
           trend={network.trend}
-          trendLabel={say('labsScreens.admin.networkOverTheLastMinute')}
+          trendLabel={t('labsScreens.admin.networkOverTheLastMinute')}
           tone="info"
         />
       </Card>

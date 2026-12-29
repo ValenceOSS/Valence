@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { RequestShelf } from '@ValenceClient/requests/shelfOfRequest';
 
 /**
@@ -10,17 +10,17 @@ import type { RequestShelf } from '@ValenceClient/requests/shelfOfRequest';
 const nameTheRequestShelf = (shelf: RequestShelf): string => {
   switch (shelf) {
     case 'approve':
-      return say('client.requests.nameTheStanding.waitingForApproval');
+      return t('client.requests.nameTheStanding.waitingForApproval');
     case 'progress':
-      return say('common.inProgress');
+      return t('common.inProgress');
     case 'coming':
-      return say('common.notOutYet');
+      return t('common.notOutYet');
     case 'wanted':
-      return say('client.requests.titleStatusNames.missing');
+      return t('client.requests.titleStatusNames.missing');
     case 'here':
-      return say('common.inTheLibrary');
+      return t('common.inTheLibrary');
     case 'refused':
-      return say('common.refused');
+      return t('common.refused');
   }
 };
 

@@ -22,24 +22,23 @@ import { changeOfTouches } from './changeOfTouches';
 import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
 import type { BulkEditDialogProps } from './BulkEditDialog.types';
 import type { BulkTouch } from './BulkTouch.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const SECTIONS: readonly { title: string; fields: readonly TitleField[] }[] = [
   {
-    title: say('screens.adminArea.titleDetails.titleAndRelease'),
+    title: t('screens.adminArea.titleDetails.titleAndRelease'),
     fields: ['sortTitle', 'releaseDate', 'addedAt', 'status'],
   },
-  { title: say('screens.adminArea.titleDetails.story'), fields: ['tagline', 'overview'] },
+  { title: t('screens.adminArea.titleDetails.story'), fields: ['tagline', 'overview'] },
   {
-    title: say('screens.adminArea.titleDetails.classification'),
+    title: t('screens.adminArea.titleDetails.classification'),
     fields: ['genres', 'tags', 'studios', 'networks'],
   },
   {
-    title: say('screens.ratingPanel.ratings'),
+    title: t('screens.ratingPanel.ratings'),
     fields: ['rating', 'rottenTomatoes', 'certifications'],
   },
-  { title: say('screens.adminArea.titleDetails.note'), fields: ['note'] },
+  { title: t('screens.adminArea.titleDetails.note'), fields: ['note'] },
 ];
 
 const WIDE: readonly TitleField[] = ['overview', 'note', 'genres', 'tags', 'studios', 'networks'];
@@ -146,7 +145,7 @@ const BulkEditDialog = ({ targets, hasShows, libraryId, onClose, onDone }: BulkE
 
   return (
     <Dialog
-      label={sayCount('screens.adminArea.bulkEditDialog.count.editTitles', count)}
+      label={t('screens.adminArea.bulkEditDialog.count.editTitles', { count })}
       isOpen={targets !== null}
       onClose={close}
       size="stage"
@@ -154,18 +153,18 @@ const BulkEditDialog = ({ targets, hasShows, libraryId, onClose, onDone }: BulkE
     >
       <DialogTitle
         size="compact"
-        title={sayCount('screens.adminArea.bulkEditDialog.count.editTitles', count)}
+        title={t('screens.adminArea.bulkEditDialog.count.editTitles', { count })}
         {...(hasShows
           ? {
               below: (
                 <SegmentedRow
-                  label={say('screens.adminArea.bulkEditDialog.whatToEdit')}
+                  label={t('screens.adminArea.bulkEditDialog.whatToEdit')}
                   size="sm"
                   items={[
-                    { id: 'titles', label: say('screens.adminArea.cataloguePanel.titles') },
+                    { id: 'titles', label: t('screens.adminArea.cataloguePanel.titles') },
                     {
                       id: 'episodes',
-                      label: say('screens.adminArea.bulkEditDialog.theirEpisodes'),
+                      label: t('screens.adminArea.bulkEditDialog.theirEpisodes'),
                     },
                   ]}
                   value={appliesTo}
@@ -182,10 +181,10 @@ const BulkEditDialog = ({ targets, hasShows, libraryId, onClose, onDone }: BulkE
 
       <DialogContent className="@container">
         {fields.isPending ? (
-          <Spinner isCentered size="sm" label={say('common.loading')} />
+          <Spinner isCentered size="sm" label={t('common.loading')} />
         ) : fields.isError ? (
           <CouldNotRead
-            said={say('client.admin.readTitlesTogether.theTitlesCouldNotBeRead')}
+            said={t('client.admin.readTitlesTogether.theTitlesCouldNotBeRead')}
             why={fields.error.message}
             onTryAgain={() => {
               void fields.refetch();
@@ -243,21 +242,21 @@ const BulkEditDialog = ({ targets, hasShows, libraryId, onClose, onDone }: BulkE
         lead={
           <span className="text-sm text-text-muted">
             {isSaving
-              ? say('screens.adminArea.bulkEditDialog.changingSentOfCount', {
+              ? t('screens.adminArea.bulkEditDialog.changingSentOfCount', {
                   sent: sent.toLocaleString(),
                   count: count.toLocaleString(),
                 })
               : changing === 0
-                ? say('screens.adminArea.bulkEditDialog.changeAFieldToChangeItOn')
-                : say('screens.adminArea.bulkEditDialog.changesFieldsOnTitles', {
-                    fields: sayCount('screens.adminArea.bulkEditDialog.count.fields', changing),
-                    titles: sayCount('common.count.titles', count),
+                ? t('screens.adminArea.bulkEditDialog.changeAFieldToChangeItOn')
+                : t('screens.adminArea.bulkEditDialog.changesFieldsOnTitles', {
+                    fields: t('screens.adminArea.bulkEditDialog.count.fields', { count: changing }),
+                    titles: t('common.count.titles', { count }),
                   })}
           </span>
         }
         dismiss={{ onChoose: close }}
         confirm={{
-          label: say('screens.adminArea.fixMatchDialog.apply'),
+          label: t('screens.adminArea.fixMatchDialog.apply'),
           onChoose: apply,
           isDisabled: changing === 0,
           isLoading: isSaving,

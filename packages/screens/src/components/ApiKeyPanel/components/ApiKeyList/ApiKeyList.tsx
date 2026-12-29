@@ -12,8 +12,7 @@ import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { describeKeyLastUsed } from '@ValenceClient/account/describeKeyLastUsed';
 import type { ApiKeyListProps } from './ApiKeyList.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const MASK = '••••••';
 
@@ -45,11 +44,11 @@ const ApiKeyList = ({
   onAskRevoke,
 }: ApiKeyListProps) => (
   <div className="flex flex-col gap-4">
-    <ListNote>{say('screens.apiKeyPanel.aKeyLetsSomethingThatIs')}</ListNote>
+    <ListNote>{t('screens.apiKeyPanel.aKeyLetsSomethingThatIs')}</ListNote>
 
     {made === null ? null : (
       <SecretShownOnce
-        warning={say('screens.apiKeyPanel.copyNameNowItWillNotBeShownAgain', { name: made.name })}
+        warning={t('screens.apiKeyPanel.copyNameNowItWillNotBeShownAgain', { name: made.name })}
         details={[{ id: 'key', name: null, value: made.key }]}
         copied={hasCopied ? 'key' : null}
         onCopy={onCopy}
@@ -63,10 +62,10 @@ const ApiKeyList = ({
         onCreate();
       }}
     >
-      <Field label={say('screens.apiKeyPanel.whatIsThisKeyFor')} hideLabel>
+      <Field label={t('screens.apiKeyPanel.whatIsThisKeyFor')} hideLabel>
         <Input
           value={name}
-          placeholder={say('screens.apiKeyPanel.homeAssistant')}
+          placeholder={t('screens.apiKeyPanel.homeAssistant')}
           onValueChange={(next) => {
             onNameChange(next);
           }}
@@ -80,7 +79,7 @@ const ApiKeyList = ({
               loading={isMaking}
               disabled={name.trim() === ''}
             >
-              {say('screens.apiKeyPanel.createKey')}
+              {t('screens.apiKeyPanel.createKey')}
             </Button>
           }
         />
@@ -88,7 +87,7 @@ const ApiKeyList = ({
     </form>
 
     {keys.length === 0 ? (
-      <EmptyState icon={KeyIcon} title={say('screens.apiKeyPanel.noKeysYet')} size="compact" />
+      <EmptyState icon={KeyIcon} title={t('screens.apiKeyPanel.noKeysYet')} size="compact" />
     ) : (
       <List>
         {keys.map((key) => (
@@ -105,12 +104,12 @@ const ApiKeyList = ({
                 <span>{describeKeyLastUsed(key.lastRequestAt)}</span>
                 {key.enabled ? null : (
                   <Badge size="sm" tone="quiet">
-                    {say('common.off')}
+                    {t('common.off')}
                   </Badge>
                 )}
                 {key.rateLimit === null ? null : (
                   <Badge size="sm" tone="outline">
-                    {say('screens.apiKeyPanel.maxPerEverySecondsS', {
+                    {t('screens.apiKeyPanel.maxPerEverySecondsS', {
                       max: key.rateLimit.max.toString(),
                       everySeconds: key.rateLimit.everySeconds.toString(),
                     })}
@@ -119,8 +118,8 @@ const ApiKeyList = ({
                 {key.permissions === null ? null : (
                   <Badge size="sm" tone="outline">
                     {key.permissions.length === 0
-                      ? say('screens.apiKeyPanel.noPermissions')
-                      : sayCount('common.count.permissions', key.permissions.length)}
+                      ? t('screens.apiKeyPanel.noPermissions')
+                      : t('common.count.permissions', { count: key.permissions.length })}
                   </Badge>
                 )}
               </span>
@@ -130,8 +129,8 @@ const ApiKeyList = ({
             <Switch
               label={
                 key.enabled
-                  ? say('common.turnNameOff', { name: key.name })
-                  : say('common.turnNameOn', { name: key.name })
+                  ? t('common.turnNameOff', { name: key.name })
+                  : t('common.turnNameOn', { name: key.name })
               }
               hideLabel
               checked={key.enabled}
@@ -143,7 +142,7 @@ const ApiKeyList = ({
             <Button
               variant="ghost"
               size="sm"
-              label={say('screens.apiKeyPanel.revokeName', { name: key.name })}
+              label={t('screens.apiKeyPanel.revokeName', { name: key.name })}
               onClick={() => {
                 onAskRevoke(key);
               }}

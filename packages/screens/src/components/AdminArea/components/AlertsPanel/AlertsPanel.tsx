@@ -18,7 +18,7 @@ import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { ALERT_TONES } from '@ValenceScreens/components/AdminArea/ALERT_TONES';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { ConcernMark } from '@ValenceScreens/components/AdminArea/components/ConcernMark/ConcernMark';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ALERT_GROUPS } from './ALERT_GROUPS';
 import type { AlertChoice } from './ALERT_GROUPS';
 
@@ -40,7 +40,7 @@ const AlertsPanel = () => {
   const [confirming, setConfirming] = useState<AlertChoice | null>(null);
   const queue = useRef<Promise<void>>(Promise.resolve());
   const pending = useRef(0);
-  const title = say('screens.adminArea.adminSections.alerts');
+  const title = t('screens.adminArea.adminSections.alerts');
   const saved = asked.data?.settings.hiddenAlerts;
   const hasRequests = requesting.data?.isEnabled ?? false;
   const overviewKey = adminQueries.overview().queryKey;
@@ -50,14 +50,14 @@ const AlertsPanel = () => {
       <Card title={title}>
         {asked.isError ? (
           <ErrorState
-            title={say('screens.adminArea.alertsPanel.theAlertsCouldNotBeRead')}
+            title={t('screens.adminArea.alertsPanel.theAlertsCouldNotBeRead')}
             tryingAgain={asked.isFetching}
             onTryAgain={() => {
               void asked.refetch();
             }}
           />
         ) : (
-          <Spinner center="area" size="sm" label={say('common.loading')} />
+          <Spinner center="area" size="sm" label={t('common.loading')} />
         )}
       </Card>
     );
@@ -80,8 +80,8 @@ const AlertsPanel = () => {
       .then(() => saveHiddenAlerts(next))
       .then((isSaved) => {
         tellOutcome(
-          say('screens.adminArea.alertsPanel.alertsSaved'),
-          failureOfAnswer(isSaved, say('screens.adminArea.alertsPanel.theAlertsCouldNotBeSaved')),
+          t('screens.adminArea.alertsPanel.alertsSaved'),
+          failureOfAnswer(isSaved, t('screens.adminArea.alertsPanel.theAlertsCouldNotBeSaved')),
         );
       })
       .finally(() => {
@@ -104,8 +104,8 @@ const AlertsPanel = () => {
       actions={
         <>
           <PanelCardInfo
-            label={say('screens.adminArea.alertsPanel.aboutAlerts')}
-            detail={say('screens.adminArea.alertsPanel.turningAnAlertOff')}
+            label={t('screens.adminArea.alertsPanel.aboutAlerts')}
+            detail={t('screens.adminArea.alertsPanel.turningAnAlertOff')}
           />
           {hiddenNow.length === 0 ? null : (
             <Button
@@ -115,14 +115,14 @@ const AlertsPanel = () => {
                 save([]);
               }}
             >
-              {say('screens.adminArea.alertsPanel.turnAllOn')}
+              {t('screens.adminArea.alertsPanel.turnAllOn')}
             </Button>
           )}
         </>
       }
     >
       <p className="px-5 pb-1 pt-3 text-sm text-muted">
-        {say('screens.adminArea.alertsPanel.choosesWhichAlertsShowOnTheOverview')}
+        {t('screens.adminArea.alertsPanel.choosesWhichAlertsShowOnTheOverview')}
       </p>
 
       {groups.map((group) => (
@@ -162,15 +162,15 @@ const AlertsPanel = () => {
       ))}
 
       <AlertDialog
-        title={say('screens.adminArea.alertsPanel.turnOffThisAlert')}
+        title={t('screens.adminArea.alertsPanel.turnOffThisAlert')}
         detail={
           confirming === null
             ? ''
-            : say('screens.adminArea.alertsPanel.titleShowsWhenSomethingIsBroken', {
+            : t('screens.adminArea.alertsPanel.titleShowsWhenSomethingIsBroken', {
                 title: confirming.title,
               })
         }
-        confirmLabel={say('common.turnOff')}
+        confirmLabel={t('common.turnOff')}
         destructive
         open={confirming !== null}
         onOpenChange={(open) => {

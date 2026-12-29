@@ -21,7 +21,7 @@ import { seerrServerOf } from './seerrServerOf';
 import type { Sent } from '@ValenceClient/requests/sendToRequests';
 import type { SeerrLink, SeerrLinkChange } from '@ValenceContracts/schemas/SeerrLink';
 import type { SeerrCardProps } from './SeerrCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Overseerr and Jellyseerr, where they are pointed at Valence: Valence answers them as if it were
@@ -57,13 +57,13 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
   };
 
   const link = asked.data;
-  const title = say('screens.adminArea.seerrCard.overseerrAndJellyseerr');
+  const title = t('screens.adminArea.seerrCard.overseerrAndJellyseerr');
 
   if (asked.isError) {
     return (
       <PanelCard title={title}>
         <CouldNotRead
-          said={say('screens.adminArea.seerrCard.theLinkCouldNotBeRead')}
+          said={t('screens.adminArea.seerrCard.theLinkCouldNotBeRead')}
           isTryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -76,24 +76,24 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
   if (link === undefined) {
     return (
       <PanelCard title={title}>
-        <Spinner isCentered label={say('screens.adminArea.seerrCard.readingTheLink')} size="sm" />
+        <Spinner isCentered label={t('screens.adminArea.seerrCard.readingTheLink')} size="sm" />
       </PanelCard>
     );
   }
 
   const choices = [
-    { id: '', label: say('screens.adminArea.seerrCard.chooseAnAccount') },
+    { id: '', label: t('screens.adminArea.seerrCard.chooseAnAccount') },
     ...(accounts.data ?? []).map((account) => ({ id: account.id, label: account.name })),
   ];
   const servers = [
     {
       kind: 'radarr',
-      title: say('screens.adminArea.seerrCard.asRadarrForFilms'),
+      title: t('screens.adminArea.seerrCard.asRadarrForFilms'),
       server: seerrServerOf(origin, link.radarrPath),
     },
     {
       kind: 'sonarr',
-      title: say('screens.adminArea.seerrCard.asSonarrForSeries'),
+      title: t('screens.adminArea.seerrCard.asSonarrForSeries'),
       server: seerrServerOf(origin, link.sonarrPath),
     },
   ] as const;
@@ -108,15 +108,15 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
               icon={KeyFilledIcon}
               isLoading={isSaving}
               onClick={() => {
-                void keep(rotateSeerrKey(), say('screens.adminArea.seerrCard.madeANewKey'));
+                void keep(rotateSeerrKey(), t('screens.adminArea.seerrCard.madeANewKey'));
               }}
             >
-              {say('screens.adminArea.seerrCard.makeANewKey')}
+              {t('screens.adminArea.seerrCard.makeANewKey')}
             </PanelCardAction>
           ) : null}
           {link.isRequestingOn ? (
             <Switch
-              label={say('screens.adminArea.seerrCard.answerOverseerrAndJellyseerr')}
+              label={t('screens.adminArea.seerrCard.answerOverseerrAndJellyseerr')}
               isLabelHidden
               isOn={link.isEnabled}
               disabled={isSaving}
@@ -125,15 +125,15 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
                   link,
                   { isEnabled: !link.isEnabled },
                   link.isEnabled
-                    ? say('screens.adminArea.seerrCard.valenceNoLongerAnswersThem')
-                    : say('screens.adminArea.seerrCard.valenceNowAnswersThem'),
+                    ? t('screens.adminArea.seerrCard.valenceNoLongerAnswersThem')
+                    : t('screens.adminArea.seerrCard.valenceNowAnswersThem'),
                 );
               }}
             />
           ) : null}
           <PanelCardInfo
-            label={say('screens.adminArea.statStrip.aboutLabel', { label: title })}
-            detail={say('screens.adminArea.seerrCard.keepAskingInOverseerrOr')}
+            label={t('screens.adminArea.statStrip.aboutLabel', { label: title })}
+            detail={t('screens.adminArea.seerrCard.keepAskingInOverseerrOr')}
           />
         </>
       }
@@ -143,18 +143,18 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
           <>
             {link.isEnabled ? null : (
               <p className="font-body text-sm text-text-muted">
-                {say('screens.adminArea.seerrCard.letsOverseerrSendRequests')}
+                {t('screens.adminArea.seerrCard.letsOverseerrSendRequests')}
               </p>
             )}
 
             {!link.isEnabled ? null : (
               <SettingList>
                 <SettingRow
-                  title={say('screens.adminArea.seerrCard.askAs')}
-                  description={say('screens.adminArea.seerrCard.everythingTheySendIsAsked')}
+                  title={t('screens.adminArea.seerrCard.askAs')}
+                  description={t('screens.adminArea.seerrCard.everythingTheySendIsAsked')}
                 >
                   <Choice
-                    label={say('screens.adminArea.seerrCard.askAs')}
+                    label={t('screens.adminArea.seerrCard.askAs')}
                     isLabelHidden
                     options={choices}
                     value={link.accountId}
@@ -162,7 +162,7 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
                       change(
                         link,
                         { accountId },
-                        say('screens.adminArea.seerrCard.savedWhoTheyAskAs'),
+                        t('screens.adminArea.seerrCard.savedWhoTheyAskAs'),
                       );
                     }}
                   />
@@ -172,15 +172,15 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
 
             {link.isEnabled && link.accountId === '' ? (
               <p className="text-sm text-text-muted">
-                {say('screens.adminArea.seerrCard.chooseAnAccountBeforeTheySend')}
+                {t('screens.adminArea.seerrCard.chooseAnAccountBeforeTheySend')}
               </p>
             ) : null}
 
             {link.isEnabled ? (
               <div className="flex flex-col gap-3">
                 <CopyableAddress
-                  title={say('common.aPIKey')}
-                  detail={say('screens.adminArea.seerrCard.pasteItIntoBothDialogs')}
+                  title={t('common.aPIKey')}
+                  detail={t('screens.adminArea.seerrCard.pasteItIntoBothDialogs')}
                   address={link.apiKey}
                 />
 
@@ -188,10 +188,10 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
                   <CopyableAddress
                     key={kind}
                     title={serverTitle}
-                    detail={say('screens.adminArea.seerrCard.hostnamePortSslUrlBase', {
+                    detail={t('screens.adminArea.seerrCard.hostnamePortSslUrlBase', {
                       hostname: server.hostname,
                       port: server.port,
-                      ssl: server.isSsl ? say('common.on') : say('common.off'),
+                      ssl: server.isSsl ? t('common.on') : t('common.off'),
                       urlBase: server.urlBase,
                     })}
                     address={server.address}
@@ -202,7 +202,7 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
           </>
         ) : (
           <p className="text-sm text-text-muted">
-            {say('screens.adminArea.seerrCard.requestingIsOffSoThere')}
+            {t('screens.adminArea.seerrCard.requestingIsOffSoThere')}
           </p>
         )}
       </div>

@@ -48,7 +48,7 @@ import {
   readSidebarFolds,
   saveSidebarFolds,
 } from '@ValenceScreens/navigation/sidebarFoldPreference';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useWindowBarOnTheFrame } from '@ValenceScreens/desktop/useWindowBarOnTheFrame';
 import { BrandMark } from '@ValenceScreens/components/BrandMark/BrandMark';
 import { setAdminSidebarControl } from '@ValenceScreens/desktop/adminSidebarControl';
@@ -234,7 +234,7 @@ const AdminPage = () => {
 
     setAdminSidebarControl({
       isOpen: !isClosed,
-      label: isClosed ? say('common.openTheSidebar') : say('common.closeTheSidebar'),
+      label: isClosed ? t('common.openTheSidebar') : t('common.closeTheSidebar'),
       onToggle: () => {
         if (hasRoomForTheSidebar) {
           setIsCollapsed(!isClosed);
@@ -419,8 +419,8 @@ const AdminPage = () => {
       size="sm"
       label={
         navPlace === 'top'
-          ? say('screens.adminPage.putTheSectionsDownTheSide')
-          : say('screens.adminPage.putTheSectionsAcrossTheTop')
+          ? t('screens.adminPage.putTheSectionsDownTheSide')
+          : t('screens.adminPage.putTheSectionsAcrossTheTop')
       }
       onClick={() => {
         const next = navPlace === 'top' ? 'side' : 'top';
@@ -436,7 +436,7 @@ const AdminPage = () => {
   if (isLoading || !mayAdminister) {
     return (
       <div className="mt-[var(--valence-bar-over-page)] flex h-[var(--valence-page-height)] items-center justify-center">
-        <Spinner size="lg" label={say('screens.adminPage.readingWhatYouMayDo')} />
+        <Spinner size="lg" label={t('screens.adminPage.readingWhatYouMayDo')} />
       </div>
     );
   }
@@ -455,8 +455,8 @@ const AdminPage = () => {
               <Button
                 variant="plain"
                 morph={false}
-                label={say('screens.adminPage.backToValence')}
-                aria-label={say('screens.adminPage.backToValence')}
+                label={t('screens.adminPage.backToValence')}
+                aria-label={t('screens.adminPage.backToValence')}
                 tooltip={false}
                 onClick={() => {
                   void go({ to: '/' });
@@ -505,7 +505,7 @@ const AdminPage = () => {
             <div className="flex items-center gap-3 overflow-x-auto px-3 py-2 [scrollbar-width:none]">
               <TabNav
                 look="bar"
-                label={say('common.sections')}
+                label={t('common.sections')}
                 value={
                   sections.find((section) => section.items.some((item) => item.id === showing))
                     ?.id ?? ''
@@ -534,7 +534,7 @@ const AdminPage = () => {
                       (counts[item.id]?.count ?? 0) > 0 && counts[item.id]?.isUrgent === true,
                   );
                   const nameOf = (item: (typeof section.items)[number]) =>
-                    item.label === say('screens.adminArea.adminSections.overview') &&
+                    item.label === t('screens.adminArea.adminSections.overview') &&
                     section.label !== null
                       ? section.label
                       : item.label;
@@ -551,7 +551,7 @@ const AdminPage = () => {
                           </Badge>
                         ) : isBusy ? (
                           <span className="flex scale-75 opacity-50">
-                            <Spinner size="xs" label={say('common.running')} />
+                            <Spinner size="xs" label={t('common.running')} />
                           </span>
                         ) : undefined,
                       ...(section.items.length < 2
@@ -623,7 +623,7 @@ const AdminPage = () => {
                 variant="plain"
                 morph={false}
                 tooltip={false}
-                label={say('common.closeTheSidebar')}
+                label={t('common.closeTheSidebar')}
                 onClick={() => {
                   setIsDrawerOpen(false);
                 }}
@@ -648,7 +648,7 @@ const AdminPage = () => {
           }
         >
           <Resizable
-            label={say('screens.adminPage.resizeTheSidebar')}
+            label={t('screens.adminPage.resizeTheSidebar')}
             edge="end"
             defaultWidth={sidebarWidth.read()}
             minWidth={sidebarWidth.narrowest}
@@ -659,13 +659,13 @@ const AdminPage = () => {
           >
             <Sidebar
               className="bg-surface [--w:var(--panel-width)] [.v-resizable:not([data-phase=resting])_&]:[transition:none]"
-              label={say('common.server')}
+              label={t('common.server')}
               header={
                 <Button
                   variant="plain"
                   morph={false}
-                  label={say('screens.adminPage.backToValence')}
-                  aria-label={say('screens.adminPage.backToValence')}
+                  label={t('screens.adminPage.backToValence')}
+                  aria-label={t('screens.adminPage.backToValence')}
                   onClick={() => {
                     void go({ to: '/' });
                   }}
@@ -695,7 +695,7 @@ const AdminPage = () => {
                         onOpenChange: (open: boolean) => {
                           fold('pinned', open);
                         },
-                        label: say('screens.observabilityPage.jobHistory.pinnedToTheTop'),
+                        label: t('screens.observabilityPage.jobHistory.pinnedToTheTop'),
                         items: pinnedItems.map(withCount),
                       },
                     ]),
@@ -745,7 +745,7 @@ const AdminPage = () => {
             {isTheDesktopClient() ? null : (
               <SidebarToggle
                 isOpen={!isClosed}
-                label={isClosed ? say('common.openTheSidebar') : say('common.closeTheSidebar')}
+                label={isClosed ? t('common.openTheSidebar') : t('common.closeTheSidebar')}
                 onToggle={() => {
                   setClosed(!isClosed);
                 }}
@@ -792,8 +792,8 @@ const AdminPage = () => {
               size="sm"
               label={
                 isPinned
-                  ? say('screens.adminPage.unpinFromTheSidebar', { name: showingName })
-                  : say('screens.adminPage.pinToTheSidebar', { name: showingName })
+                  ? t('screens.adminPage.unpinFromTheSidebar', { name: showingName })
+                  : t('screens.adminPage.pinToTheSidebar', { name: showingName })
               }
               aria-pressed={isPinned}
               onClick={() => {

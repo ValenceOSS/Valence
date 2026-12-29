@@ -1,6 +1,6 @@
 import { formatCalendarDate } from '@ValenceCore/functions/formatCalendarDate';
 import { formatMoney } from '@ValenceCore/functions/formatMoney';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Whether a title is an episode, which is whether it belongs to a series.
@@ -42,22 +42,22 @@ const describeTitleDetails = ({
     : [
         {
           label: isAnEpisode(seriesTitle)
-            ? say('client.library.describeTitleDetails.aired')
-            : say('common.released'),
+            ? t('client.library.describeTitleDetails.aired')
+            : t('common.released'),
           value: formatCalendarDate(releaseDate),
         },
       ]),
   ...(status === undefined || status === null || status === '' || isAnEpisode(seriesTitle)
     ? []
-    : [{ label: say('common.status'), value: status }]),
+    : [{ label: t('common.status'), value: status }]),
   ...(budget === undefined || budget === null || budget <= 0
     ? []
-    : [{ label: say('client.library.describeTitleDetails.budget'), value: formatMoney(budget) }]),
+    : [{ label: t('client.library.describeTitleDetails.budget'), value: formatMoney(budget) }]),
   ...(revenue === undefined || revenue === null || revenue <= 0
     ? []
     : [
         {
-          label: say('client.library.describeTitleDetails.boxOffice'),
+          label: t('client.library.describeTitleDetails.boxOffice'),
           value: formatMoney(revenue),
         },
       ]),
@@ -65,7 +65,7 @@ const describeTitleDetails = ({
     ? []
     : [
         {
-          label: say('client.library.describeTitleDetails.rottenTomatoes'),
+          label: t('client.library.describeTitleDetails.rottenTomatoes'),
           value: `${rottenTomatoes.toString()}%`,
           tomato: rottenTomatoes,
         },

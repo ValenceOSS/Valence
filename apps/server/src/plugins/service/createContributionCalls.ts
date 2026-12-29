@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { SaidError } from '@ValenceI18n/SaidError';
-import { saying } from '@ValenceI18n/saying';
+import { MessageError } from '@ValenceI18n/MessageError';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { isHostAllowed } from '@ValenceCore/network/isHostAllowed';
 import { AddAnswerSchema } from '@ValenceSDK/downloadClients/AddAnswerSchema';
 import type { AddAnswer } from '@ValenceSDK/downloadClients/AddAnswerSchema';
@@ -89,8 +89,8 @@ const createContributionCalls = ({
     const found = await runnable(pluginId);
 
     if (found === null) {
-      throw new SaidError(
-        saying('server.service.contributionCalls.namePluginIsOffOrGone', { name: pluginId }),
+      throw new MessageError(
+        toMessage('server.service.contributionCalls.namePluginIsOffOrGone', { name: pluginId }),
       );
     }
 
@@ -101,8 +101,8 @@ const createContributionCalls = ({
         : record.manifest.contributes.downloadClients;
 
     if (!declared.some((each) => each.id === id)) {
-      throw new SaidError(
-        saying('server.service.contributionCalls.nameOffersNothingCalledId', {
+      throw new MessageError(
+        toMessage('server.service.contributionCalls.nameOffersNothingCalledId', {
           name: record.manifest.name,
           id,
         }),
@@ -114,10 +114,10 @@ const createContributionCalls = ({
     try {
       answer = await invoke(found, handler, { id, ask });
     } catch (error) {
-      throw error instanceof SaidError
+      throw error instanceof MessageError
         ? error
-        : new SaidError(
-            saying('server.service.pluginService.nameIsNotAnswering', {
+        : new MessageError(
+            toMessage('server.service.pluginService.nameIsNotAnswering', {
               name: record.manifest.name,
             }),
           );
@@ -126,8 +126,8 @@ const createContributionCalls = ({
     const read = schema.safeParse(JSON.parse(answer));
 
     if (!read.success) {
-      throw new SaidError(
-        saying('server.service.contributionCalls.nameAnsweredSomethingValenceCouldNot', {
+      throw new MessageError(
+        toMessage('server.service.contributionCalls.nameAnsweredSomethingValenceCouldNot', {
           name: record.manifest.name,
         }),
       );
@@ -143,8 +143,8 @@ const createContributionCalls = ({
       .find((host) => !isHostAllowed(host, hosts));
 
     if (stray !== undefined) {
-      throw new SaidError(
-        saying('server.service.contributionCalls.nameSentALinkToHost', {
+      throw new MessageError(
+        toMessage('server.service.contributionCalls.nameSentALinkToHost', {
           name: record.manifest.name,
           host: stray,
         }),

@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { WebhookSubscription } from '@ValenceContracts/schemas/Webhook';
 
 /**
@@ -11,9 +11,9 @@ const lastDeliveryOf = (
   webhook: WebhookSubscription,
 ): { tone: 'success' | 'danger' | 'quiet'; label: string } =>
   webhook.lastAttemptAt === null
-    ? { tone: 'quiet', label: say('common.neverUsed') }
+    ? { tone: 'quiet', label: t('common.neverUsed') }
     : webhook.lastError === null
-      ? { tone: 'success', label: say('screens.webhooksPanel.deliveryHistory.delivered') }
-      : { tone: 'danger', label: say('requests.indexers.indexerService.failing') };
+      ? { tone: 'success', label: t('screens.webhooksPanel.deliveryHistory.delivered') }
+      : { tone: 'danger', label: t('requests.indexers.indexerService.failing') };
 
 export { lastDeliveryOf };

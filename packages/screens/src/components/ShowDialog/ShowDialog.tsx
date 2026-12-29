@@ -90,9 +90,8 @@ import { laySeasonsOut } from '@ValenceClient/library/laySeasonsOut';
 import { describeAirDate } from '@ValenceCore/functions/describeAirDate';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { ShowDialogProps } from './ShowDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { LikeThisShelf } from '@ValenceScreens/components/LikeThisShelf/LikeThisShelf';
-import { sayCount } from '@ValenceI18n/sayCount';
 import { isShowMissingEpisodes } from '@ValenceClient/library/isShowMissingEpisodes';
 
 const LOOKS_FOR_THE_EPISODE_FRAMES = 60;
@@ -188,10 +187,7 @@ const ShowDialog = ({
     }
 
     void joinTheRequest(requestId).then((failure) => {
-      tellOutcome(
-        say('screens.showDialog.addedYouToTheRequestFor', { title: show.title }),
-        failure,
-      );
+      tellOutcome(t('screens.showDialog.addedYouToTheRequestFor', { title: show.title }), failure);
     });
   };
   const isKids = useIsWatchingKids();
@@ -343,10 +339,10 @@ const ShowDialog = ({
     carryingOn === null
       ? null
       : carryingOn.isResuming
-        ? say('screens.showDialog.resumeStartSeconds', {
+        ? t('screens.showDialog.resumeStartSeconds', {
             startSeconds: formatDuration(carryingOn.startSeconds),
           })
-        : say('screens.showDialog.playValueEpisodeValue2', {
+        : t('screens.showDialog.playValueEpisodeValue2', {
             value: nameSeason(carryingOn.episode.seasonNumber ?? null),
             value2: (carryingOn.episode.episodeNumber ?? 1).toString(),
           });
@@ -400,14 +396,14 @@ const ShowDialog = ({
     carryingOn === null ? (
       <PlayWithRestart size="pill">
         <Button variant="primary" size="lg" morph={false} loading disabled>
-          {say('screens.showDialog.readingTheEpisodes')}
+          {t('screens.showDialog.readingTheEpisodes')}
         </Button>
       </PlayWithRestart>
     ) : copies.length > 1 && onSwitchCopy !== undefined ? (
-      <Button {...playLook} aria-label={say('common.playFrom')} className="w-full">
+      <Button {...playLook} aria-label={t('common.playFrom')} className="w-full">
         {playSays}
         <ButtonMenu align="start">
-          <DropdownGroup label={say('common.playFrom')}>
+          <DropdownGroup label={t('common.playFrom')}>
             {copies.map((copy) => (
               <DropdownItem
                 key={copy.show.id}
@@ -416,13 +412,13 @@ const ShowDialog = ({
                   void playFrom(copy);
                 }}
               >
-                {`${copy.server ?? say('common.thisServer')} · ${sayCount('common.count.episodes', copy.show.episodeCount)}`}
+                {`${copy.server ?? t('common.thisServer')} · ${t('common.count.episodes', { count: copy.show.episodeCount })}`}
               </DropdownItem>
             ))}
           </DropdownGroup>
           {startShuffle === null ? null : (
             <DropdownItem icon={ShuffleIcon} onClick={startShuffle}>
-              {say('common.shuffleEpisodes')}
+              {t('common.shuffleEpisodes')}
             </DropdownItem>
           )}
         </ButtonMenu>
@@ -456,7 +452,7 @@ const ShowDialog = ({
       : [
           {
             id: 'trailer',
-            label: say('common.watchTheTrailer'),
+            label: t('common.watchTheTrailer'),
             icon: SquarePlayIcon,
             onChoose: () => {
               if (trailer === null) {
@@ -474,7 +470,7 @@ const ShowDialog = ({
       : [
           {
             id: 'download',
-            label: say('common.download'),
+            label: t('common.download'),
             icon: DownloadIcon,
             onChoose: () => {
               setIsChoosing(true);
@@ -502,7 +498,7 @@ const ShowDialog = ({
       : [
           {
             id: 'collection',
-            label: say('common.addToACollection'),
+            label: t('common.addToACollection'),
             icon: LayersIcon,
             onChoose: () => {
               setIsCollecting(true);
@@ -517,7 +513,7 @@ const ShowDialog = ({
       : [
           {
             id: 'request-more',
-            label: say('common.requestMore'),
+            label: t('common.requestMore'),
             icon: PlusIcon,
             onChoose: () => {
               onRequestMore(detail.tmdbId ?? 0);
@@ -529,7 +525,7 @@ const ShowDialog = ({
       : [
           {
             id: 'share',
-            label: say('common.share'),
+            label: t('common.share'),
             icon: ShareIcon,
             onChoose: () => {
               onShare(shown);
@@ -557,7 +553,7 @@ const ShowDialog = ({
           artwork={artworkUrl(shown.coverMediaId, 'backdrop', { isOfTitle: true })}
           detail={
             <>
-              {sayCount('common.count.episodes', shown.episodeCount)}
+              {t('common.count.episodes', { count: shown.episodeCount })}
               {detail?.status === undefined ||
               detail.status === null ||
               detail.status === '' ? null : (
@@ -572,7 +568,7 @@ const ShowDialog = ({
             variant="primary"
             size="sm"
             icon={XIcon}
-            label={say('common.close')}
+            label={t('common.close')}
             onClick={onClose}
           />
         </ScrolledTitle>
@@ -593,8 +589,8 @@ const ShowDialog = ({
                     <ArtworkBackButton
                       label={
                         backLabel === undefined
-                          ? say('common.back')
-                          : say('common.backToName', { name: backLabel })
+                          ? t('common.back')
+                          : t('common.backToName', { name: backLabel })
                       }
                       onBack={onBack}
                     />
@@ -633,7 +629,7 @@ const ShowDialog = ({
                 <div className="w-full md:w-[24rem]">{play}</div>
 
                 <RoundActions
-                  label={say('screens.bookDialog.moreToDoWithThisBook')}
+                  label={t('screens.bookDialog.moreToDoWithThisBook')}
                   actions={actions}
                   className="md:ms-auto"
                 />
@@ -648,10 +644,10 @@ const ShowDialog = ({
               <DialogHeadlinePart className="flex flex-wrap items-center gap-3">
                 <span className="text-base text-muted">
                   {shown.seasonCount === 1
-                    ? sayCount('common.count.episodes', shown.episodeCount)
+                    ? t('common.count.episodes', { count: shown.episodeCount })
                     : [
-                        sayCount('common.count.seasons', shown.seasonCount),
-                        sayCount('common.count.episodes', shown.episodeCount),
+                        t('common.count.seasons', { count: shown.seasonCount }),
+                        t('common.count.episodes', { count: shown.episodeCount }),
                       ].join(' · ')}
                 </span>
 
@@ -675,14 +671,14 @@ const ShowDialog = ({
                     icon={null}
                   >
                     {badge.isMixed && !badge.label.includes(' / ')
-                      ? say('screens.showDialog.onSomeEpisodes', { label: badge.label })
+                      ? t('screens.showDialog.onSomeEpisodes', { label: badge.label })
                       : badge.label}
                   </Badge>
                 ))}
 
                 {isSeenThrough ? (
                   <Badge tone="success" size="sm" soft>
-                    {say('common.watched')}
+                    {t('common.watched')}
                   </Badge>
                 ) : null}
 
@@ -695,7 +691,7 @@ const ShowDialog = ({
 
               {detail?.nextEpisode === undefined || detail.nextEpisode === null ? null : (
                 <DialogHeadlinePart className="text-sm text-muted">
-                  {say('common.nextSSeasonNumberEEpisodeNumberAirDate', {
+                  {t('common.nextSSeasonNumberEEpisodeNumberAirDate', {
                     seasonNumber: detail.nextEpisode.seasonNumber.toString(),
                     episodeNumber: detail.nextEpisode.episodeNumber.toString(),
                     airDate: describeAirDate(detail.nextEpisode.airDate, today),
@@ -715,7 +711,7 @@ const ShowDialog = ({
             <DialogHeadlinePart className="flex flex-col gap-4 text-sm leading-relaxed">
               {(shown.genres ?? []).length === 0 ? null : (
                 <p>
-                  <span className="text-muted">{say('common.genres')}: </span>
+                  <span className="text-muted">{t('common.genres')}: </span>
                   <span className="text-text">{(shown.genres ?? []).slice(0, 3).join(', ')}</span>
                 </p>
               )}
@@ -736,26 +732,26 @@ const ShowDialog = ({
           <DialogSections isOpen className="flex flex-col gap-10 px-1 pb-8 pt-10 sm:px-2">
             <DialogSection>
               <header className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-lg font-semibold text-text">{say('common.episodes')}</h3>
+                <h3 className="text-lg font-semibold text-text">{t('common.episodes')}</h3>
 
                 <span className="flex flex-wrap items-center gap-2">
                   {!mayJoin || onTheWay.length === 0 ? null : (
                     <Button variant="secondary" loading={isJoining} onClick={join}>
-                      {say('common.iWantThisToo')}
+                      {t('common.iWantThisToo')}
                     </Button>
                   )}
 
                   {askForTheRest === null ? null : (
                     <Button variant="primary" onClick={askForTheRest}>
                       {isWholeSeasonToAskFor(inOrder, onTheWay, seasonShown)
-                        ? say('screens.missingEpisodeDialog.requestSeason')
-                        : say('screens.showDialog.requestTheRest')}
+                        ? t('screens.missingEpisodeDialog.requestSeason')
+                        : t('screens.showDialog.requestTheRest')}
                     </Button>
                   )}
 
                   {(onMarkWatched === undefined || shownEpisodes.length === 0) &&
                   chooseFrom.length < 2 ? null : (
-                    <ButtonGroup label={say('common.season')} variant="secondary">
+                    <ButtonGroup label={t('common.season')} variant="secondary">
                       {onMarkWatched === undefined || shownEpisodes.length === 0 ? null : (
                         <Button
                           variant="secondary"
@@ -767,11 +763,11 @@ const ShowDialog = ({
                         >
                           {isSeasonWatched
                             ? chooseFrom.length < 2
-                              ? say('screens.showDialog.markAllUnwatched')
-                              : say('common.markSeasonUnwatched')
+                              ? t('screens.showDialog.markAllUnwatched')
+                              : t('common.markSeasonUnwatched')
                             : chooseFrom.length < 2
-                              ? say('screens.showDialog.markAllWatched')
-                              : say('common.markSeasonWatched')}
+                              ? t('screens.showDialog.markAllWatched')
+                              : t('common.markSeasonWatched')}
                         </Button>
                       )}
 
@@ -789,7 +785,7 @@ const ShowDialog = ({
 
               {show !== null && asked.isError ? (
                 <ErrorState
-                  title={say('screens.showDialog.theEpisodesCouldNotBeRead')}
+                  title={t('screens.showDialog.theEpisodesCouldNotBeRead')}
                   size="compact"
                   tryingAgain={asked.isFetching}
                   onTryAgain={() => {
@@ -799,16 +795,16 @@ const ShowDialog = ({
               ) : isLoading ? (
                 <Spinner
                   center="area"
-                  label={say('screens.showDialog.readingTheEpisodes')}
+                  label={t('screens.showDialog.readingTheEpisodes')}
                   size="sm"
                 />
               ) : inOrder.length === 0 ? (
                 <p className="text-sm text-muted">
-                  {say('screens.showDialog.nothingHereYetEpisodesAppearAs')}
+                  {t('screens.showDialog.nothingHereYetEpisodesAppearAs')}
                 </p>
               ) : (
                 <SlidingList
-                  label={say('common.episodes')}
+                  label={t('common.episodes')}
                   items={inOrder}
                   keyOf={(row) => row.key}
                   renderItem={({ at, episode, listed, airs }) =>
@@ -939,7 +935,7 @@ const ShowDialog = ({
       />
 
       <Dialog
-        label={say('common.titleTheTrailer', { title: shown.title })}
+        label={t('common.titleTheTrailer', { title: shown.title })}
         open={isWatchingTrailer && trailerKey !== null}
         className="sm:w-[min(64rem,94vw)]"
         onOpenChange={(open) => {
@@ -951,7 +947,7 @@ const ShowDialog = ({
         <DialogContent>
           {trailerKey === null ? null : (
             <EmbeddedVideo
-              label={say('common.titleTheTrailer', { title: shown.title })}
+              label={t('common.titleTheTrailer', { title: shown.title })}
               src={catalogueTrailerUrl(trailerKey)}
             />
           )}

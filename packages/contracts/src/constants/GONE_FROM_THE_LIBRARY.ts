@@ -1,5 +1,5 @@
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
-const GONE_FROM_THE_LIBRARY = saying('common.noLongerInTheLibrary');
+const GONE_FROM_THE_LIBRARY = toMessage('common.noLongerInTheLibrary');
 
 export { GONE_FROM_THE_LIBRARY };

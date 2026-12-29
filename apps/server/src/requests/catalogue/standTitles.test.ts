@@ -1,4 +1,4 @@
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { describe, expect, it } from 'vitest';
 import { standTitles } from './standTitles';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
@@ -273,7 +273,7 @@ describe('standTitles', () => {
 
   it('marks a request whose title left the library', async () => {
     const [stood] = await standTitles([aTitle('film', '438631')], aLookup({}), [
-      aRequest({ state: 'failed', problem: saying('common.noLongerInTheLibrary') }),
+      aRequest({ state: 'failed', problem: toMessage('common.noLongerInTheLibrary') }),
     ]);
 
     expect(stood?.standing).toMatchObject({ requestState: 'failed', isGone: true });

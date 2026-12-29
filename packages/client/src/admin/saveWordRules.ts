@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { WordRule } from '@ValenceContracts/schemas/WordRule';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const RefusalSchema = z.object({ error: z.string() });
 
@@ -23,7 +23,7 @@ const saveWordRules = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: say('common.theServerCouldNotBeReached') };
+    return { problem: t('common.theServerCouldNotBeReached') };
   }
 
   if (response.ok) {
@@ -35,7 +35,7 @@ const saveWordRules = async (
   return {
     problem: refused.success
       ? refused.data.error
-      : say('common.theServerAnsweredStatus', { status: response.status.toString() }),
+      : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
   };
 };
 

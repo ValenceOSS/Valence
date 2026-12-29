@@ -2,7 +2,7 @@ import { motion, useReducedMotionConfig } from 'motion/react';
 import { CircleCheck as CircleCheckIcon } from '@keyline-icons/react';
 import { Icon } from '@ValenceUI/Icon';
 import { Spinner } from '@ValenceUI/Spinner';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SPINNER_LEAVES = { delay: 0.3, duration: 0.15 } as const;
 
@@ -24,7 +24,7 @@ const DoneMark = () => {
           animate={{ opacity: 0 }}
           transition={SPINNER_LEAVES}
         >
-          <Spinner size="sm" label={say('common.working')} />
+          <Spinner size="sm" label={t('common.working')} />
         </motion.span>
       )}
 

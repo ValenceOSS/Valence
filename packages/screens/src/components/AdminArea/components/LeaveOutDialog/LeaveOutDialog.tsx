@@ -14,7 +14,7 @@ import { failureOfThrown } from '@ValenceScreens/admin/failureOf';
 import { pathInLibrary } from '@ValenceScreens/components/AdminArea/pathInLibrary';
 import { LeaveOutFormSchema } from './LeaveOutFormSchema';
 import type { LeaveOutDialogProps } from './LeaveOutDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks before leaving a file or folder out of a library, and why, so its scans pass over it and
@@ -39,7 +39,7 @@ const LeaveOutDialog = ({ target, onClose }: LeaveOutDialogProps) => {
       return failure;
     }
 
-    notify.worked(say('screens.adminArea.leaveOutDialog.nameIsLeftOut', { name: target.name }));
+    notify.worked(t('screens.adminArea.leaveOutDialog.nameIsLeftOut', { name: target.name }));
     await cache.invalidateQueries({ queryKey: libraryQueries.leftOut(target.libraryId).queryKey });
     onClose();
 
@@ -48,8 +48,8 @@ const LeaveOutDialog = ({ target, onClose }: LeaveOutDialogProps) => {
   const { reset } = form;
   const title =
     target === null
-      ? say('common.leaveOutOfTheLibrary')
-      : say('screens.adminArea.leaveOutDialog.leaveNameOut', { name: target.name });
+      ? t('common.leaveOutOfTheLibrary')
+      : t('screens.adminArea.leaveOutDialog.leaveNameOut', { name: target.name });
 
   useEffect(() => {
     reset({ note: '' });
@@ -67,14 +67,14 @@ const LeaveOutDialog = ({ target, onClose }: LeaveOutDialogProps) => {
         <DialogContent className="flex flex-col gap-4">
           <p className="text-sm leading-relaxed text-text-muted">
             {target?.isFolder === true
-              ? say('screens.adminArea.leaveOutDialog.scansPassOverThisFolder')
-              : say('screens.adminArea.leaveOutDialog.scansPassOverThisFile')}
+              ? t('screens.adminArea.leaveOutDialog.scansPassOverThisFolder')
+              : t('screens.adminArea.leaveOutDialog.scansPassOverThisFile')}
           </p>
 
           <TextField
-            label={say('common.why')}
-            description={say('screens.adminArea.leaveOutDialog.shownBesideItInThe')}
-            placeholder={say('screens.adminArea.leaveOutDialog.breaksUpAnHourIn')}
+            label={t('common.why')}
+            description={t('screens.adminArea.leaveOutDialog.shownBesideItInThe')}
+            placeholder={t('screens.adminArea.leaveOutDialog.breaksUpAnHourIn')}
             {...form.text('note')}
           />
         </DialogContent>
@@ -83,7 +83,7 @@ const LeaveOutDialog = ({ target, onClose }: LeaveOutDialogProps) => {
           note={form.problem}
           dismiss={{ onChoose: onClose }}
           confirm={{
-            label: say('screens.importWizard.librariesStep.leaveItOut'),
+            label: t('screens.importWizard.librariesStep.leaveItOut'),
             isSubmit: true,
             isLoading: form.isSubmitting,
           }}

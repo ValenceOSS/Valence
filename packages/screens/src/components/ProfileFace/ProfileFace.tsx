@@ -4,7 +4,7 @@ import {
   Stroller as StrollerFilledIcon,
 } from '@keyline-icons/react/fill';
 import { profileAvatarUrl } from '@ValenceContracts/schemas/ViewerProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { TILE_CORNERS } from '@ValenceScreens/components/FaceCircle/TILE_CORNERS';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
@@ -59,7 +59,7 @@ const ProfileFace = ({
             side: hasPinMark ? 'end-[26%]' : '-end-[4%]',
             of: StrollerFilledIcon,
             tone: 'text-muted',
-            label: say('screens.profileFace.kidsProfile'),
+            label: t('screens.profileFace.kidsProfile'),
           },
         ]
       : []),
@@ -72,7 +72,7 @@ const ProfileFace = ({
               side: '-end-[4%]',
               of: LockOffFilledIcon,
               tone: 'text-warning',
-              label: say('screens.profileFace.pinSetupRequired'),
+              label: t('screens.profileFace.pinSetupRequired'),
             },
           ]
         : profile.hasPin
@@ -82,7 +82,7 @@ const ProfileFace = ({
                 side: '-end-[4%]',
                 of: LockFilledIcon,
                 tone: 'text-muted',
-                label: say('screens.whoIsWatching.hasAPin'),
+                label: t('screens.whoIsWatching.hasAPin'),
               },
             ]
           : []),

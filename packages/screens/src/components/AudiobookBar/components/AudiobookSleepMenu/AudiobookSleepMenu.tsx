@@ -9,8 +9,7 @@ import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { LISTENING_CHOICES } from '@ValenceClient/books/LISTENING_CHOICES';
 import type { AudiobookSleepMenuProps } from './AudiobookSleepMenu.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * When the book should fall asleep: off, after a number of minutes, or at the end of the chapter.
@@ -25,16 +24,16 @@ const AudiobookSleepMenu = ({ state, player }: AudiobookSleepMenuProps) => {
     sleep.kind === 'after' ? Math.max(Math.ceil((sleep.endsAtMs - Date.now()) / 60_000), 0) : 0;
 
   const choices = [
-    { id: 'off', label: say('common.off') },
+    { id: 'off', label: t('common.off') },
     ...LISTENING_CHOICES.sleepMinutes.map((minutes) => ({
       id: minutes.toString(),
-      label: say('screens.audiobookBar.audiobookPanel.inMinutesMinutes', {
+      label: t('screens.audiobookBar.audiobookPanel.inMinutesMinutes', {
         minutes: minutes.toString(),
       }),
     })),
     {
       id: 'endOfChapter',
-      label: say('screens.audiobookBar.audiobookPanel.atTheEndOfThisChapter'),
+      label: t('screens.audiobookBar.audiobookPanel.atTheEndOfThisChapter'),
     },
   ];
 
@@ -44,7 +43,7 @@ const AudiobookSleepMenu = ({ state, player }: AudiobookSleepMenuProps) => {
       size="sm"
       morph={false}
       tooltip={false}
-      aria-label={say('common.sleepTimer')}
+      aria-label={t('common.sleepTimer')}
       className={cn(
         'shrink-0 gap-1 px-2 text-xs font-semibold tabular-nums',
         sleep.kind === 'off' ? '' : 'text-text',
@@ -52,12 +51,12 @@ const AudiobookSleepMenu = ({ state, player }: AudiobookSleepMenuProps) => {
     >
       <Icon of={sleep.kind === 'off' ? MoonIcon : MoonFilledIcon} size={18} />
       {sleep.kind === 'after'
-        ? sayCount('common.count.minutesShort', minutesLeft)
+        ? t('common.count.minutesShort', { count: minutesLeft })
         : sleep.kind === 'endOfChapter'
-          ? say('common.endOfChapter')
+          ? t('common.endOfChapter')
           : null}
       <ButtonMenu align="end">
-        <DropdownGroup label={say('common.sleepTimer')}>
+        <DropdownGroup label={t('common.sleepTimer')}>
           <DropdownRadioGroup
             value={
               sleep.kind === 'off' ? 'off' : sleep.kind === 'endOfChapter' ? 'endOfChapter' : ''

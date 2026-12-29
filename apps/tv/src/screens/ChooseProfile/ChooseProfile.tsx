@@ -25,7 +25,7 @@ import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
 import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import type { ChooseProfileProps } from './ChooseProfile.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
@@ -245,7 +245,7 @@ const ChooseProfile = ({
                     <Text style={[styles.name, isFocused && styles.nameFocused]}>{item.name}</Text>
                     {item.needsAPin === true ? (
                       <Text style={styles.waitingNote}>
-                        {say('screens.profileFace.pinSetupRequired')}
+                        {t('screens.profileFace.pinSetupRequired')}
                       </Text>
                     ) : null}
                   </View>
@@ -260,7 +260,7 @@ const ChooseProfile = ({
         <FocusGuide isRemembering style={styles.across}>
           <Rising turn={1 + profiles.length}>
             <Button
-              label={say('common.signOut')}
+              label={t('common.signOut')}
               icon={LogOut}
               isIconAfter
               isPill
@@ -352,7 +352,7 @@ const ChooseProfile = ({
 
         <Rising turn={1}>
           <Text style={styles.heading}>
-            {step.kind === 'newPin' ? say('screens.whoIsWatching.choosePin') : profile.name}
+            {step.kind === 'newPin' ? t('screens.whoIsWatching.choosePin') : profile.name}
           </Text>
         </Rising>
 
@@ -364,7 +364,7 @@ const ChooseProfile = ({
           <Rising turn={2}>
             <Text style={styles.note}>
               {step.why ??
-                say('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name })}
+                t('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name })}
             </Text>
           </Rising>
         ) : null}
@@ -375,7 +375,7 @@ const ChooseProfile = ({
               <>
                 <TextField
                   key="password"
-                  label={say('common.password')}
+                  label={t('common.password')}
                   value={password}
                   onChange={(typed) => {
                     setProblem(null);
@@ -391,7 +391,7 @@ const ChooseProfile = ({
                 {problem === null ? null : <Text style={styles.problem}>{problem}</Text>}
 
                 <Button
-                  label={say('common.continue')}
+                  label={t('common.continue')}
                   variant="secondary"
                   isWide
                   isDisabled={password === ''}
@@ -404,10 +404,10 @@ const ChooseProfile = ({
               <>
                 <Text style={styles.note}>
                   {!isSettingAPin
-                    ? say('screens.whoIsWatching.pin')
+                    ? t('screens.whoIsWatching.pin')
                     : choosing.isAgain
-                      ? say('screens.whoIsWatching.typeThePinAgain')
-                      : say('screens.whoIsWatching.newPin')}
+                      ? t('screens.whoIsWatching.typeThePinAgain')
+                      : t('screens.whoIsWatching.newPin')}
                 </Text>
 
                 <PinPad
@@ -430,7 +430,7 @@ const ChooseProfile = ({
 
                 {choosing.isMismatched ? (
                   <Text style={styles.problem}>
-                    {say('screens.whoIsWatching.thosePinsDoNotMatch')}
+                    {t('screens.whoIsWatching.thosePinsDoNotMatch')}
                   </Text>
                 ) : null}
 
@@ -441,7 +441,7 @@ const ChooseProfile = ({
             {step.kind === 'pin' ? (
               <FocusGuide isRemembering style={styles.across}>
                 <Button
-                  label={say('screens.whoIsWatching.forgotThePin')}
+                  label={t('screens.whoIsWatching.forgotThePin')}
                   isPill
                   variant="soft"
                   onPress={() => {
@@ -458,7 +458,7 @@ const ChooseProfile = ({
       <FocusGuide isRemembering style={styles.across}>
         <Rising turn={4}>
           <Button
-            label={say('common.somebodyElse')}
+            label={t('common.somebodyElse')}
             icon={ChevronLeft}
             isIconAfter
             isPill

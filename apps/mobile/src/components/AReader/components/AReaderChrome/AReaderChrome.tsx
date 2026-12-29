@@ -14,7 +14,7 @@ import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { readerBarLook } from '@ValenceMobile/components/AReader/readerBarLook';
 import type { AReaderChromeProps } from './AReaderChrome.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const BAR = 52;
 
@@ -135,7 +135,7 @@ const AReaderChrome = ({
         {isFrosted ? <ABlur isDark /> : null}
         <View style={[styles.bar, readerBarLook(paper, ink, isDarkPage)]}>
           <View style={[styles.side, mark === undefined ? null : { width: SIDE_WITH_MARK }]}>
-            <AReaderControl label={say('common.back')} onPress={onBack}>
+            <AReaderControl label={t('common.back')} onPress={onBack}>
               <Icon of={ChevronLeft} size={22} colour={ink} />
             </AReaderControl>
           </View>
@@ -154,15 +154,13 @@ const AReaderChrome = ({
           >
             {mark === undefined ? null : (
               <AReaderControl
-                label={
-                  mark.isMarked ? say('common.removeBookmark') : say('common.bookmarkThisPage')
-                }
+                label={mark.isMarked ? t('common.removeBookmark') : t('common.bookmarkThisPage')}
                 onPress={mark.onMark}
               >
                 <Icon of={mark.isMarked ? BookmarkFilled : Bookmark} size={22} colour={ink} />
               </AReaderControl>
             )}
-            <AReaderControl label={say('common.contentsAndSettings')} onPress={onPanel}>
+            <AReaderControl label={t('common.contentsAndSettings')} onPress={onPanel}>
               <Icon of={SlidersHorizontal} size={22} colour={ink} />
             </AReaderControl>
           </View>

@@ -1,5 +1,6 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { saying } from '@ValenceI18n/saying';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { t } from '@ValenceI18n/t';
 import { randomUUID } from 'node:crypto';
 import { isImageSubtitle } from '@ValenceCore/functions/isImageSubtitle';
 import { selectAudioStream } from '@ValenceCore/functions/describeTrack';
@@ -23,7 +24,6 @@ import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
 import type { Download, DownloadQuality, Holding } from '@ValenceContracts/schemas/Download';
 import type { DownloadOffer, DownloadService, FollowedDownload } from './DownloadService';
 import type { MediaForDownload } from './MediaForDownload';
-import { say } from '@ValenceI18n/say';
 
 const DOWNLOAD_NAME = 'download.mp4';
 
@@ -207,7 +207,7 @@ const createDownloadService = ({
   const describe = async (row: typeof preparedDownload.$inferSelect): Promise<Download> =>
     asDownload(
       row,
-      (await media.titleOf(row.mediaItemId)) ?? say('common.something'),
+      (await media.titleOf(row.mediaItemId)) ?? t('common.something'),
       await media.seriesOf(row.mediaItemId),
     );
 
@@ -225,12 +225,12 @@ const createDownloadService = ({
     }
 
     if (bytes > originalBytes) {
-      return say('server.downloads.downloadService.biggerThanTheOriginal');
+      return t('server.downloads.downloadService.biggerThanTheOriginal');
     }
 
     return savesEnough(bytes, originalBytes)
       ? compareToOriginal(bytes, originalBytes)
-      : say('common.aboutTheSameSizeAsThe');
+      : t('common.aboutTheSameSizeAsThe');
   };
 
   /**
@@ -360,8 +360,8 @@ const createDownloadService = ({
       const refused = typeof file === 'string';
       const refusal =
         typeof file === 'string'
-          ? saying('server.downloads.downloadService.theMediaServiceWouldNotStart', {
-              reason: sayVerbatim(file),
+          ? toMessage('server.downloads.downloadService.theMediaServiceWouldNotStart', {
+              reason: verbatimMessage(file),
             })
           : null;
 
@@ -548,14 +548,14 @@ const createDownloadService = ({
           asked === null || file === null
             ? {
                 state: 'failed',
-                failure: saying('server.downloads.downloadService.itIsNoLongerInThe'),
+                failure: toMessage('server.downloads.downloadService.itIsNoLongerInThe'),
                 bytesPerSecond: null,
                 secondsLeft: null,
               }
             : problem !== null
               ? {
                   state: 'failed',
-                  failure: saying(
+                  failure: toMessage(
                     'server.downloads.downloadService.theMediaServiceCouldNotPrepare',
                   ),
                   bytesPerSecond: null,
@@ -594,7 +594,7 @@ const createDownloadService = ({
             accountId,
             download: await describe(updated),
             isNowReady: updated.state === 'ready',
-            problem: problem === null ? null : sayVerbatim(problem),
+            problem: problem === null ? null : verbatimMessage(problem),
           });
         }
       }
@@ -629,7 +629,7 @@ const createDownloadService = ({
 
       return file === null
         ? null
-        : { file, title: (await media.titleOf(row.mediaItemId)) ?? say('common.download') };
+        : { file, title: (await media.titleOf(row.mediaItemId)) ?? t('common.download') };
     },
 
     forget: async (profileId, id) => {

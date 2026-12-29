@@ -24,68 +24,68 @@ import {
 import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { useProfileSetting } from '@ValenceScreens/profiles/useProfileSetting';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const STATUS_CHOICES = [
-  { id: 'valence', label: say('common.valence') },
-  { id: 'title', label: say('common.title') },
+  { id: 'valence', label: t('common.valence') },
+  { id: 'title', label: t('common.title') },
 ] as const;
 
 const LOGO_CHOICES = [
-  { id: 'light', label: say('common.light'), logo: 'light', showsDevLogo: false },
-  { id: 'dark', label: say('common.dark'), logo: 'dark', showsDevLogo: false },
+  { id: 'light', label: t('common.light'), logo: 'light', showsDevLogo: false },
+  { id: 'dark', label: t('common.dark'), logo: 'dark', showsDevLogo: false },
   {
     id: 'devLight',
-    label: say('screens.discordSettings.devLight'),
+    label: t('screens.discordSettings.devLight'),
     logo: 'light',
     showsDevLogo: true,
   },
   {
     id: 'devDark',
-    label: say('screens.discordSettings.devDark'),
+    label: t('screens.discordSettings.devDark'),
     logo: 'dark',
     showsDevLogo: true,
   },
 ] as const;
 
 const TIME_CHOICES = [
-  { id: 'remaining', label: say('common.timeLeft') },
-  { id: 'elapsed', label: say('screens.discordSettings.timeElapsed') },
+  { id: 'remaining', label: t('common.timeLeft') },
+  { id: 'elapsed', label: t('screens.discordSettings.timeElapsed') },
 ] as const;
 
 const HOW_IT_LOOKS = [
   {
     key: 'showsArtwork',
-    title: say('common.artwork'),
-    description: say('screens.discordSettings.showsThePosterOrAlbumCover'),
+    title: t('common.artwork'),
+    description: t('screens.discordSettings.showsThePosterOrAlbumCover'),
   },
   {
     key: 'showsWhilePaused',
-    title: say('screens.discordSettings.whilePaused'),
-    description: say('screens.discordSettings.keepsShowingWhatYouRePlaying'),
+    title: t('screens.discordSettings.whilePaused'),
+    description: t('screens.discordSettings.keepsShowingWhatYouRePlaying'),
   },
   {
     key: 'showsBrowsing',
-    title: say('screens.discordSettings.whileBrowsing'),
-    description: say('screens.discordSettings.showsThatValenceIsOpenWhile'),
+    title: t('screens.discordSettings.whileBrowsing'),
+    description: t('screens.discordSettings.showsThatValenceIsOpenWhile'),
   },
   {
     key: 'showsTmdbLink',
-    title: say('screens.discordSettings.tmdbButton'),
-    description: say('screens.discordSettings.addsAButtonThatOpensThe'),
+    title: t('screens.discordSettings.tmdbButton'),
+    description: t('screens.discordSettings.addsAButtonThatOpensThe'),
   },
   {
     key: 'showsPartySize',
-    title: say('screens.discordSettings.watchPartySize'),
-    description: say('screens.discordSettings.showsHowManyPeopleAreWatching'),
+    title: t('screens.discordSettings.watchPartySize'),
+    description: t('screens.discordSettings.showsHowManyPeopleAreWatching'),
   },
 ] as const;
 
 const WHAT_IS_SHOWN = [
-  { key: 'sharesFilms', title: say('common.films'), kind: 'movies' },
-  { key: 'sharesShows', title: say('common.shows'), kind: 'shows' },
-  { key: 'sharesAnime', title: say('common.anime'), kind: 'anime' },
-  { key: 'sharesMusic', title: say('common.music'), kind: 'music' },
+  { key: 'sharesFilms', title: t('common.films'), kind: 'movies' },
+  { key: 'sharesShows', title: t('common.shows'), kind: 'shows' },
+  { key: 'sharesAnime', title: t('common.anime'), kind: 'anime' },
+  { key: 'sharesMusic', title: t('common.music'), kind: 'music' },
 ] as const satisfies readonly { key: string; title: string; kind: LibraryKind }[];
 
 /**
@@ -127,14 +127,14 @@ const DiscordSettings = () => {
     <>
       {!isShown ? null : <DiscordPreview settings={presence} />}
 
-      <Card title={say('screens.adminArea.webhookFields.discord')} padding="none">
+      <Card title={t('screens.adminArea.webhookFields.discord')} padding="none">
         <List inset>
           <ListRow
-            title={say('screens.accountArea.profileSettings.showWhatIAmPlayingOn')}
-            description={say('screens.accountArea.profileSettings.theTitleAndTheSeriesAnd')}
+            title={t('screens.accountArea.profileSettings.showWhatIAmPlayingOn')}
+            description={t('screens.accountArea.profileSettings.theTitleAndTheSeriesAnd')}
           >
             <Switch
-              label={say('screens.accountArea.profileSettings.showWhatIAmPlayingOn')}
+              label={t('screens.accountArea.profileSettings.showWhatIAmPlayingOn')}
               hideLabel
               checked={isShown}
               disabled={profile === null}
@@ -147,14 +147,12 @@ const DiscordSettings = () => {
           {!isShown ? null : (
             <>
               <ListRow
-                title={say('common.status')}
-                description={say(
-                  'screens.discordSettings.showsValenceOrTheTitleOfWhatYoureWatching',
-                )}
+                title={t('common.status')}
+                description={t('screens.discordSettings.showsValenceOrTheTitleOfWhatYoureWatching')}
               >
                 <ToggleGroup
                   size="sm"
-                  label={say('common.status')}
+                  label={t('common.status')}
                   value={presence.statusShows}
                   onValueChange={(chosen) => {
                     change({
@@ -171,12 +169,12 @@ const DiscordSettings = () => {
               </ListRow>
 
               <ListGroup
-                title={say('screens.adminArea.artworkPicker.logo')}
-                description={say('screens.discordSettings.theValenceLogoShownOnYour')}
+                title={t('screens.adminArea.artworkPicker.logo')}
+                description={t('screens.discordSettings.theValenceLogoShownOnYour')}
               >
                 <RadioGroup
                   look="tiles"
-                  label={say('screens.adminArea.artworkPicker.logo')}
+                  label={t('screens.adminArea.artworkPicker.logo')}
                   hideLabel
                   value={
                     logosOffered.find(
@@ -209,12 +207,12 @@ const DiscordSettings = () => {
               </ListGroup>
 
               <ListRow
-                title={say('common.time')}
-                description={say('screens.discordSettings.countsDownTheTimeLeftOr')}
+                title={t('common.time')}
+                description={t('screens.discordSettings.countsDownTheTimeLeftOr')}
               >
                 <ToggleGroup
                   size="sm"
-                  label={say('common.time')}
+                  label={t('common.time')}
                   value={presence.time}
                   onValueChange={(chosen) => {
                     change({ time: DiscordPresenceSchema.shape.time.parse(chosen) });
@@ -247,11 +245,11 @@ const DiscordSettings = () => {
 
       {!isShown ? null : (
         <Card
-          title={say('common.whatToShow')}
+          title={t('common.whatToShow')}
           actions={
             <PanelCardInfo
-              label={say('common.aboutName', { name: say('common.whatToShow') })}
-              detail={say('screens.discordSettings.choosesWhatCanAppearInYour')}
+              label={t('common.aboutName', { name: t('common.whatToShow') })}
+              detail={t('screens.discordSettings.choosesWhatCanAppearInYour')}
             />
           }
           padding="none"

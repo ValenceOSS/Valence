@@ -1,7 +1,7 @@
 import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import type { MissingSongListProps } from './MissingSongList.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Lists songs not in the library to be asked for one by one: each with its cover, its artist and
@@ -26,7 +26,7 @@ const MissingSongList = ({ songs, leftOut, isAsking, onToggle }: MissingSongList
         </span>
 
         <Switch
-          label={say('common.requestTitle', { title: song.title })}
+          label={t('common.requestTitle', { title: song.title })}
           hideLabel
           checked={!leftOut.has(key)}
           disabled={isAsking}

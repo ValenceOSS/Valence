@@ -14,7 +14,7 @@ import { reachInWords } from '@ValenceClient/profiles/reachInWords';
 import type { LibraryReach } from '@ValenceContracts/schemas/LibraryAccess';
 import { AGE_CHOICES } from '@ValenceClient/profiles/AGE_CHOICES';
 import type { LibraryReachListProps } from './LibraryReachList.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NOTHING_CHANGING: ReadonlySet<string> = new Set();
 
@@ -72,7 +72,7 @@ const LibraryReachList = <Shelf extends LibraryReach>({
           variant="ghost"
           size="sm"
           tooltip={false}
-          aria-label={say('screens.libraryReachList.whatNameCanWatchInLibrary', {
+          aria-label={t('screens.libraryReachList.whatNameCanWatchInLibrary', {
             name: whose,
             library: shelf.name,
           })}
@@ -82,7 +82,7 @@ const LibraryReachList = <Shelf extends LibraryReach>({
           <Icon of={ChevronsUpDownIcon} size={14} />
 
           <ButtonMenu align="end">
-            <DropdownGroup label={say('common.access')}>
+            <DropdownGroup label={t('common.access')}>
               <DropdownRadioGroup
                 value={
                   !shelf.mayView
@@ -107,8 +107,8 @@ const LibraryReachList = <Shelf extends LibraryReach>({
                 {[
                   {
                     id: NO_ACCESS,
-                    label: say('screens.libraryReachList.noAccess'),
-                    detail: say('screens.libraryReachList.nothingInThisLibrary'),
+                    label: t('screens.libraryReachList.noAccess'),
+                    detail: t('screens.libraryReachList.nothingInThisLibrary'),
                   },
                   ...agesFor(shelf),
                 ].map((choice) => (
@@ -125,7 +125,7 @@ const LibraryReachList = <Shelf extends LibraryReach>({
             </DropdownGroup>
 
             {!shelf.mayView || shelf.maximumAge === null ? null : (
-              <DropdownGroup label={say('screens.libraryReachList.unratedTitles')}>
+              <DropdownGroup label={t('screens.libraryReachList.unratedTitles')}>
                 <DropdownCheckboxItem
                   checked={shelf.allowsUnrated}
                   onCheckedChange={(isChosen: boolean) => {
@@ -135,7 +135,7 @@ const LibraryReachList = <Shelf extends LibraryReach>({
                     });
                   }}
                 >
-                  {say('common.allowUnrated')}
+                  {t('common.allowUnrated')}
                 </DropdownCheckboxItem>
               </DropdownGroup>
             )}
@@ -147,7 +147,7 @@ const LibraryReachList = <Shelf extends LibraryReach>({
 
   if (shelves.length === 0) {
     return (
-      <EmptyState icon={FolderIcon} title={say('common.thereAreNoLibrariesYet')} size="compact" />
+      <EmptyState icon={FolderIcon} title={t('common.thereAreNoLibrariesYet')} size="compact" />
     );
   }
 
@@ -167,11 +167,11 @@ const LibraryReachList = <Shelf extends LibraryReach>({
       {own.length === 0 ? null : servers.length === 0 ? (
         list(own)
       ) : (
-        <section aria-label={say('common.thisServer')}>
+        <section aria-label={t('common.thisServer')}>
           <ListHeading>
             <span className="flex items-center gap-2">
               {hereFace}
-              {say('common.thisServer')}
+              {t('common.thisServer')}
             </span>
           </ListHeading>
 
@@ -182,13 +182,13 @@ const LibraryReachList = <Shelf extends LibraryReach>({
       {servers.map((server, at) => (
         <section
           key={server.id}
-          aria-label={say('common.fromName', { name: server.name })}
+          aria-label={t('common.fromName', { name: server.name })}
           className={at === 0 && own.length === 0 ? undefined : 'mt-4'}
         >
           <ListHeading>
             <span className="flex items-center gap-2">
               {server.face}
-              {say('common.fromName', { name: server.name })}
+              {t('common.fromName', { name: server.name })}
             </span>
           </ListHeading>
 

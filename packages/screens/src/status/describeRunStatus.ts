@@ -1,6 +1,6 @@
 import type { StatusTone } from '@ValenceClient/status/StatusTone';
 import type { JobRunRecord } from '@ValenceContracts/schemas/JobRun';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { describeJobStatus } from '@ValenceScreens/status/describeJobStatus';
 
 /**
@@ -16,7 +16,7 @@ const describeRunStatus = (
   const issues = run.issueCount ?? 0;
 
   return run.status === 'completed' && issues > 0
-    ? { label: sayCount('screens.status.doneWithIssues', issues), tone: 'warning' }
+    ? { label: t('screens.status.doneWithIssues', { count: issues }), tone: 'warning' }
     : describeJobStatus(run.status);
 };
 

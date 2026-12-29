@@ -1,6 +1,6 @@
 import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
 import { SkeletonTile } from './components/SkeletonTile/SkeletonTile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { SearchSkeletonsProps, SkeletonKind } from './SearchSkeletons.types';
 
 const TILES = Array.from({ length: 12 }, (_, index) => index);
@@ -9,23 +9,23 @@ const LOOKS: Record<
   SkeletonKind,
   { title: string; cards: 'poster' | 'wide' | 'person'; cover: string; isRound?: boolean }
 > = {
-  films: { title: say('common.films'), cards: 'poster', cover: 'aspect-[2/3] w-full' },
-  shows: { title: say('common.shows'), cards: 'poster', cover: 'aspect-[2/3] w-full' },
-  books: { title: say('common.books'), cards: 'poster', cover: 'aspect-[2/3] w-full' },
+  films: { title: t('common.films'), cards: 'poster', cover: 'aspect-[2/3] w-full' },
+  shows: { title: t('common.shows'), cards: 'poster', cover: 'aspect-[2/3] w-full' },
+  books: { title: t('common.books'), cards: 'poster', cover: 'aspect-[2/3] w-full' },
   audiobooks: {
-    title: say('screens.adminArea.cataloguePanel.audiobooks'),
+    title: t('screens.adminArea.cataloguePanel.audiobooks'),
     cards: 'wide',
     cover: 'aspect-square w-full',
   },
   artists: {
-    title: say('common.artists'),
+    title: t('common.artists'),
     cards: 'poster',
     cover: 'aspect-square w-full',
     isRound: true,
   },
-  albums: { title: say('common.albums'), cards: 'poster', cover: 'aspect-square w-full' },
+  albums: { title: t('common.albums'), cards: 'poster', cover: 'aspect-square w-full' },
   people: {
-    title: say('common.people'),
+    title: t('common.people'),
     cards: 'person',
     cover: 'aspect-square w-full',
     isRound: true,
@@ -43,7 +43,7 @@ const LOOKS: Record<
  *   that are headed as movies.
  */
 const SearchSkeletons = ({ kinds, titles }: SearchSkeletonsProps) => (
-  <div role="status" aria-label={say('common.searching')} className="flex flex-col gap-8">
+  <div role="status" aria-label={t('common.searching')} className="flex flex-col gap-8">
     {kinds.map((kind) => {
       const look = LOOKS[kind];
 

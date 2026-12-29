@@ -29,31 +29,31 @@ import { WelcomeToValence } from '@ValenceScreens/components/WelcomeToValence/We
 import { whatIsWrongWithTheName } from './whatIsWrongWithTheName';
 import type { FaceChoice } from '@ValenceScreens/components/FaceEditor/FaceEditor.types';
 import type { HouseholdOnboardingProps } from './HouseholdOnboarding.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const STEPS = ['name', 'picture', 'people', 'passkey'] as const;
 
 const LABELS = {
-  name: say('common.name'),
-  picture: say('common.picture'),
-  people: say('common.profiles'),
-  passkey: say('screens.householdOnboarding.passkey'),
+  name: t('common.name'),
+  picture: t('common.picture'),
+  people: t('common.profiles'),
+  passkey: t('screens.householdOnboarding.passkey'),
 };
 
 const TITLE =
   'text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text';
 
 const SAYS = {
-  name: say('screens.householdOnboarding.everybodyWhoWatchesHereSharesThis'),
-  picture: say('screens.householdOnboarding.giveTheHouseholdAPictureOr'),
-  people: say('screens.householdOnboarding.whoElseWatchesHere'),
+  name: t('screens.householdOnboarding.everybodyWhoWatchesHereSharesThis'),
+  picture: t('screens.householdOnboarding.giveTheHouseholdAPictureOr'),
+  people: t('screens.householdOnboarding.whoElseWatchesHere'),
 };
 
 const PASSKEY_SAYS = {
-  reading: say('screens.householdOnboarding.aPasskeyIsOptional'),
-  mayAddAPasskey: say('screens.householdOnboarding.aPasskeyIsOptional'),
-  hasPasskey: say('screens.householdOnboarding.youHaveAPasskeyForThisAccount'),
-  needsAWayIn: say('screens.householdOnboarding.yourAccountHasNoPasswordOrPasskey'),
+  reading: t('screens.householdOnboarding.aPasskeyIsOptional'),
+  mayAddAPasskey: t('screens.householdOnboarding.aPasskeyIsOptional'),
+  hasPasskey: t('screens.householdOnboarding.youHaveAPasskeyForThisAccount'),
+  needsAWayIn: t('screens.householdOnboarding.yourAccountHasNoPasswordOrPasskey'),
 };
 
 /**
@@ -126,7 +126,7 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
     setIsSaving(false);
 
     if (saved === null) {
-      setWrong(say('screens.householdOnboarding.thatNameCouldNotBeSaved'));
+      setWrong(t('screens.householdOnboarding.thatNameCouldNotBeSaved'));
 
       return;
     }
@@ -207,16 +207,16 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
 
       <div className="mt-auto flex w-full max-w-md flex-col items-start gap-6 pt-16">
         <Stepper
-          label={say('screens.householdOnboarding.settingUp')}
+          label={t('screens.householdOnboarding.settingUp')}
           steps={STEPS.map((value) => ({ value, label: LABELS[value] }))}
           current={step}
           shape="bar"
-          stepText={(number, total) => say('common.stepNumberOfTotal', { number, total })}
+          stepText={(number, total) => t('common.stepNumberOfTotal', { number, total })}
           className="w-full"
         />
 
         <header className="flex flex-col gap-3">
-          <h1 className={TITLE}>{say('server.email.composeLinkEmail.setUpYourAccount')}</h1>
+          <h1 className={TITLE}>{t('server.email.composeLinkEmail.setUpYourAccount')}</h1>
 
           <p className="text-base text-muted">
             {step === 'passkey' ? PASSKEY_SAYS[standing] : SAYS[step]}
@@ -243,8 +243,8 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
                 }}
               >
                 <Field
-                  label={say('screens.accountArea.profileSettings.displayName')}
-                  description={say(
+                  label={t('screens.accountArea.profileSettings.displayName')}
+                  description={t(
                     'screens.householdOnboarding.yoursYourFamilysWhateverTheTelevision',
                   )}
                   className="w-full"
@@ -267,7 +267,7 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
                   morph={false}
                   loading={isSaving}
                 >
-                  {say('common.continue')}
+                  {t('common.continue')}
                 </Button>
               </form>
             ) : null}
@@ -306,8 +306,8 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
                     }}
                   >
                     {face === null
-                      ? say('common.chooseAPicture')
-                      : say('screens.householdOnboarding.pickAnother')}
+                      ? t('common.chooseAPicture')
+                      : t('screens.householdOnboarding.pickAnother')}
                   </Button>
 
                   <Button
@@ -320,7 +320,7 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
                       goTo('people');
                     }}
                   >
-                    {face === null ? say('common.notNow') : say('common.continue')}
+                    {face === null ? t('common.notNow') : t('common.continue')}
                   </Button>
                 </div>
 
@@ -369,7 +369,7 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
               goTo(STEPS[at - 1] ?? 'name');
             }}
           >
-            {say('common.back')}
+            {t('common.back')}
           </Button>
         )}
       </div>

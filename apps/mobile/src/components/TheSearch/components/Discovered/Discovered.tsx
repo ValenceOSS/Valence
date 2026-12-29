@@ -10,7 +10,7 @@ import { ADiscoverHero } from '@ValenceMobile/components/TheSearch/components/AD
 import { AStudiosRail } from '@ValenceMobile/components/TheSearch/components/AStudiosRail/AStudiosRail';
 import { discoverHeroTitles } from '@ValenceClient/requests/discoverHeroTitles';
 import type { DiscoveredProps } from './Discovered.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const STUDIOS_AFTER = 1;
@@ -30,7 +30,7 @@ const DiscoveredSection = ({ onAsk, onSeeAll }: DiscoveredProps) => {
   }
 
   if (discovered.isError) {
-    return <Words tone="danger">{say('common.thatCouldNotBeRead')}</Words>;
+    return <Words tone="danger">{t('common.thatCouldNotBeRead')}</Words>;
   }
 
   const shelves = discovered.data.shelves.filter((shelf) => shelf.titles.length > 0);

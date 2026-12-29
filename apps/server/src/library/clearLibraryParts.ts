@@ -1,5 +1,5 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { previewRequestFor } from './previewRequestFor';
 import type { LibraryPart } from '@ValenceContracts/schemas/LibraryPart';
 import type { PreviewQuality } from '@ValenceContracts/schemas/PreviewQuality';
@@ -33,7 +33,7 @@ type ClearLibraryPartsOptions = {
   };
   quality: PreviewQuality;
   trickplay: { intervalSeconds: number; tileWidth: number; columns: number; rows: number };
-  onProblem?: (what: string, reason: Said) => void;
+  onProblem?: (what: string, reason: Message) => void;
   onProgress?: (done: number, total: number) => Promise<void> | void;
   isCancelled?: () => Promise<boolean> | boolean;
 };
@@ -131,7 +131,7 @@ const clearLibraryParts = async ({
           : images.forget(where);
 
       await forgotten.catch((error: Error) => {
-        onProblem?.(where, sayVerbatim(describeFailure(error)));
+        onProblem?.(where, verbatimMessage(describeFailure(error)));
       });
     }
 

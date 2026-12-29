@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { RecordStore } from '@ValenceRequests/stores/RecordStore';
 
 type BlockedReleaseRecord = {
@@ -7,7 +7,7 @@ type BlockedReleaseRecord = {
   title: string;
   infoHash: string | null;
   indexerId: string | null;
-  reason: Said;
+  reason: Message;
   at: string;
 };
 

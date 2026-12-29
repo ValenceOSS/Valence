@@ -10,7 +10,7 @@ import { partsOfDownload } from '@ValenceTv/requests/partsOfDownload';
 import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { RequestCardProps } from './RequestCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SHADOW_REACH = 12;
@@ -43,7 +43,7 @@ const RequestCard = ({
   const where =
     going === null
       ? (standing?.label ?? '')
-      : `${standing?.label ?? say('common.downloading')} · ${partsOfDownload(going).percent}`;
+      : `${standing?.label ?? t('common.downloading')} · ${partsOfDownload(going).percent}`;
 
   const poster = useMemo(
     () => (

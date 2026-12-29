@@ -13,7 +13,7 @@ import { DialogFootBlur } from './components/DialogFootBlur/DialogFootBlur';
 import { useHeldWhileClosing } from './useHeldWhileClosing';
 import { useSheetDrag } from './useSheetDrag';
 import { Button } from '@ValenceUI/Button';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { DialogProps, DialogSize } from './Dialog.types';
 
 const OVERLAY_MOTION = [
@@ -352,7 +352,7 @@ const Dialog = ({
                     <Button
                       variant="bare"
                       size="none"
-                      label={say('common.close')}
+                      label={t('common.close')}
                       hasTooltip={false}
                       {...pull}
                       className="group/grabber flex h-5 w-24 cursor-grab touch-none items-center justify-center active:cursor-grabbing"

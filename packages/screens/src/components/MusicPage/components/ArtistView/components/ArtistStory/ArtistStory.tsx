@@ -4,7 +4,7 @@ import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import type { ArtistStoryProps } from './ArtistStory.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What an artist's page says about them beyond their songs: who they are, in full, from the
@@ -22,7 +22,7 @@ const ArtistStory = ({ artistId, name }: ArtistStoryProps) => {
   if (story.isPending) {
     return (
       <div className={`flex justify-center py-6 ${MUSIC_LANES.tracks}`}>
-        <Spinner label={say('common.aboutName', { name })} />
+        <Spinner label={t('common.aboutName', { name })} />
       </div>
     );
   }
@@ -35,17 +35,17 @@ const ArtistStory = ({ artistId, name }: ArtistStoryProps) => {
 
   return (
     <section
-      aria-label={say('common.aboutName', { name })}
+      aria-label={t('common.aboutName', { name })}
       className={`flex flex-col gap-3 ${MUSIC_LANES.tracks}`}
     >
-      <h2 className="px-3 text-lg font-semibold tracking-tight text-text">{say('common.about')}</h2>
+      <h2 className="px-3 text-lg font-semibold tracking-tight text-text">{t('common.about')}</h2>
       <div className="flex max-w-3xl flex-col gap-2 px-3">
         <p className="whitespace-pre-line font-body text-[0.9375rem] leading-relaxed text-muted">
           {bio}
         </p>
         {sourceUrl === null ? null : (
           <Link href={sourceUrl} look="muted" className="w-fit font-body text-xs">
-            {say('common.fromWikipedia')}
+            {t('common.fromWikipedia')}
           </Link>
         )}
       </div>

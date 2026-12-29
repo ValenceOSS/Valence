@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type {
   ConnectMediaImport,
   CreateImportLibraries,
@@ -34,7 +34,7 @@ import { touchesServerFolder } from '@ValenceServer/library/touchesServerFolder'
 import type { ImportServices } from './ImportServices';
 import type { StoredImportRun, StoredImportSource } from './ImportRecords';
 
-type Refused = { kind: 'refused'; reason: Said };
+type Refused = { kind: 'refused'; reason: Message };
 
 const LIBRARY_LINK = 'library';
 
@@ -44,10 +44,10 @@ const LIBRARY_LINK = 'library';
  * @param error - What was thrown.
  * @returns Its words.
  */
-const reasonOf = (error: Error | null): Said =>
+const reasonOf = (error: Error | null): Message =>
   error instanceof SourceFailure
-    ? error.said
-    : saying('server.imports.importService.somethingWentWrongReadingTheSource');
+    ? error.translatable
+    : toMessage('server.imports.importService.somethingWentWrongReadingTheSource');
 
 /**
  * A source as an administrator's browser sees it, which never includes its key.
@@ -321,7 +321,7 @@ const createImportService = (services: ImportServices) => {
       if (!libraries.some((library) => library.id === asked.libraryId)) {
         return {
           kind: 'refused',
-          reason: saying('server.imports.importService.thatLibraryIsNotInValence'),
+          reason: toMessage('server.imports.importService.thatLibraryIsNotInValence'),
         };
       }
 
@@ -367,7 +367,9 @@ const createImportService = (services: ImportServices) => {
             sourcePath: wanted.sourcePath,
             libraryId: null,
             jobId: null,
-            problem: saying('server.imports.importService.valenceCannotSeeAFolderAtPath', { path }),
+            problem: toMessage('server.imports.importService.valenceCannotSeeAFolderAtPath', {
+              path,
+            }),
           });
 
           continue;

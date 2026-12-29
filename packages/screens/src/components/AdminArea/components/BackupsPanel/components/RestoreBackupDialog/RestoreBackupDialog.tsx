@@ -4,7 +4,7 @@ import { DialogFooter } from '@ValenceUI/DialogFooter';
 import { DialogTitle } from '@ValenceUI/DialogTitle';
 import { CopyableAddress } from '@ValenceScreens/components/CopyableAddress/CopyableAddress';
 import { DOCKER_COMMANDS } from '@ValenceScreens/admin/DOCKER_COMMANDS';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { RestoreBackupDialogProps } from './RestoreBackupDialog.types';
 
 /**
@@ -18,39 +18,39 @@ import type { RestoreBackupDialogProps } from './RestoreBackupDialog.types';
  */
 const RestoreBackupDialog = ({ backup, restoreCommand, onClose }: RestoreBackupDialogProps) => (
   <Dialog
-    label={say('screens.adminArea.restoreBackupDialog.putThisBackupBack')}
+    label={t('screens.adminArea.restoreBackupDialog.putThisBackupBack')}
     isOpen={backup !== null}
     onClose={onClose}
     className="sm:w-[min(36rem,92vw)]"
   >
     <DialogTitle
-      title={say('screens.adminArea.restoreBackupDialog.putThisBackupBack')}
-      detail={say('screens.adminArea.restoreBackupDialog.everythingWrittenSinceItWasTaken')}
+      title={t('screens.adminArea.restoreBackupDialog.putThisBackupBack')}
+      detail={t('screens.adminArea.restoreBackupDialog.everythingWrittenSinceItWasTaken')}
     />
 
     <DialogContent>
       <ol className="flex flex-col gap-3">
         <li>
           <CopyableAddress
-            title={say('screens.adminArea.restoreBackupDialog.stopValence')}
-            detail={say('screens.adminArea.restoreBackupDialog.theDatabaseCannotBeReplaced')}
+            title={t('screens.adminArea.restoreBackupDialog.stopValence')}
+            detail={t('screens.adminArea.restoreBackupDialog.theDatabaseCannotBeReplaced')}
             address={DOCKER_COMMANDS.stop}
           />
         </li>
         <li>
           <CopyableAddress
-            title={say('screens.adminArea.restoreBackupDialog.putTheCopyBack')}
-            detail={say('screens.adminArea.restoreBackupDialog.runThisBesideYourComposeFile')}
+            title={t('screens.adminArea.restoreBackupDialog.putTheCopyBack')}
+            detail={t('screens.adminArea.restoreBackupDialog.runThisBesideYourComposeFile')}
             address={`${restoreCommand} ${backup?.name ?? ''}`}
           />
         </li>
         <li>
           <CopyableAddress
-            title={say('screens.adminArea.restoreBackupDialog.startValenceAgain')}
+            title={t('screens.adminArea.restoreBackupDialog.startValenceAgain')}
             detail={
               backup?.before === null || backup?.before === undefined
-                ? say('screens.adminArea.restoreBackupDialog.startTheSameRelease')
-                : say('screens.adminArea.restoreBackupDialog.startTheReleaseFromBeforeTheUpgrade')
+                ? t('screens.adminArea.restoreBackupDialog.startTheSameRelease')
+                : t('screens.adminArea.restoreBackupDialog.startTheReleaseFromBeforeTheUpgrade')
             }
             address={DOCKER_COMMANDS.start}
           />
@@ -58,7 +58,7 @@ const RestoreBackupDialog = ({ backup, restoreCommand, onClose }: RestoreBackupD
       </ol>
     </DialogContent>
 
-    <DialogFooter confirm={{ label: say('common.done'), onChoose: onClose }} />
+    <DialogFooter confirm={{ label: t('common.done'), onChoose: onClose }} />
   </Dialog>
 );
 

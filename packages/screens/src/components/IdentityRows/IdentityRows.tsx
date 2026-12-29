@@ -14,7 +14,7 @@ import { KeptFaceEditor } from '@ValenceScreens/components/KeptFaceEditor/KeptFa
 import { ColourRail } from '@ValenceScreens/components/ColourRail/ColourRail';
 import { isColouredByItsPicture } from '@ValenceContracts/functions/isColouredByItsPicture';
 import { useSettlingColour } from '@ValenceScreens/profiles/useSettlingColour';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { IdentityRowsProps } from './IdentityRows.types';
 
 /**
@@ -57,16 +57,16 @@ const IdentityRows = ({ onKept, onCustomise }: IdentityRowsProps) => {
   return (
     <>
       <ListRow
-        title={say('screens.accountArea.profileSettings.displayName')}
+        title={t('screens.accountArea.profileSettings.displayName')}
         media={
           <Button
             variant="plain"
             shape="pill"
             morph={false}
-            label={say(
+            label={t(
               onCustomise === undefined ? 'common.changePicture' : 'phone.theAccount.editProfile',
             )}
-            aria-label={say(
+            aria-label={t(
               onCustomise === undefined ? 'common.changePicture' : 'phone.theAccount.editProfile',
             )}
             tooltip
@@ -99,7 +99,7 @@ const IdentityRows = ({ onKept, onCustomise }: IdentityRowsProps) => {
           </Button>
         }
       >
-        <Field label={say('screens.accountArea.profileSettings.displayName')} hideLabel>
+        <Field label={t('screens.accountArea.profileSettings.displayName')} hideLabel>
           <Input
             value={typed ?? profile?.name ?? ''}
             onValueChange={(next) => {
@@ -117,7 +117,7 @@ const IdentityRows = ({ onKept, onCustomise }: IdentityRowsProps) => {
                 setTyped(null);
               }
             }}
-            placeholder={say('common.yourName')}
+            placeholder={t('common.yourName')}
             disabled={profile === null}
           />
         </Field>

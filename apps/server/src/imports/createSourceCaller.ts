@@ -1,6 +1,6 @@
 import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { SourceFailure } from './SourceFailure';
 import type { SourcePicture } from './SourceReader';
 
@@ -83,21 +83,21 @@ const createSourceCaller = ({
     } catch (error) {
       throw new SourceFailure(
         error instanceof Error && error.name === 'TimeoutError'
-          ? saying('server.imports.sourceCaller.nameDidNotAnswerInTime', { name })
-          : saying('server.imports.sourceCaller.nameCouldNotBeReached', { name }),
+          ? toMessage('server.imports.sourceCaller.nameDidNotAnswerInTime', { name })
+          : toMessage('server.imports.sourceCaller.nameCouldNotBeReached', { name }),
       );
     }
 
     if (response.status === 401 || response.status === 403) {
       throw new SourceFailure(
-        saying('server.imports.sourceCaller.nameRefusedTheKey', { name }),
+        toMessage('server.imports.sourceCaller.nameRefusedTheKey', { name }),
         response.status,
       );
     }
 
     if (!response.ok) {
       throw new SourceFailure(
-        saying('server.imports.sourceCaller.nameAnsweredStatusAtPath', {
+        toMessage('server.imports.sourceCaller.nameAnsweredStatusAtPath', {
           name,
           status: response.status.toString(),
           path,
@@ -131,7 +131,7 @@ const createSourceCaller = ({
 
     if (!parsed.success) {
       throw new SourceFailure(
-        saying('server.imports.sourceCaller.nameAnsweredPathInAShapeValenceCannotRead', {
+        toMessage('server.imports.sourceCaller.nameAnsweredPathInAShapeValenceCannotRead', {
           name,
           path,
         }),

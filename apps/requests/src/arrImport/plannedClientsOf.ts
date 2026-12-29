@@ -1,5 +1,5 @@
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type {
   ArrImportClient,
   ArrImportSecret,
@@ -131,8 +131,10 @@ const plannedClientsOf = (
           standing: 'unsupported',
           notes: [
             kind === null
-              ? saying('requests.arrImport.valenceCannotUseClientYet', { client: implementation })
-              : saying('requests.arrImport.itListsNoHost'),
+              ? toMessage('requests.arrImport.valenceCannotUseClientYet', {
+                  client: implementation,
+                })
+              : toMessage('requests.arrImport.itListsNoHost'),
           ],
         },
         draft: null,
@@ -160,7 +162,7 @@ const plannedClientsOf = (
       return secrets[secretKey] ?? '';
     };
 
-    const notes: Said[] = [];
+    const notes: Message[] = [];
     const { categories, isKept } = categoriesOf(seen);
     const host = first === undefined ? '' : fieldsOf(first.provider.fields).text('host');
     const remote = seen
@@ -174,7 +176,7 @@ const plannedClientsOf = (
     const kept = existing.find((record) => record.kind === kind && sameAddress(record.url, url));
 
     if (!isKept) {
-      notes.push(saying('requests.arrImport.someCategoriesKeepValencesOwn'));
+      notes.push(toMessage('requests.arrImport.someCategoriesKeepValencesOwn'));
     }
 
     return {

@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { createMemoryEventStore } from './createMemoryEventStore';
 
@@ -11,7 +11,7 @@ describe('createMemoryEventStore', () => {
       kind: 'failed',
       title: 'Dune',
       clientName: 'q',
-      problem: sayVerbatim('x'),
+      problem: verbatimMessage('x'),
     });
 
     expect(first).toEqual({

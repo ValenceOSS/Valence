@@ -1,5 +1,5 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it, vi } from 'vitest';
 import {
   MediaRequestAddedSchema,
@@ -35,14 +35,14 @@ type RouteHandOff = {
     scope?: SearchScope | null,
     chosen?: readonly string[] | null,
   ) => Promise<ReleaseSearchOutcome | null>;
-  pick: (id: string, release: Release) => Promise<Said | null>;
+  pick: (id: string, release: Release) => Promise<Message | null>;
 };
 
 /**
  * The routes over no requests to begin with, and a worker that answers as told.
  */
 const theRoutes = (
-  picked: MediaRequest | { refused: Said } | null = null,
+  picked: MediaRequest | { refused: Message } | null = null,
   handOff: Partial<RouteHandOff> = {},
 ) => {
   const worker = {
@@ -72,7 +72,7 @@ const theRoutes = (
           title: 'Dune.2021.2160p',
           infoHash: null,
           indexerId: null,
-          reason: sayVerbatim('It stalled'),
+          reason: verbatimMessage('It stalled'),
           at: '2026-09-19T00:00:00.000Z',
         },
       ]),
@@ -102,7 +102,7 @@ const theRoutes = (
       searchNow: () => Promise.resolve('notHandedOff' as const),
       handedTo: () => Promise.resolve(null),
       releasesFor: () => Promise.resolve(null),
-      pick: () => Promise.resolve(sayVerbatim('Not handed off')),
+      pick: () => Promise.resolve(verbatimMessage('Not handed off')),
       ...handOff,
     },
   });
@@ -218,7 +218,7 @@ describe('createRequestRoutes', () => {
     const releasesFor = vi.fn((): Promise<ReleaseSearchOutcome | null> =>
       Promise.resolve({ releases: [], indexers: [], judgements: [], pickedId: null }),
     );
-    const pick = vi.fn((): Promise<Said | null> => Promise.resolve(null));
+    const pick = vi.fn((): Promise<Message | null> => Promise.resolve(null));
     const { ask } = theRoutes(null, { releasesFor, pick });
     const id = await madeDune(ask);
     const release = aRelease('Dune.2021.1080p');
@@ -232,7 +232,7 @@ describe('createRequestRoutes', () => {
     ).toBe(id);
     expect(pick).toHaveBeenCalledWith(id, release);
 
-    pick.mockResolvedValue(sayVerbatim('Radarr said no'));
+    pick.mockResolvedValue(verbatimMessage('Radarr said no'));
     releasesFor.mockResolvedValue(null);
 
     expect((await ask(`/requests/${id}/hand-off/pick`, 'POST', { release })).status).toBe(400);
@@ -346,7 +346,7 @@ describe('createRequestRoutes', () => {
     const { ask, log } = theRoutes();
     const id = await madeDune(ask);
 
-    await log.store.add(id, sayVerbatim('Searched for it.'));
+    await log.store.add(id, verbatimMessage('Searched for it.'));
 
     expect(await (await ask(`/requests/${id}/log`)).json()).toMatchObject([
       { message: 'Searched for it.' },
@@ -483,7 +483,7 @@ describe('createRequestRoutes', () => {
   });
 
   it('searches for what is missing, and by hand, and sends a pick', async () => {
-    const { ask, worker } = theRoutes({ refused: sayVerbatim('No torrent client is set up') });
+    const { ask, worker } = theRoutes({ refused: verbatimMessage('No torrent client is set up') });
 
     expect(await (await ask('/requests/missing', 'POST')).json()).toEqual({
       searched: 2,
@@ -506,7 +506,7 @@ describe('createRequestRoutes', () => {
   });
 
   it('answers which episodes an anime release holds, or lets the question go', async () => {
-    const { ask, worker } = theRoutes({ refused: sayVerbatim('No torrent client is set up') });
+    const { ask, worker } = theRoutes({ refused: verbatimMessage('No torrent client is set up') });
 
     expect(
       (

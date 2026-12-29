@@ -25,7 +25,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { AFaceSlot } from '@ValenceMobile/components/TheAccount/components/AFaceChooser/components/AFaceSlot/AFaceSlot';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ARectOnScreen } from '@ValenceMobile/carrying/makeTheCarried.types';
 import type { AFaceChooserProps } from './AFaceChooser.types';
 
@@ -199,7 +199,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
   return (
     <AFloatingCard
       isOpen={isOpen}
-      title={say('phone.faceChooser.pickYourFace')}
+      title={t('phone.faceChooser.pickYourFace')}
       onClose={() => {
         leave(onClose);
       }}
@@ -209,7 +209,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
       footer={
         <>
           <Button tone="bright" isWide onPress={save}>
-            {say('common.save')}
+            {t('common.save')}
           </Button>
 
           <View style={styles.actions}>
@@ -221,7 +221,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
                 setSeed(aNewSeed());
               }}
             >
-              {say('common.shuffle')}
+              {t('common.shuffle')}
             </Button>
             <Button
               tone="quiet"
@@ -233,7 +233,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
                 });
               }}
             >
-              {say('phone.faceChooser.photoOrInitials')}
+              {t('phone.faceChooser.photoOrInitials')}
             </Button>
           </View>
         </>
@@ -294,7 +294,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
           {AVATAR_STYLE_NAMES[style]}
         </Words>
         <Words size="small" tone="muted" isCentred>
-          {say('phone.faceChooser.swipeForAnother')}
+          {t('phone.faceChooser.swipeForAnother')}
         </Words>
       </View>
     </AFloatingCard>

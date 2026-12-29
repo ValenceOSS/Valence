@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { FulfillingArrAppKindSchema } from '@ValenceContracts/schemas/ArrApp';
 import { ARR_IMPORT_SOURCE_NAMES } from '@ValenceContracts/constants/ARR_IMPORT_SOURCE_NAMES';
 import type { ArrImportSource } from '@ValenceContracts/schemas/ArrImport';
@@ -72,7 +72,7 @@ const readArrImport = async (
         foundThrough,
         problem:
           !isSeerr && app !== undefined && app !== source.kind
-            ? saying('requests.arrApps.arrAppService.thatAddressIsAppNotKind', {
+            ? toMessage('requests.arrApps.arrAppService.thatAddressIsAppNotKind', {
                 app: status.appName ?? '',
                 kind: source.kind,
               })
@@ -83,7 +83,7 @@ const readArrImport = async (
         throw error;
       }
 
-      return { ...source, name, version: null, foundThrough, problem: error.said };
+      return { ...source, name, version: null, foundThrough, problem: error.translatable };
     }
   };
 
@@ -105,7 +105,7 @@ const readArrImport = async (
           throw error;
         }
 
-        status.problem = error.said;
+        status.problem = error.translatable;
       }
     }
   }
@@ -166,7 +166,7 @@ const readArrImport = async (
           throw error;
         }
 
-        status.problem = error.said;
+        status.problem = error.translatable;
       }
     }
   }
@@ -191,7 +191,7 @@ const readArrImport = async (
         throw error;
       }
 
-      prowlarrStatus.problem = error.said;
+      prowlarrStatus.problem = error.translatable;
     }
   }
 

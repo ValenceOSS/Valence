@@ -1,5 +1,5 @@
 import { isGoneFromTheLibrary } from '@ValenceContracts/functions/isGoneFromTheLibrary';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { MediaRequestState } from '@ValenceContracts/schemas/MediaRequest';
 import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
 import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
@@ -25,7 +25,7 @@ const describeRequestState = (
     RequestItemRecord,
     'state' | 'problem' | 'problemCode' | 'versionProfileId'
   >[],
-): { state: MediaRequestState; problem: Said | null; problemCode: ProblemCode | null } => {
+): { state: MediaRequestState; problem: Message | null; problemCode: ProblemCode | null } => {
   if (request.approval !== 'approved') {
     return {
       state: request.approval === 'awaiting' ? 'awaitingApproval' : 'refused',

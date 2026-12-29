@@ -28,7 +28,7 @@ import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
 import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
 import type { ADevicesSheetProps } from './ADevicesSheet.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const TILE_HIGH = 76;
@@ -107,11 +107,11 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
   const thisPhone =
     Platform.OS === 'ios'
       ? Platform.isPad
-        ? say('phone.aDevicesSheet.thisIPad')
-        : say('phone.aDevicesSheet.thisIPhone')
+        ? t('phone.aDevicesSheet.thisIPad')
+        : t('phone.aDevicesSheet.thisIPhone')
       : DRAWN_LARGER > 1
-        ? say('phone.aDevicesSheet.thisTablet')
-        : say('phone.aDevicesSheet.thisPhone');
+        ? t('phone.aDevicesSheet.thisTablet')
+        : t('phone.aDevicesSheet.thisPhone');
   const track = state.current;
   const nowPlaying =
     track === null
@@ -125,7 +125,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
   };
 
   return (
-    <ABottomSheet isOpen={isOpen} label={say('common.playOn')} onClose={onClose}>
+    <ABottomSheet isOpen={isOpen} label={t('common.playOn')} onClose={onClose}>
       <View style={styles.whole}>
         <View style={[styles.current, { backgroundColor: withAlpha(colours.text, 0.08) }]}>
           <View style={styles.currentSaid}>
@@ -157,7 +157,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
         {playingOn === null && castingTo === null ? null : (
           <Button
             tone="bare"
-            label={say('common.playOnLabel', { label: thisPhone })}
+            label={t('common.playOnLabel', { label: thisPhone })}
             onPress={() => {
               if (castingTo === null) {
                 bringItHere();
@@ -181,7 +181,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
           <Button
             key={device.clientId}
             tone="bare"
-            label={say('common.playOnLabel', { label: device.label })}
+            label={t('common.playOnLabel', { label: device.label })}
             onPress={() => {
               player.playOn({ clientId: device.clientId, label: device.label });
               onClose();
@@ -193,8 +193,8 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
                 <Words lines={1}>{device.label}</Words>
                 <Words size="small" tone="muted" lines={1}>
                   {device.nowPlaying === null
-                    ? say('common.notPlaying')
-                    : `${device.nowPlaying.isPlaying ? say('common.playing') : say('common.pausedOn')} ${device.nowPlaying.title}`}
+                    ? t('common.notPlaying')
+                    : `${device.nowPlaying.isPlaying ? t('common.playing') : t('common.pausedOn')} ${device.nowPlaying.title}`}
                 </Words>
               </View>
             </View>
@@ -204,7 +204,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
         {devices.isPending ? <ASpinner colour={colours.textMuted} /> : null}
 
         {!devices.isPending && everyOther.length === 0 ? (
-          <Words tone="muted">{say('phone.aDevicesSheet.noOtherValenceIsOpenOn')}</Words>
+          <Words tone="muted">{t('phone.aDevicesSheet.noOtherValenceIsOpenOn')}</Words>
         ) : null}
 
         <View style={styles.tiles}>
@@ -217,7 +217,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
             >
               <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.tileWords]}>
                 <Icon of={Airplay} size={22} colour={colours.text} />
-                <Words size="small">{say('phone.aDevicesSheet.airPlayAndBluetooth')}</Words>
+                <Words size="small">{t('phone.aDevicesSheet.airPlayAndBluetooth')}</Words>
               </View>
               <View style={[StyleSheet.absoluteFill, { opacity: 0.02 }]}>
                 {tileWidth > 0 ? (
@@ -229,7 +229,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
             <View style={styles.half}>
               <Button
                 tone="bare"
-                label={say('phone.aDevicesSheet.bluetooth')}
+                label={t('phone.aDevicesSheet.bluetooth')}
                 onPress={() => {
                   void Linking.sendIntent('android.settings.BLUETOOTH_SETTINGS').catch(
                     () => undefined,
@@ -238,7 +238,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
               >
                 <View style={[styles.tile, { backgroundColor: withAlpha(colours.text, 0.08) }]}>
                   <Icon of={Bluetooth} size={22} colour={colours.text} />
-                  <Words size="small">{say('phone.aDevicesSheet.bluetooth')}</Words>
+                  <Words size="small">{t('phone.aDevicesSheet.bluetooth')}</Words>
                 </View>
               </Button>
             </View>
@@ -248,7 +248,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
             <View style={styles.half}>
               <Button
                 tone="bare"
-                label={say('phone.aDevicesSheet.chromecast')}
+                label={t('phone.aDevicesSheet.chromecast')}
                 onPress={() => {
                   castable.castTheMusic();
                   onClose();
@@ -256,7 +256,7 @@ const ADevicesSheet = ({ isOpen, onClose }: ADevicesSheetProps) => {
               >
                 <View style={[styles.tile, { backgroundColor: withAlpha(colours.text, 0.08) }]}>
                   <Icon of={Cast} size={22} colour={colours.text} />
-                  <Words size="small">{say('phone.aDevicesSheet.chromecast')}</Words>
+                  <Words size="small">{t('phone.aDevicesSheet.chromecast')}</Words>
                 </View>
               </Button>
             </View>

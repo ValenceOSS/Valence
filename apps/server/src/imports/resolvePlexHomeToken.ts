@@ -1,4 +1,4 @@
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { SourceFailure } from './SourceFailure';
 import { findXmlElements } from './findXmlElements';
 import { readXmlElements } from './readXmlElements';
@@ -26,7 +26,9 @@ const resolvePlexHomeToken = async (
     })
     .catch((error) => {
       if (error instanceof SourceFailure && error.status !== null && error.status < 500) {
-        throw new SourceFailure(saying('server.imports.resolvePlexHomeToken.thatPinWasNotRight'));
+        throw new SourceFailure(
+          toMessage('server.imports.resolvePlexHomeToken.thatPinWasNotRight'),
+        );
       }
 
       throw error;
@@ -35,7 +37,9 @@ const resolvePlexHomeToken = async (
   const accountToken = user?.attributes.authenticationToken ?? user?.attributes.authToken ?? null;
 
   if (accountToken === null || accountToken === '') {
-    throw new SourceFailure(saying('server.imports.resolvePlexHomeToken.plexDidNotLetValenceIn'));
+    throw new SourceFailure(
+      toMessage('server.imports.resolvePlexHomeToken.plexDidNotLetValenceIn'),
+    );
   }
 
   const resources = await plexTv.text('/api/v2/resources', {
@@ -49,7 +53,7 @@ const resolvePlexHomeToken = async (
 
   if (token === '') {
     throw new SourceFailure(
-      saying('server.imports.resolvePlexHomeToken.thisServerIsNotSharedWithThem'),
+      toMessage('server.imports.resolvePlexHomeToken.thisServerIsNotSharedWithThem'),
     );
   }
 

@@ -11,7 +11,7 @@ import { MOST_FRAME_ZOOM } from '@ValenceContracts/constants/MOST_FRAME_ZOOM';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
 import type { AFramerProps } from './AFramer.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ZOOM_STEP = 1.25;
 
@@ -141,7 +141,7 @@ const AFramer = ({
       {...dragging.panHandlers}
       accessible
       accessibilityRole="adjustable"
-      accessibilityLabel={say('common.wherePictureSits')}
+      accessibilityLabel={t('common.wherePictureSits')}
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={(event) => {
         zoomTo(

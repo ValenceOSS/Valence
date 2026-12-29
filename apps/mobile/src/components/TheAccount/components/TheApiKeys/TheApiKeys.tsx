@@ -20,8 +20,7 @@ import {
 } from '@ValenceClient/account/fetchApiKeys';
 import { describeKeyLastUsed } from '@ValenceClient/account/describeKeyLastUsed';
 import type { ApiKey } from '@ValenceContracts/schemas/ApiKey';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const NOT_ALLOWED = 403;
@@ -96,9 +95,9 @@ const TheApiKeys = () => {
           {isReading ? (
             <ASpinner colour={colours.textMuted} />
           ) : isNotAllowed ? (
-            <Words tone="muted">{say('screens.apiKeyPanel.thisAccountIsNotAllowedTo')}</Words>
+            <Words tone="muted">{t('screens.apiKeyPanel.thisAccountIsNotAllowedTo')}</Words>
           ) : (
-            <Words tone="danger">{say('screens.apiKeyPanel.yourKeysCouldNotBeRead')}</Words>
+            <Words tone="danger">{t('screens.apiKeyPanel.yourKeysCouldNotBeRead')}</Words>
           )}
         </View>
       </AGroup>
@@ -110,8 +109,8 @@ const TheApiKeys = () => {
       {made === null ? null : (
         <AStepCard key="made" isArrived={false}>
           <ASecretToKeep
-            says={say('screens.apiKeyPanel.copyNameNowItWillNotBeShownAgain', { name: made.name })}
-            secrets={[{ name: say('common.aPIKey'), value: made.key }]}
+            says={t('screens.apiKeyPanel.copyNameNowItWillNotBeShownAgain', { name: made.name })}
+            secrets={[{ name: t('common.aPIKey'), value: made.key }]}
             onDone={() => {
               setMade(null);
             }}
@@ -124,12 +123,12 @@ const TheApiKeys = () => {
           <AGroup>
             <View style={styles.whole}>
               <Words size="small" tone="muted">
-                {say('screens.apiKeyPanel.aKeyLetsSomethingThatIs')}
+                {t('screens.apiKeyPanel.aKeyLetsSomethingThatIs')}
               </Words>
 
               <TextField
-                label={say('screens.apiKeyPanel.whatIsThisKeyFor')}
-                placeholder={say('screens.apiKeyPanel.homeAssistant')}
+                label={t('screens.apiKeyPanel.whatIsThisKeyFor')}
+                placeholder={t('screens.apiKeyPanel.homeAssistant')}
                 value={name}
                 onValueChange={setName}
                 onSubmit={make}
@@ -138,7 +137,7 @@ const TheApiKeys = () => {
 
             <AnAccountRow
               icon={Plus}
-              says={say('screens.apiKeyPanel.createKey')}
+              says={t('screens.apiKeyPanel.createKey')}
               isBusy={isMaking}
               isDisabled={name.trim() === ''}
               onPress={make}
@@ -152,7 +151,7 @@ const TheApiKeys = () => {
           <View style={styles.whole}>
             {keys.length === 0 ? (
               <Words size="small" tone="muted">
-                {say('screens.apiKeyPanel.noKeysYet')}
+                {t('screens.apiKeyPanel.noKeysYet')}
               </Words>
             ) : (
               keys.map((key) => (
@@ -163,8 +162,8 @@ const TheApiKeys = () => {
                       {[
                         describeKeyLastUsed(key.lastRequestAt),
                         key.permissions === null
-                          ? say('screens.apiKeyPanel.noPermissions')
-                          : sayCount('common.count.permissions', key.permissions.length),
+                          ? t('screens.apiKeyPanel.noPermissions')
+                          : t('common.count.permissions', { count: key.permissions.length }),
                       ].join(' · ')}
                     </Words>
                   </View>
@@ -172,8 +171,8 @@ const TheApiKeys = () => {
                   <Toggle
                     label={
                       key.enabled
-                        ? say('common.turnNameOff', { name: key.name })
-                        : say('common.turnNameOn', { name: key.name })
+                        ? t('common.turnNameOff', { name: key.name })
+                        : t('common.turnNameOn', { name: key.name })
                     }
                     isOn={key.enabled}
                     onToggle={() => {
@@ -183,15 +182,15 @@ const TheApiKeys = () => {
 
                   <Button
                     tone="bare"
-                    label={say('screens.apiKeyPanel.revokeName', { name: key.name })}
+                    label={t('screens.apiKeyPanel.revokeName', { name: key.name })}
                     onPress={() => {
                       Alert.alert(
-                        say('screens.apiKeyPanel.revokeName', { name: key.name }),
+                        t('screens.apiKeyPanel.revokeName', { name: key.name }),
                         undefined,
                         [
-                          { text: say('common.cancel'), style: 'cancel' },
+                          { text: t('common.cancel'), style: 'cancel' },
                           {
-                            text: say('screens.apiKeyPanel.revokeName', { name: key.name }),
+                            text: t('screens.apiKeyPanel.revokeName', { name: key.name }),
                             style: 'destructive',
                             onPress: () => {
                               void revokeApiKey(key.id).then(() => read());

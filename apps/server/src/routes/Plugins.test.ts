@@ -1,6 +1,6 @@
 import { generateKeyPairSync } from 'node:crypto';
 import { createTrustedKeys } from '@ValenceServer/plugins/keys/createTrustedKeys';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { createApp } from '@ValenceServer/App';
@@ -136,8 +136,8 @@ const signedInWith = async (
     host: aPluginHostForTest(),
     catalogue: {
       read: () =>
-        Promise.resolve({ catalogue: null, problem: sayVerbatim('offline'), signedBy: null }),
-      fetchPackage: () => Promise.resolve({ problem: sayVerbatim('offline') }),
+        Promise.resolve({ catalogue: null, problem: verbatimMessage('offline'), signedBy: null }),
+      fetchPackage: () => Promise.resolve({ problem: verbatimMessage('offline') }),
     },
     keys: {},
     trustedKeys: createTrustedKeys({ official: {}, variable: '', settings, log: vi.fn() }),

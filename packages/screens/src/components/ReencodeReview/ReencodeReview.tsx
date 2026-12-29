@@ -12,7 +12,7 @@ import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { frameAt } from './frameAt';
 import type { ReencodeReviewProps } from './ReencodeReview.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const A_SCENE_WITH_MOTION = 0.4;
 
@@ -83,7 +83,7 @@ const ReencodeReview = ({
 
   return (
     <Dialog
-      label={say('screens.reencodeReview.reviewAReEncode')}
+      label={t('screens.reencodeReview.reviewAReEncode')}
       isOpen={requested !== null}
       onClose={onClose}
       size="stage"
@@ -94,7 +94,7 @@ const ReencodeReview = ({
             ? reencode.title
             : `${reencode.seriesTitle} — ${reencode.title}`
         }
-        detail={say('screens.reencodeReview.bothFilesAreStillHereNothing')}
+        detail={t('screens.reencodeReview.bothFilesAreStillHereNothing')}
       />
 
       <DialogContent>
@@ -103,13 +103,13 @@ const ReencodeReview = ({
             <figure className="flex flex-col gap-2">
               <img
                 src={frameAt(reencode.id, 'original', atSeconds)}
-                alt={say('screens.reencodeReview.theOriginalAtAtSeconds', {
+                alt={t('screens.reencodeReview.theOriginalAtAtSeconds', {
                   atSeconds: formatDuration(atSeconds),
                 })}
                 className="w-full rounded-lg border border-line bg-shade/40"
               />
               <figcaption className="font-body text-xs text-text-muted">
-                {say('screens.reencodeReview.theOriginalOriginalSizeBytes', {
+                {t('screens.reencodeReview.theOriginalOriginalSizeBytes', {
                   originalSizeBytes: formatBytes(reencode.originalSizeBytes),
                 })}
               </figcaption>
@@ -118,15 +118,15 @@ const ReencodeReview = ({
             <figure className="flex flex-col gap-2">
               <img
                 src={frameAt(reencode.id, 'encode', atSeconds)}
-                alt={say('screens.reencodeReview.theNewEncodeAtAtSeconds', {
+                alt={t('screens.reencodeReview.theNewEncodeAtAtSeconds', {
                   atSeconds: formatDuration(atSeconds),
                 })}
                 className="w-full rounded-lg border border-line bg-shade/40"
               />
               <figcaption className="font-body text-xs text-text-muted">
                 {reencode.producedBytes === null
-                  ? say('screens.reencodeReview.theNewEncodeSizeUnknown')
-                  : say('screens.reencodeReview.theNewEncodeSize', {
+                  ? t('screens.reencodeReview.theNewEncodeSizeUnknown')
+                  : t('screens.reencodeReview.theNewEncodeSize', {
                       size: formatBytes(reencode.producedBytes),
                     })}
                 {reencode.quality === null ? '' : ` · ${reencode.quality}`}
@@ -136,7 +136,7 @@ const ReencodeReview = ({
           </div>
 
           <Slider
-            label={say('screens.reencodeReview.whereInTheFilmToLook')}
+            label={t('screens.reencodeReview.whereInTheFilmToLook')}
             max={Math.max(1, Math.floor(reencode.durationSeconds))}
             value={atSeconds}
             valueLabel={(seconds) => formatDuration(seconds)}
@@ -144,13 +144,13 @@ const ReencodeReview = ({
           />
 
           <p className="font-body text-xs text-text-muted">
-            {say('screens.reencodeReview.atSecondsPickASceneWithMotion', {
+            {t('screens.reencodeReview.atSecondsPickASceneWithMotion', {
               atSeconds: formatDuration(atSeconds),
             })}
           </p>
 
-          <Callout title={say('screens.reencodeReview.whatAStillCannotTellYou')}>
-            {say('screens.reencodeReview.compressionThatOnlyShowsWhileThings')}
+          <Callout title={t('screens.reencodeReview.whatAStillCannotTellYou')}>
+            {t('screens.reencodeReview.compressionThatOnlyShowsWhileThings')}
           </Callout>
         </div>
       </DialogContent>
@@ -159,8 +159,8 @@ const ReencodeReview = ({
         confirm={{
           label:
             freed === null
-              ? say('common.confirm')
-              : say('screens.reencodeReview.confirmAndFreeFreed', { freed: formatBytes(freed) }),
+              ? t('common.confirm')
+              : t('screens.reencodeReview.confirmAndFreeFreed', { freed: formatBytes(freed) }),
           isDisabled: isDeciding,
           onChoose: () => {
             setIsConfirming(true);
@@ -174,7 +174,7 @@ const ReencodeReview = ({
               onWatch(reencode);
             }}
           >
-            {say('screens.reencodeReview.watchIt')}
+            {t('screens.reencodeReview.watchIt')}
           </Button>
         )}
 
@@ -185,7 +185,7 @@ const ReencodeReview = ({
             void decide(false);
           }}
         >
-          {say('screens.reencodeReview.rejectAndPutTheOriginalBack')}
+          {t('screens.reencodeReview.rejectAndPutTheOriginalBack')}
         </Button>
       </DialogFooter>
 
@@ -193,12 +193,12 @@ const ReencodeReview = ({
         isOpen={isConfirming}
         isDestructive
         isBusy={isDeciding}
-        title={say('screens.reencodeReview.disposeOfTheOriginal')}
-        detail={say('screens.reencodeReview.theOriginalFileIsDeletedWhat')}
+        title={t('screens.reencodeReview.disposeOfTheOriginal')}
+        detail={t('screens.reencodeReview.theOriginalFileIsDeletedWhat')}
         confirmLabel={
           freed === null
-            ? say('screens.reencodeReview.disposeOfIt')
-            : say('screens.reencodeReview.disposeOfItAndFreeFreed', { freed: formatBytes(freed) })
+            ? t('screens.reencodeReview.disposeOfIt')
+            : t('screens.reencodeReview.disposeOfItAndFreeFreed', { freed: formatBytes(freed) })
         }
         onClose={() => {
           setIsConfirming(false);

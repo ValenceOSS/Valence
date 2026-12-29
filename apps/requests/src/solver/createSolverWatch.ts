@@ -1,10 +1,10 @@
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { RequestsSolver } from '@ValenceContracts/schemas/Requests';
 import type { Solver } from '@ValenceRequests/solver/createSolver';
 
-type Failure = { at: number; problem: Said };
+type Failure = { at: number; problem: Message };
 
 type CreateSolverWatchOptions = {
   isRunning: () => boolean;
@@ -21,10 +21,10 @@ const FAILURE_COUNTS_MS = 24 * 60 * 60 * 1000;
  * @param cause - What was thrown.
  * @returns The problem.
  */
-const problemOf = (cause: Error | string): Said =>
+const problemOf = (cause: Error | string): Message =>
   cause instanceof IndexerFailure
-    ? cause.said
-    : sayVerbatim(cause instanceof Error ? cause.message : cause);
+    ? cause.translatable
+    : verbatimMessage(cause instanceof Error ? cause.message : cause);
 
 /**
  * Keeps the last word on the browser that gets past Cloudflare's check: whether it is running, how
@@ -51,7 +51,7 @@ const createSolverWatch = ({
   let failed = 0;
   let lastPassedAt: number | null = null;
   const failures = new Map<string, Failure>();
-  let startProblem: Said | null = null;
+  let startProblem: Message | null = null;
 
   const starting =
     <T>(launch: () => Promise<T>) =>

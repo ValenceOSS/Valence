@@ -36,7 +36,7 @@ import { profilesForMode } from './profilesForMode';
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { IndexerSearchMode, Release, ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
 import type { ReleaseSearchPanelProps } from './ReleaseSearchPanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SEND_AS = {
   movies: 'screens.adminArea.releaseSearchPanel.sendToNameAsAFilm',
@@ -48,11 +48,11 @@ const SEND_AS = {
 } as const satisfies Readonly<Record<LibraryKind, StringKey>>;
 
 const MODES: readonly { id: IndexerSearchMode; label: string }[] = [
-  { id: 'search', label: say('common.anything') },
-  { id: 'movie', label: say('common.films') },
-  { id: 'tv', label: say('common.series') },
-  { id: 'music', label: say('common.music') },
-  { id: 'book', label: say('common.books') },
+  { id: 'search', label: t('common.anything') },
+  { id: 'movie', label: t('common.films') },
+  { id: 'tv', label: t('common.series') },
+  { id: 'music', label: t('common.music') },
+  { id: 'book', label: t('common.books') },
 ];
 
 /**
@@ -137,7 +137,7 @@ const ReleaseSearchPanel = ({
             }
 
             setSaid({
-              text: say('screens.adminArea.releaseSearchPanel.sendingTitleToName', {
+              text: t('screens.adminArea.releaseSearchPanel.sendingTitleToName', {
                 title,
                 name: target.name,
               }),
@@ -159,11 +159,11 @@ const ReleaseSearchPanel = ({
                   ? {
                       text:
                         refusal?.message ??
-                        say('screens.adminArea.releaseSearchPanel.titleCouldNotBeSent', { title }),
+                        t('screens.adminArea.releaseSearchPanel.titleCouldNotBeSent', { title }),
                       isProblem: true,
                     }
                   : {
-                      text: say('screens.adminArea.releaseSearchPanel.sentTitleToClientName', {
+                      text: t('screens.adminArea.releaseSearchPanel.sentTitleToClientName', {
                         title,
                         clientName: value.clientName,
                       }),
@@ -176,8 +176,8 @@ const ReleaseSearchPanel = ({
           const save = () => {
             setSaid({
               text: isUsenet
-                ? say('screens.adminArea.releaseSearchPanel.fetchingTheNzb')
-                : say('screens.adminArea.releaseSearchPanel.fetchingTheTorrent'),
+                ? t('screens.adminArea.releaseSearchPanel.fetchingTheNzb')
+                : t('screens.adminArea.releaseSearchPanel.fetchingTheTorrent'),
               isProblem: false,
             });
 
@@ -187,8 +187,8 @@ const ReleaseSearchPanel = ({
                   text:
                     refusal?.message ??
                     (isUsenet
-                      ? say('screens.adminArea.releaseSearchPanel.theNzbCouldNotBeFetched')
-                      : say('screens.adminArea.releaseSearchPanel.theTorrentCouldNotBeFetched')),
+                      ? t('screens.adminArea.releaseSearchPanel.theNzbCouldNotBeFetched')
+                      : t('screens.adminArea.releaseSearchPanel.theTorrentCouldNotBeFetched')),
                   isProblem: true,
                 });
 
@@ -198,7 +198,7 @@ const ReleaseSearchPanel = ({
               if (value.kind === 'magnet') {
                 await navigator.clipboard.writeText(value.url);
                 setSaid({
-                  text: say('screens.adminArea.releaseSearchPanel.thatReleaseIsAMagnetLink'),
+                  text: t('screens.adminArea.releaseSearchPanel.thatReleaseIsAMagnetLink'),
                   isProblem: false,
                 });
 
@@ -207,7 +207,7 @@ const ReleaseSearchPanel = ({
 
               downloadFile(value.name, value.file);
               setSaid({
-                text: say('screens.adminArea.releaseSearchPanel.savedTitle', { title }),
+                text: t('screens.adminArea.releaseSearchPanel.savedTitle', { title }),
                 isProblem: false,
               });
             });
@@ -216,7 +216,7 @@ const ReleaseSearchPanel = ({
           return (
             <span className="flex justify-end">
               <ActionMenu
-                label={say('common.actionsForTitle', { title })}
+                label={t('common.actionsForTitle', { title })}
                 groups={[
                   {
                     items: [
@@ -226,16 +226,14 @@ const ReleaseSearchPanel = ({
                               id: 'send',
                               label:
                                 protocol === 'usenet'
-                                  ? say('screens.adminArea.releaseSearchPanel.sendToAUsenetClient')
-                                  : say(
-                                      'screens.adminArea.releaseSearchPanel.sendToATorrentClient',
-                                    ),
+                                  ? t('screens.adminArea.releaseSearchPanel.sendToAUsenetClient')
+                                  : t('screens.adminArea.releaseSearchPanel.sendToATorrentClient'),
                               detail:
                                 protocol === 'usenet'
-                                  ? say(
+                                  ? t(
                                       'screens.adminArea.releaseSearchPanel.noUsenetClientIsSwitchedOn',
                                     )
-                                  : say(
+                                  : t(
                                       'screens.adminArea.releaseSearchPanel.noTorrentClientIsSwitchedOn',
                                     ),
                               icon: <Icon of={SendFilledIcon} size={15} />,
@@ -247,8 +245,8 @@ const ReleaseSearchPanel = ({
                             id: `send-${sending}`,
                             label:
                               libraryKind === null
-                                ? say(SEND_AS[sending], { name: target.name })
-                                : say('screens.adminArea.releaseSearchPanel.sendToName', {
+                                ? t(SEND_AS[sending], { name: target.name })
+                                : t('screens.adminArea.releaseSearchPanel.sendToName', {
                                     name: target.name,
                                   }),
                             detail: describeWhereItGoes(
@@ -264,13 +262,13 @@ const ReleaseSearchPanel = ({
                           }))),
                       {
                         id: 'magnet',
-                        label: say('screens.adminArea.releaseSearchPanel.copyTheMagnetLink'),
+                        label: t('screens.adminArea.releaseSearchPanel.copyTheMagnetLink'),
                         icon: <Icon of={Link2FilledIcon} size={15} />,
                         isDisabled: magnetUrl === null,
                         onChoose: () => {
                           void navigator.clipboard.writeText(magnetUrl ?? '').then(() => {
                             setSaid({
-                              text: say(
+                              text: t(
                                 'screens.adminArea.releaseSearchPanel.theMagnetLinkHasBeenCopied',
                               ),
                               isProblem: false,
@@ -281,9 +279,9 @@ const ReleaseSearchPanel = ({
                       {
                         id: 'download',
                         label: isUsenet
-                          ? say('screens.adminArea.releaseSearchPanel.saveTheNzb')
-                          : say('screens.adminArea.releaseSearchPanel.saveTheTorrent'),
-                        detail: say(
+                          ? t('screens.adminArea.releaseSearchPanel.saveTheNzb')
+                          : t('screens.adminArea.releaseSearchPanel.saveTheTorrent'),
+                        detail: t(
                           'screens.adminArea.releaseSearchPanel.fetchedThroughValenceWithWhateverThe',
                         ),
                         icon: <Icon of={DownloadFilledIcon} size={15} />,
@@ -292,7 +290,7 @@ const ReleaseSearchPanel = ({
                       },
                       {
                         id: 'page',
-                        label: say('screens.adminArea.releaseSearchPanel.openItsPage'),
+                        label: t('screens.adminArea.releaseSearchPanel.openItsPage'),
                         icon: <Icon of={SquareArrowUpRightFilledIcon} size={15} />,
                         isDisabled: infoUrl === null,
                         onChoose: () => {
@@ -345,7 +343,7 @@ const ReleaseSearchPanel = ({
   );
 
   return (
-    <PanelCard title={say('common.search')} isFlush>
+    <PanelCard title={t('common.search')} isFlush>
       <form
         className="flex flex-col gap-3 p-4"
         onSubmit={(event) => {
@@ -355,18 +353,18 @@ const ReleaseSearchPanel = ({
       >
         <div className="flex flex-wrap items-end gap-3">
           <TextField
-            label={say('screens.adminArea.releaseSearchPanel.searchFor')}
+            label={t('screens.adminArea.releaseSearchPanel.searchFor')}
             type="search"
             value={query}
             onValueChange={setQuery}
-            placeholder={say('screens.adminArea.releaseSearchPanel.dunePartTwo2160p')}
+            placeholder={t('screens.adminArea.releaseSearchPanel.dunePartTwo2160p')}
             className="min-w-0 flex-1"
           />
 
           {mode !== 'tv' ? null : (
             <>
               <TextField
-                label={say('common.season')}
+                label={t('common.season')}
                 type="number"
                 min={0}
                 value={season}
@@ -375,7 +373,7 @@ const ReleaseSearchPanel = ({
               />
 
               <TextField
-                label={say('common.episode')}
+                label={t('common.episode')}
                 type="number"
                 min={0}
                 value={episode}
@@ -386,13 +384,13 @@ const ReleaseSearchPanel = ({
           )}
 
           <Button type="submit" variant="glossy" disabled={query.trim() === '' || found.isFetching}>
-            {say('common.search')}
+            {t('common.search')}
           </Button>
         </div>
 
         <div className="flex flex-wrap items-end gap-3">
           <SegmentedRow
-            label={say('screens.adminArea.addLibraryDialog.type')}
+            label={t('screens.adminArea.addLibraryDialog.type')}
             size="sm"
             items={MODES}
             value={mode}
@@ -414,16 +412,16 @@ const ReleaseSearchPanel = ({
           />
 
           <OptionMenu
-            label={say('screens.adminArea.releaseSearchPanel.judgeAgainst')}
+            label={t('screens.adminArea.releaseSearchPanel.judgeAgainst')}
             groups={[
               {
-                name: say('screens.adminArea.releaseSearchPanel.judgeAgainst'),
+                name: t('screens.adminArea.releaseSearchPanel.judgeAgainst'),
                 selectedId: profileId ?? 'none',
                 onSelect: (next) => {
                   setProfileId(next === 'none' ? null : next);
                 },
                 options: [
-                  { id: 'none', label: say('screens.adminArea.releaseSearchPanel.noProfile') },
+                  { id: 'none', label: t('screens.adminArea.releaseSearchPanel.noProfile') },
                   ...offered.map((one) => ({ id: one.id, label: one.name })),
                 ],
               },
@@ -432,8 +430,8 @@ const ReleaseSearchPanel = ({
               <>
                 <span className="truncate">
                   {profile === null
-                    ? say('screens.adminArea.releaseSearchPanel.noProfile')
-                    : say('screens.adminArea.releaseSearchPanel.judgedAgainstName', {
+                    ? t('screens.adminArea.releaseSearchPanel.noProfile')
+                    : t('screens.adminArea.releaseSearchPanel.judgedAgainstName', {
                         name: profile.name,
                       })}
                 </span>
@@ -446,12 +444,12 @@ const ReleaseSearchPanel = ({
 
           {profile?.kind !== 'video' ? null : (
             <TextField
-              label={say('screens.adminArea.releaseSearchPanel.runningTimeMinutes')}
+              label={t('screens.adminArea.releaseSearchPanel.runningTimeMinutes')}
               type="number"
               min={1}
               value={runtime}
               onValueChange={setRuntime}
-              placeholder={say('screens.adminArea.releaseSearchPanel.forJudgingSize')}
+              placeholder={t('screens.adminArea.releaseSearchPanel.forJudgingSize')}
               className="w-48"
             />
           )}
@@ -469,31 +467,31 @@ const ReleaseSearchPanel = ({
 
       {asked === null ? (
         <p className="px-4 pb-6 text-sm text-text-muted">
-          {say('screens.adminArea.releaseSearchPanel.searchEveryEnabledIndexerAtOnce')}
+          {t('screens.adminArea.releaseSearchPanel.searchEveryEnabledIndexerAtOnce')}
         </p>
       ) : found.isError ? (
         <CouldNotRead
-          said={say('common.theSearchCouldNotBeRead')}
+          said={t('common.theSearchCouldNotBeRead')}
           isTryingAgain={found.isFetching}
           onTryAgain={() => {
             void found.refetch();
           }}
         />
       ) : found.isPending ? (
-        <Spinner isCentered label={say('common.askingEveryIndexer')} size="sm" />
+        <Spinner isCentered label={t('common.askingEveryIndexer')} size="sm" />
       ) : (
         <div className="flex flex-col gap-3">
           <IndexerReportList reports={found.data.indexers} />
 
           <DataTable
-            label={say('common.releasesFound')}
+            label={t('common.releasesFound')}
             columns={columns}
             rows={releases}
             getRowId={(release) => release.id}
             emptyMessage={
               found.data.indexers.length === 0
-                ? say('screens.adminArea.releaseSearchPanel.noIndexerIsSwitchedOnSo')
-                : say('screens.adminArea.releaseSearchPanel.nothingWasFoundTryFewerWords')
+                ? t('screens.adminArea.releaseSearchPanel.noIndexerIsSwitchedOnSo')
+                : t('screens.adminArea.releaseSearchPanel.nothingWasFoundTryFewerWords')
             }
           />
         </div>

@@ -11,7 +11,7 @@ import { useMatchesMedia } from '@ValenceLabs/core/functions/useMatchesMedia';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { AccountGlow } from '@ValenceScreens/components/AccountWindow/components/AccountGlow/AccountGlow';
 import { AccountPageHead } from '@ValenceScreens/components/AccountWindow/components/AccountPageHead/AccountPageHead';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { AccountWindowAction, AccountWindowProps } from './AccountWindow.types';
 
 const ROOM_FOR_TWO = '(min-width: 48rem)';
@@ -119,7 +119,7 @@ const AccountWindow = ({
           variant="ghost"
           size="sm"
           shape="pill"
-          label={say('common.close')}
+          label={t('common.close')}
           onClick={onClose}
           className="absolute end-4 top-4 z-10"
           icon={XIcon}
@@ -172,7 +172,7 @@ const AccountWindow = ({
                     className="flex min-h-0 flex-1 flex-col"
                   >
                     <Sidebar
-                      label={say('common.whatToChange')}
+                      label={t('common.whatToChange')}
                       layout="cards"
                       className="h-auto min-h-0 flex-1 pt-0 [--w:100%]"
                       groups={

@@ -5,7 +5,7 @@ import { Icon } from '@ValenceUI/Icon';
 import { Kbd } from '@ValenceUI/Kbd';
 import { cn } from '@ValenceUI/cn';
 import type { CommandPaletteProps } from './CommandPalette.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A search box over a list of places to go, opened over the page as one borderless surface and driven from the keyboard, each result its name over a line of detail.
@@ -35,8 +35,8 @@ const CommandPalette = ({
   onQueryChange,
   groups,
   onSelect,
-  placeholder = say('common.search'),
-  emptyLabel = say('common.nothingMatchesThat'),
+  placeholder = t('common.search'),
+  emptyLabel = t('common.nothingMatchesThat'),
 }: CommandPaletteProps) => (
   <Dialog
     label={label}
@@ -58,7 +58,7 @@ const CommandPalette = ({
           className="h-14 min-w-0 flex-1 bg-transparent text-[0.9375rem] text-text outline-none placeholder:text-text-muted"
         />
 
-        <Kbd keys={[say('ui.commandPalette.escape')]} size="sm" className="shrink-0" />
+        <Kbd keys={[t('ui.commandPalette.escape')]} size="sm" className="shrink-0" />
       </div>
 
       <Command.List className="max-h-[min(26rem,60vh)] overflow-y-auto overflow-x-hidden p-2">
@@ -101,11 +101,11 @@ const CommandPalette = ({
       <div className="flex items-center gap-4 border-t border-border/50 px-5 py-2.5 text-xs text-text-muted">
         <span className="flex items-center gap-1.5">
           <Kbd keys={['↑', '↓']} size="sm" />
-          {say('common.move')}
+          {t('common.move')}
         </span>
         <span className="flex items-center gap-1.5">
           <Kbd keys={['↵']} size="sm" />
-          {say('common.open')}
+          {t('common.open')}
         </span>
       </div>
     </Command>

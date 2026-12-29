@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const DAY_MS = 86_400_000;
 
@@ -11,18 +11,18 @@ const DAY_MS = 86_400_000;
  */
 const describeKeyLastUsed = (at: string | null): string => {
   if (at === null) {
-    return say('common.neverUsed');
+    return t('common.neverUsed');
   }
 
   const days = Math.floor((Date.now() - Date.parse(at)) / DAY_MS);
 
   if (days < 1) {
-    return say('screens.apiKeyPanel.usedToday');
+    return t('screens.apiKeyPanel.usedToday');
   }
 
   return days === 1
-    ? say('screens.apiKeyPanel.usedYesterday')
-    : say('screens.apiKeyPanel.usedDaysDaysAgo', { days: days.toString() });
+    ? t('screens.apiKeyPanel.usedYesterday')
+    : t('screens.apiKeyPanel.usedDaysDaysAgo', { days: days.toString() });
 };
 
 export { describeKeyLastUsed };

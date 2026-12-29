@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fetchAppPasswords } from './fetchAppPasswords';
 import { fetchInstalledPlugins } from './fetchInstalledPlugins';
@@ -97,11 +97,11 @@ describe('plugin reads', () => {
   });
 
   it('reads the catalogue, reachable or not', async () => {
-    answer({ isReachable: false, problem: sayVerbatim('Offline'), plugins: [] });
+    answer({ isReachable: false, problem: verbatimMessage('Offline'), plugins: [] });
 
     await expect(fetchPluginCatalogue()).resolves.toEqual({
       isReachable: false,
-      problem: sayVerbatim('Offline'),
+      problem: verbatimMessage('Offline'),
       signedBy: null,
       plugins: [],
     });

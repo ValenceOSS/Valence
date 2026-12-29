@@ -1,8 +1,8 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { z } from 'zod';
 import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
 import type { RequestsVpn } from '@ValenceContracts/schemas/Requests';
-import { saying } from '@ValenceI18n/saying';
 
 const TunnelSchema = z.object({ status: z.string() });
 
@@ -59,7 +59,7 @@ const readGluetun = async ({
 
   const headers: Record<string, string> = apiKey === '' ? {} : { 'X-API-Key': apiKey };
   const checkedAt = now().toISOString();
-  const down = (problem: Said, problemCode: ProblemCode = 'VpnDown'): RequestsVpn => ({
+  const down = (problem: Message, problemCode: ProblemCode = 'VpnDown'): RequestsVpn => ({
     isConfigured: true,
     isUp: false,
     publicAddress: null,
@@ -76,12 +76,12 @@ const readGluetun = async ({
     });
 
     if (tunnel.status === 401 || tunnel.status === 403) {
-      return down(saying('requests.vpn.readGluetun.keyRefused'), 'VpnKeyRefused');
+      return down(toMessage('requests.vpn.readGluetun.keyRefused'), 'VpnKeyRefused');
     }
 
     if (!tunnel.ok) {
       return down(
-        saying('requests.vpn.readGluetun.gluetunAnsweredStatus', {
+        toMessage('requests.vpn.readGluetun.gluetunAnsweredStatus', {
           status: tunnel.status.toString(),
         }),
       );
@@ -90,7 +90,7 @@ const readGluetun = async ({
     const { status } = TunnelSchema.parse(await tunnel.json());
 
     if (status !== 'running') {
-      return down(saying('requests.vpn.readGluetun.theTunnelIsStatus', { status }));
+      return down(toMessage('requests.vpn.readGluetun.theTunnelIsStatus', { status }));
     }
 
     const leaving = await fetch(`${address}/v1/publicip/ip`, {
@@ -111,8 +111,8 @@ const readGluetun = async ({
   } catch (error) {
     return down(
       error instanceof z.ZodError
-        ? saying('requests.vpn.readGluetun.gluetunAnsweredSomethingThatWasNot')
-        : saying('requests.vpn.readGluetun.gluetunCouldNotBeReachedAt', { address }),
+        ? toMessage('requests.vpn.readGluetun.gluetunAnsweredSomethingThatWasNot')
+        : toMessage('requests.vpn.readGluetun.gluetunCouldNotBeReachedAt', { address }),
     );
   }
 };

@@ -17,7 +17,7 @@ import { HoverHighlight } from '@ValenceUI/HoverHighlight';
 import { MenuPages } from '@ValenceUI/MenuPages';
 import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
 import type { MenuGroup, MenuOption, OptionMenuProps } from './OptionMenu.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const HOVER_OPENS_MS = 120;
 
@@ -403,7 +403,7 @@ const OptionMenu = ({
                 ) : (
                   <>
                     <RadixMenu.Item
-                      aria-label={[say('common.back'), opened.name].join(' ')}
+                      aria-label={[t('common.back'), opened.name].join(' ')}
                       data-highlight="back"
                       onSelect={(event) => {
                         event.preventDefault();

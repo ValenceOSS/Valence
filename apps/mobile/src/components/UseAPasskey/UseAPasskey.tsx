@@ -6,7 +6,7 @@ import { signInThroughTheBrowser } from '@ValenceMobile/platform/signInThroughTh
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { whyNoPasskeysAt } from '@ValenceClient/session/whyNoPasskeysAt';
 import type { UseAPasskeyProps } from './UseAPasskey.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Signs somebody in with a passkey, through the Valence web page in the system's browser sheet.
@@ -50,7 +50,7 @@ const UseAPasskey = ({ label, onIn, profileId, isWide = false }: UseAPasskeyProp
 
   return (
     <>
-      {hasFailed ? <Words tone="danger">{say('common.thatDidNotSignYouIn')}</Words> : null}
+      {hasFailed ? <Words tone="danger">{t('common.thatDidNotSignYouIn')}</Words> : null}
 
       <Button
         tone="ghost"

@@ -19,7 +19,7 @@ import { isDrawnAlike } from '@ValenceMobile/components/TheLibrary/components/Th
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { ComingUp } from '@ValenceContracts/schemas/Show';
 import type { AHomeShelfProps } from './AHomeShelf.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What tells one title on a shelf from another.
@@ -139,7 +139,7 @@ const AHomeShelfDrawn = ({
         <APoster
           title={show.title}
           artwork={onThisServer(artworkUrl(show.coverMediaId, 'poster', { size: 'small' }))}
-          note={say('common.sSeasonNumberEEpisodeNumberAirDate', {
+          note={t('common.sSeasonNumberEEpisodeNumberAirDate', {
             seasonNumber: episode.seasonNumber.toString(),
             episodeNumber: episode.episodeNumber.toString(),
             airDate: describeAirDate(episode.airDate, today),
@@ -152,7 +152,7 @@ const AHomeShelfDrawn = ({
 
   return shelf.kind === 'comingUp' ? (
     <AShelf
-      title={say('common.comingUp')}
+      title={t('common.comingUp')}
       items={upcoming}
       keyOf={programmeIdOf}
       drawn={drawComingUp}
@@ -170,7 +170,7 @@ const AHomeShelfDrawn = ({
           ? {}
           : {
               titleHold: {
-                label: say('common.hideGenreFromHome', { genre }),
+                label: t('common.hideGenreFromHome', { genre }),
                 onHold: () => {
                   onHoldGenre(genre);
                 },

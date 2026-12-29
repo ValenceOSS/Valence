@@ -5,7 +5,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { VideoSurface } from '@ValenceLabs/core/components/VideoSurface/VideoSurface';
 import { readSoundPreference, saveSoundPreference } from '@ValenceClient/playback/soundPreference';
 import { attachShaka } from '@ValenceScreens/playback/attachShaka';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { TrailerBackdropProps } from './TrailerBackdrop.types';
 
 const SETTLE_MILLISECONDS = 1200;
@@ -123,8 +123,8 @@ const TrailerBackdrop = ({ backdrop, trailerUrl, label, closing }: TrailerBackdr
             icon={isMuted ? VolumeOffIcon : VolumeIcon}
             label={
               isMuted
-                ? say('screens.mediaPreview.turnSoundOn')
-                : say('screens.mediaPreview.turnSoundOff')
+                ? t('screens.mediaPreview.turnSoundOn')
+                : t('screens.mediaPreview.turnSoundOff')
             }
             onClick={() => {
               const element = videoRef.current;

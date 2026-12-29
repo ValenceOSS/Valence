@@ -5,7 +5,7 @@ import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { OtpInput } from '@ValenceLabs/core/components/OtpInput/OtpInput';
 import { verifyBackupCode, verifyTotp } from '@ValenceClient/session/auth';
 import type { ChallengeMode, TwoFactorChallengeProps } from './TwoFactorChallenge.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TOTP_LENGTH = 6;
 
@@ -34,7 +34,7 @@ const TwoFactorChallenge = ({ onVerified }: TwoFactorChallengeProps) => {
 
     if (trimmed.length === 0) {
       setError(
-        isTotp ? say('common.enterTheCodeFromYourAuthenticator') : say('common.enterABackupCode'),
+        isTotp ? t('common.enterTheCodeFromYourAuthenticator') : t('common.enterABackupCode'),
       );
 
       return;
@@ -42,7 +42,7 @@ const TwoFactorChallenge = ({ onVerified }: TwoFactorChallengeProps) => {
 
     if (isTotp && !/^\d{6}$/.test(trimmed)) {
       setError(
-        say('screens.twoFactorChallenge.authenticatorCodesAreTOTPLENGTHDigits', {
+        t('screens.twoFactorChallenge.authenticatorCodesAreTOTPLENGTHDigits', {
           TOTP_LENGTH: TOTP_LENGTH.toString(),
         }),
       );
@@ -58,9 +58,7 @@ const TwoFactorChallenge = ({ onVerified }: TwoFactorChallengeProps) => {
       const accepted = isTotp ? await verifyTotp(trimmed) : await verifyBackupCode(trimmed);
 
       if (!accepted) {
-        setError(
-          isTotp ? say('common.thatCodeIsNotValidTry') : say('common.thatBackupCodeIsNotValid'),
-        );
+        setError(isTotp ? t('common.thatCodeIsNotValidTry') : t('common.thatBackupCodeIsNotValid'));
 
         return;
       }
@@ -68,7 +66,7 @@ const TwoFactorChallenge = ({ onVerified }: TwoFactorChallengeProps) => {
       hasPassed.current = true;
       onVerified();
     } catch {
-      setError(say('common.couldNotReachTheServerCheck'));
+      setError(t('common.couldNotReachTheServerCheck'));
     } finally {
       isChecking.current = false;
       setIsSubmitting(false);
@@ -85,13 +83,11 @@ const TwoFactorChallenge = ({ onVerified }: TwoFactorChallengeProps) => {
       }}
     >
       <p className="text-sm text-muted">
-        {isTotp
-          ? say('common.enterTheCurrentCodeFromYour')
-          : say('common.enterOneOfTheBackupCodes')}
+        {isTotp ? t('common.enterTheCurrentCodeFromYour') : t('common.enterOneOfTheBackupCodes')}
       </p>
 
       <Field
-        label={isTotp ? say('common.authenticatorCode') : say('common.backupCode')}
+        label={isTotp ? t('common.authenticatorCode') : t('common.backupCode')}
         hideLabel
         className="w-full"
         {...(error === null ? {} : { error })}
@@ -122,14 +118,14 @@ const TwoFactorChallenge = ({ onVerified }: TwoFactorChallengeProps) => {
               setError(null);
             }}
             autoComplete="one-time-code"
-            placeholder={say('common.backupCode')}
+            placeholder={t('common.backupCode')}
           />
         )}
       </Field>
 
       <div className="flex flex-wrap items-center gap-2">
         <Button type="submit" variant="primary" shape="pill" morph={false} loading={isSubmitting}>
-          {say('screens.twoFactorChallenge.verify')}
+          {t('screens.twoFactorChallenge.verify')}
         </Button>
 
         <Button
@@ -142,9 +138,7 @@ const TwoFactorChallenge = ({ onVerified }: TwoFactorChallengeProps) => {
             setError(null);
           }}
         >
-          {isTotp
-            ? say('common.useABackupCodeInstead')
-            : say('common.useMyAuthenticatorAppInstead')}
+          {isTotp ? t('common.useABackupCodeInstead') : t('common.useMyAuthenticatorAppInstead')}
         </Button>
       </div>
     </form>

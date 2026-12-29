@@ -10,7 +10,7 @@ import { PROFILE_GRADIENTS } from '@ValenceClient/profiles/PROFILE_GRADIENTS';
 import { LETTER_FONT_LOOKS } from '@ValenceScreens/library/LETTER_FONT_LOOKS';
 import { FaceLetter } from '@ValenceScreens/components/FaceLetter/FaceLetter';
 import type { LetterStudioProps } from './LetterStudio.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The plainest face: the first letter of the name. On the picture step, the fonts it can be set in,
@@ -42,10 +42,10 @@ const LetterStudio = ({
   );
 
   return step === 'picture' ? (
-    <Section title={say('common.font')}>
+    <Section title={t('common.font')}>
       <RadioGroup
         look="cards"
-        label={say('common.font')}
+        label={t('common.font')}
         hideLabel
         value={font}
         onValueChange={(next) => {
@@ -86,19 +86,19 @@ const LetterStudio = ({
     </Section>
   ) : (
     <>
-      <Section title={say('common.colour')}>
+      <Section title={t('common.colour')}>
         <ColourChoice
-          label={say('common.colour')}
+          label={t('common.colour')}
           value={colourTo === null ? colour : ''}
           onChange={onColour}
         />
       </Section>
 
-      <Section title={say('screens.faceEditor.letterStudio.gradient')}>
+      <Section title={t('screens.faceEditor.letterStudio.gradient')}>
         <div className="flex flex-wrap items-center gap-2.5">
           <RadioGroup
             look="swatches"
-            label={say('screens.faceEditor.letterStudio.gradient')}
+            label={t('screens.faceEditor.letterStudio.gradient')}
             hideLabel
             value={
               colourTo === null
@@ -118,14 +118,14 @@ const LetterStudio = ({
               <Radio
                 key={gradient}
                 value={gradient}
-                label={say(gradient)}
+                label={t(gradient)}
                 picture={<span style={facePaint(from, to).style} />}
               />
             ))}
           </RadioGroup>
 
           <ColourChoice
-            label={say('screens.faceEditor.letterStudio.whereTheGradientEnds')}
+            label={t('screens.faceEditor.letterStudio.whereTheGradientEnds')}
             value={colourTo === null || isReadyGradient ? '' : colourTo}
             isCompact
             onChange={(to) => {

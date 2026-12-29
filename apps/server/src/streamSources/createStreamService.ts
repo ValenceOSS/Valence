@@ -1,5 +1,5 @@
 import type { StreamOffers, StreamPlayed } from '@ValenceContracts/schemas/StreamOffer';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { StreamTitle } from '@ValenceSDK/sources/StreamTitleSchema';
 import type { Metadata } from '@ValenceServer/library/MetadataProvider';
 import { NOT_AN_EPISODE } from '@ValenceServer/library/placement/NOT_AN_EPISODE';
@@ -40,7 +40,7 @@ type CreateStreamServiceOptions = {
  */
 const aboveTheirReach = (): StreamRefusal =>
   new StreamRefusal(
-    saying('server.streamSources.createStreamService.thisFilmIsAboveTheAge'),
+    toMessage('server.streamSources.createStreamService.thisFilmIsAboveTheAge'),
     'unreadable',
   );
 
@@ -51,7 +51,7 @@ const aboveTheirReach = (): StreamRefusal =>
  */
 const notForThem = (): StreamRefusal =>
   new StreamRefusal(
-    saying('server.streamSources.createStreamService.thisFilmIsNotAvailableTo'),
+    toMessage('server.streamSources.createStreamService.thisFilmIsNotAvailableTo'),
     'unreadable',
   );
 

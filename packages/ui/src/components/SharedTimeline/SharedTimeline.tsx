@@ -6,8 +6,8 @@ import { FACE_PX, FANNED_LIFT_PX, placeFaces } from '@ValenceUI/placeFaces';
 import { Tooltip } from '@ValenceUI/Tooltip';
 import { useElementWidth } from '@ValenceUI/useElementWidth';
 import type { SharedTimelineProps } from './SharedTimeline.types';
-import { say } from '@ValenceI18n/say';
-import { sayList } from '@ValenceI18n/sayList';
+import { t } from '@ValenceI18n/t';
+import { formatList } from '@ValenceI18n/formatList';
 
 const SECONDS_BETWEEN_REPORTS = 1;
 
@@ -192,8 +192,8 @@ const SharedTimeline = ({
                 >
                   <CountMark
                     count={group.more}
-                    label={say('ui.sharedTimeline.alsoHere', {
-                      names: sayList(
+                    label={t('ui.sharedTimeline.alsoHere', {
+                      names: formatList(
                         group.folded.map(
                           (id) => people.find((person) => person.id === id)?.name ?? id,
                         ),

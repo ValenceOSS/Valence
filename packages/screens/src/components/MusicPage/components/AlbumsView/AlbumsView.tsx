@@ -10,22 +10,21 @@ import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGrou
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { MusicMenuButton } from '@ValenceScreens/components/MusicMenuButton/MusicMenuButton';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { AlbumShelf } from '@ValenceScreens/components/AlbumShelf/AlbumShelf';
 import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
 import type { AlbumOrder } from '@ValenceClient/music/fetchMusic';
-import { say } from '@ValenceI18n/say';
 import { MusicTopBar } from '@ValenceScreens/components/MusicTopBar/MusicTopBar';
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import type { AlbumsViewProps } from './AlbumsView.types';
 
 const ORDERS = [
-  { id: 'recent', label: say('common.recentlyAdded') },
-  { id: 'title', label: say('common.aZ') },
-  { id: 'year', label: say('common.year') },
+  { id: 'recent', label: t('common.recentlyAdded') },
+  { id: 'title', label: t('common.aZ') },
+  { id: 'year', label: t('common.year') },
 ] as const;
 
 /**
@@ -53,7 +52,7 @@ const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
     return (
       <div className={`py-8 ${MUSIC_LANES.page}`}>
         <Skeleton
-          label={say('screens.musicPage.albumsView.readingYourAlbums')}
+          label={t('screens.musicPage.albumsView.readingYourAlbums')}
           className="h-64 w-full"
         />
       </div>
@@ -63,7 +62,7 @@ const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
   if (albums.isError) {
     return (
       <ErrorState
-        title={say('common.yourAlbumsCouldNotBeRead')}
+        title={t('common.yourAlbumsCouldNotBeRead')}
         tryingAgain={albums.isFetching}
         onTryAgain={() => {
           void albums.refetch();
@@ -80,13 +79,13 @@ const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
         icon={RecordIcon}
         title={
           onlyCompilations
-            ? say('screens.musicPage.albumsView.noCompilationsYet')
-            : say('common.noAlbumsYet')
+            ? t('screens.musicPage.albumsView.noCompilationsYet')
+            : t('common.noAlbumsYet')
         }
         detail={
           onlyCompilations
-            ? say('screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists')
-            : say('common.onceAMusicLibraryHasBeen')
+            ? t('screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists')
+            : t('common.onceAMusicLibraryHasBeen')
         }
         size="page"
       />
@@ -103,9 +102,9 @@ const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
 
   return (
     <div className="flex flex-col gap-6 pb-12">
-      <MusicTopBar count={sayCount('common.count.albums', shown.length)}>
+      <MusicTopBar count={t('common.count.albums', { count: shown.length })}>
         <Field
-          label={say('screens.musicPage.albumsView.searchTheAlbums')}
+          label={t('screens.musicPage.albumsView.searchTheAlbums')}
           hideLabel
           className="w-full sm:w-64 sm:flex-none"
         >
@@ -114,21 +113,21 @@ const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
             size="sm"
             icon={SearchIcon}
             value={typed}
-            placeholder={say('screens.musicPage.albumsView.titleOrArtist')}
+            placeholder={t('screens.musicPage.albumsView.titleOrArtist')}
             onValueChange={setTyped}
           />
         </Field>
         <ButtonGroup
-          label={say('screens.musicPage.albumsView.howTheAlbumsAreShown')}
+          label={t('screens.musicPage.albumsView.howTheAlbumsAreShown')}
           variant="secondary"
         >
           <MusicMenuButton
-            label={say('common.putTheAlbumsInOrderBy')}
+            label={t('common.putTheAlbumsInOrderBy')}
             icon={SortIcon}
             shows={ORDERS.find((one) => one.id === order)?.label ?? ''}
             choices={[
               {
-                label: say('common.order'),
+                label: t('common.order'),
                 value: order,
                 options: ORDERS,
                 onChange: (id) => {
@@ -142,13 +141,13 @@ const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
         </ButtonGroup>
       </MusicTopBar>
       {shown.length === 0 ? (
-        <EmptyState icon={SearchIcon} title={say('common.nothingMatchesThat')} />
+        <EmptyState icon={SearchIcon} title={t('common.nothingMatchesThat')} />
       ) : (
         <AlbumShelf
           heading={
             onlyCompilations
-              ? say('client.requests.releaseTypeNames.compilations')
-              : say('common.albums')
+              ? t('client.requests.releaseTypeNames.compilations')
+              : t('common.albums')
           }
           layout="page"
           albums={shown}

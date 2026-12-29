@@ -1,6 +1,6 @@
-import { saying } from '@ValenceI18n/saying';
-import { sayingAll } from '@ValenceI18n/sayingAll';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { toListMessage } from '@ValenceI18n/toListMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { MUSIC_QUALITIES } from '@ValenceContracts/schemas/ParsedRelease';
 import type { MusicQuality } from '@ValenceContracts/schemas/ParsedRelease';
 import { videoQualityIdOf } from '@ValenceContracts/functions/videoQualityIdOf';
@@ -62,13 +62,13 @@ const cutoffOf = (profile: ArrQualityProfile): ArrQualityItem | undefined =>
  * @param unmatched - Their names.
  * @param notes - Where to say it.
  */
-const sayUnmatched = (unmatched: ReadonlySet<string>, notes: Said[]): void => {
+const sayUnmatched = (unmatched: ReadonlySet<string>, notes: Message[]): void => {
   const [first, ...others] = [...unmatched];
 
   if (first !== undefined) {
     notes.push(
-      saying('requests.arrImport.valenceHasNoMatchForQualities', {
-        qualities: sayingAll([first, ...others]),
+      toMessage('requests.arrImport.valenceHasNoMatchForQualities', {
+        qualities: toListMessage([first, ...others]),
       }),
     );
   }
@@ -83,7 +83,7 @@ const sayUnmatched = (unmatched: ReadonlySet<string>, notes: Said[]): void => {
  * @param notes - Where to say what was approximated or left out.
  * @returns The formats.
  */
-const formatsOf = (profile: ArrQualityProfile, setup: ArrSetup, notes: Said[]): CustomFormat[] =>
+const formatsOf = (profile: ArrQualityProfile, setup: ArrSetup, notes: Message[]): CustomFormat[] =>
   profile.formatItems
     .filter((one) => one.score !== 0)
     .flatMap((item) => {
@@ -92,13 +92,13 @@ const formatsOf = (profile: ArrQualityProfile, setup: ArrSetup, notes: Said[]): 
       const read = found === undefined ? null : customFormatOf(found, item.score, setup.kind);
 
       if (read === null) {
-        notes.push(saying('requests.arrImport.customFormatNameWasLeftOut', { name }));
+        notes.push(toMessage('requests.arrImport.customFormatNameWasLeftOut', { name }));
 
         return [];
       }
 
       if (read.isApproximate) {
-        notes.push(saying('requests.arrImport.customFormatNameWasApproximated', { name }));
+        notes.push(toMessage('requests.arrImport.customFormatNameWasApproximated', { name }));
       }
 
       return [read.format];
@@ -113,13 +113,13 @@ const formatsOf = (profile: ArrQualityProfile, setup: ArrSetup, notes: Said[]): 
  * @param notes - Where to say what was approximated or left out.
  * @returns The words.
  */
-const wordsOf = (setup: ArrSetup, notes: Said[]): Words => {
+const wordsOf = (setup: ArrSetup, notes: Message[]): Words => {
   const words: Words = { preferred: [], required: [], banned: [] };
 
   for (const release of setup.releaseProfiles.filter((one) => one.enabled)) {
     if (release.tags.length > 0) {
       notes.push(
-        saying('requests.arrImport.releaseProfileNameHoldsForTaggedOnly', {
+        toMessage('requests.arrImport.releaseProfileNameHoldsForTaggedOnly', {
           name: release.name ?? release.id.toString(),
         }),
       );
@@ -146,7 +146,7 @@ const wordsOf = (setup: ArrSetup, notes: Said[]): Words => {
   };
 
   if (Object.values(trimmed).some((list) => list.length > MOST_WORDS)) {
-    notes.push(saying('requests.arrImport.onlyTheFirstFiftyWordsWereKept'));
+    notes.push(toMessage('requests.arrImport.onlyTheFirstFiftyWordsWereKept'));
   }
 
   return {
@@ -173,8 +173,8 @@ const profileOf = (
   profile: ArrQualityProfile,
   kind: ProfileKind,
   setup: ArrSetup,
-): { draft: QualityProfileDraft; notes: Said[] } => {
-  const notes: Said[] = [];
+): { draft: QualityProfileDraft; notes: Message[] } => {
+  const notes: Message[] = [];
   const allowed = profile.items.filter((item) => item.allowed).flatMap(qualitiesIn);
   const unknown = new Set<string>();
   const cutoff = cutoffOf(profile);
@@ -208,7 +208,7 @@ const profileOf = (
     sayUnmatched(unknown, notes);
 
     if (music.length === 0) {
-      notes.push(saying('requests.arrImport.noQualityMatchedSoValencesDefaultsHold'));
+      notes.push(toMessage('requests.arrImport.noQualityMatchedSoValencesDefaultsHold'));
     }
 
     return {
@@ -259,7 +259,7 @@ const profileOf = (
   sayUnmatched(unknown, notes);
 
   if (qualities.length === 0) {
-    notes.push(saying('requests.arrImport.noQualityMatchedSoValencesDefaultsHold'));
+    notes.push(toMessage('requests.arrImport.noQualityMatchedSoValencesDefaultsHold'));
   }
 
   return {

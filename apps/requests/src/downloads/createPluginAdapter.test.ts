@@ -95,7 +95,7 @@ const problemOf = async (promise: Promise<object | string | void>): Promise<stri
 
     return 'none';
   } catch (error) {
-    return error instanceof DownloadClientFailure ? (error.said.code ?? '') : 'other';
+    return error instanceof DownloadClientFailure ? (error.translatable.code ?? '') : 'other';
   }
 };
 
@@ -167,7 +167,7 @@ describe('a download client a plugin provides', () => {
 
     await expect(away.adapter.add(file, 'Film', 'films')).rejects.toMatchObject({
       isTheRelease: true,
-      said: { code: 'requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares' },
+      translatable: { code: 'requests.downloads.pluginAdapter.clientCouldNotReachWhoeverShares' },
     });
     await expect(limited.adapter.add(file, 'Film', 'films')).rejects.toMatchObject({
       isTheRelease: false,

@@ -1,4 +1,5 @@
-import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
+import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
+import { t } from '@ValenceI18n/t';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
 import { useCallback, useMemo, useState } from 'react';
 import { Badge } from '@ValenceUI/Badge';
@@ -19,8 +20,6 @@ import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { EncodingPanelProps } from './EncodingPanel.types';
 import type { Reencode } from '@ValenceContracts/schemas/Reencode';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
 
 /**
  * What an encode is called on a screen listing several, which is the programme rather than the
@@ -105,29 +104,29 @@ const EncodingPanel = ({
     () => [
       {
         id: 'title',
-        header: say('common.title'),
+        header: t('common.title'),
         accessorFn: nameOf,
         cell: ({ row }) => <span className="truncate text-text">{nameOf(row.original)}</span>,
       },
       {
         id: 'what',
-        header: say('common.requested'),
+        header: t('common.requested'),
         enableSorting: false,
         accessorFn: (one) => one.mode,
         cell: ({ row }) => (
           <span className="font-body text-xs text-text-muted">
             {row.original.mode === 'keep'
-              ? say('screens.adminArea.encodingPanel.keptAlongside')
+              ? t('screens.adminArea.encodingPanel.keptAlongside')
               : row.original.mode === 'audioOnly'
-                ? say('common.audioOnly')
-                : say('screens.adminArea.encodingPanel.replaced')}
+                ? t('common.audioOnly')
+                : t('screens.adminArea.encodingPanel.replaced')}
             {row.original.quality === null ? '' : ` · ${row.original.quality}`}
           </span>
         ),
       },
       {
         id: 'state',
-        header: say('screens.adminArea.encodingPanel.whatHappened'),
+        header: t('screens.adminArea.encodingPanel.whatHappened'),
         accessorFn: (one) => one.state,
         cell: ({ row }) => (
           <Badge
@@ -146,11 +145,11 @@ const EncodingPanel = ({
       },
       {
         id: 'failure',
-        header: say('common.why'),
+        header: t('common.why'),
         enableSorting: false,
         cell: ({ row }) => (
           <span className="font-body text-xs text-text-muted">
-            {sayAgainIfAny(row.original.failure) ?? '—'}
+            {translateMessageIfAny(row.original.failure) ?? '—'}
           </span>
         ),
       },
@@ -160,9 +159,9 @@ const EncodingPanel = ({
 
   if (isUnreachable) {
     return (
-      <PanelCard title={say('common.encoding')}>
+      <PanelCard title={t('common.encoding')}>
         <p className="text-sm text-text-muted">
-          {say('screens.adminArea.encodingPanel.theReEncodingQueueCouldNot')}
+          {t('screens.adminArea.encodingPanel.theReEncodingQueueCouldNot')}
         </p>
       </PanelCard>
     );
@@ -170,11 +169,11 @@ const EncodingPanel = ({
 
   if (isReading) {
     return (
-      <PanelCard title={say('common.waitingForYou')}>
+      <PanelCard title={t('common.waitingForYou')}>
         <Spinner
           isCentered
           size="sm"
-          label={say('screens.adminArea.encodingPanel.readingTheReEncodes')}
+          label={t('screens.adminArea.encodingPanel.readingTheReEncodes')}
         />
       </PanelCard>
     );
@@ -183,34 +182,33 @@ const EncodingPanel = ({
   return (
     <div className="flex flex-col gap-5">
       <PanelCard
-        title={say('common.waitingForYou')}
+        title={t('common.waitingForYou')}
         {...(freshness === undefined ? {} : { freshness })}
         actions={
           <PanelCardAction icon={RefreshCwFilledIcon} onClick={onChoose}>
-            {say('screens.adminArea.encodingPanel.reEncodeSomething')}
+            {t('screens.adminArea.encodingPanel.reEncodeSomething')}
           </PanelCardAction>
         }
       >
         {awaitingReview.length === 0 ? (
           <NothingHere
             of={TapeIcon}
-            title={say('screens.adminArea.encodingPanel.nothingIsWaiting')}
-            detail={say('screens.adminArea.encodingPanel.aReplacementKeepsBothFilesUntil')}
+            title={t('screens.adminArea.encodingPanel.nothingIsWaiting')}
+            detail={t('screens.adminArea.encodingPanel.aReplacementKeepsBothFilesUntil')}
           />
         ) : (
           <div className="flex flex-col gap-3">
             <Callout
-              title={sayCount(
-                'screens.adminArea.encodingPanel.countEncodesAreHoldingAFilm',
-                awaitingReview.length,
-              )}
+              title={t('screens.adminArea.encodingPanel.countEncodesAreHoldingAFilm', {
+                count: awaitingReview.length,
+              })}
               tone={awaitingReview.length >= awaitingReviewCap ? 'warning' : 'quiet'}
             >
               {awaitingReview.length >= awaitingReviewCap
-                ? say('screens.adminArea.encodingPanel.theQueueHasPausedAtAwaitingReviewCap', {
+                ? t('screens.adminArea.encodingPanel.theQueueHasPausedAtAwaitingReviewCap', {
                     awaitingReviewCap: awaitingReviewCap.toString(),
                   })
-                : say('screens.adminArea.encodingPanel.nothingIsThrownAwayUntilYou')}
+                : t('screens.adminArea.encodingPanel.nothingIsThrownAwayUntilYou')}
             </Callout>
 
             {onConfirmAll === undefined || awaitingReview.length < 2 ? null : (
@@ -224,19 +222,18 @@ const EncodingPanel = ({
                   }}
                   className="self-end"
                 >
-                  {say('screens.adminArea.encodingPanel.confirmAll')}
+                  {t('screens.adminArea.encodingPanel.confirmAll')}
                 </Button>
 
                 <ConfirmDialog
                   isOpen={isAskingToConfirmAll}
                   isDestructive
                   isBusy={isConfirmingAll}
-                  title={sayCount(
-                    'screens.adminArea.encodingPanel.deleteCountOriginals',
-                    awaitingReview.length,
-                  )}
-                  detail={say('screens.adminArea.encodingPanel.eachNewEncodeIsKeptAndIts')}
-                  confirmLabel={say('screens.adminArea.encodingPanel.confirmAll')}
+                  title={t('screens.adminArea.encodingPanel.deleteCountOriginals', {
+                    count: awaitingReview.length,
+                  })}
+                  detail={t('screens.adminArea.encodingPanel.eachNewEncodeIsKeptAndIts')}
+                  confirmLabel={t('screens.adminArea.encodingPanel.confirmAll')}
                   onClose={() => {
                     setIsAskingToConfirmAll(false);
                   }}
@@ -262,11 +259,11 @@ const EncodingPanel = ({
                     <span className="font-body text-xs text-text-muted">
                       {formatBytes(one.originalSizeBytes)} →{' '}
                       {one.producedBytes === null
-                        ? say('common.unknownSize')
+                        ? t('common.unknownSize')
                         : formatBytes(one.producedBytes)}
                       {freedBy(one) === null
                         ? ''
-                        : ` · ${say('screens.adminArea.encodingPanel.freesSize', { size: freedBy(one) ?? '' })}`}
+                        : ` · ${t('screens.adminArea.encodingPanel.freesSize', { size: freedBy(one) ?? '' })}`}
                     </span>
                   </span>
 
@@ -277,7 +274,7 @@ const EncodingPanel = ({
                       onReview(one);
                     }}
                   >
-                    {say('screens.adminArea.encodingPanel.review')}
+                    {t('screens.adminArea.encodingPanel.review')}
                   </Button>
                 </li>
               ))}
@@ -286,11 +283,11 @@ const EncodingPanel = ({
         )}
       </PanelCard>
 
-      <PanelCard title={say('common.inProgress')}>
+      <PanelCard title={t('common.inProgress')}>
         {underWay.length === 0 ? (
           <NothingHere
             of={RefreshCwFilledIcon}
-            title={say('screens.adminArea.encodingPanel.nothingIsBeingEncoded')}
+            title={t('screens.adminArea.encodingPanel.nothingIsBeingEncoded')}
             isCompact
           />
         ) : (
@@ -303,7 +300,7 @@ const EncodingPanel = ({
 
                     {one.origin === 'preTranscode' ? (
                       <Badge size="sm" tone="quiet">
-                        {say('common.preTranscoding')}
+                        {t('common.preTranscoding')}
                       </Badge>
                     ) : null}
                   </span>
@@ -331,7 +328,7 @@ const EncodingPanel = ({
                     void stop(one);
                   }}
                 >
-                  {say('common.stop')}
+                  {t('common.stop')}
                 </Button>
               </li>
             ))}
@@ -339,14 +336,14 @@ const EncodingPanel = ({
         )}
       </PanelCard>
 
-      <PanelCard title={say('screens.adminArea.encodingPanel.alreadyDone')} isFlush>
+      <PanelCard title={t('screens.adminArea.encodingPanel.alreadyDone')} isFlush>
         <DataTable
-          label={say('screens.adminArea.encodingPanel.reEncodesThatHaveFinished')}
+          label={t('screens.adminArea.encodingPanel.reEncodesThatHaveFinished')}
           columns={columns}
           rows={settled}
           pageSize={10}
           getRowId={(row) => row.id}
-          emptyMessage={say('screens.adminArea.encodingPanel.nothingHasBeenReEncodedYet')}
+          emptyMessage={t('screens.adminArea.encodingPanel.nothingHasBeenReEncodedYet')}
         />
       </PanelCard>
     </div>

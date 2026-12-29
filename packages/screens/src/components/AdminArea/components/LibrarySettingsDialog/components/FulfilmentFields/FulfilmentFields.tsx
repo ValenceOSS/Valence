@@ -7,7 +7,7 @@ import { ARR_APP_NAMES } from '@ValenceScreens/components/AdminArea/ARR_APP_NAME
 import { VALENCE } from '@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/readFulfilmentForm';
 import { SelectField } from '@ValenceUI/SelectField';
 import type { FulfilmentFieldsProps } from './FulfilmentFields.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Who fulfils a library's requests: Valence itself, searching and downloading as it always has, or
@@ -24,12 +24,12 @@ const FulfilmentFields = ({ kind, apps, form, onChange }: FulfilmentFieldsProps)
   const fitting = apps.filter((app) => app.kind === kind);
   const isHandedOff = form.appId !== VALENCE;
   const choices = useQuery(requestsQueries.arrAppChoices(isHandedOff ? form.appId : null));
-  const nothingChosen = say('screens.adminArea.librarySettingsDialog.chooseOne');
+  const nothingChosen = t('screens.adminArea.librarySettingsDialog.chooseOne');
 
   return (
     <div className="flex flex-col gap-3">
       <SelectField
-        label={say('screens.adminArea.librarySettingsDialog.whoFulfilsRequests')}
+        label={t('screens.adminArea.librarySettingsDialog.whoFulfilsRequests')}
         value={form.appId}
         placeholder={nothingChosen}
         onSelect={(appId) => {
@@ -43,15 +43,13 @@ const FulfilmentFields = ({ kind, apps, form, onChange }: FulfilmentFieldsProps)
         options={[
           {
             id: VALENCE,
-            label: say('common.valence'),
-            detail: say(
-              'screens.adminArea.librarySettingsDialog.valenceSearchesDownloadsAndFilesIt',
-            ),
+            label: t('common.valence'),
+            detail: t('screens.adminArea.librarySettingsDialog.valenceSearchesDownloadsAndFilesIt'),
           },
           ...fitting.map((app) => ({
             id: app.id,
             label: app.name,
-            detail: say('screens.adminArea.librarySettingsDialog.kindSearchesDownloadsAndImports', {
+            detail: t('screens.adminArea.librarySettingsDialog.kindSearchesDownloadsAndImports', {
               kind: ARR_APP_NAMES[app.kind],
             }),
           })),
@@ -60,7 +58,7 @@ const FulfilmentFields = ({ kind, apps, form, onChange }: FulfilmentFieldsProps)
 
       {!isHandedOff ? null : choices.isError ? (
         <CouldNotRead
-          said={say('screens.adminArea.librarySettingsDialog.theAppsFoldersAndProfilesCould')}
+          said={t('screens.adminArea.librarySettingsDialog.theAppsFoldersAndProfilesCould')}
           isTryingAgain={choices.isFetching}
           onTryAgain={() => {
             void choices.refetch();
@@ -68,13 +66,13 @@ const FulfilmentFields = ({ kind, apps, form, onChange }: FulfilmentFieldsProps)
         />
       ) : choices.isPending ? (
         <Spinner
-          label={say('screens.adminArea.librarySettingsDialog.readingTheAppsFoldersAndProfiles')}
+          label={t('screens.adminArea.librarySettingsDialog.readingTheAppsFoldersAndProfiles')}
           size="sm"
         />
       ) : (
         <>
           <SelectField
-            label={say('screens.adminArea.librarySettingsDialog.rootFolder')}
+            label={t('screens.adminArea.librarySettingsDialog.rootFolder')}
             value={form.rootFolderPath}
             placeholder={nothingChosen}
             onSelect={(rootFolderPath) => {
@@ -86,7 +84,7 @@ const FulfilmentFields = ({ kind, apps, form, onChange }: FulfilmentFieldsProps)
               ...(folder.isAccessible
                 ? {}
                 : {
-                    detail: say(
+                    detail: t(
                       'screens.adminArea.librarySettingsDialog.theAppCannotReachThisFolder',
                     ),
                   }),
@@ -94,7 +92,7 @@ const FulfilmentFields = ({ kind, apps, form, onChange }: FulfilmentFieldsProps)
           />
 
           <SelectField
-            label={say('screens.adminArea.librarySettingsDialog.qualityProfileInTheApp')}
+            label={t('screens.adminArea.librarySettingsDialog.qualityProfileInTheApp')}
             value={form.qualityProfileId}
             placeholder={nothingChosen}
             onSelect={(qualityProfileId) => {
@@ -108,7 +106,7 @@ const FulfilmentFields = ({ kind, apps, form, onChange }: FulfilmentFieldsProps)
 
           {kind === 'lidarr' ? (
             <SelectField
-              label={say('screens.adminArea.librarySettingsDialog.metadataProfile')}
+              label={t('screens.adminArea.librarySettingsDialog.metadataProfile')}
               value={form.metadataProfileId}
               placeholder={nothingChosen}
               onSelect={(metadataProfileId) => {
@@ -122,7 +120,7 @@ const FulfilmentFields = ({ kind, apps, form, onChange }: FulfilmentFieldsProps)
           ) : null}
 
           <Switch
-            label={say('screens.adminArea.librarySettingsDialog.searchAsSoonAsItIsAdded')}
+            label={t('screens.adminArea.librarySettingsDialog.searchAsSoonAsItIsAdded')}
             isOn={form.searchesOnAdd}
             onToggle={() => {
               onChange({ searchesOnAdd: !form.searchesOnAdd });

@@ -8,16 +8,16 @@ import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGrou
 import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
 import type { GridSizeChooserProps } from './GridSizeChooser.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SIZES: readonly {
   id: MediaGridSize;
   label: string;
   glyph: Glyph;
 }[] = [
-  { id: 'small', label: say('screens.gridSizeChooser.smallCardsMoreOfThem'), glyph: Grid3x3Icon },
-  { id: 'medium', label: say('screens.gridSizeChooser.mediumCards'), glyph: Grid2x2Icon },
-  { id: 'large', label: say('screens.gridSizeChooser.largeCardsFewerOfThem'), glyph: SquareIcon },
+  { id: 'small', label: t('screens.gridSizeChooser.smallCardsMoreOfThem'), glyph: Grid3x3Icon },
+  { id: 'medium', label: t('screens.gridSizeChooser.mediumCards'), glyph: Grid2x2Icon },
+  { id: 'large', label: t('screens.gridSizeChooser.largeCardsFewerOfThem'), glyph: SquareIcon },
 ];
 
 /**
@@ -31,7 +31,7 @@ const SIZES: readonly {
  */
 const GridSizeChooser = ({ value, onValueChange, className }: GridSizeChooserProps) => (
   <ToggleGroup
-    label={say('screens.gridSizeChooser.howLargeTheCardsAre')}
+    label={t('screens.gridSizeChooser.howLargeTheCardsAre')}
     size="sm"
     value={value}
     onValueChange={(chosen) => {

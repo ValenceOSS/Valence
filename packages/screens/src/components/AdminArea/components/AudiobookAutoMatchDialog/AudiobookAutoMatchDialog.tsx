@@ -29,8 +29,7 @@ import { AUDIOBOOK_FIELDS } from '@ValenceContracts/schemas/AudiobookMatch';
 import type { AudiobookMatch } from '@ValenceContracts/schemas/AudiobookMatch';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type { AudiobookAutoMatchDialogProps } from './AudiobookAutoMatchDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 type Outcome =
   | { kind: 'looking' }
@@ -65,7 +64,7 @@ const lineUnder = (book: Book, outcome: Outcome | undefined): string | null => {
     return [
       match.narrators.length === 0
         ? null
-        : say('screens.adminArea.audiobookMatchDialog.readByNames', {
+        : t('screens.adminArea.audiobookMatchDialog.readByNames', {
             names: match.narrators.join(', '),
           }),
       AUDIOBOOK_SOURCE_NAMES[match.source](),
@@ -233,10 +232,9 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
     });
   };
 
-  const title = sayCount(
-    'screens.adminArea.audiobookMatchDialog.count.matchAudiobooks',
-    list.length,
-  );
+  const title = t('screens.adminArea.audiobookMatchDialog.count.matchAudiobooks', {
+    count: list.length,
+  });
 
   return (
     <Dialog label={title} isOpen={books !== null} onClose={close} holdsOutsideClicks={isRunning}>
@@ -245,12 +243,12 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
         title={title}
         detail={
           reviewing === null
-            ? say('screens.adminArea.audiobookMatchDialog.howItDecides')
-            : say('screens.adminArea.audiobookMatchDialog.reviewDetail')
+            ? t('screens.adminArea.audiobookMatchDialog.howItDecides')
+            : t('screens.adminArea.audiobookMatchDialog.reviewDetail')
         }
         icon={<IconTile of={HeadphonesIcon} colour={LIBRARY_KIND_NAMES.books.colour} />}
       >
-        <Button isIconOnly variant="ghost" size="sm" label={say('common.close')} onClick={close}>
+        <Button isIconOnly variant="ghost" size="sm" label={t('common.close')} onClick={close}>
           <Icon of={XIcon} size={16} />
         </Button>
       </DialogTitle>
@@ -277,7 +275,7 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
                     isFull
                     readout={
                       <span className="text-xs whitespace-nowrap text-text-muted tabular-nums">
-                        {say('common.doneOfTotal', {
+                        {t('common.doneOfTotal', {
                           done: tried.toLocaleString(),
                           total: list.length.toLocaleString(),
                         })}
@@ -294,31 +292,27 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
                     items={[
                       {
                         id: 'all',
-                        label: sayCount(
-                          'screens.adminArea.mediaPanel.count.allTitles',
-                          list.length,
-                        ),
+                        label: t('screens.adminArea.mediaPanel.count.allTitles', {
+                          count: list.length,
+                        }),
                       },
                       {
                         id: 'matched',
-                        label: sayCount(
-                          'screens.adminArea.mediaPanel.count.matched',
-                          count('matched'),
-                        ),
+                        label: t('screens.adminArea.mediaPanel.count.matched', {
+                          count: count('matched'),
+                        }),
                       },
                       {
                         id: 'review',
-                        label: sayCount(
-                          'screens.adminArea.mediaPanel.count.needsALook',
-                          count('review'),
-                        ),
+                        label: t('screens.adminArea.mediaPanel.count.needsALook', {
+                          count: count('review'),
+                        }),
                       },
                       {
                         id: 'none',
-                        label: sayCount(
-                          'screens.adminArea.audiobookMatchDialog.count.notFound',
-                          count('none'),
-                        ),
+                        label: t('screens.adminArea.audiobookMatchDialog.count.notFound', {
+                          count: count('none'),
+                        }),
                       },
                     ]}
                     value={showing}
@@ -331,18 +325,18 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center gap-3">
                     <span className="text-sm font-medium text-text">
-                      {say('screens.adminArea.cataloguePanel.audiobooks')}
+                      {t('screens.adminArea.cataloguePanel.audiobooks')}
                     </span>
                     <span className="text-xs text-text-muted tabular-nums">
-                      {sayCount('common.count.selected', chosen.length)}
+                      {t('common.count.selected', { count: chosen.length })}
                     </span>
                     {untried.length === 0 ? null : (
                       <span className="ms-auto flex items-center gap-2.5">
                         <span aria-hidden className="text-sm text-text-muted">
-                          {say('screens.adminArea.libraryPicker.selectAll')}
+                          {t('screens.adminArea.libraryPicker.selectAll')}
                         </span>
                         <Switch
-                          label={say('screens.adminArea.libraryPicker.selectAll')}
+                          label={t('screens.adminArea.libraryPicker.selectAll')}
                           isLabelHidden
                           isOn={chosen.length === untried.length}
                           disabled={isRunning}
@@ -400,22 +394,22 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
 
                       return outcome === undefined || book === undefined ? null : outcome.kind ===
                         'looking' ? (
-                        <Spinner size="sm" label={say('screens.adminArea.quickMatch.lookingNow')} />
+                        <Spinner size="sm" label={t('screens.adminArea.quickMatch.lookingNow')} />
                       ) : outcome.kind === 'matched' ? (
                         <Badge size="sm" tone="success">
-                          {say('screens.importWizard.importReportView.matched')}
+                          {t('screens.importWizard.importReportView.matched')}
                         </Badge>
                       ) : (
                         <span className="flex shrink-0 items-center gap-2">
                           <Badge size="sm" tone={outcome.kind === 'review' ? 'warning' : 'quiet'}>
                             {outcome.kind === 'review'
-                              ? say('screens.adminArea.quickMatch.needsALook')
-                              : say('common.notFound')}
+                              ? t('screens.adminArea.quickMatch.needsALook')
+                              : t('common.notFound')}
                           </Badge>
                           <Button
                             variant="secondary"
                             size="sm"
-                            label={say('screens.adminArea.quickMatch.fixMatchFor', {
+                            label={t('screens.adminArea.quickMatch.fixMatchFor', {
                               name: book.title,
                             })}
                             hasTooltip={false}
@@ -424,7 +418,7 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
                               review([book.id]);
                             }}
                           >
-                            {say('screens.adminArea.audiobookMatchDialog.matchByHand')}
+                            {t('screens.adminArea.audiobookMatchDialog.matchByHand')}
                           </Button>
                         </span>
                       );
@@ -467,22 +461,22 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
           ? {
               lead: (
                 <Button variant="ghost" size="sm" onClick={leave}>
-                  {say('screens.adminArea.audiobookMatchDialog.backToTheList')}
+                  {t('screens.adminArea.audiobookMatchDialog.backToTheList')}
                 </Button>
               ),
               dismiss: {
-                label: say('screens.adminArea.audiobookMatchDialog.searchByHand'),
+                label: t('screens.adminArea.audiobookMatchDialog.searchByHand'),
                 onChoose: () => {
                   setSearching(reviewing);
                 },
                 isDisabled: isPicking,
               },
-              confirm: { label: say('common.skip'), onChoose: next, isDisabled: isPicking },
+              confirm: { label: t('common.skip'), onChoose: next, isDisabled: isPicking },
             }
           : isRunning
             ? {
                 dismiss: {
-                  label: say('common.stop'),
+                  label: t('common.stop'),
                   onChoose: () => {
                     isStopping.current = true;
                   },
@@ -490,12 +484,11 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
               }
             : chosen.length > 0 || (untried.length > 0 && tried === 0)
               ? {
-                  ...(tried > 0 ? { dismiss: { label: say('common.done'), onChoose: close } } : {}),
+                  ...(tried > 0 ? { dismiss: { label: t('common.done'), onChoose: close } } : {}),
                   confirm: {
-                    label: sayCount(
-                      'screens.adminArea.audiobookMatchDialog.count.matchAudiobooks',
-                      chosen.length,
-                    ),
+                    label: t('screens.adminArea.audiobookMatchDialog.count.matchAudiobooks', {
+                      count: chosen.length,
+                    }),
                     onChoose: () => {
                       void run();
                     },
@@ -504,15 +497,15 @@ const AudiobookAutoMatchDialog = ({ books, onClose, onMatched }: AudiobookAutoMa
                 }
               : left.length > 0
                 ? {
-                    dismiss: { label: say('common.done'), onChoose: close },
+                    dismiss: { label: t('common.done'), onChoose: close },
                     confirm: {
-                      label: say('screens.adminArea.quickMatch.reviewTheRestOneByOne'),
+                      label: t('screens.adminArea.quickMatch.reviewTheRestOneByOne'),
                       onChoose: () => {
                         review(left.map((book) => book.id));
                       },
                     },
                   }
-                : { confirm: { label: say('common.done'), onChoose: close } })}
+                : { confirm: { label: t('common.done'), onChoose: close } })}
       />
 
       <AudiobookMatchDialog

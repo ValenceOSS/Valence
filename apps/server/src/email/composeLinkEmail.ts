@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { formatEmailDate } from './formatEmailDate';
 import type { EmailContent } from './EmailContent';
 
@@ -19,26 +19,26 @@ const composeLinkEmail = (
   timeZone?: string,
 ): EmailContent => {
   const { name, url, expiresAt, server } = link;
-  const expires = say('server.email.composeLinkEmail.theLinkWorksOnceUntil', {
+  const expires = t('server.email.composeLinkEmail.theLinkWorksOnceUntil', {
     expiresAt: formatEmailDate(expiresAt, timeZone),
   });
 
   if (kind === 'setupLink') {
     return {
-      subject: say('server.email.composeLinkEmail.yourAccountOn', { server }),
-      heading: say('server.email.composeLinkEmail.welcomeName', { name }),
-      paragraphs: [say('server.email.composeLinkEmail.serverMadeYouAnAccount', { server })],
-      action: { label: say('server.email.composeLinkEmail.setUpYourAccount'), url },
+      subject: t('server.email.composeLinkEmail.yourAccountOn', { server }),
+      heading: t('server.email.composeLinkEmail.welcomeName', { name }),
+      paragraphs: [t('server.email.composeLinkEmail.serverMadeYouAnAccount', { server })],
+      action: { label: t('server.email.composeLinkEmail.setUpYourAccount'), url },
       afterAction: [expires],
     };
   }
 
   return {
-    subject: say('server.email.composeLinkEmail.resetYourPasswordOn', { server }),
-    heading: say('server.email.composeLinkEmail.helloName', { name }),
-    paragraphs: [say('server.email.composeLinkEmail.somebodyAskedToReset', { server })],
-    action: { label: say('server.email.composeLinkEmail.chooseANewPassword'), url },
-    afterAction: [expires, say('server.email.composeLinkEmail.ifYouDidNotAsk')],
+    subject: t('server.email.composeLinkEmail.resetYourPasswordOn', { server }),
+    heading: t('server.email.composeLinkEmail.helloName', { name }),
+    paragraphs: [t('server.email.composeLinkEmail.somebodyAskedToReset', { server })],
+    action: { label: t('server.email.composeLinkEmail.chooseANewPassword'), url },
+    afterAction: [expires, t('server.email.composeLinkEmail.ifYouDidNotAsk')],
   };
 };
 

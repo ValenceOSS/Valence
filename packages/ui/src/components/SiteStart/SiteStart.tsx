@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { buttonStyles } from '@ValenceUI/Button/buttonStyles';
 import { cn } from '@ValenceUI/cn';
 import { DocsGlyph } from '@ValenceUI/DocsGlyph';
@@ -31,12 +31,12 @@ const SiteStart = ({ here, InSiteLink }: SiteStartProps) => (
         id="site-start"
         className="w-fit text-balance bg-gradient-to-br from-[color-mix(in_oklab,var(--color-accent)_70%,var(--home-ink))] to-[color-mix(in_oklab,var(--color-accent)_80%,white)] bg-clip-text pb-2 text-5xl font-semibold leading-[1.05] tracking-[-0.04em] text-transparent sm:text-6xl"
       >
-        {say('ui.siteStart.readyToGetStarted')}
+        {t('ui.siteStart.readyToGetStarted')}
       </h2>
 
       <div className="flex flex-col gap-6 lg:items-end lg:text-end">
         <p className="max-w-md text-pretty text-lg text-[color-mix(in_oklab,var(--home-ink)_70%,transparent)]">
-          {say('ui.siteStart.freeToRunYourself')}
+          {t('ui.siteStart.freeToRunYourself')}
         </p>
         <div className="flex flex-wrap gap-3 lg:justify-end [--color-text:var(--home-ink)] [--surface-active:color-mix(in_oklab,var(--home-ink)_14%,transparent)] [--surface-hover:color-mix(in_oklab,var(--home-ink)_7%,transparent)] [--surface-line:color-mix(in_oklab,var(--home-ink)_16%,transparent)]">
           <NavLink
@@ -46,7 +46,7 @@ const SiteStart = ({ here, InSiteLink }: SiteStartProps) => (
             className={cn(buttonStyles({ variant: 'confirm', size: 'lg' }), ACTION)}
           >
             <DownloadGlyph />
-            {say('common.download')}
+            {t('common.download')}
           </NavLink>
           <NavLink
             target={{ site: 'docs', path: '/' }}
@@ -55,7 +55,7 @@ const SiteStart = ({ here, InSiteLink }: SiteStartProps) => (
             className={cn(buttonStyles({ variant: 'secondary', size: 'lg' }), ACTION)}
           >
             <DocsGlyph />
-            {say('ui.siteFooter.docs')}
+            {t('ui.siteFooter.docs')}
           </NavLink>
         </div>
       </div>

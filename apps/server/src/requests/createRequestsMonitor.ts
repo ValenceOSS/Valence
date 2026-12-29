@@ -1,24 +1,24 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { createReachabilityWatch } from '@ValenceServer/events/createReachabilityWatch';
 import { NO_WORK } from '@ValenceContracts/schemas/Requests';
 import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
 import type { RequestsOverview, RequestsVpn } from '@ValenceContracts/schemas/Requests';
 import type { RequestsClient } from '@ValenceServer/requests/createRequestsClient';
-import { saying } from '@ValenceI18n/saying';
 
 type CreateRequestsMonitorOptions = {
   address: string;
   client: Pick<RequestsClient, 'readStatus'>;
   now?: () => Date;
-  onLost: (reason: Said, problemCode: ProblemCode) => void;
+  onLost: (reason: Message, problemCode: ProblemCode) => void;
   onRegained: () => void;
   onAnswering?: () => void;
-  onVpnDown: (reason: Said, problemCode: ProblemCode) => void;
+  onVpnDown: (reason: Message, problemCode: ProblemCode) => void;
   onVpnUp: (vpn: RequestsVpn) => void;
   onIndexerFailing?: (indexer: {
     name: string;
-    problem: Said;
+    problem: Message;
     problemCode: ProblemCode | null;
   }) => void;
   onIndexerWorking?: (indexer: { name: string }) => void;
@@ -68,8 +68,8 @@ const createRequestsMonitor = ({
     status: null,
     work: NO_WORK,
   };
-  let silence: { reason: Said; problemCode: ProblemCode } = {
-    reason: sayVerbatim(''),
+  let silence: { reason: Message; problemCode: ProblemCode } = {
+    reason: verbatimMessage(''),
     problemCode: 'RequestsUnreachable',
   };
   let lastVpn: RequestsVpn | null = null;
@@ -84,7 +84,7 @@ const createRequestsMonitor = ({
   const vpn = createReachabilityWatch({
     onLost: () => {
       onVpnDown(
-        lastVpn?.problem ?? saying('server.requests.requestsMonitor.theTunnelIsDown'),
+        lastVpn?.problem ?? toMessage('server.requests.requestsMonitor.theTunnelIsDown'),
         lastVpn?.problemCode ?? 'VpnDown',
       );
     },

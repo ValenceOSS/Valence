@@ -8,7 +8,7 @@ import { onTheServer } from '@ValenceTv/platform/theServersOrigin';
 import { signedHeaders } from '@ValenceTv/platform/theSessionToken';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PreRollClipProps } from './PreRollClip.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const GIVES_UP_AFTER_MILLISECONDS = 6_000;
 
@@ -68,7 +68,7 @@ const PreRollClip = ({ address, onDone }: PreRollClipProps) => {
 
       <View style={styles.skip}>
         <Button
-          label={say('common.skip')}
+          label={t('common.skip')}
           variant="overlay"
           size="md"
           hasPreferredFocus

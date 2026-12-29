@@ -5,7 +5,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AnOverviewProps } from './AnOverview.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SHOWN = 3;
 
@@ -41,7 +41,7 @@ const AnOverview = ({ children }: AnOverviewProps) => {
       </Words>
 
       {isLong && !isOpen ? (
-        <Text style={[styles.more, { color: colours.text }]}>{say('common.more')}</Text>
+        <Text style={[styles.more, { color: colours.text }]}>{t('common.more')}</Text>
       ) : null}
     </View>
   );
@@ -49,7 +49,7 @@ const AnOverview = ({ children }: AnOverviewProps) => {
   return isLong ? (
     <Button
       tone="bare"
-      label={isOpen ? children : say('common.readMore')}
+      label={isOpen ? children : t('common.readMore')}
       onPress={() => {
         LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
         setIsOpen((was) => !was);

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { fetchProfileTitles } from '@ValenceClient/profiles/fetchProfileTitles';
 import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ProfileTitlesDialog } from './ProfileTitlesDialog';
 import type { ProfileTitlesDialogProps } from './ProfileTitlesDialog.types';
 
@@ -37,22 +37,22 @@ describe('ProfileTitlesDialog', () => {
     draw({ effect: 'deny' });
 
     const dialog = await screen.findByRole('dialog', {
-      name: say('phone.theAccount.parentalControls.blockedTitles'),
+      name: t('phone.theAccount.parentalControls.blockedTitles'),
     });
 
     expect(
       within(dialog).getByRole('heading', {
-        name: say('phone.theAccount.parentalControls.blockedTitles'),
+        name: t('phone.theAccount.parentalControls.blockedTitles'),
       }),
     ).toBeInTheDocument();
     expect(
       within(dialog).getByText(
-        say('screens.householdProfiles.nameCannotWatchThese', { name: 'Kid' }),
+        t('screens.householdProfiles.nameCannotWatchThese', { name: 'Kid' }),
       ),
     ).toBeInTheDocument();
     expect(
       await within(dialog).findByText(
-        say('phone.theAccount.parentalControls.nothingIsBlockedForName', { name: 'Kid' }),
+        t('phone.theAccount.parentalControls.nothingIsBlockedForName', { name: 'Kid' }),
       ),
     ).toBeInTheDocument();
   });
@@ -61,20 +61,20 @@ describe('ProfileTitlesDialog', () => {
     draw({ effect: 'allow' });
 
     const dialog = await screen.findByRole('dialog', {
-      name: say('phone.theAccount.parentalControls.allowedTitles'),
+      name: t('phone.theAccount.parentalControls.allowedTitles'),
     });
 
     expect(
       within(dialog).getByRole('heading', {
-        name: say('phone.theAccount.parentalControls.allowedTitles'),
+        name: t('phone.theAccount.parentalControls.allowedTitles'),
       }),
     ).toBeInTheDocument();
     expect(
-      within(dialog).getByText(say('screens.householdProfiles.nameCanWatchThese', { name: 'Kid' })),
+      within(dialog).getByText(t('screens.householdProfiles.nameCanWatchThese', { name: 'Kid' })),
     ).toBeInTheDocument();
     expect(
       await within(dialog).findByText(
-        say('phone.theAccount.parentalControls.nothingIsAllowedForName', { name: 'Kid' }),
+        t('phone.theAccount.parentalControls.nothingIsAllowedForName', { name: 'Kid' }),
       ),
     ).toBeInTheDocument();
   });
@@ -83,7 +83,7 @@ describe('ProfileTitlesDialog', () => {
     draw({ accountId: 'account-7' });
 
     await screen.findByRole('dialog', {
-      name: say('phone.theAccount.parentalControls.blockedTitles'),
+      name: t('phone.theAccount.parentalControls.blockedTitles'),
     });
 
     expect(held).toHaveBeenCalledWith(KID.id, 'account-7');
@@ -93,10 +93,10 @@ describe('ProfileTitlesDialog', () => {
     const { onClose, actor } = draw();
 
     const dialog = await screen.findByRole('dialog', {
-      name: say('phone.theAccount.parentalControls.blockedTitles'),
+      name: t('phone.theAccount.parentalControls.blockedTitles'),
     });
 
-    await actor.click(within(dialog).getByRole('button', { name: say('common.back') }));
+    await actor.click(within(dialog).getByRole('button', { name: t('common.back') }));
 
     expect(onClose).toHaveBeenCalled();
   });
@@ -105,10 +105,10 @@ describe('ProfileTitlesDialog', () => {
     const { onClose, actor } = draw();
 
     const dialog = await screen.findByRole('dialog', {
-      name: say('phone.theAccount.parentalControls.blockedTitles'),
+      name: t('phone.theAccount.parentalControls.blockedTitles'),
     });
 
-    await actor.click(within(dialog).getByRole('button', { name: say('common.done') }));
+    await actor.click(within(dialog).getByRole('button', { name: t('common.done') }));
 
     expect(onClose).toHaveBeenCalled();
   });

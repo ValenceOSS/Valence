@@ -1,5 +1,5 @@
 import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LOSSLESS_TOPS_OUT_AT = 48_000;
 
@@ -22,8 +22,8 @@ const howTheFileSounds = (
   }
 
   return (track.sampleRate ?? 0) > LOSSLESS_TOPS_OUT_AT
-    ? say('client.music.howTheFileSounds.hiResLossless')
-    : say('common.lossless');
+    ? t('client.music.howTheFileSounds.hiResLossless')
+    : t('common.lossless');
 };
 
 export { howTheFileSounds };

@@ -20,7 +20,7 @@ import { AProfileRow } from '@ValenceMobile/components/TheAccount/components/The
 import { useOwnersPinFirst } from '@ValenceMobile/components/TheAccount/useOwnersPinFirst';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheProfilesProps } from './TheProfiles.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   adding: { gap: 12, paddingBottom: 12 },
@@ -48,7 +48,7 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
 
   if (list.data === undefined) {
     return list.isError ? (
-      <Words tone="danger">{say('screens.householdProfiles.theProfilesCouldNotBeRead')}</Words>
+      <Words tone="danger">{t('screens.householdProfiles.theProfilesCouldNotBeRead')}</Words>
     ) : (
       <ASpinner colour={colours.textMuted} />
     );
@@ -132,7 +132,7 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
 
   return (
     <>
-      <AGroup title={say('common.profiles')}>
+      <AGroup title={t('common.profiles')}>
         {profiles.map((profile) => (
           <AProfileRow
             key={profile.id}
@@ -147,12 +147,12 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
       <AGroup>
         {profiles.length >= MOST_PROFILES ? (
           <View style={styles.full}>
-            <Words tone="muted">{say('screens.householdProfiles.anAccountHoldsSixProfiles')}</Words>
+            <Words tone="muted">{t('screens.householdProfiles.anAccountHoldsSixProfiles')}</Words>
           </View>
         ) : (
           <AnAccountRow
             icon={UserPlus}
-            says={say('screens.setupWizard.householdStep.addSomebody')}
+            says={t('screens.setupWizard.householdStep.addSomebody')}
             onPress={() => {
               setIsAdding(true);
             }}
@@ -162,26 +162,26 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
 
       <ABottomSheet
         isOpen={isAdding}
-        label={say('screens.setupWizard.householdStep.addSomebody')}
-        title={say('screens.setupWizard.householdStep.addSomebody')}
+        label={t('screens.setupWizard.householdStep.addSomebody')}
+        title={t('screens.setupWizard.householdStep.addSomebody')}
         onClose={close}
       >
         <View style={styles.adding}>
           <TextField
-            label={say('common.name')}
+            label={t('common.name')}
             value={name}
             onValueChange={setName}
-            placeholder={say('common.name')}
+            placeholder={t('common.name')}
             onSubmit={add}
             hasFocusOnMount
             isLabelHidden
           />
 
           <SegmentedRow
-            label={say('screens.householdProfiles.ageGroup')}
+            label={t('screens.householdProfiles.ageGroup')}
             items={[
-              { id: 'adult', label: say('screens.householdProfiles.adult') },
-              { id: 'child', label: say('screens.householdProfiles.child') },
+              { id: 'adult', label: t('screens.householdProfiles.adult') },
+              { id: 'child', label: t('screens.householdProfiles.child') },
             ]}
             value={isKids ? 'child' : 'adult'}
             onSelect={(id) => {
@@ -199,7 +199,7 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
             isDisabled={name.trim() === ''}
             onPress={add}
           >
-            {say('common.add')}
+            {t('common.add')}
           </Button>
         </View>
       </ABottomSheet>

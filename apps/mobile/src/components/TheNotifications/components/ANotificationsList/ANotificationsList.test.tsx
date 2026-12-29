@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { render, userEvent } from '@testing-library/react-native';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
@@ -21,8 +21,8 @@ jest.mock('@ValenceClient/profiles/useWatchingMay', () => ({
 const AN_INVITATION = {
   id: '00000000-0000-4000-8000-0000000000d2',
   event: 'party.invited' as const,
-  title: sayVerbatim('Sam asked you to a watch party'),
-  body: sayVerbatim('Arrival'),
+  title: verbatimMessage('Sam asked you to a watch party'),
+  body: verbatimMessage('Arrival'),
   link: '/watch/3fa85f64-5717-4562-b3fc-2c963f66afa6?party=p-1',
   picture: null,
   createdAt: '2026-09-23T10:00:00.000Z',
@@ -41,8 +41,8 @@ describe('ANotificationsList', () => {
         {
           id: '00000000-0000-4000-8000-0000000000d1',
           event: 'media.added',
-          title: sayVerbatim('Dune is here'),
-          body: sayVerbatim('Added to Books.'),
+          title: verbatimMessage('Dune is here'),
+          body: verbatimMessage('Added to Books.'),
           link: '/?book=dune',
           picture: null,
           createdAt: '2026-09-23T10:00:00.000Z',

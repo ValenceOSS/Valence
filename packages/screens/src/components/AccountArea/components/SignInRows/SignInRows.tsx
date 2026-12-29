@@ -1,5 +1,5 @@
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { SignInRowsProps } from './SignInRows.types';
 
 /**
@@ -11,8 +11,8 @@ import type { SignInRowsProps } from './SignInRows.types';
  */
 const SignInRows = ({ user }: SignInRowsProps) =>
   [
-    { id: 'username', title: say('common.username'), value: user.username ?? null },
-    { id: 'email', title: say('common.email'), value: user.email },
+    { id: 'username', title: t('common.username'), value: user.username ?? null },
+    { id: 'email', title: t('common.email'), value: user.email },
   ].map((detail) =>
     detail.value === null ? null : (
       <ListRow key={detail.id} title={detail.title}>

@@ -1,4 +1,5 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { notify } from '@ValenceUI/notify';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -8,7 +9,6 @@ import { Spinner } from '@ValenceUI/Spinner';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { liftRequestBlock } from '@ValenceClient/requests/fetchMediaRequests';
 import type { RequestBlocklistTabProps } from './RequestBlocklistTab.types';
-import { say } from '@ValenceI18n/say';
 
 const WHEN = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -34,7 +34,7 @@ const RequestBlocklistTab = ({ request, onLifted }: RequestBlocklistTabProps) =>
   if (blocked.isError) {
     return (
       <CouldNotRead
-        said={say(
+        said={t(
           'screens.requestDetailDialog.requestBlocklistTab.whatItWillNotTryAgainCouldNotBeRead',
         )}
         isTryingAgain={blocked.isFetching}
@@ -49,7 +49,7 @@ const RequestBlocklistTab = ({ request, onLifted }: RequestBlocklistTabProps) =>
     return (
       <Spinner
         isCentered
-        label={say('screens.requestDetailDialog.requestBlocklistTab.readingWhatItWillNotTry')}
+        label={t('screens.requestDetailDialog.requestBlocklistTab.readingWhatItWillNotTry')}
         size="sm"
       />
     );
@@ -58,7 +58,7 @@ const RequestBlocklistTab = ({ request, onLifted }: RequestBlocklistTabProps) =>
   if (blocked.data.length === 0) {
     return (
       <p className="font-body text-sm text-text-muted">
-        {say('screens.requestDetailDialog.requestBlocklistTab.itHasGivenUpOnNothing')}
+        {t('screens.requestDetailDialog.requestBlocklistTab.itHasGivenUpOnNothing')}
       </p>
     );
   }
@@ -72,7 +72,7 @@ const RequestBlocklistTab = ({ request, onLifted }: RequestBlocklistTabProps) =>
       )}
 
       <ul
-        aria-label={say('screens.adminArea.requestDetailDialog.neverAgain')}
+        aria-label={t('screens.adminArea.requestDetailDialog.neverAgain')}
         className="flex flex-col gap-2"
       >
         {blocked.data.map((block) => (
@@ -83,7 +83,7 @@ const RequestBlocklistTab = ({ request, onLifted }: RequestBlocklistTabProps) =>
             <span className="flex min-w-0 flex-col gap-0.5">
               <span className="min-w-0 break-all text-sm text-text">{block.title}</span>
               <span className="text-xs text-text-muted">
-                {sayAgain(block.reason)} · {WHEN.format(new Date(block.at))}
+                {translateMessage(block.reason)} · {WHEN.format(new Date(block.at))}
               </span>
             </span>
 
@@ -104,7 +104,7 @@ const RequestBlocklistTab = ({ request, onLifted }: RequestBlocklistTabProps) =>
                     }
 
                     notify.worked(
-                      say('screens.requestDetailDialog.requestBlocklistTab.liftedTheBlock'),
+                      t('screens.requestDetailDialog.requestBlocklistTab.liftedTheBlock'),
                     );
                     onLifted();
 
@@ -117,7 +117,7 @@ const RequestBlocklistTab = ({ request, onLifted }: RequestBlocklistTabProps) =>
                   });
               }}
             >
-              {say('screens.requestDetailDialog.requestBlocklistTab.tryItAgain')}
+              {t('screens.requestDetailDialog.requestBlocklistTab.tryItAgain')}
             </Button>
           </li>
         ))}

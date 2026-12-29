@@ -17,7 +17,7 @@ import {
 import { useZodForm } from '@ValenceClient/forms/useZodForm';
 import { askForPasswordReset } from '@ValenceClient/session/askForPasswordReset';
 import type { ForgotPasswordProps } from './ForgotPassword.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const RESET_PAGE = '/reset-password';
 
@@ -25,7 +25,7 @@ const ForgotPasswordSchema = z.object({
   identifier: z
     .string()
     .trim()
-    .min(1, { error: say('screens.profileGate.enterYourUsernameOrEmail') }),
+    .min(1, { error: t('screens.profileGate.enterYourUsernameOrEmail') }),
 });
 
 /**
@@ -50,7 +50,7 @@ const ForgotPassword = ({ initialIdentifier = '', canReset = true }: ForgotPassw
       );
 
       if (!isTaken) {
-        return say('error.common.thatCouldNotBeDone');
+        return t('error.common.thatCouldNotBeDone');
       }
 
       setIsAsked(true);
@@ -67,7 +67,7 @@ const ForgotPassword = ({ initialIdentifier = '', canReset = true }: ForgotPassw
   const { error: identifierProblem, ...identifier } = form.text('identifier');
 
   if (!canReset) {
-    return <p className="text-sm text-muted">{say('common.askYourServerAdminForANewPassword')}</p>;
+    return <p className="text-sm text-muted">{t('common.askYourServerAdminForANewPassword')}</p>;
   }
 
   return (
@@ -83,11 +83,11 @@ const ForgotPassword = ({ initialIdentifier = '', canReset = true }: ForgotPassw
           setIsOpen(true);
         }}
       >
-        {say('common.forgotYourPassword')}
+        {t('common.forgotYourPassword')}
       </Button>
 
       <Dialog
-        label={say('screens.forgotPassword.resetYourPassword')}
+        label={t('screens.forgotPassword.resetYourPassword')}
         open={isOpen}
         onOpenChange={(open) => {
           if (!open) {
@@ -97,43 +97,43 @@ const ForgotPassword = ({ initialIdentifier = '', canReset = true }: ForgotPassw
       >
         {isAsked ? (
           <>
-            <DialogHeader close closeLabel={say('common.close')}>
-              <DialogTitle>{say('screens.forgotPassword.checkYourEmail')}</DialogTitle>
+            <DialogHeader close closeLabel={t('common.close')}>
+              <DialogTitle>{t('screens.forgotPassword.checkYourEmail')}</DialogTitle>
             </DialogHeader>
 
             <DialogContent>
               <div className="flex items-start gap-3">
                 <Icon of={MailCheckIcon} size={22} tone="muted" className="mt-0.5 shrink-0" />
                 <p role="status" className="text-sm leading-relaxed text-muted">
-                  {say('screens.forgotPassword.ifAnAccountMatches')}
+                  {t('screens.forgotPassword.ifAnAccountMatches')}
                 </p>
               </div>
             </DialogContent>
 
-            <DialogFooter confirm={{ label: say('common.done'), onChoose: close }} />
+            <DialogFooter confirm={{ label: t('common.done'), onChoose: close }} />
           </>
         ) : (
           <form
             noValidate
-            aria-label={say('screens.forgotPassword.resetYourPassword')}
+            aria-label={t('screens.forgotPassword.resetYourPassword')}
             className="contents"
             onSubmit={(event) => {
               event.preventDefault();
               void form.submit();
             }}
           >
-            <DialogHeader close closeLabel={say('common.close')}>
-              <DialogTitle>{say('screens.forgotPassword.resetYourPassword')}</DialogTitle>
+            <DialogHeader close closeLabel={t('common.close')}>
+              <DialogTitle>{t('screens.forgotPassword.resetYourPassword')}</DialogTitle>
             </DialogHeader>
 
             <DialogContent>
               <div className="flex flex-col gap-4">
                 <p className="text-sm leading-relaxed text-muted">
-                  {say('screens.forgotPassword.valenceWillEmailYouALink')}
+                  {t('screens.forgotPassword.valenceWillEmailYouALink')}
                 </p>
 
                 <Field
-                  label={say('screens.forgotPassword.usernameOrEmail')}
+                  label={t('screens.forgotPassword.usernameOrEmail')}
                   {...(identifierProblem === undefined ? {} : { error: identifierProblem })}
                 >
                   <Input {...identifier} autoFocus autoComplete="username" />
@@ -146,9 +146,9 @@ const ForgotPassword = ({ initialIdentifier = '', canReset = true }: ForgotPassw
             </DialogContent>
 
             <DialogFooter
-              dismiss={{ label: say('common.cancel'), onChoose: close }}
+              dismiss={{ label: t('common.cancel'), onChoose: close }}
               confirm={{
-                label: say('screens.forgotPassword.sendMeALink'),
+                label: t('screens.forgotPassword.sendMeALink'),
                 submit: true,
                 loading: form.isSubmitting,
               }}

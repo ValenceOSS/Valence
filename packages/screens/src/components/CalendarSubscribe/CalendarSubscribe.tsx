@@ -20,7 +20,7 @@ import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
 import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
 import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
 import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { CalendarSubscribeProps } from './CalendarSubscribe.types';
 
 const GOOGLE_CALENDAR = 'https://calendar.google.com/calendar/render';
@@ -93,7 +93,7 @@ const CalendarSubscribe = ({ className }: CalendarSubscribeProps) => {
         size="xs"
         shape="pill"
         icon={CalendarPlusIcon}
-        label={say('common.addToCalendar')}
+        label={t('common.addToCalendar')}
         className={className}
         onClick={() => {
           setHasCopied(false);
@@ -117,7 +117,7 @@ const CalendarSubscribe = ({ className }: CalendarSubscribeProps) => {
               });
             }}
           >
-            {say('common.appleCalendarOrOutlook')}
+            {t('common.appleCalendarOrOutlook')}
           </DropdownItem>
           <DropdownItem
             disabled={known === null}
@@ -129,7 +129,7 @@ const CalendarSubscribe = ({ className }: CalendarSubscribeProps) => {
               });
             }}
           >
-            {say('common.googleCalendar')}
+            {t('common.googleCalendar')}
           </DropdownItem>
           <DropdownItem
             disabled={known === null}
@@ -143,12 +143,12 @@ const CalendarSubscribe = ({ className }: CalendarSubscribeProps) => {
               });
             }}
           >
-            {hasCopied ? say('common.copied') : say('common.copyLink')}
+            {hasCopied ? t('common.copied') : t('common.copyLink')}
           </DropdownItem>
           {feed === null ? null : (
             <>
               <Separator inset="menu" />
-              <DropdownGroup label={say('common.calendarLink')}>
+              <DropdownGroup label={t('common.calendarLink')}>
                 <DropdownItem
                   icon={RenewIcon}
                   onClick={() => {
@@ -156,11 +156,11 @@ const CalendarSubscribe = ({ className }: CalendarSubscribeProps) => {
                   }}
                 >
                   <span className="flex flex-col">
-                    <span>{say('common.makeANewLink')}</span>
+                    <span>{t('common.makeANewLink')}</span>
                     <span className="text-xs text-muted">
                       {readAt === null
-                        ? say('common.notReadByACalendarApp')
-                        : say('common.lastReadLastReadAt', { lastReadAt: readAt })}
+                        ? t('common.notReadByACalendarApp')
+                        : t('common.lastReadLastReadAt', { lastReadAt: readAt })}
                     </span>
                   </span>
                 </DropdownItem>
@@ -171,7 +171,7 @@ const CalendarSubscribe = ({ className }: CalendarSubscribeProps) => {
                     setAsking('stop');
                   }}
                 >
-                  {say('common.turnOff')}
+                  {t('common.turnOff')}
                 </DropdownItem>
               </DropdownGroup>
             </>
@@ -188,19 +188,17 @@ const CalendarSubscribe = ({ className }: CalendarSubscribeProps) => {
           }
         }}
         title={
-          asking === 'stop'
-            ? say('common.turnOffYourCalendarLink')
-            : say('common.makeANewCalendarLink')
+          asking === 'stop' ? t('common.turnOffYourCalendarLink') : t('common.makeANewCalendarLink')
         }
         detail={
           hasFailed
-            ? say('common.theCalendarLinkCouldNotBeChanged')
+            ? t('common.theCalendarLinkCouldNotBeChanged')
             : asking === 'stop'
-              ? say('common.calendarAppsSubscribedToIt')
-              : say('common.theLinkYouHaveNowStops')
+              ? t('common.calendarAppsSubscribedToIt')
+              : t('common.theLinkYouHaveNowStops')
         }
-        confirmLabel={asking === 'stop' ? say('common.turnOff') : say('common.makeANewLink')}
-        dismissLabel={say('common.cancel')}
+        confirmLabel={asking === 'stop' ? t('common.turnOff') : t('common.makeANewLink')}
+        dismissLabel={t('common.cancel')}
         destructive
         busy={isWorking}
         onConfirm={() => {

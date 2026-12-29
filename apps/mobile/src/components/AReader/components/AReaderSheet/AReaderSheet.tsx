@@ -30,7 +30,7 @@ import { StyleSheet } from 'react-native';
 import { readableTitle } from '@ValenceCore/books/readableTitle';
 import { ABookmarksPage } from '@ValenceMobile/components/AReader/components/AReaderSheet/components/ABookmarksPage/ABookmarksPage';
 import type { AReaderSheetProps } from './AReaderSheet.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const INDENT = 16;
 
@@ -125,7 +125,7 @@ const AReaderSheet = ({
                     <NavigationLink value={BOOKMARKS}>
                       <HStack>
                         <Image systemName="bookmark" />
-                        <Text modifiers={[PRIMARY]}>{say('common.bookmarks')}</Text>
+                        <Text modifiers={[PRIMARY]}>{t('common.bookmarks')}</Text>
                         <Spacer />
                         <Text modifiers={[SECONDARY]}>{bookmarks.length.toString()}</Text>
                       </HStack>
@@ -159,7 +159,7 @@ const AReaderSheet = ({
               </List>
               <Toolbar.Content>
                 <ToolbarItem placement="confirmationAction">
-                  <Button label={say('common.done')} onPress={close} />
+                  <Button label={t('common.done')} onPress={close} />
                 </ToolbarItem>
               </Toolbar.Content>
             </Toolbar>

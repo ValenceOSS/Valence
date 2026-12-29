@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import type { PluginTrust } from '@ValenceContracts/schemas/Plugin';
 import type { PluginManifest } from '@ValenceSDK/manifest/PluginManifestSchema';
@@ -17,7 +17,7 @@ type InstalledRecord = {
   installedBy: string | null;
   installedAt: string;
   updatedAt: string;
-  problem: Said | null;
+  problem: Message | null;
   previousVersion: string | null;
 };
 

@@ -5,7 +5,7 @@ import { theNativeModule } from '@ValenceDesktop/main/theNativeModule';
 import { whatWindowsSaid } from '@ValenceDesktop/main/whatWindowsSaid';
 import type { MakeReply } from '@ValenceDesktop/main/MakeReply';
 import type { PasskeyCreationOptions } from '@ValenceContracts/schemas/PasskeyCreationOptions';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MadeSchema = z.object({
   credentialId: z.instanceof(Buffer),
@@ -32,7 +32,7 @@ const haveWindowsMakeAPasskey = async (
   if (make === undefined) {
     return {
       kind: 'failed',
-      reason: say('desktop.main.haveWindowsMakeAPasskey.thisBuildCannotAskWindowsTo'),
+      reason: t('desktop.main.haveWindowsMakeAPasskey.thisBuildCannotAskWindowsTo'),
     };
   }
 

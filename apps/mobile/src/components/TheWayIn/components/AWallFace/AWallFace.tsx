@@ -3,7 +3,7 @@ import { Animated } from 'react-native';
 import { AFace } from '@ValenceMobile/components/AFace/AFace';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import type { AWallFaceProps } from './AWallFace.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NAME_COMES_AFTER = 200;
 
@@ -38,7 +38,7 @@ const AWallFace = ({ profile, isReturning, onPicked }: AWallFaceProps) => {
     <Button
       tone="bare"
       dims
-      label={say('phone.theWayIn.aWallFace.signInAsName', { name: profile.name })}
+      label={t('phone.theWayIn.aWallFace.signInAsName', { name: profile.name })}
       onPress={() => {
         onPicked(profile);
       }}

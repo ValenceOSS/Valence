@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What one page of somebody else's account holds, said under its name.
@@ -9,19 +9,19 @@ import { say } from '@ValenceI18n/say';
 const accountEditorPageDetail = (page: string): string | null => {
   switch (page) {
     case 'profile':
-      return say('screens.adminArea.accountEditor.profileDetail');
+      return t('screens.adminArea.accountEditor.profileDetail');
     case 'profiles':
-      return say('screens.adminArea.accountEditor.profilesDetail');
+      return t('screens.adminArea.accountEditor.profilesDetail');
     case 'signIn':
-      return say('screens.adminArea.accountEditor.securityDetail');
+      return t('screens.adminArea.accountEditor.securityDetail');
     case 'devices':
-      return say('screens.adminArea.accountEditor.devicesDetail');
+      return t('screens.adminArea.accountEditor.devicesDetail');
     case 'libraries':
-      return say('screens.adminArea.accountEditor.librariesDetail');
+      return t('screens.adminArea.accountEditor.librariesDetail');
     case 'roles':
-      return say('screens.adminArea.accountEditor.rolesDetail');
+      return t('screens.adminArea.accountEditor.rolesDetail');
     case 'streaming':
-      return say('screens.adminArea.accountEditor.streamingDetail');
+      return t('screens.adminArea.accountEditor.streamingDetail');
     default:
       return null;
   }

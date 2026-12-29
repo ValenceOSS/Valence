@@ -3,8 +3,7 @@ import { FilterMenu } from '@ValenceLabs/core/components/FilterMenu/FilterMenu';
 import { useCatalogueFilters } from '@ValenceScreens/requests/useCatalogueFilters';
 import { CatalogueGrid } from '@ValenceScreens/components/RequestsPage/components/CatalogueGrid/CatalogueGrid';
 import type { CatalogueBrowserProps } from './CatalogueBrowser.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A whole list of films or series to ask for, with the means to narrow it: a filter menu for genre,
@@ -26,13 +25,13 @@ const CatalogueBrowser = ({ browsing, onAsk }: CatalogueBrowserProps) => {
           <FilterMenu
             label={
               browsing.kind === 'film'
-                ? say('screens.requestsPage.catalogueBrowser.filterFilms')
-                : say('screens.requestsPage.catalogueBrowser.filterSeries')
+                ? t('screens.requestsPage.catalogueBrowser.filterFilms')
+                : t('screens.requestsPage.catalogueBrowser.filterSeries')
             }
             showsWords
-            filtersLabel={say('common.filters')}
-            clearLabel={say('ui.filterMenu.clearFilters')}
-            countLabel={(count) => sayCount('common.countFiltersOn', count)}
+            filtersLabel={t('common.filters')}
+            clearLabel={t('ui.filterMenu.clearFilters')}
+            countLabel={(count) => t('common.countFiltersOn', { count })}
             groups={filters.groups}
             selected={filters.selected}
             onChange={filters.change}
@@ -50,9 +49,9 @@ const CatalogueBrowser = ({ browsing, onAsk }: CatalogueBrowserProps) => {
           filters.change(next);
         }}
         onClear={filters.clear}
-        label={say('ui.appliedFilters.appliedFilters')}
-        removeLabel={(said) => say('ui.appliedFilters.removeSaid', { said })}
-        clearLabel={say('common.clearAll')}
+        label={t('ui.appliedFilters.appliedFilters')}
+        removeLabel={(said) => t('ui.appliedFilters.removeSaid', { said })}
+        clearLabel={t('common.clearAll')}
       />
 
       <CatalogueGrid browsing={browsing} filters={filters.asked} onAsk={onAsk} />

@@ -2,7 +2,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { describeMusicMatch } from './describeMusicMatch';
 import type { MusicMatchListProps } from './MusicMatchList.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What MusicBrainz found for a name, each artist or album with its cover where it has one — a note
@@ -14,7 +14,7 @@ import { say } from '@ValenceI18n/say';
  */
 const MusicMatchList = ({ matches, onChoose }: MusicMatchListProps) => (
   <ul
-    aria-label={say('screens.adminArea.musicMatchList.foundInMusicBrainz')}
+    aria-label={t('screens.adminArea.musicMatchList.foundInMusicBrainz')}
     className="flex flex-col gap-2"
   >
     {matches.map((match) => {
@@ -33,7 +33,7 @@ const MusicMatchList = ({ matches, onChoose }: MusicMatchListProps) => (
           >
             <MusicArtwork
               src={match.coverUrl}
-              label={say('common.theCoverOfTitle', { title: match.title })}
+              label={t('common.theCoverOfTitle', { title: match.title })}
               shape={match.kind === 'artist' ? 'round' : 'square'}
               className="w-14"
             />

@@ -8,7 +8,7 @@ import { ASidePanel } from '@ValenceMobile/components/ASidePanel/ASidePanel';
 import { APlayerPanel } from '@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel';
 import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
 import type { ASetOfChoices, TheChoicesProps } from './TheChoices.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   ...SIDE_PANEL.styles,
@@ -80,14 +80,14 @@ const TheChoicesPanel = ({ sets, onClose, isACard = false }: TheChoicesProps) =>
         {only !== undefined ? null : (
           <Button
             tone="bare"
-            label={say('common.back')}
+            label={t('common.back')}
             onPress={() => {
               setOpen(null);
             }}
           >
             <View style={styles.back}>
               <Icon of={ChevronLeft} size={18} colour={SIDE_PANEL.colours.quiet} />
-              <Text style={styles.detail}>{say('common.settings')}</Text>
+              <Text style={styles.detail}>{t('common.settings')}</Text>
             </View>
           </Button>
         )}
@@ -124,11 +124,11 @@ const TheChoicesPanel = ({ sets, onClose, isACard = false }: TheChoicesProps) =>
   if (isACard) {
     return (
       <APlayerPanel
-        label={say('phone.watching.theChoices.closeTheSettings')}
+        label={t('phone.watching.theChoices.closeTheSettings')}
         onClose={onClose}
         isACard
       >
-        <Text style={PLAYER_LOOK.styles.heading}>{shown?.heading ?? say('common.settings')}</Text>
+        <Text style={PLAYER_LOOK.styles.heading}>{shown?.heading ?? t('common.settings')}</Text>
         <ScrollView contentContainerStyle={styles.cardList} showsVerticalScrollIndicator={false}>
           {body}
         </ScrollView>
@@ -138,8 +138,8 @@ const TheChoicesPanel = ({ sets, onClose, isACard = false }: TheChoicesProps) =>
 
   return (
     <ASidePanel
-      title={shown?.heading ?? say('common.settings')}
-      closeLabel={say('phone.watching.theChoices.closeTheSettings')}
+      title={shown?.heading ?? t('common.settings')}
+      closeLabel={t('phone.watching.theChoices.closeTheSettings')}
       onClose={onClose}
     >
       {body}

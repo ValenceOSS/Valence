@@ -4,7 +4,8 @@ import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
+import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
+import { t } from '@ValenceI18n/t';
 import { useCallback, useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -38,7 +39,6 @@ import { ConnectedAppsControl } from './components/ConnectedAppsControl/Connecte
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { ArrApp } from '@ValenceContracts/schemas/ArrApp';
 import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
-import { say } from '@ValenceI18n/say';
 
 /**
  * The Radarr, Sonarr, Lidarr and Prowlarr apps Valence is connected to: how each is, and the things
@@ -83,13 +83,13 @@ const ArrAppsPanel = () => {
           const failure =
             refusal?.message ??
             (value?.isWorking === false
-              ? say('screens.adminArea.downloadsPanel.nameProblem', {
+              ? t('screens.adminArea.downloadsPanel.nameProblem', {
                   name: app.name,
-                  problem: sayAgainIfAny(value.problem) ?? say('common.itDidNotAnswer'),
+                  problem: translateMessageIfAny(value.problem) ?? t('common.itDidNotAnswer'),
                 })
               : null);
 
-          tellOutcome(say('common.nameAnswered', { name: app.name }), failure);
+          tellOutcome(t('common.nameAnswered', { name: app.name }), failure);
           setProblem(failure);
         })
         .then(reread)
@@ -107,7 +107,7 @@ const ArrAppsPanel = () => {
           tellOutcome(
             value === null
               ? ''
-              : say('screens.adminArea.indexersPanel.fromNameAddedUpdatedRemoved', {
+              : t('screens.adminArea.indexersPanel.fromNameAddedUpdatedRemoved', {
                   name: app.name,
                   added: value.added.toString(),
                   updated: value.updated.toString(),
@@ -130,8 +130,8 @@ const ArrAppsPanel = () => {
         .then(({ refusal }) => {
           tellOutcome(
             app.isEnabled
-              ? say('common.turnedOffName', { name: app.name })
-              : say('common.turnedOnName', { name: app.name }),
+              ? t('common.turnedOffName', { name: app.name })
+              : t('common.turnedOnName', { name: app.name }),
             failureOfRefusal(refusal),
           );
           setProblem(refusal?.message ?? null);
@@ -142,7 +142,7 @@ const ArrAppsPanel = () => {
     return [
       {
         id: 'name',
-        header: say('screens.adminArea.arrAppDialog.app'),
+        header: t('screens.adminArea.arrAppDialog.app'),
         accessorFn: (app) => app.name,
         cell: ({ row }) => (
           <span className="flex min-w-0 flex-col gap-0.5">
@@ -157,13 +157,13 @@ const ArrAppsPanel = () => {
       },
       {
         id: 'state',
-        header: say('common.status'),
+        header: t('common.status'),
         accessorFn: (app) => describeArrAppState(app).label,
         cell: ({ row }) => {
           const state = describeArrAppState(row.original);
 
           return busyId === row.original.id ? (
-            <Spinner size="sm" label={say('common.testingName', { name: row.original.name })} />
+            <Spinner size="sm" label={t('common.testingName', { name: row.original.name })} />
           ) : (
             <StateWithReason state={state} />
           );
@@ -176,7 +176,7 @@ const ArrAppsPanel = () => {
             items: [
               {
                 id: 'change',
-                label: say('common.change'),
+                label: t('common.change'),
                 icon: <Icon of={PenFilledIcon} size={15} />,
                 onChoose: () => {
                   setEditing(item);
@@ -184,7 +184,7 @@ const ArrAppsPanel = () => {
               },
               {
                 id: 'test',
-                label: say('common.test'),
+                label: t('common.test'),
                 icon: <Icon of={PlugFilledIcon} size={15} />,
                 isDisabled: busyId !== null,
                 onChoose: () => {
@@ -195,7 +195,7 @@ const ArrAppsPanel = () => {
                 ? [
                     {
                       id: 'import',
-                      label: say('screens.adminArea.indexersPanel.importFromProwlarr'),
+                      label: t('screens.adminArea.indexersPanel.importFromProwlarr'),
                       icon: <Icon of={DownloadFilledIcon} size={15} />,
                       isDisabled: busyId !== null,
                       onChoose: () => {
@@ -206,7 +206,7 @@ const ArrAppsPanel = () => {
                 : []),
               {
                 id: 'switch',
-                label: item.isEnabled ? say('common.switchOff') : say('common.switchOn'),
+                label: item.isEnabled ? t('common.switchOff') : t('common.switchOn'),
                 icon: <Icon of={item.isEnabled ? ToggleOffIcon : ToggleOnIcon} size={15} />,
                 onChoose: () => {
                   switchOnOrOff(item);
@@ -218,7 +218,7 @@ const ArrAppsPanel = () => {
             items: [
               {
                 id: 'remove',
-                label: say('screens.adminArea.arrAppsPanel.disconnect'),
+                label: t('screens.adminArea.arrAppsPanel.disconnect'),
                 icon: <Icon of={BinFilledIcon} size={15} />,
                 isDestructive: true,
                 onChoose: () => {
@@ -234,7 +234,7 @@ const ArrAppsPanel = () => {
 
   return (
     <PanelCard
-      title={say('screens.adminArea.arrAppsPanel.connectedApps')}
+      title={t('screens.adminArea.arrAppsPanel.connectedApps')}
       isFlush
       actions={
         <>
@@ -244,7 +244,7 @@ const ArrAppsPanel = () => {
               setIsImporting(true);
             }}
           >
-            {say('screens.adminArea.arrAppsPanel.bringInASetup')}
+            {t('screens.adminArea.arrAppsPanel.bringInASetup')}
           </PanelCardAction>
           <PanelCardAction
             icon={PlusFilledIcon}
@@ -252,13 +252,13 @@ const ArrAppsPanel = () => {
               setIsAdding(true);
             }}
           >
-            {say('screens.adminArea.arrAppDialog.connectAnApp')}
+            {t('screens.adminArea.arrAppDialog.connectAnApp')}
           </PanelCardAction>
           <PanelCardInfo
-            label={say('screens.adminArea.statStrip.aboutLabel', {
-              label: say('screens.adminArea.arrAppsPanel.connectedApps'),
+            label={t('screens.adminArea.statStrip.aboutLabel', {
+              label: t('screens.adminArea.arrAppsPanel.connectedApps'),
             })}
-            detail={say('screens.adminArea.arrAppsPanel.radarrSonarrLidarrAndProwlarrYou')}
+            detail={t('screens.adminArea.arrAppsPanel.radarrSonarrLidarrAndProwlarrYou')}
           />
         </>
       }
@@ -286,15 +286,15 @@ const ArrAppsPanel = () => {
       <ConfirmDialog
         title={
           removing === null
-            ? say('screens.adminArea.arrAppsPanel.disconnect')
-            : say('screens.adminArea.arrAppsPanel.disconnectName', { name: removing.name })
+            ? t('screens.adminArea.arrAppsPanel.disconnect')
+            : t('screens.adminArea.arrAppsPanel.disconnectName', { name: removing.name })
         }
         detail={
           removing?.kind === 'prowlarr'
-            ? say('screens.adminArea.arrAppsPanel.theIndexersItBroughtInAre')
-            : say('screens.adminArea.arrAppsPanel.nothingIsRemovedFromTheApp')
+            ? t('screens.adminArea.arrAppsPanel.theIndexersItBroughtInAre')
+            : t('screens.adminArea.arrAppsPanel.nothingIsRemovedFromTheApp')
         }
-        confirmLabel={say('screens.adminArea.arrAppsPanel.disconnect')}
+        confirmLabel={t('screens.adminArea.arrAppsPanel.disconnect')}
         isDestructive
         isOpen={removing !== null}
         onClose={() => {
@@ -309,7 +309,7 @@ const ArrAppsPanel = () => {
             void removeArrApp(gone.id)
               .then((refusal) => {
                 tellOutcome(
-                  say('screens.adminArea.arrAppsPanel.disconnectedName', { name: gone.name }),
+                  t('screens.adminArea.arrAppsPanel.disconnectedName', { name: gone.name }),
                   failureOfRefusal(refusal),
                 );
                 setProblem(refusal?.message ?? null);
@@ -327,7 +327,7 @@ const ArrAppsPanel = () => {
 
       {asked.isError ? (
         <CouldNotRead
-          said={say('screens.adminArea.arrAppsPanel.theConnectedAppsCouldNotBe')}
+          said={t('screens.adminArea.arrAppsPanel.theConnectedAppsCouldNotBe')}
           isTryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -336,16 +336,16 @@ const ArrAppsPanel = () => {
       ) : asked.isPending ? (
         <Spinner
           isCentered
-          label={say('screens.adminArea.arrAppsPanel.readingTheConnectedApps')}
+          label={t('screens.adminArea.arrAppsPanel.readingTheConnectedApps')}
           size="sm"
         />
       ) : (
         <DataTable
-          label={say('screens.adminArea.arrAppsPanel.connectedApps')}
+          label={t('screens.adminArea.arrAppsPanel.connectedApps')}
           columns={columns}
           rows={asked.data}
           getRowId={(app) => app.id}
-          emptyMessage={say('screens.adminArea.arrAppsPanel.noneYetConnectARadarrSonarr')}
+          emptyMessage={t('screens.adminArea.arrAppsPanel.noneYetConnectARadarrSonarr')}
         />
       )}
 

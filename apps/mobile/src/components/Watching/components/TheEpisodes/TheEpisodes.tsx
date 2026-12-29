@@ -14,7 +14,7 @@ import { nameSeason } from '@ValenceClient/library/nameSeason';
 import { numberedEpisodeTitle } from '@ValenceCore/functions/numberedEpisodeTitle';
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import type { TheEpisodesProps } from './TheEpisodes.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const STILL_WIDE = 260;
 
@@ -71,12 +71,12 @@ const TheEpisodes = ({ seasons, playing, onChoose, onClose }: TheEpisodesProps) 
   const season = seasons[shown] ?? seasons[0];
 
   return (
-    <APlayerPanel label={say('phone.watching.closeTheEpisodes')} onClose={onClose}>
+    <APlayerPanel label={t('phone.watching.closeTheEpisodes')} onClose={onClose}>
       <View style={styles.whole}>
         {seasons.length > 1 ? (
           <View style={styles.seasons}>
             <AChoiceMenu
-              label={say('common.season')}
+              label={t('common.season')}
               isDark
               items={seasons.map((one, at) => ({
                 id: at.toString(),
@@ -89,7 +89,7 @@ const TheEpisodes = ({ seasons, playing, onChoose, onClose }: TheEpisodesProps) 
             />
           </View>
         ) : (
-          <Text style={[PLAYER_LOOK.styles.heading, styles.heading]}>{say('common.episodes')}</Text>
+          <Text style={[PLAYER_LOOK.styles.heading, styles.heading]}>{t('common.episodes')}</Text>
         )}
 
         <ScrollView
@@ -121,7 +121,7 @@ const TheEpisodes = ({ seasons, playing, onChoose, onClose }: TheEpisodesProps) 
                     {isPlaying ? (
                       <View style={styles.now}>
                         <Icon of={Play} size={26} colour={PLAYER_LOOK.colours.text} />
-                        <Text style={styles.nowLabel}>{say('phone.watching.playingNow')}</Text>
+                        <Text style={styles.nowLabel}>{t('phone.watching.playingNow')}</Text>
                       </View>
                     ) : null}
                   </View>

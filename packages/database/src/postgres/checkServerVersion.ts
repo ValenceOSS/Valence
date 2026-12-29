@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { readRows } from './readRows';
 import type { AnyDatabase } from './AnyDatabase';
 
@@ -23,7 +23,7 @@ const checkServerVersion = async (db: AnyDatabase): Promise<void> => {
   );
 
   if (server !== undefined && server.number < LOWEST) {
-    throw new Error(say('database.postgresTooOld', { version: server.version }));
+    throw new Error(t('database.postgresTooOld', { version: server.version }));
   }
 };
 

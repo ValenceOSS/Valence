@@ -15,7 +15,7 @@ import { StudiosRail } from '@ValenceScreens/components/RequestsPage/components/
 import { TitleShelf } from '@ValenceScreens/components/RequestsPage/components/TitleShelf/TitleShelf';
 import type { CatalogueShelf } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { DiscoverShelvesProps } from './DiscoverShelves.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Whether a shelf holds music, which decides how it is drawn: covers and faces rather than posters.
@@ -91,7 +91,7 @@ const DiscoverShelves = ({
     return (
       <ErrorState
         size="section"
-        title={say('common.whatThereIsToAskForCouldNotBeRead')}
+        title={t('common.whatThereIsToAskForCouldNotBeRead')}
         tryingAgain={discovered.isFetching}
         onTryAgain={() => {
           void discovered.refetch();
@@ -101,7 +101,7 @@ const DiscoverShelves = ({
   }
 
   if (discovered.data === undefined) {
-    return <Spinner center="page" label={say('common.readingWhatThereIsToAsk')} />;
+    return <Spinner center="page" label={t('common.readingWhatThereIsToAsk')} />;
   }
 
   const { shelves, studios } = discovered.data;

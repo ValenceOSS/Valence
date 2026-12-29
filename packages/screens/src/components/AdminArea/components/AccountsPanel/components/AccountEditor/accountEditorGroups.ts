@@ -16,7 +16,7 @@ import {
   UserPen as UserPenFilledIcon,
   Users as UsersFilledIcon,
 } from '@keyline-icons/react/fill';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { SidebarGroupData } from '@ValenceLabs/core/components/Sidebar/Sidebar.types';
 
 /**
@@ -36,7 +36,7 @@ const accountEditorGroups = (may: {
     items: [
       {
         value: 'profile',
-        label: say('common.profile'),
+        label: t('common.profile'),
         icon: UserPenIcon,
         activeIcon: UserPenFilledIcon,
       },
@@ -44,17 +44,17 @@ const accountEditorGroups = (may: {
   },
   {
     id: 'signing-in',
-    label: say('common.signInAndDevices'),
+    label: t('common.signInAndDevices'),
     items: [
       {
         value: 'profiles',
-        label: say('common.profiles'),
+        label: t('common.profiles'),
         icon: UsersIcon,
         activeIcon: UsersFilledIcon,
       },
       {
         value: 'signIn',
-        label: say('common.security'),
+        label: t('common.security'),
         icon: ShieldCheckIcon,
         activeIcon: ShieldCheckFilledIcon,
       },
@@ -62,7 +62,7 @@ const accountEditorGroups = (may: {
         ? [
             {
               value: 'devices',
-              label: say('common.devices'),
+              label: t('common.devices'),
               icon: LaptopSmartphoneIcon,
               activeIcon: LaptopSmartphoneFilledIcon,
             },
@@ -72,11 +72,11 @@ const accountEditorGroups = (may: {
   },
   {
     id: 'access',
-    label: say('common.access'),
+    label: t('common.access'),
     items: [
       {
         value: 'libraries',
-        label: say('common.libraries'),
+        label: t('common.libraries'),
         icon: FoldersIcon,
         activeIcon: FoldersFilledIcon,
       },
@@ -84,7 +84,7 @@ const accountEditorGroups = (may: {
         ? [
             {
               value: 'roles',
-              label: say('common.roles'),
+              label: t('common.roles'),
               icon: ShieldUserIcon,
               activeIcon: ShieldUserFilledIcon,
             },
@@ -92,7 +92,7 @@ const accountEditorGroups = (may: {
         : []),
       {
         value: 'streaming',
-        label: say('client.admin.groupPermissions.streaming'),
+        label: t('client.admin.groupPermissions.streaming'),
         icon: GaugeIcon,
         activeIcon: GaugeFilledIcon,
       },

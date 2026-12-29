@@ -4,7 +4,7 @@ import { forgetPlatform, installPlatform } from '@ValenceClient/platform/install
 import { aFakeKeptAnswers } from '@ValenceClient/testing/aFakeKeptAnswers';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { profileLetGo } from '@ValenceClient/profiles/profileLetGo';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import {
   answerDeviceRequest,
   askWhetherTheDeviceMayIn,
@@ -753,8 +753,8 @@ describe('the television’s other half', () => {
     fetchMock.mockResolvedValueOnce(said({ user_code: 'ABCD-EFGH', status: 'pending' }));
     fetchMock.mockResolvedValueOnce(
       said({
-        device: sayVerbatim('Living Room'),
-        client: sayVerbatim('Valence for Android TV'),
+        device: verbatimMessage('Living Room'),
+        client: verbatimMessage('Valence for Android TV'),
         address: '192.168.1.30',
       }),
     );
@@ -763,8 +763,8 @@ describe('the television’s other half', () => {
       userCode: 'ABCD-EFGH',
       status: 'pending',
       asking: {
-        device: sayVerbatim('Living Room'),
-        client: sayVerbatim('Valence for Android TV'),
+        device: verbatimMessage('Living Room'),
+        client: verbatimMessage('Valence for Android TV'),
         address: '192.168.1.30',
         identity: null,
       },

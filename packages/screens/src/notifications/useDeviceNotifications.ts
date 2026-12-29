@@ -1,4 +1,4 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 import { useEffect, useRef } from 'react';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { noticeOnThisDevice } from '@ValenceClient/notifications/noticeOnThisDevice';
@@ -63,8 +63,8 @@ const useDeviceNotifications = ({
     for (const notification of notifications) {
       if (notification.readAt === null && !already.has(notification.id)) {
         noticeOnThisDevice({
-          title: sayAgain(notification.title),
-          body: sayAgain(notification.body),
+          title: translateMessage(notification.title),
+          body: translateMessage(notification.body),
           onOpen: () => {
             onOpen(notification);
           },

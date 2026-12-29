@@ -7,7 +7,7 @@ import { useRemoteRing } from '@ValenceTv/remote/useRemoteRing';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { HWEvent } from 'react-native';
 import type { ScrubberProps } from './Scrubber.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const MOVES_BY = 10;
@@ -66,7 +66,7 @@ const Scrubber = ({ position, duration, onSeek, onFocus, ref }: ScrubberProps) =
   return (
     <Focusable
       ref={ref}
-      label={say('tv.scrubber.positionOfDuration', {
+      label={t('tv.scrubber.positionOfDuration', {
         position: formatDuration(position),
         duration: formatDuration(duration),
       })}

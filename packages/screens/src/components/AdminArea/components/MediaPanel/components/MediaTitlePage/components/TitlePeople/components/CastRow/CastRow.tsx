@@ -10,7 +10,7 @@ import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { TextField } from '@ValenceUI/TextField';
 import type { CastRowProps } from './CastRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * One person in a title's cast on its People tab: their picture and name, the part they play,
@@ -44,10 +44,10 @@ const CastRow = ({ member, onRole, onMoveToTop, onMoveUp, onMoveDown, onRemove }
         {member.name}
       </span>
       <TextField
-        label={say('screens.adminArea.titlePeople.roleOfName', { name: member.name })}
+        label={t('screens.adminArea.titlePeople.roleOfName', { name: member.name })}
         isLabelHidden
         size="sm"
-        placeholder={say('common.role')}
+        placeholder={t('common.role')}
         value={role}
         onValueChange={setRole}
         onBlur={settle}
@@ -63,7 +63,7 @@ const CastRow = ({ member, onRole, onMoveToTop, onMoveUp, onMoveDown, onRemove }
           variant="ghost"
           size="sm"
           isIconOnly
-          label={say('screens.adminArea.titlePeople.moveNameToTheTop', { name: member.name })}
+          label={t('screens.adminArea.titlePeople.moveNameToTheTop', { name: member.name })}
           disabled={onMoveToTop === undefined}
           {...(onMoveToTop === undefined ? {} : { onClick: onMoveToTop })}
         >
@@ -73,7 +73,7 @@ const CastRow = ({ member, onRole, onMoveToTop, onMoveUp, onMoveDown, onRemove }
           variant="ghost"
           size="sm"
           isIconOnly
-          label={say('screens.adminArea.titlePeople.moveNameUp', { name: member.name })}
+          label={t('screens.adminArea.titlePeople.moveNameUp', { name: member.name })}
           disabled={onMoveUp === undefined}
           {...(onMoveUp === undefined ? {} : { onClick: onMoveUp })}
         >
@@ -83,7 +83,7 @@ const CastRow = ({ member, onRole, onMoveToTop, onMoveUp, onMoveDown, onRemove }
           variant="ghost"
           size="sm"
           isIconOnly
-          label={say('screens.adminArea.titlePeople.moveNameDown', { name: member.name })}
+          label={t('screens.adminArea.titlePeople.moveNameDown', { name: member.name })}
           disabled={onMoveDown === undefined}
           {...(onMoveDown === undefined ? {} : { onClick: onMoveDown })}
         >
@@ -93,7 +93,7 @@ const CastRow = ({ member, onRole, onMoveToTop, onMoveUp, onMoveDown, onRemove }
           variant="ghost"
           size="sm"
           isIconOnly
-          label={say('screens.adminArea.titlePeople.takeNameOff', { name: member.name })}
+          label={t('screens.adminArea.titlePeople.takeNameOff', { name: member.name })}
           onClick={onRemove}
         >
           <Icon of={XIcon} size={15} />

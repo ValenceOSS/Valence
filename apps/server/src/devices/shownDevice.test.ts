@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { HeldDevice } from '@ValenceServer/devices/groupIntoDevices';
 import { shownDevice } from './shownDevice';
 
@@ -7,9 +7,9 @@ const A_DEVICE: HeldDevice = {
   key: 'phone-device',
   sessionIds: ['first', 'second'],
   id: 'second',
-  name: sayVerbatim('Kitchen phone · Valence for iOS'),
-  device: sayVerbatim('Kitchen phone'),
-  client: sayVerbatim('Valence for iOS'),
+  name: verbatimMessage('Kitchen phone · Valence for iOS'),
+  device: verbatimMessage('Kitchen phone'),
+  client: verbatimMessage('Valence for iOS'),
   identity: null,
   renamed: 'Kitchen phone',
   userAgent: 'Valence/1 CFNetwork/3826 Darwin/25.0.0',

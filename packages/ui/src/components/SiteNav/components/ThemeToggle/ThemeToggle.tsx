@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
 import { Moon as MoonIcon, Sun as SunIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { keepSiteTheme } from './keepSiteTheme';
 import { readSiteTheme } from './readSiteTheme';
 import { useSiteTheme } from './useSiteTheme';
@@ -31,7 +31,7 @@ const ThemeToggle = ({ className }: ThemeToggleProps) => {
       variant="ghost"
       size="lg"
       isIconOnly
-      label={say(next === 'light' ? 'ui.siteNav.switchToLightMode' : 'ui.siteNav.switchToDarkMode')}
+      label={t(next === 'light' ? 'ui.siteNav.switchToLightMode' : 'ui.siteNav.switchToDarkMode')}
       {...(className === undefined ? {} : { className })}
       onClick={() => {
         keepSiteTheme(next);

@@ -3,7 +3,7 @@ import type { ArtworkPart } from '@ValenceClient/library/queryOfPart';
 import { z } from 'zod';
 import { ArtworkChoicesSchema } from '@ValenceContracts/schemas/ArtworkChoice';
 import type { ArtworkChoices } from '@ValenceContracts/schemas/ArtworkChoice';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const AnswerSchema = z.union([ArtworkChoicesSchema, z.object({ error: z.string() })]);
 
@@ -24,7 +24,7 @@ const fetchArtworkChoices = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: say('common.theServerCouldNotBeReached') };
+    return { problem: t('common.theServerCouldNotBeReached') };
   }
 
   const answer = AnswerSchema.safeParse(await response.json().catch(() => null));
@@ -37,7 +37,7 @@ const fetchArtworkChoices = async (
     problem:
       answer.success && 'error' in answer.data
         ? answer.data.error
-        : say('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
   };
 };
 

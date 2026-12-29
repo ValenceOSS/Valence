@@ -24,8 +24,7 @@ import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwo
 import { watchJob } from '@ValenceScreens/components/AdminArea/scanCoordinator';
 import type { MusicArtist } from '@ValenceContracts/schemas/Music';
 import type { MergeArtistsDialogProps } from './MergeArtistsDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const MOST_FOUND = 50;
 
@@ -133,7 +132,7 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
       return;
     }
 
-    worked(say('screens.adminArea.mergeTitles.mergedIntoName', { name: artist.name }));
+    worked(t('screens.adminArea.mergeTitles.mergedIntoName', { name: artist.name }));
     refresh();
     close();
   };
@@ -155,7 +154,7 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
       return;
     }
 
-    worked(say('screens.musicPage.mergeArtistsDialog.nameIsSeparated', { name }));
+    worked(t('screens.musicPage.mergeArtistsDialog.nameIsSeparated', { name }));
     refresh();
 
     if (answer.jobId !== null) {
@@ -178,7 +177,7 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
   };
 
   const merged = aliases.data ?? [];
-  const title = say('screens.musicPage.mergeArtistsDialog.mergeIntoName', {
+  const title = t('screens.musicPage.mergeArtistsDialog.mergeIntoName', {
     name: artist?.name ?? '',
   });
 
@@ -196,15 +195,15 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
       <DialogHeader compact>
         <DialogTitle>{title}</DialogTitle>
         <DialogSubtitle>
-          {say('screens.musicPage.mergeArtistsDialog.theirAlbumsSongsAndFollowersMove')}
+          {t('screens.musicPage.mergeArtistsDialog.theirAlbumsSongsAndFollowersMove')}
         </DialogSubtitle>
       </DialogHeader>
       <DialogContent>
         <div className="flex flex-col gap-3">
-          <Field label={say('screens.musicPage.mergeArtistsDialog.searchArtists')} hideLabel>
+          <Field label={t('screens.musicPage.mergeArtistsDialog.searchArtists')} hideLabel>
             <Input
               type="search"
-              placeholder={say('screens.musicPage.mergeArtistsDialog.searchArtists')}
+              placeholder={t('screens.musicPage.mergeArtistsDialog.searchArtists')}
               icon={SearchIcon}
               autoFocus
               value={search}
@@ -216,12 +215,12 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
             {shown.length === 0 ? (
               <p className="flex h-full items-center justify-center px-1 text-center text-sm text-muted">
                 {!isSearching
-                  ? say('screens.musicPage.mergeArtistsDialog.searchForTheOtherArtist')
-                  : say('screens.musicPage.mergeArtistsDialog.noArtistsMatch')}
+                  ? t('screens.musicPage.mergeArtistsDialog.searchForTheOtherArtist')
+                  : t('screens.musicPage.mergeArtistsDialog.noArtistsMatch')}
               </p>
             ) : (
               <ul
-                aria-label={say('screens.musicPage.mergeArtistsDialog.searchArtists')}
+                aria-label={t('screens.musicPage.mergeArtistsDialog.searchArtists')}
                 className="-mx-1 flex h-full flex-col gap-0.5 overflow-y-auto"
               >
                 {shown.map((other) => {
@@ -251,8 +250,8 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
                           </span>
                           <span className="truncate text-xs text-muted">
                             {[
-                              sayCount('common.count.albums', other.albumCount),
-                              sayCount('common.count.songs', other.trackCount),
+                              t('common.count.albums', { count: other.albumCount }),
+                              t('common.count.songs', { count: other.trackCount }),
                             ].join(' · ')}
                           </span>
                         </span>
@@ -273,7 +272,7 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
               className="flex flex-col gap-1 border-t border-line pt-3"
             >
               <h3 id={headingId} className="px-1 text-xs font-medium text-muted">
-                {say('screens.musicPage.mergeArtistsDialog.alsoCreditedAs')}
+                {t('screens.musicPage.mergeArtistsDialog.alsoCreditedAs')}
               </h3>
               <ul className="flex flex-col">
                 {merged.map((name) => (
@@ -284,14 +283,14 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
                       size="xs"
                       loading={separating === name}
                       disabled={separating !== null}
-                      aria-label={say('screens.musicPage.mergeArtistsDialog.separateName', {
+                      aria-label={t('screens.musicPage.mergeArtistsDialog.separateName', {
                         name,
                       })}
                       onClick={() => {
                         void separate(name);
                       }}
                     >
-                      {say('screens.musicPage.mergeArtistsDialog.separate')}
+                      {t('screens.musicPage.mergeArtistsDialog.separate')}
                     </Button>
                   </li>
                 ))}
@@ -301,9 +300,9 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
         </div>
       </DialogContent>
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: close }}
+        dismiss={{ label: t('common.cancel'), onChoose: close }}
         confirm={{
-          label: say('screens.musicPage.mergeArtistsDialog.merge'),
+          label: t('screens.musicPage.mergeArtistsDialog.merge'),
           disabled: chosen.size === 0,
           loading: isMerging,
           onChoose: () => {

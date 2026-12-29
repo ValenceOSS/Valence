@@ -11,17 +11,17 @@ import { READING_SERIF } from '@ValenceMobile/theme/READING_SERIF';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { AReadingLookProps } from './AReadingLook.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const BRIGHTNESS_STEP = 0.1;
 
 const NAMES: Readonly<Record<AReadingLookProps['theme'], string>> = {
-  original: say('common.original'),
-  quiet: say('phone.aReader.aReadingLook.quiet'),
-  paper: say('phone.aReader.aReadingLook.paper'),
-  bold: say('client.playback.nameCaptionWeight.bold'),
-  calm: say('phone.aReader.aReadingLook.calm'),
-  focus: say('phone.aReader.aReadingLook.focus'),
+  original: t('common.original'),
+  quiet: t('phone.aReader.aReadingLook.quiet'),
+  paper: t('phone.aReader.aReadingLook.paper'),
+  bold: t('client.playback.nameCaptionWeight.bold'),
+  calm: t('phone.aReader.aReadingLook.calm'),
+  focus: t('phone.aReader.aReadingLook.focus'),
 };
 
 const styles = StyleSheet.create({
@@ -106,14 +106,14 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
           <View style={styles.half}>
             <Button
               tone="bare"
-              label={say('phone.aReader.aReadingLook.smallerText')}
+              label={t('phone.aReader.aReadingLook.smallerText')}
               isDisabled={onSmaller === null}
               onPress={() => {
                 onSmaller?.();
               }}
             >
               <Words size="small" colour={colours.text}>
-                {say('phone.aReader.aReadingLook.letter')}
+                {t('phone.aReader.aReadingLook.letter')}
               </Words>
             </Button>
           </View>
@@ -121,14 +121,14 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
           <View style={styles.half}>
             <Button
               tone="bare"
-              label={say('phone.aReader.aReadingLook.largerText')}
+              label={t('phone.aReader.aReadingLook.largerText')}
               isDisabled={onLarger === null}
               onPress={() => {
                 onLarger?.();
               }}
             >
               <Words size="heading" colour={colours.text}>
-                {say('phone.aReader.aReadingLook.letter')}
+                {t('phone.aReader.aReadingLook.letter')}
               </Words>
             </Button>
           </View>
@@ -138,7 +138,7 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
           <View style={styles.half}>
             <Button
               tone="bare"
-              label={say('phone.aReader.aReadingLook.dimmer')}
+              label={t('phone.aReader.aReadingLook.dimmer')}
               isDisabled={level === null || level <= 0}
               onPress={() => {
                 brighten(-1);
@@ -151,7 +151,7 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
           <View style={styles.half}>
             <Button
               tone="bare"
-              label={say('phone.aReader.aReadingLook.brighter')}
+              label={t('phone.aReader.aReadingLook.brighter')}
               isDisabled={level === null || level >= 1}
               onPress={() => {
                 brighten(1);
@@ -165,9 +165,9 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
 
       <View style={styles.section}>
         <Words size="small" tone="muted" isStrong>
-          {say('phone.aReader.aReadingLook.themes')}
+          {t('phone.aReader.aReadingLook.themes')}
         </Words>
-        <View style={styles.grid} accessibilityLabel={say('phone.aReader.aReadingLook.themes')}>
+        <View style={styles.grid} accessibilityLabel={t('phone.aReader.aReadingLook.themes')}>
           {READING_THEME_IDS.map((id) => {
             const look = READING_THEMES[id];
             const isChosen = id === theme;
@@ -176,7 +176,7 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
               <View key={id} style={styles.tileReach}>
                 <Button
                   tone="bare"
-                  label={say('phone.aReader.aReadingLook.useNameTheme', { name: NAMES[id] })}
+                  label={t('phone.aReader.aReadingLook.useNameTheme', { name: NAMES[id] })}
                   isChosen={isChosen}
                   onPress={() => {
                     onTheme(id);
@@ -202,7 +202,7 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
                           },
                         ]}
                       >
-                        {say('phone.aReader.aReadingLook.sample')}
+                        {t('phone.aReader.aReadingLook.sample')}
                       </Text>
                       {isChosen ? (
                         <View

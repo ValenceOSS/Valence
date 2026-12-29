@@ -5,7 +5,7 @@ import { DialogFooter } from '@ValenceUI/DialogFooter';
 import { DialogTitle } from '@ValenceUI/DialogTitle';
 import { TextField } from '@ValenceUI/TextField';
 import type { SaveViewDialogProps } from './SaveViewDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks what to call the view of Media's list being saved: the library's filters, search and order
@@ -26,22 +26,22 @@ const SaveViewDialog = ({ isOpen, onClose, onSave }: SaveViewDialogProps) => {
 
   return (
     <Dialog
-      label={say('screens.adminArea.savedViews.nameThisView')}
+      label={t('screens.adminArea.savedViews.nameThisView')}
       isOpen={isOpen}
       onClose={onClose}
     >
       <DialogTitle
         size="compact"
-        title={say('screens.adminArea.savedViews.nameThisView')}
-        detail={say('screens.adminArea.savedViews.keptOnThisDeviceForThisLibrary')}
+        title={t('screens.adminArea.savedViews.nameThisView')}
+        detail={t('screens.adminArea.savedViews.keptOnThisDeviceForThisLibrary')}
       />
       <DialogContent>
-        <TextField label={say('common.name')} value={name} onValueChange={setName} />
+        <TextField label={t('common.name')} value={name} onValueChange={setName} />
       </DialogContent>
       <DialogFooter
         dismiss={{ onChoose: onClose }}
         confirm={{
-          label: say('screens.adminArea.savedViews.saveView'),
+          label: t('screens.adminArea.savedViews.saveView'),
           onChoose: save,
           isDisabled: name.trim() === '',
         }}

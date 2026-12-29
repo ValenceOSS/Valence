@@ -68,7 +68,7 @@ import { ShellHistory } from './components/ShellHistory/ShellHistory';
 import { AccountFace } from '@ValenceScreens/components/AppShell/components/AccountFace/AccountFace';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
 import type { AppShellProps, ShellSection } from './AppShell.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { DESKTOP_APP_ADDRESS } from '@ValenceScreens/desktop/DESKTOP_APP_ADDRESS';
 import { desktopAppOffer } from '@ValenceScreens/desktop/desktopAppOffer';
 
@@ -117,12 +117,12 @@ const STOCKED_ONLY: ReadonlySet<ShellSection> = new Set([
 ]);
 
 const SURPRISE_LABELS: Record<LibraryKind, string> = {
-  movies: say('common.aFilm2'),
-  shows: say('common.aSeries2'),
-  anime: say('screens.appShell.someAnime'),
-  music: say('screens.appShell.somethingToListenTo'),
-  books: say('screens.appShell.somethingToRead'),
-  audiobooks: say('screens.appShell.somethingToListenTo'),
+  movies: t('common.aFilm2'),
+  shows: t('common.aSeries2'),
+  anime: t('screens.appShell.someAnime'),
+  music: t('screens.appShell.somethingToListenTo'),
+  books: t('screens.appShell.somethingToRead'),
+  audiobooks: t('screens.appShell.somethingToListenTo'),
 };
 
 const SECTION_ICONS: Record<ShellSection, Glyph> = {
@@ -156,18 +156,18 @@ const ACTIVE_SECTION_ICONS: Record<ShellSection, Glyph> = {
 };
 
 const SECTION_LABELS: Record<ShellSection, string> = {
-  home: say('common.home'),
-  shows: say('common.shows'),
-  films: say('common.films'),
-  live: say('common.liveTv'),
-  new: say('common.newPopular'),
-  favourites: say('common.favourites'),
-  read: say('common.books'),
-  music: say('common.audio'),
-  requests: say('common.explore'),
-  calendar: say('common.calendar'),
-  search: say('common.search'),
-  account: say('common.account'),
+  home: t('common.home'),
+  shows: t('common.shows'),
+  films: t('common.films'),
+  live: t('common.liveTv'),
+  new: t('common.newPopular'),
+  favourites: t('common.favourites'),
+  read: t('common.books'),
+  music: t('common.audio'),
+  requests: t('common.explore'),
+  calendar: t('common.calendar'),
+  search: t('common.search'),
+  account: t('common.account'),
 };
 
 /**
@@ -335,13 +335,13 @@ const AppShell = ({
       ? []
       : [
           <DropdownItem key="favourites" icon={HeartFilledIcon} onClick={onOpenFavourites}>
-            {say('common.favourites')}
+            {t('common.favourites')}
           </DropdownItem>,
         ]),
     ...(mayRequest && onOpenMyRequests !== undefined
       ? [
           <DropdownItem key="my-requests" icon={CompassFilledIcon} onClick={onOpenMyRequests}>
-            {say('screens.appShell.myRequests')}
+            {t('screens.appShell.myRequests')}
           </DropdownItem>,
         ]
       : []),
@@ -366,7 +366,7 @@ const AppShell = ({
   const accountMenu = (
     <ButtonMenu align="end">
       {hasProfiles ? (
-        <DropdownTiles label={say('common.profiles')}>
+        <DropdownTiles label={t('common.profiles')}>
           {profiles.map((profile) => (
             <DropdownTile
               key={profile.id}
@@ -394,7 +394,7 @@ const AppShell = ({
                   }
                   onClick={onAddProfile}
                 >
-                  {say('screens.appShell.newProfile')}
+                  {t('screens.appShell.newProfile')}
                 </DropdownTile>
               ))}
         </DropdownTiles>
@@ -403,7 +403,7 @@ const AppShell = ({
       {onManageProfiles === undefined ? null : (
         <DropdownGroup look="card">
           <DropdownItem icon={UserCogFilledIcon} onClick={onManageProfiles}>
-            {say('screens.appShell.manageProfiles')}
+            {t('screens.appShell.manageProfiles')}
           </DropdownItem>
         </DropdownGroup>
       )}
@@ -412,12 +412,12 @@ const AppShell = ({
 
       <DropdownGroup look="card">
         <DropdownItem icon={CircleUserFilledIcon} onClick={onOpenAccount}>
-          {isOwnersProfile ? say('screens.appShell.myAccount') : say('screens.appShell.myProfile')}
+          {isOwnersProfile ? t('screens.appShell.myAccount') : t('screens.appShell.myProfile')}
         </DropdownItem>
 
         {isAdministrator ? (
           <DropdownItem icon={SettingsFilledIcon} onClick={onOpenAdmin}>
-            {say('screens.accountDialog.admin')}
+            {t('screens.accountDialog.admin')}
           </DropdownItem>
         ) : null}
 
@@ -428,7 +428,7 @@ const AppShell = ({
               window.open(HELP_ADDRESS, '_blank', 'noopener,noreferrer');
             }}
           >
-            {say('common.help')}
+            {t('common.help')}
           </DropdownItem>
         )}
 
@@ -439,14 +439,14 @@ const AppShell = ({
               window.open(DESKTOP_APP_ADDRESS, '_blank', 'noopener,noreferrer');
             }}
           >
-            {say('screens.appShell.getValenceForSystem', { system: desktopApp })}
+            {t('screens.appShell.getValenceForSystem', { system: desktopApp })}
           </DropdownItem>
         )}
       </DropdownGroup>
 
-      <DropdownGroup look="loose" label={say('common.theme')}>
+      <DropdownGroup look="loose" label={t('common.theme')}>
         <ToggleGroup
-          label={say('common.theme')}
+          label={t('common.theme')}
           tone="card"
           fill
           value={theme}
@@ -460,9 +460,9 @@ const AppShell = ({
         </ToggleGroup>
       </DropdownGroup>
 
-      <DropdownGroup look="loose" label={say('common.movement')}>
+      <DropdownGroup look="loose" label={t('common.movement')}>
         <ToggleGroup
-          label={say('common.movement')}
+          label={t('common.movement')}
           tone="card"
           fill
           value={movement}
@@ -479,7 +479,7 @@ const AppShell = ({
       {onSignOut === undefined ? null : (
         <DropdownGroup look="card">
           <DropdownItem icon={LogOutFilledIcon} tone="error" onClick={onSignOut}>
-            {say('common.signOut')}
+            {t('common.signOut')}
           </DropdownItem>
         </DropdownGroup>
       )}
@@ -492,7 +492,7 @@ const AppShell = ({
         <Button
           variant="ghost"
           icon={DownloadFilledIcon}
-          label={say('common.downloads')}
+          label={t('common.downloads')}
           aria-current={isDownloadsOpen === true ? 'page' : undefined}
           onClick={onOpenDownloads}
         />
@@ -501,7 +501,7 @@ const AppShell = ({
       <Button
         variant="ghost"
         icon={isSearchOpen === true ? SearchIcon : SearchFilledIcon}
-        label={say('common.search')}
+        label={t('common.search')}
         aria-current={isSearchOpen === true ? 'page' : undefined}
         onClick={onOpenSearch}
       />
@@ -510,7 +510,7 @@ const AppShell = ({
         <Button
           variant="ghost"
           icon={Dice5FilledIcon}
-          label={say('screens.appShell.chooseSomethingAtRandom')}
+          label={t('screens.appShell.chooseSomethingAtRandom')}
         >
           <ButtonMenu align="center">
             <DropdownGroup>
@@ -519,7 +519,7 @@ const AppShell = ({
                   onSurprise();
                 }}
               >
-                {say('common.anything')}
+                {t('common.anything')}
               </DropdownItem>
 
               {kinds.map((kind) => (
@@ -539,7 +539,7 @@ const AppShell = ({
         <Button
           variant="ghost"
           icon={Dice5FilledIcon}
-          label={say('screens.appShell.randomiser')}
+          label={t('screens.appShell.randomiser')}
           onClick={() => {
             onSurprise();
           }}
@@ -550,7 +550,7 @@ const AppShell = ({
         <Button
           variant="ghost"
           icon={FullscreenFilledIcon}
-          label={say('screens.posterWall.label')}
+          label={t('screens.posterWall.label')}
           aria-current={isWallOpen ? 'page' : undefined}
           onClick={onOpenWall}
         />
@@ -562,7 +562,7 @@ const AppShell = ({
         <Button
           variant="ghost"
           icon={CircleUserIcon}
-          label={say('common.account')}
+          label={t('common.account')}
           aria-current={isAccountOpen === true ? 'page' : undefined}
         >
           {accountMenu}
@@ -571,7 +571,7 @@ const AppShell = ({
         <Button
           variant="ghost"
           shape="pill"
-          aria-label={say('common.account')}
+          aria-label={t('common.account')}
           tooltip={false}
           aria-current={isAccountOpen === true ? 'page' : undefined}
           className="ms-1 px-1"
@@ -599,7 +599,7 @@ const AppShell = ({
             <span className="flex items-center gap-3">
               <Button
                 variant="plain"
-                aria-label={say('screens.appShell.valenceBackToTheStart')}
+                aria-label={t('screens.appShell.valenceBackToTheStart')}
                 tooltip={false}
                 onClick={() => {
                   onSectionChange('home');

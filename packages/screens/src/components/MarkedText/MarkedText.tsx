@@ -5,7 +5,7 @@ import { readMessageLines } from '@ValenceCore/functions/readMessageLines';
 import type { ReactNode } from 'react';
 import type { Mark } from '@ValenceCore/functions/readMarks.types';
 import type { MarkedTextProps } from './MarkedText.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CHIP = 'rounded-sm px-1 py-px box-decoration-clone';
 
@@ -61,13 +61,13 @@ const drawMarks = (marks: readonly Mark[]): ReactNode[] =>
         return mark.marks.length === 1 &&
           mark.marks[0]?.kind === 'text' &&
           mark.marks[0].text === mark.href ? (
-          <Link key={key} href={mark.href} newTabText={say('common.opensInANewTab')}>
+          <Link key={key} href={mark.href} newTabText={t('common.opensInANewTab')}>
             {mark.href}
           </Link>
         ) : (
           <Tooltip key={key} label={mark.href}>
             <span>
-              <Link href={mark.href} newTabText={say('common.opensInANewTab')}>
+              <Link href={mark.href} newTabText={t('common.opensInANewTab')}>
                 {drawMarks(mark.marks)}
               </Link>
             </span>

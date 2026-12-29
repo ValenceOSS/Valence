@@ -4,7 +4,7 @@ import { tracksOf } from '@ValenceClient/books/tracksOf';
 import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
 import { aFakeAudiobookPlayer } from '@ValenceMobile/testing/aFakeAudiobookPlayer';
 import type { ListeningProgress } from '@ValenceContracts/schemas/Book';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { TheChaptersToHear } from './TheChaptersToHear';
 
 jest.mock('@ValenceClient/books/startAtChapter', () => ({ startAtChapter: jest.fn() }));
@@ -57,7 +57,7 @@ beforeEach(() => {
 });
 
 const listenFrom = (title: string): string =>
-  say('phone.aBook.aChapterToHear.listenFromTitle', { title });
+  t('phone.aBook.aChapterToHear.listenFromTitle', { title });
 
 describe('TheChaptersToHear', () => {
   it('lists every chapter with how long it lasts, none lit before the book is started', async () => {

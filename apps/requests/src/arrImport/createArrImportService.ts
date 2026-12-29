@@ -1,6 +1,6 @@
 import { musicProfileOf } from '@ValenceContracts/functions/musicProfileOf';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type {
   ArrImportApplied,
   ArrImportOrder,
@@ -109,11 +109,11 @@ const createArrImportService = ({
 
     apply: async (order: ArrImportOrder): Promise<ArrImportApplied> => {
       const done = await work(order);
-      const problems: Said[] = done.read.sources.flatMap((source) =>
+      const problems: Message[] = done.read.sources.flatMap((source) =>
         source.problem === null
           ? []
           : [
-              saying('requests.arrImport.nameCouldNotBeReadProblem', {
+              toMessage('requests.arrImport.nameCouldNotBeReadProblem', {
                 name: source.name,
                 problem: source.problem,
               }),
@@ -164,7 +164,7 @@ const createArrImportService = ({
 
           if ('refused' in added) {
             problems.push(
-              saying('requests.arrImport.nameCouldNotBeAddedProblem', {
+              toMessage('requests.arrImport.nameCouldNotBeAddedProblem', {
                 name: report.name,
                 problem: added.refused,
               }),
@@ -226,7 +226,7 @@ const createArrImportService = ({
               throw error;
             }
 
-            problems.push(error.said);
+            problems.push(error.translatable);
           }
         }
       }
@@ -273,7 +273,7 @@ const createArrImportService = ({
 
         if (app === null || library.arrProfileId === null || library.rootFolder === '') {
           problems.push(
-            saying('requests.arrImport.libraryCouldNotBeHandedToApp', {
+            toMessage('requests.arrImport.libraryCouldNotBeHandedToApp', {
               library: library.report.libraryName,
               app: library.setup.source.name,
             }),

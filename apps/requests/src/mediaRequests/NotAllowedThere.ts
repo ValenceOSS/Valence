@@ -1,10 +1,10 @@
-import { SaidError } from '@ValenceI18n/SaidError';
-import { saying } from '@ValenceI18n/saying';
+import { MessageError } from '@ValenceI18n/MessageError';
+import { toMessage } from '@ValenceI18n/toMessage';
 
-class NotAllowedThere extends SaidError {
+class NotAllowedThere extends MessageError {
   public constructor(folder: string, runningAs: string) {
     super(
-      saying('requests.mediaRequests.notAllowedThere.theRequestsServiceRunningAsRunningAs', {
+      toMessage('requests.mediaRequests.notAllowedThere.theRequestsServiceRunningAsRunningAs', {
         runningAs,
         folder,
       }),

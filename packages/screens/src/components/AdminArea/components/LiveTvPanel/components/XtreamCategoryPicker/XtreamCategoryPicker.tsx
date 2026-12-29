@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Checkbox } from '@ValenceUI/Checkbox';
 import { TextField } from '@ValenceUI/TextField';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { XtreamCategoryPickerProps } from './XtreamCategoryPicker.types';
 
 /**
@@ -40,7 +39,7 @@ const XtreamCategoryPicker = ({
   return (
     <div className="flex flex-col gap-4">
       <TextField
-        label={say('screens.adminArea.liveTvPanel.findACategory')}
+        label={t('screens.adminArea.liveTvPanel.findACategory')}
         type="search"
         value={search}
         onValueChange={setSearch}
@@ -49,7 +48,7 @@ const XtreamCategoryPicker = ({
       <div className="overflow-hidden rounded-xl border border-line">
         <div className="flex items-center justify-between gap-3 border-b border-line bg-[var(--surface-hover)] px-4 py-3">
           <Checkbox
-            label={say('screens.adminArea.liveTvPanel.everyCategoryShown')}
+            label={t('screens.adminArea.liveTvPanel.everyCategoryShown')}
             checked={shown.length > 0 && shownChosen === shown.length}
             isMixed={shownChosen > 0 && shownChosen < shown.length}
             disabled={isDisabled || shown.length === 0}
@@ -68,9 +67,11 @@ const XtreamCategoryPicker = ({
             }}
           />
           <span className="shrink-0 text-xs text-text-muted" aria-live="polite">
-            {say('screens.adminArea.liveTvPanel.channelsFromCategories', {
-              channels: sayCount('common.count.channels', channels),
-              categories: sayCount('screens.adminArea.liveTvPanel.count.categories', chosen.size),
+            {t('screens.adminArea.liveTvPanel.channelsFromCategories', {
+              channels: t('common.count.channels', { count: channels }),
+              categories: t('screens.adminArea.liveTvPanel.count.categories', {
+                count: chosen.size,
+              }),
             })}
           </span>
         </div>
@@ -78,7 +79,7 @@ const XtreamCategoryPicker = ({
         <div className="flex max-h-80 flex-col overflow-y-auto py-2">
           {shown.length === 0 ? (
             <p className="px-4 py-4 text-sm text-text-muted">
-              {say('screens.adminArea.liveTvPanel.noCategoryMatches')}
+              {t('screens.adminArea.liveTvPanel.noCategoryMatches')}
             </p>
           ) : (
             shown.map((category) => (
@@ -104,10 +105,10 @@ const XtreamCategoryPicker = ({
                 />
                 <span className="shrink-0 text-xs tabular-nums text-text-muted">
                   {category.isAdult
-                    ? say('screens.adminArea.liveTvPanel.channelsForAdults', {
-                        channels: sayCount('common.count.channels', category.channelCount),
+                    ? t('screens.adminArea.liveTvPanel.channelsForAdults', {
+                        channels: t('common.count.channels', { count: category.channelCount }),
                       })
-                    : sayCount('common.count.channels', category.channelCount)}
+                    : t('common.count.channels', { count: category.channelCount })}
                 </span>
               </div>
             ))

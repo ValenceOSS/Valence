@@ -20,7 +20,7 @@ import type {
   HomePreferences,
   HomePreferencesChange,
 } from '@ValenceContracts/schemas/HomePreferences';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SECTIONS = ['music', 'audiobooks'] as const;
 
@@ -49,18 +49,18 @@ const HomePanel = () => {
   const save = (asked: (was: HomePreferences) => HomePreferencesChange) => {
     void change(asked).then((isKept) => {
       if (!isKept) {
-        failed(say('common.couldNotSaveYourHomePage'));
+        failed(t('common.couldNotSaveYourHomePage'));
       }
     });
   };
 
   if (isUnreadable || preferences === null) {
     return (
-      <Card title={say('common.libraries')}>
+      <Card title={t('common.libraries')}>
         {isUnreadable ? (
-          <ErrorState title={say('common.thatCouldNotBeRead')} onTryAgain={readAgain} />
+          <ErrorState title={t('common.thatCouldNotBeRead')} onTryAgain={readAgain} />
         ) : (
-          <Spinner center="area" label={say('common.homePage')} size="sm" />
+          <Spinner center="area" label={t('common.homePage')} size="sm" />
         )}
       </Card>
     );
@@ -76,7 +76,7 @@ const HomePanel = () => {
         media={<IconTile of={look.icon} colour={look.colour} />}
       >
         <Switch
-          label={say('common.showNameOnHome', { name: look.label })}
+          label={t('common.showNameOnHome', { name: look.label })}
           hideLabel
           checked={!preferences.leftOutSections.includes(kind)}
           onCheckedChange={() => {
@@ -89,12 +89,12 @@ const HomePanel = () => {
   const shown =
     sections.length === 0 || places.some((place) => place.key === HERE)
       ? places
-      : [{ key: HERE, name: say('common.thisServer'), mark: undefined, libraries: [] }, ...places];
+      : [{ key: HERE, name: t('common.thisServer'), mark: undefined, libraries: [] }, ...places];
 
   return (
     <>
       {shown.length === 0 ? null : (
-        <Card title={say('common.libraries')} padding="none">
+        <Card title={t('common.libraries')} padding="none">
           {shown.map((place) => (
             <List key={place.key} inset>
               {shown.length === 1 ? null : (
@@ -126,7 +126,7 @@ const HomePanel = () => {
                     media={<IconTile of={look.icon} colour={look.colour} />}
                   >
                     <Switch
-                      label={say('common.showNameOnHome', { name: shelf.name })}
+                      label={t('common.showNameOnHome', { name: shelf.name })}
                       hideLabel
                       checked={isShown}
                       onCheckedChange={() => {
@@ -143,18 +143,18 @@ const HomePanel = () => {
         </Card>
       )}
 
-      <Card title={say('common.genres')} padding="none">
+      <Card title={t('common.genres')} padding="none">
         <List inset>
           <ListRow
-            title={say('common.genresToLeaveOff')}
-            description={say('common.titlesWithTheseGenresStayOffYourHomePage')}
+            title={t('common.genresToLeaveOff')}
+            description={t('common.titlesWithTheseGenresStayOffYourHomePage')}
           >
             <Select
               multiple
-              aria-label={say('common.genresToLeaveOff')}
+              aria-label={t('common.genresToLeaveOff')}
               size="sm"
               value={[...preferences.leftOutGenres]}
-              placeholder={say('common.none')}
+              placeholder={t('common.none')}
               onValueChange={(next) => {
                 save(() => ({ leftOutGenres: next }));
               }}

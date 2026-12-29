@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { PluginThemeRowProps } from './PluginThemeRow.types';
 
 const OWN = 'valence';
@@ -26,24 +26,24 @@ const PluginThemeRow = ({ choice, onChoose }: PluginThemeRowProps) => {
   const options = [
     {
       id: OWN,
-      label: say('common.valence'),
-      detail: say('screens.accountArea.pluginThemeRow.theColoursValenceComesWith'),
+      label: t('common.valence'),
+      detail: t('screens.accountArea.pluginThemeRow.theColoursValenceComesWith'),
     },
     ...themes.map((theme) => ({
       id: `${theme.pluginId}/${theme.id}`,
       label: theme.name,
-      detail: say('common.fromPluginName', { pluginName: theme.pluginName }),
+      detail: t('common.fromPluginName', { pluginName: theme.pluginName }),
     })),
   ];
   const selected = options.some((option) => option.id === choice) ? (choice ?? OWN) : OWN;
 
   return (
     <ListRow
-      title={say('common.colours')}
-      description={say('screens.accountArea.pluginThemeRow.aThemeFromAPluginReplaces')}
+      title={t('common.colours')}
+      description={t('screens.accountArea.pluginThemeRow.aThemeFromAPluginReplaces')}
     >
       <SettingChoice
-        label={say('common.colours')}
+        label={t('common.colours')}
         options={options}
         selectedId={selected}
         onSelect={(id) => {

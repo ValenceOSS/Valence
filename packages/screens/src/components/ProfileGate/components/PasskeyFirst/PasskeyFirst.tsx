@@ -3,7 +3,7 @@ import { Key as KeyIcon } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
 import type { PasskeyFirstProps } from './PasskeyFirst.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The way in an app's sign-in page opens on: a passkey, asked for the moment the page opens, with a
@@ -42,11 +42,11 @@ const PasskeyFirst = ({
 
       <div className="flex w-full max-w-xl flex-col items-start gap-6">
         <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
-          {say('screens.phoneSignIn.signInTheApp')}
+          {t('screens.phoneSignIn.signInTheApp')}
         </h1>
 
         <p className="max-w-md text-base text-muted">
-          {say('screens.profileGate.passkeyFirst.useThePasskeyYouSignIn', { name })}
+          {t('screens.profileGate.passkeyFirst.useThePasskeyYouSignIn', { name })}
         </p>
 
         {problem === null ? null : (
@@ -67,11 +67,11 @@ const PasskeyFirst = ({
               onPasskey(false);
             }}
           >
-            {say('screens.profileGate.passkeyFirst.useAPasskey')}
+            {t('screens.profileGate.passkeyFirst.useAPasskey')}
           </Button>
 
           <Button variant="ghost" size="lg" shape="pill" morph={false} onClick={onOtherWays}>
-            {say('screens.profileGate.passkeyFirst.otherWaysToSignIn')}
+            {t('screens.profileGate.passkeyFirst.otherWaysToSignIn')}
           </Button>
         </div>
       </div>

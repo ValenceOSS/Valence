@@ -15,7 +15,7 @@ import { regionName } from '@ValenceScreens/live/regionName';
 import { z } from 'zod';
 import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
 import type { BulkFieldProps } from './BulkField.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const WORDS: readonly TitleField[] = ['genres', 'tags', 'studios', 'networks'];
 
@@ -57,14 +57,14 @@ const BulkField = ({
   const label = labelOfField(field, kind);
   const isMixed = state?.isMixed === true;
   const shared = isMixed ? null : (state?.value ?? null);
-  const mixedWord = say('screens.adminArea.mediaPanel.mixed');
+  const mixedWord = t('screens.adminArea.mediaPanel.mixed');
   const said =
     touch?.kind === 'clear'
-      ? say('screens.adminArea.bulkField.clearedOnEveryTitle')
+      ? t('screens.adminArea.bulkField.clearedOnEveryTitle')
       : touch?.kind === 'reset'
-        ? say('screens.adminArea.bulkField.putBackOnEveryTitle')
+        ? t('screens.adminArea.bulkField.putBackOnEveryTitle')
         : touch?.kind === 'fromTitle'
-          ? say('screens.adminArea.bulkField.filledFromEachTitle')
+          ? t('screens.adminArea.bulkField.filledFromEachTitle')
           : null;
   const known = CERTIFICATE_AGES[region];
   const sharedRating = CertificationsSchema.parse(shared ?? {})[region] ?? '';
@@ -79,12 +79,12 @@ const BulkField = ({
     ) : WORDS.includes(field) ? (
       <div className="flex flex-col gap-2">
         <SegmentedRow
-          label={say('screens.adminArea.bulkField.whatToDoWithTheWords')}
+          label={t('screens.adminArea.bulkField.whatToDoWithTheWords')}
           size="xs"
           items={[
-            { id: 'add', label: say('common.add') },
-            { id: 'remove', label: say('common.forget') },
-            { id: 'replace', label: say('common.replace') },
+            { id: 'add', label: t('common.add') },
+            { id: 'remove', label: t('common.forget') },
+            { id: 'replace', label: t('common.replace') },
           ]}
           value={touch?.kind === 'words' ? touch.how : 'add'}
           onSelect={(how) => {
@@ -106,7 +106,7 @@ const BulkField = ({
             isMixed
               ? mixedWord
               : WordsSchema.parse(shared ?? []).join(', ') ||
-                say('screens.adminArea.bulkField.noneYet')
+                t('screens.adminArea.bulkField.noneYet')
           }
           onValuesChange={(words) => {
             onTouch({ kind: 'words', how: touch?.kind === 'words' ? touch.how : 'add', words });
@@ -134,7 +134,7 @@ const BulkField = ({
           }
           placeholder={mixedWord}
           options={[
-            { id: '', label: say('screens.adminArea.contentRatingField.noRating') },
+            { id: '', label: t('screens.adminArea.contentRatingField.noRating') },
             ...Object.keys(known).flatMap((rating) => {
               const age = describeRatingAge(region, rating);
 
@@ -172,7 +172,7 @@ const BulkField = ({
     <FormField
       label={
         field === 'certifications'
-          ? say('screens.adminArea.titleDetails.contentRatingIn', { country: regionName(region) })
+          ? t('screens.adminArea.titleDetails.contentRatingIn', { country: regionName(region) })
           : label
       }
       {...(className === undefined ? {} : { className })}
@@ -187,11 +187,11 @@ const BulkField = ({
                 onTouch(undefined);
               }}
             >
-              {say('screens.adminArea.bulkField.doNotChange')}
+              {t('screens.adminArea.bulkField.doNotChange')}
             </Button>
           )}
           <ActionMenu
-            label={say('common.moreForName', { name: label })}
+            label={t('common.moreForName', { name: label })}
             size="sm"
             align="end"
             groups={[
@@ -201,7 +201,7 @@ const BulkField = ({
                     ? [
                         {
                           id: 'from-title',
-                          label: say('screens.adminArea.bulkField.fromTitle'),
+                          label: t('screens.adminArea.bulkField.fromTitle'),
                           onChoose: () => {
                             onTouch({ kind: 'fromTitle' });
                           },
@@ -210,14 +210,14 @@ const BulkField = ({
                     : []),
                   {
                     id: 'clear',
-                    label: say('common.clear'),
+                    label: t('common.clear'),
                     onChoose: () => {
                       onTouch({ kind: 'clear' });
                     },
                   },
                   {
                     id: 'reset',
-                    label: say('screens.jobRunner.describeJobGroup.reset'),
+                    label: t('screens.jobRunner.describeJobGroup.reset'),
                     onChoose: () => {
                       onTouch({ kind: 'reset' });
                     },

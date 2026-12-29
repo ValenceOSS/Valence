@@ -17,8 +17,7 @@ import { registerPasskey } from '@ValenceClient/session/auth';
 import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
 import { UsernameSchema } from '@ValenceContracts/schemas/SetupLink';
 import { isPasskeySupported } from '@ValenceScreens/passkeys/isPasskeySupported';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { WelcomePageProps } from './WelcomePage.types';
 import { EMAIL_PATTERN } from '@ValenceContracts/constants/EMAIL_PATTERN';
 
@@ -75,7 +74,7 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
     setIsFinishing(true);
     setProblem(null);
 
-    const made = await registerPasskey(say('common.thisDevice'));
+    const made = await registerPasskey(t('common.thisDevice'));
 
     setIsFinishing(false);
 
@@ -154,8 +153,8 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
 
   const passwordField = (error: string | null, isFirst: boolean) => (
     <Field
-      label={say('common.password')}
-      description={sayCount('common.atLeastCountCharacters', MINIMUM_PASSWORD_LENGTH)}
+      label={t('common.password')}
+      description={t('common.atLeastCountCharacters', { count: MINIMUM_PASSWORD_LENGTH })}
       className="w-full"
       {...(error === null ? {} : { error })}
     >
@@ -181,35 +180,35 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
 
       <div className="mt-auto flex w-full max-w-md flex-col items-start gap-6 pt-16">
         {asked.isPending ? (
-          <Spinner label={say('screens.welcomePage.readingYourLink')} size="lg" />
+          <Spinner label={t('screens.welcomePage.readingYourLink')} size="lg" />
         ) : details === null ? (
           <>
-            <h1 className={title}>{say('server.email.composeLinkEmail.setUpYourAccount')}</h1>
+            <h1 className={title}>{t('server.email.composeLinkEmail.setUpYourAccount')}</h1>
 
             <p role="alert" className="text-base text-muted">
-              {say('error.setupLink.thatLinkNoLongerWorks')}
+              {t('error.setupLink.thatLinkNoLongerWorks')}
             </p>
 
-            <Link href="/">{say('screens.profileGate.signIn')}</Link>
+            <Link href="/">{t('screens.profileGate.signIn')}</Link>
           </>
         ) : finish === 'needsSignIn' ? (
           <>
             <h1 className={title}>
-              {say('server.email.composeLinkEmail.welcomeName', { name: details.name })}
+              {t('server.email.composeLinkEmail.welcomeName', { name: details.name })}
             </h1>
 
             <p role="status" className="text-base text-muted">
-              {say('screens.welcomePage.yourPasswordIsSetSignInWithIt')}
+              {t('screens.welcomePage.yourPasswordIsSetSignInWithIt')}
             </p>
 
-            <Link href="/">{say('screens.profileGate.signIn')}</Link>
+            <Link href="/">{t('screens.profileGate.signIn')}</Link>
           </>
         ) : finish === 'passkeyFailed' ? (
           <>
-            <h1 className={title}>{say('screens.welcomePage.yourPasskeyWasNotMade')}</h1>
+            <h1 className={title}>{t('screens.welcomePage.yourPasskeyWasNotMade')}</h1>
 
             <p className="text-base text-muted">
-              {say('screens.welcomePage.yourAccountIsSetUpTryThePasskeyAgain')}
+              {t('screens.welcomePage.yourAccountIsSetUpTryThePasskeyAgain')}
             </p>
 
             <Button
@@ -223,7 +222,7 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
                 void makePasskey();
               }}
             >
-              {say('screens.welcomePage.tryThePasskeyAgain')}
+              {t('screens.welcomePage.tryThePasskeyAgain')}
             </Button>
 
             {passwordField(problem, false)}
@@ -238,7 +237,7 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
                 void setPasswordInstead();
               }}
             >
-              {say('screens.welcomePage.useThisPasswordInstead')}
+              {t('screens.welcomePage.useThisPasswordInstead')}
             </Button>
           </>
         ) : (
@@ -251,19 +250,19 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
             }}
           >
             <h1 className={title}>
-              {say('server.email.composeLinkEmail.welcomeName', { name: details.name })}
+              {t('server.email.composeLinkEmail.welcomeName', { name: details.name })}
             </h1>
 
             <p className="text-base text-muted">
               {details.hasPassword
-                ? say('screens.welcomePage.chooseANewPasswordOrAPasskey')
-                : say('screens.welcomePage.chooseHowYouSignIn', { server: name })}
+                ? t('screens.welcomePage.chooseANewPasswordOrAPasskey')
+                : t('screens.welcomePage.chooseHowYouSignIn', { server: name })}
             </p>
 
             {mayRename ? (
               <Field
-                label={say('common.username')}
-                description={say('screens.welcomePage.youSignInWithThisOrYourEmail')}
+                label={t('common.username')}
+                description={t('screens.welcomePage.youSignInWithThisOrYourEmail')}
                 className="w-full"
               >
                 <Input
@@ -277,7 +276,7 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
               </Field>
             ) : (
               <p className="text-base text-text">
-                {say('screens.welcomePage.yourUsernameIsUsername', {
+                {t('screens.welcomePage.yourUsernameIsUsername', {
                   username: details.username ?? '',
                 })}
               </p>
@@ -285,10 +284,10 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
 
             {details.hasEmail ? null : (
               <Field
-                label={say('screens.addAccountDialog.emailOptional')}
+                label={t('screens.addAccountDialog.emailOptional')}
                 className="w-full"
                 {...(details.canResetPassword
-                  ? { description: say('screens.welcomePage.anAddressLetsYouResetYourPassword') }
+                  ? { description: t('screens.welcomePage.anAddressLetsYouResetYourPassword') }
                   : {})}
               >
                 <Input
@@ -304,7 +303,7 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
 
             {isUsingPasskey ? (
               <p className="text-base text-muted">
-                {say('screens.welcomePage.yourDeviceWillAskToMakeAPasskey')}
+                {t('screens.welcomePage.yourDeviceWillAskToMakeAPasskey')}
               </p>
             ) : (
               passwordField(null, !mayRename)
@@ -326,7 +325,7 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
                 loading={isFinishing}
                 disabled={!isReady}
               >
-                {say('common.continue')}
+                {t('common.continue')}
               </Button>
 
               {!canPasskey ? null : (
@@ -342,8 +341,8 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
                   }}
                 >
                   {isUsingPasskey
-                    ? say('screens.welcomePage.useAPasswordInstead')
-                    : say('screens.welcomePage.createAPasskeyInstead')}
+                    ? t('screens.welcomePage.useAPasswordInstead')
+                    : t('screens.welcomePage.createAPasskeyInstead')}
                 </Button>
               )}
             </div>

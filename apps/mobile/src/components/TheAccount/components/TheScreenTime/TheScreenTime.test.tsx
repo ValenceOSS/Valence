@@ -9,7 +9,7 @@ import type { ProfileScreenTime, ScreenTimeRules } from '@ValenceContracts/schem
 import { aProfile } from '@ValenceMobile/testing/aProfile';
 import { chooseFromTheMenu } from '@ValenceMobile/testing/chooseFromTheMenu';
 import { theMenuChoices } from '@ValenceMobile/testing/theMenuChoices';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { TheScreenTime } from './TheScreenTime';
 
 jest.mock('@ValenceClient/profiles/changeProfiles', () => ({ changeProfiles: jest.fn() }));
@@ -32,9 +32,9 @@ const RULES: ScreenTimeRules = {
   whenTimeIsUp: 'finish',
 };
 
-const SWITCH = say('screens.householdProfiles.limitNamesScreenTime', { name: 'Mia' });
+const SWITCH = t('screens.householdProfiles.limitNamesScreenTime', { name: 'Mia' });
 
-const ALLOWANCE = say('screens.householdProfiles.dailyAllowance');
+const ALLOWANCE = t('screens.householdProfiles.dailyAllowance');
 
 /**
  * Where a profile stands with its screen time, with whatever a test changes.
@@ -87,7 +87,7 @@ describe('TheScreenTime', () => {
 
     expect(
       await drawn.findByText(
-        say('screens.householdProfiles.namesScreenTimeCouldNotBeRead', { name: 'Mia' }),
+        t('screens.householdProfiles.namesScreenTimeCouldNotBeRead', { name: 'Mia' }),
       ),
     ).toBeTruthy();
   });
@@ -98,9 +98,9 @@ describe('TheScreenTime', () => {
     const drawn = await render(<TheScreenTime profileId={KID.id} />, { wrapper: CacheScope });
 
     expect(await drawn.findByRole('switch', { name: SWITCH, checked: false })).toBeTruthy();
-    expect(drawn.queryByText(say('common.today'))).toBeNull();
+    expect(drawn.queryByText(t('common.today'))).toBeNull();
     expect(drawn.queryByText(ALLOWANCE)).toBeNull();
-    expect(drawn.queryByText(say('screens.householdProfiles.bedtime'))).toBeNull();
+    expect(drawn.queryByText(t('screens.householdProfiles.bedtime'))).toBeNull();
   });
 
   it('turns screen time on with an hour on weekdays and two at weekends', async () => {
@@ -117,8 +117,8 @@ describe('TheScreenTime', () => {
       expect(changeProfiles).toHaveBeenCalledWith(kept({}));
     });
     expect(await drawn.findByText(ALLOWANCE)).toBeTruthy();
-    expect(drawn.getByText(say('common.today'))).toBeTruthy();
-    expect(drawn.getByText(say('client.admin.logRanges.last7Days'))).toBeTruthy();
+    expect(drawn.getByText(t('common.today'))).toBeTruthy();
+    expect(drawn.getByText(t('client.admin.logRanges.last7Days'))).toBeTruthy();
   });
 
   it('turns screen time off', async () => {
@@ -143,12 +143,12 @@ describe('TheScreenTime', () => {
 
     await userEvent.press(
       await drawn.findByRole('button', {
-        name: `${say('screens.householdProfiles.weekdays')}, ${hoursInWords(1)}`,
+        name: `${t('screens.householdProfiles.weekdays')}, ${hoursInWords(1)}`,
       }),
     );
-    await drawn.findByRole('button', { name: say('common.done') });
-    await chooseFromTheMenu(say('screens.adminArea.addTriggerDialog.hours'), '2');
-    await userEvent.press(drawn.getByRole('button', { name: say('common.done') }));
+    await drawn.findByRole('button', { name: t('common.done') });
+    await chooseFromTheMenu(t('screens.adminArea.addTriggerDialog.hours'), '2');
+    await userEvent.press(drawn.getByRole('button', { name: t('common.done') }));
 
     await waitFor(() => {
       expect(changeProfiles).toHaveBeenCalledWith(kept({ weekdayMinutes: 120 }));
@@ -160,10 +160,10 @@ describe('TheScreenTime', () => {
 
     await userEvent.press(
       await drawn.findByRole('button', {
-        name: `${say('screens.householdProfiles.weekends')}, ${hoursInWords(2)}`,
+        name: `${t('screens.householdProfiles.weekends')}, ${hoursInWords(2)}`,
       }),
     );
-    await userEvent.press(await drawn.findByRole('button', { name: say('common.noLimit') }));
+    await userEvent.press(await drawn.findByRole('button', { name: t('common.noLimit') }));
 
     await waitFor(() => {
       expect(changeProfiles).toHaveBeenCalledWith(kept({ weekendMinutes: null }));
@@ -174,7 +174,7 @@ describe('TheScreenTime', () => {
     const drawn = await render(<TheScreenTime profileId={KID.id} />, { wrapper: CacheScope });
 
     await drawn.findByText(ALLOWANCE);
-    await chooseFromTheMenu(say('screens.householdProfiles.whatCounts'), 'video');
+    await chooseFromTheMenu(t('screens.householdProfiles.whatCounts'), 'video');
 
     await waitFor(() => {
       expect(changeProfiles).toHaveBeenCalledWith(kept({ counts: 'video' }));
@@ -186,13 +186,13 @@ describe('TheScreenTime', () => {
 
     await drawn.findByText(ALLOWANCE);
 
-    expect(theMenuChoices(say('screens.householdProfiles.whenTimeIsUp'))).toEqual([
-      say('screens.householdProfiles.stopStraightAway'),
-      say('screens.householdProfiles.finishWhatIsPlaying'),
-      say('screens.householdProfiles.oneMoreEpisodeOrSong'),
+    expect(theMenuChoices(t('screens.householdProfiles.whenTimeIsUp'))).toEqual([
+      t('screens.householdProfiles.stopStraightAway'),
+      t('screens.householdProfiles.finishWhatIsPlaying'),
+      t('screens.householdProfiles.oneMoreEpisodeOrSong'),
     ]);
 
-    await chooseFromTheMenu(say('screens.householdProfiles.whenTimeIsUp'), 'stop');
+    await chooseFromTheMenu(t('screens.householdProfiles.whenTimeIsUp'), 'stop');
 
     await waitFor(() => {
       expect(changeProfiles).toHaveBeenCalledWith(kept({ whenTimeIsUp: 'stop' }));
@@ -208,8 +208,8 @@ describe('TheScreenTime', () => {
 
     await drawn.findByText(ALLOWANCE);
 
-    expect(theMenuChoices(say('screens.householdProfiles.whenTimeIsUp'))).toContain(
-      say('screens.householdProfiles.oneMoreEpisode'),
+    expect(theMenuChoices(t('screens.householdProfiles.whenTimeIsUp'))).toContain(
+      t('screens.householdProfiles.oneMoreEpisode'),
     );
   });
 
@@ -217,11 +217,11 @@ describe('TheScreenTime', () => {
     const drawn = await render(<TheScreenTime profileId={KID.id} />, { wrapper: CacheScope });
 
     await userEvent.press(
-      await drawn.findByRole('button', { name: say('phone.theScreenTime.addTime') }),
+      await drawn.findByRole('button', { name: t('phone.theScreenTime.addTime') }),
     );
     await userEvent.press(
       await drawn.findByRole('button', {
-        name: say('phone.theScreenTime.addSomeTime', { time: hoursInWords(0.25) }),
+        name: t('phone.theScreenTime.addSomeTime', { time: hoursInWords(0.25) }),
       }),
     );
 
@@ -254,9 +254,7 @@ describe('TheScreenTime', () => {
 
     await fireEvent(await drawn.findByRole('switch', { name: SWITCH }), 'valueChange', false);
 
-    expect(
-      await drawn.findByText(say('screens.householdProfiles.chooseYourPinFirst')),
-    ).toBeTruthy();
+    expect(await drawn.findByText(t('screens.householdProfiles.chooseYourPinFirst'))).toBeTruthy();
     expect(changeProfiles).not.toHaveBeenCalled();
   });
 
@@ -265,7 +263,7 @@ describe('TheScreenTime', () => {
 
     await fireEvent(
       await drawn.findByRole('switch', {
-        name: say('screens.householdProfiles.setABedtimeForName', { name: 'Mia' }),
+        name: t('screens.householdProfiles.setABedtimeForName', { name: 'Mia' }),
       }),
       'valueChange',
       true,
@@ -281,11 +279,11 @@ describe('TheScreenTime', () => {
   describe('where the phone steps through times', () => {
     const was = Platform.OS;
     const bedtime = { from: 7 * 60 + 15, until: 7 * 60 };
-    const earlier = say('phone.theScreenTime.fieldEarlier', {
-      field: say('screens.householdProfiles.bedtimeStarts'),
+    const earlier = t('phone.theScreenTime.fieldEarlier', {
+      field: t('screens.householdProfiles.bedtimeStarts'),
     });
-    const later = say('phone.theScreenTime.fieldLater', {
-      field: say('screens.householdProfiles.bedtimeStarts'),
+    const later = t('phone.theScreenTime.fieldLater', {
+      field: t('screens.householdProfiles.bedtimeStarts'),
     });
 
     beforeEach(() => {
@@ -317,7 +315,7 @@ describe('TheScreenTime', () => {
       await userEvent.press(await drawn.findByRole('button', { name: earlier }));
 
       expect(
-        drawn.getByText(say('screens.householdProfiles.bedtimeCannotStartAndEndTogether')),
+        drawn.getByText(t('screens.householdProfiles.bedtimeCannotStartAndEndTogether')),
       ).toBeTruthy();
       expect(changeProfiles).not.toHaveBeenCalled();
     });

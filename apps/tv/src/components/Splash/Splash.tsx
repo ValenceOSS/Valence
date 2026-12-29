@@ -6,7 +6,7 @@ import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
 import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
 import { LoadingBar } from '@ValenceTv/components/LoadingBar/LoadingBar';
 import type { SplashProps } from './Splash.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const MARK_HIGH = Math.round(tokens.type.hero * LOCKUP.capHeight);
@@ -27,9 +27,9 @@ const BAR_FROM_THE_FOOT = 96;
 
 const BAR_DIMS_TO = 0.4;
 
-const EASES_OUT = Easing.out((t) => Easing.cubic(t));
+const EASES_OUT = Easing.out((progress) => Easing.cubic(progress));
 
-const EASES_IN = Easing.in((t) => Easing.cubic(t));
+const EASES_IN = Easing.in((progress) => Easing.cubic(progress));
 
 /**
  * What Valence shows as it opens, taking over from the television's launch screen without a seam:
@@ -116,7 +116,7 @@ const Splash = ({ isDone, onGone }: SplashProps) => {
           width={MARK.width}
           height={MARK.height}
           loops={!isDone && !isStill}
-          label={say('common.valence')}
+          label={t('common.valence')}
         />
 
         <Animated.View
@@ -142,7 +142,7 @@ const Splash = ({ isDone, onGone }: SplashProps) => {
               }
             }}
           >
-            {say('common.valence')}
+            {t('common.valence')}
           </Text>
         </Animated.View>
       </Animated.View>

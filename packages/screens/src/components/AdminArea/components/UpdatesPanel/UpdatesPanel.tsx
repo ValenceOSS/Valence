@@ -25,8 +25,8 @@ import {
 } from '@ValenceScreens/admin/updateStepsPreference';
 import { useTicking } from '@ValenceScreens/clock/useTicking';
 import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { say } from '@ValenceI18n/say';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { ReleaseEntry } from './components/ReleaseEntry/ReleaseEntry';
 import { DevBuildCard } from './components/DevBuildCard/DevBuildCard';
 
@@ -79,7 +79,7 @@ const UpdatesPanel = () => {
   if (asked.isError) {
     return (
       <CouldNotRead
-        said={say('screens.adminArea.updatesPanel.whetherAnUpdateIsOutCouldNotBeRead')}
+        said={t('screens.adminArea.updatesPanel.whetherAnUpdateIsOutCouldNotBeRead')}
         isTryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
@@ -90,11 +90,7 @@ const UpdatesPanel = () => {
 
   if (check === undefined) {
     return (
-      <Spinner
-        isCentered
-        size="sm"
-        label={say('screens.adminArea.updatesPanel.lookingForUpdates')}
-      />
+      <Spinner isCentered size="sm" label={t('screens.adminArea.updatesPanel.lookingForUpdates')} />
     );
   }
 
@@ -106,17 +102,17 @@ const UpdatesPanel = () => {
       <StatStrip
         stats={[
           {
-            label: say('screens.adminArea.updatesPanel.thisServerRuns'),
+            label: t('screens.adminArea.updatesPanel.thisServerRuns'),
             value: check.current,
             detail: isBehind ? (
               <Badge size="sm" tone="warning">
                 {check.isNewer
-                  ? say('screens.adminArea.updatesPanel.anUpdateIsOut')
-                  : say('screens.adminArea.updatesPanel.aNewerDevBuildIsOut')}
+                  ? t('screens.adminArea.updatesPanel.anUpdateIsOut')
+                  : t('screens.adminArea.updatesPanel.aNewerDevBuildIsOut')}
               </Badge>
             ) : check.latest === null && (dev?.newest ?? null) === null ? undefined : (
               <Badge size="sm" tone="success">
-                {say('common.upToDate')}
+                {t('common.upToDate')}
               </Badge>
             ),
           },
@@ -124,59 +120,59 @@ const UpdatesPanel = () => {
             ? []
             : [
                 {
-                  label: say('screens.adminArea.updatesPanel.newestDevBuild'),
+                  label: t('screens.adminArea.updatesPanel.newestDevBuild'),
                   value: dev.newest ?? '—',
                   ...(dev.builtAt === null
                     ? {}
                     : {
-                        detail: say('screens.adminArea.updatesPanel.builtWhen', {
+                        detail: t('screens.adminArea.updatesPanel.builtWhen', {
                           when: describeSince(dev.builtAt, now),
                         }),
                       }),
                 },
               ]),
           {
-            label: say('screens.adminArea.updatesPanel.newestRelease'),
+            label: t('screens.adminArea.updatesPanel.newestRelease'),
             value: check.latest ?? '—',
             ...(check.publishedAt === null
               ? {}
               : {
-                  detail: say('screens.adminArea.updatesPanel.cameOutWhen', {
+                  detail: t('screens.adminArea.updatesPanel.cameOutWhen', {
                     when: describeSince(check.publishedAt, now),
                   }),
                 }),
           },
           {
-            label: say('screens.adminArea.updatesPanel.lastChecked'),
+            label: t('screens.adminArea.updatesPanel.lastChecked'),
             value: describeSince(check.checkedAt, now),
           },
         ]}
       />
 
       {check.isEnabled ? null : (
-        <Callout title={say('screens.adminArea.updatesPanel.checkingForUpdatesIsOff')}>
-          {say('screens.adminArea.updatesPanel.thisServerWasStartedWithChecksOff')}
+        <Callout title={t('screens.adminArea.updatesPanel.checkingForUpdatesIsOff')}>
+          {t('screens.adminArea.updatesPanel.thisServerWasStartedWithChecksOff')}
         </Callout>
       )}
 
       {check.problem === null ? null : (
-        <Callout tone="warning" title={say('screens.adminArea.updatesPanel.couldNotCheck')}>
-          {sayAgain(check.problem)}
+        <Callout tone="warning" title={t('screens.adminArea.updatesPanel.couldNotCheck')}>
+          {translateMessage(check.problem)}
         </Callout>
       )}
 
       {(dev?.problem ?? null) === null || dev === null ? null : (
         <Callout
           tone="warning"
-          title={say('screens.adminArea.updatesPanel.couldNotCheckForADevBuild')}
+          title={t('screens.adminArea.updatesPanel.couldNotCheckForADevBuild')}
         >
-          {dev.problem === null ? null : sayAgain(dev.problem)}
+          {dev.problem === null ? null : translateMessage(dev.problem)}
         </Callout>
       )}
 
       {isBehind ? (
         <PanelCard
-          title={say('screens.adminArea.updatesPanel.howToUpdate')}
+          title={t('screens.adminArea.updatesPanel.howToUpdate')}
           actions={
             <PanelCardAction
               icon={areStepsShown ? ChevronUpFilledIcon : ChevronDownFilledIcon}
@@ -185,13 +181,13 @@ const UpdatesPanel = () => {
                 saveUpdateStepsShown(!areStepsShown);
               }}
             >
-              {areStepsShown ? say('common.hide') : say('common.show')}
+              {areStepsShown ? t('common.hide') : t('common.show')}
             </PanelCardAction>
           }
         >
           {areStepsShown ? null : (
             <p className="text-sm text-text-muted">
-              {say('screens.adminArea.updatesPanel.runPullThenStart', {
+              {t('screens.adminArea.updatesPanel.runPullThenStart', {
                 pull: DOCKER_COMMANDS.pull,
                 start: DOCKER_COMMANDS.start,
               })}
@@ -210,7 +206,7 @@ const UpdatesPanel = () => {
               >
                 {dev?.isNewer === true ? (
                   <p className="pb-3 text-sm text-text-muted">
-                    {say('screens.adminArea.updatesPanel.useTheDevTag')}
+                    {t('screens.adminArea.updatesPanel.useTheDevTag')}
                   </p>
                 ) : null}
 
@@ -219,10 +215,10 @@ const UpdatesPanel = () => {
                     <CopyableAddress
                       title={
                         dev?.isNewer === true
-                          ? say('screens.adminArea.updatesPanel.fetchTheNewestDevBuild')
-                          : say('screens.adminArea.updatesPanel.fetchTheNewRelease')
+                          ? t('screens.adminArea.updatesPanel.fetchTheNewestDevBuild')
+                          : t('screens.adminArea.updatesPanel.fetchTheNewRelease')
                       }
-                      detail={say(
+                      detail={t(
                         'screens.adminArea.restoreBackupDialog.runThisBesideYourComposeFile',
                       )}
                       address={DOCKER_COMMANDS.pull}
@@ -230,8 +226,8 @@ const UpdatesPanel = () => {
                   </li>
                   <li>
                     <CopyableAddress
-                      title={say('screens.adminArea.updatesPanel.startItInPlaceOfThisOne')}
-                      detail={say(
+                      title={t('screens.adminArea.updatesPanel.startItInPlaceOfThisOne')}
+                      detail={t(
                         'screens.adminArea.updatesPanel.aBackupIsTakenBeforeTheDatabaseChanges',
                       )}
                       address={DOCKER_COMMANDS.start}
@@ -249,7 +245,7 @@ const UpdatesPanel = () => {
       ) : null}
 
       <PanelCard
-        title={say('ui.siteFooter.changelog')}
+        title={t('ui.siteFooter.changelog')}
         actions={
           check.isEnabled ? (
             <PanelCardAction
@@ -258,14 +254,14 @@ const UpdatesPanel = () => {
               isLoading={isChecking}
               isDisabled={isChecking}
             >
-              {say('screens.adminArea.requestsPanel.checkNow')}
+              {t('screens.adminArea.requestsPanel.checkNow')}
             </PanelCardAction>
           ) : undefined
         }
       >
         {releases.length === 0 ? (
           <p className="text-sm text-text-muted">
-            {say('screens.adminArea.updatesPanel.noReleaseNotesYet')}
+            {t('screens.adminArea.updatesPanel.noReleaseNotesYet')}
           </p>
         ) : (
           <ul className="-mx-2 -my-1 flex flex-col divide-y divide-[var(--surface-line)]">

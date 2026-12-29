@@ -11,7 +11,7 @@ import { fetchProfileScreenTime } from '@ValenceClient/screenTime/fetchProfileSc
 import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { HouseholdProfiles } from './HouseholdProfiles';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
@@ -351,7 +351,7 @@ describe('HouseholdProfiles', () => {
 
     expect(
       within(dialog).getByText(
-        say('screens.householdProfiles.whatNameMayWatchAndDo', { name: 'Sam' }),
+        t('screens.householdProfiles.whatNameMayWatchAndDo', { name: 'Sam' }),
       ),
     ).toBeInTheDocument();
     expect(fetchProfileLibraries).toHaveBeenCalledWith(SAM.id, undefined);
@@ -416,7 +416,7 @@ describe('HouseholdProfiles', () => {
 
   it('goes from a profile’s parental controls to the titles it is blocked from', async () => {
     const actor = draw();
-    const blocked = say('phone.theAccount.parentalControls.blockedTitles');
+    const blocked = t('phone.theAccount.parentalControls.blockedTitles');
 
     await actor.click(await screen.findByRole('button', { name: 'Parental controls for Sam' }));
 
@@ -429,7 +429,7 @@ describe('HouseholdProfiles', () => {
     expect(await screen.findByRole('dialog', { name: blocked })).toBeInTheDocument();
     expect(
       await screen.findByText(
-        say('phone.theAccount.parentalControls.nothingIsBlockedForName', { name: 'Sam' }),
+        t('phone.theAccount.parentalControls.nothingIsBlockedForName', { name: 'Sam' }),
       ),
     ).toBeInTheDocument();
     await waitFor(() => {
@@ -439,7 +439,7 @@ describe('HouseholdProfiles', () => {
 
   it('goes from a profile’s parental controls to the titles it is allowed', async () => {
     const actor = draw();
-    const allowed = say('phone.theAccount.parentalControls.allowedTitles');
+    const allowed = t('phone.theAccount.parentalControls.allowedTitles');
 
     await actor.click(await screen.findByRole('button', { name: 'Parental controls for Sam' }));
     await actor.click(
@@ -452,16 +452,16 @@ describe('HouseholdProfiles', () => {
     expect(await screen.findByRole('dialog', { name: allowed })).toBeInTheDocument();
     expect(
       await screen.findByText(
-        say('phone.theAccount.parentalControls.nothingIsAllowedForName', { name: 'Sam' }),
+        t('phone.theAccount.parentalControls.nothingIsAllowedForName', { name: 'Sam' }),
       ),
     ).toBeInTheDocument();
   });
 
-  it.each([say('common.done'), say('common.back')])(
+  it.each([t('common.done'), t('common.back')])(
     'goes back to the same profile’s parental controls once its titles are put away with %s',
     async (way) => {
       const actor = draw();
-      const blocked = say('phone.theAccount.parentalControls.blockedTitles');
+      const blocked = t('phone.theAccount.parentalControls.blockedTitles');
 
       await actor.click(await screen.findByRole('button', { name: 'Parental controls for Sam' }));
       await actor.click(
@@ -480,7 +480,7 @@ describe('HouseholdProfiles', () => {
 
       expect(
         within(controls).getByText(
-          say('screens.householdProfiles.whatNameMayWatchAndDo', { name: 'Sam' }),
+          t('screens.householdProfiles.whatNameMayWatchAndDo', { name: 'Sam' }),
         ),
       ).toBeInTheDocument();
       await waitFor(() => {

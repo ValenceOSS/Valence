@@ -1,5 +1,5 @@
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { partyAllows, powersOf, whoKeepsTime } from '@ValenceContracts/schemas/WatchParty';
 import { whoIsHoldingUp } from '@ValenceCore/functions/whoIsHoldingUp';
 import type {
@@ -29,7 +29,7 @@ type Joined =
 
 type Issued =
   | { kind: 'sent'; party: WatchParty; command?: SequencedCommand }
-  | { kind: 'refused'; why: Said };
+  | { kind: 'refused'; why: Message };
 
 type PartyRegistry = {
   open: (options: {
@@ -72,15 +72,17 @@ type PartyRegistry = {
   count: () => number;
 };
 
-type Asking = { kind: 'may'; party: WatchParty; byName: string } | { kind: 'refused'; why: Said };
+type Asking =
+  | { kind: 'may'; party: WatchParty; byName: string }
+  | { kind: 'refused'; why: Message };
 
 type Removed =
   | { kind: 'removed'; party: WatchParty | null; connectionId: string; byName: string }
-  | { kind: 'refused'; why: Said };
+  | { kind: 'refused'; why: Message };
 
 type Spoken =
   | { kind: 'said'; party: WatchParty; line: PartyChatLine }
-  | { kind: 'refused'; why: Said };
+  | { kind: 'refused'; why: Message };
 
 type Held = {
   party: WatchParty;
@@ -98,15 +100,15 @@ const CHAT_KEPT = 200;
 
 const MOST_PARTIES_HOSTED_PER_ACCOUNT = 10;
 
-const REFUSED_CHAT_OFF = saying('server.parties.partyRegistry.chatIsOffInThisParty');
+const REFUSED_CHAT_OFF = toMessage('server.parties.partyRegistry.chatIsOffInThisParty');
 
-const REFUSED_UNKNOWN = saying('common.thatPartyIsNotRunning');
+const REFUSED_UNKNOWN = toMessage('common.thatPartyIsNotRunning');
 
-const REFUSED_NOT_IN = saying('server.parties.partyRegistry.youAreNotInThatParty');
+const REFUSED_NOT_IN = toMessage('server.parties.partyRegistry.youAreNotInThatParty');
 
-const REFUSED_NOT_ALLOWED = saying('server.parties.partyRegistry.theHostHasNotGivenYou');
+const REFUSED_NOT_ALLOWED = toMessage('server.parties.partyRegistry.theHostHasNotGivenYou');
 
-const REFUSED_ONESELF = saying('server.parties.partyRegistry.youCannotRemoveYourselfFromA');
+const REFUSED_ONESELF = toMessage('server.parties.partyRegistry.youCannotRemoveYourselfFromA');
 
 /**
  * Every watch party running, who is in each, and what each of them may do.

@@ -8,7 +8,7 @@ import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { ACalendarMonth } from '@ValenceMobile/components/TheCalendar/components/ACalendarMonth/ACalendarMonth';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ACalendarDaySheetProps } from './ACalendarDaySheet.types';
 
 const NO_ENTRIES = [] as const;
@@ -48,7 +48,7 @@ const ACalendarDaySheet = ({ isOpen, day, today, onPick, onClose }: ACalendarDay
   return (
     <ASheet
       isOpen={isOpen}
-      title={say('common.goToADay')}
+      title={t('common.goToADay')}
       onClose={onClose}
       footer={
         <Button
@@ -58,7 +58,7 @@ const ACalendarDaySheet = ({ isOpen, day, today, onPick, onClose }: ACalendarDay
             pick(today);
           }}
         >
-          {say('common.today')}
+          {t('common.today')}
         </Button>
       }
     >
@@ -68,14 +68,14 @@ const ACalendarDaySheet = ({ isOpen, day, today, onPick, onClose }: ACalendarDay
           <View style={styles.turns}>
             <AGlassCircle
               of={ChevronLeft}
-              label={say('common.previous')}
+              label={t('common.previous')}
               onPress={() => {
                 setMonth(`${addDays(first, -1).slice(0, 7)}-01`);
               }}
             />
             <AGlassCircle
               of={ChevronRight}
-              label={say('common.next')}
+              label={t('common.next')}
               onPress={() => {
                 setMonth(`${addDays(first, 31).slice(0, 7)}-01`);
               }}

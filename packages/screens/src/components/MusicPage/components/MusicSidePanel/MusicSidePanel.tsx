@@ -9,7 +9,7 @@ import { LyricsPanel } from '@ValenceScreens/components/MusicPage/components/Lyr
 import { QueuePanel } from '@ValenceScreens/components/MusicPage/components/QueuePanel/QueuePanel';
 import type { MusicPanel } from '@ValenceScreens/music/musicPanel';
 import type { MusicSidePanelProps } from './MusicSidePanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const OPEN_WIDTH = '22.5rem';
 
@@ -20,10 +20,10 @@ const MOVING = { duration: 0.32, ease: [0.32, 0.72, 0, 1] } as const;
 const STILL = { duration: 0 } as const;
 
 const TABS = [
-  { id: 'lyrics', label: say('common.lyrics') },
-  { id: 'queue', label: say('common.queue') },
-  { id: 'devices', label: say('common.playOnAnotherDevice') },
-  { id: 'party', label: say('common.listeningParty') },
+  { id: 'lyrics', label: t('common.lyrics') },
+  { id: 'queue', label: t('common.queue') },
+  { id: 'devices', label: t('common.playOnAnotherDevice') },
+  { id: 'party', label: t('common.listeningParty') },
 ] as const;
 
 /**
@@ -59,7 +59,7 @@ const MusicSidePanel = ({ panel }: MusicSidePanelProps) => {
 
   return (
     <motion.aside
-      aria-label={isOpen ? title : say('common.music')}
+      aria-label={isOpen ? title : t('common.music')}
       initial={false}
       animate={{ width: isOpen ? OPEN_WIDTH : FOLDED_WIDTH }}
       transition={isStill ? STILL : MOVING}
@@ -87,7 +87,7 @@ const MusicSidePanel = ({ panel }: MusicSidePanelProps) => {
               variant="ghost"
               size="sm"
               icon={XIcon}
-              label={say('screens.musicPage.closePANELTITLES', {
+              label={t('screens.musicPage.closePANELTITLES', {
                 PANEL_TITLES: title.toLowerCase(),
               })}
               onClick={() => {

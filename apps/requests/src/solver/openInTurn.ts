@@ -1,7 +1,7 @@
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
 import { inTime } from '@ValenceRequests/solver/inTime';
 import type { Gate } from '@ValenceRequests/solver/createGate';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 const OPENING_MS = 30_000;
 
@@ -24,7 +24,7 @@ const openInTurn = <T extends { close(): Promise<void> }>(
     inTime(open(), ms, {
       failure: () =>
         new IndexerFailure(
-          saying('requests.solver.openInTurn.theBrowserDidNotOpenA'),
+          toMessage('requests.solver.openInTurn.theBrowserDidNotOpenA'),
           'CloudflareCheckFailed',
         ),
       discard: (late) => {

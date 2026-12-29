@@ -1,5 +1,5 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { PluginManifest } from '@ValenceSDK/manifest/PluginManifestSchema';
 
 const MOST_CHARACTERS = 4000;
@@ -17,8 +17,8 @@ const MOST_CHARACTERS = 4000;
 const problemWith = (
   setting: PluginManifest['settings'][number],
   value: string | boolean | number,
-): Said | null => {
-  const wrongKind = saying('server.service.changeSettings.labelIsTheWrongKindOf', {
+): Message | null => {
+  const wrongKind = toMessage('server.service.changeSettings.labelIsTheWrongKindOf', {
     label: setting.label,
   });
 
@@ -32,7 +32,7 @@ const problemWith = (
 
       return (setting.min !== undefined && value < setting.min) ||
         (setting.max !== undefined && value > setting.max)
-        ? saying('server.service.problemWith.labelIsOutsideItsLimits', { label: setting.label })
+        ? toMessage('server.service.problemWith.labelIsOutsideItsLimits', { label: setting.label })
         : null;
     case 'select':
       if (typeof value !== 'string') {
@@ -41,7 +41,9 @@ const problemWith = (
 
       return (setting.options ?? []).some((option) => option.value === value)
         ? null
-        : saying('server.service.problemWith.labelIsNotOneOfItsChoices', { label: setting.label });
+        : toMessage('server.service.problemWith.labelIsNotOneOfItsChoices', {
+            label: setting.label,
+          });
     case 'address': {
       if (typeof value !== 'string') {
         return wrongKind;
@@ -60,7 +62,7 @@ const problemWith = (
         address.search === '' &&
         address.hash === ''
         ? null
-        : saying('server.service.problemWith.labelIsNotAnAddress', { label: setting.label });
+        : toMessage('server.service.problemWith.labelIsNotAnAddress', { label: setting.label });
     }
     case 'text':
     case 'secret':
@@ -69,7 +71,7 @@ const problemWith = (
       }
 
       return value.length > MOST_CHARACTERS
-        ? saying('server.service.changeSettings.labelIsTooLong', { label: setting.label })
+        ? toMessage('server.service.changeSettings.labelIsTooLong', { label: setting.label })
         : null;
   }
 };

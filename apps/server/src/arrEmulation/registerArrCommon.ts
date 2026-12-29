@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { arrIdOf } from '@ValenceServer/arrEmulation/arrIdOf';
 import { arrQueueOf } from '@ValenceServer/arrEmulation/arrQueueOf';
 import { isTheSeerrKey } from '@ValenceServer/arrEmulation/isTheSeerrKey';
@@ -53,15 +53,15 @@ const registerArrCommon = (
     const link = await emulation.readLink();
 
     if (!link.isEnabled) {
-      return context.json({ message: say('server.arrEmulation.answeringSeerrIsOff') }, 404);
+      return context.json({ message: t('server.arrEmulation.answeringSeerrIsOff') }, 404);
     }
 
     if (!isTheSeerrKey(context.req.raw, link.apiKey)) {
-      return context.json({ message: say('server.arrEmulation.thatKeyIsNotTheOne') }, 401);
+      return context.json({ message: t('server.arrEmulation.thatKeyIsNotTheOne') }, 401);
     }
 
     if (!emulation.isRequestingOn) {
-      return context.json({ message: say('error.common.requestingIsOff') }, 503);
+      return context.json({ message: t('error.common.requestingIsOff') }, 503);
     }
 
     await next();
@@ -73,7 +73,7 @@ const registerArrCommon = (
     context.json(
       {
         appName: who.appName,
-        instanceName: say('common.valence'),
+        instanceName: t('common.valence'),
         version: who.version,
         urlBase: base,
         isProduction: true,
@@ -94,7 +94,7 @@ const registerArrCommon = (
             {
               source: 'RootFolderCheck',
               type: 'error',
-              message: say(
+              message: t(
                 kind === 'film'
                   ? 'server.arrEmulation.noFilmsLibraryTakesRequests'
                   : 'server.arrEmulation.noShowsLibraryTakesRequests',
@@ -141,7 +141,7 @@ const registerArrCommon = (
     const read = await readArrBody(context.req.raw, TagSchema);
 
     return read === null
-      ? context.json({ message: say('server.arrEmulation.thatIsNotWhatWasExpected') }, 400)
+      ? context.json({ message: t('server.arrEmulation.thatIsNotWhatWasExpected') }, 400)
       : context.json({ id: tagIdOf(read.label), label: read.label }, 201);
   });
 
@@ -149,7 +149,7 @@ const registerArrCommon = (
     const read = await readArrBody(context.req.raw, TagSchema);
 
     return read === null
-      ? context.json({ message: say('server.arrEmulation.thatIsNotWhatWasExpected') }, 400)
+      ? context.json({ message: t('server.arrEmulation.thatIsNotWhatWasExpected') }, 400)
       : context.json({ id: tagIdOf(read.label), label: read.label }, 202);
   });
 
@@ -157,7 +157,7 @@ const registerArrCommon = (
     const read = await readArrBody(context.req.raw, CommandSchema);
 
     return read === null
-      ? context.json({ message: say('server.arrEmulation.thatIsNotWhatWasExpected') }, 400)
+      ? context.json({ message: t('server.arrEmulation.thatIsNotWhatWasExpected') }, 400)
       : context.json(
           {
             id: 1,

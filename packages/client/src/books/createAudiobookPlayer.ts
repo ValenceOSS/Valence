@@ -1,5 +1,5 @@
 import type { Book, ChapterMark } from '@ValenceContracts/schemas/Book';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type ListeningAudio = {
   src: string;
@@ -84,7 +84,7 @@ type AudiobookPlayer = {
 
 const SAVES_EVERY_MS = 15_000;
 
-const COULD_NOT_PLAY = say('common.thatTrackWouldNotPlay');
+const COULD_NOT_PLAY = t('common.thatTrackWouldNotPlay');
 
 const IDLE: AudiobookPlayerState = {
   book: null,

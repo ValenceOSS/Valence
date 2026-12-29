@@ -1,46 +1,42 @@
 import type { Permission } from '@ValenceContracts/schemas/Permission';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const DETAILS: Record<Permission, string> = {
-  administrator: say('client.admin.describePermissionDetail.everyPermissionIncludingOnesAddedIn'),
-  'library.edit': say('client.admin.describePermissionDetail.addLibrariesAndChangeTheirSettings'),
-  'library.delete': say('client.admin.describePermissionDetail.deleteALibraryAndEverythingScanned'),
-  'jobs.run': say('client.admin.describePermissionDetail.startJobsSuchAsScansBy'),
-  'jobs.runDestructive': say('client.admin.describePermissionDetail.runAResetOrAFull'),
-  'media.override': say('client.admin.describePermissionDetail.fixWrongMatchesEditMetadataChoose'),
-  'media.delete': say('client.admin.describePermissionDetail.deleteMediaFilesFromDiskNot'),
-  'media.reencode': say('client.admin.describePermissionDetail.reEncodeMediaAtAChosenQuality'),
-  'media.subtitles': say(
-    'client.admin.describePermissionDetail.searchForAndDownloadSubtitlesWhile',
-  ),
-  'sharing.link': say('client.admin.describePermissionDetail.letSomeoneOutsideTheServerWatch'),
-  'sharing.party': say('client.admin.describePermissionDetail.playOneStreamToEveryoneWho'),
-  'sharing.manage': say('client.admin.describePermissionDetail.seeAndRevokeAnyonesShareLinks'),
-  'streaming.view': say('client.admin.describePermissionDetail.seeWhoIsWatchingRightNow'),
-  'streaming.control': say('client.admin.describePermissionDetail.pauseOrStopSomeoneElsesStream'),
-  'download.media': say('client.admin.describePermissionDetail.saveACopyOfMediaTo'),
-  'requests.ask': say('client.admin.describePermissionDetail.askForAFilmOrSeries'),
-  'requests.askMusic': say('client.admin.describePermissionDetail.askForAnArtistOrAlbum'),
-  'requests.autoApprove': say(
+  administrator: t('client.admin.describePermissionDetail.everyPermissionIncludingOnesAddedIn'),
+  'library.edit': t('client.admin.describePermissionDetail.addLibrariesAndChangeTheirSettings'),
+  'library.delete': t('client.admin.describePermissionDetail.deleteALibraryAndEverythingScanned'),
+  'jobs.run': t('client.admin.describePermissionDetail.startJobsSuchAsScansBy'),
+  'jobs.runDestructive': t('client.admin.describePermissionDetail.runAResetOrAFull'),
+  'media.override': t('client.admin.describePermissionDetail.fixWrongMatchesEditMetadataChoose'),
+  'media.delete': t('client.admin.describePermissionDetail.deleteMediaFilesFromDiskNot'),
+  'media.reencode': t('client.admin.describePermissionDetail.reEncodeMediaAtAChosenQuality'),
+  'media.subtitles': t('client.admin.describePermissionDetail.searchForAndDownloadSubtitlesWhile'),
+  'sharing.link': t('client.admin.describePermissionDetail.letSomeoneOutsideTheServerWatch'),
+  'sharing.party': t('client.admin.describePermissionDetail.playOneStreamToEveryoneWho'),
+  'sharing.manage': t('client.admin.describePermissionDetail.seeAndRevokeAnyonesShareLinks'),
+  'streaming.view': t('client.admin.describePermissionDetail.seeWhoIsWatchingRightNow'),
+  'streaming.control': t('client.admin.describePermissionDetail.pauseOrStopSomeoneElsesStream'),
+  'download.media': t('client.admin.describePermissionDetail.saveACopyOfMediaTo'),
+  'requests.ask': t('client.admin.describePermissionDetail.askForAFilmOrSeries'),
+  'requests.askMusic': t('client.admin.describePermissionDetail.askForAnArtistOrAlbum'),
+  'requests.autoApprove': t(
     'client.admin.describePermissionDetail.theirRequestsDownloadStraightAwayWithout',
   ),
-  'requests.viewAll': say('client.admin.describePermissionDetail.seeEveryonesRequestsAndHowEach'),
-  'requests.approve': say('client.admin.describePermissionDetail.approveOrTurnDownWhatOther'),
-  'requests.manage': say('client.admin.describePermissionDetail.setUpIndexersDownloadClientsAnd'),
-  'sources.play': say('client.admin.describePermissionDetail.playAFilmStraightAwayFromAPlugin'),
-  'account.keys': say('client.admin.describePermissionDetail.createAPIKeysForScriptsAnd'),
-  'account.invite': say('client.admin.describePermissionDetail.inviteSomeoneNewToMakeAn'),
-  'account.manage': say('client.admin.describePermissionDetail.renameSuspendBanOrRemoveAccounts'),
-  'account.roles': say(
-    'client.admin.describePermissionDetail.createRolesAndChooseWhichPermissions',
-  ),
-  'server.settings': say(
+  'requests.viewAll': t('client.admin.describePermissionDetail.seeEveryonesRequestsAndHowEach'),
+  'requests.approve': t('client.admin.describePermissionDetail.approveOrTurnDownWhatOther'),
+  'requests.manage': t('client.admin.describePermissionDetail.setUpIndexersDownloadClientsAnd'),
+  'sources.play': t('client.admin.describePermissionDetail.playAFilmStraightAwayFromAPlugin'),
+  'account.keys': t('client.admin.describePermissionDetail.createAPIKeysForScriptsAnd'),
+  'account.invite': t('client.admin.describePermissionDetail.inviteSomeoneNewToMakeAn'),
+  'account.manage': t('client.admin.describePermissionDetail.renameSuspendBanOrRemoveAccounts'),
+  'account.roles': t('client.admin.describePermissionDetail.createRolesAndChooseWhichPermissions'),
+  'server.settings': t(
     'client.admin.describePermissionDetail.changeServerWideSettingsSuchAsHardware',
   ),
-  'server.backup': say('client.admin.describePermissionDetail.startABackupOfTheServer'),
-  'server.monitor': say('client.admin.describePermissionDetail.seeCPUMemoryAndTranscodesAnd'),
-  'server.plugins': say('client.admin.describePermissionDetail.installSetUpAndRemovePlugins'),
-  'server.links': say('client.admin.describePermissionDetail.linkThisServerWithOtherValence'),
+  'server.backup': t('client.admin.describePermissionDetail.startABackupOfTheServer'),
+  'server.monitor': t('client.admin.describePermissionDetail.seeCPUMemoryAndTranscodesAnd'),
+  'server.plugins': t('client.admin.describePermissionDetail.installSetUpAndRemovePlugins'),
+  'server.links': t('client.admin.describePermissionDetail.linkThisServerWithOtherValence'),
 };
 
 /**

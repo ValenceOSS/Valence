@@ -6,7 +6,7 @@ import { Button } from '@ValenceTv/components/Button/Button';
 import { Scrubber } from '@ValenceTv/screens/Player/components/Scrubber/Scrubber';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PlayerControlsProps } from './PlayerControls.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { Shade } from '@ValenceTv/components/Shade/Shade';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
@@ -115,7 +115,7 @@ const PlayerControls = ({
 
       <View style={styles.buttons}>
         <Button
-          label={isPlaying ? say('common.pause') : say('common.play')}
+          label={isPlaying ? t('common.pause') : t('common.play')}
           icon={isPlaying ? Pause : Play}
           variant="overlay"
           size="md"
@@ -126,7 +126,7 @@ const PlayerControls = ({
           }}
         />
         <Button
-          label={say('tv.player.playerControls.sKIPSBYS', { SKIPS_BY: SKIPS_BY.toString() })}
+          label={t('tv.player.playerControls.sKIPSBYS', { SKIPS_BY: SKIPS_BY.toString() })}
           icon={RotateCcw}
           variant="overlay"
           size="md"
@@ -136,7 +136,7 @@ const PlayerControls = ({
           }}
         />
         <Button
-          label={say('tv.player.playerControls.sKIPSBYS', { SKIPS_BY: SKIPS_BY.toString() })}
+          label={t('tv.player.playerControls.sKIPSBYS', { SKIPS_BY: SKIPS_BY.toString() })}
           icon={RotateCw}
           variant="overlay"
           size="md"
@@ -149,7 +149,7 @@ const PlayerControls = ({
         <View style={styles.spring} />
 
         <Button
-          label={say('common.settings')}
+          label={t('common.settings')}
           icon={Settings}
           variant="overlay"
           size="md"
@@ -157,7 +157,7 @@ const PlayerControls = ({
         />
         {shuffle === null ? null : (
           <Button
-            label={shuffle.isOn ? say('common.stopShuffling') : say('common.shuffleEpisodes')}
+            label={shuffle.isOn ? t('common.stopShuffling') : t('common.shuffleEpisodes')}
             icon={Shuffle}
             variant={shuffle.isOn ? 'soft' : 'overlay'}
             size="md"
@@ -169,7 +169,7 @@ const PlayerControls = ({
         )}
         {onNext === null ? null : (
           <Button
-            label={say('tv.player.playerControls.nextEpisode')}
+            label={t('tv.player.playerControls.nextEpisode')}
             icon={SkipForward}
             variant="overlay"
             size="md"

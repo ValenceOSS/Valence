@@ -1,5 +1,5 @@
 import { describeWords } from './describeWords';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SCHEDULED = '.scheduled';
 
@@ -21,7 +21,7 @@ const describeJobKind = (kind: string, labels: ReadonlyMap<string, string>): str
   }
 
   if (kind.endsWith(SCHEDULED)) {
-    return say('client.admin.describeJobKind.onItsSchedule', {
+    return t('client.admin.describeJobKind.onItsSchedule', {
       kind: describeJobKind(kind.slice(0, -SCHEDULED.length), labels),
     });
   }

@@ -1,11 +1,11 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { PluginCall, PluginCallAnswer } from '@ValenceContracts/schemas/PluginCall';
 
 type RelayPluginCallsOptions = {
-  stream: (onCall: (call: PluginCall) => void, signal: AbortSignal) => Promise<Said>;
+  stream: (onCall: (call: PluginCall) => void, signal: AbortSignal) => Promise<Message>;
   answer: (call: PluginCall) => Promise<PluginCallAnswer>;
   post: (id: string, answer: PluginCallAnswer) => Promise<object | null>;
-  onLost: (reason: Said) => void;
+  onLost: (reason: Message) => void;
   wait: (afterMs: number) => Promise<void>;
   retryMs: number;
   keepGoing: () => boolean;

@@ -12,7 +12,7 @@ import { fakeXtreamGuide } from './fakeXtreamGuide';
 import { fakeXtreamLineup } from './fakeXtreamLineup';
 import type { FakeXtreamStream } from './fakeXtreamLineup';
 
-const say = (line: string): void => {
+const print = (line: string): void => {
   process.stdout.write(`${line}\n`);
 };
 
@@ -114,7 +114,7 @@ const sendChannel = (
   let closed = false;
 
   open += 1;
-  say(`  ${stream.name} opened, ${open.toString()} of ${serving.connections.toString()} open`);
+  print(`  ${stream.name} opened, ${open.toString()} of ${serving.connections.toString()} open`);
 
   const close = () => {
     if (closed) {
@@ -124,11 +124,11 @@ const sendChannel = (
     closed = true;
     open -= 1;
     child.kill('SIGKILL');
-    say(`  ${stream.name} closed, ${open.toString()} of ${serving.connections.toString()} open`);
+    print(`  ${stream.name} closed, ${open.toString()} of ${serving.connections.toString()} open`);
   };
 
   child.on('error', () => {
-    say(`  ${ffmpeg} could not be run. Run pnpm ffmpeg:sync, or put ffmpeg on PATH.`);
+    print(`  ${ffmpeg} could not be run. Run pnpm ffmpeg:sync, or put ffmpeg on PATH.`);
     response.destroy();
     close();
   });
@@ -161,7 +161,7 @@ const answer = async (request: IncomingMessage, response: ServerResponse): Promi
 
   const action = url.searchParams.get('action');
 
-  say(
+  print(
     `${request.method ?? 'GET'} ${url.pathname}${action === null ? '' : ` ${action}`} → ${answered.kind === 'refused' ? answered.status.toString() : answered.kind}`,
   );
 
@@ -223,7 +223,7 @@ const answer = async (request: IncomingMessage, response: ServerResponse): Promi
 
 const server = createServer((request, response) => {
   answer(request, response).catch((error: Error) => {
-    say(`  failed: ${error.message}`);
+    print(`  failed: ${error.message}`);
     response.destroy();
   });
 });
@@ -238,15 +238,15 @@ server.on('error', (error: NodeJS.ErrnoException) => {
 });
 
 server.listen(serving.port, '127.0.0.1', () => {
-  say(`A stand-in Xtream provider is listening on ${origin}`);
-  say(`  Username ${serving.username}, password ${serving.password}`);
-  say(
+  print(`A stand-in Xtream provider is listening on ${origin}`);
+  print(`  Username ${serving.username}, password ${serving.password}`);
+  print(
     `  ${serving.channels.toString()} channels in ${serving.categories.toString()} categories, ${serving.connections.toString()} streams at once, account ${serving.account}${serving.redirects ? ', streams sent on first' : ''}`,
   );
-  say(
+  print(
     `  Account: ${origin}/player_api.php?username=${serving.username}&password=${serving.password}`,
   );
-  say(
+  print(
     `  As a playlist: ${origin}/get.php?username=${serving.username}&password=${serving.password}&type=m3u_plus&output=ts`,
   );
 });

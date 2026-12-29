@@ -1,4 +1,5 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
 import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
 import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
@@ -20,7 +21,6 @@ import { StatsFact } from '@ValenceScreens/components/StatsFact/StatsFact';
 import { StatsSeconds } from '@ValenceScreens/components/StatsSeconds/StatsSeconds';
 import { PlanAxis } from '@ValenceScreens/components/PlanAxis/PlanAxis';
 import type { SessionStatsDialogProps } from './SessionStatsDialog.types';
-import { say } from '@ValenceI18n/say';
 
 /**
  * Everything the server knows about one session's stream, laid out as the player's own stats for
@@ -47,14 +47,14 @@ const SessionStatsDialog = ({ session, isOpen, onClose }: SessionStatsDialogProp
     playback === null
       ? null
       : playback.isPlaying
-        ? say('common.playing')
+        ? t('common.playing')
         : playback.pausedByAdmin
-          ? say('screens.adminArea.sessionStatsDialog.pausedByAnAdmin')
-          : say('common.paused');
+          ? t('screens.adminArea.sessionStatsDialog.pausedByAnAdmin')
+          : t('common.paused');
 
   return (
     <Dialog
-      label={say('common.streamStats')}
+      label={t('common.streamStats')}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -62,11 +62,11 @@ const SessionStatsDialog = ({ session, isOpen, onClose }: SessionStatsDialogProp
         }
       }}
     >
-      <DialogHeader close closeLabel={say('common.close')}>
-        <DialogTitle>{say('common.streamStats')}</DialogTitle>
+      <DialogHeader close closeLabel={t('common.close')}>
+        <DialogTitle>{t('common.streamStats')}</DialogTitle>
         <DialogSubtitle>
           {playback === null
-            ? say('screens.adminArea.sessionStatsDialog.nothingRightNow')
+            ? t('screens.adminArea.sessionStatsDialog.nothingRightNow')
             : [titleOfSession(session), episode].filter((part) => part !== null).join(' · ')}
         </DialogSubtitle>
       </DialogHeader>
@@ -76,20 +76,20 @@ const SessionStatsDialog = ({ session, isOpen, onClose }: SessionStatsDialogProp
           {playback === null ? null : (
             <StatsSummary
               items={[
-                { label: say('common.mode'), value: describeSessionDelivery(playback).label },
-                { label: say('common.picture'), value: drawn },
-                { label: say('common.status'), value: status },
+                { label: t('common.mode'), value: describeSessionDelivery(playback).label },
+                { label: t('common.picture'), value: drawn },
+                { label: t('common.status'), value: status },
                 {
-                  label: say('common.position'),
+                  label: t('common.position'),
                   value: running === null ? null : formatDuration(running),
                 },
                 {
-                  label: say('tv.player.streamStats.bufferedAhead'),
+                  label: t('tv.player.streamStats.bufferedAhead'),
                   value:
                     health === null ? null : <StatsSeconds value={health.bufferedAheadSeconds} />,
                 },
                 {
-                  label: say('screens.observabilityPage.jobTraceDialog.started'),
+                  label: t('screens.observabilityPage.jobTraceDialog.started'),
                   value: new Date(playback.startedAt).toLocaleTimeString(),
                 },
               ]}
@@ -99,8 +99,8 @@ const SessionStatsDialog = ({ session, isOpen, onClose }: SessionStatsDialogProp
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <StatsCard name="Viewer">
               <StatsFact name="Viewer" value={nameOfSession(session)} />
-              <StatsFact name={say('common.device')} value={names.device} />
-              <StatsFact name={say('common.browserOrApp')} value={names.client} />
+              <StatsFact name={t('common.device')} value={names.device} />
+              <StatsFact name={t('common.browserOrApp')} value={names.client} />
               <StatsFact name="User agent" value={session.userAgent} isCode />
             </StatsCard>
 
@@ -110,7 +110,7 @@ const SessionStatsDialog = ({ session, isOpen, onClose }: SessionStatsDialogProp
                 value={playback === null ? null : describeSessionDelivery(playback).detail}
               />
               <StatsFact
-                name={say('screens.adminArea.sessionStatsDialog.graphicsDevice')}
+                name={t('screens.adminArea.sessionStatsDialog.graphicsDevice')}
                 value={
                   playback?.hardware === null || playback?.hardware === undefined
                     ? null
@@ -129,16 +129,16 @@ const SessionStatsDialog = ({ session, isOpen, onClose }: SessionStatsDialogProp
               <PlanAxis
                 name="Container"
                 kind={plan.container.kind}
-                reason={sayAgain(plan.container.reason.detail)}
+                reason={translateMessage(plan.container.reason.detail)}
               />
               <PlanAxis
                 name="Video"
                 kind={plan.video.kind}
-                reason={sayAgain(plan.video.reason.detail)}
+                reason={translateMessage(plan.video.reason.detail)}
                 ceiling={
                   plan.video.kind === 'passthrough'
                     ? null
-                    : say('screens.videoPlayer.streamStats.widthByHeightAtKbps', {
+                    : t('screens.videoPlayer.streamStats.widthByHeightAtKbps', {
                         width: plan.video.maxWidth.toString(),
                         height: plan.video.maxHeight.toString(),
                         kbps: plan.video.maxBitrateKbps.toString(),
@@ -148,17 +148,17 @@ const SessionStatsDialog = ({ session, isOpen, onClose }: SessionStatsDialogProp
               <PlanAxis
                 name="Audio"
                 kind={plan.audio.kind}
-                reason={sayAgain(plan.audio.reason.detail)}
+                reason={translateMessage(plan.audio.reason.detail)}
                 ceiling={
                   plan.audio.kind === 'passthrough'
                     ? null
-                    : say('common.valueKbps', { value: plan.audio.maxBitrateKbps.toString() })
+                    : t('common.valueKbps', { value: plan.audio.maxBitrateKbps.toString() })
                 }
               />
               <PlanAxis
                 name="Subtitles"
                 kind={plan.subtitles.kind}
-                reason={sayAgain(plan.subtitles.reason.detail)}
+                reason={translateMessage(plan.subtitles.reason.detail)}
               />
             </StatsCard>
           )}
@@ -169,7 +169,7 @@ const SessionStatsDialog = ({ session, isOpen, onClose }: SessionStatsDialogProp
                 name="Position"
                 value={
                   health === null || running === null
-                    ? say('screens.adminArea.sessionStatsDialog.notReportedYet')
+                    ? t('screens.adminArea.sessionStatsDialog.notReportedYet')
                     : `${formatDuration(running)} / ${formatDuration(health.durationSeconds)}`
                 }
               />
@@ -184,7 +184,7 @@ const SessionStatsDialog = ({ session, isOpen, onClose }: SessionStatsDialogProp
                 value={
                   health === null
                     ? null
-                    : (drawn ?? say('screens.adminArea.sessionStatsDialog.nothingDecodedYet'))
+                    : (drawn ?? t('screens.adminArea.sessionStatsDialog.nothingDecodedYet'))
                 }
               />
               <StatsFact name="Media" value={playback.mediaId} isCode />

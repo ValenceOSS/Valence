@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { DevBuildCheck } from '@ValenceContracts/schemas/DevBuildCheck';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 const SHOWN_COMMITS = 50;
 
@@ -66,7 +66,7 @@ const checkDevBuild = async ({
   if (!image.ok) {
     return {
       ...nothing,
-      problem: saying('server.updates.checkDevBuild.theRegistryAnsweredStatus', {
+      problem: toMessage('server.updates.checkDevBuild.theRegistryAnsweredStatus', {
         status: image.status.toString(),
       }),
     };
@@ -91,8 +91,8 @@ const checkDevBuild = async ({
       ...found,
       problem:
         compared.status === 404
-          ? saying('server.updates.checkDevBuild.thisBuildIsNotOnGithub')
-          : saying('server.updates.checkDevBuild.githubAnsweredStatus', {
+          ? toMessage('server.updates.checkDevBuild.thisBuildIsNotOnGithub')
+          : toMessage('server.updates.checkDevBuild.githubAnsweredStatus', {
               status: compared.status.toString(),
             }),
     };

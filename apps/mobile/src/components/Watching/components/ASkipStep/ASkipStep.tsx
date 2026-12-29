@@ -6,7 +6,7 @@ import { APlayerCircle } from '@ValenceMobile/components/Watching/components/APl
 import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import type { ASkipStepProps } from './ASkipStep.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   howFar: {
@@ -35,8 +35,8 @@ const ASkipStep = ({ by, isOnChip = false, onSkip }: ASkipStepProps) => {
       tone="bare"
       label={
         by < 0
-          ? say('phone.watching.theControls.backASTEPSeconds', { A_STEP: howFar })
-          : say('phone.watching.theControls.forwardASTEPSeconds', { A_STEP: howFar })
+          ? t('phone.watching.theControls.backASTEPSeconds', { A_STEP: howFar })
+          : t('phone.watching.theControls.forwardASTEPSeconds', { A_STEP: howFar })
       }
       onPress={() => {
         onSkip(by);

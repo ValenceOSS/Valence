@@ -8,7 +8,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import type { PersonPortraitsProps } from './PersonPortraits.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The pictures of somebody the catalogue has, one at a time, turned through with the arrows or the
@@ -50,7 +50,7 @@ const PersonPortraits = ({ portraits, className }: PersonPortraitsProps) => {
               variant="glass"
               size="sm"
               icon={ChevronLeftIcon}
-              label={say('common.previous')}
+              label={t('common.previous')}
               onClick={() => {
                 setAt((shownAt - 1 + count) % count);
               }}
@@ -62,7 +62,7 @@ const PersonPortraits = ({ portraits, className }: PersonPortraitsProps) => {
               variant="glass"
               size="sm"
               icon={ChevronRightIcon}
-              label={say('common.next')}
+              label={t('common.next')}
               onClick={() => {
                 setAt((shownAt + 1) % count);
               }}
@@ -76,7 +76,7 @@ const PersonPortraits = ({ portraits, className }: PersonPortraitsProps) => {
               count={count}
               page={shownAt}
               onPageChange={setAt}
-              label={say('screens.personDialog.pictures')}
+              label={t('screens.personDialog.pictures')}
             />
           </div>
         </>

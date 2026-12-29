@@ -2,7 +2,7 @@ import { useReducedMotionConfig } from 'motion/react';
 import { ArrowUp as ArrowUpIcon } from '@keyline-icons/react/fill';
 import { DISCORD_URL } from '@ValenceCore/project/DISCORD_URL';
 import { VALENCE_REPOSITORY_URL } from '@ValenceCore/project/VALENCE_REPOSITORY_URL';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { BrandGlyph } from '@ValenceUI/BrandGlyph';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
@@ -35,11 +35,11 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
   const linkTo = (link: FooterLink) =>
     'href' in link ? (
       <Link href={link.href} look="bare" className={LINK}>
-        {say(link.label)}
+        {t(link.label)}
       </Link>
     ) : (
       <NavLink target={link} here={here} InSiteLink={InSiteLink} className={LINK}>
-        {say(link.label)}
+        {t(link.label)}
       </NavLink>
     );
 
@@ -49,14 +49,14 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
         <div className="grid gap-12 py-6 sm:py-8 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div className="flex flex-col gap-5">
             <p className="max-w-xs text-pretty text-[0.9375rem] leading-relaxed text-text/60">
-              {say('ui.siteFooter.whatValenceIs')}
+              {t('ui.siteFooter.whatValenceIs')}
             </p>
             <div className="-ms-2 flex items-center gap-1">
               <Button
                 variant="ghost"
                 size="lg"
                 isIconOnly
-                label={say('ui.siteFooter.viewTheSourceOnGitHub')}
+                label={t('ui.siteFooter.viewTheSourceOnGitHub')}
                 className="size-9 opacity-60 transition-opacity hover:opacity-100"
                 onClick={() => {
                   window.open(VALENCE_REPOSITORY_URL, '_blank', 'noopener,noreferrer');
@@ -68,7 +68,7 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
                 variant="ghost"
                 size="lg"
                 isIconOnly
-                label={say('ui.siteFooter.joinTheDiscord')}
+                label={t('ui.siteFooter.joinTheDiscord')}
                 className="size-9 opacity-60 transition-opacity hover:opacity-100"
                 onClick={() => {
                   window.open(DISCORD_URL, '_blank', 'noopener,noreferrer');
@@ -82,11 +82,11 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
           {FOOTER_GROUPS.map((group) => (
             <nav
               key={group.title}
-              aria-label={say(group.title)}
+              aria-label={t(group.title)}
               className="flex flex-col gap-4 lg:items-end lg:text-end"
             >
               <p className="font-mono text-xs uppercase tracking-[0.08em] text-text/45">
-                {say(group.title)}
+                {t(group.title)}
               </p>
               <ul className="flex flex-col gap-3 lg:items-end">
                 {group.links.map((link) => (
@@ -101,7 +101,7 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
 
         <div className="flex flex-col gap-3 border-t border-border/60 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-text/60">
-            {say('ui.siteFooter.copyright', { year: YEAR.toString() })}
+            {t('ui.siteFooter.copyright', { year: YEAR.toString() })}
             <span aria-hidden className="mx-2 text-text/25">
               |
             </span>
@@ -111,7 +111,7 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
               InSiteLink={InSiteLink}
               className={SMALL_LINK}
             >
-              {say('ui.siteFooter.privacyPolicy')}
+              {t('ui.siteFooter.privacyPolicy')}
             </NavLink>
             <span aria-hidden className="mx-2 text-text/25">
               |
@@ -122,7 +122,7 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
               InSiteLink={InSiteLink}
               className={SMALL_LINK}
             >
-              {say('ui.siteFooter.termsOfService')}
+              {t('ui.siteFooter.termsOfService')}
             </NavLink>
           </p>
           <Button
@@ -136,7 +136,7 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
               });
             }}
           >
-            {say('ui.backToTop.backToTop')}
+            {t('ui.backToTop.backToTop')}
             <Icon of={ArrowUpIcon} size={16} />
           </Button>
         </div>

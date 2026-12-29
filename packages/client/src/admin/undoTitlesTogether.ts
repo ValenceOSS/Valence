@@ -5,7 +5,7 @@ import type {
   BulkTitleUndoOutcome,
   BulkTitleUndoRequest,
 } from '@ValenceContracts/schemas/BulkTitleEdit';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Undoes a change made to many titles, every one of them or none.
@@ -20,7 +20,7 @@ const undoTitlesTogether = async (request: BulkTitleUndoRequest): Promise<BulkTi
     await changeOnServer(
       '/api/admin/titles/bulk/undo',
       { method: 'POST', json: JsonValueSchema.parse(request) },
-      say('client.admin.undoTitlesTogether.theChangeCouldNotBeUndone'),
+      t('client.admin.undoTitlesTogether.theChangeCouldNotBeUndone'),
     ),
   );
 

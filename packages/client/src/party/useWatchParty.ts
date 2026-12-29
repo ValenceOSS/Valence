@@ -13,7 +13,7 @@ import type {
   WatchParty,
 } from '@ValenceContracts/schemas/WatchParty';
 import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClient';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ASK_THE_CLOCK_EVERY_MS = 5000;
 
@@ -178,7 +178,7 @@ const useWatchParty = (client: RealtimeClient = getRealtimeClient()): WatchParty
         },
         onNotice: (told) => {
           setNotice(
-            say('client.party.useWatchParty.byNameRemovedYouFromTheWatch', { byName: told.byName }),
+            t('client.party.useWatchParty.byNameRemovedYouFromTheWatch', { byName: told.byName }),
           );
         },
       },

@@ -24,7 +24,7 @@ import { GuideTools } from '@ValenceScreens/components/LiveTvPage/components/Gui
 import { LivePlayer } from '@ValenceScreens/components/LiveTvPage/components/LivePlayer/LivePlayer';
 import { readLastChannel, saveLastChannel } from '@ValenceScreens/live/lastChannelPreference';
 import { groupsOf } from '@ValenceClient/live/groupsOf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { LiveHealth, LiveRecording } from '@ValenceContracts/schemas/LiveTv';
 
 const { all: ALL, favourites: FAVOURITES } = LIVE_SHOWING;
@@ -35,7 +35,7 @@ const UNAVAILABLE = new Set<LiveHealth>(['refused', 'gone', 'unreachable', 'notA
  * Says a channel could not be kept as a favourite.
  */
 const failedToKeep = () => {
-  failed(say('screens.liveTvPage.thatCouldNotBeKept'));
+  failed(t('screens.liveTvPage.thatCouldNotBeKept'));
 };
 
 /**
@@ -91,7 +91,7 @@ const LiveTvPage = () => {
     return (
       <ErrorState
         size="page"
-        title={say('common.thatCouldNotBeRead')}
+        title={t('common.thatCouldNotBeRead')}
         tryingAgain={guide.isFetching}
         onTryAgain={() => {
           void guide.refetch();
@@ -101,7 +101,7 @@ const LiveTvPage = () => {
   }
 
   if (guide.isPending) {
-    return <Spinner center="page" label={say('common.reading')} />;
+    return <Spinner center="page" label={t('common.reading')} />;
   }
 
   if (chosen === null) {
@@ -109,8 +109,8 @@ const LiveTvPage = () => {
       <EmptyState
         icon={EmptyTvIcon}
         size="page"
-        title={say('screens.liveTvPage.noLiveChannelsYet')}
-        detail={say('screens.liveTvPage.noChannelsAndHowToAddThem')}
+        title={t('screens.liveTvPage.noLiveChannelsYet')}
+        detail={t('screens.liveTvPage.noChannelsAndHowToAddThem')}
       />
     );
   }
@@ -128,7 +128,7 @@ const LiveTvPage = () => {
   return (
     <main className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance))] min-h-[28rem] flex-col px-2 pb-2">
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[calc(40px*var(--round))] bg-raised">
-        <h1 className="sr-only">{say('common.live')}</h1>
+        <h1 className="sr-only">{t('common.live')}</h1>
         <LivePlayer
           channel={chosen}
           onNow={onNow}
@@ -149,11 +149,11 @@ const LiveTvPage = () => {
         />
 
         <section
-          aria-label={say('screens.liveTvPage.guide')}
+          aria-label={t('screens.liveTvPage.guide')}
           className="flex min-h-0 flex-1 flex-col"
         >
           <ProgrammeGuide
-            label={say('screens.liveTvPage.guide')}
+            label={t('screens.liveTvPage.guide')}
             channels={shown.map((channel) => ({
               id: channel.id,
               name: channelTagsOf(channel.name).name,
@@ -174,10 +174,10 @@ const LiveTvPage = () => {
             inViewId={chosen.id}
             onChoose={watchFromTheGuide}
             timeOf={(at) => liveClockTime(new Date(at).toISOString())}
-            timeLeftLabel={(minutes) => say('screens.podcasts.minutesLeft', { minutes })}
-            watchLabel={(name) => say('screens.liveTvPage.watchName', { name })}
-            noGuideLabel={say('screens.liveTvPage.liveNowNoGuide')}
-            nowLabel={say('screens.adminArea.overviewPanel.loadFigures.now')}
+            timeLeftLabel={(minutes) => t('screens.podcasts.minutesLeft', { minutes })}
+            watchLabel={(name) => t('screens.liveTvPage.watchName', { name })}
+            noGuideLabel={t('screens.liveTvPage.liveNowNoGuide')}
+            nowLabel={t('screens.adminArea.overviewPanel.loadFigures.now')}
             corner={tools}
             empty={
               <EmptyState
@@ -185,14 +185,14 @@ const LiveTvPage = () => {
                 icon={showing === FAVOURITES ? StarIcon : SearchIcon}
                 title={
                   showing === FAVOURITES
-                    ? say('screens.liveTvPage.noFavouriteChannels')
-                    : say('common.nothingHereMatchesThat')
+                    ? t('screens.liveTvPage.noFavouriteChannels')
+                    : t('common.nothingHereMatchesThat')
                 }
                 {...(showing === FAVOURITES
-                  ? { detail: say('screens.liveTvPage.noFavouritesYet') }
+                  ? { detail: t('screens.liveTvPage.noFavouritesYet') }
                   : {})}
                 action={{
-                  label: say('common.clear'),
+                  label: t('common.clear'),
                   onPress: () => {
                     setSearch('');
                     setShowing(ALL);

@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type ShowStatusKind = 'returning' | 'production' | 'planned' | 'ended' | 'cancelled';
 
@@ -9,19 +9,19 @@ type ShowStatusLook = { kind: ShowStatusKind; label: string; tone: ShowStatusTon
 const LOOKS: Readonly<Record<string, ShowStatusLook>> = {
   'returning series': {
     kind: 'returning',
-    label: say('screens.showStatusBadge.returning'),
+    label: t('screens.showStatusBadge.returning'),
     tone: 'success',
   },
   'in production': {
     kind: 'production',
-    label: say('screens.showStatusBadge.inProduction'),
+    label: t('screens.showStatusBadge.inProduction'),
     tone: 'busy',
   },
-  planned: { kind: 'planned', label: say('screens.showStatusBadge.planned'), tone: 'accent' },
-  pilot: { kind: 'planned', label: say('screens.showStatusBadge.pilot'), tone: 'accent' },
-  ended: { kind: 'ended', label: say('common.ended'), tone: 'quiet' },
-  canceled: { kind: 'cancelled', label: say('screens.showStatusBadge.cancelled'), tone: 'danger' },
-  cancelled: { kind: 'cancelled', label: say('screens.showStatusBadge.cancelled'), tone: 'danger' },
+  planned: { kind: 'planned', label: t('screens.showStatusBadge.planned'), tone: 'accent' },
+  pilot: { kind: 'planned', label: t('screens.showStatusBadge.pilot'), tone: 'accent' },
+  ended: { kind: 'ended', label: t('common.ended'), tone: 'quiet' },
+  canceled: { kind: 'cancelled', label: t('screens.showStatusBadge.cancelled'), tone: 'danger' },
+  cancelled: { kind: 'cancelled', label: t('screens.showStatusBadge.cancelled'), tone: 'danger' },
 };
 
 /**

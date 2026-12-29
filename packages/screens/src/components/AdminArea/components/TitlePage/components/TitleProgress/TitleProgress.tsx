@@ -6,7 +6,7 @@ import { TITLE_PART_LOOKS } from '@ValenceScreens/requests/TITLE_PART_LOOKS';
 import { DownloadRow } from '@ValenceScreens/components/AdminArea/components/TitlePage/components/DownloadRow/DownloadRow';
 import type { TitlePart } from '@ValenceClient/requests/TitlePart.types';
 import type { TitleProgressProps } from './TitleProgress.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PART_ORDER: readonly TitlePart[] = [
   'library',
@@ -44,13 +44,13 @@ const TitleProgress = ({ request, downloads, onStop }: TitleProgressProps) => {
   const now = describeRequestProgress(request);
 
   return (
-    <PanelCard title={say('common.progress')}>
+    <PanelCard title={t('common.progress')}>
       <div className="flex flex-col gap-4">
         {total === 0 ? null : (
           <>
             <span
               role="img"
-              aria-label={say('screens.adminArea.titlePage.titleProgress.whereEverythingStands')}
+              aria-label={t('screens.adminArea.titlePage.titleProgress.whereEverythingStands')}
               className="flex h-2.5 overflow-hidden rounded-full bg-[var(--surface-active)]"
             >
               {shown.map((part) => (

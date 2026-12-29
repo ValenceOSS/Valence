@@ -14,7 +14,7 @@ import { thePhonesAudiobookPlayer } from '@ValenceMobile/books/thePhonesAudioboo
 import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AKeptListeningRowProps } from './AKeptListeningRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   act: { padding: 10 },
@@ -61,12 +61,12 @@ const AKeptListeningRow = ({ kept, standing, onPlaying }: AKeptListeningRowProps
 
   const remove = () => {
     Alert.alert(
-      say('common.removeTheDownloadOfTitle', { title: kept.title }),
-      say('common.itComesOffThisDevice'),
+      t('common.removeTheDownloadOfTitle', { title: kept.title }),
+      t('common.itComesOffThisDevice'),
       [
-        { text: say('common.keepIt'), style: 'cancel' },
+        { text: t('common.keepIt'), style: 'cancel' },
         {
-          text: say('common.removeTheDownload'),
+          text: t('common.removeTheDownload'),
           style: 'destructive',
           onPress: () => {
             void theKeptListening().drop(kept.kind, kept.id);
@@ -87,7 +87,7 @@ const AKeptListeningRow = ({ kept, standing, onPlaying }: AKeptListeningRowProps
         </View>
 
         {standing.filesHere > 0 ? (
-          <Button tone="bare" label={say('common.playTitle', { title: kept.title })} onPress={play}>
+          <Button tone="bare" label={t('common.playTitle', { title: kept.title })} onPress={play}>
             <View style={styles.act}>
               <Icon of={PlayFilled} size={20} colour={colours.accent} />
             </View>
@@ -99,8 +99,8 @@ const AKeptListeningRow = ({ kept, standing, onPlaying }: AKeptListeningRowProps
             tone="bare"
             label={
               description.next === 'pause'
-                ? say('common.pauseTitle', { title: kept.title })
-                : say('common.carryOnFetchingTitle', { title: kept.title })
+                ? t('common.pauseTitle', { title: kept.title })
+                : t('common.carryOnFetchingTitle', { title: kept.title })
             }
             onPress={() => {
               void theKeptListening().pause(kept.kind, kept.id, description.next === 'pause');
@@ -124,7 +124,7 @@ const AKeptListeningRow = ({ kept, standing, onPlaying }: AKeptListeningRowProps
 
         <Button
           tone="bare"
-          label={say('common.removeTitleFromThisDevice', { title: kept.title })}
+          label={t('common.removeTitleFromThisDevice', { title: kept.title })}
           onPress={remove}
         >
           <View style={styles.act}>
@@ -136,7 +136,7 @@ const AKeptListeningRow = ({ kept, standing, onPlaying }: AKeptListeningRowProps
       {standing.state === 'here' ? null : (
         <HowFar
           fraction={standing.filesInAll === 0 ? 0 : standing.filesHere / standing.filesInAll}
-          label={say('common.howFarTitleHasDownloaded', { title: kept.title })}
+          label={t('common.howFarTitleHasDownloaded', { title: kept.title })}
         />
       )}
     </View>

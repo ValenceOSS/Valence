@@ -21,12 +21,11 @@ import { undoTitlesInParts } from '@ValenceClient/admin/undoTitlesInParts';
 import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
 import { WordRow } from './components/WordRow/WordRow';
 import type { WordsManagerDialogProps } from './WordsManagerDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const KINDS = [
-  { id: 'genres', label: say('common.genres'), filter: 'genre' },
-  { id: 'tags', label: say('screens.adminArea.titleDetails.tags'), filter: 'tag' },
+  { id: 'genres', label: t('common.genres'), filter: 'genre' },
+  { id: 'tags', label: t('screens.adminArea.titleDetails.tags'), filter: 'tag' },
 ] as const;
 
 /**
@@ -101,7 +100,7 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
         { replace: { field: kind.id, find: word, with: next, matchCase: false } },
         'titles',
       );
-      const titles = sayCount('common.count.titles', outcome.changed.length);
+      const titles = t('common.count.titles', { count: outcome.changed.length });
 
       if (kind.id === 'genres' && isForLater) {
         await keepRules([
@@ -113,12 +112,12 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
       await cache.invalidateQueries({ queryKey: adminQueries.key });
       notify.worked(
         next === ''
-          ? say('screens.adminArea.wordsManager.wordRemovedFromTitles', { word, titles })
-          : say('screens.adminArea.wordsManager.wordRenamedToNextOnTitles', { word, next, titles }),
+          ? t('screens.adminArea.wordsManager.wordRemovedFromTitles', { word, titles })
+          : t('screens.adminArea.wordsManager.wordRenamedToNextOnTitles', { word, next, titles }),
         {
           id: `words-${outcome.changeSetId}`,
           action: {
-            label: say('common.undo'),
+            label: t('common.undo'),
             onPress: () => {
               void undoTitlesInParts(outcome.changeSetId, outcome.changed)
                 .then(async () => cache.invalidateQueries({ queryKey: adminQueries.key }))
@@ -140,16 +139,16 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
 
   return (
     <Dialog
-      label={say('screens.adminArea.wordsManager.genresAndTags')}
+      label={t('screens.adminArea.wordsManager.genresAndTags')}
       isOpen={libraryId !== null}
       onClose={onClose}
     >
       <DialogTitle
         size="compact"
-        title={say('screens.adminArea.wordsManager.genresAndTags')}
+        title={t('screens.adminArea.wordsManager.genresAndTags')}
         below={
           <SegmentedRow
-            label={say('screens.adminArea.wordsManager.genresAndTags')}
+            label={t('screens.adminArea.wordsManager.genresAndTags')}
             size="sm"
             items={KINDS}
             value={kind.id}
@@ -162,20 +161,20 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
 
       <DialogContent className="flex flex-col gap-3">
         <p className="font-body text-sm text-text-muted">
-          {say('screens.adminArea.wordsManager.renameOrMergeAcrossTheLibrary')}
+          {t('screens.adminArea.wordsManager.renameOrMergeAcrossTheLibrary')}
         </p>
         {words.isPending ? (
-          <Spinner isCentered size="sm" label={say('common.loading')} />
+          <Spinner isCentered size="sm" label={t('common.loading')} />
         ) : values.length === 0 ? (
           <p className="font-body text-sm text-text-muted">
-            {say('screens.adminArea.wordsManager.noneInThisLibrary')}
+            {t('screens.adminArea.wordsManager.noneInThisLibrary')}
           </p>
         ) : (
           <ul className="flex flex-col divide-y divide-line">
             {kind.id === 'genres' ? (
               <li className="pb-2">
                 <Checkbox
-                  label={say('screens.adminArea.wordsManager.alsoForLaterScans')}
+                  label={t('screens.adminArea.wordsManager.alsoForLaterScans')}
                   checked={isForLater}
                   onCheckedChange={setIsForLater}
                   className="text-sm"
@@ -203,24 +202,24 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
       {kind.id === 'genres' && held.length > 0 ? (
         <DialogContent className="flex flex-col gap-2 border-t border-[var(--surface-line)]">
           <h3 className="font-body text-sm font-medium text-text">
-            {say('screens.adminArea.wordsManager.rulesForLaterScans')}
+            {t('screens.adminArea.wordsManager.rulesForLaterScans')}
           </h3>
           <ul className="flex flex-col gap-1">
             {held.map((rule) => (
               <li key={rule.find} className="flex items-center justify-between gap-2">
                 <span className="font-body text-sm text-text-muted">
                   {rule.replace === ''
-                    ? say('screens.adminArea.wordsManager.findIsTakenOut', { find: rule.find })
-                    : say('screens.adminArea.wordsManager.findBecomesReplace', {
+                    ? t('screens.adminArea.wordsManager.findIsTakenOut', { find: rule.find })
+                    : t('screens.adminArea.wordsManager.findBecomesReplace', {
                         find: rule.find,
-                        replace: rule.replace,
+                        replacement: rule.replace,
                       })}
                 </span>
                 <Button
                   variant="ghost"
                   size="sm"
                   isIconOnly
-                  label={say('screens.adminArea.wordsManager.forgetTheRuleFor', {
+                  label={t('screens.adminArea.wordsManager.forgetTheRuleFor', {
                     find: rule.find,
                   })}
                   onClick={() => {
@@ -238,12 +237,12 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
       <DialogFooter dismiss={{ onChoose: onClose }} />
 
       <ConfirmDialog
-        title={say('screens.adminArea.wordsManager.removeWordQuestion', {
+        title={t('screens.adminArea.wordsManager.removeWordQuestion', {
           word: removing?.word ?? '',
-          titles: sayCount('common.count.titles', removing?.count ?? 0),
+          titles: t('common.count.titles', { count: removing?.count ?? 0 }),
         })}
-        detail={say('screens.adminArea.wordsManager.itIsTakenOffEveryTitle')}
-        confirmLabel={say('screens.adminArea.wordsManager.remove')}
+        detail={t('screens.adminArea.wordsManager.itIsTakenOffEveryTitle')}
+        confirmLabel={t('screens.adminArea.wordsManager.remove')}
         isDestructive
         isOpen={removing !== null}
         onClose={() => {

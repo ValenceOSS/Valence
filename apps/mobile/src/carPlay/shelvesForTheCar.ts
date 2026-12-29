@@ -6,8 +6,7 @@ import type { MusicAlbum, MusicArtist, MusicTrack } from '@ValenceContracts/sche
 import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
 import type { KeptListening } from '@ValenceContracts/schemas/KeptListening';
 import type { CarRow, CarShelf } from '@ValenceMobile/carPlay/NativeCarPlay.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const NEWEST_SHOWN = 12;
 
@@ -74,7 +73,7 @@ const shelvesForTheCar = (music: {
       : [
           {
             id: 'downloaded',
-            title: say('common.downloaded'),
+            title: t('common.downloaded'),
             symbol: 'arrow.down.circle',
             sections: [
               {
@@ -82,7 +81,7 @@ const shelvesForTheCar = (music: {
                 rows: kept.map((one) => ({
                   id: `kept:${one.kind}:${one.id}`,
                   title: one.title,
-                  detail: sayCount('common.count.songs', one.tracks.length),
+                  detail: t('common.count.songs', { count: one.tracks.length }),
                   artwork: music.keptArtwork?.(one) ?? null,
                   opens: false,
                 })),
@@ -93,8 +92,8 @@ const shelvesForTheCar = (music: {
   const likedCover = music.liked.find((track) => track.album.hasArtwork)?.album.id;
   const liked: CarRow = {
     id: 'liked',
-    title: say('common.likedSongs'),
-    detail: sayCount('common.count.songs', music.liked.length),
+    title: t('common.likedSongs'),
+    detail: t('common.count.songs', { count: music.liked.length }),
     artwork: likedCover === undefined ? null : onThisServer(albumArtworkUrl(likedCover)),
     opens: false,
   };
@@ -103,19 +102,19 @@ const shelvesForTheCar = (music: {
     ...downloaded,
     {
       id: 'listen',
-      title: say('phone.carPlay.shelvesForTheCar.listenNow'),
+      title: t('phone.carPlay.shelvesForTheCar.listenNow'),
       symbol: 'play.circle',
       sections: [
         { title: null, rows: music.liked.length === 0 ? [] : [liked] },
         {
-          title: say('common.recentlyAdded'),
+          title: t('common.recentlyAdded'),
           rows: music.newest.slice(0, NEWEST_SHOWN).map(rowForAnAlbum),
         },
       ],
     },
     {
       id: 'playlists',
-      title: say('common.playlists'),
+      title: t('common.playlists'),
       symbol: 'music.note.list',
       sections: [
         {
@@ -123,7 +122,7 @@ const shelvesForTheCar = (music: {
           rows: music.playlists.slice(0, MOST_SHOWN).map((playlist) => ({
             id: `playlist:${playlist.id}`,
             title: playlist.name,
-            detail: sayCount('common.count.songs', playlist.entryCount),
+            detail: t('common.count.songs', { count: playlist.entryCount }),
             artwork: pictureOfAPlaylist(playlist),
             opens: false,
           })),
@@ -132,13 +131,13 @@ const shelvesForTheCar = (music: {
     },
     {
       id: 'albums',
-      title: say('common.albums'),
+      title: t('common.albums'),
       symbol: 'square.stack',
       sections: [{ title: null, rows: music.albums.slice(0, MOST_SHOWN).map(rowForAnAlbum) }],
     },
     {
       id: 'artists',
-      title: say('common.artists'),
+      title: t('common.artists'),
       symbol: 'music.mic',
       sections: [
         {
@@ -146,7 +145,7 @@ const shelvesForTheCar = (music: {
           rows: music.artists.slice(0, MOST_SHOWN).map((artist) => ({
             id: `artist:${artist.id}`,
             title: artist.name,
-            detail: sayCount('common.count.albums', artist.albumCount),
+            detail: t('common.count.albums', { count: artist.albumCount }),
             artwork: pictureOfAnArtist(artist),
             opens: true,
           })),

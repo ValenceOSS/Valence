@@ -3,7 +3,7 @@ import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
 import { pictureOf } from '@ValenceScreens/components/ArtistShelf/ArtistShelf';
 import type { MusicRecentlyPlayedItem } from '@ValenceContracts/schemas/MusicRecentlyPlayed';
 import type { RecentlyPlayedEntry } from '@ValenceScreens/music/RecentlyPlayedEntry';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * One of the places music was played from lately, as it is listed: what it is called, the line
@@ -21,7 +21,7 @@ const recentlyPlayedEntryOf = (item: MusicRecentlyPlayedItem): RecentlyPlayedEnt
         key: `album:${item.album.id}`,
         name: item.album.title,
         detail: item.album.artist.name,
-        kindName: say('common.album'),
+        kindName: t('common.album'),
         view: { kind: 'album', id: item.album.id },
         artworkUrl: item.album.hasArtwork ? albumArtworkUrl(item.album.id) : null,
         shape: 'square',
@@ -31,8 +31,8 @@ const recentlyPlayedEntryOf = (item: MusicRecentlyPlayedItem): RecentlyPlayedEnt
       return {
         key: `artist:${item.artist.id}`,
         name: item.artist.name,
-        detail: say('common.artist'),
-        kindName: say('common.artist'),
+        detail: t('common.artist'),
+        kindName: t('common.artist'),
         view: { kind: 'artist', id: item.artist.id },
         artworkUrl: pictureOf(item.artist),
         shape: 'round',
@@ -44,8 +44,8 @@ const recentlyPlayedEntryOf = (item: MusicRecentlyPlayedItem): RecentlyPlayedEnt
       return {
         key: `playlist:${item.playlist.id}`,
         name: item.playlist.name,
-        detail: say('common.playlist'),
-        kindName: say('common.playlist'),
+        detail: t('common.playlist'),
+        kindName: t('common.playlist'),
         view: { kind: 'playlist', id: item.playlist.id },
         artworkUrl:
           playlistArtworkUrl(item.playlist) ??
@@ -61,7 +61,7 @@ const recentlyPlayedEntryOf = (item: MusicRecentlyPlayedItem): RecentlyPlayedEnt
         key: `mix:${item.mix.id}`,
         name: item.mix.title,
         detail: item.mix.detail,
-        kindName: say('screens.mixArtwork.mix'),
+        kindName: t('screens.mixArtwork.mix'),
         view: { kind: 'mix', id: item.mix.id },
         artworkUrl: item.mix.coverUrls[0] ?? (first === undefined ? null : albumArtworkUrl(first)),
         shape: 'square',
@@ -71,9 +71,9 @@ const recentlyPlayedEntryOf = (item: MusicRecentlyPlayedItem): RecentlyPlayedEnt
     case 'liked':
       return {
         key: 'liked',
-        name: say('common.likedSongs2'),
-        detail: say('common.playlist'),
-        kindName: say('common.playlist'),
+        name: t('common.likedSongs2'),
+        detail: t('common.playlist'),
+        kindName: t('common.playlist'),
         view: { kind: 'liked' },
         artworkUrl: null,
         shape: 'square',

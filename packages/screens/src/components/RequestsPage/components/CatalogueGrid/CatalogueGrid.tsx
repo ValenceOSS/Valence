@@ -7,7 +7,7 @@ import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGri
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { CatalogueTile } from '@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile';
 import type { CatalogueGridProps } from './CatalogueGrid.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LEAST_CARD_WIDTH = 170;
 
@@ -62,7 +62,7 @@ const CatalogueGrid = ({ browsing, filters = {}, onAsk }: CatalogueGridProps) =>
     return (
       <ErrorState
         size="section"
-        title={say('common.whatThereIsToAskForCouldNotBeRead')}
+        title={t('common.whatThereIsToAskForCouldNotBeRead')}
         tryingAgain={pages.isFetching}
         onTryAgain={() => {
           void pages.refetch();
@@ -72,7 +72,7 @@ const CatalogueGrid = ({ browsing, filters = {}, onAsk }: CatalogueGridProps) =>
   }
 
   if (pages.data === undefined) {
-    return <Spinner center="page" label={say('common.readingWhatThereIsToAsk')} />;
+    return <Spinner center="page" label={t('common.readingWhatThereIsToAsk')} />;
   }
 
   const titles = pages.data.pages.flatMap((page) => page.titles);
@@ -83,11 +83,11 @@ const CatalogueGrid = ({ browsing, filters = {}, onAsk }: CatalogueGridProps) =>
         quiet
         size="section"
         icon={CompassIcon}
-        title={say('screens.requestsPage.catalogueGrid.nothingToAskForHere')}
+        title={t('screens.requestsPage.catalogueGrid.nothingToAskForHere')}
         detail={
           Object.keys(filters).length === 0
-            ? say('screens.requestsPage.catalogueGrid.theCatalogueListedNothing')
-            : say('screens.requestsPage.catalogueGrid.nothingInTheCatalogueMatchesThose')
+            ? t('screens.requestsPage.catalogueGrid.theCatalogueListedNothing')
+            : t('screens.requestsPage.catalogueGrid.nothingInTheCatalogueMatchesThose')
         }
       />
     );
@@ -97,7 +97,7 @@ const CatalogueGrid = ({ browsing, filters = {}, onAsk }: CatalogueGridProps) =>
     <div className="flex flex-col gap-8">
       <VirtualGrid
         count={titles.length}
-        label={say('common.whatThereIsToAskFor')}
+        label={t('common.whatThereIsToAskFor')}
         leastCardWidth={LEAST_CARD_WIDTH}
         rowHeight={POSTER_ROW_HEIGHT}
       >
@@ -116,7 +116,7 @@ const CatalogueGrid = ({ browsing, filters = {}, onAsk }: CatalogueGridProps) =>
 
       <div ref={setEnd} className="flex justify-center">
         {isFetchingNextPage ? (
-          <Spinner label={say('screens.libraryBrowser.findingMoreToWatch')} />
+          <Spinner label={t('screens.libraryBrowser.findingMoreToWatch')} />
         ) : null}
       </div>
     </div>

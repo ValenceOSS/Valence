@@ -5,7 +5,7 @@ import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
 import { describeAirDate } from '@ValenceCore/functions/describeAirDate';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import type { ComingUpProps } from './ComingUp.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A row of the programmes in the library that have an episode still to come, soonest first, each
@@ -28,14 +28,14 @@ const ComingUp = ({ onOpenShow }: ComingUpProps) => {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <Rail title={say('common.comingUp')} cards="poster">
+    <Rail title={t('common.comingUp')} cards="poster">
       {coming.map(({ show, episode }) => (
         <MediaTile
           key={show.id}
           shape="poster"
           title={show.title}
           label={show.title}
-          subtitle={say('common.sSeasonNumberEEpisodeNumberAirDate', {
+          subtitle={t('common.sSeasonNumberEEpisodeNumberAirDate', {
             seasonNumber: episode.seasonNumber.toString(),
             episodeNumber: episode.episodeNumber.toString(),
             airDate: describeAirDate(episode.airDate, today),

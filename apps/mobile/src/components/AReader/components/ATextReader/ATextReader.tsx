@@ -57,7 +57,7 @@ import { readerBarLook } from '@ValenceMobile/components/AReader/readerBarLook';
 import type { ComponentRef } from 'react';
 import type { TextPreferences } from '@ValenceClient/books/textPreferences';
 import type { ATextReaderProps } from './ATextReader.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const SLIDER_STEPS = 1000;
@@ -115,18 +115,18 @@ const drawn = (): Promise<void> =>
   });
 
 const NAMES: Readonly<Record<string, string>> = {
-  small: say('common.small'),
-  medium: say('common.medium'),
-  large: say('common.large'),
-  larger: say('common.larger'),
-  tight: say('common.tight'),
-  normal: say('common.normal'),
-  loose: say('common.loose'),
-  narrow: say('common.narrow'),
-  wide: say('common.wide'),
-  light: say('common.light'),
-  sepia: say('common.sepia'),
-  dark: say('common.dark'),
+  small: t('common.small'),
+  medium: t('common.medium'),
+  large: t('common.large'),
+  larger: t('common.larger'),
+  tight: t('common.tight'),
+  normal: t('common.normal'),
+  loose: t('common.loose'),
+  narrow: t('common.narrow'),
+  wide: t('common.wide'),
+  light: t('common.light'),
+  sepia: t('common.sepia'),
+  dark: t('common.dark'),
 };
 
 const styles = StyleSheet.create({
@@ -407,13 +407,13 @@ const ATextReader = ({
       ? laid === null
         ? ''
         : laid.isFinal
-          ? say('phone.aReader.aPageReader.pageValueOfCount', {
+          ? t('phone.aReader.aPageReader.pageValueOfCount', {
               value: (page + 1).toString(),
               count: laid.count.toString(),
             })
-          : say('common.pageValue', { value: (page + 1).toString() })
+          : t('common.pageValue', { value: (page + 1).toString() })
       : isLaidOut
-        ? say('phone.aReader.aPageReader.pageValueOfCount', {
+        ? t('phone.aReader.aPageReader.pageValueOfCount', {
             value: ((drawing ?? page) + 1).toString(),
             count: pages.toString(),
           })
@@ -616,7 +616,7 @@ const ATextReader = ({
     italic: colours.isBold ? READING_SERIF.boldItalic : READING_SERIF.italic,
     boldItalic: READING_SERIF.boldItalic,
     chrome: FONTS.sans.medium,
-    footer: say('phone.aReader.aPageReader.pageValueOfCount', {
+    footer: t('phone.aReader.aPageReader.pageValueOfCount', {
       value: '{value}',
       count: '{count}',
     }),
@@ -852,7 +852,7 @@ const ATextReader = ({
       footer={
         <View style={[styles.foot, readerBarLook(colours.paper, colours.ink, colours.isDark)]}>
           <Slider
-            label={say('phone.aReader.aTextReader.goToAPlaceInThe')}
+            label={t('phone.aReader.aTextReader.goToAPlaceInThe')}
             value={
               isNative && laid?.isFinal === true
                 ? Math.round((page / Math.max(laid.count - 1, 1)) * SLIDER_STEPS)
@@ -879,7 +879,7 @@ const ATextReader = ({
               {pageOfPages}
             </Words>
             <Words size="small" colour={withAlpha(colours.ink, 0.6)}>
-              {say('common.percentRead', { percent: Math.round(fraction * 100).toString() })}
+              {t('common.percentRead', { percent: Math.round(fraction * 100).toString() })}
             </Words>
           </View>
         </View>
@@ -887,7 +887,7 @@ const ATextReader = ({
     >
       {contents.isError || document.isError || whole.isFailed ? (
         <View style={[styles.whole, { padding: 24, paddingTop: topRoom }]}>
-          <Words colour={colours.ink}>{say('common.thatBookCouldNotBeRead')}</Words>
+          <Words colour={colours.ink}>{t('common.thatBookCouldNotBeRead')}</Words>
         </View>
       ) : isLong ? (
         <ScrollView
@@ -945,7 +945,7 @@ const ATextReader = ({
                   tone="bare"
                   holdsStill
                   label={
-                    isShowingChrome ? say('common.hideTheControls') : say('common.showTheControls')
+                    isShowingChrome ? t('common.hideTheControls') : t('common.showTheControls')
                   }
                   onPress={() => {
                     setIsShowingChrome((was) => !was);
@@ -975,7 +975,7 @@ const ATextReader = ({
                 onChapter(next.id);
               }}
             >
-              {say('phone.aReader.aTextReader.onToTitle', { title: next.title })}
+              {t('phone.aReader.aTextReader.onToTitle', { title: next.title })}
             </Button>
           ) : null}
         </ScrollView>
@@ -1090,9 +1090,7 @@ const ATextReader = ({
                     tone="bare"
                     holdsStill
                     label={
-                      isShowingChrome
-                        ? say('common.hideTheControls')
-                        : say('common.showTheControls')
+                      isShowingChrome ? t('common.hideTheControls') : t('common.showTheControls')
                     }
                     onPress={({ x }) => {
                       const across =
@@ -1126,7 +1124,7 @@ const ATextReader = ({
                       onChapter(next.id);
                     }}
                   >
-                    {say('phone.aReader.aTextReader.onToTitle', { title: next.title })}
+                    {t('phone.aReader.aTextReader.onToTitle', { title: next.title })}
                   </Button>
                 ) : null}
               </ScrollView>
@@ -1267,7 +1265,7 @@ const ATextReader = ({
             }}
           />
         }
-        placesAre={say('common.contents')}
+        placesAre={t('common.contents')}
         places={entries.map((entry, at) => ({
           id: at.toString(),
           label: entry.title,

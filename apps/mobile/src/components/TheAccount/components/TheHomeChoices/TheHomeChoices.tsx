@@ -8,7 +8,7 @@ import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   unread: { paddingHorizontal: 16, paddingVertical: 14 },
@@ -41,7 +41,7 @@ const TheHomeChoices = () => {
   const keep = (asked: Parameters<typeof change>[0]) => {
     void change(asked).then((isKept) => {
       if (!isKept) {
-        Alert.alert(say('common.couldNotSaveYourHomePage'));
+        Alert.alert(t('common.couldNotSaveYourHomePage'));
       }
     });
   };
@@ -53,7 +53,7 @@ const TheHomeChoices = () => {
   if (isUnreadable) {
     return (
       <View style={styles.unread}>
-        <Words tone="muted">{say('common.thatCouldNotBeRead')}</Words>
+        <Words tone="muted">{t('common.thatCouldNotBeRead')}</Words>
       </View>
     );
   }
@@ -65,7 +65,7 @@ const TheHomeChoices = () => {
   return (
     <>
       {libraries.length === 0 ? null : (
-        <AGroup title={say('common.libraries')}>
+        <AGroup title={t('common.libraries')}>
           <ALibrariesByServer
             libraries={libraries}
             rowOf={(library) => (
@@ -73,7 +73,7 @@ const TheHomeChoices = () => {
                 key={library.id}
                 kind={library.kind}
                 name={library.name}
-                label={say('common.showNameOnHome', { name: library.name })}
+                label={t('common.showNameOnHome', { name: library.name })}
                 isOn={!preferences.leftOutLibraryIds.includes(library.id)}
                 onToggle={(isTurnedOn) => {
                   keep(leavingOff('library', library.id, !isTurnedOn));
@@ -85,7 +85,7 @@ const TheHomeChoices = () => {
       )}
 
       {genres.length === 0 ? null : (
-        <AGroup title={say('common.genres')}>
+        <AGroup title={t('common.genres')}>
           {genres.map((genre) => (
             <View key={genre} style={styles.row}>
               <View style={styles.words}>
@@ -93,7 +93,7 @@ const TheHomeChoices = () => {
               </View>
 
               <Toggle
-                label={say('common.showNameOnHome', { name: genre })}
+                label={t('common.showNameOnHome', { name: genre })}
                 isOn={!preferences.leftOutGenres.includes(genre)}
                 onToggle={(isTurnedOn) => {
                   keep(leavingOff('genre', genre, !isTurnedOn));

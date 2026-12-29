@@ -5,7 +5,7 @@ import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
 import type { TheLeapProps } from './TheLeap.types';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const OVER_THE_PICTURE = '#ffffff';
 
@@ -142,7 +142,7 @@ const TheLeap = ({ leap }: TheLeapProps) => {
         ))}
       </View>
 
-      <Text style={styles.said}>{sayCount('common.count.seconds', leap.seconds)}</Text>
+      <Text style={styles.said}>{t('common.count.seconds', { count: leap.seconds })}</Text>
     </Animated.View>
   );
 };

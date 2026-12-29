@@ -6,7 +6,7 @@ import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import type { ServerChoiceProps } from './ServerChoice.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TWO_LINES = '\u00a0';
 
@@ -65,13 +65,13 @@ const ServerChoice = ({ choice, onChoose, isDisabled }: ServerChoiceProps) => {
           <Logo
             size={18}
             {...(hasBackdrop ? { isCurrentColour: true } : { isSolid: true })}
-            label={say('common.valence')}
+            label={t('common.valence')}
           />
         </span>
       ) : (
         <span
           role="img"
-          aria-label={say('common.logoOfName', { name: choice.label })}
+          aria-label={t('common.logoOfName', { name: choice.label })}
           className="relative size-9 shrink-0 overflow-hidden rounded-[calc(18px*var(--round))]"
         >
           <FramedPicture

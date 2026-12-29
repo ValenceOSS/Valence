@@ -1,5 +1,5 @@
 import type { Share } from '@ValenceContracts/schemas/Share';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type ShareStanding = { label: string; isLive: boolean; canWithdraw: boolean };
 
@@ -18,19 +18,19 @@ type ShareStanding = { label: string; isLive: boolean; canWithdraw: boolean };
 const shareStanding = (share: Share, now: number): ShareStanding => {
   if (share.isRevoked) {
     return {
-      label: say('client.sharing.shareStanding.withdrawn'),
+      label: t('client.sharing.shareStanding.withdrawn'),
       isLive: false,
       canWithdraw: false,
     };
   }
 
   if (share.expiresAt !== null && Date.parse(share.expiresAt) <= now) {
-    return { label: say('client.sharing.shareStanding.ranOut'), isLive: false, canWithdraw: false };
+    return { label: t('client.sharing.shareStanding.ranOut'), isLive: false, canWithdraw: false };
   }
 
   return share.isSpent
-    ? { label: say('client.sharing.shareStanding.allUsedUp'), isLive: false, canWithdraw: true }
-    : { label: say('common.live'), isLive: true, canWithdraw: true };
+    ? { label: t('client.sharing.shareStanding.allUsedUp'), isLive: false, canWithdraw: true }
+    : { label: t('common.live'), isLive: true, canWithdraw: true };
 };
 
 export type { ShareStanding };

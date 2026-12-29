@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -195,7 +195,7 @@ describe('IndexersPanel', () => {
     fetchIndexers.mockResolvedValue([
       anIndexer({
         isEnabled: false,
-        turnedOffBecause: sayVerbatim('Turned off after 5 failures in a row: Timed out'),
+        turnedOffBecause: verbatimMessage('Turned off after 5 failures in a row: Timed out'),
         removesWhenDone: null,
         seedSeconds: null,
         seedRatio: null,
@@ -309,7 +309,7 @@ describe('IndexersPanel', () => {
         id: 'turned-off',
         name: 'Prowlarr',
         isEnabled: false,
-        turnedOffBecause: sayVerbatim('Turned off after 5 failures in a row: Timed out'),
+        turnedOffBecause: verbatimMessage('Turned off after 5 failures in a row: Timed out'),
       }),
       anIndexer({ id: 'switched-off', name: 'Torrents', isEnabled: false }),
     ]);
@@ -336,7 +336,7 @@ describe('IndexersPanel', () => {
       Promise.resolve({
         value: {
           isWorking: id === 'on',
-          problem: id === 'on' ? null : sayVerbatim('Timed out'),
+          problem: id === 'on' ? null : verbatimMessage('Timed out'),
           problemCode: null,
           capabilities: null,
           captcha: null,
@@ -467,7 +467,7 @@ describe('IndexersPanel', () => {
     testIndexer.mockResolvedValue({
       value: {
         isWorking: false,
-        problem: sayVerbatim('The indexer rejected the API key'),
+        problem: verbatimMessage('The indexer rejected the API key'),
         problemCode: null,
         capabilities: null,
         captcha: null,

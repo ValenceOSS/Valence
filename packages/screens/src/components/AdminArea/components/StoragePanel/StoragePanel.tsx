@@ -17,13 +17,13 @@ import { bucketQueries } from '@ValenceClient/query/bucketQueries';
 import { removeBucket } from '@ValenceClient/admin/fetchBuckets';
 import type { Bucket, BucketState } from '@ValenceContracts/schemas/Bucket';
 import type { BadgeTone } from '@ValenceUI/Badge.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const STATES: Record<BucketState['state'], { label: string; tone: BadgeTone }> = {
-  mounted: { label: say('screens.adminArea.storagePanel.mounted'), tone: 'success' },
-  mounting: { label: say('screens.adminArea.storagePanel.mounting'), tone: 'busy' },
-  failed: { label: say('screens.adminArea.storagePanel.notMounted'), tone: 'danger' },
-  unavailable: { label: say('screens.adminArea.storagePanel.cannotMountHere'), tone: 'warning' },
+  mounted: { label: t('screens.adminArea.storagePanel.mounted'), tone: 'success' },
+  mounting: { label: t('screens.adminArea.storagePanel.mounting'), tone: 'busy' },
+  failed: { label: t('screens.adminArea.storagePanel.notMounted'), tone: 'danger' },
+  unavailable: { label: t('screens.adminArea.storagePanel.cannotMountHere'), tone: 'warning' },
 };
 
 /**
@@ -38,7 +38,7 @@ const StoragePanel = () => {
   const [editing, setEditing] = useState<Bucket | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [removing, setRemoving] = useState<Bucket | null>(null);
-  const title = say('screens.adminArea.storagePanel.buckets');
+  const title = t('screens.adminArea.storagePanel.buckets');
 
   const refresh = () => {
     void cache.invalidateQueries({ queryKey: bucketQueries.key });
@@ -70,16 +70,16 @@ const StoragePanel = () => {
           }}
         >
           <Icon of={PlusIcon} size={16} />
-          {say('screens.adminArea.bucketDialog.addABucket')}
+          {t('screens.adminArea.bucketDialog.addABucket')}
         </Button>
       }
     >
       <ConfirmDialog
         isOpen={removing !== null}
         isDestructive
-        title={say('screens.adminArea.storagePanel.removeThisBucket')}
-        detail={say('screens.adminArea.storagePanel.removeThisBucketDetail')}
-        confirmLabel={say('common.forget')}
+        title={t('screens.adminArea.storagePanel.removeThisBucket')}
+        detail={t('screens.adminArea.storagePanel.removeThisBucketDetail')}
+        confirmLabel={t('common.forget')}
         onClose={() => {
           setRemoving(null);
         }}
@@ -94,12 +94,12 @@ const StoragePanel = () => {
 
       <div className="flex flex-col gap-4">
         <p className="text-sm text-text-muted">
-          {say('screens.adminArea.storagePanel.mountsBuckets')}
+          {t('screens.adminArea.storagePanel.mountsBuckets')}
         </p>
 
         {asked.isError ? (
           <CouldNotRead
-            said={say('screens.adminArea.storagePanel.theBucketsCouldNotBeRead')}
+            said={t('screens.adminArea.storagePanel.theBucketsCouldNotBeRead')}
             isTryingAgain={asked.isFetching}
             onTryAgain={() => {
               void asked.refetch();
@@ -109,23 +109,23 @@ const StoragePanel = () => {
           <Spinner
             isCentered
             size="sm"
-            label={say('screens.adminArea.storagePanel.readingTheBuckets')}
+            label={t('screens.adminArea.storagePanel.readingTheBuckets')}
           />
         ) : (
           <>
             {asked.data.canMount ? null : (
               <Callout
                 tone="warning"
-                title={say('screens.adminArea.storagePanel.bucketsCannotBeMountedHere')}
+                title={t('screens.adminArea.storagePanel.bucketsCannotBeMountedHere')}
               >
-                {say('screens.adminArea.storagePanel.installRcloneAndFuse')}
+                {t('screens.adminArea.storagePanel.installRcloneAndFuse')}
               </Callout>
             )}
 
             {asked.data.buckets.length === 0 ? (
               <NothingHere
                 of={EmptyCloudIcon}
-                title={say('screens.adminArea.storagePanel.noBucketsYet')}
+                title={t('screens.adminArea.storagePanel.noBucketsYet')}
                 isCompact
               />
             ) : (
@@ -152,24 +152,24 @@ const StoragePanel = () => {
                     <Button
                       variant="ghost"
                       size="sm"
-                      label={say('common.changeName', { name: bucket.name })}
+                      label={t('common.changeName', { name: bucket.name })}
                       onClick={() => {
                         setEditing(bucket);
                         setIsOpen(true);
                       }}
                     >
-                      {say('common.edit')}
+                      {t('common.edit')}
                     </Button>
 
                     <Button
                       variant="ghost"
                       size="sm"
-                      label={say('common.forgetName', { name: bucket.name })}
+                      label={t('common.forgetName', { name: bucket.name })}
                       onClick={() => {
                         setRemoving(bucket);
                       }}
                     >
-                      {say('common.forget')}
+                      {t('common.forget')}
                     </Button>
                   </li>
                 ))}

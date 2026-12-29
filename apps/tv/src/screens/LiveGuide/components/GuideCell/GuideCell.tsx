@@ -5,7 +5,7 @@ import { liveClockTime } from '@ValenceClient/live/liveClockTime';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { View as ViewElement } from 'react-native';
 import type { GuideCellProps } from './GuideCell.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WORDS_FIT_FROM = 96;
@@ -40,7 +40,7 @@ const GuideCellView = ({
 }: GuideCellProps) => {
   const title =
     cell.programme?.title ??
-    (isOnNow ? say('screens.liveTvPage.liveNowNoGuide') : say('tv.liveGuide.noGuide'));
+    (isOnNow ? t('screens.liveTvPage.liveNowNoGuide') : t('tv.liveGuide.noGuide'));
   const time = liveClockTime(cell.programme?.startsAt ?? new Date(cell.startsAt).toISOString());
   const focus = useCallback(() => {
     onFocus(cell);
@@ -58,7 +58,7 @@ const GuideCellView = ({
   return (
     <Focusable
       ref={hold}
-      label={say('tv.liveGuide.channelTimeTitle', { channel: channelName, time, title })}
+      label={t('tv.liveGuide.channelTimeTitle', { channel: channelName, time, title })}
       scale={1}
       onPress={onWatch}
       onHold={onKeep}

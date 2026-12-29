@@ -4,7 +4,7 @@ import { cn } from '@ValenceUI/cn';
 import { OpenOnSite } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/OpenOnSite/OpenOnSite';
 import { addressOfId } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/addressOfId';
 import type { CatalogueIdRowProps } from './CatalogueIdRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MATCHED = /^(?:movie|tv):(\d+)$/u;
 
@@ -21,7 +21,7 @@ const MATCHED = /^(?:movie|tv):(\d+)$/u;
 const CatalogueIdRow = ({ subjectKey, isShow, onFixMatch, className }: CatalogueIdRowProps) => {
   const id = MATCHED.exec(subjectKey)?.[1] ?? null;
   const address = id === null ? null : addressOfId('tmdb', id, isShow);
-  const site = say('screens.adminArea.sourcedField.tmdb');
+  const site = t('screens.adminArea.sourcedField.tmdb');
 
   return (
     <FormField
@@ -31,7 +31,7 @@ const CatalogueIdRow = ({ subjectKey, isShow, onFixMatch, className }: Catalogue
         onFixMatch === undefined ? undefined : (
           <span className="ms-auto">
             <Button variant="ghost" size="xs" className="h-7" onClick={onFixMatch}>
-              {say('screens.adminArea.mediaTitlePage.fixMatch')}
+              {t('screens.adminArea.mediaTitlePage.fixMatch')}
             </Button>
           </span>
         )
@@ -43,11 +43,11 @@ const CatalogueIdRow = ({ subjectKey, isShow, onFixMatch, className }: Catalogue
           id === null ? 'text-text-muted' : 'text-text',
         )}
       >
-        {id ?? say('screens.adminArea.titleDetails.notMatchedYet')}
+        {id ?? t('screens.adminArea.titleDetails.notMatchedYet')}
         {address === null ? null : (
           <OpenOnSite
             href={address}
-            label={say('screens.adminArea.titleDetails.openOnSite', { site })}
+            label={t('screens.adminArea.titleDetails.openOnSite', { site })}
           />
         )}
       </span>

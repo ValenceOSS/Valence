@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What an account is known by beneath its name: its username, or its address where it has no
@@ -12,7 +12,7 @@ const accountHandleOf = (account: {
   email?: string | null | undefined;
 }): string => {
   if (account.username !== undefined && account.username !== null && account.username !== '') {
-    return say('common.atUsername', { username: account.username });
+    return t('common.atUsername', { username: account.username });
   }
 
   return account.email ?? '';

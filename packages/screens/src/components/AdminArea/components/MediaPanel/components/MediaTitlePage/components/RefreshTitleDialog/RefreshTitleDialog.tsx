@@ -14,7 +14,7 @@ import { fieldsToRefresh } from './fieldsToRefresh';
 import type { RefreshMode } from '@ValenceClient/admin/refreshTitle';
 import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
 import type { RefreshTitleDialogProps } from './RefreshTitleDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks the catalogue again about one title, in whichever of four ways is wanted: its details,
@@ -61,7 +61,7 @@ const RefreshTitleDialog = ({
       return;
     }
 
-    notify.worked(say('screens.adminArea.refreshTitleDialog.askedTmdbAgain'));
+    notify.worked(t('screens.adminArea.refreshTitleDialog.askedTmdbAgain'));
     void queries.invalidateQueries({
       queryKey: adminQueries.titleMetadata(mediaId, 'title').queryKey,
     });
@@ -74,18 +74,18 @@ const RefreshTitleDialog = ({
 
   return (
     <Dialog
-      label={say('screens.adminArea.refreshTitleDialog.refreshName', { name })}
+      label={t('screens.adminArea.refreshTitleDialog.refreshName', { name })}
       isOpen={isOpen}
       onClose={onClose}
     >
       <DialogTitle
         size="compact"
-        title={say('screens.adminArea.refreshTitleDialog.refreshName', { name })}
+        title={t('screens.adminArea.refreshTitleDialog.refreshName', { name })}
       />
 
       <DialogContent className="flex flex-col gap-5">
         <ChoiceList
-          label={say('screens.adminArea.refreshTitleDialog.whatToAskAgain')}
+          label={t('screens.adminArea.refreshTitleDialog.whatToAskAgain')}
           look="rows"
           value={mode}
           onChoose={(id) => {
@@ -102,32 +102,32 @@ const RefreshTitleDialog = ({
           choices={[
             {
               id: 'details',
-              title: say('screens.adminArea.refreshTitleDialog.updateDetails'),
-              detail: say('screens.adminArea.refreshTitleDialog.updateDetailsDetail'),
+              title: t('screens.adminArea.refreshTitleDialog.updateDetails'),
+              detail: t('screens.adminArea.refreshTitleDialog.updateDetailsDetail'),
             },
             {
               id: 'fields',
-              title: say('screens.adminArea.refreshTitleDialog.updateSomeFields'),
-              detail: say('screens.adminArea.refreshTitleDialog.updateSomeFieldsDetail'),
+              title: t('screens.adminArea.refreshTitleDialog.updateSomeFields'),
+              detail: t('screens.adminArea.refreshTitleDialog.updateSomeFieldsDetail'),
               isDisabled: !isMatched,
               ...(isMatched
                 ? {}
-                : { note: say('screens.adminArea.refreshTitleDialog.onlyAMatchedTitle') }),
+                : { note: t('screens.adminArea.refreshTitleDialog.onlyAMatchedTitle') }),
             },
             {
               id: 'matchAgain',
-              title: say('screens.adminArea.refreshTitleDialog.matchAgain'),
-              detail: say('screens.adminArea.refreshTitleDialog.matchAgainDetail'),
+              title: t('screens.adminArea.refreshTitleDialog.matchAgain'),
+              detail: t('screens.adminArea.refreshTitleDialog.matchAgainDetail'),
             },
             {
               id: 'files',
-              title: say('screens.adminArea.refreshTitleDialog.readTheFilesAgain'),
-              detail: say('screens.adminArea.refreshTitleDialog.readTheFilesAgainDetail'),
+              title: t('screens.adminArea.refreshTitleDialog.readTheFilesAgain'),
+              detail: t('screens.adminArea.refreshTitleDialog.readTheFilesAgainDetail'),
             },
             {
               id: 'artwork',
-              title: say('screens.adminArea.refreshTitleDialog.fetchArtwork'),
-              detail: say('screens.adminArea.refreshTitleDialog.fetchArtworkDetail'),
+              title: t('screens.adminArea.refreshTitleDialog.fetchArtwork'),
+              detail: t('screens.adminArea.refreshTitleDialog.fetchArtworkDetail'),
             },
           ]}
         />
@@ -135,7 +135,7 @@ const RefreshTitleDialog = ({
         {mode === 'fields' ? (
           <fieldset className="flex flex-col gap-3">
             <legend className="mb-3 text-sm font-medium text-text">
-              {say('screens.adminArea.refreshTitleDialog.fieldsToUpdate')}
+              {t('screens.adminArea.refreshTitleDialog.fieldsToUpdate')}
             </legend>
             <div className="grid gap-3 sm:grid-cols-3">
               {offered.map((field) => (
@@ -164,9 +164,9 @@ const RefreshTitleDialog = ({
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: onClose, label: say('common.cancel') }}
+        dismiss={{ onChoose: onClose, label: t('common.cancel') }}
         confirm={{
-          label: say('screens.adminArea.refreshTitleDialog.refresh'),
+          label: t('screens.adminArea.refreshTitleDialog.refresh'),
           onChoose: () => {
             void refresh();
           },

@@ -1,5 +1,5 @@
 import type { FollowedDownload } from './DownloadService';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const EVERY_MS = 3000;
 
@@ -42,7 +42,7 @@ const followTheDownloads = ({
       onProblem?.(
         problem instanceof Error
           ? problem.message
-          : say('server.downloads.followTheDownloads.theDownloadsCouldNotBeFollowed'),
+          : t('server.downloads.followTheDownloads.theDownloadsCouldNotBeFollowed'),
       );
     } finally {
       if (!isStopped) {

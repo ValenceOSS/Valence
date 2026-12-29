@@ -26,7 +26,7 @@ import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import type { ControlledDevice } from '@ValenceClient/video/controlledDevice';
 import type { VideoNowWatching } from '@ValenceContracts/schemas/VideoRemote';
 import type { AVideoRemoteBarProps } from './AVideoRemoteBar.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ARRIVES = {
   duration: 320,
@@ -193,7 +193,7 @@ const AVideoRemoteBar = ({ onOpen, isBeside = false }: AVideoRemoteBarProps) => 
 
   const isPlaying = showing.watching?.isPlaying ?? false;
   const dismissal = {
-    label: say('screens.videoRemoteBar.hideTheRemote'),
+    label: t('screens.videoRemoteBar.hideTheRemote'),
     onDismiss: () => {
       dismissDevice(showing.device.clientId);
     },
@@ -213,7 +213,7 @@ const AVideoRemoteBar = ({ onOpen, isBeside = false }: AVideoRemoteBarProps) => 
         <AGlass roundness={999} />
         <Button
           tone="bare"
-          label={say('screens.videoRemoteBar.openTheRemoteForLabel', {
+          label={t('screens.videoRemoteBar.openTheRemoteForLabel', {
             label: showing.device.label,
           })}
           dismissal={dismissal}
@@ -245,7 +245,7 @@ const AVideoRemoteBar = ({ onOpen, isBeside = false }: AVideoRemoteBarProps) => 
       <View style={styles.opens}>
         <Button
           tone="bare"
-          label={say('screens.videoRemoteBar.openTheRemoteForLabel', {
+          label={t('screens.videoRemoteBar.openTheRemoteForLabel', {
             label: showing.device.label,
           })}
           dismissal={dismissal}
@@ -261,7 +261,7 @@ const AVideoRemoteBar = ({ onOpen, isBeside = false }: AVideoRemoteBarProps) => 
               )}
             </View>
             <View style={styles.said}>
-              <Words lines={1}>{showing.watching?.title ?? say('common.starting')}</Words>
+              <Words lines={1}>{showing.watching?.title ?? t('common.starting')}</Words>
               <View style={styles.device}>
                 <Icon of={Tv} size={14} colour={colours.accent} />
                 <Words size="small" tone="accent" lines={1}>
@@ -278,7 +278,7 @@ const AVideoRemoteBar = ({ onOpen, isBeside = false }: AVideoRemoteBarProps) => 
       </View>
       <Button
         tone="bare"
-        label={isPlaying ? say('common.pause') : say('common.play')}
+        label={isPlaying ? t('common.pause') : t('common.play')}
         isDisabled={showing.watching === null}
         onPress={() => {
           send({ kind: isPlaying ? 'pause' : 'resume' });

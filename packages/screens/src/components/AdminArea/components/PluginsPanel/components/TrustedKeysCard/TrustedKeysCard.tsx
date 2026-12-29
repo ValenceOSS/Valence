@@ -20,7 +20,7 @@ import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { saveTrustedKeys } from '@ValenceClient/plugins/saveTrustedKeys';
 import type { TrustedKey } from '@ValenceContracts/schemas/Plugin';
 import type { TrustedKeysCardProps } from './TrustedKeysCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Lists the signing keys this server trusts beside Valence's own and lets an administrator add one,
@@ -38,11 +38,11 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
   const [isChecked, setIsChecked] = useState(false);
   const idProblem =
     isChecked && id.trim() === ''
-      ? say('screens.pluginsPanel.trustedKeysCard.giveTheKeyItsId')
+      ? t('screens.pluginsPanel.trustedKeysCard.giveTheKeyItsId')
       : null;
   const keyProblem =
     isChecked && publicKey.trim() === ''
-      ? say('screens.pluginsPanel.trustedKeysCard.pasteThePublicKey')
+      ? t('screens.pluginsPanel.trustedKeysCard.pasteThePublicKey')
       : null;
   const [answered, setAnswered] = useState<{
     after: TrustedKeysCardProps['keys'];
@@ -84,7 +84,7 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
   return (
     <Section
       inset
-      title={say('screens.pluginsPanel.trustedKeysCard.trustedSigningKeys')}
+      title={t('screens.pluginsPanel.trustedKeysCard.trustedSigningKeys')}
       actions={
         <Button
           variant="secondary"
@@ -95,18 +95,18 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
             setIsAdding(true);
           }}
         >
-          {say('screens.adminArea.serviceKeyRow.addKey')}
+          {t('screens.adminArea.serviceKeyRow.addKey')}
         </Button>
       }
     >
       <div className="flex flex-col gap-3 p-2">
         <p className="text-sm text-muted">
-          {say('screens.pluginsPanel.trustedKeysCard.pluginsSignedByOneOfThese')}
+          {t('screens.pluginsPanel.trustedKeysCard.pluginsSignedByOneOfThese')}
         </p>
 
         {shown.length === 0 ? (
           <p className="text-sm text-muted">
-            {say('screens.pluginsPanel.trustedKeysCard.onlyValencesOwnKey')}
+            {t('screens.pluginsPanel.trustedKeysCard.onlyValencesOwnKey')}
           </p>
         ) : (
           <List>
@@ -124,7 +124,7 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
               >
                 {key.isFromVariable ? (
                   <Badge size="sm" tone="quiet" soft icon={null}>
-                    {say('screens.pluginsPanel.trustedKeysCard.setByTheEnvironment')}
+                    {t('screens.pluginsPanel.trustedKeysCard.setByTheEnvironment')}
                   </Badge>
                 ) : (
                   <Button
@@ -136,7 +136,7 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
                       setForgetting(key.id);
                     }}
                   >
-                    {say('common.forget')}
+                    {t('common.forget')}
                   </Button>
                 )}
               </ListRow>
@@ -146,7 +146,7 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
       </div>
 
       <Dialog
-        label={say('screens.pluginsPanel.trustedKeysCard.trustASigningKey')}
+        label={t('screens.pluginsPanel.trustedKeysCard.trustASigningKey')}
         open={isAdding}
         onOpenChange={(open) => {
           if (!open) {
@@ -154,11 +154,11 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
           }
         }}
       >
-        <DialogHeader closeLabel={say('common.close')}>
-          <DialogTitle>{say('screens.pluginsPanel.trustedKeysCard.trustASigningKey')}</DialogTitle>
+        <DialogHeader closeLabel={t('common.close')}>
+          <DialogTitle>{t('screens.pluginsPanel.trustedKeysCard.trustASigningKey')}</DialogTitle>
         </DialogHeader>
         <Form
-          aria-label={say('screens.pluginsPanel.trustedKeysCard.trustASigningKey')}
+          aria-label={t('screens.pluginsPanel.trustedKeysCard.trustASigningKey')}
           noValidate
           className="contents"
           onSubmit={(event) => {
@@ -174,7 +174,7 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
                 ...saved.map((key) => ({ id: key.id, publicKey: key.publicKey })),
                 { id: id.trim(), publicKey: publicKey.trim() },
               ],
-              say('screens.pluginsPanel.trustedKeysCard.nowTrustingId', { id: id.trim() }),
+              t('screens.pluginsPanel.trustedKeysCard.nowTrustingId', { id: id.trim() }),
             ).then((isSaved) => {
               if (isSaved) {
                 closeAdding();
@@ -185,16 +185,16 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
           <DialogContent>
             <div className="flex flex-col gap-4">
               <p className="text-sm text-muted">
-                {say('screens.pluginsPanel.trustedKeysCard.pluginsSignedByOneOfThese')}
+                {t('screens.pluginsPanel.trustedKeysCard.pluginsSignedByOneOfThese')}
               </p>
               <Field
-                label={say('screens.pluginsPanel.trustedKeysCard.keyId')}
+                label={t('screens.pluginsPanel.trustedKeysCard.keyId')}
                 {...(idProblem === null ? {} : { error: idProblem })}
               >
                 <Input value={id} onValueChange={setId} autoComplete="off" />
               </Field>
               <Field
-                label={say('screens.pluginsPanel.trustedKeysCard.publicKey')}
+                label={t('screens.pluginsPanel.trustedKeysCard.publicKey')}
                 {...(keyProblem === null ? {} : { error: keyProblem })}
               >
                 <Input code value={publicKey} onValueChange={setPublicKey} autoComplete="off" />
@@ -202,9 +202,9 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
             </div>
           </DialogContent>
           <DialogFooter
-            dismiss={{ label: say('common.cancel'), onChoose: closeAdding }}
+            dismiss={{ label: t('common.cancel'), onChoose: closeAdding }}
             confirm={{
-              label: say('screens.pluginsPanel.trustedKeysCard.trustKey'),
+              label: t('screens.pluginsPanel.trustedKeysCard.trustKey'),
               submit: true,
               loading: isSaving,
             }}
@@ -213,10 +213,10 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
       </Dialog>
 
       <AlertDialog
-        title={say('screens.pluginsPanel.trustedKeysCard.stopTrustingId', { id: forgetting ?? '' })}
-        detail={say('screens.pluginsPanel.trustedKeysCard.pluginsItSignedStayInstalled')}
-        confirmLabel={say('common.forget')}
-        dismissLabel={say('common.cancel')}
+        title={t('screens.pluginsPanel.trustedKeysCard.stopTrustingId', { id: forgetting ?? '' })}
+        detail={t('screens.pluginsPanel.trustedKeysCard.pluginsItSignedStayInstalled')}
+        confirmLabel={t('common.forget')}
+        dismissLabel={t('common.cancel')}
         destructive
         busy={isSaving}
         open={forgetting !== null}
@@ -231,7 +231,7 @@ const TrustedKeysCard = ({ keys, onSaved }: TrustedKeysCardProps) => {
               saved
                 .filter((each) => each.id !== forgetting)
                 .map((each) => ({ id: each.id, publicKey: each.publicKey })),
-              say('screens.pluginsPanel.trustedKeysCard.noLongerTrustingId', { id: forgetting }),
+              t('screens.pluginsPanel.trustedKeysCard.noLongerTrustingId', { id: forgetting }),
             );
           }
         }}

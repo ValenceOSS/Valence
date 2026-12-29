@@ -11,7 +11,7 @@ import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { gatherSeries } from '@ValenceClient/books/gatherSeries';
 import { placeInSeries } from '@ValenceClient/books/placeInSeries';
 import { spokenWithPlace } from '@ValenceClient/books/spokenWithPlace';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
 import { APoster } from '@ValenceMobile/components/APoster/APoster';
 import { APosterGrid } from '@ValenceMobile/components/APosterGrid/APosterGrid';
@@ -24,7 +24,6 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type { BookSeries } from '@ValenceClient/books/gatherSeries';
 import type { TheBooksProps } from './TheBooks.types';
-import { say } from '@ValenceI18n/say';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const styles = StyleSheet.create({
@@ -87,13 +86,13 @@ const TheBooks = ({
             {header}
 
             {carryingOn.length === 0 ? null : (
-              <AShelf title={say('common.continueReading')}>
+              <AShelf title={t('common.continueReading')}>
                 {carryingOn.map((one) => (
                   <Button
                     key={one.book.id}
                     tone="bare"
                     label={spokenWithPlace(
-                      say('phone.theLibrary.theBooks.carryOnReadingTitle', {
+                      t('phone.theLibrary.theBooks.carryOnReadingTitle', {
                         title: one.book.title,
                       }),
                       one.book,
@@ -115,13 +114,13 @@ const TheBooks = ({
             )}
 
             {stillHearing.length === 0 ? null : (
-              <AShelf title={say('common.continueListening')}>
+              <AShelf title={t('common.continueListening')}>
                 {stillHearing.map((one) => (
                   <Button
                     key={one.book.id}
                     tone="bare"
                     label={spokenWithPlace(
-                      say('phone.theLibrary.theBooks.carryOnListeningToTitle', {
+                      t('phone.theLibrary.theBooks.carryOnListeningToTitle', {
                         title: one.book.title,
                       }),
                       one.book,
@@ -143,7 +142,7 @@ const TheBooks = ({
             )}
 
             {books.length === 0 ? null : (
-              <Words size="heading">{say('phone.theLibrary.theBooks.everyBook')}</Words>
+              <Words size="heading">{t('phone.theLibrary.theBooks.everyBook')}</Words>
             )}
 
             {isReading ? <ASpinner colour={colours.textMuted} /> : null}
@@ -151,8 +150,8 @@ const TheBooks = ({
             {!isReading && books.length === 0 ? (
               <ANothingHere
                 of={BookOpen}
-                title={say('phone.theLibrary.theBooks.noBooksYet')}
-                detail={say('phone.theLibrary.theBooks.onceALibraryOfBooksHas')}
+                title={t('phone.theLibrary.theBooks.noBooksYet')}
+                detail={t('phone.theLibrary.theBooks.onceALibraryOfBooksHas')}
               />
             ) : null}
           </View>
@@ -182,7 +181,7 @@ const TheBooks = ({
               tone="bare"
               label={[
                 one.series.name,
-                sayCount('common.count.books', one.series.books.length),
+                t('common.count.books', { count: one.series.books.length }),
               ].join(', ')}
               onPress={() => {
                 setOpenSeries(one.series);
@@ -192,7 +191,7 @@ const TheBooks = ({
                 title={one.series.name}
                 artwork={one.series.books[0] === undefined ? null : coverOf(one.series.books[0])}
                 count={one.series.books.length}
-                countLabel={sayCount('common.count.books', one.series.books.length)}
+                countLabel={t('common.count.books', { count: one.series.books.length })}
                 note={seriesAuthors(one.series)[0] ?? null}
                 wide={width}
               />
@@ -205,14 +204,14 @@ const TheBooks = ({
 
       <ASheet
         isOpen={openSeries !== null}
-        title={openSeries?.name ?? say('common.aSeries2')}
+        title={openSeries?.name ?? t('common.aSeries2')}
         onClose={() => {
           setOpenSeries(null);
         }}
       >
         <View style={styles.series}>
           <Words size="small" tone="muted">
-            {say('screens.seriesDialog.inOrder')}
+            {t('screens.seriesDialog.inOrder')}
           </Words>
           {(openSeries?.books ?? []).map((book) => (
             <Button
@@ -229,7 +228,7 @@ const TheBooks = ({
                 <View style={styles.inSeriesWords}>
                   {book.series?.position === null || book.series?.position === undefined ? null : (
                     <Words size="small" tone="muted">
-                      {say('screens.bookRow.bookPosition', {
+                      {t('screens.bookRow.bookPosition', {
                         position: String(book.series.position),
                       })}
                     </Words>

@@ -12,7 +12,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { ATodaysScreenTimeProps } from './ATodaysScreenTime.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FIRST_MORE = 15;
 
@@ -51,7 +51,7 @@ const ATodaysScreenTime = ({ name, today, giving, onGiveMore }: ATodaysScreenTim
   const allowance = today.allowanceSeconds;
   const isUp = today.state === 'up' || (today.leftSeconds !== null && today.leftSeconds === 0);
   const isBedtime = today.state === 'bedtime' && today.bedtime !== null;
-  const title = say('phone.theScreenTime.addTimeForName', { name });
+  const title = t('phone.theScreenTime.addTimeForName', { name });
 
   const [isAsking, setIsAsking] = useState(false);
   const [more, setMore] = useState(FIRST_MORE);
@@ -71,8 +71,8 @@ const ATodaysScreenTime = ({ name, today, giving, onGiveMore }: ATodaysScreenTim
           <Words size="title">{spoken(today.usedSeconds)}</Words>
           <Words tone="muted">
             {allowance === null
-              ? say('phone.theScreenTime.usedToday')
-              : say('phone.theScreenTime.ofAllowance', { allowance: spoken(allowance) })}
+              ? t('phone.theScreenTime.usedToday')
+              : t('phone.theScreenTime.ofAllowance', { allowance: spoken(allowance) })}
           </Words>
         </View>
 
@@ -92,12 +92,12 @@ const ATodaysScreenTime = ({ name, today, giving, onGiveMore }: ATodaysScreenTim
 
         <Words size="small" tone={isUp && !isBedtime ? 'danger' : 'muted'}>
           {isBedtime && today.bedtime !== null
-            ? say('phone.theScreenTime.bedtimeUntil', { until: clockTimeOf(today.bedtime.until) })
+            ? t('phone.theScreenTime.bedtimeUntil', { until: clockTimeOf(today.bedtime.until) })
             : isUp
-              ? say('phone.theScreenTime.timeIsUpForToday')
+              ? t('phone.theScreenTime.timeIsUpForToday')
               : today.leftSeconds === null
-                ? say('phone.theScreenTime.noLimitToday')
-                : say('common.durationLeft', { timeLeft: spoken(today.leftSeconds) })}
+                ? t('phone.theScreenTime.noLimitToday')
+                : t('common.durationLeft', { timeLeft: spoken(today.leftSeconds) })}
         </Words>
       </View>
 
@@ -110,7 +110,7 @@ const ATodaysScreenTime = ({ name, today, giving, onGiveMore }: ATodaysScreenTim
 
       <AnAccountRow
         icon={ClockPlus}
-        says={say('phone.theScreenTime.addTime')}
+        says={t('phone.theScreenTime.addTime')}
         onPress={() => {
           if (giving === null) {
             setIsAsking(true);
@@ -135,7 +135,7 @@ const ATodaysScreenTime = ({ name, today, giving, onGiveMore }: ATodaysScreenTim
               give(more);
             }}
           >
-            {say('phone.theScreenTime.addSomeTime', { time: spoken(more * 60) })}
+            {t('phone.theScreenTime.addSomeTime', { time: spoken(more * 60) })}
           </Button>
         </View>
       </ABottomSheet>

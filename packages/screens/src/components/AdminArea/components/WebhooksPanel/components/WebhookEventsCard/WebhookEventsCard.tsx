@@ -14,7 +14,7 @@ import {
 } from '@ValenceContracts/schemas/Webhook';
 import { cn } from '@ValenceUI/cn';
 import type { WebhookSubscribableEvent } from '@ValenceContracts/schemas/Webhook';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { WebhookEventsCardProps } from './WebhookEventsCard.types';
 
 const RECOVERIES: Partial<Record<WebhookSubscribableEvent, WebhookSubscribableEvent>> = {
@@ -30,23 +30,23 @@ const RECOVERIES: Partial<Record<WebhookSubscribableEvent, WebhookSubscribableEv
 const RECOVERY_EVENTS: readonly WebhookSubscribableEvent[] = Object.values(RECOVERIES);
 
 const ROW_LABELS: Partial<Record<WebhookSubscribableEvent, string>> = {
-  'job.stalled': say('screens.adminArea.webhookEventsCard.aJobKeepsFailing'),
-  'catalogue.unreachable': say('screens.adminArea.webhookEventsCard.theCatalogueCantBeReached'),
-  'transcoder.unreachable': say('screens.adminArea.webhookEventsCard.theTranscoderCantBeReached'),
-  'disk.low': say('screens.adminArea.webhookEventsCard.diskSpaceRunsLow'),
-  'requests.unreachable': say('screens.adminArea.webhookEventsCard.requestsCantBeReached'),
-  'requests.vpnDown': say('screens.adminArea.webhookEventsCard.theVPNGoesDown'),
-  'requests.indexerFailing': say('screens.adminArea.webhookEventsCard.anIndexerKeepsFailing'),
+  'job.stalled': t('screens.adminArea.webhookEventsCard.aJobKeepsFailing'),
+  'catalogue.unreachable': t('screens.adminArea.webhookEventsCard.theCatalogueCantBeReached'),
+  'transcoder.unreachable': t('screens.adminArea.webhookEventsCard.theTranscoderCantBeReached'),
+  'disk.low': t('screens.adminArea.webhookEventsCard.diskSpaceRunsLow'),
+  'requests.unreachable': t('screens.adminArea.webhookEventsCard.requestsCantBeReached'),
+  'requests.vpnDown': t('screens.adminArea.webhookEventsCard.theVPNGoesDown'),
+  'requests.indexerFailing': t('screens.adminArea.webhookEventsCard.anIndexerKeepsFailing'),
 };
 
 const RECOVERY_WORDS: Partial<Record<WebhookSubscribableEvent, string>> = {
-  'job.stalled': say('screens.adminArea.webhookEventsCard.andWhenItWorksAgain'),
-  'catalogue.unreachable': say('screens.adminArea.webhookEventsCard.andWhenItsBack'),
-  'transcoder.unreachable': say('screens.adminArea.webhookEventsCard.andWhenItsBack'),
-  'disk.low': say('screens.adminArea.webhookEventsCard.andWhenTheresRoomAgain'),
-  'requests.unreachable': say('screens.adminArea.webhookEventsCard.andWhenItsBack'),
-  'requests.vpnDown': say('screens.adminArea.webhookEventsCard.andWhenItsBackUp'),
-  'requests.indexerFailing': say('screens.adminArea.webhookEventsCard.andWhenItWorksAgain'),
+  'job.stalled': t('screens.adminArea.webhookEventsCard.andWhenItWorksAgain'),
+  'catalogue.unreachable': t('screens.adminArea.webhookEventsCard.andWhenItsBack'),
+  'transcoder.unreachable': t('screens.adminArea.webhookEventsCard.andWhenItsBack'),
+  'disk.low': t('screens.adminArea.webhookEventsCard.andWhenTheresRoomAgain'),
+  'requests.unreachable': t('screens.adminArea.webhookEventsCard.andWhenItsBack'),
+  'requests.vpnDown': t('screens.adminArea.webhookEventsCard.andWhenItsBackUp'),
+  'requests.indexerFailing': t('screens.adminArea.webhookEventsCard.andWhenItWorksAgain'),
 };
 
 const PROBLEMS: readonly WebhookSubscribableEvent[] = [
@@ -146,31 +146,31 @@ const WebhookEventsCard = ({ events, offered, hasRequests, onChange }: WebhookEv
 
   return (
     <PanelCard
-      title={say('screens.adminArea.webhookEventsCard.whatItSends')}
+      title={t('screens.adminArea.webhookEventsCard.whatItSends')}
       isFlush
       actions={
         <span className="pe-3 text-xs text-text-muted">
-          {say('common.doneOfTotal', { done: totalOn, total: total.length })}
+          {t('common.doneOfTotal', { done: totalOn, total: total.length })}
         </span>
       }
     >
       <div className="flex flex-col gap-3 border-b border-[var(--surface-line)] px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <SegmentedRow
-            label={say('ui.siteFooter.quickStart')}
+            label={t('ui.siteFooter.quickStart')}
             size="sm"
             items={[
-              { id: 'problems', label: say('screens.adminArea.webhookEventsCard.problemsOnly') },
+              { id: 'problems', label: t('screens.adminArea.webhookEventsCard.problemsOnly') },
               ...(hasRequests
                 ? [
                     {
                       id: 'requests',
-                      label: say('screens.adminArea.webhookEventsCard.problemsAndRequests'),
+                      label: t('screens.adminArea.webhookEventsCard.problemsAndRequests'),
                     },
                   ]
                 : []),
-              { id: 'everything', label: say('common.everything') },
-              { id: 'custom', label: say('screens.adminArea.addLibraryDialog.custom') },
+              { id: 'everything', label: t('common.everything') },
+              { id: 'custom', label: t('screens.adminArea.addLibraryDialog.custom') },
             ]}
             value={preset}
             onSelect={(id) => {
@@ -187,14 +187,14 @@ const WebhookEventsCard = ({ events, offered, hasRequests, onChange }: WebhookEv
             }}
           />
           <span className="flex items-center gap-2 text-[0.8125rem] text-text">
-            {say('screens.adminArea.webhookEventsCard.alsoSayWhenItsFixed')}
+            {t('screens.adminArea.webhookEventsCard.alsoSayWhenItsFixed')}
             <PanelCardInfo
-              label={say('screens.adminArea.webhookEventsCard.aboutSayingWhenItsFixed')}
-              detail={say('screens.adminArea.webhookEventsCard.sendsASecondMessageWhenSomething')}
+              label={t('screens.adminArea.webhookEventsCard.aboutSayingWhenItsFixed')}
+              detail={t('screens.adminArea.webhookEventsCard.sendsASecondMessageWhenSomething')}
               align="end"
             />
             <Switch
-              label={say('screens.adminArea.webhookEventsCard.alsoSayWhenItsFixed')}
+              label={t('screens.adminArea.webhookEventsCard.alsoSayWhenItsFixed')}
               isLabelHidden
               isOn={alsoFixed}
               onToggle={() => {
@@ -241,7 +241,7 @@ const WebhookEventsCard = ({ events, offered, hasRequests, onChange }: WebhookEv
                 />
                 <span className="font-medium">{group.label}</span>
                 <span className="text-text-muted">
-                  {say('common.doneOfTotal', { done: onHere, total: rows.length })}
+                  {t('common.doneOfTotal', { done: onHere, total: rows.length })}
                 </span>
               </Button>
               <Button
@@ -257,8 +257,8 @@ const WebhookEventsCard = ({ events, offered, hasRequests, onChange }: WebhookEv
                 }}
               >
                 {isEveryOne
-                  ? say('screens.adminArea.webhookEventsCard.turnAllOff')
-                  : say('screens.adminArea.alertsPanel.turnAllOn')}
+                  ? t('screens.adminArea.webhookEventsCard.turnAllOff')
+                  : t('screens.adminArea.alertsPanel.turnAllOn')}
               </Button>
             </div>
 
@@ -281,7 +281,7 @@ const WebhookEventsCard = ({ events, offered, hasRequests, onChange }: WebhookEv
                             : {
                                 info: (
                                   <PanelCardInfo
-                                    label={say('common.aboutName', { name: label })}
+                                    label={t('common.aboutName', { name: label })}
                                     detail={note}
                                     align="start"
                                   />

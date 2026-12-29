@@ -2,7 +2,7 @@ import { render } from '@testing-library/react-native';
 import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import type { ScreenTimeDay } from '@ValenceContracts/schemas/ScreenTime';
 import { theColours } from '@ValenceMobile/theme/theColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { AWeekOfScreenTime } from './AWeekOfScreenTime';
 
 /**
@@ -43,7 +43,7 @@ describe('AWeekOfScreenTime', () => {
   it('says the daily average', async () => {
     const drawn = await render(<AWeekOfScreenTime days={THREE_DAYS} />);
 
-    expect(drawn.getByText(say('phone.theScreenTime.dailyAverage'))).toBeTruthy();
+    expect(drawn.getByText(t('phone.theScreenTime.dailyAverage'))).toBeTruthy();
     expect(drawn.getByText(hoursInWords(1800 / 3600))).toBeTruthy();
   });
 
@@ -53,7 +53,7 @@ describe('AWeekOfScreenTime', () => {
     expect(
       drawn.getByLabelText(
         [
-          say('screens.householdProfiles.screenTimeEachDay'),
+          t('screens.householdProfiles.screenTimeEachDay'),
           `${theShortNameOf('2026-12-14')} ${hoursInWords(1)}`,
           `${theShortNameOf('2026-12-15')} ${hoursInWords(0.5)}`,
           `${theShortNameOf('2026-12-16')} ${hoursInWords(0)}`,
@@ -76,10 +76,10 @@ describe('AWeekOfScreenTime', () => {
   it('keys only the kinds of time that were used', async () => {
     const drawn = await render(<AWeekOfScreenTime days={THREE_DAYS} />);
 
-    expect(drawn.getByText(say('common.video'))).toBeTruthy();
-    expect(drawn.getByText(say('common.music'))).toBeTruthy();
-    expect(drawn.queryByText(say('common.books'))).toBeNull();
-    expect(drawn.queryByText(say('common.reading'))).toBeNull();
+    expect(drawn.getByText(t('common.video'))).toBeTruthy();
+    expect(drawn.getByText(t('common.music'))).toBeTruthy();
+    expect(drawn.queryByText(t('common.books'))).toBeNull();
+    expect(drawn.queryByText(t('common.reading'))).toBeNull();
   });
 
   it('keys nothing where nothing was used', async () => {
@@ -88,15 +88,15 @@ describe('AWeekOfScreenTime', () => {
     );
 
     expect(drawn.getByText(hoursInWords(0))).toBeTruthy();
-    expect(drawn.queryByText(say('common.video'))).toBeNull();
-    expect(drawn.queryByText(say('common.music'))).toBeNull();
+    expect(drawn.queryByText(t('common.video'))).toBeNull();
+    expect(drawn.queryByText(t('common.music'))).toBeNull();
   });
 
   it('says an average of nothing where there are no days at all', async () => {
     const drawn = await render(<AWeekOfScreenTime days={[]} />);
 
     expect(drawn.getByText(hoursInWords(0))).toBeTruthy();
-    expect(drawn.getByLabelText(say('screens.householdProfiles.screenTimeEachDay'))).toBeTruthy();
+    expect(drawn.getByLabelText(t('screens.householdProfiles.screenTimeEachDay'))).toBeTruthy();
   });
 
   it('sets a display name so devtools can identify it', () => {

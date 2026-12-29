@@ -1,8 +1,7 @@
 import { Info } from '@keyline-icons/react/fill';
 import { useState } from 'react';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { sayList } from '@ValenceI18n/sayList';
+import { t } from '@ValenceI18n/t';
+import { formatList } from '@ValenceI18n/formatList';
 import { AgeRating } from '@ValenceLabs/core/components/AgeRating/AgeRating';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
@@ -37,7 +36,7 @@ const HomeScreen = ({
   const { lights } = useArtworkLights(film.backdrop);
   const seeAll = (
     <Link href={href} look="muted">
-      {say('common.seeAll')}
+      {t('common.seeAll')}
     </Link>
   );
   return (
@@ -53,8 +52,8 @@ const HomeScreen = ({
       <main className="mx-main">
         <section
           className="mx-hero"
-          aria-roledescription={say('screens.musicHome.musicFeature.carousel')}
-          aria-label={say('screens.hero.featured')}
+          aria-roledescription={t('screens.musicHome.musicFeature.carousel')}
+          aria-label={t('screens.hero.featured')}
         >
           <img key={film.id} className="mx-hero-image" src={film.backdrop} alt="" />
           <div className="mx-hero-body">
@@ -63,7 +62,7 @@ const HomeScreen = ({
               <AgeRating rating={film.rating} size="sm" />
               <span>{film.year}</span>
               <span aria-hidden="true">·</span>
-              <span>{sayList(film.genres.slice(0, 2))}</span>
+              <span>{formatList(film.genres.slice(0, 2))}</span>
               <span aria-hidden="true">·</span>
               <span>{runtimeText(film.runtime)}</span>
               {film.quality.slice(0, 2).map((q) => (
@@ -81,13 +80,13 @@ const HomeScreen = ({
                 icon={Info}
                 onClick={onOpen === undefined ? undefined : () => onOpen(film)}
               >
-                {say('common.moreInfo')}
+                {t('common.moreInfo')}
               </Button>
             </div>
           </div>
           <div className="mx-hero-dots">
             <Pagination
-              label={say('screens.hero.featured')}
+              label={t('screens.hero.featured')}
               count={featured.length}
               page={page}
               onPageChange={setPage}
@@ -97,19 +96,19 @@ const HomeScreen = ({
           </div>
         </section>
         <div className="mx-shelves">
-          <Rail title={say('common.continueWatching')} action={seeAll} cards="wide">
+          <Rail title={t('common.continueWatching')} action={seeAll} cards="wide">
             {watching.map((f) => (
               <FilmCard key={f.id} film={f} shape="wide" onOpen={onOpen} />
             ))}
           </Rail>
-          <Rail title={say('common.recentlyAdded')} action={seeAll} cards="poster" href={href}>
+          <Rail title={t('common.recentlyAdded')} action={seeAll} cards="poster" href={href}>
             {added.map((f) => (
               <FilmCard key={f.id} film={f} onOpen={onOpen} />
             ))}
           </Rail>
           <Rail
-            title={say('labsScreens.directedByName', { name: director.name })}
-            about={sayCount('labsScreens.count.filmsInYourLibrary', director.films.length)}
+            title={t('labsScreens.directedByName', { name: director.name })}
+            about={t('labsScreens.count.filmsInYourLibrary', { count: director.films.length })}
             cards="poster"
             count={director.films.length}
           >

@@ -1,5 +1,6 @@
-import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { docsFor } from '@ValenceCore/functions/docsFor';
 import { docsForPlaybackProblem } from '@ValenceCore/functions/docsForPlaybackProblem';
 import type { ActiveSession, AdminOverview, Monitor } from '@ValenceClient/admin/fetchAdmin';
@@ -11,8 +12,6 @@ import { valenceCpuShare } from './valenceCpuShare';
 import { libraryDisks } from './libraryDisks';
 import { memoryEnvelope } from './memoryEnvelope';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
 import { PLAYBACK_STOPPED_IN_THE_LOG } from '@ValenceContracts/constants/PLAYBACK_STOPPED_IN_THE_LOG';
 import type { AdminAlert } from '@ValenceContracts/schemas/AdminAlert';
 import { ALERT_TONES } from './ALERT_TONES';
@@ -87,18 +86,18 @@ const collectConcerns = ({
   const concerns: Concern[] = [];
 
   if (requests !== null && requests.checkedAt !== null && !requests.isReachable) {
-    const problem = sayAgainIfAny(requests.problem);
+    const problem = translateMessageIfAny(requests.problem);
 
     concerns.push({
       id: 'requests',
       tone: ALERT_TONES['requests'],
-      title: say('screens.adminArea.collectConcerns.theRequestsServiceIsUnreachable'),
+      title: t('screens.adminArea.collectConcerns.theRequestsServiceIsUnreachable'),
       detail:
         problem === null
-          ? say('screens.adminArea.collectConcerns.nothingRequestedUntilBackLookedAt', {
+          ? t('screens.adminArea.collectConcerns.nothingRequestedUntilBackLookedAt', {
               address: requests.address,
             })
-          : say('screens.adminArea.collectConcerns.nothingRequestedUntilBackProblem', { problem }),
+          : t('screens.adminArea.collectConcerns.nothingRequestedUntilBackProblem', { problem }),
       panel: 'requests',
       help: docsFor(requests.problemCode ?? 'RequestsUnreachable'),
     });
@@ -115,16 +114,15 @@ const collectConcerns = ({
       tone: ALERT_TONES['requests-indexers'],
       title:
         failingIndexers.length === 1
-          ? say('screens.adminArea.collectConcerns.theIndexerNameKeepsFailing', {
+          ? t('screens.adminArea.collectConcerns.theIndexerNameKeepsFailing', {
               name: first?.name ?? '',
             })
-          : sayCount(
-              'screens.adminArea.collectConcerns.indexersKeepFailing',
-              failingIndexers.length,
-            ),
+          : t('screens.adminArea.collectConcerns.indexersKeepFailing', {
+              count: failingIndexers.length,
+            }),
       detail:
         failingIndexers.length === 1
-          ? (sayAgainIfAny(first?.problem) ?? '')
+          ? (translateMessageIfAny(first?.problem) ?? '')
           : failingIndexers.map((indexer) => indexer.name).join(', '),
       panel: 'indexers',
       ...(failingIndexers.length === 1
@@ -132,7 +130,7 @@ const collectConcerns = ({
         : {
             items: failingIndexers.map((indexer) => ({
               name: indexer.name,
-              problem: sayAgain(indexer.problem),
+              problem: translateMessage(indexer.problem),
             })),
           }),
       help: docsFor(failingIndexers.length === 1 ? first?.problemCode : null),
@@ -145,10 +143,10 @@ const collectConcerns = ({
     concerns.push({
       id: 'requests-vpn',
       tone: ALERT_TONES['requests-vpn'],
-      title: say('screens.adminArea.collectConcerns.theVPNIsDown'),
+      title: t('screens.adminArea.collectConcerns.theVPNIsDown'),
       detail:
-        sayAgainIfAny(vpn.problem) ??
-        say('screens.adminArea.collectConcerns.theRequestsServiceCannotReachThe'),
+        translateMessageIfAny(vpn.problem) ??
+        t('screens.adminArea.collectConcerns.theRequestsServiceCannotReachThe'),
       panel: 'requests',
       help: docsFor(vpn.problemCode ?? 'VpnDown'),
     });
@@ -160,8 +158,8 @@ const collectConcerns = ({
     concerns.push({
       id: 'requests-solver',
       tone: ALERT_TONES['requests-solver'],
-      title: say('screens.adminArea.collectConcerns.theCloudflareSolverWillNotStart'),
-      detail: sayAgain(solver.startProblem),
+      title: t('screens.adminArea.collectConcerns.theCloudflareSolverWillNotStart'),
+      detail: translateMessage(solver.startProblem),
       panel: 'requests',
       help: docsFor('CloudflareCheckFailed'),
     });
@@ -173,11 +171,11 @@ const collectConcerns = ({
     concerns.push({
       id: 'transcoder',
       tone: ALERT_TONES['transcoder'],
-      title: say('screens.adminArea.collectConcerns.theMediaServiceIsUnreachable'),
+      title: t('screens.adminArea.collectConcerns.theMediaServiceIsUnreachable'),
       detail:
         address === ''
-          ? say('screens.adminArea.collectConcerns.nothingThatNeedsConvertingWillPlay2')
-          : say('screens.adminArea.collectConcerns.nothingThatNeedsConvertingWillPlay', {
+          ? t('screens.adminArea.collectConcerns.nothingThatNeedsConvertingWillPlay2')
+          : t('screens.adminArea.collectConcerns.nothingThatNeedsConvertingWillPlay', {
               address,
             }),
       panel: 'activity',
@@ -194,11 +192,11 @@ const collectConcerns = ({
     concerns.push({
       id: 'ffmpeg-version',
       tone: ALERT_TONES['ffmpeg-version'],
-      title: say('screens.adminArea.collectConcerns.theMediaServiceIsRunningAn'),
+      title: t('screens.adminArea.collectConcerns.theMediaServiceIsRunningAn'),
       detail:
         version === null
-          ? say('screens.adminArea.collectConcerns.everythingStillPlaysButTheFilters')
-          : say('screens.adminArea.collectConcerns.everythingStillPlaysOnVersionBut', { version }),
+          ? t('screens.adminArea.collectConcerns.everythingStillPlaysButTheFilters')
+          : t('screens.adminArea.collectConcerns.everythingStillPlaysOnVersionBut', { version }),
       panel: 'activity',
     });
   }
@@ -213,24 +211,23 @@ const collectConcerns = ({
       tone: ALERT_TONES['unreadable-libraries'],
       title:
         unreadable.length === 1
-          ? say('screens.adminArea.collectConcerns.nameCannotBePlayed', { name: first?.name ?? '' })
-          : sayCount(
-              'screens.adminArea.collectConcerns.librariesCannotBePlayed',
-              unreadable.length,
-            ),
+          ? t('screens.adminArea.collectConcerns.nameCannotBePlayed', { name: first?.name ?? '' })
+          : t('screens.adminArea.collectConcerns.librariesCannotBePlayed', {
+              count: unreadable.length,
+            }),
       detail:
         unreadable.length === 1
-          ? say('screens.adminArea.collectConcerns.theMediaServiceMayNotReadPath', {
+          ? t('screens.adminArea.collectConcerns.theMediaServiceMayNotReadPath', {
               path: first?.path ?? '',
             })
-          : say('screens.adminArea.collectConcerns.theMediaServiceMayNotReadThem'),
+          : t('screens.adminArea.collectConcerns.theMediaServiceMayNotReadThem'),
       panel: 'libraries',
       ...(unreadable.length === 1
         ? {}
         : {
             items: unreadable.map((entry) => ({
               name: `${entry.name} · ${entry.path}`,
-              problem: say('screens.adminArea.collectConcerns.outsideTheFoldersItMayRead'),
+              problem: t('screens.adminArea.collectConcerns.outsideTheFoldersItMayRead'),
             })),
           }),
     });
@@ -244,13 +241,13 @@ const collectConcerns = ({
       tone: ALERT_TONES['failed-jobs'],
       title:
         failed === 1
-          ? say('screens.adminArea.collectConcerns.aJobFailedInTheLast')
-          : say('screens.adminArea.collectConcerns.failedJobsFailedInTheLast', {
+          ? t('screens.adminArea.collectConcerns.aJobFailedInTheLast')
+          : t('screens.adminArea.collectConcerns.failedJobsFailedInTheLast', {
               failed: failed.toString(),
             }),
       detail:
-        sayAgainIfAny(recentFailures?.records[0]?.errorMessage) ??
-        say('screens.adminArea.collectConcerns.openTheListToSeeWhat'),
+        translateMessageIfAny(recentFailures?.records[0]?.errorMessage) ??
+        t('screens.adminArea.collectConcerns.openTheListToSeeWhat'),
       panel: 'jobs',
       search: { view: 'jobs', rstatus: 'failed', range: '24h' },
     });
@@ -262,8 +259,8 @@ const collectConcerns = ({
     concerns.push({
       id: 'playback-problems',
       tone: ALERT_TONES['playback-problems'],
-      title: sayCount('screens.adminArea.collectConcerns.playbackStoppedInTheLastDay', stopped),
-      detail: say('screens.adminArea.collectConcerns.openTheLogToSeeWhatStopped'),
+      title: t('screens.adminArea.collectConcerns.playbackStoppedInTheLastDay', { count: stopped }),
+      detail: t('screens.adminArea.collectConcerns.openTheLogToSeeWhatStopped'),
       panel: 'jobs',
       search: { view: 'logs', q: PLAYBACK_STOPPED_IN_THE_LOG, range: '24h' },
       help: docsForPlaybackProblem(null),
@@ -280,15 +277,17 @@ const collectConcerns = ({
       title:
         stalled.length === 1
           ? worst.everSucceeded
-            ? say('screens.adminArea.collectConcerns.labelFailsEveryTimeItRuns', {
-                label: sayAgain(worst.label),
+            ? t('screens.adminArea.collectConcerns.labelFailsEveryTimeItRuns', {
+                label: translateMessage(worst.label),
               })
-            : say('screens.adminArea.collectConcerns.labelHasNeverOnceSucceeded', {
-                label: sayAgain(worst.label),
+            : t('screens.adminArea.collectConcerns.labelHasNeverOnceSucceeded', {
+                label: translateMessage(worst.label),
               })
-          : sayCount('screens.adminArea.collectConcerns.kindsOfJobFailEveryTime', stalled.length),
-      detail: say('screens.adminArea.collectConcerns.nothingOnItsScheduleHasHappened', {
-        reason: sayAgain(worst.reason),
+          : t('screens.adminArea.collectConcerns.kindsOfJobFailEveryTime', {
+              count: stalled.length,
+            }),
+      detail: t('screens.adminArea.collectConcerns.nothingOnItsScheduleHasHappened', {
+        reason: translateMessage(worst.reason),
       }),
       panel: 'jobs',
     });
@@ -303,9 +302,9 @@ const collectConcerns = ({
       id: 'memory',
       tone: ALERT_TONES['memory'],
       title: memory.isLimited
-        ? say('screens.adminArea.collectConcerns.valenceIsNearlyAtTheMemory')
-        : say('screens.adminArea.collectConcerns.memoryIsNearlyFull'),
-      detail: say('screens.adminArea.collectConcerns.convertingSeveralThingsAtOnceMay'),
+        ? t('screens.adminArea.collectConcerns.valenceIsNearlyAtTheMemory')
+        : t('screens.adminArea.collectConcerns.memoryIsNearlyFull'),
+      detail: t('screens.adminArea.collectConcerns.convertingSeveralThingsAtOnceMay'),
       panel: 'activity',
     });
   }
@@ -322,8 +321,8 @@ const collectConcerns = ({
     concerns.push({
       id: 'disk',
       tone: ALERT_TONES['disk'],
-      title: say('screens.adminArea.collectConcerns.theLibraryDiskIsNearlyFull'),
-      detail: say('screens.adminArea.collectConcerns.availableBytesLeftOnMountPointAScan', {
+      title: t('screens.adminArea.collectConcerns.theLibraryDiskIsNearlyFull'),
+      detail: t('screens.adminArea.collectConcerns.availableBytesLeftOnMountPointAScan', {
         availableBytes: formatBytes(disk.availableBytes),
         mountPoint: disk.mountPoint,
       }),
@@ -339,15 +338,15 @@ const collectConcerns = ({
     concerns.push({
       id: 'cpu',
       tone: ALERT_TONES['cpu'],
-      title: say('screens.adminArea.collectConcerns.theProcessorHasBeenAtFull'),
+      title: t('screens.adminArea.collectConcerns.theProcessorHasBeenAtFull'),
       detail:
         share === null
-          ? say('screens.adminArea.collectConcerns.playbackThatNeedsConvertingMayStutter')
+          ? t('screens.adminArea.collectConcerns.playbackThatNeedsConvertingMayStutter')
           : share >= VALENCE_BLAME
-            ? say('screens.adminArea.collectConcerns.valenceIsUsingShareOfThe2', {
+            ? t('screens.adminArea.collectConcerns.valenceIsUsingShareOfThe2', {
                 share: share.toFixed(0),
               })
-            : say('screens.adminArea.collectConcerns.valenceIsUsingShareOfThe', {
+            : t('screens.adminArea.collectConcerns.valenceIsUsingShareOfThe', {
                 share: share.toFixed(0),
               }),
       panel: 'activity',
@@ -360,8 +359,8 @@ const collectConcerns = ({
     concerns.push({
       id: 'artefacts',
       tone: ALERT_TONES['artefacts'],
-      title: say('screens.adminArea.collectConcerns.previewsAndThumbnailsAreNotBeing'),
-      detail: say('screens.adminArea.collectConcerns.theyAreBeingWrittenToRoot', {
+      title: t('screens.adminArea.collectConcerns.previewsAndThumbnailsAreNotBeing'),
+      detail: t('screens.adminArea.collectConcerns.theyAreBeingWrittenToRoot', {
         root: artefacts.root,
       }),
       panel: 'activity',
@@ -377,8 +376,8 @@ const collectConcerns = ({
     concerns.push({
       id: 'encoder',
       tone: ALERT_TONES['encoder'],
-      title: say('screens.adminArea.collectConcerns.theGraphicsEncoderHasBeenAt'),
-      detail: say('screens.adminArea.collectConcerns.theNextStreamThatNeedsConverting'),
+      title: t('screens.adminArea.collectConcerns.theGraphicsEncoderHasBeenAt'),
+      detail: t('screens.adminArea.collectConcerns.theNextStreamThatNeedsConverting'),
       panel: 'activity',
     });
   }
@@ -400,10 +399,12 @@ const collectConcerns = ({
       title:
         starved.length === 1
           ? watching === null
-            ? say('screens.adminArea.collectConcerns.somebodyIsRunningOutOfBuffer')
-            : say('screens.adminArea.collectConcerns.nameIsRunningOutOfBuffer', { name: watching })
-          : sayCount('screens.adminArea.collectConcerns.streamsRunningOutOfBuffer', starved.length),
-      detail: say('screens.adminArea.collectConcerns.theyAreSecondsFromStallingThe'),
+            ? t('screens.adminArea.collectConcerns.somebodyIsRunningOutOfBuffer')
+            : t('screens.adminArea.collectConcerns.nameIsRunningOutOfBuffer', { name: watching })
+          : t('screens.adminArea.collectConcerns.streamsRunningOutOfBuffer', {
+              count: starved.length,
+            }),
+      detail: t('screens.adminArea.collectConcerns.theyAreSecondsFromStallingThe'),
       panel: 'activity',
     });
   }
@@ -417,12 +418,14 @@ const collectConcerns = ({
       title:
         unscanned.length === 1
           ? unscanned[0] === undefined
-            ? say('screens.adminArea.collectConcerns.aLibraryHasNeverBeenScanned')
-            : say('screens.adminArea.collectConcerns.nameHasNeverBeenScanned', {
+            ? t('screens.adminArea.collectConcerns.aLibraryHasNeverBeenScanned')
+            : t('screens.adminArea.collectConcerns.nameHasNeverBeenScanned', {
                 name: unscanned[0].name,
               })
-          : sayCount('screens.adminArea.collectConcerns.librariesNeverScanned', unscanned.length),
-      detail: say('screens.adminArea.collectConcerns.nothingInThemCanBeWatched'),
+          : t('screens.adminArea.collectConcerns.librariesNeverScanned', {
+              count: unscanned.length,
+            }),
+      detail: t('screens.adminArea.collectConcerns.nothingInThemCanBeWatched'),
       panel: 'libraries',
     });
   }
@@ -431,8 +434,8 @@ const collectConcerns = ({
     concerns.push({
       id: 'no-libraries',
       tone: ALERT_TONES['no-libraries'],
-      title: say('screens.adminArea.collectConcerns.thereAreNoLibrariesYet'),
-      detail: say('screens.adminArea.collectConcerns.addOnePointingAtAFolder'),
+      title: t('screens.adminArea.collectConcerns.thereAreNoLibrariesYet'),
+      detail: t('screens.adminArea.collectConcerns.addOnePointingAtAFolder'),
       panel: 'libraries',
     });
   }
@@ -441,8 +444,8 @@ const collectConcerns = ({
     concerns.push({
       id: 'no-catalogue-key',
       tone: ALERT_TONES['no-catalogue-key'],
-      title: say('screens.adminArea.collectConcerns.noMetadataCatalogueKeyIsSet'),
-      detail: say('screens.adminArea.collectConcerns.titlesArtworkAndYearsComeFrom'),
+      title: t('screens.adminArea.collectConcerns.noMetadataCatalogueKeyIsSet'),
+      detail: t('screens.adminArea.collectConcerns.titlesArtworkAndYearsComeFrom'),
       panel: 'settings',
     });
   }
@@ -451,11 +454,11 @@ const collectConcerns = ({
     concerns.push({
       id: 'musicbrainz',
       tone: ALERT_TONES.musicbrainz,
-      title: say('screens.adminArea.collectConcerns.yourMusicBrainzServerCantBeReached'),
+      title: t('screens.adminArea.collectConcerns.yourMusicBrainzServerCantBeReached'),
       detail:
         overview.settings.musicBrainz?.fallsBack === false
-          ? say('screens.adminArea.collectConcerns.musicCantBeLookedUpUntilItAnswers')
-          : say('screens.adminArea.collectConcerns.musicIsLookedUpOnMusicBrainzOrgUntilItAnswers'),
+          ? t('screens.adminArea.collectConcerns.musicCantBeLookedUpUntilItAnswers')
+          : t('screens.adminArea.collectConcerns.musicIsLookedUpOnMusicBrainzOrgUntilItAnswers'),
       panel: 'settings',
     });
   }

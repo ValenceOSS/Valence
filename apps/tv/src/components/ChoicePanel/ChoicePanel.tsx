@@ -2,7 +2,7 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { Check } from '@keyline-icons/react-native/fill';
 import { X } from '@keyline-icons/react-native';
 import { Button } from '@ValenceTv/components/Button/Button';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
 import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { Icon } from '@ValenceTv/components/Icon/Icon';
@@ -68,7 +68,7 @@ const ChoicePanel = ({
 
             {onClose === undefined ? null : (
               <Button
-                label={say('common.close')}
+                label={t('common.close')}
                 icon={X}
                 variant="glass"
                 size="md"

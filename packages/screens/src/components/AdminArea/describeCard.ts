@@ -1,5 +1,5 @@
 import type { Monitor } from '@ValenceClient/admin/fetchAdmin';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Names the card on the overview, and says in the same line what it would not tell us.
@@ -14,15 +14,15 @@ import { say } from '@ValenceI18n/say';
  */
 const describeCard = (graphics: Monitor['resources']['graphics']): string => {
   if (graphics === null) {
-    return say('screens.adminArea.describeCard.noneValenceCanRead');
+    return t('screens.adminArea.describeCard.noneValenceCanRead');
   }
 
   if (graphics.measured === 'valenceOnly') {
-    return say('screens.adminArea.describeCard.nameValencesOwnWorkOnly', { name: graphics.name });
+    return t('screens.adminArea.describeCard.nameValencesOwnWorkOnly', { name: graphics.name });
   }
 
   return graphics.encoderPercent === null
-    ? say('screens.adminArea.describeCard.nameEncoderNotReadable', { name: graphics.name })
+    ? t('screens.adminArea.describeCard.nameEncoderNotReadable', { name: graphics.name })
     : graphics.name;
 };
 

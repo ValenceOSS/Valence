@@ -1,4 +1,4 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 import { describe, expect, it, vi } from 'vitest';
 import { regeneratePreviews } from './regeneratePreviews';
 import type { PreviewStore } from './regeneratePreviews';
@@ -572,7 +572,7 @@ describe('regeneratePreviews', () => {
       transcoder,
       defaultAudioLanguage: null,
       quality: 'high',
-      onProblem: (_path, reason) => problems.push(sayAgain(reason)),
+      onProblem: (_path, reason) => problems.push(translateMessage(reason)),
     });
 
     expect(cut).toEqual(['/media/broken.mkv']);

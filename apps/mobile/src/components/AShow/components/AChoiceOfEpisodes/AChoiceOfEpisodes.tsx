@@ -7,8 +7,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { APick } from '@ValenceMobile/components/AShow/components/AChoiceOfEpisodes/components/APick/APick';
 import type { AChoiceOfEpisodesProps } from './AChoiceOfEpisodes.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   episode: { alignItems: 'center', flexDirection: 'row', gap: 14, paddingVertical: 10 },
@@ -73,8 +72,8 @@ const AChoiceOfEpisodes = ({
   return (
     <ASheet
       isOpen={isOpen}
-      title={say('common.chooseEpisodes')}
-      closeLabel={say('common.cancel')}
+      title={t('common.chooseEpisodes')}
+      closeLabel={t('common.cancel')}
       onClose={close}
       footer={
         <Button
@@ -89,8 +88,8 @@ const AChoiceOfEpisodes = ({
           }}
         >
           {picked.size === 0
-            ? say('common.pickSomeEpisodes')
-            : sayCount('phone.aShow.aChoiceOfEpisodes.downloadEpisodes', picked.size)}
+            ? t('common.pickSomeEpisodes')
+            : t('phone.aShow.aChoiceOfEpisodes.downloadEpisodes', { count: picked.size })}
         </Button>
       }
     >
@@ -103,7 +102,7 @@ const AChoiceOfEpisodes = ({
           <View key={season.seasonNumber ?? 'other'}>
             <Button
               tone="bare"
-              label={say(
+              label={t(
                 standing === 'all'
                   ? 'phone.aShow.aChoiceOfEpisodes.letGoOfSeason'
                   : 'phone.aShow.aChoiceOfEpisodes.pickSeason',
@@ -148,7 +147,7 @@ const AChoiceOfEpisodes = ({
                       </Words>
                       {isHeld ? (
                         <Words size="small" tone="muted">
-                          {say('common.onThisPhone')}
+                          {t('common.onThisPhone')}
                         </Words>
                       ) : null}
                     </View>

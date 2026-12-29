@@ -1,6 +1,6 @@
 import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
 import type { StreamOffer } from '@ValenceContracts/schemas/StreamOffer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { isLowerQuality } from './isLowerQuality';
 
 const GROUPS = ['2160p', '1080p', '720p', 'other', 'lower'] as const;
@@ -37,9 +37,9 @@ const groupOf = (offer: StreamOffer): StreamGroupId =>
  */
 const headingOf = (group: StreamGroupId): string =>
   group === 'lower'
-    ? say('client.streams.groupStreamOffers.lowerQuality')
+    ? t('client.streams.groupStreamOffers.lowerQuality')
     : group === 'other'
-      ? say('client.streams.groupStreamOffers.otherQualities')
+      ? t('client.streams.groupStreamOffers.otherQualities')
       : (QUALITY_STEPS.find((step) => step.id === group)?.label ?? group);
 
 /**

@@ -4,8 +4,7 @@ import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { TextField } from '@ValenceUI/TextField';
 import type { WordRowProps } from './WordRow.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * One genre or tag of a library in the genres and tags dialog: its name, edited in place and renamed
@@ -29,7 +28,7 @@ const WordRow = ({ word, count, isBusy, onRename, onRemove }: WordRowProps) => {
   return (
     <li className="flex items-center gap-2 py-1.5">
       <TextField
-        label={say('screens.adminArea.wordsManager.renameWord', { word })}
+        label={t('screens.adminArea.wordsManager.renameWord', { word })}
         isLabelHidden
         size="sm"
         value={name}
@@ -42,7 +41,7 @@ const WordRow = ({ word, count, isBusy, onRename, onRemove }: WordRowProps) => {
         className="min-w-0 flex-1"
       />
       <span className="w-20 shrink-0 text-end font-body text-xs tabular-nums text-text-muted">
-        {sayCount('common.count.titles', count)}
+        {t('common.count.titles', { count })}
       </span>
       <Button
         variant="secondary"
@@ -51,13 +50,13 @@ const WordRow = ({ word, count, isBusy, onRename, onRemove }: WordRowProps) => {
         isLoading={isBusy}
         onClick={rename}
       >
-        {say('common.rename')}
+        {t('common.rename')}
       </Button>
       <Button
         variant="ghost"
         size="sm"
         isIconOnly
-        label={say('screens.adminArea.wordsManager.removeWordFromEveryTitle', { word })}
+        label={t('screens.adminArea.wordsManager.removeWordFromEveryTitle', { word })}
         disabled={isBusy}
         onClick={onRemove}
       >

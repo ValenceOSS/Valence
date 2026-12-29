@@ -78,14 +78,14 @@ import { MakeReplySchema } from '@ValenceDesktop/main/MakeReply';
 import { HandBackReplySchema } from '@ValenceDesktop/main/HandBackReply';
 import type { PasskeyCreationOptions } from '@ValenceContracts/schemas/PasskeyCreationOptions';
 import type { PasskeyRequestOptions } from '@ValenceContracts/schemas/PasskeyRequestOptions';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { KEEP_THE_SCREEN_ON } from '@ValenceDesktop/main/screenChannels';
 
 const HeldSchema = z.record(z.string(), z.string()).catch({});
 
 const UNANSWERED = {
   kind: 'failed',
-  reason: say('desktop.preload.preload.thisAppDidNotAnswerAbout'),
+  reason: t('desktop.preload.preload.thisAppDidNotAnswerAbout'),
 } as const;
 
 const held = HeldSchema.parse(ipcRenderer.sendSync(READ_EVERYTHING));

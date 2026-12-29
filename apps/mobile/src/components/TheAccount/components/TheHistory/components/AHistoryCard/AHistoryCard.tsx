@@ -10,7 +10,7 @@ import { theColours } from '@ValenceMobile/theme/theColours';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { AHistoryCardProps } from './AHistoryCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const POSTER_WIDE = 88;
 
@@ -74,14 +74,14 @@ const AHistoryCard = ({
         </View>
 
         {fraction === null ? null : (
-          <HowFar fraction={fraction} label={say('common.howFarThroughTitle', { title: name })} />
+          <HowFar fraction={fraction} label={t('common.howFarThroughTitle', { title: name })} />
         )}
 
         <View style={styles.actions}>
           <Button tone="bright" icon={Play} onPress={onAction}>
             {action}
           </Button>
-          <Button tone="bare" label={say('common.forgetName', { name })} onPress={onForget}>
+          <Button tone="bare" label={t('common.forgetName', { name })} onPress={onForget}>
             <View style={styles.forget}>
               <Icon of={Bin} size={18} colour={colours.textMuted} />
             </View>

@@ -7,7 +7,7 @@ import { Icon } from '@ValenceTv/components/Icon/Icon';
 import { useRemote } from '@ValenceTv/remote/useRemote';
 import { lineFor } from '@ValenceTv/theme/lineFor';
 import { tokens } from '@ValenceTv/theme/tokens';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 import type { PinPadProps } from './PinPad.types';
 
@@ -137,7 +137,7 @@ const PinPad = ({
           </Focusable>
         ))}
 
-        <Focusable label={say('common.delete')} onPress={takeOneBack}>
+        <Focusable label={t('common.delete')} onPress={takeOneBack}>
           {(isFocused) => (
             <View style={[styles.key, isFocused && styles.keyFocused]}>
               <Icon

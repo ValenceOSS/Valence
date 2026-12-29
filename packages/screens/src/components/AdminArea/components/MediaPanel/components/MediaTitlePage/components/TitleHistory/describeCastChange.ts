@@ -1,8 +1,8 @@
 import type { TitleValue } from '@ValenceContracts/schemas/TitleEdit';
 import { castOfValue } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePeople/castOfValue';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayingAll } from '@ValenceI18n/sayingAll';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { toListMessage } from '@ValenceI18n/toListMessage';
 
 /**
  * Lists names the way a sentence does.
@@ -11,7 +11,7 @@ import { sayingAll } from '@ValenceI18n/sayingAll';
  * @returns The list.
  */
 const listOf = ([first = '', ...rest]: readonly string[]): string =>
-  sayAgain(sayingAll([first, ...rest]));
+  translateMessage(toListMessage([first, ...rest]));
 
 /**
  * Says what a change to a cast did, rather than quoting both casts: who was added and taken off,
@@ -38,14 +38,14 @@ const describeCastChange = (before: TitleValue, after: TitleValue): string | nul
   const parts = [
     ...(added.length === 0
       ? []
-      : [say('screens.adminArea.titleHistory.addedNames', { names: listOf(added) })]),
+      : [t('screens.adminArea.titleHistory.addedNames', { names: listOf(added) })]),
     ...(removed.length === 0
       ? []
-      : [say('screens.adminArea.titleHistory.tookOffNames', { names: listOf(removed) })]),
+      : [t('screens.adminArea.titleHistory.tookOffNames', { names: listOf(removed) })]),
     ...(recast.length === 0
       ? []
-      : [say('screens.adminArea.titleHistory.changedThePartsOf', { names: listOf(recast) })]),
-    ...(isReordered ? [say('screens.adminArea.titleHistory.changedTheBilling')] : []),
+      : [t('screens.adminArea.titleHistory.changedThePartsOf', { names: listOf(recast) })]),
+    ...(isReordered ? [t('screens.adminArea.titleHistory.changedTheBilling')] : []),
   ];
 
   return parts.length === 0 ? null : parts.join('; ');

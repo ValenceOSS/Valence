@@ -30,7 +30,7 @@ import { ALanguageChoice } from '@ValenceMobile/components/ALanguageChoice/ALang
 import { APluginPage } from '@ValenceMobile/components/APluginPage/APluginPage';
 import { pluginPageOf } from '@ValenceMobile/plugins/pluginPageOf';
 import type { AnAccountPanelProps } from './AnAccountPanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What one part of the account holds, wherever it is drawn: its security and keys, the devices
@@ -52,10 +52,10 @@ const AnAccountPanel = ({ panel, onBack, onOpen, onWatch, onRead }: AnAccountPan
   const contributions = useQuery(pluginQueries.contributions());
   const pluginName =
     contributions.data?.pages.find((page) => page.pluginId === pluginPage?.pluginId)?.pluginName ??
-    say('common.thatPlugin');
+    t('common.thatPlugin');
   const appPluginName = (pluginId: string) =>
     contributions.data?.apps.find((app) => app.pluginId === pluginId)?.pluginName ??
-    say('common.thatPlugin');
+    t('common.thatPlugin');
 
   usePluginWithdrawn(pluginPage?.pluginId ?? null, (change) => {
     onBack();

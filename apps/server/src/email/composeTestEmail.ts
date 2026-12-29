@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { EmailContent } from './EmailContent';
 
 /**
@@ -8,9 +8,9 @@ import type { EmailContent } from './EmailContent';
  * @returns What the email says.
  */
 const composeTestEmail = (server: string): EmailContent => ({
-  subject: say('server.email.composeTestEmail.emailFromValenceWorks'),
-  heading: say('server.email.composeTestEmail.emailFromValenceWorks'),
-  paragraphs: [say('server.email.composeTestEmail.thisIsTheTest', { server })],
+  subject: t('server.email.composeTestEmail.emailFromValenceWorks'),
+  heading: t('server.email.composeTestEmail.emailFromValenceWorks'),
+  paragraphs: [t('server.email.composeTestEmail.thisIsTheTest', { server })],
   action: null,
   afterAction: [],
 });

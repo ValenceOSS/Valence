@@ -17,8 +17,7 @@ import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { RequestFailed } from '@ValenceClient/query/RequestFailed';
 import { pathSegments } from '@ValenceScreens/components/AdminArea/components/FolderBrowser/pathSegments';
 import type { FolderBrowserProps } from './FolderBrowser.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Walks the folders on the machine running Valence, so whoever adds a library can point at where it
@@ -94,14 +93,14 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
       const made = await createFolder(chosen, newName);
 
       await cache.invalidateQueries({ queryKey: adminQueries.folders(chosen).queryKey });
-      tellOutcome(say('screens.adminArea.folderBrowser.madeTheFolderNewName', { newName }), null);
+      tellOutcome(t('screens.adminArea.folderBrowser.madeTheFolderNewName', { newName }), null);
       stopNaming();
       setAt(made.path);
     } catch (error) {
       const said =
         error instanceof Error
           ? error.message
-          : say('screens.adminArea.folderBrowser.theFolderCouldNotBeMade');
+          : t('screens.adminArea.folderBrowser.theFolderCouldNotBeMade');
 
       setProblem(said);
       tellOutcome('', said);
@@ -117,7 +116,7 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
           isIconOnly
           variant="secondary"
           size="xs"
-          label={say('common.upAFolder')}
+          label={t('common.upAFolder')}
           disabled={at === null}
           onClick={() => {
             stopNaming();
@@ -131,7 +130,7 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
           isIconOnly
           variant="secondary"
           size="xs"
-          label={say('common.newFolder')}
+          label={t('common.newFolder')}
           disabled={chosen === null}
           isActive={isNaming}
           onClick={() => {
@@ -146,9 +145,9 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
         </Button>
 
         <Breadcrumbs
-          label={say('common.whereYouAre')}
+          label={t('common.whereYouAre')}
           crumbs={[
-            { id: '', label: say('common.places') },
+            { id: '', label: t('common.places') },
             ...(at === null
               ? []
               : pathSegments(at).map((segment) => ({ id: segment.path, label: segment.label }))),
@@ -160,14 +159,14 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
       </div>
 
       <TextField
-        label={say('screens.adminArea.folderBrowser.findAFolder')}
+        label={t('screens.adminArea.folderBrowser.findAFolder')}
         isLabelHidden
         size="sm"
         type="search"
         placeholder={
           at === null
-            ? say('screens.adminArea.folderBrowser.findAFolderOrTypeA')
-            : say('screens.adminArea.folderBrowser.findAFolderInHereOr')
+            ? t('screens.adminArea.folderBrowser.findAFolderOrTypeA')
+            : t('screens.adminArea.folderBrowser.findAFolderInHereOr')
         }
         value={typed}
         onValueChange={setTyped}
@@ -178,10 +177,10 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
           <div className="flex items-end gap-2">
             <div className="min-w-0 flex-1">
               <TextField
-                label={say('screens.adminArea.folderBrowser.folderName')}
+                label={t('screens.adminArea.folderBrowser.folderName')}
                 value={newName}
                 onValueChange={setNewName}
-                placeholder={say('screens.adminArea.folderBrowser.anime')}
+                placeholder={t('screens.adminArea.folderBrowser.anime')}
                 size="sm"
                 {...(problem === null ? {} : { error: problem })}
               />
@@ -196,16 +195,16 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
                 void make();
               }}
             >
-              {say('common.create')}
+              {t('common.create')}
             </Button>
 
             <Button
               variant="ghost"
               size="sm"
-              label={say('screens.adminArea.folderBrowser.cancelTheNewFolder')}
+              label={t('screens.adminArea.folderBrowser.cancelTheNewFolder')}
               onClick={stopNaming}
             >
-              {say('common.cancel')}
+              {t('common.cancel')}
             </Button>
           </div>
         </div>
@@ -223,7 +222,7 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
           >
             <Icon of={FolderIcon} size={16} />
             <span className="truncate">
-              {say('screens.adminArea.folderBrowser.goToWords', { words })}
+              {t('screens.adminArea.folderBrowser.goToWords', { words })}
             </span>
           </Button>
         ) : isSearching ? (
@@ -231,11 +230,11 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
             <Spinner
               isCentered
               size="sm"
-              label={say('screens.adminArea.folderBrowser.lookingForFolders')}
+              label={t('screens.adminArea.folderBrowser.lookingForFolders')}
             />
           ) : searched.isError ? (
             <CouldNotRead
-              said={say('screens.adminArea.folderBrowser.theFoldersCouldNotBeRead')}
+              said={t('screens.adminArea.folderBrowser.theFoldersCouldNotBeRead')}
               isTryingAgain={searched.isFetching}
               onTryAgain={() => {
                 void searched.refetch();
@@ -243,11 +242,11 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
             />
           ) : searched.data.folders.length === 0 ? (
             <p className="p-4 text-sm text-text-muted">
-              {say('screens.adminArea.folderBrowser.noFolderHereIsCalledThat')}
+              {t('screens.adminArea.folderBrowser.noFolderHereIsCalledThat')}
             </p>
           ) : (
             <ul
-              aria-label={say('screens.adminArea.folderBrowser.foldersFound')}
+              aria-label={t('screens.adminArea.folderBrowser.foldersFound')}
               className="flex flex-col"
             >
               {searched.data.folders.map((folder) => (
@@ -274,19 +273,19 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
           <Spinner
             isCentered
             size="sm"
-            label={say('screens.adminArea.folderBrowser.readingTheFolders')}
+            label={t('screens.adminArea.folderBrowser.readingTheFolders')}
           />
         ) : status === 403 ? (
           <p className="p-4 text-sm text-text-muted">
-            {say('error.common.valenceIsNotAllowedToRead')}
+            {t('error.common.valenceIsNotAllowedToRead')}
           </p>
         ) : isGone ? (
           <p className="p-4 text-sm text-text-muted">
-            {say('screens.adminArea.folderBrowser.thatFolderIsNotThere')}
+            {t('screens.adminArea.folderBrowser.thatFolderIsNotThere')}
           </p>
         ) : asked.isError ? (
           <CouldNotRead
-            said={say('screens.adminArea.folderBrowser.theFoldersCouldNotBeRead')}
+            said={t('screens.adminArea.folderBrowser.theFoldersCouldNotBeRead')}
             isTryingAgain={asked.isFetching}
             onTryAgain={() => {
               void asked.refetch();
@@ -294,10 +293,10 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
           />
         ) : folders.length === 0 ? (
           <p className="p-4 text-sm text-text-muted">
-            {say('screens.adminArea.folderBrowser.noFoldersInHere')}
+            {t('screens.adminArea.folderBrowser.noFoldersInHere')}
           </p>
         ) : (
-          <ul aria-label={say('screens.adminArea.folderBrowser.folders')} className="flex flex-col">
+          <ul aria-label={t('screens.adminArea.folderBrowser.folders')} className="flex flex-col">
             {folders.map((folder) => (
               <li key={folder.path}>
                 <Button
@@ -320,7 +319,7 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
 
       {isSearching && searched.data?.isTruncated === true ? (
         <p className="text-xs text-text-muted">
-          {say('screens.adminArea.folderBrowser.showingTheNearestLengthGoInto', {
+          {t('screens.adminArea.folderBrowser.showingTheNearestLengthGoInto', {
             length: searched.data.folders.length.toString(),
           })}
         </p>
@@ -328,18 +327,18 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
 
       {!isSearching && listing?.isTruncated === true ? (
         <p className="text-xs text-text-muted">
-          {sayCount('screens.adminArea.folderBrowser.showingTheFirstFolders', folders.length)}
+          {t('screens.adminArea.folderBrowser.showingTheFirstFolders', { count: folders.length })}
         </p>
       ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="min-w-0 truncate text-xs text-text-muted">
-          {chosen ?? say('screens.adminArea.folderBrowser.chooseAPlaceToStart')}
+          {chosen ?? t('screens.adminArea.folderBrowser.chooseAPlaceToStart')}
         </span>
 
         <div className="flex shrink-0 gap-2">
           <Button variant="secondary" size="sm" onClick={onCancel}>
-            {say('common.cancel')}
+            {t('common.cancel')}
           </Button>
 
           <Button
@@ -352,7 +351,7 @@ const FolderBrowser = ({ start, onChoose, onCancel }: FolderBrowserProps) => {
               }
             }}
           >
-            {say('screens.adminArea.folderBrowser.useThisFolder')}
+            {t('screens.adminArea.folderBrowser.useThisFolder')}
           </Button>
         </div>
       </div>

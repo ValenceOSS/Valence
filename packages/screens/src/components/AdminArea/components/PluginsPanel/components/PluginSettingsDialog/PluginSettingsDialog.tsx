@@ -16,7 +16,7 @@ import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { changePlugin } from '@ValenceClient/plugins/changePlugin';
 import { CopyableAddress } from '@ValenceScreens/components/CopyableAddress/CopyableAddress';
 import type { PluginSettingsDialogProps } from './PluginSettingsDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A plugin's settings, such as the keys it signs in to another service with. A secret is never shown
@@ -58,7 +58,7 @@ const PluginSettingsDialog = ({
 
   return (
     <Dialog
-      label={say('screens.pluginsPanel.pluginSettingsDialog.pluginSettings')}
+      label={t('screens.pluginsPanel.pluginSettingsDialog.pluginSettings')}
       open={plugin !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -68,12 +68,12 @@ const PluginSettingsDialog = ({
     >
       {plugin === null ? null : (
         <>
-          <DialogHeader closeLabel={say('common.close')}>
-            <DialogTitle>{say('common.nameSettings', { name: plugin.name })}</DialogTitle>
+          <DialogHeader closeLabel={t('common.close')}>
+            <DialogTitle>{t('common.nameSettings', { name: plugin.name })}</DialogTitle>
           </DialogHeader>
 
           <Form
-            aria-label={say('common.nameSettings', { name: plugin.name })}
+            aria-label={t('common.nameSettings', { name: plugin.name })}
             className="contents"
             onSubmit={(event) => {
               event.preventDefault();
@@ -100,7 +100,7 @@ const PluginSettingsDialog = ({
               void changePlugin(plugin.id, { settings })
                 .then(() => {
                   worked(
-                    say('screens.pluginsPanel.pluginSettingsDialog.savedNameSSettings', {
+                    t('screens.pluginsPanel.pluginSettingsDialog.savedNameSSettings', {
                       name: plugin.name,
                     }),
                   );
@@ -119,8 +119,8 @@ const PluginSettingsDialog = ({
                 {redirectUri === null ||
                 !plugin.permissions.some((permission) => permission.kind === 'accounts') ? null : (
                   <CopyableAddress
-                    title={say('screens.pluginsPanel.pluginSettingsDialog.redirectAddress')}
-                    detail={say(
+                    title={t('screens.pluginsPanel.pluginSettingsDialog.redirectAddress')}
+                    detail={t(
                       'screens.pluginsPanel.pluginSettingsDialog.giveThisToEachServiceWhen',
                     )}
                     address={redirectUri}
@@ -131,7 +131,7 @@ const PluginSettingsDialog = ({
                   <CopyableAddress
                     key={hook.id}
                     title={hook.title}
-                    detail={say(
+                    detail={t(
                       'screens.pluginsPanel.pluginSettingsDialog.giveThisWebhookAddressToThe',
                     )}
                     address={hook.url}
@@ -144,7 +144,7 @@ const PluginSettingsDialog = ({
                     setting.link === null ? null : (
                       <Link
                         href={setting.link.url}
-                        newTabText={say('common.opensInANewTab')}
+                        newTabText={t('common.opensInANewTab')}
                         className="self-start text-xs"
                       >
                         {setting.link.label}
@@ -165,7 +165,7 @@ const PluginSettingsDialog = ({
                             }}
                           >
                             <SelectItem value="">
-                              {say('screens.pluginsPanel.pluginSettingsDialog.notChosen')}
+                              {t('screens.pluginsPanel.pluginSettingsDialog.notChosen')}
                             </SelectItem>
                             {setting.options.map((option) => (
                               <SelectItem key={option.value} value={option.value}>
@@ -184,16 +184,16 @@ const PluginSettingsDialog = ({
                     setting.kind !== 'number'
                       ? null
                       : setting.min !== null && setting.max !== null
-                        ? say('screens.pluginsPanel.pluginSettingsDialog.fromMinToMax', {
+                        ? t('screens.pluginsPanel.pluginSettingsDialog.fromMinToMax', {
                             min: String(setting.min),
                             max: String(setting.max),
                           })
                         : setting.min !== null
-                          ? say('screens.pluginsPanel.pluginSettingsDialog.minOrMore', {
+                          ? t('screens.pluginsPanel.pluginSettingsDialog.minOrMore', {
                               min: String(setting.min),
                             })
                           : setting.max !== null
-                            ? say('screens.pluginsPanel.pluginSettingsDialog.maxOrLess', {
+                            ? t('screens.pluginsPanel.pluginSettingsDialog.maxOrLess', {
                                 max: String(setting.max),
                               })
                             : null;
@@ -232,14 +232,14 @@ const PluginSettingsDialog = ({
                           value={typeof value === 'string' ? value : ''}
                           {...(setting.kind === 'secret' && setting.isSet
                             ? {
-                                placeholder: say(
+                                placeholder: t(
                                   'screens.pluginsPanel.pluginSettingsDialog.savedTypeToReplaceIt',
                                 ),
                               }
                             : {})}
                           {...(setting.kind === 'address'
                             ? {
-                                placeholder: say(
+                                placeholder: t(
                                   'screens.pluginsPanel.pluginSettingsDialog.anAddressOnYourNetwork',
                                 ),
                               }
@@ -258,9 +258,9 @@ const PluginSettingsDialog = ({
             </DialogContent>
 
             <DialogFooter
-              dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+              dismiss={{ label: t('common.cancel'), onChoose: onClose }}
               confirm={{
-                label: say('common.save'),
+                label: t('common.save'),
                 loading: isSaving,
                 submit: true,
               }}

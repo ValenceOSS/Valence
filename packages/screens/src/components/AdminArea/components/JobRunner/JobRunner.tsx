@@ -1,5 +1,6 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
+import { t } from '@ValenceI18n/t';
 import { useCallback, useEffect, useState } from 'react';
 import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { Section } from '@ValenceLabs/core/components/Section/Section';
@@ -14,7 +15,6 @@ import { describeJobGroup } from './describeJobGroup';
 import { summariseProgress } from './summariseProgress';
 import type { JobDefinition, JobTrigger } from '@ValenceClient/admin/fetchAdmin';
 import type { JobRunnerProps } from './JobRunner.types';
-import { say } from '@ValenceI18n/say';
 import { usePageIsShown } from '@ValenceScreens/visibility/usePageIsShown';
 
 const NO_TRIGGERS: JobTrigger[] = [];
@@ -215,12 +215,12 @@ const JobRunner = ({
       />
 
       <RunningWorkDialog
-        title={sayAgainIfAny(watching?.label) ?? ''}
+        title={translateMessageIfAny(watching?.label) ?? ''}
         isOpen={watching !== null}
         progress={
           watchedSummary === null
             ? []
-            : [{ label: sayAgainIfAny(watching?.label) ?? '', ...watchedSummary }]
+            : [{ label: translateMessageIfAny(watching?.label) ?? '', ...watchedSummary }]
         }
         tasks={
           watching === null
@@ -239,17 +239,17 @@ const JobRunner = ({
         open={confirming !== null}
         title={
           confirming === null
-            ? say('screens.adminArea.jobRunner.runThisJob')
-            : `${sayAgain(confirming.label)}?`
+            ? t('screens.adminArea.jobRunner.runThisJob')
+            : `${translateMessage(confirming.label)}?`
         }
         detail={
           confirming === null
             ? ''
-            : say('common.descriptionThisCannotBeUndone', {
-                description: sayAgain(confirming.description),
+            : t('common.descriptionThisCannotBeUndone', {
+                description: translateMessage(confirming.description),
               })
         }
-        confirmLabel={sayAgainIfAny(confirming?.label) ?? say('common.run')}
+        confirmLabel={translateMessageIfAny(confirming?.label) ?? t('common.run')}
         destructive
         onOpenChange={(open) => {
           if (!open) {
@@ -270,11 +270,13 @@ const JobRunner = ({
         open={stopping !== null}
         title={
           stopping === null
-            ? say('screens.adminArea.jobRunner.stopThisJob')
-            : say('screens.adminArea.jobRunner.stopLabel', { label: sayAgain(stopping.label) })
+            ? t('screens.adminArea.jobRunner.stopThisJob')
+            : t('screens.adminArea.jobRunner.stopLabel', {
+                label: translateMessage(stopping.label),
+              })
         }
-        detail={say('screens.adminArea.jobRunner.whatItHasDoneSoFar')}
-        confirmLabel={say('screens.adminArea.jobRunner.stopIt')}
+        detail={t('screens.adminArea.jobRunner.whatItHasDoneSoFar')}
+        confirmLabel={t('screens.adminArea.jobRunner.stopIt')}
         destructive
         onOpenChange={(open) => {
           if (!open) {

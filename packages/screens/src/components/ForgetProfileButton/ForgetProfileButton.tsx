@@ -3,7 +3,7 @@ import { Bin as BinIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { removeProfile } from '@ValenceClient/profiles/fetchProfiles';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ForgetProfileButtonProps } from './ForgetProfileButton.types';
 
 /**
@@ -27,14 +27,14 @@ const ForgetProfileButton = ({ profile, onForgotten }: ForgetProfileButtonProps)
       shape="pill"
       icon={BinIcon}
       loading={isForgetting}
-      label={say('common.forgetName', { name: profile.name })}
+      label={t('common.forgetName', { name: profile.name })}
       onClick={() => {
         setIsForgetting(true);
         void removeProfile(profile.id).then((isGone) => {
           setIsForgetting(false);
 
           if (!isGone) {
-            failed(say('common.thoseChangesWereNotSaved'));
+            failed(t('common.thoseChangesWereNotSaved'));
 
             return;
           }

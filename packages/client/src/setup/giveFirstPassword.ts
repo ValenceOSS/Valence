@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { readRefusal } from '@ValenceClient/admin/readRefusal';
 import type { Refusal } from '@ValenceClient/admin/readRefusal';
 
@@ -18,7 +18,7 @@ const giveFirstPassword = async (password: string): Promise<Refusal> => {
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 

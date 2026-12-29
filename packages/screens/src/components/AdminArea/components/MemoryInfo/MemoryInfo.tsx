@@ -4,7 +4,7 @@ import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
 import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
 import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
 import type { MemoryInfoProps } from './MemoryInfo.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What the memory is: how much there is, how many of its slots are used, each empty slot dimmed,
@@ -18,13 +18,13 @@ const MemoryInfo = ({ hardware }: MemoryInfoProps) => {
 
   return (
     <>
-      <ListFact label={say('screens.adminArea.hardware.capacity')}>
+      <ListFact label={t('screens.adminArea.hardware.capacity')}>
         <FormattedBytes bytes={memory.totalBytes} />
       </ListFact>
 
       {memory.emptySlots.length === 0 ? null : (
-        <ListFact label={say('screens.adminArea.hardware.slots')}>
-          {say('screens.adminArea.hardware.usedOfSlots', {
+        <ListFact label={t('screens.adminArea.hardware.slots')}>
+          {t('screens.adminArea.hardware.usedOfSlots', {
             used: memory.modules.length.toLocaleString(),
             total: (memory.modules.length + memory.emptySlots.length).toLocaleString(),
           })}
@@ -39,7 +39,7 @@ const MemoryInfo = ({ hardware }: MemoryInfoProps) => {
               module.slot,
               module.speedMts === null
                 ? null
-                : say('screens.adminArea.hardware.megatransfers', {
+                : t('screens.adminArea.hardware.megatransfers', {
                     speed: module.speedMts.toLocaleString(),
                   }),
             ].filter((part) => part !== null);
@@ -53,7 +53,7 @@ const MemoryInfo = ({ hardware }: MemoryInfoProps) => {
 
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate font-medium text-text">
-                    {name.length === 0 ? say('screens.adminArea.memory') : name.join(' ')}
+                    {name.length === 0 ? t('screens.adminArea.memory') : name.join(' ')}
                   </span>
 
                   {details.length === 0 ? null : (
@@ -88,7 +88,7 @@ const MemoryInfo = ({ hardware }: MemoryInfoProps) => {
 
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate font-medium text-muted">
-                  {say('screens.adminArea.hardware.emptySlot')}
+                  {t('screens.adminArea.hardware.emptySlot')}
                 </span>
                 <span className="truncate text-xs text-muted">{slot}</span>
               </span>
@@ -98,11 +98,11 @@ const MemoryInfo = ({ hardware }: MemoryInfoProps) => {
       )}
 
       {memory.modules.length === 0 && surroundings === 'container' ? (
-        <ListNote>{say('screens.adminArea.hardware.sticksNeedPrivileges')}</ListNote>
+        <ListNote>{t('screens.adminArea.hardware.sticksNeedPrivileges')}</ListNote>
       ) : null}
 
       {surroundings === 'virtualMachine' ? (
-        <ListNote>{say('screens.adminArea.hardware.insideAVirtualMachine')}</ListNote>
+        <ListNote>{t('screens.adminArea.hardware.insideAVirtualMachine')}</ListNote>
       ) : null}
     </>
   );

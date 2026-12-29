@@ -45,7 +45,7 @@ import { describeJobStatus } from '@ValenceScreens/status/describeJobStatus';
 import { useTicking } from '@ValenceScreens/clock/useTicking';
 import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY';
 import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const RECENT_LOGS_EVERY_MS = 10_000;
 const DOWNLOADS_EVERY_MS = 30_000;
@@ -122,7 +122,7 @@ const OverviewPanel = ({
     (): DataTableColumn<LogRecord>[] => [
       {
         id: 'time',
-        header: say('common.time'),
+        header: t('common.time'),
         accessorFn: (record) => record.atMs,
         cell: ({ row }) => (
           <span className="font-mono text-xs tabular-nums text-muted">
@@ -133,14 +133,14 @@ const OverviewPanel = ({
       {
         id: 'level',
         meta: { hidesOnPhones: true },
-        header: say('screens.logDetailDialog.level'),
+        header: t('screens.logDetailDialog.level'),
         accessorFn: (record) => record.level,
         cell: ({ row }) => <LogLevelBadge level={row.original.level} />,
       },
       {
         id: 'source',
         meta: { hidesOnPhones: true },
-        header: say('common.source'),
+        header: t('common.source'),
         accessorFn: (record) => record.source,
         cell: ({ getValue }) => (
           <span className="font-mono text-xs text-muted">{String(getValue())}</span>
@@ -148,7 +148,7 @@ const OverviewPanel = ({
       },
       {
         id: 'message',
-        header: say('screens.adminArea.sessionCard.message'),
+        header: t('screens.adminArea.sessionCard.message'),
         accessorFn: (record) => record.message,
         cell: ({ getValue }) => (
           <span className="block truncate font-mono text-xs text-text">{String(getValue())}</span>
@@ -162,7 +162,7 @@ const OverviewPanel = ({
     (): DataTableColumn<ActiveSession>[] => [
       {
         id: 'title',
-        header: say('screens.adminArea.overviewPanel.whatIsOn'),
+        header: t('screens.adminArea.overviewPanel.whatIsOn'),
         accessorFn: (session) =>
           session.playback?.mediaTitle ??
           session.listening?.title ??
@@ -173,19 +173,19 @@ const OverviewPanel = ({
       },
       {
         id: 'who',
-        header: say('screens.adminArea.overviewPanel.whoAndWhere'),
+        header: t('screens.adminArea.overviewPanel.whoAndWhere'),
         accessorFn: (session) => `${nameOfSession(session)} · ${namesOfSession(session).device}`,
         cell: ({ getValue }) => <span className="truncate text-muted">{String(getValue())}</span>,
       },
       {
         id: 'delivery',
-        header: say('screens.adminArea.overviewPanel.how'),
+        header: t('screens.adminArea.overviewPanel.how'),
         accessorFn: (session) =>
           session.reading !== null && session.bookListening === null
-            ? say('common.reading')
+            ? t('common.reading')
             : session.playback?.mode === 'transcode' || session.listening?.delivery === 'encoded'
-              ? say('common.transcode')
-              : say('common.direct'),
+              ? t('common.transcode')
+              : t('common.direct'),
         cell: ({ getValue }) => <Badge size="sm">{String(getValue())}</Badge>,
       },
     ],
@@ -196,19 +196,19 @@ const OverviewPanel = ({
     (): DataTableColumn<RunningJob>[] => [
       {
         id: 'subject',
-        header: say('screens.adminArea.overviewPanel.whatIsOn'),
+        header: t('screens.adminArea.overviewPanel.whatIsOn'),
         accessorFn: (job) => job.subject,
         cell: ({ getValue }) => <span className="truncate text-text">{String(getValue())}</span>,
       },
       {
         id: 'kind',
-        header: say('screens.adminArea.overviewPanel.kindOfWork'),
+        header: t('screens.adminArea.overviewPanel.kindOfWork'),
         accessorFn: (job) => describeQueueKind(job.kind),
         cell: ({ getValue }) => <span className="truncate text-muted">{String(getValue())}</span>,
       },
       {
         id: 'status',
-        header: say('screens.adminArea.overviewPanel.how'),
+        header: t('screens.adminArea.overviewPanel.how'),
         accessorFn: () => describeJobStatus('running').label,
         cell: () => (
           <Badge size="sm" tone={STATUS_BADGE_TONES[describeJobStatus('running').tone]}>
@@ -224,7 +224,7 @@ const OverviewPanel = ({
     (): DataTableColumn<Library>[] => [
       {
         id: 'name',
-        header: say('common.name'),
+        header: t('common.name'),
         accessorFn: (library) => library.name,
         cell: ({ row }) => (
           <span className="flex min-w-0 items-center gap-2">
@@ -241,13 +241,13 @@ const OverviewPanel = ({
       {
         id: 'scanned',
         meta: { hidesOnPhones: true },
-        header: say('screens.adminArea.librariesPanel.lastRead'),
+        header: t('screens.adminArea.librariesPanel.lastRead'),
         accessorFn: (library) => describeSince(library.lastScannedAt, now),
         cell: ({ getValue }) => <span className="text-muted">{String(getValue())}</span>,
       },
       {
         id: 'items',
-        header: say('common.items'),
+        header: t('common.items'),
         accessorFn: (library) => library.itemCount,
         cell: ({ row }) => (
           <span className="tabular-nums text-muted">
@@ -263,7 +263,7 @@ const OverviewPanel = ({
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <DashboardRegion
-          title={say('screens.adminArea.overviewPanel.serverLoad')}
+          title={t('screens.adminArea.overviewPanel.serverLoad')}
           className="sm:col-span-2 lg:col-span-2"
           actions={<LoadRangeToggle value={loadRange} onChange={setLoadRange} />}
         >
@@ -274,14 +274,14 @@ const OverviewPanel = ({
         </DashboardRegion>
 
         <DashboardRegion
-          title={say('screens.adminArea.overviewPanel.diskUsage')}
+          title={t('screens.adminArea.overviewPanel.diskUsage')}
           actions={
             <>
               <Button
                 variant="ghost"
                 size="xs"
                 icon={RefreshIcon}
-                label={say('screens.adminArea.overviewPanel.diskUsageCard.rescan')}
+                label={t('screens.adminArea.overviewPanel.diskUsageCard.rescan')}
                 loading={isCounting}
                 onClick={() => {
                   setIsCounting(true);
@@ -297,14 +297,14 @@ const OverviewPanel = ({
                   onOpenPanel('libraries');
                 }}
               >
-                {say('common.manage')}
+                {t('common.manage')}
               </Button>
             </>
           }
           className="sm:col-span-2 lg:col-span-2"
         >
           {stillReading.libraries ? (
-            <Spinner center="area" size="sm" label={say('common.readingTheLibraries')} />
+            <Spinner center="area" size="sm" label={t('common.readingTheLibraries')} />
           ) : (
             <DiskUsageCard
               disks={monitor?.resources.disks ?? []}
@@ -320,23 +320,23 @@ const OverviewPanel = ({
 
         <DashboardRegion
           isFlush
-          title={say('screens.adminArea.overviewPanel.activeNow')}
-          action={say('screens.adminArea.overviewPanel.allSessions')}
+          title={t('screens.adminArea.overviewPanel.activeNow')}
+          action={t('screens.adminArea.overviewPanel.allSessions')}
           onAction={() => {
             onOpenPanel('activity');
           }}
         >
           {stillReading.sessions ? (
-            <Spinner center="area" size="sm" label={say('common.loading')} />
+            <Spinner center="area" size="sm" label={t('common.loading')} />
           ) : watching.length === 0 ? (
             <EmptyState
               size="compact"
               icon={TvIcon}
-              title={say('screens.adminArea.overviewPanel.nobodyIsWatchingListeningOrReading')}
+              title={t('screens.adminArea.overviewPanel.nobodyIsWatchingListeningOrReading')}
             />
           ) : (
             <DataTable
-              label={say('screens.adminArea.overviewPanel.activeNow')}
+              label={t('screens.adminArea.overviewPanel.activeNow')}
               columns={sessionColumns}
               rows={watching}
               getRowId={(session) => session.clientId}
@@ -347,30 +347,30 @@ const OverviewPanel = ({
 
         <DashboardRegion
           isFlush
-          title={say('screens.adminArea.overviewPanel.runningNow')}
-          action={say('screens.adminArea.overviewPanel.allJobs')}
+          title={t('screens.adminArea.overviewPanel.runningNow')}
+          action={t('screens.adminArea.overviewPanel.allJobs')}
           onAction={() => {
             onOpenPanel('jobs');
           }}
         >
           {stillReading.monitor ? (
-            <Spinner center="area" size="sm" label={say('common.loading')} />
+            <Spinner center="area" size="sm" label={t('common.loading')} />
           ) : running.length === 0 ? (
             <EmptyState
               size="compact"
               icon={ClockIcon}
-              title={say('screens.adminArea.overviewPanel.nothingIsRunning')}
+              title={t('screens.adminArea.overviewPanel.nothingIsRunning')}
               {...(waiting === 0
                 ? {}
                 : {
-                    detail: say('screens.adminArea.overviewPanel.nothingRunningWaiting', {
+                    detail: t('screens.adminArea.overviewPanel.nothingRunningWaiting', {
                       waiting: waiting.toLocaleString(),
                     }),
                   })}
             />
           ) : (
             <DataTable
-              label={say('screens.adminArea.overviewPanel.runningNow')}
+              label={t('screens.adminArea.overviewPanel.runningNow')}
               columns={jobColumns}
               rows={running}
               getRowId={(job) => job.id.toString()}
@@ -381,20 +381,20 @@ const OverviewPanel = ({
 
         <DashboardRegion
           isFlush
-          title={say('common.libraries')}
+          title={t('common.libraries')}
           className="sm:col-span-2 lg:col-span-2"
-          action={say('common.manage')}
+          action={t('common.manage')}
           onAction={() => {
             onOpenPanel('libraries');
           }}
         >
           {stillReading.libraries ? (
-            <Spinner center="area" size="sm" label={say('common.readingTheLibraries')} />
+            <Spinner center="area" size="sm" label={t('common.readingTheLibraries')} />
           ) : own.length === 0 ? (
-            <EmptyState size="compact" icon={FolderIcon} title={say('common.noLibrariesYet')} />
+            <EmptyState size="compact" icon={FolderIcon} title={t('common.noLibrariesYet')} />
           ) : (
             <DataTable
-              label={say('common.libraries')}
+              label={t('common.libraries')}
               columns={libraryColumns}
               rows={own}
               {...(onOpenLibrary === undefined
@@ -411,8 +411,8 @@ const OverviewPanel = ({
         </DashboardRegion>
 
         <DashboardRegion
-          title={say('screens.adminArea.statisticsPanel.howThingsPlayed')}
-          action={say('common.statistics')}
+          title={t('screens.adminArea.statisticsPanel.howThingsPlayed')}
+          action={t('common.statistics')}
           onAction={() => {
             onOpenPanel('statistics');
           }}
@@ -420,13 +420,13 @@ const OverviewPanel = ({
         >
           {week.isLoadingError ? (
             <p className="text-sm text-muted">
-              {say('screens.adminArea.statisticsPanel.theStatisticsCouldNotBeRead')}
+              {t('screens.adminArea.statisticsPanel.theStatisticsCouldNotBeRead')}
             </p>
           ) : week.isPending ? (
             <Spinner
               center="area"
               size="sm"
-              label={say('screens.adminArea.statisticsPanel.readingTheStatistics')}
+              label={t('screens.adminArea.statisticsPanel.readingTheStatistics')}
             />
           ) : (
             <PlaybackModeShare modes={week.data.modes} />
@@ -434,8 +434,8 @@ const OverviewPanel = ({
         </DashboardRegion>
 
         <DashboardRegion
-          title={say('screens.adminArea.mostWatchedList.mostWatched')}
-          action={say('common.statistics')}
+          title={t('screens.adminArea.mostWatchedList.mostWatched')}
+          action={t('common.statistics')}
           onAction={() => {
             onOpenPanel('statistics');
           }}
@@ -443,13 +443,13 @@ const OverviewPanel = ({
         >
           {week.isLoadingError ? (
             <p className="text-sm text-muted">
-              {say('screens.adminArea.statisticsPanel.theStatisticsCouldNotBeRead')}
+              {t('screens.adminArea.statisticsPanel.theStatisticsCouldNotBeRead')}
             </p>
           ) : week.isPending ? (
             <Spinner
               center="area"
               size="sm"
-              label={say('screens.adminArea.statisticsPanel.readingTheStatistics')}
+              label={t('screens.adminArea.statisticsPanel.readingTheStatistics')}
             />
           ) : (
             <MostWatchedList titles={week.data.topTitles} limit={6} />
@@ -465,7 +465,7 @@ const OverviewPanel = ({
         </div>
 
         <DashboardRegion
-          title={say('screens.adminArea.overviewPanel.storageValenceIsUsing')}
+          title={t('screens.adminArea.overviewPanel.storageValenceIsUsing')}
           className="sm:col-span-2 lg:col-span-2"
           actions={
             <StorageInfo
@@ -498,8 +498,8 @@ const OverviewPanel = ({
         </DashboardRegion>
 
         <DashboardRegion
-          title={say('screens.adminArea.overviewPanel.recentWarnings')}
-          action={say('screens.adminArea.overviewPanel.allLogs')}
+          title={t('screens.adminArea.overviewPanel.recentWarnings')}
+          action={t('screens.adminArea.overviewPanel.allLogs')}
           onAction={() => {
             onOpenPanel('jobs');
           }}
@@ -509,19 +509,19 @@ const OverviewPanel = ({
         >
           {recentLogs.isLoadingError ? (
             <p className="p-4 text-sm text-muted">
-              {say('screens.adminArea.overviewPanel.theLogsCouldNotBeRead')}
+              {t('screens.adminArea.overviewPanel.theLogsCouldNotBeRead')}
             </p>
           ) : recentLogs.isPending ? (
-            <Spinner center="area" size="sm" label={say('common.loading')} />
+            <Spinner center="area" size="sm" label={t('common.loading')} />
           ) : recentLogs.data.records.length === 0 ? (
             <EmptyState
               size="compact"
               icon={TerminalIcon}
-              title={say('screens.observabilityPage.logExplorer.noLogLinesMatchThis')}
+              title={t('screens.observabilityPage.logExplorer.noLogLinesMatchThis')}
             />
           ) : (
             <DataTable
-              label={say('screens.adminArea.overviewPanel.recentLogs')}
+              label={t('screens.adminArea.overviewPanel.recentLogs')}
               columns={logColumns}
               rows={recentLogs.data.records}
               getRowId={(record) => record.id}

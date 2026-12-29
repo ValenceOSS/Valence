@@ -1,5 +1,6 @@
 import { manifestToLoad } from '@ValenceScreens/playback/manifestToLoad';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { GripVertical as GripIcon, X as XIcon } from '@keyline-icons/react';
@@ -17,7 +18,6 @@ import { describeSize } from '@ValenceScreens/playback/describeSize';
 import { describeToneMappingCheck } from './describeToneMappingCheck';
 import { StreamTrends } from './components/StreamTrends/StreamTrends';
 import type { StreamStatsProps } from './StreamStats.types';
-import { say } from '@ValenceI18n/say';
 
 /**
  * Everything Valence knows about what is on screen and how it got there: what the file is, what the
@@ -91,7 +91,7 @@ const StreamStats = ({
 
   return (
     <section
-      aria-label={say('common.statsForNerds')}
+      aria-label={t('common.statsForNerds')}
       className="pointer-events-auto rounded-2xl border border-border bg-surface shadow-xl max-h-[calc(100svh-11rem)] w-full max-w-lg overflow-y-auto overscroll-contain p-3 text-xs text-text"
     >
       <header
@@ -115,7 +115,7 @@ const StreamStats = ({
             </span>
           )}
           <span className="flex min-w-0 flex-col">
-            <h3 className="text-sm font-medium tracking-tight">{say('common.statsForNerds')}</h3>
+            <h3 className="text-sm font-medium tracking-tight">{t('common.statsForNerds')}</h3>
             <span className="truncate text-[0.6875rem] text-muted">{media.title}</span>
           </span>
         </span>
@@ -125,7 +125,7 @@ const StreamStats = ({
           shape="pill"
           size="sm"
           icon={XIcon}
-          label={say('screens.videoPlayer.streamStats.closeStats')}
+          label={t('screens.videoPlayer.streamStats.closeStats')}
           onClick={onClose}
         />
       </header>
@@ -133,25 +133,25 @@ const StreamStats = ({
       <div className="flex flex-col gap-2">
         <StatsSummary
           items={[
-            { label: say('common.mode'), value: session?.mode ?? null },
-            { label: say('common.picture'), value: picture },
-            { label: say('common.video'), value: videoCodec },
+            { label: t('common.mode'), value: session?.mode ?? null },
+            { label: t('common.picture'), value: picture },
+            { label: t('common.video'), value: videoCodec },
             {
-              label: say('common.audio'),
+              label: t('common.audio'),
               value:
                 audioCodec === null
                   ? null
                   : `${audioCodec}${channels === null ? '' : ` ${channels.toString()}ch`}`,
             },
             {
-              label: say('common.bitrate'),
+              label: t('common.bitrate'),
               value:
                 bitrateKbps === null ? null : (
                   <FormattedNumber value={bitrateKbps} suffix=" kbps" />
                 ),
             },
             {
-              label: say('common.connection'),
+              label: t('common.connection'),
               value:
                 connectionKbps === null ? null : (
                   <FormattedNumber value={connectionKbps} suffix=" kbps" />
@@ -247,7 +247,7 @@ const StreamStats = ({
                 <StatsFact name="Renderer" value="HTMLVideoElement" />
                 <StatsFact
                   name="Repackaged by"
-                  value={say('screens.videoPlayer.streamStats.mediabunny')}
+                  value={t('screens.videoPlayer.streamStats.mediabunny')}
                 />
                 <StatsFact
                   name="Container"
@@ -264,19 +264,19 @@ const StreamStats = ({
                 name="Tone mapping"
                 value={
                   engine.hdrSignal !== null
-                    ? say('screens.videoPlayer.streamStats.signalToSdr', {
+                    ? t('screens.videoPlayer.streamStats.signalToSdr', {
                         signal: engine.hdrSignal.toUpperCase(),
                       })
                     : isHdrScreen
-                      ? say('screens.videoPlayer.streamStats.noneShownAsHdr')
-                      : say('screens.videoPlayer.streamStats.byTheBrowser')
+                      ? t('screens.videoPlayer.streamStats.noneShownAsHdr')
+                      : t('screens.videoPlayer.streamStats.byTheBrowser')
                 }
               />
             ) : null}
             {engine.filmPeakNits === null ? null : (
               <StatsFact
                 name="Film peak"
-                value={say('screens.videoPlayer.streamStats.filmPeakMappedFrom', {
+                value={t('screens.videoPlayer.streamStats.filmPeakMappedFrom', {
                   nits: Math.round(engine.filmPeakNits).toLocaleString(),
                 })}
               />
@@ -291,8 +291,8 @@ const StreamStats = ({
               name="Sound"
               value={
                 engine.sound === 'carried'
-                  ? say('screens.videoPlayer.streamStats.carriedAsItIs')
-                  : say('screens.videoPlayer.streamStats.encodedAgainAsCodec', {
+                  ? t('screens.videoPlayer.streamStats.carriedAsItIs')
+                  : t('screens.videoPlayer.streamStats.encodedAgainAsCodec', {
                       codec: engine.sound,
                       channels: (engine.soundChannels ?? 2).toString(),
                     })
@@ -321,16 +321,16 @@ const StreamStats = ({
           <PlanAxis
             name="Container"
             kind={plan?.container.kind ?? null}
-            reason={plan === null ? null : sayAgain(plan.container.reason.detail)}
+            reason={plan === null ? null : translateMessage(plan.container.reason.detail)}
           />
           <PlanAxis
             name="Video"
             kind={plan?.video.kind ?? null}
-            reason={plan === null ? null : sayAgain(plan.video.reason.detail)}
+            reason={plan === null ? null : translateMessage(plan.video.reason.detail)}
             ceiling={
               plan === null || plan.video.kind === 'passthrough'
                 ? null
-                : say('screens.videoPlayer.streamStats.widthByHeightAtKbps', {
+                : t('screens.videoPlayer.streamStats.widthByHeightAtKbps', {
                     width: plan.video.maxWidth.toString(),
                     height: plan.video.maxHeight.toString(),
                     kbps: plan.video.maxBitrateKbps.toString(),
@@ -340,11 +340,11 @@ const StreamStats = ({
           <PlanAxis
             name="Audio"
             kind={plan?.audio.kind ?? null}
-            reason={plan === null ? null : sayAgain(plan.audio.reason.detail)}
+            reason={plan === null ? null : translateMessage(plan.audio.reason.detail)}
             ceiling={
               plan === null || plan.audio.kind === 'passthrough'
                 ? null
-                : say('common.valueKbps', {
+                : t('common.valueKbps', {
                     value: plan.audio.maxBitrateKbps.toString(),
                   })
             }
@@ -352,16 +352,13 @@ const StreamStats = ({
           <PlanAxis
             name="Subtitles"
             kind={plan?.subtitles.kind ?? null}
-            reason={plan === null ? null : sayAgain(plan.subtitles.reason.detail)}
+            reason={plan === null ? null : translateMessage(plan.subtitles.reason.detail)}
           />
         </StatsCard>
 
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <StatsCard name="Playback">
-            <StatsFact
-              name={say('common.position')}
-              value={formatDuration(health.positionSeconds)}
-            />
+            <StatsFact name={t('common.position')} value={formatDuration(health.positionSeconds)} />
             <StatsFact name="Frame on screen" value={formatDuration(health.frameSeconds)} />
             <StatsFact name="Stream starts" value={formatDuration(health.streamFromSeconds)} />
             <StatsFact
@@ -400,16 +397,16 @@ const StreamStats = ({
               name="Player"
               value={
                 engine?.route === 'webgpu'
-                  ? say('screens.videoPlayer.streamStats.valencesWebGpuPlayer')
+                  ? t('screens.videoPlayer.streamStats.valencesWebGpuPlayer')
                   : engine?.route === 'remux'
-                    ? say('screens.videoPlayer.streamStats.repackagedInTheBrowser')
+                    ? t('screens.videoPlayer.streamStats.repackagedInTheBrowser')
                     : session === null
                       ? null
                       : session.delivery.kind === 'hls'
                         ? manifestToLoad(session.delivery).format === 'dash'
-                          ? say('screens.videoPlayer.streamStats.shakaPlayingDash')
-                          : say('screens.videoPlayer.streamStats.shakaPlayingHls')
-                        : say('screens.videoPlayer.streamStats.theBrowsersMediaElement')
+                          ? t('screens.videoPlayer.streamStats.shakaPlayingDash')
+                          : t('screens.videoPlayer.streamStats.shakaPlayingHls')
+                        : t('screens.videoPlayer.streamStats.theBrowsersMediaElement')
               }
             />
             <StatsFact name="Starts at" value={formatDuration(sessionStartSeconds)} />
@@ -420,7 +417,7 @@ const StreamStats = ({
                   ? null
                   : session.delivery.kind === 'hls'
                     ? 'HLS'
-                    : say('common.direct')
+                    : t('common.direct')
               }
             />
             <StatsFact name="Address" value={address} isCode />
@@ -444,7 +441,7 @@ const StreamStats = ({
               name="Room position"
               value={
                 party.referenceSeconds === null
-                  ? say('screens.videoPlayer.streamStats.thisTabKeepsTime')
+                  ? t('screens.videoPlayer.streamStats.thisTabKeepsTime')
                   : formatDuration(party.referenceSeconds)
               }
             />
@@ -466,7 +463,7 @@ const StreamStats = ({
         {session === null || session.warnings.length === 0 ? null : (
           <StatsCard name="Warnings">
             {session.warnings.map((warning) => (
-              <StatsFact key={warning.message} name="Server" value={sayAgain(warning)} />
+              <StatsFact key={warning.message} name="Server" value={translateMessage(warning)} />
             ))}
           </StatsCard>
         )}

@@ -1,5 +1,4 @@
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { DiscordLook } from '@ValenceContracts/schemas/DiscordPresence';
 import type { BuildInfo } from '@ValenceClient/platform/Platform.types';
 import { theDiscordLogo } from '@ValenceClient/discord/theDiscordLogo';
@@ -10,13 +9,13 @@ const LISTENING = 2;
 
 const SHOWS_THE_DETAILS = 2;
 
-const VALENCE = say('common.valence');
+const VALENCE = t('common.valence');
 
-const BROWSING = say('desktop.main.aDiscordActivity.browsingLibraries');
+const BROWSING = t('desktop.main.aDiscordActivity.browsingLibraries');
 
 const ARTWORK_HOST = 'image.tmdb.org';
 
-const PAUSED = say('common.paused');
+const PAUSED = t('common.paused');
 
 const BETWEEN = ' · ';
 
@@ -82,7 +81,7 @@ type DiscordActivity = {
  * @returns What the badge says when somebody rests on it.
  */
 const theBadgeTextFor = (isPaused: boolean): string =>
-  isPaused ? say('common.paused') : say('common.playing');
+  isPaused ? t('common.paused') : t('common.playing');
 
 /**
  * Says how many other people are watching this together.
@@ -99,7 +98,7 @@ const theCompanyIn = (party: { id: string; size: number } | null): string | null
     return null;
   }
 
-  return sayCount('desktop.main.aDiscordActivity.withOthers', party.size - 1);
+  return t('desktop.main.aDiscordActivity.withOthers', { count: party.size - 1 });
 };
 
 /**
@@ -146,7 +145,7 @@ const theStateLine = (
     (isPaused
       ? said === null
         ? PAUSED
-        : say('desktop.main.aDiscordActivity.pausedLine', { line: said })
+        : t('desktop.main.aDiscordActivity.pausedLine', { line: said })
       : said) ?? undefined
   );
 };
@@ -267,7 +266,7 @@ const aDiscordActivity = (
   const { look } = playing;
   const logo = theDiscordLogo(look, build?.isADevBuild === true);
   const named =
-    build === null ? VALENCE : say('screens.adminPage.valenceVersion', { version: build.version });
+    build === null ? VALENCE : t('screens.adminPage.valenceVersion', { version: build.version });
 
   if (playing.kind === 'browsing') {
     return {
@@ -321,7 +320,7 @@ const aDiscordActivity = (
 
   const episode =
     typeof playing.season === 'number' && typeof playing.episode === 'number'
-      ? say('desktop.main.aDiscordActivity.seriesSeasonEpisodeEpisode', {
+      ? t('desktop.main.aDiscordActivity.seriesSeasonEpisodeEpisode', {
           season: playing.season.toString(),
           episode: playing.episode.toString(),
         })
@@ -331,7 +330,7 @@ const aDiscordActivity = (
     playing.tmdbId === null || !look.showsTmdbLink
       ? null
       : {
-          label: say('desktop.main.aDiscordActivity.viewOnTMDB'),
+          label: t('desktop.main.aDiscordActivity.viewOnTMDB'),
           url: `https://www.themoviedb.org/${playing.isSeries ? 'tv' : 'movie'}/${playing.tmdbId}`,
         };
 

@@ -1,6 +1,6 @@
 import { formatCalendarDate } from '@ValenceCore/functions/formatCalendarDate';
 import type { Person } from '@ValenceContracts/schemas/Person';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * When and where somebody in a cast was born, as one line beneath their name on a phone or a
@@ -13,7 +13,7 @@ const describeBirthLine = (person: Pick<Person, 'bornOn' | 'bornIn'>): string | 
   const parts = [
     person.bornOn === null
       ? null
-      : say('common.bornBornOn', { bornOn: formatCalendarDate(person.bornOn) }),
+      : t('common.bornBornOn', { bornOn: formatCalendarDate(person.bornOn) }),
     person.bornIn,
   ].filter((part) => part !== null);
 

@@ -3,8 +3,7 @@ import { InfoHeading } from '@ValenceUI/InfoHeading';
 import { InfoRow } from '@ValenceUI/InfoRow';
 import { bookQueries } from '@ValenceClient/query/bookQueries';
 import type { BookFactsProps } from './BookFacts.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What a book or audiobook library knows of the book a file is, or is a part of: who wrote it and
@@ -28,35 +27,35 @@ const BookFacts = ({ bookId, fileName }: BookFactsProps) => {
   return (
     <section className="flex flex-col">
       <InfoHeading>
-        {book.layout === 'audio' ? say('common.audiobook') : say('common.book')}
+        {book.layout === 'audio' ? t('common.audiobook') : t('common.book')}
       </InfoHeading>
       {book.authors === null || book.authors.length === 0 ? null : (
-        <InfoRow label={say('screens.bookLibrary.author')}>{book.authors.join(', ')}</InfoRow>
+        <InfoRow label={t('screens.bookLibrary.author')}>{book.authors.join(', ')}</InfoRow>
       )}
       {narrators.length === 0 ? null : (
-        <InfoRow label={say('screens.adminArea.fileStreams.narrator')}>
+        <InfoRow label={t('screens.adminArea.fileStreams.narrator')}>
           {narrators.join(', ')}
         </InfoRow>
       )}
       {book.series === null || book.series === undefined ? null : (
-        <InfoRow label={say('common.series')}>
+        <InfoRow label={t('common.series')}>
           {book.series.position === null
             ? book.series.name
-            : say('screens.adminArea.fileStreams.seriesAndPosition', {
+            : t('screens.adminArea.fileStreams.seriesAndPosition', {
                 series: book.series.name,
                 position: book.series.position.toString(),
               })}
         </InfoRow>
       )}
       {book.year === null ? null : (
-        <InfoRow label={say('common.year')}>{book.year.toString()}</InfoRow>
+        <InfoRow label={t('common.year')}>{book.year.toString()}</InfoRow>
       )}
       {format === null ? null : (
-        <InfoRow label={say('screens.adminArea.webhookFields.shape')}>{format}</InfoRow>
+        <InfoRow label={t('screens.adminArea.webhookFields.shape')}>{format}</InfoRow>
       )}
       {book.chapterCount === 0 ? null : (
-        <InfoRow label={say('common.chapters')}>
-          {sayCount('common.count.chapters', book.chapterCount)}
+        <InfoRow label={t('common.chapters')}>
+          {t('common.count.chapters', { count: book.chapterCount })}
         </InfoRow>
       )}
     </section>

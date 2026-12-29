@@ -4,16 +4,15 @@ import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import { chooseFromTheMenu } from '@ValenceMobile/testing/chooseFromTheMenu';
 import { theMenu } from '@ValenceMobile/testing/theMenu';
 import { theMenuChoices } from '@ValenceMobile/testing/theMenuChoices';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { ADurationWheels } from './ADurationWheels';
 
-const HOURS = say('screens.adminArea.addTriggerDialog.hours');
+const HOURS = t('screens.adminArea.addTriggerDialog.hours');
 
-const MINUTES = say('screens.adminArea.addTriggerDialog.minutes');
+const MINUTES = t('screens.adminArea.addTriggerDialog.minutes');
 
 const EVERY_FIVE = Array.from({ length: 12 }, (_, at) =>
-  sayCount('common.count.minutesShort', at * 5),
+  t('common.count.minutesShort', { count: at * 5 }),
 );
 
 describe('ADurationWheels', () => {
@@ -21,9 +20,9 @@ describe('ADurationWheels', () => {
     await render(<ADurationWheels minutes={90} mostHours={2} onChange={jest.fn()} />);
 
     expect(theMenuChoices(HOURS)).toEqual([
-      sayCount('common.count.hoursShort', 0),
-      sayCount('common.count.hoursShort', 1),
-      sayCount('common.count.hoursShort', 2),
+      t('common.count.hoursShort', { count: 0 }),
+      t('common.count.hoursShort', { count: 1 }),
+      t('common.count.hoursShort', { count: 2 }),
     ]);
     expect(theMenuChoices(MINUTES)).toEqual(EVERY_FIVE);
   });
@@ -44,7 +43,7 @@ describe('ADurationWheels', () => {
   it('offers only 0 min beside the most hours', async () => {
     await render(<ADurationWheels minutes={120} mostHours={2} onChange={jest.fn()} />);
 
-    expect(theMenuChoices(MINUTES)).toEqual([sayCount('common.count.minutesShort', 0)]);
+    expect(theMenuChoices(MINUTES)).toEqual([t('common.count.minutesShort', { count: 0 })]);
   });
 
   it('says the length chosen on either wheel, in minutes', async () => {
@@ -103,8 +102,8 @@ describe('ADurationWheels', () => {
       const drawn = await render(
         <ADurationWheels minutes={90} mostHours={12} onChange={onChange} />,
       );
-      const fewer = drawn.getByRole('button', { name: say('phone.theScreenTime.fiveMinutesLess') });
-      const more = drawn.getByRole('button', { name: say('phone.theScreenTime.fiveMinutesMore') });
+      const fewer = drawn.getByRole('button', { name: t('phone.theScreenTime.fiveMinutesLess') });
+      const more = drawn.getByRole('button', { name: t('phone.theScreenTime.fiveMinutesMore') });
 
       await userEvent.press(fewer);
 
@@ -118,7 +117,7 @@ describe('ADurationWheels', () => {
     it('steps no lower than five minutes and no higher than the most hours', async () => {
       const onChange = jest.fn();
       const drawn = await render(<ADurationWheels minutes={5} mostHours={1} onChange={onChange} />);
-      const fewer = drawn.getByRole('button', { name: say('phone.theScreenTime.fiveMinutesLess') });
+      const fewer = drawn.getByRole('button', { name: t('phone.theScreenTime.fiveMinutesLess') });
 
       await userEvent.press(fewer);
 
@@ -126,7 +125,7 @@ describe('ADurationWheels', () => {
 
       await drawn.rerender(<ADurationWheels minutes={60} mostHours={1} onChange={onChange} />);
 
-      const more = drawn.getByRole('button', { name: say('phone.theScreenTime.fiveMinutesMore') });
+      const more = drawn.getByRole('button', { name: t('phone.theScreenTime.fiveMinutesMore') });
 
       await userEvent.press(more);
 

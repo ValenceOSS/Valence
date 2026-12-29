@@ -13,8 +13,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { APodcastProps } from './APodcast.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A podcast's page, laid out as an album's is: its artwork, who makes it and how many episodes it
@@ -42,7 +41,7 @@ const APodcast = ({ showKey, onBack }: APodcastProps) => {
   if (read.data === undefined) {
     return (
       <Screen centres onBack={onBack}>
-        <ANothingHere of={Podcast} title={say('common.thatPodcastCouldNotBeRead')} />
+        <ANothingHere of={Podcast} title={t('common.thatPodcastCouldNotBeRead')} />
       </Screen>
     );
   }
@@ -70,8 +69,8 @@ const APodcast = ({ showKey, onBack }: APodcastProps) => {
       }}
     >
       <AMusicHead
-        kind={say('common.podcast')}
-        detail={[show.author, sayCount('common.count.episodes', episodes.length)]
+        kind={t('common.podcast')}
+        detail={[show.author, t('common.count.episodes', { count: episodes.length })]
           .filter((part) => part !== null)
           .join(' · ')}
         canPlay={next !== undefined}
@@ -104,7 +103,7 @@ const APodcast = ({ showKey, onBack }: APodcastProps) => {
             });
           }}
         >
-          {isFollowed ? say('common.following') : say('common.follow')}
+          {isFollowed ? t('common.following') : t('common.follow')}
         </Button>
       </AMusicHead>
     </AMusicScreen>

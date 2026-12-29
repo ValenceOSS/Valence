@@ -29,7 +29,7 @@ import {
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { FramePictureDialog } from '@ValenceScreens/components/FramePictureDialog/FramePictureDialog';
 import type { StationIconDialogProps } from './StationIconDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PICTURES = 'image/jpeg,image/png,image/webp,image/avif,image/gif';
 
@@ -75,14 +75,14 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
     setAddress('');
     setPicked(null);
     void cache.invalidateQueries({ queryKey: radioQueries.key });
-    worked(say('screens.radio.nameHasANewIcon', { name: station.name }));
+    worked(t('screens.radio.nameHasANewIcon', { name: station.name }));
     onClose();
   };
 
   return (
     <>
       <Dialog
-        label={say('screens.radio.changeIcon')}
+        label={t('screens.radio.changeIcon')}
         open={isOpen}
         onOpenChange={(open) => {
           if (!open) {
@@ -92,9 +92,9 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
         focusFirst
       >
         <DialogHeader>
-          <DialogTitle>{say('screens.radio.changeIcon')}</DialogTitle>
+          <DialogTitle>{t('screens.radio.changeIcon')}</DialogTitle>
           <DialogSubtitle>
-            {say('screens.radio.changeIconDetail', { name: station.name })}
+            {t('screens.radio.changeIconDetail', { name: station.name })}
           </DialogSubtitle>
         </DialogHeader>
 
@@ -117,7 +117,7 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
 
             {isAdmin ? (
               <ToggleGroup
-                label={say('screens.radio.whoTheIconIsFor')}
+                label={t('screens.radio.whoTheIconIsFor')}
                 fill
                 value={scope}
                 onValueChange={(id) => {
@@ -125,9 +125,9 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
                 }}
               >
                 <Toggle value="everyone">
-                  {say('screens.adminArea.contentRatingField.forEveryone')}
+                  {t('screens.adminArea.contentRatingField.forEveryone')}
                 </Toggle>
-                <Toggle value="mine">{say('screens.radio.justForMe')}</Toggle>
+                <Toggle value="mine">{t('screens.radio.justForMe')}</Toggle>
               </ToggleGroup>
             ) : null}
 
@@ -141,10 +141,10 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
                 setFraming(files[0] ?? null);
               }}
             >
-              {say('screens.accountsPanel.accountAvatarPicker.uploadAPicture')}
+              {t('screens.accountsPanel.accountAvatarPicker.uploadAPicture')}
             </FileInput>
 
-            <Field label={say('screens.radio.imageAddress')}>
+            <Field label={t('screens.radio.imageAddress')}>
               <Input
                 type="url"
                 value={address}
@@ -170,13 +170,13 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
                   void resetStationIcon(station.key, station.iconScope ?? scope).then(finish);
                 }}
               >
-                {say('screens.adminArea.customMessageCard.resetToDefault')}
+                {t('screens.adminArea.customMessageCard.resetToDefault')}
               </Button>
             ) : undefined
           }
-          dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
           confirm={{
-            label: say('screens.radio.saveIcon'),
+            label: t('screens.radio.saveIcon'),
             disabled: picked === null && !isWeb,
             loading: isSaving,
             onChoose: () => {
@@ -198,7 +198,7 @@ const StationIconDialog = ({ station, isOpen, onClose }: StationIconDialogProps)
 
               void giveStationIconAddress(station.key, address.trim(), scope).then((isGiven) => {
                 if (!isGiven) {
-                  failed(say('common.thatCouldNotBeSavedTryAgain'));
+                  failed(t('common.thatCouldNotBeSavedTryAgain'));
                 }
 
                 finish(isGiven);

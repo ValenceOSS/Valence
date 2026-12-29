@@ -17,6 +17,6 @@ describe('refusalOf', () => {
       'sourceNotSetUp',
       'sourceUnreachable',
     ]);
-    expect(refused.every((one) => one.said.message.includes('Example files'))).toBe(true);
+    expect(refused.every((one) => one.translatable.message.includes('Example files'))).toBe(true);
   });
 });

@@ -7,7 +7,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { AnArtCardProps } from './AnArtCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const RATIO = 9 / 16;
 
@@ -122,7 +122,7 @@ const AnArtCard = ({
 
       {watched > 0 && watched < 1 ? (
         <View style={styles.howFar}>
-          <HowFar fraction={watched} label={say('common.howFarThroughTitle', { title })} />
+          <HowFar fraction={watched} label={t('common.howFarThroughTitle', { title })} />
         </View>
       ) : null}
     </View>

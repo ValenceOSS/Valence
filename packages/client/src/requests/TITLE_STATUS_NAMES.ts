@@ -1,15 +1,15 @@
 import type { TitleStatus } from '@ValenceContracts/schemas/AdminCatalogue';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TITLE_STATUS_NAMES: Readonly<Record<TitleStatus, string>> = {
-  library: say('common.available'),
-  downloading: say('common.downloading'),
-  queued: say('common.waiting'),
-  missing: say('common.notFound'),
-  toApprove: say('client.requests.titleStatusNames.toApprove'),
-  failed: say('common.failed'),
-  gone: say('client.requests.titleStatusNames.filesMissing'),
-  notFollowed: say('client.requests.titleStatusNames.notFollowed'),
+  library: t('common.available'),
+  downloading: t('common.downloading'),
+  queued: t('common.waiting'),
+  missing: t('common.notFound'),
+  toApprove: t('client.requests.titleStatusNames.toApprove'),
+  failed: t('common.failed'),
+  gone: t('client.requests.titleStatusNames.filesMissing'),
+  notFollowed: t('client.requests.titleStatusNames.notFollowed'),
 };
 
 export { TITLE_STATUS_NAMES };

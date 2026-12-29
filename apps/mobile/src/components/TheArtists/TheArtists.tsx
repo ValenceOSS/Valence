@@ -12,12 +12,12 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheArtistsProps } from './TheArtists.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const WHICH = [
-  { id: 'all', label: say('common.everyone') },
-  { id: 'followed', label: say('common.following') },
+  { id: 'all', label: t('common.everyone') },
+  { id: 'followed', label: t('common.following') },
 ] as const;
 
 const ACROSS = 2;
@@ -40,9 +40,9 @@ const TheArtists = ({ onArtist, onBack }: TheArtistsProps) => {
       across={ACROSS}
       header={
         <>
-          <Words size="title">{say('common.artists')}</Words>
+          <Words size="title">{t('common.artists')}</Words>
           <SegmentedRow
-            label={say('common.whichArtistsToShow')}
+            label={t('common.whichArtistsToShow')}
             items={WHICH}
             value={isFollowedOnly ? 'followed' : 'all'}
             onSelect={(id) => {
@@ -51,20 +51,20 @@ const TheArtists = ({ onArtist, onBack }: TheArtistsProps) => {
           />
           {artists.isPending ? <ASpinner colour={colours.textMuted} /> : null}
           {artists.isError ? (
-            <Words tone="danger">{say('common.yourArtistsCouldNotBeRead')}</Words>
+            <Words tone="danger">{t('common.yourArtistsCouldNotBeRead')}</Words>
           ) : null}
           {artists.isSuccess && artists.data.length === 0 ? (
             isFollowedOnly ? (
               <ANothingHere
                 of={User}
-                title={say('common.notFollowingAnybodyYet')}
-                detail={say('common.followAnArtistFromTheirPage')}
+                title={t('common.notFollowingAnybodyYet')}
+                detail={t('common.followAnArtistFromTheirPage')}
               />
             ) : (
               <ANothingHere
                 of={User}
-                title={say('common.noArtistsYet')}
-                detail={say('common.onceAMusicLibraryHasBeen2')}
+                title={t('common.noArtistsYet')}
+                detail={t('common.onceAMusicLibraryHasBeen2')}
               />
             )
           ) : null}

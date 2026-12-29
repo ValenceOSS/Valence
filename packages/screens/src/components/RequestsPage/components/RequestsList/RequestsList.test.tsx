@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -217,7 +217,7 @@ describe('RequestsList', () => {
         ...MINE,
         approval: 'refused',
         state: 'awaitingApproval',
-        refusedBecause: sayVerbatim('There is no room for it'),
+        refusedBecause: verbatimMessage('There is no room for it'),
       },
     ]);
 

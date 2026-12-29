@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { TomatoMark } from '@ValenceTv/components/TomatoMark/TomatoMark';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { DetailsRowProps } from './DetailsRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
@@ -21,7 +21,7 @@ const DetailsRow = ({ details }: DetailsRowProps) => {
 
   return (
     <View style={styles.section}>
-      <Text style={styles.heading}>{say('common.details')}</Text>
+      <Text style={styles.heading}>{t('common.details')}</Text>
 
       <View style={styles.facts}>
         {details.map((detail) => (

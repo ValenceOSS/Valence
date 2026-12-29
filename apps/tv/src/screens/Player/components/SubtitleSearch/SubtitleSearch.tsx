@@ -9,7 +9,7 @@ import { describeFoundSubtitle } from '@ValenceClient/library/describeFoundSubti
 import { useSubtitleSearch } from '@ValenceClient/library/useSubtitleSearch';
 import { languageName } from '@ValenceClient/playback/languageName';
 import type { SubtitleSearchProps } from './SubtitleSearch.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
@@ -35,7 +35,7 @@ const SubtitleSearch = ({ mediaId, tracks, onFound }: SubtitleSearchProps) => {
 
   if (isChoosingLanguage) {
     return (
-      <SidePanel title={say('common.language')}>
+      <SidePanel title={t('common.language')}>
         {search.languages.map((one) => (
           <ActionRow
             key={one.code}
@@ -53,9 +53,9 @@ const SubtitleSearch = ({ mediaId, tracks, onFound }: SubtitleSearchProps) => {
   }
 
   return (
-    <SidePanel title={say('screens.findSubtitlesDialog.findSubtitles')}>
+    <SidePanel title={t('screens.findSubtitlesDialog.findSubtitles')}>
       <ActionRow
-        label={say('common.language')}
+        label={t('common.language')}
         detail={languageName(search.language)}
         hasPreferredFocus
         onPress={() => {
@@ -66,10 +66,10 @@ const SubtitleSearch = ({ mediaId, tracks, onFound }: SubtitleSearchProps) => {
       {found.isError ? (
         <>
           <Text style={styles.note}>
-            {say('screens.findSubtitlesDialog.theSubtitleSitesCouldNotBe')}
+            {t('screens.findSubtitlesDialog.theSubtitleSitesCouldNotBe')}
           </Text>
           <ActionRow
-            label={say('common.tryAgain')}
+            label={t('common.tryAgain')}
             onPress={() => {
               void found.refetch();
             }}
@@ -78,13 +78,13 @@ const SubtitleSearch = ({ mediaId, tracks, onFound }: SubtitleSearchProps) => {
       ) : found.data === undefined ? (
         <View style={styles.waiting}>
           <ActivityIndicator color={tokens.colours.muted} />
-          <Text style={styles.waitingWords}>{say('screens.findSubtitlesDialog.looking')}</Text>
+          <Text style={styles.waitingWords}>{t('screens.findSubtitlesDialog.looking')}</Text>
         </View>
       ) : !found.data.isSetUp ? (
-        <Text style={styles.note}>{say('screens.findSubtitlesDialog.noSubtitleSiteIsSetUp')}</Text>
+        <Text style={styles.note}>{t('screens.findSubtitlesDialog.noSubtitleSiteIsSetUp')}</Text>
       ) : found.data.subtitles.length === 0 ? (
         <Text style={styles.note}>
-          {say('screens.findSubtitlesDialog.nothingWasFoundInThatLanguage')}
+          {t('screens.findSubtitlesDialog.nothingWasFoundInThatLanguage')}
         </Text>
       ) : (
         found.data.subtitles.map((subtitle) => {
@@ -95,7 +95,7 @@ const SubtitleSearch = ({ mediaId, tracks, onFound }: SubtitleSearchProps) => {
               key={key}
               label={subtitle.name}
               detail={
-                search.taking === key ? say('common.inProgress') : describeFoundSubtitle(subtitle)
+                search.taking === key ? t('common.inProgress') : describeFoundSubtitle(subtitle)
               }
               isDisabled={search.taking !== null}
               onPress={() => {

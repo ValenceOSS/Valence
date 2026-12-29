@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { Hono } from 'hono';
 import { describe, expect, it } from 'vitest';
 import {
@@ -78,7 +78,7 @@ const DETAIL = {
  */
 const fetchRelease = (url: string) => {
   if (url === 'gone') {
-    return Promise.reject(new IndexerFailure(sayVerbatim('The site returned 410')));
+    return Promise.reject(new IndexerFailure(verbatimMessage('The site returned 410')));
   }
 
   if (url === 'broken') {

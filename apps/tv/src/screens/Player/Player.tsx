@@ -77,7 +77,7 @@ import { roomPlayerOfExpo } from '@ValenceNative/party/roomPlayerOfExpo';
 import { presenceHealthOfExpo } from '@ValenceNative/playback/presenceHealthOfExpo';
 import { useFollowTheRoom } from '@ValenceClient/party/useFollowTheRoom';
 import { usePartyPlayback } from '@ValenceClient/party/usePartyPlayback';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { useAskableAlong } from '@ValenceClient/party/useAskableAlong';
 import type { HWEvent } from 'react-native';
@@ -101,7 +101,6 @@ import type { CaptionChoiceSet } from '@ValenceClient/playback/captionChoices';
 import { useCaptionStyle } from '@ValenceClient/playback/useCaptionStyle';
 import { SUBTITLE_NUDGES } from '@ValenceClient/playback/SUBTITLE_NUDGES';
 import { describeSubtitleOffset } from '@ValenceClient/playback/describeSubtitleOffset';
-import { say } from '@ValenceI18n/say';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { whatToConvertNext } from '@ValenceClient/playback/whatToConvertNext';
 import type { Converted } from '@ValenceContracts/schemas/Converted';
@@ -152,7 +151,7 @@ const BACK_RESTARTS_AFTER = 5;
  * @returns Its name.
  */
 const speedLabelOf = (speed: number): string =>
-  speed === 1 ? say('common.normal') : `${speed.toString()}×`;
+  speed === 1 ? t('common.normal') : `${speed.toString()}×`;
 
 /**
  * The quality a television asks for first: the one somebody chose, or the whole film where they
@@ -174,7 +173,7 @@ const qualityToBeginWith = (): QualityPreference => {
  */
 const qualityLabelOf = (quality: QualityPreference): string =>
   quality === 'original'
-    ? say('common.original')
+    ? t('common.original')
     : (QUALITY_STEPS.find((step) => step.id === quality)?.label ?? quality);
 
 /**
@@ -537,7 +536,7 @@ const Player = ({
   const episodeLine =
     summary === null || typeof summary.seriesTitle !== 'string'
       ? null
-      : say('tv.player.sValueEValue2Title', {
+      : t('tv.player.sValueEValue2Title', {
           value: (summary.seasonNumber ?? 1).toString(),
           value2: describeEpisodeNumbers(summary.episodeNumber ?? 1, summary.episodeNumberEnd),
           title: summary.title,
@@ -1005,7 +1004,7 @@ const Player = ({
   );
 
   const subtitleChoices = [
-    { id: SUBTITLES_OFF, label: say('common.off') },
+    { id: SUBTITLES_OFF, label: t('common.off') },
     ...textTracks.map((track) => ({ id: track.id, label: track.label })),
   ];
   const audioChoices = (detail.data?.audioStreams ?? []).map((stream, place) => ({
@@ -1019,11 +1018,11 @@ const Player = ({
       id: 'original',
       label:
         detail.data === undefined || detail.data === null
-          ? say('common.original')
+          ? t('common.original')
           : originalLabel(detail.data),
       ...(sharpest === null ? {} : { short: sharpest.label }),
       ...(sharpest !== null && isAboveQuality(sharpest.id, qualityLimit)
-        ? { detail: say('common.aboveYourLimit'), isDisabled: true }
+        ? { detail: t('common.aboveYourLimit'), isDisabled: true }
         : {}),
     },
     ...QUALITY_STEPS.filter(
@@ -1032,7 +1031,7 @@ const Player = ({
       const isNoSmaller = stepsSavingNothing.includes(step.id);
       const isAbove = isAboveQuality(step.id, qualityLimit);
       const said = isAbove
-        ? say('common.aboveYourLimit')
+        ? t('common.aboveYourLimit')
         : qualityStepDetail({ cost: stepCosts[step.id], isNoSmaller });
 
       return {
@@ -1333,7 +1332,7 @@ const Player = ({
 
       {isReconnecting ? (
         <View style={styles.said} pointerEvents="none" accessibilityLiveRegion="polite">
-          <Text style={styles.saying}>{say('client.playback.playbackProblems.reconnecting')}</Text>
+          <Text style={styles.saying}>{t('client.playback.playbackProblems.reconnecting')}</Text>
         </View>
       ) : null}
 
@@ -1398,9 +1397,9 @@ const Player = ({
 
       {skippedIntro === null || isAnythingOpen || isOfferingNext ? null : (
         <View style={styles.skip}>
-          <Text style={styles.skipped}>{say('common.introSkipped')}</Text>
+          <Text style={styles.skipped}>{t('common.introSkipped')}</Text>
           <Button
-            label={say('common.watchTheIntro')}
+            label={t('common.watchTheIntro')}
             icon={Undo}
             variant="secondary"
             size="md"
@@ -1461,13 +1460,13 @@ const Player = ({
       {menu === 'settings' ? (
         <SettingsMenu
           settings={[
-            { id: 'quality', label: say('common.quality'), value: qualityLabelOf(quality) },
+            { id: 'quality', label: t('common.quality'), value: qualityLabelOf(quality) },
             ...(chosenAudio === undefined
               ? []
               : [
                   {
                     id: 'audio',
-                    label: say('common.audio'),
+                    label: t('common.audio'),
                     value: describeAudioTrack(
                       chosenAudio,
                       (detail.data?.audioStreams.indexOf(chosenAudio) ?? 0) + 1,
@@ -1476,30 +1475,30 @@ const Player = ({
                 ]),
             {
               id: 'subtitles',
-              label: say('common.subtitles'),
-              value: textTracks.find((track) => track.id === subtitles)?.label ?? say('common.off'),
+              label: t('common.subtitles'),
+              value: textTracks.find((track) => track.id === subtitles)?.label ?? t('common.off'),
             },
             ...(subtitles === SUBTITLES_OFF
               ? []
               : [
                   {
                     id: 'timing',
-                    label: say('common.subtitleTiming'),
+                    label: t('common.subtitleTiming'),
                     value: describeSubtitleOffset(subtitleOffset),
                   },
                   {
                     id: 'captions',
-                    label: say('common.captionSettings'),
-                    value: say('common.percent', { value: captions.style.fontScale.toString() }),
+                    label: t('common.captionSettings'),
+                    value: t('common.percent', { value: captions.style.fontScale.toString() }),
                   },
                 ]),
-            { id: 'speed', label: say('common.speed'), value: speedLabelOf(speed) },
+            { id: 'speed', label: t('common.speed'), value: speedLabelOf(speed) },
             ...(episodes.length < 2 || summary === null
               ? []
               : [
                   {
                     id: 'episodes',
-                    label: say('common.episodes'),
+                    label: t('common.episodes'),
                     value: placeOfEpisode(summary),
                   },
                 ]),
@@ -1508,20 +1507,19 @@ const Player = ({
               : [
                   {
                     id: 'party',
-                    label: say('common.partyMenu.watchParty'),
+                    label: t('common.partyMenu.watchParty'),
                     value:
                       watchParty.party?.kind === 'watch'
-                        ? sayCount(
-                            'common.partyPanel.countInTheParty',
-                            watchParty.party.members.length,
-                          )
-                        : say('common.off'),
+                        ? t('common.partyPanel.countInTheParty', {
+                            count: watchParty.party.members.length,
+                          })
+                        : t('common.off'),
                   },
                 ]),
             {
               id: 'stats',
-              label: say('common.statsForNerds'),
-              value: isShowingStats ? say('common.on') : say('common.off'),
+              label: t('common.statsForNerds'),
+              value: isShowingStats ? t('common.on') : t('common.off'),
             },
           ]}
           cameFrom={cameFrom}
@@ -1574,7 +1572,7 @@ const Player = ({
 
       {menu === 'timing' ? (
         <TrackMenu
-          title={say('common.subtitleTiming')}
+          title={t('common.subtitleTiming')}
           chosen={subtitleOffset.toString()}
           choices={SUBTITLE_NUDGES.map((nudge) => ({
             id: nudge.toString(),
@@ -1589,7 +1587,7 @@ const Player = ({
 
       {menu === 'captions' ? (
         <SettingsMenu
-          title={say('common.captionSettings')}
+          title={t('common.captionSettings')}
           settings={captionChoices(captions.style).map((set) => ({
             id: set.id,
             label: set.heading,
@@ -1625,7 +1623,7 @@ const Player = ({
 
       {menu === 'episodes' ? (
         <TrackMenu
-          title={say('common.episodes')}
+          title={t('common.episodes')}
           chosen={mediaId}
           choices={episodes.map((episode) => ({
             id: episode.id,
@@ -1648,7 +1646,7 @@ const Player = ({
 
       {menu === 'speed' ? (
         <TrackMenu
-          title={say('common.speed')}
+          title={t('common.speed')}
           chosen={speed.toString()}
           choices={speedChoices}
           onChoose={(id) => {
@@ -1660,7 +1658,7 @@ const Player = ({
 
       {menu === 'subtitles' ? (
         <TrackMenu
-          title={say('common.subtitles')}
+          title={t('common.subtitles')}
           chosen={subtitles}
           choices={
             mayFindSubtitles
@@ -1668,7 +1666,7 @@ const Player = ({
                   ...subtitleChoices,
                   {
                     id: FIND_SUBTITLES,
-                    label: say('screens.videoPlayer.playerControls.findSubtitles'),
+                    label: t('screens.videoPlayer.playerControls.findSubtitles'),
                   },
                 ]
               : subtitleChoices
@@ -1707,7 +1705,7 @@ const Player = ({
 
       {menu === 'quality' ? (
         <TrackMenu
-          title={say('common.quality')}
+          title={t('common.quality')}
           chosen={quality}
           choices={qualityChoices}
           onChoose={(id) => {
@@ -1719,7 +1717,7 @@ const Player = ({
 
       {menu === 'audio' && detail.data !== undefined && detail.data !== null ? (
         <TrackMenu
-          title={say('common.audio')}
+          title={t('common.audio')}
           chosen={String(chosenAudio?.index ?? '')}
           choices={audioChoices}
           onChoose={(id) => {

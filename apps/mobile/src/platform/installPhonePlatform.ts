@@ -16,7 +16,7 @@ import { thePhonesHeldFiles } from '@ValenceMobile/platform/thePhonesHeldFiles';
 import { thePhonesListeningFiles } from '@ValenceMobile/platform/thePhonesListeningFiles';
 import { theServerThisPhoneWatches } from '@ValenceMobile/platform/theServerThisPhoneWatches';
 import { thisPhonesId } from '@ValenceMobile/platform/thisPhonesId';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PICK_UP_DOWNLOADS_AFTER = 3000;
 
@@ -65,7 +65,7 @@ const installPhonePlatform = (held: Map<string, string>): void => {
     listeningAudio: thePhonesListeningAudio,
     passkeys: () => ({
       kind: 'none',
-      why: say('phone.platform.installPhonePlatform.addAPasskeyFromValenceOn'),
+      why: t('phone.platform.installPhonePlatform.addAPasskeyFromValenceOn'),
     }),
   });
   setTimeout(theKeptListening, PICK_UP_DOWNLOADS_AFTER);

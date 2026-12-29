@@ -2,13 +2,13 @@ import { nameTheClient } from '@ValenceCore/functions/nameTheClient';
 import { nameTheDevice } from '@ValenceCore/functions/nameTheDevice';
 import type { RequestDevice } from '@ValenceServer/devices/deviceOfRequest';
 import type { WebhookOccurrence } from '@ValenceServer/events/EventBus';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SIGN_IN_PATH = '/sign-in';
 
 const DEVICE_TOKEN_PATH = '/device/token';
 
-const REFUSED = say('server.auth.describeSignInAttempt.thoseDetailsWereNotAccepted');
+const REFUSED = t('server.auth.describeSignInAttempt.thoseDetailsWereNotAccepted');
 
 type SignInAttempt = {
   path: string;
@@ -70,7 +70,7 @@ const describeSignInAttempt = (
     event: 'auth.failed',
     data: {
       identifier:
-        attempt.identifier ?? say('server.auth.describeSignInAttempt.somebodyWhoGaveNoAddress'),
+        attempt.identifier ?? t('server.auth.describeSignInAttempt.somebodyWhoGaveNoAddress'),
       deviceLabel,
       clientLabel,
       address: attempt.address,

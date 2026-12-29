@@ -9,7 +9,7 @@ import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { isPlayingFrom } from '@ValenceScreens/music/isPlayingFrom';
 import type { MixShelfProps } from './MixShelf.types';
 import type { MusicMixSummary } from '@ValenceContracts/schemas/MusicMix';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Whether a mix holds songs the library does not have, as well as some it does.
@@ -51,7 +51,7 @@ const MixShelf = ({ heading, about, mixes }: MixShelfProps) => {
             isTitleShown={false}
             detail={
               reachesBeyond(mix)
-                ? say('screens.mixShelf.detailOwnedOfCount', {
+                ? t('screens.mixShelf.detailOwnedOfCount', {
                     detail: mix.detail,
                     owned: (mix.ownedCount ?? 0).toString(),
                     count: mix.trackCount.toString(),

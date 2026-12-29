@@ -3,7 +3,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { isAbsolute, join, resolve, sep } from 'node:path';
 import { z } from 'zod';
 import { safeFileName } from '@ValenceCore/functions/safeFileName';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { DownloadClientFailure } from '@ValenceRequests/downloads/DownloadClientFailure';
 import type {
   ClientItem,
@@ -56,7 +56,9 @@ const createDirectAdapter = ({
   const root = (): string => {
     if (!isAbsolute(client.localPath)) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.pluginAdapter.clientHasNoFolderToSave', { client: client.name }),
+        toMessage('requests.downloads.pluginAdapter.clientHasNoFolderToSave', {
+          client: client.name,
+        }),
       );
     }
 
@@ -120,7 +122,7 @@ const createDirectAdapter = ({
       return {
         ...base,
         state: 'failed',
-        problem: saying('requests.downloads.pluginAdapter.clientCannotSaveThisDownloadInside', {
+        problem: toMessage('requests.downloads.pluginAdapter.clientCannotSaveThisDownloadInside', {
           client: client.name,
         }),
         progress: 0,
@@ -201,7 +203,7 @@ const createDirectAdapter = ({
     add: async (file, _title, category) => {
       if (file.kind !== 'link') {
         throw new DownloadClientFailure(
-          saying('requests.downloads.directAdapter.nameOnlyTakesDirectDownloads', {
+          toMessage('requests.downloads.directAdapter.nameOnlyTakesDirectDownloads', {
             name: client.name,
           }),
         );
@@ -238,7 +240,7 @@ const createDirectAdapter = ({
     pause: () =>
       Promise.reject(
         new DownloadClientFailure(
-          saying('requests.downloads.pluginAdapter.clientCannotPauseADownload', {
+          toMessage('requests.downloads.pluginAdapter.clientCannotPauseADownload', {
             client: client.name,
           }),
         ),
@@ -247,7 +249,7 @@ const createDirectAdapter = ({
     resume: () =>
       Promise.reject(
         new DownloadClientFailure(
-          saying('requests.downloads.pluginAdapter.clientCannotPauseADownload', {
+          toMessage('requests.downloads.pluginAdapter.clientCannotPauseADownload', {
             client: client.name,
           }),
         ),

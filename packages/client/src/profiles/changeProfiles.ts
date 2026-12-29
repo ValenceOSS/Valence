@@ -1,5 +1,5 @@
 import { readRefusal } from '@ValenceClient/admin/readRefusal';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { profilesAddress } from './profilesAddress';
 
 /**
@@ -27,7 +27,7 @@ const changeProfiles = async (change: {
   }).catch(() => null);
 
   if (response === null) {
-    return say('common.valenceCouldNotBeReached');
+    return t('common.valenceCouldNotBeReached');
   }
 
   return (await readRefusal(response))?.message ?? null;

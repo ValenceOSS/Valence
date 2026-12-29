@@ -12,7 +12,7 @@ import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { usePlaylistFolderEditing } from '@ValenceScreens/music/usePlaylistFolderEditing';
 import type { PlaylistFolder } from '@ValenceContracts/schemas/PlaylistFolder';
 import type { PlaylistFolderViewProps } from './PlaylistFolderView.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * One of somebody's folders of playlists, as a page: the way back up through the folders it sits
@@ -34,7 +34,7 @@ const PlaylistFolderView = ({ folderId }: PlaylistFolderViewProps) => {
     return (
       <div className={cn('pt-6', MUSIC_LANES.page)}>
         <Skeleton
-          label={say('screens.musicPage.playlistsView.readingYourPlaylists')}
+          label={t('screens.musicPage.playlistsView.readingYourPlaylists')}
           className="h-64 w-full"
         />
       </div>
@@ -44,7 +44,7 @@ const PlaylistFolderView = ({ folderId }: PlaylistFolderViewProps) => {
   if (here === null) {
     return (
       <p className={cn('pt-10 text-muted', MUSIC_LANES.page)}>
-        {say('error.music.noSuchPlaylistFolder')}
+        {t('error.music.noSuchPlaylistFolder')}
       </p>
     );
   }
@@ -68,15 +68,15 @@ const PlaylistFolderView = ({ folderId }: PlaylistFolderViewProps) => {
   const menu = (
     <div className="flex items-center gap-2">
       <GroupedMenu
-        label={say('screens.profileEditor.readProfileForm.new')}
+        label={t('screens.profileEditor.readProfileForm.new')}
         variant="secondary"
         icon={PlusIcon}
         groups={[editing.makingGroupFor(here.folder)]}
       >
-        {say('screens.profileEditor.readProfileForm.new')}
+        {t('screens.profileEditor.readProfileForm.new')}
       </GroupedMenu>
       <GroupedMenu
-        label={say('common.moreForName', { name: here.folder.name })}
+        label={t('common.moreForName', { name: here.folder.name })}
         icon={MoreHorizontalIcon}
         groups={editing.managingGroupsFor(here.folder, () => {
           open(
@@ -93,10 +93,10 @@ const PlaylistFolderView = ({ folderId }: PlaylistFolderViewProps) => {
   return (
     <div className="flex flex-col gap-4 pt-6 pb-12">
       <Breadcrumbs
-        label={say('common.playlists')}
+        label={t('common.playlists')}
         size="sm"
         crumbs={[
-          { value: 'playlists', label: say('common.playlists') },
+          { value: 'playlists', label: t('common.playlists') },
           ...trail.map((folder) => ({ value: folder.id, label: folder.name })),
           { value: here.folder.id, label: here.folder.name },
         ]}
@@ -113,7 +113,7 @@ const PlaylistFolderView = ({ folderId }: PlaylistFolderViewProps) => {
             {menu}
           </div>
           <p className="text-sm text-muted">
-            {say('screens.music.playlistFolders.nothingInThisFolderYet')}
+            {t('screens.music.playlistFolders.nothingInThisFolderYet')}
           </p>
         </section>
       ) : (

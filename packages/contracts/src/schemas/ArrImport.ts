@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { FulfilmentSchema, ProwlarrImportSchema } from './ArrApp';
 import { DownloadClientKindSchema } from './DownloadClient';
 import { LibraryKindSchema } from './Library';
@@ -61,7 +61,7 @@ const ArrImportedSourceSchema = z.object({
   name: z.string(),
   version: z.string().nullable(),
   foundThrough: z.string().nullable(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
 });
 
 const ARR_SECRET_FIELDS = ['password', 'apiKey'] as const;
@@ -81,7 +81,7 @@ const ArrImportClientSchema = z.object({
   url: z.string().nullable(),
   from: z.array(z.string()),
   standing: ArrImportStandingSchema,
-  notes: z.array(SaidSchema),
+  notes: z.array(MessageSchema),
 });
 
 const ArrImportIndexerSchema = z.object({
@@ -91,7 +91,7 @@ const ArrImportIndexerSchema = z.object({
   url: z.string().nullable(),
   from: z.array(z.string()),
   standing: ArrImportStandingSchema,
-  notes: z.array(SaidSchema),
+  notes: z.array(MessageSchema),
 });
 
 const ArrImportProwlarrSchema = z.object({
@@ -107,7 +107,7 @@ const ArrImportProfileSchema = z.object({
   kind: ProfileKindSchema,
   from: z.string(),
   standing: ArrImportStandingSchema,
-  notes: z.array(SaidSchema),
+  notes: z.array(MessageSchema),
 });
 
 const ArrImportLibraryPlanSchema = z.object({
@@ -186,7 +186,7 @@ const ArrImportAppliedSchema = z.object({
   prowlarr: ProwlarrImportSchema.nullable(),
   libraries: z.array(ArrLibrarySettingSchema),
   wanted: z.array(ArrWantedSchema),
-  problems: z.array(SaidSchema),
+  problems: z.array(MessageSchema),
 });
 
 const ArrWantedBatchSchema = z.object({ items: z.array(ArrWantedSchema).min(1).max(25) });
@@ -194,7 +194,7 @@ const ArrWantedBatchSchema = z.object({ items: z.array(ArrWantedSchema).min(1).m
 const ArrWantedOutcomeSchema = z.object({
   made: z.number().int().nonnegative(),
   already: z.number().int().nonnegative(),
-  failed: z.array(z.object({ key: z.string(), title: z.string(), problem: SaidSchema })),
+  failed: z.array(z.object({ key: z.string(), title: z.string(), problem: MessageSchema })),
 });
 
 type ArrImportSourceKind = z.infer<typeof ArrImportSourceKindSchema>;

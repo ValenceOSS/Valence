@@ -1,6 +1,6 @@
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { PluginHomeRows } from '@ValenceContracts/schemas/Plugin';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The rows plugins add to somebody's front page, each named after its plugin and holding only what
@@ -16,7 +16,7 @@ const rowsFromPlugins = (
 ): { id: string; title: string; items: MediaSummary[] }[] =>
   (rows ?? []).map((one) => ({
     id: `plugin:${one.pluginId}:${one.rowId}`,
-    title: say('client.library.useHomeRows.titleFromPluginName', {
+    title: t('client.library.useHomeRows.titleFromPluginName', {
       title: one.title,
       pluginName: one.pluginName,
     }),

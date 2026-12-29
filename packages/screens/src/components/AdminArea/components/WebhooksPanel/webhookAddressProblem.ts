@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Says what is wrong with an address typed for a webhook, before it is sent to the server.
@@ -10,12 +10,12 @@ const webhookAddressProblem = (address: string): string | null => {
   const typed = address.trim();
 
   if (typed === '') {
-    return say('screens.adminArea.webhooksPanel.pasteTheAddressToPostTo');
+    return t('screens.adminArea.webhooksPanel.pasteTheAddressToPostTo');
   }
 
   return URL.canParse(typed) && /^https?:$/u.test(new URL(typed).protocol)
     ? null
-    : say('screens.adminArea.webhooksPanel.thatIsntAWebAddressIt');
+    : t('screens.adminArea.webhooksPanel.thatIsntAWebAddressIt');
 };
 
 export { webhookAddressProblem };

@@ -1,7 +1,7 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const RANGES: Readonly<Record<string, string>> = {
-  DolbyVision: say('client.library.describeRange.dolbyVision'),
+  DolbyVision: t('client.library.describeRange.dolbyVision'),
   HDR10Plus: 'HDR10+',
   HDR10: 'HDR10',
   HLG: 'HLG',

@@ -11,7 +11,7 @@ import { SeeAllButton } from '@ValenceScreens/components/RequestsPage/components
 import { askingOf } from '@ValenceScreens/requests/askingOf';
 import type { CatalogueSearch, CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { DiscoverKind, DiscoverResultsProps } from './DiscoverResults.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What Discover's search found in the catalogues that is not on the server yet, a rail for each
@@ -64,7 +64,7 @@ const DiscoverResults = ({ query, kinds, onAsk, onSeeAll }: DiscoverResultsProps
   };
 
   if (found.isPending && found.count === 0) {
-    return <Spinner center="area" label={say('common.readingTheCatalogue')} />;
+    return <Spinner center="area" label={t('common.readingTheCatalogue')} />;
   }
 
   if (found.count === 0) {
@@ -73,18 +73,18 @@ const DiscoverResults = ({ query, kinds, onAsk, onSeeAll }: DiscoverResultsProps
         {...(found.problem === null ? {} : { role: 'alert' })}
         className="py-12 text-center text-muted"
       >
-        {found.problem ?? say('screens.requestsPage.nothingInTheCataloguesMatches', { query })}
+        {found.problem ?? t('screens.requestsPage.nothingInTheCataloguesMatches', { query })}
       </p>
     );
   }
 
   return (
     <div className="flex flex-col gap-8">
-      {shows('films') ? posters(say('common.movies'), found.films, { kind: 'film', query }) : null}
-      {shows('shows') ? posters(say('common.shows'), found.shows, { kind: 'series', query }) : null}
+      {shows('films') ? posters(t('common.movies'), found.films, { kind: 'film', query }) : null}
+      {shows('shows') ? posters(t('common.shows'), found.shows, { kind: 'series', query }) : null}
 
       {found.artists.length === 0 || !shows('artists') ? null : (
-        <Rail title={say('common.artists')} cards="person">
+        <Rail title={t('common.artists')} cards="person">
           {found.artists.map((title) => (
             <MusicTile
               key={title.id}
@@ -110,7 +110,7 @@ const DiscoverResults = ({ query, kinds, onAsk, onSeeAll }: DiscoverResultsProps
       )}
 
       {found.books.length === 0 || !shows('books') ? null : (
-        <Rail title={say('common.books')} cards="poster">
+        <Rail title={t('common.books')} cards="poster">
           {found.books.map((title) => (
             <AskableBookTile key={title.id} title={title} onAsk={onAsk} />
           ))}

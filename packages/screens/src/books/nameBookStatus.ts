@@ -1,5 +1,5 @@
 import type { BookStatus } from '@ValenceClient/books/bookStatusOf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What a stage somebody is at with a book is called: a book heard to the end is finished, one read
@@ -11,13 +11,13 @@ import { say } from '@ValenceI18n/say';
  */
 const nameBookStatus = (status: BookStatus, keeps: 'read' | 'heard'): string =>
   status === 'notStarted'
-    ? say('screens.smartRules.notStarted')
+    ? t('screens.smartRules.notStarted')
     : status === 'inProgress'
-      ? say('common.inProgress')
+      ? t('common.inProgress')
       : status === 'didNotFinish'
-        ? say('screens.bookDialog.didNotFinish')
+        ? t('screens.bookDialog.didNotFinish')
         : keeps === 'heard'
-          ? say('common.finished')
-          : say('common.read');
+          ? t('common.finished')
+          : t('common.read');
 
 export { nameBookStatus };

@@ -6,7 +6,7 @@ import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { keptFraction } from '@ValenceCore/functions/describeKeeping';
 import { keepAFile, pauseAFile } from '@ValenceClient/downloads/keepingFiles';
 import type { KeepingControlsProps } from './KeepingControls.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What can be done about the copy of a prepared download on this machine.
@@ -31,7 +31,7 @@ const KeepingControls = ({ download, held }: KeepingControlsProps) => {
           void keepAFile(download);
         }}
       >
-        {say('screens.downloadList.keepingControls.keepOnThisDevice')}
+        {t('screens.downloadList.keepingControls.keepOnThisDevice')}
       </Button>
     );
   }
@@ -47,7 +47,7 @@ const KeepingControls = ({ download, held }: KeepingControlsProps) => {
           void go({ to: '/kept/$downloadId', params: { downloadId: download.id } });
         }}
       >
-        {say('common.play')}
+        {t('common.play')}
       </Button>
     );
   }
@@ -63,7 +63,7 @@ const KeepingControls = ({ download, held }: KeepingControlsProps) => {
           void pauseAFile(download.id, false);
         }}
       >
-        {say('common.tryAgain')}
+        {t('common.tryAgain')}
       </Button>
     );
   }
@@ -75,7 +75,7 @@ const KeepingControls = ({ download, held }: KeepingControlsProps) => {
           thin
           value={keptFraction(held) ?? 0}
           max={1}
-          label={say('screens.downloadList.keepingControls.fetchingTitleToThisDevice', {
+          label={t('screens.downloadList.keepingControls.fetchingTitleToThisDevice', {
             title: download.title,
           })}
           className="w-28"
@@ -89,8 +89,8 @@ const KeepingControls = ({ download, held }: KeepingControlsProps) => {
         icon={held.state === 'paused' ? PlayFilledIcon : PauseFilledIcon}
         label={
           held.state === 'paused'
-            ? say('common.carryOnFetchingTitle', { title: download.title })
-            : say('screens.downloadList.keepingControls.stopFetchingTitleForNow', {
+            ? t('common.carryOnFetchingTitle', { title: download.title })
+            : t('screens.downloadList.keepingControls.stopFetchingTitleForNow', {
                 title: download.title,
               })
         }

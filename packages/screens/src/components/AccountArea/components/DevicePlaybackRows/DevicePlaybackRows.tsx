@@ -6,11 +6,11 @@ import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo'
 import { BrowserPlayerStatus } from '@ValenceScreens/components/AccountArea/components/DevicePlaybackRows/components/BrowserPlayerStatus/BrowserPlayerStatus';
 import { useBrowserPlayer } from '@ValenceScreens/playback/useBrowserPlayer';
 import { useDeviceChoices } from '@ValenceScreens/profiles/useDeviceChoices';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FORMAT_CHOICES = [
-  { id: 'hls', label: say('screens.accountArea.profileSettings.hls') },
-  { id: 'dash', label: say('screens.accountArea.profileSettings.dash') },
+  { id: 'hls', label: t('screens.accountArea.profileSettings.hls') },
+  { id: 'dash', label: t('screens.accountArea.profileSettings.dash') },
 ] as const;
 
 const CONNECTION_CHOICES = [
@@ -35,22 +35,22 @@ const DevicePlaybackRows = () => {
   return (
     <>
       <ListRow
-        title={say('screens.accountArea.profileSettings.directPlayMoreVideoCodecs')}
+        title={t('screens.accountArea.profileSettings.directPlayMoreVideoCodecs')}
         info={
           <SettingInfo
-            name={say('screens.accountArea.profileSettings.directPlayMoreVideoCodecs')}
-            detail={say('screens.accountArea.profileSettings.decodesVideoWithWebGpu')}
+            name={t('screens.accountArea.profileSettings.directPlayMoreVideoCodecs')}
+            detail={t('screens.accountArea.profileSettings.decodesVideoWithWebGpu')}
           />
         }
         description={
           <span className="flex flex-col items-start gap-1.5">
-            {say('screens.accountArea.short.browserPlayer')}
+            {t('screens.accountArea.short.browserPlayer')}
             <BrowserPlayerStatus player={player} />
           </span>
         }
       >
         <Switch
-          label={say('screens.accountArea.profileSettings.directPlayMoreVideoCodecs')}
+          label={t('screens.accountArea.profileSettings.directPlayMoreVideoCodecs')}
           hideLabel
           checked={canDirectPlayMore && choices.directPlaysMore}
           disabled={!canDirectPlayMore}
@@ -61,12 +61,12 @@ const DevicePlaybackRows = () => {
       </ListRow>
 
       <ListRow
-        title={say('screens.accountArea.profileSettings.connectionsPerStream')}
-        description={say('screens.accountArea.short.connections')}
+        title={t('screens.accountArea.profileSettings.connectionsPerStream')}
+        description={t('screens.accountArea.short.connections')}
         info={
           <SettingInfo
-            name={say('screens.accountArea.profileSettings.connectionsPerStream')}
-            detail={say('screens.accountArea.profileSettings.videoStreamsInShortPieces')}
+            name={t('screens.accountArea.profileSettings.connectionsPerStream')}
+            detail={t('screens.accountArea.profileSettings.videoStreamsInShortPieces')}
           />
         }
       >
@@ -74,7 +74,7 @@ const DevicePlaybackRows = () => {
           size="sm"
           fill
           className="w-64 max-w-full"
-          label={say('screens.accountArea.profileSettings.connectionsPerStream')}
+          label={t('screens.accountArea.profileSettings.connectionsPerStream')}
           value={choices.connections.toString()}
           onValueChange={(chosen) => {
             change({ connections: Number(chosen) });
@@ -89,12 +89,12 @@ const DevicePlaybackRows = () => {
       </ListRow>
 
       <ListRow
-        title={say('screens.accountArea.profileSettings.streamingFormat')}
-        description={say('screens.accountArea.short.streamingFormat')}
+        title={t('screens.accountArea.profileSettings.streamingFormat')}
+        description={t('screens.accountArea.short.streamingFormat')}
         info={
           <SettingInfo
-            name={say('screens.accountArea.profileSettings.streamingFormat')}
-            detail={say('screens.accountArea.profileSettings.convertedVideoComesInPieces')}
+            name={t('screens.accountArea.profileSettings.streamingFormat')}
+            detail={t('screens.accountArea.profileSettings.convertedVideoComesInPieces')}
           />
         }
       >
@@ -102,7 +102,7 @@ const DevicePlaybackRows = () => {
           size="sm"
           fill
           className="w-64 max-w-full"
-          label={say('screens.accountArea.profileSettings.streamingFormat')}
+          label={t('screens.accountArea.profileSettings.streamingFormat')}
           value={choices.streamingFormat}
           onValueChange={(chosen) => {
             change({ streamingFormat: chosen === 'dash' ? 'dash' : 'hls' });

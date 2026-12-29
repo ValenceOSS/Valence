@@ -1,9 +1,9 @@
 import { isBookKind } from '@ValenceContracts/functions/isBookKind';
 import { bodyOf } from '@ValenceI18n/bodyOf';
 import { refuse } from '@ValenceI18n/refuse';
-import { saidFrom } from '@ValenceI18n/saidFrom';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { messageFrom } from '@ValenceI18n/messageFrom';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import type {
   ArrImportAsk,
@@ -88,7 +88,7 @@ const serveArrImport = (
     }
 
     const libraries = await library.list(asTheServer);
-    const problems: Said[] = [...answer.value.problems];
+    const problems: Message[] = [...answer.value.problems];
 
     for (const setting of answer.value.libraries) {
       const entry = libraries.find((one) => one.id === setting.libraryId);
@@ -106,7 +106,9 @@ const serveArrImport = (
       });
 
       if (updated === null) {
-        problems.push(saying('server.arrImport.libraryCouldNotBeChanged', { library: entry.name }));
+        problems.push(
+          toMessage('server.arrImport.libraryCouldNotBeChanged', { library: entry.name }),
+        );
       }
     }
 
@@ -130,7 +132,7 @@ const serveArrImport = (
     const imported = (await importedAccounts?.()) ?? [];
     const outcome: ArrWantedOutcome = { made: 0, already: 0, failed: [] };
 
-    const fail = (item: ArrWanted, problem: Said) => {
+    const fail = (item: ArrWanted, problem: Message) => {
       outcome.failed.push({ key: item.key, title: item.title, problem });
     };
 
@@ -151,7 +153,7 @@ const serveArrImport = (
         (item.kind === 'series' && item.tvdbId !== null ? await seriesOfTvdbId(item.tvdbId) : null);
 
       if (item.kind !== 'artist' && tmdbId === null) {
-        fail(item, saying('server.arrEmulation.theCatalogueKnowsNoSeriesByThat'));
+        fail(item, toMessage('server.arrEmulation.theCatalogueKnowsNoSeriesByThat'));
         continue;
       }
 
@@ -165,7 +167,7 @@ const serveArrImport = (
       const drafted = await draftFor(asker, wanted, item.profileId ?? undefined);
 
       if (drafted.kind === 'refused') {
-        fail(item, saidFrom(bodyOf(drafted)));
+        fail(item, messageFrom(bodyOf(drafted)));
         continue;
       }
 
@@ -184,7 +186,7 @@ const serveArrImport = (
       );
 
       if (answer.kind !== 'answered') {
-        fail(item, saidFrom(bodyOf(answer)));
+        fail(item, messageFrom(bodyOf(answer)));
         continue;
       }
 

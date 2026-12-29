@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { ArrImportApplied, ArrWanted } from '@ValenceContracts/schemas/ArrImport';
 import { ArrImportOutcome } from './ArrImportOutcome';
 
@@ -26,7 +26,7 @@ const APPLIED: ArrImportApplied = {
   prowlarr: { added: 4, updated: 0, removed: 0, unchanged: 2 },
   libraries: [],
   wanted: [A_WANTED, { ...A_WANTED, key: 'film:604' }],
-  problems: [sayVerbatim('Couldn’t read Lidarr: it didn’t respond')],
+  problems: [verbatimMessage('Couldn’t read Lidarr: it didn’t respond')],
 };
 
 describe('ArrImportOutcome', () => {
@@ -38,7 +38,7 @@ describe('ArrImportOutcome', () => {
           done: 2,
           made: 1,
           already: 0,
-          failed: [{ key: 'film:604', title: '', problem: sayVerbatim('Not known') }],
+          failed: [{ key: 'film:604', title: '', problem: verbatimMessage('Not known') }],
         }}
         isAsking={false}
       />,

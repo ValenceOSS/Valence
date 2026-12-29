@@ -5,7 +5,7 @@ import { APlayOnSheet } from '@ValenceMobile/components/APlayOnSheet/APlayOnShee
 import { AWideButton } from '@ValenceMobile/components/AWideButton/AWideButton';
 import { playOnTelevision } from '@ValenceMobile/playback/playOnTelevision';
 import type { APlayOnATelevisionProps } from './APlayOnATelevision.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A wide button beneath the way to watch a title that plays it on this person's television instead,
@@ -30,8 +30,8 @@ const APlayOnATelevision = ({ media, startSeconds, onSent }: APlayOnATelevisionP
     return (
       <AWideButton
         icon={Tv}
-        says={say('common.playOnLabel', { label: only.label })}
-        label={say('common.playOnLabel', { label: only.label })}
+        says={t('common.playOnLabel', { label: only.label })}
+        label={t('common.playOnLabel', { label: only.label })}
         onPress={() => {
           playOnTelevision(only, media.id, startSeconds);
           onSent();
@@ -44,8 +44,8 @@ const APlayOnATelevision = ({ media, startSeconds, onSent }: APlayOnATelevisionP
     <>
       <AWideButton
         icon={Tv}
-        says={say('common.playOnTV')}
-        label={say('common.playOnTV')}
+        says={t('common.playOnTV')}
+        label={t('common.playOnTV')}
         onPress={() => {
           setIsChoosing(true);
         }}

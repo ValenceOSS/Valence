@@ -7,7 +7,7 @@ import { List } from '@ValenceLabs/core/components/List/List';
 import { ListGroup } from '@ValenceLabs/core/components/ListGroup/ListGroup';
 import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { useSuggestionBlocks } from '@ValenceClient/music/useSuggestionBlocks';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The artists and genres this profile never wants suggested, each with a way to let it be suggested
@@ -24,17 +24,17 @@ const NeverSuggested = () => {
         variant="ghost"
         size="sm"
         icon={XIcon}
-        label={say('screens.neverSuggested.suggestNameAgain', { name })}
+        label={t('screens.neverSuggested.suggestNameAgain', { name })}
         onClick={onAllow}
       />
     </ListRow>
   );
 
   return (
-    <section aria-label={say('screens.neverSuggested.neverSuggested')}>
+    <section aria-label={t('screens.neverSuggested.neverSuggested')}>
       <ListGroup
-        title={say('screens.neverSuggested.neverSuggested')}
-        {...(isEmpty ? { description: say('screens.neverSuggested.nothingBlocked') } : {})}
+        title={t('screens.neverSuggested.neverSuggested')}
+        {...(isEmpty ? { description: t('screens.neverSuggested.nothingBlocked') } : {})}
       >
         {isEmpty ? null : (
           <List inset>
@@ -51,10 +51,10 @@ const NeverSuggested = () => {
           </List>
         )}
 
-        <Field label={say('screens.neverSuggested.neverSuggestAGenre')} hideLabel>
+        <Field label={t('screens.neverSuggested.neverSuggestAGenre')} hideLabel>
           <Input
             size="sm"
-            placeholder={say('screens.neverSuggested.genreExample')}
+            placeholder={t('screens.neverSuggested.genreExample')}
             value={genre}
             onValueChange={setGenre}
             onKeyDown={(event) => {

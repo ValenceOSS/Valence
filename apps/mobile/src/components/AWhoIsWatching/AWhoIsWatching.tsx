@@ -19,7 +19,7 @@ import { useChoosingAPin } from '@ValenceClient/profiles/useChoosingAPin';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import type { AWhoIsWatchingProps } from './AWhoIsWatching.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { arrangeAroundTheOwner } from '@ValenceMobile/components/AWhoIsWatching/arrangeAroundTheOwner';
 import { sayWhoseProfiles } from '@ValenceClient/profiles/sayWhoseProfiles';
 import { AWayInLights } from '@ValenceMobile/components/AWayInLights/AWayInLights';
@@ -250,7 +250,7 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
         foot={
           <ARising turn={2}>
             <Button tone="ghost" icon={LogOut} isDisabled={isAsking} onPress={onSignOut}>
-              {say('common.signOut')}
+              {t('common.signOut')}
             </Button>
           </ARising>
         }
@@ -275,7 +275,7 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
                   dims
                   label={
                     profile.isKids
-                      ? say('screens.profileFace.nameKidsProfile', { name: profile.name })
+                      ? t('screens.profileFace.nameKidsProfile', { name: profile.name })
                       : profile.name
                   }
                   isDisabled={isAsking}
@@ -309,7 +309,7 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
                 }
               }}
             >
-              {say('common.continue')}
+              {t('common.continue')}
             </Button>
           </ARising>
         </View>
@@ -321,13 +321,12 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
   const isSettingAPin = step.kind === 'newPin' || step.kind === 'forgot';
   const asksThePassword = step.kind === 'forgot' && !hasThePassword;
   const page = asksThePassword ? 'password' : step.kind;
-  const title = step.kind === 'newPin' ? say('screens.whoIsWatching.choosePin') : profile.name;
+  const title = step.kind === 'newPin' ? t('screens.whoIsWatching.choosePin') : profile.name;
   const description =
     step.kind === 'newPin'
       ? step.why
       : asksThePassword
-        ? (step.why ??
-          say('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name }))
+        ? (step.why ?? t('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name }))
         : null;
 
   /**
@@ -405,13 +404,13 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
               {asksThePassword ? (
                 <>
                   <TextField
-                    label={say('common.password')}
+                    label={t('common.password')}
                     value={password}
                     onValueChange={(typed) => {
                       setProblem(null);
                       setPassword(typed);
                     }}
-                    placeholder={say('common.password')}
+                    placeholder={t('common.password')}
                     isSecret
                     fills="password"
                     onSubmit={() => {
@@ -436,17 +435,17 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
                       void takeThePassword(profile);
                     }}
                   >
-                    {say('common.continue')}
+                    {t('common.continue')}
                   </Button>
                 </>
               ) : (
                 <APinEntry
                   label={
                     !isSettingAPin
-                      ? say('screens.whoIsWatching.pin')
+                      ? t('screens.whoIsWatching.pin')
                       : choosing.isAgain
-                        ? say('screens.whoIsWatching.typeThePinAgain')
-                        : say('screens.whoIsWatching.newPin')
+                        ? t('screens.whoIsWatching.typeThePinAgain')
+                        : t('screens.whoIsWatching.newPin')
                   }
                   value={isSettingAPin ? choosing.typed : pin}
                   onValueChange={(typed) => {
@@ -461,16 +460,14 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
                   onFull={sendThe}
                   error={
                     problem ??
-                    (choosing.isMismatched
-                      ? say('screens.whoIsWatching.thosePinsDoNotMatch')
-                      : null)
+                    (choosing.isMismatched ? t('screens.whoIsWatching.thosePinsDoNotMatch') : null)
                   }
                   wrongs={wrongs + choosing.misses}
                   isAccepted={false}
                   isBusy={isAsking}
                   corner={
                     isShort && step.kind === 'pin'
-                      ? { label: say('screens.whoIsWatching.forgotThePin'), onPress: forgetThePin }
+                      ? { label: t('screens.whoIsWatching.forgotThePin'), onPress: forgetThePin }
                       : undefined
                   }
                 />
@@ -478,7 +475,7 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
 
               {step.kind === 'pin' && !isShort ? (
                 <Button tone="ghost" onPress={forgetThePin}>
-                  {say('screens.whoIsWatching.forgotThePin')}
+                  {t('screens.whoIsWatching.forgotThePin')}
                 </Button>
               ) : null}
 
@@ -493,7 +490,7 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
                   setStep({ kind: 'faces' });
                 }}
               >
-                {say('common.somebodyElse')}
+                {t('common.somebodyElse')}
               </Button>
             </View>
           </ARising>

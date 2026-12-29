@@ -7,7 +7,7 @@ import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
 import { TrickplayThumb } from '@ValenceTv/screens/Player/components/TrickplayThumb/TrickplayThumb';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ScrubberProps } from './Scrubber.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const TRACK = 8;
@@ -56,7 +56,7 @@ const Scrubber = ({
 
   return (
     <Focusable
-      label={say('tv.player.scrubber.scrub')}
+      label={t('tv.player.scrubber.scrub')}
       scale={1}
       onFocus={onFocus}
       onBlur={onBlur}

@@ -209,7 +209,7 @@ pnpm typecheck    # every package
 pnpm lint         # oxlint, type-aware, with Valence's own rules
 pnpm build        # every package and app
 pnpm db:check     # every schema matches its migrations
-pnpm i18n:write   # after editing packages/i18n/strings-en.json
+pnpm i18n:write   # after editing packages/i18n/src/locales/en.json
 pnpm rust:test    # cargo test
 pnpm rust:check   # cargo clippy and cargo fmt
 ```

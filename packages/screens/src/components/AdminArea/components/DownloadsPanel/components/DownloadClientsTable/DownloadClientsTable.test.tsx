@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -98,7 +98,7 @@ describe('DownloadClientsTable', () => {
       {
         ...READING,
         isReachable: false,
-        problem: sayVerbatim('Couldn’t connect to Seedbox'),
+        problem: verbatimMessage('Couldn’t connect to Seedbox'),
         problemCode: null,
       },
     ]);

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ProfileControlsSchema = z.object({
   isKids: z.boolean(),
@@ -11,7 +11,7 @@ const ProfileControlsSchema = z.object({
 
 const ProfileControlsChangeSchema = ProfileControlsSchema.partial().refine(
   (change) => Object.values(change).some((value) => value !== undefined),
-  { message: say('contracts.schemas.profileControls.changeAtLeastOneControl') },
+  { message: t('contracts.schemas.profileControls.changeAtLeastOneControl') },
 );
 
 type ProfileControls = z.infer<typeof ProfileControlsSchema>;

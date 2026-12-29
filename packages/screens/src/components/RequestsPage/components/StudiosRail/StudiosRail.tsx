@@ -1,7 +1,7 @@
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
 import type { StudiosRailProps } from './StudiosRail.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The studios, drawn as their marks rather than their names, so the row is read the way a shelf of
@@ -13,7 +13,7 @@ import { say } from '@ValenceI18n/say';
  * @param onOpen - Told which studio was chosen.
  */
 const StudiosRail = ({ studios, onOpen }: StudiosRailProps) => (
-  <Rail title={say('screens.requestsPage.studiosRail.studios')} cards="person">
+  <Rail title={t('screens.requestsPage.studiosRail.studios')} cards="person">
     {studios.map((studio) => (
       <div key={studio.id} className="group/studio relative">
         <Button

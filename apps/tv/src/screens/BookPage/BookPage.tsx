@@ -23,8 +23,7 @@ import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
 import { joinFacts } from '@ValenceTv/library/joinFacts';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { BookPageProps } from './BookPage.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { PluginPanels } from '@ValenceTv/components/PluginPanels/PluginPanels';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
@@ -62,7 +61,7 @@ const BookPage = ({ bookId, onListen }: BookPageProps) => {
         {detail.isPending ? (
           <ActivityIndicator size="large" color={tokens.colours.text} />
         ) : (
-          <Text style={styles.problem}>{say('tv.bookPage.thisBookHasNothingToListen')}</Text>
+          <Text style={styles.problem}>{t('tv.bookPage.thisBookHasNothingToListen')}</Text>
         )}
       </View>
     );
@@ -88,7 +87,7 @@ const BookPage = ({ bookId, onListen }: BookPageProps) => {
       </View>
 
       <View style={styles.about}>
-        <Text style={styles.kind}>{say('common.audiobook')}</Text>
+        <Text style={styles.kind}>{t('common.audiobook')}</Text>
         <Text numberOfLines={2} style={styles.title}>
           {book.title}
         </Text>
@@ -101,7 +100,7 @@ const BookPage = ({ bookId, onListen }: BookPageProps) => {
           {joinFacts([
             book.year?.toString(),
             describeLength(length),
-            sayCount('common.count.chapters', chapters.length),
+            t('common.count.chapters', { count: chapters.length }),
             partway?.detail,
           ])}
         </Text>
@@ -123,7 +122,7 @@ const BookPage = ({ bookId, onListen }: BookPageProps) => {
           />
           {isPartway ? (
             <Button
-              label={say('common.startAgain')}
+              label={t('common.startAgain')}
               icon={RotateCcw}
               variant="secondary"
               onPress={() => {

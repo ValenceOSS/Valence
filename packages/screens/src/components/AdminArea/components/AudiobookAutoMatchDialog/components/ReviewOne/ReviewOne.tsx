@@ -6,7 +6,7 @@ import { whereFilesAre } from '@ValenceClient/books/whereFilesAre';
 import { RecordingList } from '@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/RecordingList/RecordingList';
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
 import type { ReviewOneProps } from './ReviewOne.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * One audiobook matching could not be sure of, laid out to be settled at a glance: a thin bar for how
@@ -29,7 +29,7 @@ const ReviewOne = ({ book, at, of, candidates, filesSeconds, files, onPick }: Re
     book.authors === null || book.authors.length === 0 ? null : book.authors.join(', '),
     filesSeconds === null || filesSeconds === 0
       ? null
-      : say('screens.adminArea.audiobookMatchDialog.yourFilesLast', {
+      : t('screens.adminArea.audiobookMatchDialog.yourFilesLast', {
           length: describeLength(filesSeconds),
         }),
   ].filter((part) => part !== null);
@@ -37,14 +37,14 @@ const ReviewOne = ({ book, at, of, candidates, filesSeconds, files, onPick }: Re
   return (
     <div className="flex flex-col gap-5">
       <ProgressBar
-        label={say('screens.adminArea.audiobookMatchDialog.reviewDetail')}
+        label={t('screens.adminArea.audiobookMatchDialog.reviewDetail')}
         value={at}
         max={of}
         isFull
         isThin
         readout={
           <span className="text-xs whitespace-nowrap text-text-muted tabular-nums">
-            {say('common.doneOfTotal', { done: at.toLocaleString(), total: of.toLocaleString() })}
+            {t('common.doneOfTotal', { done: at.toLocaleString(), total: of.toLocaleString() })}
           </span>
         }
       />
@@ -72,12 +72,12 @@ const ReviewOne = ({ book, at, of, candidates, filesSeconds, files, onPick }: Re
 
       {candidates.length === 0 ? (
         <p className="text-sm text-text-muted">
-          {say('screens.adminArea.audiobookMatchDialog.nothingForThisOne')}
+          {t('screens.adminArea.audiobookMatchDialog.nothingForThisOne')}
         </p>
       ) : (
         <div className="flex flex-col gap-2">
           <span className="text-sm font-medium text-text">
-            {say('screens.adminArea.audiobookMatchDialog.whichRecording')}
+            {t('screens.adminArea.audiobookMatchDialog.whichRecording')}
           </span>
           <RecordingList
             matches={candidates}

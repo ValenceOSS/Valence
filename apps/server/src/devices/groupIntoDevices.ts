@@ -2,7 +2,7 @@ import type { SignedInDevice } from '@ValenceContracts/schemas/SignedInDevice';
 import { identifyDevice } from '@ValenceCore/functions/identifyDevice';
 import { nameTheClient } from '@ValenceCore/functions/nameTheClient';
 import { nameTheDevice } from '@ValenceCore/functions/nameTheDevice';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { HeldSession } from '@ValenceServer/devices/DeviceNotes';
 
 type HeldDevice = SignedInDevice & { key: string; sessionIds: string[] };
@@ -87,7 +87,7 @@ const groupIntoDevices = ({
       key,
       sessionIds: sessions.map((one) => one.id),
       id: shown.id,
-      name: saying('common.deviceThroughClient', { device, client }),
+      name: toMessage('common.deviceThroughClient', { device, client }),
       device,
       client,
       identity,

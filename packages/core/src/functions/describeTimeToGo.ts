@@ -1,5 +1,5 @@
 import { partsOfTimeLeft } from '@ValenceCore/functions/partsOfTimeLeft';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Says how long something has left in a few words, rounded the way a person would say it.
@@ -11,8 +11,8 @@ const describeTimeToGo = (seconds: number): string => {
   const parts = partsOfTimeLeft(seconds);
 
   return parts === null
-    ? say('core.describeTimeToGo.underAMinuteLeft')
-    : say('core.describeTimeToGo.aboutTimeLeft', {
+    ? t('core.describeTimeToGo.underAMinuteLeft')
+    : t('core.describeTimeToGo.aboutTimeLeft', {
         time: parts.map((part) => `${part.value.toString()} ${part.unit}`).join(' '),
       });
 };

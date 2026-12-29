@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { BrandSettingsSchema, NO_BRAND } from '@ValenceContracts/schemas/Brand';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { NO_EMAIL_DOMAIN } from '@ValenceContracts/constants/NO_EMAIL_DOMAIN';
 import { composeLinkEmail } from './composeLinkEmail';
 import { composeTestEmail } from './composeTestEmail';
@@ -186,7 +186,7 @@ const createEmailService = ({
       if (connection === null) {
         return {
           kind: 'failed',
-          problem: saying('server.email.createEmailService.thereIsNoMailServer'),
+          problem: toMessage('server.email.createEmailService.thereIsNoMailServer'),
         };
       }
 

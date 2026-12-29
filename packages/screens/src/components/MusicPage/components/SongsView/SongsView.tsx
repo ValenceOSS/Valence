@@ -27,14 +27,13 @@ import type { MusicSongSort } from '@ValenceContracts/schemas/MusicSongs';
 import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
 import type { SongsWanted } from '@ValenceClient/music/SongsWanted';
 import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { MusicMenuButton } from '@ValenceScreens/components/MusicMenuButton/MusicMenuButton';
 import { MusicTopBar } from '@ValenceScreens/components/MusicTopBar/MusicTopBar';
-import { sayCount } from '@ValenceI18n/sayCount';
 
 const SEARCH_SETTLES_MS = 250;
 
-const SOURCE = { kind: 'tracks', id: null, name: say('common.songs2') } as const;
+const SOURCE = { kind: 'tracks', id: null, name: t('common.songs2') } as const;
 
 /**
  * Every song in the music libraries this profile may hear, as one list: sorted by title, artist,
@@ -73,32 +72,32 @@ const SongsView = () => {
     void asked.fetchNextPage();
   });
   const sortNames: Record<MusicSongSort, string> = {
-    title: say('common.title'),
-    artist: say('common.artist'),
-    album: say('common.album'),
-    year: say('common.year'),
-    added: say('common.recentlyAdded'),
-    length: say('screens.adminArea.titlePage.trackTable.length'),
-    plays: say('screens.importWizard.importReportView.plays'),
+    title: t('common.title'),
+    artist: t('common.artist'),
+    album: t('common.album'),
+    year: t('common.year'),
+    added: t('common.recentlyAdded'),
+    length: t('screens.adminArea.titlePage.trackTable.length'),
+    plays: t('screens.importWizard.importReportView.plays'),
   };
   const filterGroups: FilterGroup[] = [
     {
-      name: say('screens.musicPage.songsView.only'),
-      options: [{ id: 'liked', label: say('common.likedSongs2') }],
+      name: t('screens.musicPage.songsView.only'),
+      options: [{ id: 'liked', label: t('common.likedSongs2') }],
     },
     {
-      name: say('common.quality'),
+      name: t('common.quality'),
       isSingle: true,
       options: [
-        { id: 'quality:lossless', label: say('common.lossless') },
-        { id: 'quality:lossy', label: say('screens.musicPage.songsView.lossy') },
+        { id: 'quality:lossless', label: t('common.lossless') },
+        { id: 'quality:lossy', label: t('screens.musicPage.songsView.lossy') },
       ],
     },
     ...((genres.data ?? []).length === 0
       ? []
       : [
           {
-            name: say('common.genre'),
+            name: t('common.genre'),
             isSingle: true,
             options: (genres.data ?? []).map((genre) => ({ id: `genre:${genre}`, label: genre })),
           },
@@ -108,7 +107,7 @@ const SongsView = () => {
   if (asked.isError) {
     return (
       <ErrorState
-        title={say('common.theSongsCouldNotBeRead')}
+        title={t('common.theSongsCouldNotBeRead')}
         tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
@@ -123,22 +122,19 @@ const SongsView = () => {
         count={
           first === undefined ? undefined : (
             <>
-              {sayCount('common.count.songs', first.total)} ·{' '}
+              {t('common.count.songs', { count: first.total })} ·{' '}
               <SpacedTime time={formatDuration(first.totalSeconds)} />
             </>
           )
         }
         end={
           <>
-            <ButtonGroup
-              label={say('screens.musicPage.songsView.playTheSongs')}
-              variant="secondary"
-            >
+            <ButtonGroup label={t('screens.musicPage.songsView.playTheSongs')} variant="secondary">
               <Button
                 variant="secondary"
                 size="sm"
                 icon={PlayFilledIcon}
-                label={say('common.play')}
+                label={t('common.play')}
                 disabled={tracks.length === 0}
                 onClick={() => {
                   player.play(tracks, 0, { source: SOURCE });
@@ -148,7 +144,7 @@ const SongsView = () => {
                 variant="secondary"
                 size="sm"
                 icon={ShuffleIcon}
-                label={say('screens.musicPage.songsView.shuffleTheSongs')}
+                label={t('screens.musicPage.songsView.shuffleTheSongs')}
                 disabled={tracks.length === 0}
                 onClick={() => {
                   player.play(tracks, Math.floor(Math.random() * tracks.length), {
@@ -162,7 +158,7 @@ const SongsView = () => {
         }
       >
         <Field
-          label={say('screens.musicPage.songsView.searchTheSongs')}
+          label={t('screens.musicPage.songsView.searchTheSongs')}
           hideLabel
           className="w-full sm:w-64 sm:flex-none"
         >
@@ -171,20 +167,20 @@ const SongsView = () => {
             size="sm"
             icon={SearchIcon}
             value={typed}
-            placeholder={say('screens.musicPage.songsView.titleArtistOrAlbum')}
+            placeholder={t('screens.musicPage.songsView.titleArtistOrAlbum')}
             onValueChange={setTyped}
           />
         </Field>
         <ButtonGroup
-          label={say('screens.musicPage.songsView.howTheSongsAreShown')}
+          label={t('screens.musicPage.songsView.howTheSongsAreShown')}
           variant="secondary"
         >
           <FilterMenu
-            label={say('screens.musicPage.songsView.filterTheSongs')}
+            label={t('screens.musicPage.songsView.filterTheSongs')}
             showsWords
-            filtersLabel={say('common.filters')}
-            clearLabel={say('ui.filterMenu.clearFilters')}
-            countLabel={(count) => sayCount('common.countFiltersOn', count)}
+            filtersLabel={t('common.filters')}
+            clearLabel={t('ui.filterMenu.clearFilters')}
+            countLabel={(count) => t('common.countFiltersOn', { count })}
             variant="secondary"
             groups={filterGroups}
             selected={chosen}
@@ -192,12 +188,12 @@ const SongsView = () => {
           />
 
           <MusicMenuButton
-            label={say('screens.musicPage.songsView.sortTheSongs')}
+            label={t('screens.musicPage.songsView.sortTheSongs')}
             icon={SortIcon}
             shows={sortNames[sort]}
             choices={[
               {
-                label: say('common.order'),
+                label: t('common.order'),
                 value: sort,
                 options: MUSIC_SONG_SORTS.map((one) => ({ id: one, label: sortNames[one] })),
                 onChange: (id) => {
@@ -214,16 +210,16 @@ const SongsView = () => {
                 },
               },
               {
-                label: say('screens.musicPage.songsView.direction'),
+                label: t('screens.musicPage.songsView.direction'),
                 value: order,
                 options: [
                   {
                     id: 'asc',
-                    label: say('screens.definitionSettingsFields.describeOptionLabel.ascending'),
+                    label: t('screens.definitionSettingsFields.describeOptionLabel.ascending'),
                   },
                   {
                     id: 'desc',
-                    label: say('screens.definitionSettingsFields.describeOptionLabel.descending'),
+                    label: t('screens.definitionSettingsFields.describeOptionLabel.descending'),
                   },
                 ],
                 onChange: (id) => {
@@ -237,19 +233,19 @@ const SongsView = () => {
 
       <div className={`pt-2 pb-3 ${MUSIC_LANES.tracks}`}>
         {asked.isPending ? (
-          <Spinner center="page" label={say('screens.musicPage.songsView.readingTheSongs')} />
+          <Spinner center="page" label={t('screens.musicPage.songsView.readingTheSongs')} />
         ) : tracks.length === 0 ? (
           <EmptyState
             icon={MusicNoteIcon}
-            title={say('screens.musicPage.songsView.noSongsMatch')}
-            detail={say('screens.musicPage.songsView.tryOtherWordsOrFilters')}
+            title={t('screens.musicPage.songsView.noSongsMatch')}
+            detail={t('screens.musicPage.songsView.tryOtherWordsOrFilters')}
           />
         ) : (
           <>
             <TrackList
               hasHeading
               isAlwaysVirtual
-              label={say('common.songs2')}
+              label={t('common.songs2')}
               tracks={tracks}
               showsArtwork
               showsAlbum

@@ -6,7 +6,7 @@ import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { usePluginSurface } from '@ValenceClient/plugins/usePluginSurface';
 import { PluginSurface } from '@ValenceScreens/components/PluginSurface/PluginSurface';
 import type { PluginSurfaceViewProps } from './PluginSurfaceView.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A plugin's page or panel on the web, read from the server and kept current as somebody uses it,
@@ -46,16 +46,16 @@ const PluginSurfaceView = ({ place, className }: PluginSurfaceViewProps) => {
     return (
       <ErrorState
         size="compact"
-        title={say('screens.pluginSurfaceView.thisPluginCouldNotDrawIts')}
-        detail={say('screens.pluginSurfaceView.itMayBeTurnedOffOr')}
-        tryAgainLabel={say('common.tryAgain')}
+        title={t('screens.pluginSurfaceView.thisPluginCouldNotDrawIts')}
+        detail={t('screens.pluginSurfaceView.itMayBeTurnedOffOr')}
+        tryAgainLabel={t('common.tryAgain')}
         onTryAgain={view.retry}
       />
     );
   }
 
   if (view.surface === undefined) {
-    return <Spinner center="area" label={say('screens.pluginSurfaceView.askingThePlugin')} />;
+    return <Spinner center="area" label={t('screens.pluginSurfaceView.askingThePlugin')} />;
   }
 
   return (
@@ -72,10 +72,10 @@ const PluginSurfaceView = ({ place, className }: PluginSurfaceViewProps) => {
       />
 
       <AlertDialog
-        title={say('common.areYouSure')}
+        title={t('common.areYouSure')}
         detail={question ?? ''}
-        confirmLabel={say('common.continue')}
-        dismissLabel={say('common.cancel')}
+        confirmLabel={t('common.continue')}
+        dismissLabel={t('common.cancel')}
         open={question !== null}
         onOpenChange={(open) => {
           if (!open) {

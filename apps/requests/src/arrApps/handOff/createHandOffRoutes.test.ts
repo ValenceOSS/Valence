@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import type { HandOffControl } from '@ValenceRequests/arrApps/handOff/createHandOffControl';
 import type { RequestService } from '@ValenceRequests/mediaRequests/createRequestService';
@@ -90,7 +90,10 @@ describe('createHandOffRoutes', () => {
     );
     expect(service.follow).toHaveBeenCalledWith(REQUEST.id, following);
 
-    control.follow.mockResolvedValue({ kind: 'failed', problem: sayVerbatim('Radarr said no') });
+    control.follow.mockResolvedValue({
+      kind: 'failed',
+      problem: verbatimMessage('Radarr said no'),
+    });
     service.follow.mockClear();
 
     const refused = await ask(`/requests/${REQUEST.id}/hand-off/follow`, 'POST', following);

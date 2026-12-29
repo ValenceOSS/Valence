@@ -6,7 +6,7 @@ import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import type { DriveListProps } from './DriveList.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Every physical drive in the machine: what it is, how it stores and is attached, and how big it
@@ -19,16 +19,16 @@ import { say } from '@ValenceI18n/say';
 const DriveList = ({ hardware, activity }: DriveListProps) => (
   <>
     <span className="block px-2.5 pt-1 pb-0.5 text-[13px] font-medium text-muted">
-      {say('screens.adminArea.hardware.drives')}
+      {t('screens.adminArea.hardware.drives')}
     </span>
 
     <ul className="flex flex-col">
       {hardware.drives.map((drive) => {
         const kind =
           drive.kind === 'ssd'
-            ? say('screens.adminArea.hardware.ssd')
+            ? t('screens.adminArea.hardware.ssd')
             : drive.kind === 'hdd'
-              ? say('screens.adminArea.hardware.hardDisk')
+              ? t('screens.adminArea.hardware.hardDisk')
               : null;
         const how = [drive.connection, kind].filter((part) => part !== null);
         const now = activity.find((one) => one.name === drive.name);
@@ -55,7 +55,7 @@ const DriveList = ({ hardware, activity }: DriveListProps) => (
                   {now.usedBytes === null || now.filesystemBytes === null ? null : (
                     <>
                       <Progress
-                        label={say('screens.adminArea.hardware.usedOfSize', {
+                        label={t('screens.adminArea.hardware.usedOfSize', {
                           used: formatBytes(now.usedBytes),
                           size: formatBytes(now.filesystemBytes),
                         })}
@@ -103,7 +103,7 @@ const DriveList = ({ hardware, activity }: DriveListProps) => (
 
     {hardware.sataPorts === null || hardware.sataPorts.total === 0 ? null : (
       <span className="block px-2.5 pb-1 pt-0.5 text-xs text-muted">
-        {say('screens.adminArea.hardware.freeOfSataPorts', {
+        {t('screens.adminArea.hardware.freeOfSataPorts', {
           free: (hardware.sataPorts.total - hardware.sataPorts.inUse).toLocaleString(),
           total: hardware.sataPorts.total.toLocaleString(),
         })}
@@ -111,7 +111,7 @@ const DriveList = ({ hardware, activity }: DriveListProps) => (
     )}
 
     {hardware.surroundings === 'virtualMachine' ? (
-      <ListNote>{say('screens.adminArea.hardware.insideAVirtualMachine')}</ListNote>
+      <ListNote>{t('screens.adminArea.hardware.insideAVirtualMachine')}</ListNote>
     ) : null}
   </>
 );

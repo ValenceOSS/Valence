@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { ScheduleTrigger } from '@ValenceClient/admin/fetchAdmin';
 import { readClock } from './readClock';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MOST = { minutes: 59, hours: 23 } as const;
 
@@ -21,7 +21,7 @@ const AddTriggerFormSchema = z
         context.addIssue({
           code: 'custom',
           path: ['every'],
-          message: say('screens.adminArea.addTriggerDialog.aWholeNumberFrom1To', {
+          message: t('screens.adminArea.addTriggerDialog.aWholeNumberFrom1To', {
             most: MOST[form.unit].toString(),
           }),
         });
@@ -32,7 +32,7 @@ const AddTriggerFormSchema = z
       context.addIssue({
         code: 'custom',
         path: ['time'],
-        message: say('screens.adminArea.addTriggerDialog.aTimeOfDay'),
+        message: t('screens.adminArea.addTriggerDialog.aTimeOfDay'),
       });
     }
   })

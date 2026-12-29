@@ -1,7 +1,7 @@
 import { ArrReleaseSchema } from '@ValenceRequests/arrApps/schemas/ArrReleaseSchema';
 import { dirname } from 'node:path';
 import { z } from 'zod';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
 import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
 import type { ArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
@@ -52,7 +52,7 @@ const createSonarrHandOff = (
           });
 
     if (found === undefined || found.tvdbId <= 0) {
-      throw new ArrAppFailure(saying('requests.arrApps.handOff.sonarrCannotFindItsTvdbId'));
+      throw new ArrAppFailure(toMessage('requests.arrApps.handOff.sonarrCannotFindItsTvdbId'));
     }
 
     return found.tvdbId;
@@ -135,7 +135,7 @@ const createSonarrHandOff = (
       });
 
       if (found === undefined) {
-        throw new ArrAppFailure(saying('requests.arrApps.handOff.sonarrCannotFindItsTvdbId'));
+        throw new ArrAppFailure(toMessage('requests.arrApps.handOff.sonarrCannotFindItsTvdbId'));
       }
 
       return (

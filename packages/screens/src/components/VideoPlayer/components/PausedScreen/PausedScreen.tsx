@@ -8,7 +8,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import type { PausedScreenProps } from './PausedScreen.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LOGO_BOX =
   'max-h-[clamp(4.5rem,18svh,9rem)] w-auto max-w-[min(60vw,28rem)] object-contain object-left';
@@ -50,7 +50,7 @@ const PausedScreen = ({ media, isShown, secondsLeft, asking }: PausedScreenProps
   const isAnEpisode = typeof media.seriesTitle === 'string' && media.seriesTitle !== '';
   const named =
     isAnEpisode && typeof told.episodeNumber === 'number'
-      ? say('screens.videoPlayer.pausedScreen.titleEpEpisodeNumber', {
+      ? t('screens.videoPlayer.pausedScreen.titleEpEpisodeNumber', {
           title: told.title,
           episodeNumber: describeEpisodeNumbers(
             told.episodeNumber,
@@ -61,7 +61,7 @@ const PausedScreen = ({ media, isShown, secondsLeft, asking }: PausedScreenProps
   const episode =
     named === null || asking === undefined
       ? named
-      : say('screens.videoPlayer.pausedScreen.upNextEpisode', { episode: named });
+      : t('screens.videoPlayer.pausedScreen.upNextEpisode', { episode: named });
   const hasSeason = isAnEpisode && typeof told.seasonNumber === 'number';
 
   const line = (order: number) =>
@@ -92,7 +92,7 @@ const PausedScreen = ({ media, isShown, secondsLeft, asking }: PausedScreenProps
               {...line(0)}
               className="text-xs font-semibold uppercase tracking-[0.18em] text-(--player-ink-soft)"
             >
-              {asking === undefined ? say('common.paused') : say('common.areYouStillWatching')}
+              {asking === undefined ? t('common.paused') : t('common.areYouStillWatching')}
             </motion.span>
 
             <motion.div {...line(1)}>
@@ -115,7 +115,7 @@ const PausedScreen = ({ media, isShown, secondsLeft, asking }: PausedScreenProps
             {episode === null && !hasSeason ? null : (
               <motion.p {...line(2)} className="text-base font-medium sm:text-lg">
                 {hasSeason
-                  ? say('common.seasonSeasonNumber', { seasonNumber: told.seasonNumber ?? 0 })
+                  ? t('common.seasonSeasonNumber', { seasonNumber: told.seasonNumber ?? 0 })
                   : null}
                 {hasSeason && episode !== null ? (
                   <span aria-hidden className="px-2 text-(--player-ink-soft)">
@@ -140,7 +140,7 @@ const PausedScreen = ({ media, isShown, secondsLeft, asking }: PausedScreenProps
                 {...line(4)}
                 className="text-sm font-medium tabular-nums text-(--player-ink-soft)"
               >
-                {say('common.durationLeft', { timeLeft: formatDuration(secondsLeft) })}
+                {t('common.durationLeft', { timeLeft: formatDuration(secondsLeft) })}
               </motion.span>
             )}
 
@@ -153,10 +153,10 @@ const PausedScreen = ({ media, isShown, secondsLeft, asking }: PausedScreenProps
                   autoFocus
                   onClick={asking.onCarryOn}
                 >
-                  {say('common.continueWatching')}
+                  {t('common.continueWatching')}
                 </Button>
                 <Button variant="glass" size="xl" shape="pill" onClick={asking.onStop}>
-                  {say('common.stop')}
+                  {t('common.stop')}
                 </Button>
               </motion.div>
             )}

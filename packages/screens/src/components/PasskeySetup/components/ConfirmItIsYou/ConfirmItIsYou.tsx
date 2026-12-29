@@ -5,7 +5,7 @@ import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { confirmItIsYou } from '@ValenceClient/session/auth';
 import type { ConfirmItIsYouProps } from './ConfirmItIsYou.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks somebody signed in a while ago for their password before they add a passkey, since the server
@@ -46,8 +46,8 @@ const ConfirmItIsYou = ({ onConfirmed }: ConfirmItIsYouProps) => {
       }}
     >
       <Field
-        label={say('common.password')}
-        description={say('screens.passkeySetup.confirmItIsYou.youSignedInAWhileAgo')}
+        label={t('common.password')}
+        description={t('screens.passkeySetup.confirmItIsYou.youSignedInAWhileAgo')}
         {...(problem === null ? {} : { error: problem })}
       >
         <Input
@@ -65,7 +65,7 @@ const ConfirmItIsYou = ({ onConfirmed }: ConfirmItIsYouProps) => {
               disabled={password === ''}
               loading={isConfirming}
             >
-              {say('common.confirm')}
+              {t('common.confirm')}
             </Button>
           }
         />

@@ -9,7 +9,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { AServerChoiceProps } from './AServerChoice.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
 
 const MARK_HIGH = 24;
@@ -93,7 +93,7 @@ const AServerChoice = ({ name, address, logo, backdrop = null, onChoose }: AServ
   return (
     <Button
       tone="bare"
-      label={say('phone.whereIsYourValence.aServerChoice.useName', { name })}
+      label={t('phone.whereIsYourValence.aServerChoice.useName', { name })}
       onPress={() => {
         onChoose(address);
       }}
@@ -121,14 +121,14 @@ const AServerChoice = ({ name, address, logo, backdrop = null, onChoose }: AServ
             width={MARK_HIGH * WIDER_BY * larger}
             height={MARK_HIGH * larger}
             ink={ink}
-            label={say('common.valence')}
+            label={t('common.valence')}
           />
         ) : (
           <ARemotePicture
             uri={logo}
             fit="contain"
             style={[styles.logo, { width: MARK_HIGH * larger, height: MARK_HIGH * larger }]}
-            label={say('common.logoOfName', { name })}
+            label={t('common.logoOfName', { name })}
             onMissing={isMissing(logo)}
           />
         )}

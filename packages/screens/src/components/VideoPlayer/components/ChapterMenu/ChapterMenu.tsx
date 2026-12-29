@@ -12,7 +12,7 @@ import { nameOfChapter } from '@ValenceClient/playback/nameOfChapter';
 import { describeLength } from '@ValenceClient/books/describeLength';
 import { PLAYER_MENU_OFFSET } from '@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET';
 import type { ChapterMenuProps } from './ChapterMenu.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Lists the chapters a film's file marks. Every row has a small frame from where the chapter
@@ -57,8 +57,8 @@ const ChapterMenu = ({
 
   return (
     <Popover
-      label={say('common.chapters')}
-      title={say('common.chapters')}
+      label={t('common.chapters')}
+      title={t('common.chapters')}
       open={isOpen}
       onOpenChange={show}
       side="top"
@@ -71,7 +71,7 @@ const ChapterMenu = ({
           size="lg"
           shape="pill"
           icon={isOpen ? ListOrderedFilled : ListOrdered}
-          label={say('common.chapters')}
+          label={t('common.chapters')}
           pressed={isOpen}
           disabled={isDisabled}
         />

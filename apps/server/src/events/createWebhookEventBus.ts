@@ -2,7 +2,7 @@ import { stampWebhookEnvelope } from './stampWebhookEnvelope';
 import { describeFailure } from '@ValenceServer/logging/describeFailure';
 import type { EventBus } from './EventBus';
 import type { WebhookStore } from '@ValenceServer/webhooks/WebhookStore';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type CreateWebhookEventBusOptions = {
   subscriptions: WebhookStore;
@@ -40,7 +40,7 @@ const createWebhookEventBus = ({
       onProblem?.(
         error instanceof Error
           ? describeFailure(error)
-          : say('server.events.webhookEventBus.anEventCouldNotBePublished'),
+          : t('server.events.webhookEventBus.anEventCouldNotBePublished'),
       );
     }
   },

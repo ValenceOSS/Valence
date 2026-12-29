@@ -1,7 +1,7 @@
 import { VALENCE_REPOSITORY_URL } from '@ValenceCore/project/VALENCE_REPOSITORY_URL';
 import { Menu, shell } from 'electron';
 import type { MenuItemConstructorOptions } from 'electron';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type ApplicationMenuNeeds = {
   changeServer: () => void;
@@ -47,16 +47,16 @@ const theApplicationMenu = ({
 }: ApplicationMenuNeeds): Menu => {
   const isMac = platform === 'darwin';
   const valence: MenuItemConstructorOptions = {
-    label: say('common.valence'),
+    label: t('common.valence'),
     submenu: [
       { role: 'about' },
       ...(checkForUpdates === undefined
         ? []
-        : [{ label: say('common.checkForUpdates'), click: checkForUpdates }]),
+        : [{ label: t('common.checkForUpdates'), click: checkForUpdates }]),
       { type: 'separator' },
       {
-        label: say('common.changeServer'),
-        accelerator: say('desktop.main.theApplicationMenu.cmdOrCtrlShiftS'),
+        label: t('common.changeServer'),
+        accelerator: t('desktop.main.theApplicationMenu.cmdOrCtrlShiftS'),
         click: changeServer,
       },
       { type: 'separator' },
@@ -71,11 +71,11 @@ const theApplicationMenu = ({
   };
 
   const file: MenuItemConstructorOptions = {
-    label: say('desktop.main.theApplicationMenu.file'),
+    label: t('desktop.main.theApplicationMenu.file'),
     submenu: [
       {
-        label: say('common.changeServer'),
-        accelerator: say('desktop.main.theApplicationMenu.cmdOrCtrlShiftS'),
+        label: t('common.changeServer'),
+        accelerator: t('desktop.main.theApplicationMenu.cmdOrCtrlShiftS'),
         click: changeServer,
       },
       ...(isMac ? [] : [{ type: 'separator' } as const, { role: 'quit' } as const]),
@@ -87,7 +87,7 @@ const theApplicationMenu = ({
     file,
     { role: 'editMenu' },
     {
-      label: say('common.view'),
+      label: t('common.view'),
       submenu: [
         { role: 'reload' },
         { role: 'forceReload' },
@@ -105,7 +105,7 @@ const theApplicationMenu = ({
       role: 'help',
       submenu: [
         {
-          label: say('desktop.main.theApplicationMenu.valenceOnTheWeb'),
+          label: t('desktop.main.theApplicationMenu.valenceOnTheWeb'),
           click: () => {
             void shell.openExternal(VALENCE_REPOSITORY_URL);
           },

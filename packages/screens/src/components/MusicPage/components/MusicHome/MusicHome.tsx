@@ -36,7 +36,7 @@ import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { MusicFeature } from './components/MusicFeature/MusicFeature';
 import { heroSlidesOf } from './heroSlidesOf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const RECENT = 18;
 
@@ -45,11 +45,11 @@ const QUICK_PICKS = 12;
 const QUICK_PLAYLISTS = 3;
 
 const EYEBROWS: Record<MusicHero, () => string> = {
-  newest: () => say('screens.musicHome.musicFeature.newestInYourLibrary'),
-  recentlyPlayed: () => say('screens.musicHome.hero.recentlyPlayedEyebrow'),
-  followedReleases: () => say('screens.musicHome.hero.followedReleasesEyebrow'),
-  trending: () => say('screens.musicHome.hero.trendingEyebrow'),
-  featuredMix: () => say('screens.musicHome.hero.featuredMixEyebrow'),
+  newest: () => t('screens.musicHome.musicFeature.newestInYourLibrary'),
+  recentlyPlayed: () => t('screens.musicHome.hero.recentlyPlayedEyebrow'),
+  followedReleases: () => t('screens.musicHome.hero.followedReleasesEyebrow'),
+  trending: () => t('screens.musicHome.hero.trendingEyebrow'),
+  featuredMix: () => t('screens.musicHome.hero.featuredMixEyebrow'),
   off: () => '',
 };
 
@@ -135,7 +135,7 @@ const MusicHome = () => {
   if (albums.isPending) {
     return (
       <div className={`flex flex-col gap-6 py-8 sm:flex-row sm:items-end ${MUSIC_LANES.page}`}>
-        <Skeleton label={say('screens.musicPage.musicHome.readingYourMusic')} className="size-60" />
+        <Skeleton label={t('screens.musicPage.musicHome.readingYourMusic')} className="size-60" />
         <div className="flex flex-1 flex-col gap-3">
           <Skeleton className="h-4 w-32" />
           <Skeleton className="h-14 w-2/3" />
@@ -148,8 +148,8 @@ const MusicHome = () => {
     return (
       <EmptyState
         icon={MusicNoteIcon}
-        title={say('common.noMusicYet')}
-        detail={say('common.onceAMusicLibraryHasBeen3')}
+        title={t('common.noMusicYet')}
+        detail={t('common.onceAMusicLibraryHasBeen3')}
         size="page"
       />
     );
@@ -161,7 +161,7 @@ const MusicHome = () => {
       : [
           {
             key: 'liked',
-            label: say('common.likedSongs2'),
+            label: t('common.likedSongs2'),
             to: { kind: 'liked' } as const,
             artworkUrl: null,
             isLiked: true,
@@ -236,8 +236,8 @@ const MusicHome = () => {
       <MixShelf
         heading={
           watching.data === undefined || watching.data === null
-            ? say('common.madeForYou')
-            : say('screens.musicPage.musicHome.madeForName', { name: watching.data.name })
+            ? t('common.madeForYou')
+            : t('screens.musicPage.musicHome.madeForName', { name: watching.data.name })
         }
         mixes={shelved.madeFor}
       />
@@ -246,46 +246,46 @@ const MusicHome = () => {
     trendingArtists: <MusicDiscoverRows rows={['trendingArtists']} onAsk={ask} />,
     popularAlbums: <MusicDiscoverRows rows={['popularAlbums']} onAsk={ask} />,
     topMixes: (
-      <MixShelf heading={say('screens.musicPage.musicHome.yourTopMixes')} mixes={shelved.top} />
+      <MixShelf heading={t('screens.musicPage.musicHome.yourTopMixes')} mixes={shelved.top} />
     ),
     recents: (
       <RecentlyPlayedShelf
-        heading={say('screens.musicPage.musicHome.recents')}
+        heading={t('screens.musicPage.musicHome.recents')}
         items={(recentlyPlayed.data ?? []).slice(0, RECENT)}
       />
     ),
     stations: (
       <MixShelf
-        heading={say('screens.musicPage.musicHome.recommendedStations')}
+        heading={t('screens.musicPage.musicHome.recommendedStations')}
         mixes={shelved.stations}
       />
     ),
     favouriteStations: (
       <StationShelf
-        heading={say('screens.radio.yourFavourites')}
+        heading={t('screens.radio.yourFavourites')}
         stations={kept?.favourites ?? []}
-        action={<SeeAllButton what={say('screens.mixArtwork.station')} view={{ kind: 'radio' }} />}
+        action={<SeeAllButton what={t('screens.mixArtwork.station')} view={{ kind: 'radio' }} />}
       />
     ),
     recentStations: (
       <StationShelf
-        heading={say('screens.radio.recentlyPlayedStations')}
+        heading={t('screens.radio.recentlyPlayedStations')}
         stations={kept?.recent ?? []}
       />
     ),
     popularStations: (
       <StationShelf
-        heading={say('screens.radio.popularStations')}
+        heading={t('screens.radio.popularStations')}
         stations={popular ?? []}
-        action={<SeeAllButton what={say('screens.mixArtwork.station')} view={{ kind: 'radio' }} />}
+        action={<SeeAllButton what={t('screens.mixArtwork.station')} view={{ kind: 'radio' }} />}
       />
     ),
     editorsPlaylists: <EditorsShelves />,
     yourPlaylists: (
       <PlaylistShelf
-        heading={say('common.yourPlaylists')}
+        heading={t('common.yourPlaylists')}
         playlists={mine}
-        action={<SeeAllButton what={say('common.playlists')} view={{ kind: 'playlists' }} />}
+        action={<SeeAllButton what={t('common.playlists')} view={{ kind: 'playlists' }} />}
       />
     ),
   };
@@ -298,7 +298,7 @@ const MusicHome = () => {
         setIsCustomising(true);
       }}
     >
-      {say('screens.musicHome.customise')}
+      {t('screens.musicHome.customise')}
     </Button>
   );
   const { shown } = arrangeMusicHome(preferences?.order ?? [], preferences?.hidden ?? []);

@@ -18,7 +18,7 @@ import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { DEFAULT_SETUP_LINK_LIFETIME } from '@ValenceContracts/schemas/SetupLink';
 import type { SetupLinkLifetime } from '@ValenceContracts/schemas/SetupLink';
 import type { Account } from '@ValenceContracts/schemas/Account';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { LifetimeChoice } from '@ValenceScreens/components/LifetimeChoice/LifetimeChoice';
 import { SetupLinkHandover } from '@ValenceScreens/components/SetupLinkHandover/SetupLinkHandover';
 import type { SetupLinkSectionProps } from './SetupLinkSection.types';
@@ -35,15 +35,15 @@ const standingOf = (account: Account): string => {
   switch (account.setup.state) {
     case 'waiting':
       return account.canSignIn
-        ? say('screens.setupLinkSection.aLinkToChooseANewPasswordWorksUntil', { until })
-        : say('screens.setupLinkSection.waitingForNameToSetUpUntil', { name: account.name, until });
+        ? t('screens.setupLinkSection.aLinkToChooseANewPasswordWorksUntil', { until })
+        : t('screens.setupLinkSection.waitingForNameToSetUpUntil', { name: account.name, until });
     case 'expired':
-      return say('screens.setupLinkSection.theirLinkRanOutMakeANewOne');
+      return t('screens.setupLinkSection.theirLinkRanOutMakeANewOne');
     case 'used':
     case 'none':
       return account.canSignIn
-        ? say('screens.setupLinkSection.sendThemALinkToChooseANewPassword')
-        : say('screens.setupLinkSection.theyHaveNoWayToSignInYet');
+        ? t('screens.setupLinkSection.sendThemALinkToChooseANewPassword')
+        : t('screens.setupLinkSection.theyHaveNoWayToSignInYet');
   }
 };
 
@@ -84,7 +84,7 @@ const SetupLinkSection = ({
     }
 
     tellOutcome(
-      say('screens.setupLinkSection.madeANewLink'),
+      t('screens.setupLinkSection.madeANewLink'),
       made.kind === 'refused' ? (made.refusal?.message ?? null) : null,
     );
     await onChanged();
@@ -105,7 +105,7 @@ const SetupLinkSection = ({
     }
 
     tellOutcome(
-      say('screens.addAccountDialog.sentTheLinkToEmail', { email: account.email ?? '' }),
+      t('screens.addAccountDialog.sentTheLinkToEmail', { email: account.email ?? '' }),
       sent.kind === 'refused' ? (sent.refusal?.message ?? null) : null,
     );
     await onChanged();
@@ -120,7 +120,7 @@ const SetupLinkSection = ({
       onHeld(null);
     }
 
-    tellOutcome(say('screens.setupLinkSection.theLinkNoLongerWorks'), refusal?.message ?? null);
+    tellOutcome(t('screens.setupLinkSection.theLinkNoLongerWorks'), refusal?.message ?? null);
     await onChanged();
   };
 
@@ -128,7 +128,7 @@ const SetupLinkSection = ({
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <PanelCard title={say('screens.adminArea.emailCard.recentEmails.setupLink')} isFlush>
+      <PanelCard title={t('screens.adminArea.emailCard.recentEmails.setupLink')} isFlush>
         {held === null ? null : (
           <div className="border-b border-[var(--surface-line)] p-4">
             <SetupLinkHandover
@@ -150,8 +150,8 @@ const SetupLinkSection = ({
           <SettingRow
             title={
               isOut
-                ? say('screens.setupLinkSection.newLink')
-                : say('screens.setupLinkSection.makeASetupLink')
+                ? t('screens.setupLinkSection.newLink')
+                : t('screens.setupLinkSection.makeASetupLink')
             }
             description={standingOf(account)}
           >
@@ -163,17 +163,17 @@ const SetupLinkSection = ({
                 void make();
               }}
             >
-              {say('common.create')}
+              {t('common.create')}
               <Icon of={isOut ? RefreshCwIcon : LinkIcon} size={15} />
             </Button>
           </SettingRow>
 
-          <SettingRow title={say('common.linkWorksFor')}>
+          <SettingRow title={t('common.linkWorksFor')}>
             <LifetimeChoice value={lifetime} onChoose={setLifetime} isLabelHidden />
           </SettingRow>
 
           {!mayEmail || held !== null ? null : (
-            <SettingRow title={say('common.email')} description={account.email ?? ''}>
+            <SettingRow title={t('common.email')} description={account.email ?? ''}>
               <Button
                 variant="secondary"
                 size="sm"
@@ -182,7 +182,7 @@ const SetupLinkSection = ({
                   void email();
                 }}
               >
-                {say('screens.setupLinkHandover.sendByEmail')}
+                {t('screens.setupLinkHandover.sendByEmail')}
                 <Icon of={MailIcon} size={15} />
               </Button>
             </SettingRow>
@@ -190,8 +190,8 @@ const SetupLinkSection = ({
 
           {account.setup.state !== 'waiting' ? null : (
             <SettingRow
-              title={say('common.withdrawIt')}
-              description={say('screens.setupLinkSection.theLinkStopsWorkingAtOnce', {
+              title={t('common.withdrawIt')}
+              description={t('screens.setupLinkSection.theLinkStopsWorkingAtOnce', {
                 name: account.name,
               })}
             >
@@ -202,7 +202,7 @@ const SetupLinkSection = ({
                   setIsConfirmingRevoke(true);
                 }}
               >
-                {say('common.withdraw')}
+                {t('common.withdraw')}
               </Button>
             </SettingRow>
           )}
@@ -211,14 +211,14 @@ const SetupLinkSection = ({
 
       {held !== null || account.setup.state !== 'waiting' ? null : (
         <p className="px-1 text-xs text-text-muted">
-          {say('screens.setupLinkSection.valenceKeepsNoCopyMakeANewOne')}
+          {t('screens.setupLinkSection.valenceKeepsNoCopyMakeANewOne')}
         </p>
       )}
 
       <ConfirmDialog
-        title={say('screens.setupLinkSection.revokeThisLink')}
-        detail={say('screens.setupLinkSection.theLinkStopsWorkingAtOnce', { name: account.name })}
-        confirmLabel={say('common.withdrawIt')}
+        title={t('screens.setupLinkSection.revokeThisLink')}
+        detail={t('screens.setupLinkSection.theLinkStopsWorkingAtOnce', { name: account.name })}
+        confirmLabel={t('common.withdrawIt')}
         isDestructive
         isOpen={isConfirmingRevoke}
         onClose={() => {

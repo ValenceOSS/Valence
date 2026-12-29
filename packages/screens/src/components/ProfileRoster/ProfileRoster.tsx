@@ -18,7 +18,7 @@ import { colourOfTheNextProfile } from '@ValenceContracts/functions/colourOfTheN
 import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
 import type { ProfileRosterProps } from './ProfileRoster.types';
 import { marksOf } from '@ValenceClient/profiles/marksOf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The profiles on an account, each with what it is — a child or an adult, the owner, a PIN, no
@@ -94,7 +94,7 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
                     <span aria-hidden className="font-normal text-muted">
                       ·
                     </span>
-                    {say('screens.profileFace.pinSetupRequired')}
+                    {t('screens.profileFace.pinSetupRequired')}
                     <Icon of={TriangleAlertFilledIcon} size={12} />
                   </span>
                 ) : null}
@@ -108,7 +108,7 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
 
       {profiles.length >= MOST_PROFILES ? (
         <p className="text-xs text-muted">
-          {say('screens.householdProfiles.anAccountHoldsSixProfiles')}
+          {t('screens.householdProfiles.anAccountHoldsSixProfiles')}
         </p>
       ) : (
         <AnimatedHeight>
@@ -123,14 +123,14 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
             >
               <div className="flex items-center gap-2">
                 <Field
-                  label={say('screens.setupWizard.householdStep.addSomebody')}
+                  label={t('screens.setupWizard.householdStep.addSomebody')}
                   hideLabel
                   className="min-w-0 flex-1"
                 >
                   <Input
                     value={newcomer}
                     onValueChange={setNewcomer}
-                    placeholder={say('common.name')}
+                    placeholder={t('common.name')}
                     autoComplete="off"
                     autoFocus
                   />
@@ -138,22 +138,22 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
 
                 {mayMakeKids ? (
                   <ToggleGroup
-                    label={say('screens.householdProfiles.ageGroup')}
+                    label={t('screens.householdProfiles.ageGroup')}
                     size="sm"
                     value={isKids ? 'child' : 'adult'}
                     onValueChange={(id) => {
                       setIsKids(id === 'child');
                     }}
                   >
-                    <Toggle value="adult">{say('screens.householdProfiles.adult')}</Toggle>
-                    <Toggle value="child">{say('screens.householdProfiles.child')}</Toggle>
+                    <Toggle value="adult">{t('screens.householdProfiles.adult')}</Toggle>
+                    <Toggle value="child">{t('screens.householdProfiles.child')}</Toggle>
                   </ToggleGroup>
                 ) : null}
               </div>
 
               <div className="flex justify-end gap-2">
                 <Button variant="ghost" onClick={close}>
-                  {say('common.cancel')}
+                  {t('common.cancel')}
                 </Button>
 
                 <Button
@@ -163,7 +163,7 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
                   loading={isAdding}
                   disabled={newcomer.trim() === ''}
                 >
-                  {say('common.add')}
+                  {t('common.add')}
                 </Button>
               </div>
             </form>
@@ -181,7 +181,7 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
                 setIsOpen(true);
               }}
             >
-              {say('screens.setupWizard.householdStep.addSomebody')}
+              {t('screens.setupWizard.householdStep.addSomebody')}
             </Button>
           )}
         </AnimatedHeight>

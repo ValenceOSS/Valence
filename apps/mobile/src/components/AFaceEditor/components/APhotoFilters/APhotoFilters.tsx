@@ -8,7 +8,7 @@ import { PHOTO_FILTER_NAMES } from '@ValenceClient/profiles/PHOTO_FILTER_NAMES';
 import { ATonedPicture } from '@ValenceMobile/components/ATonedPicture/ATonedPicture';
 import { AFaceChoice } from '@ValenceMobile/components/AFaceEditor/components/AFaceChoice/AFaceChoice';
 import type { APhotoFiltersProps } from './APhotoFilters.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CIRCLE = 64;
 
@@ -50,8 +50,8 @@ const EveryFilter = ({ uri, frame, chosen, onChoose }: APhotoFiltersProps) => {
       {PHOTO_FILTERS.map((filter) => (
         <AFaceChoice
           key={filter}
-          label={say(PHOTO_FILTER_NAMES[filter])}
-          name={say(PHOTO_FILTER_NAMES[filter])}
+          label={t(PHOTO_FILTER_NAMES[filter])}
+          name={t(PHOTO_FILTER_NAMES[filter])}
           isChosen={filter === chosen}
           isDisabled={uri === null}
           onChoose={() => {

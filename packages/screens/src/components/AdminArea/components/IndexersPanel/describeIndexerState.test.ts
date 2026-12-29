@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { describeIndexerState } from './describeIndexerState';
 import type { Indexer } from '@ValenceContracts/schemas/Indexer';
@@ -57,7 +57,11 @@ describe('describeIndexerState', () => {
 
   it('says how often one has failed, and why', () => {
     expect(
-      describeIndexerState({ ...AN_INDEXER, failures: 1, lastProblem: sayVerbatim('Timed out') }),
+      describeIndexerState({
+        ...AN_INDEXER,
+        failures: 1,
+        lastProblem: verbatimMessage('Timed out'),
+      }),
     ).toEqual({
       label: 'Failed once',
       tone: 'warning',
@@ -68,7 +72,7 @@ describe('describeIndexerState', () => {
       describeIndexerState({
         ...AN_INDEXER,
         failures: 1,
-        lastProblem: sayVerbatim('Refused'),
+        lastProblem: verbatimMessage('Refused'),
         lastProblemCode: 'CloudflareRefusesAddress',
       }).help,
     ).toBe(
@@ -81,7 +85,7 @@ describe('describeIndexerState', () => {
     const paused = {
       ...AN_INDEXER,
       failures: 1,
-      lastProblem: sayVerbatim('Timed out'),
+      lastProblem: verbatimMessage('Timed out'),
       restsUntil: '2026-12-24T12:01:00.000Z',
     };
 
@@ -98,7 +102,7 @@ describe('describeIndexerState', () => {
       {
         ...AN_INDEXER,
         failures: 5,
-        turnedOffBecause: sayVerbatim('Resting after 5 failures in a row: Timed out.'),
+        turnedOffBecause: verbatimMessage('Resting after 5 failures in a row: Timed out.'),
         restsUntil: '2026-12-24T12:05:00.000Z',
       },
       Date.parse('2026-12-24T12:00:00.000Z'),
@@ -119,7 +123,7 @@ describe('describeIndexerState', () => {
       describeIndexerState({
         ...AN_INDEXER,
         isEnabled: false,
-        turnedOffBecause: sayVerbatim('Turned off after 5 failures in a row'),
+        turnedOffBecause: verbatimMessage('Turned off after 5 failures in a row'),
         removesWhenDone: null,
         seedSeconds: null,
         seedRatio: null,

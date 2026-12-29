@@ -10,7 +10,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AMissingSongProps } from './AMissingSong.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const COVER = 44;
 
@@ -107,17 +107,17 @@ const AMissingSong = ({
           {title}
         </Words>
         <Words size="small" tone="muted" lines={1}>
-          {say('common.artistNotInYourLibrary', { artist })}
+          {t('common.artistNotInYourLibrary', { artist })}
         </Words>
       </View>
     </View>
   );
   const choices = [
-    ...(onArtist === undefined ? [] : [{ label: say('common.goToArtist'), run: onArtist }]),
-    ...(onAlbum === undefined ? [] : [{ label: say('common.goToAlbum'), run: onAlbum }]),
+    ...(onArtist === undefined ? [] : [{ label: t('common.goToArtist'), run: onArtist }]),
+    ...(onAlbum === undefined ? [] : [{ label: t('common.goToAlbum'), run: onAlbum }]),
     ...(onRemove === undefined
       ? []
-      : [{ label: say('common.removeFromThisPlaylist'), run: onRemove }]),
+      : [{ label: t('common.removeFromThisPlaylist'), run: onRemove }]),
   ];
 
   return (
@@ -126,15 +126,15 @@ const AMissingSong = ({
 
       {isRequested ? (
         <Words size="small" tone="muted">
-          {say('common.requested')}
+          {t('common.requested')}
         </Words>
       ) : onChoose === undefined ? null : (
         <Button
           tone="bare"
           label={
             asksForTheSong
-              ? say('common.requestTitle', { title })
-              : say('common.requestTheAlbumTitleIsOn', { title })
+              ? t('common.requestTitle', { title })
+              : t('common.requestTheAlbumTitleIsOn', { title })
           }
           onPress={onChoose}
         >
@@ -147,12 +147,12 @@ const AMissingSong = ({
       {choices.length === 0 ? null : (
         <Button
           tone="bare"
-          label={say('common.moreForTitle', { title })}
+          label={t('common.moreForTitle', { title })}
           onPress={() => {
             showActionSheet(
               {
                 title,
-                options: [...choices.map((choice) => choice.label), say('common.cancel')],
+                options: [...choices.map((choice) => choice.label), t('common.cancel')],
                 cancelButtonIndex: choices.length,
                 ...(onRemove === undefined ? {} : { destructiveButtonIndex: choices.length - 1 }),
               },

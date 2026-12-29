@@ -1,5 +1,5 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { ArrQueueRecord } from '@ValenceRequests/arrApps/schemas/ArrQueuePageSchema';
 
 const TROUBLED = new Set(['warning', 'error', 'failed']);
@@ -11,7 +11,7 @@ const TROUBLED = new Set(['warning', 'error', 'failed']);
  * @param record - The queue record.
  * @returns The problem, or null where all is well.
  */
-const problemOfQueueRecord = (record: ArrQueueRecord): Said | null => {
+const problemOfQueueRecord = (record: ArrQueueRecord): Message | null => {
   if (
     !TROUBLED.has(record.status.toLowerCase()) &&
     !TROUBLED.has((record.trackedDownloadStatus ?? '').toLowerCase())
@@ -28,7 +28,7 @@ const problemOfQueueRecord = (record: ArrQueueRecord): Said | null => {
     .map((line) => line.trim())
     .filter((line, index, all) => line !== '' && all.indexOf(line) === index);
 
-  return said.length === 0 ? sayVerbatim(record.status) : sayVerbatim(said.join(' '));
+  return said.length === 0 ? verbatimMessage(record.status) : verbatimMessage(said.join(' '));
 };
 
 export { problemOfQueueRecord };

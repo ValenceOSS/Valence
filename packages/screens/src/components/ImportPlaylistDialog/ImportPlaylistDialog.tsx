@@ -22,7 +22,7 @@ import { importPlaylist, listListenBrainzPlaylists } from '@ValenceClient/music/
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import type { PlaylistImportSource } from '@ValenceContracts/schemas/PlaylistImportSource';
 import type { ImportPlaylistDialogProps } from './ImportPlaylistDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MOST_FILE_BYTES = 4 * 1024 * 1024;
 
@@ -32,34 +32,34 @@ type Source = (typeof SOURCES)[number];
 
 const ABOUT: Record<Source, { name: string; takes: string; about: string }> = {
   file: {
-    name: say('screens.adminArea.liveTvPanel.playlistFile'),
-    takes: say('screens.playlistImport.playlistFileTakes'),
-    about: say('screens.playlistImport.playlistFileAbout'),
+    name: t('screens.adminArea.liveTvPanel.playlistFile'),
+    takes: t('screens.playlistImport.playlistFileTakes'),
+    about: t('screens.playlistImport.playlistFileAbout'),
   },
   spotify: {
-    name: say('screens.playlistImport.spotify'),
-    takes: say('screens.playlistImport.publicPlaylistByLink'),
-    about: say('screens.playlistImport.spotifyAbout'),
+    name: t('screens.playlistImport.spotify'),
+    takes: t('screens.playlistImport.publicPlaylistByLink'),
+    about: t('screens.playlistImport.spotifyAbout'),
   },
   listenbrainz: {
-    name: say('screens.playlistImport.listenBrainz'),
-    takes: say('screens.playlistImport.listenBrainzTakes'),
-    about: say('screens.playlistImport.listenBrainzAbout'),
+    name: t('screens.playlistImport.listenBrainz'),
+    takes: t('screens.playlistImport.listenBrainzTakes'),
+    about: t('screens.playlistImport.listenBrainzAbout'),
   },
   youtube: {
-    name: say('screens.playlistImport.youTubeMusic'),
-    takes: say('screens.playlistImport.publicPlaylistByLink'),
-    about: say('screens.playlistImport.youTubeMusicAbout'),
+    name: t('screens.playlistImport.youTubeMusic'),
+    takes: t('screens.playlistImport.publicPlaylistByLink'),
+    about: t('screens.playlistImport.youTubeMusicAbout'),
   },
   csv: {
-    name: say('screens.playlistImport.csvFile'),
-    takes: say('screens.playlistImport.csvFileTakes'),
-    about: say('screens.playlistImport.csvFileAbout'),
+    name: t('screens.playlistImport.csvFile'),
+    takes: t('screens.playlistImport.csvFileTakes'),
+    about: t('screens.playlistImport.csvFileAbout'),
   },
   lastfm: {
-    name: say('common.lastFm'),
-    takes: say('screens.playlistImport.lastFmTakes'),
-    about: say('screens.playlistImport.lastFmAbout'),
+    name: t('common.lastFm'),
+    takes: t('screens.playlistImport.lastFmTakes'),
+    about: t('screens.playlistImport.lastFmAbout'),
   },
 };
 
@@ -126,7 +126,7 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
 
   return (
     <Dialog
-      label={say('screens.playlistImport.importAPlaylist')}
+      label={t('screens.playlistImport.importAPlaylist')}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -136,14 +136,14 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
       focusFirst
     >
       <DialogHeader>
-        <DialogTitle>{say('screens.playlistImport.importAPlaylist')}</DialogTitle>
-        <DialogSubtitle>{say('screens.playlistImport.importAPlaylistDetail')}</DialogSubtitle>
+        <DialogTitle>{t('screens.playlistImport.importAPlaylist')}</DialogTitle>
+        <DialogSubtitle>{t('screens.playlistImport.importAPlaylistDetail')}</DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-5 sm:flex-row sm:gap-6">
           <ul
-            aria-label={say('screens.playlistImport.from')}
+            aria-label={t('screens.playlistImport.from')}
             className="flex shrink-0 flex-col gap-0.5 sm:w-52 sm:border-e sm:border-line sm:pe-4"
           >
             {SOURCES.map((one) => (
@@ -175,7 +175,7 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
             {isFile ? (
               <FileInput
                 look="button"
-                aria-label={say('screens.playlistImport.chooseAFile')}
+                aria-label={t('screens.playlistImport.chooseAFile')}
                 icon={FileIcon}
                 value={[]}
                 accept={
@@ -193,7 +193,7 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
                   }
 
                   if (picked.size > MOST_FILE_BYTES) {
-                    failed(say('screens.playlistImport.thatFileIsTooBig'));
+                    failed(t('screens.playlistImport.thatFileIsTooBig'));
 
                     return;
                   }
@@ -203,10 +203,10 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
                   });
                 }}
               >
-                {file === null ? say('screens.playlistImport.chooseAFile') : file.name}
+                {file === null ? t('screens.playlistImport.chooseAFile') : file.name}
               </FileInput>
             ) : source === 'spotify' || source === 'youtube' ? (
-              <Field label={say('screens.playlistImport.playlistLink')}>
+              <Field label={t('screens.playlistImport.playlistLink')}>
                 <Input type="url" placeholder="https://" value={link} onValueChange={setLink} />
               </Field>
             ) : (
@@ -214,8 +214,8 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
                 <Field
                   label={
                     source === 'listenbrainz'
-                      ? say('screens.playlistImport.listenBrainzName')
-                      : say('screens.playlistImport.lastFmName')
+                      ? t('screens.playlistImport.listenBrainzName')
+                      : t('screens.playlistImport.lastFmName')
                   }
                   className="flex-1"
                 >
@@ -230,7 +230,7 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
                       setLookedUp(user.trim());
                     }}
                   >
-                    {say('screens.playlistImport.findPlaylists')}
+                    {t('screens.playlistImport.findPlaylists')}
                   </Button>
                 ) : null}
               </div>
@@ -238,10 +238,10 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
 
             {source === 'listenbrainz' && lookedUp !== '' ? (
               theirs.isPending ? (
-                <Spinner label={say('screens.playlistImport.findingPlaylists')} />
+                <Spinner label={t('screens.playlistImport.findingPlaylists')} />
               ) : (theirs.data ?? []).length === 0 ? (
                 <p className="text-sm text-muted">
-                  {say('screens.playlistImport.noPublicPlaylists')}
+                  {t('screens.playlistImport.noPublicPlaylists')}
                 </p>
               ) : (
                 <ul className="flex max-h-56 flex-col overflow-y-auto">
@@ -263,7 +263,7 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
                           </span>
                           {one.isMadeForYou ? (
                             <span className="text-xs text-muted">
-                              {say('screens.playlistImport.madeByListenBrainz')}
+                              {t('screens.playlistImport.madeByListenBrainz')}
                             </span>
                           ) : null}
                         </span>
@@ -277,28 +277,28 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
 
             {source === 'lastfm' ? (
               <ToggleGroup
-                label={say('screens.playlistImport.whichTracks')}
+                label={t('screens.playlistImport.whichTracks')}
                 fill
                 value={list}
                 onValueChange={(id) => {
                   setList(id === 'top' ? 'top' : 'loved');
                 }}
               >
-                <Toggle value="loved">{say('screens.playlistImport.lovedTracks')}</Toggle>
-                <Toggle value="top">{say('common.mostPlayed')}</Toggle>
+                <Toggle value="loved">{t('screens.playlistImport.lovedTracks')}</Toggle>
+                <Toggle value="top">{t('common.mostPlayed')}</Toggle>
               </ToggleGroup>
             ) : null}
 
             <Field
-              label={say('common.name')}
-              description={say('screens.playlistImport.playlistNameDetail')}
+              label={t('common.name')}
+              description={t('screens.playlistImport.playlistNameDetail')}
             >
               <Input value={name} onValueChange={setName} />
             </Field>
 
             {isFile ? null : (
               <Switch
-                label={say('screens.playlistImport.keepInSync')}
+                label={t('screens.playlistImport.keepInSync')}
                 checked={keepsSynced}
                 onCheckedChange={() => {
                   setKeepsSynced(!keepsSynced);
@@ -310,9 +310,9 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
-          label: say('screens.adminArea.adminSections.import'),
+          label: t('screens.adminArea.adminSections.import'),
           disabled: asked === null,
           loading: isSaving,
           onChoose: () => {
@@ -329,7 +329,7 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
               setIsSaving(false);
 
               if (answer.kind === 'refused') {
-                failed(answer.refusal?.message ?? say('error.music.thatPlaylistCouldNotBeRead'));
+                failed(answer.refusal?.message ?? t('error.music.thatPlaylistCouldNotBeRead'));
 
                 return;
               }
@@ -337,7 +337,7 @@ const ImportPlaylistDialog = ({ isOpen, onClose, onImported }: ImportPlaylistDia
               const { playlistId, songs, matched } = answer.value;
 
               worked(
-                say('screens.playlistImport.imported', {
+                t('screens.playlistImport.imported', {
                   songs,
                   matched,
                   missing: songs - matched,

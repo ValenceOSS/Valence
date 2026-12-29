@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { ArrAppDraftSchema, FulfillingArrAppKindSchema } from '@ValenceContracts/schemas/ArrApp';
 import type {
   ArrApp,
@@ -29,9 +29,9 @@ type CreateArrAppServiceOptions = {
   now?: () => Date;
 };
 
-type Refused = { refused: Said };
+type Refused = { refused: Message };
 
-const UNASKABLE = saying('requests.arrApps.arrAppService.theAppCouldNotBeAsked');
+const UNASKABLE = toMessage('requests.arrApps.arrAppService.theAppCouldNotBeAsked');
 
 /**
  * An app as it may be shown: whether it has a key, and never what the key is.
@@ -83,7 +83,7 @@ const createArrAppService = ({
         ? { isWorking: true, problem: null, problemCode: null, version: status.version }
         : {
             isWorking: false,
-            problem: saying('requests.arrApps.arrAppService.thatAddressIsAppNotKind', {
+            problem: toMessage('requests.arrApps.arrAppService.thatAddressIsAppNotKind', {
               app: status.appName ?? '',
               kind: record.kind,
             }),
@@ -93,7 +93,7 @@ const createArrAppService = ({
     } catch (error) {
       return {
         isWorking: false,
-        problem: error instanceof ArrAppFailure ? error.said : UNASKABLE,
+        problem: error instanceof ArrAppFailure ? error.translatable : UNASKABLE,
         problemCode: error instanceof ArrAppFailure ? error.problemCode : null,
         version: null,
       };
@@ -124,7 +124,7 @@ const createArrAppService = ({
       return await ask(record);
     } catch (error) {
       if (error instanceof ArrAppFailure) {
-        return { refused: error.said };
+        return { refused: error.translatable };
       }
 
       throw error;
@@ -220,7 +220,7 @@ const createArrAppService = ({
         return kind.success
           ? readArrChoices(connect(record), kind.data)
           : Promise.resolve({
-              refused: saying('requests.arrApps.arrAppService.prowlarrTakesNoRequests'),
+              refused: toMessage('requests.arrApps.arrAppService.prowlarrTakesNoRequests'),
             });
       }),
 
@@ -229,21 +229,24 @@ const createArrAppService = ({
         record.kind === 'prowlarr'
           ? prowlarr.sync(record)
           : Promise.resolve({
-              refused: saying('requests.arrApps.arrAppService.onlyProwlarrHasIndexersToImport'),
+              refused: toMessage('requests.arrApps.arrAppService.onlyProwlarrHasIndexersToImport'),
             }),
       ),
 
     syncProwlarr: async (): Promise<
-      Array<{ app: ArrAppRecord; outcome: ProwlarrImport | Said }>
+      Array<{ app: ArrAppRecord; outcome: ProwlarrImport | Message }>
     > => {
-      const synced: Array<{ app: ArrAppRecord; outcome: ProwlarrImport | Said }> = [];
+      const synced: Array<{ app: ArrAppRecord; outcome: ProwlarrImport | Message }> = [];
 
       for (const app of await store.list()) {
         if (app.kind === 'prowlarr' && app.isEnabled) {
           try {
             synced.push({ app, outcome: await prowlarr.sync(app) });
           } catch (error) {
-            synced.push({ app, outcome: error instanceof ArrAppFailure ? error.said : UNASKABLE });
+            synced.push({
+              app,
+              outcome: error instanceof ArrAppFailure ? error.translatable : UNASKABLE,
+            });
           }
         }
       }
@@ -273,7 +276,7 @@ const createArrAppService = ({
               return {
                 app: {
                   ...app,
-                  problem: error instanceof ArrAppFailure ? error.said : UNASKABLE,
+                  problem: error instanceof ArrAppFailure ? error.translatable : UNASKABLE,
                   problemCode: error instanceof ArrAppFailure ? error.problemCode : null,
                 },
                 items: [],

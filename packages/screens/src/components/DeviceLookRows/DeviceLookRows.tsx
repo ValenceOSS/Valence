@@ -20,17 +20,17 @@ import { MOTION_CHOICES } from '@ValenceScreens/motion/motionChoices';
 import { THEME_CHOICES } from '@ValenceScreens/theme/themeChoices';
 import { useDeviceChoices } from '@ValenceScreens/profiles/useDeviceChoices';
 import { PluginThemeRow } from '@ValenceScreens/components/DeviceLookRows/components/PluginThemeRow/PluginThemeRow';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ACCENT_CHOICES = [
-  { id: 'default', label: say('common.default') },
-  { id: 'profile', label: say('screens.accountArea.profileColour') },
+  { id: 'default', label: t('common.default') },
+  { id: 'profile', label: t('screens.accountArea.profileColour') },
 ] as const;
 
 const TEXT_SIZE_CHOICES = [
-  { id: 'small', label: say('common.small') },
-  { id: 'default', label: say('common.default') },
-  { id: 'large', label: say('common.large') },
+  { id: 'small', label: t('common.small') },
+  { id: 'default', label: t('common.default') },
+  { id: 'large', label: t('common.large') },
 ] as const;
 
 /**
@@ -51,10 +51,10 @@ const DeviceLookRows = () => {
 
   return (
     <>
-      <ListGroup title={say('common.theme')}>
+      <ListGroup title={t('common.theme')}>
         <RadioGroup
           look="tiles"
-          label={say('common.theme')}
+          label={t('common.theme')}
           hideLabel
           value={choices.theme}
           onValueChange={(chosen) => {
@@ -80,12 +80,12 @@ const DeviceLookRows = () => {
       />
 
       <ListRow
-        title={say('common.accentColour')}
-        description={say('screens.accountArea.short.accentColour')}
+        title={t('common.accentColour')}
+        description={t('screens.accountArea.short.accentColour')}
         info={
           <SettingInfo
-            name={say('common.accentColour')}
-            detail={say('screens.accountArea.yourProfileColourIsSetOnProfile')}
+            name={t('common.accentColour')}
+            detail={t('screens.accountArea.yourProfileColourIsSetOnProfile')}
           />
         }
       >
@@ -93,7 +93,7 @@ const DeviceLookRows = () => {
           size="sm"
           fill
           className="w-64 max-w-full"
-          label={say('common.accentColour')}
+          label={t('common.accentColour')}
           value={accent}
           onValueChange={(chosen) => {
             chooseFor(ACCENT, chosen);
@@ -107,15 +107,12 @@ const DeviceLookRows = () => {
         </ToggleGroup>
       </ListRow>
 
-      <ListRow
-        title={say('common.textSize')}
-        description={say('screens.accountArea.short.textSize')}
-      >
+      <ListRow title={t('common.textSize')} description={t('screens.accountArea.short.textSize')}>
         <ToggleGroup
           size="sm"
           fill
           className="w-64 max-w-full"
-          label={say('common.textSize')}
+          label={t('common.textSize')}
           value={textSize}
           onValueChange={(chosen) => {
             chooseFor(TEXT_SIZE, chosen);
@@ -130,12 +127,12 @@ const DeviceLookRows = () => {
       </ListRow>
 
       <ListRow
-        title={say('common.movement')}
-        description={say('screens.accountArea.short.movement')}
+        title={t('common.movement')}
+        description={t('screens.accountArea.short.movement')}
         info={
           <SettingInfo
-            name={say('common.movement')}
-            detail={say('screens.accountArea.profileSettings.followingTheMachineUsesWhateverYour')}
+            name={t('common.movement')}
+            detail={t('screens.accountArea.profileSettings.followingTheMachineUsesWhateverYour')}
           />
         }
       >
@@ -143,7 +140,7 @@ const DeviceLookRows = () => {
           size="sm"
           fill
           className="w-64 max-w-full"
-          label={say('common.movement')}
+          label={t('common.movement')}
           value={choices.motion}
           onValueChange={(chosen) => {
             change({ motion: readMotion(chosen) });
@@ -158,12 +155,12 @@ const DeviceLookRows = () => {
       </ListRow>
 
       <ListRow
-        title={say('screens.accountArea.transparency')}
-        description={say('screens.accountArea.short.transparency')}
+        title={t('screens.accountArea.transparency')}
+        description={t('screens.accountArea.short.transparency')}
         info={
           <SettingInfo
-            name={say('screens.accountArea.transparency')}
-            detail={say('screens.accountArea.reducedMakesSeeThroughPanelsSolid')}
+            name={t('screens.accountArea.transparency')}
+            detail={t('screens.accountArea.reducedMakesSeeThroughPanelsSolid')}
           />
         }
       >
@@ -171,7 +168,7 @@ const DeviceLookRows = () => {
           size="sm"
           fill
           className="w-64 max-w-full"
-          label={say('screens.accountArea.transparency')}
+          label={t('screens.accountArea.transparency')}
           value={transparency}
           onValueChange={(chosen) => {
             chooseFor(TRANSPARENCY, chosen);
@@ -187,14 +184,14 @@ const DeviceLookRows = () => {
 
       {isOnWindows ? (
         <ListRow
-          title={say('screens.accountArea.profileSettings.appIcon')}
-          description={say('screens.accountArea.profileSettings.theIconOnTheTaskbar')}
+          title={t('screens.accountArea.profileSettings.appIcon')}
+          description={t('screens.accountArea.profileSettings.theIconOnTheTaskbar')}
         >
           <ToggleGroup
             size="sm"
             fill
             className="w-64 max-w-full"
-            label={say('screens.accountArea.profileSettings.appIcon')}
+            label={t('screens.accountArea.profileSettings.appIcon')}
             value={choices.appIcon}
             onValueChange={(chosen) => {
               change({ appIcon: AppIconSchema.parse(chosen) });

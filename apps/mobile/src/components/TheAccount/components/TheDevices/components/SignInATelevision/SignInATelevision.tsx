@@ -5,7 +5,8 @@ import { Linking, StyleSheet, View } from 'react-native';
 import { answerDeviceRequest, readDeviceRequest } from '@ValenceClient/session/auth';
 import type { DeviceRequest } from '@ValenceClient/session/auth';
 import { isKodiAsking } from '@ValenceClient/session/isKodiAsking';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { theCodeInAScan } from '@ValenceClient/session/theCodeInAScan';
 import { tidyTheCode } from '@ValenceCore/functions/tidyTheCode';
 import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
@@ -15,17 +16,16 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { scanACode } from '@ValenceMobile/platform/scanACode';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import type { SignInATelevisionProps } from './SignInATelevision.types';
-import { say } from '@ValenceI18n/say';
 
 type Standing = 'asking' | 'reading' | 'waiting' | 'allowed' | 'refused' | 'wrong';
 
 type Trouble = 'notATelevision' | 'typeTheCode' | 'noCamera' | 'noScanner';
 
 const TROUBLE: Record<Trouble, string> = {
-  notATelevision: say('phone.theDevices.signInATelevision.thatQRCodeIsNotOne'),
-  typeTheCode: say('phone.theDevices.signInATelevision.typeTheCodeTheTelevisionShows'),
-  noCamera: say('phone.theDevices.signInATelevision.valenceMayNotUseTheCamera'),
-  noScanner: say('phone.theDevices.signInATelevision.thisDeviceCannotScanCodesType'),
+  notATelevision: t('phone.theDevices.signInATelevision.thatQRCodeIsNotOne'),
+  typeTheCode: t('phone.theDevices.signInATelevision.typeTheCodeTheTelevisionShows'),
+  noCamera: t('phone.theDevices.signInATelevision.valenceMayNotUseTheCamera'),
+  noScanner: t('phone.theDevices.signInATelevision.thisDeviceCannotScanCodesType'),
 };
 
 const A_HOST = /^[a-z][a-z0-9+.-]*:\/\/([^/?#]+)/iu;
@@ -141,16 +141,16 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
           <Words>
             {standing === 'allowed'
               ? isKodi
-                ? say('phone.theDevices.signInATelevision.doneKodiWillBeSignedIn')
-                : say('phone.theDevices.signInATelevision.doneTheTelevisionShouldBeWatching')
+                ? t('phone.theDevices.signInATelevision.doneKodiWillBeSignedIn')
+                : t('phone.theDevices.signInATelevision.doneTheTelevisionShouldBeWatching')
               : isKodi
-                ? say('phone.theDevices.signInATelevision.declinedKodiWasNotSignedIn')
-                : say('phone.theDevices.signInATelevision.turnedDownNothingWasSignedIn')}
+                ? t('phone.theDevices.signInATelevision.declinedKodiWasNotSignedIn')
+                : t('phone.theDevices.signInATelevision.turnedDownNothingWasSignedIn')}
           </Words>
         </View>
         <AnAccountRow
           icon={Tv}
-          says={say('phone.theDevices.signInATelevision.anotherTelevision')}
+          says={t('phone.theDevices.signInATelevision.anotherTelevision')}
           onPress={again}
         />
       </AGroup>
@@ -160,25 +160,25 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
       <AGroup>
         <View style={styles.section}>
           <Words isStrong>
-            {isKodi ? say('common.kodiIsAskingToSignIn') : say('common.aTelevisionIsAskingToSign')}
+            {isKodi ? t('common.kodiIsAskingToSignIn') : t('common.aTelevisionIsAskingToSign')}
           </Words>
           {asking === null ? null : (
             <Words tone="muted">
-              {say('common.deviceThroughClient', {
-                device: sayAgain(asking.device),
-                client: sayAgain(asking.client),
+              {t('common.deviceThroughClient', {
+                device: translateMessage(asking.device),
+                client: translateMessage(asking.client),
               })}
             </Words>
           )}
           {asking?.address === null || asking?.address === undefined ? null : (
             <Words size="small" tone="muted">
-              {say('common.askedFromAddress', { address: asking.address })}
+              {t('common.askedFromAddress', { address: asking.address })}
             </Words>
           )}
         </View>
         <AnAccountRow
           icon={Check}
-          says={say('common.yesThatIsMine')}
+          says={t('common.yesThatIsMine')}
           isBusy={isAnswering}
           onPress={() => {
             void answer(true);
@@ -186,7 +186,7 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
         />
         <AnAccountRow
           icon={X}
-          says={say('common.noIDidNotAskFor')}
+          says={t('common.noIDidNotAskFor')}
           isDisabled={isAnswering}
           onPress={() => {
             void answer(false);
@@ -199,10 +199,10 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
       <AGroup>
         <View style={styles.section}>
           <Words tone="muted">
-            {say('phone.theDevices.signInATelevision.aTelevisionShowingACodeCan')}
+            {t('phone.theDevices.signInATelevision.aTelevisionShowingACodeCan')}
           </Words>
           <TextField
-            label={say('common.theCodeOnTheTelevision')}
+            label={t('common.theCodeOnTheTelevision')}
             value={typed}
             onValueChange={setTyped}
             placeholder="ABCD-1234"
@@ -213,7 +213,7 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
             }}
             action={{
               icon: ScanQrCode,
-              label: say('phone.theDevices.signInATelevision.scanTheQRCode'),
+              label: t('phone.theDevices.signInATelevision.scanTheQRCode'),
               onPress: () => {
                 void scan();
               },
@@ -223,8 +223,8 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
           {standing === 'wrong' ? (
             <Words tone="danger">
               {elsewhere === null
-                ? say('common.thatCodeHasRunOutOr')
-                : say('phone.theDevices.signInATelevision.thatTelevisionIsAskingElsewhereAnd', {
+                ? t('common.thatCodeHasRunOutOr')
+                : t('phone.theDevices.signInATelevision.thatTelevisionIsAskingElsewhereAnd', {
                     elsewhere,
                   })}
             </Words>
@@ -233,7 +233,7 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
         {trouble === 'noCamera' ? (
           <AnAccountRow
             icon={Settings}
-            says={say('phone.theDevices.signInATelevision.openSettings')}
+            says={t('phone.theDevices.signInATelevision.openSettings')}
             onPress={() => {
               void Linking.openSettings();
             }}
@@ -241,7 +241,7 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
         ) : null}
         <AnAccountRow
           icon={ArrowRight}
-          says={say('common.continue')}
+          says={t('common.continue')}
           isBusy={standing === 'reading'}
           isDisabled={tidyTheCode(typed) === ''}
           onPress={() => {

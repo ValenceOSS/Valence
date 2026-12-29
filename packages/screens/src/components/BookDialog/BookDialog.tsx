@@ -58,8 +58,7 @@ import type { RoundAction } from '@ValenceScreens/components/RoundActions/RoundA
 import type { BookDialogProps } from './BookDialog.types';
 import { plainTextOf } from '@ValenceCore/functions/plainTextOf';
 import { fullerOverview } from '@ValenceClient/books/fullerOverview';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const MOST_SUBJECTS_SHOWN = 8;
 
@@ -72,12 +71,12 @@ const MOST_SUBJECTS_SHOWN = 8;
  */
 const kindOf = (book: Book): string =>
   book.layout === 'audio'
-    ? say('common.audiobook')
+    ? t('common.audiobook')
     : book.layout === 'reflow'
       ? book.hasAudio === true
-        ? say('screens.bookDialog.ebookAndAudiobook')
-        : say('common.ebook')
-      : sayCount('common.count.chapters', book.chapterCount);
+        ? t('screens.bookDialog.ebookAndAudiobook')
+        : t('common.ebook')
+      : t('common.count.chapters', { count: book.chapterCount });
 
 /**
  * Everything a book can do and everything known of it, laid out as a film's is: its cover large over
@@ -175,11 +174,11 @@ const BookDialog = ({
           label:
             standing?.status === 'finished'
               ? isHeardBook
-                ? say('common.finished')
-                : say('common.read')
+                ? t('common.finished')
+                : t('common.read')
               : standing?.status === 'paused'
-                ? say('screens.bookDialog.didNotFinish')
-                : say('screens.bookDialog.markAs'),
+                ? t('screens.bookDialog.didNotFinish')
+                : t('screens.bookDialog.markAs'),
           icon: StandingIcon,
           isChosen: standing !== undefined && standing.status !== 'dismissed',
           onChoose: () => {
@@ -192,8 +191,8 @@ const BookDialog = ({
                   {
                     id: 'finished',
                     label: isHeardBook
-                      ? say('screens.bookDialog.markAsFinished')
-                      : say('screens.bookDialog.markAsRead'),
+                      ? t('screens.bookDialog.markAsFinished')
+                      : t('screens.bookDialog.markAsRead'),
                     onChoose: () => {
                       void leave(book.id, { status: 'finished' });
                     },
@@ -204,7 +203,7 @@ const BookDialog = ({
               : [
                   {
                     id: 'paused',
-                    label: say('screens.bookDialog.didNotFinishEllipsis'),
+                    label: t('screens.bookDialog.didNotFinishEllipsis'),
                     onChoose: () => {
                       setIsPuttingAside(true);
                     },
@@ -215,8 +214,8 @@ const BookDialog = ({
                   {
                     id: 'dismissed',
                     label: isHeardBook
-                      ? say('screens.bookDialog.removeFromContinueListening')
-                      : say('screens.bookDialog.removeFromContinueReading'),
+                      ? t('screens.bookDialog.removeFromContinueListening')
+                      : t('screens.bookDialog.removeFromContinueReading'),
                     onChoose: () => {
                       void leave(book.id, { status: 'dismissed' });
                     },
@@ -225,7 +224,7 @@ const BookDialog = ({
               : [
                   {
                     id: 'resume',
-                    label: say('screens.bookDialog.takeBackUp'),
+                    label: t('screens.bookDialog.takeBackUp'),
                     onChoose: () => {
                       void leave(book.id, null);
                     },
@@ -239,7 +238,7 @@ const BookDialog = ({
       : [
           {
             id: 'keep',
-            label: isKept ? say('screens.bookDialog.stopKeeping') : say('screens.bookDialog.keep'),
+            label: isKept ? t('screens.bookDialog.stopKeeping') : t('screens.bookDialog.keep'),
             icon: isKept ? HeartFilledIcon : HeartIcon,
             onChoose: () => {
               onToggleKept(book);
@@ -262,7 +261,7 @@ const BookDialog = ({
             : [
                 {
                   id: 'share',
-                  label: say('common.share'),
+                  label: t('common.share'),
                   icon: ShareIcon,
                   onChoose: () => {
                     onShare(book);
@@ -277,18 +276,18 @@ const BookDialog = ({
       : [
           kindOf(book),
           book.isAbridged === true
-            ? say('screens.adminArea.audiobookMatchDialog.abridged')
+            ? t('screens.adminArea.audiobookMatchDialog.abridged')
             : book.isAbridged === false
-              ? say('screens.bookDialog.unabridged')
+              ? t('screens.bookDialog.unabridged')
               : null,
           year === null ? null : year.toString(),
           heardSeconds === 0 ? null : describeLength(heardSeconds),
           known?.pages === null || known?.pages === undefined
             ? null
-            : sayCount('common.count.pages', known.pages),
+            : t('common.count.pages', { count: known.pages }),
           known?.editions === null || known?.editions === undefined || known.editions < 2
             ? null
-            : sayCount('common.count.editions', known.editions),
+            : t('common.count.editions', { count: known.editions }),
         ].filter((part) => part !== null);
 
   const primary =
@@ -318,16 +317,16 @@ const BookDialog = ({
         }}
       >
         {isStarted
-          ? say('common.continueReading')
+          ? t('common.continueReading')
           : where?.isFinished === true
-            ? say('common.readAgain')
-            : say('common.read')}
+            ? t('common.readAgain')
+            : t('common.read')}
       </Button>
     );
 
   return (
     <Dialog
-      label={book?.title ?? say('screens.bookDialog.aBook')}
+      label={book?.title ?? t('screens.bookDialog.aBook')}
       open={bookId !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -350,7 +349,7 @@ const BookDialog = ({
             variant="primary"
             size="sm"
             icon={XIcon}
-            label={say('common.close')}
+            label={t('common.close')}
             onClick={onClose}
           />
         </ScrolledTitle>
@@ -360,7 +359,7 @@ const BookDialog = ({
             <div className="flex flex-col gap-4 pt-12">
               <ErrorState
                 size="section"
-                title={say('common.thatBookCouldNotBeRead')}
+                title={t('common.thatBookCouldNotBeRead')}
                 tryingAgain={asked.isFetching}
                 onTryAgain={() => {
                   void asked.refetch();
@@ -449,7 +448,7 @@ const BookDialog = ({
                       book.narrators === undefined ||
                       book.narrators.length === 0 ? null : (
                         <DialogHeadlinePart as="span" className="text-sm text-mist/75">
-                          {say('common.readByName', { name: book.narrators.join(', ') })}
+                          {t('common.readByName', { name: book.narrators.join(', ') })}
                         </DialogHeadlinePart>
                       )}
                     </div>
@@ -457,13 +456,13 @@ const BookDialog = ({
                     {where === null ? null : (
                       <DialogHeadlinePart className="max-w-[24rem] text-mist">
                         <Progress
-                          label={say('screens.bookDialog.howFarThrough')}
+                          label={t('screens.bookDialog.howFarThrough')}
                           value={Math.round(readingFractionOf(where) * 100)}
                           full
                           detail={
                             <span className="text-xs whitespace-nowrap">
                               {where.isFinished
-                                ? say('common.finished')
+                                ? t('common.finished')
                                 : describeReadingPlace(where)}
                             </span>
                           }
@@ -475,7 +474,7 @@ const BookDialog = ({
                       <div className="w-full md:w-[18rem]">{primary}</div>
 
                       <RoundActions
-                        label={say('screens.bookDialog.moreToDoWithThisBook')}
+                        label={t('screens.bookDialog.moreToDoWithThisBook')}
                         actions={actions}
 
                         className="md:ms-auto"
@@ -501,13 +500,13 @@ const BookDialog = ({
                     ) : overview === null ? (
                       <p className="flex items-center gap-2 text-sm text-muted">
                         <Icon of={InfoIcon} size={16} />
-                        {say('screens.bookDialog.nothingIsWrittenAboutThisBook')}
+                        {t('screens.bookDialog.nothingIsWrittenAboutThisBook')}
                       </p>
                     ) : (
                       <ReadMore
                         lines={5}
-                        moreLabel={say('common.readMore')}
-                        lessLabel={say('common.readLess')}
+                        moreLabel={t('common.readMore')}
+                        lessLabel={t('common.readLess')}
                         className="max-w-[65ch] whitespace-pre-line text-base leading-relaxed text-text"
                       >
                         {overview}
@@ -529,49 +528,47 @@ const BookDialog = ({
                 <DialogHeadlinePart className="flex flex-col gap-3 text-sm leading-relaxed">
                   {known === null || known.firstPublished === null ? null : (
                     <p>
-                      <span className="text-muted">
-                        {say('screens.bookDialog.firstPublished')}:{' '}
-                      </span>
+                      <span className="text-muted">{t('screens.bookDialog.firstPublished')}: </span>
                       <span className="text-text">{known.firstPublished.toString()}</span>
                     </p>
                   )}
 
                   {(book.publisher ?? known?.publishers[0] ?? null) === null ? null : (
                     <p>
-                      <span className="text-muted">{say('screens.bookDialog.publisher')}: </span>
+                      <span className="text-muted">{t('screens.bookDialog.publisher')}: </span>
                       <span className="text-text">{book.publisher ?? known?.publishers[0]}</span>
                     </p>
                   )}
 
                   {book.language === null || book.language === undefined ? null : (
                     <p>
-                      <span className="text-muted">{say('common.language')}: </span>
+                      <span className="text-muted">{t('common.language')}: </span>
                       <span className="text-text">{book.language}</span>
                     </p>
                   )}
 
                   {known === null || known.rating === null ? null : (
                     <p>
-                      <span className="text-muted">
-                        {say('screens.bookDialog.readersRating')}:{' '}
-                      </span>
+                      <span className="text-muted">{t('screens.bookDialog.readersRating')}: </span>
                       <span className="text-text">
-                        {say('screens.bookDialog.ratingOutOfFive', {
+                        {t('screens.bookDialog.ratingOutOfFive', {
                           rating: known.rating.average.toFixed(1),
                         })}
                       </span>
                       <span className="text-muted">
                         {' · '}
-                        {sayCount('screens.bookDialog.count.ratings', known.rating.count)}
+                        {t('screens.bookDialog.count.ratings', { count: known.rating.count })}
                       </span>
                     </p>
                   )}
 
                   {known === null || known.readers === null ? null : (
                     <p className="text-muted">
-                      {sayCount('screens.bookDialog.count.haveRead', known.readers.haveRead)}
+                      {t('screens.bookDialog.count.haveRead', { count: known.readers.haveRead })}
                       {' · '}
-                      {sayCount('screens.bookDialog.count.wantToRead', known.readers.wantToRead)}
+                      {t('screens.bookDialog.count.wantToRead', {
+                        count: known.readers.wantToRead,
+                      })}
                     </p>
                   )}
 
@@ -590,7 +587,7 @@ const BookDialog = ({
                 <PluginPanels on="book" subjectId={book.id} />
 
                 {readable.length < 2 || onReadChapter === undefined ? null : (
-                  <DialogSection heading={say('common.chapters')}>
+                  <DialogSection heading={t('common.chapters')}>
                     <ChapterList
                       chapters={readable}
                       read={read}
@@ -605,8 +602,8 @@ const BookDialog = ({
                   <DialogSection
                     heading={
                       readable.length < 2 || onReadChapter === undefined
-                        ? say('common.chapters')
-                        : say('phone.aBook.audiobookChapters')
+                        ? t('common.chapters')
+                        : t('phone.aBook.audiobookChapters')
                     }
                   >
                     <AudiobookChapterList chapters={heardChapters} />

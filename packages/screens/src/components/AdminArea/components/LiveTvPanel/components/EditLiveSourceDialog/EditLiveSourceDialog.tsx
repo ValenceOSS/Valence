@@ -14,7 +14,7 @@ import { TextField } from '@ValenceUI/TextField';
 import { changeLiveSource } from '@ValenceClient/live/changeLiveSource';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { StringKey } from '@ValenceI18n/StringKey';
 import type {
   LiveSourceChange,
@@ -75,13 +75,13 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
     }
 
     if (name.trim() === '') {
-      setProblem(say('screens.adminArea.editLiveSourceDialog.giveItAName'));
+      setProblem(t('screens.adminArea.editLiveSourceDialog.giveItAName'));
 
       return;
     }
 
     if (source.kind !== 'playlistFile' && address.trim() === '') {
-      setProblem(say('screens.adminArea.editLiveSourceDialog.giveItAnAddress'));
+      setProblem(t('screens.adminArea.editLiveSourceDialog.giveItAnAddress'));
 
       return;
     }
@@ -132,11 +132,11 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
         if (
           tellOutcome(
             isReading
-              ? say('screens.adminArea.liveTvPanel.readNameCountChannels', {
+              ? t('screens.adminArea.liveTvPanel.readNameCountChannels', {
                   name: sent.value?.name ?? name.trim(),
                   count: String(sent.value?.channelCount ?? 0),
                 })
-              : say('common.savedName', { name: sent.value?.name ?? name.trim() }),
+              : t('common.savedName', { name: sent.value?.name ?? name.trim() }),
             null,
           )
         ) {
@@ -151,18 +151,18 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
 
   return (
     <Dialog
-      label={say('screens.adminArea.editLiveSourceDialog.editSource')}
+      label={t('screens.adminArea.editLiveSourceDialog.editSource')}
       isOpen={source !== null}
       onClose={onClose}
     >
-      <DialogTitle title={say('screens.adminArea.editLiveSourceDialog.editSource')}>
-        <Button isIconOnly variant="ghost" label={say('common.close')} size="sm" onClick={onClose}>
+      <DialogTitle title={t('screens.adminArea.editLiveSourceDialog.editSource')}>
+        <Button isIconOnly variant="ghost" label={t('common.close')} size="sm" onClick={onClose}>
           <Icon of={XIcon} size={16} />
         </Button>
       </DialogTitle>
 
       <Form
-        label={say('screens.adminArea.editLiveSourceDialog.editSource')}
+        label={t('screens.adminArea.editLiveSourceDialog.editSource')}
         onSubmit={(event) => {
           event.preventDefault();
           save();
@@ -171,14 +171,14 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
       >
         <DialogContent>
           <div className="flex flex-col gap-4">
-            <TextField label={say('common.name')} value={name} onValueChange={setName} />
+            <TextField label={t('common.name')} value={name} onValueChange={setName} />
 
             {source === null ? null : source.kind === 'playlistFile' ? (
               <div className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-text">{say('common.playlist')}</span>
+                <span className="text-sm font-medium text-text">{t('common.playlist')}</span>
                 <div className="flex items-center gap-3">
                   <FilePicker
-                    label={say('screens.adminArea.editLiveSourceDialog.replaceThePlaylist')}
+                    label={t('screens.adminArea.editLiveSourceDialog.replaceThePlaylist')}
                     accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl"
                     size="sm"
                     onPick={(file) => {
@@ -189,23 +189,23 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
                   >
                     <Icon of={FileArrowUpIcon} size={15} />
                     {playlist === null
-                      ? say('screens.adminArea.editLiveSourceDialog.replaceThePlaylist')
-                      : say('common.chooseAnother')}
+                      ? t('screens.adminArea.editLiveSourceDialog.replaceThePlaylist')
+                      : t('common.chooseAnother')}
                   </FilePicker>
                   <span className="truncate text-xs text-text-muted">{playlist?.name ?? ''}</span>
                 </div>
                 <span className="text-xs text-text-muted">
-                  {say(
+                  {t(
                     'screens.adminArea.editLiveSourceDialog.itsChannelsAreReadAgainFromTheNewFile',
                   )}
                 </span>
               </div>
             ) : (
               <TextField
-                label={say(ADDRESS_LABELS[source.kind])}
+                label={t(ADDRESS_LABELS[source.kind])}
                 value={address}
                 onValueChange={setAddress}
-                description={say(
+                description={t(
                   'screens.adminArea.editLiveSourceDialog.changingItReadsTheChannelsAgain',
                 )}
               />
@@ -214,22 +214,22 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
             {source?.kind === 'xtream' ? (
               <>
                 <TextField
-                  label={say('common.username')}
+                  label={t('common.username')}
                   value={username}
                   onValueChange={setUsername}
                   autoComplete="off"
                 />
                 <TextField
-                  label={say('common.password')}
+                  label={t('common.password')}
                   value={password}
                   onValueChange={setPassword}
                   type="password"
                   autoComplete="new-password"
-                  description={say('screens.adminArea.liveTvPanel.leaveEmptyToKeepThePassword')}
+                  description={t('screens.adminArea.liveTvPanel.leaveEmptyToKeepThePassword')}
                 />
 
                 <h3 className="pt-2 text-sm font-semibold text-text">
-                  {say('screens.adminArea.editLiveSourceDialog.advanced')}
+                  {t('screens.adminArea.editLiveSourceDialog.advanced')}
                 </h3>
                 <XtreamUserAgentField
                   key={source.id}
@@ -238,15 +238,15 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
                 />
                 <div className="flex flex-col gap-1.5">
                   <span className="text-sm font-medium text-text">
-                    {say('screens.adminArea.editLiveSourceDialog.streamFormat')}
+                    {t('screens.adminArea.editLiveSourceDialog.streamFormat')}
                   </span>
                   <SegmentedRow
-                    label={say('screens.adminArea.editLiveSourceDialog.streamFormat')}
+                    label={t('screens.adminArea.editLiveSourceDialog.streamFormat')}
                     size="sm"
                     className="self-start"
                     items={[
-                      { id: 'ts', label: say('screens.adminArea.editLiveSourceDialog.mpegTs') },
-                      { id: 'hls', label: say('screens.accountArea.profileSettings.hls') },
+                      { id: 'ts', label: t('screens.adminArea.editLiveSourceDialog.mpegTs') },
+                      { id: 'hls', label: t('screens.accountArea.profileSettings.hls') },
                     ]}
                     value={streamFormat}
                     onSelect={(next) => {
@@ -254,7 +254,7 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
                     }}
                   />
                   <span className="text-xs text-text-muted">
-                    {say(
+                    {t(
                       'screens.adminArea.editLiveSourceDialog.tryTheOtherIfChannelsWontStartOrKeepStopping',
                     )}
                   </span>
@@ -272,7 +272,7 @@ const EditLiveSourceDialog = ({ source, onClose, onChanged }: EditLiveSourceDial
 
         <DialogFooter
           dismiss={{ onChoose: onClose }}
-          confirm={{ label: say('common.save'), isSubmit: true, isLoading: isSaving }}
+          confirm={{ label: t('common.save'), isSubmit: true, isLoading: isSaving }}
         />
       </Form>
     </Dialog>

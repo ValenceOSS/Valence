@@ -28,7 +28,7 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { whatANotificationIsAbout } from '@ValenceClient/notifications/whatANotificationIsAbout';
 import type { NotificationSubject } from '@ValenceClient/notifications/whatANotificationIsAbout';
 import type { ANotificationProps } from './ANotification.types';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 
 const PICTURE = 46;
 
@@ -86,7 +86,7 @@ const ANotification = ({ notification, now, onPress }: ANotificationProps) => {
   const artwork = artworkOfANotification(notification);
   const [isMissing, setIsMissing] = useState(false);
   const isUnread = notification.readAt === null;
-  const title = sayAgain(notification.title);
+  const title = translateMessage(notification.title);
   const about = MARKED_BY_LIBRARY.has(notification.event)
     ? whatANotificationIsAbout(notification)
     : null;
@@ -120,7 +120,7 @@ const ANotification = ({ notification, now, onPress }: ANotificationProps) => {
             {title}
           </Words>
           <Words size="small" tone="muted" lines={2}>
-            {sayAgain(notification.body)}
+            {translateMessage(notification.body)}
           </Words>
         </View>
 

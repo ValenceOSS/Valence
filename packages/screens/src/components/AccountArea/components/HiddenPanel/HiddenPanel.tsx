@@ -28,7 +28,7 @@ import { ConfirmHiding } from '@ValenceScreens/components/ConfirmHiding/ConfirmH
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
 import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
 import { useLibrariesByOrigin } from '@ValenceScreens/linking/useLibrariesByOrigin';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const POSTER_ASPECT = 2 / 3;
 
@@ -85,7 +85,7 @@ const HiddenPanel = () => {
   return (
     <>
       {shelves.length === 0 ? null : (
-        <Card title={say('common.libraries')} padding="none">
+        <Card title={t('common.libraries')} padding="none">
           {places.map((place) => (
             <List key={place.key} inset>
               {places.length === 1 ? null : (
@@ -115,7 +115,7 @@ const HiddenPanel = () => {
                   <ListRow
                     key={shelf.id}
                     title={shelf.name}
-                    {...(isHidden ? { description: say('common.hidden') } : {})}
+                    {...(isHidden ? { description: t('common.hidden') } : {})}
                     media={<IconTile of={look?.icon ?? FolderIcon} colour={look?.colour ?? null} />}
                   >
                     <Button
@@ -125,10 +125,10 @@ const HiddenPanel = () => {
                       tooltip={false}
                       aria-label={
                         isHidden
-                          ? say('screens.accountArea.hiddenPanel.bringTheNameLibraryBack', {
+                          ? t('screens.accountArea.hiddenPanel.bringTheNameLibraryBack', {
                               name: shelf.name,
                             })
-                          : say('screens.accountArea.hiddenPanel.hideTheWholeNameLibrary', {
+                          : t('screens.accountArea.hiddenPanel.hideTheWholeNameLibrary', {
                               name: shelf.name,
                             })
                       }
@@ -142,9 +142,7 @@ const HiddenPanel = () => {
                         hiding.askLibrary(shelf.id, shelf.name, what ?? undefined);
                       }}
                     >
-                      {isHidden
-                        ? say('screens.accountArea.hiddenPanel.unhide')
-                        : say('common.hide')}
+                      {isHidden ? t('screens.accountArea.hiddenPanel.unhide') : t('common.hide')}
                     </Button>
                   </ListRow>
                 );
@@ -158,13 +156,13 @@ const HiddenPanel = () => {
 
       <Tabs value={chosen?.kind ?? ''} onValueChange={setShowing}>
         <Card
-          title={say('screens.householdProfiles.singleTitles')}
+          title={t('screens.householdProfiles.singleTitles')}
           {...(kinds.length < 2 || chosen === undefined
             ? {}
             : {
                 tabs: (
                   <TabList
-                    label={say('screens.householdProfiles.singleTitles')}
+                    label={t('screens.householdProfiles.singleTitles')}
                     look="underline"
                     size="sm"
                   >
@@ -179,7 +177,7 @@ const HiddenPanel = () => {
         >
           {asked.isError ? (
             <ErrorState
-              title={say('screens.accountArea.hiddenPanel.whatYouHaveHiddenCouldNotBeRead')}
+              title={t('screens.accountArea.hiddenPanel.whatYouHaveHiddenCouldNotBeRead')}
               tryingAgain={asked.isFetching}
               onTryAgain={() => {
                 void asked.refetch();
@@ -188,13 +186,13 @@ const HiddenPanel = () => {
           ) : asked.isPending ? (
             <Spinner
               center="area"
-              label={say('screens.accountArea.hiddenPanel.readingWhatYouHaveHidden')}
+              label={t('screens.accountArea.hiddenPanel.readingWhatYouHaveHidden')}
               size="sm"
             />
           ) : titles.length === 0 ? (
             <EmptyState
               icon={EyeOffIcon}
-              title={say('screens.accountArea.hiddenPanel.youHaveNotHiddenAnythingHiding')}
+              title={t('screens.accountArea.hiddenPanel.youHaveNotHiddenAnythingHiding')}
               size="compact"
             />
           ) : (
@@ -227,12 +225,12 @@ const HiddenPanel = () => {
                           size="sm"
                           icon={EyeIcon}
                           tooltip={false}
-                          aria-label={say('common.bringTitleBack', { title: entry.title })}
+                          aria-label={t('common.bringTitleBack', { title: entry.title })}
                           onClick={() => {
                             hiding.show({ kind: entry.kind, subjectId: entry.subjectId });
                           }}
                         >
-                          {say('screens.accountArea.hiddenPanel.unhide')}
+                          {t('screens.accountArea.hiddenPanel.unhide')}
                         </Button>
                       </span>
                     </span>
@@ -243,10 +241,10 @@ const HiddenPanel = () => {
                       </span>
                       <span className="truncate text-xs text-muted">
                         {entry.kind === 'series'
-                          ? say('screens.accountArea.hiddenPanel.programme')
+                          ? t('screens.accountArea.hiddenPanel.programme')
                           : hidden === null
                             ? null
-                            : say('common.hiddenHiddenAt', { hiddenAt: hidden })}
+                            : t('common.hiddenHiddenAt', { hiddenAt: hidden })}
                       </span>
                     </span>
                   </li>

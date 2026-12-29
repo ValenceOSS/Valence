@@ -12,7 +12,7 @@ import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import type { FindInLibraryDialogProps } from './FindInLibraryDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SHORTEST_SEARCH = 2;
 
@@ -42,7 +42,7 @@ const FindInLibraryDialog = ({ song, onClose, onPick }: FindInLibraryDialogProps
 
   return (
     <Dialog
-      label={say('common.findInLibrary')}
+      label={t('common.findInLibrary')}
       open={song !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -52,10 +52,10 @@ const FindInLibraryDialog = ({ song, onClose, onPick }: FindInLibraryDialogProps
       focusFirst
     >
       <DialogHeader>
-        <DialogTitle>{say('common.findInLibrary')}</DialogTitle>
+        <DialogTitle>{t('common.findInLibrary')}</DialogTitle>
         {song === null ? null : (
           <DialogSubtitle>
-            {say('screens.playlistView.findTitleByArtist', {
+            {t('screens.playlistView.findTitleByArtist', {
               title: song.title,
               artist: song.artist,
             })}
@@ -65,15 +65,15 @@ const FindInLibraryDialog = ({ song, onClose, onPick }: FindInLibraryDialogProps
 
       <DialogContent>
         <div className="flex flex-col gap-4">
-          <Field label={say('screens.searchArea.searchTheLibrary')} hideLabel>
+          <Field label={t('screens.searchArea.searchTheLibrary')} hideLabel>
             <Input type="search" icon={SearchIcon} value={query} onValueChange={setQuery} />
           </Field>
 
           {found.isFetching && tracks.length === 0 ? (
-            <Spinner label={say('screens.playlistView.lookingInTheLibrary')} />
+            <Spinner label={t('screens.playlistView.lookingInTheLibrary')} />
           ) : tracks.length === 0 ? (
             <p className="text-sm text-muted">
-              {say('screens.playlistView.noTrackInTheLibraryMatches')}
+              {t('screens.playlistView.noTrackInTheLibraryMatches')}
             </p>
           ) : (
             <ul className="flex flex-col">
@@ -83,7 +83,7 @@ const FindInLibraryDialog = ({ song, onClose, onPick }: FindInLibraryDialogProps
                     variant="ghost"
                     morph={false}
                     tooltip={false}
-                    aria-label={say('screens.playlistView.linkToTitle', { title: track.title })}
+                    aria-label={t('screens.playlistView.linkToTitle', { title: track.title })}
                     className="h-auto w-full flex-col items-start gap-0.5 px-3 py-2 text-start [&>.v-btn-text]:flex [&>.v-btn-text]:flex-col [&>.v-btn-text]:items-start"
                     onClick={() => {
                       onPick(track);

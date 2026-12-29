@@ -1,5 +1,5 @@
 import type { Language } from '@ValenceI18n/LANGUAGES';
-import { speakLanguage } from '@ValenceI18n/speakLanguage';
+import { switchLanguage } from '@ValenceI18n/switchLanguage';
 import { languageToSpeak } from './languageToSpeak';
 
 /**
@@ -21,11 +21,11 @@ const startSpeaking = async (
   }
 
   try {
-    speakLanguage(language, await loadWords(language));
+    switchLanguage(language, await loadWords(language));
 
     return language;
   } catch {
-    speakLanguage('en');
+    switchLanguage('en');
 
     return 'en';
   }

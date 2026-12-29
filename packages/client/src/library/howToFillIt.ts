@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What somebody can do about an empty screen, said the same way on every client: an admin is told
@@ -14,16 +14,16 @@ const howToFillIt = (
   canManage: boolean,
 ): string => {
   if (missing === 'noLibraries') {
-    return canManage ? say('common.addOneToGetStarted') : say('common.askTheServerAdminToAdd');
+    return canManage ? t('common.addOneToGetStarted') : t('common.askTheServerAdminToAdd');
   }
 
   if (missing === 'everyLibrary') {
     return canManage
-      ? say('client.library.howToFillIt.scanYourLibrariesOrAddFiles')
-      : say('client.library.howToFillIt.askTheServerAdminToScan');
+      ? t('client.library.howToFillIt.scanYourLibrariesOrAddFiles')
+      : t('client.library.howToFillIt.askTheServerAdminToScan');
   }
 
-  return canManage ? say('common.scanItOrAddFilesTo') : say('common.askTheServerAdminToScan');
+  return canManage ? t('common.scanItOrAddFilesTo') : t('common.askTheServerAdminToScan');
 };
 
 export { howToFillIt };

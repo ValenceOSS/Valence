@@ -3,7 +3,7 @@ import { isWebhookAddressAllowed } from './isWebhookAddressAllowed';
 import { refusalOfWebhookAddress } from './refusalOfWebhookAddress';
 import type { WebhookFetcher } from './deliverWebhook';
 import type { Resolve } from '@ValenceServer/live/isPublicWebAddress';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Builds the fetcher a delivery goes out through, which resolves the name once, checks the answer
@@ -22,7 +22,7 @@ const createPinnedWebhookFetcher = (
     (address) => isWebhookAddressAllowed(address, reachesLocalNetwork),
     (addresses) =>
       new Error(
-        say(
+        t(
           refusalOfWebhookAddress(addresses, reachesLocalNetwork) ??
             'error.common.valenceWillNotSendDeliveriesTo',
         ),

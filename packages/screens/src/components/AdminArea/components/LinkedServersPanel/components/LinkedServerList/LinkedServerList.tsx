@@ -32,7 +32,7 @@ import { groupFingerprint } from '@ValenceClient/linking/groupFingerprint';
 import { LINK_STATE_NAMES } from '@ValenceClient/linking/LINK_STATE_NAMES';
 import { serverPictureUrl } from '@ValenceClient/linking/serverPictureUrl';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { BadgeTone } from '@ValenceUI/Badge.types';
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { LinkState, LinkedServer } from '@ValenceContracts/schemas/LinkedServer';
@@ -100,7 +100,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
           notify.failed(sent.refusal.message);
         } else if (sent.value?.state === 'linked' && server.state !== 'linked') {
           notify.worked(
-            say('screens.adminArea.linkedServersPanel.linkedWithName', { name: server.name }),
+            t('screens.adminArea.linkedServersPanel.linkedWithName', { name: server.name }),
           );
         }
 
@@ -130,7 +130,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
   const columns: DataTableColumn<LinkedServer>[] = [
     {
       id: 'server',
-      header: say('common.server'),
+      header: t('common.server'),
       accessorFn: (server) => server.name,
       cell: ({ row }) => (
         <span className="flex min-w-0 items-center gap-3.5 py-2.5">
@@ -158,7 +158,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
     },
     {
       id: 'state',
-      header: say('common.status'),
+      header: t('common.status'),
       accessorFn: (server) => LINK_STATE_NAMES[server.state],
       cell: ({ row }) => (
         <Badge tone={STATE_TONES[row.original.state]}>{LINK_STATE_NAMES[row.original.state]}</Badge>
@@ -167,7 +167,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
     {
       id: 'heard',
       meta: { hidesOnPhones: true },
-      header: say('screens.adminArea.linkedServersPanel.lastHeardFrom'),
+      header: t('screens.adminArea.linkedServersPanel.lastHeardFrom'),
       accessorFn: (server) => server.lastSeenAt ?? '',
       cell: ({ row }) => (
         <span className="whitespace-nowrap text-text-muted">
@@ -200,7 +200,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
                     answer(server, 'approve');
                   }}
                 >
-                  {say('common.approve')}
+                  {t('common.approve')}
                 </Button>
                 <Button
                   variant="ghost"
@@ -210,7 +210,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
                     answer(server, 'refuse');
                   }}
                 >
-                  {say('common.refuse')}
+                  {t('common.refuse')}
                 </Button>
               </>
             ) : null}
@@ -223,7 +223,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
                   answer(server, 'check');
                 }}
               >
-                {say('screens.importWizard.arrImportStep.readItAgain')}
+                {t('screens.importWizard.arrImportStep.readItAgain')}
               </Button>
             ) : null}
             {server.state === 'awaitingThem' ? (
@@ -235,7 +235,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
                   cancel(server);
                 }}
               >
-                {say('common.cancel')}
+                {t('common.cancel')}
               </Button>
             ) : null}
             {server.state === 'refused' ||
@@ -248,7 +248,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
                   setForgetting(server);
                 }}
               >
-                {say('common.forget')}
+                {t('common.forget')}
               </Button>
             ) : null}
           </span>
@@ -259,7 +259,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
 
   return (
     <PanelCard
-      title={say('common.linkedServers')}
+      title={t('common.linkedServers')}
       isFlush
       actions={
         <>
@@ -269,10 +269,10 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
               setIsUsing(true);
             }}
           >
-            {say('screens.adminArea.linkedServersPanel.useAnInvite')}
+            {t('screens.adminArea.linkedServersPanel.useAnInvite')}
           </PanelCardAction>
           <PanelCardAction icon={PlusFilledIcon} isLoading={isMaking} onClick={make}>
-            {say('screens.adminArea.linkedServersPanel.makeAnInvite')}
+            {t('screens.adminArea.linkedServersPanel.makeAnInvite')}
           </PanelCardAction>
         </>
       }
@@ -285,33 +285,33 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
             </span>
             <span className="flex flex-col">
               <span className="text-[0.9375rem] font-medium text-text">
-                {say('screens.adminArea.linkedServersPanel.noServersAreLinkedYetHeading')}
+                {t('screens.adminArea.linkedServersPanel.noServersAreLinkedYetHeading')}
               </span>
               <span className="text-[0.8125rem] text-text-muted">
-                {say('screens.adminArea.linkedServersPanel.linkingLetsTwoValenceServersShare')}
+                {t('screens.adminArea.linkedServersPanel.linkingLetsTwoValenceServersShare')}
               </span>
             </span>
           </div>
           <ol className="grid gap-3 md:grid-cols-3">
             {[
               {
-                title: say('screens.adminArea.linkedServersPanel.createAnInvite'),
-                text: say('screens.adminArea.linkedServersPanel.makeOneHereAndSendIt'),
+                title: t('screens.adminArea.linkedServersPanel.createAnInvite'),
+                text: t('screens.adminArea.linkedServersPanel.makeOneHereAndSendIt'),
                 action: (
                   <Button variant="secondary" size="sm" isLoading={isMaking} onClick={make}>
                     <Icon of={PlusFilledIcon} size={14} />
-                    {say('screens.adminArea.linkedServersPanel.makeAnInvite')}
+                    {t('screens.adminArea.linkedServersPanel.makeAnInvite')}
                   </Button>
                 ),
               },
               {
-                title: say('screens.adminArea.linkedServersPanel.theyUseIt'),
-                text: say('screens.adminArea.linkedServersPanel.theirAdminPastesItIntoUse'),
+                title: t('screens.adminArea.linkedServersPanel.theyUseIt'),
+                text: t('screens.adminArea.linkedServersPanel.theirAdminPastesItIntoUse'),
                 action: null,
               },
               {
-                title: say('screens.adminArea.linkedServersPanel.youApproveThem'),
-                text: say('screens.adminArea.linkedServersPanel.theyShowUpHereToApprove'),
+                title: t('screens.adminArea.linkedServersPanel.youApproveThem'),
+                text: t('screens.adminArea.linkedServersPanel.theyShowUpHereToApprove'),
                 action: null,
               },
             ].map((step, at) => (
@@ -331,7 +331,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
             ))}
           </ol>
           <span className="text-xs text-text-muted">
-            {say('screens.adminArea.linkedServersPanel.sentAnInviteBySomeoneElse')}{' '}
+            {t('screens.adminArea.linkedServersPanel.sentAnInviteBySomeoneElse')}{' '}
             <Button
               variant="link"
               size="none"
@@ -340,13 +340,13 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
                 setIsUsing(true);
               }}
             >
-              {say('screens.adminArea.linkedServersPanel.useItHere')}
+              {t('screens.adminArea.linkedServersPanel.useItHere')}
             </Button>
           </span>
         </div>
       ) : (
         <DataTable
-          label={say('common.linkedServers')}
+          label={t('common.linkedServers')}
           columns={columns}
           rows={[...servers]}
           getRowId={(server) => server.id}
@@ -361,18 +361,18 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
       {invites.length === 0 ? null : (
         <div className="border-t border-[var(--surface-line)]">
           <h3 className="px-5 pt-3 text-xs font-medium text-text-muted">
-            {say('screens.adminArea.linkedServersPanel.openInvites')}
+            {t('screens.adminArea.linkedServersPanel.openInvites')}
           </h3>
           <ul className="flex flex-col divide-y divide-[var(--surface-line)] px-5">
             {invites.map((one) => (
               <li key={one.id} className="flex items-center justify-between gap-2 py-2.5">
                 <span className="text-[0.8125rem] text-text">
-                  {say('screens.adminArea.linkedServersPanel.madeWhen', {
+                  {t('screens.adminArea.linkedServersPanel.madeWhen', {
                     when: saidWhen(one.createdAt) ?? '',
                   })}
                   <span className="text-text-muted">
                     {' · '}
-                    {say('screens.adminArea.linkedServersPanel.runsOutWhen', {
+                    {t('screens.adminArea.linkedServersPanel.runsOutWhen', {
                       when: saidWhen(one.expiresAt) ?? '',
                     })}
                   </span>
@@ -390,7 +390,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
                     });
                   }}
                 >
-                  {say('common.withdraw')}
+                  {t('common.withdraw')}
                 </Button>
               </li>
             ))}
@@ -399,17 +399,17 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
       )}
 
       <Dialog
-        label={say('screens.adminArea.linkedServersPanel.inviteAServer')}
+        label={t('screens.adminArea.linkedServersPanel.inviteAServer')}
         isOpen={made !== null}
         onClose={() => {
           setMade(null);
         }}
       >
-        <DialogTitle title={say('screens.adminArea.linkedServersPanel.inviteAServer')}>
+        <DialogTitle title={t('screens.adminArea.linkedServersPanel.inviteAServer')}>
           <Button
             isIconOnly
             variant="ghost"
-            label={say('common.close')}
+            label={t('common.close')}
             size="sm"
             onClick={() => {
               setMade(null);
@@ -421,25 +421,25 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
         <DialogContent>
           <div className="flex flex-col gap-3">
             <p className="text-[0.8125rem] text-text-muted">
-              {say('screens.adminArea.linkedServersPanel.sendThisToTheOtherServers')}
+              {t('screens.adminArea.linkedServersPanel.sendThisToTheOtherServers')}
             </p>
             <code className="select-all break-all rounded-lg bg-[var(--surface-hover)] px-3 py-2.5 font-mono text-xs text-text">
               {made}
             </code>
             <span className="text-xs text-text-muted">
-              {say('screens.adminArea.linkedServersPanel.copyItNowItIsNotShownAgain')}
+              {t('screens.adminArea.linkedServersPanel.copyItNowItIsNotShownAgain')}
             </span>
           </div>
         </DialogContent>
         <DialogFooter
           dismiss={{
-            label: say('common.close'),
+            label: t('common.close'),
             onChoose: () => {
               setMade(null);
             },
           }}
           confirm={{
-            label: hasCopied ? say('common.copied') : say('common.copy'),
+            label: hasCopied ? t('common.copied') : t('common.copy'),
             onChoose: () => {
               void navigator.clipboard.writeText(made ?? '').then(() => {
                 setHasCopied(true);
@@ -450,17 +450,17 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
       </Dialog>
 
       <Dialog
-        label={say('screens.adminArea.linkedServersPanel.useAnInvite')}
+        label={t('screens.adminArea.linkedServersPanel.useAnInvite')}
         isOpen={isUsing}
         onClose={() => {
           setIsUsing(false);
         }}
       >
-        <DialogTitle title={say('screens.adminArea.linkedServersPanel.useAnInvite')}>
+        <DialogTitle title={t('screens.adminArea.linkedServersPanel.useAnInvite')}>
           <Button
             isIconOnly
             variant="ghost"
-            label={say('common.close')}
+            label={t('common.close')}
             size="sm"
             onClick={() => {
               setIsUsing(false);
@@ -470,7 +470,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
           </Button>
         </DialogTitle>
         <Form
-          label={say('screens.adminArea.linkedServersPanel.useAnInvite')}
+          label={t('screens.adminArea.linkedServersPanel.useAnInvite')}
           isDialog
           onSubmit={(event) => {
             event.preventDefault();
@@ -486,10 +486,10 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
 
                 notify.worked(
                   sent.value.state === 'linked'
-                    ? say('screens.adminArea.linkedServersPanel.linkedWithName', {
+                    ? t('screens.adminArea.linkedServersPanel.linkedWithName', {
                         name: sent.value.name,
                       })
-                    : say('screens.adminArea.linkedServersPanel.askedNameToLink', {
+                    : t('screens.adminArea.linkedServersPanel.askedNameToLink', {
                         name: sent.value.name,
                       }),
                 );
@@ -504,11 +504,11 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
         >
           <DialogContent>
             <TextField
-              label={say('screens.adminArea.linkedServersPanel.theirInvite')}
+              label={t('screens.adminArea.linkedServersPanel.theirInvite')}
               value={invite}
               onValueChange={setInvite}
               autoComplete="off"
-              description={say('screens.adminArea.linkedServersPanel.pasteAnInvite')}
+              description={t('screens.adminArea.linkedServersPanel.pasteAnInvite')}
             />
           </DialogContent>
           <DialogFooter
@@ -518,7 +518,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
               },
             }}
             confirm={{
-              label: say('screens.adminArea.linkedServersPanel.link'),
+              label: t('screens.adminArea.linkedServersPanel.link'),
               isSubmit: true,
               isLoading: isLinking,
             }}
@@ -527,11 +527,11 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
       </Dialog>
 
       <ConfirmDialog
-        title={say('common.removeName', { name: forgetting?.name ?? '' })}
-        detail={say('screens.adminArea.linkedServersPanel.everythingKeptFromNameGoes', {
+        title={t('common.removeName', { name: forgetting?.name ?? '' })}
+        detail={t('screens.adminArea.linkedServersPanel.everythingKeptFromNameGoes', {
           name: forgetting?.name ?? '',
         })}
-        confirmLabel={say('common.forget')}
+        confirmLabel={t('common.forget')}
         isDestructive
         isOpen={forgetting !== null}
         onClose={() => {
@@ -541,7 +541,7 @@ const LinkedServerList = ({ servers, invites, onOpen }: LinkedServerListProps) =
           if (forgetting !== null) {
             void unlinkServer(forgetting.id).then(async (refusal) => {
               if (refusal === null) {
-                notify.worked(say('common.removedName', { name: forgetting.name }));
+                notify.worked(t('common.removedName', { name: forgetting.name }));
               } else {
                 notify.failed(refusal.message);
               }

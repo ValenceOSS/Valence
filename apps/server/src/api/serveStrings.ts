@@ -3,8 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { isLanguage } from '@ValenceI18n/isLanguage';
 import { refuse } from '@ValenceI18n/refuse';
-import { StringsFileSchema } from '@ValenceI18n/StringsFileSchema';
-import { wordsInFile } from '@ValenceI18n/wordsInFile';
+import { WordsSchema } from '@ValenceI18n/WordsSchema';
 import { readStringsRoute } from '@ValenceServer/routes/StringsRoute';
 import type { AppContext } from '@ValenceServer/api/AppContext';
 import type { OpenAPIHono } from '@hono/zod-openapi';
@@ -32,8 +31,8 @@ const serveStrings = (app: OpenAPIHono, context: Pick<AppContext, 'stringsFolder
       return held;
     }
 
-    const reading = readFile(join(folder, `strings-${language}.json`), 'utf8').then((text) => {
-      const words = wordsInFile(StringsFileSchema.parse(JSON.parse(text)));
+    const reading = readFile(join(folder, `${language}.json`), 'utf8').then((text) => {
+      const words = WordsSchema.parse(JSON.parse(text));
 
       return {
         words,

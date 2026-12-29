@@ -10,8 +10,7 @@ import type { QueueSource } from '@ValenceClient/music/playQueue';
 import type { MusicTrack } from '@ValenceContracts/schemas/Music';
 import type { MusicItem } from '@ValenceTv/music/MusicItem';
 import type { ListenedView } from '@ValenceTv/music/ListenedView';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const ARTIST_ROWS_AT_FIRST = 10;
 
@@ -47,11 +46,11 @@ type Collection = {
  */
 const lengthOf = (tracks: readonly MusicTrack[]): string => {
   const minutes = Math.round(tracks.reduce((all, track) => all + track.durationSeconds, 0) / 60);
-  const songs = sayCount('common.count.songs', tracks.length);
+  const songs = t('common.count.songs', { count: tracks.length });
 
   return minutes < 60
-    ? say('common.songsAndMinutes', { songs, minutes: minutes.toString() })
-    : say('tv.musicCollection.useCollection.songsValueHrValue2Min', {
+    ? t('common.songsAndMinutes', { songs, minutes: minutes.toString() })
+    : t('tv.musicCollection.useCollection.songsValueHrValue2Min', {
         songs,
         value: Math.floor(minutes / 60).toString(),
         value2: (minutes % 60).toString(),
@@ -117,8 +116,8 @@ const useCollection = (view: ListenedView): Collection | null => {
       item,
       by: null,
       facts: [
-        sayCount('common.count.albums', artist.data.artist.albumCount),
-        sayCount('common.count.songs', artist.data.artist.trackCount),
+        t('common.count.albums', { count: artist.data.artist.albumCount }),
+        t('common.count.songs', { count: artist.data.artist.trackCount }),
       ].join(' · '),
       tracks: mixed.tracks,
       missing: mixed.missing.map(({ before, song }) => ({

@@ -2,18 +2,18 @@ import { render, userEvent, waitFor } from '@testing-library/react-native';
 import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import { chooseFromTheMenu } from '@ValenceMobile/testing/chooseFromTheMenu';
 import { theMenu } from '@ValenceMobile/testing/theMenu';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { AnAllowanceChoice } from './AnAllowanceChoice';
 
-const WEEKDAYS = say('screens.householdProfiles.weekdays');
+const WEEKDAYS = t('screens.householdProfiles.weekdays');
 
-const NO_LIMIT = say('common.noLimit');
+const NO_LIMIT = t('common.noLimit');
 
-const DONE = say('common.done');
+const DONE = t('common.done');
 
-const HOURS = say('screens.adminArea.addTriggerDialog.hours');
+const HOURS = t('screens.adminArea.addTriggerDialog.hours');
 
-const MINUTES = say('screens.adminArea.addTriggerDialog.minutes');
+const MINUTES = t('screens.adminArea.addTriggerDialog.minutes');
 
 const AN_HOUR_AND_A_HALF = `${WEEKDAYS}, ${hoursInWords(1.5)}`;
 

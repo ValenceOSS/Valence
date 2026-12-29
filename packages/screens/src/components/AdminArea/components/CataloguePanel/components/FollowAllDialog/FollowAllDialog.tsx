@@ -11,8 +11,7 @@ import type { CatalogueEntry } from '@ValenceContracts/schemas/AdminCatalogue';
 import type { CountedKey } from '@ValenceI18n/CountedKey';
 import type { StringKey } from '@ValenceI18n/StringKey';
 import type { FollowAllDialogProps } from './FollowAllDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const COUNTED: Readonly<Record<CatalogueEntry['kind'], CountedKey | null>> = {
   film: 'common.count.films',
@@ -63,7 +62,7 @@ const FollowAllDialog = ({
     const counts = Object.entries(COUNTED).flatMap(([kind, key]) => {
       const count = theirs.filter((entry) => entry.kind === kind).length;
 
-      return key === null || count === 0 ? [] : [sayCount(key, count)];
+      return key === null || count === 0 ? [] : [t(key, { count })];
     });
 
     return theirs.length === 0 ? [] : [{ library, counts }];
@@ -100,10 +99,9 @@ const FollowAllDialog = ({
   };
 
   if (outcome !== null) {
-    const title = sayCount(
-      'screens.adminArea.cataloguePanel.followAllDialog.followedCountTitles',
-      outcome.followed,
-    );
+    const title = t('screens.adminArea.cataloguePanel.followAllDialog.followedCountTitles', {
+      count: outcome.followed,
+    });
     const rows: ReadonlyArray<{ key: StringKey; count: number }> = [
       {
         key: 'screens.adminArea.cataloguePanel.followAllDialog.filmsStillToFind',
@@ -136,25 +134,25 @@ const FollowAllDialog = ({
             <ul className={LIST}>
               {rows.map(({ key, count }) => (
                 <li key={key} className={ROW}>
-                  <span className="text-text">{say(key)}</span>
+                  <span className="text-text">{t(key)}</span>
                   <span className="tabular-nums text-text-muted">{count}</span>
                 </li>
               ))}
             </ul>
 
             <p className="text-text-muted">
-              {say('screens.adminArea.cataloguePanel.followAllDialog.searchedForOnTheSchedule')}
+              {t('screens.adminArea.cataloguePanel.followAllDialog.searchedForOnTheSchedule')}
             </p>
           </div>
         </DialogContent>
 
-        <DialogFooter confirm={{ label: say('common.done'), onChoose: close }} />
+        <DialogFooter confirm={{ label: t('common.done'), onChoose: close }} />
       </Dialog>
     );
   }
 
-  const title = say('screens.adminArea.cataloguePanel.followAllDialog.followEveryTitle');
-  const progress = say('screens.adminArea.cataloguePanel.followAllDialog.followedDoneOfCount', {
+  const title = t('screens.adminArea.cataloguePanel.followAllDialog.followEveryTitle');
+  const progress = t('screens.adminArea.cataloguePanel.followAllDialog.followedDoneOfCount', {
     done,
     count: following?.length ?? 0,
   });
@@ -176,7 +174,7 @@ const FollowAllDialog = ({
           />
         ) : titles.length === 0 ? (
           <p className="text-sm text-text-muted">
-            {say('screens.adminArea.cataloguePanel.followAllDialog.nothingToFollow')}
+            {t('screens.adminArea.cataloguePanel.followAllDialog.nothingToFollow')}
           </p>
         ) : (
           <div className="flex flex-col gap-4 text-sm">
@@ -194,14 +192,13 @@ const FollowAllDialog = ({
             </ul>
 
             <div className="flex flex-col gap-2 text-text-muted">
-              <p>{say('screens.adminArea.cataloguePanel.followAllDialog.whatIsFetched')}</p>
-              <p>{say('screens.adminArea.cataloguePanel.followAllDialog.nobodyIsNotified')}</p>
+              <p>{t('screens.adminArea.cataloguePanel.followAllDialog.whatIsFetched')}</p>
+              <p>{t('screens.adminArea.cataloguePanel.followAllDialog.nobodyIsNotified')}</p>
               {elsewhere === 0 ? null : (
                 <p>
-                  {sayCount(
-                    'screens.adminArea.cataloguePanel.followAllDialog.countElsewhere',
-                    elsewhere,
-                  )}
+                  {t('screens.adminArea.cataloguePanel.followAllDialog.countElsewhere', {
+                    count: elsewhere,
+                  })}
                 </p>
               )}
             </div>
@@ -216,10 +213,9 @@ const FollowAllDialog = ({
             ? {}
             : {
                 confirm: {
-                  label: sayCount(
-                    'screens.adminArea.cataloguePanel.followAllDialog.followCountTitles',
-                    titles.length,
-                  ),
+                  label: t('screens.adminArea.cataloguePanel.followAllDialog.followCountTitles', {
+                    count: titles.length,
+                  }),
                   onChoose: start,
                 },
               })}
@@ -227,7 +223,7 @@ const FollowAllDialog = ({
       ) : (
         <DialogFooter
           dismiss={{
-            label: say('common.stop'),
+            label: t('common.stop'),
             onChoose: close,
             isDisabled: isStopping,
           }}

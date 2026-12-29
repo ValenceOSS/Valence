@@ -1,14 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ReadDeviceSchema } from '@ValenceContracts/schemas/SignedInDevice';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { DeviceIdentity } from './DeviceIdentity';
 
 const DEVICE = ReadDeviceSchema.parse({
   id: 'session-1',
-  name: sayVerbatim('Chrome on macOS'),
-  device: sayVerbatim('Mac'),
-  client: sayVerbatim('Chrome on macOS'),
+  name: verbatimMessage('Chrome on macOS'),
+  device: verbatimMessage('Mac'),
+  client: verbatimMessage('Chrome on macOS'),
   address: '10.0.0.2',
   signedInAt: '2026-08-10T09:00:00.000Z',
   expiresAt: '2026-09-10T00:00:00.000Z',

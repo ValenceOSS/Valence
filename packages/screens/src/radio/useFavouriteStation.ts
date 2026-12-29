@@ -4,7 +4,7 @@ import { say as toast } from '@ValenceLabs/core/components/Toast/say';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
 import { favouriteStation } from '@ValenceClient/radio/fetchRadio';
 import type { RadioStation } from '@ValenceContracts/schemas/RadioStation';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Favourites a radio station, or stops, then reads the stations again so every row agrees.
@@ -18,7 +18,7 @@ const useFavouriteStation = () => {
     (station: RadioStation, isFavourite: boolean) => {
       void favouriteStation(station, isFavourite).then((isSaved) => {
         if (!isSaved) {
-          toast(say('common.thatCouldNotBeSavedTryAgain'));
+          toast(t('common.thatCouldNotBeSavedTryAgain'));
 
           return;
         }

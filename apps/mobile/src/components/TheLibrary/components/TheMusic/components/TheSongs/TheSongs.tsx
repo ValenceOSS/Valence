@@ -14,18 +14,17 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { SongsWanted } from '@ValenceClient/music/SongsWanted';
 import type { MusicSongSort } from '@ValenceContracts/schemas/MusicSongs';
 import type { TheSongsProps } from './TheSongs.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const NEAR_THE_END = 20;
 
-const SOURCE = { kind: 'tracks', id: null, name: say('common.songs2') } as const;
+const SOURCE = { kind: 'tracks', id: null, name: t('common.songs2') } as const;
 
 const SORTS: readonly { id: MusicSongSort; label: string }[] = [
-  { id: 'title', label: say('common.aZ') },
-  { id: 'artist', label: say('common.artist') },
-  { id: 'added', label: say('common.recentlyAdded') },
-  { id: 'plays', label: say('common.mostPlayed') },
+  { id: 'title', label: t('common.aZ') },
+  { id: 'artist', label: t('common.artist') },
+  { id: 'added', label: t('common.recentlyAdded') },
+  { id: 'plays', label: t('common.mostPlayed') },
 ];
 
 /**
@@ -68,7 +67,7 @@ const TheSongs = ({ header, onAlbum, onArtist, onPlaylist, onScrolled }: TheSong
     <>
       {header}
       <SegmentedRow
-        label={say('phone.audio.putTheSongsInOrderBy')}
+        label={t('phone.audio.putTheSongsInOrderBy')}
         items={SORTS}
         value={sort}
         onSelect={(id) => {
@@ -77,13 +76,13 @@ const TheSongs = ({ header, onAlbum, onArtist, onPlaylist, onScrolled }: TheSong
       />
       {first === undefined ? null : (
         <Words size="small" tone="muted">
-          {sayCount('common.count.songs', first.total)} · {formatDuration(first.totalSeconds)}
+          {t('common.count.songs', { count: first.total })} · {formatDuration(first.totalSeconds)}
         </Words>
       )}
       {asked.isPending ? <ASpinner colour={colours.textMuted} /> : null}
-      {asked.isError ? <Words tone="danger">{say('common.theSongsCouldNotBeRead')}</Words> : null}
+      {asked.isError ? <Words tone="danger">{t('common.theSongsCouldNotBeRead')}</Words> : null}
       {asked.isSuccess && tracks.length === 0 ? (
-        <ANothingHere of={MusicNote} title={say('common.noMusicYet')} />
+        <ANothingHere of={MusicNote} title={t('common.noMusicYet')} />
       ) : null}
     </>
   );

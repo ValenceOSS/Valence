@@ -8,7 +8,7 @@ import { whySearchFailed } from '@ValenceClient/query/whySearchFailed';
 import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
 import type { ChooseOne } from '@ValenceNative/requests/ChooseOne';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MOST_OFFERED = 6;
 
@@ -41,7 +41,7 @@ const requestTheAlbumOf = async (
     .slice(0, MOST_OFFERED);
 
   if (found.length === 0) {
-    Alert.alert(say('common.noAlbumWasFoundForIt'));
+    Alert.alert(t('common.noAlbumWasFoundForIt'));
 
     return;
   }
@@ -54,15 +54,15 @@ const requestTheAlbumOf = async (
       isPickedByHand: false,
     }).then(({ value, refusal }) => {
       if (value === null) {
-        Alert.alert(refusal?.message ?? say('common.thatCouldNotBeRequested'));
+        Alert.alert(refusal?.message ?? t('common.thatCouldNotBeRequested'));
 
         return;
       }
 
       onRequested();
       Alert.alert(
-        say('common.titleIsRequested', { title: album.title }),
-        say('common.youCanFollowItUnderSearch'),
+        t('common.titleIsRequested', { title: album.title }),
+        t('common.youCanFollowItUnderSearch'),
       );
     });
   };
@@ -76,8 +76,8 @@ const requestTheAlbumOf = async (
 
   choose(
     {
-      title: say('common.requestItsAlbum'),
-      message: say('common.titleByArtistIsNotInYourLibrary', {
+      title: t('common.requestItsAlbum'),
+      message: t('common.titleByArtistIsNotInYourLibrary', {
         title: song.title,
         artist: song.artist,
       }),
@@ -87,7 +87,7 @@ const requestTheAlbumOf = async (
             .filter((part) => part !== null)
             .join(' · '),
         ),
-        say('common.cancel'),
+        t('common.cancel'),
       ],
       cancelButtonIndex: found.length,
     },

@@ -1,5 +1,5 @@
 import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type Playing = {
   title: string;
@@ -45,7 +45,7 @@ const namePlaying = (media: Playing): { name: string; year: number | null } => {
   const where =
     season === null || episode === null
       ? null
-      : say('common.searchWhatEpisode', {
+      : t('common.searchWhatEpisode', {
           season: season.toString(),
           episode: describeEpisodeNumbers(episode, media.episodeNumberEnd),
         });

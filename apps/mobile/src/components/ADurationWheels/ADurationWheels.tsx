@@ -7,8 +7,7 @@ import { durationWheels } from '@ValenceClient/screenTime/durationWheels';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import type { ADurationWheelsProps } from './ADurationWheels.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const TALL = 180;
 
@@ -39,7 +38,7 @@ const ADurationWheels = ({ minutes, mostHours, onChange }: ADurationWheelsProps)
         <Button
           tone="quiet"
           icon={Minus}
-          label={say('phone.theScreenTime.fiveMinutesLess')}
+          label={t('phone.theScreenTime.fiveMinutesLess')}
           onPress={() => {
             onChange(kept(minutes - step));
           }}
@@ -48,7 +47,7 @@ const ADurationWheels = ({ minutes, mostHours, onChange }: ADurationWheelsProps)
         <Button
           tone="quiet"
           icon={Plus}
-          label={say('phone.theScreenTime.fiveMinutesMore')}
+          label={t('phone.theScreenTime.fiveMinutesMore')}
           onPress={() => {
             onChange(kept(minutes + step));
           }}
@@ -61,7 +60,7 @@ const ADurationWheels = ({ minutes, mostHours, onChange }: ADurationWheelsProps)
     <Host style={styles.wheels}>
       <HStack spacing={0}>
         <Picker
-          label={say('screens.adminArea.addTriggerDialog.hours')}
+          label={t('screens.adminArea.addTriggerDialog.hours')}
           selection={`${hours}`}
           onSelectionChange={(picked) => {
             onChange(kept(Number.parseInt(picked, 10) * 60 + over));
@@ -70,12 +69,12 @@ const ADurationWheels = ({ minutes, mostHours, onChange }: ADurationWheelsProps)
         >
           {hourChoices.map((each) => (
             <Text key={each} modifiers={[tag(`${each}`)]}>
-              {sayCount('common.count.hoursShort', each)}
+              {t('common.count.hoursShort', { count: each })}
             </Text>
           ))}
         </Picker>
         <Picker
-          label={say('screens.adminArea.addTriggerDialog.minutes')}
+          label={t('screens.adminArea.addTriggerDialog.minutes')}
           selection={`${over}`}
           onSelectionChange={(picked) => {
             onChange(kept(hours * 60 + Number.parseInt(picked, 10)));
@@ -84,7 +83,7 @@ const ADurationWheels = ({ minutes, mostHours, onChange }: ADurationWheelsProps)
         >
           {minuteChoices.map((each) => (
             <Text key={each} modifiers={[tag(`${each}`)]}>
-              {sayCount('common.count.minutesShort', each)}
+              {t('common.count.minutesShort', { count: each })}
             </Text>
           ))}
         </Picker>

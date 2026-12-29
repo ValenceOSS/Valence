@@ -3,7 +3,7 @@ import { DialogContent } from '@ValenceUI/DialogContent';
 import { DialogTitle } from '@ValenceUI/DialogTitle';
 import { ArrImportStep } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep';
 import type { ArrImportDialogProps } from './ArrImportDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Bringing a Radarr, Sonarr, Lidarr, Prowlarr and Overseerr or Jellyseerr setup in from the admin's
@@ -14,14 +14,14 @@ import { say } from '@ValenceI18n/say';
  * @param onClose - Called when it is dismissed or the import is done.
  */
 const ArrImportDialog = ({ isOpen, onClose }: ArrImportDialogProps) => {
-  const title = say('screens.adminArea.arrAppsPanel.bringInASetup');
+  const title = t('screens.adminArea.arrAppsPanel.bringInASetup');
 
   return (
     <DialogCompanion label={title} isOpen={isOpen} onClose={onClose} size="stage">
       <DialogTitle
         size="compact"
         title={title}
-        detail={say('screens.adminArea.arrAppsPanel.bringInASetupDetail')}
+        detail={t('screens.adminArea.arrAppsPanel.bringInASetupDetail')}
       />
       <DialogContent>{isOpen ? <ArrImportStep onDone={onClose} /> : null}</DialogContent>
     </DialogCompanion>

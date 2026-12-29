@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { previewRequestFor } from './previewRequestFor';
 import type { PreviewMoment } from '@ValenceContracts/schemas/Library';
 import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
@@ -32,7 +32,7 @@ type RebuildItemArtefactsOptions = {
     forgetPreview: (request: PreviewSweepSubject) => Promise<boolean>;
     forgetTrickplay: (request: TrickplayRequest) => Promise<boolean>;
   };
-  onProblem?: (what: string, reason: Said) => void;
+  onProblem?: (what: string, reason: Message) => void;
 };
 
 type Rebuilt = {

@@ -7,7 +7,7 @@ import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
 import { CollectionEditDialog } from '@ValenceScreens/components/CollectionEditDialog/CollectionEditDialog';
 import type { TitleRules } from '@ValenceContracts/schemas/SmartRules';
 import type { NewCollectionButtonProps } from './NewCollectionButton.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FILMS: TitleRules = { holds: 'films', rules: [], order: 'added', limit: null };
 
@@ -41,7 +41,7 @@ const NewCollectionButton = ({ holds, onMade }: NewCollectionButtonProps) => {
           setIsMaking(true);
         }}
       >
-        {say('common.newCollection')}
+        {t('common.newCollection')}
       </Button>
 
       <CollectionEditDialog

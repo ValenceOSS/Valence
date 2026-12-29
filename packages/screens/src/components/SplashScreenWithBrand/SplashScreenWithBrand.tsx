@@ -4,7 +4,7 @@ import { BrandLogo } from '@ValenceScreens/components/BrandLogo/BrandLogo';
 import { SplashMark } from '@ValenceScreens/components/SplashMark/SplashMark';
 import { appearanceQueries } from '@ValenceClient/query/appearanceQueries';
 import type { SplashScreenWithBrandProps } from './SplashScreenWithBrand.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MARK_SIZE = 56;
 
@@ -22,7 +22,7 @@ const MARK_SIZE = 56;
 const SplashScreenWithBrand = ({ label, ...props }: SplashScreenWithBrandProps) => {
   const appearance = useQuery(appearanceQueries.appearance());
   const brand = appearance.data?.brand;
-  const name = brand?.name ?? say('common.valence');
+  const name = brand?.name ?? t('common.valence');
 
   if (appearance.isPending) {
     return (
@@ -30,7 +30,7 @@ const SplashScreenWithBrand = ({ label, ...props }: SplashScreenWithBrandProps) 
         {...props}
         name=""
         mark={<span aria-hidden className="block size-14" />}
-        label={label ?? say('common.loading')}
+        label={label ?? t('common.loading')}
       />
     );
   }
@@ -50,7 +50,7 @@ const SplashScreenWithBrand = ({ label, ...props }: SplashScreenWithBrandProps) 
           <BrandLogo logo={brand?.logo ?? null} size={MARK_SIZE} label={name} />
         )
       }
-      label={label ?? say('common.loadingTitle', { title: name })}
+      label={label ?? t('common.loadingTitle', { title: name })}
     />
   );
 };

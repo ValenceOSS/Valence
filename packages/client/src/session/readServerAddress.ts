@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SCHEMES = ['http://', 'https://'];
 
@@ -17,14 +17,14 @@ const readServerAddress = (typed: string): { address: string } | { problem: stri
   const trimmed = typed.trim();
 
   if (trimmed === '') {
-    return { problem: say('client.session.readServerAddress.enterTheAddressOfYourValence') };
+    return { problem: t('client.session.readServerAddress.enterTheAddressOfYourValence') };
   }
 
   if (
     ANY_SCHEME.test(trimmed) &&
     !SCHEMES.some((scheme) => trimmed.toLowerCase().startsWith(scheme))
   ) {
-    return { problem: say('client.session.readServerAddress.aValenceServerIsReachedOver') };
+    return { problem: t('client.session.readServerAddress.aValenceServerIsReachedOver') };
   }
 
   const withScheme = ANY_SCHEME.test(trimmed) ? trimmed : `https://${trimmed}`;
@@ -32,11 +32,11 @@ const readServerAddress = (typed: string): { address: string } | { problem: stri
   const read = URL.parse(withScheme);
 
   if (read === null || read.hostname === '') {
-    return { problem: say('client.session.readServerAddress.thatDoesNotLookLikeA') };
+    return { problem: t('client.session.readServerAddress.thatDoesNotLookLikeA') };
   }
 
   if (!SCHEMES.includes(`${read.protocol}//`)) {
-    return { problem: say('client.session.readServerAddress.aValenceServerIsReachedOver') };
+    return { problem: t('client.session.readServerAddress.aValenceServerIsReachedOver') };
   }
 
   return { address: `${read.origin}${read.pathname.replace(/\/+$/, '')}` };

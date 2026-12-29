@@ -10,7 +10,7 @@ import { TextField } from '@ValenceUI/TextField';
 import { regionName } from '@ValenceScreens/live/regionName';
 import { describeRatingAge } from './describeRatingAge';
 import type { ContentRatingFieldProps } from './ContentRatingField.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const COUNTRY_CODE = /^[a-z]{2}$/iu;
 
@@ -88,7 +88,7 @@ const ContentRatingField = ({
             value={own}
             isDisabled={isDisabled}
             options={[
-              { id: '', label: say('screens.adminArea.contentRatingField.noRating') },
+              { id: '', label: t('screens.adminArea.contentRatingField.noRating') },
               ...Object.keys(known).flatMap((rating) => {
                 const age = describeRatingAge(region, rating);
 
@@ -119,7 +119,7 @@ const ContentRatingField = ({
               isOpen ? 'rotate-90' : '',
             )}
           />
-          {say('screens.adminArea.contentRatingField.otherCountries')}
+          {t('screens.adminArea.contentRatingField.otherCountries')}
           <Badge size="sm">{others.length.toLocaleString()}</Badge>
         </Button>
       </div>
@@ -156,16 +156,16 @@ const ContentRatingField = ({
               }}
             >
               <TextField
-                label={say('screens.adminArea.contentRatingField.countryCode')}
+                label={t('screens.adminArea.contentRatingField.countryCode')}
                 isLabelHidden
                 size="sm"
-                placeholder={say('screens.adminArea.contentRatingField.countryCode')}
+                placeholder={t('screens.adminArea.contentRatingField.countryCode')}
                 value={typed}
                 onValueChange={setTyped}
                 className="w-36"
               />
               <Button type="submit" variant="secondary" size="sm" disabled={!canAdd}>
-                {say('screens.adminArea.contentRatingField.addCountry')}
+                {t('screens.adminArea.contentRatingField.addCountry')}
               </Button>
             </form>
           )}

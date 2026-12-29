@@ -1,6 +1,6 @@
 import type { Library, LibraryKind } from '@ValenceContracts/schemas/Library';
 import type { StringKey } from '@ValenceI18n/StringKey';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const WORDS = {
   movies: {
@@ -46,8 +46,8 @@ const describeWhereItGoes = (
   const into = libraries.find((library) => library.kind === kind);
 
   return into === undefined
-    ? say(WORDS[kind].kept, { category })
-    : say(WORDS[kind].filed, { name: into.name });
+    ? t(WORDS[kind].kept, { category })
+    : t(WORDS[kind].filed, { name: into.name });
 };
 
 export { describeWhereItGoes };

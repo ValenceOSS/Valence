@@ -7,7 +7,7 @@ import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
 import type { NotInYourLibraryProps } from './NotInYourLibrary.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A MusicBrainz match as a title that can be asked for, standing as one there is to ask for until
@@ -62,14 +62,14 @@ const NotInYourLibrary = ({ query }: NotInYourLibraryProps) => {
     <>
       {(artists.data ?? []).length === 0 ? null : (
         <MusicShelf
-          heading={say('screens.musicSearchView.artistsToAskFor')}
+          heading={t('screens.musicSearchView.artistsToAskFor')}
           tiles={tilesOf(artists.data ?? [])}
         />
       )}
 
       {(albums.data ?? []).length === 0 ? null : (
         <MusicShelf
-          heading={say('screens.musicSearchView.albumsToAskFor')}
+          heading={t('screens.musicSearchView.albumsToAskFor')}
           tiles={tilesOf(albums.data ?? [])}
         />
       )}

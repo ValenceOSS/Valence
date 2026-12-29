@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -145,7 +145,7 @@ const aReencoder = async (
 ) => {
   const db = await aMigratedDatabase();
   const libraryPath = await mkdtemp(join(tmpdir(), 'valence-reencode-'));
-  const onProblem = vi.fn<(what: string, reason: Said) => void>();
+  const onProblem = vi.fn<(what: string, reason: Message) => void>();
 
   await writeFile(join(libraryPath, 'film.mkv'), 'a film');
   await db.insert(library).values({

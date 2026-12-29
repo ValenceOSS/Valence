@@ -39,7 +39,7 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import type { TheNowPlayingBarProps } from './TheNowPlayingBar.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ART = 42;
 
@@ -344,7 +344,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
         <View style={styles.opens}>
           <Button
             tone="bare"
-            label={say('common.openThePlayer')}
+            label={t('common.openThePlayer')}
             onPress={() => {
               onOpen('book');
             }}
@@ -374,7 +374,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
 
         <Button
           tone="bare"
-          label={book.state.isPlaying ? say('common.pause') : say('common.play')}
+          label={book.state.isPlaying ? t('common.pause') : t('common.play')}
           onPress={() => {
             book.player.toggle();
           }}
@@ -390,7 +390,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
 
         <Button
           tone="bare"
-          label={say('common.onForwardSecondsSeconds', {
+          label={t('common.onForwardSecondsSeconds', {
             forwardSeconds: LISTENING_CHOICES.forwardSeconds.toString(),
           })}
           onPress={() => {
@@ -430,7 +430,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
       <AMarquee key={`both-${song.id}`}>
         <Words lines={1}>
           {song.title}
-          <Words tone="muted">{say('phone.theNowPlayingBar.byArtists', { artists })}</Words>
+          <Words tone="muted">{t('phone.theNowPlayingBar.byArtists', { artists })}</Words>
         </Words>
       </AMarquee>
     );
@@ -444,7 +444,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
         <View style={styles.opens}>
           <Button
             tone="bare"
-            label={say('common.openThePlayer')}
+            label={t('common.openThePlayer')}
             onPress={() => {
               onOpen('music');
             }}
@@ -469,7 +469,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
 
         <Button
           tone="bare"
-          label={isPlaying ? say('common.pause') : say('common.play')}
+          label={isPlaying ? t('common.pause') : t('common.play')}
           onPress={() => player.toggle()}
         >
           <View style={styles.button}>
@@ -492,7 +492,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
       <View style={styles.opens}>
         <Button
           tone="bare"
-          label={say('common.openThePlayer')}
+          label={t('common.openThePlayer')}
           onPress={() => {
             onOpen('music');
           }}
@@ -528,7 +528,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
 
       <Button
         tone="bare"
-        label={say('common.playOnAnotherDevice')}
+        label={t('common.playOnAnotherDevice')}
         onPress={() => {
           setIsChoosingDevice(true);
         }}
@@ -551,7 +551,7 @@ const TheNowPlayingBar = ({ onOpen, isRoomOnly = false }: TheNowPlayingBarProps)
 
       <Button
         tone="bare"
-        label={isPlaying ? say('common.pause') : say('common.play')}
+        label={isPlaying ? t('common.pause') : t('common.play')}
         onPress={() => player.toggle()}
       >
         <View style={styles.button}>

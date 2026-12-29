@@ -8,8 +8,7 @@ import { Icon } from '@ValenceUI/Icon';
 import { Spinner } from '@ValenceUI/Spinner';
 import { revealTransition } from '@ValenceUI/animations/reveal';
 import { fetchLibraries, scanLibrary } from '@ValenceClient/library/fetchLibrary';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { AddLibraryDialog } from '@ValenceScreens/components/AddLibraryDialog/AddLibraryDialog';
 import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
 import { ScanFollower } from '@ValenceScreens/components/ScanFollower/ScanFollower';
@@ -55,30 +54,30 @@ const AddLibrariesStep = ({
 
   return (
     <SetupStepFrame
-      title={say('screens.setupWizard.addLibrariesStep.yourLibraries')}
-      lead={say('screens.setupWizard.addLibrariesStep.aLibraryIsAFolderOfOneKind')}
+      title={t('screens.setupWizard.addLibrariesStep.yourLibraries')}
+      lead={t('screens.setupWizard.addLibrariesStep.aLibraryIsAFolderOfOneKind')}
       back={
         <Button variant="ghost" onClick={onBack}>
-          {say('common.back')}
+          {t('common.back')}
         </Button>
       }
       actions={
         <>
           {hasAny ? null : (
             <Button variant="ghost" onClick={onContinue}>
-              {say('screens.setupWizard.skipForNow')}
+              {t('screens.setupWizard.skipForNow')}
             </Button>
           )}
 
           <Button variant="confirm" size="lg" disabled={!hasAny} onClick={onContinue}>
-            {say('common.continue')}
+            {t('common.continue')}
             <Icon of={ArrowRightIcon} size={16} />
           </Button>
         </>
       }
     >
       {libraries === null ? (
-        <Spinner size="sm" label={say('screens.importWizard.librariesStep.readingTheLibraries')} />
+        <Spinner size="sm" label={t('screens.importWizard.librariesStep.readingTheLibraries')} />
       ) : (
         <ul className="flex flex-col">
           <AnimatePresence initial={false}>
@@ -114,7 +113,7 @@ const AddLibrariesStep = ({
 
                     {jobId === null ? (
                       <span className="shrink-0 text-xs text-text-muted">
-                        {sayCount('common.count.items', library.itemCount)}
+                        {t('common.count.items', { count: library.itemCount })}
                       </span>
                     ) : null}
                   </div>
@@ -136,8 +135,8 @@ const AddLibrariesStep = ({
             >
               <Icon of={PlusIcon} size={16} />
               {hasAny
-                ? say('screens.setupWizard.addLibrariesStep.addAnother')
-                : say('common.addALibrary')}
+                ? t('screens.setupWizard.addLibrariesStep.addAnother')
+                : t('common.addALibrary')}
             </Button>
           </li>
         </ul>
@@ -145,11 +144,11 @@ const AddLibrariesStep = ({
 
       {hasAny ? (
         <p className="text-sm text-text-muted">
-          {say('screens.setupWizard.addLibrariesStep.readingCarriesOn')}
+          {t('screens.setupWizard.addLibrariesStep.readingCarriesOn')}
         </p>
       ) : (
         <p className="text-sm text-text-muted">
-          {say('screens.setupWizard.addLibrariesStep.comingFromAnotherServer')}
+          {t('screens.setupWizard.addLibrariesStep.comingFromAnotherServer')}
         </p>
       )}
 

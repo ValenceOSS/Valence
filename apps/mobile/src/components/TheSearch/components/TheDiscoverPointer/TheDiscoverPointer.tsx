@@ -5,8 +5,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheDiscoverPointerProps } from './TheDiscoverPointer.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   card: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, gap: 12, padding: 16 },
@@ -34,9 +33,9 @@ const TheDiscoverPointer = ({ asked, onDiscover }: TheDiscoverPointerProps) => {
       style={[styles.card, { backgroundColor: colours.surfaceRaised, borderColor: colours.border }]}
     >
       <View style={styles.said}>
-        <Words size="heading">{say('screens.searchArea.discoverPointer.cantFindIt')}</Words>
+        <Words size="heading">{t('screens.searchArea.discoverPointer.cantFindIt')}</Words>
         <Words tone="muted">
-          {sayCount('screens.searchArea.discoverPointer.discoverHasCount', count, { query: asked })}
+          {t('screens.searchArea.discoverPointer.discoverHasCount', { query: asked, count })}
         </Words>
       </View>
 
@@ -47,7 +46,7 @@ const TheDiscoverPointer = ({ asked, onDiscover }: TheDiscoverPointerProps) => {
           onDiscover(asked);
         }}
       >
-        {sayCount('screens.searchArea.discoverPointer.seeCountInDiscover', count)}
+        {t('screens.searchArea.discoverPointer.seeCountInDiscover', { count })}
       </Button>
     </View>
   );

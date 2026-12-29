@@ -2,8 +2,8 @@ import { cuesOfScript } from './cuesOfScript';
 import { isStyledSubtitle } from '@ValenceContracts/functions/isStyledSubtitle';
 import { fromAdvancedSubStation } from '@ValenceCore/functions/toWebVtt';
 import { TranscoderError } from '@ValenceServer/transcoder/TranscoderClient';
-import { say } from '@ValenceI18n/say';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { t } from '@ValenceI18n/t';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { describeLanguage, readLanguage } from '@ValenceCore/functions/describeTrack';
 import { isImageSubtitle } from '@ValenceCore/functions/isImageSubtitle';
 import { trackId } from './SubtitleService';
@@ -51,7 +51,7 @@ type CreateEmbeddedSubtitleServiceOptions = {
   media: EmbeddedLookup;
   transcoder: Extractor;
   canBurnImageSubtitles: () => Promise<boolean>;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
 };
 
 /**
@@ -69,7 +69,7 @@ const describeSubtitle = (stream: EmbeddedStream, position: number): string => {
 
   const named =
     title === ''
-      ? (language ?? say('common.numbered', { number: position }))
+      ? (language ?? t('common.numbered', { number: position }))
       : language === null || saysLanguage
         ? title
         : `${language} · ${title}`;
@@ -314,7 +314,7 @@ const createEmbeddedSubtitleService = ({
                   id: idFor(found.path, stream.index),
                   label:
                     read[position] === true
-                      ? say('server.subtitles.embeddedSubtitleService.labelAsPictures', { label })
+                      ? t('server.subtitles.embeddedSubtitleService.labelAsPictures', { label })
                       : label,
                   format: stream.format,
                   delivery: 'burnIn' as const,

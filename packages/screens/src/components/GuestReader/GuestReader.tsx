@@ -7,7 +7,7 @@ import { PageReader } from '@ValenceScreens/components/PageReader/PageReader';
 import { TextReader } from '@ValenceScreens/components/TextReader/TextReader';
 import { readGuestPlace, writeGuestPlace } from '@ValenceScreens/reading/guestPlace';
 import type { GuestReaderProps } from './GuestReader.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A shared book, read by somebody holding the link rather than signed in.
@@ -44,7 +44,7 @@ const GuestReader = ({ book, onClose }: GuestReaderProps) => {
     return (
       <ErrorState
         size="page"
-        title={say('common.thatBookCouldNotBeRead')}
+        title={t('common.thatBookCouldNotBeRead')}
         tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
@@ -56,7 +56,7 @@ const GuestReader = ({ book, onClose }: GuestReaderProps) => {
   if (asked.data === undefined || asked.data === null || chapterId === '') {
     return (
       <div className="flex h-dvh items-center justify-center bg-void">
-        <Spinner label={say('common.openingTheBook')} />
+        <Spinner label={t('common.openingTheBook')} />
       </div>
     );
   }

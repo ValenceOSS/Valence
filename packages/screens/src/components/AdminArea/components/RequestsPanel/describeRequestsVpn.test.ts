@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { NO_WORK, SOLVER_NOT_USED } from '@ValenceContracts/schemas/Requests';
 import { describeRequestsVpn } from './describeRequestsVpn';
@@ -56,7 +56,7 @@ describe('describeRequestsVpn', () => {
         hearing({
           ...A_VPN,
           isUp: false,
-          problem: sayVerbatim('The VPN tunnel is stopped'),
+          problem: verbatimMessage('The VPN tunnel is stopped'),
           problemCode: null,
         }),
       ),

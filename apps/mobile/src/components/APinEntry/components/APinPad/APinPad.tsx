@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { FONTS } from '@ValenceNative/theme/FONTS';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { APinKey } from './components/APinKey/APinKey';
 import { PIN_KEY_SIDE } from './components/APinKey/PIN_KEY_SIDE';
 import { useIsShortScreen } from '@ValenceMobile/hooks/useIsShortScreen';
@@ -103,7 +103,7 @@ const APinPad = ({ onDigit, onDelete, onClear, isDisabled, onPaste, corner }: AP
           <View style={{ height: side, width: side }} />
         ) : (
           <APinKey
-            label={say('common.paste')}
+            label={t('common.paste')}
             tone="plain"
             side={side}
             isDisabled={isDisabled}
@@ -116,13 +116,13 @@ const APinPad = ({ onDigit, onDelete, onClear, isDisabled, onPaste, corner }: AP
         {digitKey(0)}
 
         <APinKey
-          label={say('common.delete')}
+          label={t('common.delete')}
           tone="plain"
           side={side}
           isDisabled={isDisabled}
           onPress={onDelete}
           onLongPress={onClear}
-          heldLabel={say('common.clear')}
+          heldLabel={t('common.clear')}
         >
           <Icon of={Delete} size={28} colour={colours.text} />
         </APinKey>

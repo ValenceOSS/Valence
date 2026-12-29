@@ -9,7 +9,7 @@ import { WayInBackdrop } from '@ValenceTv/components/WayInBackdrop/WayInBackdrop
 import { MoreTime } from '@ValenceTv/screens/SignedIn/components/ScreenTimeIsUp/components/MoreTime/MoreTime';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ScreenTimeIsUpProps } from './ScreenTimeIsUp.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const FACE_SIZE = 200;
@@ -51,16 +51,16 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
         <View style={styles.said}>
           <Text style={styles.heading}>
             {isBedtime
-              ? say('screens.screenTime.itIsBedtime')
-              : say('screens.screenTime.thatIsItForToday')}
+              ? t('screens.screenTime.itIsBedtime')
+              : t('screens.screenTime.thatIsItForToday')}
           </Text>
 
           <Text style={styles.note}>
             {isBedtime && standing.bedtime !== null
-              ? say('screens.screenTime.bedtimeEndsAtTime', {
+              ? t('screens.screenTime.bedtimeEndsAtTime', {
                   time: clockTimeOf(standing.bedtime.until),
                 })
-              : say('screens.screenTime.screenTimeStartsAgainTomorrow')}
+              : t('screens.screenTime.screenTimeStartsAgainTomorrow')}
           </Text>
         </View>
 
@@ -69,7 +69,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
         ) : (
           <View style={styles.ways}>
             <Button
-              label={say('screens.appShell.switchProfile')}
+              label={t('screens.appShell.switchProfile')}
               variant="confirm"
               isWide
               hasPreferredFocus={!hasAsked || !standing.mayAskForMore}
@@ -78,7 +78,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
 
             {standing.mayAskForMore ? (
               <Button
-                label={say('phone.theScreenTime.addTime')}
+                label={t('phone.theScreenTime.addTime')}
                 icon={Plus}
                 isIconAfter
                 variant="soft"

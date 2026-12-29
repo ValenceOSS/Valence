@@ -5,7 +5,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
 import type { TheUnlockProps } from './TheUnlock.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   pill: {
@@ -32,9 +32,9 @@ const TheUnlock = ({ onUnlock }: TheUnlockProps) => {
 
   return (
     <View style={[styles.place, { bottom: room.bottom + 28 }]} pointerEvents="box-none">
-      <Button tone="bare" label={say('phone.watching.unlockTheControls')} onPress={onUnlock}>
+      <Button tone="bare" label={t('phone.watching.unlockTheControls')} onPress={onUnlock}>
         <View style={styles.pill}>
-          <Text style={PLAYER_LOOK.styles.action}>{say('phone.watching.unlockTheControls')}</Text>
+          <Text style={PLAYER_LOOK.styles.action}>{t('phone.watching.unlockTheControls')}</Text>
           <Icon of={Lock} size={20} colour={PLAYER_LOOK.colours.text} />
         </View>
       </Button>

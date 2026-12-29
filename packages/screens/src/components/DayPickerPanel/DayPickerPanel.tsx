@@ -8,7 +8,7 @@ import { nameTheMonth } from '@ValenceClient/calendar/nameTheMonth';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { CalendarDayGrid } from '@ValenceScreens/components/DayPickerPanel/components/CalendarDayGrid/CalendarDayGrid';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { DayPickerPanelProps } from './DayPickerPanel.types';
 
 /**
@@ -34,7 +34,7 @@ const DayPickerPanel = ({ picked, today, onPick, footer }: DayPickerPanelProps) 
             variant="ghost"
             size="sm"
             isIconOnly
-            label={say('common.previous')}
+            label={t('common.previous')}
             onClick={() => {
               setMonth(`${addDays(first, -1).slice(0, 7)}-01`);
             }}
@@ -45,7 +45,7 @@ const DayPickerPanel = ({ picked, today, onPick, footer }: DayPickerPanelProps) 
             variant="ghost"
             size="sm"
             isIconOnly
-            label={say('common.next')}
+            label={t('common.next')}
             onClick={() => {
               setMonth(`${addDays(first, 31).slice(0, 7)}-01`);
             }}

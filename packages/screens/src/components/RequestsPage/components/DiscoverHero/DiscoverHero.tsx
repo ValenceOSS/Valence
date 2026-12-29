@@ -14,7 +14,7 @@ import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { askingOf } from '@ValenceScreens/requests/askingOf';
 import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
 import type { DiscoverHeroProps } from './DiscoverHero.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ROTATE_AFTER_MILLISECONDS = 9000;
 
@@ -111,8 +111,8 @@ const DiscoverHero = ({
       >
         <motion.span variants={line} className="text-sm font-medium text-cloud/80">
           {featured.kind === 'film'
-            ? say('screens.requestsPage.discoverHero.trendingFilmThisWeek')
-            : say('screens.requestsPage.discoverHero.trendingSeriesThisWeek')}
+            ? t('screens.requestsPage.discoverHero.trendingFilmThisWeek')
+            : t('screens.requestsPage.discoverHero.trendingSeriesThisWeek')}
         </motion.span>
 
         <motion.h1
@@ -153,7 +153,7 @@ const DiscoverHero = ({
               icon={status === 'library' ? CircleCheckIcon : ClockIcon}
               className="ms-2"
             >
-              {status === 'library' ? say('common.inTheLibrary') : say('common.requested')}
+              {status === 'library' ? t('common.inTheLibrary') : t('common.requested')}
             </Badge>
           )}
         </motion.p>
@@ -177,7 +177,7 @@ const DiscoverHero = ({
                 onAsk(askingOf(featured));
               }}
             >
-              {say('common.request')}
+              {t('common.request')}
             </Button>
           ) : null}
           <Button
@@ -188,7 +188,7 @@ const DiscoverHero = ({
               onAsk(askingOf(featured));
             }}
           >
-            {say('common.moreInfo')}
+            {t('common.moreInfo')}
           </Button>
         </motion.div>
       </motion.div>
@@ -199,7 +199,7 @@ const DiscoverHero = ({
           count={shown.length}
           page={at % shown.length}
           names={shown.map((one) => one.title)}
-          label={say('screens.requestsPage.discoverHero.trendingTitles')}
+          label={t('screens.requestsPage.discoverHero.trendingTitles')}
           tone="overlay"
           onPageChange={setAt}
           className="mb-8 me-6 self-end sm:absolute sm:bottom-14 sm:end-12 sm:mb-0 sm:me-0"

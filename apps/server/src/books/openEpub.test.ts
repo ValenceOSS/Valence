@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -135,7 +135,7 @@ describe('openEpub', () => {
 
   it('will not open an archive that is not a book', async () => {
     const wrong = await aBook('nothing.epub', { 'hello.txt': say('hello') });
-    const reasons: Said[] = [];
+    const reasons: Message[] = [];
 
     expect(await openEpub(wrong, address, (reason) => reasons.push(reason))).toBeNull();
     expect(reasons.map((reason) => reason.code)).toStrictEqual([
@@ -147,7 +147,7 @@ describe('openEpub', () => {
     const wrong = await aBook('lost.epub', {
       'META-INF/container.xml': say('<container></container>'),
     });
-    const reasons: Said[] = [];
+    const reasons: Message[] = [];
 
     expect(await openEpub(wrong, address, (reason) => reasons.push(reason))).toBeNull();
     expect(reasons.map((reason) => reason.code)).toStrictEqual([
@@ -157,7 +157,7 @@ describe('openEpub', () => {
 
   it('says a file that is not an archive at all is not the ZIP an EPUB should be', async () => {
     const wrong = join(where, 'not.epub');
-    const reasons: Said[] = [];
+    const reasons: Message[] = [];
 
     await writeFile(wrong, 'this is not an archive');
 

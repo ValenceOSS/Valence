@@ -1,5 +1,5 @@
 import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The line under a page's name at the head of an account page, saying what the page holds, on
@@ -11,35 +11,35 @@ import { say } from '@ValenceI18n/say';
 const accountPageDetail = (page: string): string | null => {
   switch (page) {
     case 'profile':
-      return say('common.profileDetail');
+      return t('common.profileDetail');
     case 'appearance':
-      return say('common.appearanceDetail');
+      return t('common.appearanceDetail');
     case 'watching':
     case 'playback':
-      return say('common.whileWatchingDetail');
+      return t('common.whileWatchingDetail');
     case 'home':
-      return say('common.chooseWhatShowsOnYourHomePage');
+      return t('common.chooseWhatShowsOnYourHomePage');
     case 'downloads':
       return canKeepFiles()
-        ? say('screens.downloadsDialog.onceOneIsOnThisDevice')
-        : say('screens.downloadsDialog.whatYouHaveAskedForOn');
+        ? t('screens.downloadsDialog.onceOneIsOnThisDevice')
+        : t('screens.downloadsDialog.whatYouHaveAskedForOn');
     case 'requests':
-      return say('common.requestsDetail');
+      return t('common.requestsDetail');
     case 'inbox':
-      return say('common.inboxDetail');
+      return t('common.inboxDetail');
     case 'history':
-      return say('common.historyDetail');
+      return t('common.historyDetail');
     case 'hidden':
-      return say('common.hiddenDetail');
+      return t('common.hiddenDetail');
     case 'links':
     case 'shares':
-      return say('common.sharesDetail');
+      return t('common.sharesDetail');
     case 'profiles':
-      return say('common.profilesDetail');
+      return t('common.profilesDetail');
     case 'security':
-      return say('common.securityDetail');
+      return t('common.securityDetail');
     case 'devices':
-      return say('common.devicesDetail');
+      return t('common.devicesDetail');
     default:
       return null;
   }

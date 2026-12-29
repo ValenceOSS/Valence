@@ -22,7 +22,7 @@ import type {
   ChapterUse,
   SaveChapterTitles,
 } from '@ValenceContracts/schemas/ChapterTitles';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ChapterDraft } from './ChapterDraft.types';
 import type { ChapterTitlesDialogProps } from './ChapterTitlesDialog.types';
 import { ChapterRow } from './components/ChapterRow/ChapterRow';
@@ -31,9 +31,9 @@ import { isOutOfPlace } from './isOutOfPlace';
 import { movedBy } from './movedBy';
 
 const USE_LABELS: Record<ChapterUse, string> = {
-  automatic: say('common.automatic'),
-  files: say('screens.adminArea.chapterTitles.fromTheFiles'),
-  found: say('screens.adminArea.chapterTitles.foundByValence'),
+  automatic: t('common.automatic'),
+  files: t('screens.adminArea.chapterTitles.fromTheFiles'),
+  found: t('screens.adminArea.chapterTitles.foundByValence'),
 };
 
 const USES = CHAPTER_USES.map((id) => ({ id, label: USE_LABELS[id] }));
@@ -47,17 +47,17 @@ const USES = CHAPTER_USES.map((id) => ({ id, label: USE_LABELS[id] }));
 const wordsForFound = (foundBy: string | null): string => {
   switch (foundBy) {
     case 'contents':
-      return say('screens.adminArea.chapterTitles.foundInTheEbook');
+      return t('screens.adminArea.chapterTitles.foundInTheEbook');
     case 'catalogue':
-      return say('screens.adminArea.chapterTitles.foundOnAudible');
+      return t('screens.adminArea.chapterTitles.foundOnAudible');
     case 'heard':
-      return say('screens.adminArea.chapterTitles.heardByWhisper');
+      return t('screens.adminArea.chapterTitles.heardByWhisper');
     case 'scenes':
-      return say('screens.adminArea.chapterTitles.splitWhereScenesChange');
+      return t('screens.adminArea.chapterTitles.splitWhereScenesChange');
     case null:
-      return say('screens.adminArea.chapterTitles.nothingFoundYet');
+      return t('screens.adminArea.chapterTitles.nothingFoundYet');
     default:
-      return say('screens.adminArea.chapterTitles.foundSomeOtherWay');
+      return t('screens.adminArea.chapterTitles.foundSomeOtherWay');
   }
 };
 
@@ -82,7 +82,7 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
   const [moveBy, setMoveBy] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const held = asked.data;
-  const heading = say('screens.adminArea.chapterTitles.editTitles');
+  const heading = t('screens.adminArea.chapterTitles.editTitles');
   const bookId = of?.kind === 'books' ? of.id : '';
   const book = useQuery({ ...bookQueries.one(bookId), enabled: bookId !== '' });
   const tracks = tracksOf(book.data?.chapters ?? []);
@@ -143,14 +143,14 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
       void cache.invalidateQueries({
         queryKey: of.kind === 'books' ? bookQueries.key : playbackQueries.chapters(of.id).queryKey,
       });
-      notify.worked(say('screens.adminArea.chapterTitles.chapterTitlesSaved'));
+      notify.worked(t('screens.adminArea.chapterTitles.chapterTitlesSaved'));
 
       return answer;
     } catch (error) {
       notify.failed(
         error instanceof Error
           ? error.message
-          : say('client.admin.saveChapterTitles.theChapterTitlesCouldNotBeSaved'),
+          : t('client.admin.saveChapterTitles.theChapterTitlesCouldNotBeSaved'),
       );
 
       void cache.invalidateQueries({ queryKey: adminQueries.chapterTitles(of).queryKey });
@@ -168,7 +168,7 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
       <DialogContent>
         {asked.isError ? (
           <CouldNotRead
-            said={say('screens.adminArea.chapterTitles.theChapterTitlesCouldNotBeRead')}
+            said={t('screens.adminArea.chapterTitles.theChapterTitlesCouldNotBeRead')}
             isTryingAgain={asked.isFetching}
             onTryAgain={() => {
               void asked.refetch();
@@ -178,14 +178,14 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
           <Spinner
             isCentered
             size="sm"
-            label={say('screens.adminArea.chapterTitles.readingTheChapterTitles')}
+            label={t('screens.adminArea.chapterTitles.readingTheChapterTitles')}
           />
         ) : (
           <div className="flex flex-col gap-4">
             {held.isEdited ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm text-text-muted">
-                  {say('screens.adminArea.chapterTitles.someWereTypedByHand')}
+                  {t('screens.adminArea.chapterTitles.someWereTypedByHand')}
                 </p>
                 <Button
                   variant="secondary"
@@ -195,13 +195,13 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
                     void save({ use: held.use, chapters: null });
                   }}
                 >
-                  {say('screens.adminArea.chapterTitles.forgetTypedTitles')}
+                  {t('screens.adminArea.chapterTitles.forgetTypedTitles')}
                 </Button>
               </div>
             ) : (
               <div className="flex flex-col gap-2">
                 <SegmentedRow
-                  label={say('screens.adminArea.chapterTitles.titlesToUse')}
+                  label={t('screens.adminArea.chapterTitles.titlesToUse')}
                   size="sm"
                   items={USES}
                   value={held.use}
@@ -216,7 +216,7 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
                 />
                 <p className="text-xs text-text-muted">
                   {held.use === 'found' && held.foundBy === null
-                    ? say('screens.adminArea.chapterTitles.lookingForTitles')
+                    ? t('screens.adminArea.chapterTitles.lookingForTitles')
                     : wordsForFound(held.foundBy)}
                 </p>
               </div>
@@ -224,19 +224,19 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
 
             {rows.length === 0 ? (
               <p className="text-sm text-text-muted">
-                {say('screens.adminArea.chapterTitles.noChapters')}
+                {t('screens.adminArea.chapterTitles.noChapters')}
               </p>
             ) : (
               <>
                 {rows.length < 2 ? null : (
                   <div className="flex items-end gap-2">
                     <TextField
-                      label={say('screens.adminArea.chapterTitles.moveEveryChapterBy')}
+                      label={t('screens.adminArea.chapterTitles.moveEveryChapterBy')}
                       size="sm"
                       className="w-56"
                       inputMode="text"
                       placeholder="0"
-                      unit={say('screens.adminArea.chapterTitles.seconds')}
+                      unit={t('screens.adminArea.chapterTitles.seconds')}
                       disabled={isSaving}
                       value={moveBy}
                       onValueChange={setMoveBy}
@@ -251,7 +251,7 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
                         preview.stop();
                       }}
                     >
-                      {say('common.move')}
+                      {t('common.move')}
                     </Button>
                   </div>
                 )}
@@ -310,7 +310,7 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
                 addAt(rows.length);
               }}
             >
-              {say('screens.adminArea.chapterTitles.addAChapter')}
+              {t('screens.adminArea.chapterTitles.addAChapter')}
             </Button>
           </div>
         )}
@@ -319,7 +319,7 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
       <DialogFooter
         dismiss={{ onChoose: close, isDisabled: isSaving }}
         confirm={{
-          label: say('common.save'),
+          label: t('common.save'),
           isLoading: isSaving,
           isDisabled: drafted === null || !areInPlace,
           onChoose: () => {

@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { aMediaRequest } from '@ValenceRequests/testing/aMediaRequest';
 import { aScratchDatabase } from '#dialect/aScratchDatabase';
@@ -14,7 +14,7 @@ describe('createDatabaseRequestLogStore', () => {
     await createDatabaseMediaRequestStore(db).insert(aMediaRequest());
 
     for (let line = 1; line <= 202; line += 1) {
-      await log.add(id, sayVerbatim(`Line ${line.toString()}`));
+      await log.add(id, verbatimMessage(`Line ${line.toString()}`));
     }
 
     const kept = await log.list(id);

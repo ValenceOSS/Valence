@@ -6,7 +6,7 @@ import {
   sendTestEmailRoute,
 } from '@ValenceServer/routes/EmailRoute';
 import { refuse } from '@ValenceI18n/refuse';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import type { Permission } from '@ValenceContracts/schemas/Permission';
 import type { EmailService } from './EmailService';
@@ -75,7 +75,7 @@ const registerEmailRoutes = (
         problem:
           outcome.kind === 'failed'
             ? outcome.problem
-            : saying('server.email.createEmailService.thereIsNoMailServer'),
+            : toMessage('server.email.createEmailService.thereIsNoMailServer'),
       },
       200,
     );

@@ -1,6 +1,6 @@
 import { Badge } from '@ValenceUI/Badge';
 import { Button } from '@ValenceUI/Button';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { PosterMatchListProps } from './PosterMatchList.types';
 
 const GOOD_FIT = 85;
@@ -45,7 +45,7 @@ const PosterMatchList = ({ matches, busyId = null, onChoose }: PosterMatchListPr
               </span>
               {match.score === undefined ? null : (
                 <Badge size="sm" tone={match.score >= GOOD_FIT ? 'success' : 'quiet'}>
-                  {say('common.percent', { value: match.score.toString() })}
+                  {t('common.percent', { value: match.score.toString() })}
                 </Badge>
               )}
             </span>

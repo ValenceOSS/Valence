@@ -16,8 +16,7 @@ import { BOOK_SORTS } from '@ValenceScreens/books/BOOK_SORTS';
 import { BOOK_STATUSES } from '@ValenceScreens/books/BOOK_STATUSES';
 import { saveGridSize } from '@ValenceScreens/library/gridSizePreference';
 import type { BookArrangeBarProps } from './BookArrangeBar.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const EVERY_STATUS = 'every';
 
@@ -43,8 +42,8 @@ const BookArrangeBar = ({ name, books, keeps, arrangement, onArrange }: BookArra
         <div className="flex min-w-0 flex-1 items-center gap-3">
           {groups.length === 0 ? null : (
             <FilterSplit
-              label={say('screens.browseArea.filterTitle', { title: lowered })}
-              countLabel={(count) => sayCount('common.countFiltersOn', count)}
+              label={t('screens.browseArea.filterTitle', { title: lowered })}
+              countLabel={(count) => t('common.countFiltersOn', { count })}
               groups={groups}
               selected={arrangement.chosen}
               onChange={(chosen) => {
@@ -55,11 +54,11 @@ const BookArrangeBar = ({ name, books, keeps, arrangement, onArrange }: BookArra
 
           <span className="flex-1" />
 
-          <SegmentTrack label={say('screens.browseArea.orderTitle', { title: lowered })}>
+          <SegmentTrack label={t('screens.browseArea.orderTitle', { title: lowered })}>
             <Button variant="ghost" size="xs" icon={SortIcon} tooltip={false}>
               {nameBookSort(arrangement.sort)}
               <ButtonMenu align="end">
-                <DropdownGroup label={say('common.order')}>
+                <DropdownGroup label={t('common.order')}>
                   <DropdownRadioGroup
                     value={arrangement.sort}
                     onValueChange={(id: string) => {
@@ -77,7 +76,7 @@ const BookArrangeBar = ({ name, books, keeps, arrangement, onArrange }: BookArra
                     ))}
                   </DropdownRadioGroup>
                 </DropdownGroup>
-                <DropdownGroup label={say('common.show')}>
+                <DropdownGroup label={t('common.show')}>
                   <DropdownRadioGroup
                     value={arrangement.status ?? EVERY_STATUS}
                     onValueChange={(id: string) => {
@@ -88,7 +87,7 @@ const BookArrangeBar = ({ name, books, keeps, arrangement, onArrange }: BookArra
                     }}
                   >
                     <DropdownRadioItem value={EVERY_STATUS} closeOnClick>
-                      {say('screens.bookLibrary.everyStatus')}
+                      {t('screens.bookLibrary.everyStatus')}
                     </DropdownRadioItem>
                     {BOOK_STATUSES.map((one) => (
                       <DropdownRadioItem key={one} value={one} closeOnClick>
@@ -124,9 +123,9 @@ const BookArrangeBar = ({ name, books, keeps, arrangement, onArrange }: BookArra
         onClear={() => {
           onArrange({ ...arrangement, chosen: new Set() });
         }}
-        label={say('ui.appliedFilters.appliedFilters')}
-        removeLabel={(said) => say('ui.appliedFilters.removeSaid', { said })}
-        clearLabel={say('common.clearAll')}
+        label={t('ui.appliedFilters.appliedFilters')}
+        removeLabel={(said) => t('ui.appliedFilters.removeSaid', { said })}
+        clearLabel={t('common.clearAll')}
       />
     </>
   );

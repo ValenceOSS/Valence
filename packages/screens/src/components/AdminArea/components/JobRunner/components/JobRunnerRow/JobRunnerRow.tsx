@@ -1,4 +1,5 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import {
   Calendar as CalendarIcon,
   Info as InfoIcon,
@@ -12,7 +13,6 @@ import { describeCountdown } from '@ValenceScreens/components/AdminArea/componen
 import { ScanProgressBar } from '@ValenceScreens/components/AdminArea/components/ScanProgressBar/ScanProgressBar';
 import type { JobTrigger } from '@ValenceClient/admin/fetchAdmin';
 import type { JobRunnerRowProps } from './JobRunnerRow.types';
-import { say } from '@ValenceI18n/say';
 
 /**
  * Says when a job runs on its own in a few words: its first trigger, and how many more it has.
@@ -24,7 +24,7 @@ const describeSchedule = (triggers: JobTrigger[]): string => {
   const [first, ...rest] = triggers;
 
   if (first === undefined) {
-    return say('screens.jobRunner.jobRunnerRow.notScheduled');
+    return t('screens.jobRunner.jobRunnerRow.notScheduled');
   }
 
   const said = describeTrigger(first.trigger);
@@ -76,20 +76,22 @@ const JobRunnerRow = ({
           />
         ) : null}
 
-        <span className="truncate text-sm font-medium text-text">{sayAgain(definition.label)}</span>
+        <span className="truncate text-sm font-medium text-text">
+          {translateMessage(definition.label)}
+        </span>
       </span>
 
       {summary === null ? (
         <span
           className={cn('truncate text-xs text-muted', isCompact ? 'leading-5' : '')}
-          title={sayAgain(definition.description)}
+          title={translateMessage(definition.description)}
         >
-          {sayAgain(definition.description)}
+          {translateMessage(definition.description)}
         </span>
       ) : (
         <span className={cn('flex min-w-0 items-center gap-1', isCompact ? 'h-5' : '')}>
           <ScanProgressBar
-            label={sayAgain(definition.label)}
+            label={translateMessage(definition.label)}
             phase={summary.phase}
             processed={summary.processed}
             total={summary.total}
@@ -101,8 +103,8 @@ const JobRunnerRow = ({
             variant="ghost"
             size="xs"
             icon={InfoIcon}
-            label={say('screens.jobRunner.jobRunnerRow.whatLabelIsDoing', {
-              label: sayAgain(definition.label),
+            label={t('screens.jobRunner.jobRunnerRow.whatLabelIsDoing', {
+              label: translateMessage(definition.label),
             })}
             onClick={() => {
               onWatch(definition);
@@ -120,8 +122,8 @@ const JobRunnerRow = ({
       variant="secondary"
       size="xs"
       className={isCompact ? 'min-w-0 justify-start' : 'w-full justify-start'}
-      aria-label={say('screens.jobRunner.jobRunnerRow.editTheScheduleForLabel', {
-        label: sayAgain(definition.label),
+      aria-label={t('screens.jobRunner.jobRunnerRow.editTheScheduleForLabel', {
+        label: translateMessage(definition.label),
       })}
       onClick={() => {
         onOpenSchedule(definition.kind);
@@ -136,7 +138,7 @@ const JobRunnerRow = ({
     </Button>
   ) : (
     <span className="truncate px-2 text-xs text-muted">
-      {say('screens.jobRunner.jobRunnerRow.runByHandOnly')}
+      {t('screens.jobRunner.jobRunnerRow.runByHandOnly')}
     </span>
   );
 
@@ -144,8 +146,8 @@ const JobRunnerRow = ({
     <Button
       variant="secondary"
       size="xs"
-      aria-label={say('screens.jobRunner.jobRunnerRow.stopLabel', {
-        label: sayAgain(definition.label),
+      aria-label={t('screens.jobRunner.jobRunnerRow.stopLabel', {
+        label: translateMessage(definition.label),
       })}
       disabled={summary.isStopping}
       onClick={() => {
@@ -153,20 +155,20 @@ const JobRunnerRow = ({
       }}
       icon={StopFilledIcon}
     >
-      {summary.isStopping ? say('common.stopping2') : say('common.stop')}
+      {summary.isStopping ? t('common.stopping2') : t('common.stop')}
     </Button>
   ) : (
     <Button
       variant="secondary"
       size="xs"
-      aria-label={say('common.runLabel', { label: sayAgain(definition.label) })}
+      aria-label={t('common.runLabel', { label: translateMessage(definition.label) })}
       disabled={isRunBlocked}
       onClick={() => {
         onRun(definition);
       }}
       icon={PlayFilledIcon}
     >
-      {say('common.run')}
+      {t('common.run')}
     </Button>
   );
 

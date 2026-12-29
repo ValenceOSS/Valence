@@ -26,7 +26,7 @@ import type { NameDialogProps } from '@ValenceScreens/components/NameDialog/Name
 import type { PlaylistDialogProps } from '@ValenceScreens/components/PlaylistDialog/PlaylistDialog.types';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LONGEST_NAME = 100;
 
@@ -85,9 +85,9 @@ const usePlaylistFolderEditing = () => {
     await reread();
 
     if (!isFiled) {
-      failed(say('common.thatCouldNotBeSavedTryAgain'));
+      failed(t('common.thatCouldNotBeSavedTryAgain'));
     } else if (folder !== null) {
-      worked(say('screens.music.playlistFolders.movedToName', { name: folder.name }));
+      worked(t('screens.music.playlistFolders.movedToName', { name: folder.name }));
     }
   };
 
@@ -97,9 +97,9 @@ const usePlaylistFolderEditing = () => {
     await reread();
 
     if (isRemoved) {
-      worked(say('common.removedName', { name: folder.name }));
+      worked(t('common.removedName', { name: folder.name }));
     } else {
-      failed(say('common.thatCouldNotBeSavedTryAgain'));
+      failed(t('common.thatCouldNotBeSavedTryAgain'));
     }
 
     return isRemoved;
@@ -125,7 +125,7 @@ const usePlaylistFolderEditing = () => {
     await reread();
 
     if (!isFiled) {
-      failed(say('common.thatCouldNotBeSavedTryAgain'));
+      failed(t('common.thatCouldNotBeSavedTryAgain'));
     }
 
     return made !== null;
@@ -134,8 +134,8 @@ const usePlaylistFolderEditing = () => {
   const dialog: NameDialogProps = {
     title:
       naming?.kind === 'rename'
-        ? say('screens.music.playlistFolders.renameFolder')
-        : say('common.newFolder'),
+        ? t('screens.music.playlistFolders.renameFolder')
+        : t('common.newFolder'),
     initialName: naming?.kind === 'rename' ? naming.folder.name : '',
     longest: LONGEST_NAME,
     isOpen: naming !== null,
@@ -159,7 +159,7 @@ const usePlaylistFolderEditing = () => {
           await reread();
 
           if (!isFiled) {
-            failed(say('common.thatCouldNotBeSavedTryAgain'));
+            failed(t('common.thatCouldNotBeSavedTryAgain'));
           }
         },
       );
@@ -171,11 +171,11 @@ const usePlaylistFolderEditing = () => {
     const current = folderOf(playlistId);
 
     return {
-      name: say('screens.music.playlistFolders.moveToFolder'),
+      name: t('screens.music.playlistFolders.moveToFolder'),
       items: [
         {
           id: 'new-folder',
-          label: say('common.newFolder'),
+          label: t('common.newFolder'),
           icon: FolderPlusFilledIcon,
           onChoose: () => {
             setNaming({ kind: 'new', parentId: null, filing: playlistId });
@@ -188,7 +188,7 @@ const usePlaylistFolderEditing = () => {
           isCurrent: current?.id === folder.id,
           ...(parent === null
             ? {}
-            : { detail: say('screens.music.playlistFolders.inName', { name: parent.name }) }),
+            : { detail: t('screens.music.playlistFolders.inName', { name: parent.name }) }),
           onChoose: () => {
             void file(playlistId, folder);
           },
@@ -198,7 +198,7 @@ const usePlaylistFolderEditing = () => {
           : [
               {
                 id: 'out',
-                label: say('screens.music.playlistFolders.removeFromFolder'),
+                label: t('screens.music.playlistFolders.removeFromFolder'),
                 icon: FolderMinusFilledIcon,
                 onChoose: () => {
                   void file(playlistId, null);
@@ -213,7 +213,7 @@ const usePlaylistFolderEditing = () => {
     items: [
       {
         id: 'new-playlist',
-        label: say('common.newPlaylist'),
+        label: t('common.newPlaylist'),
         icon: PlusFilledIcon,
         onChoose: () => {
           setMakingIn({ folder, isSmart: false });
@@ -223,7 +223,7 @@ const usePlaylistFolderEditing = () => {
         ? [
             {
               id: 'new-smart-playlist',
-              label: say('common.newSmartPlaylist'),
+              label: t('common.newSmartPlaylist'),
               icon: ListFilterFilledIcon,
               onChoose: () => {
                 setMakingIn({ folder, isSmart: true });
@@ -233,7 +233,7 @@ const usePlaylistFolderEditing = () => {
         : []),
       {
         id: 'new-inside',
-        label: say('common.newFolder'),
+        label: t('common.newFolder'),
         icon: FolderPlusFilledIcon,
         onChoose: () => {
           setNaming({ kind: 'new', parentId: folder.id, filing: null });
@@ -247,7 +247,7 @@ const usePlaylistFolderEditing = () => {
       items: [
         {
           id: 'rename',
-          label: say('screens.music.playlistFolders.renameFolder'),
+          label: t('screens.music.playlistFolders.renameFolder'),
           icon: PenFilledIcon,
           onChoose: () => {
             setNaming({ kind: 'rename', folder });
@@ -259,7 +259,7 @@ const usePlaylistFolderEditing = () => {
       items: [
         {
           id: 'remove',
-          label: say('screens.music.playlistFolders.removeFolder'),
+          label: t('screens.music.playlistFolders.removeFolder'),
           icon: FolderMinusFilledIcon,
           onChoose: () => {
             void remove(folder).then((isRemoved) => {

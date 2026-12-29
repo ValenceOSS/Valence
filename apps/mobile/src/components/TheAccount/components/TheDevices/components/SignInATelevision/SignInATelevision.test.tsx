@@ -1,5 +1,5 @@
 import { render, userEvent } from '@testing-library/react-native';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
@@ -49,8 +49,8 @@ describe('SignInATelevision', () => {
       userCode: 'ABCD1234',
       status: 'pending',
       asking: {
-        device: sayVerbatim('Living Room'),
-        client: sayVerbatim('Valence for Android TV'),
+        device: verbatimMessage('Living Room'),
+        client: verbatimMessage('Valence for Android TV'),
         address: '192.168.1.30',
         identity: null,
       },
@@ -69,8 +69,8 @@ describe('SignInATelevision', () => {
       userCode: 'ABCD1234',
       status: 'pending',
       asking: {
-        device: sayVerbatim('Kodi (living-room)'),
-        client: sayVerbatim('Kodi on Linux'),
+        device: verbatimMessage('Kodi (living-room)'),
+        client: verbatimMessage('Kodi on Linux'),
         address: null,
         identity: {
           app: 'kodi',

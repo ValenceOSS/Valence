@@ -11,7 +11,7 @@ import type {
   TitleHistory,
   TitleMetadata,
 } from '@ValenceContracts/schemas/TitleEdit';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type TitleScope = 'title' | 'season' | 'episode';
 
@@ -52,7 +52,7 @@ const sendChange = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { kind: 'refused', reason: say('common.theServerCouldNotBeReached') };
+    return { kind: 'refused', reason: t('common.theServerCouldNotBeReached') };
   }
 
   const answer = await response.json().catch(() => null);
@@ -68,7 +68,7 @@ const sendChange = async (
     kind: 'refused',
     reason: refused.success
       ? refused.data.error
-      : say('client.admin.fetchCorrections.thatCouldNotBeChanged'),
+      : t('client.admin.fetchCorrections.thatCouldNotBeChanged'),
   };
 };
 

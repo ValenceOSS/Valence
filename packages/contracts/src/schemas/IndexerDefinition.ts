@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { IndexerCategorySchema } from './Indexer';
 
 const IndexerPrivacySchema = z.enum(['public', 'semi-private', 'private']);
@@ -36,7 +36,7 @@ const IndexerCatalogueSchema = z.object({
   definitions: z.array(IndexerDefinitionSummarySchema),
   updatedAt: z.string().datetime().nullable(),
   source: z.string(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
 });
 
 type IndexerPrivacy = z.infer<typeof IndexerPrivacySchema>;

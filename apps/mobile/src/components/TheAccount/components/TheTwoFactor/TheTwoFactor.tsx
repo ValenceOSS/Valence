@@ -21,7 +21,7 @@ import { APinEntry } from '@ValenceMobile/components/APinEntry/APinEntry';
 import { TextField } from '@ValenceMobile/components/TextField/TextField';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { ABackupCodes } from './components/ABackupCodes/ABackupCodes';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const A_SECRET = /[?&]secret=([^&]+)/u;
 
@@ -93,7 +93,7 @@ const TheTwoFactor = () => {
       setIsWorking(false);
 
       if (!isOff) {
-        setRefusal(say('common.thatIsNotYourPassword'));
+        setRefusal(t('common.thatIsNotYourPassword'));
 
         return;
       }
@@ -109,7 +109,7 @@ const TheTwoFactor = () => {
     setIsWorking(false);
 
     if (enrolled === null) {
-      setRefusal(say('common.thatIsNotYourPassword'));
+      setRefusal(t('common.thatIsNotYourPassword'));
 
       return;
     }
@@ -132,7 +132,7 @@ const TheTwoFactor = () => {
     setIsWorking(false);
 
     if (!isRight) {
-      setRefusal(say('phone.theAccount.theSecurity.thatCodeIsNotRightTry'));
+      setRefusal(t('phone.theAccount.theSecurity.thatCodeIsNotRightTry'));
       setWrongs((was) => was + 1);
       setCode('');
 
@@ -171,7 +171,7 @@ const TheTwoFactor = () => {
 
   const secret =
     enrollment === null ? null : decodeURIComponent(A_SECRET.exec(enrollment.totpURI)?.[1] ?? '');
-  const cancel = <AnAccountRow icon={X} says={say('common.cancel')} onPress={reset} />;
+  const cancel = <AnAccountRow icon={X} says={t('common.cancel')} onPress={reset} />;
 
   return (
     <>
@@ -183,13 +183,13 @@ const TheTwoFactor = () => {
               <View style={styles.section}>
                 <Words tone="muted">
                   {isOn
-                    ? say('common.yourAccountAsksForACode')
-                    : say('common.aCodeFromAnAuthenticatorApp')}
+                    ? t('common.yourAccountAsksForACode')
+                    : t('common.aCodeFromAnAuthenticatorApp')}
                 </Words>
               </View>
               <AnAccountRow
                 icon={isOn ? ShieldOff : ShieldCheck}
-                says={isOn ? say('common.turnOff') : say('common.setUp')}
+                says={isOn ? t('common.turnOff') : t('common.setUp')}
                 isDestructive={isOn}
                 onPress={() => {
                   goTo('password');
@@ -205,12 +205,12 @@ const TheTwoFactor = () => {
             0,
             <AGroup>
               <View style={styles.section}>
-                <Words tone="muted">{say('common.confirmItIsYouBeforeChanging')}</Words>
+                <Words tone="muted">{t('common.confirmItIsYouBeforeChanging')}</Words>
                 <TextField
-                  label={say('common.password')}
+                  label={t('common.password')}
                   value={password}
                   onValueChange={setPassword}
-                  placeholder={say('common.password')}
+                  placeholder={t('common.password')}
                   isSecret
                   onSubmit={() => {
                     void withThePassword();
@@ -220,7 +220,7 @@ const TheTwoFactor = () => {
               </View>
               <AnAccountRow
                 icon={ArrowRight}
-                says={say('common.continue')}
+                says={t('common.continue')}
                 isBusy={isWorking}
                 isDisabled={password === ''}
                 onPress={() => {
@@ -239,12 +239,12 @@ const TheTwoFactor = () => {
             <AGroup>
               <View style={styles.section}>
                 <Words tone="muted">
-                  {say('phone.theAccount.theSecurity.addValenceToYourAuthenticator')}
+                  {t('phone.theAccount.theSecurity.addValenceToYourAuthenticator')}
                 </Words>
               </View>
               <AnAccountRow
                 icon={KeyRound}
-                says={say('phone.theAccount.theSecurity.addToPasswords')}
+                says={t('phone.theAccount.theSecurity.addToPasswords')}
                 onPress={() => {
                   void Linking.openURL(enrollment.totpURI);
                 }}
@@ -252,8 +252,8 @@ const TheTwoFactor = () => {
               {secret === null || secret === '' ? null : (
                 <AnAccountRow
                   icon={Copy}
-                  says={say('screens.twoFactorSetup.setupKey')}
-                  value={copied === 'key' ? say('common.copied') : say('common.copy')}
+                  says={t('screens.twoFactorSetup.setupKey')}
+                  value={copied === 'key' ? t('common.copied') : t('common.copy')}
                   onPress={() => {
                     copy('key', secret);
                   }}
@@ -261,7 +261,7 @@ const TheTwoFactor = () => {
               )}
               <AnAccountRow
                 icon={ArrowRight}
-                says={say('common.next')}
+                says={t('common.next')}
                 onPress={() => {
                   goTo('checking');
                 }}
@@ -278,7 +278,7 @@ const TheTwoFactor = () => {
             <AGroup>
               <View style={styles.entry}>
                 <APinEntry
-                  label={say('common.enterTheCodeFromYourAuthenticator')}
+                  label={t('common.enterTheCodeFromYourAuthenticator')}
                   value={code}
                   onValueChange={(typed) => {
                     setCode(typed);
@@ -310,21 +310,21 @@ const TheTwoFactor = () => {
             0,
             <AGroup>
               <View style={styles.section}>
-                <Words isStrong>{say('common.yourAccountAsksForACode')}</Words>
+                <Words isStrong>{t('common.yourAccountAsksForACode')}</Words>
                 <Words size="small" tone="muted">
-                  {say('common.saveTheseNowEachWorksOnce')}
+                  {t('common.saveTheseNowEachWorksOnce')}
                 </Words>
                 <ABackupCodes codes={enrollment.backupCodes} />
               </View>
               <AnAccountRow
                 icon={Copy}
-                says={say('common.copyToClipboard')}
-                value={copied === 'codes' ? say('common.copied') : say('common.copy')}
+                says={t('common.copyToClipboard')}
+                value={copied === 'codes' ? t('common.copied') : t('common.copy')}
                 onPress={() => {
                   copy('codes', enrollment.backupCodes.join('\n'));
                 }}
               />
-              <AnAccountRow icon={Check} says={say('common.done')} onPress={reset} />
+              <AnAccountRow icon={Check} says={t('common.done')} onPress={reset} />
             </AGroup>,
           )
         : null}

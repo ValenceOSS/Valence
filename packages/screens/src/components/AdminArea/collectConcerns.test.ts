@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { RequestsSolver, RequestsVpn } from '@ValenceContracts/schemas/Requests';
 import { describe, expect, it } from 'vitest';
 import { NO_WORK, SOLVER_NOT_USED } from '@ValenceContracts/schemas/Requests';
@@ -138,7 +138,7 @@ const failedRuns = (total: number, errorMessage: string | null = null): JobRunPa
       startedAtMs: 0,
       finishedAtMs: 1,
       progress: null,
-      errorMessage: errorMessage === null ? null : sayVerbatim(errorMessage),
+      errorMessage: errorMessage === null ? null : verbatimMessage(errorMessage),
       createdAtMs: 0,
     },
   ],
@@ -146,7 +146,7 @@ const failedRuns = (total: number, errorMessage: string | null = null): JobRunPa
 
 const reason: Reason = {
   code: 'ClientSupportsSource',
-  detail: sayVerbatim('Client declares support'),
+  detail: verbatimMessage('Client declares support'),
 };
 
 const PLAN: PlaybackPlan = {
@@ -491,10 +491,10 @@ describe('collectConcerns', () => {
             stalled: [
               {
                 kind: 'library.scan.scheduled',
-                label: sayVerbatim('Scan for changes'),
+                label: verbatimMessage('Scan for changes'),
                 failures: 457,
                 everSucceeded: false,
-                reason: sayVerbatim("Cannot read properties of null (reading 'libraryId')"),
+                reason: verbatimMessage("Cannot read properties of null (reading 'libraryId')"),
               },
             ],
           },
@@ -516,10 +516,10 @@ describe('collectConcerns', () => {
             stalled: [
               {
                 kind: 'server.checkDiskSpace',
-                label: sayVerbatim('Check disk space'),
+                label: verbatimMessage('Check disk space'),
                 failures: 12,
                 everSucceeded: true,
-                reason: sayVerbatim('the disk is gone'),
+                reason: verbatimMessage('the disk is gone'),
               },
             ],
           },
@@ -534,10 +534,10 @@ describe('collectConcerns', () => {
     it('counts them rather than listing every stalled kind', () => {
       const stall = (kind: string, label: string) => ({
         kind,
-        label: sayVerbatim(label),
+        label: verbatimMessage(label),
         failures: 3,
         everSucceeded: false,
-        reason: sayVerbatim('no'),
+        reason: verbatimMessage('no'),
       });
 
       const concerns = collectConcerns({
@@ -1026,7 +1026,7 @@ describe('collectConcerns', () => {
       publicAddress: null,
       country: null,
       checkedAt: null,
-      problem: problem === null ? null : sayVerbatim(problem),
+      problem: problem === null ? null : verbatimMessage(problem),
       problemCode: problem === null ? null : 'VpnKeyRefused',
     });
 
@@ -1115,7 +1115,7 @@ describe('collectConcerns', () => {
         ...healthy,
         requests: answering(aVpn(true), {
           ...SOLVER_NOT_USED,
-          startProblem: sayVerbatim('No browser installed'),
+          startProblem: verbatimMessage('No browser installed'),
         }),
       });
 
@@ -1132,7 +1132,7 @@ describe('collectConcerns', () => {
             ...SOLVER_NOT_USED,
             failed: 1,
             lastFailedAt: '2026-09-19T12:00:00.000Z',
-            problem: sayVerbatim('Timed out'),
+            problem: verbatimMessage('Timed out'),
           }),
         }),
       ).toEqual([]);
@@ -1153,7 +1153,7 @@ describe('collectConcerns', () => {
                 {
                   id: '0f8fad5b-d9cb-469f-a165-70867728950e',
                   name: 'Jackett',
-                  problem: sayVerbatim('Timed out'),
+                  problem: verbatimMessage('Timed out'),
                   problemCode: null,
                 },
               ],
@@ -1190,13 +1190,13 @@ describe('collectConcerns', () => {
                 {
                   id: '0f8fad5b-d9cb-469f-a165-70867728950e',
                   name: 'Jackett',
-                  problem: sayVerbatim('Timed out'),
+                  problem: verbatimMessage('Timed out'),
                   problemCode: null,
                 },
                 {
                   id: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
                   name: 'UsenetSite',
-                  problem: sayVerbatim('Refused the key'),
+                  problem: verbatimMessage('Refused the key'),
                   problemCode: null,
                 },
               ],

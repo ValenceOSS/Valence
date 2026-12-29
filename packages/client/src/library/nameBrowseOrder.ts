@@ -1,5 +1,5 @@
 import type { BrowseOrder } from '@ValenceClient/library/BrowseOrder';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What an order is called wherever somebody chooses one, the same on every client.
@@ -9,13 +9,13 @@ import { say } from '@ValenceI18n/say';
  */
 const nameBrowseOrder = (order: BrowseOrder): string =>
   order === 'added'
-    ? say('common.recentlyAdded')
+    ? t('common.recentlyAdded')
     : order === 'released'
-      ? say('common.releaseDate')
+      ? t('common.releaseDate')
       : order === 'title'
-        ? say('common.title')
+        ? t('common.title')
         : order === 'rating'
-          ? say('common.rating')
-          : say('common.size');
+          ? t('common.rating')
+          : t('common.size');
 
 export { nameBrowseOrder };

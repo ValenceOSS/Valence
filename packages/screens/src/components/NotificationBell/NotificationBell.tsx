@@ -3,7 +3,7 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
 import { NotificationList } from '@ValenceScreens/components/NotificationBell/components/NotificationList/NotificationList';
 import type { NotificationBellProps } from './NotificationBell.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const COUNTED_UP_TO = 9;
 
@@ -36,7 +36,7 @@ const NotificationBell = ({
   isInTheWindowBar = false,
 }: NotificationBellProps) => (
   <Popover
-    label={say('common.notifications')}
+    label={t('common.notifications')}
     side="bottom"
     align="center"
     padding="none"
@@ -51,10 +51,10 @@ const NotificationBell = ({
         variant="ghost"
         size={isInTheWindowBar ? 'xs' : 'md'}
         icon={Inbox}
-        label={say('common.notifications')}
+        label={t('common.notifications')}
         count={unread}
         countMax={COUNTED_UP_TO}
-        countLabel={say('desktop.main.showTheUnreadCount.countUnread', { count: unread })}
+        countLabel={t('desktop.main.showTheUnreadCount.countUnread', { count: unread })}
       />
     }
   >

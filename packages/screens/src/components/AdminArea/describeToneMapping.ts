@@ -1,5 +1,5 @@
 import type { AdminOverview } from '@ValenceClient/admin/fetchAdmin';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type ToneMapper = {
   label: string;
@@ -35,26 +35,26 @@ const describeToneMapping = (
 
   if (hardwareToneMaps.length > 0) {
     return {
-      label: say('screens.adminArea.describeToneMapping.valueOnTheDevice', {
+      label: t('screens.adminArea.describeToneMapping.valueOnTheDevice', {
         value: hardwareToneMaps.join(', '),
       }),
       detail:
         software === ''
-          ? say('screens.adminArea.describeToneMapping.anythingTheCardCannotTakeIs')
+          ? t('screens.adminArea.describeToneMapping.anythingTheCardCannotTakeIs')
           : null,
     };
   }
 
   if (software === '') {
     return {
-      label: say('common.none'),
-      detail: say('screens.adminArea.describeToneMapping.thisBuildHasNeitherLibplaceboNor'),
+      label: t('common.none'),
+      detail: t('screens.adminArea.describeToneMapping.thisBuildHasNeitherLibplaceboNor'),
     };
   }
 
   return {
-    label: say('screens.adminArea.describeToneMapping.softwareInSoftware', { software }),
-    detail: say('screens.adminArea.describeToneMapping.theCardProvedNoToneMapper', { software }),
+    label: t('screens.adminArea.describeToneMapping.softwareInSoftware', { software }),
+    detail: t('screens.adminArea.describeToneMapping.theCardProvedNoToneMapper', { software }),
   };
 };
 

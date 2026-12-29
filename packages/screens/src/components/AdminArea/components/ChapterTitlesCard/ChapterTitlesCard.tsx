@@ -13,7 +13,7 @@ import { saveChapterSetup } from '@ValenceClient/admin/saveChapterSetup';
 import { useSavedSetting } from '@ValenceScreens/admin/useSavedSetting';
 import { CHAPTER_SETTINGS_DEFAULTS } from '@ValenceContracts/schemas/ChapterSettings';
 import type { ChapterSettings } from '@ValenceContracts/schemas/ChapterSettings';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Where chapter titles come from: whether found ones are used over the files' own, and which ways of
@@ -23,7 +23,7 @@ const ChapterTitlesCard = () => {
   const isThere = useServerHas('chapters.titles') === true;
   const cache = useQueryClient();
   const asked = useQuery({ ...adminQueries.chapterSetup(), enabled: isThere });
-  const title = say('screens.adminArea.chapterTitles.chapterTitles');
+  const title = t('screens.adminArea.chapterTitles.chapterTitles');
   const setup = asked.data;
   const [shown, change] = useSavedSetting<ChapterSettings>(
     {
@@ -44,8 +44,8 @@ const ChapterTitlesCard = () => {
         return answer !== null;
       }),
     {
-      done: say('screens.adminArea.chapterTitles.savedTheChapterSettings'),
-      failed: say('screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeSaved'),
+      done: t('screens.adminArea.chapterTitles.savedTheChapterSettings'),
+      failed: t('screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeSaved'),
     },
   );
 
@@ -57,7 +57,7 @@ const ChapterTitlesCard = () => {
     return (
       <PanelCard title={title}>
         <CouldNotRead
-          said={say('screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeRead')}
+          said={t('screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeRead')}
           isTryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -73,7 +73,7 @@ const ChapterTitlesCard = () => {
         <Spinner
           isCentered
           size="sm"
-          label={say('screens.adminArea.chapterTitles.readingTheChapterSettings')}
+          label={t('screens.adminArea.chapterTitles.readingTheChapterSettings')}
         />
       </PanelCard>
     );
@@ -82,28 +82,28 @@ const ChapterTitlesCard = () => {
   const rows = [
     {
       id: 'prefersFound' as const,
-      title: say('screens.adminArea.chapterTitles.preferFoundTitles'),
-      detail: say('screens.adminArea.chapterTitles.preferFoundTitlesDetail'),
+      title: t('screens.adminArea.chapterTitles.preferFoundTitles'),
+      detail: t('screens.adminArea.chapterTitles.preferFoundTitlesDetail'),
       isOff: false,
     },
     {
       id: 'looksOnline' as const,
-      title: say('screens.adminArea.chapterTitles.lookOnAudible'),
-      detail: say('screens.adminArea.chapterTitles.lookOnAudibleDetail'),
+      title: t('screens.adminArea.chapterTitles.lookOnAudible'),
+      detail: t('screens.adminArea.chapterTitles.lookOnAudibleDetail'),
       isOff: false,
     },
     {
       id: 'listens' as const,
-      title: say('screens.adminArea.chapterTitles.listenWithWhisper'),
+      title: t('screens.adminArea.chapterTitles.listenWithWhisper'),
       detail: setup.canListen
-        ? say('screens.adminArea.chapterTitles.listenWithWhisperDetail')
-        : say('screens.adminArea.subtitlesCard.whisperNotInstalled'),
+        ? t('screens.adminArea.chapterTitles.listenWithWhisperDetail')
+        : t('screens.adminArea.subtitlesCard.whisperNotInstalled'),
       isOff: !setup.canListen && !shown.listens,
     },
     {
       id: 'splitsAtScenes' as const,
-      title: say('screens.adminArea.chapterTitles.splitAtScenes'),
-      detail: say('screens.adminArea.chapterTitles.splitAtScenesDetail'),
+      title: t('screens.adminArea.chapterTitles.splitAtScenes'),
+      detail: t('screens.adminArea.chapterTitles.splitAtScenesDetail'),
       isOff: false,
     },
   ];

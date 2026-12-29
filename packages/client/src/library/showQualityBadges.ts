@@ -4,7 +4,7 @@ import { sharpnessOf } from '@ValenceClient/library/sharpnessOf';
 import { soundOf } from '@ValenceClient/library/soundOf';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { ShowQualityBadge } from './showQualityBadges.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SHARPEST_FIRST: readonly string[] = ['4K', 'HD', 'SD'];
 
@@ -71,10 +71,10 @@ const showQualityBadges = (
     ),
     badgeAcross(
       episodes.map((episode) => describeRange(episode.videoRange)),
-      say('client.library.showQualityBadges.standardRange'),
+      t('client.library.showQualityBadges.standardRange'),
       [
         ...RICHEST_RANGE_FIRST.map((range) => describeRange(range) ?? range),
-        say('client.library.showQualityBadges.standardRange'),
+        t('client.library.showQualityBadges.standardRange'),
       ],
     ),
     badgeAcross(

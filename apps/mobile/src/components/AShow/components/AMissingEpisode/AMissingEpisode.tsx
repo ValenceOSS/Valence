@@ -9,7 +9,7 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AMissingEpisodeProps } from './AMissingEpisode.types';
 import { describeMissingEpisode } from '@ValenceClient/library/describeMissingEpisode';
 import { nameEpisodeOnTheWay } from '@ValenceClient/requests/nameEpisodeOnTheWay';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { numberedEpisodeTitle } from '@ValenceCore/functions/numberedEpisodeTitle';
 
 const styles = StyleSheet.create({
@@ -63,7 +63,7 @@ const AMissingEpisode = ({ at, title, stillUrl, airs, onTheWay = null }: AMissin
       <View style={styles.facts}>
         <Words lines={1} tone="muted">
           {title === null
-            ? say('phone.aShow.aMissingEpisode.episodeAt', { at: at.toString() })
+            ? t('phone.aShow.aMissingEpisode.episodeAt', { at: at.toString() })
             : numberedEpisodeTitle(title, at)}
         </Words>
         <Words size="small" tone="muted">

@@ -12,11 +12,11 @@ import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
 import { shelvesForTheCar } from '@ValenceMobile/carPlay/shelvesForTheCar';
 import { playFromTheCar } from '@ValenceMobile/carPlay/playFromTheCar';
 import { CarChoiceSchema } from '@ValenceMobile/carPlay/CarChoiceSchema';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
-const SIGN_IN_FIRST = say('phone.carPlay.useCarPlay.openValenceOnYourIPhoneAnd');
+const SIGN_IN_FIRST = t('phone.carPlay.useCarPlay.openValenceOnYourIPhoneAnd');
 
-const NO_MUSIC = say('phone.carPlay.useCarPlay.thisServerHasNoMusicLibrary');
+const NO_MUSIC = t('phone.carPlay.useCarPlay.thisServerHasNoMusicLibrary');
 
 const CarConnectionSchema = z.object({ isConnected: z.boolean() });
 

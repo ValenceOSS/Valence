@@ -10,8 +10,7 @@ import { StepTrailLines } from './components/StepTrailLines/StepTrailLines';
 import { StepTrailMark } from './components/StepTrailMark/StepTrailMark';
 import { StepTrailWords } from './components/StepTrailWords/StepTrailWords';
 import type { StepTrailAside, StepTrailProps, StepTrailStep } from './StepTrail.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const SHOWN_AT_FIRST = 6;
 
@@ -130,7 +129,7 @@ const StepTrail = ({ label, steps, isNewestFirst = false, className }: StepTrail
       <span aria-hidden className="flex w-6 justify-center">
         <Icon of={ChevronDownIcon} size={14} className={isNewestFirst ? '' : 'rotate-180'} />
       </span>
-      {isNewestFirst ? say('common.showMore') : sayCount('ui.stepTrail.showEarlierSteps', hidden)}
+      {isNewestFirst ? t('common.showMore') : t('ui.stepTrail.showEarlierSteps', { count: hidden })}
     </Button>
   );
 

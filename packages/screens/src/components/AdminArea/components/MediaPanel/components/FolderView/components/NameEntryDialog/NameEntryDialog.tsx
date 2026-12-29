@@ -7,7 +7,7 @@ import { DialogFooter } from '@ValenceUI/DialogFooter';
 import { DialogTitle } from '@ValenceUI/DialogTitle';
 import { TextField } from '@ValenceUI/TextField';
 import type { NameEntryDialogProps } from './NameEntryDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks for one name — for something being renamed, or a folder being made — and keeps asking, with
@@ -40,7 +40,7 @@ const NameEntryDialog = ({
       <Form label={title} onSubmit={form.submit} isDialog>
         <DialogContent>
           <TextField
-            label={say('common.name')}
+            label={t('common.name')}
             {...form.text('name')}
             {...(form.problem === null ? {} : { error: form.problem })}
             hasFocusOnMount

@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ACCEPTED: ReadonlySet<string> = new Set([
   'image/jpeg',
@@ -28,12 +28,12 @@ const readPickedPicture = async (
   limits: { mostBytes: number; mostPixelsAnEdge: number },
 ): Promise<{ refusal: string } | { picture: File; preview: File }> => {
   if (!ACCEPTED.has(file.type)) {
-    return { refusal: say('server.profiles.describePictureFault.aPictureHasToBeA') };
+    return { refusal: t('server.profiles.describePictureFault.aPictureHasToBeA') };
   }
 
   if (file.size > limits.mostBytes) {
     return {
-      refusal: say('server.profiles.describePictureFault.aPictureHasToBeMegabytes', {
+      refusal: t('server.profiles.describePictureFault.aPictureHasToBeMegabytes', {
         megabytes: (limits.mostBytes / (1024 * 1024)).toString(),
       }),
     };
@@ -46,7 +46,7 @@ const readPickedPicture = async (
   const bitmap = await createImageBitmap(file).catch(() => null);
 
   if (bitmap === null) {
-    return { refusal: say('server.profiles.describePictureFault.thatFileCouldNotBeRead') };
+    return { refusal: t('server.profiles.describePictureFault.thatFileCouldNotBeRead') };
   }
 
   const { width, height } = bitmap;
@@ -56,7 +56,7 @@ const readPickedPicture = async (
     bitmap.close();
 
     return {
-      refusal: say('server.profiles.describePictureFault.aPictureHasToBeEdge', {
+      refusal: t('server.profiles.describePictureFault.aPictureHasToBeEdge', {
         edge: limits.mostPixelsAnEdge.toString(),
       }),
     };

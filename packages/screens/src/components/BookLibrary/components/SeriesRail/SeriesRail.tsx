@@ -6,8 +6,7 @@ import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
 import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
 import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
 import type { SeriesRailProps } from './SeriesRail.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The series a library's books are in, as a row above the books themselves, the way the films page
@@ -31,7 +30,7 @@ const SeriesRail = ({ series, onOpen, isHeard = false, className }: SeriesRailPr
     return null;
   }
 
-  const title = say('common.series');
+  const title = t('common.series');
 
   return (
     <Rail
@@ -39,9 +38,9 @@ const SeriesRail = ({ series, onOpen, isHeard = false, className }: SeriesRailPr
       count={series.length}
       cards={shape}
       turnLabels={{
-        group: say('ui.rail.turnTitle', { title }),
-        back: say('ui.rail.backAPageOfTitle', { title }),
-        forward: say('ui.rail.forwardAPageOfTitle', { title }),
+        group: t('ui.rail.turnTitle', { title }),
+        back: t('ui.rail.backAPageOfTitle', { title }),
+        forward: t('ui.rail.forwardAPageOfTitle', { title }),
       }}
       {...(className === undefined ? {} : { className })}
     >
@@ -59,7 +58,7 @@ const SeriesRail = ({ series, onOpen, isHeard = false, className }: SeriesRailPr
             {...(origin === undefined ? {} : { marks: [origin] })}
             subtitle={seriesAuthors(one).join(', ')}
             count={one.books.length}
-            countLabel={sayCount('common.count.books', one.books.length)}
+            countLabel={t('common.count.books', { count: one.books.length })}
             onSelect={() => {
               onOpen(one);
             }}

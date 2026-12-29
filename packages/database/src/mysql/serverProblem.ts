@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { COLLATIONS } from './COLLATIONS';
 import { flavourOfVersion } from './flavourOfVersion';
 
@@ -31,14 +31,14 @@ const serverProblem = ({
   const isOldEnough = first === -1 || (parts[first] ?? 0) > (lowest[first] ?? 0);
 
   if (parts.length < 3 || !isOldEnough) {
-    return say('database.mysqlTooOld', { version });
+    return t('database.mysqlTooOld', { version });
   }
 
   const needed = COLLATIONS[flavour];
 
   return collation === needed
     ? null
-    : say('database.wrongCollation', { database, collation, needed });
+    : t('database.wrongCollation', { database, collation, needed });
 };
 
 export { serverProblem };

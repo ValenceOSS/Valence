@@ -5,7 +5,7 @@ import { theNativeModule } from '@ValenceDesktop/main/theNativeModule';
 import { whatWindowsSaid } from '@ValenceDesktop/main/whatWindowsSaid';
 import type { AskReply } from '@ValenceDesktop/main/AskReply';
 import type { PasskeyRequestOptions } from '@ValenceContracts/schemas/PasskeyRequestOptions';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const AnswerSchema = z.object({
   credentialId: z.instanceof(Buffer),
@@ -36,7 +36,7 @@ const askWindowsForAPasskey = async (
   if (ask === undefined) {
     return {
       kind: 'failed',
-      reason: say('desktop.main.askWindowsForAPasskey.thisBuildCannotAskWindowsFor'),
+      reason: t('desktop.main.askWindowsForAPasskey.thisBuildCannotAskWindowsFor'),
     };
   }
 

@@ -2,7 +2,7 @@ import { readFromServer } from '@ValenceClient/query/readFromServer';
 import { z } from 'zod';
 import { MediaSegmentSchema } from '@ValenceContracts/schemas/MediaSegment';
 import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SegmentListSchema = z.object({ segments: z.array(MediaSegmentSchema) });
 
@@ -44,14 +44,14 @@ const skippableAt = (segments: MediaSegment[], positionSeconds: number): MediaSe
  */
 const describeSkip = (segment: MediaSegment): string => {
   if (segment.kind === 'recap') {
-    return say('client.playback.fetchSegments.skipRecap');
+    return t('client.playback.fetchSegments.skipRecap');
   }
 
   if (segment.kind === 'credits') {
-    return say('client.playback.fetchSegments.skipCredits');
+    return t('client.playback.fetchSegments.skipCredits');
   }
 
-  return say('client.playback.fetchSegments.skipIntro');
+  return t('client.playback.fetchSegments.skipIntro');
 };
 
 export type { MediaSegment };

@@ -34,7 +34,7 @@ import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowCo
 import { trackListColumns } from './trackListColumns';
 import { trackListFeatures } from './trackListFeatures';
 import type { TrackListMissingSong, TrackListProps } from './TrackList.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LONG_LIST = 150;
 const ONE_ACROSS = 100_000;
@@ -216,7 +216,7 @@ const TrackList = ({
             )}
           >
             {isCurrent && state.isPlaying ? (
-              <Equaliser label={say('common.playing')} />
+              <Equaliser label={t('common.playing')} />
             ) : (
               number.toString()
             )}
@@ -228,8 +228,8 @@ const TrackList = ({
             icon={isCurrent && state.isPlaying ? PauseFilledIcon : PlayFilledIcon}
             label={
               isCurrent && state.isPlaying
-                ? say('common.pauseTitle', { title: track.title })
-                : say('common.playTitle', { title: track.title })
+                ? t('common.pauseTitle', { title: track.title })
+                : t('common.playTitle', { title: track.title })
             }
             tooltip={false}
             shape="pill"
@@ -277,7 +277,7 @@ const TrackList = ({
 
               {track.isLossless ? (
                 <span className="me-1 rounded-mark bg-wash px-1 text-[0.625rem] font-semibold uppercase tracking-wide">
-                  {say('common.lossless')}
+                  {t('common.lossless')}
                 </span>
               ) : null}
 
@@ -323,8 +323,8 @@ const TrackList = ({
           pressed={isLiked}
           aria-label={
             isLiked
-              ? say('common.unlikeTitle', { title: track.title })
-              : say('common.likeTitle', { title: track.title })
+              ? t('common.unlikeTitle', { title: track.title })
+              : t('common.likeTitle', { title: track.title })
           }
           tooltip={false}
           className={cn(
@@ -385,14 +385,14 @@ const TrackList = ({
       {hasHeading ? (
         <div className={cn(TRACK_HEADING, columns)}>
           {sortedBy('position', '#', 'flex size-8 items-center justify-center')}
-          {sortedBy('title', say('common.title'), '')}
-          {showsAlbum ? sortedBy('album', say('common.album'), 'hidden md:flex') : null}
+          {sortedBy('title', t('common.title'), '')}
+          {showsAlbum ? sortedBy('album', t('common.album'), 'hidden md:flex') : null}
           <span className="w-4" />
           {sortedBy(
             'duration',
             <Icon of={ClockIcon} size={14} />,
             'flex justify-end',
-            say('common.duration'),
+            t('common.duration'),
           )}
           <span className="w-8" />
         </div>

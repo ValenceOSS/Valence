@@ -1,4 +1,4 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 import type { DeviceHints } from '@ValenceContracts/schemas/DeviceHints';
 import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
 import { FromServerSchema } from '@ValenceContracts/schemas/Realtime';
@@ -196,7 +196,7 @@ const createRealtimeClient = ({
 
     if (read.data.kind === 'refused') {
       for (const heard of refusals) {
-        heard(sayAgain(read.data.why));
+        heard(translateMessage(read.data.why));
       }
 
       return;

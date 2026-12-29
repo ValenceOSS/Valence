@@ -8,7 +8,7 @@ import { describeOptionLabel } from './describeOptionLabel';
 import { gatherSettingRows } from './gatherSettingRows';
 import { splitSettingLabel } from './splitSettingLabel';
 import type { DefinitionSettingsFieldsProps } from './DefinitionSettingsFields.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The settings a site's definition asks for, a row to each after whatever rows come first: a switch
@@ -48,7 +48,7 @@ const DefinitionSettingsFields = ({
             split.detail,
             setting.detail,
             ...notes,
-            isKept ? say('screens.indexerDialog.definitionSettingsFields.keptTypeANewOneTo') : null,
+            isKept ? t('screens.indexerDialog.definitionSettingsFields.keptTypeANewOneTo') : null,
           ]
             .filter((line) => line !== null && line !== '')
             .join('\n\n');
@@ -99,7 +99,7 @@ const DefinitionSettingsFields = ({
                     onChange(setting.name, next);
                   }}
                   {...(isKept
-                    ? { placeholder: say('screens.indexerDialog.definitionSettingsFields.saved') }
+                    ? { placeholder: t('screens.indexerDialog.definitionSettingsFields.saved') }
                     : {})}
                   autoComplete="off"
                 />

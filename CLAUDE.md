@@ -55,11 +55,12 @@ reference, not a substitute for reading it.
     `apps/mobile`, `apps/tv` and `packages/native`, which use `jest-expo` for
     what React Native needs.
 11. **Conventional Commits.**
-12. **No hard-coded words.** Everything a person reads is an entry in
-    `packages/i18n/strings-en.json`, said by its handler; run `pnpm i18n:write`
-    after editing it. Servers send `{ code, message, values }` (`saying`) and
-    refuse with `{ error, code, values }` (`refuse`); logs and webhooks stay
-    English. oxlint's `valence/no-hard-coded-strings` enforces it.
+12. **No hard-coded words.** Everything a person reads is a key in
+    `packages/i18n/src/locales/en.json`, with a note in `notes.json`, translated
+    with i18next's `t`; run `pnpm i18n:write` after editing them. Servers send
+    `{ code, message, values }` (`toMessage`) and refuse with
+    `{ error, code, values }` (`refuse`); logs and webhooks stay English.
+    oxlint's `valence/no-hard-coded-strings` enforces it.
 
 ## File layout
 

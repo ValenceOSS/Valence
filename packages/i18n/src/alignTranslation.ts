@@ -1,43 +1,31 @@
 import { PLURAL_FORM } from './PLURAL_FORM';
-import type { StringEntry } from './StringsFileSchema';
+import type { Words } from './Words';
 
 /**
- * Brings one language's strings into step with the English: every English handler in the English
- * order and with the English context, keeping whatever words the language already has and taking
- * the English words where it has none yet.
+ * Brings a translation into step with the English: the English keys in the English order, each
+ * holding its translation or, until it is translated, the English. Forms for counts that only the
+ * language has, such as `.few`, are kept beside the `.other` they belong to; keys the English no
+ * longer has are dropped.
  *
- * The extra plural forms a language counts with, such as `.few`, stay beside their `.other` for as
- * long as the English still counts that thing.
- *
- * @param english - The English strings file.
- * @param translation - The language's strings file as it stands, empty for a new language.
- * @returns The language's strings file, in step.
+ * @param english - The English words.
+ * @param translation - The language's words as they are.
+ * @returns The language's words in step with the English.
  */
-const alignTranslation = (
-  english: readonly StringEntry[],
-  translation: readonly StringEntry[],
-): StringEntry[] => {
-  const translatedBy = new Map(translation.map((entry) => [entry.handler, entry]));
-  const handlers = new Set(english.map((entry) => entry.handler));
-  const extraFormsOf = (other: string): StringEntry[] =>
-    translation.filter((entry) => {
-      const plural = PLURAL_FORM.exec(entry.handler);
+const alignTranslation = (english: Words, translation: Words): Record<string, string> => {
+  const extraFormsOf = (other: string): [string, string][] =>
+    Object.entries(translation).filter(([key]) => {
+      const plural = PLURAL_FORM.exec(key);
 
-      return (
-        plural !== null && `${plural[1] ?? ''}.other` === other && !handlers.has(entry.handler)
-      );
+      return plural !== null && `${plural[1] ?? ''}.other` === other && !(key in english);
     });
 
-  return english.flatMap((entry) => {
-    const aligned = { ...entry, text: translatedBy.get(entry.handler)?.text ?? entry.text };
+  return Object.fromEntries(
+    Object.entries(english).flatMap(([key, text]): [string, string][] => {
+      const aligned: [string, string] = [key, translation[key] ?? text];
 
-    return entry.handler.endsWith('.other')
-      ? [
-          ...extraFormsOf(entry.handler).map((extra) => ({ ...extra, context: entry.context })),
-          aligned,
-        ]
-      : [aligned];
-  });
+      return key.endsWith('.other') ? [...extraFormsOf(key), aligned] : [aligned];
+    }),
+  );
 };
 
 export { alignTranslation };

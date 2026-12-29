@@ -1,6 +1,6 @@
 import { StringsSchema } from '@ValenceContracts/schemas/Strings';
 import type { Language } from '@ValenceI18n/LANGUAGES';
-import { speakLanguage } from '@ValenceI18n/speakLanguage';
+import { switchLanguage } from '@ValenceI18n/switchLanguage';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { readFromServerOrAbsent } from '@ValenceClient/query/readFromServerOrAbsent';
 import { KEPT_WORDS_KEY } from './KEPT_WORDS_KEY';
@@ -46,7 +46,7 @@ const fetchTheWords = async (language: Language, now = Date.now()): Promise<bool
     JSON.stringify(kept.words) !== JSON.stringify(words);
 
   if (isChanged) {
-    speakLanguage(language, words);
+    switchLanguage(language, words);
     tellOfNewWords();
   }
 

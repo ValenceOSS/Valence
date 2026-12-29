@@ -70,12 +70,12 @@ import { BESIDE_THE_ARROW } from '@ValenceMobile/audio/BESIDE_THE_ARROW';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { drawsNatively } from '@ValenceMobile/platform/drawsNatively';
 import type { TheMusicPlayerProps } from './TheMusicPlayer.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SHUFFLE_LABELS = {
-  off: say('common.shuffle'),
-  on: say('common.smartShuffle'),
-  smart: say('common.stopShuffling'),
+  off: t('common.shuffle'),
+  on: t('common.smartShuffle'),
+  smart: t('common.stopShuffling'),
 } as const;
 
 const RESTING = 0.95;
@@ -546,7 +546,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
     return (
       <Screen centres onBack={onBack} goesBackDown>
         <Words tone="muted" isCentred>
-          {say('common.nothingIsPlaying')}
+          {t('common.nothingIsPlaying')}
         </Words>
       </Screen>
     );
@@ -586,7 +586,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
       parts={[
         {
           icon: isLiked ? HeartFilled : Heart,
-          label: isLiked ? say('common.removeFromLikedSongs') : say('common.like'),
+          label: isLiked ? t('common.removeFromLikedSongs') : t('common.like'),
           isChosen: isLiked,
           onPress: () => {
             favourites.toggle(track.id);
@@ -594,7 +594,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
         },
         {
           icon: MoreHorizontal,
-          label: say('common.moreForTitle', { title: track.title }),
+          label: t('common.moreForTitle', { title: track.title }),
           menu: {
             title: track.title,
             items: trackMenuItems({
@@ -650,8 +650,8 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
         tone="bare"
         label={
           firstArtist === undefined
-            ? say('common.goToArtist')
-            : say('common.openName', { name: firstArtist.name })
+            ? t('common.goToArtist')
+            : t('common.openName', { name: firstArtist.name })
         }
         onPress={() => {
           if (firstArtist !== undefined) {
@@ -670,7 +670,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
     <View style={styles.extras}>
       <ARoundAction
         icon={Mic}
-        says={say('common.lyrics')}
+        says={t('common.lyrics')}
         isChosen={opened === 'lyrics'}
         isLit={opened === 'lyrics'}
         isDisabled={!hasWords && opened !== 'lyrics'}
@@ -680,12 +680,12 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
       />
 
       {drawsNatively() ? (
-        <ARoundAction drawn={<AirPlayButton isBare />} says={say('phone.theMusicPlayer.airPlay')} />
+        <ARoundAction drawn={<AirPlayButton isBare />} says={t('phone.theMusicPlayer.airPlay')} />
       ) : null}
 
       <ARoundAction
         icon={LaptopSmartphone}
-        says={say('common.devices')}
+        says={t('common.devices')}
         isChosen={state.remote !== null}
         isLit={state.remote !== null}
         onPress={() => {
@@ -696,7 +696,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
       {watchParty === undefined ? null : (
         <ARoundAction
           icon={Users}
-          says={say('phone.theMusicPlayer.party')}
+          says={t('phone.theMusicPlayer.party')}
           isChosen={listening !== null}
           isLit={listening !== null}
           onPress={() => {
@@ -707,7 +707,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
 
       <ARoundAction
         icon={ListMusic}
-        says={say('common.queue')}
+        says={t('common.queue')}
         isChosen={opened === 'queue'}
         isLit={opened === 'queue'}
         onPress={() => {
@@ -741,7 +741,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
                 <View {...turning.panHandlers}>
                   <Button
                     tone="bare"
-                    label={say('common.openTitle', { title: track.album.title })}
+                    label={t('common.openTitle', { title: track.album.title })}
                     onPress={() => {
                       onAlbum(track.album.id);
                     }}
@@ -754,7 +754,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
                 {isFolded ? (
                   <Button
                     tone="bare"
-                    label={say('phone.theMusicPlayer.showTheCover')}
+                    label={t('phone.theMusicPlayer.showTheCover')}
                     onPress={() => {
                       setBeside('nothing');
                     }}
@@ -845,7 +845,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
                   <ThePlaceInTheSong title={track.title} onSeek={seek} isFixed={!controls.maySeek}>
                     <Button
                       tone="bare"
-                      label={say('common.quality')}
+                      label={t('common.quality')}
                       isDisabled={state.remote !== null}
                       onPress={() => {
                         setIsChoosingQuality(true);
@@ -877,7 +877,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
 
                     <Button
                       tone="bare"
-                      label={say('common.previous')}
+                      label={t('common.previous')}
                       isDisabled={isFollowing}
                       onPress={() => player.previous()}
                     >
@@ -888,7 +888,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
 
                     <Button
                       tone="bare"
-                      label={isPlaying ? say('common.pause') : say('common.play')}
+                      label={isPlaying ? t('common.pause') : t('common.play')}
                       isDisabled={!controls.mayPlayPause}
                       onPress={controls.playPause}
                     >
@@ -903,7 +903,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
 
                     <Button
                       tone="bare"
-                      label={say('common.next')}
+                      label={t('common.next')}
                       isDisabled={isFollowing}
                       onPress={() => player.next()}
                     >
@@ -916,10 +916,10 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
                       tone="bare"
                       label={
                         repeat === 'off'
-                          ? say('common.repeatEverything')
+                          ? t('common.repeatEverything')
                           : repeat === 'all'
-                            ? say('common.repeatThisSong')
-                            : say('common.stopRepeating')
+                            ? t('common.repeatThisSong')
+                            : t('common.stopRepeating')
                       }
                       isChosen={repeat !== 'off'}
                       isDisabled={isFollowing}
@@ -941,7 +941,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
 
               {state.remote === null ? null : (
                 <Words size="small" tone="muted" isCentred>
-                  {say('common.playingOnLabel', { label: state.remote.label })}
+                  {t('common.playingOnLabel', { label: state.remote.label })}
                 </Words>
               )}
 

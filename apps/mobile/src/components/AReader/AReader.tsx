@@ -16,7 +16,7 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AReaderProps } from './AReader.types';
 import type { AReaderMarks } from './AReaderMarks';
 import type { Bookmark } from '@ValenceContracts/schemas/Book';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const BOOKMARK_PICTURE_PIXELS = 160;
@@ -120,7 +120,7 @@ const AReader = ({ bookId, chapterId, isFromTheStart, onBack }: AReaderProps) =>
   if (asked.isError) {
     return (
       <Screen centres onBack={onBack}>
-        <Words tone="danger">{say('common.thatBookCouldNotBeRead')}</Words>
+        <Words tone="danger">{t('common.thatBookCouldNotBeRead')}</Words>
       </Screen>
     );
   }
@@ -137,7 +137,7 @@ const AReader = ({ bookId, chapterId, isFromTheStart, onBack }: AReaderProps) =>
     return (
       <Screen centres onBack={onBack}>
         <Words tone="muted" isCentred>
-          {say('common.nothingInThisBookYetScanning')}
+          {t('common.nothingInThisBookYetScanning')}
         </Words>
       </Screen>
     );

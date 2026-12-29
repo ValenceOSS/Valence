@@ -4,8 +4,7 @@ import { TextField } from '@ValenceUI/TextField';
 import type { Role } from '@ValenceContracts/schemas/Permission';
 import { MemberRow } from './components/MemberRow/MemberRow';
 import type { RoleMembersProps } from './RoleMembers.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const NO_ROLES: readonly Role[] = [];
 
@@ -78,29 +77,29 @@ const RoleMembers = ({
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="shrink-0 px-5 pt-4 pb-4">
         <TextField
-          label={say('common.findSomebody')}
+          label={t('common.findSomebody')}
           isLabelHidden
           type="search"
           value={search}
           onValueChange={setSearch}
-          placeholder={say('common.findSomebody')}
+          placeholder={t('common.findSomebody')}
         />
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pb-5">
         {shown.length === 0 ? (
-          <p className="text-sm text-text-muted">{say('common.nobodyHereMatchesThat')}</p>
+          <p className="text-sm text-text-muted">{t('common.nobodyHereMatchesThat')}</p>
         ) : null}
 
         {[
           {
             id: 'members',
-            heading: sayCount('screens.adminArea.rolesPanel.memberCount', heldIds.size),
+            heading: t('screens.adminArea.rolesPanel.memberCount', { count: heldIds.size }),
             accounts: members,
           },
           {
             id: 'everyoneElse',
-            heading: say('screens.rolesPanel.roleMembers.everyoneElse'),
+            heading: t('screens.rolesPanel.roleMembers.everyoneElse'),
             accounts: everyoneElse,
           },
         ].map((group) =>

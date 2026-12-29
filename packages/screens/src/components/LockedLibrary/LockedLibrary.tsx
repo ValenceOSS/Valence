@@ -9,7 +9,7 @@ import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { unlockLibrary } from '@ValenceClient/library/unlockLibrary';
 import type { LockedLibraryProps } from './LockedLibrary.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A library that is locked, with somewhere to type its password or PIN. Unlocking it shows its
@@ -24,7 +24,7 @@ const LockedLibrary = ({ library }: LockedLibraryProps) => {
   const [problem, setProblem] = useState<string | null>(null);
 
   return (
-    <Card title={say('screens.lockedLibrary.nameIsLocked', { name: library.name })}>
+    <Card title={t('screens.lockedLibrary.nameIsLocked', { name: library.name })}>
       <form
         className="flex flex-wrap items-end gap-3"
         onSubmit={(event) => {
@@ -44,10 +44,10 @@ const LockedLibrary = ({ library }: LockedLibraryProps) => {
 
             setProblem(
               opened.kind === 'wrong'
-                ? say('error.libraryLock.thatIsNotIt')
+                ? t('error.libraryLock.thatIsNotIt')
                 : opened.kind === 'tooMany'
-                  ? say('error.libraryLock.tooManyTries')
-                  : say('screens.lockedLibrary.couldNotUnlock'),
+                  ? t('error.libraryLock.tooManyTries')
+                  : t('screens.lockedLibrary.couldNotUnlock'),
             );
           });
         }}
@@ -56,7 +56,7 @@ const LockedLibrary = ({ library }: LockedLibraryProps) => {
           <Icon of={LockIcon} size={18} />
         </span>
         <Field
-          label={say('screens.lockedLibrary.passwordOrPin')}
+          label={t('screens.lockedLibrary.passwordOrPin')}
           {...(problem === null ? {} : { error: problem })}
           className="min-w-0 flex-1"
         >
@@ -75,7 +75,7 @@ const LockedLibrary = ({ library }: LockedLibraryProps) => {
           disabled={secret === '' || isUnlocking}
           loading={isUnlocking}
         >
-          {say('screens.adminArea.sourcedField.unlockTheField')}
+          {t('screens.adminArea.sourcedField.unlockTheField')}
         </Button>
       </form>
     </Card>

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const AUDIO_QUALITIES = ['lossless', 'high', 'normal', 'low'] as const;
 
@@ -15,14 +15,14 @@ const AUDIO_QUALITY_KBPS = { high: 320, normal: 160, low: 96 } as const satisfie
 >;
 
 const AUDIO_QUALITY_LABELS: Record<AudioQuality, string> = {
-  lossless: say('common.lossless'),
-  high: say('common.high'),
-  normal: say('common.normal'),
-  low: say('contracts.schemas.music.dataSaver'),
+  lossless: t('common.lossless'),
+  high: t('common.high'),
+  normal: t('common.normal'),
+  low: t('contracts.schemas.music.dataSaver'),
 };
 
 const AUDIO_QUALITY_DETAILS: Record<AudioQuality, string> = {
-  lossless: say('contracts.schemas.music.theFileAsItIsOn'),
+  lossless: t('contracts.schemas.music.theFileAsItIsOn'),
   high: '320 kbps',
   normal: '160 kbps',
   low: '96 kbps',

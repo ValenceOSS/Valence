@@ -13,7 +13,7 @@ import { describeBookmark } from '@ValenceClient/books/describeBookmark';
 import { ReaderBookmarks } from '@ValenceScreens/components/ReaderBookmarks/ReaderBookmarks';
 import { PageReader } from '@ValenceScreens/components/PageReader/PageReader';
 import { TextReader } from '@ValenceScreens/components/TextReader/TextReader';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { Bookmark } from '@ValenceContracts/schemas/Book';
 import type { BookmarkPlace } from '@ValenceClient/books/useBookmarks';
 
@@ -126,7 +126,7 @@ const ReadPage = () => {
     return (
       <ErrorState
         size="page"
-        title={say('common.thatBookCouldNotBeRead')}
+        title={t('common.thatBookCouldNotBeRead')}
         tryingAgain={asked.isFetching || read.isFetching}
         onTryAgain={() => {
           void asked.refetch();
@@ -139,7 +139,7 @@ const ReadPage = () => {
   if (asked.data === undefined || asked.data === null || !isPlaceKnown) {
     return (
       <div className="flex h-dvh items-center justify-center bg-void">
-        <Spinner label={say('common.openingTheBook')} />
+        <Spinner label={t('common.openingTheBook')} />
       </div>
     );
   }
@@ -148,10 +148,10 @@ const ReadPage = () => {
     return (
       <div className="flex h-dvh flex-col items-center justify-center gap-2 bg-void text-center">
         <p className="text-lg font-medium text-mist">
-          {say('screens.readPage.nothingInThisBookYet')}
+          {t('screens.readPage.nothingInThisBookYet')}
         </p>
         <p className="text-sm text-mist/70">
-          {say('screens.readPage.scanningTheLibraryAgainMayFind')}
+          {t('screens.readPage.scanningTheLibraryAgainMayFind')}
         </p>
       </div>
     );

@@ -12,8 +12,7 @@ import { AWavingStar } from '@ValenceMobile/components/TheStars/components/AWavi
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheStarsProps } from './TheStars.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { STAR_LIT } from '@ValenceMobile/theme/STAR_LIT';
 
 const OUT_OF = [1, 2, 3, 4, 5] as const;
@@ -72,7 +71,7 @@ const TheStars = ({ subject, isInline = false }: TheStarsProps) => {
       <View style={styles.group}>
         {isInline ? null : (
           <Text style={[styles.label, { color: colours.text }]}>
-            {say('phone.theStars.personalRating')}
+            {t('phone.theStars.personalRating')}
           </Text>
         )}
 
@@ -80,12 +79,12 @@ const TheStars = ({ subject, isInline = false }: TheStarsProps) => {
           style={[styles.row, styles.personal]}
           accessible
           accessibilityRole="adjustable"
-          accessibilityLabel={say('phone.theStars.personalRating')}
+          accessibilityLabel={t('phone.theStars.personalRating')}
           accessibilityValue={{
             text:
               given === null
-                ? say('phone.theStars.notRated')
-                : sayCount('common.count.stars', given),
+                ? t('phone.theStars.notRated')
+                : t('common.count.stars', { count: given }),
           }}
           accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
           onAccessibilityAction={({ nativeEvent }) => {
@@ -100,7 +99,7 @@ const TheStars = ({ subject, isInline = false }: TheStarsProps) => {
             <Button
               key={stars}
               tone="bare"
-              label={sayCount('common.count.stars', stars)}
+              label={t('common.count.stars', { count: stars })}
               isChosen={given === stars}
               onPress={() => {
                 if (given === stars) {
@@ -132,7 +131,7 @@ const TheStars = ({ subject, isInline = false }: TheStarsProps) => {
         <View style={styles.group}>
           {isInline ? null : (
             <Text style={[styles.label, { color: colours.text }]}>
-              {say('screens.ratingPanel.household')}
+              {t('screens.ratingPanel.household')}
             </Text>
           )}
 
@@ -158,7 +157,7 @@ const TheStars = ({ subject, isInline = false }: TheStarsProps) => {
             <Text style={[styles.average, { color: colours.text }]}>{average.toFixed(1)}</Text>
 
             <Text style={[styles.count, { color: colours.textMuted }]}>
-              {sayCount('screens.ratingPanel.fromCountRating', count)}
+              {t('screens.ratingPanel.fromCountRating', { count })}
             </Text>
           </View>
         </View>

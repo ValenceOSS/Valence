@@ -19,7 +19,7 @@ import type {
 } from '@ValenceContracts/schemas/AudiobookDiscovery';
 import type { Book } from '@ValenceContracts/schemas/Book';
 import type { PartOfAudio } from '@ValenceMobile/music/PartOfAudio';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What a shelf of discovered audiobooks is headed: what it holds, and for one about a book, a
@@ -32,18 +32,18 @@ const headingOf = ({ kind, about }: AudiobookShelf): string => {
   const name = about ?? '';
 
   return kind === 'nextInSeries'
-    ? say('common.nextInYourSeries')
+    ? t('common.nextInYourSeries')
     : kind === 'upcoming'
-      ? say('server.catalogue.discoverShelves.comingSoon')
+      ? t('server.catalogue.discoverShelves.comingSoon')
       : kind === 'becauseYouFinished'
-        ? say('common.becauseYouFinishedName', { name })
+        ? t('common.becauseYouFinishedName', { name })
         : kind === 'narrator'
-          ? say('common.readByName', { name })
+          ? t('common.readByName', { name })
           : kind === 'author'
-            ? say('common.moreFromName', { name })
+            ? t('common.moreFromName', { name })
             : kind === 'similarSeries'
-              ? say('common.seriesLikeYours')
-              : say('common.popularAudiobooks');
+              ? t('common.seriesLikeYours')
+              : t('common.popularAudiobooks');
 };
 
 /**
@@ -113,7 +113,7 @@ const useAudiobooksPart = (
       <>
         {books.length === 0 ? null : (
           <AShelf
-            title={say('common.continueListening')}
+            title={t('common.continueListening')}
             items={books}
             keyOf={({ book }) => book.id}
             drawn={({ book, detail }) => aBook(book, detail)}
@@ -133,7 +133,7 @@ const useAudiobooksPart = (
         ))}
 
         {heard.length === 0 ? null : (
-          <Words size="heading">{say('phone.audio.everyAudiobook')}</Words>
+          <Words size="heading">{t('phone.audio.everyAudiobook')}</Words>
         )}
       </>
     ),

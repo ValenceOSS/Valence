@@ -15,7 +15,7 @@ import { Shade } from '@ValenceTv/components/Shade/Shade';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PlaybackProblemGroup } from '@ValenceContracts/schemas/PlaybackProblem';
 import type { PlaybackProblemProps } from './PlaybackProblem.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const BADGE = 120;
@@ -105,7 +105,7 @@ const PlaybackProblem = ({ problem, onLeave, onRetry, onSignIn }: PlaybackProble
           <View style={styles.actions}>
             {hasRetry ? (
               <Button
-                label={say('common.tryAgain')}
+                label={t('common.tryAgain')}
                 variant="primary"
                 hasPreferredFocus
                 onPress={onRetry}
@@ -114,7 +114,7 @@ const PlaybackProblem = ({ problem, onLeave, onRetry, onSignIn }: PlaybackProble
 
             {hasSignIn ? (
               <Button
-                label={say('screens.profileGate.signIn')}
+                label={t('screens.profileGate.signIn')}
                 variant="primary"
                 hasPreferredFocus
                 onPress={onSignIn}
@@ -122,7 +122,7 @@ const PlaybackProblem = ({ problem, onLeave, onRetry, onSignIn }: PlaybackProble
             ) : null}
 
             <Button
-              label={say('common.goBack')}
+              label={t('common.goBack')}
               variant="secondary"
               hasPreferredFocus={!hasRetry && !hasSignIn}
               onPress={onLeave}
@@ -130,7 +130,7 @@ const PlaybackProblem = ({ problem, onLeave, onRetry, onSignIn }: PlaybackProble
           </View>
 
           <Text style={styles.code}>
-            {say('client.playback.playbackProblems.errorCode', { code: problem.code.toString() })}
+            {t('client.playback.playbackProblems.errorCode', { code: problem.code.toString() })}
           </Text>
         </View>
       </FadeIn>

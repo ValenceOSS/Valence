@@ -8,7 +8,7 @@ import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/Dial
 import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { ProfileTitles } from './components/ProfileTitles/ProfileTitles';
 import type { ProfileTitlesDialogProps } from './ProfileTitlesDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The films and shows one profile is blocked from, or allowed past its age limits, as a sheet of its
@@ -30,7 +30,7 @@ const ProfileTitlesDialog = ({
 }: ProfileTitlesDialogProps) => {
   const name = profile?.name ?? '';
   const isBlocking = effect === 'deny';
-  const title = say(
+  const title = t(
     isBlocking
       ? 'phone.theAccount.parentalControls.blockedTitles'
       : 'phone.theAccount.parentalControls.allowedTitles',
@@ -53,7 +53,7 @@ const ProfileTitlesDialog = ({
             variant="ghost"
             size="sm"
             icon={ArrowLeftIcon}
-            label={say('common.back')}
+            label={t('common.back')}
             tooltip={false}
             onClick={onClose}
           />
@@ -61,7 +61,7 @@ const ProfileTitlesDialog = ({
       >
         <DialogTitle>{title}</DialogTitle>
         <DialogSubtitle>
-          {say(
+          {t(
             isBlocking
               ? 'screens.householdProfiles.nameCannotWatchThese'
               : 'screens.householdProfiles.nameCanWatchThese',
@@ -83,7 +83,7 @@ const ProfileTitlesDialog = ({
         </DialogContent>
       )}
 
-      <DialogFooter dismiss={{ label: say('common.done'), onChoose: onClose }} />
+      <DialogFooter dismiss={{ label: t('common.done'), onChoose: onClose }} />
     </Dialog>
   );
 };

@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Sets a new password with the token a reset link carried.
@@ -19,11 +19,11 @@ const resetPassword = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { kind: 'refused', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: 'refused', reason: t('common.valenceCouldNotBeReached') };
   }
 
   if (!response.ok) {
-    return { kind: 'refused', reason: say('client.session.resetPassword.thatLinkHasExpired') };
+    return { kind: 'refused', reason: t('client.session.resetPassword.thatLinkHasExpired') };
   }
 
   return { kind: 'changed' };

@@ -19,15 +19,15 @@ import type { MusicHero, MusicHomeSection } from '@ValenceContracts/schemas/Musi
 import { describeMusicHomeSection } from '@ValenceScreens/music/describeMusicHomeSection';
 import { NeverSuggested } from './components/NeverSuggested/NeverSuggested';
 import type { CustomiseMusicHomeProps, SectionRow } from './CustomiseMusicHome.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const HERO_NAMES: Record<MusicHero, () => string> = {
-  newest: () => say('screens.musicHome.musicFeature.newestInYourLibrary'),
-  recentlyPlayed: () => say('screens.smartRules.lastPlayed'),
-  followedReleases: () => say('screens.musicHome.hero.followedReleases'),
-  trending: () => say('screens.musicHome.hero.trending'),
-  featuredMix: () => say('screens.musicHome.hero.featuredMix'),
-  off: () => say('screens.adminArea.sourcedField.nothing'),
+  newest: () => t('screens.musicHome.musicFeature.newestInYourLibrary'),
+  recentlyPlayed: () => t('screens.smartRules.lastPlayed'),
+  followedReleases: () => t('screens.musicHome.hero.followedReleases'),
+  trending: () => t('screens.musicHome.hero.trending'),
+  featuredMix: () => t('screens.musicHome.hero.featuredMix'),
+  off: () => t('screens.adminArea.sourcedField.nothing'),
 };
 
 /**
@@ -63,7 +63,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
   const columnsFor = (isShown: boolean): DataTableColumn<SectionRow>[] => [
     {
       id: 'name',
-      header: isShown ? say('common.sections') : say('common.hidden'),
+      header: isShown ? t('common.sections') : t('common.hidden'),
       enableSorting: false,
       meta: { fills: true },
       cell: ({ row }) => {
@@ -84,7 +84,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
       meta: { end: true },
       cell: ({ row }) => (
         <Switch
-          label={say('ui.pageDots.showName', {
+          label={t('ui.pageDots.showName', {
             name: describeMusicHomeSection(row.original.id).name,
           })}
           hideLabel
@@ -99,7 +99,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
 
   return (
     <Dialog
-      label={say('screens.musicHome.customiseTheMusicHome')}
+      label={t('screens.musicHome.customiseTheMusicHome')}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -108,16 +108,16 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
       }}
       focusFirst
     >
-      <DialogHeader close closeLabel={say('common.close')}>
-        <DialogTitle>{say('screens.musicHome.customiseTheMusicHome')}</DialogTitle>
+      <DialogHeader close closeLabel={t('common.close')}>
+        <DialogTitle>{t('screens.musicHome.customiseTheMusicHome')}</DialogTitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-6">
           <List inset>
-            <ListRow title={say('screens.musicHome.leadWith')}>
+            <ListRow title={t('screens.musicHome.leadWith')}>
               <Select
-                aria-label={say('screens.musicHome.leadWith')}
+                aria-label={t('screens.musicHome.leadWith')}
                 size="sm"
                 value={hero}
                 onValueChange={(id) => {
@@ -136,9 +136,9 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
               </Select>
             </ListRow>
             {hero === 'newest' ? (
-              <ListRow title={say('screens.musicHome.leaveOutRequested')}>
+              <ListRow title={t('screens.musicHome.leaveOutRequested')}>
                 <Switch
-                  label={say('screens.musicHome.leaveOutRequested')}
+                  label={t('screens.musicHome.leaveOutRequested')}
                   hideLabel
                   checked={preferences?.heroLeavesOutRequests ?? true}
                   onCheckedChange={() => {
@@ -153,7 +153,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
 
           <DataTable
             height="auto"
-            label={say('common.sections')}
+            label={t('common.sections')}
             columns={columnsFor(true)}
             rows={shown.map((id) => ({ id }))}
             getRowId={(section) => section.id}
@@ -165,7 +165,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
           {hidden.length === 0 ? null : (
             <DataTable
               height="auto"
-              label={say('common.hidden')}
+              label={t('common.hidden')}
               columns={columnsFor(false)}
               rows={hidden.map((id) => ({ id }))}
               getRowId={(section) => section.id}
@@ -186,10 +186,10 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
               void change({ order: [], hidden: [], hero: null, heroLeavesOutRequests: true });
             }}
           >
-            {say('screens.jobRunner.describeJobGroup.reset')}
+            {t('screens.jobRunner.describeJobGroup.reset')}
           </Button>
         }
-        confirm={{ label: say('common.done'), onChoose: onClose }}
+        confirm={{ label: t('common.done'), onChoose: onClose }}
       />
     </Dialog>
   );

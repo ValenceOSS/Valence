@@ -11,7 +11,7 @@ import { saidOpened } from '@ValenceClient/sharing/saidOpened';
 import { saidWhen } from '@ValenceClient/format/saidWhen';
 import { shareStanding } from '@ValenceClient/sharing/shareStanding';
 import { untilWhen } from '@ValenceClient/sharing/untilWhen';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ShareRowProps } from './ShareRow.types';
 
 const POSTER_ASPECT = 2 / 3;
@@ -33,11 +33,11 @@ const ShareRow = ({ share, now, onWithdraw }: ShareRowProps) => {
   const made = saidWhen(share.createdAt);
   const opened =
     share.views === 0
-      ? say('screens.accountArea.sharePanel.notOpenedYet')
-      : say('screens.accountArea.sharePanel.openedTimes', { times: saidOpened(share) });
+      ? t('screens.accountArea.sharePanel.notOpenedYet')
+      : t('screens.accountArea.sharePanel.openedTimes', { times: saidOpened(share) });
   const episode =
     share.kind === 'series'
-      ? say('common.wholeSeries')
+      ? t('common.wholeSeries')
       : share.episode === null
         ? null
         : nameTheNextEpisode({
@@ -75,7 +75,7 @@ const ShareRow = ({ share, now, onWithdraw }: ShareRowProps) => {
         <span className="flex flex-col items-start gap-1">
           {under === null ? null : <span>{under}</span>}
           <span>
-            {[made === null ? null : say('common.madeCreatedAt', { createdAt: made }), opened]
+            {[made === null ? null : t('common.madeCreatedAt', { createdAt: made }), opened]
               .filter((part) => part !== null)
               .join(' · ')}
           </span>
@@ -96,12 +96,12 @@ const ShareRow = ({ share, now, onWithdraw }: ShareRowProps) => {
           variant="secondary"
           size="sm"
           icon={UnlinkIcon}
-          aria-label={say('common.withdrawTheLinkToTitle', { title: share.title })}
+          aria-label={t('common.withdrawTheLinkToTitle', { title: share.title })}
           onClick={() => {
             onWithdraw(share);
           }}
         >
-          {say('common.withdraw')}
+          {t('common.withdraw')}
         </Button>
       ) : null}
     </ListRow>

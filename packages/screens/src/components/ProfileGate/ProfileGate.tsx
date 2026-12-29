@@ -53,7 +53,7 @@ import { PasskeyFirst } from './components/PasskeyFirst/PasskeyFirst';
 import type { ProfileGateProps } from './ProfileGate.types';
 import { useIsDemoServer } from '@ValenceClient/about/useIsDemoServer';
 import { useCanResetPassword } from '@ValenceClient/about/useCanResetPassword';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TITLE_MILLISECONDS = 1100;
 
@@ -142,7 +142,7 @@ Portrait.displayName = 'Portrait';
  */
 const ProfileGate = ({
   onSignedIn,
-  name = say('common.valence'),
+  name = t('common.valence'),
   isTelevision = false,
   leadsWithPasskey = false,
   startsAs = null,
@@ -480,7 +480,7 @@ const ProfileGate = ({
         void signInWithPasskey();
       }}
     >
-      {say('common.useAPasskeyInstead')}
+      {t('common.useAPasskeyInstead')}
     </Button>
   );
 
@@ -490,7 +490,7 @@ const ProfileGate = ({
       variant="primary"
       size="sm"
       icon={ArrowRightIcon}
-      label={say('screens.profileGate.signIn')}
+      label={t('screens.profileGate.signIn')}
       tooltip={false}
       morph={false}
       loading={isSubmitting}
@@ -499,10 +499,10 @@ const ProfileGate = ({
 
   const passwordField = (isAlone: boolean) => (
     <Field
-      label={say('common.password')}
+      label={t('common.password')}
       hideLabel
       {...(missing === 'password'
-        ? { error: say('screens.profileGate.enterYourPassword') }
+        ? { error: t('screens.profileGate.enterYourPassword') }
         : problem === null
           ? {}
           : { error: problem })}
@@ -512,7 +512,7 @@ const ProfileGate = ({
         type="password"
         size="lg"
         shape="pill"
-        placeholder={say('common.password')}
+        placeholder={t('common.password')}
         autoFocus={isAlone}
         value={password}
         onValueChange={(typed) => {
@@ -540,7 +540,7 @@ const ProfileGate = ({
           variant="ghost"
           size="sm"
           icon={THEME_ICONS[theme]}
-          label={`${say('common.theme')}: ${THEME_CHOICES.find((choice) => choice.id === theme)?.label ?? ''}`}
+          label={`${t('common.theme')}: ${THEME_CHOICES.find((choice) => choice.id === theme)?.label ?? ''}`}
           morph={false}
           className="[&&]:text-text/60 [&&:hover]:text-text"
           onClick={() => {
@@ -589,7 +589,7 @@ const ProfileGate = ({
                     setMissing(null);
                   }}
                 >
-                  {say('common.somebodyElse')}
+                  {t('common.somebodyElse')}
                 </Button>
               </motion.div>
             ) : null}
@@ -598,7 +598,7 @@ const ProfileGate = ({
               {...rise(0.05)}
               className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text"
             >
-              {say('screens.profileGate.signIn')}
+              {t('screens.profileGate.signIn')}
             </motion.h1>
 
             {needsCode ? (
@@ -616,10 +616,10 @@ const ProfileGate = ({
                 }}
               >
                 <Field
-                  label={say('screens.forgotPassword.usernameOrEmail')}
+                  label={t('screens.forgotPassword.usernameOrEmail')}
                   hideLabel
                   {...(missing === 'identifier'
-                    ? { error: say('screens.profileGate.enterYourUsernameOrEmail') }
+                    ? { error: t('screens.profileGate.enterYourUsernameOrEmail') }
                     : {})}
                 >
                   <Input
@@ -627,7 +627,7 @@ const ProfileGate = ({
                     type="text"
                     size="lg"
                     shape="pill"
-                    placeholder={say('screens.forgotPassword.usernameOrEmail')}
+                    placeholder={t('screens.forgotPassword.usernameOrEmail')}
                     autoFocus
                     value={identifier}
                     onValueChange={(typed) => {
@@ -650,7 +650,7 @@ const ProfileGate = ({
             )}
           </div>
         ) : everyone === null ? (
-          <Spinner label={say('screens.profileGate.readingWhoIsHere')} size="lg" />
+          <Spinner label={t('screens.profileGate.readingWhoIsHere')} size="lg" />
         ) : chosen === null ? (
           <motion.div
             key="wall"
@@ -673,7 +673,7 @@ const ProfileGate = ({
                 transition={revealTransition(prefersReducedMotion, 'heavy')}
                 className="text-[clamp(2.25rem,4.5vw,3.75rem)] leading-none font-semibold tracking-[-0.04em] text-text"
               >
-                {say('common.whoIsWatching')}
+                {t('common.whoIsWatching')}
               </motion.h1>
 
               {message === null ? null : (
@@ -692,14 +692,14 @@ const ProfileGate = ({
 
               {isDemoServer ? (
                 <Badge size="sm" tone="overlay">
-                  {say('common.demoMode')}
+                  {t('common.demoMode')}
                 </Badge>
               ) : null}
             </div>
 
             <motion.ul
               key={page}
-              aria-label={say('screens.profileGate.pagesOfPeople')}
+              aria-label={t('screens.profileGate.pagesOfPeople')}
               onKeyDown={stepThroughFaces}
               variants={FACES}
               initial={isReturning ? false : 'hidden'}
@@ -824,7 +824,7 @@ const ProfileGate = ({
 
             {pages < 2 ? null : (
               <Pagination
-                label={say('screens.profileGate.pagesOfPeople')}
+                label={t('screens.profileGate.pagesOfPeople')}
                 look="dots"
                 count={pages}
                 page={page}
@@ -845,7 +845,7 @@ const ProfileGate = ({
                     setIsNaming(true);
                   }}
                 >
-                  {say('screens.profileGate.signInWithAUsername')}
+                  {t('screens.profileGate.signInWithAUsername')}
                 </Button>
               </motion.div>
             )}
@@ -856,7 +856,7 @@ const ProfileGate = ({
                 transition={revealTransition(prefersReducedMotion)}
                 className="max-w-sm text-sm text-muted"
               >
-                {say('common.nobodyHasAnAccountOnThis')}
+                {t('common.nobodyHasAnAccountOnThis')}
               </motion.p>
             )}
           </motion.div>
@@ -903,7 +903,7 @@ const ProfileGate = ({
 
             <motion.div {...rise(0.22)} className="flex flex-col items-center gap-5">
               <ButtonGroup
-                label={say('screens.profileGate.passkeyFirst.otherWaysToSignIn')}
+                label={t('screens.profileGate.passkeyFirst.otherWaysToSignIn')}
                 variant="secondary"
               >
                 <Button
@@ -913,7 +913,7 @@ const ProfileGate = ({
                   morph={false}
                   onClick={backToEveryone}
                 >
-                  {say('common.changeProfile')}
+                  {t('common.changeProfile')}
                 </Button>
 
                 {needsCode || !isPasskeySupported() ? null : (
@@ -927,7 +927,7 @@ const ProfileGate = ({
                       void signInWithPasskey();
                     }}
                   >
-                    {say('screens.householdOnboarding.passkey')}
+                    {t('screens.householdOnboarding.passkey')}
                   </Button>
                 )}
               </ButtonGroup>
@@ -962,7 +962,7 @@ const ProfileGate = ({
                 setIsHandingOver(true);
               }}
             >
-              {say('common.signInWithYourPhone')}
+              {t('common.signInWithYourPhone')}
             </Button>
           )}
 
@@ -975,7 +975,7 @@ const ProfileGate = ({
                 void askForADifferentServer();
               }}
             >
-              {say('common.changeServerButton')}
+              {t('common.changeServerButton')}
             </Button>
           )}
         </div>

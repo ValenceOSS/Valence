@@ -32,7 +32,7 @@ const failureOf = async (reading: Promise<object | string | null>) => {
     await reading;
   } catch (error) {
     return error instanceof SourceFailure
-      ? [error.said.code, error.status]
+      ? [error.translatable.code, error.status]
       : ['not a source failure'];
   }
 

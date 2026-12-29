@@ -23,8 +23,7 @@ import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
 import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
 import { useLikedSongsTile } from '@ValenceScreens/music/useLikedSongsTile';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { MusicTopBar } from '@ValenceScreens/components/MusicTopBar/MusicTopBar';
 
 /**
@@ -80,10 +79,10 @@ const PlaylistsView = () => {
   return (
     <div className="flex flex-col gap-6 pb-12">
       <MusicTopBar
-        count={sayCount('common.count.playlists', mine.length)}
+        count={t('common.count.playlists', { count: mine.length })}
         end={
           <GroupedMenu
-            label={say('screens.profileEditor.readProfileForm.new')}
+            label={t('screens.profileEditor.readProfileForm.new')}
             variant="secondary"
             size="sm"
             icon={PlusIcon}
@@ -93,7 +92,7 @@ const PlaylistsView = () => {
                 items: [
                   {
                     id: 'new-playlist',
-                    label: say('common.newPlaylist'),
+                    label: t('common.newPlaylist'),
                     icon: PlusIcon,
                     onChoose: () => {
                       setMaking('byHand');
@@ -103,7 +102,7 @@ const PlaylistsView = () => {
                     ? [
                         {
                           id: 'new-smart-playlist',
-                          label: say('common.newSmartPlaylist'),
+                          label: t('common.newSmartPlaylist'),
                           icon: ListFilterIcon,
                           onChoose: () => {
                             setMaking('smart');
@@ -113,7 +112,7 @@ const PlaylistsView = () => {
                     : []),
                   {
                     id: 'new-folder',
-                    label: say('common.newFolder'),
+                    label: t('common.newFolder'),
                     icon: FolderPlusIcon,
                     onChoose: () => {
                       editing.startNewFolder(null);
@@ -125,7 +124,7 @@ const PlaylistsView = () => {
                 items: [
                   {
                     id: 'import',
-                    label: say('screens.playlistImport.importAPlaylist'),
+                    label: t('screens.playlistImport.importAPlaylist'),
                     icon: ImportIcon,
                     onChoose: () => {
                       setIsImporting(true);
@@ -135,12 +134,12 @@ const PlaylistsView = () => {
               },
             ]}
           >
-            {say('screens.profileEditor.readProfileForm.new')}
+            {t('screens.profileEditor.readProfileForm.new')}
           </GroupedMenu>
         }
       >
         <Field
-          label={say('screens.musicPage.playlistsView.searchPlaylists')}
+          label={t('screens.musicPage.playlistsView.searchPlaylists')}
           hideLabel
           className="w-full sm:w-64 sm:flex-none"
         >
@@ -149,7 +148,7 @@ const PlaylistsView = () => {
             size="sm"
             icon={SearchIcon}
             value={typed}
-            placeholder={say('screens.musicPage.playlistsView.searchPlaylists')}
+            placeholder={t('screens.musicPage.playlistsView.searchPlaylists')}
             onValueChange={setTyped}
           />
         </Field>
@@ -157,16 +156,16 @@ const PlaylistsView = () => {
       {editing.isReading ? (
         <div className={MUSIC_LANES.page}>
           <Skeleton
-            label={say('screens.musicPage.playlistsView.readingYourPlaylists')}
+            label={t('screens.musicPage.playlistsView.readingYourPlaylists')}
             className="h-64 w-full"
           />
         </div>
       ) : isSearching && mine.length + shared.length + folders.length === 0 ? (
-        <EmptyState icon={SearchIcon} title={say('common.nothingMatchesThat')} />
+        <EmptyState icon={SearchIcon} title={t('common.nothingMatchesThat')} />
       ) : (
         <>
           <PlaylistShelf
-            heading={say('common.playlists')}
+            heading={t('common.playlists')}
             layout="page"
             playlists={mine}
             {...(isSearching ? {} : { leading: liked })}
@@ -176,7 +175,7 @@ const PlaylistsView = () => {
           />
 
           <PlaylistShelf
-            heading={say('common.sharedWithYou')}
+            heading={t('common.sharedWithYou')}
             layout="grid"
             playlists={shared}
             playlistMenuFor={moveMenuFor}

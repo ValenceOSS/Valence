@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
@@ -1338,7 +1338,7 @@ describe('requests for films and series, through the server', () => {
     problem: null,
     problemCode: null,
     approval: 'approved',
-    refusedBecause: sayVerbatim('No room'),
+    refusedBecause: verbatimMessage('No room'),
     requestedBy: { id: 'someone-else', name: 'Someone' },
     seasons: null,
     releaseTypes: null,
@@ -1446,7 +1446,7 @@ describe('requests for films and series, through the server', () => {
           requestId: REQUEST.id,
           title: 'Dune.2021.2160p',
           indexerId: null,
-          reason: sayVerbatim('It stalled'),
+          reason: verbatimMessage('It stalled'),
           at: '2026-09-19T00:00:00.000Z',
         },
       ]);
@@ -1454,7 +1454,7 @@ describe('requests for films and series, through the server', () => {
 
     if (url.endsWith('/log')) {
       return Response.json([
-        { id: 1, at: '2026-09-19T00:00:00.000Z', message: sayVerbatim('Searched.') },
+        { id: 1, at: '2026-09-19T00:00:00.000Z', message: verbatimMessage('Searched.') },
       ]);
     }
 

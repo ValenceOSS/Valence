@@ -16,7 +16,7 @@ import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
 import type { ANotificationsListProps } from './ANotificationsList.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const styles = StyleSheet.create({
@@ -48,12 +48,12 @@ const ANotificationsList = ({ onOpen, onJoin, onBack }: ANotificationsListProps)
 
   const clearThemAll = () => {
     Alert.alert(
-      say('phone.theNotifications.clearEveryNotification'),
-      say('phone.theNotifications.theyAreGoneForGood'),
+      t('phone.theNotifications.clearEveryNotification'),
+      t('phone.theNotifications.theyAreGoneForGood'),
       [
-        { text: say('common.keepThem'), style: 'cancel' },
+        { text: t('common.keepThem'), style: 'cancel' },
         {
-          text: say('common.clearAll'),
+          text: t('common.clearAll'),
           style: 'destructive',
           onPress: () => {
             void clearNotifications().then(reread);
@@ -73,20 +73,20 @@ const ANotificationsList = ({ onOpen, onJoin, onBack }: ANotificationsListProps)
               void markNotificationsRead().then(reread);
             }}
           >
-            {say('common.markAllRead')}
+            {t('common.markAllRead')}
           </Button>
           <Button tone="ghost" onPress={clearThemAll}>
-            {say('common.clearAll')}
+            {t('common.clearAll')}
           </Button>
         </View>
       )}
 
       {inbox.isPending ? <ASpinner colour={colours.textMuted} /> : null}
 
-      {inbox.isError ? <Words tone="danger">{say('common.thoseCouldNotBeRead')}</Words> : null}
+      {inbox.isError ? <Words tone="danger">{t('common.thoseCouldNotBeRead')}</Words> : null}
 
       {!inbox.isPending && notifications.length === 0 ? (
-        <ANothingHere of={Inbox} title={say('phone.theNotifications.nothingNew')} />
+        <ANothingHere of={Inbox} title={t('phone.theNotifications.nothingNew')} />
       ) : null}
 
       {notifications.length === 0 ? null : (

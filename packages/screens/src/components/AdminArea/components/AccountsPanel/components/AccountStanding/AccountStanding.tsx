@@ -1,6 +1,6 @@
 import { Badge } from '@ValenceUI/Badge';
 import type { BadgeTone } from '@ValenceUI/Badge.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { describeLinkLife } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/describeLinkLife';
 import { accountStandingOf } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/accountStandingOf';
 import type { AccountStandingKind } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/accountStandingOf';
@@ -23,15 +23,15 @@ const TONES: Record<AccountStandingKind, BadgeTone> = {
 const nameOf = (kind: AccountStandingKind): string => {
   switch (kind) {
     case 'banned':
-      return say('screens.adminArea.accountsPanel.banned');
+      return t('screens.adminArea.accountsPanel.banned');
     case 'waiting':
-      return say('screens.accountStanding.waitingForSetup');
+      return t('screens.accountStanding.waitingForSetup');
     case 'expired':
-      return say('screens.accountStanding.linkExpired');
+      return t('screens.accountStanding.linkExpired');
     case 'cannotSignIn':
-      return say('common.partyPanel.noPassword');
+      return t('common.partyPanel.noPassword');
     case 'active':
-      return say('screens.accountStanding.active');
+      return t('screens.accountStanding.active');
   }
 };
 
@@ -60,7 +60,7 @@ const AccountStanding = ({ account, now, hasDetail = true }: AccountStandingProp
       <span
         title={
           kind === 'cannotSignIn'
-            ? say('screens.adminArea.accountStanding.noPasswordDetail')
+            ? t('screens.adminArea.accountStanding.noPasswordDetail')
             : undefined
         }
       >

@@ -8,7 +8,7 @@ import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { ProfilePinDialog } from '@ValenceScreens/components/ProfilePinDialog/ProfilePinDialog';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The PIN on the profile watching, which it sets, changes or takes off for itself here rather than
@@ -49,8 +49,8 @@ const ProfileLockRow = () => {
 
   return (
     <ListRow
-      title={say('screens.accountArea.profilePin')}
-      description={say('screens.accountArea.askedForBeforeAnybodyCanWatchAsYou')}
+      title={t('screens.accountArea.profilePin')}
+      description={t('screens.accountArea.askedForBeforeAnybodyCanWatchAsYou')}
     >
       <div className="flex flex-wrap justify-end gap-2">
         <Button
@@ -62,8 +62,8 @@ const ProfileLockRow = () => {
           }}
         >
           {profile?.hasPin === true
-            ? say('screens.householdProfiles.changeThePin')
-            : say('screens.householdProfiles.setAPin')}
+            ? t('screens.householdProfiles.changeThePin')
+            : t('screens.householdProfiles.setAPin')}
         </Button>
 
         {profile?.hasPin === true ? (
@@ -74,7 +74,7 @@ const ProfileLockRow = () => {
               setIsRemoving(true);
             }}
           >
-            {say('screens.householdProfiles.removeThePin')}
+            {t('screens.householdProfiles.removeThePin')}
           </Button>
         ) : null}
       </div>
@@ -89,9 +89,9 @@ const ProfileLockRow = () => {
       />
 
       <AlertDialog
-        title={say('screens.householdProfiles.removeNamesPin', { name })}
-        detail={say('screens.householdProfiles.anybodyCanThenChooseName', { name })}
-        confirmLabel={say('screens.householdProfiles.removeThePin')}
+        title={t('screens.householdProfiles.removeNamesPin', { name })}
+        detail={t('screens.householdProfiles.anybodyCanThenChooseName', { name })}
+        confirmLabel={t('screens.householdProfiles.removeThePin')}
         busy={isBusy}
         open={isRemoving}
         onOpenChange={(open) => {

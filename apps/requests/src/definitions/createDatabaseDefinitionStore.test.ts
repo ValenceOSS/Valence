@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { aScratchDatabase } from '#dialect/aScratchDatabase';
 import { createDatabaseDefinitionStore } from './createDatabaseDefinitionStore';
@@ -82,7 +82,7 @@ describe('createDatabaseDefinitionStore', () => {
     await store.writeState({ updatedAt: '2026-09-19T00:00:00.000Z', problem: null });
     await store.writeState({
       updatedAt: '2026-09-20T00:00:00.000Z',
-      problem: sayVerbatim('Timed out'),
+      problem: verbatimMessage('Timed out'),
     });
 
     expect(await store.readState()).toEqual({

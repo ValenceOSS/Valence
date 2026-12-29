@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { z } from 'zod';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -39,7 +39,7 @@ const sentBody = () => SentBodySchema.parse(JSON.parse(fetchMock.mock.calls[0]?.
 
 const reason: Reason = {
   code: 'ClientSupportsSource',
-  detail: sayVerbatim('Client declares support'),
+  detail: verbatimMessage('Client declares support'),
 };
 
 const plan: PlaybackPlan = {
@@ -488,7 +488,7 @@ describe('describeWhy', () => {
         maxHeight: 1080,
         reason: {
           code: 'VideoCodecNotSupported',
-          detail: sayVerbatim('Client does not support hevc'),
+          detail: verbatimMessage('Client does not support hevc'),
         },
       },
     });
@@ -502,7 +502,7 @@ describe('describeWhy', () => {
       container: {
         kind: 'remux',
         target: 'ts',
-        reason: { code: 'ContainerNotSupported', detail: sayVerbatim('no mkv') },
+        reason: { code: 'ContainerNotSupported', detail: verbatimMessage('no mkv') },
       },
       audio: {
         kind: 'transcode',
@@ -510,7 +510,7 @@ describe('describeWhy', () => {
         codec: 'aac',
         channels: 2,
         maxBitrateKbps: 256,
-        reason: { code: 'AudioCodecNotSupported', detail: sayVerbatim('no truehd') },
+        reason: { code: 'AudioCodecNotSupported', detail: verbatimMessage('no truehd') },
       },
     });
 
@@ -525,7 +525,10 @@ describe('describeWhy', () => {
       subtitles: {
         kind: 'burnIn',
         streamIndex: 2,
-        reason: { code: 'SubtitleFormatNotSupported', detail: sayVerbatim('pgs is image based') },
+        reason: {
+          code: 'SubtitleFormatNotSupported',
+          detail: verbatimMessage('pgs is image based'),
+        },
       },
     });
 

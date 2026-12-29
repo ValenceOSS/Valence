@@ -14,7 +14,7 @@ import { saidWhen } from '@ValenceClient/format/saidWhen';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import type { RemotePerson } from '@ValenceContracts/schemas/LinkSharing';
 import type { RemotePeopleCardProps } from './RemotePeopleCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The people from one linked server who have asked this one for anything, most recently seen first:
@@ -28,9 +28,9 @@ const RemotePeopleCard = ({ server }: RemotePeopleCardProps) => {
   const asked = useQuery(adminQueries.remotePeople(server.id));
   const activity = useQuery(adminQueries.linkActivity(server.id));
   const [working, setWorking] = useState<string | null>(null);
-  const title = say('screens.adminArea.linkedServersPanel.peopleFromName', { name: server.name });
+  const title = t('screens.adminArea.linkedServersPanel.peopleFromName', { name: server.name });
   const nameOf = (person: RemotePerson) =>
-    person.name ?? say('common.someoneFromName', { name: server.name });
+    person.name ?? t('common.someoneFromName', { name: server.name });
 
   const block = (person: RemotePerson) => {
     const isBlocking = person.blockedAt === null;
@@ -40,8 +40,8 @@ const RemotePeopleCard = ({ server }: RemotePeopleCardProps) => {
     void blockRemotePerson(server.id, person.id, isBlocking)
       .then(async (sent) => {
         const done = isBlocking
-          ? say('screens.adminArea.linkedServersPanel.blockedName', { name: nameOf(person) })
-          : say('screens.adminArea.linkedServersPanel.letNameBackIn', { name: nameOf(person) });
+          ? t('screens.adminArea.linkedServersPanel.blockedName', { name: nameOf(person) })
+          : t('screens.adminArea.linkedServersPanel.letNameBackIn', { name: nameOf(person) });
 
         if (tellOutcome(done, failureOfRefusal(sent.refusal))) {
           await cache.invalidateQueries({
@@ -65,14 +65,14 @@ const RemotePeopleCard = ({ server }: RemotePeopleCardProps) => {
   const columns: DataTableColumn<RemotePerson>[] = [
     {
       id: 'person',
-      header: say('common.person'),
+      header: t('common.person'),
       accessorFn: nameOf,
       cell: ({ row }) => (
         <span className="flex min-w-0 items-center gap-2">
           <span className="truncate font-medium text-text">{nameOf(row.original)}</span>
           {row.original.blockedAt === null ? null : (
             <Badge tone="danger" size="sm">
-              {say('common.blocked')}
+              {t('common.blocked')}
             </Badge>
           )}
         </span>
@@ -80,7 +80,7 @@ const RemotePeopleCard = ({ server }: RemotePeopleCardProps) => {
     },
     {
       id: 'seen',
-      header: say('screens.adminArea.linkedServersPanel.lastSeen'),
+      header: t('screens.adminArea.linkedServersPanel.lastSeen'),
       accessorFn: (person) => person.lastSeenAt,
       cell: ({ row }) => (
         <span className="whitespace-nowrap text-text-muted">
@@ -91,7 +91,7 @@ const RemotePeopleCard = ({ server }: RemotePeopleCardProps) => {
     {
       id: 'requests',
       meta: { hidesOnPhones: true },
-      header: say('common.requests'),
+      header: t('common.requests'),
       accessorFn: (person) => requestsOf.get(person.id) ?? 0,
       cell: ({ row }) => (
         <span className="tabular-nums text-text-muted">{requestsOf.get(row.original.id) ?? 0}</span>
@@ -113,16 +113,16 @@ const RemotePeopleCard = ({ server }: RemotePeopleCardProps) => {
               isLoading={working === person.id}
               label={
                 isBlocked
-                  ? say('screens.adminArea.linkedServersPanel.letNameBackInAsk', {
+                  ? t('screens.adminArea.linkedServersPanel.letNameBackInAsk', {
                       name: nameOf(person),
                     })
-                  : say('screens.adminArea.linkedServersPanel.blockName', { name: nameOf(person) })
+                  : t('screens.adminArea.linkedServersPanel.blockName', { name: nameOf(person) })
               }
               onClick={() => {
                 block(person);
               }}
             >
-              {isBlocked ? say('common.letBackIn') : say('common.block')}
+              {isBlocked ? t('common.letBackIn') : t('common.block')}
             </Button>
           </span>
         );
@@ -134,17 +134,17 @@ const RemotePeopleCard = ({ server }: RemotePeopleCardProps) => {
     <PanelCard title={title} isFlush>
       {asked.isError ? (
         <CouldNotRead
-          said={say('common.thatCouldNotBeRead')}
+          said={t('common.thatCouldNotBeRead')}
           isTryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
           }}
         />
       ) : asked.isPending ? (
-        <Spinner isCentered size="sm" label={say('common.reading')} />
+        <Spinner isCentered size="sm" label={t('common.reading')} />
       ) : asked.data.length === 0 ? (
         <p className="px-4 py-6 text-sm text-text-muted">
-          {say('screens.adminArea.linkedServersPanel.nobodyFromNameHasAskedFor', {
+          {t('screens.adminArea.linkedServersPanel.nobodyFromNameHasAskedFor', {
             name: server.name,
           })}
         </p>

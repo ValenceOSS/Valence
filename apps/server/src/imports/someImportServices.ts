@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { eq } from 'drizzle-orm';
 import type { Library } from '@ValenceContracts/schemas/Library';
 import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { collection, library as libraryTable, user, viewerProfile } from '#dialect/Schema';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import { createDatabaseFavouriteService } from '@ValenceServer/favourites/createDatabaseFavouriteService';
@@ -105,7 +105,7 @@ const someImportServices = (
     photos: new Array<string>(),
     scanned: new Array<string>(),
     created: new Array<{ name: string; path: string }>(),
-    issues: new Array<{ jobId: string; what: string; reason: Said }>(),
+    issues: new Array<{ jobId: string; what: string; reason: Message }>(),
     enqueued: new Array<{ kind: string; runId: string }>(),
     cancelled: new Set<string>(),
     progress: new Map<string, JobProgress>(),

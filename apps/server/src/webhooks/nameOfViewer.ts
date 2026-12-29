@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { nameOfAsker } from '@ValenceContracts/functions/nameOfAsker';
 
 type NamedViewer = {
@@ -24,8 +24,8 @@ const nameOfViewer = (viewer: NamedViewer): string => {
 
   if (server !== null) {
     return viewer.profileName === null
-      ? say('common.someoneFromName', { name: server })
-      : say('common.nameFromServer', { name: viewer.profileName, server });
+      ? t('common.someoneFromName', { name: server })
+      : t('common.nameFromServer', { name: viewer.profileName, server });
   }
 
   if (viewer.profileName !== null) {
@@ -37,8 +37,8 @@ const nameOfViewer = (viewer: NamedViewer): string => {
   }
 
   return host === null
-    ? say('server.webhooks.nameOfViewer.somebodyWithAShareLink')
-    : say('server.webhooks.nameOfViewer.aGuestOfHost', { host });
+    ? t('server.webhooks.nameOfViewer.somebodyWithAShareLink')
+    : t('server.webhooks.nameOfViewer.aGuestOfHost', { host });
 };
 
 export type { NamedViewer };

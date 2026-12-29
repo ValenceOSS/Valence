@@ -25,7 +25,7 @@ import { Link } from '@ValenceUI/Link';
 import { cn } from '@ValenceUI/cn';
 import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
 import { readReleaseNotes } from '@ValenceScreens/admin/readReleaseNotes';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ReleaseSection } from '@ValenceScreens/admin/readReleaseNotes';
 import type { IconGlyph } from '@ValenceUI/Icon.types';
 import type { ReleaseEntryProps } from './ReleaseEntry.types';
@@ -57,9 +57,9 @@ const iconOfScope = (scope: string): IconGlyph =>
   SCOPE_ICONS[scope.split(',')[0]?.trim() ?? ''] ?? CodeIcon;
 
 const SECTION_NAMES: Record<Exclude<ReleaseSection['kind'], 'written'>, string> = {
-  added: say('common.added'),
-  fixed: say('screens.adminArea.updatesPanel.releaseEntry.fixed'),
-  other: say('screens.adminArea.updatesPanel.releaseEntry.otherChanges'),
+  added: t('common.added'),
+  fixed: t('screens.adminArea.updatesPanel.releaseEntry.fixed'),
+  other: t('screens.adminArea.updatesPanel.releaseEntry.otherChanges'),
 };
 
 /**
@@ -85,10 +85,10 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
         aria-expanded={isOpen}
         label={
           isOpen
-            ? say('screens.adminArea.updatesPanel.releaseEntry.hideWhatChangedInVersion', {
+            ? t('screens.adminArea.updatesPanel.releaseEntry.hideWhatChangedInVersion', {
                 version: release.version,
               })
-            : say('screens.adminArea.updatesPanel.releaseEntry.showWhatChangedInVersion', {
+            : t('screens.adminArea.updatesPanel.releaseEntry.showWhatChangedInVersion', {
                 version: release.version,
               })
         }
@@ -111,11 +111,11 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
 
         {release.isCurrent ? (
           <Badge size="sm" tone="quiet">
-            {say('common.thisServer')}
+            {t('common.thisServer')}
           </Badge>
         ) : release.isNewer ? (
           <Badge size="sm" tone="warning">
-            {say('screens.adminArea.updatesPanel.releaseEntry.newer')}
+            {t('screens.adminArea.updatesPanel.releaseEntry.newer')}
           </Badge>
         ) : null}
 
@@ -138,7 +138,7 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
             <div className="flex flex-col gap-4 pt-1 pe-2 pb-4 ps-[2.125rem] max-sm:ps-0">
               {notes.length === 0 ? (
                 <p className="text-sm text-text-muted">
-                  {say('screens.adminArea.updatesPanel.releaseEntry.noNotesForThisRelease')}
+                  {t('screens.adminArea.updatesPanel.releaseEntry.noNotesForThisRelease')}
                 </p>
               ) : (
                 notes.map((section) => (
@@ -181,7 +181,7 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
                               href={point.pull.url}
                               className="ms-1.5 text-xs tabular-nums text-text-muted"
                             >
-                              {say('screens.adminArea.updatesPanel.releaseEntry.pullNumber', {
+                              {t('screens.adminArea.updatesPanel.releaseEntry.pullNumber', {
                                 number: point.pull.number,
                               })}
                             </Link>
@@ -189,7 +189,7 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
 
                           {point.author === null ? null : (
                             <span className="ms-1.5 text-xs text-text-muted">
-                              {say('screens.adminArea.updatesPanel.releaseEntry.byAuthor', {
+                              {t('screens.adminArea.updatesPanel.releaseEntry.byAuthor', {
                                 name: point.author,
                               })}
                             </span>
@@ -215,7 +215,7 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
                           );
                         }}
                       >
-                        {say('screens.adminArea.releaseEntry.showAllCount', {
+                        {t('screens.adminArea.releaseEntry.showAllCount', {
                           count: section.points.length.toString(),
                         })}
                       </Button>
@@ -225,7 +225,7 @@ const ReleaseEntry = ({ release, isOpenAtFirst, now }: ReleaseEntryProps) => {
               )}
 
               <Link href={release.url} className="self-start text-sm">
-                {say('screens.adminArea.updatesPanel.readItOnGitHub')}
+                {t('screens.adminArea.updatesPanel.readItOnGitHub')}
               </Link>
             </div>
           </motion.div>

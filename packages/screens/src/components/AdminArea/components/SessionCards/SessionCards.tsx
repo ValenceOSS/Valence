@@ -11,7 +11,7 @@ import { groupSessionsByViewer } from '@ValenceScreens/components/AdminArea/grou
 import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
 import type { SessionCardsProps } from './SessionCards.types';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CARD_WIDTHS: Readonly<Record<MediaGridSize, string>> = {
   small: '15rem',
@@ -51,7 +51,7 @@ const SessionCards = ({
       <Card look="raised">
         <EmptyState
           icon={EmptyTvIcon}
-          title={say('screens.adminArea.activityPanel.nobodyHasTheAppOpenRight')}
+          title={t('screens.adminArea.activityPanel.nobodyHasTheAppOpenRight')}
           size="compact"
         />
       </Card>

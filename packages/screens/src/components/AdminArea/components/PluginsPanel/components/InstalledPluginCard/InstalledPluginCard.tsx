@@ -1,4 +1,5 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import {
   Bin as BinIcon,
   Download as DownloadIcon,
@@ -23,14 +24,13 @@ import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { PluginLogo } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginLogo/PluginLogo';
 import type { InstalledPluginCardProps } from './InstalledPluginCard.types';
-import { say } from '@ValenceI18n/say';
 
 const STATES = {
-  running: { label: say('common.running'), tone: 'success' },
-  idle: { label: say('screens.pluginsPanel.installedPluginCard.ready'), tone: 'success' },
-  stopped: { label: say('common.off'), tone: 'ended' },
-  failed: { label: say('common.failed'), tone: 'error' },
-  upgrading: { label: say('screens.pluginsPanel.installedPluginCard.updating'), tone: 'working' },
+  running: { label: t('common.running'), tone: 'success' },
+  idle: { label: t('screens.pluginsPanel.installedPluginCard.ready'), tone: 'success' },
+  stopped: { label: t('common.off'), tone: 'ended' },
+  failed: { label: t('common.failed'), tone: 'error' },
+  upgrading: { label: t('screens.pluginsPanel.installedPluginCard.updating'), tone: 'working' },
 } as const;
 
 /**
@@ -67,20 +67,20 @@ const InstalledPluginCard = ({
   const hasSettings = plugin.settings.length > 0 || plugin.webhooks.length > 0;
   const trustSaid =
     plugin.trust === 'trusted'
-      ? say('screens.pluginsPanel.trustBadge.keyYouTrust')
-      : say('common.notSigned');
+      ? t('screens.pluginsPanel.trustBadge.keyYouTrust')
+      : t('common.notSigned');
   const status =
     plugin.isEnabled && trouble !== null && plugin.state !== 'failed' ? (
       <Tooltip label={trouble}>
         <span tabIndex={0} className="inline-flex rounded-full outline-none">
           <Badge size="sm" tone="warning" soft>
-            {say('screens.pluginsPanel.installedPluginCard.havingTrouble')}
+            {t('screens.pluginsPanel.installedPluginCard.havingTrouble')}
           </Badge>
         </span>
       </Tooltip>
     ) : (
       <Badge size="sm" tone={plugin.isEnabled ? state.tone : 'ended'} soft>
-        {plugin.isEnabled ? state.label : say('common.off')}
+        {plugin.isEnabled ? state.label : t('common.off')}
       </Badge>
     );
 
@@ -119,10 +119,10 @@ const InstalledPluginCard = ({
           </span>
           {plugin.problem === null ? null : (
             <Alert
-              title={say('screens.pluginsPanel.installedPluginCard.itStoppedWorking')}
+              title={t('screens.pluginsPanel.installedPluginCard.itStoppedWorking')}
               tone="error"
             >
-              {sayAgain(plugin.problem)}
+              {translateMessage(plugin.problem)}
             </Alert>
           )}
         </span>
@@ -136,7 +136,7 @@ const InstalledPluginCard = ({
           variant="ghost"
           shape="pill"
           icon={DownloadIcon}
-          label={say('screens.pluginsPanel.installedPluginCard.updateToUpdateAvailable', {
+          label={t('screens.pluginsPanel.installedPluginCard.updateToUpdateAvailable', {
             updateAvailable: plugin.updateAvailable,
           })}
           disabled={isBusy}
@@ -161,8 +161,8 @@ const InstalledPluginCard = ({
       <Switch
         label={
           plugin.isEnabled
-            ? say('common.turnNameOff', { name: plugin.name })
-            : say('common.turnNameOn', { name: plugin.name })
+            ? t('common.turnNameOff', { name: plugin.name })
+            : t('common.turnNameOn', { name: plugin.name })
         }
         hideLabel
         checked={plugin.isEnabled}
@@ -177,19 +177,19 @@ const InstalledPluginCard = ({
         variant="ghost"
         shape="pill"
         icon={EllipsisIcon}
-        label={say('common.actionsForName', { name: plugin.name })}
+        label={t('common.actionsForName', { name: plugin.name })}
       >
         <ButtonMenu align="end">
           {hasSettings || onOpenLogs !== undefined ? (
             <DropdownGroup>
               {hasSettings ? (
                 <DropdownItem icon={SettingsIcon} onClick={onSettings}>
-                  {say('common.settings')}
+                  {t('common.settings')}
                 </DropdownItem>
               ) : null}
               {onOpenLogs === undefined ? null : (
                 <DropdownItem icon={TerminalIcon} onClick={onOpenLogs}>
-                  {say('common.readTheLogs')}
+                  {t('common.readTheLogs')}
                 </DropdownItem>
               )}
             </DropdownGroup>
@@ -197,7 +197,7 @@ const InstalledPluginCard = ({
           {plugin.previousVersion === null ? null : (
             <DropdownGroup>
               <DropdownItem icon={RotateCcwIcon} disabled={isBusy} onClick={onRollback}>
-                {say('screens.adminArea.pluginsPanel.rollBackToVersion', {
+                {t('screens.adminArea.pluginsPanel.rollBackToVersion', {
                   version: plugin.previousVersion,
                 })}
               </DropdownItem>
@@ -207,7 +207,7 @@ const InstalledPluginCard = ({
             <Separator inset="menu" />
           ) : null}
           <DropdownItem icon={BinIcon} tone="error" disabled={isBusy} onClick={onRemove}>
-            {say('common.forget')}
+            {t('common.forget')}
           </DropdownItem>
         </ButtonMenu>
       </Button>

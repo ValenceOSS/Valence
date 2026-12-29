@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   fetchLibraries,
@@ -420,7 +420,7 @@ describe('readScanState', () => {
       ok({
         jobId: 'job-1',
         state: 'running',
-        phase: sayVerbatim('probing'),
+        phase: verbatimMessage('probing'),
         processed: 4,
         total: 10,
       }),
@@ -429,7 +429,7 @@ describe('readScanState', () => {
     await expect(readScanState('job-1')).resolves.toEqual({
       jobId: 'job-1',
       state: 'running',
-      phase: sayVerbatim('probing'),
+      phase: verbatimMessage('probing'),
       processed: 4,
       total: 10,
       item: null,
@@ -441,7 +441,7 @@ describe('readScanState', () => {
       ok({
         jobId: 'job-1',
         state: 'running',
-        phase: sayVerbatim('probing'),
+        phase: verbatimMessage('probing'),
         processed: 4,
         total: 10,
         item: 'Arrival',

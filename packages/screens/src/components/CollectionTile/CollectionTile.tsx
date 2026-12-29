@@ -1,7 +1,7 @@
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { CollectionCover } from '@ValenceScreens/components/CollectionCover/CollectionCover';
 import type { CollectionTileProps } from './CollectionTile.types';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const LIFTS = [
   'transition-[translate,scale] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
@@ -36,7 +36,7 @@ const CollectionTile = ({ collection, onOpen }: CollectionTileProps) => (
           {collection.name}
         </span>
         <span className="truncate text-[0.8125rem] text-muted">
-          {sayCount('common.count.titles', collection.entryCount)}
+          {t('common.count.titles', { count: collection.entryCount })}
         </span>
       </span>
     </Button>

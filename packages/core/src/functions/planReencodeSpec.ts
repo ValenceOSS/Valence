@@ -1,10 +1,10 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { planReencode } from '@ValenceCore/functions/planReencode';
 import { selectEncoder } from '@ValenceCore/functions/selectEncoder';
 import type { Capabilities } from '@ValenceCore/functions/selectEncoder';
 import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
 import type { ReencodeSettings } from '@ValenceContracts/schemas/Reencode';
-import { saying } from '@ValenceI18n/saying';
 
 const KEYFRAME_SECONDS = 2;
 
@@ -58,7 +58,7 @@ type RenditionSpec = {
 
 type PlanReencodeSpecOutcome =
   | { kind: 'ok'; request: RenditionSpec }
-  | { kind: 'unsupported'; reason: Said };
+  | { kind: 'unsupported'; reason: Message };
 
 type PlanReencodeSpecOptions = {
   item: MediaItem;
@@ -109,7 +109,7 @@ const planReencodeSpec = ({
   if (missingAudio !== undefined && missingAudio.kind === 'encode') {
     return {
       kind: 'unsupported',
-      reason: saying('core.planReencodeSpec.thisServerHasNoEncoderFor2', {
+      reason: toMessage('core.planReencodeSpec.thisServerHasNoEncoderFor2', {
         codec: missingAudio.codec,
       }),
     };
@@ -162,7 +162,7 @@ const planReencodeSpec = ({
   if (encoder === null) {
     return {
       kind: 'unsupported',
-      reason: saying('core.planReencodeSpec.thisServerHasNoEncoderFor', {
+      reason: toMessage('core.planReencodeSpec.thisServerHasNoEncoderFor', {
         codec: plan.video.codec,
       }),
     };

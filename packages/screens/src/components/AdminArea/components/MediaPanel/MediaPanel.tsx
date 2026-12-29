@@ -132,10 +132,9 @@ import type { MediaTitle } from './MediaTitle.types';
 import { describeTitleProblems } from './describeTitleProblems';
 import type { TitleProblem } from './describeTitleProblems';
 import type { ShelfItem } from './ShelfItem.types';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { sayCount } from '@ValenceI18n/sayCount';
 
 const MEDIA_VIEWS = ['titles', 'folders'] as const;
 
@@ -150,17 +149,17 @@ const NO_ALBUMS: readonly MusicAlbum[] = [];
 const NO_BOOKS: readonly Book[] = [];
 
 const SHOWING: readonly { id: TitleShow; label: (count: number) => string }[] = [
-  { id: 'all', label: (count) => sayCount('screens.adminArea.mediaPanel.count.allTitles', count) },
-  { id: 'look', label: (count) => sayCount('screens.adminArea.mediaPanel.count.unmatched', count) },
+  { id: 'all', label: (count) => t('screens.adminArea.mediaPanel.count.allTitles', { count }) },
+  { id: 'look', label: (count) => t('screens.adminArea.mediaPanel.count.unmatched', { count }) },
   {
     id: 'twice',
-    label: (count) => sayCount('screens.adminArea.mediaPanel.count.duplicates', count),
+    label: (count) => t('screens.adminArea.mediaPanel.count.duplicates', { count }),
   },
   {
     id: 'unreadable',
-    label: (count) => sayCount('screens.adminArea.mediaPanel.count.unreadable', count),
+    label: (count) => t('screens.adminArea.mediaPanel.count.unreadable', { count }),
   },
-  { id: 'edited', label: (count) => sayCount('screens.adminArea.mediaPanel.count.edited', count) },
+  { id: 'edited', label: (count) => t('screens.adminArea.mediaPanel.count.edited', { count }) },
 ];
 
 const EVERYWHERE: ListPlace = {
@@ -225,10 +224,10 @@ const NOTHING_TO_READ: MediaReading = {
 };
 
 const PROBLEM_NAMES: Readonly<Record<TitleProblem, string>> = {
-  unmatched: say('screens.adminArea.mediaPanel.unmatched'),
-  noPoster: say('screens.adminArea.mediaPanel.noPoster'),
-  twice: say('screens.adminArea.mediaPanel.thereTwice'),
-  unreadable: say('screens.adminArea.mediaPanel.couldNotBeRead'),
+  unmatched: t('screens.adminArea.mediaPanel.unmatched'),
+  noPoster: t('screens.adminArea.mediaPanel.noPoster'),
+  twice: t('screens.adminArea.mediaPanel.thereTwice'),
+  unreadable: t('screens.adminArea.mediaPanel.couldNotBeRead'),
 };
 
 const INDENTS: readonly string[] = ['', 'ps-9', 'ps-[4.5rem]'];
@@ -440,7 +439,7 @@ const MediaPanel = ({
   const renameAction = useCallback(
     (title: MediaTitle): ActionMenuItem => ({
       id: 'rename-to-pattern',
-      label: say('screens.adminArea.renameToPattern.renameToTheNamingPatternEllipsis'),
+      label: t('screens.adminArea.renameToPattern.renameToTheNamingPatternEllipsis'),
       icon: <Icon of={CursorTextFilledIcon} size={15} />,
       onChoose: () => {
         void withFiles(title).then((full) => {
@@ -458,7 +457,7 @@ const MediaPanel = ({
         : [
             {
               id: 'move',
-              label: say('screens.adminArea.mediaPanel.moveToAnotherLibrary'),
+              label: t('screens.adminArea.mediaPanel.moveToAnotherLibrary'),
               icon: <Icon of={FolderArrowRightFilledIcon} size={15} />,
               onChoose: () => {
                 void withFiles(title).then((full) => {
@@ -481,7 +480,7 @@ const MediaPanel = ({
         : [
             {
               id: 'move',
-              label: say('screens.adminArea.mediaPanel.moveToAnotherLibrary'),
+              label: t('screens.adminArea.mediaPanel.moveToAnotherLibrary'),
               icon: <Icon of={FolderArrowRightFilledIcon} size={15} />,
               onChoose: () => {
                 setMoving({ items, name, libraryId: items[0]?.libraryId ?? '' });
@@ -610,7 +609,7 @@ const MediaPanel = ({
     void readLibraryFilesAgain(libraryId, paths).then((answer) => {
       if (answer.kind === 'refused') {
         notify.failed(
-          failureOfRefusal(answer.refusal) ?? say('client.admin.readRefusal.thatCouldNotBeDoneTry'),
+          failureOfRefusal(answer.refusal) ?? t('client.admin.readRefusal.thatCouldNotBeDoneTry'),
         );
 
         return;
@@ -619,12 +618,12 @@ const MediaPanel = ({
       const { jobId } = answer.value;
 
       if (jobId === null) {
-        notify.say(say('screens.adminArea.mediaPanel.noneOfThoseFilesAreInThisLibrary'));
+        notify.say(t('screens.adminArea.mediaPanel.noneOfThoseFilesAreInThisLibrary'));
 
         return;
       }
 
-      notify.say(say('screens.adminArea.mediaPanel.readingThemAgain'));
+      notify.say(t('screens.adminArea.mediaPanel.readingThemAgain'));
       void watchJob(libraryId, 'library.readAgain', jobId).finally(() => {
         void cache.invalidateQueries({ queryKey: adminQueries.key });
       });
@@ -641,13 +640,13 @@ const MediaPanel = ({
   const [savedViews, setSavedViews] = useState<readonly SavedView[]>(readSavedViews);
   const [isSavingView, setIsSavingView] = useState(false);
   const columnNames: Readonly<Record<string, string>> = {
-    quality: say('common.quality'),
-    codec: say('common.video'),
-    audio: say('common.audio'),
-    length: say('screens.adminArea.titlePage.trackTable.length'),
-    size: say('common.size'),
-    origin: say('screens.adminArea.folderView.from'),
-    added: say('common.added'),
+    quality: t('common.quality'),
+    codec: t('common.video'),
+    audio: t('common.audio'),
+    length: t('screens.adminArea.titlePage.trackTable.length'),
+    size: t('common.size'),
+    origin: t('screens.adminArea.folderView.from'),
+    added: t('common.added'),
   };
   const titlesToFix = new Map(
     (problemCounts.data?.libraries ?? []).map((one) => [one.libraryId, one.titles]),
@@ -703,7 +702,7 @@ const MediaPanel = ({
             year: album.year,
             detail: [
               album.artist.name,
-              sayCount('common.count.tracks', album.trackCount),
+              t('common.count.tracks', { count: album.trackCount }),
               formatDuration(album.durationSeconds),
             ].join(' · '),
             cover: album.hasArtwork ? albumArtworkUrl(album.id) : null,
@@ -738,7 +737,7 @@ const MediaPanel = ({
             ...(book.authors === null || book.authors.length === 0
               ? []
               : [book.authors.join(', ')]),
-            sayCount('common.count.chapters', book.chapterCount),
+            t('common.count.chapters', { count: book.chapterCount }),
           ].join(' · '),
           cover: book.hasCover ? bookCoverUrl(book.id) : null,
           isSquare: false,
@@ -892,7 +891,7 @@ const MediaPanel = ({
         : [
             {
               id: 'leave-out',
-              label: say('common.leaveOutOfTheLibrary'),
+              label: t('common.leaveOutOfTheLibrary'),
               icon: <Icon of={EyeOffFilledIcon} size={15} />,
               onChoose: () => {
                 setLeaving({ libraryId, libraryPath, path, name, isFolder });
@@ -911,7 +910,7 @@ const MediaPanel = ({
             : [
                 {
                   id: 'show-in-files',
-                  label: say('screens.adminArea.mediaPanel.showInFiles'),
+                  label: t('screens.adminArea.mediaPanel.showInFiles'),
                   icon: <Icon of={FolderOpenIcon} size={15} />,
                   onChoose: () => {
                     onOpenFolder(folderOf(paths[item.id] ?? ''));
@@ -922,10 +921,10 @@ const MediaPanel = ({
             id: 'rebuild',
             label:
               rebuilding === item.id
-                ? say('screens.adminArea.mediaPanel.rebuilding')
+                ? t('screens.adminArea.mediaPanel.rebuilding')
                 : rebuilt.has(item.id)
-                  ? say('screens.adminArea.mediaPanel.willRebuild')
-                  : say('screens.adminArea.mediaPanel.rebuildPreviews'),
+                  ? t('screens.adminArea.mediaPanel.willRebuild')
+                  : t('screens.adminArea.mediaPanel.rebuildPreviews'),
             icon: <Icon of={RefreshCwFilledIcon} size={15} />,
             isDisabled: rebuilding === item.id,
             onChoose: () => {
@@ -934,7 +933,7 @@ const MediaPanel = ({
           },
           {
             id: 'find-subtitles',
-            label: say('screens.videoPlayer.playerControls.findSubtitles'),
+            label: t('screens.videoPlayer.playerControls.findSubtitles'),
             icon: <Icon of={SubtitlesFilledIcon} size={15} />,
             onChoose: () => {
               setSubtitling({ id: item.id, name });
@@ -942,7 +941,7 @@ const MediaPanel = ({
           },
           {
             id: 'preview-moment',
-            label: say('common.chooseThePreviewMoment'),
+            label: t('common.chooseThePreviewMoment'),
             icon: <Icon of={FilmFilledIcon} size={15} />,
             onChoose: () => {
               onChooseMoment(item);
@@ -953,7 +952,7 @@ const MediaPanel = ({
             : [
                 {
                   id: 'reencode',
-                  label: say('screens.adminArea.mediaPanel.reEncode'),
+                  label: t('screens.adminArea.mediaPanel.reEncode'),
                   icon: <Icon of={TapeFilledIcon} size={15} />,
                   onChoose: () => {
                     onReencode([item]);
@@ -965,7 +964,7 @@ const MediaPanel = ({
             : [
                 {
                   id: 'kept-copies',
-                  label: say('screens.adminArea.keptCopiesDialog.keptCopies'),
+                  label: t('screens.adminArea.keptCopiesDialog.keptCopies'),
                   icon: <Icon of={CopyFilledIcon} size={15} />,
                   onChoose: () => {
                     onShowCopies(item, name);
@@ -981,7 +980,7 @@ const MediaPanel = ({
             : [
                 {
                   id: 'delete',
-                  label: say('screens.adminArea.mediaPanel.deleteFile2'),
+                  label: t('screens.adminArea.mediaPanel.deleteFile2'),
                   icon: <Icon of={BinFilledIcon} size={15} />,
                   isDestructive: true,
                   onChoose: () => {
@@ -1009,7 +1008,7 @@ const MediaPanel = ({
     (title: MediaTitle): ActionMenuItem[] => [
       {
         id: 'refresh',
-        label: say('screens.adminArea.mediaPanel.refreshEllipsis'),
+        label: t('screens.adminArea.mediaPanel.refreshEllipsis'),
         icon: <Icon of={RefreshCwFilledIcon} size={15} />,
         onChoose: () => {
           setRefreshingTitle(title);
@@ -1026,7 +1025,7 @@ const MediaPanel = ({
         : [
             {
               id: 'artwork',
-              label: say('screens.adminArea.mediaPanel.chooseArtwork'),
+              label: t('screens.adminArea.mediaPanel.chooseArtwork'),
               icon: <Icon of={ImageFilledIcon} size={15} />,
               onChoose: () => {
                 void withFiles(title).then((full) => {
@@ -1049,7 +1048,7 @@ const MediaPanel = ({
         [
           {
             id: 'wrong-match',
-            label: say('common.wrongMatch'),
+            label: t('common.wrongMatch'),
             icon: <Icon of={SearchFilledIcon} size={15} />,
             onChoose: () => {
               onCorrect(title.lead);
@@ -1062,7 +1061,7 @@ const MediaPanel = ({
             : [
                 {
                   id: 'reencode',
-                  label: say('screens.adminArea.mediaPanel.reEncodeEveryEpisode'),
+                  label: t('screens.adminArea.mediaPanel.reEncodeEveryEpisode'),
                   icon: <Icon of={TapeFilledIcon} size={15} />,
                   onChoose: () => {
                     void withFiles(title).then((full) => {
@@ -1073,7 +1072,7 @@ const MediaPanel = ({
               ]),
           {
             id: 'rebuild-every',
-            label: say('screens.adminArea.mediaPanel.rebuildEveryEpisodesPreviews'),
+            label: t('screens.adminArea.mediaPanel.rebuildEveryEpisodesPreviews'),
             icon: <Icon of={RefreshCwFilledIcon} size={15} />,
             onChoose: () => {
               setRebuildingSeries(title);
@@ -1089,7 +1088,7 @@ const MediaPanel = ({
             : [
                 {
                   id: 'delete',
-                  label: say('screens.adminArea.mediaPanel.deleteSeries2'),
+                  label: t('screens.adminArea.mediaPanel.deleteSeries2'),
                   icon: <Icon of={BinFilledIcon} size={15} />,
                   isDestructive: true,
                   onChoose: () => {
@@ -1134,7 +1133,7 @@ const MediaPanel = ({
                   [
                     {
                       id: 'reencode',
-                      label: say('screens.adminArea.mediaPanel.reEncodeThisSeason'),
+                      label: t('screens.adminArea.mediaPanel.reEncodeThisSeason'),
                       icon: <Icon of={TapeFilledIcon} size={15} />,
                       onChoose: () => {
                         onReencode(title.episodes);
@@ -1148,7 +1147,7 @@ const MediaPanel = ({
             [
               {
                 id: 'wrong-match',
-                label: say('common.wrongMatch'),
+                label: t('common.wrongMatch'),
                 icon: <Icon of={SearchFilledIcon} size={15} />,
                 onChoose: () => {
                   onCorrect(title.lead);
@@ -1286,7 +1285,7 @@ const MediaPanel = ({
    * @returns The columns.
    */
   const columnsOf = (): DataTableColumn<MediaTitle>[] => {
-    const mixed = say('screens.adminArea.mediaPanel.mixed');
+    const mixed = t('screens.adminArea.mediaPanel.mixed');
 
     return [
       {
@@ -1295,7 +1294,7 @@ const MediaPanel = ({
         meta: { shrinks: true },
         header: () => (
           <Checkbox
-            label={say('screens.adminArea.mediaPanel.selectEveryTitleShown')}
+            label={t('screens.adminArea.mediaPanel.selectEveryTitleShown')}
             isLabelHidden
             checked={shown.length > 0 && shown.every((one) => picked.has(one.id))}
             isMixed={
@@ -1317,7 +1316,7 @@ const MediaPanel = ({
               }}
             >
               <Checkbox
-                label={say('screens.adminArea.mediaPanel.selectName', { name: row.original.name })}
+                label={t('screens.adminArea.mediaPanel.selectName', { name: row.original.name })}
                 isLabelHidden
                 checked={picked.has(row.original.id)}
                 onCheckedChange={(isChecked) => {
@@ -1330,7 +1329,7 @@ const MediaPanel = ({
       {
         id: 'title',
         meta: { fills: true },
-        header: say('common.title'),
+        header: t('common.title'),
         accessorFn: (title) => title.order,
         cell: ({ row }) => {
           const title = row.original;
@@ -1352,8 +1351,8 @@ const MediaPanel = ({
                   </span>
 
                   <span className="text-xs text-text-muted [overflow-wrap:anywhere]">
-                    {say('screens.adminArea.mediaPanel.notInTheLibraryReason', {
-                      reason: sayAgain(title.unreadable.reason),
+                    {t('screens.adminArea.mediaPanel.notInTheLibraryReason', {
+                      reason: translateMessage(title.unreadable.reason),
                     })}
                   </span>
                 </span>
@@ -1427,20 +1426,20 @@ const MediaPanel = ({
                       <RowFoldButton
                         label={
                           title.kind === 'series'
-                            ? say(
+                            ? t(
                                 isOpen
                                   ? 'screens.adminArea.mediaPanel.hideTheEpisodesOfName'
                                   : 'screens.adminArea.mediaPanel.showTheEpisodesOfName',
                                 { name: title.name },
                               )
                             : title.kind === 'film' || title.kind === 'episode'
-                              ? say(
+                              ? t(
                                   isOpen
                                     ? 'screens.adminArea.mediaPanel.hideTheEditionsOfName'
                                     : 'screens.adminArea.mediaPanel.showTheEditionsOfName',
                                   { name: title.name },
                                 )
-                              : say(
+                              : t(
                                   isOpen
                                     ? 'screens.adminArea.mediaPanel.hideTheEpisodesInName'
                                     : 'screens.adminArea.mediaPanel.showTheEpisodesInName',
@@ -1474,7 +1473,7 @@ const MediaPanel = ({
       {
         id: 'quality',
         meta: { hidesOnPhones: true },
-        header: say('common.quality'),
+        header: t('common.quality'),
         accessorFn: (title) => Math.max(0, ...filesOf(title).map((file) => file.height)),
         cell: ({ row }) => {
           if (row.original.unreadable !== undefined) {
@@ -1519,7 +1518,7 @@ const MediaPanel = ({
       {
         id: 'codec',
         meta: { showsOnlyWhenWide: true },
-        header: say('common.video'),
+        header: t('common.video'),
         accessorFn: (title) =>
           sharedOf(
             filesOf(title).map((file) => file.videoCodec),
@@ -1549,7 +1548,7 @@ const MediaPanel = ({
       {
         id: 'audio',
         meta: { showsOnlyWhenWide: true },
-        header: say('common.audio'),
+        header: t('common.audio'),
         accessorFn: (title) => sharedOf(filesOf(title).map(describeAudio), mixed) ?? '',
         cell: ({ row }) => {
           if (row.original.unreadable !== undefined) {
@@ -1572,7 +1571,7 @@ const MediaPanel = ({
       {
         id: 'length',
         meta: { showsOnlyWhenWide: true },
-        header: say('screens.adminArea.titlePage.trackTable.length'),
+        header: t('screens.adminArea.titlePage.trackTable.length'),
         accessorFn: lengthOf,
         cell: ({ row }) =>
           row.original.unreadable !== undefined ? null : (
@@ -1583,7 +1582,7 @@ const MediaPanel = ({
       },
       {
         id: 'size',
-        header: say('common.size'),
+        header: t('common.size'),
         meta: { hidesOnPhones: true },
         accessorFn: (title) => title.sizeBytes ?? 0,
         cell: ({ row }) =>
@@ -1596,7 +1595,7 @@ const MediaPanel = ({
       {
         id: 'origin',
         meta: { showsOnlyWhenWide: true },
-        header: say('screens.adminArea.folderView.from'),
+        header: t('screens.adminArea.folderView.from'),
         enableSorting: false,
         cell: ({ row }) => {
           if (row.original.unreadable !== undefined) {
@@ -1612,7 +1611,7 @@ const MediaPanel = ({
       {
         id: 'added',
         meta: { hidesOnPhones: true },
-        header: say('common.added'),
+        header: t('common.added'),
         accessorFn: (title) => title.addedAt,
         cell: ({ row }) => (
           <span
@@ -1623,7 +1622,7 @@ const MediaPanel = ({
           >
             {row.original.unreadable === undefined
               ? describeSince(String(row.original.addedAt), Date.now())
-              : say('screens.adminArea.mediaPanel.failedWhen', {
+              : t('screens.adminArea.mediaPanel.failedWhen', {
                   when: describeSince(String(row.original.addedAt), Date.now()),
                 })}
           </span>
@@ -1644,7 +1643,7 @@ const MediaPanel = ({
                     [
                       {
                         id: 'show-in-files',
-                        label: say('screens.adminArea.mediaPanel.showInFiles'),
+                        label: t('screens.adminArea.mediaPanel.showInFiles'),
                         icon: <Icon of={FolderOpenIcon} size={15} />,
                         onChoose: () => {
                           onOpenFolder(folderOfUnreadable(file));
@@ -1652,7 +1651,7 @@ const MediaPanel = ({
                       },
                       {
                         id: 'read-again',
-                        label: say('common.readAgain'),
+                        label: t('common.readAgain'),
                         icon: <Icon of={RefreshCwFilledIcon} size={15} />,
                         onChoose: () => {
                           readFilesAgain([file.path]);
@@ -1665,7 +1664,7 @@ const MediaPanel = ({
                     [
                       {
                         id: 'open',
-                        label: say('common.open'),
+                        label: t('common.open'),
                         onChoose: () => {
                           setOpenedId(title.id);
                         },
@@ -1678,7 +1677,7 @@ const MediaPanel = ({
           return groups.length === 0 ? null : (
             <span className="flex justify-end">
               <ActionMenu
-                label={say('common.actionsForName', { name: title.name })}
+                label={t('common.actionsForName', { name: title.name })}
                 groups={groups.map((items) => ({ items }))}
               />
             </span>
@@ -1695,20 +1694,20 @@ const MediaPanel = ({
   const looking = shelved.filter((item) => item.cover === null).length;
   const emptyMessage =
     held === 0
-      ? say('screens.adminArea.mediaPanel.nothingHasBeenScannedIntoThis')
+      ? t('screens.adminArea.mediaPanel.nothingHasBeenScannedIntoThis')
       : showing === 'look'
         ? isShelf
-          ? say('screens.adminArea.mediaPanel.everythingHereHasACover')
-          : say('screens.adminArea.mediaPanel.everythingHereIsMatchedAndHas')
+          ? t('screens.adminArea.mediaPanel.everythingHereHasACover')
+          : t('screens.adminArea.mediaPanel.everythingHereIsMatchedAndHas')
         : search.trim() !== '' || list.filters.length > 0
-          ? say('common.nothingHereMatchesThat')
+          ? t('common.nothingHereMatchesThat')
           : showing === 'twice'
-            ? say('screens.adminArea.mediaPanel.noTitleIsHereTwice')
+            ? t('screens.adminArea.mediaPanel.noTitleIsHereTwice')
             : showing === 'unreadable'
-              ? say('screens.adminArea.mediaPanel.everyFileHereCouldBeRead')
+              ? t('screens.adminArea.mediaPanel.everyFileHereCouldBeRead')
               : showing === 'edited'
-                ? say('screens.adminArea.mediaPanel.noTitleHereHasBeenEdited')
-                : say('common.nothingHereMatchesThat');
+                ? t('screens.adminArea.mediaPanel.noTitleHereHasBeenEdited')
+                : t('common.nothingHereMatchesThat');
 
   /**
    * Opens the title a row of the list belongs to: a film or programme on its page, a season on its
@@ -1791,22 +1790,24 @@ const MediaPanel = ({
     void cache.invalidateQueries({ queryKey: adminQueries.key });
 
     if (outcome.changed.length === 0) {
-      notify.say(say('screens.adminArea.mediaPanel.nothingNeededChanging'));
+      notify.say(t('screens.adminArea.mediaPanel.nothingNeededChanging'));
 
       return;
     }
 
     notify.worked(
-      sayCount('screens.adminArea.mediaPanel.count.changedTitles', outcome.changed.length),
+      t('screens.adminArea.mediaPanel.count.changedTitles', { count: outcome.changed.length }),
       {
         id: `bulk-${outcome.changeSetId}`,
         action: {
-          label: say('common.undo'),
+          label: t('common.undo'),
           onPress: () => {
             void undoTitlesInParts(outcome.changeSetId, outcome.changed)
               .then((undone) => {
                 void cache.invalidateQueries({ queryKey: adminQueries.key });
-                notify.worked(sayCount('screens.adminArea.mediaPanel.count.undoneTitles', undone));
+                notify.worked(
+                  t('screens.adminArea.mediaPanel.count.undoneTitles', { count: undone }),
+                );
               })
               .catch((error: Error) => {
                 notify.failed(error.message);
@@ -1843,7 +1844,7 @@ const MediaPanel = ({
         await refreshTitle(target.mediaId, 'details');
         done += 1;
         notify.say(
-          say('screens.adminArea.mediaPanel.refreshingDoneOfCount', {
+          t('screens.adminArea.mediaPanel.refreshingDoneOfCount', {
             done: done.toLocaleString(),
             count: targets.length.toLocaleString(),
           }),
@@ -1887,7 +1888,7 @@ const MediaPanel = ({
     [
       {
         id: 'collection',
-        label: say('screens.adminArea.mediaPanel.addToACollection'),
+        label: t('screens.adminArea.mediaPanel.addToACollection'),
         icon: <Icon of={FolderPlusFilledIcon} size={15} />,
         onChoose: () => {
           setCollecting(
@@ -1918,7 +1919,7 @@ const MediaPanel = ({
         : [
             {
               id: 'merge',
-              label: say('screens.adminArea.mergeTitles.mergeIntoOneFilm'),
+              label: t('screens.adminArea.mergeTitles.mergeIntoOneFilm'),
               icon: <Icon of={CopyFilledIcon} size={15} />,
               onChoose: () => {
                 setMerging(filmsPicked);
@@ -1930,7 +1931,7 @@ const MediaPanel = ({
         : [
             {
               id: 'quick-match',
-              label: say('screens.adminArea.quickMatch.matchAutomatically'),
+              label: t('screens.adminArea.quickMatch.matchAutomatically'),
               icon: <Icon of={SearchFilledIcon} size={15} />,
               onChoose: () => {
                 setQuickMatching(unmatchedPicked);
@@ -1939,7 +1940,7 @@ const MediaPanel = ({
           ]),
       {
         id: 'lock',
-        label: say('screens.adminArea.mediaTitlePage.lockAllFields'),
+        label: t('screens.adminArea.mediaTitlePage.lockAllFields'),
         icon: <Icon of={LockFilledIcon} size={15} />,
         onChoose: () => {
           changePicked({ lockAll: true });
@@ -1947,7 +1948,7 @@ const MediaPanel = ({
       },
       {
         id: 'unlock',
-        label: say('screens.adminArea.mediaPanel.unlockAllFields'),
+        label: t('screens.adminArea.mediaPanel.unlockAllFields'),
         icon: <Icon of={UnlockFilledIcon} size={15} />,
         onChoose: () => {
           changePicked({ unlockAll: true });
@@ -1960,7 +1961,7 @@ const MediaPanel = ({
         : [
             {
               id: 'reencode',
-              label: say('screens.adminArea.mediaPanel.reEncodeSelected'),
+              label: t('screens.adminArea.mediaPanel.reEncodeSelected'),
               icon: <Icon of={TapeFilledIcon} size={15} />,
               onChoose: () => {
                 void filesOfPicked().then(onReencode);
@@ -1969,7 +1970,7 @@ const MediaPanel = ({
           ]),
       {
         id: 'rebuild',
-        label: say('screens.adminArea.mediaPanel.rebuildPreviews'),
+        label: t('screens.adminArea.mediaPanel.rebuildPreviews'),
         icon: <Icon of={RefreshCwFilledIcon} size={15} />,
         onChoose: () => {
           setAskingOfPicked('rebuild');
@@ -1977,7 +1978,7 @@ const MediaPanel = ({
       },
       {
         id: 'rename-to-pattern',
-        label: say('screens.adminArea.renameToPattern.renameToTheNamingPatternEllipsis'),
+        label: t('screens.adminArea.renameToPattern.renameToTheNamingPatternEllipsis'),
         icon: <Icon of={CursorTextFilledIcon} size={15} />,
         onChoose: () => {
           void filesOfPicked().then((files) => {
@@ -1990,13 +1991,13 @@ const MediaPanel = ({
         : [
             {
               id: 'move',
-              label: say('screens.adminArea.mediaPanel.moveToAnotherLibrary'),
+              label: t('screens.adminArea.mediaPanel.moveToAnotherLibrary'),
               icon: <Icon of={FolderArrowRightFilledIcon} size={15} />,
               onChoose: () => {
                 void filesOfPicked().then((files) => {
                   setMoving({
                     items: files,
-                    name: sayCount('common.count.selected', picked.size),
+                    name: t('common.count.selected', { count: picked.size }),
                     libraryId,
                   });
                 });
@@ -2009,7 +2010,7 @@ const MediaPanel = ({
       : [
           {
             id: 'delete',
-            label: say('common.delete'),
+            label: t('common.delete'),
             icon: <Icon of={BinFilledIcon} size={15} />,
             isDestructive: true,
             onChoose: () => {
@@ -2029,7 +2030,7 @@ const MediaPanel = ({
         }}
       >
         <Icon of={PenFilledIcon} size={14} />
-        {say('common.edit')}
+        {t('common.edit')}
       </Button>
       <Button
         variant="secondary"
@@ -2039,7 +2040,7 @@ const MediaPanel = ({
         }}
       >
         <Icon of={RefreshCwFilledIcon} size={14} />
-        {say('screens.adminArea.refreshTitleDialog.refresh')}
+        {t('screens.adminArea.refreshTitleDialog.refresh')}
       </Button>
       <Button
         variant="secondary"
@@ -2049,12 +2050,12 @@ const MediaPanel = ({
         }}
       >
         <Icon of={TagFilledIcon} size={14} />
-        {say('screens.adminArea.mediaPanel.addTags')}
+        {t('screens.adminArea.mediaPanel.addTags')}
       </Button>
       <ActionMenu
         size="sm"
         align="start"
-        label={say('common.more')}
+        label={t('common.more')}
         groups={moreForPicked.map((items) => ({ items }))}
       />
     </>
@@ -2087,7 +2088,7 @@ const MediaPanel = ({
   const listTools = (
     <span className="flex items-center gap-2">
       <ActionMenu
-        label={say('screens.adminArea.savedViews.savedViews')}
+        label={t('screens.adminArea.savedViews.savedViews')}
         size="sm"
         trigger={<Icon of={BookmarkIcon} size={15} />}
         groups={[
@@ -2108,7 +2109,7 @@ const MediaPanel = ({
             items: [
               {
                 id: 'save',
-                label: say('screens.adminArea.savedViews.saveThisView'),
+                label: t('screens.adminArea.savedViews.saveThisView'),
                 onChoose: () => {
                   setIsSavingView(true);
                 },
@@ -2121,7 +2122,7 @@ const MediaPanel = ({
                 {
                   items: viewsHere.map((view) => ({
                     id: `forget:${view.name}`,
-                    label: say('screens.adminArea.savedViews.forgetName', { name: view.name }),
+                    label: t('screens.adminArea.savedViews.forgetName', { name: view.name }),
                     onChoose: () => {
                       keepViews(savedViews.filter((one) => one !== view));
                     },
@@ -2131,21 +2132,21 @@ const MediaPanel = ({
         ]}
       />
       <FilterMenu
-        label={say('screens.adminArea.mediaPanel.filterTheTitles')}
+        label={t('screens.adminArea.mediaPanel.filterTheTitles')}
         hasLabel
         groups={filterGroups}
         selected={chosenFilters}
         onChange={setFilters}
       />
       <OptionMenu
-        label={say('screens.adminArea.mediaPanel.columns')}
+        label={t('screens.adminArea.mediaPanel.columns')}
         size="sm"
         triggerShape="icon"
         trigger={<Icon of={Columns3Icon} size={15} />}
         align="end"
         groups={[
           {
-            name: say('screens.adminArea.mediaPanel.columns'),
+            name: t('screens.adminArea.mediaPanel.columns'),
             options: HIDEABLE.map((id) => ({ id, label: columnNames[id] ?? id })),
             selectedIds: HIDEABLE.filter((id) => !hiddenColumns.includes(id)),
             onToggle: (id, isChosen) => {
@@ -2284,7 +2285,7 @@ const MediaPanel = ({
 
       <AddToCollectionDialog
         subject={collecting}
-        title={sayCount('common.count.titles', collecting?.length ?? 0)}
+        title={t('common.count.titles', { count: collecting?.length ?? 0 })}
         onClose={() => {
           setCollecting(null);
         }}
@@ -2320,18 +2321,22 @@ const MediaPanel = ({
         isOpen={askingOfPicked !== null}
         title={
           askingOfPicked === 'rebuild'
-            ? sayCount('screens.adminArea.mediaPanel.count.rebuildThePreviewsOfTitles', picked.size)
-            : sayCount('screens.adminArea.mediaPanel.count.updateTheDetailsOfTitles', picked.size)
+            ? t('screens.adminArea.mediaPanel.count.rebuildThePreviewsOfTitles', {
+                count: picked.size,
+              })
+            : t('screens.adminArea.mediaPanel.count.updateTheDetailsOfTitles', {
+                count: picked.size,
+              })
         }
         detail={
           askingOfPicked === 'rebuild'
-            ? say('screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown')
-            : say('screens.adminArea.refreshTitleDialog.updateDetailsDetail')
+            ? t('screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown')
+            : t('screens.adminArea.refreshTitleDialog.updateDetailsDetail')
         }
         confirmLabel={
           askingOfPicked === 'rebuild'
-            ? say('screens.adminArea.mediaPanel.rebuildPreviews')
-            : say('screens.adminArea.refreshTitleDialog.updateDetails')
+            ? t('screens.adminArea.mediaPanel.rebuildPreviews')
+            : t('screens.adminArea.refreshTitleDialog.updateDetails')
         }
         onClose={() => {
           setAskingOfPicked(null);
@@ -2353,11 +2358,11 @@ const MediaPanel = ({
 
       <ConfirmDialog
         isOpen={rebuildingSeries !== null}
-        title={say('screens.adminArea.mediaPanel.rebuildThePreviewsForTitle', {
+        title={t('screens.adminArea.mediaPanel.rebuildThePreviewsForTitle', {
           title: rebuildingSeries?.name ?? '',
         })}
-        detail={say('screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown')}
-        confirmLabel={say('screens.adminArea.mediaPanel.rebuildPreviews')}
+        detail={t('screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown')}
+        confirmLabel={t('screens.adminArea.mediaPanel.rebuildPreviews')}
         isDestructive
         onClose={() => {
           setRebuildingSeries(null);
@@ -2379,13 +2384,13 @@ const MediaPanel = ({
         isOpen={confirming !== null}
         title={
           confirming === null
-            ? say('screens.adminArea.mediaPanel.rebuildThePreviewsForThisTitle')
-            : say('screens.adminArea.mediaPanel.rebuildThePreviewsForTitle', {
+            ? t('screens.adminArea.mediaPanel.rebuildThePreviewsForThisTitle')
+            : t('screens.adminArea.mediaPanel.rebuildThePreviewsForTitle', {
                 title: confirming.title,
               })
         }
-        detail={say('screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown')}
-        confirmLabel={say('screens.adminArea.mediaPanel.rebuildPreviews')}
+        detail={t('screens.adminArea.mediaPanel.itsPreviewsAndThumbnailsAreThrown')}
+        confirmLabel={t('screens.adminArea.mediaPanel.rebuildPreviews')}
         isDestructive
         isBusy={rebuilding !== null}
         onClose={() => {
@@ -2407,22 +2412,22 @@ const MediaPanel = ({
           isOpen={condemned !== null}
           title={
             condemned?.isWholeSeries === true
-              ? say('screens.adminArea.mediaPanel.deleteEveryEpisodeOfName', {
+              ? t('screens.adminArea.mediaPanel.deleteEveryEpisodeOfName', {
                   name: condemned.name,
                 })
               : condemned === null
-                ? say('screens.adminArea.mediaPanel.deleteThisFile')
-                : say('common.deleteName', { name: condemned.name })
+                ? t('screens.adminArea.mediaPanel.deleteThisFile')
+                : t('common.deleteName', { name: condemned.name })
           }
           detail={
             condemned?.isWholeSeries === true
-              ? say('screens.adminArea.mediaPanel.everyEpisodesFileIsDeletedFrom')
-              : say('screens.adminArea.mediaPanel.theFileIsDeletedFromThe')
+              ? t('screens.adminArea.mediaPanel.everyEpisodesFileIsDeletedFrom')
+              : t('screens.adminArea.mediaPanel.theFileIsDeletedFromThe')
           }
           confirmLabel={
             condemned?.isWholeSeries === true
-              ? say('screens.adminArea.mediaPanel.deleteSeries')
-              : say('screens.adminArea.mediaPanel.deleteFile')
+              ? t('screens.adminArea.mediaPanel.deleteSeries')
+              : t('screens.adminArea.mediaPanel.deleteFile')
           }
           isDestructive
           isBusy={isDeleting}
@@ -2453,7 +2458,7 @@ const MediaPanel = ({
     openedId === null ? null : opened === null ? (
       openTitle.isError ? (
         <CouldNotRead
-          said={say('screens.adminArea.mediaPanel.theTitleCouldNotBeRead')}
+          said={t('screens.adminArea.mediaPanel.theTitleCouldNotBeRead')}
           why={openTitle.error.message}
           onTryAgain={() => {
             void openTitle.refetch();
@@ -2461,7 +2466,7 @@ const MediaPanel = ({
           isTryingAgain={openTitle.isFetching}
         />
       ) : (
-        <Spinner isCentered size="sm" label={say('common.loading')} />
+        <Spinner isCentered size="sm" label={t('common.loading')} />
       )
     ) : (
       <MediaTitlePage
@@ -2517,20 +2522,20 @@ const MediaPanel = ({
           }}
         >
           <PanelCard
-            title={say('common.media')}
+            title={t('common.media')}
             {...(freshness === undefined ? {} : { freshness })}
             isFlush
             below={
               <TabRow
-                label={say('screens.adminArea.mediaPanel.howToShowTheMedia')}
+                label={t('screens.adminArea.mediaPanel.howToShowTheMedia')}
                 tone="underlined"
                 size="sm"
                 value={view}
                 groups={[
                   {
                     items: [
-                      { id: 'titles', label: say('screens.adminArea.cataloguePanel.titles') },
-                      { id: 'folders', label: say('screens.adminArea.folderBrowser.folders') },
+                      { id: 'titles', label: t('screens.adminArea.cataloguePanel.titles') },
+                      { id: 'folders', label: t('screens.adminArea.folderBrowser.folders') },
                     ],
                   },
                 ]}
@@ -2541,16 +2546,16 @@ const MediaPanel = ({
                 <ScopedField
                   label={
                     view === 'folders'
-                      ? say('screens.adminArea.filesPanel.findAFileOrFolder')
-                      : say('screens.adminArea.mediaPanel.findAProgrammeOrFilm')
+                      ? t('screens.adminArea.filesPanel.findAFileOrFolder')
+                      : t('screens.adminArea.mediaPanel.findAProgrammeOrFilm')
                   }
                   isLabelHidden
                   placeholder={
                     view === 'folders'
                       ? folder === null
-                        ? say('screens.adminArea.filesPanel.findInEveryLibrary')
-                        : say('screens.adminArea.filesPanel.findInThisFolder')
-                      : say('common.findATitle')
+                        ? t('screens.adminArea.filesPanel.findInEveryLibrary')
+                        : t('screens.adminArea.filesPanel.findInThisFolder')
+                      : t('common.findATitle')
                   }
                   value={search}
                   onValueChange={setSearch}
@@ -2559,7 +2564,7 @@ const MediaPanel = ({
                       ? []
                       : [
                           {
-                            label: say('common.whichLibrary'),
+                            label: t('common.whichLibrary'),
                             options: librariesByPlace(tabs, faces.data ?? []).map((one) => {
                               const count = toFix.get(one.library.id) ?? 0;
 
@@ -2568,13 +2573,10 @@ const MediaPanel = ({
                                 label:
                                   count === 0
                                     ? one.library.name
-                                    : sayCount(
-                                        'screens.adminArea.mediaPanel.count.nameToFix',
+                                    : t('screens.adminArea.mediaPanel.count.nameToFix', {
+                                        name: one.library.name,
                                         count,
-                                        {
-                                          name: one.library.name,
-                                        },
-                                      ),
+                                      }),
                                 group: one.group,
                               };
                             }),
@@ -2587,28 +2589,28 @@ const MediaPanel = ({
                 />
                 {view === 'titles' && asked.libraryId !== '' ? (
                   <ActionMenu
-                    label={say('screens.adminArea.mediaPanel.moreForTheMedia')}
+                    label={t('screens.adminArea.mediaPanel.moreForTheMedia')}
                     size="sm"
                     groups={[
                       {
                         items: [
                           {
                             id: 'words',
-                            label: say('screens.adminArea.wordsManager.genresAndTags'),
+                            label: t('screens.adminArea.wordsManager.genresAndTags'),
                             onChoose: () => {
                               setIsManagingWords(true);
                             },
                           },
                           {
                             id: 'import',
-                            label: say('screens.adminArea.importSheet.importASpreadsheet'),
+                            label: t('screens.adminArea.importSheet.importASpreadsheet'),
                             onChoose: () => {
                               setIsImporting(true);
                             },
                           },
                           {
                             id: 'export',
-                            label: say('screens.adminArea.mediaPanel.exportAsASpreadsheet'),
+                            label: t('screens.adminArea.mediaPanel.exportAsASpreadsheet'),
                             onChoose: () => {
                               window.location.assign(
                                 `/api/admin/titles/export${searchOfTitleList(asked)}`,
@@ -2620,9 +2622,9 @@ const MediaPanel = ({
                             : [
                                 {
                                   id: 'orphans',
-                                  label: sayCount(
+                                  label: t(
                                     'screens.adminArea.mediaPanel.count.editsWithoutATitle',
-                                    orphanCount,
+                                    { count: orphanCount },
                                   ),
                                   onChoose: () => {
                                     setIsSeeingOrphans(true);
@@ -2658,25 +2660,24 @@ const MediaPanel = ({
               <Tabs value={libraryId} onValueChange={setChosenLibrary}>
                 {isUnreachable ? (
                   <p className="p-5 text-sm text-text-muted">
-                    {say('screens.adminArea.mediaPanel.theLibrariesCouldNotBeRead')}
+                    {t('screens.adminArea.mediaPanel.theLibrariesCouldNotBeRead')}
                   </p>
                 ) : tabs.length === 0 && stillReading.libraries ? (
-                  <Spinner isCentered label={say('common.readingTheLibraries')} size="sm" />
+                  <Spinner isCentered label={t('common.readingTheLibraries')} size="sm" />
                 ) : tabs.length === 0 ? (
                   <p className="p-5 text-sm text-text-muted">
-                    {say('screens.adminArea.mediaPanel.thereIsNoLibraryYetAdd')}
+                    {t('screens.adminArea.mediaPanel.thereIsNoLibraryYetAdd')}
                   </p>
                 ) : (
                   <>
                     <ConfirmDialog
                       isOpen={pickedToDelete !== null}
                       isDestructive
-                      title={sayCount(
-                        'screens.adminArea.mediaPanel.count.deleteCountFiles',
-                        pickedToDelete?.length ?? 0,
-                      )}
-                      detail={say('screens.adminArea.mediaPanel.theFilesAreDeletedFromTheDisk')}
-                      confirmLabel={say('common.delete')}
+                      title={t('screens.adminArea.mediaPanel.count.deleteCountFiles', {
+                        count: pickedToDelete?.length ?? 0,
+                      })}
+                      detail={t('screens.adminArea.mediaPanel.theFilesAreDeletedFromTheDisk')}
+                      confirmLabel={t('common.delete')}
                       onClose={() => {
                         setPickedToDelete(null);
                       }}
@@ -2704,7 +2705,7 @@ const MediaPanel = ({
                         </SelectionBar>
                       ) : (
                         <SegmentedRow
-                          label={say('screens.adminArea.mediaPanel.whichTitles')}
+                          label={t('screens.adminArea.mediaPanel.whichTitles')}
                           size="sm"
                           tone="accent"
                           items={
@@ -2712,49 +2713,44 @@ const MediaPanel = ({
                               ? [
                                   {
                                     id: 'all',
-                                    label: sayCount(
-                                      'screens.adminArea.mediaPanel.count.allTitles',
-                                      shelved.length,
-                                    ),
+                                    label: t('screens.adminArea.mediaPanel.count.allTitles', {
+                                      count: shelved.length,
+                                    }),
                                   },
                                   ...(shelfAudiobooks.length === 0
                                     ? []
                                     : [
                                         {
                                           id: 'matched',
-                                          label: sayCount(
-                                            'screens.adminArea.mediaPanel.count.matched',
-                                            matchCounts.matched,
-                                          ),
+                                          label: t('screens.adminArea.mediaPanel.count.matched', {
+                                            count: matchCounts.matched,
+                                          }),
                                         },
                                         {
                                           id: 'review',
-                                          label: sayCount(
+                                          label: t(
                                             'screens.adminArea.mediaPanel.count.needsALook',
-                                            matchCounts.review,
+                                            { count: matchCounts.review },
                                           ),
                                         },
                                         {
                                           id: 'unmatched',
-                                          label: sayCount(
-                                            'screens.adminArea.mediaPanel.count.unmatched',
-                                            matchCounts.unmatched,
-                                          ),
+                                          label: t('screens.adminArea.mediaPanel.count.unmatched', {
+                                            count: matchCounts.unmatched,
+                                          }),
                                         },
                                       ]),
                                   {
                                     id: 'look',
-                                    label: sayCount(
-                                      'screens.adminArea.mediaPanel.count.noCover',
-                                      looking,
-                                    ),
+                                    label: t('screens.adminArea.mediaPanel.count.noCover', {
+                                      count: looking,
+                                    }),
                                   },
                                   {
                                     id: 'unreadable',
-                                    label: sayCount(
-                                      'screens.adminArea.mediaPanel.count.unreadable',
-                                      shelfUnreadable.length,
-                                    ),
+                                    label: t('screens.adminArea.mediaPanel.count.unreadable', {
+                                      count: shelfUnreadable.length,
+                                    }),
                                   },
                                 ]
                               : SHOWING.map((item) => ({
@@ -2789,7 +2785,7 @@ const MediaPanel = ({
                             readFilesAgain(unreadableHere.map((file) => file.path));
                           }}
                         >
-                          {say('screens.adminArea.mediaPanel.readAllAgain')}
+                          {t('screens.adminArea.mediaPanel.readAllAgain')}
                           <Icon of={RefreshCwFilledIcon} size={15} />
                         </Button>
                       )}
@@ -2806,7 +2802,7 @@ const MediaPanel = ({
                             );
                           }}
                         >
-                          {say('screens.adminArea.quickMatch.matchAutomatically')}
+                          {t('screens.adminArea.quickMatch.matchAutomatically')}
                           <Icon of={SearchFilledIcon} size={15} />
                         </Button>
                       )}
@@ -2835,10 +2831,10 @@ const MediaPanel = ({
                               ? stillReading.books
                               : stillReading.files
                         ) ? (
-                          <Spinner isCentered label={say('common.readingTheLibraries')} size="sm" />
+                          <Spinner isCentered label={t('common.readingTheLibraries')} size="sm" />
                         ) : library.kind === 'music' || isBookKind(library.kind) ? (
                           <ShelfTable
-                            label={say('screens.adminArea.mediaPanel.everythingInName', {
+                            label={t('screens.adminArea.mediaPanel.everythingInName', {
                               name: library.name,
                             })}
                             items={library.id === libraryId ? shelfShown : []}
@@ -2852,10 +2848,10 @@ const MediaPanel = ({
                             }}
                           />
                         ) : library.id === libraryId && pages.isPending ? (
-                          <Spinner isCentered label={say('common.readingTheLibraries')} size="sm" />
+                          <Spinner isCentered label={t('common.readingTheLibraries')} size="sm" />
                         ) : (
                           <DataTable
-                            label={say('screens.adminArea.mediaPanel.everythingInName', {
+                            label={t('screens.adminArea.mediaPanel.everythingInName', {
                               name: library.name,
                             })}
                             columns={columns}

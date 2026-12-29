@@ -17,7 +17,7 @@ import { theColours } from '@ValenceMobile/theme/theColours';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import type { AFloatingCardProps } from './AFloatingCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CARD_MARGIN = 10;
 
@@ -156,7 +156,7 @@ const AFloatingCard = ({
               {title}
             </Words>
           </View>
-          <AGlassCircle of={X} label={say('common.close')} onPress={onClose} />
+          <AGlassCircle of={X} label={t('common.close')} onPress={onClose} />
         </View>
 
         {children}

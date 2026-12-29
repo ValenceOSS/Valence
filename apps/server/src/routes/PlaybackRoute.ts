@@ -1,5 +1,5 @@
 import { KeptCopySchema } from '@ValenceContracts/schemas/KeptCopy';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { createRoute, z } from '@hono/zod-openapi';
 import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
 import {
@@ -100,7 +100,7 @@ const StartResponse = z
     delivery: DeliverySchema,
     mode: z.enum(PLAYBACK_MODES),
     plan: PlaybackPlanSchema,
-    warnings: z.array(SaidSchema),
+    warnings: z.array(MessageSchema),
     reuse: TranscodeReuseSchema.nullable(),
     keptCopies: z.array(KeptCopySchema).default([]),
     playsEpisodesGapless: z

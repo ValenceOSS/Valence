@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { LibraryKindSchema } from './Library';
 import { SetupLinkLifetimeSchema } from './SetupLink';
 
@@ -107,7 +107,7 @@ const CreatedImportLibrarySchema = z.object({
   sourcePath: z.string(),
   libraryId: z.string().nullable(),
   jobId: z.string().nullable(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
 });
 
 const CreatedImportLibrariesSchema = z.object({
@@ -143,7 +143,7 @@ const MediaImportReportPersonSchema = z.object({
   isAdministrator: z.boolean(),
   isDisabled: z.boolean(),
   isYou: z.boolean(),
-  skipped: SaidSchema.nullable(),
+  skipped: MessageSchema.nullable(),
   watched: z.number().int().nonnegative(),
   resumes: z.number().int().nonnegative(),
   plays: z.number().int().nonnegative(),
@@ -160,7 +160,7 @@ const MediaImportUnmatchedSchema = z.object({
   title: z.string(),
   year: z.number().int().nullable(),
   kind: z.enum(MEDIA_IMPORT_UNMATCHED_KINDS),
-  reason: SaidSchema,
+  reason: MessageSchema,
 });
 
 const MediaImportReportSchema = z.object({
@@ -169,12 +169,12 @@ const MediaImportReportSchema = z.object({
   people: z.array(MediaImportReportPersonSchema),
   unmatched: z.array(MediaImportUnmatchedSchema),
   unmatchedTotal: z.number().int().nonnegative(),
-  notBroughtAcross: z.array(SaidSchema),
+  notBroughtAcross: z.array(MessageSchema),
   written: MediaImportCountsSchema.nullable().default(null),
 });
 
 const MediaImportProgressSchema = z.object({
-  phase: SaidSchema,
+  phase: MessageSchema,
   processed: z.number().nonnegative(),
   total: z.number().nonnegative(),
 });
@@ -184,7 +184,7 @@ const MediaImportRunSchema = z.object({
   sourceId: z.string(),
   state: MediaImportRunStateSchema,
   report: MediaImportReportSchema.nullable(),
-  failure: SaidSchema.nullable(),
+  failure: MessageSchema.nullable(),
   progress: MediaImportProgressSchema.nullable(),
   createdAt: z.string(),
   startedAt: z.string().nullable(),

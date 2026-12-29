@@ -18,11 +18,11 @@ import { Grid2x2 as CardsIcon, Table as TableIcon } from '@keyline-icons/react';
 import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
 import type { ActivityPanelProps } from './ActivityPanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LAYOUTS = [
-  { id: 'table', label: say('screens.adminArea.activityPanel.showAsATable'), glyph: TableIcon },
-  { id: 'cards', label: say('screens.adminArea.activityPanel.showAsCards'), glyph: CardsIcon },
+  { id: 'table', label: t('screens.adminArea.activityPanel.showAsATable'), glyph: TableIcon },
+  { id: 'cards', label: t('screens.adminArea.activityPanel.showAsCards'), glyph: CardsIcon },
 ] as const;
 
 const CARD_SIZE_KEY = 'valence.sessionCardSize';
@@ -65,7 +65,7 @@ const ActivityPanel = ({
 
   return (
     <Card
-      title={say('common.sessions')}
+      title={t('common.sessions')}
       padding={layout === 'table' ? 'none' : 'md'}
       {...(layout === 'cards' ? { look: 'plain' as const } : {})}
       actions={
@@ -80,7 +80,7 @@ const ActivityPanel = ({
             />
           ) : null}
           <ToggleGroup
-            label={say('screens.adminArea.activityPanel.showSessionsAs')}
+            label={t('screens.adminArea.activityPanel.showSessionsAs')}
             size="sm"
             value={layout}
             onValueChange={(id) => {
@@ -100,7 +100,7 @@ const ActivityPanel = ({
       }
     >
       {isReading ? (
-        <Spinner center="area" size="sm" label={say('common.loading')} />
+        <Spinner center="area" size="sm" label={t('common.loading')} />
       ) : layout === 'table' ? (
         <SessionTable
           sessions={sessions}
@@ -142,13 +142,13 @@ const ActivityPanel = ({
         }}
       />
       <AlertDialog
-        title={say('common.signThisDeviceOut')}
+        title={t('common.signThisDeviceOut')}
         detail={
           signingOut === null
             ? ''
-            : say('common.nameWillBeSignedOutAnd', { name: namesOfSession(signingOut).device })
+            : t('common.nameWillBeSignedOutAnd', { name: namesOfSession(signingOut).device })
         }
-        confirmLabel={say('common.signItOut')}
+        confirmLabel={t('common.signItOut')}
         destructive
         open={signingOut !== null}
         onOpenChange={(open) => {

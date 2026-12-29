@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { anInstallPreview } from '@ValenceClient/testing/anInstallPreview';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { InstallReviewDialog } from './InstallReviewDialog';
 
 const installPlugin = vi.hoisted(() => vi.fn());
@@ -125,7 +125,7 @@ describe('InstallReviewDialog', () => {
 
   it('says when a plugin calls itself suitable for children, and not otherwise', () => {
     const preview = anInstallPreview();
-    const title = say('screens.pluginsPanel.installReviewDialog.suitableForChildren');
+    const title = t('screens.pluginsPanel.installReviewDialog.suitableForChildren');
     const { unmount } = renderInAnAddress(
       <InstallReviewDialog preview={preview} onClose={vi.fn()} onInstalled={vi.fn()} />,
     );

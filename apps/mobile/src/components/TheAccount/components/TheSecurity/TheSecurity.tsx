@@ -8,7 +8,7 @@ import { listPasskeys } from '@ValenceClient/session/auth';
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
 import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
 import { PASSKEYS } from '@ValenceMobile/components/TheAccount/PASSKEYS';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { TheSecurityProps } from './TheSecurity.types';
 
 const API_KEYS = ['account', 'apiKeys'] as const;
@@ -34,18 +34,18 @@ const TheSecurity = ({ onOpen }: TheSecurityProps) => {
 
   return (
     <>
-      <AGroup title={say('common.signingIn')}>
+      <AGroup title={t('common.signingIn')}>
         <AnAccountRow
           icon={ShieldCheck}
-          says={say('common.twoStepSignIn')}
-          value={who.data?.twoFactorEnabled === true ? say('common.on') : say('common.off')}
+          says={t('common.twoStepSignIn')}
+          value={who.data?.twoFactorEnabled === true ? t('common.on') : t('common.off')}
           onPress={() => {
             onOpen('twoFactor');
           }}
         />
         <AnAccountRow
           icon={KeyRound}
-          says={say('common.passkeys')}
+          says={t('common.passkeys')}
           {...(passkeyCount === 0 ? {} : { value: passkeyCount.toString() })}
           onPress={() => {
             onOpen('passkeys');
@@ -57,7 +57,7 @@ const TheSecurity = ({ onOpen }: TheSecurityProps) => {
         <AGroup>
           <AnAccountRow
             icon={CodeXml}
-            says={say('screens.accountArea.aPIKeys')}
+            says={t('screens.accountArea.aPIKeys')}
             {...(keyCount === 0 ? {} : { value: keyCount.toString() })}
             onPress={() => {
               onOpen('apiKeys');
@@ -67,7 +67,7 @@ const TheSecurity = ({ onOpen }: TheSecurityProps) => {
       )}
 
       {plugins.length === 0 ? null : (
-        <AGroup title={say('screens.appPasswordsPanel.appPasswords')}>
+        <AGroup title={t('screens.appPasswordsPanel.appPasswords')}>
           {plugins.map((plugin) => (
             <AnAccountRow
               key={plugin.pluginId}

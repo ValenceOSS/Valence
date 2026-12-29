@@ -17,7 +17,7 @@ import { cn } from '@ValenceLabs/core/functions/cn';
 import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowColumns';
 import { SONG_SEPARATOR } from '@ValenceScreens/components/TrackList/SONG_SEPARATOR';
 import type { MissingSongRowProps } from './MissingSongRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A song a playlist holds that the library does not have yet, drawn in its place among the songs
@@ -108,7 +108,7 @@ const MissingSongRow = ({
 
           <span className="truncate text-[0.8125rem] text-muted">
             {onArtist === undefined ? (
-              say('common.artistNotInYourLibrary', { artist })
+              t('common.artistNotInYourLibrary', { artist })
             ) : (
               <Sentence
                 words="common.artistNotInYourLibrary"
@@ -153,7 +153,7 @@ const MissingSongRow = ({
 
       <span className="flex justify-end">
         {isRequested ? (
-          <span className="text-[0.8125rem] text-muted">{say('common.requested')}</span>
+          <span className="text-[0.8125rem] text-muted">{t('common.requested')}</span>
         ) : onChoose === undefined ? null : (
           <Button
             variant="secondary"
@@ -161,13 +161,13 @@ const MissingSongRow = ({
             shape="pill"
             aria-label={
               asksForTheSong
-                ? say('common.requestTitle', { title })
-                : say('common.requestTheAlbumTitleIsOn', { title })
+                ? t('common.requestTitle', { title })
+                : t('common.requestTheAlbumTitleIsOn', { title })
             }
             tooltip={false}
             onClick={onChoose}
           >
-            {say('common.request')}
+            {t('common.request')}
             <Icon of={DownloadIcon} size={14} />
           </Button>
         )}
@@ -181,7 +181,7 @@ const MissingSongRow = ({
         <span />
       ) : (
         <GroupedMenu
-          label={say('common.moreForTitle', { title })}
+          label={t('common.moreForTitle', { title })}
           icon={MoreHorizontalIcon}
           shape="pill"
           className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100"
@@ -193,7 +193,7 @@ const MissingSongRow = ({
                   : [
                       {
                         id: 'find',
-                        label: say('common.findInLibrary'),
+                        label: t('common.findInLibrary'),
                         icon: SearchIcon,
                         onChoose: onFind,
                       },
@@ -203,7 +203,7 @@ const MissingSongRow = ({
                   : [
                       {
                         id: 'remove',
-                        label: say('common.removeFromThisPlaylist'),
+                        label: t('common.removeFromThisPlaylist'),
                         icon: BinFilledIcon,
                         onChoose: onRemove,
                       },
@@ -213,7 +213,7 @@ const MissingSongRow = ({
                   : [
                       {
                         id: 'block',
-                        label: say('screens.missingSongRow.doNotSuggestArtist', { artist }),
+                        label: t('screens.missingSongRow.doNotSuggestArtist', { artist }),
                         icon: BanIcon,
                         onChoose: onBlock,
                       },

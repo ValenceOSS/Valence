@@ -24,7 +24,7 @@ import { collapseToShows } from '@ValenceCore/functions/collapseToShows';
 import { AGE_RATED_LIBRARY_KINDS } from '@ValenceContracts/constants/AGE_RATED_LIBRARY_KINDS';
 import { TitlePoster } from './components/TitlePoster/TitlePoster';
 import type { ProfileTitlesProps } from './ProfileTitles.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SEARCH_SETTLES_MS = 250;
 
@@ -132,12 +132,12 @@ const ProfileTitles = ({
       <Card padding="none">
         <div className="flex flex-col divide-y divide-border">
           <div className="px-5 py-4">
-            <Field label={say('common.findATitle')} hideLabel>
+            <Field label={t('common.findATitle')} hideLabel>
               <Input
                 type="search"
                 size="sm"
                 shape="pill"
-                placeholder={say('common.findATitle')}
+                placeholder={t('common.findATitle')}
                 icon={SearchFilledIcon}
                 autoComplete="off"
                 value={typed}
@@ -159,13 +159,13 @@ const ProfileTitles = ({
             </div>
           ) : isFinding ? (
             <div className="px-5 py-4">
-              <Spinner size="sm" label={say('common.loading')} />
+              <Spinner size="sm" label={t('common.loading')} />
             </div>
           ) : offered.length === 0 ? (
-            <p className="px-5 py-4 text-sm text-muted">{say('common.nothingMatchesThat')}</p>
+            <p className="px-5 py-4 text-sm text-muted">{t('common.nothingMatchesThat')}</p>
           ) : (
             <ul
-              aria-label={say('common.findATitle')}
+              aria-label={t('common.findATitle')}
               className="flex flex-col divide-y divide-border"
             >
               {offered.map(({ subject, media }) => (
@@ -178,10 +178,10 @@ const ProfileTitles = ({
                     </span>
                     <span className="truncate text-xs text-muted">
                       {[
-                        subject.kind === 'series' ? say('common.wholeSeries') : null,
+                        subject.kind === 'series' ? t('common.wholeSeries') : null,
                         (media.certification ?? '') === ''
-                          ? say('screens.adminArea.contentRatingField.noRating')
-                          : say('core.ageRating.rated', { rating: media.certification ?? '' }),
+                          ? t('screens.adminArea.contentRatingField.noRating')
+                          : t('core.ageRating.rated', { rating: media.certification ?? '' }),
                         media.year === null ? null : `${media.year}`,
                       ]
                         .filter((part) => part !== null)
@@ -196,10 +196,10 @@ const ProfileTitles = ({
                     icon={isBlocking ? BanFilledIcon : CircleCheckFilledIcon}
                     aria-label={
                       isBlocking
-                        ? say('screens.adminArea.linkedServersPanel.blockName', {
+                        ? t('screens.adminArea.linkedServersPanel.blockName', {
                             name: subject.title,
                           })
-                        : say('screens.householdProfiles.allowTitle', { title: subject.title })
+                        : t('screens.householdProfiles.allowTitle', { title: subject.title })
                     }
                     disabled={changing !== null}
                     onClick={() => {
@@ -208,7 +208,7 @@ const ProfileTitles = ({
                       });
                     }}
                   >
-                    {isBlocking ? say('common.block') : say('screens.decideForSomebody.allow')}
+                    {isBlocking ? t('common.block') : t('screens.decideForSomebody.allow')}
                   </Button>
                 </li>
               ))}
@@ -222,7 +222,7 @@ const ProfileTitles = ({
           <div className="px-5 py-4">
             <ErrorState
               size="compact"
-              title={say('screens.householdProfiles.namesTitlesCouldNotBeRead', {
+              title={t('screens.householdProfiles.namesTitlesCouldNotBeRead', {
                 name: profile.name,
               })}
               tryingAgain={held.isFetching}
@@ -233,11 +233,11 @@ const ProfileTitles = ({
           </div>
         ) : held.data === undefined ? (
           <div className="px-5 py-4">
-            <Spinner size="sm" label={say('common.loading')} />
+            <Spinner size="sm" label={t('common.loading')} />
           </div>
         ) : these.length === 0 ? (
           <p className="px-5 py-4 text-sm text-muted">
-            {say(
+            {t(
               isBlocking
                 ? 'phone.theAccount.parentalControls.nothingIsBlockedForName'
                 : 'phone.theAccount.parentalControls.nothingIsAllowedForName',
@@ -246,7 +246,7 @@ const ProfileTitles = ({
           </p>
         ) : (
           <ul
-            aria-label={say(
+            aria-label={t(
               isBlocking
                 ? 'phone.theAccount.parentalControls.blockedTitles'
                 : 'phone.theAccount.parentalControls.allowedTitles',
@@ -265,7 +265,7 @@ const ProfileTitles = ({
                     {exception.title}
                   </span>
                   {exception.kind === 'series' ? (
-                    <span className="truncate text-xs text-muted">{say('common.wholeSeries')}</span>
+                    <span className="truncate text-xs text-muted">{t('common.wholeSeries')}</span>
                   ) : null}
                 </span>
 
@@ -275,7 +275,7 @@ const ProfileTitles = ({
                   icon={BinFilledIcon}
                   tooltip={false}
                   className="text-error"
-                  label={say('common.forgetName', { name: exception.title })}
+                  label={t('common.forgetName', { name: exception.title })}
                   disabled={changing === exception.subjectId}
                   onClick={() => {
                     onChanging(() => {

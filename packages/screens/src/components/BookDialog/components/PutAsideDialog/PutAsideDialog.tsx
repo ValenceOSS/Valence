@@ -9,7 +9,7 @@ import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { TextArea } from '@ValenceLabs/core/components/TextArea/TextArea';
 import { BOOK_STANDING_NOTE_MOST } from '@ValenceContracts/schemas/BookStanding';
 import type { PutAsideDialogProps } from './PutAsideDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks before putting a book aside unfinished: a note, if any, of why or for when, kept with it.
@@ -32,7 +32,7 @@ const PutAsideDialog = ({ title, isOpen, onClose, onPutAside }: PutAsideDialogPr
 
   return (
     <Dialog
-      label={say('screens.bookDialog.putAsideTitle', { title })}
+      label={t('screens.bookDialog.putAsideTitle', { title })}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -41,14 +41,14 @@ const PutAsideDialog = ({ title, isOpen, onClose, onPutAside }: PutAsideDialogPr
       }}
     >
       <DialogHeader compact>
-        <DialogTitle>{say('screens.bookDialog.putAsideTitle', { title })}</DialogTitle>
-        <DialogSubtitle>{say('screens.bookDialog.putAsideDetail')}</DialogSubtitle>
+        <DialogTitle>{t('screens.bookDialog.putAsideTitle', { title })}</DialogTitle>
+        <DialogSubtitle>{t('screens.bookDialog.putAsideDetail')}</DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
-        <Field label={say('screens.adminArea.titleDetails.note')}>
+        <Field label={t('screens.adminArea.titleDetails.note')}>
           <TextArea
-            placeholder={say('screens.bookDialog.putAsideNoteExample')}
+            placeholder={t('screens.bookDialog.putAsideNoteExample')}
             value={note}
             onChange={(event) => {
               setNote(event.target.value.slice(0, BOOK_STANDING_NOTE_MOST));
@@ -60,9 +60,9 @@ const PutAsideDialog = ({ title, isOpen, onClose, onPutAside }: PutAsideDialogPr
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
-          label: say('screens.bookDialog.pauseForLater'),
+          label: t('screens.bookDialog.pauseForLater'),
           onChoose: () => {
             onPutAside(note.trim() === '' ? null : note.trim());
           },
