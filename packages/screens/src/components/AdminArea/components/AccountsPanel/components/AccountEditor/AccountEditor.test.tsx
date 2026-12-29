@@ -373,8 +373,8 @@ describe('AccountEditor', () => {
     expect(within(theList()).queryByRole('button', { name: 'Unban' })).not.toBeInTheDocument();
   });
 
-  it('offers neither banning nor letting back in on an account out of reach', () => {
-    draw({ isOutOfReach: true });
+  it.each([false, true])('offers neither on an account out of reach, banned: %s', (isBanned) => {
+    draw({ account: anAccount({ isBanned }), isOutOfReach: true });
 
     expect(within(theList()).queryByRole('button', { name: 'Ban' })).not.toBeInTheDocument();
     expect(within(theList()).queryByRole('button', { name: 'Unban' })).not.toBeInTheDocument();

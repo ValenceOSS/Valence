@@ -428,6 +428,19 @@ describe('AccountsPanel', () => {
       expect(screen.getByRole('menuitem', { name: /Delete account/ })).toBeInTheDocument();
     });
 
+    it('does not offer to unban a banned account out of reach', async () => {
+      reach.outOfReach = ['usr_1'];
+      accountMocks.fetchAccounts.mockResolvedValue([account({ isBanned: true })]);
+
+      const user = userEvent.setup({ delay: null });
+      renderInAnAddress(<AccountsPanel />);
+
+      await user.click(await screen.findByRole('button', { name: 'Actions for Dan' }));
+
+      expect(await screen.findByRole('menuitem', { name: /Edit account/ })).toBeInTheDocument();
+      expect(screen.queryByRole('menuitem', { name: /^(Ban|Unban)/ })).not.toBeInTheDocument();
+    });
+
     it('tells the editor whether the account it opened is out of reach', async () => {
       reach.outOfReach = ['usr_1'];
 
