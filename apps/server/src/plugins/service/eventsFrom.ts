@@ -131,7 +131,7 @@ const eventsFrom = (
           topic: 'requests.available',
           occurredAt: at,
           accountId: occurrence.data.accountId,
-          profileId: null,
+          profileId: occurrence.data.profileId,
           mediaId: occurrence.data.mediaId,
           positionSeconds: null,
           durationSeconds: null,

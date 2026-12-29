@@ -86,7 +86,7 @@ import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
 import { useTheWait } from '@ValenceMobile/components/Watching/useTheWait';
 import { TheAudioAndSubtitles } from '@ValenceMobile/components/Watching/components/TheAudioAndSubtitles/TheAudioAndSubtitles';
 import { TheSubtitleSearch } from '@ValenceMobile/components/Watching/components/TheSubtitleSearch/TheSubtitleSearch';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { useMayFindSubtitles } from '@ValenceClient/session/useMayFindSubtitles';
 import { TheSpeed } from '@ValenceMobile/components/Watching/components/TheSpeed/TheSpeed';
 import { TheEpisodes } from '@ValenceMobile/components/Watching/components/TheEpisodes/TheEpisodes';
 import { TheStats } from '@ValenceMobile/components/Watching/components/TheStats/TheStats';
@@ -424,7 +424,7 @@ const Watching = ({
   const [heard, setHeard] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const isKept = kept !== undefined;
-  const mayFindSubtitles = useWhatIMayDo().may('media.override') && !isKept;
+  const mayFindSubtitles = useMayFindSubtitles() && !isKept;
   const { maxQuality: qualityLimit } = useQualityLimit();
   const frames = useQuery({
     queryKey: ['playback', 'trickplay', mediaId],

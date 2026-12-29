@@ -96,6 +96,10 @@ const createMemoryPlaybackService = (
         audioStreamIndex === undefined ? audioLanguage : undefined,
         null,
       ),
+      null,
+      null,
+      null,
+      audioStreamIndex,
     );
     const sessionId =
       audioStreamIndex === undefined

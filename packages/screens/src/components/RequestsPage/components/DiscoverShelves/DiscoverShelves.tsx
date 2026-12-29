@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef } from 'react';
+import { Fragment, useLayoutEffect, useRef } from 'react';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { useShell } from '@ValenceClient/shell/useShell';
 import { isOnItsFirstTry } from '@ValenceClient/query/isOnItsFirstTry';
@@ -75,11 +75,11 @@ const DiscoverShelves = ({
   const { holdTheScreen } = useShell();
   const holds = useRef(holdTheScreen);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     holds.current = holdTheScreen;
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     holds.current(isReading);
 
     return () => {

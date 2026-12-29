@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
+import type { Transition } from 'motion/react';
 import { WordReveal } from '@ValenceLabs/core/components/WordReveal/WordReveal';
 import { BrandLogo } from '@ValenceScreens/components/BrandLogo/BrandLogo';
 import { StackingMark } from '@ValenceLabs/core/components/StackingMark/StackingMark';
@@ -25,11 +26,22 @@ const LOOKS = {
 
 const LANDS_BY_MS = 1600;
 
+const DIMS_IN_FLIGHT = { opacity: [1, 0.4, 1] };
+
+const BRIGHTENS: Transition = {
+  duration: 0.65,
+  times: [0, 0.25, 1],
+  ease: 'easeInOut',
+};
+
 /**
  * The mark at the start of the bar, and the name beside it — the server's own, where an administrator
  * gave it a name and a logo in place of Valence's. The mark flies here from whatever screen
  * held it while the app was getting ready; only once it has landed does the name write itself in, the
  * space for it springing open from the mark and each letter rising into place after the one before.
+ * It arrives already stacked, having been seen stacking there, and dims as it sets off and brightens
+ * as it lands. That is done here rather than by the fade a shared element has of its own, which stops
+ * partway when the page is drawn again mid-flight and leaves the mark dim until it snaps bright.
  * Where the mark had nowhere to fly from, the name follows as soon as the bar is up. Once written it
  * stays, and for somebody who asked for less motion it is simply there. Once landed the mark leaves
  * the place it travels under, so moving between pages never sends it flying again.
@@ -43,12 +55,13 @@ const BrandMark = ({ hasMark, marksPlace, size = 'md' }: BrandMarkProps) => {
   const look = LOOKS[size];
   const isStill = useReducedMotionConfig() === true;
   const [hasLanded, setHasLanded] = useState(isStill);
+  const [isHandedOver] = useState(!hasMark);
   const isFlyingRef = useRef(false);
   const brand = useQuery(appearanceQueries.appearance()).data?.brand;
   const word = brand?.name ?? say('common.valence');
   const mark =
     (brand?.logo ?? null) === null ? (
-      <StackingMark className={look.cap} />
+      <StackingMark isStacked={isHandedOver} className={look.cap} />
     ) : (
       <BrandLogo logo={brand?.logo ?? null} size={look.mark} />
     );
@@ -84,6 +97,7 @@ const BrandMark = ({ hasMark, marksPlace, size = 'md' }: BrandMarkProps) => {
       {hasMark ? (
         <motion.span
           {...(hasLanded ? {} : { layoutId: marksPlace })}
+          layoutCrossfade={false}
           transition={{ layout: isStill ? stillTransition : liquidSpring }}
           onLayoutAnimationStart={() => {
             isFlyingRef.current = true;
@@ -94,7 +108,14 @@ const BrandMark = ({ hasMark, marksPlace, size = 'md' }: BrandMarkProps) => {
           }}
           className="flex items-center"
         >
-          {mark}
+          <motion.span
+            {...(isHandedOver && !isStill
+              ? { animate: DIMS_IN_FLIGHT, transition: BRIGHTENS }
+              : {})}
+            className="flex items-center"
+          >
+            {mark}
+          </motion.span>
         </motion.span>
       ) : (
         <span aria-hidden className="flex items-center opacity-0">

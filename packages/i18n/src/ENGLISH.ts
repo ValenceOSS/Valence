@@ -68,7 +68,7 @@ const ENGLISH = {
   'client.admin.describePermissionDetail.everyPermissionIncludingOnesAddedIn':
     'Every permission, including ones added in future updates.',
   'client.admin.describePermissionDetail.fixWrongMatchesEditMetadataChoose':
-    'Fix wrong matches, edit metadata, choose artwork and rescan titles.',
+    'Fix wrong matches, edit metadata and chapter titles, choose artwork and rescan titles.',
   'client.admin.describePermissionDetail.installSetUpAndRemovePlugins':
     'Install, set up and remove plugins.',
   'client.admin.describePermissionDetail.inviteSomeoneNewToMakeAn':
@@ -149,6 +149,8 @@ const ENGLISH = {
   'client.admin.markSegment.theMarkerCouldNotBeSaved': 'The marker could not be saved.',
   'client.admin.readRefusal.thatCouldNotBeDoneTry': 'Couldn’t do that. Try again in a moment.',
   'client.admin.readTitlesTogether.theTitlesCouldNotBeRead': 'The titles could not be read.',
+  'client.admin.saveChapterTitles.theChapterTitlesCouldNotBeSaved':
+    'The chapter titles could not be saved.',
   'client.admin.undoTitlesTogether.theChangeCouldNotBeUndone': 'The change could not be undone.',
   'client.books.describeLength.hoursHOverMin': '{hours} h {over} min',
   'client.books.describeReadingPlace.chapterTitlePagePage': '{chapterTitle} · page {page}',
@@ -578,6 +580,7 @@ const ENGLISH = {
   'client.requests.releaseTypeNames.single': 'Single',
   'client.requests.releaseTypeNames.singles': 'Singles',
   'client.requests.seasonStandingNames.notRequested': 'Not requested',
+  'client.requests.titleStatusNames.filesMissing': 'Files missing',
   'client.requests.titleStatusNames.missing': 'Missing',
   'client.requests.titleStatusNames.notFollowed': 'Not followed',
   'client.requests.titleStatusNames.toApprove': 'To approve',
@@ -2377,6 +2380,8 @@ const ENGLISH = {
   'error.buckets.thatBucketCouldNotBeRead':
     'That bucket couldn’t be read. It needs a name, a bucket and an access key, and a secret the first time.',
   'error.calendar.aChildsProfileHasNoCalendar': 'A child profile has no calendar.',
+  'error.chapters.theChapterTimesAreOutOfOrder':
+    'Each chapter has to start after the one before it, and before the end.',
   'error.collections.aChildsProfileCannotMakeCollections':
     'A child profile can’t make or change collections.',
   'error.collections.aCollectionForYourselfNeedsRules':
@@ -2678,6 +2683,8 @@ const ENGLISH = {
   'error.profiles.kidsProfilesGoUpToAge':
     'A child profile can only be allowed titles up to age {age}.',
   'error.profiles.notOnAKidsProfile': 'This isn’t on a child profile.',
+  'error.profiles.onlyAChildHasPluginsKeptAway':
+    'Plugins can only be chosen for a child’s profile.',
   'error.profiles.onlyTheOwnerCanDoThat': 'Only the account’s owner can do that.',
   'error.profiles.screenTimeIsNotKeptHere': 'This server doesn’t keep screen time.',
   'error.profiles.thatPinIsWrong': 'That isn’t the right PIN.',
@@ -2846,8 +2853,8 @@ const ENGLISH = {
   'kodi.profiles.nameWithAPin': '{name} (PIN)',
   'kodi.profiles.thatProfileCouldNotBeChosen': 'Couldn’t choose that profile. Try again.',
   'kodi.repository.description':
-    'Install Valence’s add-on from here, and Kodi updates it by itself whenever Valence has a new release.',
-  'kodi.repository.summary': 'Keeps Valence’s add-on up to date',
+    'Install Valence’s add-on from here. Kodi gets new releases from here too, and installs them or tells you about them, depending on your add-on settings.',
+  'kodi.repository.summary': 'Valence’s add-on and its new releases',
   'kodi.settings.qualityDetail':
     'The most Valence sends to this Kodi. Original plays each file as it is wherever Kodi can.',
   'kodi.settings.upTo1080p': 'Up to 1080p',
@@ -4767,6 +4774,55 @@ const ENGLISH = {
   'screens.adminArea.certificationRegions.unitedKingdom': 'United Kingdom',
   'screens.adminArea.certificationRegions.unitedStates': 'United States',
   'screens.adminArea.certificationRegions.uPG121518': 'U, PG, 12, 15, 18',
+  'screens.adminArea.chapterTitles.addAChapter': 'Add a chapter',
+  'screens.adminArea.chapterTitles.addAChapterAfter': 'Add a chapter after this one',
+  'screens.adminArea.chapterTitles.chapterTitles': 'Chapter titles',
+  'screens.adminArea.chapterTitles.chapterTitlesSaved': 'Chapters saved',
+  'screens.adminArea.chapterTitles.editTitles': 'Edit chapters',
+  'screens.adminArea.chapterTitles.forgetTypedTitles': 'Remove the edits',
+  'screens.adminArea.chapterTitles.foundByValence': 'Found by Valence',
+  'screens.adminArea.chapterTitles.foundInTheEbook':
+    'Valence found titles in the contents of the ebook.',
+  'screens.adminArea.chapterTitles.foundOnAudible': 'Valence found titles on Audible.',
+  'screens.adminArea.chapterTitles.foundSomeOtherWay': 'Valence found titles for these chapters.',
+  'screens.adminArea.chapterTitles.fromTheFiles': 'From the files',
+  'screens.adminArea.chapterTitles.heardByWhisper': 'Whisper heard the titles spoken.',
+  'screens.adminArea.chapterTitles.listenWithWhisper': 'Listen for spoken titles',
+  'screens.adminArea.chapterTitles.listenWithWhisperDetail':
+    'Have Whisper listen to the first 20 seconds of each chapter where nothing else has the titles. This is slow on a server without much power.',
+  'screens.adminArea.chapterTitles.lookingForTitles':
+    'Valence hasn’t found any yet. It looks again each night and as your libraries change.',
+  'screens.adminArea.chapterTitles.lookOnAudible': 'Look online',
+  'screens.adminArea.chapterTitles.lookOnAudibleDetail':
+    'Look up audiobooks that need chapter titles by their title and author, on Audible and Audnexus. A matching ebook in your libraries is always tried first.',
+  'screens.adminArea.chapterTitles.moveEveryChapterBy': 'Move every chapter by',
+  'screens.adminArea.chapterTitles.noChapters': 'No chapters',
+  'screens.adminArea.chapterTitles.nothingFoundYet': 'Valence has found no other titles.',
+  'screens.adminArea.chapterTitles.playChapterNumber': 'Play from chapter {number}',
+  'screens.adminArea.chapterTitles.preferFoundTitles': 'Prefer found titles',
+  'screens.adminArea.chapterTitles.preferFoundTitlesDetail':
+    'Use the titles Valence finds for an audiobook even where its files name their chapters.',
+  'screens.adminArea.chapterTitles.readingTheChapterSettings': 'Reading the chapter settings',
+  'screens.adminArea.chapterTitles.readingTheChapterTitles': 'Reading the chapter titles',
+  'screens.adminArea.chapterTitles.savedTheChapterSettings': 'Saved the chapter settings',
+  'screens.adminArea.chapterTitles.seconds': 'seconds',
+  'screens.adminArea.chapterTitles.someWereTypedByHand': 'These chapters were edited by hand.',
+  'screens.adminArea.chapterTitles.splitAtScenes': 'Split films and episodes at scene changes',
+  'screens.adminArea.chapterTitles.splitAtScenesDetail':
+    'Give films and episodes without chapters numbered ones, about ten minutes apart. Valence reads each file through once to find them.',
+  'screens.adminArea.chapterTitles.splitWhereScenesChange':
+    'Valence made chapters where the scenes change.',
+  'screens.adminArea.chapterTitles.startOfChapterNumber': 'Start of chapter {number}',
+  'screens.adminArea.chapterTitles.startsAfterTheOneBefore':
+    'Type a time such as 1:23 or 1:02:03, after the chapter before and before the end.',
+  'screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeRead':
+    'The chapter settings could not be read.',
+  'screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeSaved':
+    'The chapter settings could not be saved.',
+  'screens.adminArea.chapterTitles.theChapterTitlesCouldNotBeRead':
+    'The chapter titles could not be read.',
+  'screens.adminArea.chapterTitles.titleOfChapterNumber': 'Title of chapter {number}',
+  'screens.adminArea.chapterTitles.titlesToUse': 'Titles to use',
   'screens.adminArea.choosingHereSaysWhichRecordThis':
     'Choose the release this album matches to use its cover art. The title and track list still come from the files, and later scans keep your choice.',
   'screens.adminArea.choosingHereTakesThisBooksTitle':
@@ -7676,6 +7732,7 @@ const ENGLISH = {
   'screens.adminArea.titlePage.searchingForTitle': 'Searching for {title}',
   'screens.adminArea.titlePage.searchMissing': 'Search missing',
   'screens.adminArea.titlePage.seasonList.cours': 'Cours',
+  'screens.adminArea.titlePage.seasonList.filesAreFromName': 'Files are from {name}',
   'screens.adminArea.titlePage.seasonList.followName': 'Follow {name}',
   'screens.adminArea.titlePage.seasonList.heldOfTotal': '{held} / {total}',
   'screens.adminArea.titlePage.seriesBookList.alsoInThisWorld': 'Also in this world',
@@ -7750,6 +7807,7 @@ const ENGLISH = {
     '{origin} is no longer listed. You stay signed in, but signing in again from here won’t work.',
   'screens.adminArea.updatesPanel.aBackupIsTakenBeforeTheDatabaseChanges':
     'A backup is taken before the update changes the database, so you can go back.',
+  'screens.adminArea.updatesPanel.aNewerDevBuildIsOut': 'A newer dev build is out',
   'screens.adminArea.updatesPanel.anUpdateIsOut': 'An update is out',
   'screens.adminArea.updatesPanel.builtWhen': 'Built {when}',
   'screens.adminArea.updatesPanel.cameOutWhen': 'Came out {when}',
@@ -7761,10 +7819,10 @@ const ENGLISH = {
     'And {count} more commit on GitHub',
   'screens.adminArea.updatesPanel.devBuildCard.count.andMore.other':
     'And {count} more commits on GitHub',
-  'screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.one':
-    '{count} commit on main since this build',
-  'screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.other':
-    '{count} commits on main since this build',
+  'screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild.one':
+    '{count} new commit in the newest dev build',
+  'screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild.other':
+    '{count} new commits in the newest dev build',
   'screens.adminArea.updatesPanel.devBuildCard.shaWhen': '{sha} · {when}',
   'screens.adminArea.updatesPanel.devBuildCard.thisBuildHasCommitsNotOnMain':
     'This build also has commits that aren’t on main, so it may differ from the newest dev build in other ways.',
@@ -8743,6 +8801,7 @@ const ENGLISH = {
   'screens.householdProfiles.letNameAskForThings': 'Let {name} ask for things',
   'screens.householdProfiles.letNameChangeTheirOwnSettings': 'Let {name} change their own settings',
   'screens.householdProfiles.letNameJoinWatchParties': 'Let {name} join watch parties',
+  'screens.householdProfiles.letNameUsePlugin': 'Let {name} use {plugin}',
   'screens.householdProfiles.limitNamesScreenTime': 'Limit {name}’s screen time',
   'screens.householdProfiles.makeNameAKidsProfile': 'Make {name} a child profile',
   'screens.householdProfiles.makeNameTheOwner': 'Make {name} the owner?',
@@ -8785,6 +8844,8 @@ const ENGLISH = {
     'The profiles on this account couldn’t be read.',
   'screens.householdProfiles.theProfilesOnThisAccount':
     'The profiles on this account. Changes here apply at once, and the owner can change them too.',
+  'screens.householdProfiles.theseSayTheySuitChildren':
+    'These plugins say they are suitable for children. {name} can’t use any others.',
   'screens.householdProfiles.turningItOffLiftsEveryLimit':
     'A simpler home for a child. Turning it off lifts every limit below.',
   'screens.householdProfiles.usedAndBedtimeUntil': '{used} used · bedtime until {until}',
@@ -9776,6 +9837,8 @@ const ENGLISH = {
     'A download client. It downloads on the plugin’s own service, and Valence copies the finished files into a folder here.',
   'screens.pluginsPanel.installReviewDialog.aSourceThatPlaysFilmsStraight':
     'A source. Shows a Play button on films it can play, so they play without being downloaded first.',
+  'screens.pluginsPanel.installReviewDialog.childrenCanUseIt':
+    'Its author says so. Child profiles can use it once it is installed, unless a parent turns it off in their parental controls.',
   'screens.pluginsPanel.installReviewDialog.installAnyway': 'Install anyway',
   'screens.pluginsPanel.installReviewDialog.installAPlugin': 'Install a plugin',
   'screens.pluginsPanel.installReviewDialog.installedName': 'Installed {name}.',
@@ -9789,6 +9852,7 @@ const ENGLISH = {
   'screens.pluginsPanel.installReviewDialog.nothingBeyondDrawingItsOwnPages':
     'No permissions beyond showing its own pages. It can’t access your library, your users or the internet.',
   'screens.pluginsPanel.installReviewDialog.signedByAKeyYouTrust': 'Signed by a key you trust',
+  'screens.pluginsPanel.installReviewDialog.suitableForChildren': 'Suitable for children',
   'screens.pluginsPanel.installReviewDialog.thisReplacesVersionReplacesVersionKeepingIts':
     'This replaces version {replacesVersion} and keeps its settings and saved data.',
   'screens.pluginsPanel.installReviewDialog.valenceCannotVouchForThisPlugin':
@@ -10482,9 +10546,10 @@ const ENGLISH = {
   'screens.setupWizard.welcomeStep.makeYourAccount': 'Create your account',
   'screens.setupWizard.welcomeStep.nobodyHasAnAccountHereYet':
     'No one has an account on this server yet. Create yours, set the addresses Valence is reached on and where your media is, and import from Jellyfin, Emby or Plex if you’re switching. You can change all of it later.',
-  'screens.setupWizard.welcomeStep.printedInTheServerLog':
-    'Valence printed it in its log when it started, so only whoever runs the server can set it up.',
+  'screens.setupWizard.welcomeStep.onlyTheLatestCodeWorks':
+    'Valence shows it in its log and makes a new one each time it starts, so only the latest works.',
   'screens.setupWizard.welcomeStep.setupCode': 'Setup code',
+  'screens.setupWizard.welcomeStep.showTheSetupCode': 'Show the setup code',
   'screens.shareArea.askWhoeverSentItForA': 'Ask the person who sent it for a new one.',
   'screens.shareArea.openingWhatWasSharedWithYou': 'Opening the shared item on {name}',
   'screens.shareArea.sharedWithYouOnName': 'Shared with you on {name}',
@@ -10603,8 +10668,6 @@ const ENGLISH = {
   'screens.twoFactorSetup.setupKey': 'Setup key',
   'screens.twoFactorSetup.thatPasswordIsIncorrect': 'That password is incorrect.',
   'screens.twoFactorSetup.twoFactorSetupQRCode': 'Two-factor setup QR code',
-  'screens.updateWindow.finishingUpdate': 'Finishing update',
-  'screens.updateWindow.installingUpdate': 'Installing update',
   'screens.usernameField.lettersDigitsDotsAndUnderscores':
     '{least} to {most} letters, digits, dots and underscores.',
   'screens.usernameField.thatUsernameIsFree': 'That username is available.',
@@ -11032,6 +11095,7 @@ const ENGLISH = {
   'server.jobs.jobDefinitions.fetchMusicArtworkAgain': 'Fetch music artwork again',
   'server.jobs.jobDefinitions.fetchSubtitles': 'Fetch subtitles',
   'server.jobs.jobDefinitions.findAnimeOnAniList': 'Find anime on AniList',
+  'server.jobs.jobDefinitions.findChapterTitles': 'Find chapter titles',
   'server.jobs.jobDefinitions.findsEachAnimeShowsAniListAnd':
     'Finds each anime library show’s AniList and MyAnimeList ids, so plugins that track what you watch match it exactly. Each show is looked up again after a month.',
   'server.jobs.jobDefinitions.findSimilarTitles': 'Find similar titles',
@@ -11041,6 +11105,8 @@ const ENGLISH = {
     'Finds new, changed and removed files.',
   'server.jobs.jobDefinitions.findsSubtitlesInTheHouseholdsLanguages':
     'Finds subtitles in the household’s languages for new films and episodes, and swaps in better ones as they turn up. Only runs with automatic fetching on under System › Subtitles.',
+  'server.jobs.jobDefinitions.findsTitlesForAudiobookChapters':
+    'Finds titles for audiobook chapters the files leave unnamed, and splits films and episodes without chapters where that is turned on.',
   'server.jobs.jobDefinitions.forgetsJobRunsOlderThan30': 'Deletes job runs older than 30 days.',
   'server.jobs.jobDefinitions.forgetsServerLoadSamplesOlderThan':
     'Deletes server load samples older than a week.',
@@ -11456,6 +11522,8 @@ const ENGLISH = {
     'The plugin {name} is turned off or has been removed.',
   'server.service.contributionCalls.nameSentALinkToHost':
     '{name} sent a link to {host}, which it isn’t allowed to download from.',
+  'server.service.pluginService.aChildCannotConnectAnAccount':
+    'A child profile can’t connect an outside account.',
   'server.service.pluginService.anAdministratorHasNotGivenName':
     'An administrator hasn’t set the {service} client ID for {plugin} yet.',
   'server.service.pluginService.anUnsignedPackageCannotReplaceOfficial':

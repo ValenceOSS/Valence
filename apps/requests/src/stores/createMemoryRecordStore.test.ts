@@ -30,4 +30,21 @@ describe('createMemoryRecordStore', () => {
     expect(await store.remove(A_RECORD.id)).toBe(true);
     expect(await store.remove(A_RECORD.id)).toBe(false);
   });
+
+  it('keeps, changes and forgets several at once, passing over any it does not hold', async () => {
+    const store = createMemoryRecordStore<typeof A_RECORD>();
+    const other = { ...A_RECORD, id: '6d2c8b4a-0e1f-4a3b-8c5d-9e7f1a2b3c4d' };
+
+    await store.insertAll([A_RECORD, other]);
+    await store.updateAll([
+      { id: other.id, changes: { isEnabled: false } },
+      { id: 'nothing', changes: { isEnabled: false } },
+    ]);
+
+    expect(await store.list()).toEqual([A_RECORD, { ...other, isEnabled: false }]);
+
+    await store.removeAll([A_RECORD.id, 'nothing']);
+
+    expect((await store.list()).map((record) => record.id)).toEqual([other.id]);
+  });
 });

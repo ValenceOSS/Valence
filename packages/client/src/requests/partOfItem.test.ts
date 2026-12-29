@@ -1,10 +1,11 @@
+import { saying } from '@ValenceI18n/saying';
 import { describe, expect, it } from 'vitest';
 import { partOfItem } from './partOfItem';
 
 describe('partOfItem', () => {
   it('says where each state stands', () => {
     const at = (state: Parameters<typeof partOfItem>[0]['state']) =>
-      partOfItem({ state, isFollowed: true, lastSearchedAt: null }, 'approved');
+      partOfItem({ state, problem: null, isFollowed: true, lastSearchedAt: null }, 'approved');
 
     expect(at('available')).toBe('library');
     expect(at('filed')).toBe('library');
@@ -20,7 +21,12 @@ describe('partOfItem', () => {
   it('says nothing was found only once it has been searched for', () => {
     expect(
       partOfItem(
-        { state: 'wanted', isFollowed: true, lastSearchedAt: '2026-11-05T12:00:00.000Z' },
+        {
+          state: 'wanted',
+          problem: null,
+          isFollowed: true,
+          lastSearchedAt: '2026-11-05T12:00:00.000Z',
+        },
         'approved',
       ),
     ).toBe('missing');
@@ -28,13 +34,36 @@ describe('partOfItem', () => {
 
   it('waits on approval, and follows nothing unfollowed, for what is not yet here', () => {
     expect(
-      partOfItem({ state: 'wanted', isFollowed: true, lastSearchedAt: null }, 'awaiting'),
+      partOfItem(
+        { state: 'wanted', problem: null, isFollowed: true, lastSearchedAt: null },
+        'awaiting',
+      ),
     ).toBe('toApprove');
     expect(
-      partOfItem({ state: 'wanted', isFollowed: false, lastSearchedAt: null }, 'approved'),
+      partOfItem(
+        { state: 'wanted', problem: null, isFollowed: false, lastSearchedAt: null },
+        'approved',
+      ),
     ).toBe('notFollowed');
     expect(
-      partOfItem({ state: 'available', isFollowed: false, lastSearchedAt: null }, 'awaiting'),
+      partOfItem(
+        { state: 'available', problem: null, isFollowed: false, lastSearchedAt: null },
+        'awaiting',
+      ),
     ).toBe('library');
+  });
+
+  it('tells what left the library from what failed', () => {
+    expect(
+      partOfItem(
+        {
+          state: 'failed',
+          problem: saying('common.noLongerInTheLibrary'),
+          isFollowed: true,
+          lastSearchedAt: null,
+        },
+        'approved',
+      ),
+    ).toBe('gone');
   });
 });

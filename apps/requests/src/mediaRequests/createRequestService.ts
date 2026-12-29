@@ -1,8 +1,8 @@
+import { GONE_FROM_THE_LIBRARY } from '@ValenceContracts/constants/GONE_FROM_THE_LIBRARY';
 import { isSameAsker } from '@ValenceContracts/functions/isSameAsker';
 import { isIncompleteAlbum } from '@ValenceRequests/mediaRequests/isIncompleteAlbum';
 import type { z } from 'zod';
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { saying } from '@ValenceI18n/saying';
 import { randomUUID } from 'node:crypto';
 import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
 import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
@@ -79,8 +79,6 @@ const IN_FLIGHT = new Set<RequestItemRecord['state']>([
   'downloading',
   'filing',
 ]);
-
-const GONE_FROM_THE_LIBRARY = saying('common.noLongerInTheLibrary');
 
 /**
  * Seasons asked for by two requests for the same series: every season where either asked for every
@@ -240,6 +238,11 @@ const createRequestService = ({
       ? (await items.list()).filter((item) => item.requestId === id)
       : items.listOf(id);
 
+  const changeAll = (
+    changing: readonly RequestItemRecord[],
+    changes: Partial<Omit<RequestItemRecord, 'id'>>,
+  ): Promise<void> => items.updateAll(changing.map(({ id }) => ({ id, changes })));
+
   const itemsShownFor = (
     record: MediaRequestRecord,
     every: readonly MediaRequestRecord[],
@@ -313,27 +316,20 @@ const createRequestService = ({
       held?.albums ?? [],
     );
 
-    for (const draft of add) {
-      await items.insert(itemFromDraft(draft, randomUUID(), record.id, at));
-    }
+    const arrived = {
+      state: 'available' as const,
+      heldQuality: null,
+      problem: null,
+      problemCode: null,
+      updatedAt: at,
+    };
 
-    for (const { id, changes } of change) {
-      await items.update(id, { ...changes, updatedAt: at });
-    }
-
-    for (const id of remove) {
-      await items.remove(id);
-    }
-
-    for (const id of arrive) {
-      await items.update(id, {
-        state: 'available',
-        heldQuality: null,
-        problem: null,
-        problemCode: null,
-        updatedAt: at,
-      });
-    }
+    await items.insertAll(add.map((draft) => itemFromDraft(draft, randomUUID(), record.id, at)));
+    await items.updateAll(
+      change.map(({ id, changes }) => ({ id, changes: { ...changes, updatedAt: at } })),
+    );
+    await items.removeAll(remove);
+    await items.updateAll(arrive.map((id) => ({ id, changes: arrived })));
   };
 
   /**
@@ -349,23 +345,23 @@ const createRequestService = ({
     after: MediaRequestRecord,
   ) => {
     const at = now().toISOString();
+    const following = { isFollowed: true, lastSearchedAt: null, updatedAt: at };
+    const leaving = { isFollowed: false, updatedAt: at };
 
-    for (const item of await itemsOf(after.id)) {
-      if (item.season === null) {
-        continue;
-      }
+    await items.updateAll(
+      (await itemsOf(after.id)).flatMap((item) => {
+        if (item.season === null) {
+          return [];
+        }
 
-      const chosenBy = item.cour ?? item.season;
-      const isWanted = isSeasonWanted(after, chosenBy);
+        const chosenBy = item.cour ?? item.season;
+        const isWanted = isSeasonWanted(after, chosenBy);
 
-      if (isWanted !== isSeasonWanted(before, chosenBy) && item.isFollowed !== isWanted) {
-        await items.update(item.id, {
-          isFollowed: isWanted,
-          ...(isWanted ? { lastSearchedAt: null } : {}),
-          updatedAt: at,
-        });
-      }
-    }
+        return isWanted !== isSeasonWanted(before, chosenBy) && item.isFollowed !== isWanted
+          ? [{ id: item.id, changes: isWanted ? following : leaving }]
+          : [];
+      }),
+    );
   };
 
   /**
@@ -862,17 +858,17 @@ const createRequestService = ({
             .map((one) => `${one.season.toString()}x${one.episode.toString()}`),
         );
 
-        for (const item of await itemsOf(id)) {
-          const key = `${(item.season ?? -1).toString()}x${(item.episode ?? -1).toString()}`;
-
-          if (
-            item.isFollowed &&
-            !wantedBefore.has(key) &&
-            (item.state === 'waiting' || item.state === 'wanted')
-          ) {
-            await items.update(item.id, { isFollowed: false, updatedAt: now().toISOString() });
-          }
-        }
+        await changeAll(
+          (await itemsOf(id)).filter(
+            (item) =>
+              item.isFollowed &&
+              !wantedBefore.has(
+                `${(item.season ?? -1).toString()}x${(item.episode ?? -1).toString()}`,
+              ) &&
+              (item.state === 'waiting' || item.state === 'wanted'),
+          ),
+          { isFollowed: false, updatedAt: now().toISOString() },
+        );
       }
 
       onChange();
@@ -971,15 +967,16 @@ const createRequestService = ({
       const at = now().toISOString();
       const asked = new Set(following.itemIds);
 
-      for (const item of await itemsOf(id)) {
-        if (asked.has(item.id) && item.isFollowed !== following.isFollowed) {
-          await items.update(item.id, {
-            isFollowed: following.isFollowed,
-            ...(following.isFollowed ? { lastSearchedAt: null } : {}),
-            updatedAt: at,
-          });
-        }
-      }
+      await changeAll(
+        (await itemsOf(id)).filter(
+          (item) => asked.has(item.id) && item.isFollowed !== following.isFollowed,
+        ),
+        {
+          isFollowed: following.isFollowed,
+          ...(following.isFollowed ? { lastSearchedAt: null } : {}),
+          updatedAt: at,
+        },
+      );
 
       return changed(id, {});
     },
@@ -993,20 +990,21 @@ const createRequestService = ({
 
       const at = now().toISOString();
 
-      for (const item of await itemsOf(id)) {
-        const isInScope = isItemInScope(item, scope, (record.anime ?? null) !== null);
-
-        if (isInScope && (item.state === 'failed' || item.state === 'wanted')) {
-          await items.update(item.id, {
-            state: 'wanted',
-            problem: null,
-            attempts: 0,
-            lastSearchedAt: null,
-            ...(scope === null ? {} : { isFollowed: true }),
-            updatedAt: at,
-          });
-        }
-      }
+      await changeAll(
+        (await itemsOf(id)).filter(
+          (item) =>
+            isItemInScope(item, scope, (record.anime ?? null) !== null) &&
+            (item.state === 'failed' || item.state === 'wanted'),
+        ),
+        {
+          state: 'wanted',
+          problem: null,
+          attempts: 0,
+          lastSearchedAt: null,
+          ...(scope === null ? {} : { isFollowed: true }),
+          updatedAt: at,
+        },
+      );
 
       return changed(id, { problem: null, isPickedByHand: false });
     },
@@ -1014,15 +1012,10 @@ const createRequestService = ({
     fulfil: async (id: string): Promise<MediaRequest | null> => {
       const at = now().toISOString();
 
-      for (const item of await itemsOf(id)) {
-        if (item.state !== 'available') {
-          await items.update(item.id, {
-            state: 'available',
-            problem: null,
-            updatedAt: at,
-          });
-        }
-      }
+      await changeAll(
+        (await itemsOf(id)).filter((item) => item.state !== 'available'),
+        { state: 'available', problem: null, updatedAt: at },
+      );
 
       return changed(id, { problem: null });
     },
@@ -1031,9 +1024,7 @@ const createRequestService = ({
       const at = now().toISOString();
       const filed = (await itemsOf(id)).filter((item) => item.state === 'filed');
 
-      for (const item of filed) {
-        await items.update(item.id, { state: 'available', problem: null, updatedAt: at });
-      }
+      await changeAll(filed, { state: 'available', problem: null, updatedAt: at });
 
       const shownNow = await changed(id, { mediaId });
       const versionsArrived = filed.flatMap((item) =>
@@ -1085,14 +1076,12 @@ const createRequestService = ({
       );
       const at = now().toISOString();
 
-      for (const item of arriving) {
-        await items.update(item.id, {
-          state: 'available',
-          problem: null,
-          problemCode: null,
-          updatedAt: at,
-        });
-      }
+      await changeAll(arriving, {
+        state: 'available',
+        problem: null,
+        problemCode: null,
+        updatedAt: at,
+      });
 
       const shownNow =
         arriving.length === 0 && record.mediaId !== null
@@ -1121,34 +1110,27 @@ const createRequestService = ({
 
       const at = now().toISOString();
 
-      for (const item of await itemsOf(id)) {
-        if (item.state === 'available') {
-          await items.update(item.id, {
-            state: 'failed',
-            problem: GONE_FROM_THE_LIBRARY,
-            problemCode: null,
-            updatedAt: at,
-          });
-        }
-      }
+      await changeAll(
+        (await itemsOf(id)).filter((item) => item.state === 'available'),
+        { state: 'failed', problem: GONE_FROM_THE_LIBRARY, problemCode: null, updatedAt: at },
+      );
 
       return changed(id, { mediaId: null });
     },
 
     remove: async (id: string): Promise<boolean> => {
-      for (const book of (await requests.list()).filter((one) => one.seriesRequestId === id)) {
-        for (const item of await itemsOf(book.id)) {
-          await items.remove(item.id);
-        }
+      const every = await requests.list();
 
-        await requests.remove(book.id);
+      if (!every.some((one) => one.id === id)) {
+        return false;
       }
 
-      for (const item of await itemsOf(id)) {
-        await items.remove(item.id);
-      }
+      await requests.removeAll([
+        ...every.filter((one) => one.seriesRequestId === id).map((book) => book.id),
+        id,
+      ]);
 
-      return requests.remove(id);
+      return true;
     },
   };
 };

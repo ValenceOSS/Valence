@@ -1,3 +1,4 @@
+import { holdsSearch } from '@ValenceCore/functions/holdsSearch';
 import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
 import { Disc, Download as DownloadIcon, Film, Headphones, Tv } from '@keyline-icons/react-native';
 import {
@@ -197,13 +198,9 @@ const TheDownloads = ({
       })),
   ];
 
-  const wanted = searchingFor.trim().toLowerCase();
-  const shown =
-    wanted === '' ? rows : rows.filter((row) => row.title.toLowerCase().includes(wanted));
+  const shown = rows.filter((row) => holdsSearch(row.title, searchingFor));
   const listening = useKeptListening();
-  const listeningShown = listening.here.filter(
-    (kept) => wanted === '' || kept.title.toLowerCase().includes(wanted),
-  );
+  const listeningShown = listening.here.filter((kept) => holdsSearch(kept.title, searchingFor));
 
   const reread = () => cache.invalidateQueries({ queryKey: downloadQueries.all().queryKey });
 

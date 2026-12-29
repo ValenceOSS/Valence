@@ -2,6 +2,7 @@
 const DOCKER_COMMANDS = {
   stop: 'docker compose stop valence',
   start: 'docker compose up -d',
+  setupCode: 'docker compose exec valence setup-code',
   pull: 'docker compose pull',
 } as const;
 

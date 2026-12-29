@@ -34,6 +34,18 @@ afterEach(() => {
 });
 
 describe('SiteNav', () => {
+  it('is set light only where the page opens on the blues', () => {
+    const { rerender } = render(<SiteNav here="docs" InSiteLink={InSite} starCount={null} />);
+    const isSetLight = () =>
+      screen.getByText('Valence').closest('[class*="--color-text:var(--color-on-scrim)"]') !== null;
+
+    expect(isSetLight()).toBe(true);
+
+    rerender(<SiteNav here="docs" InSiteLink={InSite} starCount={null} isOverHero={false} />);
+
+    expect(isSetLight()).toBe(false);
+  });
+
   it('names Valence', () => {
     drawOn();
 

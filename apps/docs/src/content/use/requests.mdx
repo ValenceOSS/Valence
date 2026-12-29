@@ -32,7 +32,7 @@ Which tab is open is kept in the address, so you can link straight to any of the
 
 A series someone has already asked for lists its seasons with the ones already asked for switched on. Switch on more and choose **Add seasons** to add them to the same request.
 
-A title that is already in the library shows an **In the library** badge and an **Open** button instead. A title someone has already asked for shows where it stands (**Waiting for approval**, **Requested**, **Missing**, **Downloading**, **Importing**, **Declined** or **Failed**) and who asked for it. Choose **I want this too** to join their request: it shows in your own requests, you're told when it arrives, and you can add seasons to it. Joining doesn't approve it; one approval covers everyone who asked.
+A title that is already in the library shows an **In the library** badge and an **Open** button instead. A title someone has already asked for shows where it stands (**Waiting for approval**, **Requested**, **Missing**, **Downloading**, **Importing**, **Declined**, **Failed** or **Files missing**) and who asked for it. Choose **I want this too** to join their request: it shows in your own requests, you're told when it arrives, and you can add seasons to it. Joining doesn't approve it; one approval covers everyone who asked.
 
 You need `requests.ask` to request films, series and books, and `requests.askMusic` to request artists, albums and songs. Both are part of the default Member role.
 
@@ -163,6 +163,7 @@ A request's badge tells you where it stands. The web, phone and TV apps, the adm
 | Importing            | The download finished and is being placed into the library, or is waiting for the library to find it.                                   |
 | In the library       | It is in the library.                                                                                                                   |
 | Failed               | Something went wrong, with the reason shown.                                                                                            |
+| Files missing        | It was in the library, but its files are gone from the disk.                                                                            |
 
 ## The admin side
 
@@ -193,6 +194,7 @@ The tiles above the posters count the titles at each status and filter the grid 
 | Missing        | Something it follows is out but not here, or nothing of it is here yet.  |
 | To approve     | Someone asked for it, and it waits for approval.                         |
 | Failed         | Something of it failed, with the reason on its page.                     |
+| Files missing  | It was in the library, but its files are gone from the disk.             |
 | Not followed   | It's in the library, but nobody asked for it, so nothing new is fetched. |
 
 Search by title, narrow a tab to one library where there's more than one of that kind, narrow Music to artists or albums and Books to ebooks or audiobooks, sort by when a title was added or by name, and choose how big the posters are. **Add a title** asks for something from the catalogues; for something no catalogue knows, **Search the indexers instead** searches every indexer by hand and files what you pick into a library. **Search all missing** searches again, now, for everything still missing.

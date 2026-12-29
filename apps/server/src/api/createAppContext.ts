@@ -290,6 +290,9 @@ const createAppContext = (options: CreateAppOptions) => {
     onBrandRenamed = () => undefined,
     books,
     audiobookCatalogue,
+    chapterTitles,
+    onChaptersWanted = () => undefined,
+    canListenForChapters = () => Promise.resolve(false),
     bookDetails = () => Promise.resolve(null),
     titleMetadata,
     titleList,
@@ -968,6 +971,7 @@ const createAppContext = (options: CreateAppOptions) => {
 
             return server?.state === 'linked' ? server.name : null;
           },
+          plugins: () => plugins,
           onRemoved: (profileId) => {
             plugins?.profilesRemoved([profileId]);
           },
@@ -2283,6 +2287,9 @@ const createAppContext = (options: CreateAppOptions) => {
     buckets,
     books,
     audiobookCatalogue,
+    chapterTitles,
+    onChaptersWanted,
+    canListenForChapters,
     bookDetails,
     titleMetadata,
     titleList,

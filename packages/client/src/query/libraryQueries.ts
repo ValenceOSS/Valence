@@ -237,24 +237,28 @@ const readAcross = async (
  * renders when three of five libraries have replied is a grid that reorders itself while somebody
  * is reading it. The limit is of the whole answer, the best across every library rather than the
  * best of each. A search is ranked across every library at once, so the best answer leads wherever
- * it was found.
+ * it was found, and a show takes one place in it however many of its episodes match, so a long one
+ * cannot push out everything else.
  *
  * @param libraryIds - The libraries to ask.
  * @param options - What is being asked of each.
  * @returns The query.
  */
-const across = (libraryIds: readonly string[], options: ListItemsOptions = {}) =>
-  queryOptions({
-    queryKey: [...LIBRARY, 'across', [...libraryIds].sort(), options],
-    queryFn: async () => {
-      const found = await readAcross(libraryIds, options);
+const across = (libraryIds: readonly string[], options: ListItemsOptions = {}) => {
+  const isSearching = options.search !== undefined && options.search.trim() !== '';
 
-      return options.search === undefined || options.search.trim() === ''
-        ? found
-        : rankBySearch(found, options.search);
-    },
+  return queryOptions({
+    queryKey: [...LIBRARY, 'across', [...libraryIds].sort(), options],
+    queryFn: async () =>
+      isSearching
+        ? rankBySearch(
+            await readAcross(libraryIds, { showsOnce: true, ...options }),
+            options.search ?? '',
+          )
+        : readAcross(libraryIds, options),
     enabled: libraryIds.length > 0,
   });
+};
 
 /**
  * The same question asked of every library at once, answered with how many match in all as well as

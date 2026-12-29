@@ -34,6 +34,10 @@ describe('thePhonesProfile', () => {
     expect(thePhonesProfile().surroundAudioCodec).toBe('eac3');
   });
 
+  it('would sooner have a soundtrack it can play than one converted', () => {
+    expect(thePhonesProfile().prefersUntouchedSound).toBe(true);
+  });
+
   it('takes ten-bit hevc, which is most of what a library holds in hdr', () => {
     expect(thePhonesProfile().tenBitVideoCodecs).toContain('hevc');
   });

@@ -11,8 +11,14 @@ const TITLE_PART_LOOKS: Readonly<
   searching: { label: say('common.searching'), tone: 'working', cell: 'bg-busy/60' },
   queued: { label: TITLE_STATUS_NAMES.queued, tone: 'pending', cell: 'bg-on-scrim/25' },
   missing: { label: TITLE_STATUS_NAMES.missing, tone: 'warning', cell: 'bg-highlight' },
+  absent: {
+    label: say('client.requests.titleStatusNames.missing'),
+    tone: 'warning',
+    cell: 'bg-highlight',
+  },
   toApprove: { label: TITLE_STATUS_NAMES.toApprove, tone: 'accent', cell: 'bg-highlight' },
   failed: { label: TITLE_STATUS_NAMES.failed, tone: 'error', cell: 'bg-error' },
+  gone: { label: TITLE_STATUS_NAMES.gone, tone: 'ended', cell: 'bg-text-muted/40' },
   notFollowed: { label: TITLE_STATUS_NAMES.notFollowed, tone: 'quiet', cell: 'bg-on-scrim/30' },
   waiting: {
     label: say('common.notOutYet'),

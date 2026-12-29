@@ -78,7 +78,9 @@ Valence decides how to deliver each file to each device, one part at a time: con
 | Direct stream | The picture is passed through and only the sound is re-encoded.                                 | The sound codec or channel layout is not supported, for example a surround track the browser cannot decode.                                                           |
 | Transcode     | The picture is re-encoded.                                                                      | The picture codec, profile, level, HDR range, frame rate or interlacing is not supported, you pinned a lower quality, or an image based subtitle has to be burned in. |
 
-Sound that has to be re-encoded becomes AAC. The iPhone, iPad and Apple TV apps, Safari, and Android TVs and Jellyfin apps that play Dolby Digital Plus get surround of up to six channels in it instead, at 640 kbps. Apple's players decode no DTS and expect surround in Dolby Digital Plus. A 7.1 track stays AAC, because Dolby Digital Plus would lose two channels, and so does sound under a pinned quality step.
+Sound that has to be re-encoded becomes AAC. The iPhone, iPad and Apple TV apps, Safari, and Android TVs and Jellyfin apps that play Dolby Digital Plus get surround of up to six channels in it instead, at 640 kbps. Apple's players decode no DTS and expect surround in Dolby Digital Plus. A 7.1 track stays AAC, because Dolby Digital Plus would lose two channels, and so does sound under a pinned quality step. AAC is sent at 128 kbps for each channel, so 768 kbps for 5.1 and 1024 kbps for 7.1, and never less than 384 kbps unless a quality step sets a lower limit.
+
+The phone app avoids converting surround sound where it can. If a film's main soundtrack is one the phone can't play, such as DTS, and the film also has it in a format the phone plays, such as Dolby Digital 5.1, the phone app plays that one. It has to be in the same language and have at least 5.1 channels, or as many as the main one if that's fewer, and commentary and audio description are never picked this way. To hear a different soundtrack, choose it in the player, and it's converted if it needs to be.
 
 Every decision carries a reason (for example "Client does not support the mkv container" or "Quality step limits resolution to 1280x720"), and the administrator can see how each live session is being delivered in the admin **Sessions** panel. Transcoding uses your server's processor or graphics card, so prefer direct play where you can. If the server has a supported graphics card, see [Hardware transcoding](/install/hardware-transcoding).
 
@@ -124,7 +126,7 @@ Choosing a step asks for something else on purpose, so it forces a transcode of 
 | 240p  | 426 by 240      | 400 kbps              |
 | 144p  | 256 by 144      | 150 kbps              |
 
-A step caps the bitrate and does not aim at it, so a well compressed film often comes in under the ceiling. At 720p and below, sound is compressed to 128 kbps as well. The menu shows what each step would cost for the file you are watching. The choice is remembered on that device only, so a phone on mobile data and a television on a wire can differ.
+A step caps the bitrate and does not aim at it, so a well compressed film often comes in under the ceiling. Below 720p, sound is compressed to 128 kbps as well, and surround is mixed down to stereo, which sounds better at that bitrate. The menu shows what each step would cost for the file you are watching. The choice is remembered on that device only, so a phone on mobile data and a television on a wire can differ.
 
 ### Connections per stream
 
@@ -249,6 +251,10 @@ A clip plays in the browser, the phone app and the television app, with a **Skip
 Every player draws what it knows about a title along its timeline. Intros, recaps and credits are shaded where they fall, on the web, the desktop app, the phone and the television, so you can see what is coming before the skip button appears.
 
 Where a file marks chapters, the timeline is broken where each one starts, and the chapter under the pointer, finger or cursor is named above it as you scrub, by the name the file gives it or by its number where it gives none. In the web and desktop players, the **Chapters** button beside the episode list lists every chapter with where it starts and picks out the one playing now; choose one to jump to it. A file with a single chapter, or none, shows none of this. Chapters are read from the file during a scan, and are also served at `GET /api/media/{id}/chapters`.
+
+An administrator can change any film or episode's chapters, adding, removing, renaming or moving them: open the title in the admin area and choose **Edit chapters**, on a film's **Files** tab or an episode's **File** tab. The file is never changed.
+
+Films and episodes with no chapters can be given numbered ones. Turn on **Split films and episodes at scene changes** in **Settings › Chapter titles**, and the **Find chapter titles** job reads each one through once and starts a chapter about every ten minutes, or every six in something shorter than 70 minutes, where the picture fades to black or changes most. Anything shorter than 15 minutes is left whole. It is off by default, since it takes the media service a while to read a whole library. In a title's **Edit chapters**, **From the files** leaves that one whole, and **Found by Valence** splits it even with the setting off.
 
 ### Resume, progress and the next episode
 

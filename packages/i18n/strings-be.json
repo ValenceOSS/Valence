@@ -575,6 +575,11 @@
     "context": "Said when the fields of the titles chosen in the admin's media could not be read, to edit them all at once."
   },
   {
+    "handler": "client.admin.saveChapterTitles.theChapterTitlesCouldNotBeSaved",
+    "text": "The chapter titles could not be saved.",
+    "context": "Shown when an administrator saves chapter titles and the server gives no reason for refusing."
+  },
+  {
     "handler": "client.admin.undoTitlesTogether.theChangeCouldNotBeUndone",
     "text": "Змену не ўдалося адмяніць.",
     "context": "Said when undoing a change made to many titles at once in the admin's media failed."
@@ -2283,6 +2288,11 @@
     "handler": "client.requests.seasonStandingNames.notRequested",
     "text": "Не запытаны",
     "context": "Shown in the season standing names in the requests."
+  },
+  {
+    "handler": "client.requests.titleStatusNames.filesMissing",
+    "text": "Files missing",
+    "context": "A status of a title, a season or an episode that was requested: it was in the library, but its files are no longer there, such as after they were deleted from the disk. On a badge, so keep it short."
   },
   {
     "handler": "client.requests.titleStatusNames.missing",
@@ -10989,6 +10999,11 @@
     "context": "Error returned when a child's profile asks for the release calendar or a link to subscribe to it."
   },
   {
+    "handler": "error.chapters.theChapterTimesAreOutOfOrder",
+    "text": "Each chapter has to start after the one before it, and before the end.",
+    "context": "Shown to an administrator saving chapters whose times are out of order."
+  },
+  {
     "handler": "error.collections.aChildsProfileCannotMakeCollections",
     "text": "A child's profile can't make or change collections.",
     "context": "Error returned when a child's profile tries to make a collection of its own or change one."
@@ -12149,6 +12164,11 @@
     "context": "An error the server answers with (HTTP 403) when a kids' profile asks for something kept from kids, such as podcasts."
   },
   {
+    "handler": "error.profiles.onlyAChildHasPluginsKeptAway",
+    "text": "Plugins can only be chosen for a child’s profile.",
+    "context": "An error the server answers with (HTTP 409) when somebody tries to choose which plugins a profile may use and it is not a child's (from `createProfileManagement`)."
+  },
+  {
     "handler": "error.profiles.onlyTheOwnerCanDoThat",
     "text": "Гэта можа зрабіць толькі ўладальнік уліковага запісу.",
     "context": "An error the server answers with (HTTP 403) when a profile other than the account owner's tries to change the account, its other profiles or its sign-in (from `createProfileGate`)."
@@ -12750,12 +12770,12 @@
   },
   {
     "handler": "kodi.repository.description",
-    "text": "Install Valence’s add-on from here, and Kodi updates it by itself whenever Valence has a new release.",
+    "text": "Install Valence’s add-on from here. Kodi gets new releases from here too, and installs them or tells you about them, depending on your add-on settings.",
     "context": "The description of Valence’s add-on repository, shown in Kodi’s add-on browser."
   },
   {
     "handler": "kodi.repository.summary",
-    "text": "Keeps Valence’s add-on up to date",
+    "text": "Valence’s add-on and its new releases",
     "context": "The one-line summary of Valence’s add-on repository, shown in Kodi’s add-on browser. The repository is what Kodi installs Valence’s add-on from and updates it from."
   },
   {
@@ -20272,6 +20292,196 @@
     "handler": "screens.adminArea.certificationRegions.uPG121518",
     "text": "U, PG, 12, 15, 18",
     "context": "The detail in the admin area (from `certificationRegions`)."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.addAChapter",
+    "text": "Add a chapter",
+    "context": "A button in the chapters dialog that adds one at the end."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.addAChapterAfter",
+    "text": "Add a chapter after this one",
+    "context": "A menu entry on a chapter in the chapters dialog."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.chapterTitles",
+    "text": "Chapter titles",
+    "context": "Heading of the settings card about how titles are found for chapters."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.chapterTitlesSaved",
+    "text": "Chapters saved",
+    "context": "Shown when an administrator saves an audiobook, film or episode’s chapters."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.editTitles",
+    "text": "Edit chapters",
+    "context": "A button on a film or episode and an audiobook’s menu entry that open the chapters dialog, and the dialog’s heading."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.forgetTypedTitles",
+    "text": "Remove the edits",
+    "context": "A button in the chapters dialog that goes back to the chapters from before they were edited by hand."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.foundByValence",
+    "text": "Found by Valence",
+    "context": "A choice of which chapter titles something uses: the ones Valence found."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.foundInTheEbook",
+    "text": "Valence found titles in the contents of the ebook.",
+    "context": "Says where the found chapter titles came from."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.foundOnAudible",
+    "text": "Valence found titles on Audible.",
+    "context": "Says where the found chapter titles came from."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.foundSomeOtherWay",
+    "text": "Valence found titles for these chapters.",
+    "context": "Shown when a newer server found chapter titles in a way this app does not know."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.fromTheFiles",
+    "text": "From the files",
+    "context": "A choice of which chapter titles something uses: the ones its files carry."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.heardByWhisper",
+    "text": "Whisper heard the titles spoken.",
+    "context": "Says where the found chapter titles came from."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.listenWithWhisper",
+    "text": "Listen for spoken titles",
+    "context": "A switch on the “Chapter titles” card, for having Whisper listen to audiobooks."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.listenWithWhisperDetail",
+    "text": "Have Whisper listen to the first 20 seconds of each chapter where nothing else has the titles. This is slow on a server without much power.",
+    "context": "Explains the “Listen for spoken titles” switch."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.lookingForTitles",
+    "text": "Valence hasn’t found any yet. It looks again each night and as your libraries change.",
+    "context": "Shown beneath the choice of chapter titles when an administrator chose the found ones and there are none so far."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.lookOnAudible",
+    "text": "Look on Audible",
+    "context": "A switch on the “Chapter titles” card."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.lookOnAudibleDetail",
+    "text": "Look up audiobooks whose chapters have no names by title and author. A matching ebook in your libraries is always tried first.",
+    "context": "Explains the “Look online” switch."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.moveEveryChapterBy",
+    "text": "Move every chapter by",
+    "context": "Names the field in the chapters dialog for how many seconds later all chapters should start. A number below zero moves them earlier."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.noChapters",
+    "text": "No chapters",
+    "context": "Shown where a film, episode or audiobook has no chapters."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.nothingFoundYet",
+    "text": "Valence has found no other titles.",
+    "context": "Shown beneath the choice of chapter titles when there are no found ones to choose."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.playChapterNumber",
+    "text": "Play from chapter {number}",
+    "context": "Names the button that plays an audiobook from where a chapter starts, to check its time. {number} is the chapter’s number, such as 7."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.preferFoundTitles",
+    "text": "Prefer found titles",
+    "context": "A switch on the “Chapter titles” card."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.preferFoundTitlesDetail",
+    "text": "Use the titles Valence finds for an audiobook even where its files name their chapters.",
+    "context": "Explains the “Prefer found titles” switch."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.readingTheChapterSettings",
+    "text": "Reading the chapter settings",
+    "context": "Read out while the “Chapter titles” card loads."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.readingTheChapterTitles",
+    "text": "Reading the chapter titles",
+    "context": "Read out while the chapter titles dialog loads."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.savedTheChapterSettings",
+    "text": "Saved the chapter settings",
+    "context": "Shown when a setting on the “Chapter titles” card saves."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.seconds",
+    "text": "seconds",
+    "context": "The unit after the number in the “Move every chapter by” field."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.someWereTypedByHand",
+    "text": "These chapters were edited by hand.",
+    "context": "Shown in the chapters dialog when an administrator has edited them."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.splitAtScenes",
+    "text": "Split films and episodes at scene changes",
+    "context": "A switch on the “Chapter titles” card."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.splitAtScenesDetail",
+    "text": "Give films and episodes without chapters numbered ones, about ten minutes apart. Valence reads each file through once to find them.",
+    "context": "Explains the “Split films and episodes at scene changes” switch."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.splitWhereScenesChange",
+    "text": "Valence made chapters where the scenes change.",
+    "context": "Says where the found chapters came from."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.startOfChapterNumber",
+    "text": "Start of chapter {number}",
+    "context": "Names the field the time a chapter starts is typed in. {number} is the chapter’s number, such as 7."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.startsAfterTheOneBefore",
+    "text": "Type a time such as 1:23 or 1:02:03, after the chapter before and before the end.",
+    "context": "Shown beneath a chapter in the chapters dialog when its time can’t be used."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeRead",
+    "text": "The chapter settings could not be read.",
+    "context": "Shown on the “Chapter titles” card when its settings do not load."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.theChapterSettingsCouldNotBeSaved",
+    "text": "The chapter settings could not be saved.",
+    "context": "Shown when a setting on the “Chapter titles” card does not save."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.theChapterTitlesCouldNotBeRead",
+    "text": "The chapter titles could not be read.",
+    "context": "Shown in the chapter titles dialog when they do not load."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.titleOfChapterNumber",
+    "text": "Title of chapter {number}",
+    "context": "Names the field a chapter’s title is typed in. {number} is the chapter’s number, such as 7."
+  },
+  {
+    "handler": "screens.adminArea.chapterTitles.titlesToUse",
+    "text": "Titles to use",
+    "context": "Names the choice between automatic, the files’ chapter titles and the found ones."
   },
   {
     "handler": "screens.adminArea.choosingHereSaysWhichRecordThis",
@@ -31904,6 +32114,11 @@
     "context": "The heading of the list of an anime's cours (its runs of episodes, each usually a season of about twelve) on its page in Requests › Catalogue, in place of Seasons."
   },
   {
+    "handler": "screens.adminArea.titlePage.seasonList.filesAreFromName",
+    "text": "Files are from {name}",
+    "context": "Shown under a season in the admin Catalogue whose files somebody matched to a season of another show, so a request for this season would bring different episodes. {name} is that show, such as \"The Office (2005)\"."
+  },
+  {
     "handler": "screens.adminArea.titlePage.seasonList.followName",
     "text": "Сачы за {name}",
     "context": "The label of the switch that follows a season or album, for screen readers. {name} is which."
@@ -32189,6 +32404,11 @@
     "context": "Explains a step. On the admin area’s updates page."
   },
   {
+    "handler": "screens.adminArea.updatesPanel.aNewerDevBuildIsOut",
+    "text": "A newer dev build is out",
+    "context": "A badge on the updates page in the admin area, for a server running a dev build that a newer one has replaced."
+  },
+  {
     "handler": "screens.adminArea.updatesPanel.anUpdateIsOut",
     "text": "Выйшло абнаўленне",
     "context": "A badge when a newer release is out. On the admin area’s updates page."
@@ -32239,24 +32459,14 @@
     "context": "Shown on the updates page in the admin area, for a server running a dev build."
   },
   {
-    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.one",
-    "text": "{count} каміт у main з моманту гэтай зборкі",
-    "context": "Shown on the updates page in the admin area, for a server running a dev build."
+    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild.one",
+    "text": "{count} new commit in the newest dev build",
+    "context": "Heading over the commits the newest dev build has and this server’s doesn’t. Shown on the updates page in the admin area, for a server running a dev build."
   },
   {
-    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.few",
-    "text": "{count} каміты ў main з моманту гэтай зборкі",
-    "context": "Shown on the updates page in the admin area, for a server running a dev build."
-  },
-  {
-    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.many",
-    "text": "{count} камітаў у main з моманту гэтай зборкі",
-    "context": "Shown on the updates page in the admin area, for a server running a dev build."
-  },
-  {
-    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild.other",
-    "text": "{count} каміта ў main з моманту гэтай зборкі",
-    "context": "Shown on the updates page in the admin area, for a server running a dev build."
+    "handler": "screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild.other",
+    "text": "{count} new commits in the newest dev build",
+    "context": "Heading over the commits the newest dev build has and this server’s doesn’t. Shown on the updates page in the admin area, for a server running a dev build."
   },
   {
     "handler": "screens.adminArea.updatesPanel.devBuildCard.shaWhen",
@@ -36409,6 +36619,11 @@
     "context": "In the parental controls dialog: the label, for screen readers, of the switch for watch parties. {name} is the profile's name."
   },
   {
+    "handler": "screens.householdProfiles.letNameUsePlugin",
+    "text": "Let {name} use {plugin}",
+    "context": "In a child's parental controls: the label, for screen readers, of the switch for one plugin. {name} is the profile's name and {plugin} the plugin's."
+  },
+  {
     "handler": "screens.householdProfiles.limitNamesScreenTime",
     "text": "Limit {name}’s screen time",
     "context": "Read out for the switch that turns screen time on or off for a profile, in its screen-time dialog. {name} is the profile's name."
@@ -36577,6 +36792,11 @@
     "handler": "screens.householdProfiles.theProfilesOnThisAccount",
     "text": "Профілі гэтага ўліковага запісу. Змены тут адразу ўступаюць у сілу, і ўладальнік таксама можа іх змяняць.",
     "context": "The text above the list of an account's profiles in the admin area's account editor."
+  },
+  {
+    "handler": "screens.householdProfiles.theseSayTheySuitChildren",
+    "text": "These plugins say they are suitable for children. {name} can’t use any others.",
+    "context": "In a child's parental controls, above the plugins the owner can turn on and off for them. {name} is the profile's name."
   },
   {
     "handler": "screens.householdProfiles.turningItOffLiftsEveryLimit",
@@ -40910,6 +41130,11 @@
     "context": "What a source a plugin adds does, under its name, in the dialog shown before installing a plugin."
   },
   {
+    "handler": "screens.pluginsPanel.installReviewDialog.childrenCanUseIt",
+    "text": "Its author says so. Child profiles can use it once it is installed, unless a parent turns it off in their parental controls.",
+    "context": "When installing a plugin that says it is suitable for children: what that means."
+  },
+  {
     "handler": "screens.pluginsPanel.installReviewDialog.installAnyway",
     "text": "Усталюй усё роўна",
     "context": "Shown in the install review dialog in the plugins panel."
@@ -40958,6 +41183,11 @@
     "handler": "screens.pluginsPanel.installReviewDialog.signedByAKeyYouTrust",
     "text": "Падпісана ключом, якому ты довяраеш",
     "context": "The admin area's Plugins panel: the heading of a note before installing a plugin a trusted key signed (from `InstallReviewDialog`)."
+  },
+  {
+    "handler": "screens.pluginsPanel.installReviewDialog.suitableForChildren",
+    "text": "Suitable for children",
+    "context": "When installing a plugin that says it is suitable for children: the title of a note about it."
   },
   {
     "handler": "screens.pluginsPanel.installReviewDialog.thisReplacesVersionReplacesVersionKeepingIts",
@@ -43855,14 +44085,19 @@
     "context": "On the first-run setup page: under the heading of the first step."
   },
   {
-    "handler": "screens.setupWizard.welcomeStep.printedInTheServerLog",
-    "text": "Valence надрукаваў яго ў журнале пры запуску, таму наладзіць можа толькі той, хто кіруе серверам.",
-    "context": "On the first-run setup page: the description under the setup code field on the first step."
+    "handler": "screens.setupWizard.welcomeStep.onlyTheLatestCodeWorks",
+    "text": "Valence паказвае яго ў журнале і стварае новы пры кожным запуску, таму працуе толькі апошні.",
+    "context": "On the first-run setup page: the description under the setup code field on the first step. “It” is the setup code."
   },
   {
     "handler": "screens.setupWizard.welcomeStep.setupCode",
     "text": "Код наладкі",
     "context": "On the first-run setup page: the label of the field for the code the server printed in its log."
+  },
+  {
+    "handler": "screens.setupWizard.welcomeStep.showTheSetupCode",
+    "text": "Паказаць код наладкі",
+    "context": "On the first-run setup page: the title over a command to copy, which shows the setup code when it is run in a terminal."
   },
   {
     "handler": "screens.shareArea.askWhoeverSentItForA",
@@ -44413,16 +44648,6 @@
     "handler": "screens.twoFactorSetup.twoFactorSetupQRCode",
     "text": "QR-код налады двухфактарнай аўтэнтыфікацыі",
     "context": "The label of a qr code in the two factor setup."
-  },
-  {
-    "handler": "screens.updateWindow.finishingUpdate",
-    "text": "Завяршэнне абнаўлення",
-    "context": "Heading of the small window the desktop app shows as it opens for the first time after installing an update."
-  },
-  {
-    "handler": "screens.updateWindow.installingUpdate",
-    "text": "Усталяванне абнаўлення",
-    "context": "Heading of the small window the desktop app shows while it closes to install an update it has downloaded."
   },
   {
     "handler": "screens.usernameField.lettersDigitsDotsAndUnderscores",
@@ -46020,6 +46245,11 @@
     "context": "The name of a job in Admin › Jobs that looks up each anime show's AniList and MyAnimeList ids."
   },
   {
+    "handler": "server.jobs.jobDefinitions.findChapterTitles",
+    "text": "Find chapter titles",
+    "context": "The name of a background job."
+  },
+  {
     "handler": "server.jobs.jobDefinitions.findsEachAnimeShowsAniListAnd",
     "text": "Знаходзіць AniList і MyAnimeList ID кожнага серыяла анімэ з бібліятэкі, каб убудовы, якія адсочваюць прагляды, супадалі дакладна. Кожны серыял шукаецца зноў праз месяц.",
     "context": "The description of the “Find anime on AniList” job in Admin › Jobs."
@@ -46043,6 +46273,11 @@
     "handler": "server.jobs.jobDefinitions.findsSubtitlesInTheHouseholdsLanguages",
     "text": "Знаходзіць субцітры на мовах сям’і для новых фільмаў і серый і замяняе іх на лепшыя, калі тыя з’яўляюцца. Працуе толькі пры ўключаным аўтаматычным спампоўванні ў Сістэма › Субцітры.",
     "context": "What the job that fetches subtitles does, in the admin’s list of jobs."
+  },
+  {
+    "handler": "server.jobs.jobDefinitions.findsTitlesForAudiobookChapters",
+    "text": "Finds titles for audiobook chapters the files leave unnamed, and splits films and episodes without chapters where that is turned on.",
+    "context": "What the “Find chapter titles” background job does."
   },
   {
     "handler": "server.jobs.jobDefinitions.forgetsJobRunsOlderThan30",
@@ -47653,6 +47888,11 @@
     "handler": "server.service.contributionCalls.nameSentALinkToHost",
     "text": "{name} адправіў спасылку на {host}, з якога яму не дазволена спампоўваць.",
     "context": "A problem on the server when a plugin hands over a link to a host outside the ones its links permission lists (from `createContributionCalls`). {name} is the plugin's name, {host} the host."
+  },
+  {
+    "handler": "server.service.pluginService.aChildCannotConnectAnAccount",
+    "text": "A child profile can’t connect an outside account.",
+    "context": "Shown in place of a plugin’s page when a child presses one of its connect buttons, under “The account wasn’t connected”."
   },
   {
     "handler": "server.service.pluginService.anAdministratorHasNotGivenName",

@@ -45,6 +45,7 @@ const CopyableCommands = ({ commands, label }: CopyableCommandsProps) => {
           variant="ghost"
           size="xs"
           label={isCopied ? 'Copied' : 'Copy the commands'}
+          className="text-text"
           onClick={copy}
         >
           {isCopied ? <Icon of={CheckIcon} size={14} /> : <Icon of={CopyIcon} size={14} />}

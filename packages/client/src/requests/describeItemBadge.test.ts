@@ -1,3 +1,4 @@
+import { saying } from '@ValenceI18n/saying';
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import { describe, expect, it } from 'vitest';
 import { describeItemBadge } from './describeItemBadge';
@@ -56,5 +57,14 @@ describe('describeItemBadge', () => {
       label: 'In the library',
       tone: 'success',
     });
+  });
+
+  it('says an episode’s files are missing once it left the library', () => {
+    expect(
+      describeItemBadge(
+        item({ state: 'failed', problem: saying('common.noLongerInTheLibrary') }),
+        TODAY,
+      ),
+    ).toEqual({ label: 'Files missing', tone: 'ended', detail: 'No longer in the library' });
   });
 });

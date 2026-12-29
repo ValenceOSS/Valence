@@ -12,6 +12,7 @@ const TITLE_STATUSES = [
   'missing',
   'toApprove',
   'failed',
+  'gone',
   'notFollowed',
 ] as const;
 
@@ -35,6 +36,7 @@ const CatalogueEntrySchema = z.object({
   art: CatalogueArtSchema.nullable(),
   posterUrl: z.string().nullable(),
   status: TitleStatusSchema,
+  isGone: z.boolean().optional(),
   held: z.number().int().nonnegative(),
   total: z.number().int().nonnegative(),
   isAudio: z.boolean().default(false),

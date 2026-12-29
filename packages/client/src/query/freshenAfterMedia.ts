@@ -32,9 +32,10 @@ const partOf = (query: Query, at: number): string | null => {
 /**
  * Throws away what a gathered run of media events said is out of date: everything they touch where
  * they named nothing, and otherwise only the pages of the titles they named, the rows of the home
- * page and what is drawn from the likeness of titles, leaving the rest to be read again the next
- * time it is looked at. New artwork asks again for every library list on screen, since a list
- * that is not read again goes on drawing the picture it was given.
+ * page, what comes next in each programme and what is drawn from the likeness of titles, leaving
+ * the rest, collections among them, to be read again the next time it is looked at. New artwork
+ * asks again for every library list on screen, since a list that is not read again goes on drawing
+ * the picture it was given.
  *
  * @param cache - The query cache.
  * @param news - What the events said changed.
@@ -47,6 +48,7 @@ const freshenAfterMedia = (cache: QueryClient, news: MediaNews): void => {
     void cache.invalidateQueries({ queryKey: collectionQueries.key });
     void cache.invalidateQueries({ queryKey: requestsQueries.key });
     void cache.invalidateQueries({ queryKey: viewingQueries.becauseYouWatched(true).queryKey });
+    void cache.invalidateQueries({ queryKey: viewingQueries.upNext().queryKey });
 
     return;
   }
@@ -55,6 +57,8 @@ const freshenAfterMedia = (cache: QueryClient, news: MediaNews): void => {
 
   if (named.size > 0) {
     artworkRevisions.bump([...news.artwork]);
+    void cache.invalidateQueries({ queryKey: viewingQueries.upNext().queryKey });
+    void cache.invalidateQueries({ queryKey: collectionQueries.key, refetchType: 'none' });
     void cache.invalidateQueries({
       queryKey: libraryQueries.key,
       refetchType: news.artwork.size > 0 ? 'active' : 'none',

@@ -109,6 +109,15 @@ const InstallReview = ({
 
           <PluginPermissionList permissions={preview.plugin.permissions} />
 
+          {preview.plugin.isSuitableForChildren ? (
+            <Alert
+              title={say('screens.pluginsPanel.installReviewDialog.suitableForChildren')}
+              tone="quiet"
+            >
+              {say('screens.pluginsPanel.installReviewDialog.childrenCanUseIt')}
+            </Alert>
+          ) : null}
+
           {adds.length === 0 ? null : (
             <Section title={say('screens.pluginsPanel.installReviewDialog.itAdds')} size="quiet">
               <List>

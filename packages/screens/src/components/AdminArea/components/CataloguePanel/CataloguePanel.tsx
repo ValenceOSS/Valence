@@ -3,6 +3,7 @@ import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { hasRequestFailed } from '@ValenceContracts/functions/hasRequestFailed';
 import { librariesByPlace } from '@ValenceClient/library/librariesByPlace';
 import { linkingQueries } from '@ValenceClient/query/linkingQueries';
 import {
@@ -194,9 +195,7 @@ const CataloguePanel = ({
   });
   const counts = countTitleStatuses(inTab);
   const failedRequests = new Set<string | null>(
-    (requests.data ?? [])
-      .filter((request) => request.state === 'failed')
-      .map((request) => request.id),
+    (requests.data ?? []).filter(hasRequestFailed).map((request) => request.id),
   );
   const chosenRequests = (requests.data ?? []).filter((request) =>
     shown.some((entry) => chosen.has(entry.key) && entry.requestId === request.id),
@@ -383,7 +382,7 @@ const CataloguePanel = ({
       />
 
       <div className="flex flex-col gap-4">
-        <div className="sticky top-[calc(var(--valence-window-bar,0px)+var(--admin-chrome,0px))] z-20 -mx-4 -mt-4 flex flex-col gap-3 rounded-t-xl bg-[var(--card-face)] px-4 pb-3 pt-4">
+        <div className="sticky top-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,0px))] z-20 -mx-4 -mt-4 flex flex-col gap-3 rounded-t-xl bg-[var(--card-face)] px-4 pb-3 pt-4">
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
               <Input

@@ -1,4 +1,5 @@
 import {
+  Pen as PenFilledIcon,
   RefreshCw as RefreshCwFilledIcon,
   Search as SearchFilledIcon,
 } from '@keyline-icons/react/fill';
@@ -233,6 +234,16 @@ const ShelfTable = ({
                     label: say('common.wrongMatch'),
                     icon: SearchFilledIcon,
                     onChoose: correct,
+                  },
+                ]),
+            ...(row.original.onEditChapters === undefined
+              ? []
+              : [
+                  {
+                    id: 'chapter-titles',
+                    label: say('screens.adminArea.chapterTitles.editTitles'),
+                    icon: PenFilledIcon,
+                    onChoose: row.original.onEditChapters,
                   },
                 ]),
             ...(again === undefined || !canReadAgain

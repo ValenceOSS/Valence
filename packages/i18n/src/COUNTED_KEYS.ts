@@ -186,7 +186,7 @@ const COUNTED_KEYS = [
   'screens.adminArea.titlePage.askerStrip.countPeopleWantThis',
   'screens.adminArea.titlePage.bookFormats.partsWhereTheyStand',
   'screens.adminArea.updatesPanel.devBuildCard.count.andMore',
-  'screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild',
+  'screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild',
   'screens.adminArea.uploadMediaDialog.andCountMoreFiles',
   'screens.adminArea.uploadMediaDialog.countFilesCouldNotBeUploaded',
   'screens.adminArea.uploadMediaDialog.countFilesOfSize',

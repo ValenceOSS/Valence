@@ -1,3 +1,4 @@
+import { hasRequestFailed } from '@ValenceContracts/functions/hasRequestFailed';
 import { saying } from '@ValenceI18n/saying';
 import type { DownloadClientState, QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
@@ -13,7 +14,8 @@ const SEARCHING = new Set(['wanted', 'waiting', 'searching']);
  * arrived today, and which download clients are answering.
  *
  * Counted from the requests themselves rather than kept anywhere, since both answers are read
- * afresh whenever the overview is drawn, and two counts that can disagree are worse than one.
+ * afresh whenever the overview is drawn, and two counts that can disagree are worse than one. A
+ * title that has only left the library has not gone wrong.
  *
  * @param requests - Every request.
  * @param queue - What the download clients are doing.
@@ -21,7 +23,7 @@ const SEARCHING = new Set(['wanted', 'waiting', 'searching']);
  * @returns The summary.
  */
 const workOf = (
-  requests: readonly Pick<MediaRequest, 'state' | 'approval' | 'updatedAt'>[],
+  requests: readonly Pick<MediaRequest, 'state' | 'problem' | 'items' | 'approval' | 'updatedAt'>[],
   queue: {
     clients: readonly Pick<DownloadClientState, 'name' | 'isReachable' | 'isEnabled' | 'problem'>[];
     downloads: readonly Pick<QueuedDownload, 'downloadBytesPerSecond'>[];
@@ -35,7 +37,7 @@ const workOf = (
     awaitingApproval: requests.filter((request) => request.approval === 'awaiting').length,
     searching: requests.filter((request) => SEARCHING.has(request.state)).length,
     downloading: requests.filter((request) => GOING.has(request.state)).length,
-    failed: requests.filter((request) => request.state === 'failed').length,
+    failed: requests.filter(hasRequestFailed).length,
     arrivedToday: requests.filter(
       (request) => request.state === 'available' && request.updatedAt.startsWith(today),
     ).length,

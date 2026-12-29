@@ -3,18 +3,23 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import { aMediaSummary } from '@ValenceClient/testing/aMediaSummary';
+import { aMediaRequest } from '@ValenceClient/testing/aMediaRequest';
+import { aRequestItem } from '@ValenceClient/testing/aRequestItem';
 import { gatherTitles } from '@ValenceScreens/components/AdminArea/components/MediaPanel/gatherTitles';
 import { MediaTitlePage } from './MediaTitlePage';
 import type { ReactElement } from 'react';
 import type { Library } from '@ValenceContracts/schemas/Library';
 import type { MediaTitle } from '@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types';
 import type * as LibraryQueriesModule from '@ValenceClient/query/libraryQueries';
+import type * as RequestsQueriesModule from '@ValenceClient/query/requestsQueries';
+import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import type { SeasonSourceState } from '@ValenceContracts/schemas/SeasonSource';
 
-const { unmatch, listFolder, readShow, readSeasonSource } = vi.hoisted(() => ({
+const { unmatch, listFolder, readShow, readSeasonSource, readRequests } = vi.hoisted(() => ({
   unmatch: vi.fn(),
   listFolder: vi.fn(),
   readShow: vi.fn(),
+  readRequests: vi.fn((): Promise<MediaRequest[] | null> => Promise.resolve(null)),
   readSeasonSource: vi.fn((_mediaId: string): Promise<SeasonSourceState> =>
     Promise.resolve({ source: null, canChoose: true }),
   ),
@@ -34,6 +39,22 @@ vi.mock('@ValenceClient/query/libraryQueries', async (importOriginal) => {
         queryFn: readShow,
         enabled: libraryId !== null && showId !== null,
       }),
+    },
+  };
+});
+
+vi.mock('@ValenceClient/query/requestsQueries', async (importOriginal) => {
+  const actual = await importOriginal<typeof RequestsQueriesModule>();
+
+  return {
+    requestsQueries: {
+      ...actual.requestsQueries,
+      availability: () => ({
+        queryKey: ['availability'],
+        queryFn: () => readRequests().then((held) => ({ isEnabled: held !== null })),
+      }),
+      titleCatalogue: () => ({ queryKey: ['catalogue'], queryFn: () => [] }),
+      mediaRequests: () => ({ queryKey: ['requests'], queryFn: readRequests }),
     },
   };
 });
@@ -74,7 +95,7 @@ const drawn = (title: MediaTitle, change: Partial<Parameters<typeof MediaTitlePa
   const artwork = vi.fn();
   const onBack = vi.fn();
 
-  render(
+  const { unmount } = render(
     <MediaTitlePage
       title={title}
       library={FILMS}
@@ -91,7 +112,7 @@ const drawn = (title: MediaTitle, change: Partial<Parameters<typeof MediaTitlePa
     />,
   );
 
-  return { fix, artwork, onBack };
+  return { fix, artwork, onBack, unmount };
 };
 
 describe('MediaTitlePage', () => {
@@ -386,6 +407,44 @@ describe('MediaTitlePage', () => {
     expect(screen.getAllByText('Episodes from').length).toBeGreaterThan(0);
     expect(readSeasonSource).toHaveBeenCalledWith('e1');
     expect(screen.getByRole('button', { name: 'Fix season match' })).toBeInTheDocument();
+  });
+
+  it('says where a missing episode stands from its own library’s request, never another’s', async () => {
+    const asked = (libraryId: string) =>
+      aMediaRequest({
+        kind: 'series',
+        tmdbId: 42,
+        libraryId,
+        items: [aRequestItem({ season: 1, episode: 3, state: 'downloading' })],
+      });
+    const place = { tab: 'seasons' as const, season: 1, episode: null, isSeasonPage: false };
+    const title = aShow();
+
+    readShow.mockResolvedValue({
+      tmdbId: 42,
+      seasons: [{ seasonNumber: 1, episodes: EPISODES }],
+      shape: [
+        {
+          seasonNumber: 1,
+          episodeCount: 3,
+          episodes: [{ episodeNumber: 3, title: 'The Third', airDate: '2020-01-01' }],
+        },
+      ],
+    });
+    readRequests.mockResolvedValue([asked('another-library')]);
+
+    const { unmount } = drawn(title, { titlePlace: place });
+
+    expect((await screen.findAllByText('Not asked for')).length).toBeGreaterThan(0);
+    expect(screen.queryByText('Downloading')).not.toBeInTheDocument();
+
+    unmount();
+    readRequests.mockResolvedValue([asked('another-library'), asked(FILMS.id)]);
+    drawn(title, { titlePlace: place });
+
+    expect((await screen.findAllByText('Downloading')).length).toBeGreaterThan(0);
+
+    readRequests.mockResolvedValue(null);
   });
 
   it('goes back from an episode to its programme’s seasons', async () => {

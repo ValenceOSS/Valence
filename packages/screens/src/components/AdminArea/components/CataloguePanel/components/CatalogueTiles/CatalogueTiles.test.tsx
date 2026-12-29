@@ -10,6 +10,7 @@ const COUNTS = {
   missing: 0,
   toApprove: 2,
   failed: 0,
+  gone: 0,
   notFollowed: 3,
 };
 

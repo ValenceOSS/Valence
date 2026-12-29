@@ -10,9 +10,10 @@ const STARTING_DATABASE_MS = 60_000;
  * A segment service over a fresh database holding a film with chapters, and a season of three
  * episodes beside an extra and an episode of the next season.
  *
+ * @param splitsAtScenes - Whether films without chapters are split at their scenes.
  * @returns The service.
  */
-const aService = async () => {
+const aService = async (splitsAtScenes = false) => {
   const db = await aMigratedDatabase();
 
   await db.insert(library).values({ id: 'lib', name: 'Everything', kind: 'shows', path: '/lib' });
@@ -29,11 +30,22 @@ const aService = async () => {
       seriesId: 'show',
       seasonNumber: 1,
     })),
+    {
+      ...aMediaItemRow('split', 'lib'),
+      durationSeconds: 1000,
+      foundChapters: {
+        foundBy: 'scenes',
+        tried: ['scenes'],
+        lookedAt: '2026-12-22T00:00:00.000Z',
+        lastsSeconds: 1000,
+        chapters: [{ title: null, startSeconds: 0, endSeconds: 1000 }],
+      },
+    },
     { ...aMediaItemRow('extra', 'lib'), seriesId: 'show', seasonNumber: 1, extraKind: 'clip' },
     { ...aMediaItemRow('next', 'lib'), seriesId: 'show', seasonNumber: 2 },
   ]);
 
-  return createDatabaseSegmentService(db);
+  return createDatabaseSegmentService(db, () => Promise.resolve(splitsAtScenes));
 };
 
 describe('createDatabaseSegmentService', () => {
@@ -75,6 +87,15 @@ describe('createDatabaseSegmentService', () => {
         { title: 'Opening', startSeconds: 0, endSeconds: 90 },
       ]);
       await expect(service.chapters('e1')).resolves.toEqual([]);
+    },
+    STARTING_DATABASE_MS,
+  );
+
+  it(
+    'splits a film without chapters only while the server splits films',
+    async () => {
+      await expect((await aService()).chapters('split')).resolves.toEqual([]);
+      await expect((await aService(true)).chapters('split')).resolves.toHaveLength(1);
     },
     STARTING_DATABASE_MS,
   );

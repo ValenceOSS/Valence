@@ -7,8 +7,8 @@ const GROUPS = 4;
 const GROUP_LENGTH = 4;
 
 /**
- * Makes the code that proves whoever sets up a fresh server is whoever runs it: printed in the
- * server's log, which only its operator can read, and asked for before the first account is made.
+ * Makes the code that proves whoever sets up a fresh server is whoever runs it: shown on the
+ * server's console, which only its operator can read, and asked for before the first account is made.
  * It is written in groups of letters and digits that cannot be mistaken for one another, and read
  * back whatever case or spacing it was typed in.
  *

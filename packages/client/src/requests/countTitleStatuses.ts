@@ -23,6 +23,7 @@ const countTitleStatuses = (
     missing: counts.missing ?? 0,
     toApprove: counts.toApprove ?? 0,
     failed: counts.failed ?? 0,
+    gone: counts.gone ?? 0,
     notFollowed: counts.notFollowed ?? 0,
   };
 };

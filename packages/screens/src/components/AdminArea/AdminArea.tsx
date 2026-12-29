@@ -59,6 +59,7 @@ import type { BookMatch } from '@ValenceContracts/schemas/BookMatch';
 import type { MusicAlbum } from '@ValenceContracts/schemas/Music';
 import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
 import { PreviewMomentPicker } from '@ValenceScreens/components/PreviewMomentPicker/PreviewMomentPicker';
+import { ChapterTitlesDialog } from './components/ChapterTitlesDialog/ChapterTitlesDialog';
 import { OverviewPanel } from './components/OverviewPanel/OverviewPanel';
 import { RolesPanel } from './components/RolesPanel/RolesPanel';
 import { WebhooksPanel } from './components/WebhooksPanel/WebhooksPanel';
@@ -96,6 +97,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
 import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
+import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
@@ -306,6 +308,8 @@ const AdminArea = ({
   const [dressing, setDressing] = useState<ArtworkSubject | null>(null);
   const [correctingAlbum, setCorrectingAlbum] = useState<MusicAlbum | null>(null);
   const [correctingBook, setCorrectingBook] = useState<Book | null>(null);
+  const hasChapterTitles = useServerHas('chapters.titles') === true;
+  const [editingChapters, setEditingChapters] = useState<Book | null>(null);
   const [choosingMoment, setChoosingMoment] = useState<MediaSummary | null>(null);
   const chosenDetail = useQuery(libraryQueries.detail(choosingMoment?.id ?? null));
   const {
@@ -1292,6 +1296,7 @@ const AdminArea = ({
               onChooseArtwork={setDressing}
               onCorrectAlbum={setCorrectingAlbum}
               onCorrectBook={setCorrectingBook}
+              {...(hasChapterTitles ? { onEditChapters: setEditingChapters } : {})}
               onChooseMoment={setChoosingMoment}
               onReencode={chooseToReencode}
               onShowCopies={showCopies}
@@ -1652,6 +1657,14 @@ const AdminArea = ({
         }}
         onClose={() => {
           setCorrectingAlbum(null);
+        }}
+      />
+
+      <ChapterTitlesDialog
+        of={editingChapters === null ? null : { kind: 'books', id: editingChapters.id }}
+        name={editingChapters?.title ?? ''}
+        onClose={() => {
+          setEditingChapters(null);
         }}
       />
 

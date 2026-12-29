@@ -1,6 +1,14 @@
 import { cardArtworkOf } from '@ValenceClient/library/cardArtworkOf';
 import { useArtworkWarming } from '@ValenceScreens/library/useArtworkWarming';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FolderOpen as FolderOpenIcon } from '@keyline-icons/react';
 import { VirtualStack } from '@ValenceLabs/core/components/VirtualStack/VirtualStack';
@@ -93,6 +101,9 @@ const LISTENING_COMES_AFTER = 2;
  * hero or Coming up asked again after failing, rather than taking the page away while it is; and
  * it waits only for each one's first try, so one that fails shows the page rather than holding it
  * through every retry.
+ *
+ * Once everything is in, the page is made a slice at a time in the gaps between frames, and only
+ * said to be read once it is drawn, so whatever moves on the screen held over it keeps moving.
  *
  * @param search - What is in the search box.
  * @param onPlay - Told to open the page about something.
@@ -361,19 +372,21 @@ const LibraryBrowser = ({
     setHasArrived(true);
   }
 
+  const isStillToDraw = useDeferredValue(isReading) || isReading;
+
   const tellTheScreen = useRef(onReading);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     tellTheScreen.current = onReading;
   });
 
-  useEffect(() => {
-    tellTheScreen.current?.(isReading);
+  useLayoutEffect(() => {
+    tellTheScreen.current?.(isStillToDraw);
 
     return () => {
       tellTheScreen.current?.(false);
     };
-  }, [isReading]);
+  }, [isStillToDraw]);
 
   const told = useRef({ onPlay, onShow, onWatch, onOpenShow, onToggleKept, onHide });
 
@@ -476,7 +489,7 @@ const LibraryBrowser = ({
     );
   }
 
-  if (isReading) {
+  if (isStillToDraw) {
     return onReading !== undefined ? null : (
       <SplashScreenWithBrand
         label={say('screens.libraryBrowser.readingYourLibrary')}

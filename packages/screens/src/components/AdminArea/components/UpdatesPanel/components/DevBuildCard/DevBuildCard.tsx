@@ -6,7 +6,7 @@ import { sayCount } from '@ValenceI18n/sayCount';
 import type { DevBuildCardProps } from './DevBuildCard.types';
 
 /**
- * What the newest dev build has that this one does not: each commit on main by its title, newest
+ * What the newest dev build has that this one does not: each commit by its title, newest
  * first, linking to it on GitHub, and how many more there are past those listed.
  *
  * @param dev - How this dev build compares with the newest one.
@@ -15,7 +15,7 @@ import type { DevBuildCardProps } from './DevBuildCard.types';
 const DevBuildCard = ({ dev, now }: DevBuildCardProps) => (
   <PanelCard
     title={sayCount(
-      'screens.adminArea.updatesPanel.devBuildCard.count.changesSinceThisBuild',
+      'screens.adminArea.updatesPanel.devBuildCard.count.newCommitsInTheNewestDevBuild',
       dev.behindBy,
     )}
   >

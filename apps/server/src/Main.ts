@@ -90,6 +90,8 @@ import type { FoundRelease } from '@ValenceServer/requests/catalogue/FoundReleas
 import { findArtistOnMusicBrainz } from '@ValenceServer/music/web/findArtistOnMusicBrainz';
 import { createDatabaseMediaOriginStore } from '@ValenceServer/origins/createDatabaseMediaOriginStore';
 import { createSetupCode } from '@ValenceServer/setup/createSetupCode';
+import { createSetupCodeNotice } from '@ValenceServer/setup/createSetupCodeNotice';
+import { setupCodePath } from '@ValenceServer/setup/setupCodePath';
 import { auditExpiry } from '@ValenceServer/audit/auditExpiry';
 import { createFanartProvider } from '@ValenceServer/fanart/createFanartProvider';
 import { createNfoWriter } from '@ValenceServer/nfo/createNfoWriter';
@@ -131,6 +133,7 @@ import {
   RequestCatalogueSchema,
 } from '@ValenceContracts/schemas/MediaRequest';
 import { LINK_SETTINGS_DEFAULTS } from '@ValenceServer/linking/LinkSettings';
+import { CHAPTER_SETTINGS_DEFAULTS } from '@ValenceContracts/schemas/ChapterSettings';
 import { PRE_ROLL_DEFAULTS } from '@ValenceContracts/schemas/PreRollSettings';
 import { databaseConnectionOf } from '@ValenceDatabase/databaseConnectionOf';
 import { checkDialect } from '@ValenceDatabase/checkDialect';
@@ -151,6 +154,8 @@ import { createOrphanedEdits } from '@ValenceServer/metadata/createOrphanedEdits
 import { findCandidates } from '@ValenceServer/metadata/findCandidates';
 import { createTitleMetadataService } from '@ValenceServer/metadata/createTitleMetadataService';
 import { seasonSourcesOfFile } from '@ValenceServer/library/seasonSourcesOfFile';
+import { createDatabaseHeldSeasonMatches } from '@ValenceServer/requests/seasonMatches/createDatabaseHeldSeasonMatches';
+import { outlivedSeasonMatches } from '@ValenceServer/requests/seasonMatches/outlivedSeasonMatches';
 import { existsSync, readFileSync } from 'node:fs';
 import { arch, cpus, platform, release, totalmem } from 'node:os';
 import { mkdir, readdir, readFile, rm, stat, unlink, utimes, writeFile } from 'node:fs/promises';
@@ -532,6 +537,10 @@ import { ViewerProfileSchema } from '@ValenceContracts/schemas/ViewerProfile';
 import { createEmbeddedSubtitleService } from '@ValenceServer/subtitles/createEmbeddedSubtitleService';
 import { createLayeredSubtitleService } from '@ValenceServer/subtitles/createLayeredSubtitleService';
 import { createGeneratedSubtitleService } from '@ValenceServer/subtitles/createGeneratedSubtitleService';
+import { openBookFile } from '@ValenceServer/books/openBookFile';
+import { createChapterFinder } from '@ValenceServer/chapters/createChapterFinder';
+import { createDatabaseChapterTitles } from '@ValenceServer/chapters/createDatabaseChapterTitles';
+import { findOnlineChapters } from '@ValenceServer/chapters/findOnlineChapters';
 import { createSubtitleWritingSweep } from '@ValenceServer/subtitles/createSubtitleWritingSweep';
 import { newestTitles } from '@ValenceServer/subtitles/newestTitles';
 import { createPlaybackService } from '@ValenceServer/playback/createPlaybackService';
@@ -600,6 +609,7 @@ import {
   PRE_TRANSCODE_JOB,
   FETCH_SUBTITLES_JOB,
   WRITE_SUBTITLES_JOB,
+  FIND_CHAPTERS_JOB,
   IMPORT_PLAN_JOB,
   IMPORT_RUN_JOB,
   ImportJobSchema,
@@ -906,6 +916,7 @@ const settings = createDatabaseSettingsStore({
     telemetryEnabled: false,
     telemetryInstallId: '',
     linking: LINK_SETTINGS_DEFAULTS,
+    chapters: CHAPTER_SETTINGS_DEFAULTS,
     preRoll: PRE_ROLL_DEFAULTS,
   },
 });
@@ -1229,6 +1240,16 @@ const log = createLogger({
   onRecord: (record) => {
     realtime.publish('logs', asJsonLog(record), { kind: 'everyone' });
   },
+});
+
+const setupCodeNotice = createSetupCodeNotice({
+  code: setupCode.code,
+  path: setupCodePath(env.PROFILE_IMAGE_DIR),
+  countUsers,
+  toConsole: (text) => {
+    theConsole.asOwn(() => process.stdout.write(text));
+  },
+  log,
 });
 
 process.on('unhandledRejection', (reason) => {
@@ -1738,17 +1759,24 @@ const brandLogo = createFilePictureStore({
   limits: BRAND_LOGO_LIMITS,
 });
 
-const bookService = createDatabaseBookService(db, env.IMAGE_CACHE_DIR, {
-  search: (query) => searchOpenLibrary(musicWeb, query),
-  describe: (openLibraryId) => describeOpenLibraryBook(musicWeb, openLibraryId),
-  picture: (url) => musicWeb.bytes(url),
-  now: {
-    search: (query) => searchOpenLibrary(musicWeb.urgent ?? musicWeb, query),
-    describe: (openLibraryId) =>
-      describeOpenLibraryBook(musicWeb.urgent ?? musicWeb, openLibraryId),
-    picture: (url) => (musicWeb.urgent ?? musicWeb).bytes(url),
+const bookService = createDatabaseBookService(
+  db,
+  env.IMAGE_CACHE_DIR,
+  {
+    search: (query) => searchOpenLibrary(musicWeb, query),
+    describe: (openLibraryId) => describeOpenLibraryBook(musicWeb, openLibraryId),
+    picture: (url) => musicWeb.bytes(url),
+    now: {
+      search: (query) => searchOpenLibrary(musicWeb.urgent ?? musicWeb, query),
+      describe: (openLibraryId) =>
+        describeOpenLibraryBook(musicWeb.urgent ?? musicWeb, openLibraryId),
+      picture: (url) => (musicWeb.urgent ?? musicWeb).bytes(url),
+    },
   },
-});
+  async () => (await settings.read()).chapters.prefersFound,
+);
+
+const chapterTitles = createDatabaseChapterTitles(db, async () => (await settings.read()).chapters);
 
 /**
  * Looks for the books on a shelf on Open Library in the background, keeping the cover there for
@@ -1821,14 +1849,15 @@ const streamedLinks = createStreamedLinks({
   },
   source: (pluginId, sourceId) => startedPlugins().source(pluginId, sourceId),
   sourceNameOf: async (pluginId, sourceId) =>
-    (await startedPlugins().contributions({ isAdmin: true, grants: new Set() })).sources.find(
-      (one) => one.pluginId === pluginId && one.sourceId === sourceId,
-    )?.title ?? pluginId,
+    (
+      await startedPlugins().contributions({ isAdmin: true, isChild: false, grants: new Set() })
+    ).sources.find((one) => one.pluginId === pluginId && one.sourceId === sourceId)?.title ??
+    pluginId,
   isOffered: async (pluginId, sourceId) =>
     running.plugins !== null &&
-    (await running.plugins.contributions({ isAdmin: true, grants: new Set() })).sources.some(
-      (one) => one.pluginId === pluginId && one.sourceId === sourceId,
-    ),
+    (
+      await running.plugins.contributions({ isAdmin: true, isChild: false, grants: new Set() })
+    ).sources.some((one) => one.pluginId === pluginId && one.sourceId === sourceId),
   linkHostsOf: (pluginId) => startedPlugins().linkHostsOf(pluginId),
   register: async (key, remote) => {
     await mediaService.registerRemote?.(key, remote);
@@ -4345,6 +4374,20 @@ const jobs = createJobQueue({
           1,
         );
       },
+      [FIND_CHAPTERS_JOB]: async (jobId) => {
+        const { named, split } = await chapterFinder.run({
+          isCancelled: () => jobs.isCancelled(jobId),
+          untilResumed: () => jobs.untilResumed(jobId),
+          onProgress: (done, total) => {
+            jobs.reportProgress(jobId, sayingCount('server.jobs.phase.checked', done), done, total);
+          },
+        });
+
+        log.info(
+          'scanner',
+          `chapters: titles found for ${named.toString()} audiobooks, ${split.toString()} films and episodes split at their scenes`,
+        );
+      },
       [PRE_TRANSCODE_JOB]: async (jobId) => {
         const ticked = await preTranscodingService.tick();
 
@@ -5160,6 +5203,10 @@ const sayWhatAScanChanged = async (
   if (changed > 0) {
     void tellLinkedOfChange({ libraryId }).catch(() => undefined);
     void jobs.enqueue(READ_LIKENESS_JOB, {}, READ_LIKENESS_JOB);
+
+    if (scanned.kind !== 'music') {
+      void jobs.enqueue(FIND_CHAPTERS_JOB, {}, FIND_CHAPTERS_JOB);
+    }
 
     if (scanned.kind === 'music') {
       void jobs.enqueue(MEASURE_LOUDNESS_JOB, {}, MEASURE_LOUDNESS_JOB);
@@ -6137,6 +6184,34 @@ const heldEpisodes = createDatabaseHeldEpisodes(db);
 
 const arrivalLookup = createDatabaseCatalogueLookup(db);
 
+const heldSeasonMatches = createDatabaseHeldSeasonMatches(db);
+
+/**
+ * Forgets what a season was matched to once requests for the show itself have replaced every file
+ * it was said of, and reads those files again as the show's own episodes.
+ *
+ * @param requests - Every request.
+ */
+const forgetOutlivedSeasonMatches = async (requests: readonly MediaRequest[]): Promise<void> => {
+  const outlived = await outlivedSeasonMatches({
+    matches: await heldSeasonMatches(),
+    requests,
+    originsOf: async (paths) => {
+      const answer = await requestsClient?.filedOrigins(paths);
+
+      return answer?.kind === 'answered' ? answer.value : {};
+    },
+  });
+
+  for (const mediaId of outlived) {
+    await libraryService.chooseSeasonSource?.(mediaId, null);
+    log.info(
+      'requests',
+      `forgot what a season was matched to, since requests replaced its files: ${mediaId}`,
+    );
+  }
+};
+
 /**
  * Looks in the libraries for everything requested and still awaited, and marks what is there now
  * as arrived — so whatever a connected app imported, somebody put there by hand or another server
@@ -6173,6 +6248,8 @@ const matchArrivedRequests = async (): Promise<void> => {
       await tellOfVersion(arrived.value.request, version, arrivals.mediaId);
     }
   }
+
+  await forgetOutlivedSeasonMatches(listed.value);
 };
 
 const libraryHolds = createDatabaseLibraryHolds(db);
@@ -6566,6 +6643,54 @@ const writtenSubtitles = createGeneratedSubtitleService({
 
 const subtitleService = createLayeredSubtitleService([foundSubtitles, writtenSubtitles]);
 
+const audiobookCatalogue = createAudiobookCatalogue(musicWeb, hardcoverFetch, async () => {
+  const current = await settings.read();
+
+  return { region: current.certificationRegion, hardcoverKey: current.hardcoverKey };
+});
+
+const chapterFinder = createChapterFinder({
+  store: chapterTitles,
+  readSettings: async () => (await settings.read()).chapters,
+  readContents: async (path) => {
+    const opened = await openBookFile(path);
+
+    return opened?.layout === 'reflow' ? opened.readContents() : null;
+  },
+  lookUp: async (bookId) => {
+    const subject = await bookService.readMatchSubject(bookId);
+
+    return subject === null ? null : findOnlineChapters(audiobookCatalogue, subject);
+  },
+  readListener: async () => {
+    const { hearMoment } = transcoder;
+
+    if (hearMoment === undefined || !(await transcoder.capabilities()).canWriteSubtitles) {
+      return null;
+    }
+
+    const { whisperModel } = await readSubtitleSettings();
+
+    return (path, startSeconds, durationSeconds) =>
+      hearMoment({
+        inputPath: path,
+        startSeconds,
+        durationSeconds,
+        model: whisperModel,
+        language: null,
+      });
+  },
+  readLooks:
+    transcoder.creditFrames === undefined
+      ? null
+      : (path) =>
+          transcoder.creditFrames?.({ inputPath: path, startSeconds: 0 }) ?? Promise.resolve([]),
+  now: () => new Date(),
+  onProblem: (path, reason) => {
+    log.warn('scanner', `chapters: ${path}: ${reason}`);
+  },
+});
+
 const subtitleWritingSweep = createSubtitleWritingSweep({
   newest: () => newestTitles(db, NEWEST_TITLES_TO_WRITE_FOR),
   isOn: async () => (await readSubtitleSettings()).writesSubtitles,
@@ -6584,7 +6709,10 @@ const subtitleSweep = createSubtitleSweep({
     ),
 });
 
-const segmentService = createDatabaseSegmentService(db);
+const segmentService = createDatabaseSegmentService(
+  db,
+  async () => (await settings.read()).chapters.splitsAtScenes,
+);
 
 const audioMatcher = createThreadedAudioMatcher();
 
@@ -6985,8 +7113,8 @@ const downloadForPlugins = async (url: string, mostBytes: number): Promise<Uint8
 
 /**
  * Starts the plugins, once the application can say how a plugin asks for something on somebody's
- * behalf. To a plugin, a child's profile does not exist: it cannot act or read for one, list one,
- * notify one or sign one in.
+ * behalf. To a plugin that has not said it is suitable for children, or that the account's owner
+ * turned off for one, a child's profile does not exist.
  *
  * @param requests - How a plugin searches the catalogues and asks for something.
  * @returns The plugins.
@@ -7009,16 +7137,11 @@ const startPlugins = (
         id: viewerProfile.id,
         name: viewerProfile.name,
         accountId: viewerProfile.userId,
+        isChild: viewerProfile.isKids,
       })
       .from(viewerProfile)
       .innerJoin(user, eq(user.id, viewerProfile.userId))
-      .where(
-        and(
-          eq(viewerProfile.id, profileId),
-          eq(viewerProfile.isKids, false),
-          or(isNull(user.banned), eq(user.banned, false)),
-        ),
-      )
+      .where(and(eq(viewerProfile.id, profileId), or(isNull(user.banned), eq(user.banned, false))))
       .limit(1);
 
     return found ?? null;
@@ -7118,7 +7241,7 @@ const startPlugins = (
     onConnectionLapsed: async (lapse) => {
       const profile = await readProfile(lapse.profileId);
 
-      if (profile !== null) {
+      if (profile !== null && !profile.isChild) {
         await tellFromPlugins(
           { accountId: profile.accountId, profileId: profile.id },
           {
@@ -7276,9 +7399,17 @@ const streamService = createStreamService({
     sources: async () =>
       running.plugins === null
         ? []
-        : (await running.plugins.contributions({ isAdmin: true, grants: new Set() })).sources.map(
-            (one) => ({ pluginId: one.pluginId, sourceId: one.sourceId, title: one.title }),
-          ),
+        : (
+            await running.plugins.contributions({
+              isAdmin: true,
+              isChild: false,
+              grants: new Set(),
+            })
+          ).sources.map((one) => ({
+            pluginId: one.pluginId,
+            sourceId: one.sourceId,
+            title: one.title,
+          })),
     askSource: (pluginId, sourceId) => startedPlugins().source(pluginId, sourceId),
     searchReleases: async (title) => {
       if (requestsClient === null || title.tmdbId === null) {
@@ -7534,7 +7665,7 @@ const app = createApp({
   streamMeter,
   presence,
   countUsers,
-  setupCode,
+  setupCode: { matches: setupCode.matches, finish: setupCodeNotice.finish },
   promoteToAdmin,
   library: libraryService,
   playback: createLinkedPlayback(
@@ -7715,11 +7846,12 @@ const app = createApp({
       [ask.asin ?? '', ask.isHeard ? 'heard' : 'read', ask.author ?? '', ask.title].join('\n'),
       () => readBookDetails(ask),
     ),
-  audiobookCatalogue: createAudiobookCatalogue(musicWeb, hardcoverFetch, async () => {
-    const current = await settings.read();
-
-    return { region: current.certificationRegion, hardcoverKey: current.hardcoverKey };
-  }),
+  audiobookCatalogue,
+  chapterTitles,
+  canListenForChapters: async () => (await transcoder.capabilities()).canWriteSubtitles,
+  onChaptersWanted: () => {
+    void jobs.enqueue(FIND_CHAPTERS_JOB, {}, FIND_CHAPTERS_JOB);
+  },
   titleList: titleListService,
   orphanedEdits: createOrphanedEdits({
     subjects: titleEdits.subjects,
@@ -8976,6 +9108,8 @@ const serving = {
   serverOptions: { keepAliveTimeout: KEEPS_IDLE_CONNECTIONS_MS },
 };
 
+await setupCodeNotice.prepare();
+
 const server = serve(serving, (info) => {
   const origin = `http://localhost:${info.port.toString()}`;
 
@@ -8985,14 +9119,7 @@ const server = serve(serving, (info) => {
     log.info('server', `First-run setup at ${origin}`);
   }
 
-  void countUsers().then((accounts) => {
-    if (accounts === 0) {
-      log.warn(
-        'server',
-        `Nobody has an account here yet. To set Valence up, open it in a browser and enter this setup code: ${setupCode.code}`,
-      );
-    }
-  });
+  void setupCodeNotice.start();
 
   log.info('server', `API description at ${origin}/api/openapi.json`);
   log.info('server', `Media service dialled at ${env.TRANSCODER_URL}`);

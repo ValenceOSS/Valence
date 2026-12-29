@@ -29,6 +29,7 @@ describe('readAudnexusChapters', () => {
     const { web, json } = webAnswering({
       isAccurate: true,
       runtimeLengthMs: 20_000,
+      brandIntroDurationMs: 2000,
       chapters: [
         { title: 'Opening', startOffsetMs: 0, lengthMs: 5000 },
         { title: 'One', startOffsetMs: 5000, lengthMs: 15_000 },
@@ -41,6 +42,8 @@ describe('readAudnexusChapters', () => {
         { title: 'One', startSeconds: 5, endSeconds: 20 },
       ],
       runtimeSeconds: 20,
+      introSeconds: 2,
+      outroSeconds: 0,
     });
     expect(json.mock.calls[0]?.[0]).toContain('region=uk');
   });

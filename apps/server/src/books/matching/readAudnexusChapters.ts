@@ -3,11 +3,13 @@ import { z } from 'zod';
 import { audnexusRegionOf } from './audnexusRegionOf';
 import type { AudibleMarket } from '@ValenceServer/books/discover/audibleMarketOf';
 import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { MatchedChapter } from './MatchedChapter';
+import type { RecordingChapters } from './RecordingChapters';
 
 const ChaptersSchema = z.object({
   isAccurate: z.boolean().catch(false),
   runtimeLengthMs: z.number().nonnegative().nullish(),
+  brandIntroDurationMs: z.number().nonnegative().catch(0),
+  brandOutroDurationMs: z.number().nonnegative().catch(0),
   chapters: z
     .array(
       z.object({
@@ -27,13 +29,14 @@ const ChaptersSchema = z.object({
  * @param web - The way out to the web.
  * @param asin - The recording's Audible id.
  * @param market - The Audible store it was found in, whose chapter times Audnexus is asked for.
- * @returns The chapters and how long the recording lasts, or nothing.
+ * @returns The chapters, how long the recording lasts and how much of it is Audible's own opening and
+ *   closing words, or nothing.
  */
 const readAudnexusChapters = async (
   web: MusicWeb,
   asin: string,
   market: AudibleMarket,
-): Promise<{ chapters: MatchedChapter[]; runtimeSeconds: number | null } | null> => {
+): Promise<RecordingChapters | null> => {
   const read = ChaptersSchema.safeParse(
     await web.json(
       `https://api.audnex.us/books/${encodeURIComponent(asin)}/chapters?${new URLSearchParams({
@@ -56,6 +59,8 @@ const readAudnexusChapters = async (
       read.data.runtimeLengthMs === null || read.data.runtimeLengthMs === undefined
         ? null
         : read.data.runtimeLengthMs / 1000,
+    introSeconds: read.data.brandIntroDurationMs / 1000,
+    outroSeconds: read.data.brandOutroDurationMs / 1000,
   };
 };
 

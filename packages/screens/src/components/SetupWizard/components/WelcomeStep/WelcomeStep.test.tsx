@@ -48,13 +48,22 @@ describe('WelcomeStep', () => {
     expect(screen.getByText(/No one has an account on this server yet/)).toBeInTheDocument();
   });
 
-  it('asks for the code the server printed in its log, and says where to find it', async () => {
+  it('asks for the setup code, and says that only the latest works', async () => {
     const { onSetupCodeChange } = welcome();
 
     await userEvent.type(screen.getByLabelText('Setup code'), 'K', { delay: null });
 
     expect(onSetupCodeChange).toHaveBeenCalledWith('K');
-    expect(screen.getByText(/printed it in its log/)).toBeInTheDocument();
+    expect(screen.getByText(/only the latest works/)).toBeInTheDocument();
+  });
+
+  it('gives the command that shows the code, ready to copy', () => {
+    welcome();
+
+    expect(screen.getByLabelText('Show the setup code')).toHaveValue(
+      'docker compose exec valence setup-code',
+    );
+    expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
   });
 
   it('goes on to the account only once a code is typed', () => {

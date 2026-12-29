@@ -1,5 +1,6 @@
 import { app, BrowserWindow, shell } from 'electron';
 import { join } from 'node:path';
+import { answerAboutTheFrame } from '@ValenceDesktop/main/answerAboutTheFrame';
 import { aServerPageFor } from '@ValenceDesktop/main/aServerPageFor';
 import { opensOutside } from '@ValenceDesktop/main/opensOutside';
 import { staysInTheApplication } from '@ValenceDesktop/main/staysInTheApplication';
@@ -39,9 +40,8 @@ const IS_MAC = process.platform === 'darwin';
  * The icon is given for the platforms that take one from the window. macOS takes its from the bundle
  * instead, which the packaging config points at the same file.
  *
- * It is shown once its page has drawn, and not before whatever it is told to wait for: just after an
- * update, the small window saying so has a moment of its own first, rather than opening and being
- * covered by this one in the same instant.
+ * It is shown once its page has drawn. The preload script asks what the window's frame is before the
+ * page can load, and stops until it is told, so the answer is set up here with the window.
  *
  * A page asking for a new window is a link somewhere outside Valence, such as its documentation,
  * and goes to the system's own browser rather than to a bare window of this one.
@@ -54,10 +54,9 @@ const IS_MAC = process.platform === 'darwin';
  * instead, so the window only ever holds the application and the preload script is only ever
  * handed to it.
  *
- * @param showAfter - What has to be done before the window is shown, if anything.
  * @returns The window.
  */
-const openTheWindow = (showAfter: Promise<void> = Promise.resolve()): BrowserWindow => {
+const openTheWindow = (): BrowserWindow => {
   const window = new BrowserWindow({
     icon: join(
       app.getAppPath(),
@@ -84,6 +83,8 @@ const openTheWindow = (showAfter: Promise<void> = Promise.resolve()): BrowserWin
     window.setBackgroundColor('#00000000');
     theNativeModule().hideTheTitleBarLine?.(window.getNativeWindowHandle());
   }
+
+  answerAboutTheFrame(window);
 
   window.webContents.setWindowOpenHandler(({ url }) => {
     if (opensOutside(url)) {
@@ -113,11 +114,7 @@ const openTheWindow = (showAfter: Promise<void> = Promise.resolve()): BrowserWin
   });
 
   window.once('ready-to-show', () => {
-    void showAfter.then(() => {
-      if (!window.isDestroyed()) {
-        window.show();
-      }
-    });
+    window.show();
   });
 
   return window;

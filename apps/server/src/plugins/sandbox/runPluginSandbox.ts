@@ -100,7 +100,7 @@ const PRELUDE = `
     } else if (handler === 'route') {
       result = await within(definition.routes, args.id)({ valence, person: args.person === undefined ? null : args.person }, args.request);
     } else if (handler === 'row') {
-      result = await within(definition.rows, args.id)({ valence, profileId: args.profileId });
+      result = await within(definition.rows, args.id)({ valence, profileId: args.profileId, isChild: args.isChild === true });
     } else if (handler === 'job') {
       await within(definition.jobs, args.job.kind)({ valence, job: args.job }, args.payload);
     } else if (handler === 'settingsChanged') {

@@ -176,7 +176,7 @@ type ValenceHost = {
     ) => Promise<{ accessToken: string; expiresAt: string | null; account: string | null } | null>;
     disconnect: (profileId: string, provider: string) => Promise<void>;
   };
-  profiles: { list: () => Promise<{ id: string; name: string }[]> };
+  profiles: { list: () => Promise<{ id: string; name: string; isChild: boolean }[]> };
   library: {
     get: (mediaId: string, reading?: Reading) => Promise<MediaRef | null>;
     search: (query: string, kinds?: MediaRef['kind'][], reading?: Reading) => Promise<MediaRef[]>;

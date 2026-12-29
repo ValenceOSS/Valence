@@ -1,4 +1,5 @@
 import { REQUEST_STATE_NAMES } from '@ValenceContracts/constants/REQUEST_STATE_NAMES';
+import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
 import type { CatalogueStanding } from '@ValenceContracts/schemas/CatalogueTitle';
 import { say } from '@ValenceI18n/say';
 
@@ -14,7 +15,10 @@ import { say } from '@ValenceI18n/say';
  */
 const nameTheStanding = (
   standing: CatalogueStanding,
-): { label: string; look: 'queued' | 'working' | 'attention' | 'done' | 'failed' } | null => {
+): {
+  label: string;
+  look: 'queued' | 'working' | 'attention' | 'done' | 'failed' | 'stopped';
+} | null => {
   if (standing.status === 'library') {
     return { look: 'done', label: say('common.inTheLibrary') };
   }
@@ -32,6 +36,10 @@ const nameTheStanding = (
 
   if (standing.requestState === null) {
     return { look: 'queued', label: say('common.requested') };
+  }
+
+  if (standing.isGone === true) {
+    return { look: 'stopped', label: TITLE_STATUS_NAMES.gone };
   }
 
   const label = REQUEST_STATE_NAMES[standing.requestState];

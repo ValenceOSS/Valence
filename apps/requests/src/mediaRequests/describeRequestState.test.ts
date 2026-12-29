@@ -1,3 +1,4 @@
+import { saying } from '@ValenceI18n/saying';
 import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
 import { describe, expect, it } from 'vitest';
 import { describeRequestState } from './describeRequestState';
@@ -101,5 +102,25 @@ describe('describeRequestState', () => {
         },
       ]).state,
     ).toBe('available');
+  });
+
+  it('says what went wrong fetching one episode before what has only left the library', () => {
+    const gone = {
+      state: 'failed' as const,
+      problem: saying('common.noLongerInTheLibrary'),
+      problemCode: null,
+    };
+    const broken = {
+      state: 'failed' as const,
+      problem: sayVerbatim('No seeders'),
+      problemCode: null,
+    };
+
+    expect(describeRequestState(APPROVED, [gone, broken]).problem).toEqual(broken.problem);
+    expect(describeRequestState(APPROVED, [gone, gone])).toMatchObject({
+      state: 'failed',
+      problem: gone.problem,
+    });
+    expect(describeRequestState(APPROVED, [gone, { ...broken, problem: null }]).problem).toBeNull();
   });
 });

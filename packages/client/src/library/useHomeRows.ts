@@ -9,6 +9,7 @@ import {
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { streamQueries } from '@ValenceClient/query/streamQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
+import { rowsFromPlugins } from '@ValenceClient/library/rowsFromPlugins';
 import { homeRows, MIN_ROW, ROW_LIMIT } from '@ValenceClient/library/homeRows';
 import { pickForYou } from '@ValenceClient/library/pickForYou';
 import { tasteOf } from '@ValenceClient/library/tasteOf';
@@ -21,7 +22,6 @@ import type { MediaPage, MediaSummary } from '@ValenceContracts/schemas/Library'
 import type { ListItemsOptions } from '@ValenceClient/library/fetchLibrary';
 import type { Rail } from '@ValenceClient/library/groupIntoRails';
 import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
-import { say } from '@ValenceI18n/say';
 import { shelfTitle } from '@ValenceClient/library/shelfTitle';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { pluginQueries } from '@ValenceClient/query/pluginQueries';
@@ -678,14 +678,7 @@ const useHomeRows = (
         opens: railOpensOf({ genre, decade }),
         genre,
       })),
-      fromPlugins: (fromPlugins.data?.rows ?? []).map((one) => ({
-        id: `plugin:${one.pluginId}:${one.rowId}`,
-        title: say('client.library.useHomeRows.titleFromPluginName', {
-          title: one.title,
-          pluginName: one.pluginName,
-        }),
-        items: one.items.filter((media) => watchable.includes(media.libraryId)),
-      })),
+      fromPlugins: rowsFromPlugins(fromPlugins.data?.rows, watchable),
       again: againLimit,
       shelves,
     });

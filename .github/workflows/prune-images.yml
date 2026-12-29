@@ -3,15 +3,15 @@ name: 'Deploy: Prune old images'
 # Deletes old commit and nightly images from the registry, and the untagged images they leave
 # behind, and nothing else.
 #
-# dev-image.yml tags every push to main with its commit sha, and nightly-image.yml tags every build
+# dev-image.yml tags every dev build with its commit sha, and nightly-image.yml tags every build
 # somebody asks for with its commit and pull request, which is what makes it possible to pull
 # the exact image a commit produced. It is also why the registry holds fifty tags for a project with
 # one release, and why it would hold five hundred before anybody noticed.
 #
-# What is kept is named rather than inferred. `latest`, `dev` and the `-dev` version move with releases and merges, so they are never candidates,
-# and a release's version tag is the whole point of cutting it, so those are excluded by pattern. A sha tag
-# younger than the cut-off stays, because the reason to pull one is to test something that has just
-# landed.
+# What is kept is named rather than inferred. `latest` moves with releases, and `dev` and the `-dev`
+# version with dev builds, so they are never candidates, and a release's version tag is the whole
+# point of cutting it, so those are excluded by pattern. A sha tag younger than the cut-off stays,
+# because the reason to pull one is to test something that was built lately.
 #
 # Deliberately tag-driven rather than version-driven. A package version can carry several tags at
 # once: sha-d41262ef and dev are the same digest today, and after a release a version tag will share

@@ -1,6 +1,7 @@
 import { ExtraChoiceDialog } from './components/ExtraChoiceDialog/ExtraChoiceDialog';
 import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { worked } from '@ValenceLabs/core/components/Toast/worked';
+import { TitleChapters } from './components/TitleChapters/TitleChapters';
 import { SkipMarkers } from './components/SkipMarkers/SkipMarkers';
 import { EpisodeNumberDialog } from './components/EpisodeNumberDialog/EpisodeNumberDialog';
 import { EpisodeOrderPicker } from './components/EpisodeOrderPicker/EpisodeOrderPicker';
@@ -244,12 +245,26 @@ const MediaTitlePage = ({
     enabled: requesting.data?.isEnabled === true,
   });
 
+  const requests = useQuery({
+    ...requestsQueries.mediaRequests(),
+    enabled: title.kind === 'series' && requesting.data?.isEnabled === true,
+  });
+  const showTmdbId = show.data?.tmdbId ?? null;
+  const asked =
+    requests.data?.filter((one) => one.kind === 'series' && one.tmdbId === showTmdbId) ?? null;
+  const showRequest = asked?.find((one) => one.libraryId === title.libraryId) ?? null;
+  const areRequestsRead = requesting.data?.isEnabled === true && asked !== null;
   const seasons = useMemo(
     () =>
       show.data === undefined || show.data === null
         ? []
-        : seasonsOfShow(show.data, paths, localDayOf()),
-    [show.data, paths],
+        : seasonsOfShow(
+            show.data,
+            paths,
+            localDayOf(),
+            areRequestsRead ? { request: showRequest } : null,
+          ),
+    [show.data, paths, areRequestsRead, showRequest],
   );
 
   /**
@@ -796,6 +811,7 @@ const MediaTitlePage = ({
         filesLabel={say('desktop.main.theApplicationMenu.file')}
         files={
           <div className="flex flex-col gap-4">
+            <TitleChapters mediaId={episodeId} name={name} />
             <SkipMarkers mediaId={episodeId} isEpisode />
             <Card title={say('desktop.main.theApplicationMenu.file')} padding="none">
               {place === null || file === null ? (
@@ -1245,7 +1261,12 @@ const MediaTitlePage = ({
                       })}
                 />
               ) : null}
-              {title.kind === 'film' ? <SkipMarkers mediaId={title.lead.id} /> : null}
+              {title.kind === 'film' ? (
+                <>
+                  <TitleChapters mediaId={title.lead.id} name={title.name} />
+                  <SkipMarkers mediaId={title.lead.id} />
+                </>
+              ) : null}
               <ExtraChoiceDialog
                 key={markingExtra?.mediaId ?? 'none'}
                 file={markingExtra}

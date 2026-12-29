@@ -18,10 +18,12 @@ import type { App } from '@ValenceServer/music/apps/createAppListening';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import type { PanelPlace } from '@ValenceSDK/manifest/PanelPlace';
 
+type PluginPerson = { id: string; name: string; accountId: string; isChild: boolean };
+
 type PluginHost = {
   viewerOf: (profileId: string) => Promise<Viewer>;
   profiles: {
-    read: (profileId: string) => Promise<{ id: string; name: string; accountId: string } | null>;
+    read: (profileId: string) => Promise<PluginPerson | null>;
   };
   library: {
     get: (mediaId: string, viewer: Viewer) => Promise<MediaRef | null>;
@@ -147,4 +149,4 @@ type PluginHost = {
   };
 };
 
-export type { PluginHost };
+export type { PluginHost, PluginPerson };
