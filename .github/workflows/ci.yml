@@ -232,7 +232,7 @@ jobs:
           path: apps/tv/.jest-cache
           key: jest-@valence/tv-${{ hashFiles('pnpm-lock.yaml', 'apps/mobile/jest.config.ts', 'apps/tv/jest.config.ts') }}
 
-      - run: pnpm turbo run test --concurrency=2 $(echo "$PACKAGES" | jq -r '.[] | "--filter=" + .')
+      - run: pnpm turbo run test --concurrency=2 $(echo "$PACKAGES" | jq -r '.[] | "--filter=" + .') -- --coverage
 
   test-rust:
     name: "Test: Rust and Kodi"

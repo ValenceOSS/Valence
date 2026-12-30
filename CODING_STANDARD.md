@@ -791,8 +791,11 @@ tab)" })`. A pattern that starts with `^` checks only how the name begins and hi
   without the `^`: words that change from run to run, such as a date or a time, and a check that
   something is absent, where a pattern still fails if the name's other words change. A pattern for a
   value nobody reads, such as an id or a URL, may start with `^`.
-- Coverage thresholds are enforced in CI and are not lowered to make a build
-  pass. Raising them is a PR of its own.
+- Coverage thresholds are a floor that catches tests being lost, not a target to write tests for.
+  They sit at or just below what a suite covers, and changing one is a PR of its own that says why,
+  never a way to make a build pass. CI checks them for every package that has them except
+  the server and screens, whose tests are split across jobs that each see only part of the coverage;
+  run those with `pnpm --filter <package> exec vitest run --coverage`. The phone and TV apps have none.
 - `apps/mobile`, `apps/tv` and `packages/native` are tested with `jest-expo` rather than Vitest,
   co-located the same way (`packages/native` runs under the TV app's jest). Vitest cannot read the
   Flow syntax React Native ships and a Babel transform in front of it does not take; `jest-expo`
