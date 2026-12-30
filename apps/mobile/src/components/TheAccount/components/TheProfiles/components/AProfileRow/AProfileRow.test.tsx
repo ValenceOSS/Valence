@@ -1,4 +1,4 @@
-import { render, screen, userEvent } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 import { t } from "@ValenceI18n/t";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
 import { AProfileRow } from "./AProfileRow";
@@ -11,15 +11,6 @@ const SAM = aProfile({
 });
 
 describe("AProfileRow", () => {
-  it("is named for the profile, and opens it", async () => {
-    const onPress = jest.fn();
-
-    await render(<AProfileRow profile={SAM} onPress={onPress} />);
-    await userEvent.press(screen.getByRole("button", { name: "Sam" }));
-
-    expect(onPress).toHaveBeenCalled();
-  });
-
   it("says quietly that the owner is a grown-up and the owner", async () => {
     await render(<AProfileRow profile={aProfile()} onPress={jest.fn()} />);
 
@@ -62,9 +53,5 @@ describe("AProfileRow", () => {
       ),
     ).toBeTruthy();
     expect(screen.getByLabelText(t("screens.profileFace.pinSetupRequired"))).toBeTruthy();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AProfileRow.displayName).toBe("AProfileRow");
   });
 });

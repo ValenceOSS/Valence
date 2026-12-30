@@ -51,8 +51,4 @@ describe("ATitlePoster", () => {
 
     expect(ARemotePicture).not.toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ATitlePoster.displayName).toBe("ATitlePoster");
-  });
 });

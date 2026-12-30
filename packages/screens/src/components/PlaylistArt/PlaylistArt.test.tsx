@@ -61,15 +61,4 @@ describe("PlaylistArt", () => {
 
     expect(await screen.findByText("Playlist")).toBeInTheDocument();
   });
-
-  it("draws any other playlist by its own cover", () => {
-    renderInAnAddress(<PlaylistArt playlist={PLAYLIST} />);
-
-    expect(screen.getByRole("img", { name: "Christmas Hits" })).toBeInTheDocument();
-    expect(screen.getByText("CH")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PlaylistArt.displayName).toBe("PlaylistArt");
-  });
 });

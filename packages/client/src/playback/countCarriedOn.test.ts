@@ -17,12 +17,4 @@ describe("countCarriedOn", () => {
   it("ends the run when somebody chose the very episode that was up next", () => {
     expect(countCarriedOn({ nowPlaying: "two", carriedOnTo: null, carriedOn: 3 })).toBe(0);
   });
-
-  it("starts at nothing for the episode somebody picked to begin with", () => {
-    expect(countCarriedOn({ nowPlaying: "one", carriedOnTo: null, carriedOn: 0 })).toBe(0);
-  });
-
-  it("does not treat a repeat of the same episode as a fresh run", () => {
-    expect(countCarriedOn({ nowPlaying: "two", carriedOnTo: "two", carriedOn: 0 })).toBe(0);
-  });
 });

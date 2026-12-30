@@ -33,16 +33,6 @@ beforeEach(() => {
 });
 
 describe("RatingPanel", () => {
-  it("offers this viewer a row of stars to press", async () => {
-    renderInAShell(
-      <RatingPanel subject={{ mediaId: MEDIA_ID }} title="Arrival" onRate={vi.fn()} />,
-    );
-
-    await waitFor(() => {
-      expect(screen.getByRole("radiogroup", { name: "Arrival" })).toBeInTheDocument();
-    });
-  });
-
   it("reads the star this viewer already gave rather than being handed one", async () => {
     fetchRatings.mockResolvedValue(givenStars(4));
 

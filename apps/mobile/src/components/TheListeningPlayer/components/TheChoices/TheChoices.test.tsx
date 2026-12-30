@@ -63,10 +63,4 @@ describe("TheChoices", () => {
     expect(mockFake.player.read().speed).toBe(1.5);
     expect(mockFake.player.read().sleep.kind).toBe("endOfChapter");
   });
-
-  it("draws nothing to choose from while no list is out", async () => {
-    const drawn = await render(<TheChoices panel={null} onClose={jest.fn()} />);
-
-    expect(drawn.queryByRole("button", { name: "Part 1" })).toBeNull();
-  });
 });

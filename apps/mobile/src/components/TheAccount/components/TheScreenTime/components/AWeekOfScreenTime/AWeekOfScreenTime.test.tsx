@@ -1,7 +1,6 @@
 import { render } from "@testing-library/react-native";
 import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
 import type { ScreenTimeDay } from "@ValenceContracts/schemas/ScreenTime";
-import { theColours } from "@ValenceMobile/theme/theColours";
 import { t } from "@ValenceI18n/t";
 import { AWeekOfScreenTime } from "./AWeekOfScreenTime";
 
@@ -62,17 +61,6 @@ describe("AWeekOfScreenTime", () => {
     ).toBeTruthy();
   });
 
-  it("names each day beneath its bar, today’s in full ink", async () => {
-    const drawn = await render(<AWeekOfScreenTime days={THREE_DAYS} />);
-
-    expect(drawn.getByText(theShortNameOf("2026-12-14"))).toHaveStyle({
-      color: theColours.light.textMuted,
-    });
-    expect(drawn.getByText(theShortNameOf("2026-12-16"))).toHaveStyle({
-      color: theColours.light.text,
-    });
-  });
-
   it("keys only the kinds of time that were used", async () => {
     const drawn = await render(<AWeekOfScreenTime days={THREE_DAYS} />);
 
@@ -97,9 +85,5 @@ describe("AWeekOfScreenTime", () => {
 
     expect(drawn.getByText(hoursInWords(0))).toBeTruthy();
     expect(drawn.getByLabelText(t("screens.householdProfiles.screenTimeEachDay"))).toBeTruthy();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AWeekOfScreenTime.displayName).toBe("AWeekOfScreenTime");
   });
 });

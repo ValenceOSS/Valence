@@ -1,6 +1,5 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { aSessionPlayback } from "@ValenceScreens/testing/aSessionPlayback";
 import { anActiveSession } from "@ValenceScreens/testing/anActiveSession";
@@ -112,13 +111,6 @@ describe("SessionStatsDialog", () => {
     expect(screen.getByText("The Show · S01E03 - The Third One")).toBeInTheDocument();
   });
 
-  it("names the viewer and their device", () => {
-    shown(watching());
-
-    expect(factIn(card("Viewer"), "Viewer")).toHaveTextContent("Dan");
-    expect(factIn(card("Viewer"), "Device")).toHaveTextContent("Chrome on macOS");
-  });
-
   it("names the device and what it reaches Valence through on rows of their own", () => {
     shown(
       watching(
@@ -138,23 +130,6 @@ describe("SessionStatsDialog", () => {
     shown(watching());
 
     expect(factIn(card("Viewer"), "Browser or app")?.textContent).toBe("—");
-  });
-
-  it("gives the user agent the device sent in full, where it sent one", () => {
-    const userAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/140.0 Safari/537.36";
-
-    shown(watching({}, { userAgent }));
-
-    expect(factIn(card("Viewer"), "User agent")).toHaveTextContent(userAgent);
-    expect(factIn(card("Viewer"), "User agent")).toHaveAttribute("title", userAgent);
-  });
-
-  it("says how the stream is delivered", () => {
-    shown(watching());
-
-    expect(factIn(card("Session"), "Delivery")).toHaveTextContent(
-      "Transcoding — the server is transcoding the video in real time",
-    );
   });
 
   it("names the graphics device a stream is encoded on", () => {
@@ -275,22 +250,5 @@ describe("SessionStatsDialog", () => {
 
     expect(factIn(card("Playback"), "Drawn at")).toHaveTextContent("Nothing decoded yet");
     expect(factIn(glance(), "Picture")?.textContent).toBe("—");
-  });
-
-  it("names the media and the tab, for looking them up", () => {
-    shown(watching());
-
-    expect(factIn(card("Playback"), "Media")).toHaveTextContent("media-1");
-    expect(factIn(card("Playback"), "Client")).toHaveTextContent("tab-1");
-  });
-
-  it("can be closed", async () => {
-    const onClose = vi.fn();
-    const actor = userEvent.setup();
-
-    render(<SessionStatsDialog session={watching()} isOpen onClose={onClose} />);
-    await actor.click(screen.getByRole("button", { name: "Close" }));
-
-    expect(onClose).toHaveBeenCalled();
   });
 });

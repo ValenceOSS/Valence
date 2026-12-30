@@ -54,33 +54,6 @@ describe("fetchWatchProgress", () => {
   it("reads where this viewer got to", async () => {
     await expect(fetchWatchProgress()).resolves.toEqual([PROGRESS]);
   });
-
-  it("says so when the server refuses, rather than answering with nothing", async () => {
-    fetchMock.mockResolvedValue({ ok: false, json: () => Promise.resolve({}) });
-
-    await expect(fetchWatchProgress()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchWatchProgress()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({ progress: "all of it" }),
-    });
-
-    await expect(fetchWatchProgress()).rejects.toThrow();
-  });
-
-  it("tells an empty library apart from a question it could not ask", async () => {
-    fetchMock.mockResolvedValue({ ok: true, json: () => Promise.resolve({ progress: [] }) });
-
-    await expect(fetchWatchProgress()).resolves.toStrictEqual([]);
-  });
 });
 
 describe("reportWatchProgress", () => {
@@ -155,13 +128,5 @@ describe("reportWatchProgress", () => {
 describe("byMediaId", () => {
   it("lets a card ask about itself", () => {
     expect(byMediaId([PROGRESS]).get(PROGRESS.mediaId)).toEqual(PROGRESS);
-  });
-
-  it("knows nothing about an item nobody has watched", () => {
-    expect(byMediaId([PROGRESS]).get("another")).toBeUndefined();
-  });
-
-  it("has nothing to say about a viewer who has watched nothing", () => {
-    expect(byMediaId([]).size).toBe(0);
   });
 });

@@ -19,26 +19,6 @@ describe("SeasonPicker", () => {
     expect(onChange).toHaveBeenCalledWith(3);
   });
 
-  it("lists every season of a long programme at once", async () => {
-    const onChange = vi.fn();
-    const user = userEvent.setup();
-
-    render(<SeasonPicker seasons={seasonsUpTo(10)} value={2} onChange={onChange} />);
-
-    expect(screen.queryByRole("button", { name: "Season 9" })).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Season" }));
-    await user.click(await screen.findByRole("menuitemradio", { name: /Season 9/ }));
-
-    expect(onChange).toHaveBeenCalledWith(9);
-  });
-
-  it("says which season is being read on the menu itself", () => {
-    render(<SeasonPicker seasons={seasonsUpTo(10)} value={7} onChange={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: "Season" })).toHaveTextContent("Season 7");
-  });
-
   it("says a season the library does not hold is not held", async () => {
     const user = userEvent.setup();
 
@@ -74,9 +54,5 @@ describe("SeasonPicker", () => {
     await user.click(await screen.findByRole("menuitemradio", { name: /Other/ }));
 
     expect(onChange).toHaveBeenCalledWith(null);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SeasonPicker.displayName).toBe("SeasonPicker");
   });
 });

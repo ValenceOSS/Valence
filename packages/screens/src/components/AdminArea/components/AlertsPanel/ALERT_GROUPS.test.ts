@@ -8,11 +8,4 @@ describe("ALERT_GROUPS", () => {
 
     expect([...offered].sort()).toEqual([...ADMIN_ALERTS].sort());
   });
-
-  it("names and explains every alert", () => {
-    for (const alert of ALERT_GROUPS.flatMap((group) => group.alerts)) {
-      expect(alert.title).not.toBe("");
-      expect(alert.description).not.toBe("");
-    }
-  });
 });

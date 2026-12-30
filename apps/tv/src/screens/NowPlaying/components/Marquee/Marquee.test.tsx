@@ -58,8 +58,4 @@ describe("Marquee", () => {
     expect(drawn.getByText("A very long song name")).toHaveProp("numberOfLines", 1);
     expect(drawn.container.queryAll((node) => node.type === "RCTScrollView")).toHaveLength(0);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(Marquee.displayName).toBe("Marquee");
-  });
 });

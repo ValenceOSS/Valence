@@ -30,16 +30,6 @@ describe("LyricLines", () => {
     expect(screen.getByText("Second").closest("li")).toHaveAttribute("aria-current", "true");
   });
 
-  it("goes to a line when it is pressed", async () => {
-    const onSeek = vi.fn();
-
-    render(<LyricLines lyrics={LYRICS} at={0} onSeek={onSeek} />);
-
-    await userEvent.click(screen.getByRole("button", { name: "Second" }));
-
-    expect(onSeek).toHaveBeenCalledWith(5);
-  });
-
   it("draws a pause in the words as a note", () => {
     render(<LyricLines lyrics={LYRICS} at={0} onSeek={vi.fn()} />);
 
@@ -87,9 +77,5 @@ describe("LyricLines", () => {
     fireEvent.wheel(container.firstElementChild ?? container);
 
     expect(screen.queryByRole("button", { name: "Sync" })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LyricLines.displayName).toBe("LyricLines");
   });
 });

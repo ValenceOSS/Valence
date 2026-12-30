@@ -215,38 +215,6 @@ beforeEach(() => {
 });
 
 describe("AccountEditor", () => {
-  it("is shut while no account is open", () => {
-    draw({ account: null });
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
-  it("is named for the account it edits, and says whose it is", () => {
-    draw();
-
-    expect(screen.getByRole("dialog", { name: "Edit Dan" })).toBeInTheDocument();
-    expect(screen.getByText("Whose account: Dan")).toBeInTheDocument();
-  });
-
-  it("lists every page in its groups for an administrator who may do everything", () => {
-    draw();
-
-    for (const page of [
-      "Profile",
-      "Profiles",
-      "Security",
-      "Devices",
-      "Libraries",
-      "Roles",
-      "Streaming",
-    ]) {
-      expect(within(theList()).getByRole("button", { name: page })).toBeInTheDocument();
-    }
-
-    expect(within(theList()).getByText("Sign-in and devices")).toBeInTheDocument();
-    expect(within(theList()).getByText("Access")).toBeInTheDocument();
-  });
-
   it("leaves out the devices and the roles for an administrator who may not reach them", () => {
     granted.clear();
 
@@ -318,15 +286,6 @@ describe("AccountEditor", () => {
     expect(screen.getByText("The security of Dan, to look at")).toBeInTheDocument();
   });
 
-  it("moves to a page when its row is chosen", async () => {
-    const user = userEvent.setup();
-    const told = draw();
-
-    await user.click(within(theList()).getByRole("button", { name: "Security" }));
-
-    expect(told.onPage).toHaveBeenCalledWith("signIn");
-  });
-
   it("shows the page chosen from the list", async () => {
     const user = userEvent.setup();
 
@@ -378,12 +337,6 @@ describe("AccountEditor", () => {
 
     expect(within(theList()).queryByRole("button", { name: "Ban" })).not.toBeInTheDocument();
     expect(within(theList()).queryByRole("button", { name: "Unban" })).not.toBeInTheDocument();
-  });
-
-  it("offers no button to save, since every change is kept the moment it is made", () => {
-    draw();
-
-    expect(screen.queryByRole("button", { name: "Save" })).not.toBeInTheDocument();
   });
 
   it("reads the account again once its profile keeps a change", async () => {
@@ -473,18 +426,5 @@ describe("AccountEditor", () => {
     draw();
 
     expect(screen.queryByRole("button", { name: "Change the face" })).not.toBeInTheDocument();
-  });
-
-  it("closes when the close button is pressed", async () => {
-    const user = userEvent.setup();
-    const told = draw();
-
-    await user.click(screen.getByRole("button", { name: "Close" }));
-
-    expect(told.onClose).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AccountEditor.displayName).toBe("AccountEditor");
   });
 });

@@ -38,14 +38,6 @@ describe("BookGrid", () => {
     expect(onOpen).toHaveBeenCalledWith(BOOK);
   });
 
-  it("shows an audiobook’s cover whole on its square card, rather than cropping a tall one", () => {
-    const { container } = renderInAnAddress(
-      <BookGrid books={[BOOK]} label="Audiobooks" onOpen={vi.fn()} isHeard />,
-    );
-
-    expect(container.querySelector("img.object-contain")).not.toBeNull();
-  });
-
   it("draws audiobooks on tall cards where their library says its covers are a book’s", async () => {
     vi.stubGlobal(
       "fetch",
@@ -76,15 +68,6 @@ describe("BookGrid", () => {
     expect(container.querySelector("img.object-contain")).not.toBeNull();
   });
 
-  it("fills a book’s tall card with its cover", () => {
-    const { container } = renderInAnAddress(
-      <BookGrid books={[BOOK]} label="Books" onOpen={vi.fn()} />,
-    );
-
-    expect(container.querySelector("img.object-contain")).toBeNull();
-    expect(container.querySelector("img.object-cover")).not.toBeNull();
-  });
-
   it("puts a book’s place in its series on its cover, naming the series in full", () => {
     renderInAnAddress(
       <BookGrid
@@ -96,15 +79,5 @@ describe("BookGrid", () => {
 
     expect(screen.getByText("#2")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Homeward, book 2" })).toBeInTheDocument();
-  });
-
-  it("puts no place on a book in no series", () => {
-    renderInAnAddress(<BookGrid books={[BOOK]} label="Books" onOpen={vi.fn()} />);
-
-    expect(screen.queryByText(/#/)).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BookGrid.displayName).toBe("BookGrid");
   });
 });

@@ -27,8 +27,4 @@ describe("RecentlyPlayedArtwork", () => {
 
     expect(container.innerHTML).toContain("00000000-0000-4000-8000-00000000a1b1");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RecentlyPlayedArtwork.displayName).toBe("RecentlyPlayedArtwork");
-  });
 });

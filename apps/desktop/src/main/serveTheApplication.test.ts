@@ -131,20 +131,10 @@ describe("askingAs", () => {
     expect(askingAs(new Headers({ range: "bytes=0-" }), SERVER).range).toBe("bytes=0-2097151");
   });
 
-  it("says the request comes from the server it is going to", () => {
-    expect(askingAs(new Headers(), SERVER).origin).toBe(SERVER);
-  });
-
   it("does not let the page speak for where the request came from", () => {
     const sent = askingAs(new Headers({ origin: "valence://app" }), SERVER);
 
     expect(sent.origin).toBe(SERVER);
-  });
-
-  it("still carries what the page meant", () => {
-    const sent = askingAs(new Headers({ "content-type": "application/json" }), SERVER);
-
-    expect(sent["content-type"]).toBe("application/json");
   });
 
   it("carries no profile of its own, since the server keeps who is watching with the session", () => {

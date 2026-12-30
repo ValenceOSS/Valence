@@ -168,19 +168,6 @@ describe("ProfileTitles", () => {
     ).toBeInTheDocument();
   });
 
-  it("puts the search first, above the titles", async () => {
-    held.mockResolvedValue([BLOCKED_FILM]);
-
-    draw({ effect: "deny" });
-
-    const list = await screen.findByRole("list", {
-      name: t("phone.theAccount.parentalControls.blockedTitles"),
-    });
-    const searchbox = screen.getByRole("searchbox", { name: t("common.findATitle") });
-
-    expect(searchbox.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
   it("takes a title off", async () => {
     held.mockResolvedValue([{ ...ALLOWED_SERIES, effect: "deny" }]);
 
@@ -401,9 +388,5 @@ describe("ProfileTitles", () => {
         { exact: false },
       ),
     ).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ProfileTitles.displayName).toBe("ProfileTitles");
   });
 });

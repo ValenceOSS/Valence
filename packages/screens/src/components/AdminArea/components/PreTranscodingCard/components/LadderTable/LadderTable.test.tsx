@@ -98,8 +98,4 @@ describe("LadderTable", () => {
 
     expect(screen.getByText("Replaces the original")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LadderTable.displayName).toBe("LadderTable");
-  });
 });

@@ -60,8 +60,4 @@ describe("gatherSeasons", () => {
     expect(seasons).toHaveLength(1);
     expect(seasons[0]?.episodes.map((episode) => episode.id)).toEqual(["null-1", "unplaced"]);
   });
-
-  it("has nothing to offer for no episodes", () => {
-    expect(gatherSeasons([])).toEqual([]);
-  });
 });

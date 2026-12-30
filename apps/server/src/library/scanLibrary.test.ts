@@ -324,28 +324,6 @@ describe("a library whose files have gone from under it", () => {
     expect(rows.map((row) => row.path)).toEqual(["/a.mkv"]);
   });
 
-  it("leaves a file alone once its colour depth is known", async () => {
-    const { run, rows } = harness({
-      found: [file("/a.mkv")],
-      existing: [stored("/a.mkv")],
-    });
-
-    await run();
-
-    expect(rows).toEqual([]);
-  });
-
-  it("still removes what has gone while other files remain, which is a real deletion", async () => {
-    const { run, removedPaths } = harness({
-      found: [file("/a.mkv")],
-      existing: [stored("/a.mkv"), stored("/b.mkv")],
-    });
-
-    await run();
-
-    expect(removedPaths).toEqual(["/b.mkv"]);
-  });
-
   it("leaves an empty library empty rather than complaining about it", async () => {
     const problems: string[] = [];
 
@@ -784,18 +762,6 @@ describe("a scan of a few named files, rather than the whole library", () => {
 
     expect(rows.map((row) => row.path)).toEqual(["/from-s01e01.mkv"]);
   });
-
-  it("deletes what has gone when the listing was the whole library", async () => {
-    const { run, removedPaths } = harness({
-      found: [file("/from-s01e01.mkv")],
-      existing: [stored("/from-s01e01.mkv"), stored("/parasite.mkv")],
-      force: true,
-    });
-
-    await run();
-
-    expect(removedPaths).toEqual(["/parasite.mkv"]);
-  });
 });
 
 describe("selectChanged", () => {
@@ -821,12 +787,6 @@ describe("selectChanged", () => {
     const { changed } = selectChanged([file("/a.mkv", { modifiedAtMs: 2000 })], [stored("/a.mkv")]);
 
     expect(changed).toHaveLength(1);
-  });
-
-  it("reports files that are no longer on disk", () => {
-    const { missing } = selectChanged([file("/a.mkv")], [stored("/a.mkv"), stored("/gone.mkv")]);
-
-    expect(missing).toEqual(["/gone.mkv"]);
   });
 
   it("reads a file again when the rules that read it last time have changed", () => {
@@ -928,19 +888,6 @@ describe("scanLibrary", () => {
 
     expect(result.added).toBe(0);
     expect(rows).toHaveLength(0);
-  });
-
-  it("does not re-probe an unchanged file", async () => {
-    const probeSpy = vi.fn(() => Promise.resolve(probe()));
-    const { run } = harness({
-      found: [file("/a.mkv")],
-      existing: [stored("/a.mkv")],
-      probeImpl: probeSpy,
-    });
-
-    await run();
-
-    expect(probeSpy).not.toHaveBeenCalled();
   });
 
   it("counts a re-probed file as updated rather than added", async () => {

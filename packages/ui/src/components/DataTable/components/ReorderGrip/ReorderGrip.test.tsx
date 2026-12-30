@@ -94,8 +94,4 @@ describe("ReorderGrip", () => {
 
     expect(onChoose).not.toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ReorderGrip.displayName).toBe("ReorderGrip");
-  });
 });

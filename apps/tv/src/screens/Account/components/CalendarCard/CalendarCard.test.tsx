@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { fireEvent, render, userEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { z } from "zod";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aCalendarEntry } from "@ValenceClient/testing/aCalendarEntry";
@@ -87,18 +87,5 @@ describe("CalendarCard", () => {
     expect(pictureIn(drawn)).toBe(
       `/api/media/${entry.artworkMediaId}/image/backdrop?of=title&size=medium`,
     );
-  });
-
-  it("hands over the entry when the remote rests on it and when it is chosen", async () => {
-    const onFocus = jest.fn();
-    const onPress = jest.fn();
-    const entry = aCalendarEntry();
-    const drawn = await draw(<CalendarCard entry={entry} onFocus={onFocus} onPress={onPress} />);
-
-    await fireEvent(drawn.getByRole("button", { name: EPISODE }), "focus");
-    await userEvent.press(drawn.getByRole("button", { name: EPISODE }));
-
-    expect(onFocus).toHaveBeenCalledWith(entry);
-    expect(onPress).toHaveBeenCalledWith(entry);
   });
 });

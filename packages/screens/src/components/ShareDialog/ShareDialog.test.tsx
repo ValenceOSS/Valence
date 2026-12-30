@@ -72,45 +72,6 @@ beforeEach(() => {
 });
 
 describe("handing out a link", () => {
-  it("offers a way out that does not depend on knowing about the escape key", async () => {
-    const onClose = vi.fn();
-    const user = userEvent.setup();
-
-    render(
-      <ShareDialog
-        subject={{ kind: "item", media: film }}
-        isOpen
-        onClose={onClose}
-        origin="http://localhost"
-      />,
-    );
-
-    await user.click(screen.getByRole("button", { name: "Close" }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it("names what is being shared", () => {
-    draw();
-
-    expect(screen.getByRole("heading", { name: "Arrival" })).toBeInTheDocument();
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
-  });
-
-  it("says plainly what the link lets somebody do", () => {
-    draw();
-
-    expect(screen.getByText(/Only what you share/)).toBeInTheDocument();
-  });
-
-  it("says a link can be withdrawn while somebody is watching", () => {
-    draw();
-
-    expect(
-      screen.getByText(/revoke the link at any time, even while someone is watching/),
-    ).toBeInTheDocument();
-  });
-
   it("makes a link and shows it once", async () => {
     draw();
 

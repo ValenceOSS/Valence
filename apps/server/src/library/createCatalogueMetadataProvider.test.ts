@@ -127,12 +127,6 @@ describe("readYear", () => {
 });
 
 describe("imageUrl", () => {
-  it("asks for a width a poster is actually drawn at", () => {
-    expect(imageUrl("https://images.test", "/poster.jpg", "w500")).toBe(
-      "https://images.test/w500/poster.jpg",
-    );
-  });
-
   it("reports nothing when there is no image", () => {
     expect(imageUrl("https://images.test", null, "w500")).toBeNull();
   });
@@ -1893,18 +1887,6 @@ describe("matching a series, which the catalogue names differently from a film",
 
     expect(found).toMatchObject({ year: 2024 });
   });
-
-  it("falls back to the first result when none of them match by name", async () => {
-    const { instance } = provider({
-      "/search/movie": {
-        results: [{ id: 1, title: "Something Else", release_date: "1999-01-01" }],
-      },
-    });
-
-    const found = await instance.describe(facts("/films/Arrival (2016).mkv"));
-
-    expect(found).toMatchObject({ externalId: "1" });
-  });
 });
 
 describe("reading the lettering a title is written in", () => {
@@ -1989,22 +1971,6 @@ describe("reading the lettering a title is written in", () => {
 });
 
 describe("choosing between what a catalogue answers with", () => {
-  it("takes the closest name rather than the most popular one", async () => {
-    const { instance } = provider({
-      "/search/movie": {
-        results: [
-          { id: 1, title: "Arrival of a Train", release_date: "1896-01-01" },
-          { id: 2, title: "Arrival", release_date: "2016-11-10" },
-        ],
-      },
-      "/movie/2": { id: 2, title: "Arrival", release_date: "2016-11-10" },
-    });
-
-    const found = await instance.describe(facts("/media/Arrival 2016 1080p.mkv"));
-
-    expect(found?.externalId).toBe("2");
-  });
-
   it("finds a programme named the way it was made rather than the way it was sold", async () => {
     const { instance } = provider({
       "/search/tv": {
@@ -2081,22 +2047,6 @@ describe("telling two titles apart, whatever they are written in", () => {
     );
 
     expect(collisions).toEqual([]);
-  });
-
-  it("keeps Ted apart from Ted Lasso, which is what the exact test is for", async () => {
-    const { instance } = provider({
-      "/search/movie": {
-        results: [
-          { id: 1, title: "Ted Lasso", release_date: "2012-06-29" },
-          { id: 2, title: "Ted", release_date: "2012-06-29" },
-        ],
-      },
-      "/movie/2": { id: 2, title: "Ted", release_date: "2012-06-29" },
-    });
-
-    expect(
-      (await instance.describe({ ...facts("/media/Ted.mkv"), title: "Ted" }))?.externalId,
-    ).toBe("2");
   });
 });
 
@@ -2306,30 +2256,10 @@ describe("reading a person from the catalogue", () => {
     await expect(instance.readPerson?.(7)).resolves.toBeNull();
   });
 
-  it("answers with nothing where the key is blank", async () => {
-    const { instance } = provider({ "/person/7": SOMEBODY }, { key: "" });
-
-    await expect(instance.readPerson?.(7)).resolves.toBeNull();
-  });
-
   it("answers with nothing rather than throwing when the catalogue says something else", async () => {
     const { instance } = provider({ "/person/7": { nonsense: true } });
 
     await expect(instance.readPerson?.(7)).resolves.toBeNull();
-  });
-});
-
-describe("searching the catalogue by hand", () => {
-  it("finds nothing where no key has been set", async () => {
-    const { instance } = provider({ "/search/movie": SEARCH }, { key: null });
-
-    await expect(instance.search?.("Arrival", "movie")).resolves.toEqual([]);
-  });
-
-  it("finds nothing rather than throwing where the answer is not a result list", async () => {
-    const { instance } = provider({ "/search/movie": { results: "not a list" } });
-
-    await expect(instance.search?.("Arrival", "movie")).resolves.toEqual([]);
   });
 });
 

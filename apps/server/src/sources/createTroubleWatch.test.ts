@@ -2,15 +2,6 @@ import { describe, expect, it } from "vitest";
 import { createTroubleWatch } from "./createTroubleWatch";
 
 describe("createTroubleWatch", () => {
-  it("hears of nothing from a read where nothing went wrong", async () => {
-    const watch = createTroubleWatch();
-
-    await expect(watch.during(() => Promise.resolve("found"))).resolves.toEqual({
-      value: "found",
-      trouble: null,
-    });
-  });
-
   it("hears of trouble reported however deep in the read it was", async () => {
     const watch = createTroubleWatch();
 

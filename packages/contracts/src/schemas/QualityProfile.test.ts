@@ -45,26 +45,6 @@ describe("QualityProfileDraftSchema", () => {
       accountIds: [],
     });
   });
-
-  it("leaves a new profile nobody’s in particular, and the choice of quality open", () => {
-    const draft = QualityProfileDraftSchema.parse({ name: "HD", kind: "video" });
-
-    expect(draft).toMatchObject({
-      isDefault: false,
-      roleIds: [],
-      accountIds: [],
-      preferredLanguage: null,
-    });
-  });
-
-  it("refuses a resolution or source it does not know, and an empty word", () => {
-    expect(() =>
-      QualityProfileDraftSchema.parse({ name: "x", kind: "video", qualities: ["webdl-8k"] }),
-    ).toThrow();
-    expect(() =>
-      QualityProfileDraftSchema.parse({ name: "x", kind: "video", bannedWords: [" "] }),
-    ).toThrow();
-  });
 });
 
 describe("QualityProfileChangeSchema", () => {

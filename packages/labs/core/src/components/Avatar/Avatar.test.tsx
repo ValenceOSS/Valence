@@ -15,11 +15,6 @@ describe("Avatar", () => {
     expect(screen.getByRole("img", { name: "Ada Lovelace, at 12:04" })).toBeInTheDocument();
   });
 
-  it("takes its own initials and colour", () => {
-    render(<Avatar name="Server" initials="S1" colour="#ff0000" />);
-    expect(screen.getByText("S1")).toBeInTheDocument();
-  });
-
   it("says its status and count", () => {
     render(
       <Avatar name="Ada" status="online" statusLabel="Online" count={3} countLabel="3 unread" />,

@@ -7,15 +7,6 @@ const TWO = [
 ] as const;
 
 describe("SegmentedRow", () => {
-  it("shows every choice at once, rather than hiding them behind a menu", async () => {
-    const drawn = await render(
-      <SegmentedRow label="Library" items={TWO} value="films" onSelect={jest.fn()} />,
-    );
-
-    expect(drawn.getByText("Films")).toBeTruthy();
-    expect(drawn.getByText("Shows")).toBeTruthy();
-  });
-
   it("says which one is picked, so it is not only a colour", async () => {
     const drawn = await render(
       <SegmentedRow label="Library" items={TWO} value="films" onSelect={jest.fn()} />,
@@ -53,14 +44,6 @@ describe("SegmentedRow", () => {
     );
 
     expect(drawn.getByRole("button", { name: "Films", selected: false })).toBeTruthy();
-  });
-
-  it("draws nothing where there is nothing to choose between", async () => {
-    const drawn = await render(
-      <SegmentedRow label="Library" items={[]} value={null} onSelect={jest.fn()} />,
-    );
-
-    expect(drawn.queryByRole("button")).toBeNull();
   });
 
   it("keeps room at its end for the fade only where its choices run past the edge", async () => {

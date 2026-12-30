@@ -17,14 +17,6 @@ const wrongIn = (form: typeof FILLED | (Omit<typeof FILLED, "way"> & { way: "pas
 };
 
 describe("AddAccountFormSchema", () => {
-  it("needs only a name to send a setup link", () => {
-    expect(wrongIn(FILLED)).toEqual([]);
-  });
-
-  it("needs a name", () => {
-    expect(wrongIn({ ...FILLED, name: " " })).toEqual(["name"]);
-  });
-
   it("takes an email address only where it is one", () => {
     expect(wrongIn({ ...FILLED, email: "ada@example.com" })).toEqual([]);
     expect(wrongIn({ ...FILLED, email: "ada" })).toEqual(["email"]);

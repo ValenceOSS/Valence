@@ -62,8 +62,4 @@ describe("ContextMenu", () => {
     expect(await screen.findByText("Playing")).toBeInTheDocument();
     expect(screen.getByRole("menuitem", { name: "Play next" })).toHaveAttribute("data-disabled");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ContextMenu.displayName).toBe("ContextMenu");
-  });
 });

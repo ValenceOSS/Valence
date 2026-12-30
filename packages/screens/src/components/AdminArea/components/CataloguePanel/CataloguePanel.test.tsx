@@ -321,8 +321,4 @@ describe("CataloguePanel", () => {
 
     expect(await screen.findByRole("button", { name: /A Show/ })).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CataloguePanel.displayName).toBe("CataloguePanel");
-  });
 });

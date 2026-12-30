@@ -106,8 +106,4 @@ describe("MusicSourcesList", () => {
 
     expect(await screen.findByRole("button", { name: /Try again/u })).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MusicSourcesList.displayName).toBe("MusicSourcesList");
-  });
 });

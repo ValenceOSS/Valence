@@ -12,6 +12,7 @@ const ListenedSchema = z.object({
   startedAt: z.number(),
   endsAt: z.number().nullable(),
   isPaused: z.boolean(),
+  party: z.object({ id: z.string(), size: z.number() }).nullish(),
 });
 
 type Listened = z.infer<typeof ListenedSchema> | null;
@@ -179,6 +180,6 @@ describe("useDiscordMusicPresence", () => {
   it("sends a listening party as company beside the track", () => {
     listening({ party: { id: "a-party", size: 2 } });
 
-    expect(said()).not.toBeNull();
+    expect(said()?.party).toEqual({ id: "a-party", size: 2 });
   });
 });

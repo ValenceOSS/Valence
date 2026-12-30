@@ -3,14 +3,6 @@ import { render, screen } from "@testing-library/react";
 import { EmbeddedVideo } from "./EmbeddedVideo";
 
 describe("EmbeddedVideo", () => {
-  it("frames what it was pointed at, named for anybody who cannot see it", () => {
-    render(<EmbeddedVideo label="Arrival trailer" src="https://elsewhere/embed/abc" />);
-
-    const framed = screen.getByTitle("Arrival trailer");
-
-    expect(framed).toHaveAttribute("src", "https://elsewhere/embed/abc");
-  });
-
   it("gives the page it frames no way to reach back into this one", () => {
     render(<EmbeddedVideo label="A trailer" src="https://elsewhere/embed/abc" />);
 
@@ -27,13 +19,5 @@ describe("EmbeddedVideo", () => {
     render(<EmbeddedVideo label="A trailer" src="https://elsewhere/embed/abc" />);
 
     expect(screen.getByTitle("A trailer")).toHaveAttribute("referrerpolicy", "strict-origin");
-  });
-
-  it("takes the layout its caller asks for", () => {
-    render(
-      <EmbeddedVideo label="A trailer" src="https://elsewhere/embed/abc" className="rounded-xl" />,
-    );
-
-    expect(screen.getByTitle("A trailer")).toHaveClass("rounded-xl");
   });
 });

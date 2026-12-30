@@ -99,8 +99,4 @@ describe("MixView", () => {
 
     expect(await screen.findByRole("alert")).toHaveTextContent("There’s no such mix today.");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MixView.displayName).toBe("MixView");
-  });
 });

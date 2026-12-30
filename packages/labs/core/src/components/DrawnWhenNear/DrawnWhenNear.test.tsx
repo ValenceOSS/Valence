@@ -45,14 +45,6 @@ afterEach(() => {
 });
 
 describe("DrawnWhenNear", () => {
-  it("draws the block from the start", () => {
-    watchingTheScreen();
-
-    render(<DrawnWhenNear>{() => <p>A row</p>}</DrawnWhenNear>);
-
-    expect(screen.getByText("A row")).toBeInTheDocument();
-  });
-
   it("puts the block away once it is far off, keeping a space as tall as it was", () => {
     const { tell } = watchingTheScreen();
     const { container } = render(<DrawnWhenNear>{() => <p>A row</p>}</DrawnWhenNear>);

@@ -77,17 +77,6 @@ beforeEach(() => {
 });
 
 describe("LikeThisShelf", () => {
-  it("names the row and draws each title as a poster", () => {
-    draw();
-
-    expect(screen.getByRole("heading", { name: "More like this" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Arrival" })).toHaveAttribute("data-shape", "poster");
-    expect(screen.getByRole("button", { name: "Severance" })).toHaveAttribute(
-      "data-shape",
-      "poster",
-    );
-  });
-
   it("opens a film’s page, and a programme’s own page rather than its episode", async () => {
     const { onInspect, onOpenShow } = draw();
 
@@ -96,13 +85,5 @@ describe("LikeThisShelf", () => {
 
     expect(onInspect).toHaveBeenCalledWith(expect.objectContaining({ title: "Arrival" }));
     expect(onOpenShow).toHaveBeenCalledWith(PROGRAMME);
-  });
-
-  it("draws nothing where nothing is alike", () => {
-    alikeMock.mockReturnValue([]);
-
-    draw();
-
-    expect(screen.queryByRole("heading", { name: "More like this" })).not.toBeInTheDocument();
   });
 });

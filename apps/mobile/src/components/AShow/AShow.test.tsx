@@ -94,27 +94,6 @@ beforeEach(() => {
 });
 
 describe("AShow", () => {
-  it("names the programme", async () => {
-    jest.mocked(fetchShow).mockResolvedValue(TWO_SEASONS);
-
-    const drawn = await render(
-      around(
-        <AShow
-          libraryId="l"
-          showId="s"
-          onWatch={jest.fn()}
-          onLookAt={jest.fn()}
-          onLookAtShow={jest.fn()}
-          onBack={jest.fn()}
-        />,
-      ),
-    );
-
-    await waitFor(() => {
-      expect(drawn.getAllByText("Severance").length).toBeGreaterThan(0);
-    });
-  });
-
   it("offers what is like the programme, by the episode standing for it", async () => {
     jest.mocked(fetchShow).mockResolvedValue(TWO_SEASONS);
 

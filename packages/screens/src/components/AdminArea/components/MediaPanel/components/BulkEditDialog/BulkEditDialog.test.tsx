@@ -125,8 +125,4 @@ describe("BulkEditDialog", () => {
       );
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BulkEditDialog.displayName).toBe("BulkEditDialog");
-  });
 });

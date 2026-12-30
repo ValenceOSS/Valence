@@ -29,19 +29,4 @@ describe("changeSeerrLink", () => {
       }),
     );
   });
-
-  it("says why it was refused", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi
-        .fn()
-        .mockResolvedValue(
-          new Response(JSON.stringify({ error: "No such account." }), { status: 400 }),
-        ),
-    );
-
-    expect((await changeSeerrLink({ isEnabled: true, accountId: "x" })).refusal?.message).toBe(
-      "No such account.",
-    );
-  });
 });

@@ -56,8 +56,4 @@ describe("RoundCard", () => {
 
     expect(drawn.getByText("Garden Friends")).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RoundCard.displayName).toBe("RoundCard");
-  });
 });

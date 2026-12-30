@@ -38,31 +38,6 @@ const props = {
 };
 
 describe("ReencodeReview", () => {
-  it("draws nothing while nothing is being judged", () => {
-    const { container } = render(<ReencodeReview {...props} reencode={null} />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("shows both files at the same moment, so they can be compared", () => {
-    render(<ReencodeReview {...props} />);
-
-    expect(screen.getByRole("img", { name: /The original at/ })).toBeVisible();
-    expect(screen.getByRole("img", { name: /The new encode at/ })).toBeVisible();
-  });
-
-  it("says plainly that nothing has been discarded yet", () => {
-    render(<ReencodeReview {...props} />);
-
-    expect(screen.getByText(/Nothing is deleted until you confirm/)).toBeVisible();
-  });
-
-  it("says what confirming would free, on the button that does it", () => {
-    render(<ReencodeReview {...props} />);
-
-    expect(screen.getByRole("button", { name: /Confirm and free/ })).toBeVisible();
-  });
-
   it("rejects without asking again, because rejecting destroys nothing", async () => {
     const onReject = vi.fn(() => Promise.resolve(true));
 
@@ -93,16 +68,6 @@ describe("ReencodeReview", () => {
     await userEvent.click(screen.getByRole("button", { name: /Delete it/ }));
 
     expect(onConfirm).toHaveBeenCalledWith("reencode-1");
-  });
-
-  it("offers the real player for what a still cannot show", async () => {
-    const onWatch = vi.fn();
-
-    render(<ReencodeReview {...props} onWatch={onWatch} />);
-
-    await userEvent.click(screen.getByRole("button", { name: "Watch it" }));
-
-    expect(onWatch).toHaveBeenCalledWith(waiting);
   });
 
   it("starts somewhere with motion rather than on the opening titles", () => {

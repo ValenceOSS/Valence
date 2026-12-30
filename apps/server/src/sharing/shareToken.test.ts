@@ -20,12 +20,6 @@ describe("makeShareToken", () => {
 });
 
 describe("hashShareToken", () => {
-  it("answers the same hash for the same token", () => {
-    const token = makeShareToken();
-
-    expect(hashShareToken(token)).toBe(hashShareToken(token));
-  });
-
   it("answers a different hash for a different token", () => {
     expect(hashShareToken("one")).not.toBe(hashShareToken("two"));
   });

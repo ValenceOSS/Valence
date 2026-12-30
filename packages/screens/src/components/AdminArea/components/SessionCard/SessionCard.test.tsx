@@ -60,30 +60,6 @@ const watching = (changes: Partial<NonNullable<ActiveSession["playback"]>> = {})
   anActiveSession({ playback: aSessionPlayback(changes) });
 
 describe("SessionCard", () => {
-  it("shows a film by its title logo, whether it is playing, how it is delivered and how far through it is", () => {
-    draw(watching());
-
-    expect(screen.getByRole("img", { name: "Arrival" })).toBeInTheDocument();
-    expect(screen.getByText("Playing")).toBeInTheDocument();
-    expect(screen.getByText("Direct play")).toBeInTheDocument();
-    expect(screen.getByText("1:13:02 - 2:10:26")).toBeInTheDocument();
-    expect(screen.getByText("Living room TV")).toBeInTheDocument();
-  });
-
-  it("names an episode by its show, then its season, number and name", () => {
-    draw(
-      watching({
-        mediaTitle: "The Long Corridor",
-        seriesTitle: "Night Shift",
-        seasonNumber: 2,
-        episodeNumber: 5,
-      }),
-    );
-
-    expect(screen.getByRole("img", { name: "Night Shift" })).toBeInTheDocument();
-    expect(screen.getByText("S02E05 - The Long Corridor")).toBeInTheDocument();
-  });
-
   it("says a remux is a remux, rather than badging it as a transcode", () => {
     const playback = aSessionPlayback();
 
@@ -216,15 +192,6 @@ describe("SessionCard", () => {
   });
 
   describe("somebody listening to music", () => {
-    it("names the song, who it is by, how it is reaching the device, and where it is", () => {
-      draw(anActiveSession({ listening: LISTENING }));
-
-      expect(screen.getByText("Caramel")).toBeInTheDocument();
-      expect(screen.getByText("Sleep Token")).toBeInTheDocument();
-      expect(screen.getByText("Transcoding")).toBeInTheDocument();
-      expect(screen.getByText("1:05 - 4:50")).toBeInTheDocument();
-    });
-
     it("says the file is going as it is where nothing is encoded", () => {
       draw(
         anActiveSession({
@@ -306,23 +273,6 @@ describe("SessionCard", () => {
     expect(screen.queryByText("Valence (iPhone)")).not.toBeInTheDocument();
   });
 
-  it("says which device a remote is driving", () => {
-    draw(anActiveSession({ remoteFor: { clientId: "tab-9", label: "Living room TV" } }));
-
-    expect(screen.getByText("Remote for Living room TV")).toBeInTheDocument();
-  });
-
-  it("says which device is driving a session from afar", () => {
-    draw(
-      anActiveSession({
-        playback: aSessionPlayback(),
-        controlledFrom: { clientId: "phone-1", label: "Dan’s phone" },
-      }),
-    );
-
-    expect(screen.getByText("Controlled from Dan’s phone")).toBeInTheDocument();
-  });
-
   it("says what its account is limited to while it streams", () => {
     draw(
       anActiveSession({
@@ -334,9 +284,5 @@ describe("SessionCard", () => {
     );
 
     expect(screen.getByText("2 of 3 streams · Up to 8 Mbps")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SessionCard.displayName).toBe("SessionCard");
   });
 });

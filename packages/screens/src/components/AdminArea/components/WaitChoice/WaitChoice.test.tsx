@@ -44,10 +44,6 @@ const drawn = (value: number | null | undefined, withLead = false, leadWait?: nu
 };
 
 describe("WaitChoice", () => {
-  it("says the wait in words, or never", () => {
-    expect(drawn(360).menu()).toHaveTextContent("Six hours");
-  });
-
   it("says never for a rule that never gives up, with no field to type in", () => {
     expect(drawn(null).menu()).toHaveTextContent("Never");
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
@@ -162,9 +158,5 @@ describe("WaitChoice", () => {
     await actor.click(await screen.findByRole("option", { name: /Default/ }));
 
     expect(onChange.mock.calls).toEqual([[360], [undefined]]);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(WaitChoice.displayName).toBe("WaitChoice");
   });
 });

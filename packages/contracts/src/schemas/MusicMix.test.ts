@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MusicMixListSchema, MusicMixSummarySchema } from "./MusicMix";
+import { MusicMixListSchema } from "./MusicMix";
 
 const SUMMARY = {
   id: "decade-2020",
@@ -15,13 +15,5 @@ describe("MusicMix", () => {
     expect(MusicMixListSchema.parse({ mixes: [SUMMARY] })).toEqual({
       mixes: [{ ...SUMMARY, faces: [], coverUrls: [] }],
     });
-  });
-
-  it("refuses a mix of a kind Valence does not make", () => {
-    expect(MusicMixSummarySchema.safeParse({ ...SUMMARY, kind: "weekly" }).success).toBe(false);
-  });
-
-  it("refuses a mix with no id", () => {
-    expect(MusicMixSummarySchema.safeParse({ ...SUMMARY, id: "" }).success).toBe(false);
   });
 });

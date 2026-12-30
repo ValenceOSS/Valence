@@ -30,25 +30,6 @@ const squaresOf = (drawn: Drawn): boolean[][] =>
     );
 
 describe("QrCode", () => {
-  it("says what it is for VoiceOver", async () => {
-    const drawn = await render(
-      <QrCode value="https://valence.example/link" size={300} label="Sign in on your phone" />,
-    );
-
-    expect(drawn.getByLabelText("Sign in on your phone")).toBeOnTheScreen();
-  });
-
-  it("is drawn square, at the size it is asked for", async () => {
-    const drawn = await render(
-      <QrCode value="https://valence.example/link" size={300} label="Sign in on your phone" />,
-    );
-    const squares = squaresOf(drawn);
-
-    expect(drawn.getByLabelText("Sign in on your phone")).toHaveStyle({ width: 300, height: 300 });
-    expect(squares.length).toBeGreaterThan(20);
-    expect(squares.every((row) => row.length === squares.length)).toBe(true);
-  });
-
   it("draws every square a whole number of pixels wide, so no seam shows between them", async () => {
     const drawn = await render(
       <QrCode value="https://valence.example/link" size={360} label="Sign in on your phone" />,

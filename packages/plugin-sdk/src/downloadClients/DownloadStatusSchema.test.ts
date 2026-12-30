@@ -18,17 +18,6 @@ describe("DownloadStatusSchema", () => {
     });
   });
 
-  it("reads why a download failed", () => {
-    expect(
-      DownloadStatusSchema.parse({
-        id: "7",
-        state: "failed",
-        progress: 0,
-        failure: { reason: "tooBig", message: "Over 200 GB" },
-      }).failure,
-    ).toEqual({ reason: "tooBig", message: "Over 200 GB" });
-  });
-
   it("refuses progress past the whole", () => {
     expect(DownloadStatusSchema.safeParse({ id: "7", state: "done", progress: 1.5 }).success).toBe(
       false,

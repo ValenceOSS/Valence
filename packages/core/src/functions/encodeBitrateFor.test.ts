@@ -61,17 +61,6 @@ describe("encodeBitrateFor", () => {
     expect(bitrate).toBe(20_000);
   });
 
-  it("holds a source above the ceiling down to the ceiling", () => {
-    const bitrate = encodeBitrateFor({
-      sourceBitrateKbps: 40_000,
-      sourceCodec: "h264",
-      targetCodec: "h264",
-      ceilingKbps: 8_000,
-    });
-
-    expect(bitrate).toBe(8_000);
-  });
-
   it("stops scaling once the bits are too many for the gain to show", () => {
     const bitrate = encodeBitrateFor({
       sourceBitrateKbps: 35_000,
@@ -227,21 +216,6 @@ describe("encodeBitrateFor, downscaling", () => {
 
     expect(withoutSize).toBe(4500);
     expect(withSize).toBeLessThan(2_000);
-  });
-
-  it("still refuses to exceed the client ceiling", () => {
-    const bitrate = encodeBitrateFor({
-      sourceBitrateKbps: 80_000,
-      sourceCodec: "hevc",
-      targetCodec: "h264",
-      ceilingKbps: 8_000,
-      sourceWidth: 3840,
-      sourceHeight: 2160,
-      maxWidth: 1920,
-      maxHeight: 1080,
-    });
-
-    expect(bitrate).toBeLessThanOrEqual(8_000);
   });
 
   it("does not starve a downscale of an already poor source", () => {

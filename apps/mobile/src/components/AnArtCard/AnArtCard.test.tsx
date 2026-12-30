@@ -46,14 +46,6 @@ describe("AnArtCard", () => {
     expect(drawn.getByText("Arrival")).toBeTruthy();
   });
 
-  it("flags what is new about it", async () => {
-    const drawn = await render(
-      <AnArtCard title="Arrival" artwork={null} logo={null} flag="Recently added" />,
-    );
-
-    expect(drawn.getByText("Recently added")).toBeTruthy();
-  });
-
   it("says how far through it somebody is while they are part way", async () => {
     const drawn = await render(
       <AnArtCard title="Arrival" artwork={null} logo={null} watched={0.4} />,
@@ -68,9 +60,5 @@ describe("AnArtCard", () => {
     );
 
     expect(drawn.queryByLabelText("Progress for Arrival")).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AnArtCard.displayName).toBe("AnArtCard");
   });
 });

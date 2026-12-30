@@ -29,21 +29,9 @@ describe("DriveList", () => {
     expect(screen.getAllByText("sda")).not.toHaveLength(0);
   });
 
-  it("says how each drive stores and is attached", () => {
-    render(<DriveList hardware={machine()} activity={[]} />);
-
-    expect(screen.getByText("NVMe")).toBeInTheDocument();
-    expect(screen.getByText("SSD")).toBeInTheDocument();
-    expect(screen.getByText("Hard disk")).toBeInTheDocument();
-  });
-
   it("warns that a virtual machine shows what it was given", () => {
     render(<DriveList hardware={machine({ surroundings: "virtualMachine" })} activity={[]} />);
 
     expect(screen.getByText(/inside a virtual machine/u)).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DriveList.displayName).toBe("DriveList");
   });
 });

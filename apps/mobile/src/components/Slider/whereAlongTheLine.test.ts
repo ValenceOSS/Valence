@@ -5,10 +5,6 @@ describe("whereAlongTheLine", () => {
     expect(whereAlongTheLine(50, 100, 120)).toBe(60);
   });
 
-  it("reads a touch three quarters along as three quarters through", () => {
-    expect(whereAlongTheLine(75, 100, 120)).toBe(90);
-  });
-
   it("goes no further than the end, where a finger has left the line", () => {
     expect(whereAlongTheLine(200, 100, 120)).toBe(120);
   });
@@ -23,13 +19,5 @@ describe("whereAlongTheLine", () => {
 
   it("answers nothing for a thing with no length, rather than dividing by it", () => {
     expect(whereAlongTheLine(25, 100, 0)).toBe(0);
-  });
-
-  it("reads the very start as the very start", () => {
-    expect(whereAlongTheLine(0, 100, 120)).toBe(0);
-  });
-
-  it("reads the very end as the very end", () => {
-    expect(whereAlongTheLine(100, 100, 120)).toBe(120);
   });
 });

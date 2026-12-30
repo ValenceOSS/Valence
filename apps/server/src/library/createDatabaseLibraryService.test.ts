@@ -1399,6 +1399,50 @@ describe("createDatabaseLibraryService", { timeout: STARTING_POSTGRES_MS }, () =
   });
 });
 
+describe("choosing where a preview starts", { timeout: STARTING_POSTGRES_MS }, () => {
+  it("refuses a moment past the end of the file, saying how long it runs, and one for no file", async () => {
+    const { service } = await aLibrary();
+
+    await expect(
+      service.setPreviewMoment("arrival", { atSeconds: 60, durationSeconds: null }, "ada"),
+    ).resolves.toEqual({ kind: "beyondTheEnd", durationSeconds: 60 });
+    await expect(
+      service.setPreviewMoment("missing", { atSeconds: 10, durationSeconds: null }, "ada"),
+    ).resolves.toEqual({ kind: "absent" });
+    await expect(service.clearPreviewMoment("arrival")).resolves.toEqual({ cleared: false });
+  });
+
+  it("keeps the moment chosen, and says it cleared one only the first time", async () => {
+    const { service } = await aLibrary();
+    const moment = { atSeconds: 10, durationSeconds: 12 };
+
+    await expect(service.setPreviewMoment("arrival", moment, "ada")).resolves.toEqual({
+      kind: "set",
+      moment,
+    });
+    await expect(service.clearPreviewMoment("arrival")).resolves.toEqual({ cleared: true });
+    await expect(service.clearPreviewMoment("arrival")).resolves.toEqual({ cleared: false });
+    await expect(service.clearPreviewMoment("missing")).resolves.toBeNull();
+  });
+});
+
+describe("removing a library", { timeout: STARTING_POSTGRES_MS }, () => {
+  it("takes everything in it and nothing of another, and says when there is no such library", async () => {
+    const { db, service } = await aLibrary();
+
+    await db
+      .insert(mediaItem)
+      .values(aFilm("pilot", "Pilot", { libraryId: SHOWS_ID, path: "/shows/pilot.mkv" }));
+
+    await expect(service.remove(FILMS_ID)).resolves.toBe(true);
+    await expect(service.remove(FILMS_ID)).resolves.toBe(false);
+
+    expect((await db.select().from(library)).map((one) => one.id)).not.toContain(FILMS_ID);
+    expect((await db.select().from(mediaItem)).map((one) => one.id)).toEqual(["pilot"]);
+    expect(await db.select().from(rating)).toEqual([]);
+  });
+});
+
 describe("what the folder view says of files", { timeout: STARTING_POSTGRES_MS }, () => {
   it("reads what the library holds of some paths, its left-out rules, and its programmes’ folders", async () => {
     const { db, service } = await aLibrary();

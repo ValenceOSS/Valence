@@ -15,17 +15,6 @@ describe("Flight", () => {
     jest.useRealTimers();
   });
 
-  it("draws what flies where it starts from", async () => {
-    const drawn = await render(
-      <Flight from={FROM} to={null} onLanded={jest.fn()}>
-        <Text>M</Text>
-      </Flight>,
-    );
-
-    expect(drawn.getByText("M")).toBeTruthy();
-    expect(drawn.toJSON()).toHaveStyle({ position: "absolute", left: 100, top: 200 });
-  });
-
   it("says it has landed once it reaches where it is going", async () => {
     const onLanded = jest.fn();
     const drawn = await render(

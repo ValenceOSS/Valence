@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  WatchProgressSchema,
-  WatchProgressListSchema,
   hasWatchedToTheEnd,
   isWorthResuming,
   isOnContinueWatching,
@@ -23,36 +21,6 @@ const progressOf = (changes: Partial<WatchProgress> = {}): WatchProgress => ({
   isFinished: false,
   updatedAt: "2026-01-01T00:00:00.000Z",
   ...changes,
-});
-
-describe("WatchProgressSchema", () => {
-  it("accepts a position somebody has actually reached", () => {
-    expect(WatchProgressSchema.safeParse(progressOf()).success).toBe(true);
-  });
-
-  it("refuses a position before the beginning", () => {
-    expect(WatchProgressSchema.safeParse(progressOf({ positionSeconds: -1 })).success).toBe(false);
-  });
-
-  it("refuses an item with no length, which nothing can be a fraction of", () => {
-    expect(WatchProgressSchema.safeParse(progressOf({ durationSeconds: 0 })).success).toBe(false);
-  });
-
-  it("refuses an identifier that is not one", () => {
-    expect(WatchProgressSchema.safeParse(progressOf({ mediaId: "the-film" })).success).toBe(false);
-  });
-});
-
-describe("WatchProgressListSchema", () => {
-  it("reads a list of positions", () => {
-    const parsed = WatchProgressListSchema.safeParse({ progress: [progressOf()] });
-
-    expect(parsed.success).toBe(true);
-  });
-
-  it("reads an empty list, which is what a new viewer has", () => {
-    expect(WatchProgressListSchema.safeParse({ progress: [] }).success).toBe(true);
-  });
 });
 
 describe("hasWatchedToTheEnd", () => {

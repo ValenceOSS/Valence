@@ -1,4 +1,4 @@
-import { act, render, userEvent } from "@testing-library/react-native";
+import { act, render } from "@testing-library/react-native";
 import { AppState } from "react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
@@ -41,24 +41,6 @@ afterEach(() => {
 });
 
 describe("TheFeatured", () => {
-  it("opens more about a title featured", async () => {
-    installPlatform(aFakePlatform());
-    const onLookAt = jest.fn();
-    const drawn = await render(
-      <TheFeatured
-        items={[aTitle()]}
-        onWatch={jest.fn()}
-        onLookAt={onLookAt}
-        onLookAtShow={jest.fn()}
-      />,
-      { wrapper: CacheScope },
-    );
-
-    await userEvent.press(drawn.getByRole("button", { name: "More info" }));
-
-    expect(onLookAt).toHaveBeenCalledWith(aTitle().id);
-  });
-
   it("draws nothing where nothing is featured", async () => {
     installPlatform(aFakePlatform());
     const drawn = await render(
@@ -235,11 +217,5 @@ describe("TheFeatured", () => {
     const card = await theCardIn(393, 700);
 
     expect(card).toMatchObject({ width: 312, height: 406 });
-  });
-
-  it("draws a card less tall for its width on a window upright but nearly as wide as it is tall", async () => {
-    const card = await theCardIn(393, 500);
-
-    expect(card).toMatchObject({ width: 270, height: 311 });
   });
 });

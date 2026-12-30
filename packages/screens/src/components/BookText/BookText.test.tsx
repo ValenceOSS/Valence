@@ -80,8 +80,4 @@ describe("BookText", () => {
 
     expect(container.querySelector("#note")).not.toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BookText.displayName).toBe("BookText");
-  });
 });

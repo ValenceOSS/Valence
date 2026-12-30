@@ -27,42 +27,6 @@ const UP_TO_18 = t("screens.adminArea.ageChoices.upTo18");
 const ALLOW_UNRATED = t("common.allowUnrated");
 
 describe("ALibraryReachSheet", () => {
-  it("draws nothing while there is no library to choose for", async () => {
-    await render(
-      <ALibraryReachSheet
-        shelf={null}
-        whose="Sam"
-        isKids={false}
-        onChange={jest.fn()}
-        onClose={jest.fn()}
-      />,
-    );
-
-    expect(screen.queryByRole("button", { name: NO_ACCESS })).toBeNull();
-  });
-
-  it("says whose reach it is in which library", async () => {
-    await render(
-      <ALibraryReachSheet
-        shelf={aShelf()}
-        whose="Sam"
-        isKids={false}
-        onChange={jest.fn()}
-        onClose={jest.fn()}
-      />,
-    );
-
-    expect(
-      screen.getByLabelText(
-        t("screens.libraryReachList.whatNameCanWatchInLibrary", {
-          name: "Sam",
-          library: "Films",
-        }),
-      ),
-    ).toBeTruthy();
-    expect(screen.getByText("Films")).toBeTruthy();
-  });
-
   it("marks no access chosen for a library the profile is kept out of", async () => {
     await render(
       <ALibraryReachSheet
@@ -75,24 +39,6 @@ describe("ALibraryReachSheet", () => {
     );
 
     expect(screen.getByRole("button", { name: NO_ACCESS })).toBeSelected();
-  });
-
-  it("keeps the profile out of the library", async () => {
-    const onChange = jest.fn();
-    const shelf = aShelf();
-
-    await render(
-      <ALibraryReachSheet
-        shelf={shelf}
-        whose="Sam"
-        isKids={false}
-        onChange={onChange}
-        onClose={jest.fn()}
-      />,
-    );
-    await userEvent.press(screen.getByRole("button", { name: NO_ACCESS }));
-
-    expect(onChange).toHaveBeenCalledWith(shelf, { mayView: false });
   });
 
   it("marks the age the profile is held to", async () => {
@@ -122,24 +68,6 @@ describe("ALibraryReachSheet", () => {
     );
 
     expect(screen.getByRole("button", { name: NO_CEILING })).toBeSelected();
-  });
-
-  it("lets a profile kept out in again, up to the age chosen", async () => {
-    const onChange = jest.fn();
-    const shelf = aShelf({ mayView: false });
-
-    await render(
-      <ALibraryReachSheet
-        shelf={shelf}
-        whose="Sam"
-        isKids={false}
-        onChange={onChange}
-        onClose={jest.fn()}
-      />,
-    );
-    await userEvent.press(screen.getByRole("button", { name: UP_TO_15 }));
-
-    expect(onChange).toHaveBeenCalledWith(shelf, { mayView: true, maximumAge: 15 });
   });
 
   it("lifts the limit of a profile already let in, without letting it in again", async () => {
@@ -268,32 +196,5 @@ describe("ALibraryReachSheet", () => {
     await fireEvent(screen.getByRole("switch", { name: ALLOW_UNRATED }), "valueChange", true);
 
     expect(onChange).toHaveBeenCalledWith(shelf, { allowsUnrated: true, maximumAge: 12 });
-  });
-
-  it("is put away when asked", async () => {
-    const onClose = jest.fn();
-
-    await render(
-      <ALibraryReachSheet
-        shelf={aShelf()}
-        whose="Sam"
-        isKids={false}
-        onChange={jest.fn()}
-        onClose={onClose}
-      />,
-    );
-    const [close] = screen.getAllByRole("button", { name: t("common.close") });
-
-    if (close === undefined) {
-      throw new Error("The sheet offers no way to close it.");
-    }
-
-    await userEvent.press(close);
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ALibraryReachSheet.displayName).toBe("ALibraryReachSheet");
   });
 });

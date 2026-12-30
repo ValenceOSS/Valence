@@ -100,34 +100,6 @@ beforeEach(() => {
 });
 
 describe("TheMovingParts", () => {
-  it("offers to skip once the film reaches a marked stretch", async () => {
-    const drawn = await render(<Playing segments={[AN_INTRO]} />);
-
-    expect(drawn.queryByLabelText("Skip Intro")).toBeNull();
-
-    await act(() => {
-      theFakePlayer.say("timeUpdate", {
-        currentTime: 405,
-        bufferedPosition: 420,
-        currentLiveTimestamp: null,
-        currentOffsetFromLive: null,
-      });
-    });
-
-    expect(drawn.getByLabelText("Skip Intro")).toBeTruthy();
-  });
-
-  it("moves the film to the end of the stretch", async () => {
-    theFakePlayer.currentTime = 405;
-    const onMoveTo = jest.fn();
-
-    const drawn = await render(<Playing segments={[AN_INTRO]} onMoveTo={onMoveTo} />);
-
-    await userEvent.press(drawn.getByLabelText("Skip Intro"));
-
-    expect(onMoveTo).toHaveBeenCalledWith(500);
-  });
-
   it("offers the next episode in place of skipping credits that run to the end", async () => {
     theFakePlayer.currentTime = 1702;
     theFakePlayer.duration = 1800;

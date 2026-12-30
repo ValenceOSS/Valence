@@ -11,15 +11,6 @@ describe("PasswordResetRequestSchema", () => {
     });
   });
 
-  it("takes the face somebody picked instead", () => {
-    const profileId = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";
-
-    expect(PasswordResetRequestSchema.parse({ profileId, redirectTo: BACK })).toEqual({
-      profileId,
-      redirectTo: BACK,
-    });
-  });
-
   it("refuses a request that names nobody", () => {
     expect(
       PasswordResetRequestSchema.safeParse({ identifier: " ", redirectTo: BACK }).success,

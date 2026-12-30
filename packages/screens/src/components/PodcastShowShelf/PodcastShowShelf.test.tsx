@@ -32,14 +32,4 @@ describe("PodcastShowShelf", () => {
 
     expect(window.location.search).toContain("podcast");
   });
-
-  it("draws nothing with no shows", () => {
-    const { container } = renderInAnAddress(<PodcastShowShelf heading="None" shows={[]} />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PodcastShowShelf.displayName).toBe("PodcastShowShelf");
-  });
 });

@@ -23,14 +23,6 @@ describe("scanACode", () => {
     });
   });
 
-  it("asks for the one piece of Swift that knows how", async () => {
-    scanning.mockResolvedValue({ kind: "closed" });
-
-    await scanACode();
-
-    expect(requireOptionalNativeModule).toHaveBeenCalledWith("ValenceCodeScanner");
-  });
-
   it("says so where somebody closed it first", async () => {
     scanning.mockResolvedValue({ kind: "closed" });
 

@@ -27,8 +27,4 @@ describe("Prompt", () => {
     expect(onAnswered).toHaveBeenCalledTimes(1);
     expect(hide).toHaveBeenCalledTimes(1);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(Prompt.displayName).toBe("Prompt");
-  });
 });

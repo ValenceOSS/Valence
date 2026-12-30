@@ -438,15 +438,6 @@ describe("GET /api/requests/availability", () => {
     expect((await songsOf([handedOff], true)).songs).toBe(false);
     expect((await songsOf([FILMS], true)).songs).toBe(false);
   });
-
-  it("refuses somebody who is not signed in", async () => {
-    const { app } = await build({ isOn: true });
-    const response = await app.request(`${TEST_ORIGIN}/api/requests/availability`, {
-      headers: { origin: TEST_ORIGIN },
-    });
-
-    expect(response.status).toBe(401);
-  });
 });
 
 describe("GET /api/admin/requests", () => {

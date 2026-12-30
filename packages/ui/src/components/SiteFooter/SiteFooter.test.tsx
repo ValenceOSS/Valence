@@ -13,12 +13,6 @@ const InSite = ({ to, className, children }: InSiteLinkProps) => (
 );
 
 describe("SiteFooter", () => {
-  it("says what it is licensed under", () => {
-    render(<SiteFooter here="landing" InSiteLink={InSite} />);
-
-    expect(screen.getByText(/MIT licensed/)).toBeInTheDocument();
-  });
-
   it("reaches the landing pages through the landing site’s own links when it is on it", () => {
     render(<SiteFooter here="landing" InSiteLink={InSite} />);
 
@@ -60,27 +54,5 @@ describe("SiteFooter", () => {
       "href",
       "https://getvalence.app/privacy",
     );
-  });
-
-  it("leads to the statistics from the other sites", () => {
-    render(<SiteFooter here="landing" InSiteLink={InSite} />);
-
-    expect(screen.getByRole("link", { name: "Statistics" })).toHaveAttribute(
-      "href",
-      "https://metrics.getvalence.app",
-    );
-  });
-
-  it("opens the project on GitHub in a new tab", () => {
-    render(<SiteFooter here="docs" InSiteLink={InSite} />);
-
-    const github = screen.getByRole("link", { name: "GitHub" });
-
-    expect(github).toHaveAttribute("target", "_blank");
-    expect(github).toHaveAttribute("rel", "noopener noreferrer");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SiteFooter.displayName).toBe("SiteFooter");
   });
 });

@@ -32,8 +32,4 @@ describe("describeBookForRequest", () => {
 
     await expect(describeBookForRequest(web, 9)).resolves.toMatchObject({ artist: null });
   });
-
-  it("is nothing where Open Library does not know the work", async () => {
-    await expect(describeBookForRequest(aWebThatAnswers({}), 9)).resolves.toBeNull();
-  });
 });

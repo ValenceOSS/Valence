@@ -60,8 +60,4 @@ describe("PodcastGenreShelf", () => {
     });
     expect(screen.queryByRole("region", { name: "Comedy" })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PodcastGenreShelf.displayName).toBe("PodcastGenreShelf");
-  });
 });

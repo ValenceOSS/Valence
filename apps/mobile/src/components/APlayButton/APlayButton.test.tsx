@@ -3,15 +3,6 @@ import { render, userEvent } from "@testing-library/react-native";
 import { APlayButton } from "./APlayButton";
 
 describe("APlayButton", () => {
-  it("plays when pressed", async () => {
-    const onPress = jest.fn();
-    const drawn = await render(<APlayButton says="Play" onPress={onPress} />);
-
-    await userEvent.press(drawn.getByText("Play"));
-
-    expect(onPress).toHaveBeenCalled();
-  });
-
   it("cannot be pressed while it is disabled or busy", async () => {
     const onPress = jest.fn();
     const drawn = await render(

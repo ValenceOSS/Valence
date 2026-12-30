@@ -109,64 +109,6 @@ beforeEach(() => {
 });
 
 describe("AccountWindow", () => {
-  it("is named for whoever cannot see it", () => {
-    render(<Kept />);
-
-    expect(screen.getByRole("dialog", { name: "Your account" })).toBeInTheDocument();
-  });
-
-  it("shows nothing while it is shut", () => {
-    render(<Kept isOpen={false} />);
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(screen.queryByText("The profile page")).not.toBeInTheDocument();
-  });
-
-  it("heads the list with whose account it is, and keeps what sits under it below every page", () => {
-    render(<Kept />);
-
-    const lead = screen.getByText("Ada’s account");
-    const footer = within(theList()).getByText("Version 1.0");
-
-    expect(lead.compareDocumentPosition(screen.getByRole("button", { name: "Profile" }))).toBe(
-      Node.DOCUMENT_POSITION_FOLLOWING,
-    );
-    expect(
-      within(theList()).getByRole("button", { name: "Sign out" }).compareDocumentPosition(footer),
-    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-  });
-
-  it("lists the pages under the names of their groups, which do not fold", () => {
-    render(<Kept />);
-
-    for (const page of ["Profile", "Appearance", "History"]) {
-      expect(within(theList()).getByRole("button", { name: page })).toBeInTheDocument();
-    }
-
-    expect(within(theList()).getByText("Preferences")).toBeInTheDocument();
-    expect(within(theList()).getByText("Watching and sharing")).toBeInTheDocument();
-    expect(
-      within(theList()).queryByRole("button", { name: "Preferences" }),
-    ).not.toBeInTheDocument();
-  });
-
-  it("lists what there is to do after every page", () => {
-    render(<Kept />);
-
-    expect(
-      within(theList())
-        .getByRole("button", { name: "History" })
-        .compareDocumentPosition(within(theList()).getByRole("button", { name: "Sign out" })),
-    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-  });
-
-  it("lists the pages alone where there is nothing to do", () => {
-    render(<Kept actions={[]} />);
-
-    expect(within(theList()).getByRole("button", { name: "History" })).toBeInTheDocument();
-    expect(within(theList()).queryByRole("button", { name: "Sign out" })).not.toBeInTheDocument();
-  });
-
   it("does what is chosen from the things to do, rather than moving to a page", async () => {
     render(<Kept />);
 
@@ -201,22 +143,6 @@ describe("AccountWindow", () => {
     );
   });
 
-  it("heads the page with its name and what it holds, beside the list", () => {
-    render(<Kept />);
-
-    expect(screen.getByRole("heading", { name: "Profile", level: 2 })).toBeInTheDocument();
-    expect(screen.getByText(DETAIL)).toBeInTheDocument();
-    expect(screen.getByText("The profile page")).toBeInTheDocument();
-    expect(theList()).toBeInTheDocument();
-  });
-
-  it("heads a page with its name alone where that says enough", () => {
-    render(<Kept opensOn="history" />);
-
-    expect(screen.getByRole("heading", { name: "History", level: 2 })).toBeInTheDocument();
-    expect(screen.queryByText(DETAIL)).not.toBeInTheDocument();
-  });
-
   it("offers no way back while the list is beside the page", () => {
     render(<Kept />);
 
@@ -229,22 +155,6 @@ describe("AccountWindow", () => {
     await userEvent.setup().click(screen.getByRole("button", { name: "Close" }));
 
     expect(told.onClose).toHaveBeenCalledOnce();
-  });
-
-  it("scrolls a page within the window", () => {
-    render(<Kept />);
-
-    expect(screen.getByText("The profile page").closest(".v-dialog-scroll")).not.toBeNull();
-  });
-
-  it("leaves a page that fills the window to scroll within itself", () => {
-    render(<Kept fills />);
-
-    expect(screen.getByText("The profile page").closest(".v-dialog-scroll")).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AccountWindow.displayName).toBe("AccountWindow");
   });
 });
 

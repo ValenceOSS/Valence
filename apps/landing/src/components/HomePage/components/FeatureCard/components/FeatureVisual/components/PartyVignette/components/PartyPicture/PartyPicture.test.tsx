@@ -17,8 +17,4 @@ describe("PartyPicture", () => {
 
     expect(screen.getByText("In sync")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PartyPicture.displayName).toBe("PartyPicture");
-  });
 });

@@ -96,8 +96,4 @@ describe("FilterPanel", () => {
 
     expect(empty.queryByRole("button", { name: "Clear" })).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FilterPanel.displayName).toBe("FilterPanel");
-  });
 });

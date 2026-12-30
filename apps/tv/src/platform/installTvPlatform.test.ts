@@ -1,4 +1,5 @@
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { rememberServerAddress } from "@ValenceClient/session/serverAddress";
 import { theTvsMusicAudio } from "@ValenceTv/music/theTvsMusicAudio";
 import { installTvPlatform } from "@ValenceTv/platform/installTvPlatform";
 import { hintsAboutThisTv } from "@ValenceTv/platform/hintsAboutThisTv";
@@ -23,10 +24,18 @@ describe("installTvPlatform", () => {
     expect(platform.thisClientId()).toBe(platform.thisClientId());
   });
 
-  it("aims fetch at the server before anything else", () => {
-    installTvPlatform();
+  it("aims fetch at the server", async () => {
+    const sent = jest.fn<Promise<Response>, [string | URL | Request]>(() =>
+      Promise.resolve(new Response("{}")),
+    );
 
-    expect(globalThis.fetch).not.toBe(realFetch);
+    globalThis.fetch = sent;
+    installTvPlatform();
+    rememberServerAddress("http://valence.local:3000");
+
+    await fetch("/api/profiles");
+
+    expect(sent.mock.calls[0]?.[0]).toBe("http://valence.local:3000/api/profiles");
   });
 
   it("describes the television it runs on", () => {

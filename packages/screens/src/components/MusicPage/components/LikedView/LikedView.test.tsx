@@ -56,8 +56,4 @@ describe("LikedView", () => {
 
     expect(screen.queryByRole("button", { name: "Download Liked songs" })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LikedView.displayName).toBe("LikedView");
-  });
 });

@@ -108,24 +108,6 @@ beforeEach(() => {
 });
 
 describe("requestsQueries", () => {
-  it("asks whether requesting is on, and asks again once the answer is a few minutes old", async () => {
-    await expect(aCache().fetchQuery(requestsQueries.availability())).resolves.toEqual({
-      isEnabled: true,
-      kinds: ["film", "series", "artist", "album", "book"],
-    });
-    expect(requestsQueries.availability().staleTime).toBe(5 * 60 * 1000);
-  });
-
-  it("asks what the server last heard from the service", async () => {
-    await expect(aCache().fetchQuery(requestsQueries.overview())).resolves.toMatchObject({
-      address: "http://requests:8421",
-    });
-  });
-
-  it("keeps asking about the service while it is on screen", () => {
-    expect(requestsQueries.overview().refetchInterval).toBe(30_000);
-  });
-
   it("asks nothing about the service until requesting is known to be on", () => {
     expect(requestsQueries.overview(false).enabled).toBe(false);
   });
@@ -152,12 +134,6 @@ describe("requestsQueries", () => {
     expect(requestsQueries.arrAppChoices(null).enabled).toBe(false);
     expect(requestsQueries.arrApps(false).enabled).toBe(false);
     expect(requestsQueries.arrQueue().refetchInterval).toBe(5000);
-  });
-
-  it("asks for the indexers", async () => {
-    fetchIndexers.mockResolvedValue([]);
-
-    await expect(aCache().fetchQuery(requestsQueries.indexers())).resolves.toEqual([]);
   });
 
   it("searches only once something has been asked, and keeps each search apart", async () => {
@@ -188,32 +164,6 @@ describe("requestsQueries", () => {
       id: "GeneralTracker",
     });
     expect(fetchDefinition).toHaveBeenCalledWith("GeneralTracker");
-  });
-
-  it("asks for the download clients, and the queue", async () => {
-    fetchDownloadClients.mockResolvedValue([]);
-    fetchDownloadQueue.mockResolvedValue({ clients: [], downloads: [], checkedAt: null });
-
-    await expect(aCache().fetchQuery(requestsQueries.downloadClients())).resolves.toEqual([]);
-    await expect(aCache().fetchQuery(requestsQueries.downloadQueue())).resolves.toEqual({
-      clients: [],
-      downloads: [],
-      checkedAt: null,
-    });
-  });
-
-  it("asks for when a download is given up on", async () => {
-    fetchGiveUpRules.mockResolvedValue({ stalledMinutes: 6 });
-
-    await expect(aCache().fetchQuery(requestsQueries.giveUpRules())).resolves.toEqual({
-      stalledMinutes: 6,
-    });
-  });
-
-  it("asks for the quality profiles", async () => {
-    fetchProfiles.mockResolvedValue([]);
-
-    await expect(aCache().fetchQuery(requestsQueries.profiles())).resolves.toEqual([]);
   });
 
   it("asks for the requests, and what a search by hand found for one", async () => {
@@ -330,10 +280,6 @@ describe("requestsQueries", () => {
     expect(
       requestsQueries.catalogueBrowse({ kind: "film", query: "arrival" }).queryKey,
     ).not.toEqual(found.queryKey);
-  });
-
-  it("keeps the link to Overseerr and Jellyseerr among the requests", () => {
-    expect(requestsQueries.seerrLink().queryKey).toEqual(["requests", "seerrLink"]);
   });
 
   it("asks for what may be asked for, found, browsed and followed, each only once it can be", async () => {

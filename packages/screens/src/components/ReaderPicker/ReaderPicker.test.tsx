@@ -30,13 +30,6 @@ const draw = (overrides: Partial<Parameters<typeof ReaderPicker>[0]> = {}) => {
 };
 
 describe("ReaderPicker", () => {
-  it("names what is chosen, under what it is", () => {
-    draw();
-
-    expect(screen.getByText("Chapter 4")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Chapter" })).toBeInTheDocument();
-  });
-
   it("chooses from the whole list", async () => {
     const onSelect = draw();
 
@@ -64,9 +57,5 @@ describe("ReaderPicker", () => {
 
     expect(screen.getByRole("button", { name: "Previous chapter" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Next chapter" })).toBeDisabled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ReaderPicker.displayName).toBe("ReaderPicker");
   });
 });

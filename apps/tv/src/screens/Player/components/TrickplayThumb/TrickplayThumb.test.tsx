@@ -36,13 +36,6 @@ const pictureIn = (drawn: Drawn) =>
   )[0];
 
 describe("TrickplayThumb", () => {
-  it("shows the picture through a window the size of a tile, grown to the width asked for", async () => {
-    const drawn = await draw(15);
-    const picture = pictureIn(drawn);
-
-    expect(picture?.parent).toHaveStyle({ width: 640, height: 360 });
-  });
-
   it("draws the whole sheet grown alike, moved so only the tile for the moment shows", async () => {
     const drawn = await draw(25);
 

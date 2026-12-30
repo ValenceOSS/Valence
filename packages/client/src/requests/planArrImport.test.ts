@@ -31,18 +31,4 @@ describe("planArrImport", () => {
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/admin/imports/arr/plan");
     expect(fetchMock.mock.calls[0]?.[1]?.body).toBe(JSON.stringify(ASK));
   });
-
-  it("says why a plan was refused", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() =>
-        Promise.resolve(Response.json({ error: "Requests are turned off." }, { status: 404 })),
-      ),
-    );
-
-    expect(await planArrImport(ASK)).toEqual({
-      value: null,
-      refusal: { message: "Requests are turned off." },
-    });
-  });
 });

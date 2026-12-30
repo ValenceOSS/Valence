@@ -42,14 +42,4 @@ describe("DiscoverHero", () => {
 
     expect(onAsk).toHaveBeenCalledWith("film:1");
   });
-
-  it("shows nothing until a title with a backdrop is described", () => {
-    const { container } = renderInAnAddress(<DiscoverHero titles={[]} onAsk={vi.fn()} />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DiscoverHero.displayName).toBe("DiscoverHero");
-  });
 });

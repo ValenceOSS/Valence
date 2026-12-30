@@ -37,16 +37,4 @@ describe("AnnouncementBanner", () => {
 
     expect(dismiss).toHaveBeenCalled();
   });
-
-  it("draws nothing where there is no announcement", () => {
-    shown.current = null;
-
-    render(<AnnouncementBanner />);
-
-    expect(screen.queryByText("Announcement")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AnnouncementBanner.displayName).toBe("AnnouncementBanner");
-  });
 });

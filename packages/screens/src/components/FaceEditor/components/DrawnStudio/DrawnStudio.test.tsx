@@ -86,31 +86,4 @@ describe("DrawnStudio", () => {
       within(screen.getByRole("radiogroup", { name: "Colour" })).getAllByRole("radio")[0],
     ).toHaveAccessibleName("Transparent");
   });
-
-  it("draws the styles clear until a colour is chosen", () => {
-    const { container } = render(
-      <DrawnStudio
-        step="picture"
-        style="thumbs"
-        seed="dan"
-        colour="#3a8ee8"
-        isOnColour={false}
-        onChange={vi.fn()}
-        onColour={vi.fn()}
-        onClear={vi.fn()}
-      />,
-    );
-
-    expect(container.querySelector('img[src^="/api/profiles/avatars/"]')).toHaveAttribute(
-      "src",
-      "/api/profiles/avatars/adventurer?seed=dan",
-    );
-    expect(container.querySelector('img[src^="/api/profiles/avatars/"]')).not.toHaveAttribute(
-      "style",
-    );
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DrawnStudio.displayName).toBe("DrawnStudio");
-  });
 });

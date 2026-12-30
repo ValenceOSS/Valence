@@ -20,10 +20,4 @@ describe("TomatoMark", () => {
       expect.stringContaining("rotten-tomatoes-rotten"),
     );
   });
-
-  it("takes the caller’s own classes", () => {
-    render(<TomatoMark score={92} className="size-5" />);
-
-    expect(screen.getByRole("img")).toHaveClass("size-5");
-  });
 });

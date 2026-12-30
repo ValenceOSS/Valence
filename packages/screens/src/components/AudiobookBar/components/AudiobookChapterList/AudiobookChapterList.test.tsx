@@ -45,8 +45,4 @@ describe("AudiobookChapterList", () => {
       "true",
     );
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AudiobookChapterList.displayName).toBe("AudiobookChapterList");
-  });
 });

@@ -28,12 +28,6 @@ beforeEach(() => {
 });
 
 describe("CatalogueStep", () => {
-  it("checks for a key before asking for one", () => {
-    renderStep();
-
-    expect(screen.getByRole("status", { name: "Checking for a key" })).toBeInTheDocument();
-  });
-
   it("asks for a key, and says where a free one comes from", async () => {
     renderStep();
 

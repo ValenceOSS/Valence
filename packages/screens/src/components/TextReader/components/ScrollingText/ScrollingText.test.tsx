@@ -120,8 +120,4 @@ describe("ScrollingText", () => {
       expect(onPlace).toHaveBeenLastCalledWith(0, 0.9, 1);
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ScrollingText.displayName).toBe("ScrollingText");
-  });
 });

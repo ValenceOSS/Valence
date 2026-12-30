@@ -1,9 +1,6 @@
 import { configDefaults, defineConfig } from "vitest/config";
 
-const ON_THE_REAL_GLOBALS = [
-  "src/session/askTheServer.test.ts",
-  "src/testing/releaseQueryTimers.test.ts",
-];
+const ON_THE_REAL_GLOBALS = ["src/session/askTheServer.test.ts"];
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },

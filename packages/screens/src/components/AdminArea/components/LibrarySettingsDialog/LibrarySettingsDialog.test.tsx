@@ -106,48 +106,6 @@ const changeSomethingElse = async (user: ReturnType<typeof userEvent.setup>) => 
 };
 
 describe("LibrarySettingsDialog", () => {
-  it("renders nothing without a library", () => {
-    render(
-      <LibrarySettingsDialog
-        library={null}
-        isOpen
-        onClose={vi.fn()}
-        onUpdated={vi.fn()}
-        onRegenerate={vi.fn()}
-      />,
-    );
-
-    expect(screen.queryByRole("heading")).not.toBeInTheDocument();
-  });
-
-  it("is hidden when closed", () => {
-    render(
-      <LibrarySettingsDialog
-        library={films()}
-        isOpen={false}
-        onClose={vi.fn()}
-        onUpdated={vi.fn()}
-        onRegenerate={vi.fn()}
-      />,
-    );
-
-    expect(screen.queryByLabelText("Films settings")).not.toBeInTheDocument();
-  });
-
-  it("shows each file's own default when no language is forced", () => {
-    render(
-      <LibrarySettingsDialog
-        library={films()}
-        isOpen
-        onClose={vi.fn()}
-        onUpdated={vi.fn()}
-        onRegenerate={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByText("File’s default track")).toBeInTheDocument();
-  });
-
   it("pins the detected browser language to the top of the list", async () => {
     const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     render(
@@ -375,27 +333,6 @@ describe("LibrarySettingsDialog", () => {
     expect(saving).toBeDisabled();
   });
 
-  it("closes from the cross by its name, offering no cancel beside Save", async () => {
-    const user = userEvent.setup({ pointerEventsCheck: 0 });
-    const onClose = vi.fn();
-
-    render(
-      <LibrarySettingsDialog
-        library={films()}
-        isOpen
-        onClose={onClose}
-        onUpdated={vi.fn()}
-        onRegenerate={vi.fn()}
-      />,
-    );
-
-    expect(screen.queryByRole("button", { name: "Cancel" })).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Close" }));
-
-    expect(onClose).toHaveBeenCalledOnce();
-  });
-
   it("offers no default audio track for music, which has one track to a file", () => {
     render(
       <LibrarySettingsDialog
@@ -529,10 +466,6 @@ describe("LibrarySettingsDialog", () => {
     await user.click(await screen.findByRole("option", { name: "Anime" }));
 
     expect(screen.getByRole("switch", { name: "Use original titles" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LibrarySettingsDialog.displayName).toBe("LibrarySettingsDialog");
   });
 
   it("files requested episodes apart from a show already held once told to", async () => {

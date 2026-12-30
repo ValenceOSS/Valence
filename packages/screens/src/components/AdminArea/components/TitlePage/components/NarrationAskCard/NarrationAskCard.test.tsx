@@ -29,8 +29,4 @@ describe("NarrationAskCard", () => {
 
     expect(onDecide.mock.calls).toEqual([[["A"]], [["A", "B"]]]);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(NarrationAskCard.displayName).toBe("NarrationAskCard");
-  });
 });

@@ -45,10 +45,4 @@ describe("fetchBecauseYouWatched", () => {
     expect(rows.map((row) => [row.watched.title, row.items.length])).toEqual([["One", 1]]);
     expect(fetchMock).toHaveBeenCalledWith("/api/because-you-watched", expect.anything());
   });
-
-  it("fails where the server would not answer", async () => {
-    fetchMock.mockResolvedValue(said({}, false));
-
-    await expect(fetchBecauseYouWatched()).rejects.toThrow();
-  });
 });

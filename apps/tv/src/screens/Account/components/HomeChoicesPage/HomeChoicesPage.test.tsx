@@ -232,8 +232,4 @@ describe("HomeChoicesPage", () => {
 
     expect(drawn.queryByRole("button", { name: /Seasonal rows/u })).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(HomeChoicesPage.displayName).toBe("HomeChoicesPage");
-  });
 });

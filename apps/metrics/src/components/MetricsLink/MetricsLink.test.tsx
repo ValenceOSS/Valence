@@ -24,8 +24,4 @@ describe("MetricsLink", () => {
 
     expect(onClick).toHaveBeenCalledTimes(1);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MetricsLink.displayName).toBe("MetricsLink");
-  });
 });

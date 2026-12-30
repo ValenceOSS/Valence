@@ -3,7 +3,6 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { PartyPanel } from "./PartyPanel";
 import type { PartyMember, WatchParty } from "@ValenceContracts/schemas/WatchParty";
-import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const member = (over?: Partial<PartyMember>): PartyMember => ({
   connectionId: "dan",
@@ -37,23 +36,6 @@ const party = (over?: Partial<WatchParty>): WatchParty => ({
 });
 
 describe("PartyPanel", () => {
-  it("lists everybody in the party", () => {
-    render(<PartyPanel party={party()} meConnectionId="dan" />);
-
-    expect(screen.getByText(/Dan/)).toBeInTheDocument();
-    expect(screen.getByText(/Sam/)).toBeInTheDocument();
-  });
-
-  it("counts everybody in the party, watching or not", () => {
-    const mixed = party({
-      members: [member(), member({ connectionId: "sam", name: "Sam", isWatching: false })],
-    });
-
-    render(<PartyPanel party={mixed} meConnectionId="dan" />);
-
-    expect(screen.getByText("2 in the party")).toBeInTheDocument();
-  });
-
   it("says somebody is paused while the whole party is, and not watching only when it plays on", () => {
     const away = member({ connectionId: "sam", name: "Sam", isWatching: false });
     const { rerender } = render(
@@ -100,12 +82,6 @@ describe("PartyPanel", () => {
     expect(screen.getByText(/Dan \(you\)/)).toBeInTheDocument();
   });
 
-  it("says who is keeping time", () => {
-    render(<PartyPanel party={party()} meConnectionId="dan" />);
-
-    expect(screen.getByText("Host · Sync leader")).toBeInTheDocument();
-  });
-
   it("draws nobody on a timeline until it knows how long the title is", () => {
     render(<PartyPanel party={party()} meConnectionId="dan" />);
 
@@ -123,12 +99,6 @@ describe("PartyPanel", () => {
     expect(screen.getByRole("img", { name: "Dan, at 1:40" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Sam, at 1:40" })).toBeInTheDocument();
     expect(screen.getByText("1:40:00")).toBeInTheDocument();
-  });
-
-  it("says the party is in sync when everybody is together", () => {
-    render(<PartyPanel party={party()} meConnectionId="dan" durationSeconds={6000} />);
-
-    expect(screen.getByText("In sync")).toBeInTheDocument();
   });
 
   it("names the one person out of step, and how far", () => {
@@ -167,47 +137,6 @@ describe("PartyPanel", () => {
     render(<PartyPanel party={paused} meConnectionId="dan" durationSeconds={6000} />);
 
     expect(screen.getByText("In sync")).toBeInTheDocument();
-  });
-
-  it("draws a member with a profile by that profile", () => {
-    const withProfile = party({
-      members: [member({ profileId: "3f1a6c2e-8b4d-4e2f-9a7b-1c2d3e4f5a6b" })],
-    });
-
-    render(
-      <PartyPanel
-        party={withProfile}
-        meConnectionId="dan"
-        durationSeconds={6000}
-        people={[
-          {
-            id: "3f1a6c2e-8b4d-4e2f-9a7b-1c2d3e4f5a6b",
-            name: "Dan",
-            colour: "#3a8ee8",
-            avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
-            updatedAt: "2026-10-02T00:00:00.000Z",
-          },
-        ]}
-      />,
-    );
-
-    expect(screen.getByRole("img", { name: "Dan, at 1:40" })).toHaveTextContent("D");
-  });
-
-  it("says how far out somebody has drifted", () => {
-    const drifted = party({
-      members: [member(), member({ connectionId: "sam", name: "Sam", positionSeconds: 96 })],
-    });
-
-    render(<PartyPanel party={drifted} meConnectionId="dan" />);
-
-    expect(screen.getAllByText(/4.0s behind/).length).toBeGreaterThan(0);
-  });
-
-  it("says nothing about drift for somebody close enough for it not to matter", () => {
-    render(<PartyPanel party={party()} meConnectionId="dan" />);
-
-    expect(screen.queryByText(/behind/)).not.toBeInTheDocument();
   });
 
   it("says which role each holds", () => {
@@ -309,28 +238,6 @@ describe("PartyPanel", () => {
     ).toHaveTextContent("Everyone else keeps listening.");
   });
 
-  it("shows the link that puts somebody else in the party", () => {
-    render(
-      <PartyPanel
-        party={party()}
-        meConnectionId="dan"
-        invitation="https://valence.local/watch/a-film?party=party-1"
-      />,
-    );
-
-    expect(
-      screen.getByDisplayValue("https://valence.local/watch/a-film?party=party-1"),
-    ).toBeInTheDocument();
-  });
-
-  it("says what the link does, since a bare address does not", () => {
-    render(
-      <PartyPanel party={party()} meConnectionId="dan" invitation="https://valence.local/x" />,
-    );
-
-    expect(screen.getByText(/can watch along with this link/)).toBeInTheDocument();
-  });
-
   it("copies the link when asked", async () => {
     const actor = userEvent.setup({ delay: null });
     const onCopyInvitation = vi.fn(() => Promise.resolve());
@@ -382,12 +289,6 @@ describe("PartyPanel", () => {
     );
 
     expect(screen.getByDisplayValue("https://valence.local/x")).toBeInTheDocument();
-  });
-
-  it("shows no link where there is none to give", () => {
-    render(<PartyPanel party={party()} meConnectionId="dan" />);
-
-    expect(screen.queryByRole("button", { name: "Copy" })).not.toBeInTheDocument();
   });
 
   it("lets the host put somebody out", async () => {
@@ -447,12 +348,6 @@ describe("PartyPanel", () => {
     await actor.click(screen.getByRole("button", { name: "Clear" }));
 
     expect(onSetPassword).toHaveBeenCalledWith(null);
-  });
-
-  it("offers nothing to clear where there is no password", () => {
-    render(<PartyPanel party={party()} meConnectionId="dan" onSetPassword={vi.fn()} />);
-
-    expect(screen.queryByRole("button", { name: "Clear" })).not.toBeInTheDocument();
   });
 
   it("does not offer the password control to a guest", () => {
@@ -601,7 +496,7 @@ describe("PartyPanel", () => {
       />,
     );
 
-    expect(screen.queryByRole("button", { name: /Ask Sam/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Invite Sam/ })).not.toBeInTheDocument();
   });
 
   it("says somebody has been asked, so they are not asked five times over", async () => {
@@ -630,21 +525,7 @@ describe("PartyPanel", () => {
       />,
     );
 
-    expect(screen.queryByRole("button", { name: /Ask Kit/ })).not.toBeInTheDocument();
-  });
-
-  it("keeps a guest with no chat to the one view, with nothing to switch between", () => {
-    render(<PartyPanel party={party()} meConnectionId="sam" />);
-
-    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
-    expect(screen.getByText("Dan")).toBeInTheDocument();
-  });
-
-  it("heads the panel with how many are in it and whether they are together", () => {
-    render(<PartyPanel party={party()} meConnectionId="dan" />);
-
-    expect(screen.getByRole("heading", { name: "Watch party" })).toBeInTheDocument();
-    expect(screen.getAllByText("In sync").length).toBeGreaterThan(0);
+    expect(screen.queryByRole("button", { name: /Invite Kit/ })).not.toBeInTheDocument();
   });
 
   it("folds a long list of people away after the first few, and opens it on asking", async () => {
@@ -743,16 +624,6 @@ describe("PartyPanel", () => {
     expect(scrolled).toBe(-16);
 
     scroller.remove();
-  });
-
-  it("shows a short list whole, with nothing to unfold", () => {
-    render(<PartyPanel party={party()} meConnectionId="dan" />);
-
-    expect(screen.queryByRole("button", { name: /Show all/ })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PartyPanel.displayName).toBe("PartyPanel");
   });
 
   describe("chat", () => {

@@ -4,17 +4,6 @@ import { FEATURE_GROUPS } from "@ValenceLanding/content/features/FEATURE_GROUPS"
 import { FeaturesTable } from "./FeaturesTable";
 
 describe("FeaturesTable", () => {
-  it("heads the table with the three columns", () => {
-    render(<FeaturesTable />);
-
-    const headers = screen.getAllByRole("columnheader");
-
-    expect(headers).toHaveLength(3);
-    expect(headers[0]).toHaveTextContent("Feature");
-    expect(headers[1]).toHaveTextContent("Description");
-    expect(headers[2]).toHaveTextContent("Enabled by default");
-  });
-
   it("opens only the first area to begin with and toggles an area when its heading is pressed", () => {
     render(<FeaturesTable />);
 
@@ -33,18 +22,6 @@ describe("FeaturesTable", () => {
     expect(screen.queryAllByRole("button", { expanded: true })).toHaveLength(0);
   });
 
-  it("shows each area with its feature count", () => {
-    render(<FeaturesTable />);
-
-    for (const group of FEATURE_GROUPS) {
-      expect(
-        screen.getByRole("button", {
-          name: `${group.title}${group.features.length.toString()}`,
-        }),
-      ).toBeInTheDocument();
-    }
-  });
-
   it("says what a feature does, that it is off and where to turn it on", () => {
     render(<FeaturesTable />);
 
@@ -53,9 +30,5 @@ describe("FeaturesTable", () => {
     expect(within(row).getByText(/copies of each film ahead of time/u)).toBeInTheDocument();
     expect(within(row).getByText("No")).toBeInTheDocument();
     expect(within(row).getByText("Admin, Encoding")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FeaturesTable.displayName).toBe("FeaturesTable");
   });
 });

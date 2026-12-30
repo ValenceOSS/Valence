@@ -6,10 +6,6 @@ describe("isSchedulableZone", () => {
     expect(isSchedulableZone("Europe/London")).toBe(true);
   });
 
-  it("accepts a named zone that has no daylight saving", () => {
-    expect(isSchedulableZone("America/Phoenix")).toBe(true);
-  });
-
   it("accepts UTC, which is a name rather than an offset", () => {
     expect(isSchedulableZone("UTC")).toBe(true);
   });

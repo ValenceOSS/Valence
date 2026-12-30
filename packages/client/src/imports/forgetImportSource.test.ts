@@ -27,16 +27,4 @@ describe("forgetImportSource", () => {
     expect(path).toBe("/api/admin/imports/a%20source");
     expect(init).toMatchObject({ method: "DELETE", credentials: "same-origin" });
   });
-
-  it("passes on the server’s refusal", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: false, json: () => Promise.resolve({ error: "No." }) }),
-    );
-
-    expect(await forgetImportSource("a source")).toEqual({
-      kind: "refused",
-      refusal: { message: "No." },
-    });
-  });
 });

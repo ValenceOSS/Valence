@@ -94,12 +94,6 @@ describe("DownloadList", () => {
     expect(screen.queryByRole("button", { name: /Save file/ })).toBeNull();
   });
 
-  it("says how far along something still being prepared is", async () => {
-    drawWith([PREPARING]);
-
-    expect(await screen.findByText(/40% done/)).toBeInTheDocument();
-  });
-
   it("says how fast it is being prepared and how long it has left", async () => {
     drawWith([{ ...PREPARING, bytesPerSecond: 2_000_000, secondsLeft: 720 }]);
 
@@ -152,14 +146,6 @@ describe("DownloadList", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("offers to stop keeping one on the server, saying which", async () => {
-    drawWith([READY]);
-
-    expect(
-      await screen.findByRole("button", { name: /Remove the server copy of Arrival/ }),
-    ).toBeInTheDocument();
-  });
-
   it("asks the server to forget it once somebody confirms", async () => {
     const actor = userEvent.setup();
 
@@ -208,14 +194,6 @@ describe("DownloadList", () => {
     drawWith([{ ...READY, state: "paused", progress: 0.4, sizeBytes: null, readyAt: null }]);
 
     expect(await screen.findByText(/Paused at 40%. Progress so far is saved/)).toBeInTheDocument();
-  });
-
-  it("offers to stop one that is being prepared", async () => {
-    drawWith([PREPARING]);
-
-    expect(
-      await screen.findByRole("button", { name: /Pause preparing Arrival/ }),
-    ).toBeInTheDocument();
   });
 
   it("offers to carry on with one that is paused", async () => {
@@ -365,21 +343,11 @@ describe("DownloadList", () => {
     expect(screen.queryByText(/of 1 ready/)).not.toBeInTheDocument();
   });
 
-  it("says how fast it is going, in the unit people read every other transfer in", async () => {
-    drawWith([{ ...PREPARING, bytesPerSecond: 8_000_000 }]);
-
-    expect(await screen.findByText(new RegExp(`${formatBytes(8_000_000)}/s`))).toBeInTheDocument();
-  });
-
   it("says nothing about speed before there is a rate worth quoting", async () => {
     drawWith([PREPARING]);
 
     await screen.findByText(/40% done/);
 
     expect(screen.queryByText(/MB\/s/)).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DownloadList.displayName).toBe("DownloadList");
   });
 });

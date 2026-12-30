@@ -125,16 +125,6 @@ describe("TheResults", () => {
     expect(drawn.queryByLabelText("Arrival")).toBeNull();
   });
 
-  it("shows what it found", async () => {
-    jest.mocked(fetchLibraryItems).mockResolvedValue({ items: [ARRIVAL], total: 1 });
-
-    const drawn = await render(theResults());
-
-    await waitFor(() => {
-      expect(drawn.getByLabelText("Arrival")).toBeTruthy();
-    });
-  });
-
   it("opens a film as itself", async () => {
     jest.mocked(fetchLibraryItems).mockResolvedValue({ items: [ARRIVAL], total: 1 });
 

@@ -22,12 +22,6 @@ describe("useMotion", () => {
     expect(result.current.motion).toBe("reduced");
   });
 
-  it("follows the machine where nothing was chosen", () => {
-    const { result } = renderHook(() => useMotion());
-
-    expect(result.current.motion).toBe("system");
-  });
-
   it("remembers what was chosen through it", () => {
     const { result } = renderHook(() => useMotion());
 

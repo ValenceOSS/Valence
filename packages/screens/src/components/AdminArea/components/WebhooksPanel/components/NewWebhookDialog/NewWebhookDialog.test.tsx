@@ -90,8 +90,4 @@ describe("NewWebhookDialog", () => {
     );
     expect(onClose).not.toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(NewWebhookDialog.displayName).toBe("NewWebhookDialog");
-  });
 });

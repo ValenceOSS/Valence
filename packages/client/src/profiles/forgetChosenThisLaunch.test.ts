@@ -16,10 +16,4 @@ describe("forgetChosenThisLaunch", () => {
 
     expect(hasChosenThisLaunch("acc-1")).toBe(false);
   });
-
-  it("does nothing harmful where nobody had chosen", () => {
-    forgetChosenThisLaunch();
-
-    expect(hasChosenThisLaunch("acc-1")).toBe(false);
-  });
 });

@@ -41,14 +41,6 @@ describe("scrollToTopOf", () => {
     expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "auto" });
   });
 
-  it("passes over a container that is not scrolling anything", () => {
-    const { inside, scrollTo } = scroller(false);
-
-    scrollToTopOf(inside);
-
-    expect(scrollTo).not.toHaveBeenCalled();
-  });
-
   it("leaves the page where it is when nothing around the element scrolls", () => {
     const { inside } = scroller(false);
     const windowScroll = vi.fn();

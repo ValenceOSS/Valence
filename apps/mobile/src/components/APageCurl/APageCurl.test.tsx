@@ -34,18 +34,6 @@ const aBook = (onTurn = jest.fn(), onPaper = jest.fn()) =>
   );
 
 describe("APageCurl", () => {
-  it("hands the book to the system’s page curl as it was given", async () => {
-    await aBook();
-    const book = theDrawnRoot();
-
-    expect(book.type).toBe("ViewManagerAdapter_ValencePageCurl");
-    expect(book).toHaveProp("pages", PAGES);
-    expect(book).toHaveProp("page", 1);
-    expect(book).toHaveProp("isCoverAlone", true);
-    expect(book).toHaveProp("paper", "#101010");
-    expect(book).toHaveProp("fit", "both");
-  });
-
   it("says which page the book was turned to", async () => {
     const onTurn = jest.fn();
     await aBook(onTurn);

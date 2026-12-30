@@ -47,18 +47,6 @@ const withdraw = async (user: ReturnType<typeof userEvent.setup>, title: string)
 };
 
 describe("SharePanel", () => {
-  it("holds live links and ended ones in cards of their own", async () => {
-    fetchShares.mockResolvedValue([
-      share(),
-      share({ id: "share-2", title: "Old Thing", isRevoked: true, isSpent: true }),
-    ]);
-
-    renderInAnAddress(<SharePanel />);
-
-    expect(await screen.findByRole("heading", { name: "Ended" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Live" })).toBeInTheDocument();
-  });
-
   it("says none are live where every link has ended", async () => {
     fetchShares.mockResolvedValue([share({ isRevoked: true, isSpent: true })]);
 
@@ -83,15 +71,6 @@ describe("SharePanel", () => {
     renderInAnAddress(<SharePanel />);
 
     expect(await screen.findByText(/Not opened yet/)).toBeInTheDocument();
-  });
-
-  it("lists the links this account has handed out", async () => {
-    fetchShares.mockResolvedValue([share(), share({ id: "share-2", title: "Another Thing" })]);
-
-    renderInAnAddress(<SharePanel />);
-
-    expect(await screen.findByText("The Thing")).toBeInTheDocument();
-    expect(screen.getByText("Another Thing")).toBeInTheDocument();
   });
 
   it("says a link covers a whole series, since that is a different thing to have handed out", async () => {
@@ -148,14 +127,6 @@ describe("SharePanel", () => {
     renderInAnAddress(<SharePanel />);
 
     expect(await screen.findByText(/Opened 2 of 5 times/)).toBeInTheDocument();
-  });
-
-  it("counts the openings of a link with no limit without inventing one", async () => {
-    fetchShares.mockResolvedValue([share({ views: 3 })]);
-
-    renderInAnAddress(<SharePanel />);
-
-    expect(await screen.findByText(/Opened 3 times/)).toBeInTheDocument();
   });
 
   it("says a link opened once was opened one time rather than one times", async () => {

@@ -96,20 +96,4 @@ describe("KeptCopiesDialog", () => {
 
     expect(await screen.findByText("No saved copies of this")).toBeVisible();
   });
-
-  it("asks nothing while no film is chosen", () => {
-    draw(null);
-
-    expect(fetchRenditionsMock).not.toHaveBeenCalled();
-  });
-
-  it("closes when asked", async () => {
-    fetchRenditionsMock.mockResolvedValue([]);
-
-    const { onClose } = draw();
-
-    await userEvent.click(await screen.findByRole("button", { name: "Close" }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
 });

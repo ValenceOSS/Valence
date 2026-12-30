@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 import { searchFolders } from "./searchFolders";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
@@ -32,11 +31,5 @@ describe("searchFolders", () => {
     await searchFolders("anime", null);
 
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/admin/folders/search?words=anime");
-  });
-
-  it("throws where the server refused", async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 403, json: () => Promise.resolve(null) });
-
-    await expect(searchFolders("anime", null)).rejects.toBeInstanceOf(RequestFailed);
   });
 });

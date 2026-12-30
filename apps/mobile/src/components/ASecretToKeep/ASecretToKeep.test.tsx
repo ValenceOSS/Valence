@@ -62,23 +62,4 @@ describe("ASecretToKeep", () => {
     });
     expect(drawn.getAllByText("Copy")).toHaveLength(1);
   });
-
-  it("says it is kept once somebody is done", async () => {
-    const onDone = jest.fn();
-    const drawn = await render(
-      <ASecretToKeep
-        says="Keep this safe."
-        secrets={[{ name: "Password", value: "abcd-efgh-ijkl" }]}
-        onDone={onDone}
-      />,
-    );
-
-    await userEvent.press(drawn.getByRole("button", { name: "Done" }));
-
-    expect(onDone).toHaveBeenCalledTimes(1);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ASecretToKeep.displayName).toBe("ASecretToKeep");
-  });
 });

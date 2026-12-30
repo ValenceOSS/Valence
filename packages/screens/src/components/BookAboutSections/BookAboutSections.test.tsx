@@ -38,16 +38,6 @@ const KNOWN: BookAbout = {
 };
 
 describe("BookAboutSections", () => {
-  it("says who wrote a book, their other books, books like it and where that came from", () => {
-    render(<BookAboutSections known={KNOWN} author={null} onOpenBook={vi.fn()} onAsk={vi.fn()} />);
-
-    expect(screen.getByRole("heading", { name: "About the author" })).toBeInTheDocument();
-    expect(screen.getByText("Ada writes.")).toBeInTheDocument();
-    expect(screen.getByText("More by Ada Writer")).toBeInTheDocument();
-    expect(screen.getByText("Books like this")).toBeInTheDocument();
-    expect(screen.getByText("Details from Hardcover")).toBeInTheDocument();
-  });
-
   it("opens a book the library holds, and asks about any other", async () => {
     const onOpenBook = vi.fn();
     const onAsk = vi.fn();

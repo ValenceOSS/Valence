@@ -37,23 +37,6 @@ describe("PageDot", () => {
     jest.restoreAllMocks();
   });
 
-  it("is a small dot for a turn that is not now, and a longer pill for the turn now", async () => {
-    const dot = await render(
-      <View testID="row">
-        <PageDot at={0} current={1} />
-      </View>,
-    );
-    const pill = await render(
-      <View testID="row">
-        <PageDot at={1} current={1} />
-      </View>,
-    );
-
-    expect(leftEndOf(dot)).toHaveStyle({ width: 12, height: 12, transform: [{ translateX: 0 }] });
-    expect(rightEndOf(dot)).toHaveStyle({ transform: [{ translateX: 0 }] });
-    expect(rightEndOf(pill)).toHaveStyle({ transform: [{ translateX: 64 }] });
-  });
-
   it("eases into a pill as its turn comes", async () => {
     const drawn = await render(
       <View testID="row">

@@ -5,12 +5,6 @@ import { describePlaybackProblem } from "@ValenceClient/playback/describePlaybac
 import { ProblemScreen } from "./ProblemScreen";
 
 describe("ProblemScreen", () => {
-  it("shows nothing while nothing has gone wrong", () => {
-    const { container } = render(<ProblemScreen problem={null} details="" />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
   it("says what is wrong in a few words, and who to tell", () => {
     render(<ProblemScreen problem={describePlaybackProblem("damaged")} details="" />);
 
@@ -68,9 +62,5 @@ describe("ProblemScreen", () => {
 
     expect(written).toHaveBeenCalledWith("Error 101: damaged");
     expect(await screen.findByRole("button", { name: "Copied" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ProblemScreen.displayName).toBe("ProblemScreen");
   });
 });

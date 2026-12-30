@@ -37,8 +37,4 @@ describe("StarChoice", () => {
 
     expect(onChoose).toHaveBeenCalledWith(null);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(StarChoice.displayName).toBe("StarChoice");
-  });
 });

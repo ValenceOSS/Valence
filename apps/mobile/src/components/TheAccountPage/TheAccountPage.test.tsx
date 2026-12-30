@@ -95,8 +95,4 @@ describe("TheAccountPage", () => {
 
     expect(onBack).toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheAccountPage.displayName).toBe("TheAccountPage");
-  });
 });

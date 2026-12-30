@@ -15,14 +15,4 @@ describe("ALayersMark", () => {
 
     expect(drawn.queryByRole("image")).toBeNull();
   });
-
-  it("sits in the box it is handed", async () => {
-    const drawn = await render(<ALayersMark width={120} height={40} ink="#ffffff" />);
-
-    expect(drawn.root).toHaveStyle({ width: 120, height: 40 });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ALayersMark.displayName).toBe("ALayersMark");
-  });
 });

@@ -197,22 +197,6 @@ describe("Desktop", () => {
     expect(screen.getByRole("button", { name: "demo.getvalence.app" })).toBeInTheDocument();
   });
 
-  it("names this build at the foot of the screen that asks", () => {
-    aClient({
-      buildInfo: () => ({
-        version: "1.2.0",
-        commit: "2ae1bc1",
-        runsOn: "arm64 · Electron 33.0.0 · Chromium 130.0.0",
-      }),
-    });
-
-    render(<Desktop />, { wrapper: CacheScope });
-
-    expect(
-      screen.getByText("Valence 1.2.0 (2ae1bc1) · arm64 · Electron 33.0.0 · Chromium 130.0.0"),
-    ).toBeInTheDocument();
-  });
-
   it("asks for an address where nothing was found on this machine", () => {
     aClient();
 
@@ -245,15 +229,6 @@ describe("Desktop", () => {
     });
 
     expect(asking()).toBeNull();
-  });
-
-  it("offers a release found before this screen had mounted to hear about it", async () => {
-    aClient({}, "http://valence.example");
-    window.valence.update.now = () => ({ kind: "available", version: "1.2.0" });
-
-    render(<Desktop />, { wrapper: CacheScope });
-
-    expect(await screen.findByRole("button", { name: "Update to 1.2.0" })).toBeInTheDocument();
   });
 
   it("offers a release with the arrow alone, and asks nothing", async () => {

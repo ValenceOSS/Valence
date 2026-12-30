@@ -24,8 +24,4 @@ describe("AWhenDrawn", () => {
     expect(drawn.getByText("Inside")).toBeTruthy();
     expect(onDrawn).toHaveBeenCalledTimes(1);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AWhenDrawn.displayName).toBe("AWhenDrawn");
-  });
 });

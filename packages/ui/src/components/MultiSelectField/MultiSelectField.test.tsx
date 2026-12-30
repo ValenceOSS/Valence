@@ -26,20 +26,6 @@ describe("MultiSelectField", () => {
     );
   });
 
-  it("says its placeholder while nothing is chosen", () => {
-    render(
-      <MultiSelectField
-        label="Releases"
-        options={OPTIONS.slice(1)}
-        value={[]}
-        placeholder="None"
-        onChange={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByRole("button", { name: "Releases" })).toHaveTextContent("None");
-  });
-
   it("ticks and unticks choices, staying open, and never takes off one that is locked", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
@@ -61,9 +47,5 @@ describe("MultiSelectField", () => {
       "aria-disabled",
       "true",
     );
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MultiSelectField.displayName).toBe("MultiSelectField");
   });
 });

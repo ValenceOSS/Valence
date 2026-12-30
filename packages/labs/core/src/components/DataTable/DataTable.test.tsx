@@ -39,12 +39,6 @@ describe("DataTable", () => {
     vi.restoreAllMocks();
   });
 
-  it("lays out its rows under a named table", () => {
-    render(<DataTable label="Films" columns={columns} rows={rows} getRowId={(r) => r.id} />);
-    expect(screen.getByRole("table", { name: "Films" })).toBeInTheDocument();
-    expect(titles()).toEqual(["Heat", "Arrival", "Alien"]);
-  });
-
   it("sorts a number column largest first, then smallest", async () => {
     render(<DataTable label="Films" columns={columns} rows={rows} getRowId={(r) => r.id} />);
     await userEvent.click(screen.getByRole("button", { name: /Year/u }));

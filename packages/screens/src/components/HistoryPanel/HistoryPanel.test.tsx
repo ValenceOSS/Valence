@@ -88,12 +88,6 @@ beforeEach(() => {
 });
 
 describe("a viewer’s history", () => {
-  it("lists what was watched", async () => {
-    renderInAShell(<HistoryPanel now={NOW} />);
-
-    expect(await screen.findByText("Arrival")).toBeInTheDocument();
-  });
-
   it("says when it was watched in words", async () => {
     renderInAShell(<HistoryPanel now={NOW} />);
 
@@ -103,7 +97,7 @@ describe("a viewer’s history", () => {
   it("says how long was actually spent, not how long the thing is", async () => {
     renderInAShell(<HistoryPanel now={NOW} />);
 
-    expect(await screen.findByText(/watched/)).toBeInTheDocument();
+    expect(await screen.findByText(/2:00:00 watched/)).toBeInTheDocument();
   });
 
   it("names the series an episode belongs to", async () => {
@@ -235,12 +229,6 @@ describe("a viewer’s history", () => {
     await waitFor(() => {
       expect(screen.queryByRole("button", { name: "Show more" })).not.toBeInTheDocument();
     });
-  });
-
-  it("says viewings are forgotten eventually, where somebody will read it", async () => {
-    renderInAShell(<HistoryPanel now={NOW} />);
-
-    expect(await screen.findByText(/deleted automatically after one year/)).toBeInTheDocument();
   });
 
   it("lists what was read beside what was watched, most recent first", async () => {

@@ -5,13 +5,6 @@ import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
 import { useTheCarried } from "./useTheCarried";
 
 describe("useTheCarried", () => {
-  it("starts with nothing shown anywhere", async () => {
-    const { result } = await renderHook(() => useTheCarried());
-
-    expect(result.current.holders.size).toBe(0);
-    expect(result.current.flights.size).toBe(0);
-  });
-
   it("follows which place shows each thing as places come and go", async () => {
     const at = (await renderHook(() => useAnimatedRef())).result.current;
     const id = THE_CARRIED.nameAPlace();

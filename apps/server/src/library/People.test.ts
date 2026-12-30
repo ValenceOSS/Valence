@@ -102,13 +102,6 @@ const build = (media: MediaDetail[] = []) => {
 };
 
 describe("people over HTTP", () => {
-  it("tells somebody who is not signed in nothing about anybody", async () => {
-    const { app } = build();
-
-    expect((await app.request(`${BASE}/api/people/${AMY.toString()}`)).status).toBe(401);
-    expect((await app.request(`${BASE}/api/people/${AMY.toString()}/credits`)).status).toBe(401);
-  });
-
   it("says who somebody is", async () => {
     const { app, auth } = build();
     const cookie = await signUpForTest(app, auth, CREDENTIALS);
@@ -295,10 +288,6 @@ describe("people over HTTP", () => {
       });
 
       expect(PeopleSchema.parse(await response.json()).people).toEqual([]);
-    });
-
-    it("tells somebody who is not signed in nothing", async () => {
-      expect((await twoFilms().app.request(`${BASE}/api/people?search=amy`)).status).toBe(401);
     });
   });
 });

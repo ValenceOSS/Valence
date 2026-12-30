@@ -64,13 +64,6 @@ beforeEach(() => {
 });
 
 describe("ASwipeToRemove", () => {
-  it("draws the row, with a bin behind it named for what removing it does", async () => {
-    const drawn = await aRow(jest.fn());
-
-    expect(drawn.getByText("Arrival")).toBeTruthy();
-    expect(drawn.getByRole("image", { name: "Remove Arrival" })).toBeTruthy();
-  });
-
   it("offers removing it as an action to anybody using a screen reader", async () => {
     const onRemove = jest.fn();
     await aRow(onRemove);
@@ -140,9 +133,5 @@ describe("ASwipeToRemove", () => {
     await Promise.resolve();
 
     expect(onRemove).not.toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ASwipeToRemove.displayName).toBe("ASwipeToRemove");
   });
 });

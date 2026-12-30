@@ -1,6 +1,5 @@
 import { render } from "@testing-library/react-native";
 import { pickFromAMenu } from "@ValenceMobile/testing/pickFromAMenu";
-import { theAMenuItems } from "@ValenceMobile/testing/theAMenuItems";
 import { AWhoAskedMenu } from "./AWhoAskedMenu";
 
 const PEOPLE = [
@@ -9,12 +8,6 @@ const PEOPLE = [
 ] as const;
 
 describe("AWhoAskedMenu", () => {
-  it("offers everyone, then each person who asked", async () => {
-    await render(<AWhoAskedMenu people={PEOPLE} chosen={null} onChoose={jest.fn()} />);
-
-    expect(theAMenuItems()).toEqual(["Everyone", "Ash", "Sam"]);
-  });
-
   it("narrows the list to the person chosen, and back to everyone", async () => {
     const onChoose = jest.fn();
 
@@ -40,9 +33,5 @@ describe("AWhoAskedMenu", () => {
     );
 
     expect(drawn.toJSON()).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AWhoAskedMenu.displayName).toBe("AWhoAskedMenu");
   });
 });

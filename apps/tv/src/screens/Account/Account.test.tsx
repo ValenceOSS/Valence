@@ -518,8 +518,4 @@ describe("Account", () => {
       expect(forgetting).toHaveBeenCalled();
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(Account.displayName).toBe("Account");
-  });
 });

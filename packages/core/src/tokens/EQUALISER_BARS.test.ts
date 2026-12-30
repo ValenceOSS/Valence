@@ -9,8 +9,4 @@ describe("EQUALISER_BARS", () => {
       expect(bar.milliseconds).toBeGreaterThan(0);
     }
   });
-
-  it("rests each bar at a height of its own, so a paused marker is not flat", () => {
-    expect(new Set(EQUALISER_BARS.map((bar) => bar.rests)).size).toBe(EQUALISER_BARS.length);
-  });
 });

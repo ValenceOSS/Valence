@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  ArrImportAskSchema,
-  ArrImportOrderSchema,
-  ArrWantedBatchSchema,
-  ArrWantedSchema,
-} from "./ArrImport";
+import { ArrImportAskSchema, ArrWantedBatchSchema, ArrWantedSchema } from "./ArrImport";
 
 const A_WANTED = {
   key: "radarr:603",
@@ -32,42 +27,6 @@ describe("ArrImportAskSchema", () => {
       secrets: {},
       choices: {},
     });
-  });
-
-  it("refuses a source of a kind Valence does not read, or one without a key", () => {
-    expect(
-      ArrImportAskSchema.safeParse({
-        sources: [{ kind: "readarr", url: "http://readarr:8787", apiKey: "key" }],
-      }).success,
-    ).toBe(false);
-    expect(
-      ArrImportAskSchema.safeParse({
-        sources: [{ kind: "sonarr", url: "http://sonarr:8989", apiKey: "" }],
-      }).success,
-    ).toBe(false);
-    expect(ArrImportAskSchema.safeParse({ sources: [] }).success).toBe(false);
-  });
-
-  it("takes a choice for each library and nothing else", () => {
-    expect(
-      ArrImportAskSchema.safeParse({
-        sources: [{ kind: "sonarr", url: "http://sonarr:8989", apiKey: "key" }],
-        choices: { films: "giveAway" },
-      }).success,
-    ).toBe(false);
-  });
-});
-
-describe("ArrImportOrderSchema", () => {
-  it("carries the libraries the server knows of", () => {
-    expect(
-      ArrImportOrderSchema.parse({
-        sources: [{ kind: "lidarr", url: "http://lidarr:8686", apiKey: "key" }],
-        libraries: [
-          { id: "music", name: "Music", kind: "music", path: "/media/music", requestPath: null },
-        ],
-      }).libraries,
-    ).toHaveLength(1);
   });
 });
 

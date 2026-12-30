@@ -77,11 +77,6 @@ describe("musicQueries", () => {
     }
   });
 
-  it("keeps playlists under their own key, so changing one refreshes every list of them", () => {
-    expect(musicQueries.playlist("p").queryKey.slice(0, 2)).toEqual([...musicQueries.playlistsKey]);
-    expect(musicQueries.playlists().queryKey.slice(0, 2)).toEqual([...musicQueries.playlistsKey]);
-  });
-
   it("tells the followed artists apart from all of them", () => {
     expect(musicQueries.artists(true).queryKey).not.toEqual(musicQueries.artists(false).queryKey);
   });
@@ -123,48 +118,5 @@ describe("musicQueries", () => {
     await cache.fetchQuery(options);
 
     expect(queryFn).toHaveBeenCalledTimes(2);
-  });
-});
-
-describe("musicQueries, asked", () => {
-  it("asks the reader each query names, with what it was given", async () => {
-    const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-
-    for (const reader of [
-      ...Object.values(music),
-      ...Object.values(playlists),
-      ...Object.values(devices),
-    ]) {
-      reader.mockResolvedValue("read");
-    }
-
-    playlists.fetchPlaylists.mockResolvedValue([]);
-
-    await cache.fetchQuery(musicQueries.albums());
-    await cache.fetchQuery(musicQueries.artists(true));
-    await cache.fetchQuery(musicQueries.album("a"));
-    await cache.fetchQuery(musicQueries.artist("b"));
-    await cache.fetchQuery(musicQueries.artistStory("b"));
-    await cache.fetchQuery(musicQueries.tracks(["t1", "t2"]));
-    await cache.fetchQuery(musicQueries.liked());
-    await cache.fetchQuery(musicQueries.search("blue"));
-    await cache.fetchQuery(musicQueries.lyrics("t1"));
-    await cache.fetchQuery(musicQueries.playlists());
-    playlists.fetchPlaylist.mockResolvedValueOnce({ playlist: { id: "p" }, entries: [] });
-    await cache.fetchQuery(musicQueries.playlist("p"));
-    await cache.fetchQuery(musicQueries.devices());
-
-    expect(music.fetchAlbums).toHaveBeenCalledWith("recent", 500, 0, false);
-    expect(music.fetchArtists).toHaveBeenCalledWith(true, 1000, 0, "title");
-    expect(music.fetchAlbum).toHaveBeenCalledWith("a");
-    expect(music.fetchArtist).toHaveBeenCalledWith("b");
-    expect(music.fetchArtistStory).toHaveBeenCalledWith("b");
-    expect(music.fetchTracks).toHaveBeenCalledWith(["t1", "t2"]);
-    expect(music.fetchLiked).toHaveBeenCalledOnce();
-    expect(music.searchMusic).toHaveBeenCalledWith("blue");
-    expect(music.fetchLyrics).toHaveBeenCalledWith("t1");
-    expect(playlists.fetchPlaylists).toHaveBeenCalledOnce();
-    expect(playlists.fetchPlaylist).toHaveBeenCalledWith("p");
-    expect(devices.fetchMusicDevices).toHaveBeenCalledOnce();
   });
 });

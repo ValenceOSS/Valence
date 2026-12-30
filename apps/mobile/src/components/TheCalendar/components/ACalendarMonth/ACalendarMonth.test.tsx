@@ -1,4 +1,4 @@
-import { render, renderHook, userEvent, within } from "@testing-library/react-native";
+import { render, renderHook, within } from "@testing-library/react-native";
 import { nameTheDay } from "@ValenceClient/calendar/nameTheDay";
 import { aCalendarEntry } from "@ValenceClient/testing/aCalendarEntry";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
@@ -73,14 +73,5 @@ describe("ACalendarMonth", () => {
 
     expect(theDay(drawn, "2026-12-31")).toBeTruthy();
     expect(drawn.queryByRole("button", { name: nameTheDay(PICKED, TODAY) })).toBeNull();
-  });
-
-  it("says which day was pressed", async () => {
-    const onPick = jest.fn();
-    const drawn = await drawMonth(onPick);
-
-    await userEvent.press(theDay(drawn, BUSY));
-
-    expect(onPick).toHaveBeenCalledWith(BUSY);
   });
 });

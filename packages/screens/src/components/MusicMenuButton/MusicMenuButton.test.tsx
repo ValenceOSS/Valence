@@ -30,8 +30,4 @@ describe("MusicMenuButton", () => {
 
     expect(onChange).toHaveBeenCalledWith("title");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MusicMenuButton.displayName).toBe("MusicMenuButton");
-  });
 });

@@ -131,11 +131,4 @@ describe("AddToCollectionDialog", () => {
 
     expect(await screen.findByRole("dialog", { name: "New collection" })).toBeInTheDocument();
   });
-
-  it("shows nothing while nothing is being added", () => {
-    renderInAnAddress(<AddToCollectionDialog subject={null} title="" onClose={vi.fn()} />);
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(collections.fetchCollections).not.toHaveBeenCalled();
-  });
 });

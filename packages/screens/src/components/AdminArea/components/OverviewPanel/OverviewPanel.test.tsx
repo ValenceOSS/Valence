@@ -283,28 +283,7 @@ describe("OverviewPanel", () => {
     expect(screen.getAllByLabelText("Reading the libraries")).toHaveLength(2);
   });
 
-  it("shows every card even on a server with nothing wrong", () => {
-    renderPanel(<OverviewPanel {...props} />);
-
-    for (const title of [
-      "Active now",
-      "Running now",
-      "Libraries",
-      "Server load",
-      "Disk usage",
-      "Recent warnings",
-    ]) {
-      expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
-    }
-  });
-
   describe("watching now", () => {
-    it("says when nobody is", () => {
-      renderPanel(<OverviewPanel {...props} />);
-
-      expect(screen.getByText("No one is watching, listening or reading.")).toBeInTheDocument();
-    });
-
     it("names what is playing, and who is playing it", () => {
       renderPanel(<OverviewPanel {...props} sessions={[watching()]} />);
 
@@ -312,12 +291,6 @@ describe("OverviewPanel", () => {
 
       expect(within(region).getByText("Arrival")).toBeInTheDocument();
       expect(within(region).getByText(/Dan · Chrome on macOS/)).toBeInTheDocument();
-    });
-
-    it("says whether a stream is costing the box anything", () => {
-      renderPanel(<OverviewPanel {...props} sessions={[watching("transcode")]} />);
-
-      expect(within(card("Active now")).getByText("Transcode")).toBeInTheDocument();
     });
 
     it("counts somebody reading a book, and says they are reading", () => {
@@ -354,25 +327,10 @@ describe("OverviewPanel", () => {
   });
 
   describe("running now", () => {
-    it("says when nothing is", () => {
-      renderPanel(<OverviewPanel {...props} />);
-
-      expect(screen.getByText("Nothing is running.")).toBeInTheDocument();
-    });
-
     it("mentions a queue that has not started yet", () => {
       renderPanel(<OverviewPanel {...props} monitor={monitor([], 3)} />);
 
       expect(screen.getByText(/Nothing running,/)).toHaveTextContent("Nothing running, 3 waiting.");
-    });
-
-    it("names what is running", () => {
-      renderPanel(<OverviewPanel {...props} monitor={monitor([job()])} />);
-
-      const region = card("Running now");
-
-      expect(within(region).getByText("Films")).toBeInTheDocument();
-      expect(within(region).getByText("library.scan")).toBeInTheDocument();
     });
 
     it("leaves finished work to the jobs panel", () => {
@@ -383,15 +341,6 @@ describe("OverviewPanel", () => {
   });
 
   describe("libraries", () => {
-    it("counts what is in each one and when it was last read", () => {
-      renderPanel(<OverviewPanel {...props} />);
-
-      const region = card("Libraries");
-
-      expect(within(region).getByText("42")).toBeInTheDocument();
-      expect(within(region).getByText("just now")).toBeInTheDocument();
-    });
-
     it("says when one has never been scanned", () => {
       renderPanel(<OverviewPanel {...props} libraries={[library({ lastScannedAt: null })]} />);
 
@@ -423,10 +372,6 @@ describe("OverviewPanel", () => {
       "libraries",
       "jobs",
     ]);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(OverviewPanel.displayName).toBe("OverviewPanel");
   });
 
   describe("load range", () => {

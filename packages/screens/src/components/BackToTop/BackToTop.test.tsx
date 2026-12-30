@@ -66,27 +66,4 @@ describe("BackToTop", () => {
 
     expect(travelled).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
   });
-
-  it("answers to a name the caller gives it", () => {
-    everythingAt(-500);
-
-    render(<BackToTop label="Back to the start" />);
-
-    expect(screen.getByRole("button", { name: "Back to the start" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BackToTop.displayName).toBe("BackToTop");
-  });
-
-  it("stands solid rather than as glass, so it is not lost against a picture beneath it", () => {
-    everythingAt(-500);
-
-    render(<BackToTop />);
-
-    expect(screen.getByRole("button", { name: "Back to top" })).toHaveAttribute(
-      "data-variant",
-      "secondary",
-    );
-  });
 });

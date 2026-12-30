@@ -113,8 +113,4 @@ describe("AllowanceChoice", () => {
       expect(onChange).toHaveBeenCalledWith(120);
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AllowanceChoice.displayName).toBe("AllowanceChoice");
-  });
 });

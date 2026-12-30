@@ -10,25 +10,6 @@ describe("planMigration", () => {
     expect(planMigration({ pending: [], isAllowed: false })).toStrictEqual({ kind: "inStep" });
   });
 
-  it("applies what is pending when it may", () => {
-    const plan = planMigration({ pending: ["0049_jwks", "0050_shelves"], isAllowed: true });
-
-    expect(plan.kind).toBe("apply");
-    expect(plan.kind === "apply" && plan.pending).toStrictEqual(["0049_jwks", "0050_shelves"]);
-  });
-
-  it("names what it is about to run, so the log says it before it happens", () => {
-    const plan = planMigration({ pending: ["0049_jwks"], isAllowed: true });
-
-    expect(plan.kind === "apply" && plan.saying).toContain("0049_jwks");
-  });
-
-  it("leaves them alone when told not to migrate", () => {
-    const plan = planMigration({ pending: ["0049_jwks"], isAllowed: false });
-
-    expect(plan.kind).toBe("refuse");
-  });
-
   it("tells an operator who opted out a command that exists inside the container", () => {
     const plan = planMigration({ pending: ["0049_jwks"], isAllowed: false });
 

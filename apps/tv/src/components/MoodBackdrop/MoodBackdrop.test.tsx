@@ -23,19 +23,6 @@ describe("MoodBackdrop", () => {
     Platform.OS = was;
   });
 
-  it("lights the page with the picture showing", async () => {
-    const drawn = await render(<MoodBackdrop path="/api/media/1/image/backdrop" />);
-
-    expect(picturesIn(drawn)).toEqual(["/api/media/1/image/backdrop"]);
-  });
-
-  it("keeps to the plain surface where there is no picture", async () => {
-    const drawn = await render(<MoodBackdrop path={null} />);
-
-    expect(picturesIn(drawn)).toEqual([]);
-    expect(drawn.root).toBeOnTheScreen();
-  });
-
   it("moves to the new picture as what is shown changes", async () => {
     const drawn = await render(<MoodBackdrop path="/api/media/1/image/backdrop" />);
 

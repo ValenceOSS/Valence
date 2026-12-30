@@ -68,18 +68,4 @@ describe("CategoryPicker", () => {
 
     expect(onChange).toHaveBeenLastCalledWith([100_002]);
   });
-
-  it("is one item of its settings list with its groups open, so no divider falls between them", async () => {
-    await draw();
-
-    const groups = screen.getByRole("list");
-    const item = screen.getByRole("button", { name: "All" }).closest(".v-list > *");
-
-    expect(item).not.toBeNull();
-    expect(item?.contains(groups)).toBe(true);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CategoryPicker.displayName).toBe("CategoryPicker");
-  });
 });

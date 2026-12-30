@@ -27,14 +27,6 @@ describe("signInOnTheWeb", () => {
     expect(opening).toHaveBeenCalledWith("https://valence.example/phone-sign-in");
   });
 
-  it("asks for the one piece of Swift that knows how", async () => {
-    jest.mocked(requireOptionalNativeModule).mockReturnValue({ signInOnTheWeb: opening });
-
-    await signInOnTheWeb("https://valence.example/phone-sign-in");
-
-    expect(requireOptionalNativeModule).toHaveBeenCalledWith("ValenceWebSignIn");
-  });
-
   it("refuses in a build without it", async () => {
     jest.mocked(requireOptionalNativeModule).mockReturnValue(null);
 

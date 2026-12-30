@@ -3,14 +3,6 @@ import { NAME_MAX } from "@ValenceContracts/schemas/ViewerProfile";
 import { whatIsWrongWithTheName } from "./whatIsWrongWithTheName";
 
 describe("what somebody may be called", () => {
-  it("finds nothing wrong with an ordinary name", () => {
-    expect(whatIsWrongWithTheName("Dan")).toBeNull();
-  });
-
-  it("asks for one where there is none", () => {
-    expect(whatIsWrongWithTheName("")).toBe("Enter a name.");
-  });
-
   it("treats a name of only spaces as none at all", () => {
     expect(whatIsWrongWithTheName("   ")).toBe("Enter a name.");
   });

@@ -25,35 +25,6 @@ describe("BarList", () => {
     expect(screen.getByRole("progressbar", { name: "Sam" })).toHaveAttribute("aria-valuemax", "10");
   });
 
-  it("says so when there is nothing to rank", () => {
-    render(
-      <BarList
-        items={[]}
-        label="Most active"
-        heading="Profile"
-        valueHeading="Plays"
-        emptyMessage="None"
-      />,
-    );
-
-    expect(screen.getByText("None")).toBeInTheDocument();
-  });
-
-  it("writes the figure its own way where asked", () => {
-    render(
-      <BarList
-        items={items}
-        label="Most active"
-        heading="Profile"
-        valueHeading="Plays"
-        emptyMessage="None"
-        figureOf={(item) => `${item.value.toString()} plays`}
-      />,
-    );
-
-    expect(screen.getByText("10 plays")).toBeInTheDocument();
-  });
-
   it("tells which row was pressed and marks the chosen ones", async () => {
     const onChoose = vi.fn();
 
@@ -73,9 +44,5 @@ describe("BarList", () => {
 
     expect(onChoose).toHaveBeenCalledWith("a");
     expect(screen.getByRole("button", { name: /Sam/u })).toHaveAttribute("aria-pressed", "true");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BarList.displayName).toBe("BarList");
   });
 });

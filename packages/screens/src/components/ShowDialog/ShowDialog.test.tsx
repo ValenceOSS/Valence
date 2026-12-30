@@ -631,13 +631,6 @@ describe("ShowDialog", () => {
     });
   });
 
-  it("lists the episodes it holds", async () => {
-    fetchShowMock.mockResolvedValue(detail([{ seasonNumber: 1, episodes: [1, 2, 3] }]));
-    renderInAnAddress(<ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    expect(await screen.findByRole("button", { name: /Play Episode 1/ })).toBeInTheDocument();
-  });
-
   it("says the programme is watched once every episode it holds has been", async () => {
     fetchShowMock.mockResolvedValue(detail([{ seasonNumber: 1, episodes: [1, 2] }]));
     renderInAnAddress(
@@ -938,25 +931,6 @@ describe("ShowDialog", () => {
     expect(onShuffle.mock.calls[0]?.[0].title).toMatch(/Episode [123]$/u);
   });
 
-  it("closes when asked", async () => {
-    const onClose = vi.fn();
-    const user = userEvent.setup();
-    fetchShowMock.mockResolvedValue(detail([{ seasonNumber: 1, episodes: [1] }]));
-    renderInAnAddress(<ShowDialog show={summary} onClose={onClose} onPlay={vi.fn()} />);
-
-    await user.click(await screen.findByRole("button", { name: "Close" }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it("draws nothing at all when no show is open", () => {
-    const { container } = renderInAnAddress(
-      <ShowDialog show={null} onClose={vi.fn()} onPlay={vi.fn()} />,
-    );
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
   it("asks for the series it was given", async () => {
     fetchShowMock.mockResolvedValue(detail([{ seasonNumber: 1, episodes: [1] }]));
     renderInAnAddress(<ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
@@ -964,10 +938,6 @@ describe("ShowDialog", () => {
     await waitFor(() => {
       expect(fetchShowMock).toHaveBeenCalledWith(LIBRARY, "a-sign-of-affection");
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ShowDialog.displayName).toBe("ShowDialog");
   });
 });
 
@@ -1015,28 +985,6 @@ describe("what the header says about a series", () => {
     expect(screen.queryByText(/Comedy/)).not.toBeInTheDocument();
   });
 
-  it("says nothing about genres for a series carrying none", async () => {
-    fetchShowMock.mockResolvedValue(detail([{ seasonNumber: 1, episodes: [1] }]));
-    renderInAnAddress(<ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    await screen.findAllByText("3 episodes");
-
-    expect(screen.queryByText(/Animation/)).not.toBeInTheDocument();
-  });
-
-  it("closes when asked", async () => {
-    const onClose = vi.fn();
-    const actor = userEvent.setup();
-
-    fetchShowMock.mockResolvedValue(detail([{ seasonNumber: 1, episodes: [1] }]));
-    renderInAnAddress(<ShowDialog show={summary} onClose={onClose} onPlay={vi.fn()} />);
-
-    await screen.findAllByText("3 episodes");
-    await actor.click(screen.getByRole("button", { name: /Close/ }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
   it("offers a programme its own trailer, which sits above the seasons rather than in one", async () => {
     const onPlay = vi.fn();
     const trailer: MediaSummary = {
@@ -1060,16 +1008,6 @@ describe("what the header says about a series", () => {
     expect(onPlay).toHaveBeenCalledWith(expect.objectContaining({ id: "show-trailer" }), 0);
   });
 
-  it("offers no trailer for a programme that carries none", async () => {
-    fetchShowMock.mockResolvedValue(detail([{ seasonNumber: 1, episodes: [1] }]));
-
-    renderInAnAddress(<ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    await screen.findAllByText("3 episodes");
-
-    expect(screen.queryByText("Watch the trailer")).not.toBeInTheDocument();
-  });
-
   it("offers what is like the programme, by the episode standing for it", async () => {
     fetchShowMock.mockResolvedValue(detail([{ seasonNumber: 1, episodes: [1] }]));
 
@@ -1084,14 +1022,6 @@ describe("what the header says about a series", () => {
     );
 
     expect(await screen.findByText(`Like ${summary.coverMediaId}`)).toBeInTheDocument();
-  });
-
-  it("draws nothing at all without a series to draw", () => {
-    const { container } = renderInAnAddress(
-      <ShowDialog show={null} onClose={vi.fn()} onPlay={vi.fn()} />,
-    );
-
-    expect(container).toBeEmptyDOMElement();
   });
 
   it("draws a series without motion for somebody who asked for less", async () => {

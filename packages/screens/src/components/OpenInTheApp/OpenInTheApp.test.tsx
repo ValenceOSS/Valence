@@ -105,8 +105,4 @@ describe("OpenInTheApp", () => {
     expect(screen.queryByRole("button", { name: "Open in the app" })).not.toBeInTheDocument();
     expect(sessionStorage.getItem("valence.openInTheApp.putAway")).toBe("yes");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(OpenInTheApp.displayName).toBe("OpenInTheApp");
-  });
 });

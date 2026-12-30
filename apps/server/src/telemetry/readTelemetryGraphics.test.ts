@@ -34,10 +34,6 @@ describe("readTelemetryGraphics", () => {
     ).toEqual([{ vendor: "qualcomm", model: "Adreno 750" }]);
   });
 
-  it("says nothing where the media service found nothing", () => {
-    expect(readTelemetryGraphics({ devices: [], accels: [] })).toEqual({ gpus: [], accels: [] });
-  });
-
   it("lists no more than the report allows", () => {
     const many = Array.from({ length: 20 }, (_, at) => aDevice(`Card ${at.toString()}`, "amd"));
 

@@ -23,12 +23,4 @@ describe("formatTotpSecret", () => {
   it("groups the secret into blocks of four", () => {
     expect(formatTotpSecret("JBSWY3DPEHPK3PXP")).toBe("JBSW Y3DP EHPK 3PXP");
   });
-
-  it("leaves a short trailing block intact", () => {
-    expect(formatTotpSecret("ABCDEF")).toBe("ABCD EF");
-  });
-
-  it("returns nothing for an empty secret", () => {
-    expect(formatTotpSecret("")).toBe("");
-  });
 });

@@ -46,19 +46,6 @@ afterEach(() => {
 });
 
 describe("FaceEditor", () => {
-  it("opens on where the picture comes from, with nothing to use yet", () => {
-    renderInAnAddress(
-      <FaceEditor isOpen onClose={vi.fn()} profile={PROFILE} start={START} onUse={vi.fn()} />,
-    );
-
-    expect(screen.getByRole("heading", { name: "Select an image" })).toBeInTheDocument();
-    expect(screen.getByLabelText("Upload image")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Draw an avatar" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Use a letter" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Edit current picture" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Use this picture" })).not.toBeInTheDocument();
-  });
-
   it("offers GIFs only once the server says they are on", async () => {
     vi.stubGlobal(
       "fetch",

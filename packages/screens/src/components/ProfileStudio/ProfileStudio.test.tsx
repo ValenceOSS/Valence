@@ -65,14 +65,6 @@ const draw = () => {
 };
 
 describe("ProfileStudio", () => {
-  it("goes back to the list", async () => {
-    const { others } = draw();
-
-    await userEvent.click(screen.getByRole("button", { name: "Back" }));
-
-    expect(others.onBack).toHaveBeenCalledOnce();
-  });
-
   it("offers each border on the profile's own face, marking only the chosen one", async () => {
     draw();
 

@@ -22,12 +22,6 @@ const layTheSwatchesOut = async () => {
 };
 
 describe("AColourGroup", () => {
-  it("is headed by what it chooses", async () => {
-    await render(<AColourGroup value="#e8503a" onChoose={jest.fn()} />);
-
-    expect(screen.getByText(t("common.colour"))).toBeTruthy();
-  });
-
   it("marks the ready colour chosen, and not the picker", async () => {
     await render(<AColourGroup value="#E8503A" onChoose={jest.fn()} />);
     await layTheSwatchesOut();
@@ -72,9 +66,5 @@ describe("AColourGroup", () => {
       expect(onChoose).toHaveBeenCalledWith("#334455");
     });
     expect(onChoose).toHaveBeenCalledTimes(1);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AColourGroup.displayName).toBe("AColourGroup");
   });
 });

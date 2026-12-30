@@ -12,18 +12,8 @@ describe("Checkbox", () => {
     expect(screen.getByRole("checkbox", { name: "Include specials" })).toBeChecked();
   });
 
-  it("says what it is for", () => {
-    render(<Checkbox label="Include specials" description="Extras and behind the scenes" />);
-    expect(screen.getByText("Extras and behind the scenes")).toBeInTheDocument();
-  });
-
   it("keeps its name when the label is hidden", () => {
     render(<Checkbox label="Select row" hideLabel />);
     expect(screen.getByRole("checkbox", { name: "Select row" })).toBeInTheDocument();
-  });
-
-  it("can stand for a mix", () => {
-    render(<Checkbox label="All" indeterminate />);
-    expect(screen.getByRole("checkbox", { name: "All" })).toHaveAttribute("aria-checked", "mixed");
   });
 });

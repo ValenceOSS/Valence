@@ -41,8 +41,4 @@ describe("WatchHistoryCard", () => {
     expect(await screen.findByText(/Couldn’t load the history\./)).toBeInTheDocument();
     expect(screen.queryByText("Nobody has watched anything yet.")).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(WatchHistoryCard.displayName).toBe("WatchHistoryCard");
-  });
 });

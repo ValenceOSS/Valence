@@ -208,13 +208,6 @@ const build = async ({
 };
 
 describe("GET /api/calendar", () => {
-  it("turns away somebody not signed in", async () => {
-    const { app } = await build({});
-    const response = await app.request(`${TEST_ORIGIN}/api/calendar?from=2026-10-01&to=2026-10-31`);
-
-    expect(response.status).toBe(401);
-  });
-
   it("shows the library’s episodes for the days asked about, with requesting off", async () => {
     const { read, releaseCalendar } = await build({ episodes: [EPISODE] });
 

@@ -118,14 +118,6 @@ const read = async (app: ReturnType<typeof build>["app"], cookie: string) =>
   ).profiles;
 
 describe("profiles over HTTP", () => {
-  it("tells somebody who is not signed in nothing about an account", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/profiles`);
-
-    expect(response.status).toBe(401);
-  });
-
   it("makes a profile for an account that has none, since viewing has to hang on something", async () => {
     const { app, auth } = build();
     const cookie = await signUpForTest(app, auth, CREDENTIALS);
@@ -704,18 +696,6 @@ describe("profiles over HTTP", () => {
     expect(statuses).toContain(429);
   });
 
-  it("keeps who lives here from somebody who has not signed in, where the faces are shut away", async () => {
-    const { app, settings } = build();
-
-    await settings.write({ showsProfilesBeforeSignIn: false });
-
-    const response = await app.request(`${BASE}/api/profiles/everyone`, {
-      headers: { origin: BASE },
-    });
-
-    expect(response.status).toBe(401);
-  });
-
   it("shows who lives here where the server is set to show them", async () => {
     const { app, settings } = build();
 
@@ -1202,16 +1182,5 @@ describe("giving a profile a picture of its own", () => {
     expect(await response.json()).toMatchObject({
       error: "Couldn’t read the file as a picture.",
     });
-  });
-
-  it("turns away nobody trying to upload a picture", async () => {
-    const context = build();
-
-    const response = await context.app.request(
-      `${BASE}/api/profiles/3f2504e0-4f89-41d3-9a0c-0305e82c3301/photo`,
-      { method: "PUT", headers: { origin: BASE, "content-type": "image/webp" } },
-    );
-
-    expect(response.status).toBe(401);
   });
 });

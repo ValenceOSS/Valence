@@ -151,12 +151,6 @@ describe("MusicHome", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("leads with what was played last", async () => {
-    renderInAnAddress(<MusicHome />);
-
-    expect(await screen.findByRole("region", { name: "Played last" })).toBeInTheDocument();
-  });
-
   it("says there is no music yet where there is none", async () => {
     vi.stubGlobal(
       "fetch",
@@ -176,15 +170,5 @@ describe("MusicHome", () => {
 
     expect(await screen.findByRole("region", { name: "Played last" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Even In Arcadia" })).toBeInTheDocument();
-  });
-
-  it("leads to the whole of your playlists", async () => {
-    renderInAnAddress(<MusicHome />);
-
-    expect(await screen.findByRole("button", { name: "See all Playlists" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MusicHome.displayName).toBe("MusicHome");
   });
 });

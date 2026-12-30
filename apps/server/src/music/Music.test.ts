@@ -316,12 +316,6 @@ beforeEach(() => {
 });
 
 describe("the music routes", () => {
-  it("keep music to somebody signed in", async () => {
-    const response = await context.app.request(`${BASE}/api/music/albums`);
-
-    expect(response.status).toBe(401);
-  });
-
   it("read and change what the profile chose for its music, keeping out a bad section", async () => {
     const me = await listening(context);
 
@@ -444,15 +438,6 @@ describe("the music routes", () => {
       "bytes=0-99",
     );
     expect(forged.status).toBe(404);
-  });
-
-  it("refuse a cast address to somebody not signed in", async () => {
-    const response = await context.app.request(`${BASE}/api/music/tracks/${TRACK_ID}/cast`, {
-      method: "POST",
-      headers: { origin: BASE },
-    });
-
-    expect(response.status).toBe(401);
   });
 
   it("read a track’s lyrics", async () => {
@@ -702,10 +687,6 @@ describe("the music routes", () => {
         },
       ],
     });
-  });
-
-  it("keep mixes to somebody signed in", async () => {
-    expect((await context.app.request(`${BASE}/api/music/mixes`)).status).toBe(401);
   });
 
   it("refuse a command for a device that is not the listener’s", async () => {

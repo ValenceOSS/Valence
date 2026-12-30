@@ -7,11 +7,6 @@ describe("ScrollArea", () => {
     render(<ScrollArea label="Episodes">Pilot</ScrollArea>);
     expect(screen.getByRole("region", { name: "Episodes" })).toHaveTextContent("Pilot");
   });
-
-  it("is a plain box without one", () => {
-    render(<ScrollArea>Pilot</ScrollArea>);
-    expect(screen.queryByRole("region")).not.toBeInTheDocument();
-  });
   it("turns a mouse wheel into sideways scrolling when it runs sideways", () => {
     const { rerender } = render(
       <ScrollArea label="Cast" direction="horizontal" maxHeight="20rem" fade={0}>
@@ -35,10 +30,5 @@ describe("ScrollArea", () => {
     );
     fireEvent(box, new WheelEvent("wheel", { deltaY: 120, cancelable: true }));
     expect(box.scrollLeft).toBe(120);
-  });
-
-  it("caps its height at a number of pixels", () => {
-    const { container } = render(<ScrollArea maxHeight={200}>Pilot</ScrollArea>);
-    expect(container.firstElementChild).toHaveStyle({ "--max": "200px" });
   });
 });

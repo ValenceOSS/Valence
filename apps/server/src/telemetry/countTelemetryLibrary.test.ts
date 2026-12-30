@@ -7,15 +7,6 @@ import { countTelemetryLibrary } from "./countTelemetryLibrary";
 const STARTING_POSTGRES_MS = 60_000;
 
 describe("countTelemetryLibrary", { timeout: STARTING_POSTGRES_MS }, () => {
-  it("counts nothing in an empty server", async () => {
-    await expect(countTelemetryLibrary(await aMigratedDatabase())).resolves.toEqual({
-      films: 0,
-      episodes: 0,
-      tracks: 0,
-      books: 0,
-    });
-  });
-
   it("counts the films, episodes, songs and books of the server’s own libraries", async () => {
     const db = await aMigratedDatabase();
 

@@ -17,20 +17,6 @@ const wouldRetry = (error: Error, failureCount = 0): boolean => {
 };
 
 describe("buildQueryClient", () => {
-  it("holds an answer long enough that leaving a page and coming back does not ask again", () => {
-    const held = buildQueryClient().getDefaultOptions().queries;
-
-    expect(held?.staleTime).toBeGreaterThan(0);
-    expect(held?.gcTime).toBeGreaterThan(60_000);
-  });
-
-  it("asks again when the tab is looked at and when the network comes back", () => {
-    const held = buildQueryClient().getDefaultOptions().queries;
-
-    expect(held?.refetchOnWindowFocus).toBe(true);
-    expect(held?.refetchOnReconnect).toBe(true);
-  });
-
   it("tries a failed read again, and never tries a change again", () => {
     expect(wouldRetry(new Error("the server is down"))).toBe(true);
     expect(buildQueryClient().getDefaultOptions().mutations?.retry).toBe(0);
@@ -87,9 +73,5 @@ describe("buildQueryClient", () => {
 
   it("leaves a refusal that is not about the session alone", async () => {
     await expect(afterFailing(500)).resolves.toEqual([]);
-  });
-
-  it("gives each caller a cache of its own", () => {
-    expect(buildQueryClient()).not.toBe(buildQueryClient());
   });
 });

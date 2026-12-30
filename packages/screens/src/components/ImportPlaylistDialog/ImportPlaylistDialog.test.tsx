@@ -163,8 +163,4 @@ describe("ImportPlaylistDialog", () => {
       expect(notify.failed).toHaveBeenCalledWith("That needs a Last.fm key.");
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ImportPlaylistDialog.displayName).toBe("ImportPlaylistDialog");
-  });
 });

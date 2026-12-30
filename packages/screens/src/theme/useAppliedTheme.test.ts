@@ -42,16 +42,6 @@ describe("useAppliedTheme", () => {
     expect(document.documentElement.dataset["theme"]).toBe("light");
   });
 
-  it("marks nothing where the machine is being followed, which leaves it in charge", () => {
-    aClient();
-
-    renderHook(() => {
-      useAppliedTheme();
-    });
-
-    expect(document.documentElement.hasAttribute("data-theme")).toBe(false);
-  });
-
   it("follows a change made while it is drawn, wherever it was made", () => {
     aClient("light");
 

@@ -98,8 +98,4 @@ describe("CustomMessageCard", () => {
 
     expect(template()).toHaveValue("{{summary}}");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CustomMessageCard.displayName).toBe("CustomMessageCard");
-  });
 });

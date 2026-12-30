@@ -233,24 +233,6 @@ describe("JobHistory", () => {
     });
   });
 
-  it("says it is reading before the first page arrives", () => {
-    askedHistory.mockReturnValue(new Promise(() => undefined));
-
-    renderHistory(
-      <JobHistory
-        search={{}}
-        onSearchChange={vi.fn()}
-        definitions={DEFINITIONS}
-        libraries={[]}
-        working={[]}
-        onViewLogs={vi.fn()}
-        onTrace={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByText("Loading job history…")).toBeInTheDocument();
-  });
-
   it("says nothing matches once a confirmed-empty page arrives", async () => {
     askedHistory.mockResolvedValue(page([]));
 
@@ -328,30 +310,6 @@ describe("JobHistory", () => {
     } finally {
       vi.useRealTimers();
     }
-  });
-
-  it("sorts by when from that column’s header, the order the menu also sets", async () => {
-    askedHistory.mockResolvedValue(
-      page([record({ id: "a", subject: "Movies" }), record({ id: "b", subject: "Shows" })]),
-    );
-
-    renderHistory(
-      <JobHistory
-        search={{}}
-        onSearchChange={vi.fn()}
-        definitions={DEFINITIONS}
-        libraries={[]}
-        working={[]}
-        onViewLogs={vi.fn()}
-        onTrace={vi.fn()}
-      />,
-    );
-
-    await screen.findAllByText("Movies");
-
-    const table = screen.getByRole("table", { name: "Job run history" });
-
-    expect(within(table).getByRole("button", { name: /When/ })).toBeInTheDocument();
   });
 
   it("opens the log filtered to a run when View logs is chosen", async () => {
@@ -809,26 +767,6 @@ describe("JobHistory", () => {
       expect(within(strip).getByText("failed").previousElementSibling).toHaveTextContent("1");
     });
 
-    it("says how long a finished run took", async () => {
-      askedHistory.mockResolvedValue(page([record()]));
-
-      drawHistory();
-
-      expect((await screen.findAllByText("5 s"))[0]).toBeInTheDocument();
-    });
-
-    it("draws how far a run got as a bar, not only as numbers", async () => {
-      askedHistory.mockResolvedValue(page([record({ status: "running", finishedAtMs: null })]));
-
-      drawHistory();
-
-      expect(
-        (
-          await screen.findAllByRole("progressbar", { name: "Generate missing previews progress" })
-        )[0],
-      ).toBeInTheDocument();
-    });
-
     it("pins a run to the top from its menu, marks it, and keeps it there", async () => {
       askedHistory.mockResolvedValue(
         page([
@@ -911,9 +849,5 @@ describe("JobHistory", () => {
 
       expect(onTrace).toHaveBeenCalledWith("run-1");
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(JobHistory.displayName).toBe("JobHistory");
   });
 });

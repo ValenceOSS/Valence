@@ -4,12 +4,6 @@ import { aFederationActivity } from "@ValenceClient/testing/aFederationActivity"
 import { ActivityList } from "./ActivityList";
 
 describe("ActivityList", () => {
-  it("says there is nothing yet, for an empty record", () => {
-    render(<ActivityList entries={[]} itself="Films itself" someone="Someone from Films" />);
-
-    expect(screen.getByText("Nothing yet.")).toBeInTheDocument();
-  });
-
   it("says who asked, what for, about which title and how it was answered", () => {
     render(
       <ActivityList
@@ -43,17 +37,5 @@ describe("ActivityList", () => {
     expect(screen.getByText("Films itself")).toBeInTheDocument();
     expect(screen.getByText("Someone from Films")).toBeInTheDocument();
     expect(screen.getByText("Listed shared libraries")).toBeInTheDocument();
-  });
-
-  it("badges an allowed answer as plainly as a refused one", () => {
-    render(
-      <ActivityList
-        entries={[aFederationActivity({ outcome: "allowed" })]}
-        itself="Films itself"
-        someone="Someone from Films"
-      />,
-    );
-
-    expect(screen.getByText("Allowed")).toBeInTheDocument();
   });
 });

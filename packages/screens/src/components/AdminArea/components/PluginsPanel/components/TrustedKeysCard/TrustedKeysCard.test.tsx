@@ -120,8 +120,4 @@ describe("TrustedKeysCard", () => {
       { id: "more", publicKey: "MCowBQ" },
     ]);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TrustedKeysCard.displayName).toBe("TrustedKeysCard");
-  });
 });

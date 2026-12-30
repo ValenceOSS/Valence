@@ -25,8 +25,4 @@ describe("DocsPageFrame", () => {
     expect(await screen.findByText("The API")).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Documentation" })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DocsPageFrame.displayName).toBe("DocsPageFrame");
-  });
 });

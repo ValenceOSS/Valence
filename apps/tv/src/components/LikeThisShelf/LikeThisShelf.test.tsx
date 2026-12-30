@@ -1,4 +1,4 @@
-import { render, userEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { useLikeThis } from "@ValenceClient/library/useLikeThis";
 import { LikeThisShelf } from "./LikeThisShelf";
@@ -31,21 +31,6 @@ beforeEach(() => {
 });
 
 describe("LikeThisShelf", () => {
-  it("names the row, and opens a title from it", async () => {
-    const onOpen = jest.fn();
-    const drawn = await render(
-      <LikeThisShelf mediaId="arrival" progress={NO_PROGRESS} onOpen={onOpen} />,
-      { wrapper: CacheScope },
-    );
-
-    expect(drawn.getByText("More like this")).toBeOnTheScreen();
-
-    await userEvent.press(drawn.getByRole("button", { name: "Contact" }));
-
-    expect(onOpen).toHaveBeenCalledWith(CONTACT);
-    expect(useLikeThis).toHaveBeenCalledWith("arrival");
-  });
-
   it("draws nothing where nothing is alike", async () => {
     jest.mocked(useLikeThis).mockReturnValue([]);
 

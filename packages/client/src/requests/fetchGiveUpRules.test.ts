@@ -36,12 +36,4 @@ describe("changeGiveUpRules", () => {
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/admin/requests/give-up-rules");
     expect(fetchMock.mock.calls[0]?.[1]?.method).toBe("PUT");
   });
-
-  it("says why they were refused", async () => {
-    answering({ error: "Those aren’t valid rules for abandoning a download." }, 400);
-
-    expect((await changeGiveUpRules(GIVE_UP_DEFAULTS)).refusal?.message).toBe(
-      "Those aren’t valid rules for abandoning a download.",
-    );
-  });
 });

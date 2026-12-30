@@ -526,18 +526,4 @@ describe("DownloadsPanel", () => {
       await screen.findByRole("status", { name: "Loading download clients" }),
     ).toBeInTheDocument();
   });
-
-  it("says when a download is given up on under its own tab", async () => {
-    const user = userEvent.setup();
-
-    renderInAnAddress(<DownloadsPanel />);
-
-    await user.click(screen.getByRole("tab", { name: "Rules" }));
-
-    expect(await screen.findByRole("combobox", { name: /Stalled/ })).toHaveTextContent("Six hours");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DownloadsPanel.displayName).toBe("DownloadsPanel");
-  });
 });

@@ -88,8 +88,4 @@ describe("MagnetForm", () => {
       await screen.findByText("It holds no episode this title is waiting for"),
     ).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MagnetForm.displayName).toBe("MagnetForm");
-  });
 });

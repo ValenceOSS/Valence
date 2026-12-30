@@ -14,8 +14,4 @@ describe("HomeReleaseStrip", () => {
     expect(screen.getByText(newest?.title ?? "")).toBeInTheDocument();
     expect(screen.getByRole("link")).toHaveAttribute("href", `/changelog/${newest?.slug ?? ""}`);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(HomeReleaseStrip.displayName).toBe("HomeReleaseStrip");
-  });
 });

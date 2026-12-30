@@ -129,14 +129,6 @@ describe("CollectionDialog", () => {
     expect(shownTitles()).toEqual(["Return", "Hope", "Empire"]);
   });
 
-  it("heads the titles with how many there are, beside the ways to lay them out", async () => {
-    opened();
-
-    const heading = await screen.findByRole("heading", { name: "3 titles" });
-
-    expect(heading.parentElement).toContainElement(screen.getByRole("button", { name: "By year" }));
-  });
-
   it("lays it out by year or by name instead", async () => {
     opened();
 
@@ -210,21 +202,6 @@ describe("CollectionDialog", () => {
     opened();
 
     expect(await screen.findByText("Nothing in this collection yet")).toBeInTheDocument();
-  });
-
-  it("draws nothing while no collection has been opened", () => {
-    const { container } = renderInAnAddress(
-      <CollectionDialog
-        collectionId={null}
-        onClose={vi.fn()}
-        onPlay={vi.fn()}
-        onInspect={vi.fn()}
-        onOpenShow={vi.fn()}
-      />,
-    );
-
-    expect(container).toBeEmptyDOMElement();
-    expect(collections.fetchCollection).not.toHaveBeenCalled();
   });
 
   it("moves and takes nothing out of a smart collection, which fills itself", async () => {

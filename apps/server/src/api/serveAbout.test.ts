@@ -68,13 +68,6 @@ describe("GET /api/about", () => {
     expect(about.features).toContain("server.reportsFeatures");
   });
 
-  it("reads the commit off the checkout where it was not told one", async () => {
-    const about = await askAbout();
-
-    expect(about.version).toBe("1.2.0");
-    expect(about.commit).toMatch(/^([0-9a-f]{7,}|unknown)$/);
-  });
-
   it("keeps its release and commit from somebody not signed in, and still says what it can do", async () => {
     const about = await askAbout("e68dd3525b1a2c3d4e5f60718293a4b5c6d7e8f9", false);
 

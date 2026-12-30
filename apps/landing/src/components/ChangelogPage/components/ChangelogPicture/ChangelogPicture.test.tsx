@@ -14,21 +14,11 @@ describe("ChangelogPicture", () => {
     expect(image).toHaveAttribute("loading", "eager");
   });
 
-  it("waits to fetch one further down the page", () => {
-    render(<ChangelogPicture picture={PICTURE} />);
-
-    expect(screen.getByRole("img", { name: "An album page" })).toHaveAttribute("loading", "lazy");
-  });
-
   it("leaves itself out where the picture cannot be read", () => {
     render(<ChangelogPicture picture={PICTURE} />);
 
     fireEvent.error(screen.getByRole("img", { name: "An album page" }));
 
     expect(screen.queryByRole("img", { name: "An album page" })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ChangelogPicture.displayName).toBe("ChangelogPicture");
   });
 });

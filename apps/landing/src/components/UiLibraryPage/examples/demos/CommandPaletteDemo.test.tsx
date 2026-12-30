@@ -19,8 +19,4 @@ describe("CommandPaletteDemo", () => {
     expect(await screen.findByText("Scan every library")).toBeInTheDocument();
     expect(screen.queryByText("Films")).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CommandPaletteDemo.displayName).toBe("CommandPaletteDemo");
-  });
 });

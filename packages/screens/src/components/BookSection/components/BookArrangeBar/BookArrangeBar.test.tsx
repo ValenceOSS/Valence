@@ -73,8 +73,4 @@ describe("BookArrangeBar", () => {
 
     expect(onArrange).toHaveBeenCalledWith(expect.objectContaining({ size: "large" }));
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BookArrangeBar.displayName).toBe("BookArrangeBar");
-  });
 });

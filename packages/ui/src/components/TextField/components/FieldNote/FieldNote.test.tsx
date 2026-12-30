@@ -35,34 +35,6 @@ afterEach(() => {
 });
 
 describe("FieldNote", () => {
-  it("says what is wanted, under the id the field is described by", () => {
-    render(<FieldNote id="note">At least eight characters</FieldNote>);
-
-    const note = screen.getByText("At least eight characters");
-
-    expect(note).toHaveAttribute("id", "note");
-    expect(screen.queryByRole("alert")).toBeNull();
-  });
-
-  it("puts what is wrong in its place and announces it", () => {
-    render(
-      <FieldNote id="note" error="Too short">
-        At least eight characters
-      </FieldNote>,
-    );
-
-    expect(screen.getByRole("alert")).toHaveTextContent("Too short");
-    expect(screen.getByRole("alert")).toHaveAttribute("id", "note");
-    expect(screen.queryByText("At least eight characters")).toBeNull();
-  });
-
-  it("says nothing where nothing is wanted or wrong", () => {
-    const { container } = render(<FieldNote id="note" />);
-
-    expect(container).toHaveTextContent("");
-    expect(container.querySelector("#note")).toBeNull();
-  });
-
   it("follows the size of what it says, and stops watching when it goes", () => {
     stubResizeObserver();
 

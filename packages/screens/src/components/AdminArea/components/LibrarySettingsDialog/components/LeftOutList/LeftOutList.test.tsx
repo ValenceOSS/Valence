@@ -75,8 +75,4 @@ describe("LeftOutList", () => {
 
     expect(await screen.findByRole("alert")).toHaveTextContent("Couldn’t load");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LeftOutList.displayName).toBe("LeftOutList");
-  });
 });

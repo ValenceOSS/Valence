@@ -66,8 +66,4 @@ describe("NameEntryDialog", () => {
     });
     expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(NameEntryDialog.displayName).toBe("NameEntryDialog");
-  });
 });

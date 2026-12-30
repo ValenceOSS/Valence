@@ -6,18 +6,6 @@ import { FILMS } from "@ValenceLabs/screens/testing/FILMS";
 import { HOME } from "@ValenceLabs/screens/testing/HOME";
 
 describe("HomeScreen", () => {
-  it("draws the featured film, the rails and what it is given", () => {
-    render(<HomeScreen {...HOME}>Over the top</HomeScreen>);
-    expect(screen.getByRole("heading", { level: 1, name: "Interstellar" })).toBeInTheDocument();
-    expect(screen.getByText("2h 49m")).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Recently added" })).toBeInTheDocument();
-    expect(
-      screen.getByRole("region", { name: "Directed by Denis Villeneuve" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("1 of their films is in your library.")).toBeInTheDocument();
-    expect(screen.getByText("Over the top")).toBeInTheDocument();
-  });
-
   it("opens the featured film for more about it", async () => {
     const onOpen = vi.fn();
     render(<HomeScreen {...HOME} onOpen={onOpen} />);

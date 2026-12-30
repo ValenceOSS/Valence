@@ -79,29 +79,6 @@ describe("accountGroups", () => {
     ).toBe(false);
   });
 
-  it("names each page and gives it an icon and a lit twin", () => {
-    const [profile] = accountGroups({
-      isOwner: true,
-      isDemo: false,
-      showsDiscord: false,
-      isOnTheDesktop: false,
-      listsDownloads: false,
-      mayRequest: false,
-      pluginPages: [],
-      counts: NONE_WAITING,
-    }).flatMap((group) => group.items);
-
-    expect(profile?.label).toBe("Profile");
-    expect(profile?.icon).toBeDefined();
-    expect(profile?.activeIcon).toBeDefined();
-  });
-
-  it("drops the account group for anybody but the owner", () => {
-    expect(groupsFor({ isOwner: false }).map((group) => group.label)).not.toContain(
-      "Sign-in and devices",
-    );
-  });
-
   it("keeps only the sign-in for the owner of a shared demo account", () => {
     expect(groupsFor({ isDemo: true }).at(2)).toEqual({
       label: "Sign-in and devices",

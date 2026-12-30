@@ -95,8 +95,4 @@ describe("TheEpisodePlayer", () => {
     expect(drawn.getByText("Live")).toBeTruthy();
     expect(drawn.queryByRole("button", { name: "Back 15 seconds" })).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheEpisodePlayer.displayName).toBe("TheEpisodePlayer");
-  });
 });

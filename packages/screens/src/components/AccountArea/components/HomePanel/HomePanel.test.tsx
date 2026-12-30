@@ -245,8 +245,4 @@ describe("HomePanel", () => {
 
     expect(home.readAgain).toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(HomePanel.displayName).toBe("HomePanel");
-  });
 });

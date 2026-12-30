@@ -103,8 +103,4 @@ describe("ComingUp", () => {
 
     expect(screen.queryByText("Coming up")).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ComingUp.displayName).toBe("ComingUp");
-  });
 });

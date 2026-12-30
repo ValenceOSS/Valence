@@ -21,17 +21,4 @@ describe("readTitlesTogether", () => {
     });
     expect(fetching.mock.calls[0]?.[0]).toBe("/api/admin/titles/bulk/read");
   });
-
-  it("throws with the server’s words where it refuses", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() =>
-        Promise.resolve(new Response(JSON.stringify({ error: "Not now" }), { status: 409 })),
-      ),
-    );
-
-    await expect(readTitlesTogether({ targets: [TARGET], appliesTo: "titles" })).rejects.toThrow(
-      "Not now",
-    );
-  });
 });

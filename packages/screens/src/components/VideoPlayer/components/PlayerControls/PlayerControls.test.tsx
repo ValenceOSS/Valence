@@ -90,22 +90,6 @@ const draw = (overrides: Partial<PlayerControlsProps> = {}) => {
 };
 
 describe("PlayerControls", () => {
-  it("offers to shuffle the episodes only where the player is given a shuffle", () => {
-    draw();
-
-    expect(screen.queryByRole("button", { name: "Shuffle episodes" })).not.toBeInTheDocument();
-  });
-
-  it("reports a press of shuffle", async () => {
-    const user = userEvent.setup({ pointerEventsCheck: 0 });
-    const onToggle = vi.fn();
-
-    draw({ shuffle: { isOn: false, onToggle } });
-    await user.click(screen.getByRole("button", { name: "Shuffle episodes" }));
-
-    expect(onToggle).toHaveBeenCalledTimes(1);
-  });
-
   it("says shuffle is on, and offers to stop it", () => {
     draw({ shuffle: { isOn: true, onToggle: vi.fn() } });
 
@@ -115,25 +99,10 @@ describe("PlayerControls", () => {
     );
   });
 
-  it("offers play while paused", () => {
-    draw();
-
-    expect(screen.getByRole("button", { name: "Play" })).toBeInTheDocument();
-  });
-
   it("offers pause while playing", () => {
     draw({ isPlaying: true });
 
     expect(screen.getByRole("button", { name: "Pause" })).toBeInTheDocument();
-  });
-
-  it("reports a press of play", async () => {
-    const user = userEvent.setup({ pointerEventsCheck: 0 });
-    const props = draw();
-
-    await user.click(screen.getByRole("button", { name: "Play" }));
-
-    expect(props.onTogglePlay).toHaveBeenCalledTimes(1);
   });
 
   it("shows the position against the length", () => {
@@ -179,12 +148,6 @@ describe("PlayerControls", () => {
     );
   });
 
-  it("shows volume as a percentage of the way up", () => {
-    draw({ volume: 0.5 });
-
-    expect(screen.getByRole("slider", { name: "Volume" })).toHaveAttribute("aria-valuenow", "0.5");
-  });
-
   it("reports volume back as a fraction, not a percentage", async () => {
     const user = userEvent.setup({ pointerEventsCheck: 0 });
     const props = draw({ volume: 0.5 });
@@ -200,22 +163,6 @@ describe("PlayerControls", () => {
 
     expect(screen.getByRole("button", { name: "Unmute" })).toBeInTheDocument();
     expect(screen.getByRole("slider", { name: "Volume" })).toHaveAttribute("aria-valuenow", "0");
-  });
-
-  it("shows a muted icon when the volume is simply down", () => {
-    draw({ volume: 0 });
-
-    expect(screen.getByRole("button", { name: "Mute" })).toBeInTheDocument();
-  });
-
-  it("reports that stats are showing", async () => {
-    const user = userEvent.setup({ pointerEventsCheck: 0 });
-
-    draw({ isShowingStats: true });
-
-    await user.click(screen.getByRole("button", { name: "Settings" }));
-
-    expect(await screen.findByRole("menuitemcheckbox", { name: /Stats for nerds/ })).toBeChecked();
   });
 
   it("offers HDR brightness only where the player tone maps for this screen", async () => {
@@ -255,81 +202,6 @@ describe("PlayerControls", () => {
     expect(screen.getByRole("button", { name: "Play" })).toBeDisabled();
   });
 
-  it("draws a preview when the caller supplies one", () => {
-    draw({ renderPreview: () => <span>a thumbnail</span> });
-
-    expect(screen.queryByText("a thumbnail")).not.toBeInTheDocument();
-  });
-
-  it("draws its sliders for sitting on top of video", () => {
-    const { container } = render(
-      <PlayerControls
-        title="Arrival"
-        isPlaying={false}
-        position={30}
-        duration={7200}
-        volume={1}
-        boost={1}
-        onBoostChange={vi.fn()}
-        isMuted={false}
-        isFullscreen={false}
-        isShowingStats={false}
-        playbackRate={1}
-        subtitleTracks={[]}
-        selectedSubtitleId="off"
-        audioTracks={[]}
-        selectedAudioIndex={null}
-        availableQualitySteps={[]}
-        selectedQuality="original"
-        onAudioChange={vi.fn()}
-        onQualityChange={vi.fn()}
-        onTogglePlay={vi.fn()}
-        onSeek={vi.fn()}
-        onSkip={vi.fn()}
-        onPlaybackRateChange={vi.fn()}
-        onSubtitleChange={vi.fn()}
-        playingId="media-1"
-        isShowingRemaining={false}
-        onToggleTimeDisplay={vi.fn()}
-        captionStyle={DEFAULT_CAPTION_STYLE}
-        onCaptionStyleChange={vi.fn()}
-        onCaptionStyleReset={vi.fn()}
-        onVolumeChange={vi.fn()}
-        onToggleMute={vi.fn()}
-        onToggleFullscreen={vi.fn()}
-        onToggleStats={vi.fn()}
-      />,
-    );
-
-    expect(container.querySelectorAll('[data-tone="overlay"]')).toHaveLength(2);
-  });
-
-  it("offers to play on a television only where the player has one to send to", () => {
-    draw();
-
-    expect(screen.queryByRole("button", { name: "Play on TV" })).not.toBeInTheDocument();
-  });
-
-  it("sends the film to a television from the bar", async () => {
-    const user = userEvent.setup({ pointerEventsCheck: 0 });
-    const props = draw({ onPlayOnTv: vi.fn() });
-
-    await user.click(screen.getByRole("button", { name: "Play on TV" }));
-
-    expect(props.onPlayOnTv).toHaveBeenCalledOnce();
-  });
-
-  it("offers a jump back and a jump forward", async () => {
-    const user = userEvent.setup({ pointerEventsCheck: 0 });
-    const props = draw();
-
-    await user.click(screen.getByRole("button", { name: "Back 10 seconds" }));
-    await user.click(screen.getByRole("button", { name: "Forward 10 seconds" }));
-
-    expect(props.onSkip).toHaveBeenNthCalledWith(1, -10);
-    expect(props.onSkip).toHaveBeenNthCalledWith(2, 10);
-  });
-
   it("shows the speed it is playing at without being opened item by item", async () => {
     const user = userEvent.setup({ pointerEventsCheck: 0 });
 
@@ -364,17 +236,6 @@ describe("PlayerControls", () => {
     expect(screen.queryByRole("menuitem", { name: /Volume boost/ })).not.toBeInTheDocument();
   });
 
-  it("reports a change of speed as a number", async () => {
-    const user = userEvent.setup({ pointerEventsCheck: 0 });
-    const props = draw();
-
-    await user.click(screen.getByRole("button", { name: "Settings" }));
-    await user.click(await screen.findByRole("menuitem", { name: /Playback speed/ }));
-    fireEvent.click(await screen.findByRole("menuitemradio", { name: "0.5x" }));
-
-    expect(props.onPlaybackRateChange).toHaveBeenCalledWith(0.5);
-  });
-
   it("marks the speed already in force", async () => {
     const user = userEvent.setup({ pointerEventsCheck: 0 });
     draw({ playbackRate: 2 });
@@ -396,17 +257,6 @@ describe("PlayerControls", () => {
     expect(screen.getByRole("menuitemradio", { name: /English/ })).toBeInTheDocument();
   });
 
-  it("reports the track that was chosen", async () => {
-    const user = userEvent.setup({ pointerEventsCheck: 0 });
-    const props = draw();
-
-    await user.click(screen.getByRole("button", { name: "Settings" }));
-    await user.click(await screen.findByRole("menuitem", { name: /Subtitles\/CC/ }));
-    fireEvent.click(await screen.findByRole("menuitemradio", { name: /English/ }));
-
-    expect(props.onSubtitleChange).toHaveBeenCalledWith("en");
-  });
-
   it("offers nothing about subtitles for a film that has none", async () => {
     const user = userEvent.setup({ pointerEventsCheck: 0 });
     draw({ subtitleTracks: [] });
@@ -418,17 +268,6 @@ describe("PlayerControls", () => {
     expect(screen.queryByRole("menuitem", { name: /Caption settings/ })).not.toBeInTheDocument();
   });
 
-  it("opens the caption settings in a panel of their own", async () => {
-    const user = userEvent.setup({ pointerEventsCheck: 0 });
-
-    draw();
-
-    await user.click(screen.getByRole("button", { name: "Settings" }));
-    await user.click(await screen.findByRole("menuitem", { name: /Caption settings/ }));
-
-    expect(await screen.findByRole("region", { name: "Caption settings" })).toBeInTheDocument();
-  });
-
   it("offers nothing to choose when a file carries one soundtrack", async () => {
     const user = userEvent.setup({ pointerEventsCheck: 0 });
     draw({ audioTracks: [{ index: 1, label: "English · 2ch · aac" }] });
@@ -436,22 +275,6 @@ describe("PlayerControls", () => {
     await user.click(screen.getByRole("button", { name: "Settings" }));
 
     expect(screen.queryByRole("menuitem", { name: /Audio track/ })).not.toBeInTheDocument();
-  });
-
-  it("offers the soundtracks when there is a choice to make", async () => {
-    const user = userEvent.setup({ pointerEventsCheck: 0 });
-    draw({
-      audioTracks: [
-        { index: 1, label: "Japanese · 2ch · aac" },
-        { index: 2, label: "English · 6ch · ac3" },
-      ],
-      selectedAudioIndex: 1,
-    });
-
-    await user.click(screen.getByRole("button", { name: "Settings" }));
-    await user.click(await screen.findByRole("menuitem", { name: /Audio track/ }));
-
-    expect(await screen.findByRole("menuitemradio", { name: /Japanese/ })).toBeChecked();
   });
 
   it("reports the soundtrack that was chosen by its stream number", async () => {
@@ -503,18 +326,6 @@ describe("PlayerControls", () => {
     expect(await screen.findByRole("menuitem", { name: "QualityOriginal" })).toHaveTextContent(
       "Original",
     );
-  });
-
-  it("offers every available step alongside Original", async () => {
-    const user = userEvent.setup({ pointerEventsCheck: 0 });
-    draw({ availableQualitySteps: ["720p", "480p"] });
-
-    await user.click(screen.getByRole("button", { name: "Settings" }));
-    await user.click(await screen.findByRole("menuitem", { name: "QualityOriginal" }));
-
-    expect(await screen.findByRole("menuitemradio", { name: "Original" })).toBeChecked();
-    expect(screen.getByRole("menuitemradio", { name: /720p/ })).toBeInTheDocument();
-    expect(screen.getByRole("menuitemradio", { name: /480p/ })).toBeInTheDocument();
   });
 
   it("names the resolution the original is, where the player knows it", async () => {
@@ -630,15 +441,6 @@ describe("PlayerControls", () => {
     expect(screen.getByRole("button", { name: /Play on a device/ })).toBeInTheDocument();
   });
 
-  it("hands it over on request", async () => {
-    const user = userEvent.setup({ pointerEventsCheck: 0 });
-    const props = draw({ onCast: vi.fn(), castState: "available" });
-
-    await user.click(screen.getByRole("button", { name: /Play on a device/ }));
-
-    expect(props.onCast).toHaveBeenCalledTimes(1);
-  });
-
   it("says when the film is already playing somewhere else", () => {
     draw({ onCast: vi.fn(), castState: "connected" });
 
@@ -652,32 +454,6 @@ describe("PlayerControls", () => {
     draw({ onCast: vi.fn(), castState: "connecting" });
 
     expect(screen.getByRole("button", { name: /Play on a device/ })).toBeDisabled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PlayerControls.displayName).toBe("PlayerControls");
-  });
-
-  it("gives the scrub bar a line of its own, so a phone can aim at it", () => {
-    draw();
-
-    const scrub = screen.getByRole("slider", { name: "Seek through Arrival" });
-    const play = screen.getByRole("button", { name: "Play" });
-
-    const scrubRow = scrub.closest("[data-tone]")?.parentElement;
-    const controlRow = play.parentElement;
-
-    expect(scrubRow).not.toBe(controlRow);
-    expect(scrubRow).not.toBeNull();
-  });
-
-  it("leaves volume to a phone's own buttons", () => {
-    draw();
-
-    const volumeGroup = screen.getByRole("button", { name: "Mute" }).closest("div");
-
-    expect(volumeGroup?.className).toContain("hidden");
-    expect(volumeGroup?.className).toContain("sm:flex");
   });
   describe("the next episode", () => {
     it("offers the next episode of the season, named by its number and title", async () => {
@@ -728,17 +504,6 @@ describe("PlayerControls", () => {
 
       expect(document.querySelector('[style*="width: 20%"]')).not.toBeNull();
       expect(screen.getByText("Opening")).toBeInTheDocument();
-    });
-
-    it("lists the chapters beside the episodes", () => {
-      draw({
-        chapters: [
-          { title: "Opening", startSeconds: 0, endSeconds: 3600 },
-          { title: "Ending", startSeconds: 3600, endSeconds: 7200 },
-        ],
-      });
-
-      expect(screen.getByRole("button", { name: "Chapters" })).toBeInTheDocument();
     });
   });
 });

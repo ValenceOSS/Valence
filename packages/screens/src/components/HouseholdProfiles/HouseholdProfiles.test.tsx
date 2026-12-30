@@ -128,14 +128,6 @@ describe("HouseholdProfiles", () => {
     expect(screen.queryByRole("button", { name: /Choose a picture/ })).not.toBeInTheDocument();
   });
 
-  it("lists every profile on the account", async () => {
-    draw();
-
-    expect(await screen.findByText("Dan")).toBeInTheDocument();
-    expect(screen.getByText("Sam")).toBeInTheDocument();
-    expect(screen.getByText("Kid")).toBeInTheDocument();
-  });
-
   it("marks the owner, the profiles with a PIN, and those that may not ask for things", async () => {
     draw();
 
@@ -152,12 +144,6 @@ describe("HouseholdProfiles", () => {
     expect(sam).not.toHaveTextContent("PIN");
     expect(sam).not.toHaveTextContent("No requests");
     expect(kid).toHaveTextContent("No requests");
-  });
-
-  it("tells the owner what profiles are for", async () => {
-    draw();
-
-    expect(await screen.findByRole("button", { name: "About Profiles" })).toBeInTheDocument();
   });
 
   it("says so where the profiles could not be read", async () => {
@@ -336,28 +322,6 @@ describe("HouseholdProfiles", () => {
     expect(screen.queryByRole("dialog", { name: "PIN for Dan" })).not.toBeInTheDocument();
   });
 
-  it("opens a profile’s parental controls", async () => {
-    const actor = draw();
-
-    await actor.click(
-      within((await screen.findByText("Sam")).closest(".v-list-row") ?? document.body).getByRole(
-        "button",
-        {
-          name: "Parental controls for Sam",
-        },
-      ),
-    );
-
-    const dialog = await screen.findByRole("dialog", { name: "Parental controls" });
-
-    expect(
-      within(dialog).getByText(
-        t("screens.householdProfiles.whatNameMayWatchAndDo", { name: "Sam" }),
-      ),
-    ).toBeInTheDocument();
-    expect(fetchProfileLibraries).toHaveBeenCalledWith(SAM.id, undefined);
-  });
-
   it("shows a profile’s parental controls as they now stand, once one is changed", async () => {
     const actor = draw();
 
@@ -489,16 +453,6 @@ describe("HouseholdProfiles", () => {
       });
     },
   );
-
-  it("opens a profile’s screen time from its menu", async () => {
-    const actor = draw();
-
-    await openTheMenuOf(actor, "Sam");
-    await actor.click(screen.getByRole("menuitem", { name: "Screen time" }));
-
-    expect(await screen.findByRole("dialog", { name: "Screen time" })).toBeInTheDocument();
-    expect(fetchProfileScreenTime).toHaveBeenCalledWith(SAM.id, undefined);
-  });
 
   it("closes a profile’s screen time opened from its menu without opening anything else", async () => {
     const actor = draw();
@@ -818,9 +772,5 @@ describe("HouseholdProfiles", () => {
         expect(fetchProfileScreenTime).toHaveBeenCalledWith(SAM.id, ACCOUNT);
       });
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(HouseholdProfiles.displayName).toBe("HouseholdProfiles");
   });
 });

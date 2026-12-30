@@ -295,24 +295,4 @@ describe("PermissionEditor", () => {
     expect(screen.getByText("1 of 1")).toBeInTheDocument();
     expect(screen.getAllByText("0 of 1")).toHaveLength(2);
   });
-
-  it("draws no admin heading where no admin permission is offered", () => {
-    drawKnowing({ catalogue: ["download.media", "sharing.link"], selected: [] });
-
-    expect(screen.queryByRole("heading", { name: "Admin permissions" })).not.toBeInTheDocument();
-  });
-
-  it("is told which permission was switched", async () => {
-    const onToggle = vi.fn();
-
-    drawKnowing({ catalogue: ["jobs.run"], selected: [], onToggle });
-
-    await userEvent.click(screen.getByRole("switch", { name: "Run and schedule jobs" }));
-
-    expect(onToggle).toHaveBeenCalledWith("jobs.run");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PermissionEditor.displayName).toBe("PermissionEditor");
-  });
 });

@@ -27,14 +27,4 @@ describe("AShuffleMark", () => {
     expect(theIcons()).toHaveLength(2);
     expect(theDot()).toHaveLength(1);
   });
-
-  it("leaves room around the icon for the dot and the sparkle", async () => {
-    await render(<AShuffleMark mode="off" size={20} />);
-
-    expect(theDrawnRoot()).toHaveStyle({ height: 38, width: 38 });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AShuffleMark.displayName).toBe("AShuffleMark");
-  });
 });

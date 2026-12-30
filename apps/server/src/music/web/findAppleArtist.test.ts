@@ -66,14 +66,6 @@ describe("findAppleArtist", () => {
     expect(await findAppleArtist(web, "Someone & the Others", true)).toBeNull();
   });
 
-  it("finds nobody where no name matches", async () => {
-    const web = aWebThatAnswers({
-      "itunes.apple.com/search": { results: [{ artistId: 1, artistName: "Someone Else" }] },
-    });
-
-    expect(await findAppleArtist(web, "Sleep Token")).toBeNull();
-  });
-
   it("finds nobody where the catalogue does not answer", async () => {
     expect(await findAppleArtist(aWebThatAnswers({}), "Sleep Token")).toBeNull();
   });

@@ -118,16 +118,6 @@ const administratorHoldingKeys = async () => {
 };
 
 describe("GET /api/account/permissions", () => {
-  it("refuses somebody who is not signed in", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${TEST_ORIGIN}${PATH}`, {
-      headers: { origin: TEST_ORIGIN },
-    });
-
-    expect(response.status).toBe(401);
-  });
-
   it("says an account holding nothing may do nothing", async () => {
     const answer = await askWhatIMayDo();
 

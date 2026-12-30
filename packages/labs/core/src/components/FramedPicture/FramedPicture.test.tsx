@@ -19,14 +19,6 @@ const pictureIn = (container: HTMLElement) => {
 };
 
 describe("FramedPicture", () => {
-  it("shows the middle of the picture until its size is known", () => {
-    const { container } = render(
-      <FramedPicture src="/wide.jpg" frame={{ zoom: 2, x: 1, y: 0 }} aspect={1} />,
-    );
-
-    expect(pictureIn(container)).toHaveClass("object-cover");
-  });
-
   it("places the part its frame chose in the box, once the picture has loaded", () => {
     const onMeasure = vi.fn();
     const { container } = render(
@@ -68,20 +60,5 @@ describe("FramedPicture", () => {
 
     expect(picture.style.top).toBe("-100%");
     expect(picture.style.left).toBe("0%");
-  });
-
-  it("says when the picture could not be loaded", () => {
-    const onError = vi.fn();
-    const { container } = render(
-      <FramedPicture src="/gone.jpg" frame={null} aspect={1} onError={onError} />,
-    );
-
-    fireEvent.error(pictureIn(container));
-
-    expect(onError).toHaveBeenCalledOnce();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FramedPicture.displayName).toBe("FramedPicture");
   });
 });

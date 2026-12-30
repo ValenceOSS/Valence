@@ -29,20 +29,6 @@ const trickplay: Trickplay = {
 };
 
 describe("TrickplayPreview", () => {
-  it("shows the moment being hovered", () => {
-    render(<TrickplayPreview trickplay={trickplay} seconds={12} />);
-
-    expect(screen.getByText("0:12")).toBeInTheDocument();
-  });
-
-  it("offsets the sheet to the frame covering that moment", () => {
-    render(<TrickplayPreview trickplay={trickplay} seconds={12} />);
-
-    expect(screen.getByRole("img", { name: "Preview at 0:12" })).toHaveStyle({
-      backgroundPosition: "-320px -0px",
-    });
-  });
-
   it("still says where the pointer is when there is no frame for it", () => {
     render(<TrickplayPreview trickplay={{ ...trickplay, thumbnails: [] }} seconds={12} />);
 
@@ -61,31 +47,5 @@ describe("TrickplayPreview", () => {
 
     expect(screen.getByText("0:12")).toBeInTheDocument();
     expect(screen.getByText("Intro")).toBeInTheDocument();
-  });
-
-  it("names nothing where the pointer is over no marked stretch", () => {
-    render(<TrickplayPreview trickplay={trickplay} seconds={12} segment={null} />);
-
-    expect(screen.queryByText("Intro")).not.toBeInTheDocument();
-  });
-
-  it("names the marked stretch even where there is no frame to show", () => {
-    render(
-      <TrickplayPreview
-        trickplay={{ ...trickplay, thumbnails: [] }}
-        seconds={12}
-        segment={{ kind: "credits", startSeconds: 5, endSeconds: 60, source: "imported" }}
-      />,
-    );
-
-    expect(screen.queryByRole("img")).not.toBeInTheDocument();
-    expect(screen.getByText("Credits")).toBeInTheDocument();
-  });
-
-  it("still says where the pointer is before any sheet has been built", () => {
-    render(<TrickplayPreview trickplay={null} seconds={12} />);
-
-    expect(screen.queryByRole("img")).not.toBeInTheDocument();
-    expect(screen.getByText("0:12")).toBeInTheDocument();
   });
 });

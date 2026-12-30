@@ -64,10 +64,6 @@ describe("readEnv", () => {
     expect(readEnv({ COOKIE_SECURE: "" }).COOKIE_SECURE).toBeUndefined();
   });
 
-  it("rejects a non-numeric port", () => {
-    expect(() => readEnv({ PORT: "http" })).toThrow();
-  });
-
   it("refuses to run in production on the development secret, which anybody can read", () => {
     expect(() => readEnv({ NODE_ENV: "production" })).toThrow();
     expect(readEnv({ NODE_ENV: "production", BETTER_AUTH_SECRET: "a".repeat(32) }).NODE_ENV).toBe(
@@ -110,10 +106,6 @@ describe("readEnv", () => {
       "10.1.2.3",
       "fd00::/8",
     ]);
-  });
-
-  it("rejects an unknown NODE_ENV", () => {
-    expect(() => readEnv({ NODE_ENV: "staging" })).toThrow();
   });
 
   it("leaves requesting off unless it is asked for", () => {

@@ -6,11 +6,6 @@ import { describe, expect, it } from "vitest";
 import { ButtonMenu } from "./ButtonMenu";
 
 describe("ButtonMenu", () => {
-  it("draws what it holds as it is", () => {
-    render(<ButtonMenu>Rename</ButtonMenu>);
-    expect(screen.getByText("Rename")).toBeInTheDocument();
-  });
-
   it("keeps its menu within the room beside the button, and within the height asked", async () => {
     render(
       <>

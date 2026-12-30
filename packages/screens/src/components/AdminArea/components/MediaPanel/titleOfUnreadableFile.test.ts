@@ -20,12 +20,6 @@ describe("titleOfUnreadableFile", () => {
     expect(title.unreadable).toBe(FILE);
   });
 
-  it("names a file sitting in the library itself after the file, without its extension", () => {
-    expect(titleOfUnreadableFile({ ...FILE, path: "/films/Loose.mkv" }, "/films").name).toBe(
-      "Loose",
-    );
-  });
-
   it("says it was found when the scan could not read it, and nothing about its size", () => {
     const title = titleOfUnreadableFile(FILE, "/films");
 

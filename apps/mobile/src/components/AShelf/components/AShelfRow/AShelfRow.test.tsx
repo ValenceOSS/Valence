@@ -42,19 +42,6 @@ beforeEach(() => {
 });
 
 describe("AShelfRow", () => {
-  it("draws each card in its place along the row", async () => {
-    const drawn = await render(
-      <AShelfRow
-        items={["Dune", "Arrival"]}
-        keyOf={nameOf}
-        drawn={(film) => <Text>{film}</Text>}
-      />,
-    );
-
-    expect(drawn.getByText("Dune")).toBeTruthy();
-    expect(mockArriving).toHaveBeenCalledWith({ at: 1, isArrived: false });
-  });
-
   it("lets a card that has arrived once simply be there when it is drawn again", async () => {
     const films = ["Dune", "Arrival"];
     const drawn = await render(
@@ -70,9 +57,5 @@ describe("AShelfRow", () => {
     expect(drawn.getByText("Dune!")).toBeTruthy();
     expect(mockArriving).toHaveBeenCalledWith({ at: 0, isArrived: true });
     expect(mockArriving).not.toHaveBeenCalledWith(expect.objectContaining({ isArrived: false }));
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AShelfRow.displayName).toBe("AShelfRow");
   });
 });

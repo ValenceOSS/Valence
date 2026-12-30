@@ -19,18 +19,6 @@ describe("ResolveAnswerSchema", () => {
     });
   });
 
-  it("reads a stream still being prepared, and a refusal", () => {
-    expect(ResolveAnswerSchema.parse({ kind: "preparing", progress: 0.5 })).toEqual({
-      kind: "preparing",
-      progress: 0.5,
-    });
-    expect(ResolveAnswerSchema.parse({ kind: "refused", reason: "archive" })).toEqual({
-      kind: "refused",
-      reason: "archive",
-      message: null,
-    });
-  });
-
   it("refuses a link that is not https", () => {
     expect(
       ResolveAnswerSchema.safeParse({

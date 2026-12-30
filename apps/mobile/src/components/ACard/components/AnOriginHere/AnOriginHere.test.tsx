@@ -23,8 +23,4 @@ describe("AnOriginHere", () => {
 
     expect(drawn.getByText("told")).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AnOriginHere.displayName).toBe("AnOriginHere");
-  });
 });

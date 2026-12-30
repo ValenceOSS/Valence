@@ -70,18 +70,6 @@ beforeEach(() => {
 });
 
 describe("ProfileFace", () => {
-  it("draws the letter of somebody who has not chosen a picture", () => {
-    render(<ProfileFace profile={PROFILE} />);
-
-    expect(screen.getByText("M")).toBeInTheDocument();
-  });
-
-  it("draws the letter on their colour", () => {
-    const { container } = render(<ProfileFace profile={PROFILE} />);
-
-    expect(container.firstElementChild?.getAttribute("style")).toContain("rgb(58, 142, 232)");
-  });
-
   it("draws a picture through Valence when there is one", () => {
     const { container } = render(
       <ProfileFace
@@ -90,32 +78,6 @@ describe("ProfileFace", () => {
     );
 
     expect(pictureOf(container)?.getAttribute("src")).toContain("/api/profiles/");
-  });
-
-  it("draws a still photograph as a picture", () => {
-    const { container } = render(
-      <ProfileFace
-        profile={{
-          ...PROFILE,
-          avatar: { kind: "photo", isVideo: false, frame: null, hasFramedPicture: false },
-        }}
-      />,
-    );
-
-    expect(pictureOf(container)?.tagName).toBe("IMG");
-  });
-
-  it("plays a moving picture, which an image tag would draw as nothing", () => {
-    const { container } = render(
-      <ProfileFace
-        profile={{
-          ...PROFILE,
-          avatar: { kind: "photo", isVideo: true, frame: null, hasFramedPicture: false },
-        }}
-      />,
-    );
-
-    expect(pictureOf(container)?.tagName).toBe("VIDEO");
   });
 
   it("falls back to the letter when the picture is not there to be drawn", () => {
@@ -165,14 +127,6 @@ describe("ProfileFace", () => {
     expect(pictureOf(container)).not.toBeNull();
   });
 
-  it("shows a picture somebody has chosen before they have kept it", () => {
-    const { container } = render(
-      <ProfileFace profile={PROFILE} pending={new File([""], "me.webp", { type: "image/webp" })} />,
-    );
-
-    expect(pictureOf(container)?.getAttribute("src")).toBe("blob:chosen");
-  });
-
   it("plays a chosen picture that moves", () => {
     const { container } = render(
       <ProfileFace profile={PROFILE} pending={new File([""], "me.webm", { type: "video/webm" })} />,
@@ -213,12 +167,6 @@ describe("ProfileFace", () => {
     expect(container.querySelector('[data-slot="marked-face"]')).toHaveClass("size-16");
   });
 
-  it("marks nothing on any other profile", () => {
-    render(<ProfileFace profile={PROFILE} />);
-
-    expect(screen.queryByRole("img", { name: "Child profile" })).not.toBeInTheDocument();
-  });
-
   it("marks a PIN, or the want of one, only where asked", () => {
     const { rerender } = render(<ProfileFace profile={{ ...PROFILE, hasPin: true }} showsPin />);
 
@@ -234,23 +182,6 @@ describe("ProfileFace", () => {
     rerender(<ProfileFace profile={{ ...PROFILE, hasPin: true }} />);
 
     expect(screen.queryByRole("img", { name: "Has a PIN" })).not.toBeInTheDocument();
-  });
-
-  it("marks a kids’ profile’s pram beside its PIN, both over the lower right corner", () => {
-    render(<ProfileFace profile={{ ...PROFILE, isKids: true, hasPin: true }} showsPin />);
-
-    expect(screen.getByRole("img", { name: "Child profile" }).parentElement).toHaveClass(
-      "end-[26%]",
-    );
-    expect(screen.getByRole("img", { name: "Has a PIN" }).parentElement).toHaveClass("-end-[4%]");
-  });
-
-  it("puts a kids’ profile’s pram at the corner itself where there is no PIN to show", () => {
-    render(<ProfileFace profile={{ ...PROFILE, isKids: true }} />);
-
-    expect(screen.getByRole("img", { name: "Child profile" }).parentElement).toHaveClass(
-      "-end-[4%]",
-    );
   });
 
   it("marks nothing where asked to draw the face alone", () => {

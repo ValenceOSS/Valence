@@ -70,8 +70,4 @@ describe("MetadataField", () => {
       "https://www.imdb.com/title/tt0133093/",
     );
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MetadataField.displayName).toBe("MetadataField");
-  });
 });

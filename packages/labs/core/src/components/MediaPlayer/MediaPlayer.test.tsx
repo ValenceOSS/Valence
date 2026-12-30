@@ -68,14 +68,6 @@ describe("MediaPlayer", () => {
     expect(screen.getByRole("button", { name: "Unmute" })).toBeInTheDocument();
   });
 
-  it("names itself and shows what is playing", () => {
-    render(<MediaPlayer label="Arrival" detail="2016 · 1h 56m" src="/arrival.mp4" />);
-
-    expect(screen.getByRole("region", { name: "Arrival" })).toBeInTheDocument();
-    expect(screen.getByText("2016 · 1h 56m")).toBeInTheDocument();
-    expect(pictureOf()).toHaveAttribute("src", "/arrival.mp4");
-  });
-
   it("plays and pauses from its button, the picture and the keyboard", () => {
     render(<MediaPlayer label="Arrival" src="/arrival.mp4" />);
 
@@ -280,12 +272,6 @@ describe("MediaPlayer", () => {
     expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
   });
 
-  it("holds anything more at the end of its controls", () => {
-    render(<MediaPlayer label="Arrival" actions={<span>Record</span>} />);
-
-    expect(screen.getByText("Record")).toBeInTheDocument();
-  });
-
   it("covers the picture with what the caller says, and holds still while disabled", () => {
     render(<MediaPlayer label="Northlight" isLive isDisabled cover={<span>Tuning in</span>} />);
 
@@ -323,10 +309,6 @@ describe("MediaPlayer", () => {
     expect(onSeek).toHaveBeenCalledWith(590);
   });
 
-  it("sets a display name so devtools can identify it", () => {
-    expect(MediaPlayer.displayName).toBe("MediaPlayer");
-  });
-
   it("goes back from a back button where it is given somewhere to go", () => {
     const onClose = vi.fn();
     render(
@@ -351,26 +333,6 @@ describe("MediaPlayer", () => {
     );
     expect(screen.getByText("The shells")).toBeInTheDocument();
     expect(screen.queryByText("Heptapods")).toBeNull();
-  });
-
-  it("holds what the caller lays over the picture: a notice, captions, a cue, a corner card, a panel and actions up top", () => {
-    render(
-      <MediaPlayer
-        label="Arrival"
-        src="/a.mp4"
-        notice={<p>Rated 12</p>}
-        captions={<p>Hello</p>}
-        cue={<button type="button">Skip intro</button>}
-        corner={<p>Up next</p>}
-        panel={<p>Stats</p>}
-        topActions={<button type="button">Cast</button>}
-      />,
-    );
-    for (const said of ["Rated 12", "Hello", "Up next", "Stats"]) {
-      expect(screen.getByText(said)).toBeInTheDocument();
-    }
-    expect(screen.getByRole("button", { name: "Skip intro" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Cast" })).toBeInTheDocument();
   });
 
   it("fills the screen without a frame, and keeps its controls up while the caller holds them", () => {

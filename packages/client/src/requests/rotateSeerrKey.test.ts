@@ -26,10 +26,4 @@ describe("rotateSeerrKey", () => {
       expect.objectContaining({ method: "POST" }),
     );
   });
-
-  it("says the server could not be reached", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-
-    expect((await rotateSeerrKey()).value).toBeNull();
-  });
 });

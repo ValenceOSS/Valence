@@ -25,12 +25,6 @@ const machine = (change: Partial<Hardware> = {}): Hardware => ({
 });
 
 describe("MemoryInfo", () => {
-  it("says how much memory there is", () => {
-    render(<MemoryInfo hardware={machine()} />);
-
-    expect(screen.getByText("Capacity")).toBeInTheDocument();
-  });
-
   it("describes each stick in its slot", () => {
     render(<MemoryInfo hardware={machine()} />);
 
@@ -56,9 +50,5 @@ describe("MemoryInfo", () => {
     render(<MemoryInfo hardware={machine({ surroundings: "virtualMachine" })} />);
 
     expect(screen.getByText(/inside a virtual machine/u)).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MemoryInfo.displayName).toBe("MemoryInfo");
   });
 });

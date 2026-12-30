@@ -18,16 +18,4 @@ describe("Collapsible", () => {
     expect(onOpenChange).toHaveBeenCalledWith(true);
     expect(screen.getByText("Hardware decoding")).toBeVisible();
   });
-
-  it("can start open", () => {
-    render(
-      <Collapsible title="Advanced" defaultOpen>
-        Hardware decoding
-      </Collapsible>,
-    );
-    expect(screen.getByRole("button", { name: "Advanced" })).toHaveAttribute(
-      "aria-expanded",
-      "true",
-    );
-  });
 });

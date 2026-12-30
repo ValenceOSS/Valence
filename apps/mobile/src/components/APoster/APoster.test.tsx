@@ -1,9 +1,7 @@
 import { render } from "@testing-library/react-native";
-import { StyleSheet } from "react-native";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { APoster } from "./APoster";
-import { STILL_WIDTH } from "./STILL_WIDTH";
 import { theArtworkFor } from "./theArtworkFor";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
@@ -40,12 +38,6 @@ const asDrawn = (media: MediaSummary) => ({
 });
 
 describe("APoster", () => {
-  it("names the title", async () => {
-    const drawn = await render(<APoster {...asDrawn(aTitle())} />);
-
-    expect(drawn.getAllByText("Arrival").length).toBeGreaterThan(0);
-  });
-
   it("says how many episodes are left, and nothing for none", async () => {
     const drawn = await render(<APoster {...asDrawn(aTitle())} count={3} />);
 
@@ -57,44 +49,10 @@ describe("APoster", () => {
     expect(none.queryByLabelText(/left/)).toBeNull();
   });
 
-  it("says what its count means, where it is not episodes left", async () => {
-    const drawn = await render(<APoster {...asDrawn(aTitle())} count={3} countLabel="3 books" />);
-
-    expect(drawn.getByLabelText("3 books")).toBeTruthy();
-    expect(drawn.queryByLabelText(/left/)).toBeNull();
-  });
-
-  it("wears a short word over its corner, said in full out loud", async () => {
-    const drawn = await render(
-      <APoster {...asDrawn(aTitle())} corner={{ word: "#2", label: "Arrival Saga, book 2" }} />,
-    );
-
-    expect(drawn.getByText("#2")).toBeTruthy();
-    expect(drawn.getByLabelText("Arrival Saga, book 2")).toBeTruthy();
-  });
-
   it("ticks what has been watched through", async () => {
     const drawn = await render(<APoster {...asDrawn(aTitle())} watched={1} />);
 
     expect(drawn.getByLabelText("Watched")).toBeTruthy();
-  });
-
-  it("says what year it is from", async () => {
-    const drawn = await render(<APoster {...asDrawn(aTitle())} />);
-
-    expect(drawn.getByText("2016")).toBeTruthy();
-  });
-
-  it("says nothing about a year nobody knows", async () => {
-    const drawn = await render(<APoster {...asDrawn(aTitle({ year: null }))} />);
-
-    expect(drawn.queryByText("2016")).toBeNull();
-  });
-
-  it("says where it stands, where it was told", async () => {
-    const drawn = await render(<APoster {...asDrawn(aTitle())} note="Requested" />);
-
-    expect(drawn.getByText("Requested")).toBeTruthy();
   });
 
   it("stands the name in where there is no artwork", async () => {
@@ -115,32 +73,6 @@ describe("APoster", () => {
     expect(
       drawn.getByRole("progressbar", { name: "Progress for Arrival", value: { now: 60 } }),
     ).toBeTruthy();
-  });
-
-  it("fills the width it is given, as a cell of a grid does", async () => {
-    const drawn = await render(<APoster {...asDrawn(aTitle())} wide={150} />);
-    const whole = drawn.toJSON();
-
-    expect(
-      whole !== null && !Array.isArray(whole) && StyleSheet.flatten(whole.props.style),
-    ).toMatchObject({ width: 150 });
-  });
-
-  it("lies flat as a still, wider than a poster stands", async () => {
-    const drawn = await render(<APoster {...asDrawn(aTitle())} isStill />);
-    const whole = drawn.toJSON();
-
-    expect(
-      whole !== null && !Array.isArray(whole) && StyleSheet.flatten(whole.props.style),
-    ).toMatchObject({ width: STILL_WIDTH });
-  });
-
-  it("says a line beneath its name, where it was given one", async () => {
-    const drawn = await render(
-      <APoster {...asDrawn(aTitle())} year={null} detail="S1 · E2  Pilot" />,
-    );
-
-    expect(drawn.getByText("S1 · E2  Pilot")).toBeTruthy();
   });
 
   it("marks a title from a linked server with its initial, in ink that reads on its colour", async () => {

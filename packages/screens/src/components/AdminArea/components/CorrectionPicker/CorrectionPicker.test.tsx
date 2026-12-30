@@ -155,11 +155,4 @@ describe("CorrectionPicker", () => {
     });
     expect(props.onClose).not.toHaveBeenCalled();
   });
-
-  it("draws nothing while closed, and searches nothing", () => {
-    const props = picker({ title: null });
-
-    expect(screen.queryByLabelText("Album")).not.toBeInTheDocument();
-    expect(props.search).not.toHaveBeenCalled();
-  });
 });

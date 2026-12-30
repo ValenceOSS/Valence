@@ -103,8 +103,4 @@ describe("ContinueReading", () => {
 
     expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ id: IDS["a"] }));
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ContinueReading.displayName).toBe("ContinueReading");
-  });
 });

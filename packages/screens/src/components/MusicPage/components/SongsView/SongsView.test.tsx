@@ -100,8 +100,4 @@ describe("SongsView", () => {
 
     expect(await screen.findByText("The songs could not be read.")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SongsView.displayName).toBe("SongsView");
-  });
 });

@@ -85,8 +85,4 @@ describe("AccountFace", () => {
 
     expect(screen.getByText("M")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AccountFace.displayName).toBe("AccountFace");
-  });
 });

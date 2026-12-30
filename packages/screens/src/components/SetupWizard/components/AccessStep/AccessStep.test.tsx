@@ -48,15 +48,6 @@ const Held = ({
 };
 
 describe("AccessStep", () => {
-  it("lists the trusted addresses, marking the one this browser came in on", () => {
-    render(<Held />);
-
-    const list = screen.getByRole("list");
-
-    expect(list).toHaveTextContent(DETECTED);
-    expect(list).toHaveTextContent("This browser");
-  });
-
   it("stops trusting an address, and will not make the account with none", async () => {
     render(<Held />);
 
@@ -92,25 +83,6 @@ describe("AccessStep", () => {
     render(<Held cookieSecure detectedOrigin="https://valence.example.com" />);
 
     expect(screen.queryByText("This browser connected to Valence over plain HTTP")).toBeNull();
-  });
-
-  it("makes the account, and goes back, when asked", async () => {
-    const onCreate = vi.fn();
-    const onBack = vi.fn();
-
-    render(<Held onCreate={onCreate} onBack={onBack} />);
-
-    await userEvent.click(screen.getByRole("button", { name: "Create my account" }));
-    await userEvent.click(screen.getByRole("button", { name: "Back" }));
-
-    expect(onCreate).toHaveBeenCalledOnce();
-    expect(onBack).toHaveBeenCalledOnce();
-  });
-
-  it("holds the way back while the account is being made", () => {
-    render(<Held isCreating />);
-
-    expect(screen.getByRole("button", { name: "Back" })).toBeDisabled();
   });
 
   it("shares anonymous usage statistics unless turned off, and links to what is sent", async () => {

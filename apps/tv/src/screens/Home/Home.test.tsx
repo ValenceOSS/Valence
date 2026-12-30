@@ -9,7 +9,6 @@ import { profileQueries } from "@ValenceClient/query/profileQueries";
 import { useHomeRows } from "@ValenceClient/library/useHomeRows";
 import { useKidsHomeRows } from "@ValenceClient/library/useKidsHomeRows";
 import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
-import { UNDER_THE_BAR } from "@ValenceTv/theme/UNDER_THE_BAR";
 import { putOnTheTopShelf } from "@ValenceTv/platform/putOnTheTopShelf";
 import { putOnWatchNext } from "@ValenceTv/platform/putOnWatchNext";
 import { Home } from "@ValenceTv/screens/Home/Home";
@@ -44,8 +43,6 @@ jest.mock("@ValenceTv/platform/putOnTheTopShelf", () => ({ putOnTheTopShelf: jes
 jest.mock("@ValenceTv/platform/putOnWatchNext", () => ({ putOnWatchNext: jest.fn() }));
 
 const WidthSchema = z.object({ width: z.number() });
-
-const PaddedSchema = z.object({ paddingTop: z.number() });
 
 const SourceSchema = z.array(z.object({ uri: z.string() }));
 
@@ -417,17 +414,6 @@ describe("Home", () => {
       const drawn = await drawHome({ cache });
 
       expect(drawn.getByText(/Featuring/)).toBeTruthy();
-    });
-
-    it("starts its shelves beneath the bar, with nothing above them", async () => {
-      const drawn = await drawHome();
-      const padded = (drawn.root?.queryAll(() => true) ?? []).some(
-        (node) =>
-          PaddedSchema.safeParse(StyleSheet.flatten(node.props.contentContainerStyle)).data
-            ?.paddingTop === UNDER_THE_BAR,
-      );
-
-      expect(padded).toBe(true);
     });
 
     it("still lets the remote move from shelf to shelf, carrying on from the first", async () => {

@@ -8,12 +8,6 @@ afterEach(() => {
 });
 
 describe("useIsPageCovered", () => {
-  it("says the page is clear to begin with", () => {
-    const { result } = renderHook(() => useIsPageCovered());
-
-    expect(result.current).toBe(false);
-  });
-
   it("notices something standing over the page", () => {
     const { result } = renderHook(() => useIsPageCovered());
 

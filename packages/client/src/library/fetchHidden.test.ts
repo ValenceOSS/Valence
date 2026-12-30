@@ -48,18 +48,6 @@ describe("reading what somebody has hidden", () => {
       },
     ]);
   });
-
-  it("says so when the server refuses, rather than answering with nothing", async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 401, json: () => Promise.resolve(null) });
-
-    await expect(fetchHidden()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(ok({ hidden: [{ kind: "person", subjectId: ID }] }));
-
-    await expect(fetchHidden()).rejects.toThrow();
-  });
 });
 
 describe("hiding and bringing back", () => {

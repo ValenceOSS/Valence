@@ -40,15 +40,6 @@ const aReport = (lines: { atMs: number; level: string; source: string; message: 
 });
 
 describe("createTranscoderIntake", () => {
-  it("takes a line the media service reported", () => {
-    const spy = createSpy();
-    const intake = createTranscoderIntake(spy.logger);
-
-    intake.take(aReport([{ atMs: 10, level: "error", source: "transcode", message: "failed" }]));
-
-    expect(spy.written).toHaveLength(1);
-  });
-
   it("marks it as coming from the media service", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
@@ -124,15 +115,6 @@ describe("createTranscoderIntake", () => {
     const intake = createTranscoderIntake(spy.logger);
 
     intake.take({ resources: { systemCpuPercent: 12 } });
-
-    expect(spy.written).toStrictEqual([]);
-  });
-
-  it("ignores a reading it cannot read rather than throwing on the relay", () => {
-    const spy = createSpy();
-    const intake = createTranscoderIntake(spy.logger);
-
-    intake.take({ logs: "not a list" });
 
     expect(spy.written).toStrictEqual([]);
   });

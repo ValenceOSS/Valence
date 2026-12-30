@@ -12,8 +12,4 @@ describe("DialogCompanionDemo", () => {
 
     expect(await screen.findByText("The character they play")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DialogCompanionDemo.displayName).toBe("DialogCompanionDemo");
-  });
 });

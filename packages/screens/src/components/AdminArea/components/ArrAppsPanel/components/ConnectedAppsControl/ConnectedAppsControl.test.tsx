@@ -65,8 +65,4 @@ describe("ConnectedAppsControl", () => {
     });
     expect(toggle).toHaveAttribute("aria-checked", "false");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ConnectedAppsControl.displayName).toBe("ConnectedAppsControl");
-  });
 });

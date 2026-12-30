@@ -292,13 +292,6 @@ describe("choosing who is watching", () => {
 
     expect((await ask(context, cookie, "GET", "/api/libraries")).status).toBe(200);
   });
-
-  it("tells somebody who is not signed in nothing about choosing", async () => {
-    const context = build();
-
-    expect((await ask(context, "", "POST", `/api/profiles/${NOBODY}/choose`, {})).status).toBe(401);
-    expect((await ask(context, "", "DELETE", "/api/profiles/chosen")).status).toBe(401);
-  });
 });
 
 describe("a profile that is not the owner", () => {

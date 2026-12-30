@@ -157,8 +157,4 @@ describe("PlaylistsView", () => {
     expect(await screen.findByRole("dialog", { name: "New smart playlist" })).toBeInTheDocument();
     held.hasSmart = false;
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PlaylistsView.displayName).toBe("PlaylistsView");
-  });
 });

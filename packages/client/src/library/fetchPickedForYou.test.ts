@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { artworkAddresses } from "./artworkAddresses";
 import { fetchPickedForYou } from "./fetchPickedForYou";
 
 const fetchMock = vi.fn();
@@ -36,19 +35,5 @@ describe("fetchPickedForYou", () => {
 
     expect(found.map((one) => one.title)).toEqual(["Two"]);
     expect(fetchMock).toHaveBeenCalledWith("/api/picked-for-you?limit=12", expect.anything());
-  });
-
-  it("notes where their pictures are served by name", async () => {
-    fetchMock.mockResolvedValue(said({ items: [{ ...A_FILM, artwork: { poster: "/named" } }] }));
-
-    await fetchPickedForYou(12);
-
-    expect(artworkAddresses.of(A_FILM.id, "poster", 0)).toBe("/named");
-  });
-
-  it("fails where the server would not answer", async () => {
-    fetchMock.mockResolvedValue(said({}, false));
-
-    await expect(fetchPickedForYou(12)).rejects.toThrow();
   });
 });

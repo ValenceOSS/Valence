@@ -61,8 +61,4 @@ describe("TitleCollections", () => {
 
     expect(await screen.findByText("It isn’t in a collection yet.")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TitleCollections.displayName).toBe("TitleCollections");
-  });
 });

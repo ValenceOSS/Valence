@@ -135,8 +135,4 @@ describe("FollowAllDialog", () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Follow/ })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FollowAllDialog.displayName).toBe("FollowAllDialog");
-  });
 });

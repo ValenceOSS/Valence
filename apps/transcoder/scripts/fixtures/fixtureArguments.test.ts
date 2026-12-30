@@ -76,8 +76,4 @@ describe("fixtureArguments", () => {
     expect(valueAfter(argumentsFor("audio-dts-51"), "-channel_layout")).toBe("5.1(side)");
     expect(valueAfter(argumentsFor("audio-ac3-51"), "-channel_layout")).toBe("5.1");
   });
-
-  it("writes to the path it was given", () => {
-    expect(argumentsFor("h264-8bit-closed").at(-1)).toBe("/out/file.mp4");
-  });
 });

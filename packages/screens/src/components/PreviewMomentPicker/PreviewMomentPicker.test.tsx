@@ -224,8 +224,4 @@ describe("PreviewMomentPicker", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("That is past the end of the film.");
     expect(onClose).not.toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PreviewMomentPicker.displayName).toBe("PreviewMomentPicker");
-  });
 });

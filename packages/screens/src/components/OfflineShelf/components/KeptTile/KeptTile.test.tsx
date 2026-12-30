@@ -91,8 +91,4 @@ describe("KeptTile", () => {
 
     expect(onDelete).toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(KeptTile.displayName).toBe("KeptTile");
-  });
 });

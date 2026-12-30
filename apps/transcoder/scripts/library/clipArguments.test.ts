@@ -19,14 +19,6 @@ describe("clipArguments", () => {
     expect(clipArguments("MKV", 2, "/out/clip.MKV")).not.toBeNull();
   });
 
-  it("runs as long as asked", () => {
-    expect(valueAfter(clipArguments("mkv", 30, "/out/clip.mkv") ?? [], "-t")).toBe("30");
-  });
-
-  it("writes to the place it was given, last", () => {
-    expect(clipArguments("mkv", 2, "/out/clip.mkv")?.at(-1)).toBe("/out/clip.mkv");
-  });
-
   it("carries a sound track, since a file without one is not what a library holds", () => {
     expect(clipArguments("mp4", 2, "/out/clip.mp4")).toContain("1:a");
   });

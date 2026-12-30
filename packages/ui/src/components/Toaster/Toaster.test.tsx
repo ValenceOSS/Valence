@@ -43,8 +43,4 @@ describe("Toaster", () => {
 
     expect(await screen.findByText("For the player")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(Toaster.displayName).toBe("Toaster");
-  });
 });

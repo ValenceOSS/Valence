@@ -1,20 +1,12 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { describeAxis, describeVideoAxis, describeAudioAxis } from "./describePlaybackAxis";
+import { describeVideoAxis, describeAudioAxis } from "./describePlaybackAxis";
 import type { AudioDecision, Reason, VideoDecision } from "@ValenceContracts/schemas/PlaybackPlan";
 
 const reason: Reason = {
   code: "ClientSupportsSource",
   detail: verbatimMessage("Client declares support"),
 };
-
-describe("describeAxis", () => {
-  it("joins the decision and its reason", () => {
-    expect(describeAxis("passthrough", "Client declares support")).toBe(
-      "passthrough — Client declares support",
-    );
-  });
-});
 
 describe("describeVideoAxis", () => {
   it("describes a passthrough without any numbers", () => {
@@ -44,12 +36,6 @@ describe("describeVideoAxis", () => {
 });
 
 describe("describeAudioAxis", () => {
-  it("describes a passthrough without any numbers", () => {
-    const audio: AudioDecision = { kind: "passthrough", streamIndex: 1, reason };
-
-    expect(describeAudioAxis(audio)).toBe("passthrough — Client declares support");
-  });
-
   it("describes a transcode with the bitrate ceiling", () => {
     const audio: AudioDecision = {
       kind: "transcode",

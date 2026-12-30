@@ -14,32 +14,10 @@ const ROW = {
 const CARRY_ON = { label: "Resume from 22:00", fraction: 0.4, onPlay: vi.fn() };
 
 describe("HistoryRow", () => {
-  it("names it, with the episode under it, when, and how far through it is", () => {
-    render(<HistoryRow {...ROW} carryOn={CARRY_ON} onForget={vi.fn()} />);
-
-    expect(screen.getByText("Severance")).toBeInTheDocument();
-    expect(screen.getByText("Pilot")).toBeInTheDocument();
-    expect(screen.getByText("Yesterday · 42 min watched")).toBeInTheDocument();
-  });
-
   it("offers no Start again for something not left part way", () => {
     render(<HistoryRow {...ROW} carryOn={{ ...CARRY_ON, fraction: null }} onForget={vi.fn()} />);
 
     expect(screen.queryByRole("button", { name: "Start again" })).toBeNull();
-  });
-
-  it("draws Play the same size as Resume, so the rows line up", () => {
-    render(
-      <>
-        <HistoryRow {...ROW} carryOn={{ ...CARRY_ON, label: "Play" }} onForget={vi.fn()} />
-        <HistoryRow {...ROW} carryOn={{ ...CARRY_ON, onStartAgain: vi.fn() }} onForget={vi.fn()} />
-      </>,
-    );
-
-    expect(screen.getByRole("button", { name: "Play40% watched" })).toHaveAttribute(
-      "data-size",
-      screen.getByRole("button", { name: /Resume from 22:00/u }).getAttribute("data-size") ?? "",
-    );
   });
 
   it("carries on with it, starts it again, or removes it", async () => {
@@ -62,16 +40,5 @@ describe("HistoryRow", () => {
     expect(onAction).toHaveBeenCalled();
     expect(onStartAgain).toHaveBeenCalled();
     expect(onForget).toHaveBeenCalled();
-  });
-
-  it("says it is finished on a badge of its own", () => {
-    render(<HistoryRow {...ROW} isFinished carryOn={null} onForget={vi.fn()} />);
-
-    expect(screen.getByText("Finished")).toBeInTheDocument();
-    expect(screen.getByText("Yesterday · 42 min watched")).not.toHaveTextContent("Finished");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(HistoryRow.displayName).toBe("HistoryRow");
   });
 });

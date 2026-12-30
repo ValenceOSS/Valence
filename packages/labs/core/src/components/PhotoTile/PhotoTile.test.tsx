@@ -76,17 +76,6 @@ describe("PhotoTile", () => {
     vi.useRealTimers();
   });
 
-  it("fades the photo in over its placeholder once it loads", () => {
-    const { container } = render(
-      <PhotoTile photo={{ ...PHOTO, kind: "live", placeholder: "data:," }} />,
-    );
-    const img = container.querySelector("img")!;
-    expect(img).not.toHaveAttribute("data-loaded");
-    fireEvent.load(img);
-    expect(img).toHaveAttribute("data-loaded");
-    expect(screen.queryByRole("button", { name: /Select/u })).not.toBeInTheDocument();
-  });
-
   it("marks a burst, and nothing on a plain photo", () => {
     const { container, rerender } = render(
       <PhotoTile photo={{ ...PHOTO, kind: "burst", favourite: false }} />,

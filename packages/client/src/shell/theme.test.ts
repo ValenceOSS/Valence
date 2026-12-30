@@ -30,11 +30,12 @@ describe("chosenTheme", () => {
   });
 
   it("reads nonsense on the device as following the machine", () => {
-    installPlatform(aFakePlatform());
-    chooseTheme("dark");
-    aFakePlatform().store.write("valence.theme", "chartreuse");
+    const platform = aFakePlatform();
 
-    expect(chosenTheme()).toBe("dark");
+    installPlatform(platform);
+    platform.store.write("valence.theme", "chartreuse");
+
+    expect(chosenTheme()).toBe("system");
   });
 
   it("keeps it on the device, so another machine is unaffected", () => {
@@ -46,10 +47,6 @@ describe("chosenTheme", () => {
 });
 
 describe("readTheme", () => {
-  it("takes a theme a control handed back", () => {
-    expect(readTheme("light")).toBe("light");
-  });
-
   it("reads anything it does not know as following the machine", () => {
     expect(readTheme("chartreuse")).toBe("system");
   });

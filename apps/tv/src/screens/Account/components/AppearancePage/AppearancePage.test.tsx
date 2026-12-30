@@ -151,8 +151,4 @@ describe("AppearancePage", () => {
       drawn.queryByText("The layout turns to suit this language the next time Valence opens."),
     ).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AppearancePage.displayName).toBe("AppearancePage");
-  });
 });

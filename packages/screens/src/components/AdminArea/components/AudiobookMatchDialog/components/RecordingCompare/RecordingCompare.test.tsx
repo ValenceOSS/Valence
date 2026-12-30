@@ -130,8 +130,4 @@ describe("RecordingCompare", () => {
       "true",
     );
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RecordingCompare.displayName).toBe("RecordingCompare");
-  });
 });

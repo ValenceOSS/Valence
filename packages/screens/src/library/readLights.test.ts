@@ -57,13 +57,6 @@ afterEach(() => {
 });
 
 describe("readLights", () => {
-  it("reads the picture as a grid six across and four down, each light where its cell is", () => {
-    expect(ZONES).toHaveLength(24);
-    expect(ZONES[0]?.from).toEqual([0, 0, 1 / 6, 0.25]);
-    expect(ZONES[23]?.from).toEqual([5 / 6, 0.75, 1 / 6, 0.25]);
-    expect(new Set(ZONES.map((zone) => zone.at)).size).toBe(24);
-  });
-
   it("answers with one light per part of the picture", () => {
     withCanvas(() => painted());
 

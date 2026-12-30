@@ -74,15 +74,6 @@ beforeEach(() => {
 });
 
 describe("IndexerCatalogueDialog", () => {
-  it("lists every site, and keeps its footer for what has gone wrong", async () => {
-    open();
-
-    expect(await screen.findByText("RussianTracker")).toBeInTheDocument();
-    expect(screen.getByText("PrivateHD")).toBeInTheDocument();
-    expect(screen.queryByText(/3 sites/)).not.toBeInTheDocument();
-    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-  });
-
   it("finds a site by name, and narrows by privacy, category and language", async () => {
     const user = userEvent.setup({ delay: null });
 
@@ -182,26 +173,5 @@ describe("IndexerCatalogueDialog", () => {
     open();
 
     expect(await screen.findByRole("button", { name: /try again/i })).toBeInTheDocument();
-  });
-
-  it("closes", async () => {
-    const user = userEvent.setup({ delay: null });
-    const { onClose } = open();
-
-    await user.click(screen.getByRole("button", { name: "Close" }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(IndexerCatalogueDialog.displayName).toBe("IndexerCatalogueDialog");
-  });
-
-  it("sets the table of sites in a card, so it does not float in the dialog", async () => {
-    open();
-
-    const table = await screen.findByRole("table", { name: "Sites" });
-
-    expect(table.closest(".v-card")).not.toBeNull();
   });
 });

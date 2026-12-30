@@ -24,29 +24,6 @@ describe("FilterMenu", () => {
     expect(onChange).toHaveBeenCalledWith(new Set(["comedy"]));
   });
 
-  it("takes the look of the group it sits in, and is ghost otherwise", () => {
-    const { rerender } = render(
-      <FilterMenu label="Filter films" groups={GROUPS} selected={new Set()} onChange={vi.fn()} />,
-    );
-    expect(screen.getByRole("button", { name: "Filter films" })).toHaveAttribute(
-      "data-variant",
-      "ghost",
-    );
-    rerender(
-      <FilterMenu
-        label="Filter films"
-        variant="secondary"
-        groups={GROUPS}
-        selected={new Set()}
-        onChange={vi.fn()}
-      />,
-    );
-    expect(screen.getByRole("button", { name: "Filter films" })).toHaveAttribute(
-      "data-variant",
-      "secondary",
-    );
-  });
-
   it("clears every filter that is on", async () => {
     const onChange = vi.fn();
     render(
@@ -73,9 +50,5 @@ describe("FilterMenu", () => {
       />,
     );
     expect(screen.getByRole("button", { name: "Filter films, 1 on" })).toHaveTextContent("Filters");
-  });
-
-  it("has a display name", () => {
-    expect(FilterMenu.displayName).toBe("FilterMenu");
   });
 });

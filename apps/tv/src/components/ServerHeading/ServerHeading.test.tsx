@@ -74,8 +74,4 @@ describe("ServerHeading", () => {
       expect.stringContaining("/api/linked-servers/cabin/picture?v="),
     );
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ServerHeading.displayName).toBe("ServerHeading");
-  });
 });

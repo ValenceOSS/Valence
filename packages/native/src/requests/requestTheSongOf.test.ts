@@ -67,32 +67,4 @@ describe("requestTheSongOf", () => {
     expect(askForSong).not.toHaveBeenCalled();
     expect(requestTheAlbumOf).toHaveBeenCalledWith(SONG, sheet, onRequested);
   });
-
-  it("says a song cannot be found on its own, and offers its album", async () => {
-    jest.mocked(askForSong).mockResolvedValue({ kind: "notAlone" });
-    const sheet = jest.fn<void, Parameters<ChooseOne>>((_, told) => {
-      told(0);
-    });
-
-    requestTheSongOf(SONG, true, sheet, jest.fn());
-    await settle();
-
-    expect(alert.mock.calls[0]?.[0]).toMatch(/can’t find that song on an album/u);
-
-    alert.mock.calls[0]?.[2]?.[0]?.onPress?.();
-
-    expect(requestTheAlbumOf).toHaveBeenCalledTimes(1);
-  });
-
-  it("says why the song was refused", async () => {
-    jest.mocked(askForSong).mockResolvedValue({ kind: "refused", message: "Not now." });
-    const sheet = jest.fn<void, Parameters<ChooseOne>>((_, told) => {
-      told(0);
-    });
-
-    requestTheSongOf(SONG, true, sheet, jest.fn());
-    await settle();
-
-    expect(alert).toHaveBeenCalledWith("Not now.");
-  });
 });

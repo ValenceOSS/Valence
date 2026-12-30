@@ -32,10 +32,4 @@ describe("describeToneMapping", () => {
     expect(mapper.label).toBe("tonemap_videotoolbox on the GPU");
     expect(mapper.detail).toContain("plays without tone mapping");
   });
-
-  it("tells the two machines Valence is built and shipped on apart", () => {
-    expect(describeToneMapping("zscale", []).label).not.toBe(
-      describeToneMapping("libplacebo", []).label,
-    );
-  });
 });

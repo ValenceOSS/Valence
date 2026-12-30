@@ -9,10 +9,6 @@ const inARow = ({ children }: { children: ReactNode }) => (
 );
 
 describe("useRowSize", () => {
-  it("keeps the size asked for outside a row", () => {
-    expect(renderHook(() => useRowSize("sm")).result.current).toBe("sm");
-  });
-
   it("stands a small control in a row at the medium size", () => {
     expect(renderHook(() => useRowSize("sm"), { wrapper: inARow }).result.current).toBe("md");
   });

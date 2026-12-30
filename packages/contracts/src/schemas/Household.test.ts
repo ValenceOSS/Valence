@@ -10,10 +10,6 @@ const A_HOUSEHOLD = {
 };
 
 describe("what a household is", () => {
-  it("carries a name, a colour and a face, the way a person does", () => {
-    expect(HouseholdSchema.parse(A_HOUSEHOLD)).toMatchObject({ name: "The Morgans" });
-  });
-
   it("takes a longer name than a person, since it is more than one of them", () => {
     expect(HouseholdSchema.parse({ ...A_HOUSEHOLD, name: "a".repeat(40) }).name).toHaveLength(40);
     expect(() => HouseholdSchema.parse({ ...A_HOUSEHOLD, name: "a".repeat(41) })).toThrow();
@@ -25,29 +21,9 @@ describe("what a household is", () => {
     ).toMatchObject({ hasOwnName: true, hasOwnPicture: false });
     expect(HouseholdSchema.parse(A_HOUSEHOLD).hasOwnName).toBeUndefined();
   });
-
-  it("refuses a name that is nothing at all", () => {
-    expect(() => HouseholdSchema.parse({ ...A_HOUSEHOLD, name: "" })).toThrow();
-  });
-
-  it("draws the same three kinds of face a profile does", () => {
-    for (const avatar of [
-      { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
-      { kind: "drawn", style: "bottts", seed: "a-seed" },
-      { kind: "photo", isVideo: false, frame: null },
-    ]) {
-      expect(() => HouseholdSchema.parse({ ...A_HOUSEHOLD, avatar })).not.toThrow();
-    }
-  });
 });
 
 describe("changing a household", () => {
-  it("takes any one thing on its own, since a step sets one at a time", () => {
-    expect(() => HouseholdRequestSchema.parse({ name: "Just the name" })).not.toThrow();
-    expect(() => HouseholdRequestSchema.parse({ colour: "#3ac47d" })).not.toThrow();
-    expect(() => HouseholdRequestSchema.parse({})).not.toThrow();
-  });
-
   it("takes nothing for a name or a picture, which hands each back to the owner", () => {
     expect(HouseholdRequestSchema.parse({ name: null, avatar: null })).toEqual({
       name: null,

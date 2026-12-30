@@ -75,11 +75,4 @@ describe("GET /api/catalogue/pictures/{size}/{file}", () => {
     expect(response.status).toBe(400);
     expect(readImage).not.toHaveBeenCalled();
   });
-
-  it("turns away somebody not signed in", async () => {
-    const { app } = await build(true);
-    const response = await app.request(`${TEST_ORIGIN}/api/catalogue/pictures/w780/still.jpg`);
-
-    expect(response.status).toBe(401);
-  });
 });

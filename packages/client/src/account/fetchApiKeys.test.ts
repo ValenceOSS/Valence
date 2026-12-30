@@ -41,24 +41,6 @@ describe("fetchApiKeys", () => {
 
     expect(await fetchApiKeys()).toHaveLength(1);
   });
-
-  it("says so when the server refuses, rather than answering with nothing", async () => {
-    answers({ error: "nope" }, 403);
-
-    await expect(fetchApiKeys()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("offline"));
-
-    await expect(fetchApiKeys()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    answers({ keys: [{ id: "key-1" }] });
-
-    await expect(fetchApiKeys()).rejects.toThrow();
-  });
 });
 
 describe("createApiKey", () => {

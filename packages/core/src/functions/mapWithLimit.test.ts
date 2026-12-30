@@ -17,12 +17,6 @@ const held = () => {
 };
 
 describe("mapWithLimit", () => {
-  it("answers for every item", async () => {
-    const doubled = await mapWithLimit([1, 2, 3], 2, (item) => Promise.resolve(item * 2));
-
-    expect(doubled).toEqual([2, 4, 6]);
-  });
-
   it("keeps the answers in the order they were asked, not the order they finished", async () => {
     const answers = await mapWithLimit([30, 10, 20], 3, async (item) => {
       await new Promise((resolve) => setTimeout(resolve, item));

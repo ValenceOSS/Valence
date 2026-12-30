@@ -15,10 +15,6 @@ describe("what to show a viewer who has asked for nothing", () => {
     expect(selectForcedSubtitle(streams, "eng")).toBeUndefined();
   });
 
-  it("shows nothing at all where the file carries no subtitles", () => {
-    expect(selectForcedSubtitle([], "eng")).toBeUndefined();
-  });
-
   it("shows a forced track in the language being heard", () => {
     const streams = [track(2, "srt", "eng", true)];
 

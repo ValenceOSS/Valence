@@ -73,10 +73,6 @@ describe("spreadsFor", () => {
 });
 
 describe("groupHolding", () => {
-  it("finds the group a page is shown in", () => {
-    expect(groupHolding([[0, 1], [2], [3, 4]], 3)).toBe(2);
-  });
-
   it("finds a page that is the second of its pair", () => {
     expect(
       groupHolding(

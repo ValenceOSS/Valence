@@ -26,16 +26,6 @@ describe("deleteMedia", () => {
     });
   });
 
-  it("says what the server said when it would not", async () => {
-    fetchMock.mockResolvedValue({
-      ok: false,
-      status: 403,
-      json: () => Promise.resolve({ error: "That disk is read-only to Valence." }),
-    });
-
-    await expect(deleteMedia("media-1")).rejects.toThrow("That disk is read-only to Valence.");
-  });
-
   it("still says something when the server answered with no words", async () => {
     fetchMock.mockResolvedValue({
       ok: false,

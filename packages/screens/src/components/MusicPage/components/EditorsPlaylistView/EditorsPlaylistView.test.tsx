@@ -54,8 +54,4 @@ describe("EditorsPlaylistView", () => {
 
     expect(await screen.findByRole("button", { name: "Try again" })).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(EditorsPlaylistView.displayName).toBe("EditorsPlaylistView");
-  });
 });

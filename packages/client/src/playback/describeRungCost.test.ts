@@ -10,13 +10,6 @@ describe("describeRungCost", () => {
     );
   });
 
-  it("writes both as ceilings, because a rung caps rather than aims", () => {
-    const shown = describeRungCost({ maxBitrateKbps: 4500, durationSeconds: AZKABAN_SECONDS });
-
-    expect(shown.startsWith("up to ")).toBe(true);
-    expect(shown).toContain("~");
-  });
-
   it("drops to kbps where megabits would read as nought point something", () => {
     expect(describeRungCost({ maxBitrateKbps: 150, durationSeconds: AZKABAN_SECONDS })).toContain(
       "up to 150 kbps",
@@ -35,15 +28,6 @@ describe("describeRungCost", () => {
       "up to 2.5 Mbps",
     );
   });
-
-  it("scales the size with the runtime rather than quoting one figure for everything", () => {
-    const short = describeRungCost({ maxBitrateKbps: 2500, durationSeconds: 1800 });
-    const long = describeRungCost({ maxBitrateKbps: 2500, durationSeconds: 10_800 });
-
-    expect(short).not.toBe(long);
-    expect(short).toContain("MB");
-    expect(long).toContain("GB");
-  });
 });
 
 describe("describeRungCost, the original", () => {
@@ -56,19 +40,5 @@ describe("describeRungCost, the original", () => {
 
     expect(shown.startsWith("up to")).toBe(false);
     expect(shown).toBe("80.7 Mbps · ~85.9 GB");
-  });
-
-  it("still hedges the size, which is derived rather than read off the file", () => {
-    expect(
-      describeRungCost({
-        maxBitrateKbps: 80_657,
-        durationSeconds: AZKABAN_SECONDS,
-        isCeiling: false,
-      }),
-    ).toContain("~");
-  });
-
-  it("treats a rung as a ceiling unless told otherwise", () => {
-    expect(describeRungCost({ maxBitrateKbps: 2500, durationSeconds: 100 })).toContain("up to");
   });
 });

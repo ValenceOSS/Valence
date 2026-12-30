@@ -42,10 +42,6 @@ describe("matchesLogQuery", () => {
     expect(matchesLogQuery(aRecord({ source: "jobs" }), { sources: ["scanner"] })).toBe(false);
   });
 
-  it("keeps a record whose message contains what was searched for", () => {
-    expect(matchesLogQuery(aRecord(), { search: "could not" })).toBe(true);
-  });
-
   it("does not care about capitals when searching", () => {
     expect(matchesLogQuery(aRecord(), { search: "COULD NOT" })).toBe(true);
   });
@@ -74,22 +70,6 @@ describe("matchesLogQuery", () => {
 
   it("turns away a record from after the range", () => {
     expect(matchesLogQuery(aRecord({ atMs: 5000 }), { untilMs: 2000 })).toBe(false);
-  });
-
-  it("keeps a record belonging to the job being read", () => {
-    const record = aRecord({ context: { ...aRecord().context, jobId: "job-1" } });
-
-    expect(matchesLogQuery(record, { jobId: "job-1" })).toBe(true);
-  });
-
-  it("turns away a record belonging to another job", () => {
-    const record = aRecord({ context: { ...aRecord().context, jobId: "job-2" } });
-
-    expect(matchesLogQuery(record, { jobId: "job-1" })).toBe(false);
-  });
-
-  it("turns away a record belonging to no job when one was asked for", () => {
-    expect(matchesLogQuery(aRecord(), { jobId: "job-1" })).toBe(false);
   });
 
   it("needs every part of the query to hold, not just one", () => {

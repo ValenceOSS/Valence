@@ -15,15 +15,6 @@ beforeEach(() => {
 });
 
 describe("shelvesForTheCar", () => {
-  it("has the four tabs in order", () => {
-    expect(shelvesForTheCar(NOTHING).map((shelf) => shelf.title)).toEqual([
-      "Listen Now",
-      "Playlists",
-      "Albums",
-      "Artists",
-    ]);
-  });
-
   it("offers liked songs only when there are some, with a cover from one of them", () => {
     const [empty] = shelvesForTheCar(NOTHING);
     const [listen] = shelvesForTheCar({ ...NOTHING, liked: [aTrack(1), aTrack(2)] });

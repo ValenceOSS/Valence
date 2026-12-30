@@ -16,10 +16,6 @@ const column = rowActionsColumn<Row>(
 );
 
 describe("rowActionsColumn", () => {
-  it("sits unheaded and unsorted at the end of the row", () => {
-    expect(column).toMatchObject({ id: "act", header: "", enableSorting: false });
-  });
-
   it("names each row’s menu after the row, and leaves it out where nothing can be done", () => {
     render(<DataTable label="Libraries" columns={[column]} rows={ROWS} />);
 

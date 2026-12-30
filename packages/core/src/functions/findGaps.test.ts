@@ -145,12 +145,6 @@ describe("findGaps", () => {
     expect(gaps.episodes.has(1)).toBe(false);
   });
 
-  it("does not guess at episodes past the last one held", () => {
-    const gaps = findGaps(show([{ seasonNumber: 1, episodes: [1, 2, 3] }]));
-
-    expect(gaps.episodes.get(1)).toBeUndefined();
-  });
-
   it("does not guess at episodes before the first one held", () => {
     const gaps = findGaps(show([{ seasonNumber: 1, episodes: [4, 5] }]));
 

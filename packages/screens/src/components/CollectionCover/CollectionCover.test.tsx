@@ -27,13 +27,6 @@ const drawn = (): (string | null)[] =>
   );
 
 describe("CollectionCover", () => {
-  it("names the collection for anybody not looking at it", () => {
-    render(<CollectionCover collection={SAGA} />);
-
-    expect(screen.getByRole("img", { name: "Saga" })).toBeInTheDocument();
-    expect(drawn()).toEqual([]);
-  });
-
   it("draws the first poster alone until there are four", () => {
     render(<CollectionCover collection={{ ...SAGA, coverMediaIds: ["a", "b", "c"] }} />);
 

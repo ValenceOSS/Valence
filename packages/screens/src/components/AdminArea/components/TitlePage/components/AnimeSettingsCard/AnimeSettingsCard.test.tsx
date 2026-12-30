@@ -83,8 +83,4 @@ describe("AnimeSettingsCard", () => {
 
     expect(given.onOpenTitle).toHaveBeenCalledWith("film:55");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AnimeSettingsCard.displayName).toBe("AnimeSettingsCard");
-  });
 });

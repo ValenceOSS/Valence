@@ -125,8 +125,4 @@ describe("SessionTime", () => {
 
     expect(screen.getByText("2:03:42")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SessionTime.displayName).toBe("SessionTime");
-  });
 });

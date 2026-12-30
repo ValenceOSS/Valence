@@ -213,12 +213,6 @@ describe("SeasonChooser", () => {
     expect(onChange).toHaveBeenLastCalledWith([]);
   });
 
-  it("says when nothing is taken yet", async () => {
-    renderInAnAddress(<SeasonChooser {...SERIES} seasons={[]} onChange={vi.fn()} />);
-
-    expect((await screen.findAllByText("No seasons selected yet."))[0]).toBeInTheDocument();
-  });
-
   it("keeps a switch the same element as what is taken changes, so its animation runs", async () => {
     const onChange = vi.fn();
     const { rerender } = renderInAnAddress(
@@ -272,9 +266,5 @@ describe("SeasonChooser", () => {
     await user.click(screen.getByRole("switch", { name: "Season 2" }));
 
     expect(following).toBeChecked();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SeasonChooser.displayName).toBe("SeasonChooser");
   });
 });

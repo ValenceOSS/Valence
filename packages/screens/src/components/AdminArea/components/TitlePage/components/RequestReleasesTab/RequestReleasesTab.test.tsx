@@ -134,8 +134,4 @@ describe("RequestReleasesTab", () => {
     expect(screen.getByRole("searchbox", { name: "Search for" })).toHaveValue("");
     expect(screen.queryByRole("button", { name: "Back to its own search" })).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RequestReleasesTab.displayName).toBe("RequestReleasesTab");
-  });
 });

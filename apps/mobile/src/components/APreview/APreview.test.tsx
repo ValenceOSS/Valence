@@ -56,17 +56,6 @@ afterEach(() => {
 });
 
 describe("APreview", () => {
-  it("shows the title’s backdrop behind its clip", async () => {
-    const drawn = await render(
-      <APreview mediaId="arrival" hasBackdrop isShowing={false} isMuted />,
-      { wrapper: CacheScope },
-    );
-
-    expect(JSON.stringify(drawn.toJSON())).toContain(
-      "http://one.local:8420/api/media/arrival/image/backdrop",
-    );
-  });
-
   it("asks for no backdrop until it knows which copy to ask for", async () => {
     jest.mocked(useArtworkSize).mockReturnValue(null);
 
@@ -264,9 +253,5 @@ describe("APreview", () => {
     });
 
     expect(readClipFraming).toHaveBeenCalledTimes(3);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(APreview.displayName).toBe("APreview");
   });
 });

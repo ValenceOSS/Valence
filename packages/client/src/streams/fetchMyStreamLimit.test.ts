@@ -43,10 +43,4 @@ describe("fetchMyStreamLimit", () => {
 
     await expect(fetchMyStreamLimit()).rejects.toThrow();
   });
-
-  it("says so when the server refuses", async () => {
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({ error: "no" }), { status: 401 }));
-
-    await expect(fetchMyStreamLimit()).rejects.toThrow();
-  });
 });

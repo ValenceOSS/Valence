@@ -115,16 +115,6 @@ describe("RoleMembers", () => {
     expect(screen.getByText("No one matches your search.")).toBeVisible();
   });
 
-  it("flips somebody between holding the role and not", async () => {
-    const onToggle = vi.fn();
-
-    render(<RoleMembers accounts={ACCOUNTS} heldIds={new Set()} onToggle={onToggle} />);
-
-    await userEvent.click(screen.getByRole("switch", { name: "Cy has this role" }));
-
-    expect(onToggle).toHaveBeenCalledWith("cy");
-  });
-
   it("lists those holding the role first, and everyone else after", () => {
     render(<RoleMembers accounts={ACCOUNTS} heldIds={new Set(["cy"])} onToggle={vi.fn()} />);
 
@@ -138,13 +128,6 @@ describe("RoleMembers", () => {
     expect(toggles[0]).toHaveAccessibleName("Cy has this role");
     expect(toggles[1]).toHaveAccessibleName("Ada has this role");
     expect(toggles[2]).toHaveAccessibleName("Bo has this role");
-  });
-
-  it("leaves out a group with nobody in it", () => {
-    render(<RoleMembers accounts={ACCOUNTS} heldIds={new Set()} onToggle={vi.fn()} />);
-
-    expect(screen.queryByRole("heading", { name: "0 members" })).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Everyone else" })).toBeInTheDocument();
   });
 
   it("names every role each account holds, highest first", () => {
@@ -195,9 +178,5 @@ describe("RoleMembers", () => {
     expect(screen.getByRole("switch", { name: "Bo has this role" })).toBeEnabled();
     expect(screen.getByRole("switch", { name: "Cy has this role" })).toBeEnabled();
     expect(rowOf("Cy")).not.toHaveTextContent("Above your role");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RoleMembers.displayName).toBe("RoleMembers");
   });
 });

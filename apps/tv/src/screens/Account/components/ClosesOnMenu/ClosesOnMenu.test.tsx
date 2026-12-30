@@ -51,8 +51,4 @@ describe("ClosesOnMenu", () => {
     expect(remote.removed).toHaveBeenCalledTimes(1);
     expect(menuKeyClaims.overlays).toBe(0);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ClosesOnMenu.displayName).toBe("ClosesOnMenu");
-  });
 });

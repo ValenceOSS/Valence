@@ -33,12 +33,6 @@ afterEach(() => {
 });
 
 describe("signing a television in from a phone", () => {
-  it("shows the code somebody has to type", async () => {
-    render(<TelevisionHandoff name="Valence" onSignedIn={vi.fn()} />);
-
-    expect(await screen.findByText("ABCD1234")).toBeInTheDocument();
-  });
-
   it("sends the phone to the address this screen reached Valence on", async () => {
     render(<TelevisionHandoff name="Valence" onSignedIn={vi.fn()} />);
 

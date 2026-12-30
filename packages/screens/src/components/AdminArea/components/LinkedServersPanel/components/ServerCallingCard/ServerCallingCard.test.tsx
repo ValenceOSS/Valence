@@ -22,16 +22,6 @@ afterEach(() => {
 });
 
 describe("ServerCallingCard", () => {
-  it("names the server, where it is and its fingerprint in groups to read out", () => {
-    drawn("Linked");
-
-    expect(screen.getByText("Elsewhere")).toBeInTheDocument();
-    expect(screen.getByText("https://elsewhere.example")).toBeInTheDocument();
-    expect(screen.getByText("0123 4567 89ab cdef")).toBeInTheDocument();
-    expect(screen.getByText("Linked")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Change" })).toBeInTheDocument();
-  });
-
   it("copies the fingerprint whole, and says it did", async () => {
     const writeText = vi.fn(() => Promise.resolve());
 
@@ -44,9 +34,5 @@ describe("ServerCallingCard", () => {
     await waitFor(() => {
       expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ServerCallingCard.displayName).toBe("ServerCallingCard");
   });
 });

@@ -169,8 +169,4 @@ describe("TheHomeChoices", () => {
 
     expect(drawn.toJSON()).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheHomeChoices.displayName).toBe("TheHomeChoices");
-  });
 });

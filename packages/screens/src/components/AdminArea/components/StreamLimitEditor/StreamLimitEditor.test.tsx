@@ -111,8 +111,4 @@ describe("StreamLimitEditor", () => {
     });
     expect(onSave).toHaveBeenLastCalledWith({ ...FREE, maxQuality: "720p", maxStreams: 2 });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(StreamLimitEditor.displayName).toBe("StreamLimitEditor");
-  });
 });

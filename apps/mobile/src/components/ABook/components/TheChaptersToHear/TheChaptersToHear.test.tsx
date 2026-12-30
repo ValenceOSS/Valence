@@ -136,8 +136,4 @@ describe("TheChaptersToHear", () => {
     expect(startAtChapter).toHaveBeenCalledWith(mockFake.player, book, tracks, 1);
     expect(onListen).toHaveBeenCalledTimes(1);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheChaptersToHear.displayName).toBe("TheChaptersToHear");
-  });
 });

@@ -449,10 +449,6 @@ describe("ChooseProfile", () => {
     expect(drawn.queryByRole("button", { name: "1" })).toBeNull();
   });
 
-  it("sets a display name so devtools can identify it", () => {
-    expect(ChooseProfile.displayName).toBe("ChooseProfile");
-  });
-
   it("lets whoever holds the remote sign out without choosing anybody", async () => {
     const onSignOut = jest.fn();
     const drawn = await draw(jest.fn(), onSignOut);

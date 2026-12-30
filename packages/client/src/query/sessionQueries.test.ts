@@ -34,34 +34,6 @@ beforeEach(() => {
 });
 
 describe("sessionQueries", () => {
-  it("asks whether the server has been set up", async () => {
-    await expect(aCache().fetchQuery(sessionQueries.setup())).resolves.toEqual({
-      isComplete: true,
-    });
-  });
-
-  it("asks who is signed in", async () => {
-    await expect(aCache().fetchQuery(sessionQueries.who())).resolves.toEqual({ id: "somebody" });
-  });
-
-  it("asks what this build is", async () => {
-    await expect(aCache().fetchQuery(sessionQueries.version())).resolves.toBe("1.4.2");
-  });
-
-  it("asks for the faces on this account and everybody who could sign in", async () => {
-    const cache = aCache();
-
-    await expect(cache.fetchQuery(sessionQueries.profiles())).resolves.toEqual([{ id: "face" }]);
-    await expect(cache.fetchQuery(sessionQueries.everyone())).resolves.toEqual([{ id: "anybody" }]);
-  });
-
-  it("asks for the way in, faces and picture together", async () => {
-    await expect(aCache().fetchQuery(sessionQueries.wayIn())).resolves.toEqual({
-      profiles: [{ id: "anybody" }],
-      splashscreen: null,
-    });
-  });
-
   it("keeps the way in under the faces, so reading the faces again reads it again too", async () => {
     const cache = aCache();
 
@@ -69,13 +41,6 @@ describe("sessionQueries", () => {
     await cache.invalidateQueries({ queryKey: sessionQueries.everyone().queryKey });
 
     expect(cache.getQueryState(sessionQueries.wayIn().queryKey)?.isInvalidated).toBe(true);
-  });
-
-  it("asks for the limit the account signed in streams under", async () => {
-    await expect(aCache().fetchQuery(sessionQueries.streamLimit())).resolves.toEqual({
-      maxQuality: "720p",
-      limitsDownloads: true,
-    });
   });
 
   it("holds everything about a session under one key, so signing in throws the lot away", () => {

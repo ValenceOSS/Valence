@@ -188,8 +188,4 @@ describe("PlaybackPage", () => {
     expect(onTop).toHaveBeenCalledTimes(1);
     expect(onBelow).toHaveBeenCalledTimes(2);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PlaybackPage.displayName).toBe("PlaybackPage");
-  });
 });

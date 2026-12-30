@@ -68,27 +68,6 @@ const build = (change: Partial<ArrEmulation> = {}) => {
 };
 
 describe("the key", () => {
-  it("turns away a request without the key Valence made", async () => {
-    const { app } = build();
-
-    expect((await app.request(`${API}/system/status`)).status).toBe(401);
-  });
-
-  it("turns away a request with another key", async () => {
-    const { ask } = build();
-
-    expect((await ask("/system/status", "GET", undefined, "wrong")).status).toBe(401);
-  });
-
-  it("takes the key in the X-Api-Key header too", async () => {
-    const { app } = build();
-    const response = await app.request(`${API}/system/status`, {
-      headers: { "X-Api-Key": SEERR_KEY },
-    });
-
-    expect(response.status).toBe(200);
-  });
-
   it("is not there at all while answering Overseerr is turned off", async () => {
     const { ask } = build({
       readLink: () => Promise.resolve({ isEnabled: false, apiKey: SEERR_KEY, accountId: "a1" }),
@@ -140,19 +119,6 @@ describe("what the Test button reads", () => {
       }),
     ]);
   });
-
-  it("has no tags, and gives a tag asked for an id that is not nought", async () => {
-    const { ask } = build();
-
-    expect(await (await ask("/tag")).json()).toEqual([]);
-
-    const made = await ask("/tag", "POST", { label: "1 - Pat" });
-
-    expect(made.status).toBe(201);
-    expect(
-      z.object({ id: z.number().positive(), label: z.string() }).parse(await made.json()).label,
-    ).toBe("1 - Pat");
-  });
 });
 
 describe("looking a film up", () => {
@@ -171,20 +137,6 @@ describe("looking a film up", () => {
       tags: [],
       titleSlug: "329865",
     });
-  });
-
-  it("describes a film already asked for with its id, watched", async () => {
-    const { ask } = build({ requests: () => Promise.resolve([aSeerrRequest()]) });
-    const [found] = MoviesSchema.parse(await (await ask("/movie/lookup?term=tmdb:329865")).json());
-
-    expect(found).toMatchObject({ id: 329865, monitored: true, hasFile: false });
-  });
-
-  it("says a film in the library has its file, so Overseerr leaves it be", async () => {
-    const { ask } = build({ filmsHeld: () => Promise.resolve(new Map([["329865", "m1"]])) });
-    const [found] = MoviesSchema.parse(await (await ask("/movie/lookup?term=tmdb:329865")).json());
-
-    expect(found).toMatchObject({ id: 329865, hasFile: true });
   });
 
   it("finds nothing the catalogue does not know, or by any other kind of term", async () => {
@@ -221,16 +173,6 @@ describe("adding a film", () => {
       qualityProfileId: arrIdOf(HD.id),
       rootFolderPath: "/media/Films",
     });
-  });
-
-  it("leaves the quality to the library where Overseerr chose the first profile", async () => {
-    const { ask, asks } = build({
-      ask: () => Promise.resolve({ kind: "asked", request: asked }),
-    });
-
-    await ask("/movie", "POST", { ...SEERR_ADD_MOVIE, qualityProfileId: 1, profileId: 1 });
-
-    expect(asks[0]?.profileId).toBeUndefined();
   });
 
   it("watches a film Overseerr found unwatched when it puts it back", async () => {

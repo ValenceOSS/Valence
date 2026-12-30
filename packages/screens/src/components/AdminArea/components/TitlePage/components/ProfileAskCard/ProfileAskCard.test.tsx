@@ -51,8 +51,4 @@ describe("ProfileAskCard", () => {
 
     expect(onDecide).toHaveBeenCalledWith("both");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ProfileAskCard.displayName).toBe("ProfileAskCard");
-  });
 });

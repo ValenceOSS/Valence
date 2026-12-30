@@ -280,8 +280,4 @@ describe("MusicLibrary", () => {
     expect(isSameView({ kind: "album", id: "a" }, { kind: "album", id: "b" })).toBe(false);
     expect(isSameView({ kind: "album", id: "a" }, { kind: "artist", id: "a" })).toBe(false);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MusicLibrary.displayName).toBe("MusicLibrary");
-  });
 });

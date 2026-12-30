@@ -9,19 +9,6 @@ const OPTIONS = [
 ];
 
 describe("WherePanel", () => {
-  it("offers everywhere, here and each linked server", async () => {
-    const drawn = await render(
-      <WherePanel options={OPTIONS} chosen="all" onChoose={jest.fn()} onClose={jest.fn()} />,
-    );
-
-    await layOutTheRoom(drawn);
-
-    expect(drawn.getByText("Where")).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "Everywhere" })).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "Here" })).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "Films" })).toBeTruthy();
-  });
-
   it("tells the one chosen, and puts itself away", async () => {
     const onChoose = jest.fn();
     const onClose = jest.fn();

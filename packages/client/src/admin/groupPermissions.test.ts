@@ -14,10 +14,6 @@ describe("groupPermissions", () => {
     expect(groups[0]?.permissions).toEqual(["jobs.run", "jobs.runDestructive"]);
   });
 
-  it("names a group in words rather than by its prefix", () => {
-    expect(groupPermissions(["jobs.run"])[0]?.label).toBe("Jobs");
-  });
-
   it("names every group in the catalogue in words", () => {
     for (const group of groupPermissions([...PERMISSIONS])) {
       expect(group.label).not.toBe(group.id);
@@ -28,13 +24,6 @@ describe("groupPermissions", () => {
     const groups = groupPermissions(["jobs.run", "server.monitor"]);
 
     expect(groups.map((group) => group.label)).toEqual(["Jobs", "Server"]);
-  });
-
-  it("handles a permission with no prefix at all", () => {
-    const groups = groupPermissions(["administrator"]);
-
-    expect(groups[0]?.label).toBe("Everything");
-    expect(groups[0]?.permissions).toEqual(["administrator"]);
   });
 
   it("keeps catalogue order, so Everything does not end up under Accounts", () => {
@@ -49,14 +38,6 @@ describe("groupPermissions", () => {
 
     expect(seen).toHaveLength(PERMISSIONS.length);
     expect(new Set(seen).size).toBe(PERMISSIONS.length);
-  });
-
-  it("shows a group it has no name for rather than hiding it", () => {
-    const groups = groupPermissions([...PERMISSIONS]);
-
-    for (const group of groups) {
-      expect(group.label).not.toBe("");
-    }
   });
 
   it("gathers what somebody does while watching, whatever its prefix", () => {

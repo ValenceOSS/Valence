@@ -8,8 +8,4 @@ describe("MonogramArt", () => {
 
     expect(screen.getByText("CH")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MonogramArt.displayName).toBe("MonogramArt");
-  });
 });

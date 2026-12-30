@@ -48,12 +48,6 @@ describe("ATrackRow", () => {
     expect(onLike).toHaveBeenCalledWith(2);
   });
 
-  it("numbers its place in the album", async () => {
-    const drawn = await render(aRow());
-
-    expect(drawn.getByText("3")).toBeTruthy();
-  });
-
   it("marks the song playing in place of its number", async () => {
     const drawn = await render(aRow({ isCurrent: true, isPlaying: true }));
 

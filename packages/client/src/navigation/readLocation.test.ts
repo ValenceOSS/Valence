@@ -92,20 +92,12 @@ describe("writeLocation", () => {
     expect(writeLocation({ ...HOME, playing: "abc" })).toBe("/watch/abc");
   });
 
-  it("keeps no second beside what is playing, so there is one answer and not two", () => {
-    expect(writeLocation({ ...HOME, playing: "abc" })).toBe("/watch/abc");
-  });
-
   it("names the library being browsed, so one can be linked to", () => {
     expect(writeLocation({ ...HOME, library: "films-id" })).toBe("/?library=films-id");
   });
 
   it("reads a library back out of an address", () => {
     expect(readLocation("http://valence.local/?library=films-id").library).toBe("films-id");
-  });
-
-  it("leaves the library out when none has been chosen", () => {
-    expect(writeLocation(HOME)).toBe("/");
   });
 
   it("writes what it can read back", () => {
@@ -229,10 +221,6 @@ describe("a person in the address", () => {
     expect(writeLocation({ ...HOME, section: "films", person: 1245 })).toBe("/films?person=1245");
   });
 
-  it("leaves the address alone when nobody is open", () => {
-    expect(writeLocation({ ...HOME, section: "films" })).toBe("/films");
-  });
-
   it("carries a person alongside the item they were opened from", () => {
     const written = writeLocation({
       ...HOME,
@@ -281,10 +269,6 @@ describe("a watch party in the address", () => {
     expect(readLocation("http://valence.local/watch/a-film?party=party-1").party).toBe("party-1");
   });
 
-  it("still reads what is being watched from that link", () => {
-    expect(readLocation("http://valence.local/watch/a-film?party=party-1").playing).toBe("a-film");
-  });
-
   it("is in no party for an ordinary watch address", () => {
     expect(readLocation("http://valence.local/watch/a-film").party).toBeNull();
   });
@@ -293,10 +277,6 @@ describe("a watch party in the address", () => {
     expect(writeLocation({ ...HOME, playing: "a-film", party: "party-1" })).toBe(
       "/watch/a-film?party=party-1",
     );
-  });
-
-  it("leaves the address alone when there is no party", () => {
-    expect(writeLocation({ ...HOME, playing: "a-film" })).toBe("/watch/a-film");
   });
 
   it("survives a round trip, so a link that was sent arrives where it was made", () => {

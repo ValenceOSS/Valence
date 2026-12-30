@@ -150,8 +150,4 @@ describe("AClip", () => {
 
     expect(JSON.stringify(theDrawnRoot().props.style)).not.toContain('"scale":');
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AClip.displayName).toBe("AClip");
-  });
 });

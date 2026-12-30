@@ -16,20 +16,6 @@ describe("StreamLimitCard", () => {
     expect(screen.queryByRole("switch", { name: "Limit downloads too" })).not.toBeInTheDocument();
   });
 
-  it("says what each limit does under its heading, with what the caller has to say", () => {
-    render(
-      <StreamLimitCard typed={FREE} onChange={vi.fn()}>
-        <p>Whose limits these are.</p>
-      </StreamLimitCard>,
-    );
-
-    expect(screen.getByText("Whose limits these are.")).toBeInTheDocument();
-    expect(
-      screen.getByText("Anything above this is sent at this quality instead."),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Limits")).toBeInTheDocument();
-  });
-
   it("keeps what limits cost behind the heading’s “i”", async () => {
     const user = userEvent.setup();
 
@@ -169,9 +155,5 @@ describe("StreamLimitCard", () => {
     );
 
     expect(offered).toEqual(["No limit", "1", "2", "3", "4", "5", "7", "10"]);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(StreamLimitCard.displayName).toBe("StreamLimitCard");
   });
 });

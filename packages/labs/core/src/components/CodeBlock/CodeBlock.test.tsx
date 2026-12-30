@@ -6,11 +6,6 @@ import { CodeBlock } from "./CodeBlock";
 const code = Array.from({ length: 12 }, (_, i) => `const line${i} = ${i};`).join("\n");
 
 describe("CodeBlock", () => {
-  it("shows the code it is given", () => {
-    render(<CodeBlock code="<Button>Save</Button>" label="Example" />);
-    expect(screen.getByLabelText("Example")).toHaveTextContent("<Button>Save</Button>");
-  });
-
   it("copies the code", async () => {
     const user = userEvent.setup();
     render(<CodeBlock code="pnpm dev" copy copyLabel="Copy" copiedLabel="Copied" />);

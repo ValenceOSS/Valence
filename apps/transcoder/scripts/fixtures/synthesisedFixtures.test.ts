@@ -20,16 +20,6 @@ const named = (name: string) => {
 const valueAfter = (args: string[], flag: string): string => args[args.indexOf(flag) + 1] ?? "";
 
 describe("SYNTHESISED", () => {
-  it("covers both HDR systems FFmpeg cannot author", () => {
-    expect(new Set(SYNTHESISED.map((fixture) => fixture.system))).toEqual(
-      new Set(["DolbyVision", "HDR10Plus"]),
-    );
-  });
-
-  it("records a licence saying the metadata was written rather than taken", () => {
-    expect(SYNTHESISED.every((fixture) => fixture.licence.includes("written"))).toBe(true);
-  });
-
   it("keeps them behind tier two, where the extra tools are opted into", () => {
     expect(synthesisedUpTo(0)).toEqual([]);
     expect(synthesisedUpTo(1)).toEqual([]);

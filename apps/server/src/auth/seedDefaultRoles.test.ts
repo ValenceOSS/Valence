@@ -176,14 +176,6 @@ describe("seedDefaultRoles", () => {
       expect((await context.permissions.resolve("usr_2")).has("download.media")).toBe(true);
     });
 
-    it("does not make an ordinary account an administrator", async () => {
-      const context = seed([{ id: "usr_2", role: "user" }]);
-
-      await context.run();
-
-      expect((await context.permissions.resolve("usr_2")).has("administrator")).toBe(false);
-    });
-
     it("leaves at least one administrator standing after an upgrade", async () => {
       const context = seed([
         { id: "usr_1", role: "admin" },

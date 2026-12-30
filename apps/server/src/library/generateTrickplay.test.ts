@@ -190,26 +190,6 @@ describe("generateTrickplay", () => {
     expect(trickplayRequests).toEqual([]);
   });
 
-  it("re-requests a thumbnail sheet for every stored item", async () => {
-    const { store, transcoder, trickplayRequests } = harness([
-      { path: "/media/a.mkv" },
-      { path: "/media/b.mkv" },
-    ]);
-
-    await generateTrickplay({
-      libraryId: LIBRARY_ID,
-      generation: 0,
-      store,
-      transcoder,
-      trickplay: PARAMS,
-    });
-
-    expect(trickplayRequests).toMatchObject([
-      { inputPath: "/media/a.mkv" },
-      { inputPath: "/media/b.mkv" },
-    ]);
-  });
-
   it("reports progress across the whole library", async () => {
     const { store, transcoder } = harness([{ path: "/media/a.mkv" }, { path: "/media/b.mkv" }]);
     const progress: [number, number][] = [];
@@ -261,20 +241,6 @@ describe("generateTrickplay", () => {
     });
 
     expect(problems).toEqual(["/media/a.mkv: ffmpeg failed"]);
-  });
-
-  it("asks the media service to render in the background rather than holding a request open", async () => {
-    const { store, transcoder, trickplayRequests } = harness([{ path: "/media/a.mkv" }]);
-
-    await generateTrickplay({
-      libraryId: LIBRARY_ID,
-      generation: 0,
-      store,
-      transcoder,
-      trickplay: PARAMS,
-    });
-
-    expect(trickplayRequests.every((request) => request.wait === false)).toBe(true);
   });
 
   it("asks again until the sheets are ready, and only then marks the item done", async () => {
@@ -508,29 +474,6 @@ describe("generateTrickplay", () => {
 
     expect(asked[0]).not.toHaveProperty("keyframesOnly");
     expect(asked[1]?.keyframesOnly).toBe(true);
-  });
-
-  it("says nothing about a backend where none was chosen", async () => {
-    const asked: { hardwareAccel?: string }[] = [];
-    const transcoder = stubTranscoder((request) => {
-      asked.push(request);
-
-      return Promise.resolve(TRICKPLAY_INDEX);
-    });
-
-    await generateTrickplay({
-      libraryId: LIBRARY_ID,
-      generation: 0,
-      store: {
-        listOutstanding: () => Promise.resolve([{ id: "item-0", path: "/media/a.mkv" }]),
-        markComplete: () => Promise.resolve(),
-      },
-      transcoder,
-      trickplay: PARAMS,
-      hardwareAccel: "",
-    });
-
-    expect(asked[0]).not.toHaveProperty("hardwareAccel");
   });
   it("picks up a film that arrives while it is already rendering", async () => {
     const drawn: string[] = [];

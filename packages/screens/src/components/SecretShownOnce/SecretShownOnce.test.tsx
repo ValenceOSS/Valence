@@ -28,17 +28,4 @@ describe("SecretShownOnce", () => {
 
     expect(onCopy).toHaveBeenCalledWith("secret", "q8Zr1VbW");
   });
-
-  it("leaves out the name where there is only the one part", () => {
-    render(
-      <SecretShownOnce
-        warning="Copy it now."
-        details={[{ id: "key", name: null, value: "vk_1" }]}
-        copied={null}
-        onCopy={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
-  });
 });

@@ -90,6 +90,21 @@ describe("readFromServer", () => {
     });
   });
 
+  it("carries the server’s own words, and tells a refusal from a server too old to know the address", async () => {
+    fetchMock.mockResolvedValueOnce(said({ error: "That profile is not yours." }, 403));
+
+    await expect(readFromServer("/api/profiles", Schema)).rejects.toMatchObject({
+      said: "That profile is not yours.",
+      isUnknownToServer: false,
+    });
+
+    fetchMock.mockResolvedValueOnce(new Response("404 Not Found", { status: 404 }));
+
+    await expect(readFromServer("/api/profiles", Schema)).rejects.toMatchObject({
+      isUnknownToServer: true,
+    });
+  });
+
   it("says which address was refused, since one screen reads several", async () => {
     fetchMock.mockResolvedValue(said({}, 500));
 

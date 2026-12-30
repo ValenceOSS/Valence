@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { fireEvent, render, userEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aCalendarEntry } from "@ValenceClient/testing/aCalendarEntry";
 import { CalendarDayShelf } from "@ValenceTv/screens/Account/components/CalendarDayShelf/CalendarDayShelf";
@@ -39,29 +39,5 @@ describe("CalendarDayShelf", () => {
     expect(cards).toHaveLength(2);
     expect(cards[0]).toHaveAccessibleName("One Show · S2 E5 · Fifth · Not out yet");
     expect(cards[1]).toHaveAccessibleName("Two Show · S2 E5 · Fifth · Not out yet");
-  });
-
-  it("says which entry the remote rests on and which is chosen", async () => {
-    const onFocus = jest.fn();
-    const onOpen = jest.fn();
-    const drawn = await draw(
-      <CalendarDayShelf
-        day={{ date: ONE.date, entries: [ONE, TWO] }}
-        name="Tomorrow"
-        onFocus={onFocus}
-        onOpen={onOpen}
-      />,
-    );
-
-    await fireEvent(
-      drawn.getByRole("button", { name: "Two Show · S2 E5 · Fifth · Not out yet" }),
-      "focus",
-    );
-    await userEvent.press(
-      drawn.getByRole("button", { name: "Two Show · S2 E5 · Fifth · Not out yet" }),
-    );
-
-    expect(onFocus).toHaveBeenCalledWith(TWO);
-    expect(onOpen).toHaveBeenCalledWith(TWO);
   });
 });

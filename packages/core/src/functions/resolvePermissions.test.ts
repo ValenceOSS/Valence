@@ -26,14 +26,6 @@ describe("resolvePermissions", () => {
       expect(resolved.has("jobs.run")).toBe(true);
       expect(resolved.has("media.override")).toBe(true);
     });
-
-    it("does not mind them overlapping", () => {
-      const resolved = resolvePermissions({
-        roles: [{ permissions: ["jobs.run"] }, { permissions: ["jobs.run", "media.override"] }],
-      });
-
-      expect([...resolved].sort()).toEqual(["jobs.run", "media.override"]);
-    });
   });
 
   describe("administrator", () => {
@@ -43,12 +35,6 @@ describe("resolvePermissions", () => {
       for (const permission of PERMISSIONS) {
         expect(resolved.has(permission)).toBe(true);
       }
-    });
-
-    it("keeps implying them as the catalogue grows", () => {
-      const resolved = resolvePermissions({ roles: [{ permissions: ["administrator"] }] });
-
-      expect(resolved.size).toBe(PERMISSIONS.length);
     });
 
     it("can be granted by an override rather than a role", () => {

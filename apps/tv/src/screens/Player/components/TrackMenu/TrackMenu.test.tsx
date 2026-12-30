@@ -8,30 +8,6 @@ const CHOICES = [
 ] as const;
 
 describe("TrackMenu", () => {
-  it("lists what there is to choose under what is being chosen", async () => {
-    const drawn = await render(
-      <TrackMenu title="Subtitles" choices={CHOICES} chosen="en" onChoose={jest.fn()} />,
-    );
-
-    expect(drawn.getByText("Subtitles")).toBeTruthy();
-    expect(drawn.getAllByRole("button")).toEqual([
-      drawn.getByRole("button", { name: "Off" }),
-      drawn.getByRole("button", { name: "English" }),
-      drawn.getByRole("button", { name: "French" }),
-    ]);
-  });
-
-  it("says which was chosen", async () => {
-    const onChoose = jest.fn();
-    const drawn = await render(
-      <TrackMenu title="Subtitles" choices={CHOICES} chosen="en" onChoose={onChoose} />,
-    );
-
-    await userEvent.press(drawn.getByRole("button", { name: "French" }));
-
-    expect(onChoose).toHaveBeenCalledWith("fr");
-  });
-
   it("will not take a choice that is not worth making", async () => {
     const onChoose = jest.fn();
     const drawn = await render(

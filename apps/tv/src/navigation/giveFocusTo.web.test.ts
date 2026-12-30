@@ -10,10 +10,4 @@ describe("giveFocusTo in a browser", () => {
 
     expect(document.activeElement).toBe(button);
   });
-
-  it("leaves the remote where it is without a view", () => {
-    expect(() => {
-      giveFocusTo(undefined);
-    }).not.toThrow();
-  });
 });

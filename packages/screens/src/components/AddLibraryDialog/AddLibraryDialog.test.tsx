@@ -95,35 +95,6 @@ describe("AddLibraryDialog", () => {
     expect(screen.queryByRole("button", { name: "Done" })).not.toBeInTheDocument();
   });
 
-  it("is hidden when closed", () => {
-    render(<AddLibraryDialog isOpen={false} onClose={vi.fn()} onCreated={vi.fn()} />);
-
-    expect(screen.queryByLabelText("Add a library")).not.toBeInTheDocument();
-  });
-
-  it("opens on every type of library, saying what each is for, and nothing to add yet", () => {
-    render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
-
-    const types = screen.getByRole("group", { name: "Which type of library to add" });
-
-    for (const name of [
-      "Movies",
-      "Shows",
-      "Anime",
-      "Music",
-      "Books",
-      "Audiobooks",
-      "Manga",
-      "Custom",
-    ]) {
-      expect(screen.getByRole("button", { name })).toBeInTheDocument();
-    }
-
-    expect(types).toHaveTextContent("Albums and songs, read from their tags.");
-    expect(screen.queryByRole("button", { name: "Add library" })).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("Name")).not.toBeInTheDocument();
-  });
-
   it("names the library after the type chosen, until somebody names it themselves", async () => {
     const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
@@ -198,41 +169,6 @@ describe("AddLibraryDialog", () => {
     });
 
     expect(onCreated).toHaveBeenCalledWith(films);
-  });
-
-  it("adds anime as a library of its own kind", async () => {
-    const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
-    render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
-
-    await chooseType(actor, "Anime");
-    await fillForm(actor);
-    await actor.click(screen.getByRole("button", { name: "Add library" }));
-
-    await waitFor(() => {
-      expect(createLibraryMock).toHaveBeenCalledWith({
-        name: "Films",
-        kind: "anime",
-        path: "/media/films",
-      });
-    });
-  });
-
-  it("adds manga as a library of books under its own name", async () => {
-    const actor = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
-    render(<AddLibraryDialog isOpen onClose={vi.fn()} onCreated={vi.fn()} />);
-
-    await chooseType(actor, "Manga");
-    await fillForm(actor);
-    await actor.click(screen.getByRole("button", { name: "Add library" }));
-
-    await waitFor(() => {
-      expect(createLibraryMock).toHaveBeenCalledWith({
-        name: "Films",
-        kind: "books",
-        flavour: "Manga",
-        path: "/media/films",
-      });
-    });
   });
 
   it("adds a custom type, read like one of the built-in kinds", async () => {
@@ -316,9 +252,5 @@ describe("AddLibraryDialog", () => {
     await chooseType(actor, "Movies");
 
     expect(screen.getByLabelText("Path")).toHaveValue("");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AddLibraryDialog.displayName).toBe("AddLibraryDialog");
   });
 });

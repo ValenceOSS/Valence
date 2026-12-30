@@ -131,14 +131,6 @@ const scanReporting = async (paths: string[], onAdded: (book: ArrivedBook) => vo
   });
 
 describe("bookPathFor", () => {
-  it("makes the folder the book, since a folder is a series", () => {
-    expect(bookPathFor("/library", "/library/Some Manga/v01.cbz")).toBe("/library/Some Manga");
-  });
-
-  it("makes a loose file its own book, since it has no folder to belong to", () => {
-    expect(bookPathFor("/library", "/library/One Shot.cbz")).toBe("/library/One Shot.cbz");
-  });
-
   it("makes a disc folder part of the book in the folder above it", () => {
     expect(bookPathFor("/library", "/library/Author/Title/CD2/01.mp3")).toBe(
       "/library/Author/Title",

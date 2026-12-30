@@ -47,8 +47,4 @@ describe("RequestsPanel", () => {
 
     expect(await screen.findByText("You haven’t requested anything yet.")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RequestsPanel.displayName).toBe("RequestsPanel");
-  });
 });

@@ -131,4 +131,32 @@ describe("createDatabaseLinkSharingStore", () => {
     },
     STARTING_THE_DATABASE_MS,
   );
+
+  it(
+    "names and blocks a person only through the server they came from, and unblocks them again",
+    async () => {
+      const { links, store, serverId } = await aLinkedDatabase();
+      const other = await links.addServer({
+        name: "Robin’s Valence",
+        colour: "#3a8ee8",
+        address: "https://robin.example",
+        publicKey: { kty: "OKP", crv: "Ed25519", x: "BBBB" },
+        fingerprint: "efgh",
+        state: "linked",
+        theirPairingId: null,
+      });
+      const sam = await store.seePerson(serverId, "p1", "Sam", AT);
+
+      expect(await store.pseudonymOf(serverId, sam.id)).toBe("p1");
+      expect(await store.pseudonymOf(other.id, sam.id)).toBeNull();
+      expect(await store.blockPerson(other.id, sam.id, AT)).toBeNull();
+      expect((await store.listPeople(serverId))[0]?.blockedAt).toBeNull();
+
+      await store.blockPerson(serverId, sam.id, AT);
+
+      expect((await store.listPeople(serverId))[0]?.blockedAt).toBe(AT.toISOString());
+      expect((await store.blockPerson(serverId, sam.id, null))?.blockedAt).toBeNull();
+    },
+    STARTING_THE_DATABASE_MS,
+  );
 });

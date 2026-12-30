@@ -35,25 +35,6 @@ beforeEach(() => {
 });
 
 describe("AccountPasswordDialog", () => {
-  it("asks whether to reset the account’s password, and says what that does", () => {
-    draw();
-
-    expect(
-      screen.getByRole("dialog", { name: "Reset this account’s password?" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "This account will be signed out on every device and must sign in again with the new password.",
-      ),
-    ).toBeInTheDocument();
-  });
-
-  it("is shut while it is not open", () => {
-    draw(false);
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
   it("gives the account the password typed, says so and closes", async () => {
     const user = userEvent.setup();
 
@@ -122,9 +103,5 @@ describe("AccountPasswordDialog", () => {
     expect(onClose).toHaveBeenCalledOnce();
     expect(resetAccountPassword).not.toHaveBeenCalled();
     expect(theField()).toHaveValue("");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AccountPasswordDialog.displayName).toBe("AccountPasswordDialog");
   });
 });

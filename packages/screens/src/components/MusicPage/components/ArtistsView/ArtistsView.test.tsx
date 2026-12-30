@@ -17,17 +17,6 @@ const ARTIST = {
 };
 
 describe("ArtistsView", () => {
-  it("shows every artist as a grid", async () => {
-    vi.stubGlobal("fetch", answerMusicRequests({ "/api/music/artists": { artists: [ARTIST] } }));
-
-    renderInAnAddress(<ArtistsView />);
-
-    expect(await screen.findByRole("region", { name: "Artists" })).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Sleep TokenSleep TokenArtist" }),
-    ).toBeInTheDocument();
-  });
-
   it("puts the artists A to Z, or those whose music was added latest first", async () => {
     const requests = answerMusicRequests({ "/api/music/artists": { artists: [ARTIST] } });
 
@@ -69,9 +58,5 @@ describe("ArtistsView", () => {
 
     expect(await screen.findByText(/Couldn’t load your artists/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Which artists to show" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ArtistsView.displayName).toBe("ArtistsView");
   });
 });

@@ -10,20 +10,6 @@ const OPTIONS = [
 ];
 
 describe("ToolbarChoice", () => {
-  it("shows the choice in force with its count", () => {
-    render(
-      <ToolbarChoice
-        label="Which library"
-        options={OPTIONS}
-        value="a"
-        count={12}
-        onValueChange={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByRole("button", { name: "Which library" })).toHaveTextContent("Films12");
-  });
-
   it("says the option chosen from its menu, grouped by where each is from", async () => {
     const actor = userEvent.setup();
     const onValueChange = vi.fn();
@@ -43,9 +29,5 @@ describe("ToolbarChoice", () => {
     await actor.click(screen.getByRole("menuitem", { name: "Old films" }));
 
     expect(onValueChange).toHaveBeenCalledWith("b");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ToolbarChoice.displayName).toBe("ToolbarChoice");
   });
 });

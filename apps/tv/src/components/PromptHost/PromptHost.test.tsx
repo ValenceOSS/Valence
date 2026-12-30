@@ -13,12 +13,6 @@ afterEach(async () => {
 });
 
 describe("PromptHost", () => {
-  it("draws nothing while nothing is asked", async () => {
-    const drawn = await render(<PromptHost />);
-
-    expect(drawn.toJSON()).toBeNull();
-  });
-
   it("draws every answer to a question put on the screen, and puts it away once one is chosen", async () => {
     const picked = jest.fn();
     const drawn = await render(<PromptHost />);

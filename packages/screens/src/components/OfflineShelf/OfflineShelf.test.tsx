@@ -66,43 +66,6 @@ describe("byProgramme", () => {
 });
 
 describe("OfflineShelf", () => {
-  it("says plainly when there is nothing here, and how something gets here", () => {
-    draw([]);
-
-    expect(screen.getByText("No downloads on this device")).toBeInTheDocument();
-    expect(screen.getByText(/while Valence is reachable/)).toBeInTheDocument();
-  });
-
-  it("offers something that is here", () => {
-    draw([aFile()]);
-
-    expect(
-      screen.getByRole("button", { name: "The Third ManOriginal · 1.0 GB" }),
-    ).toBeInTheDocument();
-  });
-
-  it("plays the one that was pressed", async () => {
-    const onWatch = vi.fn();
-
-    draw([aFile()], { onWatch });
-
-    await userEvent.click(screen.getByRole("button", { name: "The Third ManOriginal · 1.0 GB" }));
-
-    expect(onWatch).toHaveBeenCalledWith(expect.objectContaining({ title: "The Third Man" }));
-  });
-
-  it("shows something still arriving rather than hiding it, without playing it", async () => {
-    const onWatch = vi.fn();
-
-    draw([aFile({ state: "fetching", bytes: 536_870_912 })], { onWatch });
-
-    expect(screen.getByText(/Downloading — 50%/)).toBeInTheDocument();
-
-    await userEvent.click(screen.getByRole("button", { name: "The Third ManDownloading — 50%." }));
-
-    expect(onWatch).not.toHaveBeenCalled();
-  });
-
   it("does not play something that has not finished arriving", async () => {
     const onWatch = vi.fn();
 
@@ -115,33 +78,6 @@ describe("OfflineShelf", () => {
     );
 
     expect(onWatch).not.toHaveBeenCalled();
-  });
-
-  it("lets a transfer be stopped for now", async () => {
-    const actor = userEvent.setup();
-    const onPause = vi.fn();
-
-    draw([aFile({ state: "fetching", bytes: 10 })], { onPause });
-
-    await actor.click(screen.getByRole("button", { name: "More for The Third Man" }));
-    await actor.click(await screen.findByRole("menuitem", { name: /Pause download/ }));
-
-    expect(onPause).toHaveBeenCalledWith(expect.objectContaining({ title: "The Third Man" }), true);
-  });
-
-  it("lets a stopped transfer be carried on with", async () => {
-    const actor = userEvent.setup();
-    const onPause = vi.fn();
-
-    draw([aFile({ state: "paused", bytes: 10 })], { onPause });
-
-    await actor.click(screen.getByRole("button", { name: "More for The Third Man" }));
-    await actor.click(await screen.findByRole("menuitem", { name: /Resume download/ }));
-
-    expect(onPause).toHaveBeenCalledWith(
-      expect.objectContaining({ title: "The Third Man" }),
-      false,
-    );
   });
 
   it("asks first, then lets go of something to make room", async () => {

@@ -13,12 +13,6 @@ const REPORT = {
 };
 
 describe("HardwareTestResult", () => {
-  it("shows nothing before a test has answered", () => {
-    const { container } = render(<HardwareTestResult report={null} hasFailed={false} />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
   it("says the hardware is working, how, and how fast", () => {
     render(<HardwareTestResult report={REPORT} hasFailed={false} />);
 

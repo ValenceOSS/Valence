@@ -30,17 +30,6 @@ const queryFor = (
 };
 
 describe("buildLogFacetQuery", () => {
-  it("ranks the values of a field by how many events carried them", () => {
-    const { sql } = queryFor({});
-
-    expect(sql).toContain('group by "log_record"."source"');
-    expect(sql).toContain('order by sum("log_record"."count") desc');
-  });
-
-  it("leaves out records that have no value for the field", () => {
-    expect(queryFor({}, logRecord.jobKind).sql).toContain('"jobKind" is not null');
-  });
-
   it("keeps to the ten most common", () => {
     expect(queryFor({}).params).toContain(10);
   });

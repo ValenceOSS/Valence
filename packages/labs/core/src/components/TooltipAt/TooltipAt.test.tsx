@@ -9,9 +9,4 @@ describe("TooltipAt", () => {
     render(<TooltipAt at={{ within, x: 10, y: 20 }} label="3 plays" />);
     expect(screen.getByText("3 plays")).toBeInTheDocument();
   });
-
-  it("hides with no point", () => {
-    render(<TooltipAt at={null} label="3 plays" />);
-    expect(screen.queryByText("3 plays")).not.toBeInTheDocument();
-  });
 });

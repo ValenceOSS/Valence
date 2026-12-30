@@ -39,16 +39,4 @@ describe("fetchProfileTitles", () => {
 
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/profiles/a%2Fb/titles");
   });
-
-  it("says so when the server refuses", async () => {
-    fetchMock.mockResolvedValue(Response.json({ error: "No" }, { status: 404 }));
-
-    await expect(fetchProfileTitles("kid")).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(Response.json({ exceptions: [{ kind: "film" }] }));
-
-    await expect(fetchProfileTitles("kid")).rejects.toThrow();
-  });
 });

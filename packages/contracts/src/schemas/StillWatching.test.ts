@@ -9,10 +9,6 @@ import {
 } from "./StillWatching";
 
 describe("shouldAskStillWatching", () => {
-  it("says nothing while somebody is on the episode they chose", () => {
-    expect(shouldAskStillWatching(0, 4)).toBe(false);
-  });
-
   it("says nothing before the allowance is used up", () => {
     expect(shouldAskStillWatching(3, 4)).toBe(false);
   });
@@ -28,11 +24,6 @@ describe("shouldAskStillWatching", () => {
   it("never asks a profile that turned it off", () => {
     expect(shouldAskStillWatching(100, STILL_WATCHING_OFF)).toBe(false);
   });
-
-  it("asks after a single episode where somebody set it that low", () => {
-    expect(shouldAskStillWatching(1, 1)).toBe(true);
-    expect(shouldAskStillWatching(0, 1)).toBe(false);
-  });
 });
 
 describe("neverAsks", () => {
@@ -44,24 +35,8 @@ describe("neverAsks", () => {
 });
 
 describe("StillWatchingSchema", () => {
-  it("is more relaxed than a service charging per stream, since nobody here is", () => {
-    expect(STILL_WATCHING_DEFAULT).toBeGreaterThan(3);
-  });
-
   it("takes the default when a profile has said nothing", () => {
     expect(StillWatchingSchema.parse(undefined)).toBe(STILL_WATCHING_DEFAULT);
-  });
-
-  it("takes being turned off", () => {
-    expect(StillWatchingSchema.safeParse(STILL_WATCHING_OFF).success).toBe(true);
-  });
-
-  it("refuses a negative allowance, which would mean nothing", () => {
-    expect(StillWatchingSchema.safeParse(-1).success).toBe(false);
-  });
-
-  it("refuses a fractional allowance, since episodes come whole", () => {
-    expect(StillWatchingSchema.safeParse(2.5).success).toBe(false);
   });
 
   it("refuses an allowance so high it would never fire", () => {

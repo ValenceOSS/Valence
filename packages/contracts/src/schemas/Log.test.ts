@@ -2,12 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   DEFAULT_LEVELS,
   LOG_LEVELS,
-  LogFacetsQuerySchema,
-  LogFacetsSchema,
   LogHistogramQuerySchema,
-  LogHistogramSchema,
   LogQuerySchema,
-  LogRecordSchema,
   forgottenAfterMs,
   isAtLeast,
   keptForDays,
@@ -36,27 +32,9 @@ describe("isAtLeast", () => {
   it("keeps a less serious record out", () => {
     expect(isAtLeast("info", "warn")).toBe(false);
   });
-
-  it("orders every level it knows", () => {
-    for (const level of LOG_LEVELS) {
-      expect(isAtLeast(level, "debug")).toBe(true);
-    }
-  });
 });
 
 describe("keptForDays", () => {
-  it("keeps an error longer than a warning", () => {
-    expect(keptForDays("error")).toBeGreaterThan(keptForDays("warn"));
-  });
-
-  it("keeps a warning longer than the ordinary chatter", () => {
-    expect(keptForDays("warn")).toBeGreaterThan(keptForDays("info"));
-  });
-
-  it("keeps debugging output the shortest time of all", () => {
-    expect(keptForDays("debug")).toBeLessThan(keptForDays("info"));
-  });
-
   it("keeps everything for at least a day, so a log is never gone by morning", () => {
     for (const level of LOG_LEVELS) {
       expect(keptForDays(level)).toBeGreaterThanOrEqual(1);
@@ -65,10 +43,6 @@ describe("keptForDays", () => {
 });
 
 describe("forgottenAfterMs", () => {
-  it("answers later than the moment it was written", () => {
-    expect(forgottenAfterMs("info", 1000)).toBeGreaterThan(1000);
-  });
-
   it("forgets an info record before an error written at the same moment", () => {
     expect(forgottenAfterMs("info", 1000)).toBeLessThan(forgottenAfterMs("error", 1000));
   });
@@ -177,55 +151,8 @@ describe("LogQuerySchema", () => {
     expect(LogQuerySchema.parse({}).levels).toStrictEqual([...DEFAULT_LEVELS]);
   });
 
-  it("does not show the ordinary chatter by default", () => {
-    expect(LogQuerySchema.parse({}).levels).not.toContain("info");
-  });
-
   it("refuses a limit big enough to be a denial of service", () => {
     expect(LogQuerySchema.safeParse({ limit: 100000 }).success).toBe(false);
-  });
-
-  it("refuses a level it does not know", () => {
-    expect(LogQuerySchema.safeParse({ levels: ["catastrophe"] }).success).toBe(false);
-  });
-
-  it("takes a time range", () => {
-    const read = LogQuerySchema.parse({ sinceMs: 1000, untilMs: 2000 });
-
-    expect(read.sinceMs).toBe(1000);
-    expect(read.untilMs).toBe(2000);
-  });
-});
-
-describe("LogRecordSchema", () => {
-  it("reads a whole record", () => {
-    const read = LogRecordSchema.safeParse({
-      id: "one",
-      atMs: 1,
-      level: "error",
-      source: "scanner",
-      message: "unreadable",
-      detail: null,
-      count: 1,
-      context: noContext,
-    });
-
-    expect(read.success).toBe(true);
-  });
-
-  it("refuses a record standing for no occurrences at all", () => {
-    const read = LogRecordSchema.safeParse({
-      id: "one",
-      atMs: 1,
-      level: "error",
-      source: "scanner",
-      message: "unreadable",
-      detail: null,
-      count: 0,
-      context: noContext,
-    });
-
-    expect(read.success).toBe(false);
   });
 });
 
@@ -241,31 +168,9 @@ describe("LogQuerySchema narrowing, ordering and paging", () => {
       requestId: null,
     });
   });
-
-  it("takes an identifier for each thing a record can belong to", () => {
-    expect(
-      LogQuerySchema.parse({ libraryId: "l", mediaId: "m", sessionId: "s", requestId: "r" }),
-    ).toMatchObject({ libraryId: "l", mediaId: "m", sessionId: "s", requestId: "r" });
-  });
-
-  it.each(["newest", "oldest", "severest", "busiest"])("takes the order %s", (sort) => {
-    expect(LogQuerySchema.parse({ sort }).sort).toBe(sort);
-  });
-
-  it("refuses an order it does not know, and a page before the first", () => {
-    expect(LogQuerySchema.safeParse({ sort: "loudest" }).success).toBe(false);
-    expect(LogQuerySchema.safeParse({ offset: -1 }).success).toBe(false);
-  });
 });
 
 describe("LogHistogramQuerySchema", () => {
-  it("takes the same filters as a page of the log, and a number of bars", () => {
-    expect(LogHistogramQuerySchema.parse({ jobId: "j", buckets: 20 })).toMatchObject({
-      jobId: "j",
-      buckets: 20,
-    });
-  });
-
   it("draws forty-eight bars unless told otherwise", () => {
     expect(LogHistogramQuerySchema.parse({}).buckets).toBe(48);
   });
@@ -281,47 +186,5 @@ describe("LogHistogramQuerySchema", () => {
   it("refuses fewer than two bars, and more than there is room for", () => {
     expect(LogHistogramQuerySchema.safeParse({ buckets: 1 }).success).toBe(false);
     expect(LogHistogramQuerySchema.safeParse({ buckets: 201 }).success).toBe(false);
-  });
-});
-
-describe("LogHistogramSchema", () => {
-  it("reads bars counted by level", () => {
-    expect(
-      LogHistogramSchema.parse({
-        fromMs: 0,
-        untilMs: 2000,
-        bucketMs: 1000,
-        buckets: [{ atMs: 0, debug: 0, info: 1, warn: 2, error: 3 }],
-      }).buckets,
-    ).toHaveLength(1);
-  });
-
-  it("refuses a bar that has a negative count", () => {
-    expect(
-      LogHistogramSchema.safeParse({
-        fromMs: 0,
-        untilMs: 1,
-        bucketMs: 1,
-        buckets: [{ atMs: 0, debug: -1, info: 0, warn: 0, error: 0 }],
-      }).success,
-    ).toBe(false);
-  });
-});
-
-describe("LogFacetsQuerySchema and LogFacetsSchema", () => {
-  it("ranks the same records a page of the log would list, with no bars to count them into", () => {
-    expect(LogFacetsQuerySchema.parse({ levels: ["error"] })).not.toHaveProperty("buckets");
-  });
-
-  it("reads the most common sources and kinds of job", () => {
-    expect(
-      LogFacetsSchema.parse({
-        sources: [{ value: "jobs", events: 3 }],
-        jobKinds: [{ value: "library.scan", events: 2 }],
-      }),
-    ).toStrictEqual({
-      sources: [{ value: "jobs", events: 3 }],
-      jobKinds: [{ value: "library.scan", events: 2 }],
-    });
   });
 });

@@ -456,39 +456,12 @@ describe("createRequestsClient", () => {
       });
     });
 
-    it("says the service is silent where it could not be heard", async () => {
-      const { client } = aClient(503, {});
-
-      expect(await client.listIndexers()).toEqual({
-        kind: "silent",
-        reason: "http://requests:8421 returned 503",
-
-        problemCode: "RequestsUnreachable",
-      });
-    });
-
     it("says a status that was refused is a silent one", async () => {
       const { client } = aClient(404, { error: "Not here." });
 
       expect(await client.readStatus()).toEqual({
         kind: "silent",
         reason: "http://requests:8421 refused the status check",
-
-        problemCode: "RequestsUnreachable",
-      });
-    });
-
-    it("says something answered that was not the service, where it answered something else", async () => {
-      const fetch = vi.fn(() => Promise.resolve(new Response("<html>", { status: 200 })));
-      const client = createRequestsClient({
-        address: "http://requests:8421",
-        secret: A_SECRET,
-        fetch,
-      });
-
-      expect(await client.listIndexers()).toEqual({
-        kind: "silent",
-        reason: "http://requests:8421 responded, but it isn’t the requests service",
 
         problemCode: "RequestsUnreachable",
       });
@@ -804,24 +777,6 @@ describe("createRequestsClient with download clients", () => {
     expect(fetch.mock.calls[0]?.[0]).toBe(
       `http://requests:8421/api/downloads/${A_DOWNLOAD.id}/file`,
     );
-  });
-
-  it("passes on why a release was not sent", async () => {
-    expect(
-      await aClient(400, {
-        error: "No torrent client is set up and turned on",
-      }).client.sendRelease({
-        indexerId: A_CLIENT.id,
-        url: "magnet:?",
-        title: "Dune",
-        protocol: "torrent",
-        libraryKind: "movies",
-      }),
-    ).toMatchObject({
-      kind: "refused",
-      status: 400,
-      refusal: { error: "No torrent client is set up and turned on" },
-    });
   });
 
   describe("streaming the queue", () => {

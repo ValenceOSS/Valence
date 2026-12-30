@@ -143,22 +143,4 @@ describe("Scrubber", () => {
 
     expect(onSeek).toHaveBeenLastCalledWith(30);
   });
-
-  it("thickens the bar while the remote is on it", async () => {
-    const drawn = await render(<Scrubber position={60} duration={200} onSeek={jest.fn()} />);
-    const trackOf = () =>
-      drawn.container.queryAll(
-        (node) =>
-          node.type === "View" &&
-          node.props.style !== undefined &&
-          node.children.length === 2 &&
-          node.queryAll((inner) => inner.type === "Text").length === 0,
-      )[0];
-
-    expect(trackOf()).toHaveStyle({ height: 8 });
-
-    await fireEvent(drawn.getByRole("button", { name: "1:00 of 3:20" }), "focus");
-
-    expect(trackOf()).toHaveStyle({ height: 14 });
-  });
 });

@@ -59,8 +59,4 @@ describe("BulkField", () => {
 
     expect(screen.getByText("Emptied on every title")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BulkField.displayName).toBe("BulkField");
-  });
 });

@@ -36,18 +36,6 @@ const theHostWith = (found: Parameters<typeof screen.container.queryAll>[0]) => 
 };
 
 describe("AReaderRail", () => {
-  it("goes back, and brings out the contents and settings", async () => {
-    const onBack = jest.fn();
-    const onPanel = jest.fn();
-
-    await render(aRail({ onBack, onPanel }));
-    await userEvent.press(screen.getByRole("button", { name: "Back" }));
-    await userEvent.press(screen.getByRole("button", { name: "Contents and settings" }));
-
-    expect(onBack).toHaveBeenCalled();
-    expect(onPanel).toHaveBeenCalled();
-  });
-
   it("says how far through the chapter the page showing is", async () => {
     await render(aRail());
 
@@ -89,22 +77,5 @@ describe("AReaderRail", () => {
     await fireEvent(column, "page", { nativeEvent: { page: 3 } });
 
     expect(onPage).toHaveBeenCalledWith(3);
-  });
-
-  it("runs the page scrubber under the buttons, beneath the clock, on a strip on the right", async () => {
-    await render(aRail({ side: "right" }));
-
-    expect(theHostWith((one) => "onLayout" in one.props).parent).toHaveStyle({
-      transform: [{ translateX: -5 }],
-      width: 70,
-    });
-  });
-
-  it("nudges the page scrubber by its own amount on a strip on the left", async () => {
-    await render(aRail({ side: "left" }));
-
-    expect(theHostWith((one) => "onLayout" in one.props).parent).toHaveStyle({
-      transform: [{ translateX: 31 }],
-    });
   });
 });

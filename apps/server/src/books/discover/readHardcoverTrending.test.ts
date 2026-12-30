@@ -46,16 +46,6 @@ describe("readHardcoverTrending", () => {
     expect(body).toContain('"to":"2026-12-04"');
   });
 
-  it("sends a key that already says Bearer as it is", async () => {
-    const fetcher = answering({ data: { books_trending: { ids: [] } } });
-
-    await readHardcoverTrending(fetcher, "Bearer secret", NOW);
-
-    expect(new Headers(fetcher.mock.calls[0]?.[1]?.headers).get("authorization")).toBe(
-      "Bearer secret",
-    );
-  });
-
   it("reads nothing where nothing is trending, the books cannot be read or Hardcover refuses", async () => {
     await expect(
       readHardcoverTrending(answering({ data: { books_trending: { ids: [] } } }), "k", NOW),

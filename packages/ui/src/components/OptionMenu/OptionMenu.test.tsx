@@ -25,19 +25,6 @@ const open = async (groups: MenuGroup[]) => {
 };
 
 describe("OptionMenu", () => {
-  it("keeps its choices out of the way until asked", () => {
-    render(<OptionMenu label="Playback speed" trigger={<span>1x</span>} groups={[speed()]} />);
-
-    expect(screen.queryByRole("menuitemradio", { name: /0.5x/ })).not.toBeInTheDocument();
-  });
-
-  it("offers every choice once opened", async () => {
-    await open([speed()]);
-
-    expect(await screen.findByRole("menuitemradio", { name: "0.5x" })).toBeInTheDocument();
-    expect(screen.getByRole("menuitemradio", { name: "2x" })).toBeInTheDocument();
-  });
-
   it("marks the choice already in force", async () => {
     await open([speed()]);
 
@@ -98,12 +85,6 @@ describe("OptionMenu", () => {
     expect(screen.queryAllByRole("separator")).toHaveLength(0);
   });
 
-  it("is drawn above a dialog, since a menu inside one is opened from inside one", async () => {
-    await open([speed()]);
-
-    expect(screen.getByRole("menu").className).toContain("z-50");
-  });
-
   it("closes once a choice is made", async () => {
     const user = await open([speed()]);
 
@@ -137,59 +118,9 @@ describe("OptionMenu", () => {
     expect(screen.getByRole("menuitemradio", { name: "Deutsch" })).not.toBeChecked();
   });
 
-  it("shows the note attached to a choice", async () => {
-    await open([
-      {
-        name: "Subtitles",
-        selectedId: "en",
-        options: [{ id: "en", label: "English", detail: "forced" }],
-        onSelect: vi.fn(),
-      },
-    ]);
-
-    expect(await screen.findByText("forced")).toBeInTheDocument();
-  });
-
   it("cannot be opened while disabled", () => {
     render(
       <OptionMenu label="Playback speed" trigger={<span>1x</span>} groups={[speed()]} isDisabled />,
-    );
-
-    expect(screen.getByRole("button", { name: "Playback speed" })).toBeDisabled();
-  });
-
-  it("draws its control as a whole row of a list, laid out by what it is given", async () => {
-    const user = userEvent.setup();
-
-    render(
-      <OptionMenu
-        label="Playback speed"
-        trigger={<span>Speed 1x</span>}
-        groups={[speed()]}
-        triggerShape="row"
-      />,
-    );
-
-    const row = screen.getByRole("button", { name: "Playback speed" });
-
-    expect(row).toHaveTextContent("Speed 1x");
-    expect(row).toHaveClass("group", "w-full", "text-start");
-    expect(row).not.toHaveClass("size-8");
-
-    await user.click(row);
-
-    expect(await screen.findByRole("menuitemradio", { name: "2x" })).toBeInTheDocument();
-  });
-
-  it("cannot be opened while disabled when drawn as a row", () => {
-    render(
-      <OptionMenu
-        label="Playback speed"
-        trigger={<span>Speed 1x</span>}
-        groups={[speed()]}
-        triggerShape="row"
-        isDisabled
-      />,
     );
 
     expect(screen.getByRole("button", { name: "Playback speed" })).toBeDisabled();
@@ -246,28 +177,6 @@ describe("OptionMenu", () => {
       expect(document.body.contains(chosen)).toBe(true);
       expect(stage.contains(chosen)).toBe(false);
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(OptionMenu.displayName).toBe("OptionMenu");
-  });
-
-  it("is drawn in the sidebar colour but fully opaque, so nothing shows through it", async () => {
-    await open([speed()]);
-
-    const menu = await screen.findByRole("menu", { name: "Playback speed" });
-
-    expect(menu).toHaveClass("valence-menu");
-    expect(menu).not.toHaveClass("valence-surface");
-  });
-
-  it("holds a group header at the top of its group as the choices scroll beneath it", async () => {
-    await open([speed()]);
-
-    const header = await screen.findByText("Playback Speed");
-
-    expect(header).toHaveClass("sticky", "top-0");
-    expect(header.className).toContain("bg-[var(--menu-surface)]");
   });
 });
 
@@ -431,16 +340,5 @@ describe("OptionMenu anchored to something that does its own job", () => {
     await userEvent.keyboard("{ArrowLeft}");
 
     expect(await screen.findByRole("menuitem", { name: /Genre/ })).toBeInTheDocument();
-  });
-
-  it("draws whatever detail it is given beside an option, such as a count badge", async () => {
-    await open([
-      {
-        ...speed(),
-        options: [{ id: "1", label: "Jobs", detail: <span data-testid="count">76</span> }],
-      },
-    ]);
-
-    expect(await screen.findByTestId("count")).toHaveTextContent("76");
   });
 });

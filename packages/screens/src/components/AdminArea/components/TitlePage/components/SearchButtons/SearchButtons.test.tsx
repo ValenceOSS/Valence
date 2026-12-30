@@ -30,8 +30,4 @@ describe("SearchButtons", () => {
     expect(screen.getByRole("button", { name: "Search for S02E05" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Interactive/ })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SearchButtons.displayName).toBe("SearchButtons");
-  });
 });

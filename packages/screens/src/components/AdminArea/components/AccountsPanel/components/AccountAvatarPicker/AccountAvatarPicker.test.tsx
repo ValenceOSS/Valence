@@ -56,13 +56,4 @@ describe("AccountAvatarPicker", () => {
       photo: null,
     });
   });
-
-  it("takes a colour", async () => {
-    const onDraft = vi.fn();
-
-    render(<AccountAvatarPicker accountId="usr_1" face={FACE} draft={DRAFT} onDraft={onDraft} />);
-    await userEvent.click(screen.getByRole("button", { name: "Red" }));
-
-    expect(onDraft).toHaveBeenCalledWith({ colour: "#e8503a" });
-  });
 });

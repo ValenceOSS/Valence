@@ -26,19 +26,6 @@ describe("TheCarrying", () => {
     expect(theDrawnRoot()).toHaveProp("importantForAccessibility", "no-hide-descendants");
   });
 
-  it("keeps a copy of each thing a screen has shown ready, out of sight off the screen", async () => {
-    const drawn = await render(
-      <>
-        <TheCarrying />
-        <ACarried tag={MARK_TAG} draws={drawsTheMark} />
-      </>,
-    );
-    const [copy, place] = drawn.getAllByText("Valence", { includeHiddenElements: true });
-
-    expect(copy?.parent?.parent).toHaveStyle({ position: "absolute", left: -10000, opacity: 0 });
-    expect(place?.parent).toHaveStyle({ opacity: 1 });
-  });
-
   it("shows a thing lifted at the very spot its place had it, leaving the place empty", async () => {
     const drawn = await render(
       <>

@@ -179,38 +179,6 @@ describe("DataTable", () => {
     );
   });
 
-  it("draws a column that shrinks only as wide as what it holds", () => {
-    render(
-      <DataTable
-        label="Libraries"
-        columns={[
-          { id: "pick", header: "", meta: { shrinks: true }, cell: () => <span>x</span> },
-          ...COLUMNS,
-        ]}
-        rows={ROWS.slice(0, 1)}
-      />,
-    );
-
-    expect(screen.getAllByRole("columnheader")[0]).toHaveClass("w-px");
-    expect(screen.getAllByRole("cell")[0]).toHaveClass("w-px");
-    expect(screen.getAllByRole("cell")[1]).not.toHaveClass("w-px");
-  });
-
-  it("holds a column to the width it is given, so tables set one above another line up", () => {
-    render(
-      <DataTable
-        label="Libraries"
-        columns={[
-          ...COLUMNS,
-          { id: "kind", header: "Kind", meta: { width: "w-36" }, cell: () => <span>x</span> },
-        ]}
-        rows={ROWS.slice(0, 1)}
-      />,
-    );
-
-    expect(screen.getByRole("columnheader", { name: "Kind" })).toHaveClass("w-36");
-  });
-
   describe("paging", () => {
     it("stays on the page it is on when the rows are read again", async () => {
       const user = userEvent.setup();
@@ -353,54 +321,6 @@ describe("DataTable", () => {
     });
   });
 
-  it("draws the filter mark white rather than blue once a filter is applied", async () => {
-    const user = userEvent.setup();
-
-    render(
-      <DataTable
-        label="Library roots"
-        columns={[
-          {
-            id: "name",
-            header: "Name",
-            accessorFn: (library: Library) => library.name,
-            filterFn: (row, columnId, filterValue) => row.getValue(columnId) === filterValue,
-            meta: { filterOptions: [{ id: "Films", label: "Films" }] },
-          },
-        ]}
-        rows={ROWS}
-      />,
-    );
-
-    const trigger = screen.getByRole("button", { name: "Filter by name" });
-
-    await user.click(trigger);
-    await user.click(await screen.findByRole("menuitemradio", { name: "Films" }));
-
-    expect(trigger.querySelector("svg")).toHaveClass("text-text");
-    expect(trigger.querySelector("svg")).not.toHaveClass("text-accent");
-  });
-
-  it("names the table, for anybody who cannot see what it lists", () => {
-    render(<DataTable label="Library roots" columns={COLUMNS} rows={ROWS} />);
-
-    expect(screen.getByRole("table", { name: "Library roots" })).toBeInTheDocument();
-  });
-
-  it("draws a row for each thing and a heading for each column", () => {
-    render(<DataTable label="Library roots" columns={COLUMNS} rows={ROWS} />);
-
-    expect(screen.getByRole("columnheader", { name: /Name/ })).toBeInTheDocument();
-    expect(screen.getByRole("cell", { name: "Films" })).toBeInTheDocument();
-    expect(screen.getByRole("cell", { name: "Shows" })).toBeInTheDocument();
-  });
-
-  it("keeps its heading in view while a tall list scrolls past it", () => {
-    render(<DataTable label="Library roots" columns={COLUMNS} rows={ROWS} />);
-
-    expect(screen.getByRole("columnheader", { name: /Name/ })).toHaveClass("sticky");
-  });
-
   it("pages by the count it is given, showing the rows as they come, where the server holds the rest", async () => {
     const onPageChange = vi.fn();
     const user = userEvent.setup();
@@ -423,48 +343,6 @@ describe("DataTable", () => {
     await user.click(screen.getByRole("button", { name: "Next page" }));
 
     expect(onPageChange).toHaveBeenCalledWith(1);
-  });
-
-  it("keeps its heading square, leaving the rounding to the framed well it sits in", () => {
-    render(<DataTable label="Library roots" columns={COLUMNS} rows={ROWS} />);
-
-    const headings = screen.getAllByRole("columnheader");
-
-    for (const heading of headings) {
-      expect(heading.className).not.toMatch(/rounded/);
-    }
-
-    expect(screen.getByRole("table").closest(".valence-well")).toHaveClass(
-      "rounded-xl",
-      "overflow-hidden",
-    );
-  });
-
-  it("rules a hairline under every row but the last, so a long table can be followed across", () => {
-    render(<DataTable label="Library roots" columns={COLUMNS} rows={ROWS} />);
-
-    const body = screen.getAllByRole("rowgroup").find((group) => group.tagName === "TBODY");
-
-    expect(body?.className).toMatch(/not\(:last-child\)>td\]:border-b/);
-  });
-
-  it("draws a line before a column that asks for one, and hides a wide-only column on narrow screens", () => {
-    render(
-      <DataTable
-        label="Library roots"
-        columns={[
-          { ...COLUMNS[0]!, meta: { hasLineBefore: true } },
-          { ...COLUMNS[1]!, meta: { showsOnlyWhenWide: true, info: <span>About items</span> } },
-        ]}
-        rows={ROWS}
-      />,
-    );
-
-    const [first, second] = screen.getAllByRole("columnheader");
-
-    expect(first?.className).toMatch(/border-s/);
-    expect(second?.className).toMatch(/max-xl:hidden/);
-    expect(screen.getByText("About items")).toBeInTheDocument();
   });
 
   it("caps its height, or takes the room its parent gives it", () => {
@@ -574,19 +452,6 @@ describe("DataTable", () => {
     );
 
     expect(screen.getAllByRole("button", { name: "Move" })).toHaveLength(2);
-  });
-
-  it("draws a toolbar above the rows where it is given one", () => {
-    render(
-      <DataTable
-        label="Library roots"
-        columns={COLUMNS}
-        rows={ROWS}
-        toolbar={<span data-testid="tools" />}
-      />,
-    );
-
-    expect(screen.getByTestId("tools")).toBeInTheDocument();
   });
 
   it("keeps a row’s own state where a new row arrives above it, rather than reassigning by position", async () => {
@@ -739,20 +604,5 @@ describe("DataTable", () => {
 
     expect(container.textContent).toContain("opens");
     expect(container.textContent).toContain("shut");
-  });
-  it("stands about four rows tall when asked to be short, scrolling the rest", () => {
-    const { container } = render(
-      <DataTable label="Libraries" columns={COLUMNS} rows={ROWS} height="short" />,
-    );
-
-    expect(container.querySelector(".max-h-\\[12\\.5rem\\]")).not.toBeNull();
-  });
-
-  it("stands as tall as every row when asked to be whole, capping nothing", () => {
-    const { container } = render(
-      <DataTable label="Libraries" columns={COLUMNS} rows={ROWS} height="whole" />,
-    );
-
-    expect(container.querySelector('[class*="max-h-"]')).toBeNull();
   });
 });

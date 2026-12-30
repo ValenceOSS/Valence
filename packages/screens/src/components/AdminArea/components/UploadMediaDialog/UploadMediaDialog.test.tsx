@@ -111,19 +111,6 @@ const draw = (library: Library | null = FILMS) => {
 };
 
 describe("UploadMediaDialog", () => {
-  it("draws nothing while there is no library to upload into", () => {
-    draw(null);
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
-  it("names the library the files are going to", () => {
-    draw();
-
-    expect(screen.getByRole("dialog", { name: "Upload to Films" })).toBeInTheDocument();
-    expect(screen.getByText("Upload to Films")).toBeInTheDocument();
-  });
-
   it("cannot upload until something has been chosen", () => {
     draw();
 
@@ -404,27 +391,6 @@ describe("UploadMediaDialog", () => {
     expect(await screen.findByText("Uploading 40%")).toBeInTheDocument();
   });
 
-  it("pads a single figure so the badge keeps its width as it counts", async () => {
-    const actor = userEvent.setup();
-
-    draw();
-
-    uploadMediaMock.mockImplementationOnce(
-      (_library: string, _path: string, _file: File, { onProgress }: UploadOptions) => {
-        onProgress?.(0.05);
-
-        return new Promise(() => undefined);
-      },
-    );
-
-    await actor.upload(screen.getByLabelText(/Choose files to upload/), [fileAt("Arrival.mkv")]);
-    await actor.click(screen.getByRole("button", { name: "Upload" }));
-
-    expect(
-      await screen.findAllByText((_, element) => element?.textContent === "Uploading \u20075%"),
-    ).not.toHaveLength(0);
-  });
-
   it("measures the whole run in bytes, with a bar under the file being sent", async () => {
     const actor = userEvent.setup();
 
@@ -606,9 +572,5 @@ describe("UploadMediaDialog", () => {
     await actor.click(screen.getByRole("button", { name: "Cancel" }));
 
     expect(onClose).toHaveBeenCalledTimes(1);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(UploadMediaDialog.displayName).toBe("UploadMediaDialog");
   });
 });

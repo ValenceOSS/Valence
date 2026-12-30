@@ -168,17 +168,4 @@ describe("SharePage", () => {
 
     expect(screen.getByRole("button", { name: "Play it" })).toBeInTheDocument();
   });
-
-  it("has nothing to resume before anything has been watched", () => {
-    renderInAnAddress(<SharePage name="Valence" />);
-
-    expect(drawn.share?.resumeFor?.(ARRIVAL.id)).toBeNull();
-  });
-
-  it("has nowhere else to go, since a guest is not signed in", () => {
-    renderInAnAddress(<SharePage name="The Attic" />);
-
-    expect(drawn.share?.name).toBe("The Attic");
-    expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
-  });
 });

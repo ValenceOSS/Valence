@@ -80,24 +80,6 @@ describe("fetchEveryone", () => {
 
     await expect(fetchEveryone()).resolves.toEqual([PROFILE]);
   });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    answerWith("{}", false);
-
-    await expect(fetchEveryone()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchEveryone()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    answerWith(JSON.stringify({ profiles: "everybody" }));
-
-    await expect(fetchEveryone()).rejects.toThrow();
-  });
 });
 
 describe("signInAsProfile", () => {

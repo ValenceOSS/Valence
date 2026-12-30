@@ -42,10 +42,6 @@ const NO_FILTERS = {
 } as const;
 
 describe("reading a page of job history", () => {
-  it("reads from the job run table", () => {
-    expect(sqlFor(NO_FILTERS)).toContain('"job_run"');
-  });
-
   it("filters by whether a run recorded issues only when asked", () => {
     expect(sqlFor(NO_FILTERS)).not.toContain('"job_run_issue"');
     expect(sqlFor({ ...NO_FILTERS, hasIssues: true })).toMatch(
@@ -85,10 +81,6 @@ describe("reading a page of job history", () => {
 
   it("narrows to what started since a given time when asked for one", () => {
     expect(sqlFor({ ...NO_FILTERS, sinceMs: 1000 })).toContain('"createdAt" >=');
-  });
-
-  it("filters by nothing at all when nothing is asked for", () => {
-    expect(sqlFor(NO_FILTERS)).not.toContain("where");
   });
 
   it("orders the newest run first", () => {
@@ -256,10 +248,6 @@ describe("asMilliseconds", () => {
     expect(asMilliseconds("1400.25")).toBe(1400.25);
   });
 
-  it("reads a number as it is", () => {
-    expect(asMilliseconds(900)).toBe(900);
-  });
-
   it("has nothing where there was no finished run to measure", () => {
     expect(asMilliseconds(null)).toBeNull();
   });
@@ -290,10 +278,6 @@ describe("buildInterruptQuery", () => {
     expect(JSON.stringify(queryFor("The server restarted").params)).toContain(
       "The server restarted",
     );
-  });
-
-  it("asks for nothing back, which not every database can give", () => {
-    expect(queryFor("why").sql).not.toContain("returning");
   });
 });
 

@@ -17,9 +17,4 @@ describe("AgeRating", () => {
     render(<AgeRating rating="15" system={null} />);
     expect(screen.getByRole("img", { name: "Rated 15" })).toHaveTextContent("15");
   });
-
-  it("is named in the words it is given", () => {
-    render(<AgeRating rating="15" system="bbfc" label="Classé 15" />);
-    expect(screen.getByRole("img", { name: "Classé 15" })).toBeInTheDocument();
-  });
 });

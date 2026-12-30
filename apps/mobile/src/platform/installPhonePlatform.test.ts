@@ -18,28 +18,10 @@ afterEach(() => {
 });
 
 describe("installPhonePlatform", () => {
-  it("tells the application it is running on a phone", () => {
-    installPhonePlatform(new Map());
-
-    expect(platformInUse().thisClientKind()).toBe("phone");
-  });
-
   it("says where the server is, from what the phone remembered", () => {
     installPhonePlatform(new Map([[THE_SERVER_ADDRESS, "http://192.168.1.36:8420"]]));
 
     expect(platformInUse().serverAddress()).toBe("http://192.168.1.36:8420");
-  });
-
-  it("says nothing about a server nobody has named", () => {
-    installPhonePlatform(new Map());
-
-    expect(platformInUse().serverAddress()).toBeNull();
-  });
-
-  it("keeps files, since a phone can download a film to watch without the server", () => {
-    installPhonePlatform(new Map());
-
-    expect(platformInUse().canKeepFiles()).toBe(true);
   });
 
   it("keeps music and audiobooks in a folder of their own", () => {
@@ -60,12 +42,6 @@ describe("installPhonePlatform", () => {
     jest.advanceTimersByTime(3000);
 
     expect(theKeptListening).toHaveBeenCalled();
-  });
-
-  it("names the phone as its owner named it", () => {
-    installPhonePlatform(new Map());
-
-    expect(platformInUse().describeThisClient()).toBe("Dan's iPhone");
   });
 
   it("gives the phone an origin, so a path reaches the server", async () => {

@@ -24,8 +24,4 @@ describe("HandedToNote", () => {
 
     expect(screen.queryByRole("link")).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(HandedToNote.displayName).toBe("HandedToNote");
-  });
 });

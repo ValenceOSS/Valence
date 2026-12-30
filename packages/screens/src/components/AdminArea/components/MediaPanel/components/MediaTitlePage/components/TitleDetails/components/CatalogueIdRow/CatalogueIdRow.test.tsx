@@ -26,8 +26,4 @@ describe("CatalogueIdRow", () => {
     expect(screen.getByText("Not matched yet")).toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CatalogueIdRow.displayName).toBe("CatalogueIdRow");
-  });
 });

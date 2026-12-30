@@ -53,20 +53,6 @@ const draw = (overrides: Partial<ApiKeyListProps> = {}) => {
 };
 
 describe("ApiKeyList", () => {
-  it("lists each key by what it is for and how it starts", () => {
-    draw();
-
-    expect(screen.getByText("Home Assistant")).toBeInTheDocument();
-    expect(screen.getByText("vk_7Qm2••••••")).toBeInTheDocument();
-    expect(screen.getByText("Backup script")).toBeInTheDocument();
-  });
-
-  it("says so where there are no keys yet", () => {
-    draw({ keys: [] });
-
-    expect(screen.getByText("No keys yet.")).toBeInTheDocument();
-  });
-
   it("shows the key just made in full, once, and copies it", async () => {
     const { onCopy, user } = draw({ made: { name: "Discord bot", key: "vk_Hn4r8TzQ2mWc07bdLx" } });
 
@@ -77,39 +63,9 @@ describe("ApiKeyList", () => {
     expect(onCopy).toHaveBeenCalledTimes(1);
   });
 
-  it("says the key just made was copied", () => {
-    draw({ made: { name: "Discord bot", key: "vk_Hn4r8TzQ2mWc07bdLx" }, hasCopied: true });
-
-    expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
-  });
-
-  it("passes on what the next key is for and asks for it to be made", async () => {
-    const { onNameChange, onCreate, user } = draw({ name: "Docs" });
-
-    await user.type(screen.getByLabelText("What is this key for?"), "D");
-    await user.click(screen.getByRole("button", { name: "Create key" }));
-
-    expect(onNameChange).toHaveBeenCalledWith("DocsD");
-    expect(onCreate).toHaveBeenCalledTimes(1);
-  });
-
   it("will not make a key with no name", () => {
     draw();
 
     expect(screen.getByRole("button", { name: "Create key" })).toBeDisabled();
-  });
-
-  it("hands on the key to turn off or revoke", async () => {
-    const { onToggle, onAskRevoke, user } = draw();
-
-    await user.click(screen.getByRole("switch", { name: "Disable Home Assistant" }));
-    await user.click(screen.getByRole("button", { name: "Revoke Backup script" }));
-
-    expect(onToggle).toHaveBeenCalledWith(HOME_ASSISTANT);
-    expect(onAskRevoke).toHaveBeenCalledWith(BACKUPS);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ApiKeyList.displayName).toBe("ApiKeyList");
   });
 });

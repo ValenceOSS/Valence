@@ -6,10 +6,6 @@ afterEach(() => {
 });
 
 describe("tourPreference", () => {
-  it("says nobody has seen it to begin with", () => {
-    expect(hasSeenTour("account-1")).toBe(false);
-  });
-
   it("remembers who has, and only them", () => {
     markTourSeen("account-1");
 

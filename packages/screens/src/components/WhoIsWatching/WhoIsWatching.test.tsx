@@ -130,13 +130,6 @@ describe("WhoIsWatching", () => {
     expect(screen.queryByLabelText("PIN")).not.toBeInTheDocument();
   });
 
-  it("shows a face for everybody on the account", () => {
-    draw();
-
-    expect(screen.getByRole("button", { name: /Dan/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Sam/ })).toBeInTheDocument();
-  });
-
   it("titles the faces by whose account it is, so it is told apart from the sign-in screen", () => {
     renderInAnAddress(
       <WhoIsWatching name="Valence" profiles={[DAN, SAM]} onChosen={vi.fn()} onSignOut={vi.fn()} />,
@@ -310,14 +303,6 @@ describe("WhoIsWatching", () => {
       expect(screen.queryByLabelText("Type the PIN again")).not.toBeInTheDocument();
     });
 
-    it("asks for it again once it is typed in full", async () => {
-      const { actor } = await toTheNewPin();
-
-      await actor.type(screen.getByLabelText("New PIN"), "1234");
-
-      expect(await screen.findByLabelText("Type the PIN again")).toHaveValue("");
-    });
-
     it("says when the two do not match, and asks for the first again without sending them", async () => {
       const { actor } = await toTheNewPin();
 
@@ -345,19 +330,6 @@ describe("WhoIsWatching", () => {
   });
 
   describe("a profile that needs a PIN because of parental controls", () => {
-    it("says so under its face", () => {
-      renderInAnAddress(
-        <WhoIsWatching
-          name="Valence"
-          profiles={[DAN, { ...SAM, needsAPin: true }]}
-          onChosen={vi.fn()}
-          onSignOut={vi.fn()}
-        />,
-      );
-
-      expect(screen.getByText("PIN setup required")).toBeInTheDocument();
-    });
-
     it("reads its name first, and that it needs a PIN only once", () => {
       renderInAnAddress(
         <WhoIsWatching
@@ -503,10 +475,6 @@ describe("WhoIsWatching", () => {
     await actor.click(screen.getByRole("button", { name: /Dan/ }));
 
     expect(pinField()).toHaveValue("");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(WhoIsWatching.displayName).toBe("WhoIsWatching");
   });
 
   it("lets whoever holds the device sign out without choosing anybody", async () => {

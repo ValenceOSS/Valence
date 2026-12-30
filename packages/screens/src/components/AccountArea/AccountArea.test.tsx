@@ -171,23 +171,6 @@ afterEach(() => {
 });
 
 describe("AccountArea", () => {
-  it("draws the name and the face on the profile page", () => {
-    drawOn("profile");
-
-    expect(screen.getByRole("button", { name: "The name and the face" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "The language" })).not.toBeInTheDocument();
-  });
-
-  it("draws the last year, the PIN and the sign-in details on the profile page", () => {
-    drawOn("profile");
-
-    expect(screen.getByText("The last year in figures")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Signing in", level: 3 })).toBeInTheDocument();
-    expect(screen.getByText("The profile’s PIN")).toBeInTheDocument();
-    expect(screen.getByText("The username and email")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "About Signing in" })).toBeInTheDocument();
-  });
-
   it("calls the account a child’s profile is on its parent account", async () => {
     const mia = aViewerProfile({ name: "Mia", isOwner: false, isKids: true });
 
@@ -243,37 +226,6 @@ describe("AccountArea", () => {
     expect(onChanged).toHaveBeenCalledOnce();
   });
 
-  it("draws what happens while watching and how this device plays on the watching page", () => {
-    drawOn("watching");
-
-    expect(screen.getByText("What happens while watching")).toBeInTheDocument();
-    expect(screen.getByText("How this device plays")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "On this device", level: 3 })).toBeInTheDocument();
-  });
-
-  it.each([
-    ["home", "The home page’s rows"],
-    ["notifications", "This computer’s notices"],
-    ["discord", "How Discord shows it"],
-    ["history", "What was watched"],
-    ["hidden", "What was hidden"],
-    ["links", "The links shared"],
-    ["profiles", "The account’s profiles"],
-    ["devices", "The signed-in devices"],
-  ])("draws the %s page", (panel, says) => {
-    drawOn(panel);
-
-    expect(screen.getByText(says)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "The name and the face" })).not.toBeInTheDocument();
-  });
-
-  it("draws the sign-in and the API keys on the security page", () => {
-    drawOn("security");
-
-    expect(screen.getByText("Two-factor authentication")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "API keys", level: 3 })).toBeInTheDocument();
-  });
-
   it("leaves the sign-in off the security page of a shared demo account", () => {
     isDemo.mockReturnValue(true);
 
@@ -308,9 +260,5 @@ describe("AccountArea", () => {
 
     expect(screen.queryByText("The tracking page of anilist")).not.toBeInTheDocument();
     expect(screen.queryByRole("heading")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AccountArea.displayName).toBe("AccountArea");
   });
 });

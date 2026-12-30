@@ -13,8 +13,4 @@ describe("howLongItRuns", () => {
   it("rounds to the minute, since nobody deciding what to watch counts seconds", () => {
     expect(howLongItRuns(3629)).toBe("1h 0m");
   });
-
-  it("manages an exact hour", () => {
-    expect(howLongItRuns(7200)).toBe("2h 0m");
-  });
 });

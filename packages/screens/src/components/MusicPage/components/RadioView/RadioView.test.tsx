@@ -169,8 +169,4 @@ describe("RadioView", () => {
 
     expect(await screen.findByRole("dialog", { name: "Add a station" })).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RadioView.displayName).toBe("RadioView");
-  });
 });

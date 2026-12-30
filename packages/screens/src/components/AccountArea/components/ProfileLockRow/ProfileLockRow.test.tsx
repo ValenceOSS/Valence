@@ -107,8 +107,4 @@ describe("ProfileLockRow", () => {
 
     expect(notify.failed).toHaveBeenCalledWith("Valence could not be reached.");
   });
-
-  it("names itself for React DevTools", () => {
-    expect(ProfileLockRow.displayName).toBe("ProfileLockRow");
-  });
 });

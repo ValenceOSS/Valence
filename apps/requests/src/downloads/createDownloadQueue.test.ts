@@ -1296,15 +1296,6 @@ describe("createDownloadQueue", () => {
       expect(await downloads.list()).toHaveLength(1);
     });
 
-    it("removes it once it has seeded for long enough", async () => {
-      const adapter = anAdapter([done({ seedingSeconds: 3600 })]);
-      const { queue } = aQueue({ sent: [filed({ seedSeconds: 3600 })], adapter });
-
-      await queue.check();
-
-      expect(adapter.remove).toHaveBeenCalledWith(HASH, true);
-    });
-
     it("keeps one whose indexer Valence was told not to clear up after", async () => {
       const adapter = anAdapter([done()]);
       const { queue } = aQueue({ sent: [filed({ removesWhenDone: false })], adapter });

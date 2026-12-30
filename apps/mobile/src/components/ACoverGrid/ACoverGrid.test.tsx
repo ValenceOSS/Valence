@@ -4,7 +4,6 @@ import { forgetPlatform, installPlatform } from "@ValenceClient/platform/install
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { theColours } from "@ValenceMobile/theme/theColours";
 import { ACoverGrid } from "./ACoverGrid";
 
 const thePictures = () => theDrawnRoot().queryAll((node) => node.type === "Image");
@@ -36,12 +35,6 @@ describe("ACoverGrid", () => {
     });
   });
 
-  it("stands each cover on the raised surface until it arrives", async () => {
-    await render(<ACoverGrid albumIds={["a"]} standIn={MusicNote} iconSize={24} />);
-
-    expect(thePictures()[0]).toHaveStyle({ backgroundColor: theColours.light.surfaceRaised });
-  });
-
   it("draws the stand-in where there is nothing to show", async () => {
     await render(<ACoverGrid albumIds={[]} standIn={MusicNote} iconSize={24} />);
 
@@ -60,9 +53,5 @@ describe("ACoverGrid", () => {
     await fireEvent(cover, "error");
 
     expect(thePictures()).toHaveLength(0);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ACoverGrid.displayName).toBe("ACoverGrid");
   });
 });

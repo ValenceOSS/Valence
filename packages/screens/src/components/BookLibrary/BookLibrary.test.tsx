@@ -143,8 +143,4 @@ describe("BookLibrary", () => {
 
     expect(order).toEqual(["Beta", "Alpha"]);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BookLibrary.displayName).toBe("BookLibrary");
-  });
 });

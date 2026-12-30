@@ -13,8 +13,4 @@ describe("ATomatoMark", () => {
 
     expect(drawn.getByRole("image", { name: "Rotten on Rotten Tomatoes" })).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ATomatoMark.displayName).toBe("ATomatoMark");
-  });
 });

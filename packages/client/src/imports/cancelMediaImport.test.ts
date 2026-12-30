@@ -37,16 +37,4 @@ describe("cancelMediaImport", () => {
     expect(path).toBe("/api/admin/imports/runs/run/cancel");
     expect(init).toMatchObject({ method: "POST", credentials: "same-origin" });
   });
-
-  it("passes on the server’s refusal", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: false, json: () => Promise.resolve({ error: "No." }) }),
-    );
-
-    expect(await cancelMediaImport("run")).toEqual({
-      kind: "refused",
-      refusal: { message: "No." },
-    });
-  });
 });

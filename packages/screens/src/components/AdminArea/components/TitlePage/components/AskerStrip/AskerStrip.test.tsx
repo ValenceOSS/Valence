@@ -53,8 +53,4 @@ describe("AskerStrip", () => {
     expect(screen.getByRole("img", { name: "2 more people want it" })).toHaveTextContent("+2");
     expect(screen.getByText("Sam, Kim, Lee and 1 other want it too")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AskerStrip.displayName).toBe("AskerStrip");
-  });
 });

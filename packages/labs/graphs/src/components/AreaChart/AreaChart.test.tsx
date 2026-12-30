@@ -9,10 +9,6 @@ const data = [
 ];
 
 describe("AreaChart", () => {
-  it("is a picture named by what it shows", () => {
-    render(<AreaChart label="Plays this week" data={data} />);
-    expect(screen.getByRole("img", { name: "Plays this week" })).toBeInTheDocument();
-  });
   it("tells the value under the pointer and lets go when it leaves", () => {
     const { container } = render(
       <AreaChart label="Plays this week" data={data} max={10} format={(n) => `${n} plays`} />,

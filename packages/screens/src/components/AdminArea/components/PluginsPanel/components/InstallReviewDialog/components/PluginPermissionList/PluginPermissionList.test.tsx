@@ -23,8 +23,4 @@ describe("PluginPermissionList", () => {
     expect(screen.getByText(/No permissions beyond showing its own pages/u)).toBeInTheDocument();
     expect(document.querySelector(".v-list")).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PluginPermissionList.displayName).toBe("PluginPermissionList");
-  });
 });

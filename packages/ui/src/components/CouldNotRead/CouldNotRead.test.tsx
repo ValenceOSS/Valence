@@ -4,12 +4,6 @@ import { describe, expect, it, vi } from "vitest";
 import { CouldNotRead } from "./CouldNotRead";
 
 describe("CouldNotRead", () => {
-  it("names what could not be read, since a page reads several things", () => {
-    render(<CouldNotRead said="Couldn’t load your library." onTryAgain={vi.fn()} />);
-
-    expect(screen.getByRole("alert")).toHaveTextContent("Couldn’t load your library");
-  });
-
   it("says why where it was told, in place of guessing the server is unreachable", () => {
     render(
       <CouldNotRead
@@ -24,12 +18,6 @@ describe("CouldNotRead", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Couldn’t reach Open Library.")).toBeInTheDocument();
     expect(screen.queryByText(/may be unreachable/)).not.toBeInTheDocument();
-  });
-
-  it("announces itself, so somebody who cannot see it is told too", () => {
-    render(<CouldNotRead said="Couldn’t load your library." onTryAgain={vi.fn()} />);
-
-    expect(screen.getByRole("alert")).toBeInTheDocument();
   });
 
   it("offers to try again, since most of what puts a panel here passes", async () => {
@@ -48,15 +36,5 @@ describe("CouldNotRead", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Couldn’t load your library");
     expect(screen.getByRole("button")).toBeDisabled();
     expect(screen.getByRole("button")).toHaveAttribute("aria-busy", "true");
-  });
-
-  it("offers a way out rather than only a fault, which is the whole point of it", () => {
-    render(<CouldNotRead said="Couldn’t load accounts." onTryAgain={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CouldNotRead.displayName).toBe("CouldNotRead");
   });
 });

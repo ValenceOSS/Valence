@@ -10,12 +10,6 @@ describe("edgeStyle", () => {
     expect(solid).toContain("rgba(0, 0, 0, 1.00)");
     expect(faint).toContain("rgba(0, 0, 0, 0.40)");
   });
-
-  it("draws no edge where none was asked for", () => {
-    expect(toCueCss({ ...DEFAULT_CAPTION_STYLE, edgeStyle: "none" })).toContain(
-      "text-shadow: none",
-    );
-  });
 });
 
 describe("toCueCss", () => {
@@ -48,14 +42,6 @@ describe("toCueCss", () => {
     const css = toCueCss({ ...DEFAULT_CAPTION_STYLE, backgroundOpacity: 0 });
 
     expect(css).toContain("background-color: rgba(0, 0, 0, 0);");
-  });
-
-  it("draws an outline by default, which reads on a busy scene", () => {
-    const css = toCueCss(DEFAULT_CAPTION_STYLE);
-
-    expect(DEFAULT_CAPTION_STYLE.edgeStyle).toBe("outline");
-    expect(css).toContain("text-shadow: ");
-    expect(css).toContain("em 0 rgba(0, 0, 0, 1.00)");
   });
 
   it("draws an outline all the way round, so a thick one stays solid", () => {

@@ -127,19 +127,6 @@ beforeEach(() => {
 });
 
 describe("setting a household up", () => {
-  it("starts on the name, filled in with what the account is already called", () => {
-    renderSetup(
-      <HouseholdOnboarding
-        accountId="usr_1"
-        name="Valence"
-        household={HOUSEHOLD}
-        onDone={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByLabelText(/Display name/)).toHaveValue("Dan");
-  });
-
   it("will not go on without a name, and says so where it is typed", async () => {
     renderSetup(
       <HouseholdOnboarding

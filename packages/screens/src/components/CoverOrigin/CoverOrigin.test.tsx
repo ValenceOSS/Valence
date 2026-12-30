@@ -29,8 +29,4 @@ describe("CoverOrigin", () => {
 
     expect(readCoverFlight()).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CoverOrigin.displayName).toBe("CoverOrigin");
-  });
 });

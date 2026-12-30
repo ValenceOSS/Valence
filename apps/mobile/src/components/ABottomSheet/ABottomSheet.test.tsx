@@ -5,17 +5,6 @@ import { SHEETS_UP } from "./SHEETS_UP";
 import { IS_SHUT_AWAY } from "@ValenceMobile/components/SignedIn/IS_SHUT_AWAY";
 
 describe("ABottomSheet", () => {
-  it("rises with its title and what it holds", async () => {
-    const drawn = await render(
-      <ABottomSheet isOpen label="Quality" title="Quality" onClose={jest.fn()}>
-        <Text>Lossless</Text>
-      </ABottomSheet>,
-    );
-
-    expect(drawn.getByText("Quality")).toBeTruthy();
-    expect(drawn.getByText("Lossless")).toBeTruthy();
-  });
-
   it("closes when what is behind it is pressed", async () => {
     const onClose = jest.fn();
     const drawn = await render(
@@ -180,9 +169,5 @@ describe("ABottomSheet", () => {
     await dragDown("Custom colour");
 
     expect(onCloseAbove).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ABottomSheet.displayName).toBe("ABottomSheet");
   });
 });

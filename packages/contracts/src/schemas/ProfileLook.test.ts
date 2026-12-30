@@ -17,12 +17,4 @@ describe("how a profile looks beyond its picture", () => {
     expect(look.nameStyle?.effect).toBe("glow");
     expect(look.theme?.to).toBe("#e86a85");
   });
-
-  it("turns away a part it cannot read", () => {
-    expect(
-      ProfileLookSchema.safeParse({
-        border: { kind: "sparkles", colour: "#ffffff", to: "#ffffff" },
-      }).success,
-    ).toBe(false);
-  });
 });

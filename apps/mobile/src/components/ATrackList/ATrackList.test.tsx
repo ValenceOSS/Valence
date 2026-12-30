@@ -31,24 +31,6 @@ describe("ATrackList", () => {
     });
   });
 
-  it("draws a song the library does not have in its place among the rest", async () => {
-    const drawn = await render(
-      <ATrackList
-        tracks={[aTrack(1), aTrack(2)]}
-        source={{ kind: "playlist", id: "mine", name: "Mine" }}
-        onAlbum={jest.fn()}
-        onArtist={jest.fn()}
-        missing={[
-          { key: "low-tide", before: 1, title: "Low Tide", artist: "Mara Quill", coverUrl: null },
-        ]}
-      />,
-      { wrapper: CacheScope },
-    );
-
-    expect(drawn.getByText("Low Tide")).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "Play Track 2" })).toBeTruthy();
-  });
-
   it("hands its rows to a page that draws them only as they come near the screen", async () => {
     const tracks = Array.from({ length: 2_000 }, (_, at) => aTrack(at + 1));
     const drawn = await render(

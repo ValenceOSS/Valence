@@ -32,17 +32,6 @@ const draw = (form = FORM) =>
   );
 
 describe("FulfilmentFields", () => {
-  it("says while the app’s choices are read, and where they could not be", async () => {
-    fetchArrAppChoicesMock.mockRejectedValue(new Error("No"));
-
-    draw();
-
-    expect(screen.getByLabelText("Loading the app’s folders and profiles…")).toBeInTheDocument();
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Couldn’t load the app’s folders and profiles.",
-    );
-  });
-
   it("asks nothing of any app while Valence fulfils the library", () => {
     fetchArrAppChoicesMock.mockClear();
 

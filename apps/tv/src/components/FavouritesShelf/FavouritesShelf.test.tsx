@@ -131,8 +131,4 @@ describe("FavouritesShelf", () => {
     expect(drawn.queryByRole("button", { name: "Arrival" })).toBeNull();
     expect(drawn.getByRole("button", { name: "Blade Runner 2049" })).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FavouritesShelf.displayName).toBe("FavouritesShelf");
-  });
 });

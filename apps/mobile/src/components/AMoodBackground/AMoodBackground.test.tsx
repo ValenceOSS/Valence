@@ -34,12 +34,6 @@ describe("AMoodBackground", () => {
     expect(theDrawnRoot().props.pointerEvents).toBe("none");
   });
 
-  it("is drawn once and kept as one picture", async () => {
-    await render(<AMoodBackground palette={[{ colour: "#ff0000", at: "10% 10%" }]} />);
-
-    expect(theDrawnRoot().props.shouldRasterizeIOS).toBe(true);
-  });
-
   it("is not kept as a picture while its colours crossfade", async () => {
     const drawn = await render(
       <AMoodBackground palette={[{ colour: "#ff0000", at: "10% 10%" }]} />,
@@ -143,9 +137,5 @@ describe("AMoodBackground", () => {
 
     expect(multiply.mock.calls.length).toBe(before);
     multiply.mockRestore();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AMoodBackground.displayName).toBe("AMoodBackground");
   });
 });

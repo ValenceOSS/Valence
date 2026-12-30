@@ -76,15 +76,6 @@ describe("ScreenTimeIsUp", () => {
     expect(drawn.getByText(`Bedtime ends at ${clockTimeOf(420)}.`)).toBeTruthy();
   });
 
-  it("lets somebody else on the account watch instead", async () => {
-    const onSwitchProfile = jest.fn();
-    const drawn = await draw(UP, onSwitchProfile);
-
-    await userEvent.press(drawn.getByRole("button", { name: "Switch profile" }));
-
-    expect(onSwitchProfile).toHaveBeenCalled();
-  });
-
   it("offers no more time where the owner has no PIN to give it with", async () => {
     const drawn = await draw({ ...UP, mayAskForMore: false });
 

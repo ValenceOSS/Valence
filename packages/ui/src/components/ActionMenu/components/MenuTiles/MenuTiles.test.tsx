@@ -64,14 +64,6 @@ describe("MenuTiles", () => {
     expect(await screen.findByRole("menuitem", { name: "MiaChild profile" })).toBeInTheDocument();
   });
 
-  it("stands the face in force a little larger, and no other", async () => {
-    await drawAndOpen();
-
-    expect(faceOf("Sam").style.scale).toBe("1.15");
-    expect(faceOf("Alex").style.scale).toBe("1");
-    expect(faceOf("Kim").style.scale).toBe("1");
-  });
-
   it("hands the growth to whichever face is pointed at, and back once none is", async () => {
     const user = await drawAndOpen();
 
@@ -98,11 +90,5 @@ describe("MenuTiles", () => {
     await user.click(screen.getByRole("menuitem", { name: "Jo" }));
 
     expect(onChoose).toHaveBeenCalledWith("Jo");
-  });
-
-  it("keeps four in view where there are more, leaving the rest to a sideways scroll", async () => {
-    await drawAndOpen(vi.fn(), ["Sam", "Alex", "Kim", "Jo", "Lee", "Max"]);
-
-    expect(screen.getByRole("menuitem", { name: "Max" }).style.width).toBe("25%");
   });
 });

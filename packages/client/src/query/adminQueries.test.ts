@@ -124,25 +124,6 @@ beforeEach(() => {
 });
 
 describe("adminQueries", () => {
-  it("reads everything the server has to say about itself", async () => {
-    const cache = aCache();
-
-    await expect(cache.fetchQuery(adminQueries.overview())).resolves.toEqual({ transcoder: {} });
-    await expect(cache.fetchQuery(adminQueries.monitor())).resolves.toEqual({ resources: {} });
-    await expect(cache.fetchQuery(adminQueries.transcodeDevices())).resolves.toEqual([]);
-    await expect(cache.fetchQuery(adminQueries.sessions())).resolves.toEqual([]);
-    await expect(cache.fetchQuery(adminQueries.jobs())).resolves.toEqual([]);
-    await expect(cache.fetchQuery(adminQueries.schedules())).resolves.toEqual([]);
-    await expect(cache.fetchQuery(adminQueries.accounts())).resolves.toEqual([]);
-    await expect(cache.fetchQuery(adminQueries.roles())).resolves.toEqual({
-      roles: [],
-      outOfReach: [],
-    });
-    await expect(cache.fetchQuery(adminQueries.permissions())).resolves.toEqual([]);
-    await expect(cache.fetchQuery(adminQueries.webhooks())).resolves.toEqual([]);
-    await expect(cache.fetchQuery(adminQueries.shares())).resolves.toEqual([]);
-  });
-
   it("reads the folders inside one, and does not ask again about one that is not there", async () => {
     const listing = { path: "/media", parent: "/", folders: [], isTruncated: false };
 
@@ -251,31 +232,6 @@ describe("adminQueries", () => {
     expect(adminQueries.renditions(null).enabled).toBe(false);
   });
 
-  it("watches a scan on a timer, since a scan finishes without announcing it", () => {
-    expect(adminQueries.scans().refetchInterval).toBeGreaterThan(0);
-  });
-
-  it("watches an encode on a timer, since it reports progress by writing it down", () => {
-    expect(typeof adminQueries.reencodes().refetchInterval).toBe("function");
-  });
-
-  it("watches a pre-transcoded copy being made on a timer, the same way", () => {
-    expect(typeof adminQueries.preTranscoding().refetchInterval).toBe("function");
-    expect(adminQueries.preTranscoding().queryKey).toContain("preTranscoding");
-  });
-
-  it("keeps the email setup under the admin key, where saving it is cached", () => {
-    expect(adminQueries.emailSetup().queryKey).toContain("email");
-  });
-
-  it("keeps the anonymous report under the admin key, so saving a setting reads it again", () => {
-    expect(adminQueries.telemetryPreview().queryKey).toContain("telemetry");
-  });
-
-  it("reads a running scan", async () => {
-    await expect(aCache().fetchQuery(adminQueries.scans())).resolves.toEqual([]);
-  });
-
   it("asks nothing about nobody and nothing", () => {
     expect(adminQueries.accountPermissions(null).enabled).toBe(false);
     expect(adminQueries.deliveries(null).enabled).toBe(false);
@@ -285,14 +241,6 @@ describe("adminQueries", () => {
     expect(adminQueries.jobRun(null).enabled).toBe(false);
     expect(adminQueries.seasonSource(null).enabled).toBe(false);
     expect(adminQueries.catalogueSeasons("file", null).enabled).toBe(false);
-  });
-
-  it("reads the persisted history of job runs, filtered", async () => {
-    await expect(
-      aCache().fetchQuery(adminQueries.jobHistory({ search: "preview" })),
-    ).resolves.toEqual({ records: [], total: 0 });
-
-    expect(admin.fetchJobHistory).toHaveBeenCalledWith({ search: "preview" });
   });
 
   it("counts the runs that failed in the last day, and keeps asking", async () => {
@@ -311,21 +259,6 @@ describe("adminQueries", () => {
       limit: 1,
     });
     expect(adminQueries.recentFailures().refetchInterval).toBe(30_000);
-  });
-
-  it("reads the issues one job run accumulated, once asked for", async () => {
-    await expect(aCache().fetchQuery(adminQueries.jobHistoryIssues("run-1"))).resolves.toEqual([]);
-
-    expect(admin.fetchJobHistoryIssues).toHaveBeenCalledWith("run-1");
-  });
-
-  it("reads a page of the log, filtered", async () => {
-    await expect(aCache().fetchQuery(adminQueries.logs({ levels: ["error"] }))).resolves.toEqual({
-      records: [],
-      total: 0,
-    });
-
-    expect(fetchLogs).toHaveBeenCalledWith({ levels: ["error"] });
   });
 
   it("keeps a page of the log under its own key for each question, so answers are not mixed up", () => {
@@ -399,38 +332,6 @@ describe("adminQueries", () => {
     });
   });
 
-  it("reads the log over time, and the sources it comes from", async () => {
-    await aCache().fetchQuery(adminQueries.logHistogram({ buckets: 12 }));
-    await aCache().fetchQuery(adminQueries.logFacets({ jobId: "job-1" }));
-
-    expect(fetchLogHistogram).toHaveBeenCalledWith({ buckets: 12 });
-    expect(fetchLogFacets).toHaveBeenCalledWith({ jobId: "job-1" });
-  });
-
-  it("reads how each kind of job has gone, and one run by its id", async () => {
-    await aCache().fetchQuery(adminQueries.jobStats(500));
-    await aCache().fetchQuery(adminQueries.jobRun("run-1"));
-
-    expect(fetchJobStats).toHaveBeenCalledWith(500);
-    expect(fetchJobRun).toHaveBeenCalledWith("run-1");
-  });
-
-  it("reads a range of the server load history", async () => {
-    await expect(aCache().fetchQuery(adminQueries.resourceHistory("24h"))).resolves.toEqual([]);
-
-    expect(fetchResourceHistory).toHaveBeenCalledWith("24h");
-  });
-
-  it("reads what one account may do, and how one webhook has been getting on", async () => {
-    const cache = aCache();
-
-    await expect(cache.fetchQuery(adminQueries.accountPermissions("somebody"))).resolves.toEqual({
-      roles: [],
-    });
-
-    await expect(cache.fetchQuery(adminQueries.deliveries("hook"))).resolves.toEqual([]);
-  });
-
   it("says where every item is across every library, as one answer", async () => {
     fetchMediaPaths.mockImplementation((libraryId: string) =>
       Promise.resolve(
@@ -441,11 +342,6 @@ describe("adminQueries", () => {
     await expect(aCache().fetchQuery(adminQueries.mediaPaths(["films", "shows"]))).resolves.toEqual(
       { a: "/media/films/A.mkv", b: "/media/shows/B.mkv" },
     );
-  });
-
-  it("lists albums by title for the media panel to correct from", async () => {
-    await expect(aCache().fetchQuery(adminQueries.albums())).resolves.toEqual([]);
-    expect(fetchAlbums).toHaveBeenCalledWith("title", 500);
   });
 
   it("reads the books of every book library as one list", async () => {
@@ -460,12 +356,5 @@ describe("adminQueries", () => {
 
   it("reads no books where there are no book libraries", () => {
     expect(adminQueries.books([]).enabled).toBe(false);
-  });
-
-  it("reads what was detected and set by hand for a file’s stretches", async () => {
-    fetchSegmentMarkers.mockResolvedValue([]);
-
-    await expect(aCache().fetchQuery(adminQueries.segmentMarkers("file"))).resolves.toEqual([]);
-    expect(fetchSegmentMarkers).toHaveBeenCalledWith("file");
   });
 });

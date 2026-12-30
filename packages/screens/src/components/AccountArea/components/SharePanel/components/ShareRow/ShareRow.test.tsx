@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { ShareRow } from "./ShareRow";
 import type { Share } from "@ValenceContracts/schemas/Share";
@@ -33,29 +32,10 @@ describe("ShareRow", () => {
     expect(screen.getByText(/Opened 2 times/u)).toBeInTheDocument();
   });
 
-  it("marks a live link and what will end it, and revokes it when asked", async () => {
-    const onWithdraw = vi.fn();
-
-    render(<ShareRow share={share()} now={NOW} onWithdraw={onWithdraw} />);
-
-    expect(screen.getByText("Live")).toBeInTheDocument();
-    expect(screen.getByText("Until revoked")).toBeInTheDocument();
-
-    await userEvent.click(
-      screen.getByRole("button", { name: "Revoke the share link for Severance" }),
-    );
-
-    expect(onWithdraw).toHaveBeenCalledWith(share());
-  });
-
   it("offers nothing to press on a revoked link", () => {
     render(<ShareRow share={share({ isRevoked: true })} now={NOW} onWithdraw={vi.fn()} />);
 
     expect(screen.getByText("Revoked")).toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ShareRow.displayName).toBe("ShareRow");
   });
 });

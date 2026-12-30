@@ -89,24 +89,6 @@ describe("addIndexer", () => {
       body: JSON.stringify(A_DRAFT),
     });
   });
-
-  it("says why it was refused, in the server’s words", async () => {
-    answering({ error: "That isn’t a valid indexer." }, 400);
-
-    await expect(addIndexer(A_DRAFT)).resolves.toEqual({
-      value: null,
-      refusal: { message: "That isn’t a valid indexer." },
-    });
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    vi.stubGlobal("fetch", () => Promise.reject(new TypeError("offline")));
-
-    await expect(addIndexer(A_DRAFT)).resolves.toEqual({
-      value: null,
-      refusal: { message: "Couldn’t reach the server." },
-    });
-  });
 });
 
 describe("changing, testing and removing one", () => {

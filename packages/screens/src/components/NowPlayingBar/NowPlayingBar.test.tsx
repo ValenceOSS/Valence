@@ -134,16 +134,6 @@ describe("NowPlayingBar", () => {
     expect(screen.getByRole("menuitem", { name: /Play on another device/ })).toBeInTheDocument();
   });
 
-  it("says what is playing, who it is by, and how far through it is", () => {
-    renderInAnAddress(<NowPlayingBar player={playing().player} />);
-
-    expect(screen.getByRole("region", { name: "Now playing" })).toBeInTheDocument();
-    expect(screen.getByText("Track 1")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Sleep Token" })).toBeInTheDocument();
-    expect(screen.getByText("1:05", { ignore: '[aria-hidden="true"]' })).toBeInTheDocument();
-    expect(screen.getByText("3:21")).toBeInTheDocument();
-  });
-
   it("pauses, skips and goes back", async () => {
     const { player } = playing();
 
@@ -187,12 +177,6 @@ describe("NowPlayingBar", () => {
     await waitFor(() => {
       expect(favourites.setFavourite).toHaveBeenCalledWith(TRACK.id, true);
     });
-  });
-
-  it("says which quality is streaming", () => {
-    renderInAnAddress(<NowPlayingBar player={playing({ playingQuality: "high" }).player} />);
-
-    expect(screen.getByText("High")).toBeInTheDocument();
   });
 
   it("evens songs out to one loudness, and fades one into the next, as chosen", async () => {
@@ -259,10 +243,6 @@ describe("NowPlayingBar", () => {
     );
 
     expect(screen.getByText("Playing on iPhone")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(NowPlayingBar.displayName).toBe("NowPlayingBar");
   });
 
   describe("in somebody else's listening party", () => {

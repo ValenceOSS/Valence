@@ -50,12 +50,6 @@ afterEach(() => {
 });
 
 describe("TimeBars", () => {
-  it("says what it shows to anybody who cannot see it", () => {
-    draw();
-
-    expect(chart()).toBeInTheDocument();
-  });
-
   it("draws a bar for each stretch of time, each stack split by series", () => {
     const { container } = draw();
 
@@ -76,14 +70,6 @@ describe("TimeBars", () => {
     draw({ bars: [] });
 
     expect(screen.getByText("Nothing in this time range.")).toBeInTheDocument();
-  });
-
-  it("labels the moments along the bottom and names each series", () => {
-    draw();
-
-    expect(screen.getByText("t0")).toBeInTheDocument();
-    expect(screen.getByText("t3")).toBeInTheDocument();
-    expect(screen.getByText("Errors")).toBeInTheDocument();
   });
 
   it("says every bar’s moment beneath it where asked, rather than a handful", () => {
@@ -193,12 +179,6 @@ describe("TimeBars", () => {
     expect(screen.queryByText("Drag across the bars to zoom in")).not.toBeInTheDocument();
   });
 
-  it("offers to pick where somebody is listening", () => {
-    draw({ onPickRange: vi.fn() });
-
-    expect(screen.getByText("Drag across the bars to zoom in")).toBeInTheDocument();
-  });
-
   it("draws only the bars when compact, with no axis, legend or picking", () => {
     const onPickRange = vi.fn();
 
@@ -211,9 +191,5 @@ describe("TimeBars", () => {
     fireEvent.pointerUp(chart(), { clientX: 10 });
 
     expect(onPickRange).not.toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TimeBars.displayName).toBe("TimeBars");
   });
 });

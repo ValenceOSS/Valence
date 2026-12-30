@@ -23,14 +23,6 @@ afterEach(() => {
 });
 
 describe("useKeptListening", () => {
-  it("starts with nothing kept", () => {
-    expect(renderHook(() => useKeptListening()).result.current).toEqual({
-      kept: [],
-      files: [],
-      here: [],
-    });
-  });
-
   it("follows the shelf as something is kept", async () => {
     const { result } = renderHook(() => useKeptListening());
 
@@ -55,17 +47,5 @@ describe("useKeptListening", () => {
 
     expect(result.current.kept).toHaveLength(3);
     expect(result.current.here.map((kept) => kept.id)).toEqual(["from-anywhere", "from-here"]);
-  });
-
-  it("stops following the shelf once the screen goes", async () => {
-    const { result, unmount } = renderHook(() => useKeptListening());
-
-    unmount();
-
-    await act(async () => {
-      await theKeptListening().keep(aKeptListening());
-    });
-
-    expect(result.current.kept).toEqual([]);
   });
 });

@@ -199,8 +199,4 @@ describe("CalendarPage", () => {
 
     expect(fetchReleaseCalendar).not.toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CalendarPage.displayName).toBe("CalendarPage");
-  });
 });

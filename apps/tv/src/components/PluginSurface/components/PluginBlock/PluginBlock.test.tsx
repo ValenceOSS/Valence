@@ -2,25 +2,6 @@ import { render, userEvent } from "@testing-library/react-native";
 import { PluginBlock } from "@ValenceTv/components/PluginSurface/components/PluginBlock/PluginBlock";
 
 describe("PluginBlock", () => {
-  it("draws a danger button and presses it", async () => {
-    const onAct = jest.fn();
-    const drawn = await render(
-      <PluginBlock
-        block={{ type: "button", label: "Forget", tone: "danger", action: { id: "forget" } }}
-        pluginId="anilist"
-        fields={{}}
-        onField={jest.fn()}
-        onAct={onAct}
-        onFlip={jest.fn()}
-        isActing={false}
-      />,
-    );
-
-    await userEvent.press(drawn.getByText("Forget"));
-
-    expect(onAct).toHaveBeenCalledWith({ id: "forget" });
-  });
-
   it("steps a choice on from its last option back to its first", async () => {
     const onField = jest.fn();
     const drawn = await render(

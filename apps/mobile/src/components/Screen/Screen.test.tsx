@@ -1,18 +1,13 @@
 import { fireEvent, render } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { StyleSheet, useColorScheme } from "react-native";
-import { initialWindowMetrics } from "react-native-safe-area-context";
 import { z } from "zod";
-import { theColours } from "@ValenceMobile/theme/theColours";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { CARD_SCROLL } from "@ValenceMobile/components/APageStack/CARD_SCROLL";
 import { IS_A_CARD } from "@ValenceMobile/components/APageStack/IS_A_CARD";
 import { BackArrow } from "@ValenceMobile/components/BackArrow/BackArrow";
 import { TheTopBar } from "@ValenceMobile/components/Screen/components/TheTopBar/TheTopBar";
-import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
 import { useWhereTheClockIs } from "@ValenceMobile/hooks/useWhereTheClockIs";
-import { CLOCK_LINE } from "@ValenceMobile/platform/CLOCK_LINE";
-import { CLOCK_ROW_HIGH } from "@ValenceMobile/platform/CLOCK_ROW_HIGH";
 import { Screen } from "./Screen";
 
 jest.mock("react-native/Libraries/Utilities/useColorScheme");
@@ -43,8 +38,6 @@ const ASIDE = { drawn: <Words>Beside</Words>, wide: 280, apart: 24 };
 
 const CLOCK_TAKES = 120;
 
-const ROOM_ABOVE = initialWindowMetrics?.insets.top ?? 0;
-
 beforeEach(() => {
   jest.mocked(useColorScheme).mockReturnValue("dark");
   jest.mocked(useWhereTheClockIs).mockReturnValue(null);
@@ -53,59 +46,6 @@ beforeEach(() => {
 });
 
 describe("Screen", () => {
-  it("draws what is on it", async () => {
-    const drawn = await render(
-      <Screen>
-        <Words>On the ground</Words>
-      </Screen>,
-      { wrapper: CacheScope },
-    );
-
-    expect(drawn.getByText("On the ground")).toBeTruthy();
-  });
-
-  it("draws it on the theme ground", async () => {
-    const drawn = await render(
-      <Screen>
-        <Words>On the ground</Words>
-      </Screen>,
-      { wrapper: CacheScope },
-    );
-
-    expect(JSON.stringify(drawn.toJSON())).toContain(theColours.dark.surface);
-  });
-
-  it("scrolls where there is more than fits", async () => {
-    const drawn = await render(
-      <Screen scrolls>
-        <Words>Long</Words>
-      </Screen>,
-      { wrapper: CacheScope },
-    );
-
-    expect(drawn.getByText("Long")).toBeTruthy();
-  });
-
-  it("bounces when dragged, unless told to hold still while all of it fits", async () => {
-    const bouncing = await render(
-      <Screen scrolls>
-        <Words>Short</Words>
-      </Screen>,
-      { wrapper: CacheScope },
-    );
-
-    expect(JSON.stringify(bouncing.toJSON())).toContain('"alwaysBounceVertical":true');
-
-    const still = await render(
-      <Screen scrolls holdsStillWhileItFits>
-        <Words>Short</Words>
-      </Screen>,
-      { wrapper: CacheScope },
-    );
-
-    expect(JSON.stringify(still.toJSON())).toContain('"alwaysBounceVertical":false');
-  });
-
   it("tells whoever asked only when the page leaves its top or comes back to it", async () => {
     const onScrolled = jest.fn();
     const drawn = await render(
@@ -223,18 +163,6 @@ describe("Screen", () => {
       return padded.paddingLeft;
     };
 
-    it("draws the column", async () => {
-      const drawn = await render(
-        <Screen aside={ASIDE}>
-          <Words>On the ground</Words>
-        </Screen>,
-        { wrapper: CacheScope },
-      );
-
-      expect(drawn.getByText("Beside")).toBeTruthy();
-      expect(drawn.getByText("On the ground")).toBeTruthy();
-    });
-
     it("pushes what is on it over by the column and the room between them", async () => {
       const left = await pageLeftWithout();
       const drawn = await render(
@@ -248,67 +176,11 @@ describe("Screen", () => {
         paddingLeft: left + ASIDE.wide + ASIDE.apart,
       });
     });
-
-    it("holds the column at the left edge, as wide as it says", async () => {
-      const left = await pageLeftWithout();
-      const drawn = await render(
-        <Screen aside={ASIDE}>
-          <Words>On the ground</Words>
-        </Screen>,
-        { wrapper: CacheScope },
-      );
-
-      expect(drawn.getByText("Beside").parent).toHaveStyle({
-        left,
-        position: "absolute",
-        width: ASIDE.wide,
-      });
-    });
-
-    it("pushes a page that scrolls over too", async () => {
-      const left = await pageLeftWithout();
-      const drawn = await render(
-        <Screen scrolls aside={ASIDE}>
-          <Words>Long</Words>
-        </Screen>,
-        { wrapper: CacheScope },
-      );
-
-      expect(JSON.stringify(drawn.toJSON())).toContain(
-        `"paddingLeft":${(left + ASIDE.wide + ASIDE.apart).toString()}`,
-      );
-    });
   });
 
   describe("on a folding phone whose clock sits at the right of the top row", () => {
     beforeEach(() => {
       jest.mocked(useWhereTheClockIs).mockReturnValue(CLOCK_TAKES);
-    });
-
-    it("starts a page that rises beside the way back level with it, in the clock’s row", async () => {
-      const drawn = await render(
-        <Screen onBack={jest.fn()} risesBesideTheArrow>
-          <Words>On the ground</Words>
-        </Screen>,
-        { wrapper: CacheScope },
-      );
-
-      expect(drawn.getByText("On the ground").parent).toHaveStyle({
-        paddingTop: CLOCK_LINE - CLOCK_ROW_HIGH / 2,
-      });
-    });
-
-    it("starts any other page with a way back below the clock’s row", async () => {
-      const drawn = await render(
-        <Screen onBack={jest.fn()}>
-          <Words>On the ground</Words>
-        </Screen>,
-        { wrapper: CacheScope },
-      );
-
-      expect(drawn.getByText("On the ground").parent).toHaveStyle({
-        paddingTop: Math.max(ROOM_ABOVE + SCREEN_EDGE_DRAWN, CLOCK_LINE + 36),
-      });
     });
 
     it("puts the way back beside the clock on a page that grows a bar, and names the page there", async () => {

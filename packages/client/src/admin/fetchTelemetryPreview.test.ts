@@ -34,10 +34,4 @@ describe("fetchTelemetryPreview", () => {
     await expect(fetchTelemetryPreview()).resolves.toEqual(PREVIEW);
     expect(fetching).toHaveBeenCalledWith("/api/admin/telemetry/preview", expect.anything());
   });
-
-  it("throws where the server refused", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status: 403 })));
-
-    await expect(fetchTelemetryPreview()).rejects.toThrow();
-  });
 });

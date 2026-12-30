@@ -23,8 +23,4 @@ describe("JobsPicture", () => {
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "120");
     expect(screen.getByRole("button", { name: "Stop Scan for changes" })).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(JobsPicture.displayName).toBe("JobsPicture");
-  });
 });

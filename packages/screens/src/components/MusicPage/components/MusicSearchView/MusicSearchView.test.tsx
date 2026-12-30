@@ -58,8 +58,4 @@ describe("MusicSearchView", () => {
       expect(box).toHaveValue("sleep");
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MusicSearchView.displayName).toBe("MusicSearchView");
-  });
 });

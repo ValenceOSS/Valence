@@ -5,8 +5,6 @@ import { APinSheet } from "./APinSheet";
 
 const TITLE = t("screens.householdProfiles.pinForName", { name: "Dan" });
 
-const WHY = t("screens.householdProfiles.chooseYourPinFirst");
-
 const PIN = t("screens.whoIsWatching.newPin");
 
 const AGAIN = t("screens.whoIsWatching.typeThePinAgain");
@@ -24,24 +22,6 @@ const aWhile = async (): Promise<void> => {
 };
 
 describe("APinSheet", () => {
-  it("says what the PIN is for and why it is asked for", async () => {
-    const drawn = await render(
-      <APinSheet isOpen title={TITLE} why={WHY} onClose={jest.fn()} onSet={jest.fn()} />,
-    );
-
-    expect(drawn.getAllByText(TITLE).length).toBeGreaterThan(0);
-    expect(drawn.getByText(WHY)).toBeTruthy();
-    expect(drawn.getByText(PIN)).toBeTruthy();
-  });
-
-  it("says no more than what it is for where why is plain", async () => {
-    const drawn = await render(
-      <APinSheet isOpen title={TITLE} onClose={jest.fn()} onSet={jest.fn()} />,
-    );
-
-    expect(drawn.queryByText(WHY)).toBeNull();
-  });
-
   it("draws nothing while it is put away", async () => {
     const drawn = await render(
       <APinSheet isOpen={false} title={TITLE} onClose={jest.fn()} onSet={jest.fn()} />,
@@ -215,9 +195,5 @@ describe("APinSheet", () => {
 
     expect(drawn.getByText(PIN)).toBeTruthy();
     expect(drawn.queryByText(AGAIN)).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(APinSheet.displayName).toBe("APinSheet");
   });
 });

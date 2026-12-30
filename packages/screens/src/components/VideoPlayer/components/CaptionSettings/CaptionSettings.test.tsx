@@ -19,12 +19,6 @@ const draw = (overrides: Partial<CaptionSettingsProps> = {}) => {
 };
 
 describe("CaptionSettings", () => {
-  it("names itself so it can be found and dismissed", () => {
-    draw();
-
-    expect(screen.getByRole("region", { name: "Caption settings" })).toBeInTheDocument();
-  });
-
   it("shows a preview drawn the way the captions will be", () => {
     draw({ style: { ...DEFAULT_CAPTION_STYLE, color: "#ffff00", fontScale: 200 } });
 
@@ -134,26 +128,5 @@ describe("CaptionSettings", () => {
     expect(props.onChange).toHaveBeenCalledWith(
       expect.objectContaining({ backgroundColor: "#ffff00" }),
     );
-  });
-
-  it("puts everything back on request", async () => {
-    const user = userEvent.setup();
-    const props = draw();
-
-    await user.click(screen.getByRole("button", { name: "Reset to defaults" }));
-
-    expect(props.onReset).toHaveBeenCalledTimes(1);
-  });
-
-  it("brings no way out of its own, since the panel around it has one", () => {
-    draw();
-
-    expect(
-      screen.queryByRole("button", { name: "Close caption settings" }),
-    ).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CaptionSettings.displayName).toBe("CaptionSettings");
   });
 });

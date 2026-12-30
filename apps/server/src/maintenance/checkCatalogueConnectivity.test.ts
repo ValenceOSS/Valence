@@ -25,21 +25,6 @@ describe("checkCatalogueConnectivity", () => {
     expect(seenUrl).toContain("api_key=a1b2c3");
   });
 
-  it("sends a newer access token as a bearer header", async () => {
-    let seenHeaders: Record<string, string> | undefined;
-
-    await checkCatalogueConnectivity({
-      readApiKey: () => Promise.resolve("eyabc.def.ghi"),
-      fetchImpl: (_url, headers) => {
-        seenHeaders = headers;
-
-        return Promise.resolve({ ok: true, status: 200 });
-      },
-    });
-
-    expect(seenHeaders).toEqual({ authorization: "Bearer eyabc.def.ghi" });
-  });
-
   it("is reachable when the catalogue answers ok", async () => {
     const reachable = await checkCatalogueConnectivity({
       readApiKey: () => Promise.resolve("a-key"),

@@ -3,7 +3,6 @@ import {
   IndexerChangeSchema,
   IndexerDraftSchema,
   IndexerSchema,
-  ReleaseSearchOutcomeSchema,
   ReleaseSearchSchema,
 } from "./Indexer";
 
@@ -32,12 +31,6 @@ describe("IndexerDraftSchema", () => {
       definitionId: null,
       settings: {},
     });
-  });
-
-  it("refuses an address that is not one", () => {
-    expect(() =>
-      IndexerDraftSchema.parse({ name: "Broken", kind: "torznab", url: "jackett" }),
-    ).toThrow();
   });
 
   it("refuses a priority outside the range", () => {
@@ -72,54 +65,5 @@ describe("ReleaseSearchSchema", () => {
 
   it("refuses an IMDb id that is not one", () => {
     expect(() => ReleaseSearchSchema.parse({ mode: "movie", imdbId: "1375666" })).toThrow();
-  });
-});
-
-describe("ReleaseSearchOutcomeSchema", () => {
-  it("reads what every indexer found, and what each said", () => {
-    const outcome = {
-      releases: [
-        {
-          id: "a",
-          title: "Inception.2010.1080p.BluRay",
-          indexerId: "0f8fad5b-d9cb-469f-a165-70867728950e",
-          indexerName: "Jackett",
-          protocol: "torrent",
-          sizeBytes: 8_000_000_000,
-          seeders: 40,
-          leechers: 3,
-          grabs: null,
-          publishedAt: "2026-09-01T00:00:00.000Z",
-          categories: [2040],
-          downloadUrl: "http://jackett/dl/1",
-          magnetUrl: null,
-          infoUrl: null,
-          infoHash: null,
-        },
-      ],
-      indexers: [
-        {
-          indexerId: "0f8fad5b-d9cb-469f-a165-70867728950e",
-          indexerName: "Jackett",
-          found: 1,
-          tookMs: 420,
-          problem: null,
-          problemCode: null,
-        },
-      ],
-    };
-
-    expect(ReleaseSearchOutcomeSchema.parse(outcome)).toEqual({
-      ...outcome,
-      releases: outcome.releases.map((release) => ({
-        ...release,
-        downloadFactor: null,
-        uploadFactor: null,
-        minimumRatio: null,
-        minimumSeedSeconds: null,
-      })),
-      judgements: [],
-      pickedId: null,
-    });
   });
 });

@@ -12,8 +12,4 @@ describe("DownloadsPage", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Download Valence" })).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DownloadsPage.displayName).toBe("DownloadsPage");
-  });
 });

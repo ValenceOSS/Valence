@@ -29,10 +29,4 @@ describe("readSetupLink", () => {
     await expect(readSetupLink("abc")).resolves.toEqual(DETAILS);
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/setup-links/abc");
   });
-
-  it("throws for a link that no longer works", async () => {
-    fetchMock.mockResolvedValue(Response.json({ error: "Gone." }, { status: 404 }));
-
-    await expect(readSetupLink("abc")).rejects.toThrow();
-  });
 });

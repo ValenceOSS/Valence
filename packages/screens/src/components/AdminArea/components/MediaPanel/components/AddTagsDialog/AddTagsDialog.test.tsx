@@ -31,8 +31,4 @@ describe("AddTagsDialog", () => {
     });
     expect(editing).toHaveBeenCalledWith(TARGETS, { add: { tags: ["heist"] } });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AddTagsDialog.displayName).toBe("AddTagsDialog");
-  });
 });

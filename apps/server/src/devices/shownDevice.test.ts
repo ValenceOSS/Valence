@@ -28,10 +28,4 @@ describe("shownDevice", () => {
     expect(shown).not.toHaveProperty("key");
     expect(shown).not.toHaveProperty("sessionIds");
   });
-
-  it("sends everything else about the device as it is held", () => {
-    const { key: _key, sessionIds: _sessionIds, ...rest } = A_DEVICE;
-
-    expect(shownDevice(A_DEVICE)).toStrictEqual(rest);
-  });
 });

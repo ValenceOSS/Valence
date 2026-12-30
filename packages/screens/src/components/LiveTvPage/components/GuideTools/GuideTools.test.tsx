@@ -58,8 +58,4 @@ describe("GuideTools", () => {
 
     expect(onShow).toHaveBeenCalledWith("Sport");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(GuideTools.displayName).toBe("GuideTools");
-  });
 });

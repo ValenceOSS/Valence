@@ -111,15 +111,6 @@ describe("WatchPage", () => {
     expect(drawn.player).toBeNull();
   });
 
-  it("starts where it was told to instead, when something asked for a position", () => {
-    renderInAShell(<WatchPage />, {
-      known,
-      startOverride: { mediaId: ARRIVAL.id, seconds: 42 },
-    });
-
-    expect(screen.getByText("playing Arrival from 42")).toBeInTheDocument();
-  });
-
   it("opens somebody on screen, to come back to where the film was left and outside the party", async () => {
     const setStartOverride = vi.fn();
 

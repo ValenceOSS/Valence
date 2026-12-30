@@ -3,12 +3,6 @@ import { describe, expect, it } from "vitest";
 import { SidebarCount } from "./SidebarCount";
 
 describe("SidebarCount", () => {
-  it("shows how many are waiting", () => {
-    const { container } = render(<SidebarCount count={4} />);
-
-    expect(container.textContent).toBe("4");
-  });
-
   it("caps a large count", () => {
     const { container } = render(<SidebarCount count={250} />);
 

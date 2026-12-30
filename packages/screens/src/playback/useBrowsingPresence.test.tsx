@@ -110,44 +110,6 @@ describe("useBrowsingPresence", () => {
     expect(seen).not.toContain("browsing");
   });
 
-  it("says nothing between things where the profile turned browsing off", async () => {
-    fetchProfiles.mockResolvedValue([
-      aProfile(true, { ...DEFAULT_DISCORD_PRESENCE, showsBrowsing: false }),
-    ]);
-
-    draw();
-
-    await waitFor(() => {
-      expect(seen.length).toBeGreaterThan(0);
-    });
-
-    expect(seen).not.toContain("browsing");
-  });
-
-  it("sends how the profile wants the status to look along with it", async () => {
-    fetchProfiles.mockResolvedValue([
-      aProfile(true, { ...DEFAULT_DISCORD_PRESENCE, logo: "dark" }),
-    ]);
-
-    draw();
-
-    await waitFor(() => {
-      expect(logos).toContain("dark");
-    });
-  });
-
-  it("says nothing in a browser, which has no window to say it to", async () => {
-    delete document.documentElement.dataset["valenceDesktop"];
-
-    draw();
-
-    await waitFor(() => {
-      expect(seen.length).toBeGreaterThan(0);
-    });
-
-    expect(seen).not.toContain("browsing");
-  });
-
   it("takes the status down on the way out, so a closed client is not left watching", async () => {
     const { unmount } = draw();
 

@@ -33,8 +33,4 @@ describe("ChangelogSummary", () => {
     expect(await screen.findByRole("link", { name: "The first release" })).toBeInTheDocument();
     expect(screen.queryByRole("img", { hidden: true })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ChangelogSummary.displayName).toBe("ChangelogSummary");
-  });
 });

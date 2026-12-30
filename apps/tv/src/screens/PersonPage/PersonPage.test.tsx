@@ -181,8 +181,4 @@ describe("PersonPage", () => {
 
     expect(fetching.mock.calls.length).toBeGreaterThan(before);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PersonPage.displayName).toBe("PersonPage");
-  });
 });

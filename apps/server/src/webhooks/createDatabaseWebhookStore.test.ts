@@ -23,6 +23,18 @@ const CUSTOM: CustomWebhook = {
   isSigned: false,
 };
 
+const A_FAILURE = {
+  event: "job.failed",
+  data: {
+    kind: "library.scan",
+    label: "Scan for changes",
+    jobId: "job-1",
+    subject: null,
+    subjectName: null,
+    reason: "no space left",
+  },
+} as const;
+
 const LANDED = { ok: true, status: 200, error: null };
 
 const REFUSED = { ok: false, status: 503, error: "The receiver answered 503." };
@@ -158,6 +170,78 @@ describe("createDatabaseWebhookStore", () => {
 
       expect((await store.list())[0]?.custom).toBeNull();
       expect((await store.readTarget(subscription.id))?.custom).toBeNull();
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "tells only a subscription that is on and asked for the event, and delivers to no other",
+    async () => {
+      const store = createDatabaseWebhookStore(await aMigratedDatabase());
+      const wanting = await store.create({ ...A_SUBSCRIPTION, events: ["job.failed"] });
+      const turnedOff = await store.create({ ...A_SUBSCRIPTION, events: ["job.failed"] });
+      const removed = await store.create({ ...A_SUBSCRIPTION, events: ["job.failed"] });
+
+      await store.create({ ...A_SUBSCRIPTION, events: ["job.completed"] });
+      await store.update(turnedOff.subscription.id, { enabled: false });
+      await store.remove(removed.subscription.id);
+
+      expect(await store.listenersFor(A_FAILURE)).toStrictEqual([wanting.subscription.id]);
+      expect((await store.readTarget(wanting.subscription.id))?.url).toBe(A_SUBSCRIPTION.url);
+      expect(await store.readTarget(turnedOff.subscription.id)).toBeNull();
+      expect(await store.readTarget(removed.subscription.id)).toBeNull();
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "keeps one subscription out of another’s history, and gives back the exact bytes it sent",
+    async () => {
+      const store = createDatabaseWebhookStore(await aMigratedDatabase());
+      const mine = (await store.create({ ...A_SUBSCRIPTION, events: ["job.failed"] })).subscription;
+      const theirs = (await store.create({ ...A_SUBSCRIPTION, events: ["job.failed"] }))
+        .subscription;
+      const body = '{ "id":"event-1",  "label": "Café ☕" }\n';
+
+      await store.recordDelivery({ ...anOccurrence("event-1", mine.id), body }, LANDED);
+
+      const [filed] = await store.listDeliveries(mine.id, 10);
+
+      expect(await store.listDeliveries(theirs.id, 10)).toStrictEqual([]);
+      expect(await store.readDeliveryBody(theirs.id, filed?.id ?? "")).toBeNull();
+      expect(await store.readDeliveryBody(mine.id, filed?.id ?? "")).toBe(body);
+
+      await store.recordDelivery(anOccurrence("event-1", theirs.id), REFUSED);
+      await store.recordDelivery(anOccurrence("event-2", mine.id), LANDED);
+      await store.recordDelivery(anOccurrence("event-3", mine.id), LANDED);
+
+      expect(await store.listDeliveries(mine.id, 10)).toHaveLength(3);
+      expect(await store.listDeliveries(mine.id, 2)).toHaveLength(2);
+      expect(await store.listDeliveries(theirs.id, 10)).toMatchObject([{ attempts: 1, ok: false }]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "answers the secret once, on creation, and keeps it through a change",
+    async () => {
+      const store = createDatabaseWebhookStore(await aMigratedDatabase());
+      const { secret, subscription } = await store.create({
+        ...A_SUBSCRIPTION,
+        events: ["job.failed"],
+      });
+      const changed = await store.update(subscription.id, {
+        url: "https://elsewhere.example.com/hook",
+        events: ["job.completed"],
+      });
+
+      expect(secret).not.toBe("");
+      expect(changed?.events).toStrictEqual(["job.completed"]);
+      expect(JSON.stringify([subscription, changed, await store.list()])).not.toContain(secret);
+      expect(await store.readTarget(subscription.id)).toMatchObject({
+        url: "https://elsewhere.example.com/hook",
+        secret,
+      });
     },
     STARTING_POSTGRES_MS,
   );

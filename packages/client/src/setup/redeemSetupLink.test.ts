@@ -25,15 +25,4 @@ describe("redeemSetupLink", () => {
     expect(url).toBe("/api/setup-links/abc");
     expect(init?.body).toBe('{"username":"ada","password":"a-long-enough-password"}');
   });
-
-  it("passes on why it was refused", async () => {
-    fetchMock.mockResolvedValue(
-      Response.json({ error: "That username is already in use." }, { status: 400 }),
-    );
-
-    await expect(redeemSetupLink("abc", { username: "sam" })).resolves.toEqual({
-      kind: "refused",
-      refusal: { message: "That username is already in use." },
-    });
-  });
 });

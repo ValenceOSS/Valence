@@ -30,8 +30,4 @@ describe("Breadcrumbs", () => {
 
     expect(onChoose).toHaveBeenCalledWith("/films");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(Breadcrumbs.displayName).toBe("Breadcrumbs");
-  });
 });

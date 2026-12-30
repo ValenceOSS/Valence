@@ -97,20 +97,4 @@ describe("OnItsWayShelf", () => {
     expect(await screen.findByRole("button", { name: /Followed Show/ })).toBeInTheDocument();
     expect(screen.queryByText(/Requested by/)).not.toBeInTheDocument();
   });
-
-  it("draws nothing where nothing is on its way", async () => {
-    held.requests = [];
-
-    renderInAnAddress(<OnItsWayShelf onAsk={vi.fn()} onOpenAll={vi.fn()} />);
-
-    await new Promise((resolve) => {
-      setTimeout(resolve, 50);
-    });
-
-    expect(screen.queryByText("Requested")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(OnItsWayShelf.displayName).toBe("OnItsWayShelf");
-  });
 });

@@ -73,8 +73,4 @@ describe("KeptPlayerPage", () => {
     expect(screen.getByText(/no longer on this device/)).toBeInTheDocument();
     expect(back).toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(KeptPlayerPage.displayName).toBe("KeptPlayerPage");
-  });
 });

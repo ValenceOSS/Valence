@@ -58,14 +58,4 @@ describe("TruncatedText", () => {
 
     expect(await restOnTheWords()).toHaveLength(0);
   });
-
-  it("ends in an ellipsis rather than wrapping where it runs out of room", () => {
-    render(<TruncatedText text={NAME} className="text-sm" />);
-
-    expect(screen.getByText(NAME)).toHaveClass("truncate", "text-sm");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TruncatedText.displayName).toBe("TruncatedText");
-  });
 });

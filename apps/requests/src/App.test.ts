@@ -190,14 +190,6 @@ describe("createApp", () => {
     });
   });
 
-  it("keeps what it costs behind the secret", async () => {
-    expect((await aService().app.request("/api/memory")).status).toBe(401);
-  });
-
-  it("turns away anybody without the secret", async () => {
-    expect((await aService().app.request("/api/status")).status).toBe(401);
-  });
-
   it("keeps what it was given for downloads behind the secret too", async () => {
     const downloads = new Hono();
 

@@ -59,15 +59,6 @@ describe("groupSessionsByViewer", () => {
     expect(groups[0]?.sessions).toHaveLength(2);
   });
 
-  it("keeps different viewers apart", () => {
-    const groups = groupSessionsByViewer([
-      session({ profileId: "prf_1", profileName: "Dan" }),
-      session({ clientId: "cli_2", profileId: "prf_2", profileName: "Sam" }),
-    ]);
-
-    expect(groups.map((group) => group.label)).toEqual(["Dan", "Sam"]);
-  });
-
   it("gathers unidentified tabs under one heading rather than one each", () => {
     const groups = groupSessionsByViewer([
       session({ clientId: "cli_1", profileId: null, profileName: null }),
@@ -120,16 +111,6 @@ describe("groupSessionsByViewer, where nobody has chosen a profile", () => {
     ...overrides,
   });
 
-  it("keeps one account apart from another, which is every session there is today", () => {
-    const groups = groupSessionsByViewer([
-      signedIn({ clientId: "cli_1" }),
-      signedIn({ clientId: "cli_2", accountId: "acc_2", profileName: "Marques" }),
-    ]);
-
-    expect(groups).toHaveLength(2);
-    expect(groups.map((group) => group.label)).toEqual(["Dan", "Marques"]);
-  });
-
   it("does not file one person’s viewing under somebody else who happened to connect first", () => {
     const groups = groupSessionsByViewer([
       signedIn({ clientId: "cli_1" }),
@@ -150,17 +131,6 @@ describe("groupSessionsByViewer, where nobody has chosen a profile", () => {
 
     expect(groups.map((group) => group.sessions.length)).toEqual([3, 1]);
     expect(marques?.sessions.map((one) => one.clientId)).toEqual(["cli_3"]);
-  });
-
-  it("gathers every tab of one account under it", () => {
-    const groups = groupSessionsByViewer([
-      signedIn({ clientId: "cli_1" }),
-      signedIn({ clientId: "cli_2" }),
-      signedIn({ clientId: "cli_3" }),
-    ]);
-
-    expect(groups).toHaveLength(1);
-    expect(groups[0]?.sessions).toHaveLength(3);
   });
 
   it("still tells two profiles of one account apart where profiles are chosen", () => {

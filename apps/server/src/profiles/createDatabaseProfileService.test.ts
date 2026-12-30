@@ -9,7 +9,9 @@ import { user, userProfile, viewerProfile } from "#dialect/Schema";
 import { eq } from "drizzle-orm";
 import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
+import { MOST_PROFILES } from "@ValenceContracts/constants/MOST_PROFILES";
 import { createDatabaseProfileService } from "./createDatabaseProfileService";
+import { MOST_BYTES, MOST_PIXELS_AN_EDGE } from "./whatIsWrongWithThePicture";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const STARTING_POSTGRES_MS = 60_000;
@@ -420,6 +422,129 @@ describe("createDatabaseProfileService", () => {
         frame: { zoom: 4, x: 1, y: 1 },
         hasFramedPicture: true,
       });
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "keeps one account’s profiles out of another’s list, and out of its reach",
+    async () => {
+      const service = await aService();
+      const ada = await service.ensureDefault("ada", "Ada");
+      const byron = await service.create("ada", { name: "Byron", colour: COLOUR });
+      const grace = await service.ensureDefault("grace", "Grace");
+      const hopper = await service.create("grace", { name: "Hopper", colour: COLOUR });
+
+      await expect(service.belongsTo("ada", byron.id)).resolves.toBe(true);
+      await expect(service.belongsTo("grace", byron.id)).resolves.toBe(false);
+      await expect(service.remove("grace", byron.id)).resolves.toBe(false);
+
+      expect((await service.list("ada")).map((one) => one.id)).toEqual([ada.id, byron.id]);
+      expect((await service.list("grace")).map((one) => one.id)).toEqual([grace.id, hopper.id]);
+      await expect(service.list("nobody")).resolves.toEqual([]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "shows everyone as one face for each account, its owner’s, in alphabetical order",
+    async () => {
+      const service = await aService();
+
+      await service.ensureDefault("ada", "Zoe");
+      await service.create("ada", { name: "Byron", colour: COLOUR });
+      await service.ensureDefault("grace", "Milo");
+
+      expect((await service.listEveryone()).map((one) => one.name)).toEqual(["Milo", "Zoe"]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "finds the account and the address behind a face, and nothing for a face that is not there",
+    async () => {
+      const service = await aService();
+      const ada = await service.ensureDefault("ada", "Ada");
+      const grace = await service.ensureDefault("grace", "Grace");
+
+      await expect(service.findSignIn(ada.id)).resolves.toEqual({
+        email: "ada@example.com",
+        username: null,
+      });
+      await expect(service.findSignIn(grace.id)).resolves.toMatchObject({
+        email: "grace@example.com",
+      });
+      await expect(service.accountOf(ada.id)).resolves.toBe("ada");
+      await expect(service.findSignIn("missing")).resolves.toBeNull();
+      await expect(service.accountOf("missing")).resolves.toBeNull();
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "refuses a profile more than an account may hold, without counting another account’s",
+    async () => {
+      const service = await aService();
+
+      for (let made = 0; made < MOST_PROFILES; made += 1) {
+        await service.create("ada", { name: `Profile ${made.toString()}`, colour: COLOUR });
+      }
+
+      await expect(service.create("ada", { name: "Another", colour: COLOUR })).rejects.toThrow(
+        `An account may hold ${MOST_PROFILES.toString()} profiles.`,
+      );
+      await expect(service.list("ada")).resolves.toHaveLength(MOST_PROFILES);
+      await expect(
+        service.create("grace", { name: "Grace", colour: COLOUR }),
+      ).resolves.toMatchObject({ isOwner: true });
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "refuses a photo for another account’s profile, and one that is no picture or is too big",
+    async () => {
+      const service = await aService();
+      const made = await service.ensureDefault("ada", "Ada");
+      const aPicture = async (width: number) =>
+        new Uint8Array(
+          await sharp({ create: { width, height: 8, channels: 3, background: "#e8503a" } })
+            .png()
+            .toBuffer(),
+        );
+      const small = await aPicture(8);
+
+      await expect(
+        service.savePhoto("grace", made.id, { body: small, contentType: "image/png" }),
+      ).resolves.toBe("notYours");
+      await expect(
+        service.savePhoto("ada", "missing", { body: small, contentType: "image/png" }),
+      ).resolves.toBe("notYours");
+      await expect(
+        service.savePhoto("ada", made.id, { body: small, contentType: "video/webm" }),
+      ).resolves.toBe("notAPicture");
+      await expect(
+        service.savePhoto("ada", made.id, { body: small, contentType: "image/jpeg" }),
+      ).resolves.toBe("notAPicture");
+      await expect(
+        service.savePhoto("ada", made.id, {
+          body: new TextEncoder().encode("not a picture"),
+          contentType: "image/png",
+        }),
+      ).resolves.toBe("unreadable");
+      await expect(
+        service.savePhoto("ada", made.id, {
+          body: new Uint8Array(MOST_BYTES + 1),
+          contentType: "image/png",
+        }),
+      ).resolves.toBe("tooLarge");
+      await expect(
+        service.savePhoto("ada", made.id, {
+          body: await aPicture(MOST_PIXELS_AN_EDGE + 1),
+          contentType: "image/png",
+        }),
+      ).resolves.toBe("tooDetailed");
+      await expect(service.list("ada")).resolves.toMatchObject([{ avatar: { kind: "initial" } }]);
     },
     STARTING_POSTGRES_MS,
   );

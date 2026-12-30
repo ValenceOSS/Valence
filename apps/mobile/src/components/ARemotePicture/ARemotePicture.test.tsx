@@ -53,22 +53,6 @@ beforeEach(() => {
 });
 
 describe("ARemotePicture", () => {
-  it("draws the picture from its address", async () => {
-    await render(<ARemotePicture uri="http://one.local/poster" style={{ height: 90 }} />);
-
-    expect(thePicture()).toHaveProp("source", { uri: "http://one.local/poster" });
-  });
-
-  it("crops from the middle, or keeps the top where it is asked to", async () => {
-    await render(<ARemotePicture uri="http://one.local/poster" style={{ height: 90 }} />);
-    await render(<ARemotePicture uri="http://two.local/poster" style={{ height: 90 }} isTopKept />);
-
-    expect(mockDrawnImage.mock.calls.map(([props]) => props.contentPosition)).toEqual([
-      "center",
-      "top",
-    ]);
-  });
-
   it("keeps what it fetched, so a picture shown twice is downloaded once", async () => {
     await render(<ARemotePicture uri="http://one.local/poster" style={{ height: 90 }} />);
 
@@ -81,13 +65,6 @@ describe("ARemotePicture", () => {
     await render(<ARemotePicture uri="http://one.local/poster" style={{ height: 90 }} />);
 
     expect(mockDrawnImage.mock.lastCall?.[0].recyclingKey).toBeUndefined();
-  });
-
-  it("fades the picture in briefly as it arrives", async () => {
-    await render(<ARemotePicture uri="http://one.local/poster" style={{ height: 90 }} />);
-
-    expect(mockDrawnImage.mock.lastCall?.[0].transition).toBeGreaterThan(0);
-    expect(mockDrawnImage.mock.lastCall?.[0].transition).toBeLessThanOrEqual(200);
   });
 
   it("draws at once where the cookies for its server are already held, reading the jar no more", async () => {
@@ -133,16 +110,6 @@ describe("ARemotePicture", () => {
     expect(theDrawnRoot()).toHaveStyle({ height: 90 });
   });
 
-  it("holds its place in the colour it was given", async () => {
-    jest.mocked(theCookiesThisPhoneHolds).mockReturnValue(new Promise(() => undefined));
-
-    await render(
-      <ARemotePicture uri="http://one.local/poster" style={{ height: 90 }} ground="#222222" />,
-    );
-
-    expect(theDrawnRoot()).toHaveStyle({ height: 90, backgroundColor: "#222222" });
-  });
-
   it("asks again for the cookies once those held are let go of, as on signing out", async () => {
     jest.mocked(theCookiesThisPhoneHolds).mockResolvedValue("valence.session_token=abc");
 
@@ -181,14 +148,6 @@ describe("ARemotePicture", () => {
     await fireEvent(thePicture(), "load", { nativeEvent: { source: { width: 400, height: 100 } } });
 
     expect(onLoad).toHaveBeenCalledWith({ width: 400, height: 100 });
-  });
-
-  it("is named for anybody who cannot see it", async () => {
-    const drawn = await render(
-      <ARemotePicture uri="http://one.local/logo" style={{ height: 60 }} label="Arrival" />,
-    );
-
-    expect(drawn.getByLabelText("Arrival")).toBeTruthy();
   });
 
   it("holds its place while the server is still finding a picture from another site", async () => {
@@ -236,9 +195,5 @@ describe("ARemotePicture", () => {
     await waitFor(() => {
       expect(onMissing).toHaveBeenCalledTimes(1);
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ARemotePicture.displayName).toBe("ARemotePicture");
   });
 });

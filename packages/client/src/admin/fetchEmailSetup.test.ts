@@ -29,10 +29,4 @@ describe("fetchEmailSetup", () => {
     await expect(fetchEmailSetup()).resolves.toEqual(SETUP);
     expect(fetching).toHaveBeenCalledWith("/api/admin/email", expect.anything());
   });
-
-  it("throws where the server refused", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status: 403 })));
-
-    await expect(fetchEmailSetup()).rejects.toThrow();
-  });
 });

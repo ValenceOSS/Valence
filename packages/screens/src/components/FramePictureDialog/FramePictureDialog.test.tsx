@@ -97,16 +97,4 @@ describe("FramePictureDialog", () => {
       screen.queryByRole("group", { name: /Where the picture sits/u }),
     ).not.toBeInTheDocument();
   });
-
-  it("is shut while no picture is chosen", async () => {
-    await aDialog(null);
-
-    expect(
-      screen.queryByRole("group", { name: /Where the picture sits/u }),
-    ).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FramePictureDialog.displayName).toBe("FramePictureDialog");
-  });
 });

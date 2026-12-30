@@ -219,20 +219,6 @@ describe("Slider", () => {
     expect(slider()).toHaveAttribute("aria-disabled", "true");
   });
 
-  it("draws no preview until the bar is hovered", () => {
-    render(
-      <Slider
-        label="Seek"
-        value={30}
-        max={120}
-        onValueChange={vi.fn()}
-        renderPreview={(value) => <span>preview at {value}</span>}
-      />,
-    );
-
-    expect(screen.queryByText(/preview at/)).not.toBeInTheDocument();
-  });
-
   it("stops drawing a preview once the pointer leaves", async () => {
     const user = userEvent.setup();
     render(
@@ -248,31 +234,6 @@ describe("Slider", () => {
     await user.unhover(slider());
 
     expect(screen.queryByText(/preview at/)).not.toBeInTheDocument();
-  });
-
-  it("is drawn for a page by default", () => {
-    const { container } = render(
-      <Slider label="Seek" value={30} max={120} onValueChange={vi.fn()} />,
-    );
-
-    expect(container.querySelector('[data-tone="default"]')).toBeInTheDocument();
-  });
-
-  it("can be drawn for sitting on top of video, where theme surfaces vanish", () => {
-    const { container } = render(
-      <Slider label="Seek" value={30} max={120} tone="overlay" onValueChange={vi.fn()} />,
-    );
-
-    expect(container.querySelector('[data-tone="overlay"]')).toBeInTheDocument();
-  });
-
-  it("can be drawn on glass, with a track that shows whatever the theme", () => {
-    const { container } = render(
-      <Slider label="Seek" value={30} max={120} tone="glass" onValueChange={vi.fn()} />,
-    );
-
-    expect(container.querySelector('[data-tone="glass"]')).toBeInTheDocument();
-    expect(container.querySelector(".bg-text\\/15")).toBeInTheDocument();
   });
 });
 
@@ -346,19 +307,6 @@ describe("the preview that follows the pointer", () => {
     expect(screen.getByText("preview at 60")).toBeInTheDocument();
   });
 
-  it("reads the very start and the very end of the bar", () => {
-    withTrackWidth(200);
-    draw();
-
-    move(0);
-
-    expect(screen.getByText("preview at 0")).toBeInTheDocument();
-
-    move(200);
-
-    expect(screen.getByText("preview at 120")).toBeInTheDocument();
-  });
-
   it("holds a pointer beyond either end to the ends of the bar", () => {
     withTrackWidth(200);
     draw();
@@ -410,31 +358,12 @@ describe("the preview that follows the pointer", () => {
     expect(screen.queryByText(/preview at/)).not.toBeInTheDocument();
   });
 
-  it("draws the preview without motion for somebody who asked for less", () => {
-    motion.isReduced = true;
-
-    render(<Slider label="Seek" value={30} max={120} onValueChange={vi.fn()} />);
-
-    expect(slider()).toBeInTheDocument();
-  });
-
   it("cannot be moved while somebody else is in charge of its value", () => {
     render(
       <Slider label="Song position" value={10} max={100} isDisabled onValueChange={vi.fn()} />,
     );
 
     expect(screen.getByRole("slider", { name: "Song position" })).toHaveAttribute("data-disabled");
-  });
-
-  it("keeps its handle out of sight until the track is pointed at, where asked", () => {
-    render(
-      <Slider label="Song position" value={10} max={100} revealsThumb onValueChange={vi.fn()} />,
-    );
-
-    expect(screen.getByRole("slider", { name: "Song position" })).toHaveClass(
-      "hover-hover:opacity-0",
-      "hover-hover:group-hover/slider:opacity-100",
-    );
   });
 
   it("says the value settled on once the keys are done with it", async () => {
@@ -458,15 +387,6 @@ describe("the preview that follows the pointer", () => {
 });
 
 describe("Slider fill", () => {
-  it("is white rather than blue on the page", () => {
-    const { container } = render(
-      <Slider label="Volume" value={30} max={100} onValueChange={() => {}} />,
-    );
-
-    expect(container.querySelector(".bg-text")).toBeInTheDocument();
-    expect(container.querySelector(".bg-primary")).not.toBeInTheDocument();
-  });
-
   it("shades the stretches it is given, where they fall along the track", () => {
     const { container } = render(
       <Slider

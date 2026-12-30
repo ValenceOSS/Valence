@@ -34,8 +34,4 @@ describe("TheStatusBar", () => {
 
     expect(drawnStyles.at(-1)).toBe("light");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheStatusBar.displayName).toBe("TheStatusBar");
-  });
 });

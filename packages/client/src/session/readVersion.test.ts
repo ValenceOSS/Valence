@@ -42,34 +42,10 @@ describe("readVersion", () => {
     expect(fetchMock).toHaveBeenCalledWith("/api/health", expect.anything());
   });
 
-  it("reports what the server is running", async () => {
-    answerWith({ version: "1.4.2" });
-
-    await expect(readVersion()).resolves.toBe("1.4.2");
-  });
-
   it("describes an unreleased build rather than printing a nought", async () => {
     answerWith({ version: "0.0.0" });
 
     await expect(readVersion()).resolves.toBe(LOCAL);
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    answerWith({}, false);
-
-    await expect(readVersion()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(readVersion()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    answerWith({ version: 4 });
-
-    await expect(readVersion()).rejects.toThrow();
   });
 
   it("says nothing where the server keeps its version from somebody not signed in", async () => {

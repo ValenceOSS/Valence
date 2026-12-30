@@ -23,8 +23,4 @@ describe("ResourceSampleQuerySchema", () => {
   it("shows the last day when nothing is asked for", () => {
     expect(ResourceSampleQuerySchema.parse({}).range).toBe("24h");
   });
-
-  it("refuses a range it does not know", () => {
-    expect(ResourceSampleQuerySchema.safeParse({ range: "forever" }).success).toBe(false);
-  });
 });

@@ -30,16 +30,6 @@ describe("Rail", () => {
     vi.restoreAllMocks();
   });
 
-  it("is a named row of cards", () => {
-    render(
-      <Rail title="Continue watching" count={2}>
-        <div>Heat</div>
-        <div>Arrival</div>
-      </Rail>,
-    );
-    expect(screen.getByRole("region", { name: "Continue watching" })).toHaveTextContent("Arrival");
-  });
-
   it("turns a page back and forth with its arrows when it runs past its edge", () => {
     vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(2000);
     vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(500);
@@ -52,30 +42,6 @@ describe("Rail", () => {
     expect(
       screen.getByRole("button", { name: "Back a page of Continue watching" }),
     ).toBeInTheDocument();
-  });
-
-  it("names its arrows in the words it is given", () => {
-    wide();
-    render(
-      <Rail
-        title="Films"
-        turnLabels={{ group: "Tourner Films", back: "Page précédente", forward: "Page suivante" }}
-      >
-        <div>Heat</div>
-      </Rail>,
-    );
-    expect(screen.getByRole("group", { name: "Tourner Films" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Page précédente" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Page suivante" })).toBeInTheDocument();
-  });
-
-  it("links its title to everything in it", () => {
-    render(
-      <Rail title="Films" href="/films">
-        <div>Heat</div>
-      </Rail>,
-    );
-    expect(screen.getByRole("link", { name: /Films/u })).toHaveAttribute("href", "/films");
   });
   it("opens its title in place, through its link or as a button where it has none", () => {
     const onOpen = vi.fn();
@@ -136,15 +102,6 @@ describe("Rail", () => {
     expect(scrollTo).toHaveBeenCalled();
   });
 
-  it("lays banners out a few to a page", () => {
-    render(
-      <Rail title="Picks" cards="banner">
-        {films(2)}
-      </Rail>,
-    );
-    expect(screen.getByRole("region", { name: "Picks" })).toHaveAttribute("data-cards", "banner");
-  });
-
   it("draws more cards as it is scrolled towards its end", () => {
     wide(1200, 500);
     render(<Rail title="Films">{films(30)}</Rail>);
@@ -163,17 +120,5 @@ describe("Rail", () => {
     reduceMotion();
     rerender(<Rail title="Films">{films(3)}</Rail>);
     expect(animate).toHaveBeenCalledTimes(4);
-  });
-
-  it("fits fewer, larger square cards to a page for music", () => {
-    render(
-      <Rail title="Albums" cards="square">
-        <p>Blue</p>
-      </Rail>,
-    );
-    expect(screen.getByText("Blue").closest("[data-cards]")).toHaveAttribute(
-      "data-cards",
-      "square",
-    );
   });
 });

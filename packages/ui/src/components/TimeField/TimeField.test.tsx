@@ -89,8 +89,4 @@ describe("TimeField", () => {
 
     expect(screen.getByRole("alert")).toHaveTextContent("Bedtime can’t start and end");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TimeField.displayName).toBe("TimeField");
-  });
 });

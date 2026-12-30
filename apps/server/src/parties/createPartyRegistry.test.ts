@@ -76,15 +76,6 @@ describe("opening a party", () => {
 });
 
 describe("joining", () => {
-  it("lets somebody in", () => {
-    const registry = createWorld();
-    const opened = openWith(registry);
-
-    const joined = registry.join({ partyId: opened.id, ...someone("sam", "Sam") });
-
-    expect(joined.kind === "joined" ? joined.party.members : []).toHaveLength(2);
-  });
-
   it("brings somebody in as a guest rather than in charge", () => {
     const registry = createWorld();
     const opened = openWith(registry);
@@ -121,15 +112,6 @@ describe("joining", () => {
 });
 
 describe("leaving", () => {
-  it("takes somebody out", () => {
-    const registry = createWorld();
-    const opened = openWith(registry);
-
-    registry.join({ partyId: opened.id, ...someone("sam", "Sam") });
-
-    expect(registry.leave("sam")?.members).toHaveLength(1);
-  });
-
   it("carries on after the host goes, since control was shared anyway", () => {
     const registry = createWorld();
     const opened = openWith(registry);
@@ -420,16 +402,6 @@ describe("finding a party", () => {
 });
 
 describe("removing somebody", () => {
-  it("takes them out of the party", () => {
-    const registry = createWorld();
-    const opened = openWith(registry);
-
-    registry.join({ partyId: opened.id, ...someone("sam", "Sam") });
-    const gone = registry.remove(opened.id, "host", "sam");
-
-    expect(gone.kind === "removed" ? gone.party?.members : []).toHaveLength(1);
-  });
-
   it("is the host\u2019s to do and nobody else\u2019s", () => {
     const registry = createWorld();
     const opened = openWith(registry);
@@ -716,13 +688,6 @@ describe("asking somebody along", () => {
     expect(registry.askToJoin(opened.id, "sam").kind).toBe("refused");
   });
 
-  it("refuses somebody who is not in the party at all", () => {
-    const registry = createWorld();
-    const opened = openWith(registry);
-
-    expect(registry.askToJoin(opened.id, "stranger").kind).toBe("refused");
-  });
-
   it("says who is asking, since a notification from nobody is no use", () => {
     const registry = createWorld();
     const opened = openWith(registry);
@@ -795,10 +760,6 @@ describe("removing somebody from a party", () => {
 describe("finding a party", () => {
   it("answers with nothing for an identifier nobody holds", () => {
     expect(createWorld().find("nothing-like-it")).toBeNull();
-  });
-
-  it("answers with nothing about a connection that is in no party", () => {
-    expect(createWorld().partyOf("a-stranger")).toBeNull();
   });
 
   describe("chat", () => {

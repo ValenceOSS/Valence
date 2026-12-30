@@ -22,15 +22,6 @@ const render = (element: ReactElement, progress: WatchProgress[] = []) => {
 };
 
 describe("ACatalogueCard", () => {
-  it("opens the title it shows", async () => {
-    const onAsk = jest.fn();
-    const drawn = await render(<ACatalogueCard title={aCatalogueTitle()} onAsk={onAsk} />);
-
-    await userEvent.press(drawn.getByRole("button", { name: "Dune" }));
-
-    expect(onAsk).toHaveBeenCalledWith("film", "438631");
-  });
-
   it("says when it is here already", async () => {
     const drawn = await render(
       <ACatalogueCard

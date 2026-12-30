@@ -89,8 +89,4 @@ describe("AMix", () => {
 
     expect(await drawn.findByText("There’s no such mix today.")).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AMix.displayName).toBe("AMix");
-  });
 });

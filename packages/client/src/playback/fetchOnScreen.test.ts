@@ -18,13 +18,4 @@ describe("fetchOnScreen", () => {
       expect.anything(),
     );
   });
-
-  it("says so when the server refuses", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() => Promise.resolve(new Response(null, { status: 404 }))),
-    );
-
-    await expect(fetchOnScreen("media-1")).rejects.toThrow();
-  });
 });

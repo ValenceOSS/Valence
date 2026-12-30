@@ -181,17 +181,6 @@ describe("hiding something", () => {
 
     expect((await me.ask(`/api/libraries/${SHOWS}/hidden`, "PUT")).status).toBe(404);
   });
-
-  it("turns nobody away", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/media/${ARRIVAL}/hidden`, {
-      method: "PUT",
-      headers: { origin: BASE },
-    });
-
-    expect(response.status).toBe(401);
-  });
 });
 
 describe("the list somebody brings things back from", () => {

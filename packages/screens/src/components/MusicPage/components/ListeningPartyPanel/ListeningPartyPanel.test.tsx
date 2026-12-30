@@ -115,8 +115,4 @@ describe("ListeningPartyPanel", () => {
 
     expect(screen.getByText("You’re in a watch party")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ListeningPartyPanel.displayName).toBe("ListeningPartyPanel");
-  });
 });

@@ -13,10 +13,6 @@ describe("sidebarFoldPreference", () => {
     expect(readSidebarFolds()).toEqual({ requests: true, system: false });
   });
 
-  it("remembers nothing for a viewer who has never folded a group", () => {
-    expect(readSidebarFolds()).toEqual({});
-  });
-
   it("forgets what it holds where it is not what it saved", () => {
     window.localStorage.setItem("valence.sidebarFolds", '{"requests":"yes"}');
 

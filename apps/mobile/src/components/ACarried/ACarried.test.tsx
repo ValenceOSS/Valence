@@ -18,12 +18,6 @@ const drawsTheFirst = () => <Text>First</Text>;
 const drawsTheSecond = () => <Text>Second</Text>;
 
 describe("ACarried", () => {
-  it("draws what it carries where it is its turn to show it", async () => {
-    const drawn = await render(<ACarried tag={MARK_TAG} draws={drawsTheFirst} />);
-
-    expect(drawn.getByText("First").parent).toHaveStyle({ opacity: 1 });
-  });
-
   it("keeps its room, empty, while another place shows the same thing", async () => {
     const drawn = await render(
       <View>

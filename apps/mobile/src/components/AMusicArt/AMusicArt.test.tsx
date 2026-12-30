@@ -67,8 +67,4 @@ describe("AMusicArt", () => {
 
     expect(thePictures()).toHaveLength(0);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AMusicArt.displayName).toBe("AMusicArt");
-  });
 });

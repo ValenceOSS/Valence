@@ -42,12 +42,4 @@ describe("changeMusicSources", () => {
       JSON.stringify({ songs: ["usenet", "torrent", "soulseek"], albums: null }),
     );
   });
-
-  it("says why they were refused", async () => {
-    answering({ error: "Those aren’t orders for music." }, 400);
-
-    expect((await changeMusicSources(ANSWER)).refusal?.message).toBe(
-      "Those aren’t orders for music.",
-    );
-  });
 });

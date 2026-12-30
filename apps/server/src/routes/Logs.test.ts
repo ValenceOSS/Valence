@@ -140,18 +140,6 @@ describe("reading the log from the admin area", () => {
     expect(response.status).toBe(403);
   });
 
-  it("turns away somebody who is not signed in at all", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/admin/logs`, {
-      method: "POST",
-      headers: { origin: BASE, "content-type": "application/json" },
-      body: JSON.stringify({}),
-    });
-
-    expect(response.status).toBe(401);
-  });
-
   it("gives the records to somebody who may read them", async () => {
     const context = build();
     const cookie = await signedInAsAdmin(

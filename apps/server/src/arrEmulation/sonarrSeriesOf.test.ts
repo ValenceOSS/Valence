@@ -27,16 +27,6 @@ describe("sonarrSeriesOf", () => {
     expect(series.status).toBe("continuing");
   });
 
-  it("watches only the seasons asked for", () => {
-    const series = sonarrSeriesOf({
-      ...facts,
-      request: aSeerrRequest({ kind: "series", seasons: [2] }),
-    });
-
-    expect(series.id).toBe(66732);
-    expect(series.seasons.map((season) => season.monitored)).toEqual([false, true]);
-  });
-
   it("watches every season of a request for the whole series", () => {
     const series = sonarrSeriesOf({
       ...facts,

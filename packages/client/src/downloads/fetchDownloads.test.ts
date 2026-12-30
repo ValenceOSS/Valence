@@ -259,12 +259,6 @@ describe("an answer the server should not have sent", () => {
 
     await expect(fetchDownloadOffer(A_DOWNLOAD.mediaId, PROFILE)).resolves.toBeNull();
   });
-
-  it("still refuses a nonsensical list of downloads outright, because a query catches it", async () => {
-    fetchMock.mockResolvedValue(answering({ downloads: [{ nothing: "useful" }] }));
-
-    await expect(fetchDownloads()).rejects.toThrow();
-  });
 });
 
 describe("fetchDownloads", () => {

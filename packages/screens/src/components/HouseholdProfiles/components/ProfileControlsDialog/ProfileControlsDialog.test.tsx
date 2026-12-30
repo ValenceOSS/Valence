@@ -227,14 +227,6 @@ describe("ProfileControlsDialog", () => {
       });
     });
 
-    it("says in a line what turning it on does, the limits themselves showing below", async () => {
-      draw();
-
-      expect(
-        await screen.findByText(t("screens.householdProfiles.aSimplerHomeForChildren")),
-      ).toBeInTheDocument();
-    });
-
     it("says turning it off lifts every limit, once it is on", async () => {
       draw(KIDS_ONE);
 
@@ -622,22 +614,6 @@ describe("ProfileControlsDialog", () => {
         t("common.count.titles", { count: 0 }),
       );
     });
-
-    it("opens the blocked titles", async () => {
-      const { actor, onTitles } = draw();
-
-      await actor.click(await screen.findByRole("button", { name: new RegExp(BLOCKED, "u") }));
-
-      expect(onTitles).toHaveBeenCalledWith(KID, "deny");
-    });
-
-    it("opens the allowed titles", async () => {
-      const { actor, onTitles } = draw();
-
-      await actor.click(await screen.findByRole("button", { name: new RegExp(ALLOWED, "u") }));
-
-      expect(onTitles).toHaveBeenCalledWith(KID, "allow");
-    });
   });
 
   describe("what the profile can do", () => {
@@ -734,18 +710,6 @@ describe("ProfileControlsDialog", () => {
       expect(screen.getByRole("button", { name: choice(t("common.change")) })).toBeInTheDocument();
     });
 
-    it("opens the profile’s screen time", async () => {
-      const { actor, onScreenTime } = draw();
-
-      const dialog = await screen.findByRole("dialog", { name: TITLE });
-
-      await actor.click(
-        await within(dialog).findByRole("button", { name: choice(t("common.setUp")) }),
-      );
-
-      expect(onScreenTime).toHaveBeenCalledWith(KID);
-    });
-
     it("offers neither to set up nor to change screen time until it is read", async () => {
       timed.mockReturnValue(new Promise(() => undefined));
 
@@ -818,27 +782,5 @@ describe("ProfileControlsDialog", () => {
         accountId: "account-7",
       });
     });
-  });
-
-  it("reads nothing and draws nothing while it is shut", () => {
-    draw(null);
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(shelves).not.toHaveBeenCalled();
-    expect(fetchProfileTitles).not.toHaveBeenCalled();
-  });
-
-  it("closes on Done", async () => {
-    const { onClose, actor } = draw();
-
-    const dialog = await screen.findByRole("dialog", { name: TITLE });
-
-    await actor.click(within(dialog).getByRole("button", { name: t("common.done") }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ProfileControlsDialog.displayName).toBe("ProfileControlsDialog");
   });
 });

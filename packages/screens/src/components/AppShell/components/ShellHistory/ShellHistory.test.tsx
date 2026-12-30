@@ -24,8 +24,4 @@ describe("ShellHistory", () => {
 
     expect(screen.getByRole("button", { name: "Go forward" })).toBeEnabled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ShellHistory.displayName).toBe("ShellHistory");
-  });
 });

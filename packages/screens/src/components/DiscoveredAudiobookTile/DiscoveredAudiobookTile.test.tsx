@@ -130,8 +130,4 @@ describe("DiscoveredAudiobookTile", () => {
       "genre",
     ]);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DiscoveredAudiobookTile.displayName).toBe("DiscoveredAudiobookTile");
-  });
 });

@@ -38,10 +38,6 @@ describe("saying when something was watched", () => {
     expect(describeWhen(ago(30 * 86_400_000), NOW)).toMatch(/2026/);
   });
 
-  it("gives the year with a date in another", () => {
-    expect(describeWhen(new Date("2024-03-12T09:00:00.000Z"), NOW)).toMatch(/2024/);
-  });
-
   it("does not read a clock running ahead as far in the past", () => {
     expect(describeWhen(new Date(NOW.getTime() + 60_000), NOW)).toBe("Just now");
   });

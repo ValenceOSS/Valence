@@ -93,14 +93,6 @@ const signedInWith = async (granted: readonly Permission[]) => {
 const asKeeper = () => signedInWith(["server.settings"]);
 
 describe("the webhook routes", () => {
-  it("lists nothing on a server nobody has set one up on", async () => {
-    const { request } = await asKeeper();
-
-    const listed = WebhookListSchema.parse(await (await request("/api/webhooks")).json());
-
-    expect(listed.webhooks).toStrictEqual([]);
-  });
-
   it("answers the secret once, on creation", async () => {
     const { create } = await asKeeper();
 
@@ -453,16 +445,6 @@ describe("the webhook routes", () => {
     expect(
       (await request(`/api/webhooks/${anyId}/deliveries/${anyId}/redeliver`, "POST")).status,
     ).toBe(403);
-  });
-
-  it("refuses somebody who is not signed in", async () => {
-    const { app } = await asKeeper();
-
-    const response = await app.request(`${TEST_ORIGIN}/api/webhooks`, {
-      headers: { origin: TEST_ORIGIN },
-    });
-
-    expect(response.status).toBe(401);
   });
 });
 

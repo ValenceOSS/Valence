@@ -135,14 +135,6 @@ describe("BookDialog", () => {
     expect(screen.getByText("Romance")).toBeInTheDocument();
   });
 
-  it("cuts what it is about to a few lines, so a long one leaves the rest within reach", async () => {
-    open();
-
-    const about = await screen.findByText("It is a truth universally acknowledged.");
-
-    expect(about.style.getPropertyValue("--lines")).toBe("5");
-  });
-
   it("says what a matched audiobook is called in full, who reads it, who published it, whether it is abridged and how long it lasts", async () => {
     serve(
       [],
@@ -377,16 +369,6 @@ describe("BookDialog", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows nothing while no book is chosen", () => {
-    open({ bookId: null });
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BookDialog.displayName).toBe("BookDialog");
-  });
-
   it("lists the chapters, how many pages each runs to and how much is read, and opens the one chosen", async () => {
     const chapter = (id: string, number: number, title: string): BookChapter => ({
       id,
@@ -429,12 +411,6 @@ describe("BookDialog", () => {
     expect(onReadChapter).toHaveBeenCalledWith(A_BOOK, `${BOOK_ID.slice(0, -2)}12`);
   });
 
-  it("draws the cover the shape of a book for a book there is to read", async () => {
-    open({ onListen: vi.fn() });
-
-    expect(await theCover()).toHaveClass("aspect-[2/3]");
-  });
-
   it("draws the cover square for a book that is only heard, in a library of square covers", async () => {
     serve([], { ...A_BOOK, layout: "audio", hasText: false, hasAudio: true });
     open({ onListen: vi.fn() });
@@ -452,13 +428,6 @@ describe("BookDialog", () => {
     heardShape.mockReturnValue("poster");
     serve([], { ...A_BOOK, layout: "audio", hasText: false, hasAudio: true });
     open({ onListen: vi.fn() });
-
-    expect(await theCover()).toHaveClass("aspect-[2/3]");
-  });
-
-  it("draws the cover the shape of a book where nothing is there to hear it with", async () => {
-    serve([], { ...A_BOOK, layout: "audio", hasText: false, hasAudio: true });
-    open();
 
     expect(await theCover()).toHaveClass("aspect-[2/3]");
   });

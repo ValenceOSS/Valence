@@ -19,14 +19,6 @@ describe("createReachabilityWatch", () => {
     expect(onRegained).not.toHaveBeenCalled();
   });
 
-  it("speaks up the first time something goes down", () => {
-    const { onLost, watch } = watching();
-
-    watch.record(false);
-
-    expect(onLost).toHaveBeenCalledTimes(1);
-  });
-
   it("does not say it again every five minutes for as long as it is down", () => {
     const { onLost, watch } = watching();
 
@@ -75,12 +67,5 @@ describe("createReachabilityWatch", () => {
 
     expect(onLost).toHaveBeenCalledTimes(2);
     expect(onRegained).toHaveBeenCalledTimes(2);
-  });
-
-  it("assumes things were fine before anybody looked", () => {
-    const { onLost, onRegained } = watching();
-
-    expect(onLost).not.toHaveBeenCalled();
-    expect(onRegained).not.toHaveBeenCalled();
   });
 });

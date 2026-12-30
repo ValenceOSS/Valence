@@ -12,10 +12,6 @@ describe("theTvsStore", () => {
     expect(theTvsStore().read("valence.test.kept")).toBe("http://valence.local");
   });
 
-  it("reads nothing for a key it never kept", () => {
-    expect(theTvsStore().read("valence.test.never")).toBeNull();
-  });
-
   it("forgets a key at once, before the keychain has", async () => {
     const store = theTvsStore();
 

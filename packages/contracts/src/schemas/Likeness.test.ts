@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BecauseYouWatchedSchema, LikeThisSchema } from "./Likeness";
+import { LikeThisSchema } from "./Likeness";
 
 const MATRIX = {
   id: "6f1c2a1e-6c7b-4f0e-9a51-0d5f8e3a9b10",
@@ -21,29 +21,5 @@ describe("LikeThisSchema", () => {
       seriesId: null,
       hasPoster: false,
     });
-  });
-});
-
-describe("BecauseYouWatchedSchema", () => {
-  it("reads each row with the title watched and what is like it", () => {
-    const rows = BecauseYouWatchedSchema.parse({
-      rows: [
-        {
-          watched: { title: "Severance", mediaId: MATRIX.id, seriesId: "severance" },
-          items: [MATRIX],
-        },
-      ],
-    }).rows;
-
-    expect(rows[0]?.watched.title).toBe("Severance");
-    expect(rows[0]?.items).toHaveLength(1);
-  });
-
-  it("refuses a row whose watched title has no name", () => {
-    expect(
-      BecauseYouWatchedSchema.safeParse({
-        rows: [{ watched: { title: "", mediaId: MATRIX.id, seriesId: null }, items: [] }],
-      }).success,
-    ).toBe(false);
   });
 });

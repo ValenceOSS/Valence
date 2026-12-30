@@ -35,8 +35,4 @@ describe("AudiobooksView", () => {
 
     expect(window.location.search).toContain("b1");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AudiobooksView.displayName).toBe("AudiobooksView");
-  });
 });

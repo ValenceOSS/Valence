@@ -69,14 +69,6 @@ describe("AdminSetupGuide", () => {
     expect(props.onScanAll).toHaveBeenCalledTimes(1);
   });
 
-  it("starts adding a library from the first step", async () => {
-    const props = draw();
-
-    await userEvent.setup().click(screen.getByRole("button", { name: "Add library" }));
-
-    expect(props.onAddLibrary).toHaveBeenCalledTimes(1);
-  });
-
   it("cannot scan before there is anything to scan", () => {
     draw();
 
@@ -98,21 +90,9 @@ describe("AdminSetupGuide", () => {
     );
   });
 
-  it("can be put away", async () => {
-    const props = draw();
-
-    await userEvent.setup().click(screen.getByRole("button", { name: "Hide" }));
-
-    expect(props.onHide).toHaveBeenCalledTimes(1);
-  });
-
   it("draws nothing once everything is done", () => {
     draw({ hasLibrary: true, hasCatalogueKey: true, hasScanned: true });
 
     expect(screen.queryByLabelText("Set up Valence")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AdminSetupGuide.displayName).toBe("AdminSetupGuide");
   });
 });

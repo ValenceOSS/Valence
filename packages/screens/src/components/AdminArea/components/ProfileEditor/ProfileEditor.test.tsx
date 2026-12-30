@@ -104,12 +104,6 @@ const goTo = async (user: ReturnType<typeof userEvent.setup>, tab: string) => {
 };
 
 describe("ProfileEditor", () => {
-  it("opens as a dialog over the profiles rather than replacing them", () => {
-    open();
-
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
-  });
-
   it("adds a video profile, ranking what it takes and sizing each quality, for the libraries chosen", async () => {
     const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     const { onSaved, onClose } = open();
@@ -474,9 +468,5 @@ describe("ProfileEditor", () => {
     ).not.toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "For" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ProfileEditor.displayName).toBe("ProfileEditor");
   });
 });

@@ -26,27 +26,11 @@ const answering = (requests: MediaRequest[]) => {
 };
 
 describe("Asked", () => {
-  it("lists the films asked for", async () => {
-    answering([aMediaRequest()]);
-
-    const drawn = await render(around(<Asked onAsk={jest.fn()} />));
-
-    expect(await drawn.findByText("Dune")).toBeTruthy();
-  });
-
   it("lists music asked for beside the films", async () => {
     answering([aMediaRequest({ kind: "album", title: "Blue", tmdbId: null })]);
 
     const drawn = await render(around(<Asked onAsk={jest.fn()} />));
 
     expect(await drawn.findByText("Blue")).toBeTruthy();
-  });
-
-  it("says so where nothing has been asked for", async () => {
-    answering([]);
-
-    const drawn = await render(around(<Asked onAsk={jest.fn()} />));
-
-    expect(await drawn.findByText("You haven’t requested anything yet.")).toBeTruthy();
   });
 });

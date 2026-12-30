@@ -1,4 +1,4 @@
-import { render, userEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { CastRow } from "@ValenceTv/components/CastRow/CastRow";
 
 const CAST = [
@@ -17,15 +17,6 @@ describe("CastRow", () => {
     expect(drawn.queryByText("Somebody Unmatched")).toBeNull();
   });
 
-  it("opens the page of whoever is chosen", async () => {
-    const onOpen = jest.fn();
-    const drawn = await render(<CastRow cast={CAST} onOpen={onOpen} />);
-
-    await userEvent.press(drawn.getByRole("button", { name: "Jeremy Renner, Ian" }));
-
-    expect(onOpen).toHaveBeenCalledWith(102);
-  });
-
   it("draws nothing where nobody can be opened", async () => {
     const drawn = await render(
       <CastRow
@@ -35,9 +26,5 @@ describe("CastRow", () => {
     );
 
     expect(drawn.queryByText("Cast")).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CastRow.displayName).toBe("CastRow");
   });
 });

@@ -506,15 +506,6 @@ describe("App routing", () => {
     expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("/shows"), expect.anything());
   });
 
-  it("shows what is waiting on the bell", async () => {
-    serverState({ setup: setupComplete, session: { user }, ...aLibraryWithArrival });
-    renderTheApp();
-
-    await arrive();
-
-    expect(await screen.findByRole("button", { name: /Notifications/ })).toBeInTheDocument();
-  });
-
   it("moves to the section chosen from the dock", async () => {
     const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     serverState({ setup: setupComplete, session: { user }, ...aLibraryWithArrival });

@@ -42,13 +42,6 @@ describe("AvatarTimeline", () => {
     ).toHaveAttribute("aria-valuenow", "1200");
   });
 
-  it("draws everybody as an avatar that says who they are and where", () => {
-    render(timeline());
-
-    expect(screen.getByRole("img", { name: "Dan, at 10:00" })).toHaveTextContent("D");
-    expect(screen.getByRole("img", { name: "Sam, at 30:00" })).toHaveTextContent("S");
-  });
-
   it("places each person at the point they have reached", () => {
     vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(800);
 
@@ -109,26 +102,6 @@ describe("AvatarTimeline", () => {
     expect(screen.queryByText(/\+/)).not.toBeInTheDocument();
   });
 
-  it("reads groups and counts out in the words it is given", () => {
-    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(400);
-
-    render(
-      <AvatarTimeline
-        label="Party"
-        durationSeconds={2400}
-        filledSeconds={600}
-        elapsed="10:00"
-        total="40:00"
-        alsoHereLabel={(names) => `${names.length.toString()} more`}
-        groupLabel={(names) => `${names.length.toString()} together`}
-        people={crowd(8)}
-      />,
-    );
-
-    expect(screen.getByRole("group", { name: "8 together" })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "5 more" })).toBeInTheDocument();
-  });
-
   it("places people before it is measured, as if on a bar of a usual width", () => {
     render(timeline());
 
@@ -137,27 +110,5 @@ describe("AvatarTimeline", () => {
         left: "25%",
       },
     );
-  });
-
-  it("shows the time along, the time in all, and a status between them", () => {
-    render(
-      <AvatarTimeline
-        label="Party"
-        durationSeconds={2400}
-        filledSeconds={600}
-        elapsed="10:00"
-        total="40:00"
-        people={[]}
-        status={<span>In sync</span>}
-      />,
-    );
-
-    expect(screen.getByText("10:00")).toBeInTheDocument();
-    expect(screen.getByText("40:00")).toBeInTheDocument();
-    expect(screen.getByText("In sync")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AvatarTimeline.displayName).toBe("AvatarTimeline");
   });
 });

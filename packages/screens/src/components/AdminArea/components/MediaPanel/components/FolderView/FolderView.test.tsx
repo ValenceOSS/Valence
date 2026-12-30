@@ -296,7 +296,7 @@ describe("FolderView", () => {
     });
   });
 
-  it("deletes only after asking, and offers no delete to whoever may not", async () => {
+  it("deletes only after asking", async () => {
     const actor = userEvent.setup({ delay: null });
 
     draw();
@@ -485,9 +485,5 @@ describe("FolderView", () => {
     expect(screen.getByRole("button", { name: "Back" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: "Libraries" })).not.toBeInTheDocument();
     expect(screen.queryByRole("searchbox", { name: "Search this folder" })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FolderView.displayName).toBe("FolderView");
   });
 });

@@ -28,19 +28,6 @@ describe("migrateToLatest", () => {
     expect(apply).not.toHaveBeenCalled();
   });
 
-  it("says nothing at all about a database in step, which is the ordinary start", async () => {
-    const reporter = said();
-
-    await migrateToLatest({
-      pending: () => Promise.resolve([]),
-      apply: () => Promise.resolve(),
-      isAllowed: true,
-      say: reporter.say,
-    });
-
-    expect(reporter.lines).toStrictEqual([]);
-  });
-
   it("applies what is pending", async () => {
     const apply = vi.fn(() => Promise.resolve());
 

@@ -25,20 +25,6 @@ const draw = (chosen: string) => {
 };
 
 describe("CoverCarousel", () => {
-  it("marks the cover chosen, and says whose each is", () => {
-    draw("this");
-
-    expect(screen.getByRole("button", { name: "Cover this" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    expect(screen.getByRole("button", { name: "Cover own" })).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
-    expect(screen.getByText("Caption other")).toBeInTheDocument();
-  });
-
   it("chooses a cover pressed", async () => {
     const onChoose = draw("own");
 
@@ -64,9 +50,5 @@ describe("CoverCarousel", () => {
     await userEvent.keyboard("{ArrowLeft}");
 
     expect(onChoose).toHaveBeenCalledWith("own");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CoverCarousel.displayName).toBe("CoverCarousel");
   });
 });

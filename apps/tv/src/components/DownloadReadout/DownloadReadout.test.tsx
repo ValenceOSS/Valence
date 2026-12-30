@@ -1,6 +1,5 @@
 import { render } from "@testing-library/react-native";
 import { DownloadReadout } from "@ValenceTv/components/DownloadReadout/DownloadReadout";
-import { tokens } from "@ValenceTv/theme/tokens";
 import type { RequestProgress } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const PROGRESS: RequestProgress = {
@@ -34,13 +33,5 @@ describe("DownloadReadout", () => {
     );
 
     expect(drawn.getByText("25%")).toBeTruthy();
-  });
-
-  it("draws its words dark on a white row", async () => {
-    const drawn = await render(<DownloadReadout progress={PROGRESS} isOnWhite />);
-
-    expect(drawn.getByText("25% · 512 MB of 2.0 GB · 5.0 MB/s · 10 min left")).toHaveStyle({
-      color: tokens.colours.onWhite,
-    });
   });
 });

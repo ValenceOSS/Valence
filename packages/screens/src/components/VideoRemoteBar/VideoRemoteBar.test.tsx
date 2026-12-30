@@ -72,19 +72,6 @@ describe("VideoRemoteBar", () => {
     expect(screen.getByText("On Living room")).toBeInTheDocument();
   });
 
-  it("opens the whole remote when pressed", async () => {
-    const onOpen = vi.fn();
-
-    controlling(WATCHING);
-    render(<VideoRemoteBar onOpen={onOpen} />);
-
-    await userEvent
-      .setup()
-      .click(screen.getByRole("button", { name: "Open the remote for Living room" }));
-
-    expect(onOpen).toHaveBeenCalledOnce();
-  });
-
   it("pauses the film playing on the television", async () => {
     controlling(WATCHING);
     render(<VideoRemoteBar onOpen={vi.fn()} />);

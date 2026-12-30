@@ -64,8 +64,4 @@ describe("PartsField", () => {
 
     expect(screen.getByRole("group", { name: "Weekdays" })).toHaveClass("border-destructive");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PartsField.displayName).toBe("PartsField");
-  });
 });

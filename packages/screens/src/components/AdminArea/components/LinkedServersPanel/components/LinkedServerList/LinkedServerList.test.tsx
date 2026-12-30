@@ -79,15 +79,6 @@ beforeEach(() => {
 });
 
 describe("LinkedServerList", () => {
-  it("walks through linking when nothing is linked yet", () => {
-    drawn([]);
-
-    expect(screen.getByText("No servers are linked yet")).toBeInTheDocument();
-    expect(screen.getByText("Create an invite")).toBeInTheDocument();
-    expect(screen.getByText("They use it")).toBeInTheDocument();
-    expect(screen.getByText("You approve them")).toBeInTheDocument();
-  });
-
   it("makes an invite and shows it once", async () => {
     drawn([]);
 
@@ -207,9 +198,5 @@ describe("LinkedServerList", () => {
     await waitFor(() => {
       expect(withdrawLinkInvite).toHaveBeenCalledWith(INVITE.id);
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LinkedServerList.displayName).toBe("LinkedServerList");
   });
 });

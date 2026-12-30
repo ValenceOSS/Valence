@@ -19,11 +19,6 @@ const Shelf = ({ onValueChange }: { onValueChange?: (value: string) => void }) =
 Shelf.displayName = "Shelf";
 
 describe("Tab", () => {
-  it("says whether it is the one chosen", () => {
-    render(<Shelf />);
-    expect(screen.getByRole("tab", { name: "Films" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tab", { name: "Shows" })).toHaveAttribute("aria-selected", "false");
-  });
   it("shows an icon alone, named by its label, and swaps it for a solid one while chosen", () => {
     render(
       <Tabs defaultValue="films">

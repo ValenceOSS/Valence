@@ -1,5 +1,3 @@
-import { Text } from "react-native";
-import { Film } from "@keyline-icons/react-native";
 import { render, userEvent } from "@testing-library/react-native";
 import type { ReactElement } from "react";
 import { ChoicePanel } from "@ValenceTv/components/ChoicePanel/ChoicePanel";
@@ -19,13 +17,6 @@ const draw = async (panel: ReactElement) => {
 };
 
 describe("ChoicePanel", () => {
-  it("names what is being chosen and lists the choices", async () => {
-    const drawn = await draw(<ChoicePanel title="Speed" choices={SPEEDS} onChoose={jest.fn()} />);
-
-    expect(drawn.getByText("Speed")).toBeOnTheScreen();
-    expect(drawn.getAllByRole("button")).toHaveLength(2);
-  });
-
   it("lists nothing until it knows how much room it has", async () => {
     const drawn = await render(<ChoicePanel title="Speed" choices={SPEEDS} onChoose={jest.fn()} />);
 
@@ -43,27 +34,6 @@ describe("ChoicePanel", () => {
     );
 
     expect(drawn.getByRole("button", { name: "The Institute, 5:00" })).toBeOnTheScreen();
-  });
-
-  it("draws a heading above a choice that starts a group, and the choice’s icon", async () => {
-    const drawn = await draw(
-      <ChoicePanel
-        title="Libraries"
-        choices={[
-          {
-            id: "films",
-            label: "Films",
-            icon: Film,
-            above: <Text>Home server</Text>,
-            isCurrent: false,
-          },
-        ]}
-        onChoose={jest.fn()}
-      />,
-    );
-
-    expect(drawn.getByText("Home server")).toBeOnTheScreen();
-    expect(drawn.getByRole("button", { name: "Films" })).toBeOnTheScreen();
   });
 
   it("offers a close button only where it is told how to close", async () => {
@@ -113,14 +83,5 @@ describe("ChoicePanel", () => {
 
     expect(drawn.getByRole("button", { name: "1.5×", selected: true })).toBeOnTheScreen();
     expect(drawn.getByRole("button", { name: "1×", selected: false })).toBeOnTheScreen();
-  });
-
-  it("hands back which was chosen", async () => {
-    const onChoose = jest.fn();
-    const drawn = await draw(<ChoicePanel title="Speed" choices={SPEEDS} onChoose={onChoose} />);
-
-    await userEvent.press(drawn.getByRole("button", { name: "1×" }));
-
-    expect(onChoose).toHaveBeenCalledWith("1");
   });
 });

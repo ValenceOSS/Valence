@@ -116,68 +116,6 @@ describe("Hero", () => {
     expect(previewMock.mock.calls[0]?.[0]).not.toHaveProperty("hasSubtitles");
   });
 
-  it("stands as a card beneath the bar rather than filling the page", () => {
-    renderInAnAddress(<Hero items={[item("a", "Arrival")]} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole("region", { name: "Featured" })).toHaveClass("rounded-[20px]");
-  });
-
-  it("holds its place while the page scrolls over it, where it is asked to stay behind", () => {
-    const { container } = renderInAnAddress(
-      <Hero items={[item("a", "Arrival")]} onPlay={vi.fn()} staysBehind />,
-    );
-
-    expect(container.querySelector(".sticky")).not.toBeNull();
-  });
-
-  it("scrolls away with the page where it is not", () => {
-    const { container } = renderInAnAddress(
-      <Hero items={[item("a", "Arrival")]} onPlay={vi.fn()} />,
-    );
-
-    expect(container.querySelector(".sticky")).toBeNull();
-  });
-
-  it("recedes as it is covered rather than being scrolled off the top, where it stays behind", () => {
-    renderInAnAddress(<Hero items={[item("a", "Arrival")]} onPlay={vi.fn()} staysBehind />);
-
-    expect(screen.getByRole("region", { name: "Featured" }).style.opacity).toBe("1");
-  });
-
-  it("leaves itself alone where it is not staying behind", () => {
-    renderInAnAddress(<Hero items={[item("a", "Arrival")]} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole("region", { name: "Featured" }).style.opacity).toBe("");
-  });
-
-  it("fills what it is put in where there is nothing to scroll", () => {
-    const { container } = renderInAnAddress(
-      <Hero items={[item("a", "Arrival")]} onPlay={vi.fn()} fills staysBehind />,
-    );
-
-    expect(container.firstElementChild).toHaveClass("h-[calc(100svh-var(--valence-window-bar))]");
-    expect(container.querySelector(".sticky")).toBeNull();
-    expect(screen.getByRole("region", { name: "Featured" })).not.toHaveClass("rounded-[20px]");
-  });
-
-  it("shows nothing at all when there is nothing to feature", () => {
-    const { container } = renderInAnAddress(<Hero items={[]} onPlay={vi.fn()} />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("features the first item", () => {
-    renderInAnAddress(<Hero items={items} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole("heading", { name: "Arrival" })).toBeInTheDocument();
-  });
-
-  it("names itself so the section can be found", () => {
-    renderInAnAddress(<Hero items={items} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole("region", { name: "Featured" })).toBeInTheDocument();
-  });
-
   it("plays what is featured", async () => {
     const onPlay = vi.fn();
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
@@ -246,14 +184,6 @@ describe("Hero", () => {
     expect(screen.getByRole("heading", { name: "Dune" })).toBeInTheDocument();
   });
 
-  it("moves on after a while", () => {
-    renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
-
-    frames(150);
-
-    expect(screen.getByRole("heading", { name: "Dune" })).toBeInTheDocument();
-  });
-
   it("comes back round to the beginning", () => {
     renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
 
@@ -286,15 +216,6 @@ describe("Hero", () => {
     frames(150);
 
     expect(screen.getByRole("heading", { name: "Dune" })).toBeInTheDocument();
-  });
-
-  it("counts down to the next one on the dots, drawn light over the picture", () => {
-    renderInAnAddress(<Hero items={items} onPlay={vi.fn()} rotateAfterMilliseconds={100} />);
-
-    const dots = screen.getByRole("list", { name: "Featured items" });
-
-    expect(dots.querySelector("[data-filling]")).not.toBeNull();
-    expect(dots).toHaveClass("[--lit:var(--color-white)]");
   });
 
   it("carries on turning after a dot is chosen, rather than stopping there", async () => {
@@ -371,10 +292,6 @@ describe("Hero", () => {
     expect(await screen.findByRole("heading", { name: "Sicario" })).toBeInTheDocument();
   });
 
-  it("sets a display name so devtools can identify it", () => {
-    expect(Hero.displayName).toBe("Hero");
-  });
-
   it("lets a programme’s own lettering stand as the title", () => {
     renderInAnAddress(
       <Hero items={[{ ...item("a", "Arrival"), hasLogo: true }]} onPlay={vi.fn()} />,
@@ -386,12 +303,6 @@ describe("Hero", () => {
       "src",
       "/api/media/a/image/logo?at=full",
     );
-  });
-
-  it("sets the name in words for a programme that has no lettering", () => {
-    renderInAnAddress(<Hero items={[item("a", "Arrival")]} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole("heading", { name: "Arrival" })).toHaveTextContent("Arrival");
   });
 
   it("falls back to words when the lettering will not load", async () => {

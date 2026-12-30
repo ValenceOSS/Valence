@@ -1,4 +1,4 @@
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
@@ -164,23 +164,6 @@ describe("useKidsHomeRows", () => {
     expect(collectionMock).toHaveBeenCalledTimes(1);
   });
 
-  it("never has more to ask for", async () => {
-    const { result } = renderHook(() => useKidsHomeRows(VIEWER, [LIBRARY], new Map(), true, true), {
-      wrapper: inACache,
-    });
-
-    await waitFor(() => {
-      expect(result.current.isReading).toBe(false);
-    });
-
-    act(() => {
-      result.current.showMore();
-    });
-
-    expect(result.current.hasMore).toBe(false);
-    expect(result.current.isReadingMore).toBe(false);
-  });
-
   it("asks for nothing until it knows whose page it is", () => {
     const { result } = renderHook(() => useKidsHomeRows(null, [LIBRARY], new Map(), true, true), {
       wrapper: inACache,
@@ -220,29 +203,6 @@ describe("useKidsHomeRows", () => {
       expect.objectContaining({ kind: "films", order: "rated", forHome: true }),
       false,
     );
-  });
-
-  it("draws no row of shows or films where too few are there", async () => {
-    acrossMock.mockImplementation((_libraryIds, options) => {
-      const items =
-        options.kind === "shows"
-          ? shows("show", 3)
-          : options.kind === "films"
-            ? films("best", 3)
-            : [];
-
-      return Promise.resolve({ items, total: items.length });
-    });
-
-    const { result } = renderHook(() => useKidsHomeRows(VIEWER, [LIBRARY], new Map(), true, true), {
-      wrapper: inACache,
-    });
-
-    await waitFor(() => {
-      expect(result.current.isReading).toBe(false);
-    });
-
-    expect(result.current.rails.map((rail) => rail.id)).toEqual(["collection:dinos"]);
   });
 
   it("ends with the rows of the plugins that may serve them", async () => {

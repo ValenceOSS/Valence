@@ -82,8 +82,4 @@ describe("APodcast", () => {
 
     expect(await drawn.findByText("That podcast could not be read.")).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(APodcast.displayName).toBe("APodcast");
-  });
 });

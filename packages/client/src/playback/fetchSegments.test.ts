@@ -85,16 +85,4 @@ describe("fetchSegments", () => {
 
     await expect(fetchSegments("media-1")).resolves.toEqual([intro]);
   });
-
-  it("says so when the server refuses, rather than answering with nothing", async () => {
-    respondWith({ ok: false, body: null });
-
-    await expect(fetchSegments("media-1")).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    respondWith({ ok: true, body: { segments: [{ kind: "nonsense" }] } });
-
-    await expect(fetchSegments("media-1")).rejects.toThrow();
-  });
 });

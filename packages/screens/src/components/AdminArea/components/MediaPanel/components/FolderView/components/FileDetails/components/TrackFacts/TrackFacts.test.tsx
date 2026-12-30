@@ -75,8 +75,4 @@ describe("TrackFacts", () => {
 
     expect(await screen.findByText("3")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TrackFacts.displayName).toBe("TrackFacts");
-  });
 });

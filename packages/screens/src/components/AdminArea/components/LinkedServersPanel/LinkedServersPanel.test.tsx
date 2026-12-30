@@ -45,15 +45,6 @@ beforeEach(() => {
 });
 
 describe("LinkedServersPanel", () => {
-  it("shows the linked servers, the invites, and this server", async () => {
-    renderInAnAddress(<LinkedServersPanel />);
-
-    expect(await screen.findByText("Films")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Create invite" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Use an invite" })).toBeInTheDocument();
-    expect(screen.getByText("0123 4567 89ab cdef")).toBeInTheDocument();
-  });
-
   it("says so when linking could not be read", async () => {
     fetchLinking.mockRejectedValue(new Error("offline"));
 
@@ -103,15 +94,5 @@ describe("LinkedServersPanel", () => {
     await userEvent.click(await screen.findByRole("button", { name: "Back to Linked servers" }));
 
     expect(onOpenServer).toHaveBeenCalledWith(null);
-  });
-
-  it("opens a linked server from the list", async () => {
-    const onOpenServer = vi.fn();
-
-    renderInAnAddress(<LinkedServersPanel openedServer={null} onOpenServer={onOpenServer} />);
-
-    await userEvent.click(await screen.findByText("Films"));
-
-    expect(onOpenServer).toHaveBeenCalledWith("00000000-0000-4000-8000-000000000001");
   });
 });

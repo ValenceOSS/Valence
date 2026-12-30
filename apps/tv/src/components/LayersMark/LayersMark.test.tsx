@@ -13,14 +13,4 @@ describe("LayersMark", () => {
 
     expect(drawn.queryByRole("image")).toBeNull();
   });
-
-  it("sits in the box it is handed", async () => {
-    const drawn = await render(<LayersMark width={120} height={40} />);
-
-    expect(drawn.root).toHaveStyle({ width: 120, height: 40 });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LayersMark.displayName).toBe("LayersMark");
-  });
 });

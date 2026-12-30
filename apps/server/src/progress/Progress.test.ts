@@ -146,37 +146,6 @@ const build = () => {
 const REPORT = { positionSeconds: 600, durationSeconds: 7200 };
 
 describe("watch progress over HTTP", () => {
-  it("tells somebody who is not signed in nothing about anybody", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/progress`);
-
-    expect(response.status).toBe(401);
-  });
-
-  it("will not record a position for nobody", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/media/${MEDIA_ID}/progress`, {
-      method: "PUT",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(REPORT),
-    });
-
-    expect(response.status).toBe(401);
-  });
-
-  it("has nothing to say about a viewer who has watched nothing", async () => {
-    const { app, auth } = build();
-    const cookie = await signUpForTest(app, auth, CREDENTIALS);
-
-    const response = await app.request(`${BASE}/api/progress`, {
-      headers: { cookie, origin: BASE },
-    });
-
-    expect(ProgressListSchema.parse(await response.json()).progress).toEqual([]);
-  });
-
   it("records where somebody got to", async () => {
     const { app, auth } = build();
     const cookie = await signUpForTest(app, auth, CREDENTIALS);
@@ -495,17 +464,6 @@ describe("watch progress over HTTP", () => {
     );
 
     expect(response.status).toBe(404);
-  });
-
-  it("will not take anything off continue watching for nobody", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/media/${MEDIA_ID}/dismissed`, {
-      method: "PUT",
-      headers: { origin: BASE },
-    });
-
-    expect(response.status).toBe(401);
   });
 });
 

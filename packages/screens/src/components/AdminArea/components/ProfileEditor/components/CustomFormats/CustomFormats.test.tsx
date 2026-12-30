@@ -117,8 +117,4 @@ describe("CustomFormats", () => {
 
     expect(onChange).toHaveBeenCalledWith([]);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CustomFormats.displayName).toBe("CustomFormats");
-  });
 });

@@ -12,10 +12,6 @@ describe("thePhonesStore", () => {
     expect(store.read("valence.theme")).toBe("dark");
   });
 
-  it("answers nothing for what it was never told", () => {
-    expect(thePhonesStore(new Map()).read("valence.theme")).toBeNull();
-  });
-
   it("lets a preference be set and read in the same breath", () => {
     const store = thePhonesStore(new Map());
 

@@ -109,8 +109,4 @@ describe("TelemetryPreviewDialog", () => {
 
     expect(fetchTelemetryPreview).not.toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TelemetryPreviewDialog.displayName).toBe("TelemetryPreviewDialog");
-  });
 });

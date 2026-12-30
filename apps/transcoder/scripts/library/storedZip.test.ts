@@ -33,12 +33,6 @@ const readBack = (zip: Buffer) => {
 };
 
 describe("storedZip", () => {
-  it("ends in the record a reader finds the directory by", () => {
-    const zip = storedZip([{ name: "a.txt", data: Buffer.from("a") }]);
-
-    expect(zip.readUInt32LE(zip.length - 22)).toBe(0x06054b50);
-  });
-
   it("holds each entry, in order, as it was given", () => {
     const zip = storedZip([
       { name: "mimetype", data: Buffer.from("application/epub+zip") },

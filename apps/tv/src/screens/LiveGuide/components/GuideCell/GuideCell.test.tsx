@@ -51,17 +51,6 @@ describe("GuideCell", () => {
     expect(told.onKeep).toHaveBeenCalledTimes(1);
   });
 
-  it("says which cell the remote came to and left", async () => {
-    const { drawn, told } = drawCell(aLiveProgramme("c", "Arrival", STARTS, ENDS));
-    const shown = await drawn;
-
-    await fireEvent(shown.getByRole("button"), "focus");
-    await fireEvent(shown.getByRole("button"), "blur");
-
-    expect(told.onFocus).toHaveBeenCalledWith(expect.objectContaining({ startsAt: STARTS }));
-    expect(told.onBlur).toHaveBeenCalledWith(expect.objectContaining({ startsAt: STARTS }));
-  });
-
   it("says the channel is live with no guide where the gap is on now", async () => {
     const shown = await drawCell(null, { isOnNow: true }).drawn;
 

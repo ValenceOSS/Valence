@@ -10,10 +10,6 @@ describe("labelForQueue", () => {
     expect(labelForQueue("library.scan.scheduled")).toEqual("Scan for changes");
   });
 
-  it("names the queue a library job itself runs on", () => {
-    expect(labelForQueue("library.scan")).toEqual("Scan for changes");
-  });
-
   it("falls back to the name of the queue itself rather than to nothing", () => {
     expect(labelForQueue("webhook.deliver")).toEqual("webhook.deliver");
   });

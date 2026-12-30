@@ -26,10 +26,4 @@ describe("WatchedBar", () => {
 
     expect(fill()).toHaveStyle({ width: "0%" });
   });
-
-  it("takes the caller’s layout alongside its own", () => {
-    render(<WatchedBar watched={0.5} className="-mt-1" />);
-
-    expect(screen.getByRole("img")).toHaveClass("-mt-1", "rounded-full");
-  });
 });

@@ -83,8 +83,4 @@ describe("AccountStreamLimits", () => {
 
     expect(await screen.findByRole("menuitemradio", { name: "15 Mbps" })).toBeChecked();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AccountStreamLimits.displayName).toBe("AccountStreamLimits");
-  });
 });

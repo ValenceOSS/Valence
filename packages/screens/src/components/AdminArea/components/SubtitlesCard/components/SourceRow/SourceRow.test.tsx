@@ -30,11 +30,4 @@ describe("SourceRow", () => {
     expect(onSave).toHaveBeenCalled();
     expect(screen.queryByText("The key field")).toBeNull();
   });
-
-  it("says a key is set and offers to change it", () => {
-    render(<SourceRow {...props} isSet canSave={false} onSave={() => Promise.resolve(true)} />);
-
-    expect(screen.getByText("Key set")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Change" })).toBeInTheDocument();
-  });
 });

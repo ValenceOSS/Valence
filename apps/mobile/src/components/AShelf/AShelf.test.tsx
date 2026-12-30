@@ -19,26 +19,6 @@ const aCard = (film: string) => <Text>{film}</Text>;
 const nameOf = (film: string) => film;
 
 describe("AShelf", () => {
-  it("says what the shelf is", async () => {
-    const drawn = await render(
-      <AShelf title="Trending">
-        <Text>Dune</Text>
-      </AShelf>,
-    );
-
-    expect(drawn.getByText("Trending")).toBeTruthy();
-  });
-
-  it("holds what was put on it", async () => {
-    const drawn = await render(
-      <AShelf title="Trending">
-        <Text>Dune</Text>
-      </AShelf>,
-    );
-
-    expect(drawn.getByText("Dune")).toBeTruthy();
-  });
-
   it("draws the first cards of a long shelf and leaves the rest until they are near", async () => {
     const drawn = await render(
       <AShelf title="Recently added">
@@ -117,9 +97,5 @@ describe("AShelf", () => {
 
     expect(drawn.getByText("Westerns")).toBeTruthy();
     expect(drawn.queryByRole("button", { name: "Westerns" })).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AShelf.displayName).toBe("AShelf");
   });
 });

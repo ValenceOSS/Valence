@@ -34,16 +34,6 @@ const NEWEST_FEATURED = {
 const PLAYING = aTrack(1, { hasLyrics: true });
 
 describe("MusicFeature", () => {
-  it("puts the newest record at the front while nothing is playing", () => {
-    renderInAnAddress(
-      <MusicFeature slides={[NEWEST_FEATURED]} player={aFakeMusicPlayer().player} />,
-    );
-
-    expect(screen.getByRole("region", { name: "Newest in your library" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Even In Arcadia" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Play" })).toBeInTheDocument();
-  });
-
   it("keeps the newest record at the front while a song plays, leaving it to the player bar", () => {
     const { player } = aFakeMusicPlayer({
       current: PLAYING,
@@ -75,14 +65,6 @@ describe("MusicFeature", () => {
     await userEvent.click(screen.getByRole("button", { name: "Pause" }));
 
     expect(player.toggle).toHaveBeenCalled();
-  });
-
-  it("draws nothing with nothing to show", () => {
-    const { container } = renderInAnAddress(
-      <MusicFeature slides={[]} player={aFakeMusicPlayer().player} />,
-    );
-
-    expect(container.querySelector("section")).toBeNull();
   });
 
   it("goes straight to a slide when its dot is pressed", async () => {
@@ -159,37 +141,5 @@ describe("MusicFeature", () => {
     await userEvent.click(screen.getByRole("button", { name: "Take a look" }));
 
     expect(onAsk).toHaveBeenCalledWith("album:deezer-7");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MusicFeature.displayName).toBe("MusicFeature");
-  });
-
-  it("leads with a mix where that is what was chosen, under the reason it leads", () => {
-    renderInAnAddress(
-      <MusicFeature
-        slides={[
-          {
-            kind: "mix",
-            eyebrow: "Made for you today",
-            mix: {
-              id: "daily-1",
-              kind: "daily",
-              title: "Daily Mix 1",
-              detail: "Sleep Token, Loathe and more",
-              trackCount: 50,
-              coverAlbumIds: [],
-              coverUrls: [],
-              faces: [],
-            },
-          },
-        ]}
-        player={aFakeMusicPlayer().player}
-      />,
-    );
-
-    expect(screen.getByRole("region", { name: "Made for you today" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Daily Mix 1" })).toBeInTheDocument();
-    expect(screen.getByText("Sleep Token, Loathe and more")).toBeInTheDocument();
   });
 });

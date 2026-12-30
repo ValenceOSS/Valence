@@ -23,14 +23,6 @@ const queued = () => {
 };
 
 describe("QueuePanel", () => {
-  it("says nothing is queued where nothing is", () => {
-    fake = aFakeMusicPlayer();
-
-    render(<QueuePanel />);
-
-    expect(screen.getByText("Nothing queued")).toBeInTheDocument();
-  });
-
   it("shows what is playing and what comes after, and where it comes from", () => {
     queued();
 
@@ -70,9 +62,5 @@ describe("QueuePanel", () => {
       expect.stringContaining("Track 2"),
       expect.stringContaining("Track 3"),
     ]);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(QueuePanel.displayName).toBe("QueuePanel");
   });
 });

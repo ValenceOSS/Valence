@@ -49,8 +49,4 @@ describe("ChangelogEntryPage", () => {
     expect(await screen.findByRole("heading")).not.toHaveTextContent("Changelog");
     expect(screen.queryByRole("navigation", { name: "Other releases" })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ChangelogEntryPage.displayName).toBe("ChangelogEntryPage");
-  });
 });

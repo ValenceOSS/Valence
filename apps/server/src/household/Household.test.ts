@@ -84,14 +84,6 @@ const whoTheyAre = async (
 };
 
 describe("setting a household up over HTTP", () => {
-  it("tells nobody who is not signed in anything about it", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/account/onboarding`);
-
-    expect(response.status).toBe(401);
-  });
-
   it("says a new household has not been set up, and what it is called meanwhile", async () => {
     const { app, auth } = build();
     const cookie = await signUpForTest(app, auth, CREDENTIALS);

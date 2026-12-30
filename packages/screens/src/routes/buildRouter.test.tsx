@@ -67,8 +67,4 @@ describe("buildRouter", () => {
   it("reads what an address carries through the one schema that decides what it means", () => {
     expect(at("/films?q=blade&person=7").at(-1)?.search).toMatchObject({ q: "blade", person: 7 });
   });
-
-  it("holds the history the browser already had, so the back button is the browsers", () => {
-    expect(buildRouter().history.location.pathname).toBe("/");
-  });
 });

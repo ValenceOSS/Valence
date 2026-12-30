@@ -44,8 +44,4 @@ describe("DownloadProgressReadout", () => {
 
     expect(container.textContent).toBe("50% · Paused");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DownloadProgressReadout.displayName).toBe("DownloadProgressReadout");
-  });
 });

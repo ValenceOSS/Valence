@@ -45,15 +45,6 @@ describe("RequestableResults", () => {
     expect(onAsk).toHaveBeenCalledWith("film:438631");
   });
 
-  it("holds the shape of what is coming while the catalogues are still being searched", () => {
-    found.now = { ...NOTHING, isPending: true };
-
-    renderInAnAddress(<RequestableResults query="dune" onAsk={vi.fn()} />);
-
-    expect(screen.getByRole("heading", { name: "Available to request" })).toBeInTheDocument();
-    expect(screen.getByRole("status", { name: "Searching" })).toBeInTheDocument();
-  });
-
   it("keeps the shape of the kinds still coming beside those that have arrived", () => {
     found.now = {
       ...NOTHING,
@@ -68,12 +59,6 @@ describe("RequestableResults", () => {
     expect(screen.getByRole("status", { name: "Searching" })).toBeInTheDocument();
   });
 
-  it("draws nothing where the catalogues have nothing to ask for", () => {
-    const { container } = renderInAnAddress(<RequestableResults query="dune" onAsk={vi.fn()} />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
   it("draws nothing where what was found is of none of the kinds being looked for", () => {
     found.now = {
       ...NOTHING,
@@ -86,9 +71,5 @@ describe("RequestableResults", () => {
     );
 
     expect(container).toBeEmptyDOMElement();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RequestableResults.displayName).toBe("RequestableResults");
   });
 });

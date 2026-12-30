@@ -12,12 +12,4 @@ describe("usePictureTint", () => {
 
     expect(result.current).toBeNull();
   });
-
-  it("reads the picture it is given", async () => {
-    jest.mocked(usePictureLights).mockReturnValue([]);
-
-    await renderHook(() => usePictureTint("https://image.example/a.jpg"));
-
-    expect(usePictureLights).toHaveBeenCalledWith("https://image.example/a.jpg");
-  });
 });

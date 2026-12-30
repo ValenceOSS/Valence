@@ -477,27 +477,6 @@ describe("MediaPreview", () => {
     expect(screen.queryByRole("slider")).not.toBeInTheDocument();
   });
 
-  it("puts the controls where a full-screen preview has room for them", async () => {
-    render(
-      <MediaPreview
-        mediaId={MEDIA_ID}
-        backdropUrl="/artwork.jpg"
-        durationSeconds={7200}
-        settleMilliseconds={0}
-        hasSound
-        controlsAtTop
-      />,
-    );
-
-    await settle();
-    await startPlaying();
-
-    const controls = screen.getByRole("button", { name: "Turn sound on" }).parentElement;
-
-    expect(controls?.className).toContain("top-4");
-    expect(controls?.className).not.toContain("bottom-4");
-  });
-
   it("lets somebody ask for sound", async () => {
     const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 

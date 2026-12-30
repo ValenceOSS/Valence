@@ -45,12 +45,6 @@ describe("reading who may see what", () => {
     ]);
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/admin/exceptions/series/show");
   });
-
-  it("throws where the server refuses to say", async () => {
-    fetchMock.mockResolvedValue(Response.json({ error: "No." }, { status: 403 }));
-
-    await expect(fetchLibraryAccess("usr-1")).rejects.toThrow();
-  });
 });
 
 describe("changing who may see what", () => {

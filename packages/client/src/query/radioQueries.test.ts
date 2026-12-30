@@ -8,17 +8,6 @@ afterEach(() => {
 });
 
 describe("radioQueries", () => {
-  it("keys each question under the radio", () => {
-    expect(radioQueries.mine().queryKey).toEqual(["radio", "mine"]);
-    expect(radioQueries.browse().queryKey).toEqual(["radio", "browse"]);
-    expect(radioQueries.search({ tag: "jazz" }).queryKey).toEqual([
-      "radio",
-      "search",
-      { tag: "jazz" },
-    ]);
-    expect(radioQueries.nowPlaying("u").queryKey).toEqual(["radio", "now", "u"]);
-  });
-
   it("asks what a station is playing only of a station, and answers nothing of none", async () => {
     const fetchMock = aServerAnswering({ title: "Song" });
     const cache = new QueryClient();

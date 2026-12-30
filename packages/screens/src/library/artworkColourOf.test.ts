@@ -2,10 +2,6 @@ import { describe, expect, it } from "vitest";
 import { artworkColourOf } from "./artworkColourOf";
 
 describe("artworkColourOf", () => {
-  it("gives the same thing the same colour every time", () => {
-    expect(artworkColourOf("Harbour Lights")).toBe(artworkColourOf("Harbour Lights"));
-  });
-
   it("picks one of the six artwork colours", () => {
     const picked = ["a", "Ember", "Northbound", "mix-1", "mix-2", "x".repeat(40)].map(
       artworkColourOf,

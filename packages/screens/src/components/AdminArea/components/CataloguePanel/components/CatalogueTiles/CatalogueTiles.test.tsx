@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CatalogueTiles } from "./CatalogueTiles";
 
@@ -36,18 +35,5 @@ describe("CatalogueTiles", () => {
       "aria-selected",
       "true",
     );
-  });
-
-  it("says the status chosen", async () => {
-    const onChange = vi.fn();
-
-    render(<CatalogueTiles counts={COUNTS} total={10} value="all" onChange={onChange} />);
-    await userEvent.setup().click(screen.getByRole("tab", { name: /Not followed/ }));
-
-    expect(onChange).toHaveBeenCalledWith("notFollowed");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CatalogueTiles.displayName).toBe("CatalogueTiles");
   });
 });

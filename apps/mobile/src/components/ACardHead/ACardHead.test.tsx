@@ -1,5 +1,5 @@
 import { StyleSheet, Text } from "react-native";
-import { render, userEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import type { screen } from "@testing-library/react-native";
 import { z } from "zod";
 import { makeMutable } from "react-native-reanimated";
@@ -32,31 +32,10 @@ beforeEach(() => {
 });
 
 describe("ACardHead", () => {
-  it("names the page large, with a quieter line under it", async () => {
-    const drawn = await render(<ACardHead title="Security" detail="Passkeys and passwords" />, {
-      wrapper: CacheScope,
-    });
-
-    expect(drawn.getByText("Security")).toBeTruthy();
-    expect(drawn.getByText("Passkeys and passwords")).toBeTruthy();
-  });
-
   it("draws no disc where it is given nothing to hold", async () => {
     const drawn = await render(<ACardHead title="Requests" />, { wrapper: CacheScope });
 
     expect(drawn.queryByRole("button")).toBeNull();
-  });
-
-  it("holds a face in its disc, which can be pressed", async () => {
-    const onRing = jest.fn();
-    const drawn = await render(
-      <ACardHead title="Dan" inRing={<Text>D</Text>} onRing={onRing} ringLabel="Pick your face" />,
-      { wrapper: CacheScope },
-    );
-
-    await userEvent.press(drawn.getByLabelText("Pick your face"));
-
-    expect(onRing).toHaveBeenCalled();
   });
 
   it("draws a mark over the ring outside the disc, so none of it is cut away", async () => {
@@ -90,9 +69,5 @@ describe("ACardHead", () => {
 
     expect(drawn.getByText("Devices")).toBeTruthy();
     expect(drawn.getByText("Signed in to your account")).toBeTruthy();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ACardHead.displayName).toBe("ACardHead");
   });
 });

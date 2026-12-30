@@ -17,8 +17,4 @@ describe("NotificationsPicture", () => {
 
     expect(screen.getByText("Ruth started a party")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(NotificationsPicture.displayName).toBe("NotificationsPicture");
-  });
 });

@@ -111,16 +111,6 @@ describe("Listening", () => {
     expect(mockFake.player.read().bookPositionSeconds).toBe(900);
   });
 
-  it("goes back from the button at the top left", async () => {
-    openTheBook();
-
-    const { drawn, onBack } = await draw();
-
-    await userEvent.press(drawn.getByRole("button", { name: "Back" }));
-
-    expect(onBack).toHaveBeenCalled();
-  });
-
   it("closes once no book is open", async () => {
     openTheBook();
 

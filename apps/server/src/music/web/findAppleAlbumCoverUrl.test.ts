@@ -30,21 +30,6 @@ describe("findAppleAlbumCoverUrl", () => {
     );
   });
 
-  it("finds nothing where the artist has no album of that title", async () => {
-    const web = aWebThatAnswers({
-      ...ARTIST,
-      "itunes.apple.com/lookup": {
-        results: [
-          { wrapperType: "collection", collectionName: "Intimacy", artworkUrl100: "https://img/b" },
-        ],
-      },
-    });
-
-    expect(
-      await findAppleAlbumCoverUrl(web, { title: "Silent Alarm", artistName: "Bloc Party" }),
-    ).toBeNull();
-  });
-
   it("finds nothing where the album has no artwork listed", async () => {
     const web = aWebThatAnswers({
       ...ARTIST,

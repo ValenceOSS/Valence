@@ -113,12 +113,6 @@ describe("createLayeredSubtitleService", () => {
     await expect(layered.read(MEDIA_ID, "nowhere")).resolves.toBeNull();
   });
 
-  it("knows of nothing at all when it was given no sources", async () => {
-    const layered = createLayeredSubtitleService([]);
-
-    await expect(layered.list(MEDIA_ID)).resolves.toBeNull();
-  });
-
   it("asks each source for a styled track until one of them has it", async () => {
     const layered = createLayeredSubtitleService([
       sourceOf([trackOf("embedded")]),

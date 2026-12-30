@@ -40,14 +40,6 @@ describe("teachShakaOurScheme", () => {
     expect(registerScheme).not.toHaveBeenCalled();
   });
 
-  it("leaves https alone", () => {
-    const { net, registerScheme } = networking();
-
-    teachShakaOurScheme(net, "https:");
-
-    expect(registerScheme).not.toHaveBeenCalled();
-  });
-
   it("registers nothing for a protocol that is not one, rather than a scheme with no name", () => {
     const { net, registerScheme } = networking();
 

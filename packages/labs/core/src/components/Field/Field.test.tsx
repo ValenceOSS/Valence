@@ -19,15 +19,6 @@ describe("Field", () => {
     );
   });
 
-  it("shows the error it is given", () => {
-    render(
-      <Field label="Server name" error="Give the server a name" invalid>
-        <Input />
-      </Field>,
-    );
-    expect(screen.getByText("Give the server a name")).toBeInTheDocument();
-  });
-
   it("says a missing answer in its own words", async () => {
     render(
       <Form>

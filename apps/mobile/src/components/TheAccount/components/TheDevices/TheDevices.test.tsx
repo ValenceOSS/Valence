@@ -132,8 +132,4 @@ describe("TheDevices", () => {
     expect(drawn.getByText("Chrome on macOS · Active now")).toBeTruthy();
     expect(drawn.getByRole("button", { name: "Dan’s MacBook Pro" })).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheDevices.displayName).toBe("TheDevices");
-  });
 });

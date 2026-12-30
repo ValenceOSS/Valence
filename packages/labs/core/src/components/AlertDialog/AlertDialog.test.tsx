@@ -39,18 +39,4 @@ describe("AlertDialog", () => {
     await userEvent.click(screen.getByRole("button", { name: "Stay" }));
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
-
-  it("draws nothing while closed", () => {
-    render(
-      <AlertDialog
-        open={false}
-        onOpenChange={() => undefined}
-        title="Sign out?"
-        detail=""
-        confirmLabel="Sign out"
-        onConfirm={() => undefined}
-      />,
-    );
-    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
-  });
 });

@@ -60,10 +60,4 @@ describe("PartOfCollections", () => {
     });
     expect(container).toBeEmptyDOMElement();
   });
-
-  it("asks nothing while there is no title", () => {
-    renderInAnAddress(<PartOfCollections subject={null} />);
-
-    expect(collections.fetchCollections).not.toHaveBeenCalled();
-  });
 });

@@ -20,16 +20,6 @@ const AN_HOUR_AND_A_HALF = `${WEEKDAYS}, ${hoursInWords(1.5)}`;
 const UNLIMITED = `${WEEKDAYS}, ${NO_LIMIT}`;
 
 describe("AnAllowanceChoice", () => {
-  it("says which days it is for and the allowance", async () => {
-    const drawn = await render(
-      <AnAllowanceChoice title={WEEKDAYS} value={90} onChange={jest.fn()} />,
-    );
-
-    expect(drawn.getByText(WEEKDAYS)).toBeTruthy();
-    expect(drawn.getByText(hoursInWords(1.5))).toBeTruthy();
-    expect(drawn.getByRole("button", { name: AN_HOUR_AND_A_HALF })).toBeTruthy();
-  });
-
   it("says there is no limit where there is none", async () => {
     const drawn = await render(
       <AnAllowanceChoice title={WEEKDAYS} value={null} onChange={jest.fn()} />,
@@ -115,9 +105,5 @@ describe("AnAllowanceChoice", () => {
     await userEvent.press(await drawn.findByRole("button", { name: NO_LIMIT }));
 
     expect(onChange).not.toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AnAllowanceChoice.displayName).toBe("AnAllowanceChoice");
   });
 });

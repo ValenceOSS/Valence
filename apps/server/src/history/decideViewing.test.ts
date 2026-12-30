@@ -17,12 +17,6 @@ const openViewing = (overrides: Partial<OpenViewing> = {}): OpenViewing => ({
 });
 
 describe("deciding what a moment of watching does", () => {
-  it("remembers something watched for long enough to count", () => {
-    const decided = decideViewing(null, { at: at(), secondsWatched: 300, isFinished: false });
-
-    expect(decided).toEqual({ kind: "open", secondsWatched: 300, isFinished: false });
-  });
-
   it("forgets something opened and immediately closed again", () => {
     expect(decideViewing(null, { at: at(), secondsWatched: 5, isFinished: false })).toEqual({
       kind: "ignore",

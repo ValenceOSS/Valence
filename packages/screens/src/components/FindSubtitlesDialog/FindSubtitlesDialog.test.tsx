@@ -263,8 +263,4 @@ describe("FindSubtitlesDialog", () => {
       expect(findSubtitles).toHaveBeenCalledWith(MEDIA.id, "fr");
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FindSubtitlesDialog.displayName).toBe("FindSubtitlesDialog");
-  });
 });

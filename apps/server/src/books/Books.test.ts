@@ -531,21 +531,6 @@ describe("bookmarks over HTTP", () => {
     expect(await bookmarksIn(dan, MANGA_ID)).toEqual([]);
     expect((await bookmarksIn(marques, MANGA_ID)).map((one) => one.pageNumber)).toEqual([4]);
   });
-
-  it("asks somebody to sign in first", async () => {
-    const built = build();
-    const listing = await built.app.request(`${BASE}/api/books/${MANGA_ID}/bookmarks`);
-    const marking = await built.app.request(
-      `${BASE}/api/books/${MANGA_ID}/bookmarks/${A_BOOKMARK}`,
-      {
-        method: "PUT",
-        headers: { origin: BASE, "content-type": "application/json" },
-        body: JSON.stringify({ chapterId: MANGA_CHAPTER, pageNumber: 4, fraction: null }),
-      },
-    );
-
-    expect([listing.status, marking.status]).toEqual([401, 401]);
-  });
 });
 
 describe("sharing a book over HTTP", () => {

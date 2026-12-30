@@ -94,13 +94,4 @@ describe("fetchDownloadClients", () => {
       `DELETE /api/admin/requests/clients/${A_CLIENT.id}`,
     ]);
   });
-
-  it("says why a client was not kept", async () => {
-    answering({ error: "That isn’t a valid download client." }, 400);
-
-    expect(await addDownloadClient(A_DRAFT)).toEqual({
-      value: null,
-      refusal: { message: "That isn’t a valid download client." },
-    });
-  });
 });

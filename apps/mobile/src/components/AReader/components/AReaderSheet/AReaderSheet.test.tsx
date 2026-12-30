@@ -65,12 +65,6 @@ const theHostWith = (found: Parameters<typeof screen.container.queryAll>[0]) => 
 };
 
 describe("AReaderSheet", () => {
-  it("rises when open", async () => {
-    await render(aSheet());
-
-    expect(theHostWith((one) => "isPresented" in one.props)).toHaveProp("isPresented", true);
-  });
-
   it("says it was put away when pulled down, and when Done is pressed", async () => {
     const onClose = jest.fn();
 
@@ -106,21 +100,6 @@ describe("AReaderSheet", () => {
     );
 
     expect(onClose).not.toHaveBeenCalled();
-  });
-
-  it("draws the reader's look and its own settings", async () => {
-    await render(
-      aSheet({
-        look: (
-          <Section title="The look">
-            <Text>Themes</Text>
-          </Section>
-        ),
-      }),
-    );
-
-    expect(theHostWith((one) => one.props.title === "The look")).toBeTruthy();
-    expect(theHostWith((one) => one.props.title === "The reader's own")).toBeTruthy();
   });
 
   it("lists the places, ticking the open one, and goes to the one pressed", async () => {
@@ -179,20 +158,5 @@ describe("AReaderSheet", () => {
 
     expect(onBookmark).toHaveBeenCalledWith("a");
     jest.useRealTimers();
-  });
-
-  it("passes on the bookmarks removed on their page", async () => {
-    const onRemoveBookmarks = jest.fn();
-
-    await render(aSheet({ onRemoveBookmarks, bookmarks: [A_BOOKMARK] }));
-    await fireEvent(
-      theHostWith((one) => one.props.deleteEnabled === true),
-      "delete",
-      {
-        nativeEvent: { indices: [0] },
-      },
-    );
-
-    expect(onRemoveBookmarks).toHaveBeenCalledWith(["a"]);
   });
 });

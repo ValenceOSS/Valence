@@ -71,8 +71,4 @@ describe("TheSongs", () => {
 
     expect(await broken.findByText("The songs could not be read.")).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheSongs.displayName).toBe("TheSongs");
-  });
 });

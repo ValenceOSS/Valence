@@ -49,8 +49,4 @@ describe("LibraryUseList", () => {
     expect(screen.getByRole("switch", { name: "Films" })).toHaveAttribute("aria-disabled", "true");
     expect(screen.getByRole("switch", { name: "Shows" })).toBeEnabled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LibraryUseList.displayName).toBe("LibraryUseList");
-  });
 });

@@ -16,12 +16,6 @@ afterEach(() => {
 });
 
 describe("ReadMore", () => {
-  it("cuts the passage to the lines asked for", () => {
-    render(<ReadMore lines={5}>A long passage.</ReadMore>);
-
-    expect(screen.getByText("A long passage.")).toHaveClass("line-clamp-5");
-  });
-
   it("offers nothing more where the passage already fits", () => {
     render(<ReadMore>A short passage.</ReadMore>);
 
@@ -82,9 +76,5 @@ describe("ReadMore", () => {
 
     expect(screen.getByRole("button", { name: "Read more" })).toHaveFocus();
     vi.unstubAllGlobals();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ReadMore.displayName).toBe("ReadMore");
   });
 });

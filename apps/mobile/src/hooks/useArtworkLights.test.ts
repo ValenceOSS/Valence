@@ -16,10 +16,4 @@ describe("useArtworkLights", () => {
       "http://one.local:8420/api/media/arrival/image/backdrop?size=small",
     );
   });
-
-  it("reads nothing where there is no title", async () => {
-    await renderHook(() => useArtworkLights(null));
-
-    expect(usePictureLights).toHaveBeenLastCalledWith(null);
-  });
 });

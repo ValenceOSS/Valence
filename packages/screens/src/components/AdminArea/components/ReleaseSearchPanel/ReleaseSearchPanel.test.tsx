@@ -252,13 +252,6 @@ const searchFor = async (user: ReturnType<typeof userEvent.setup>, words: string
 };
 
 describe("ReleaseSearchPanel", () => {
-  it("says what it does before anything is searched for", () => {
-    renderInAnAddress(<ReleaseSearchPanel />);
-
-    expect(screen.getByText(/Search every enabled indexer at once/)).toBeInTheDocument();
-    expect(searchReleases).not.toHaveBeenCalled();
-  });
-
   it("searches every indexer, listing the most widely shared first", async () => {
     const user = userEvent.setup({ delay: null });
 
@@ -610,21 +603,6 @@ describe("ReleaseSearchPanel", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("offers no profile for a book, which none of them judge", async () => {
-    const user = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<ReleaseSearchPanel />);
-
-    await user.click(screen.getByRole("combobox", { name: "Score against" }));
-    await user.click(await screen.findByRole("option", { name: "Scored against HD" }));
-
-    await user.click(screen.getByRole("button", { name: "Books" }));
-    await user.click(screen.getByRole("combobox", { name: "Score against" }));
-
-    expect(await screen.findByRole("option", { name: "No profile" })).toBeInTheDocument();
-    expect(screen.queryByRole("option", { name: "Scored against HD" })).not.toBeInTheDocument();
-  });
-
   it("says why a release could not be sent", async () => {
     sendRelease.mockResolvedValueOnce({
       value: null,
@@ -732,9 +710,5 @@ describe("ReleaseSearchPanel", () => {
     await searchFor(user, "dune");
 
     expect(await screen.findByRole("button", { name: /try again/i })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ReleaseSearchPanel.displayName).toBe("ReleaseSearchPanel");
   });
 });

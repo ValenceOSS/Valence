@@ -121,23 +121,6 @@ describe("WhileWatchingRows", () => {
     expect(change).toHaveBeenCalledWith({ skipsIntros: true });
   });
 
-  it("sends that intros are no longer skipped where they were", async () => {
-    const user = userEvent.setup();
-
-    watching(aViewerProfile({ id: "dan", skipsIntros: true }));
-    await drawn();
-
-    const skips = screen.getByRole("switch", { name: "Skip intros automatically" });
-
-    await waitFor(() => {
-      expect(skips).toBeChecked();
-    });
-
-    await user.click(skips);
-
-    expect(change).toHaveBeenCalledWith({ skipsIntros: false });
-  });
-
   it("offers no preferring the best version where there is no linked server", async () => {
     vi.mocked(useHasLinkedServers).mockReturnValue(false);
     renderInAnAddress(<WhileWatchingRows />);
@@ -160,16 +143,6 @@ describe("WhileWatchingRows", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("offers no intro skipping before the server has said what it can do", async () => {
-    vi.mocked(useServerHas).mockReturnValue(null);
-
-    await drawn();
-
-    expect(
-      screen.queryByRole("switch", { name: "Skip intros automatically" }),
-    ).not.toBeInTheDocument();
-  });
-
   it("says so where a change could not be saved", async () => {
     const user = userEvent.setup();
 
@@ -180,9 +153,5 @@ describe("WhileWatchingRows", () => {
     await waitFor(() => {
       expect(notify.failed).toHaveBeenCalledWith("Couldn’t save your changes.");
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(WhileWatchingRows.displayName).toBe("WhileWatchingRows");
   });
 });

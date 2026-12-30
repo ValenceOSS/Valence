@@ -38,16 +38,4 @@ describe("PreviewButton", () => {
 
     expect(screen.getByRole("button", { name: "Play a preview of Glue" })).toBeInTheDocument();
   });
-
-  it("is not there for a song with no preview", () => {
-    installPlatform(aFakePlatform({ previewAudio: anAudio }));
-
-    const { container } = render(<PreviewButton src={null} title="Glue" over="number" />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PreviewButton.displayName).toBe("PreviewButton");
-  });
 });

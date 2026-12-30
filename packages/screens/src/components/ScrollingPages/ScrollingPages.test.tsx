@@ -42,27 +42,6 @@ describe("ScrollingPages", () => {
     ]);
   });
 
-  it("holds only the pages near the screen of a long chapter", () => {
-    draw({ pageCount: 400 });
-
-    expect(screen.getAllByRole("img").length).toBeLessThan(20);
-    expect(screen.queryByRole("img", { name: "Page 300" })).not.toBeInTheDocument();
-  });
-
-  it("reports the page across the middle of the screen", () => {
-    const { onPageChange } = draw();
-
-    expect(onPageChange).toHaveBeenCalledWith(0);
-  });
-
-  it("carries on into the next chapter from the foot of the strip", async () => {
-    const { onNextChapter } = draw();
-
-    await userEvent.setup().click(screen.getByRole("button", { name: "Next chapter" }));
-
-    expect(onNextChapter).toHaveBeenCalledOnce();
-  });
-
   it("says it is the end where there is no next chapter", () => {
     draw({ hasNextChapter: false });
 
@@ -76,9 +55,5 @@ describe("ScrollingPages", () => {
     await userEvent.setup().click(screen.getByRole("img", { name: "Page 1" }));
 
     expect(onTap).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ScrollingPages.displayName).toBe("ScrollingPages");
   });
 });

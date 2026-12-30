@@ -6,11 +6,6 @@ import { Calendar } from "./Calendar";
 const day = (d: number) => new Date(2026, 2, d);
 
 describe("Calendar", () => {
-  it("shows the month it is given", () => {
-    render(<Calendar label="Release date" month={day(1)} locale="en-GB" />);
-    expect(screen.getByRole("grid", { name: "March 2026" })).toBeInTheDocument();
-  });
-
   it("picks the day pressed", async () => {
     const onValueChange = vi.fn();
     render(

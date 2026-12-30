@@ -95,8 +95,4 @@ describe("AColourSwatches", () => {
 
     expect(onGradient).toHaveBeenCalledWith("#3a8ee8", "#00ff00");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AColourSwatches.displayName).toBe("AColourSwatches");
-  });
 });

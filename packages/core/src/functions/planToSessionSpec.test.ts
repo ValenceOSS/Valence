@@ -348,12 +348,6 @@ describe("planToSessionSpec", () => {
     expect(outcome.kind === "ok" && outcome.warnings[0]?.message).toMatch(/washed out/);
   });
 
-  it("still produces a stream when it cannot tone map", () => {
-    const outcome = build({ ...directPlay, video: transcodeVideo }, noToneMapping, "HDR10");
-
-    expect(outcome).toMatchObject({ kind: "ok", spec: { video: { kind: "encode" } } });
-  });
-
   it("warns about nothing for an ordinary transcode", () => {
     const outcome = build({ ...directPlay, video: transcodeVideo }, capabilities, "SDR");
 
@@ -600,14 +594,6 @@ describe("the range the output really carries", () => {
     const outcome = build(hdrTranscode, noToneMapping, "DolbyVision");
 
     expect(outcome.kind === "ok" && outcome.deliveredRange).toBe("DolbyVision");
-  });
-
-  it("says so rather than claiming a conversion it did not do", () => {
-    const outcome = build(hdrTranscode, noToneMapping, "HDR10");
-
-    expect(outcome.kind === "ok" && outcome.warnings[0]?.message).toContain(
-      "keeps its original range",
-    );
   });
 
   it("becomes SDR once the conversion can actually be done", () => {

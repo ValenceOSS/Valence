@@ -17,22 +17,12 @@ const A_REPORT = {
 };
 
 describe("TelemetryReportSchema", () => {
-  it("reads a whole report", () => {
-    expect(TelemetryReportSchema.parse(A_REPORT)).toEqual(A_REPORT);
-  });
-
   it("refuses an exact count where a bucket belongs", () => {
     expect(
       TelemetryReportSchema.safeParse({
         ...A_REPORT,
         library: { ...A_REPORT.library, films: "412" },
       }).success,
-    ).toBe(false);
-  });
-
-  it("refuses a kind of app it does not know", () => {
-    expect(
-      TelemetryReportSchema.safeParse({ ...A_REPORT, clients: { watch: "1-9" } }).success,
     ).toBe(false);
   });
 

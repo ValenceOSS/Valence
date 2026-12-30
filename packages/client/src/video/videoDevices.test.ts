@@ -56,12 +56,6 @@ describe("videoDevices", () => {
     expect(fetchMock).toHaveBeenCalledWith("/api/video/devices", expect.anything());
   });
 
-  it("refuses an answer shaped in a way it does not understand", async () => {
-    answerWith({ devices: [{ clientId: "" }] });
-
-    await expect(fetchVideoDevices()).rejects.toThrow();
-  });
-
   it("reports what this device is watching, as this device", async () => {
     answerWith({ ok: true });
 

@@ -37,10 +37,4 @@ describe("nameOfViewer", () => {
       nameOfViewer({ accountName: null, profileName: "Sam", fromServer: "Kai’s Valence" }),
     ).toBe("Sam from Kai’s Valence");
   });
-
-  it("treats a guest of nobody as a guest of nobody rather than erroring", () => {
-    expect(nameOfViewer({ accountName: null, profileName: null, guestOf: null })).toBe(
-      "Someone with a share link",
-    );
-  });
 });

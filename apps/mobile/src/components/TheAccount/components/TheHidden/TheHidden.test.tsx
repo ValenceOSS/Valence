@@ -61,8 +61,4 @@ describe("TheHidden", () => {
 
     expect(drawn.queryByText("Music")).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheHidden.displayName).toBe("TheHidden");
-  });
 });

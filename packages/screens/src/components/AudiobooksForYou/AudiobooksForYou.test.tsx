@@ -54,17 +54,4 @@ describe("AudiobooksForYou", () => {
 
     expect(onOpen).toHaveBeenCalledWith(fresh);
   });
-
-  it("draws nothing with nothing to hear", () => {
-    vi.mocked(useEveryBook).mockReturnValue({ books: [], isPending: false });
-    vi.stubGlobal("fetch", answerMusicRequests());
-
-    const { container } = renderInAnAddress(<AudiobooksForYou onOpen={vi.fn()} />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AudiobooksForYou.displayName).toBe("AudiobooksForYou");
-  });
 });

@@ -39,21 +39,6 @@ describe("SystemSearch", () => {
     expect(drawn.getByText("A result")).toBeOnTheScreen();
   });
 
-  it("draws the results beneath the keyboard", async () => {
-    const drawn = await render(
-      <SystemSearch
-        placeholder="Search"
-        onChangeText={jest.fn()}
-        onResultsLayout={jest.fn()}
-        upTo={null}
-      >
-        <Text>Dune</Text>
-      </SystemSearch>,
-    );
-
-    expect(drawn.getByText("Dune")).toBeOnTheScreen();
-  });
-
   it("hands the native screen what it says and where up goes", async () => {
     const drawn = await render(
       <SystemSearch

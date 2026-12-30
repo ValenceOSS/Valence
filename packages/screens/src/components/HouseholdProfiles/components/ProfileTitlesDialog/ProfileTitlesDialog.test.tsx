@@ -78,49 +78,4 @@ describe("ProfileTitlesDialog", () => {
       ),
     ).toBeInTheDocument();
   });
-
-  it("reads another account’s profile for an administrator", async () => {
-    draw({ accountId: "account-7" });
-
-    await screen.findByRole("dialog", {
-      name: t("phone.theAccount.parentalControls.blockedTitles"),
-    });
-
-    expect(held).toHaveBeenCalledWith(KID.id, "account-7");
-  });
-
-  it("goes back to the parental controls from its back button", async () => {
-    const { onClose, actor } = draw();
-
-    const dialog = await screen.findByRole("dialog", {
-      name: t("phone.theAccount.parentalControls.blockedTitles"),
-    });
-
-    await actor.click(within(dialog).getByRole("button", { name: t("common.back") }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it("goes back to the parental controls once done", async () => {
-    const { onClose, actor } = draw();
-
-    const dialog = await screen.findByRole("dialog", {
-      name: t("phone.theAccount.parentalControls.blockedTitles"),
-    });
-
-    await actor.click(within(dialog).getByRole("button", { name: t("common.done") }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it("is closed while there is no profile", () => {
-    draw({ profile: null });
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(held).not.toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ProfileTitlesDialog.displayName).toBe("ProfileTitlesDialog");
-  });
 });

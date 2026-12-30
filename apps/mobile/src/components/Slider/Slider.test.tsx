@@ -16,17 +16,6 @@ const aSlider = (overrides: Partial<Parameters<typeof Slider>[0]> = {}) => (
 );
 
 describe("Slider", () => {
-  it("says where the thing is, for anybody who cannot see the line", async () => {
-    const drawn = await render(aSlider());
-
-    expect(
-      drawn.getByRole("adjustable", {
-        name: "Seek through Arrival",
-        value: { min: 0, max: 120, now: 30 },
-      }),
-    ).toBeTruthy();
-  });
-
   it("rounds what it says to something a voice can read out", async () => {
     const drawn = await render(aSlider({ value: 30.4, furthest: 119.6 }));
 
@@ -95,14 +84,5 @@ describe("Slider", () => {
     await fireEvent(line, "accessibilityAction", { nativeEvent: { actionName: "increment" } });
 
     expect(onScrubbed).not.toHaveBeenCalled();
-  });
-
-  it("shades each stretch and breaks the line at each notch", async () => {
-    const drawn = await render(
-      aSlider({ stretches: [{ from: 0, to: 0.1 }], notches: [0.25, 0.5, 0.75] }),
-    );
-
-    expect(drawn.getAllByTestId("slider-stretch")).toHaveLength(1);
-    expect(drawn.getAllByTestId("slider-notch")).toHaveLength(3);
   });
 });

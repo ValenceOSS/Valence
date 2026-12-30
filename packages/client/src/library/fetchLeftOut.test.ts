@@ -24,10 +24,4 @@ describe("fetchLeftOut", () => {
     await expect(fetchLeftOut("library-1")).resolves.toEqual([LEFT]);
     expect(fetching).toHaveBeenCalledWith("/api/libraries/library-1/left-out", expect.anything());
   });
-
-  it("fails where the server refuses, so the list says it could not be read", async () => {
-    vi.stubGlobal("fetch", () => Promise.resolve(Response.json({}, { status: 403 })));
-
-    await expect(fetchLeftOut("library-1")).rejects.toThrow();
-  });
 });

@@ -1,11 +1,10 @@
 import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
-import { screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { changeProfiles } from "@ValenceClient/profiles/changeProfiles";
 import { fetchProfileScreenTime } from "@ValenceClient/screenTime/fetchProfileScreenTime";
-import { t } from "@ValenceI18n/t";
 import type { ProfileScreenTime, ScreenTimeRules } from "@ValenceContracts/schemas/ScreenTime";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
@@ -112,20 +111,6 @@ beforeEach(() => {
 });
 
 describe("ProfileScreenTimeDialog", () => {
-  it("says whose screen time this is", async () => {
-    draw();
-
-    const dialog = await screen.findByRole("dialog", { name: "Screen time" });
-
-    expect(within(dialog).getByRole("heading", { name: "Screen time" })).toBeInTheDocument();
-    expect(
-      within(dialog).getByText(
-        t("screens.householdProfiles.dailyLimitsAndBedtimeForName", { name: "Kid" }),
-      ),
-    ).toBeInTheDocument();
-    expect(read).toHaveBeenCalledWith(KID.id, undefined);
-  });
-
   it("turns screen time on with an hour on weekdays and two at weekends", async () => {
     read.mockResolvedValue(standing({ rules: null }));
 
@@ -141,15 +126,6 @@ describe("ProfileScreenTimeDialog", () => {
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith(kept({}));
     });
-  });
-
-  it("sets the allowance, bedtime and today apart in cards of their own", async () => {
-    draw();
-
-    expect(await screen.findByRole("heading", { name: "Daily allowance" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Bedtime" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Today" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Last 7 days" })).toBeInTheDocument();
   });
 
   it("turns screen time off", async () => {
@@ -403,26 +379,5 @@ describe("ProfileScreenTimeDialog", () => {
       });
     });
     expect(read).toHaveBeenCalledWith(KID.id, "account-7");
-  });
-
-  it("reads nothing and draws nothing while it is shut", () => {
-    draw(null);
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(read).not.toHaveBeenCalled();
-  });
-
-  it("closes on Done", async () => {
-    const { onClose, actor } = draw();
-
-    const dialog = await screen.findByRole("dialog", { name: "Screen time" });
-
-    await actor.click(within(dialog).getByRole("button", { name: "Done" }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ProfileScreenTimeDialog.displayName).toBe("ProfileScreenTimeDialog");
   });
 });

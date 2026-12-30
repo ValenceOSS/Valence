@@ -38,8 +38,4 @@ describe("FaceDrawing", () => {
       expect(onMissing).toHaveBeenCalled();
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FaceDrawing.displayName).toBe("FaceDrawing");
-  });
 });

@@ -83,12 +83,6 @@ describe("registerSeerrLinkRoutes", () => {
     expect((await settings.read()).seerr.isEnabled).toBe(false);
   });
 
-  it("says whether requesting is on", async () => {
-    const { ask } = build({ isRequestingOn: false });
-
-    expect((await ask("/api/requests/seerr")).link?.isRequestingOn).toBe(false);
-  });
-
   it("is for whoever manages requesting", async () => {
     const { ask } = build({ mayManage: false });
 

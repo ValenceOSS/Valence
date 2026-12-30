@@ -457,12 +457,6 @@ describe("createRealtimeRegistry", () => {
 });
 
 describe("a registry asked about connections it does not hold", () => {
-  it("says a connection nobody opened is on no topics", () => {
-    const world = createWorld(new Map());
-
-    expect(world.registry.topicsOf("a-stranger")).toEqual([]);
-  });
-
   it("takes a topic from a connection nobody opened without complaining", () => {
     const world = createWorld(new Map());
 

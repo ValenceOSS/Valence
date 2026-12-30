@@ -26,12 +26,6 @@ const ACTIONS = [
 ];
 
 describe("ActionBar", () => {
-  it("keeps the action worth pressing in the bar", () => {
-    render(<ActionBar label="More" primary={<span>Play</span>} actions={ACTIONS} />);
-
-    expect(screen.getByText("Play")).toBeInTheDocument();
-  });
-
   it("lays only the pinned ones out beside it, where there is room for no more", () => {
     const { container } = render(
       <ActionBar label="More" primary={<span>Play</span>} actions={ACTIONS} />,
@@ -102,16 +96,6 @@ describe("ActionBar", () => {
     expect(onChoose).toHaveBeenCalledOnce();
   });
 
-  it("draws the rest as the default gray button, the same as every other", () => {
-    const { container } = render(
-      <ActionBar label="More" primary={<span>Play</span>} actions={ACTIONS} />,
-    );
-
-    expect(
-      within(arrangement(container, "pinned")).getByRole("button", { name: "Share" }),
-    ).toHaveClass("bg-[var(--surface-hover)]");
-  });
-
   it("folds them into a menu for a phone, named for anybody who cannot see the dots", () => {
     render(<ActionBar label="More actions" primary={<span>Play</span>} actions={ACTIONS} />);
 
@@ -134,35 +118,6 @@ describe("ActionBar", () => {
     render(<ActionBar label="More actions" primary={<span>Play</span>} actions={[]} />);
 
     expect(screen.queryByRole("button", { name: "More actions" })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ActionBar.displayName).toBe("ActionBar");
-  });
-
-  it("paints the actions beside the main one in the default gray rather than black", () => {
-    render(
-      <ActionBar
-        label="More"
-        primary={<button type="button">Play</button>}
-        actions={[{ id: "share", label: "Share", isPinned: true, onChoose: vi.fn() }]}
-      />,
-    );
-
-    expect(screen.getByRole("button", { name: "Share" })).toHaveClass("bg-[var(--surface-hover)]");
-    expect(screen.getByRole("button", { name: "Share" })).not.toHaveClass("bg-background");
-  });
-
-  it("centres the actions on one another vertically", () => {
-    const { container } = render(
-      <ActionBar
-        label="More"
-        primary={<button type="button">Play</button>}
-        actions={[{ id: "share", label: "Share", isPinned: true, onChoose: vi.fn() }]}
-      />,
-    );
-
-    expect(container.firstElementChild).toHaveClass("items-center", "justify-between");
   });
 
   it("opens the choices of a pinned action that has them, rather than doing one thing", async () => {

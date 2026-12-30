@@ -433,8 +433,4 @@ describe("TheParentalControls", () => {
       body: { mayJoinParties: false },
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheParentalControls.displayName).toBe("TheParentalControls");
-  });
 });

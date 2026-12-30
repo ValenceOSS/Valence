@@ -47,8 +47,4 @@ describe("EditorsArtwork", () => {
 
     expect(container.innerHTML).toContain("/api/music/editors/flags/GB");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(EditorsArtwork.displayName).toBe("EditorsArtwork");
-  });
 });

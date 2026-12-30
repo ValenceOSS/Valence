@@ -15,10 +15,6 @@ describe("householdNameOf", () => {
     );
   });
 
-  it("calls an account of several people by its owner until it has chosen a name", () => {
-    expect(householdNameOf({ name: "dcm", household: null, profiles: [DAD, DAN] })).toBe("Dan");
-  });
-
   it("treats a chosen name of nothing but spaces as no name at all", () => {
     expect(householdNameOf({ name: "dcm", household: "   ", profiles: [] })).toBe("dcm");
   });

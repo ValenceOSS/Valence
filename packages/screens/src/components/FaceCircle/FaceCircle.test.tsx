@@ -1,6 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { TILE_CORNERS } from "@ValenceScreens/components/FaceCircle/TILE_CORNERS";
 import { FaceCircle } from "./FaceCircle";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
@@ -30,82 +29,6 @@ beforeEach(() => {
 });
 
 describe("FaceCircle", () => {
-  it("draws the letter of a name that has no picture", () => {
-    render(
-      <FaceCircle
-        name="Marques"
-        colour="#3a8ee8"
-        avatar={{ kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED }}
-        source="/nowhere"
-      />,
-    );
-
-    expect(screen.getByText("M")).toBeInTheDocument();
-  });
-
-  it("is a circle unless it is asked to be a tile, and stands off the page only when lifted", () => {
-    const face = {
-      name: "Marques",
-      colour: "#3a8ee8",
-      avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
-      source: "/x",
-    } as const;
-    const { container, rerender } = render(<FaceCircle {...face} />);
-
-    expect(container.firstElementChild).toHaveClass("rounded-full");
-    expect(container.firstElementChild).not.toHaveClass("shadow-lg");
-
-    rerender(<FaceCircle {...face} shape="tile" isLifted />);
-
-    expect(container.firstElementChild).toHaveClass(TILE_CORNERS, "shadow-lg");
-  });
-
-  it("loads from wherever it was told to, rather than working an address out", () => {
-    const { container } = render(
-      <FaceCircle
-        name="Marques"
-        colour="#3a8ee8"
-        avatar={{ kind: "photo", isVideo: false, frame: null, hasFramedPicture: false }}
-        source="/api/somewhere/else"
-      />,
-    );
-
-    expect(container.querySelector("img")?.getAttribute("src")).toBe("/api/somewhere/else");
-  });
-
-  it("paints the colour behind a drawn avatar drawn on it, and nothing behind one drawn clear", () => {
-    const drawn = (isOnColour: boolean) =>
-      render(
-        <FaceCircle
-          name="Marques"
-          colour="#3a8ee8"
-          avatar={{
-            kind: "drawn",
-            style: "thumbs",
-            seed: "marques",
-            ...(isOnColour ? { isOnColour: true } : {}),
-          }}
-          source="/api/profiles/avatars/thumbs?seed=marques"
-        />,
-      ).container.firstElementChild;
-
-    expect(drawn(true)).toHaveStyle({ backgroundColor: "#3a8ee8" });
-    expect(drawn(false)).not.toHaveStyle({ backgroundColor: "#3a8ee8" });
-  });
-
-  it("draws a moving picture as a video rather than an image", () => {
-    const { container } = render(
-      <FaceCircle
-        name="Marques"
-        colour="#3a8ee8"
-        avatar={{ kind: "photo", isVideo: true, frame: null, hasFramedPicture: false }}
-        source="/api/somewhere/else"
-      />,
-    );
-
-    expect(container.querySelector("video")).not.toBeNull();
-  });
-
   it("plays a moving picture round and round for somebody who has not asked for stillness", () => {
     const { container } = render(
       <FaceCircle

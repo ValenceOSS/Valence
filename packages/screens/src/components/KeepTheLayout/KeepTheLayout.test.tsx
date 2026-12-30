@@ -21,12 +21,6 @@ afterEach(() => {
 });
 
 describe("KeepTheLayout", () => {
-  it("asks nothing of a page that is not on trial", () => {
-    render(<KeepTheLayout />);
-
-    expect(screen.queryByText("Keep the desktop layout?")).not.toBeInTheDocument();
-  });
-
   it("counts down to going back, starting the remote on keeping it", async () => {
     onTrial();
     render(<KeepTheLayout />);
@@ -89,9 +83,5 @@ describe("KeepTheLayout", () => {
     fireEvent.click(screen.getByRole("button", { name: "Go back to the TV layout" }));
 
     expect(goBack).toHaveBeenCalledOnce();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(KeepTheLayout.displayName).toBe("KeepTheLayout");
   });
 });

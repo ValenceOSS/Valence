@@ -31,14 +31,6 @@ describe("findDeezerArtistPictureUrl", () => {
     expect(await findDeezerArtistPictureUrl(web, "Pink Floyd")).toBeNull();
   });
 
-  it("takes nothing where no name matches", async () => {
-    const web = aWebThatAnswers({
-      "api.deezer.com/search/artist": { data: [{ name: "Someone", picture_xl: "https://e/1" }] },
-    });
-
-    expect(await findDeezerArtistPictureUrl(web, "Pink Floyd")).toBeNull();
-  });
-
   it("takes nothing where Deezer does not answer", async () => {
     expect(await findDeezerArtistPictureUrl(aWebThatAnswers({}), "Pink Floyd")).toBeNull();
   });

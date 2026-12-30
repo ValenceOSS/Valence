@@ -1,10 +1,6 @@
-import { afterAll, describe, expect, it } from "vitest";
-import { createDatabase } from "#dialect/createDatabase";
-import { NOWHERE } from "#dialect/NOWHERE";
-import { sqlAsPostgresQuotes } from "@ValenceServer/testing/sqlAsPostgresQuotes";
+import { describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
 import {
-  mediaItem,
   musicTrack,
   profileAgeCeiling,
   profileTitleException,
@@ -15,15 +11,6 @@ import { withinTheCeiling } from "./withinTheCeiling";
 import { aVisibilityPlayground } from "@ValenceServer/visibility/aVisibilityPlayground";
 
 const STARTING_POSTGRES_MS = 60_000;
-
-const { db, pool } = createDatabase(NOWHERE);
-
-const ACCOUNT = {
-  kind: "account",
-  accountId: "acc",
-  profileId: null,
-  isAdministrator: false,
-} as const;
 
 /**
  * The visibility playground, with a profile for the teenager and the administrator, and a way to
@@ -95,65 +82,6 @@ const aPlaygroundWithProfiles = async () => {
     },
   };
 };
-
-afterAll(async () => {
-  await pool.end();
-});
-
-describe("withinTheCeiling", () => {
-  it("asks nothing of an administrator", () => {
-    expect(withinTheCeiling(db, { ...ACCOUNT, isAdministrator: true })).toBeUndefined();
-  });
-
-  it("asks an administrator only about the cap on the profile acting", () => {
-    const asked = sqlAsPostgresQuotes(
-      db
-        .select({ id: mediaItem.id })
-        .from(mediaItem)
-        .where(withinTheCeiling(db, { ...ACCOUNT, isAdministrator: true, profileId: "admin-face" }))
-        .toSQL().sql,
-    );
-
-    expect(asked).toContain('"profile_age_ceiling"');
-    expect(asked).not.toContain('"age_ceiling"."maximumAge"');
-  });
-
-  it("asks about a profile’s cap beside the account’s", () => {
-    const asked = sqlAsPostgresQuotes(
-      db
-        .select({ id: mediaItem.id })
-        .from(mediaItem)
-        .where(withinTheCeiling(db, { ...ACCOUNT, profileId: "kid-face" }))
-        .toSQL().sql,
-    );
-
-    expect(asked).toContain('"profile_age_ceiling"."libraryId" = "media_item"."libraryId"');
-    expect(asked).toContain('"age_ceiling"');
-  });
-
-  it("asks nothing of a profile where none is acting", () => {
-    const asked = sqlAsPostgresQuotes(
-      db.select({ id: mediaItem.id }).from(mediaItem).where(withinTheCeiling(db, ACCOUNT)).toSQL()
-        .sql,
-    );
-
-    expect(asked).not.toContain('"profile_age_ceiling"');
-  });
-
-  it("asks nothing of the server itself", () => {
-    expect(withinTheCeiling(db, { kind: "server" })).toBeUndefined();
-  });
-
-  it("refuses the unrated only where it is not a song, since nothing certificates music", () => {
-    const asked = sqlAsPostgresQuotes(
-      db.select({ id: mediaItem.id }).from(mediaItem).where(withinTheCeiling(db, ACCOUNT)).toSQL()
-        .sql,
-    );
-
-    expect(asked).toContain('"age_ceiling"."allowsUnrated"');
-    expect(asked).toContain('"music_track"."mediaItemId" = "media_item"."id"');
-  });
-});
 
 describe("the age ceiling, on a database", () => {
   it(

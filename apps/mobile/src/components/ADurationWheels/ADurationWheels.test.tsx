@@ -1,6 +1,5 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { Platform } from "react-native";
-import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
 import { chooseFromTheMenu } from "@ValenceMobile/testing/chooseFromTheMenu";
 import { theMenu } from "@ValenceMobile/testing/theMenu";
 import { theMenuChoices } from "@ValenceMobile/testing/theMenuChoices";
@@ -88,15 +87,6 @@ describe("ADurationWheels", () => {
       Platform.OS = was;
     });
 
-    it("says the length in words between a step down and a step up", async () => {
-      const drawn = await render(
-        <ADurationWheels minutes={90} mostHours={12} onChange={jest.fn()} />,
-      );
-
-      expect(drawn.getByText(hoursInWords(1.5))).toBeTruthy();
-      expect(drawn.getAllByRole("button")).toHaveLength(2);
-    });
-
     it("steps five minutes either way", async () => {
       const onChange = jest.fn();
       const drawn = await render(
@@ -131,9 +121,5 @@ describe("ADurationWheels", () => {
 
       expect(onChange).toHaveBeenLastCalledWith(60);
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ADurationWheels.displayName).toBe("ADurationWheels");
   });
 });

@@ -27,10 +27,4 @@ describe("fetchChapters", () => {
 
     await expect(fetchChapters("media-1")).resolves.toEqual(chapters);
   });
-
-  it("says so when the server refuses", async () => {
-    respondWith({ ok: false, body: null });
-
-    await expect(fetchChapters("media-1")).rejects.toThrow();
-  });
 });

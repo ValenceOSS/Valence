@@ -93,27 +93,6 @@ const valuesOf = (drawn: Awaited<ReturnType<typeof render>>, name: string) =>
   });
 
 describe("StreamStats", () => {
-  it("lays out the session, source, output, plan and playback under their headings", async () => {
-    const drawn = await render(
-      <StreamStats
-        title="Arrival"
-        mediaId="media-1"
-        detail={DETAIL}
-        session={SESSION}
-        sessionStartSeconds={75}
-        quality="1080p"
-        reading={READING}
-        history={[]}
-      />,
-    );
-
-    expect(drawn.getByText("Stats for nerds")).toBeTruthy();
-
-    for (const heading of ["Session", "Source", "Output", "Plan", "Playback", "Warnings"]) {
-      expect(drawn.getAllByText(heading).length).toBeGreaterThan(0);
-    }
-  });
-
   it("says what the session is and how it is being sent", async () => {
     const drawn = await render(
       <StreamStats

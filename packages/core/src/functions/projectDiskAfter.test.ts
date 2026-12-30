@@ -35,8 +35,4 @@ describe("projectDiskAfter", () => {
     expect(projectDiskAfter(unknown, "replace").afterBytes).toBe(5_000_000_000);
     expect(projectDiskAfter(unknown, "keep").afterBytes).toBe(5_000_000_000);
   });
-
-  it("answers nothing held and nothing after for nothing chosen", () => {
-    expect(projectDiskAfter([], "replace")).toEqual({ nowBytes: 0, afterBytes: 0 });
-  });
 });

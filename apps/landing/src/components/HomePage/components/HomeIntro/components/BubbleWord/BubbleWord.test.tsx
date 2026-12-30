@@ -11,8 +11,4 @@ describe("BubbleWord", () => {
     expect(word?.children).toHaveLength(4);
     expect(word).toHaveTextContent("own.");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BubbleWord.displayName).toBe("BubbleWord");
-  });
 });

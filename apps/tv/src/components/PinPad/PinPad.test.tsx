@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { StyleSheet } from "react-native";
 import { z } from "zod";
-import { act, fireEvent, render, userEvent } from "@testing-library/react-native";
+import { act, render, userEvent } from "@testing-library/react-native";
 import type { RenderResult } from "@testing-library/react-native";
 import { PinPad } from "@ValenceTv/components/PinPad/PinPad";
 import { tokens } from "@ValenceTv/theme/tokens";
@@ -176,30 +176,5 @@ describe("PinPad", () => {
     expect(boxes[1]?.children).toHaveLength(0);
     expect(boxes[1]).toHaveStyle({ borderColor: tokens.colours.text });
     expect(boxes[2]).not.toHaveStyle({ borderColor: tokens.colours.text });
-  });
-
-  it("edges every box in red after a wrong PIN", async () => {
-    const drawn = await drawPinPad({ isWrong: true, startsWith: "1" });
-    const boxes = drawn.container.queryAll(
-      (node) =>
-        node.type === "View" && BoxSchema.safeParse(StyleSheet.flatten(node.props.style)).success,
-    );
-
-    expect(boxes).toHaveLength(4);
-    for (const box of boxes) {
-      expect(box).toHaveStyle({ borderColor: tokens.colours.danger });
-    }
-  });
-
-  it("lights the key the remote is on", async () => {
-    const drawn = await drawPinPad();
-
-    await fireEvent(drawn.getByRole("button", { name: "4" }), "focus");
-
-    expect(drawn.getByText("4")).toHaveStyle({ color: tokens.colours.onAccent });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PinPad.displayName).toBe("PinPad");
   });
 });

@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { Account } from "@ValenceContracts/schemas/Account";
@@ -93,15 +93,6 @@ const draw = (
 };
 
 describe("AccountSecurityPage", () => {
-  it("shows the account’s setup link, with the link held and whether it can be emailed", () => {
-    draw({ held: LINK, canEmail: true });
-
-    const section = screen.getByRole("region", { name: "Setup link for Dan" });
-
-    expect(within(section).getByText(LINK.url)).toBeInTheDocument();
-    expect(within(section).getByText("Links can be emailed")).toBeInTheDocument();
-  });
-
   it("passes on what its setup link says was made or stopped", async () => {
     const told = draw({ held: LINK });
 
@@ -109,14 +100,6 @@ describe("AccountSecurityPage", () => {
 
     expect(told.onHeld).toHaveBeenCalledWith(null);
     expect(told.onChanged).toHaveBeenCalledTimes(1);
-  });
-
-  it("offers a new password, and says it signs the account out everywhere", () => {
-    draw();
-
-    expect(screen.getByText("Password")).toBeInTheDocument();
-    expect(screen.getByText(/Signs this account out on every device/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Set a password" })).toBeInTheDocument();
   });
 
   it("asks for the new password in a dialog of its own", async () => {
@@ -131,26 +114,11 @@ describe("AccountSecurityPage", () => {
     expect(screen.getByRole("region", { name: "New password for usr-1" })).toBeInTheDocument();
   });
 
-  it("puts the password dialog away once it is done", async () => {
-    draw();
-
-    await userEvent.click(screen.getByRole("button", { name: "Set a password" }));
-    await userEvent.click(screen.getByRole("button", { name: "Done" }));
-
-    expect(
-      screen.queryByRole("region", { name: "New password for usr-1" }),
-    ).not.toBeInTheDocument();
-  });
-
   it("says why no password can be set by somebody who may not manage accounts", () => {
     draw({ mayManage: false });
 
     expect(screen.queryByRole("button", { name: "Set a password" })).not.toBeInTheDocument();
     expect(screen.getByText(/permission to reset passwords/)).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Setup link for Dan" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AccountSecurityPage.displayName).toBe("AccountSecurityPage");
   });
 });

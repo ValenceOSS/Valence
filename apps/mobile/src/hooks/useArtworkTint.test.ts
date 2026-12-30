@@ -12,12 +12,6 @@ beforeEach(() => {
 });
 
 describe("useArtworkTint", () => {
-  it("reads nothing while there is no artwork", async () => {
-    await renderHook(() => useArtworkTint(null));
-
-    expect(usePictureTint).toHaveBeenCalledWith(null);
-  });
-
   it("reads the backdrop of what it is given", async () => {
     await renderHook(() => useArtworkTint("one"));
 

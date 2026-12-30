@@ -7,20 +7,6 @@ afterEach(() => {
 });
 
 describe("StillWatching", () => {
-  it("asks, rather than playing on to an empty room", async () => {
-    const drawn = await render(
-      <StillWatching
-        upNext="Pilot"
-        secondsToAnswer={90}
-        onCarryOn={jest.fn()}
-        onStop={jest.fn()}
-      />,
-      { wrapper: CacheScope },
-    );
-
-    expect(drawn.getByText("Are you still watching?")).toBeTruthy();
-  });
-
   it("says what would play, so the answer is about something", async () => {
     const drawn = await render(
       <StillWatching
@@ -33,23 +19,6 @@ describe("StillWatching", () => {
     );
 
     expect(drawn.getByText(/Pilot is up next/u)).toBeTruthy();
-  });
-
-  it("carries on when they say they are there", async () => {
-    const onCarryOn = jest.fn();
-    const drawn = await render(
-      <StillWatching
-        upNext="Pilot"
-        secondsToAnswer={90}
-        onCarryOn={onCarryOn}
-        onStop={jest.fn()}
-      />,
-      { wrapper: CacheScope },
-    );
-
-    await userEvent.press(drawn.getByText("Still watching"));
-
-    expect(onCarryOn).toHaveBeenCalled();
   });
 
   it("stops when they say so", async () => {

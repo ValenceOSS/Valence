@@ -85,8 +85,4 @@ describe("TrackTable", () => {
     expect(screen.getByText("03 - Encore.flac")).toBeInTheDocument();
     expect(screen.getAllByText("Not found")).toHaveLength(1);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TrackTable.displayName).toBe("TrackTable");
-  });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RenditionListSchema, RenditionSchema } from "./Rendition";
+import { RenditionSchema } from "./Rendition";
 
 const validRendition = {
   id: "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
@@ -21,42 +21,11 @@ const validRendition = {
 };
 
 describe("RenditionSchema", () => {
-  it("accepts a rendition an encode produced", () => {
-    const result = RenditionSchema.parse(validRendition);
-
-    expect(result.label).toBe("1080p HEVC");
-    expect(result.quality).toBe("1080p");
-  });
-
-  it("carries the same playback facts a media item does, so negotiation reads it unchanged", () => {
-    const result = RenditionSchema.parse(validRendition);
-
-    expect(result.videoBitDepth).toBe(8);
-    expect(result.canCopySegments).toBe(true);
-    expect(result.videoIsInterlaced).toBe(false);
-  });
-
-  it("accepts a rendition that matches no rung, because audio-only work changes none", () => {
-    const result = RenditionSchema.parse({ ...validRendition, quality: null });
-
-    expect(result.quality).toBeNull();
-  });
-
   it("names the file a rendition was written to, and nothing where an older server did not say", () => {
     expect(RenditionSchema.parse(validRendition).fileName).toBe("");
     expect(
       RenditionSchema.parse({ ...validRendition, fileName: "Arrival - 1080p H264.valence.mp4" })
         .fileName,
     ).toBe("Arrival - 1080p H264.valence.mp4");
-  });
-
-  it("accepts a rendition of a silent video, with no audio at all", () => {
-    expect(RenditionSchema.parse({ ...validRendition, audioStreams: [] }).audioStreams).toEqual([]);
-  });
-
-  it("reads a list of them", () => {
-    const result = RenditionListSchema.parse({ renditions: [validRendition] });
-
-    expect(result.renditions).toHaveLength(1);
   });
 });

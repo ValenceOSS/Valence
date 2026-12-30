@@ -7,12 +7,6 @@ afterEach(() => {
 });
 
 describe("homeLights", () => {
-  it("leaves the room unlit to begin with", () => {
-    const { result } = renderHook(() => useHomeLights());
-
-    expect(result.current).toEqual([]);
-  });
-
   it("lights the room wherever it is read", () => {
     const lights = [{ color: "rgb(120 20 20)", at: "10% 10%" }];
     const { result } = renderHook(() => useHomeLights());

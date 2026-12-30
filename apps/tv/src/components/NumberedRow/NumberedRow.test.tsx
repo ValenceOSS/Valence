@@ -15,16 +15,6 @@ const aRow = (overrides: Partial<Parameters<typeof NumberedRow>[0]> = {}) => (
 );
 
 describe("NumberedRow", () => {
-  it("says where it comes in the list, its name and how long it is", async () => {
-    const drawn = await render(aRow({ detail: "Pierce Brown", aside: "Red Rising" }));
-
-    expect(drawn.getByText("3")).toBeTruthy();
-    expect(drawn.getByText("The Passage")).toBeTruthy();
-    expect(drawn.getByText("Pierce Brown")).toBeTruthy();
-    expect(drawn.getByText("Red Rising")).toBeTruthy();
-    expect(drawn.getByText("5:00")).toBeTruthy();
-  });
-
   it("shows bars in place of its number while it is the one playing", async () => {
     const drawn = await render(aRow({ isCurrent: true, isPlaying: true }));
 

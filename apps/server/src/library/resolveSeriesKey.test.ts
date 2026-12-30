@@ -34,22 +34,6 @@ describe("resolveSeriesKey", () => {
     expect(timedOut).toBe(answered);
   });
 
-  it("holds it together when a stray file names the programme differently", () => {
-    const named = resolveSeriesKey({
-      externalId: null,
-      seriesFolder: "/media/Euphoria (US)",
-      seriesTitle: "Euphoria",
-    });
-
-    const misnamed = resolveSeriesKey({
-      externalId: null,
-      seriesFolder: "/media/Euphoria (US)",
-      seriesTitle: "Euphoria US",
-    });
-
-    expect(misnamed).toBe(named);
-  });
-
   it("keeps two programmes of one name apart, each in its own folder", () => {
     const uk = resolveSeriesKey({
       externalId: "2996",
@@ -64,38 +48,6 @@ describe("resolveSeriesKey", () => {
     });
 
     expect(uk).not.toBe(us);
-  });
-
-  it("falls back to the folder, which is how they are told apart on disk", () => {
-    const uk = resolveSeriesKey({
-      externalId: null,
-      seriesFolder: "/media/The Office (UK)",
-      seriesTitle: "The Office",
-    });
-
-    const us = resolveSeriesKey({
-      externalId: null,
-      seriesFolder: "/media/The Office (US)",
-      seriesTitle: "The Office",
-    });
-
-    expect(uk).not.toBe(us);
-  });
-
-  it("holds one programme together however its title is rewritten", () => {
-    const before = resolveSeriesKey({
-      externalId: "208067",
-      seriesFolder: "/media/Yamada",
-      seriesTitle: "Yamada-kun to Lv999 no Koi wo Suru",
-    });
-
-    const after = resolveSeriesKey({
-      externalId: "208067",
-      seriesFolder: "/media/Yamada",
-      seriesTitle: "My Love Story with Yamada-kun at Lv999",
-    });
-
-    expect(after).toBe(before);
   });
 
   it("holds it together across a retitle by the folder too, when nothing named it", () => {

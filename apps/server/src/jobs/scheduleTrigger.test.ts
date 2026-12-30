@@ -36,8 +36,4 @@ describe("scheduleTrigger", () => {
       ScheduleTriggerSchema.safeParse({ kind: "weekly", dayOfWeek: 7, hour: 0, minute: 0 }).success,
     ).toBe(false);
   });
-
-  it("accepts a startup trigger carrying nothing else", () => {
-    expect(ScheduleTriggerSchema.safeParse({ kind: "startup" }).success).toBe(true);
-  });
 });

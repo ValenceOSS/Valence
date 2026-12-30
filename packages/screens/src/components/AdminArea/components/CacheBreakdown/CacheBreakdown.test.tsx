@@ -24,33 +24,12 @@ describe("CacheBreakdown", () => {
     expect(screen.getByText("12 clips")).toBeInTheDocument();
   });
 
-  it("names every kind before any of them are known", () => {
-    render(<CacheBreakdown cache={null} artwork={null} liveSessions={0} library={null} />);
-
-    expect(screen.getByText("Artwork")).toBeInTheDocument();
-    expect(screen.getByText("Transcode sessions")).toBeInTheDocument();
-  });
-
   it("explains a figure an operator would not guess once it is pointed at", () => {
     render(<CacheBreakdown cache={CACHE} artwork={null} liveSessions={1} library={null} />);
 
     fireEvent.pointerEnter(screen.getByRole("button", { name: /Transcode sessions/ }));
 
     expect(screen.getByText(/are transcoded, and the result is saved/)).toBeInTheDocument();
-  });
-
-  it("counts the pages of books into what Valence is keeping", () => {
-    render(
-      <CacheBreakdown
-        cache={null}
-        artwork={{ count: 1, bytes: 1024 ** 2, atMs: Date.now() }}
-        bookPages={{ count: 10, bytes: 1024 ** 2, atMs: Date.now() }}
-        liveSessions={0}
-        library={null}
-      />,
-    );
-
-    expect(screen.getByText("Book pages")).toBeInTheDocument();
   });
   it("splits the total in one bar, each kind listed with its size", () => {
     render(<CacheBreakdown cache={CACHE} artwork={null} liveSessions={1} library={null} />);

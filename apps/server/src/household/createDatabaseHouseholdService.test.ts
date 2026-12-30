@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { user, userProfile } from "#dialect/Schema";
 import { createDatabaseHouseholdService } from "./createDatabaseHouseholdService";
+import { HOUSEHOLD_LIMITS } from "./HouseholdPicture";
 
 const STARTING_POSTGRES_MS = 60_000;
 
@@ -203,6 +204,46 @@ describe("createDatabaseHouseholdService", () => {
         frame: { zoom: 4, x: 0, y: 0 },
         hasFramedPicture: true,
       });
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "refuses what is no picture, or one too big, and keeps the household as it was",
+    async () => {
+      const service = await aService();
+      const tooWide = new Uint8Array(
+        await sharp({
+          create: {
+            width: HOUSEHOLD_LIMITS.mostPixelsAnEdge + 1,
+            height: 8,
+            channels: 3,
+            background: "#3a8ee8",
+          },
+        })
+          .png()
+          .toBuffer(),
+      );
+
+      await expect(
+        service.savePhoto("ada", { body: tooWide, contentType: "video/webm" }),
+      ).resolves.toBe("notAPicture");
+      await expect(
+        service.savePhoto("ada", {
+          body: new TextEncoder().encode("not a picture"),
+          contentType: "image/png",
+        }),
+      ).resolves.toBe("unreadable");
+      await expect(
+        service.savePhoto("ada", {
+          body: new Uint8Array(HOUSEHOLD_LIMITS.mostBytes + 1),
+          contentType: "image/png",
+        }),
+      ).resolves.toBe("tooLarge");
+      await expect(
+        service.savePhoto("ada", { body: tooWide, contentType: "image/png" }),
+      ).resolves.toBe("tooDetailed");
+      await expect(service.read("ada")).resolves.toMatchObject({ avatar: null });
     },
     STARTING_POSTGRES_MS,
   );

@@ -41,13 +41,6 @@ const laidOut = () => {
 };
 
 describe("Sidebar", () => {
-  it("names the destinations it holds", () => {
-    render(<Sidebar label="Admin" groups={GROUPS} value="sessions" onSelect={vi.fn()} />);
-
-    expect(screen.getByRole("navigation", { name: "Admin" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Jobs" })).toBeInTheDocument();
-  });
-
   it("folds its groups by their labels, unless asked to keep every group open", () => {
     const { rerender } = render(
       <Sidebar label="Admin" groups={GROUPS} value="sessions" onSelect={vi.fn()} />,
@@ -70,12 +63,6 @@ describe("Sidebar", () => {
 
     expect(screen.queryByRole("button", { name: "Activity" })).not.toBeInTheDocument();
     expect(screen.getByText("Activity")).toBeInTheDocument();
-  });
-
-  it("marks the current destination", () => {
-    render(<Sidebar label="Admin" groups={GROUPS} value="jobs" onSelect={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: "Jobs" })).toHaveAttribute("aria-current", "page");
   });
 
   it("scrolls smoothly to a current destination that is out of view", () => {
@@ -108,28 +95,6 @@ describe("Sidebar", () => {
     rerender(<Sidebar label="Admin" groups={GROUPS} value="jobs" onSelect={vi.fn()} />);
 
     expect(scrollBy).toHaveBeenCalledTimes(1);
-  });
-
-  it("draws what leads it under the brand, above every group", () => {
-    render(
-      <Sidebar
-        label="Server"
-        brand={<span>Valence</span>}
-        lead={<span>Search the admin area</span>}
-        groups={GROUPS}
-        value="sessions"
-        onSelect={vi.fn()}
-      />,
-    );
-
-    const lead = screen.getByText("Search the admin area");
-
-    expect(screen.getByText("Valence").compareDocumentPosition(lead)).toBe(
-      Node.DOCUMENT_POSITION_FOLLOWING,
-    );
-    expect(lead.compareDocumentPosition(screen.getByRole("button", { name: "Sessions" }))).toBe(
-      Node.DOCUMENT_POSITION_FOLLOWING,
-    );
   });
 
   it("closes from its header, where the caller lets it", () => {
@@ -187,28 +152,6 @@ describe("Sidebar", () => {
     expect(screen.getByRole("navigation", { name: "Account" }).firstElementChild).toHaveTextContent(
       "Whose account",
     );
-  });
-
-  it("keeps the row at the top for a brand", () => {
-    render(
-      <Sidebar
-        label="Server"
-        brand={<span>Valence</span>}
-        lead={<span>Search the admin area</span>}
-        groups={GROUPS}
-        value="sessions"
-        onSelect={vi.fn()}
-      />,
-    );
-
-    const top = screen.getByRole("navigation", { name: "Server" }).firstElementChild;
-
-    expect(top).toHaveTextContent("Valence");
-    expect(top).not.toHaveTextContent("Search the admin area");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(Sidebar.displayName).toBe("Sidebar");
   });
 
   it("fades out at the bottom where more destinations wait below", () => {

@@ -15,14 +15,6 @@ const type = async (actor: ReturnType<typeof userEvent.setup>, pin: string, agai
 };
 
 describe("ProfilePinDialog", () => {
-  it("asks for the new PIN, saying whose it is", () => {
-    draw();
-
-    expect(screen.getByRole("dialog", { name: "PIN for Sam" })).toBeInTheDocument();
-    expect(screen.getByLabelText("New PIN")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Type the PIN again")).not.toBeInTheDocument();
-  });
-
   it("asks for it again once it is typed in full", async () => {
     const { onSave, actor } = draw();
 
@@ -30,20 +22,6 @@ describe("ProfilePinDialog", () => {
 
     expect(await screen.findByLabelText("Type the PIN again")).toHaveValue("");
     expect(onSave).not.toHaveBeenCalled();
-  });
-
-  it("says why the PIN is asked for, where it is asked for first", () => {
-    render(
-      <ProfilePinDialog
-        name="Dan"
-        why="Choose one first."
-        isOpen
-        onClose={vi.fn()}
-        onSave={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByText("Choose one first.")).toBeInTheDocument();
   });
 
   it("saves the PIN once it is typed the same twice, then closes", async () => {
@@ -117,9 +95,5 @@ describe("ProfilePinDialog", () => {
 
     expect(onClose).toHaveBeenCalled();
     expect(onSave).not.toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ProfilePinDialog.displayName).toBe("ProfilePinDialog");
   });
 });

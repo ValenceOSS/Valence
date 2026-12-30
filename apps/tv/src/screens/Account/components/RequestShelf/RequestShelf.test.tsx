@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { fireEvent, render, userEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { RequestShelf } from "@ValenceTv/screens/Account/components/RequestShelf/RequestShelf";
@@ -52,25 +52,5 @@ describe("RequestShelf", () => {
     expect(drawn.getByText("In progress")).toBeTruthy();
     expect(drawn.getByText(/50%/)).toBeTruthy();
     expect(drawn.getAllByRole("button")).toHaveLength(2);
-  });
-
-  it("says when the remote lands on it, and which request is chosen", async () => {
-    const onFocus = jest.fn();
-    const onOpen = jest.fn();
-    const drawn = await draw(
-      <RequestShelf
-        name="Missing"
-        requests={[DUNE]}
-        goingOf={() => null}
-        onFocus={onFocus}
-        onOpen={onOpen}
-      />,
-    );
-
-    await fireEvent(drawn.getByRole("button", { name: "Dune, Missing" }), "focus");
-    await userEvent.press(drawn.getByRole("button", { name: "Dune, Missing" }));
-
-    expect(onFocus).toHaveBeenCalledTimes(1);
-    expect(onOpen).toHaveBeenCalledWith(DUNE);
   });
 });

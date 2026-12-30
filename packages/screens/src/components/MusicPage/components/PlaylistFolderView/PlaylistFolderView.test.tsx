@@ -109,8 +109,4 @@ describe("PlaylistFolderView", () => {
 
     expect(await screen.findByText("There’s no such folder.")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PlaylistFolderView.displayName).toBe("PlaylistFolderView");
-  });
 });

@@ -79,8 +79,4 @@ describe("OrphanedEditsDialog", () => {
       await screen.findByText("Every edit belongs to a title still here."),
     ).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(OrphanedEditsDialog.displayName).toBe("OrphanedEditsDialog");
-  });
 });

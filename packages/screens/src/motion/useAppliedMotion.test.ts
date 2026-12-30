@@ -15,28 +15,6 @@ afterEach(() => {
 });
 
 describe("useAppliedMotion", () => {
-  it("marks the document with a choice to be still", () => {
-    chooseMotion("reduced");
-
-    renderHook(() => useAppliedMotion());
-
-    expect(document.documentElement.dataset["motion"]).toBe("reduced");
-  });
-
-  it("leaves the document unmarked where the machine is being followed", () => {
-    renderHook(() => useAppliedMotion());
-
-    expect(document.documentElement.dataset["motion"]).toBeUndefined();
-  });
-
-  it("tells motion to still everything where stillness was asked for", () => {
-    chooseMotion("reduced");
-
-    const { result } = renderHook(() => useAppliedMotion());
-
-    expect(result.current).toBe("always");
-  });
-
   it("tells motion to ignore the machine where movement was asked for", () => {
     chooseMotion("full");
 

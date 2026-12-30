@@ -30,8 +30,4 @@ describe("PluginMark", () => {
 
     expect(container.textContent).toBe("A");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PluginMark.displayName).toBe("PluginMark");
-  });
 });

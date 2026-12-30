@@ -4,33 +4,6 @@ import { fakeXtreamLineup } from "./fakeXtreamLineup";
 const ORIGIN = "http://127.0.0.1:8440";
 
 describe("fakeXtreamLineup", () => {
-  it("lists every genre of one region before the next region", () => {
-    const { categories } = fakeXtreamLineup(20, 9, ORIGIN);
-
-    expect(categories.map((category) => category.category_name)).toStrictEqual([
-      "UK | News",
-      "UK | Sport",
-      "UK | Entertainment",
-      "UK | Kids",
-      "UK | Films",
-      "UK | Music",
-      "UK | Documentaries",
-      "UK | Adult",
-      "US | News",
-    ]);
-    expect(categories[0]).toStrictEqual({
-      category_id: "1",
-      category_name: "UK | News",
-      parent_id: 0,
-    });
-  });
-
-  it("numbers category names once every region has had every genre", () => {
-    const { categories } = fakeXtreamLineup(81, 81, ORIGIN);
-
-    expect(categories.at(-1)?.category_name).toBe("UK | News 2");
-  });
-
   it("deals channels across the categories in turn, numbered within each", () => {
     const { streams } = fakeXtreamLineup(4, 2, ORIGIN);
 

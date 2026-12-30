@@ -69,8 +69,4 @@ describe("ShowcaseScope", () => {
 
     expect(screen.getByText("nothing yet")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ShowcaseScope.displayName).toBe("ShowcaseScope");
-  });
 });

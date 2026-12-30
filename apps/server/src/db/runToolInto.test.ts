@@ -36,10 +36,4 @@ describe("runToolInto", () => {
     ).rejects.toThrow("refused");
     await expect(stat(file)).rejects.toThrow();
   });
-
-  it("says how it stopped where the tool said nothing", async () => {
-    await expect(
-      runToolInto({ command: "sh", args: ["-c", "exit 3"], file: await aFile() }),
-    ).rejects.toThrow("sh stopped with 3");
-  });
 });

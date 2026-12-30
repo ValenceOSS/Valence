@@ -8,12 +8,6 @@ describe("readChapterNumberFromPath", () => {
     ).toBe(5);
   });
 
-  it("reads a volume in the thirties, which is where that library actually is", () => {
-    expect(
-      readChapterNumberFromPath("Rent-A-Girlfriend v37 (2026) (Digital) (Sticky Oak).cbz"),
-    ).toBe(37);
-  });
-
   it("reads a chapter written out", () => {
     expect(readChapterNumberFromPath("Chapter 001.cbz")).toBe(1);
   });

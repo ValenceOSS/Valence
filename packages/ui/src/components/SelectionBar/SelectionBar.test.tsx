@@ -30,8 +30,4 @@ describe("SelectionBar", () => {
 
     expect(screen.queryByRole("button", { name: /Select all/u })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SelectionBar.displayName).toBe("SelectionBar");
-  });
 });

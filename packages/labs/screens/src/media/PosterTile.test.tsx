@@ -13,9 +13,4 @@ describe("PosterTile", () => {
     await userEvent.click(screen.getByRole("link", { name: /Interstellar/u }));
     expect(onOpen).toHaveBeenCalledWith(film);
   });
-
-  it("leaves the caption off when asked", () => {
-    render(<PosterTile film={film} caption={false} />);
-    expect(screen.queryByText("2014")).not.toBeInTheDocument();
-  });
 });

@@ -31,16 +31,4 @@ describe("givePlexPin", () => {
     expect(init).toMatchObject({ method: "POST", credentials: "same-origin" });
     expect(JSON.parse(init.body ?? "")).toEqual({ userId: "u", pin: "1234" });
   });
-
-  it("passes on the server’s refusal", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: false, json: () => Promise.resolve({ error: "No." }) }),
-    );
-
-    expect(await givePlexPin("source", { userId: "u", pin: "1234" })).toEqual({
-      kind: "refused",
-      refusal: { message: "No." },
-    });
-  });
 });

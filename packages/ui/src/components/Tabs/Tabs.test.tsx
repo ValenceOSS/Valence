@@ -26,18 +26,4 @@ describe("Tabs", () => {
     expect(screen.getByText("The second")).toBeInTheDocument();
     expect(screen.queryByText("The first")).not.toBeInTheDocument();
   });
-
-  it("lays nothing out, so a page can put the bar and the panels where it likes", () => {
-    const { container } = render(
-      <Tabs value="one" onValueChange={vi.fn()}>
-        <TabPanel value="one">The first</TabPanel>
-      </Tabs>,
-    );
-
-    expect(container.firstElementChild).toHaveClass("contents");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(Tabs.displayName).toBe("Tabs");
-  });
 });

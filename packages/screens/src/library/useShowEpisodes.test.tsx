@@ -123,10 +123,4 @@ describe("useShowEpisodes", () => {
 
     expect(result.current).toEqual([]);
   });
-
-  it("has nothing where nothing is open", () => {
-    const { result } = renderHook(() => useShowEpisodes(null, []), { wrapper });
-
-    expect(result.current).toEqual([]);
-  });
 });

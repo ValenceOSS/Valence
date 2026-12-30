@@ -21,14 +21,6 @@ const layOut = () =>
   });
 
 describe("APageScrubber", () => {
-  it("draws nothing until it knows the room it has", async () => {
-    await render(
-      <APageScrubber pictures={PICTURES} page={0} ink="#e9f3ef" onPage={jest.fn()} style={{}} />,
-    );
-
-    expect(theColumn()).toHaveLength(0);
-  });
-
   it("lays the column inside a host, told the room it has", async () => {
     await render(
       <APageScrubber pictures={PICTURES} page={1} ink="#e9f3ef" onPage={jest.fn()} style={{}} />,

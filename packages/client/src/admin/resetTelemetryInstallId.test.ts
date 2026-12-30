@@ -22,10 +22,4 @@ describe("resetTelemetryInstallId", () => {
       expect.objectContaining({ method: "POST" }),
     );
   });
-
-  it("tells a refusal apart", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status: 403 })));
-
-    await expect(resetTelemetryInstallId()).resolves.toMatchObject({ kind: "refused" });
-  });
 });

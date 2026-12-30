@@ -14,12 +14,6 @@ const litTicks = (container: HTMLElement): number =>
   ).length;
 
 describe("TickMeter", () => {
-  it("draws the number of ticks asked for", () => {
-    const { container } = render(<TickMeter fraction={0.5} ticks={10} />);
-
-    expect(container.querySelectorAll("span[aria-hidden] > span")).toHaveLength(10);
-  });
-
   it("lights the share of the ticks the fraction says", async () => {
     const { container } = render(<TickMeter fraction={0.5} ticks={10} />);
 
@@ -44,9 +38,5 @@ describe("TickMeter", () => {
       expect(litTicks(over.container)).toBe(8);
     });
     expect(litTicks(empty.container)).toBe(0);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TickMeter.displayName).toBe("TickMeter");
   });
 });

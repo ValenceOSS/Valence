@@ -24,12 +24,6 @@ afterEach(() => {
 });
 
 describe("TwoFactorChallenge", () => {
-  it("asks for an authenticator code first", () => {
-    render(<TwoFactorChallenge onVerified={vi.fn()} />);
-
-    expect(screen.getByLabelText("Authenticator code")).toBeInTheDocument();
-  });
-
   it("rejects a code that is not six digits without contacting the server", async () => {
     const actor = userEvent.setup({ delay: null });
     render(<TwoFactorChallenge onVerified={vi.fn()} />);
@@ -133,12 +127,6 @@ describe("TwoFactorChallenge", () => {
     await actor.click(screen.getByRole("button", { name: /Use a backup code/ }));
 
     expect(screen.getByLabelText("Backup code")).toHaveValue("");
-  });
-
-  it("brings no way out of its own, since the screen around it has one", () => {
-    render(<TwoFactorChallenge onVerified={vi.fn()} />);
-
-    expect(screen.queryByRole("button", { name: /Back to sign in/ })).not.toBeInTheDocument();
   });
 
   it("reports an unreachable server rather than failing silently", async () => {

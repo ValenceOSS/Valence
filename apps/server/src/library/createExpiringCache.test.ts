@@ -60,16 +60,6 @@ describe("what it holds at most", () => {
     expect(cache.get("three")).toBe("c");
   });
 
-  it("holds everything when it was given no bound", () => {
-    const cache = createExpiringCache<string>(1000, { now: () => 0 });
-
-    for (const key of ["one", "two", "three"]) {
-      cache.set(key, key);
-    }
-
-    expect(cache.get("one")).toBe("one");
-  });
-
   it("forgets everything it holds when emptied", () => {
     const cache = createExpiringCache<string>(1000);
 

@@ -104,10 +104,4 @@ describe("a folder the walk cannot read", () => {
 
     expect(found.files.map((file) => file.path)).toContain(join(shut, "Open.mkv"));
   });
-
-  it("reports nothing unreadable where every folder opens", async () => {
-    const found = await createMediaFileSystem().listFiles(root);
-
-    expect(found.unreadable).toStrictEqual([]);
-  });
 });

@@ -28,8 +28,4 @@ describe("FeatureStill", () => {
       expect(picture).toHaveAttribute("height");
     },
   );
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FeatureStill.displayName).toBe("FeatureStill");
-  });
 });

@@ -19,18 +19,6 @@ const theSet = (id: string) => {
 };
 
 describe("captionChoices", () => {
-  it("offers size, font, weight, colour, background, how solid it is and edge, in that order", () => {
-    expect(captionChoices(DEFAULT_CAPTION_STYLE).map((set) => set.heading)).toEqual([
-      "Size",
-      "Font",
-      "Weight",
-      "Text colour",
-      "Background",
-      "Background opacity",
-      "Edge",
-    ]);
-  });
-
   it("says what is chosen now", () => {
     expect(theSet("size").chosen).toBe("100");
     expect(theSet("edge").chosen).toBe("outline");

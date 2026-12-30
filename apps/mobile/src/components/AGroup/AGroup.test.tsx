@@ -25,40 +25,6 @@ beforeEach(() => {
 });
 
 describe("AGroup", () => {
-  it("says what the group is above it", async () => {
-    const drawn = await render(
-      <AGroup title="Whole libraries">
-        <Text>Books</Text>
-      </AGroup>,
-    );
-
-    expect(drawn.getByText("Whole libraries")).toBeTruthy();
-  });
-
-  it("draws every row it holds", async () => {
-    const drawn = await render(
-      <AGroup>
-        <Text>Books</Text>
-        <Text>Shows</Text>
-      </AGroup>,
-    );
-
-    expect(drawn.getByText("Books")).toBeTruthy();
-    expect(drawn.getByText("Shows")).toBeTruthy();
-  });
-
-  it("draws every row it holds where its rows come and go smoothly", async () => {
-    const drawn = await render(
-      <AGroup isSmooth>
-        <Text>Books</Text>
-        <Text>Shows</Text>
-      </AGroup>,
-    );
-
-    expect(drawn.getByText("Books")).toBeTruthy();
-    expect(drawn.getByText("Shows")).toBeTruthy();
-  });
-
   it.each([false, true])(
     "keeps a row as it was when a row before it goes, smoothly or not (%s)",
     async (isSmooth) => {

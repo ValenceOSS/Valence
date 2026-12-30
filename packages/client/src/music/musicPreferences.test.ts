@@ -13,10 +13,6 @@ beforeEach(() => {
 });
 
 describe("musicPreferences", () => {
-  it("listens losslessly until told otherwise", () => {
-    expect(readMusicPreferences()).toEqual(DEFAULT_MUSIC_PREFERENCES);
-  });
-
   it("keeps the quality chosen on this device", () => {
     saveMusicPreferences({ quality: "low" });
 

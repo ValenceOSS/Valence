@@ -20,8 +20,4 @@ describe("WebhooksPicture", () => {
     expect(screen.queryByRole("button", { name: "Resend" })).toBeNull();
     expect(screen.getByRole("cell", { name: "4" })).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(WebhooksPicture.displayName).toBe("WebhooksPicture");
-  });
 });

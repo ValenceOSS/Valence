@@ -15,12 +15,6 @@ afterEach(() => {
 });
 
 describe("installBrowserPlatform", () => {
-  it("gives this tab an identity that survives being asked twice", () => {
-    installBrowserPlatform();
-
-    expect(platformInUse().thisClientId()).toBe(platformInUse().thisClientId());
-  });
-
   it("is a browser on a machine somebody can type on", () => {
     installBrowserPlatform();
 

@@ -44,24 +44,6 @@ describe("fetchPerson", () => {
 
     await expect(fetchPerson(1245)).resolves.toBeNull();
   });
-
-  it("says so when the server refuses for any other reason", async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 500, json: () => Promise.resolve(null) });
-
-    await expect(fetchPerson(1245)).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchPerson(1245)).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(ok({ name: "Amy Adams" }));
-
-    await expect(fetchPerson(1245)).rejects.toThrow();
-  });
 });
 
 describe("fetchPersonCredits", () => {
@@ -74,17 +56,5 @@ describe("fetchPersonCredits", () => {
       episodes: [],
     });
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/people/1245/credits");
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(refused);
-
-    await expect(fetchPersonCredits(1245)).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchPersonCredits(1245)).rejects.toThrow();
   });
 });

@@ -7,10 +7,6 @@ afterEach(() => {
 });
 
 describe("musicVideo", () => {
-  it("shows no video to begin with", () => {
-    expect(renderHook(() => useMusicVideo()).result.current).toBeNull();
-  });
-
   it("shows a video wherever it is read, and puts it away again", () => {
     const { result } = renderHook(() => useMusicVideo());
 

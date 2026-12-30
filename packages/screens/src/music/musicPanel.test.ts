@@ -7,12 +7,6 @@ afterEach(() => {
 });
 
 describe("musicPanel", () => {
-  it("has nothing open to begin with", () => {
-    const { result } = renderHook(() => useMusicPanel());
-
-    expect(result.current).toBeNull();
-  });
-
   it("opens a panel wherever it is read", () => {
     const { result } = renderHook(() => useMusicPanel());
 

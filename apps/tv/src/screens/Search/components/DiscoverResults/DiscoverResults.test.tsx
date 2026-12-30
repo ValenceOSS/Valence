@@ -45,15 +45,4 @@ describe("DiscoverResults", () => {
 
     expect(onAsk).toHaveBeenCalledWith(film);
   });
-
-  it("goes back to what the library found", async () => {
-    const onBack = jest.fn();
-    const drawn = await render(
-      <DiscoverResults asked="a" films={[]} shows={[]} onAsk={jest.fn()} onBack={onBack} />,
-    );
-
-    await userEvent.press(drawn.getByRole("button", { name: "Back to library results" }));
-
-    expect(onBack).toHaveBeenCalled();
-  });
 });

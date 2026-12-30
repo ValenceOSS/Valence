@@ -258,8 +258,4 @@ describe("ProfilesPanel", () => {
 
     expect(await screen.findByText("No profiles yet.")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ProfilesPanel.displayName).toBe("ProfilesPanel");
-  });
 });

@@ -93,18 +93,6 @@ beforeEach(() => {
 });
 
 describe("DecideForSomebody", () => {
-  it("is shut while nothing is being decided", () => {
-    renderInAShell(<DecideForSomebody about={null} onClose={vi.fn()} />);
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
-  it("names the film it is deciding about", async () => {
-    renderInAShell(<DecideForSomebody about={media()} onClose={vi.fn()} />);
-
-    expect(await screen.findByText("Who can watch Arrival")).toBeInTheDocument();
-  });
-
   it("decides about the programme rather than the episode standing for it", async () => {
     renderInAShell(
       <DecideForSomebody
@@ -114,12 +102,6 @@ describe("DecideForSomebody", () => {
     );
 
     expect(await screen.findByText("Who can watch Curb Your Enthusiasm")).toBeInTheDocument();
-  });
-
-  it("says a denial always wins, which is what people rely on", async () => {
-    renderInAShell(<DecideForSomebody about={media()} onClose={vi.fn()} />);
-
-    expect(await screen.findByText(/Deny always takes priority/i)).toBeInTheDocument();
   });
 
   it("leaves out whoever is deciding, hiding being what they want for themselves", async () => {
@@ -143,12 +125,6 @@ describe("DecideForSomebody", () => {
     renderInAShell(<DecideForSomebody about={media()} onClose={vi.fn()} />);
 
     expect(await screen.findByText(/There’s no one to set this for/i)).toBeInTheDocument();
-  });
-
-  it("shows each face, and who they are", async () => {
-    renderInAShell(<DecideForSomebody about={media()} onClose={vi.fn()} />);
-
-    expect(await screen.findByText("kid@valence.local")).toBeInTheDocument();
   });
 
   it("allows it for somebody", async () => {

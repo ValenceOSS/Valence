@@ -20,8 +20,4 @@ describe("WashLayer", () => {
     expect(drawnAs).toContain("at 8% 10%, rgba(200, 80, 40, 0.75)");
     expect(drawnAs).toContain("at 8% 48%, rgba(10, 20, 30, 0.6)");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(WashLayer.displayName).toBe("WashLayer");
-  });
 });

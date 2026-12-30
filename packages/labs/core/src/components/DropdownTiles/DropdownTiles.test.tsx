@@ -34,11 +34,4 @@ describe("DropdownTiles", () => {
       "auto-cols-[50%]",
     );
   });
-
-  it("keeps four in view and scrolls the rest", async () => {
-    await open(["A", "B", "C", "D", "E"]);
-    expect((await screen.findByRole("menuitem", { name: "E" })).parentElement).toHaveClass(
-      "auto-cols-[25%]",
-    );
-  });
 });

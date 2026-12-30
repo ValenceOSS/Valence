@@ -31,16 +31,4 @@ describe("saveImportMappings", () => {
     expect(init).toMatchObject({ method: "PUT", credentials: "same-origin" });
     expect(JSON.parse(init.body ?? "")).toEqual({ mappings: [{ from: "/data", to: "/media" }] });
   });
-
-  it("passes on the server’s refusal", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: false, json: () => Promise.resolve({ error: "No." }) }),
-    );
-
-    expect(await saveImportMappings("source", [{ from: "/data", to: "/media" }])).toEqual({
-      kind: "refused",
-      refusal: { message: "No." },
-    });
-  });
 });

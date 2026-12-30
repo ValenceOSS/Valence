@@ -171,16 +171,4 @@ describe("KeptFaceEditor", () => {
     });
     expect(told.onKept).not.toHaveBeenCalled();
   });
-
-  it("draws no editor while it is closed", () => {
-    render(
-      <KeptFaceEditor profile={PROFILE} isOpen={false} onClose={vi.fn()} onSending={vi.fn()} />,
-    );
-
-    expect(screen.queryByRole("button", { name: "Use this face" })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(KeptFaceEditor.displayName).toBe("KeptFaceEditor");
-  });
 });

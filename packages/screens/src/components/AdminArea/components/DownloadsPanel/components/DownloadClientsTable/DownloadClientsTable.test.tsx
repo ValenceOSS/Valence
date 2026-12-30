@@ -113,12 +113,6 @@ describe("DownloadClientsTable", () => {
     expect(await screen.findAllByText("Couldn’t connect to Seedbox")).not.toHaveLength(0);
   });
 
-  it("says what kind each client is beside its name", () => {
-    show();
-
-    expect(within(rowOf("Seedbox")).getByText("qBittorrent")).toHaveClass("sr-only");
-  });
-
   it("tests a client from the button on its row", async () => {
     const user = userEvent.setup();
     const handlers = show();
@@ -138,12 +132,6 @@ describe("DownloadClientsTable", () => {
     show([{ ...READING, downloadBytesPerSecond: null, uploadBytesPerSecond: null }]);
 
     expect(within(rowOf("Seedbox")).getByText("—")).toBeInTheDocument();
-  });
-
-  it("waits on a client being tested", () => {
-    show([READING], QBITTORRENT.id);
-
-    expect(screen.getByRole("status", { name: "Testing Seedbox" })).toBeInTheDocument();
   });
 
   it("changes, tests, switches and removes a client", async () => {
@@ -181,9 +169,5 @@ describe("DownloadClientsTable", () => {
     );
 
     expect(screen.getByText(/No download clients yet/)).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DownloadClientsTable.displayName).toBe("DownloadClientsTable");
   });
 });

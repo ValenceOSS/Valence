@@ -17,8 +17,4 @@ describe("PictureFramerDemo", () => {
 
     fireEvent.keyDown(screen.getByRole("group"), { key: "ArrowLeft" });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PictureFramerDemo.displayName).toBe("PictureFramerDemo");
-  });
 });

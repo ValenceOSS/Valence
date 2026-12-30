@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { createEntitlements } from "./createEntitlements";
 import type { Permission } from "@ValenceContracts/schemas/Permission";
 
@@ -86,17 +86,6 @@ describe("createEntitlements", () => {
 
     expect(await entitlements.of("one", null)).toStrictEqual(new Set());
     expect(await entitlements.of("two", null)).toStrictEqual(new Set());
-  });
-
-  it("reads what a profile may do with the profile named", async () => {
-    const resolve = vi
-      .fn<(accountId: string, profileId: string | null) => Promise<ReadonlySet<Permission>>>()
-      .mockResolvedValue(new Set());
-    const entitlements = createEntitlements({ resolve, now: () => 0, ttlMs: 5000 });
-
-    await entitlements.of("account", "kid");
-
-    expect(resolve).toHaveBeenCalledWith("account", "kid");
   });
 
   it("keeps profiles on one account apart, so a child is not answered with a parent", async () => {

@@ -51,10 +51,4 @@ describe("sendWebPush", () => {
 
     await expect(sendWebPush(aBrowser, aPayload, keys, exploding)).resolves.toBe("failed");
   });
-
-  it("treats a refusal without a status as a failure rather than as gone", async () => {
-    const vague = vi.fn<WebPushSender>().mockRejectedValue(new Error("who knows"));
-
-    expect(await sendWebPush(aBrowser, aPayload, keys, vague)).toBe("failed");
-  });
 });

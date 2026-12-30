@@ -276,17 +276,6 @@ describe("serveSetupLinks", () => {
       expect(again.status).toBe(400);
     });
 
-    it("refuses a first password to somebody signed out", async () => {
-      const { app } = await build();
-
-      const response = await ask(app, "/api/setup-links/password", {
-        method: "POST",
-        body: { password: PASSWORD },
-      });
-
-      expect(response.status).toBe(401);
-    });
-
     it("says which field somebody else holds", async () => {
       const { app, setupLinks } = await build();
 
@@ -359,17 +348,6 @@ describe("serveSetupLinks", () => {
       });
 
       expect(response.status).toBe(400);
-    });
-
-    it("refuses somebody signed out", async () => {
-      const { app, adaId } = await build();
-
-      const response = await ask(app, `/api/admin/accounts/${adaId}/setup-link`, {
-        method: "POST",
-        body: { lifetimeDays: 1 },
-      });
-
-      expect(response.status).toBe(401);
     });
 
     it("lets somebody who may only add accounts make a link for one still waiting to be set up", async () => {

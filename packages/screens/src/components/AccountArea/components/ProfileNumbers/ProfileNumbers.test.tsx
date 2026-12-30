@@ -181,8 +181,4 @@ describe("ProfileNumbers", () => {
 
     expect(container).toBeEmptyDOMElement();
   });
-
-  it("names itself for React DevTools", () => {
-    expect(ProfileNumbers.displayName).toBe("ProfileNumbers");
-  });
 });

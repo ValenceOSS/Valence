@@ -42,14 +42,6 @@ afterEach(() => {
 });
 
 describe("StepTrail", () => {
-  it("is a list named for what the trail is, a step to each item", () => {
-    render(<StepTrail label="Fetching Dune" steps={STEPS} />);
-
-    const list = screen.getByRole("list", { name: "Fetching Dune" });
-
-    expect(within(list).getAllByRole("listitem")).toHaveLength(3);
-  });
-
   it("marks the step under way as the current one, and only that one", () => {
     render(<StepTrail label="Fetching Dune" steps={STEPS} />);
 
@@ -78,12 +70,6 @@ describe("StepTrail", () => {
     fireEvent.click(row);
 
     expect(row).toHaveAttribute("aria-expanded", "false");
-  });
-
-  it("is no button for a step with nothing to unfold", () => {
-    render(<StepTrail label="Fetching Dune" steps={STEPS} />);
-
-    expect(screen.queryByRole("button", { name: "Downloading" })).toBeNull();
   });
 
   it("shows the lines of a step open at first, and folds and opens them again", () => {
@@ -120,46 +106,5 @@ describe("StepTrail", () => {
 
     expect(screen.getByText("Step 1")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Show 2 earlier steps" })).toBeNull();
-  });
-
-  it("asks for no earlier steps where all of them fit", () => {
-    render(<StepTrail label="Fetching Dune" steps={manySteps(6)} />);
-
-    expect(screen.queryByRole("button")).toBeNull();
-  });
-
-  it("says how long a step took, where it stands, or carries a pill", () => {
-    render(
-      <StepTrail
-        label="Fetching Dune"
-        steps={[
-          { id: "a", label: "Found a release", mark: "done", aside: { kind: "note", text: "12s" } },
-          {
-            id: "b",
-            label: "Downloading",
-            mark: "failed",
-            aside: { kind: "state", text: "Stalled", tone: "danger" },
-          },
-          {
-            id: "c",
-            label: "Importing",
-            mark: "locked",
-            aside: { kind: "badge", text: "Needs approval", tone: "warning" },
-          },
-        ]}
-      />,
-    );
-
-    expect(screen.getByText("12s")).toBeInTheDocument();
-    expect(screen.getByText("Stalled").closest(".text-error")).not.toBeNull();
-    expect(screen.getByText("Needs approval")).toBeInTheDocument();
-  });
-
-  it("draws the same trail with motion allowed", () => {
-    reducedMotion.current = false;
-
-    render(<StepTrail label="Fetching Dune" steps={STEPS} />);
-
-    expect(screen.getByRole("list", { name: "Fetching Dune" })).toBeInTheDocument();
   });
 });

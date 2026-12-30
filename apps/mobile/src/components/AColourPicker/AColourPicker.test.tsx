@@ -33,8 +33,4 @@ describe("AColourPicker", () => {
 
     expect(onChange).toHaveBeenLastCalledWith("#00ff00");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AColourPicker.displayName).toBe("AColourPicker");
-  });
 });

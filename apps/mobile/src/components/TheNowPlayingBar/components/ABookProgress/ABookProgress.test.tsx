@@ -26,11 +26,10 @@ describe("ABookProgress", () => {
 
     await render(<ABookProgress />);
 
-    expect(theDrawnRoot()).toHaveProp("accessibilityElementsHidden", true);
-    expect(theDrawnRoot().children).toHaveLength(1);
-  });
+    await act(() => {
+      mockFake.player.seek(mockFake.player.read().durationSeconds / 4);
+    });
 
-  it("sets a display name so devtools can identify it", () => {
-    expect(ABookProgress.displayName).toBe("ABookProgress");
+    expect(theDrawnRoot().children[0]).toHaveStyle({ width: "25%" });
   });
 });

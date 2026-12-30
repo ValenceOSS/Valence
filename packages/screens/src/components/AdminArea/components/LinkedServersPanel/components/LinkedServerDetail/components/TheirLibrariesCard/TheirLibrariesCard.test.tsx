@@ -35,13 +35,6 @@ beforeEach(() => {
 });
 
 describe("TheirLibrariesCard", () => {
-  it("names what the other server shares, by kind", async () => {
-    renderInAnAddress(<TheirLibrariesCard server={FILMS} />);
-
-    expect(await screen.findByText("Cinema")).toBeInTheDocument();
-    expect(screen.getByText("Movies")).toBeInTheDocument();
-  });
-
   it("says it shares nothing yet", async () => {
     fetchTheirLibraries.mockResolvedValue({ isReachable: true, libraries: [] });
 

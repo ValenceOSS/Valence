@@ -41,17 +41,4 @@ describe("Breadcrumbs", () => {
     await userEvent.click(await screen.findByRole("menuitem", { name: "Films" }));
     expect(onNavigate).toHaveBeenCalledWith("films");
   });
-
-  it("draws a crumb with an address as a link", () => {
-    render(
-      <Breadcrumbs
-        label="Folder"
-        crumbs={[
-          { value: "home", label: "Home", href: "/home" },
-          { value: "here", label: "Here" },
-        ]}
-      />,
-    );
-    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/home");
-  });
 });

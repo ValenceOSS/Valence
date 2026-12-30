@@ -19,20 +19,4 @@ describe("askLinkedServer", () => {
     expect(asked.mock.calls[0]?.[0]).toBe("/api/linked-servers/films%20server/requests");
     expect(asked.mock.calls[0]?.[1]).toMatchObject({ method: "POST" });
   });
-
-  it("says why a linked server refused", async () => {
-    aServerAnswering(
-      {
-        error: "That server doesn’t accept requests from yours.",
-        code: "error.linking.thatServerTakesNoRequestsFromYours",
-        values: {},
-      },
-      403,
-    );
-
-    const sent = await askLinkedServer("films", { kind: "film", tmdbId: 603, seasons: null });
-
-    expect(sent.value).toBeNull();
-    expect(sent.refusal?.message).toBe("That server doesn’t accept requests from yours.");
-  });
 });

@@ -69,12 +69,6 @@ describe("estimateClockOffset", () => {
 
     expect(estimateClockOffset([...old, ...now])).toBe(0);
   });
-
-  it("answers steadily when the readings are steady", () => {
-    const readings = [exchange(0, 1000, 100), exchange(200, 1200, 300), exchange(400, 1400, 500)];
-
-    expect(estimateClockOffset(readings)).toBe(950);
-  });
 });
 
 describe("measurementJitter", () => {

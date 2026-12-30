@@ -14,8 +14,4 @@ describe("ACornerWord", () => {
 
     expect(drawn.getByRole("image", { name: "New" })).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ACornerWord.displayName).toBe("ACornerWord");
-  });
 });

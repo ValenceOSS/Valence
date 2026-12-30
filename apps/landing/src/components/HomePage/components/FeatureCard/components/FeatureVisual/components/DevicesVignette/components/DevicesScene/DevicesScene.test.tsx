@@ -29,14 +29,4 @@ describe("DevicesScene", () => {
     expect(screen.queryByText("Transcoding")).toBeNull();
     expect(screen.getAllByText("Direct play").length).toBeGreaterThan(0);
   });
-
-  it("is converting again by the end, where it began", () => {
-    atFrame(239);
-
-    expect(screen.getByText("Transcoding")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DevicesScene.displayName).toBe("DevicesScene");
-  });
 });

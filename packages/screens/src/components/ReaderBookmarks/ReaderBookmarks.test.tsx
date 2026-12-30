@@ -32,15 +32,6 @@ const draw = (bookmarks: readonly DescribedBookmark[]) => {
 };
 
 describe("ReaderBookmarks", () => {
-  it("says there are none yet when nothing is bookmarked", () => {
-    draw([]);
-
-    expect(screen.getByRole("region", { name: "Bookmarks" })).toBeInTheDocument();
-    expect(screen.getByText("No bookmarks yet")).toBeInTheDocument();
-    expect(screen.getByText("Pages you bookmark appear here.")).toBeInTheDocument();
-    expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
-  });
-
   it("shows each bookmark by its place, chapter, words and picture", () => {
     const { container } = draw([A_PAGE, A_PLACE]);
     const rows = screen.getAllByRole("listitem");

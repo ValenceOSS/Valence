@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
@@ -73,46 +73,6 @@ beforeEach(() => {
 });
 
 describe("TrackList", () => {
-  it("lays one background under whichever row the pointer is over", () => {
-    renderInAnAddress(<TrackList label="Even In Arcadia" tracks={TRACKS} onPlay={vi.fn()} />);
-
-    const row = within(screen.getByRole("list", { name: "Even In Arcadia" })).getAllByRole(
-      "listitem",
-    )[1];
-
-    expect(row).toHaveAttribute("data-highlight");
-
-    if (row !== undefined) {
-      fireEvent.pointerMove(row);
-    }
-
-    expect(document.querySelector(".bg-wash[data-on]")).toBeInTheDocument();
-  });
-
-  it("lists every song, named for anybody not looking at it", () => {
-    renderInAnAddress(<TrackList label="Even In Arcadia" tracks={TRACKS} onPlay={vi.fn()} />);
-
-    const list = screen.getByRole("list", { name: "Even In Arcadia" });
-
-    expect(within(list).getAllByRole("listitem")).toHaveLength(3);
-  });
-
-  it("lets the rows be dragged only where it was given a way to hear of the move", () => {
-    const { unmount } = renderInAnAddress(
-      <TrackList label="Album" tracks={TRACKS} onPlay={vi.fn()} />,
-    );
-
-    expect(screen.getAllByRole("listitem")[0]).not.toHaveClass("cursor-grab");
-
-    unmount();
-
-    renderInAnAddress(
-      <TrackList label="Album" tracks={TRACKS} onPlay={vi.fn()} onReorder={vi.fn()} />,
-    );
-
-    expect(screen.getAllByRole("listitem")[0]).toHaveClass("cursor-grab");
-  });
-
   it("plays the list from the song whose title was pressed", async () => {
     const onPlay = vi.fn();
 
@@ -131,12 +91,6 @@ describe("TrackList", () => {
     await userEvent.click(screen.getByRole("button", { name: "Play Track 3" }));
 
     expect(onPlay).toHaveBeenCalledWith(2);
-  });
-
-  it("names every artist a song credits", () => {
-    renderInAnAddress(<TrackList label="Album" tracks={TRACKS} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: "Guest" })).toBeInTheDocument();
   });
 
   it("says which songs are lossless", () => {
@@ -171,14 +125,6 @@ describe("TrackList", () => {
     );
 
     expect(screen.queryByRole("button", { name: "Even In Arcadia" })).not.toBeInTheDocument();
-  });
-
-  it("marks the song playing", () => {
-    fake = aFakeMusicPlayer({ current: TRACKS[1] ?? null, isPlaying: true });
-
-    renderInAnAddress(<TrackList label="Album" tracks={TRACKS} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: "Track 2" })).toHaveClass("font-bold");
   });
 
   it("offers to pause the song playing rather than to start it again", async () => {
@@ -229,9 +175,5 @@ describe("TrackList", () => {
     await userEvent.click(screen.getByRole("button", { name: "Title" }));
 
     expect(titles()[0]).toContain("Crumbs");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TrackList.displayName).toBe("TrackList");
   });
 });

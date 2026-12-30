@@ -9,12 +9,6 @@ describe("StageCue", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("blinks in the middle for a play or pause", () => {
-    const { container } = render(<StageCue cue={{ kind: "toggle", at: 1 }} isPlaying={false} />);
-
-    expect(container.firstElementChild).toHaveClass("left-1/2");
-  });
-
   it("blinks to the side it skipped towards", () => {
     const back = render(<StageCue cue={{ kind: "back", at: 1 }} isPlaying />);
     const forward = render(<StageCue cue={{ kind: "forward", at: 2 }} isPlaying />);

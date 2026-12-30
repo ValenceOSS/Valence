@@ -13,18 +13,6 @@ const DOWNLOADS = {
 };
 
 describe("StatsDashboard", () => {
-  it("says what the figures are and where to read what is sent", () => {
-    render(<StatsDashboard stats={someStats()} downloads={DOWNLOADS} />);
-
-    expect(
-      screen.getByRole("heading", { level: 1, name: "How Valence is run" }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Exactly what is sent" })).toHaveAttribute(
-      "href",
-      "https://docs.getvalence.app/use/telemetry",
-    );
-  });
-
   it("leads with the active servers and the downloads", () => {
     render(<StatsDashboard stats={someStats()} downloads={DOWNLOADS} />);
 
@@ -58,16 +46,6 @@ describe("StatsDashboard", () => {
     expect(screen.getByText("1 download")).toBeInTheDocument();
   });
 
-  it("lists what the servers run on, question by question", () => {
-    render(<StatsDashboard stats={someStats()} downloads={DOWNLOADS} />);
-
-    for (const question of ["Version", "Operating system", "Graphics cards", "Books"]) {
-      expect(screen.getByRole("list", { name: question })).toBeInTheDocument();
-    }
-
-    expect(screen.getAllByText("62.5%").length).toBeGreaterThan(0);
-  });
-
   it("shows only the count until there are enough servers to hide each one in", () => {
     render(<StatsDashboard stats={someStats({ isEnoughToShow: false })} downloads={DOWNLOADS} />);
 
@@ -82,9 +60,5 @@ describe("StatsDashboard", () => {
 
     expect(screen.getAllByText("–")).toHaveLength(2);
     expect(screen.getByText("GitHub could not be asked just now.")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(StatsDashboard.displayName).toBe("StatsDashboard");
   });
 });

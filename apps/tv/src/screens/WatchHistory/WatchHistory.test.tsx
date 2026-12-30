@@ -221,8 +221,4 @@ describe("WatchHistory", () => {
 
     expect(drawn.getByText("Watch history is deleted automatically after one year.")).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(WatchHistory.displayName).toBe("WatchHistory");
-  });
 });

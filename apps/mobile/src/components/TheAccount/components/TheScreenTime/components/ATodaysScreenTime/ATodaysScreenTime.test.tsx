@@ -161,8 +161,4 @@ describe("ATodaysScreenTime", () => {
 
     expect(drawn.queryByText(ASKING)).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ATodaysScreenTime.displayName).toBe("ATodaysScreenTime");
-  });
 });

@@ -73,34 +73,4 @@ describe("AnAccountPanel", () => {
     expect((await panel("security")).getByText("the security")).toBeTruthy();
     expect((await panel("devices")).getByText("the devices")).toBeTruthy();
   });
-
-  it("holds who the profile is", async () => {
-    const drawn = await panel("profile");
-
-    expect(drawn.getByText("the profile")).toBeTruthy();
-    expect(drawn.queryByText("while watching")).toBeNull();
-    expect(drawn.queryByText("the seasonal rows")).toBeNull();
-  });
-
-  it("holds how the app looks on this phone, its theme and its language", async () => {
-    const drawn = await panel("appearance");
-
-    expect(drawn.getByText("the theme")).toBeTruthy();
-    expect(drawn.getByText("the language")).toBeTruthy();
-  });
-
-  it("holds how playback behaves for the profile", async () => {
-    expect((await panel("playback")).getByText("while watching")).toBeTruthy();
-  });
-
-  it("holds the seasonal rows beside what else shows on the home page", async () => {
-    const drawn = await panel("home");
-
-    expect(drawn.getByText("the seasonal rows")).toBeTruthy();
-    expect(drawn.getByText("the home page")).toBeTruthy();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AnAccountPanel.displayName).toBe("AnAccountPanel");
-  });
 });

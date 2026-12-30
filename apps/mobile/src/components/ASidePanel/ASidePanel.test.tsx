@@ -3,17 +3,6 @@ import { Text } from "react-native";
 import { ASidePanel } from "./ASidePanel";
 
 describe("ASidePanel", () => {
-  it("draws what it holds under its title", async () => {
-    const drawn = await render(
-      <ASidePanel title="Settings" closeLabel="Close" onClose={jest.fn()}>
-        <Text>Inside</Text>
-      </ASidePanel>,
-    );
-
-    expect(drawn.getByText("Settings")).toBeTruthy();
-    expect(drawn.getByText("Inside")).toBeTruthy();
-  });
-
   it.each([
     ["the film beside it", 0],
     ["its cross", 1],

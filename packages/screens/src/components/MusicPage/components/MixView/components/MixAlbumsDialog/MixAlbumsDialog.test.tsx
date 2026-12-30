@@ -90,8 +90,4 @@ describe("MixAlbumsDialog", () => {
     });
     expect(asked).toEqual([expect.objectContaining({ kind: "album", musicBrainzId: ORIGIN.id })]);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MixAlbumsDialog.displayName).toBe("MixAlbumsDialog");
-  });
 });

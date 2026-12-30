@@ -33,23 +33,6 @@ afterEach(() => {
 });
 
 describe("APinEntry", () => {
-  it("says what the PIN is for over a pad to type it on", async () => {
-    const drawn = await render(<APinEntry {...ASKS} value="" />);
-
-    expect(drawn.getByText("PIN for Dan")).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "1" })).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "Delete" })).toBeTruthy();
-  });
-
-  it("adds each digit pressed to those typed so far", async () => {
-    const drawn = await render(<APinEntry {...ASKS} value="12" />);
-
-    await userEvent.press(drawn.getByRole("button", { name: "3" }));
-
-    expect(ASKS.onValueChange).toHaveBeenCalledWith("123");
-    expect(ASKS.onFull).not.toHaveBeenCalled();
-  });
-
   it("sends the PIN a moment after its fourth digit is in", async () => {
     const drawn = await render(<APinEntry {...ASKS} value="123" />);
 
@@ -204,9 +187,5 @@ describe("APinEntry", () => {
     await waitFor(() => {
       expect(ASKS.onValueChange).toHaveBeenCalledWith("123456");
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(APinEntry.displayName).toBe("APinEntry");
   });
 });

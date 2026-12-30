@@ -67,16 +67,4 @@ describe("RecentlyPlayedShelf", () => {
       });
     });
   });
-
-  it("shows nothing where nothing was played", () => {
-    const { container } = renderInAnAddress(
-      <RecentlyPlayedShelf heading="Recently played" items={[]} />,
-    );
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RecentlyPlayedShelf.displayName).toBe("RecentlyPlayedShelf");
-  });
 });

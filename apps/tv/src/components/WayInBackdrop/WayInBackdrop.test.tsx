@@ -3,7 +3,6 @@ import { Animated, StyleSheet } from "react-native";
 import type { RenderResult } from "@testing-library/react-native";
 import { z } from "zod";
 import { glowOf } from "@ValenceNative/pictures/glowOf";
-import { HOUSE_BLOOMS } from "@ValenceNative/pictures/HOUSE_BLOOMS";
 import { WayInBackdrop } from "@ValenceTv/components/WayInBackdrop/WayInBackdrop";
 
 let mockIsStill = false;
@@ -34,13 +33,6 @@ describe("WayInBackdrop", () => {
 
   afterEach(() => {
     jest.restoreAllMocks();
-  });
-
-  it("lights the way in with the house’s blooms while nobody is picked", async () => {
-    const drawn = await render(<WayInBackdrop />);
-
-    expect(paintings(drawn)).toContain(HOUSE_BLOOMS);
-    expect(paintings(drawn)).not.toContain(glowOf(RED, true, true));
   });
 
   it("glows in the colour of whoever is picked", async () => {
@@ -109,9 +101,5 @@ describe("WayInBackdrop", () => {
 
     expect(paintings(drawn)).not.toContain(glowOf(RED, true, true));
     expect(paintings(drawn)).toContain(glowOf(GREEN, true, true));
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(WayInBackdrop.displayName).toBe("WayInBackdrop");
   });
 });

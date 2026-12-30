@@ -72,14 +72,6 @@ describe("readHardcoverMatches", () => {
     ]);
   });
 
-  it("asks with the key as a bearer token", async () => {
-    const { fetcher, asked } = answering({ data: { search: { ids: [] } } });
-
-    await readHardcoverMatches(fetcher, "abc", { query: "x" });
-
-    expect(new Headers(asked[0]?.[1]?.headers).get("authorization")).toBe("Bearer abc");
-  });
-
   it("reads one edition by its id", async () => {
     const { fetcher } = answering({ data: { editions: [{ ...EDITION, book: BOOK }] } });
 

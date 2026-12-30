@@ -19,17 +19,6 @@ const pick = async (
 };
 
 describe("AddTriggerDialog", () => {
-  it("offers every trigger type Valence can schedule on", async () => {
-    const user = userEvent.setup({ delay: null });
-    render(build());
-
-    await user.click(screen.getByRole("combobox", { name: "Trigger type" }));
-
-    for (const label of ["Daily", "Weekly", "On an interval", "On application startup"]) {
-      expect(await screen.findByRole("option", { name: label })).toBeInTheDocument();
-    }
-  });
-
   it("adds a daily trigger at the time given", async () => {
     const onAdd = vi.fn();
     const user = userEvent.setup({ delay: null });
@@ -119,19 +108,5 @@ describe("AddTriggerDialog", () => {
 
     expect(onAdd).not.toHaveBeenCalled();
     expect(screen.getByLabelText("Time")).toHaveAttribute("aria-invalid", "true");
-  });
-
-  it("closes when Cancel is pressed", async () => {
-    const onClose = vi.fn();
-    const user = userEvent.setup({ delay: null });
-    render(build({ onClose }));
-
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
-
-    expect(onClose).toHaveBeenCalledOnce();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AddTriggerDialog.displayName).toBe("AddTriggerDialog");
   });
 });

@@ -54,8 +54,4 @@ describe("ARequestsList", () => {
 
     expect(await drawn.findByText("You haven’t requested anything yet.")).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ARequestsList.displayName).toBe("ARequestsList");
-  });
 });

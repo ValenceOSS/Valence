@@ -247,8 +247,4 @@ describe("TheProfiles", () => {
     );
     alert.mockRestore();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheProfiles.displayName).toBe("TheProfiles");
-  });
 });

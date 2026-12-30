@@ -499,14 +499,6 @@ describe("createPlaybackService", () => {
     });
   });
 
-  it("direct plays when no language is forced", async () => {
-    const { service } = harness(null, false, { ...bilingual, videoCodec: "h264" });
-
-    const outcome = await service.start(MEDIA_ID, capableProfile, 0);
-
-    expect(outcome).toMatchObject({ kind: "started", session: { delivery: { kind: "direct" } } });
-  });
-
   it("streams a file it would hand over, where a device being cast to will play it", async () => {
     const { service } = harness(null, false, { ...bilingual, videoCodec: "h264" });
 

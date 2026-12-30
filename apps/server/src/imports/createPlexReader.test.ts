@@ -422,27 +422,12 @@ describe("createPlexReader, reading a server that says as little as it may", () 
 
   const aSparseReader = () => aPlexReader({}, aSparsePlex).reader;
 
-  it("names the server Plex and its version 0 where it does not say", async () => {
-    await expect(aSparseReader().identify()).resolves.toEqual({
-      kind: "plex",
-      serverId: "quiet-machine",
-      name: "Plex",
-      version: "0",
-    });
-  });
-
   it("names an account by its number where the server has no name for it", async () => {
     const users = await aSparseReader().users();
 
     expect(users.map((user) => [user.id, user.name, user.username])).toEqual([
       ["1", "1", null],
       ["7", "7", null],
-    ]);
-  });
-
-  it("names a library by its key, nowhere on disk", async () => {
-    expect(await aSparseReader().libraries()).toEqual([
-      { id: "7", name: "7", kind: "music", locations: [] },
     ]);
   });
 

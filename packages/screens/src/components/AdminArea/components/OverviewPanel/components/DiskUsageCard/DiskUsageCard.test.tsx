@@ -261,8 +261,4 @@ describe("DiskUsageCard", () => {
 
     expect(screen.getByRole("button", { name: /Valence’s files/ })).toHaveTextContent("2.0 GB");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DiskUsageCard.displayName).toBe("DiskUsageCard");
-  });
 });

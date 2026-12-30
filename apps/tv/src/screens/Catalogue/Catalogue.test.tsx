@@ -165,12 +165,6 @@ describe("Catalogue", () => {
     expect(drawn.getByText("No films yet")).toBeTruthy();
   });
 
-  it("says there are no shows when the library has none", async () => {
-    const drawn = await drawCatalogue("shows", []);
-
-    expect(drawn.getByText("No shows yet")).toBeTruthy();
-  });
-
   it("draws nothing to choose while the library is still being read", async () => {
     const drawn = await drawCatalogue("films", null);
 

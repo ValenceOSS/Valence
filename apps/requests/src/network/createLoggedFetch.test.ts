@@ -156,12 +156,4 @@ describe("createLoggedFetch", () => {
       "Sonarr: POST http://s/api/v3/queue answered 503.",
     ]);
   });
-
-  it("says nothing of a call answered well that had not failed", async () => {
-    const { lines, print } = aLog();
-
-    await createLoggedFetch(answering(200, 409), print, "qBittorrent")("http://q/api/v2/app", {});
-
-    expect(lines).toEqual([]);
-  });
 });

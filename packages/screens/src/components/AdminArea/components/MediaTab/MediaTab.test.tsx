@@ -124,8 +124,4 @@ describe("MediaTab", () => {
     expect(drawn.props.at(-1)?.onDelete).toBeUndefined();
     expect(drawn.props.at(-1)?.onMoved).toBeUndefined();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MediaTab.displayName).toBe("MediaTab");
-  });
 });

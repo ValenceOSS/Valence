@@ -178,8 +178,4 @@ describe("DeviceLookRows", () => {
 
     expect(chosenAppIcon()).toBe("light");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DeviceLookRows.displayName).toBe("DeviceLookRows");
-  });
 });

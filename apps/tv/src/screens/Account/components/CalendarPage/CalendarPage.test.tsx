@@ -135,8 +135,4 @@ describe("CalendarPage", () => {
 
     expect(await drawn.findByText("Couldn’t load these.")).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CalendarPage.displayName).toBe("CalendarPage");
-  });
 });

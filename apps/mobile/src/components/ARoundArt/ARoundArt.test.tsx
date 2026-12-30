@@ -43,8 +43,4 @@ describe("ARoundArt", () => {
 
     expect(drawn.getByText("Garden Friends")).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ARoundArt.displayName).toBe("ARoundArt");
-  });
 });

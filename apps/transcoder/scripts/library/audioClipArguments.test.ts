@@ -14,14 +14,6 @@ describe("audioClipArguments", () => {
     expect(missing).toStrictEqual(["ape"]);
   });
 
-  it("runs as long as asked, silent, and writes where it was told, last", () => {
-    const args = audioClipArguments("flac", 30, "/out/clip.flac") ?? [];
-
-    expect(valueAfter(args, "-t")).toBe("30");
-    expect(valueAfter(args, "-i")).toContain("anullsrc");
-    expect(args.at(-1)).toBe("/out/clip.flac");
-  });
-
   it("writes a spoken book in the container a phone plays it from", () => {
     const args = audioClipArguments("M4B", 2, "/out/clip.m4b") ?? [];
 

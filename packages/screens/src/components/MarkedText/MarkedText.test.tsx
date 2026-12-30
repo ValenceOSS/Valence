@@ -59,8 +59,4 @@ describe("MarkedText", () => {
     expect(lines[1]).toHaveClass("ps-4");
     expect(lines).toHaveLength(4);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MarkedText.displayName).toBe("MarkedText");
-  });
 });

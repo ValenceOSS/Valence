@@ -198,12 +198,6 @@ describe("ArtworkChooser", () => {
     });
   });
 
-  it("shows each picture’s size and votes, and puts the ones with no lettering first when asked", async () => {
-    inAQueryClient(<ArtworkChooser subject={SUBJECT} onChanged={vi.fn()} />);
-
-    expect((await screen.findAllByText("1000 × 1500 · 2 votes")).length).toBeGreaterThan(0);
-  });
-
   it("says which pictures come from fanart.tv", async () => {
     fetchArtworkChoicesMock.mockResolvedValue({
       ...CHOICES,

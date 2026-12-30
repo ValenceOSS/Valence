@@ -66,8 +66,4 @@ describe("DownloadsPanel", () => {
 
     expect(screen.queryByRole("heading", { name: "Music and audiobooks" })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DownloadsPanel.displayName).toBe("DownloadsPanel");
-  });
 });

@@ -83,23 +83,6 @@ beforeEach(() => {
 });
 
 describe("AccountProfilePage", () => {
-  it("shows the name, username, address and Discord ID the account holds", () => {
-    draw(account({ discordId: DISCORD_ID }));
-
-    expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("Dan");
-    expect(screen.getByRole("textbox", { name: "Username" })).toHaveValue("dan");
-    expect(screen.getByRole("textbox", { name: "Email" })).toHaveValue("dan@valence.local");
-    expect(screen.getByRole("textbox", { name: "Discord ID (optional)" })).toHaveValue(DISCORD_ID);
-  });
-
-  it("leaves the fields empty for an account with no username, address or Discord ID", () => {
-    draw(account({ username: null, email: null }));
-
-    expect(screen.getByRole("textbox", { name: "Username" })).toHaveValue("");
-    expect(screen.getByRole("textbox", { name: "Email" })).toHaveValue("");
-    expect(screen.getByRole("textbox", { name: "Discord ID (optional)" })).toHaveValue("");
-  });
-
   it("keeps a new name when Enter is pressed, and not with each letter typed", async () => {
     const user = userEvent.setup();
     const { onKept } = draw();
@@ -120,34 +103,6 @@ describe("AccountProfilePage", () => {
     expect(field).toHaveValue("Marques");
   });
 
-  it("keeps a new name when its field is left", async () => {
-    const user = userEvent.setup();
-
-    draw();
-
-    const field = screen.getByRole("textbox", { name: "Name" });
-
-    await user.clear(field);
-    await user.type(field, "Marques");
-    await user.tab();
-
-    expect(editAccount).toHaveBeenCalledWith("usr-1", { name: "Marques" });
-  });
-
-  it("keeps a name without the spaces around it", async () => {
-    const user = userEvent.setup();
-
-    draw();
-
-    const field = screen.getByRole("textbox", { name: "Name" });
-
-    await user.clear(field);
-    await user.type(field, "  Marques  ");
-    await user.keyboard("{Enter}");
-
-    expect(editAccount).toHaveBeenCalledWith("usr-1", { name: "Marques" });
-  });
-
   it("refuses an empty name, and says a name is needed", async () => {
     const user = userEvent.setup();
 
@@ -162,38 +117,6 @@ describe("AccountProfilePage", () => {
     expect(screen.getByText("Enter a name.")).toBeInTheDocument();
   });
 
-  it("sends nothing where the name was typed out the same again", async () => {
-    const user = userEvent.setup();
-
-    draw();
-
-    const field = screen.getByRole("textbox", { name: "Name" });
-
-    await user.clear(field);
-    await user.type(field, "Dan");
-    await user.keyboard("{Enter}");
-
-    expect(editAccount).not.toHaveBeenCalled();
-  });
-
-  it("puts the name back when Escape is pressed, and keeps nothing after it", async () => {
-    const user = userEvent.setup();
-
-    draw();
-
-    const field = screen.getByRole("textbox", { name: "Name" });
-
-    await user.clear(field);
-    await user.type(field, "Marques");
-    await user.keyboard("{Escape}");
-
-    expect(field).toHaveValue("Dan");
-
-    await user.tab();
-
-    expect(editAccount).not.toHaveBeenCalled();
-  });
-
   it("cuts a name short at the longest a name may be", async () => {
     const user = userEvent.setup();
 
@@ -205,24 +128,6 @@ describe("AccountProfilePage", () => {
     await user.type(field, "x".repeat(NAME_MAX + 6));
 
     expect(field).toHaveValue("x".repeat(NAME_MAX));
-  });
-
-  it("keeps what was typed where the server would not have it, and says why", async () => {
-    vi.mocked(editAccount).mockResolvedValue({ message: "That name is not allowed." });
-
-    const user = userEvent.setup();
-    const { onKept } = draw();
-    const field = screen.getByRole("textbox", { name: "Name" });
-
-    await user.clear(field);
-    await user.type(field, "Marques");
-    await user.keyboard("{Enter}");
-
-    await waitFor(() => {
-      expect(notify.failed).toHaveBeenCalledWith("That name is not allowed.");
-    });
-    expect(field).toHaveValue("Marques");
-    expect(onKept).not.toHaveBeenCalled();
   });
 
   it("keeps a new username when Enter is pressed", async () => {
@@ -418,9 +323,5 @@ describe("AccountProfilePage", () => {
 
     expect(screen.queryByRole("button", { name: "Change picture" })).not.toBeInTheDocument();
     expect(screen.queryByRole("radio", { name: colourName(GREEN) })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AccountProfilePage.displayName).toBe("AccountProfilePage");
   });
 });

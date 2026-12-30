@@ -186,12 +186,6 @@ describe("Face", () => {
     expect(drawn.queryByRole("image")).toBeNull();
   });
 
-  it("is drawn round, in its ring", async () => {
-    const drawn = await render(<Face profile={PROFILE} size={80} />);
-
-    expect(drawn.getByTestId("face-ring")).toHaveStyle({ borderRadius: 40, width: 80 });
-  });
-
   it("carries a pram in its corner for a child profile, tucked against the round face", async () => {
     const drawn = await render(<Face profile={{ ...PROFILE, isKids: true }} size={100} />);
 
@@ -224,37 +218,9 @@ describe("Face", () => {
     expect(drawn.queryByRole("image", { name: "Has a PIN" })).toBeNull();
   });
 
-  it("carries nothing in its corner for anybody else", async () => {
-    const drawn = await render(<Face profile={PROFILE} size={100} />);
-
-    expect(drawn.queryByRole("image", { name: "Child profile" })).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(Face.displayName).toBe("Face");
-  });
-
   it("is ringed in white while the remote is on it", async () => {
     const drawn = await render(<Face profile={PROFILE} size={80} isFocused />);
 
     expect(drawn.getByTestId("face-ring")).toHaveStyle({ backgroundColor: tokens.colours.text });
-  });
-
-  it("keeps the same frame whether the remote is on it or not, ringing it over the picture", async () => {
-    const drawn = await render(<Face profile={PROFILE} size={80} />);
-
-    expect(drawn.getByTestId("face-ring")).toHaveStyle({ width: 80, height: 80, padding: 4 });
-    expect(drawn.getByTestId("face-ring")).not.toHaveStyle({
-      backgroundColor: tokens.colours.text,
-    });
-
-    await drawn.rerender(<Face profile={PROFILE} size={80} isFocused />);
-
-    expect(drawn.getByTestId("face-ring")).toHaveStyle({
-      width: 80,
-      height: 80,
-      padding: 4,
-      backgroundColor: tokens.colours.text,
-    });
   });
 });

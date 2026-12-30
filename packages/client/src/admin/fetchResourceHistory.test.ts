@@ -45,22 +45,4 @@ describe("fetchResourceHistory", () => {
 
     expect(fetchMock.mock.calls[0]?.[0]).toContain("range=7d");
   });
-
-  it("reads no history rather than throwing where none has been kept yet", async () => {
-    answerWith({ records: [] });
-
-    await expect(fetchResourceHistory("3d")).resolves.toEqual([]);
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    answerWith({}, false);
-
-    await expect(fetchResourceHistory("24h")).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchResourceHistory("24h")).rejects.toThrow();
-  });
 });

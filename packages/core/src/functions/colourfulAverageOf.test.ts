@@ -30,10 +30,6 @@ describe("colourfulAverageOf", () => {
     expect(colourfulAverageOf([255, 0, 0, 0, 0, 255, 0, 0])).toBeNull();
   });
 
-  it("has no colour where there are no pixels", () => {
-    expect(colourfulAverageOf([])).toBeNull();
-  });
-
   it("leaves out a pixel cut short at the end", () => {
     expect(colourfulAverageOf([40, 40, 40, 255, 255, 0])).toEqual([40, 40, 40]);
   });

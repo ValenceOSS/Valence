@@ -259,12 +259,6 @@ describe("signOut", () => {
     await expect(signOut()).resolves.toBe(false);
   });
 
-  it("believes the server rather than a second opinion about the same answer", async () => {
-    fetchMock.mockResolvedValue(said({ success: true }));
-
-    await expect(signOut()).resolves.toBe(true);
-  });
-
   it("lets go of the profile watching while the session still speaks for them", async () => {
     let askedFirst = -1;
     const stop = profileLetGo.subscribe(() => {

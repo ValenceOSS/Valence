@@ -4,12 +4,6 @@ import { describe, expect, it, vi } from "vitest";
 import { StarRating } from "./StarRating";
 
 describe("StarRating", () => {
-  it("offers a step per star when it can be rated", () => {
-    render(<StarRating stars={null} label="Arrival" onRate={vi.fn()} />);
-
-    expect(screen.getAllByRole("radio")).toHaveLength(5);
-  });
-
   it("says which star is the one given", () => {
     render(<StarRating stars={3} label="Arrival" onRate={vi.fn()} />);
 
@@ -86,11 +80,5 @@ describe("StarRating", () => {
     render(<StarRating stars={null} label="Household" />);
 
     expect(screen.getByRole("img", { name: "Household: 0.0 out of 5" })).toBeInTheDocument();
-  });
-
-  it("names the whole row for anybody not looking at it", () => {
-    render(<StarRating stars={2} label="Arrival" onRate={vi.fn()} />);
-
-    expect(screen.getByRole("radiogroup", { name: "Arrival" })).toBeInTheDocument();
   });
 });

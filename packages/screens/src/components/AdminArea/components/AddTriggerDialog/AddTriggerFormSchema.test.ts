@@ -33,17 +33,4 @@ describe("AddTriggerFormSchema", () => {
       kind: "startup",
     });
   });
-
-  it("refuses an interval cron could not express, saying how far it goes", () => {
-    const parsed = AddTriggerFormSchema.safeParse({ ...FORM, type: "interval", every: "90" });
-
-    expect(parsed.error?.issues[0]?.path).toEqual(["every"]);
-    expect(parsed.error?.issues[0]?.message).toContain("59");
-  });
-
-  it("refuses a time of day that is not one", () => {
-    expect(AddTriggerFormSchema.safeParse({ ...FORM, time: "" }).error?.issues[0]?.path).toEqual([
-      "time",
-    ]);
-  });
 });

@@ -26,13 +26,4 @@ describe("cleanupSessions", () => {
       ["deviceCodes", 1, 1],
     ]);
   });
-
-  it("removes nothing when nothing has expired", async () => {
-    const total = await cleanupSessions({
-      deleteExpiredSessions: () => Promise.resolve(0),
-      deleteExpiredDeviceCodes: () => Promise.resolve(0),
-    });
-
-    expect(total).toBe(0);
-  });
 });

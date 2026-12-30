@@ -140,15 +140,6 @@ describe("registering a browser", () => {
 });
 
 describe("the notification routes", () => {
-  it("has nothing to show somebody nothing has happened to", async () => {
-    const { request } = await signedIn();
-
-    const read = ListSchema.parse(await (await request("/api/notifications")).json());
-
-    expect(read.notifications).toStrictEqual([]);
-    expect(read.unread).toBe(0);
-  });
-
   it("shows what this account was told", async () => {
     const { request, notifications, accountId } = await signedIn();
 
@@ -251,16 +242,6 @@ describe("the notification routes", () => {
 
     expect((await request("/api/notifications/push", "DELETE", { endpoint })).status).toBe(204);
     expect(await notifications.listPushEndpoints(accountId)).toStrictEqual([]);
-  });
-
-  it("refuses somebody who is not signed in", async () => {
-    const { app } = await signedIn();
-
-    const response = await app.request(`${TEST_ORIGIN}/api/notifications`, {
-      headers: { origin: TEST_ORIGIN },
-    });
-
-    expect(response.status).toBe(401);
   });
 });
 

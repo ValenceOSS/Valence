@@ -12,10 +12,6 @@ describe("cuesOfScript", () => {
     expect(cuesOfScript(SCRIPT)?.map((cue) => cue.spans[0]?.text)).toEqual(["Spoken"]);
   });
 
-  it("answers nothing where there is no script", () => {
-    expect(cuesOfScript(null)).toBeNull();
-  });
-
   it("answers nothing for a script with no line in it, so the plain track is read instead", () => {
     expect(cuesOfScript("[Script Info]\nTitle: Nothing said")).toBeNull();
   });

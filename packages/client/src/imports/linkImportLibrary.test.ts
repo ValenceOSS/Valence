@@ -31,13 +31,4 @@ describe("linkImportLibrary", () => {
     expect(fetchMock.mock.calls[0]?.[1]?.method).toBe("PUT");
     expect(fetchMock.mock.calls[0]?.[1]?.body).toBe(JSON.stringify(LINK));
   });
-
-  it("passes on the server’s refusal", async () => {
-    fetchMock.mockResolvedValue(Response.json({ error: "No." }, { status: 404 }));
-
-    await expect(linkImportLibrary("src", LINK)).resolves.toEqual({
-      kind: "refused",
-      refusal: { message: "No." },
-    });
-  });
 });

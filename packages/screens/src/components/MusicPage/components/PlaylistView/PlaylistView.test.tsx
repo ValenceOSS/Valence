@@ -318,10 +318,6 @@ describe("PlaylistView", () => {
     ).toBeInTheDocument();
   });
 
-  it("sets a display name so devtools can identify it", () => {
-    expect(PlaylistView.displayName).toBe("PlaylistView");
-  });
-
   it("draws a song the library does not have in its place among the songs, counted apart", async () => {
     serve(summary({ missingCount: 1 }), [
       entry(1, aTrack(1)),

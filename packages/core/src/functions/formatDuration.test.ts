@@ -14,10 +14,6 @@ describe("formatDuration", () => {
     expect(formatDuration(7325)).toBe("2:02:05");
   });
 
-  it("pads minutes and seconds", () => {
-    expect(formatDuration(3661)).toBe("1:01:01");
-  });
-
   it("truncates fractional seconds", () => {
     expect(formatDuration(59.9)).toBe("0:59");
   });

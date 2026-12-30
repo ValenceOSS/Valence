@@ -175,8 +175,4 @@ describe("PeopleStep", () => {
     expect(onDone).toHaveBeenCalled();
     expect(changed).not.toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PeopleStep.displayName).toBe("PeopleStep");
-  });
 });

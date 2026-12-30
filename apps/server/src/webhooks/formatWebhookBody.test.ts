@@ -148,13 +148,6 @@ describe("formatWebhookBody", () => {
     expect(sent.embeds[0]?.description).toContain("ffmpeg exited with 1");
   });
 
-  it("sends no more embeds in one message than Discord will render", () => {
-    const written = formatWebhookBody("discord", aFailure);
-    const sent = DiscordMessageSchema.parse(JSON.parse(written.body));
-
-    expect(sent.embeds.length).toBeLessThanOrEqual(10);
-  });
-
   it("gives Slack blocks, with the sentence alongside", () => {
     const written = formatWebhookBody("slack", aFailure);
     const sent = z
@@ -218,11 +211,6 @@ describe("formatWebhookBody", () => {
         formatWebhookBody(preset, { ...anEnvelope, event: "webhook.test", data: {} }).body,
       ).toContain("Valence can reach this webhook");
     }
-  });
-
-  it("leaves the other presets alone, which is the whole of what changed", () => {
-    expect(formatWebhookBody("generic", aFailure).body).toBe(JSON.stringify(aFailure));
-    expect(formatWebhookBody("ntfy", aFailure).contentType).toBe("text/plain");
   });
 
   it("says somebody stopped listening to a song, not watching it", () => {
@@ -856,12 +844,6 @@ describe("formatWebhookBody, somebody opening and closing Valence", () => {
         data: { ...aSession, address: "192.168.1.40" },
       }),
     ).toBe("Connie from Dan opened Valence on Connie's iPhone from 192.168.1.40.");
-  });
-
-  it("leaves the address out rather than saying somebody came from nowhere", () => {
-    expect(said({ ...anEnvelope, event: "session.started", data: aSession })).toBe(
-      "Connie from Dan opened Valence on Connie's iPhone.",
-    );
   });
 
   it("says how long somebody stayed", () => {

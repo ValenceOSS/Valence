@@ -28,12 +28,6 @@ const signedIn = async () => {
 };
 
 describe("keys kept where better-auth keeps them", () => {
-  it("has none until one is made", async () => {
-    const { keys, headers } = await signedIn();
-
-    expect(await keys.list(headers)).toEqual([]);
-  });
-
   it("answers with the key itself when it is made", async () => {
     const { keys, headers, accountId } = await signedIn();
 

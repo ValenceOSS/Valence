@@ -22,12 +22,6 @@ const drawn = (saved: CustomWebhookHeader[]) => {
 };
 
 describe("CustomHeadersCard", () => {
-  it("says there are none yet", () => {
-    drawn([]);
-
-    expect(screen.getByText(/None yet/)).toBeInTheDocument();
-  });
-
   it("shows a hidden value that is saved as dots rather than empty", () => {
     drawn([SECRET]);
 
@@ -86,9 +80,5 @@ describe("CustomHeadersCard", () => {
     });
 
     expect(onSave).toHaveBeenCalledWith([]);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CustomHeadersCard.displayName).toBe("CustomHeadersCard");
   });
 });

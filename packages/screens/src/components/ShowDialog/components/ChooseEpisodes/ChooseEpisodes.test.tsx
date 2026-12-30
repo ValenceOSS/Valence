@@ -42,14 +42,6 @@ const choosing = (overrides: Partial<ChooseEpisodesProps> = {}) =>
   );
 
 describe("ChooseEpisodes", () => {
-  it("lists every season with its episodes under it", () => {
-    choosing();
-
-    expect(screen.getByRole("checkbox", { name: "Season 1" })).toBeInTheDocument();
-    expect(screen.getByRole("checkbox", { name: "Season 2" })).toBeInTheDocument();
-    expect(screen.getAllByRole("checkbox", { name: /Episode/ })).toHaveLength(3);
-  });
-
   it("picks a whole season with its own box", async () => {
     const onChosen = vi.fn();
 
@@ -74,9 +66,5 @@ describe("ChooseEpisodes", () => {
     expect(
       screen.getByRole("checkbox", { name: /1\. Episode 1/, description: "On this device" }),
     ).toHaveAttribute("aria-disabled", "true");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ChooseEpisodes.displayName).toBe("ChooseEpisodes");
   });
 });

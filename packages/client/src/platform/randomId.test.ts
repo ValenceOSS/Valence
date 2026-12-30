@@ -27,10 +27,6 @@ describe("randomId", () => {
     expect(randomId()).toMatch(UUID_V4);
   });
 
-  it("answers with a different one each time", () => {
-    expect(randomId()).not.toBe(randomId());
-  });
-
   it("answers where the page is not a secure context, which a plain LAN address is not", () => {
     withoutRandomUUID();
 

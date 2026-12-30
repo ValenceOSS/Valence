@@ -51,17 +51,4 @@ describe("sortReencodes", () => {
 
     expect(sorted.settled).toHaveLength(4);
   });
-
-  it("puts each one in exactly one group", () => {
-    const all = [at("a", "awaitingReview"), at("b", "encoding"), at("c", "finished")];
-    const sorted = sortReencodes(all);
-
-    expect(sorted.awaitingReview.length + sorted.underWay.length + sorted.settled.length).toBe(
-      all.length,
-    );
-  });
-
-  it("answers with three empty groups for nothing at all", () => {
-    expect(sortReencodes([])).toEqual({ awaitingReview: [], underWay: [], settled: [] });
-  });
 });

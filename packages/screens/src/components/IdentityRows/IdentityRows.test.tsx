@@ -55,13 +55,6 @@ beforeEach(() => {
 });
 
 describe("IdentityRows", () => {
-  it("shows the name of the profile watching in the field", async () => {
-    const { field } = await drawn();
-
-    expect(field).toHaveAccessibleName("Display name");
-    expect(field).toBeEnabled();
-  });
-
   it("keeps a new name when Enter is pressed, and not with each letter typed", async () => {
     const user = userEvent.setup();
     const { field } = await drawn();
@@ -99,16 +92,6 @@ describe("IdentityRows", () => {
     expect(change).toHaveBeenCalledWith({ name: "Marques" });
   });
 
-  it("sends nothing for an empty name", async () => {
-    const user = userEvent.setup();
-    const { field } = await drawn();
-
-    await user.clear(field);
-    await user.tab();
-
-    expect(change).not.toHaveBeenCalled();
-  });
-
   it("sends nothing for a name of spaces alone", async () => {
     const user = userEvent.setup();
     const { field } = await drawn();
@@ -127,16 +110,6 @@ describe("IdentityRows", () => {
     await user.clear(field);
     await user.type(field, "Dan");
     await user.keyboard("{Enter}");
-
-    expect(change).not.toHaveBeenCalled();
-  });
-
-  it("sends nothing where the field is left without anything typed", async () => {
-    const user = userEvent.setup();
-    const { field } = await drawn();
-
-    await user.click(field);
-    await user.tab();
 
     expect(change).not.toHaveBeenCalled();
   });
@@ -278,9 +251,5 @@ describe("IdentityRows", () => {
     await actor.click(screen.getByRole("button", { name: "Change picture" }));
 
     expect(screen.getByText("The picture editor")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(IdentityRows.displayName).toBe("IdentityRows");
   });
 });

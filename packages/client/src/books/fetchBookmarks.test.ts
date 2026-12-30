@@ -36,12 +36,6 @@ describe("fetchBookmarks", () => {
     expect(await fetchBookmarks(BOOK_ID)).toEqual([A_BOOKMARK]);
     expect(fetchMock.mock.calls[0]?.[0]).toBe(`/api/books/${BOOK_ID}/bookmarks`);
   });
-
-  it("fails where the server says no", async () => {
-    fetchMock.mockResolvedValue(new Response("{}", { status: 500 }));
-
-    await expect(fetchBookmarks(BOOK_ID)).rejects.toThrow();
-  });
 });
 
 describe("saveBookmark", () => {

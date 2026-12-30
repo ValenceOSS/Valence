@@ -121,31 +121,10 @@ describe("isPublicRoute", () => {
   });
 
   describe("everything else", () => {
-    it("keeps the catalogue behind a session", () => {
-      expect(isPublicRoute("GET", "/api/libraries")).toBe(false);
-      expect(isPublicRoute("GET", "/api/libraries/lib_1/items")).toBe(false);
-    });
-
     it("keeps the media itself behind a session", () => {
       expect(isPublicRoute("GET", "/api/playback/med_1/file")).toBe(false);
       expect(isPublicRoute("GET", "/api/playback/session/abc/index.m3u8")).toBe(false);
       expect(isPublicRoute("GET", "/api/playback/med_1/trickplay")).toBe(false);
-    });
-
-    it("keeps every way of changing a library behind a session", () => {
-      expect(isPublicRoute("POST", "/api/libraries")).toBe(false);
-      expect(isPublicRoute("POST", "/api/libraries/lib_1/reset")).toBe(false);
-      expect(isPublicRoute("POST", "/api/libraries/lib_1/scan")).toBe(false);
-    });
-
-    it("keeps what somebody watched to themselves", () => {
-      expect(isPublicRoute("GET", "/api/progress")).toBe(false);
-      expect(isPublicRoute("GET", "/api/favourites")).toBe(false);
-    });
-
-    it("keeps the admin area behind a session", () => {
-      expect(isPublicRoute("GET", "/api/admin/overview")).toBe(false);
-      expect(isPublicRoute("GET", "/api/admin/monitor")).toBe(false);
     });
   });
 

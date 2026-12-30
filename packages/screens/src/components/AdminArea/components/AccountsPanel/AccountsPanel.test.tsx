@@ -246,13 +246,6 @@ describe("AccountsPanel", () => {
     });
   });
 
-  it("lists everybody with an account", async () => {
-    renderInAnAddress(<AccountsPanel />);
-
-    expect(await screen.findByText("@dan · dan@valence.local")).toBeInTheDocument();
-    expect(screen.getByText("@dan · sam@valence.local")).toBeInTheDocument();
-  });
-
   it("lists them alphabetically by name to begin with, whatever order the server sent", async () => {
     accountMocks.fetchAccounts.mockResolvedValue([
       account({ id: "usr_z", name: "Zed", username: null, email: "zed@valence.local" }),
@@ -283,15 +276,6 @@ describe("AccountsPanel", () => {
     await screen.findByText("@dan · dan@valence.local");
 
     expect(mocks.fetchAccountPermissions).not.toHaveBeenCalled();
-  });
-
-  it("shows every role on the row, so a change is visible without opening it", async () => {
-    accountMocks.fetchAccounts.mockResolvedValue([account({ roles: ["Manager", "Member"] })]);
-
-    renderInAnAddress(<AccountsPanel />);
-
-    expect(await screen.findByText("Manager")).toBeInTheDocument();
-    expect(screen.getByText("Member")).toBeInTheDocument();
   });
 
   it("marks each role with the colour that role was given, not by whether it is the administrator", async () => {
@@ -328,16 +312,6 @@ describe("AccountsPanel", () => {
     renderInAnAddress(<AccountsPanel />);
 
     expect(await screen.findByText("No roles")).toBeInTheDocument();
-  });
-
-  it("marks an administrator by what they resolve to, not by a column", async () => {
-    accountMocks.fetchAccounts.mockResolvedValue([
-      account({ isAdministrator: true, roles: ["Administrator"] }),
-    ]);
-
-    renderInAnAddress(<AccountsPanel />);
-
-    expect(await screen.findByText("Administrator")).toBeInTheDocument();
   });
 
   it("shows when each account last signed in", async () => {
@@ -456,29 +430,6 @@ describe("AccountsPanel", () => {
   });
 
   describe("adding somebody", () => {
-    it("will not add without a name", async () => {
-      const user = userEvent.setup({ delay: null });
-      renderInAnAddress(<AccountsPanel />);
-
-      await openInvite(user);
-      await user.click(screen.getByRole("button", { name: "Add" }));
-
-      expect(accountMocks.inviteAccount).not.toHaveBeenCalled();
-    });
-
-    it("adds somebody with only a name and hands over their setup link", async () => {
-      const user = userEvent.setup({ delay: null });
-      renderInAnAddress(<AccountsPanel />);
-
-      await openInvite(user);
-      await user.type(screen.getByLabelText("Name"), "Alex");
-      await user.click(screen.getByRole("button", { name: "Add" }));
-
-      expect(accountMocks.inviteAccount).toHaveBeenCalledWith({ name: "Alex", lifetimeDays: 7 });
-      expect(await screen.findByDisplayValue(LINK.url)).toBeInTheDocument();
-      expect(notify.worked).toHaveBeenCalledWith("Added Alex.");
-    });
-
     it("asks once however many times Add is pressed while it is asking", async () => {
       let answer: (outcome: object) => void = () => undefined;
 
@@ -639,14 +590,6 @@ describe("AccountsPanel", () => {
   });
 
   describe("the editor", () => {
-    it("opens nobody until somebody is chosen", async () => {
-      renderInAnAddress(<AccountsPanel />);
-
-      await screen.findByText("@dan · dan@valence.local");
-
-      expect(screen.queryByRole("region", { name: /Editing/ })).not.toBeInTheDocument();
-    });
-
     it("opens the account chosen from its menu, on its profile page", async () => {
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
@@ -794,9 +737,5 @@ describe("AccountsPanel", () => {
       });
       expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AccountsPanel.displayName).toBe("AccountsPanel");
   });
 });

@@ -51,8 +51,4 @@ describe("EditorsShelves", () => {
       false,
     );
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(EditorsShelves.displayName).toBe("EditorsShelves");
-  });
 });

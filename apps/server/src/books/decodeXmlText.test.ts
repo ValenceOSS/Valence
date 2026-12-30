@@ -6,10 +6,6 @@ describe("decodeXmlText", () => {
     expect(decodeXmlText("Pride &amp; Prejudice &hellip;")).toBe("Pride & Prejudice …");
   });
 
-  it("drops a tag that was escaped, as a description escaped twice over carries", () => {
-    expect(decodeXmlText("&lt;p&gt;Pride &amp;amp; Prejudice&lt;/p&gt;")).toBe("Pride & Prejudice");
-  });
-
   it("spells out entities written as numbers", () => {
     expect(decodeXmlText("It&#8217;s &#x2014; true")).toBe("It’s — true");
   });

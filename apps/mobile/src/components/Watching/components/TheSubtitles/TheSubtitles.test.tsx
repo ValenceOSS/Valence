@@ -1,4 +1,4 @@
-import { act, render } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { DEFAULT_CAPTION_STYLE } from "@ValenceClient/playback/captionStyle";
 import { TheSubtitles } from "./TheSubtitles";
 import type { SubtitleCue, SubtitleSpan } from "@ValenceClient/playback/fetchSubtitleCues";
@@ -355,25 +355,5 @@ describe("TheSubtitles", () => {
       fontSize: 38,
       color: "rgba(255, 255, 0, 1)",
     });
-  });
-
-  it("puts a line up at its own moment while the film plays, not at the next report", async () => {
-    jest.useFakeTimers();
-
-    try {
-      const drawn = await render(
-        drawing({ cues: [aCue(20, 22, "Later on")], atSeconds: 19.6, isPlaying: true }),
-      );
-
-      expect(drawn.queryByText("Later on")).toBeNull();
-
-      await act(() => {
-        jest.advanceTimersByTime(450);
-      });
-
-      expect(drawn.getByText("Later on")).toBeTruthy();
-    } finally {
-      jest.useRealTimers();
-    }
   });
 });

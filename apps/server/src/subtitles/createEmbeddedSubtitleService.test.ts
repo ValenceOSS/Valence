@@ -98,10 +98,6 @@ describe("marksHearingImpaired", () => {
   it("does not read a mark into an ordinary track", () => {
     expect(marksHearingImpaired("English")).toBe(false);
   });
-
-  it("is untroubled by a track with no name", () => {
-    expect(marksHearingImpaired(null)).toBe(false);
-  });
 });
 
 describe("createEmbeddedSubtitleService", () => {

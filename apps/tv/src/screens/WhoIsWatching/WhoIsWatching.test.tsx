@@ -2,7 +2,6 @@ import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONT
 import { fireEvent, render, userEvent, waitFor } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { sessionQueries } from "@ValenceClient/query/sessionQueries";
-import { rememberServerAddress } from "@ValenceClient/session/serverAddress";
 import { WhoIsWatching } from "@ValenceTv/screens/WhoIsWatching/WhoIsWatching";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
@@ -189,13 +188,5 @@ describe("WhoIsWatching", () => {
     expect(drawn.getByText("Sign in with your phone")).toBeTruthy();
     expect(drawn.queryByText("Who’s watching?")).toBeNull();
     expect(await drawn.findByText("WDJB-MJHT")).toBeTruthy();
-  });
-
-  it("names the server at the foot of the screen", async () => {
-    rememberServerAddress("http://192.168.1.10:8420");
-
-    const drawn = await drawWhoIsWatching(aCacheHolding([JO]));
-
-    expect(drawn.getByText("© Valence · 192.168.1.10:8420")).toBeTruthy();
   });
 });

@@ -96,8 +96,4 @@ describe("ACardOrigins", () => {
     expect(drawn.getByText("Dune")).toBeTruthy();
     expect(seen.at(-1)).toBe(settled);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ACardOrigins.displayName).toBe("ACardOrigins");
-  });
 });

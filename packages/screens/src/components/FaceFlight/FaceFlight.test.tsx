@@ -64,12 +64,6 @@ afterEach(() => {
 });
 
 describe("FaceFlight", () => {
-  it("draws the face where it was on the way in", () => {
-    const { container } = render(<FaceFlight profile={PROFILE} at={AT} onLanded={vi.fn()} />);
-
-    expect(container.firstElementChild).toHaveStyle({ left: "100px", top: "200px" });
-  });
-
   it("lifts and rounds the face, then springs it into the place the bar drew", async () => {
     const place = document.createElement("span");
 
@@ -131,9 +125,5 @@ describe("FaceFlight", () => {
 
     expect(onLanded).toHaveBeenCalled();
     expect(motion.moves).toEqual([]);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FaceFlight.displayName).toBe("FaceFlight");
   });
 });

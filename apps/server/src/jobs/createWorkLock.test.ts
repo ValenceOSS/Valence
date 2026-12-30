@@ -62,12 +62,6 @@ describe("createWorkLock", () => {
     await a;
   });
 
-  it("reports what the work returned", async () => {
-    const lock = createWorkLock();
-
-    await expect(lock.run("library-1", () => Promise.resolve(42))).resolves.toBe(42);
-  });
-
   it("reports a failure to the caller that asked for it", async () => {
     const lock = createWorkLock();
 

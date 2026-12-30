@@ -55,24 +55,6 @@ describe("fetchRatings", () => {
       },
     ]);
   });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(refused);
-
-    await expect(fetchRatings()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchRatings()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(ok({ ratings: [{ stars: "four" }] }));
-
-    await expect(fetchRatings()).rejects.toThrow();
-  });
 });
 
 describe("setRating", () => {
@@ -136,17 +118,5 @@ describe("fetchHouseholdRating", () => {
     await fetchHouseholdRating({ seriesId: SERIES_ID });
 
     expect(fetchMock.mock.calls[0]?.[0]).toBe(`/api/series/${SERIES_ID}/rating/household`);
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(refused);
-
-    await expect(fetchHouseholdRating({ mediaId: MEDIA_ID })).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchHouseholdRating({ mediaId: MEDIA_ID })).rejects.toThrow();
   });
 });

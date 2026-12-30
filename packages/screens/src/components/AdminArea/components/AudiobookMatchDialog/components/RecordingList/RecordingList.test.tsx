@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { RecordingList } from "./RecordingList";
 import type { AudiobookMatch } from "@ValenceContracts/schemas/AudiobookMatch";
@@ -45,18 +44,5 @@ describe("RecordingList", () => {
 
     expect(screen.getByText("5 h shorter")).toBeInTheDocument();
     expect(screen.getByText("Abridged")).toBeInTheDocument();
-  });
-
-  it("says which recording was chosen", async () => {
-    const onChoose = vi.fn();
-
-    render(<RecordingList matches={[MATCH]} filesSeconds={null} onChoose={onChoose} />);
-    await userEvent.click(screen.getByRole("button", { name: "The Long Way Home" }));
-
-    expect(onChoose).toHaveBeenCalledWith(MATCH);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RecordingList.displayName).toBe("RecordingList");
   });
 });

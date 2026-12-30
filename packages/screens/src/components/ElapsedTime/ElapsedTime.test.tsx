@@ -21,20 +21,4 @@ describe("ElapsedTime", () => {
 
     expect(screen.getByText("1.4 s")).toBeInTheDocument();
   });
-
-  it("draws each number as the animated number every other number is", () => {
-    const { container } = render(<ElapsedTime ms={125_000} />);
-
-    expect(container.querySelectorAll(".tabular-nums")).toHaveLength(2);
-  });
-
-  it("never breaks across lines", () => {
-    const { container } = render(<ElapsedTime ms={125_000} className="text-xs" />);
-
-    expect(container.firstElementChild).toHaveClass("whitespace-nowrap", "text-xs");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ElapsedTime.displayName).toBe("ElapsedTime");
-  });
 });

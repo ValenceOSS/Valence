@@ -53,27 +53,11 @@ describe("fetchCorrections", () => {
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/admin/books/matches?q=red+rising");
   });
 
-  it("says it could not search where the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(searchBookMatches("red rising")).resolves.toEqual({
-      problem: "Couldn’t search. Try again.",
-    });
-  });
-
   it("searches for what an album really is", async () => {
     answerWith({ matches: [ALBUM] });
 
     await expect(searchAlbumMatches("black parade")).resolves.toEqual([ALBUM]);
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/admin/music/albums/matches?q=black+parade");
-  });
-
-  it("says it could not search where the answer is not a list of albums", async () => {
-    answerWith({ nothing: true });
-
-    await expect(searchAlbumMatches("black parade")).resolves.toEqual({
-      problem: "Couldn’t search. Try again.",
-    });
   });
 
   it("corrects a book and says nothing went wrong", async () => {
@@ -114,21 +98,9 @@ describe("fetchCorrections", () => {
     );
   });
 
-  it("passes on the server's reason for refusing", async () => {
-    answerWith({ error: "That book is not in the library." }, false);
-
-    await expect(correctBook("b1", 123)).resolves.toBe("That book is not in the library.");
-  });
-
   it("says it could not be changed where the refusal cannot be read", async () => {
     answerWith("no", false);
 
     await expect(forgetBookCorrection("b1")).resolves.toBe("Couldn’t save the change. Try again.");
-  });
-
-  it("says the server could not be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(correctBook("b1", 123)).resolves.toBe("Couldn’t reach the server.");
   });
 });

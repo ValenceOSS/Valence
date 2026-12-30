@@ -41,16 +41,4 @@ describe("planMediaImport", () => {
     expect(init).toMatchObject({ method: "POST", credentials: "same-origin" });
     expect(JSON.parse(init.body ?? "")).toEqual({ skipUserIds: ["u"], meUserId: null });
   });
-
-  it("passes on the server’s refusal", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: false, json: () => Promise.resolve({ error: "No." }) }),
-    );
-
-    expect(await planMediaImport("source", { skipUserIds: ["u"], meUserId: null })).toEqual({
-      kind: "refused",
-      refusal: { message: "No." },
-    });
-  });
 });

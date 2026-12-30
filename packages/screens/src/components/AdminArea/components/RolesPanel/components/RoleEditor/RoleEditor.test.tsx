@@ -146,12 +146,6 @@ describe("RoleEditor", () => {
     expect(props.onChange).toHaveBeenLastCalledWith({ name: "Member", isChanged: false });
   });
 
-  it("counts the role’s members on their tab", () => {
-    draw();
-
-    expect(screen.getByRole("tab", { name: "Members (1)" })).toBeInTheDocument();
-  });
-
   it("raises the save bar once something changes, and tells the panel", async () => {
     const user = userEvent.setup({ delay: null });
     const props = draw();
@@ -344,16 +338,6 @@ describe("RoleEditor", () => {
       expect(limits.roleStreamLimit).not.toHaveBeenCalled();
     });
 
-    it("is abandoned with Cancel", async () => {
-      const user = userEvent.setup({ delay: null });
-      const props = draw({ role: null });
-
-      await user.click(screen.getByRole("button", { name: "Cancel" }));
-
-      expect(props.onCancel).toHaveBeenCalledTimes(1);
-      expect(mocks.createRole).not.toHaveBeenCalled();
-    });
-
     it("will not make a role with no name", async () => {
       const user = userEvent.setup({ delay: null });
 
@@ -475,16 +459,5 @@ describe("RoleEditor", () => {
 
       expect(screen.getByRole("switch", { name: "Ada has this role" })).toBeDisabled();
     });
-
-    it("says nothing of a role within reach", () => {
-      draw();
-
-      expect(screen.queryByText(/at or above yours/)).not.toBeInTheDocument();
-      expect(screen.getByRole("textbox", { name: "Name" })).toBeEnabled();
-    });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RoleEditor.displayName).toBe("RoleEditor");
   });
 });

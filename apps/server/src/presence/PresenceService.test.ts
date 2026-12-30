@@ -66,12 +66,6 @@ describe("createPresenceService", () => {
     expect(presence.healthAgeOf("tab-1")).toBeNull();
   });
 
-  it("lists nobody before anyone connects", () => {
-    const presence = createPresenceService();
-
-    expect(presence.list()).toEqual([]);
-  });
-
   it("lists a tab as soon as it connects, watching nothing", () => {
     const presence = createPresenceService();
 

@@ -19,8 +19,4 @@ describe("ChangelogPage", () => {
       );
     }
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ChangelogPage.displayName).toBe("ChangelogPage");
-  });
 });

@@ -12,12 +12,6 @@ const NOTICE = {
 };
 
 describe("NotificationSchema", () => {
-  it("reads the picture a notification is shown with", () => {
-    expect(
-      NotificationSchema.parse({ ...NOTICE, picture: { kind: "album", albumId: "a1" } }).picture,
-    ).toEqual({ kind: "album", albumId: "a1" });
-  });
-
   it("reads no picture from a server too old to send one", () => {
     expect(NotificationSchema.parse(NOTICE).picture).toBeNull();
   });

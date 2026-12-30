@@ -19,12 +19,6 @@ describe("readPreviewState", () => {
     await expect(readPreviewState("/api/media/1/preview")).resolves.toBe("ready");
   });
 
-  it("reads a whole clip as ready", async () => {
-    respondWith(200);
-
-    await expect(readPreviewState("/api/media/1/preview")).resolves.toBe("ready");
-  });
-
   it("keeps a clip being made apart from one that is not coming", async () => {
     respondWith(202);
 

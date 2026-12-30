@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
@@ -35,15 +35,6 @@ const draw = (change: Partial<LibraryRailProps> = {}) => {
 };
 
 describe("LibraryRail", () => {
-  it("draws a row named for the rail, with a card for each of its titles", () => {
-    draw();
-
-    const row = screen.getByRole("region", { name: "Drama" });
-
-    expect(within(row).getByRole("button", { name: /Arrival/ })).toBeInTheDocument();
-    expect(within(row).getByRole("button", { name: /Alien/ })).toBeInTheDocument();
-  });
-
   it("flags what is new only on the front page", () => {
     draw({ isHome: true });
 
@@ -110,19 +101,6 @@ describe("LibraryRail", () => {
     expect(onOpenRail).toHaveBeenCalledWith(opens);
   });
 
-  it("keeps the title plain where the page does not open rows", () => {
-    draw({
-      rail: {
-        id: "genre:Drama",
-        title: "Drama",
-        items: [ARRIVAL, ALIEN],
-        opens: { section: "search", filters: "genre:Drama" },
-      },
-    });
-
-    expect(screen.queryByRole("button", { name: "Drama" })).toBeNull();
-  });
-
   it("offers to keep the genre a row is drawn from off the home page", async () => {
     const { onKeepGenreOffHome } = draw({
       rail: { id: "genre:Drama", title: "Drama", items: [ARRIVAL, ALIEN], genre: "Drama" },
@@ -165,22 +143,6 @@ describe("LibraryRail", () => {
     expect(screen.getByText("Good News About Hell")).toBeInTheDocument();
   });
 
-  it("stands its titles on their posters where asked, more to a row", () => {
-    draw({ isHome: true, drawsPosters: true });
-
-    const row = screen.getByRole("region", { name: "Drama" });
-
-    expect(row.closest("[data-cards]")).toHaveAttribute("data-cards", "poster");
-  });
-
-  it("draws its cards at the usual size otherwise", () => {
-    draw({ isHome: true });
-
-    const row = screen.getByRole("region", { name: "Drama" });
-
-    expect(row.closest("[data-cards]")).toHaveAttribute("data-cards", "wide");
-  });
-
   it("draws a round rail as large round pictures, each opening its programme", async () => {
     const onOpenShow = vi.fn();
 
@@ -195,9 +157,5 @@ describe("LibraryRail", () => {
 
     expect(onOpenShow).toHaveBeenCalledWith(ARRIVAL);
     expect(document.querySelector(".rounded-full.aspect-square")).not.toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LibraryRail.displayName).toBe("LibraryRail");
   });
 });

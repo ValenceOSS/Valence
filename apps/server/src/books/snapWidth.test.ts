@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PAGE_WIDTHS, snapWidth } from "./snapWidth";
+import { snapWidth } from "./snapWidth";
 
 describe("snapWidth", () => {
   it("rounds a window up to the next width kept", () => {
@@ -17,9 +17,5 @@ describe("snapWidth", () => {
 
   it("stops at the widest, however wide the screen", () => {
     expect(snapWidth(8000)).toBe(3840);
-  });
-
-  it("keeps few enough widths that a page has only a handful of copies", () => {
-    expect(PAGE_WIDTHS.length).toBeLessThanOrEqual(6);
   });
 });

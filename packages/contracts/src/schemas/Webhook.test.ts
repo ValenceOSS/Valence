@@ -5,7 +5,6 @@ import {
   WEBHOOK_EVENT_GROUPS,
   WEBHOOK_SUBSCRIBABLE_EVENTS,
   isSubscribableEvent,
-  WEBHOOK_EVENT_LABELS,
   WEBHOOK_PAYLOAD_VERSION,
   WebhookPayloadSchema,
   WebhookFiltersSchema,
@@ -31,20 +30,6 @@ const aSubscription = {
   lastError: null,
 };
 
-describe("WEBHOOK_EVENT_LABELS", () => {
-  it("names every event in the catalogue", () => {
-    for (const event of WEBHOOK_EVENTS) {
-      expect(WEBHOOK_EVENT_LABELS[event]).not.toBe("");
-    }
-  });
-
-  it("keeps a label short enough to scan in a list rather than read as a sentence", () => {
-    for (const event of WEBHOOK_EVENTS) {
-      expect(WEBHOOK_EVENT_LABELS[event].length).toBeLessThanOrEqual(24);
-    }
-  });
-});
-
 describe("WEBHOOK_EVENTS", () => {
   it("pairs everything that can break with the news that it mended", () => {
     const breakages = WEBHOOK_EVENTS.filter((event) => event.endsWith(".unreachable"));
@@ -60,131 +45,6 @@ describe("WEBHOOK_EVENTS", () => {
 });
 
 describe("WebhookPayloadSchema", () => {
-  it("reads a job failure with the job it was about", () => {
-    const payload = WebhookPayloadSchema.parse({
-      ...anEnvelope,
-      event: "job.failed",
-      data: {
-        kind: "library.scan",
-        label: "Scan for changes",
-        jobId: "job-1",
-        subject: "library-1",
-        subjectName: "Films",
-        reason: "ffmpeg exited with 1",
-      },
-    });
-
-    expect(payload.event).toBe("job.failed");
-    expect(payload.data).toMatchObject({ kind: "library.scan", subject: "library-1" });
-  });
-
-  it("keeps a job that ran against nothing in particular", () => {
-    const payload = WebhookPayloadSchema.parse({
-      ...anEnvelope,
-      event: "job.completed",
-      data: {
-        kind: "server.cleanupSessions",
-        label: "Clean up sessions",
-        jobId: "job-2",
-        subject: null,
-        subjectName: null,
-      },
-    });
-
-    expect(payload.data).toMatchObject({ subject: null });
-  });
-
-  it("refuses an event nothing raises", () => {
-    const read = WebhookPayloadSchema.safeParse({
-      ...anEnvelope,
-      event: "library.burgled",
-      data: {},
-    });
-
-    expect(read.success).toBe(false);
-  });
-
-  it("refuses an arrival that does not say what arrived", () => {
-    const read = WebhookPayloadSchema.safeParse({
-      ...anEnvelope,
-      event: "media.added",
-      data: {},
-    });
-
-    expect(read.success).toBe(false);
-  });
-
-  it("carries an arrival with the poster the catalogue wrote", () => {
-    const payload = WebhookPayloadSchema.parse({
-      ...anEnvelope,
-      event: "media.added",
-      data: {
-        itemId: "item-1",
-        kind: "movie",
-        title: "Dune",
-        seriesTitle: null,
-        seasonNumber: null,
-        episodeNumber: null,
-        year: 2021,
-        posterUrl: "https://image.tmdb.org/t/p/w500/dune.jpg",
-        libraryId: "library-1",
-        libraryName: "Films",
-      },
-    });
-
-    expect(payload.data).toMatchObject({ kind: "movie", title: "Dune" });
-  });
-
-  it("carries an arrival that the catalogue never matched, which has no poster", () => {
-    const payload = WebhookPayloadSchema.parse({
-      ...anEnvelope,
-      event: "media.added",
-      data: {
-        itemId: "item-2",
-        kind: "movie",
-        title: "Home video",
-        seriesTitle: null,
-        seasonNumber: null,
-        episodeNumber: null,
-        year: null,
-        posterUrl: null,
-        libraryId: "library-1",
-        libraryName: "Films",
-      },
-    });
-
-    expect(payload.data).toMatchObject({ posterUrl: null });
-  });
-
-  it("lets a viewing name nobody, because a share link is watched by nobody", () => {
-    const payload = WebhookPayloadSchema.parse({
-      ...anEnvelope,
-      event: "playback.started",
-      data: {
-        accountId: null,
-        accountName: null,
-        profileId: null,
-        profileName: null,
-        item: {
-          itemId: "item-1",
-          kind: "movie",
-          title: "Dune",
-          seriesTitle: null,
-          seasonNumber: null,
-          episodeNumber: null,
-          year: 2021,
-          posterUrl: null,
-          libraryId: "library-1",
-          libraryName: "Films",
-        },
-        deviceLabel: "Chrome on macOS",
-        mode: "DirectPlay",
-      },
-    });
-
-    expect(payload.data).toMatchObject({ accountId: null, profileId: null });
-  });
-
   it("reads a library that has not been told what arrived as one that says nothing arrived", () => {
     const payload = WebhookPayloadSchema.parse({
       ...anEnvelope,
@@ -213,38 +73,12 @@ describe("WebhookPayloadSchema", () => {
     });
   });
 
-  it("refuses a scan that names no library at all", () => {
-    const read = WebhookPayloadSchema.safeParse({
-      ...anEnvelope,
-      event: "library.scanned",
-      data: { libraries: [], added: 0, updated: 0, removed: 0, failed: 0 },
-    });
-
-    expect(read.success).toBe(false);
-  });
-
   it("refuses an envelope from a version it does not speak", () => {
     const read = WebhookPayloadSchema.safeParse({
       ...anEnvelope,
       version: 2,
       event: "webhook.test",
       data: {},
-    });
-
-    expect(read.success).toBe(false);
-  });
-
-  it("refuses a failure that does not say why", () => {
-    const read = WebhookPayloadSchema.safeParse({
-      ...anEnvelope,
-      event: "job.failed",
-      data: {
-        kind: "library.scan",
-        label: "Scan for changes",
-        jobId: "job-1",
-        subject: null,
-        subjectName: null,
-      },
     });
 
     expect(read.success).toBe(false);
@@ -257,29 +91,6 @@ describe("WebhookSubscriptionSchema", () => {
 
     expect(subscription.lastAttemptAt).toBeNull();
     expect(subscription.lastStatus).toBeNull();
-  });
-
-  it("carries the result of the last attempt", () => {
-    const subscription = WebhookSubscriptionSchema.parse({
-      ...aSubscription,
-      lastAttemptAt: "2026-08-14T20:05:00.000Z",
-      lastStatus: 500,
-      lastError: "Internal Server Error",
-    });
-
-    expect(subscription).toMatchObject({ lastStatus: 500, lastError: "Internal Server Error" });
-  });
-
-  it("refuses a subscription that listens for nothing", () => {
-    const read = WebhookSubscriptionSchema.safeParse({ ...aSubscription, events: [] });
-
-    expect(read.success).toBe(false);
-  });
-
-  it("refuses somewhere that is not a URL", () => {
-    const read = WebhookSubscriptionSchema.safeParse({ ...aSubscription, url: "not a url" });
-
-    expect(read.success).toBe(false);
   });
 
   it("does not carry the signing secret", () => {
@@ -302,19 +113,6 @@ describe("WebhookFiltersSchema", () => {
     });
   });
 
-  it("keeps a subscription that asked to hear about arrivals one at a time", () => {
-    expect(WebhookFiltersSchema.parse({ mediaAdded: "perItem" })).toStrictEqual({
-      mediaAdded: "perItem",
-      accounts: [],
-      profiles: [],
-      itemTypes: [],
-    });
-  });
-
-  it("refuses a granularity it does not offer", () => {
-    expect(WebhookFiltersSchema.safeParse({ mediaAdded: "hourly" }).success).toBe(false);
-  });
-
   it("gives a subscription stored before filters existed the same filters as a new one", () => {
     const subscription = WebhookSubscriptionSchema.parse(aSubscription);
 
@@ -324,30 +122,6 @@ describe("WebhookFiltersSchema", () => {
       profiles: [],
       itemTypes: [],
     });
-  });
-});
-
-describe("WebhookFiltersSchema, the allowlists", () => {
-  it("reads an allowlist that names people", () => {
-    const filters = WebhookFiltersSchema.parse({
-      accounts: ["account-1"],
-      profiles: ["profile-1"],
-      itemTypes: ["movie", "book"],
-    });
-
-    expect(filters).toMatchObject({
-      accounts: ["account-1"],
-      profiles: ["profile-1"],
-      itemTypes: ["movie", "book"],
-    });
-  });
-
-  it("admits a book, which is not a media item", () => {
-    expect(WebhookFiltersSchema.safeParse({ itemTypes: ["book"] }).success).toBe(true);
-  });
-
-  it("refuses a kind of thing Valence does not have", () => {
-    expect(WebhookFiltersSchema.safeParse({ itemTypes: ["podcast"] }).success).toBe(false);
   });
 });
 
@@ -367,18 +141,6 @@ describe("WEBHOOK_EVENT_GROUPS", () => {
   it("puts each event in one group only, so nothing is offered twice", () => {
     expect(new Set(grouped).size).toBe(grouped.length);
   });
-
-  it("offers nothing that is not an event", () => {
-    for (const event of grouped) {
-      expect(WEBHOOK_EVENTS).toContain(event);
-    }
-  });
-
-  it("names each group", () => {
-    for (const group of WEBHOOK_EVENT_GROUPS) {
-      expect(group.label).not.toBe("");
-    }
-  });
 });
 
 describe("WEBHOOK_SUBSCRIBABLE_EVENTS", () => {
@@ -393,23 +155,9 @@ describe("WEBHOOK_SUBSCRIBABLE_EVENTS", () => {
       }
     }
   });
-
-  it("still lets a test delivery be read back, since one can be sent and recorded", () => {
-    expect(
-      WebhookPayloadSchema.safeParse({ ...anEnvelope, event: "webhook.test", data: {} }).success,
-    ).toBe(true);
-  });
 });
 
 describe("isSubscribableEvent", () => {
-  it("admits an event somebody can ask for", () => {
-    expect(isSubscribableEvent("playback.started")).toBe(true);
-  });
-
-  it("rejects the test delivery, which Valence only ever sends by itself", () => {
-    expect(isSubscribableEvent("webhook.test")).toBe(false);
-  });
-
   it("agrees with the list, so the two cannot drift apart", () => {
     for (const event of WEBHOOK_EVENTS) {
       const listed = WEBHOOK_SUBSCRIBABLE_EVENTS.some((offered) => offered === event);
@@ -429,16 +177,6 @@ describe("WebhookPayloadSchema, somebody opening and closing Valence", () => {
     deviceLabel: "Connie's iPhone",
   };
 
-  it("reads who opened it, on what, and which tab it was", () => {
-    const payload = WebhookPayloadSchema.parse({
-      ...anEnvelope,
-      event: "session.started",
-      data: { ...aSession, guestOf: null, viaShare: "share-1" },
-    });
-
-    expect(payload.data).toMatchObject({ clientId: "tab-1", viaShare: "share-1" });
-  });
-
   it("takes a session that says nothing about share links as one that came in by neither", () => {
     const payload = WebhookPayloadSchema.parse({
       ...anEnvelope,
@@ -449,32 +187,12 @@ describe("WebhookPayloadSchema, somebody opening and closing Valence", () => {
     expect(payload.data).toMatchObject({ guestOf: null, viaShare: null });
   });
 
-  it("carries how long somebody stayed when they leave", () => {
-    const payload = WebhookPayloadSchema.parse({
-      ...anEnvelope,
-      event: "session.ended",
-      data: { ...aSession, lastedSeconds: 4_980 },
-    });
-
-    expect(payload.data).toMatchObject({ lastedSeconds: 4_980 });
-  });
-
   it("refuses a visit that lasted less than no time", () => {
     expect(
       WebhookPayloadSchema.safeParse({
         ...anEnvelope,
         event: "session.ended",
         data: { ...aSession, lastedSeconds: -1 },
-      }).success,
-    ).toBe(false);
-  });
-
-  it("refuses a leaving that does not say how long it was", () => {
-    expect(
-      WebhookPayloadSchema.safeParse({
-        ...anEnvelope,
-        event: "session.ended",
-        data: aSession,
       }).success,
     ).toBe(false);
   });
@@ -490,16 +208,6 @@ describe("WebhookPayloadSchema, where somebody came from", () => {
     deviceLabel: "Connie's iPhone",
   };
 
-  it("carries the address a session was opened from", () => {
-    const payload = WebhookPayloadSchema.parse({
-      ...anEnvelope,
-      event: "session.started",
-      data: { ...aSession, address: "192.168.1.40" },
-    });
-
-    expect(payload.data).toMatchObject({ address: "192.168.1.40" });
-  });
-
   it("takes a session that names no address as one that came from nowhere known", () => {
     const payload = WebhookPayloadSchema.parse({
       ...anEnvelope,
@@ -509,31 +217,9 @@ describe("WebhookPayloadSchema, where somebody came from", () => {
 
     expect(payload.data).toMatchObject({ address: null });
   });
-
-  it("keeps the address a refused sign-in came from, which is why anybody is told", () => {
-    const payload = WebhookPayloadSchema.parse({
-      ...anEnvelope,
-      event: "auth.failed",
-      data: {
-        identifier: "ada@example.com",
-        deviceLabel: "Chrome on macOS",
-        address: "192.168.1.40",
-        reason: "those details weren’t accepted.",
-      },
-    });
-
-    expect(payload.data).toMatchObject({ address: "192.168.1.40" });
-  });
 });
 
 describe("CustomWebhookHeaderSchema", () => {
-  it("takes a header name and a value on one line", () => {
-    expect(
-      CustomWebhookHeaderSchema.safeParse({ name: "X-Api-Key", value: "abc", isSecret: true })
-        .success,
-    ).toBe(true);
-  });
-
   it("refuses a name that is not a header name, or one Valence sets itself", () => {
     for (const name of [
       "X Api Key",

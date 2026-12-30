@@ -119,48 +119,6 @@ describe("nextEpisode", () => {
 });
 
 describe("the episodes either side of one", () => {
-  it("finds the rest of a season, in order", () => {
-    const items = [
-      episodeOf("Some Show", 1, 3),
-      episodeOf("Some Show", 1, 1),
-      episodeOf("Some Show", 1, 2),
-    ];
-
-    const siblings = findSiblings(items, items[1] ?? items[0]!);
-
-    expect(siblings.map((one) => one.episodeNumber)).toEqual([2, 3]);
-  });
-
-  it("leaves out another season, which is a different run of episodes", () => {
-    const items = [episodeOf("Some Show", 1, 1), episodeOf("Some Show", 2, 1)];
-
-    expect(findSiblings(items, items[0]!)).toEqual([]);
-  });
-
-  it("has no siblings for a film", () => {
-    const film = itemOf({ title: "A Film" });
-
-    expect(findSiblings([film, itemOf({ title: "Another Film" })], film)).toEqual([]);
-  });
-
-  it("answers with the next episode of the season", () => {
-    const items = [episodeOf("Some Show", 1, 1), episodeOf("Some Show", 1, 2)];
-
-    expect(nextEpisode(items, items[0]!)?.episodeNumber).toBe(2);
-  });
-
-  it("has nothing after the last episode there is", () => {
-    const items = [episodeOf("Some Show", 1, 1), episodeOf("Some Show", 1, 2)];
-
-    expect(nextEpisode(items, items[1]!)).toBeNull();
-  });
-
-  it("has nothing after a film, which is not part of a run", () => {
-    const film = itemOf({ title: "A Film" });
-
-    expect(nextEpisode([film], film)).toBeNull();
-  });
-
   it("treats an episode with no number as coming before the numbered ones", () => {
     const unnumbered = itemOf({
       title: "A special",

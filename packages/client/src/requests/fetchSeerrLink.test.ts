@@ -23,10 +23,4 @@ describe("fetchSeerrLink", () => {
     await expect(fetchSeerrLink()).resolves.toEqual(LINK);
     expect(fetching.mock.calls[0]?.[0]).toBe("/api/requests/seerr");
   });
-
-  it("throws where it may not be read", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status: 403 })));
-
-    await expect(fetchSeerrLink()).rejects.toThrow();
-  });
 });

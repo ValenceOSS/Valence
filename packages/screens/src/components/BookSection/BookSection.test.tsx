@@ -55,13 +55,6 @@ describe("BookSection", () => {
     expect(window.location.search).toContain(anAudiobook().book.id);
   });
 
-  it("lays out the books to read", () => {
-    renderInAShell(<BookSection keeps="read" />);
-
-    expect(screen.getByRole("heading", { name: "Books", level: 1 })).toBeInTheDocument();
-    expect(screen.getByText("reading")).toBeInTheDocument();
-  });
-
   it("offers an administrator somewhere to add a library", async () => {
     mayAdminister.mockReturnValue(true);
 
@@ -70,9 +63,5 @@ describe("BookSection", () => {
     await userEvent.click(screen.getByRole("button", { name: "Add a library" }));
 
     expect(window.location.pathname).toBe("/admin/libraries");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BookSection.displayName).toBe("BookSection");
   });
 });

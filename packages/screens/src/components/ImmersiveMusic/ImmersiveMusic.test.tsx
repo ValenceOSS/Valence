@@ -29,12 +29,6 @@ afterEach(() => {
 const playing = () => aFakeMusicPlayer({ current: TRACK, isPlaying: true, positionSeconds: 6 });
 
 describe("ImmersiveMusic", () => {
-  it("draws nothing until it is opened", () => {
-    renderInAnAddress(<ImmersiveMusic player={playing().player} />);
-
-    expect(screen.queryByRole("region", { name: "Track 1, immersive" })).not.toBeInTheDocument();
-  });
-
   it("fills the screen with the song and its words, the line being sung marked", async () => {
     renderInAnAddress(<ImmersiveMusic player={playing().player} />);
 
@@ -164,9 +158,5 @@ describe("ImmersiveMusic", () => {
     });
 
     expect(await screen.findByRole("heading", { name: "Track 2" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ImmersiveMusic.displayName).toBe("ImmersiveMusic");
   });
 });

@@ -55,12 +55,6 @@ beforeEach(() => {
 });
 
 describe("HomePage", () => {
-  it("opens with a hero", () => {
-    renderInAShell(<HomePage />);
-
-    expect(drawn.props?.hasHero).toBe(true);
-  });
-
   it("lights the page from what the hero is showing", () => {
     const lit = renderHook(() => useHomeLights());
 

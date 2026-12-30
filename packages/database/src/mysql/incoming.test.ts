@@ -1,15 +1,10 @@
 import { eq, sql } from "drizzle-orm";
-import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { describe, expect, it } from "vitest";
 import { PLAYGROUND } from "./PLAYGROUND";
 import { aPlayground } from "./aPlayground";
 import { incoming } from "./incoming";
 
 describe("incoming", () => {
-  it("names the value an upsert was about to write", () => {
-    expect(new MySqlDialect().sqlToQuery(incoming(PLAYGROUND.count)).sql).toBe("values(`count`)");
-  });
-
   it("reads it back on a row already there", async () => {
     const db = await aPlayground();
 

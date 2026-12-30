@@ -40,8 +40,4 @@ describe("MarkedWords", () => {
 
     expect(drawn.getByText("the butler")).not.toHaveStyle({ color: "transparent" });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MarkedWords.displayName).toBe("MarkedWords");
-  });
 });

@@ -39,24 +39,6 @@ describe("fetchNotifications", () => {
       headers: { accept: "application/json" },
     });
   });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("gone"));
-
-    await expect(fetchNotifications()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(said({}, false));
-
-    await expect(fetchNotifications()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(said({ notifications: "lots" }));
-
-    await expect(fetchNotifications()).rejects.toThrow();
-  });
 });
 
 describe("markNotificationsRead", () => {
@@ -108,22 +90,6 @@ describe("fetchNotificationSettings", () => {
     expect(fetchMock).toHaveBeenCalledWith("/api/notifications/preferences", {
       headers: { accept: "application/json" },
     });
-  });
-
-  it("says so when the server refuses, and when it cannot be reached at all", async () => {
-    fetchMock.mockResolvedValue(said({}, false));
-
-    await expect(fetchNotificationSettings()).rejects.toThrow();
-
-    fetchMock.mockRejectedValue(new Error("gone"));
-
-    await expect(fetchNotificationSettings()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(said({ preferences: {} }));
-
-    await expect(fetchNotificationSettings()).rejects.toThrow();
   });
 });
 

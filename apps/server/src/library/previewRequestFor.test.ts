@@ -38,12 +38,6 @@ describe("the request that addresses a preview clip", () => {
     expect(previewRequestFor(subject, 0, "fra", "high")).toMatchObject({ audioStreamIndex: 0 });
   });
 
-  it("addresses the same clip twice for the same inputs", () => {
-    expect(previewRequestFor(subject, 2, "deu", "high")).toEqual(
-      previewRequestFor(subject, 2, "deu", "high"),
-    );
-  });
-
   it("addresses a different clip once the generation moves", () => {
     expect(previewRequestFor(subject, 2, "deu", "high")).not.toEqual(
       previewRequestFor(subject, 3, "deu", "high"),

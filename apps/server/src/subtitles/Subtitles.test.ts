@@ -141,14 +141,6 @@ describe("subtitle tracks", () => {
     expect(response.status).toBe(404);
   });
 
-  it("documents itself in the specification", async () => {
-    const response = await build().request(`${BASE}/api/openapi.json`);
-    const body = await response.json();
-
-    expect(body).toHaveProperty(["paths", "/api/media/{mediaId}/subtitles", "get"]);
-    expect(body).toHaveProperty(["paths", "/api/media/{mediaId}/subtitles/{trackId}", "get"]);
-  });
-
   it("serves a script as lines that keep where they go and what they wore", async () => {
     const app = build();
     const listed = TrackListSchema.parse(

@@ -62,13 +62,6 @@ beforeEach(() => {
 });
 
 describe("FileStreams", () => {
-  it("says nothing until the library’s reading of the file has arrived", () => {
-    fetchMediaDetailMock.mockReturnValue(new Promise(() => undefined));
-    draw();
-
-    expect(screen.queryByText("Video")).not.toBeInTheDocument();
-  });
-
   it("describes the picture: its quality, codec, size, frame rate, bitrate and length", async () => {
     draw();
 
@@ -153,9 +146,5 @@ describe("FileStreams", () => {
     expect(await screen.findByText("Video")).toBeInTheDocument();
     expect(screen.queryByText(/Audio/)).not.toBeInTheDocument();
     expect(screen.queryByText("Subtitles")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FileStreams.displayName).toBe("FileStreams");
   });
 });

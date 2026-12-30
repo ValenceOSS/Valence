@@ -28,27 +28,6 @@ const draw = (change: Partial<PlayerControlsProps> = {}) => {
 };
 
 describe("PlayerControls", () => {
-  it("shows what is playing, its year, its age rating and the episode", async () => {
-    const drawn = await draw().drawn;
-
-    expect(drawn.getByText("Severance 2022")).toBeTruthy();
-    expect(drawn.getByText(/2022/u)).toBeTruthy();
-    expect(drawn.getByText("K-16")).toBeTruthy();
-    expect(drawn.getByText("S1: E2 · Half Loop")).toBeTruthy();
-  });
-
-  it("says quietly how much screen time is left while it is counted", async () => {
-    const drawn = await draw({ screenTimeNote: "12 min of screen time left" }).drawn;
-
-    expect(drawn.getByText("12 min of screen time left")).toBeTruthy();
-  });
-
-  it("says nothing of screen time where it is not counted", async () => {
-    const drawn = await draw().drawn;
-
-    expect(drawn.queryByText(/screen time/u)).toBeNull();
-  });
-
   it("leaves out what it does not know", async () => {
     const drawn = await draw({ year: null, rating: null, subtitle: null }).drawn;
 
@@ -69,36 +48,6 @@ describe("PlayerControls", () => {
     const paused = await draw({ isPlaying: false }).drawn;
 
     expect(paused.getByRole("button", { name: "Play" })).toBeTruthy();
-  });
-
-  it("goes back and forward ten seconds", async () => {
-    const { props, drawn: drawing } = draw();
-    const drawn = await drawing;
-    const [back, forward] = drawn.getAllByRole("button", { name: "10s" });
-
-    if (back === undefined || forward === undefined) {
-      throw new Error("The skip buttons were not drawn.");
-    }
-
-    await userEvent.press(back);
-
-    expect(props.onSeekBy).toHaveBeenLastCalledWith(-10);
-
-    await userEvent.press(forward);
-
-    expect(props.onSeekBy).toHaveBeenLastCalledWith(10);
-    expect(props.onTouched).toHaveBeenCalledTimes(2);
-  });
-
-  it("opens the settings, and moves on to the next episode", async () => {
-    const { props, drawn: drawing } = draw();
-    const drawn = await drawing;
-
-    await userEvent.press(drawn.getByRole("button", { name: "Settings" }));
-    await userEvent.press(drawn.getByRole("button", { name: "Next episode" }));
-
-    expect(props.onSettings).toHaveBeenCalledTimes(1);
-    expect(props.onNext).toHaveBeenCalledTimes(1);
   });
 
   it("offers no shuffle where the programme has nothing to shuffle", async () => {
@@ -124,26 +73,9 @@ describe("PlayerControls", () => {
     expect(drawn.getByRole("button", { name: "Stop shuffling" })).toBeTruthy();
   });
 
-  it("offers no next episode where there is none", async () => {
-    const drawn = await draw({ onNext: null }).drawn;
-
-    expect(drawn.queryByRole("button", { name: "Next episode" })).toBeNull();
-  });
-
   it("starts the remote on pause or play", async () => {
     const drawn = await draw().drawn;
 
     expect(drawn.getByRole("button", { name: "Pause" })).toHaveProp("hasTVPreferredFocus", true);
-  });
-
-  it("hands the scrub bar what it needs and passes on what it hears", async () => {
-    const { props, drawn: drawing } = draw({ scrubAt: 600 });
-    const drawn = await drawing;
-
-    expect(drawn.getAllByText("10:00")).toHaveLength(2);
-
-    await userEvent.press(drawn.getByRole("button", { name: "Seek" }));
-
-    expect(props.onScrubPress).toHaveBeenCalledTimes(1);
   });
 });

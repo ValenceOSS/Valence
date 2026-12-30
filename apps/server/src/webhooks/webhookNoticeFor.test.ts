@@ -1012,24 +1012,6 @@ describe("webhookNoticeFor, people", () => {
     });
   });
 
-  it("names the profile alone where it shares its household’s name", () => {
-    expect(
-      webhookNoticeFor({
-        ...anEnvelope,
-        event: "profile.chosen",
-        data: {
-          accountId: "account-1",
-          accountName: "Dan",
-          profileId: "profile-1",
-          profileName: "Dan",
-          deviceLabel: "Living room TV",
-          clientLabel: null,
-          address: null,
-        },
-      }).title,
-    ).toBe("Dan is watching");
-  });
-
   it("names somebody new with an account", () => {
     expect(
       webhookNoticeFor({

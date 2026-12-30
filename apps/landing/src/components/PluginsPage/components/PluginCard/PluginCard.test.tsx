@@ -40,8 +40,4 @@ describe("PluginCard", () => {
     expect(screen.getByText("Touches none of your things.")).toBeInTheDocument();
     expect(screen.getByText("Theme")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PluginCard.displayName).toBe("PluginCard");
-  });
 });

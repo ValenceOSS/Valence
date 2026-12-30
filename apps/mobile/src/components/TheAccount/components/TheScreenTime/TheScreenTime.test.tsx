@@ -320,8 +320,4 @@ describe("TheScreenTime", () => {
       expect(changeProfiles).not.toHaveBeenCalled();
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheScreenTime.displayName).toBe("TheScreenTime");
-  });
 });

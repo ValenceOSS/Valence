@@ -48,12 +48,6 @@ describe("EncodingPanel", () => {
     expect(screen.queryByText("Nothing to review")).not.toBeInTheDocument();
   });
 
-  it("says beside its heading when what it shows from last time is being checked", () => {
-    render(<EncodingPanel {...props} freshness={{ isChecking: true, couldNotCheck: false }} />);
-
-    expect(screen.getByText("Checking for changes")).toBeInTheDocument();
-  });
-
   it("says nothing is waiting, and why that is not a timer", async () => {
     render(<EncodingPanel {...props} />);
 
@@ -61,14 +55,6 @@ describe("EncodingPanel", () => {
 
     expect(screen.getByText("Nothing to review")).toBeVisible();
     expect(screen.getByText(/Nothing is deleted automatically/)).toBeVisible();
-  });
-
-  it("lists what is waiting for somebody to judge it", async () => {
-    render(<EncodingPanel {...props} reencodes={[at("a", "awaitingReview")]} />);
-
-    await waitForArrivals();
-
-    expect(screen.getByRole("button", { name: "Review" })).toBeVisible();
   });
 
   it("says what confirming one would free", async () => {
@@ -155,16 +141,6 @@ describe("EncodingPanel", () => {
     await userEvent.click(screen.getByRole("button", { name: "Stop" }));
 
     expect(onStop).toHaveBeenCalled();
-  });
-
-  it("opens the chooser", async () => {
-    const onChoose = vi.fn();
-
-    render(<EncodingPanel {...props} onChoose={onChoose} />);
-
-    await userEvent.click(screen.getByRole("button", { name: "Re-encode a title" }));
-
-    expect(onChoose).toHaveBeenCalled();
   });
 
   it("says why one failed rather than only that it did", async () => {

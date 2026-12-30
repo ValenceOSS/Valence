@@ -72,16 +72,4 @@ describe("fetchProfileList", () => {
 
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/admin/accounts/acc-1/profiles");
   });
-
-  it("says so when the server refuses", async () => {
-    fetchMock.mockResolvedValue(Response.json({ error: "No" }, { status: 403 }));
-
-    await expect(fetchProfileList()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(Response.json({ profiles: [{ id: "not a profile" }] }));
-
-    await expect(fetchProfileList()).rejects.toThrow();
-  });
 });

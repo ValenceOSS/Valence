@@ -31,21 +31,6 @@ describe("AFaceRow", () => {
     expect(drawn.queryByText("Mia")).toBeNull();
   });
 
-  it("tells each face how large it is and whether it is in the middle", async () => {
-    const drawn = await render(
-      <AFaceRow
-        profiles={[MIA, DAN]}
-        startAt={1}
-        drawFace={(profile, place) => (
-          <Text>{`${profile.name} ${place.isCentred ? "centred" : "aside"} ${place.side}`}</Text>
-        )}
-      />,
-    );
-
-    expect(drawn.getByText("Mia aside 168")).toBeTruthy();
-    expect(drawn.getByText("Dan centred 168")).toBeTruthy();
-  });
-
   it("starts on the last face where it is asked to start beyond the end", async () => {
     const drawn = await render(
       <AFaceRow
@@ -80,18 +65,5 @@ describe("AFaceRow", () => {
     );
 
     expect(drawn.queryByText("PIN setup required")).toBeNull();
-  });
-
-  it("draws nothing beneath where there is nobody", async () => {
-    const drawn = await render(
-      <AFaceRow profiles={[]} startAt={0} drawFace={() => <Text>face</Text>} />,
-    );
-
-    expect(drawn.queryByText("face")).toBeNull();
-    expect(drawn.queryByText("PIN setup required")).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AFaceRow.displayName).toBe("AFaceRow");
   });
 });

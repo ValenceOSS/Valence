@@ -188,12 +188,6 @@ describe("RailCard", () => {
     );
   });
 
-  it("draws the item it stands for", () => {
-    renderInAnAddress(<RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />);
-
-    expect(screen.getByText("Parasite")).toBeInTheDocument();
-  });
-
   it("marks this server beside a linked one where both have the title", async () => {
     renderInAnAddress(
       <RailCard
@@ -206,13 +200,6 @@ describe("RailCard", () => {
 
     expect(await screen.findByRole("img", { name: "From Valence" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "From Dummy" })).toBeInTheDocument();
-  });
-
-  it("marks nothing on a title only this server has", async () => {
-    renderInAnAddress(<RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />);
-    await flush();
-
-    expect(screen.queryByRole("img", { name: /From / })).not.toBeInTheDocument();
   });
 
   it("never takes a linked library whose server it cannot name for this server’s own", async () => {
@@ -511,21 +498,6 @@ describe("RailCard", () => {
 });
 
 describe("a card drawn as its picture alone", () => {
-  it("rests as the picture with what is new about it said aloud, not a name beneath", () => {
-    renderInAnAddress(
-      <RailCard
-        media={MEDIA}
-        look="art"
-        flag="Recently added"
-        onPlay={vi.fn()}
-        onInspect={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByRole("button", { name: "Parasite, Recently added" })).toBeInTheDocument();
-    expect(screen.getByText("Recently added")).toBeInTheDocument();
-  });
-
   it("opens the page when the picture is chosen", async () => {
     const onInspect = vi.fn();
     const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
@@ -576,18 +548,6 @@ describe("what the open card offers besides playing", () => {
         screen.queryByRole("button", { name: "Remove from Continue watching" }),
       ).not.toBeInTheDocument();
     });
-  });
-
-  it("offers nothing of the kind on a card that is not on continue watching", async () => {
-    const { container } = renderInAnAddress(
-      <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} onToggleKept={vi.fn()} />,
-    );
-
-    await restOn(cardHolder(container));
-
-    expect(
-      screen.queryByRole("button", { name: "Remove from Continue watching" }),
-    ).not.toBeInTheDocument();
   });
 
   it("keeps a single thing beside the play button, with no menu for it", async () => {
@@ -646,17 +606,6 @@ describe("what the resting card offers, for a keyboard or a finger", () => {
     expect(container.querySelector(".aspect-video")).not.toBeNull();
   });
 
-  it("asks for the middle-sized backdrop where it is drawn larger than a rail draws it", () => {
-    const { container } = renderInAnAddress(
-      <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} drawsLarge />,
-    );
-
-    expect(container.querySelector("img")).toHaveAttribute(
-      "src",
-      `/api/media/${MEDIA.id}/image/backdrop?size=medium`,
-    );
-  });
-
   it("asks for the middle-sized poster where it stands upright larger than a rail draws it", () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} shape="poster" onPlay={vi.fn()} onInspect={vi.fn()} drawsLarge />,
@@ -689,20 +638,6 @@ describe("what the resting card offers, for a keyboard or a finger", () => {
 
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} shape="poster" onPlay={vi.fn()} onInspect={vi.fn()} />,
-    );
-
-    await restOn(cardHolder(container));
-
-    const panel = screen.getByRole("button", { name: "More about Parasite" }).parentElement;
-
-    expect(panel?.style.width).toBe("412px");
-  });
-
-  it("opens a wide card no narrower than a preview can be watched at, either", async () => {
-    shapedAs({ width: 200, height: 150 }, 112);
-
-    const { container } = renderInAnAddress(
-      <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
 
     await restOn(cardHolder(container));

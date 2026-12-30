@@ -190,8 +190,4 @@ describe("GetStartedHost", () => {
 
     expect(screen.queryByRole("complementary", LIST)).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(GetStartedHost.displayName).toBe("GetStartedHost");
-  });
 });

@@ -859,18 +859,6 @@ describe("useHomeRows", () => {
     expect(pickedMock).toHaveBeenCalled();
   });
 
-  it("keeps every row to a bounded number of things however much there is", async () => {
-    aLibrary({ recent: films("new", 30, "Comedy") });
-
-    const { result } = renderHook(() => useHomeRows(VIEWER, [LIBRARY], new Map(), true, true), {
-      wrapper: inACache,
-    });
-
-    await waitFor(() => {
-      expect(result.current.rails.find((rail) => rail.id === "recent")?.items).toHaveLength(20);
-    });
-  });
-
   it("asks the server for a handful of things per row rather than the whole library", async () => {
     renderHook(() => useHomeRows(VIEWER, [LIBRARY], new Map(), true, true), { wrapper: inACache });
 

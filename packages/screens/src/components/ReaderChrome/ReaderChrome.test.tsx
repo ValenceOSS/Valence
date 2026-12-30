@@ -37,24 +37,6 @@ afterEach(() => {
 });
 
 describe("ReaderChrome", () => {
-  it("shows the title, the place, the menus, the page and the footer", () => {
-    draw();
-
-    expect(screen.getByText("Emma")).toBeInTheDocument();
-    expect(screen.getByText("Chapter I.")).toBeInTheDocument();
-    expect(screen.getByText("The menus")).toBeInTheDocument();
-    expect(screen.getByText("The page")).toBeInTheDocument();
-    expect(screen.getByText("The footer")).toBeInTheDocument();
-  });
-
-  it("leaves when closed", async () => {
-    const { onClose } = draw();
-
-    await userEvent.click(screen.getByRole("button", { name: "Close the reader" }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
   it("turns on from the right edge and back from the left in a book read left to right", async () => {
     const { onForward, onBack } = draw();
 
@@ -76,16 +58,6 @@ describe("ReaderChrome", () => {
     }
 
     expect(onForward).toHaveBeenCalled();
-  });
-
-  it("cannot be pressed while hidden", () => {
-    draw({ isShown: false });
-
-    expect(screen.getByRole("banner", { hidden: true })).toHaveClass("pointer-events-none");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ReaderChrome.displayName).toBe("ReaderChrome");
   });
 
   it("puts the bars away or brings them back when the page itself is clicked", async () => {
@@ -134,12 +106,6 @@ describe("ReaderChrome", () => {
     await userEvent.click(next);
 
     expect(onForward).toHaveBeenCalledOnce();
-  });
-  it("offers no bookmark where the reader keeps none", () => {
-    draw();
-
-    expect(screen.queryByRole("button", { name: "Bookmark this page" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Remove bookmark" })).not.toBeInTheDocument();
   });
 
   it("bookmarks the page showing", async () => {

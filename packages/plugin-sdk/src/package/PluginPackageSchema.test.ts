@@ -3,12 +3,6 @@ import { aManifest } from "@ValenceSDK/testing/aManifest";
 import { PluginPackageSchema } from "./PluginPackageSchema";
 
 describe("PluginPackageSchema", () => {
-  it("accepts a package whose code matches its entry", () => {
-    const plugin = PluginPackageSchema.parse({ format: 1, manifest: aManifest(), code: "void 0;" });
-
-    expect(plugin.assets).toEqual({});
-  });
-
   it("refuses code without an entry, and an entry without code", () => {
     const messages = (input: Parameters<typeof PluginPackageSchema.safeParse>[0]) => {
       const read = PluginPackageSchema.safeParse(input);

@@ -1,9 +1,10 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { readRootScale } from "@ValenceUI/readRootScale";
 
 describe("readRootScale", () => {
   afterEach(() => {
     document.documentElement.style.fontSize = "";
+    vi.unstubAllGlobals();
   });
 
   it("is one at the usual sixteen pixels", () => {
@@ -19,8 +20,8 @@ describe("readRootScale", () => {
   });
 
   it("falls back to one when the size cannot be read", () => {
-    document.documentElement.style.fontSize = "large";
+    vi.stubGlobal("getComputedStyle", () => ({ fontSize: "" }));
 
-    expect(readRootScale()).toBeGreaterThan(0);
+    expect(readRootScale()).toBe(1);
   });
 });

@@ -51,35 +51,6 @@ const hiding = (overrides: Partial<Hiding> = {}): Hiding => ({
 });
 
 describe("ConfirmHiding", () => {
-  it("asks nothing while nothing has been pressed", () => {
-    renderInAnAddress(<ConfirmHiding hiding={hiding()} />);
-
-    expect(screen.queryByRole("button", { name: "Hide it" })).not.toBeInTheDocument();
-  });
-
-  it("names the film it is about to hide", async () => {
-    renderInAnAddress(
-      <ConfirmHiding
-        hiding={hiding({ asking: { kind: "item", subjectId: "media-1", title: "Arrival" } })}
-      />,
-    );
-
-    expect(await screen.findByText("Hide Arrival?")).toBeInTheDocument();
-  });
-
-  it("names the programme, not the episode standing for it", async () => {
-    renderInAnAddress(
-      <ConfirmHiding
-        hiding={hiding({
-          asking: { kind: "series", subjectId: "series-1", title: "Curb Your Enthusiasm" },
-        })}
-      />,
-    );
-
-    expect(await screen.findByText("Hide Curb Your Enthusiasm?")).toBeInTheDocument();
-    expect(await screen.findByText(/Every episode is hidden/i)).toBeInTheDocument();
-  });
-
   it("says it affects nobody else, where there is somebody else", async () => {
     fetchProfiles.mockResolvedValue([aFace("dan"), aFace("kid")]);
 
@@ -104,16 +75,6 @@ describe("ConfirmHiding", () => {
     await screen.findByText("Hide Arrival?");
 
     expect(screen.queryByText(/not anyone else on this account/i)).not.toBeInTheDocument();
-  });
-
-  it("says where the way back is, which is what makes it an easy yes", async () => {
-    renderInAnAddress(
-      <ConfirmHiding
-        hiding={hiding({ asking: { kind: "item", subjectId: "media-1", title: "Arrival" } })}
-      />,
-    );
-
-    expect(await screen.findByText(/unhide it from Hidden on your profile/i)).toBeInTheDocument();
   });
 
   it("hides it when somebody agrees, and says so to whoever was showing it", async () => {

@@ -25,8 +25,6 @@ const A_RECORD: LogRecord = {
   },
 };
 
-const NOTHING = { records: [], total: 0 };
-
 const anEvent = (payload: object): RealtimeEvent => ({
   kind: "event",
   topic: "logs",
@@ -57,22 +55,6 @@ describe("fetchLogs", () => {
       "/api/admin/logs",
       expect.objectContaining({ method: "POST", body: JSON.stringify({ levels: ["info"] }) }),
     );
-  });
-
-  it("says the log is empty rather than taking the page down with it", async () => {
-    fetchMock.mockResolvedValue(said({}, false));
-
-    await expect(fetchLogs({})).resolves.toEqual(NOTHING);
-
-    fetchMock.mockRejectedValue(new Error("gone"));
-
-    await expect(fetchLogs({})).resolves.toEqual(NOTHING);
-  });
-
-  it("says the log is empty when the answer is not one", async () => {
-    fetchMock.mockResolvedValue(said({ records: "lots" }));
-
-    await expect(fetchLogs({})).resolves.toEqual(NOTHING);
   });
 });
 

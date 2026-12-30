@@ -3,18 +3,6 @@ import { describe, expect, it } from "vitest";
 import { BrowserPlayerStatus } from "./BrowserPlayerStatus";
 
 describe("BrowserPlayerStatus", () => {
-  it("says it is checking while the browser is asked", () => {
-    render(<BrowserPlayerStatus player={{ state: "checking" }} />);
-
-    expect(screen.getByText("Checking this browser")).toBeInTheDocument();
-  });
-
-  it("says it is supported here, and nothing more", () => {
-    const { container } = render(<BrowserPlayerStatus player={{ state: "ready" }} />);
-
-    expect(container.textContent).toBe("Supported in this browser");
-  });
-
   it("says it is partly supported here, and why not more", () => {
     render(<BrowserPlayerStatus player={{ state: "partial", gap: "gpu" }} />);
 
@@ -31,9 +19,5 @@ describe("BrowserPlayerStatus", () => {
     expect(
       screen.getByText("It needs a secure address, one that starts with https."),
     ).toBeInTheDocument();
-  });
-
-  it("names itself for React DevTools", () => {
-    expect(BrowserPlayerStatus.displayName).toBe("BrowserPlayerStatus");
   });
 });

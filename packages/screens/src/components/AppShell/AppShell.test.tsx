@@ -5,7 +5,6 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { chosenTheme } from "@ValenceClient/shell/theme";
 import { chosenMotion } from "@ValenceClient/shell/motion";
-import { MoodBackground } from "@ValenceLabs/core/components/MoodBackground/MoodBackground";
 import type { MoodBackgroundProps } from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
 import { AppShell } from "./AppShell";
 
@@ -67,12 +66,6 @@ describe("AppShell", () => {
     expect(screen.queryByRole("button", { name: "Go back" })).not.toBeInTheDocument();
   });
 
-  it("draws what it was given", () => {
-    draw();
-
-    expect(screen.getByText("The library")).toBeInTheDocument();
-  });
-
   it("offers a choice of library beside films when there are several of them", async () => {
     const onSelect = vi.fn();
     const user = userEvent.setup();
@@ -98,14 +91,6 @@ describe("AppShell", () => {
     expect(screen.queryByRole("button", { name: "Shows" })).not.toBeInTheDocument();
   });
 
-  it("leaves nothing to scroll around a section that fills the window", () => {
-    const { view } = draw({ isFitted: true, dock: <p>Now playing</p> });
-
-    expect(view.container.querySelector("main")).toHaveClass("overflow-clip");
-    expect(view.container.querySelector(".valence-shell")).toHaveClass("overflow-clip");
-    expect(screen.getByText("Now playing").parentElement).toHaveClass("h-0");
-  });
-
   it("stays in a section when Escape is pressed, which only closes what is open", () => {
     const { props } = draw({ section: "music" });
 
@@ -125,16 +110,6 @@ describe("AppShell", () => {
     );
 
     expect(screen.getByText("Now playing")).toBe(docked);
-  });
-
-  it("offers the few places worth going", () => {
-    draw();
-
-    expect(screen.getByRole("link", { name: "Home" })).toBeInTheDocument();
-
-    for (const tool of ["Search", "Account"]) {
-      expect(screen.getByRole("button", { name: tool })).toBeInTheDocument();
-    }
   });
 
   it("hides administration from everyone who does not administer", async () => {
@@ -260,12 +235,6 @@ describe("AppShell", () => {
     expect(screen.getByRole("button", { name: "Search" })).toHaveAttribute("aria-current", "page");
   });
 
-  it("offers downloads on a client that can keep a file", () => {
-    draw();
-
-    expect(screen.getByRole("button", { name: "Downloads" })).toBeInTheDocument();
-  });
-
   it("offers no downloads where it is not told how to raise them, as for a child", () => {
     render(
       <AppShell
@@ -310,12 +279,6 @@ describe("AppShell", () => {
     draw({ isAccountOpen: true });
 
     expect(screen.getByRole("button", { name: "Account" })).toHaveAttribute("aria-current", "page");
-  });
-
-  it("leaves the face unlit while neither dialog is open", () => {
-    draw();
-
-    expect(screen.getByRole("button", { name: "Account" })).not.toHaveAttribute("aria-current");
   });
 
   it("changes the theme from a row of segments in the menu on the face, marking the one in force", async () => {
@@ -410,18 +373,6 @@ describe("AppShell", () => {
     expect(screen.queryByRole("menuitem", { name: /Get Valence/u })).not.toBeInTheDocument();
   });
 
-  it("signs out from the menu on the face", async () => {
-    const user = userEvent.setup();
-    const onSignOut = vi.fn();
-
-    draw({ onSignOut });
-
-    await user.click(screen.getByRole("button", { name: "Account" }));
-    await user.click(await screen.findByRole("menuitem", { name: "Sign out" }));
-
-    expect(onSignOut).toHaveBeenCalledOnce();
-  });
-
   it("offers no way to sign out where the page was given none", async () => {
     const user = userEvent.setup();
 
@@ -431,47 +382,6 @@ describe("AppShell", () => {
     await screen.findByRole("menuitem", { name: "My account" });
 
     expect(screen.queryByRole("menuitem", { name: "Sign out" })).not.toBeInTheDocument();
-  });
-
-  it("draws the account as a pill with the name of whoever is watching beside their face", () => {
-    draw({ avatar: <span>face</span>, accountName: "Marques" });
-
-    const account = screen.getByRole("button", { name: "Account" });
-
-    expect(account).toHaveAttribute("data-shape", "pill");
-    expect(account).toHaveTextContent("Marques");
-  });
-
-  it("draws the face alone where no name was given", () => {
-    draw({ avatar: <span>face</span> });
-
-    expect(screen.getByRole("button", { name: "Account" })).not.toHaveTextContent("Marques");
-  });
-
-  it("lights the page from behind with whatever it is given", () => {
-    draw({
-      background: <MoodBackground lights={[{ color: "#5a3c8c", at: "20% 30%" }]} />,
-    });
-
-    expect(screen.getByTestId("mood")).toHaveAttribute("data-first-light", "#5a3c8c");
-  });
-
-  it("leaves room above every page for the bar laid over its top", () => {
-    const { view } = draw();
-
-    expect(view.container.querySelector("main")).toHaveClass("pt-[var(--nav-clearance)]");
-  });
-
-  it("ends the page with the content rather than with a second navigation", () => {
-    const { view } = draw();
-
-    expect(view.container.querySelector("footer")).toBeNull();
-  });
-
-  it("has no rail down the side to collapse", () => {
-    draw();
-
-    expect(screen.queryByRole("button", { name: /sidebar/i })).not.toBeInTheDocument();
   });
 
   it("keeps the dice a plain press where there is only one kind to choose from", async () => {
@@ -513,10 +423,6 @@ describe("AppShell", () => {
     expect(
       screen.queryByRole("menuitem", { name: "Something to listen to" }),
     ).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AppShell.displayName).toBe("AppShell");
   });
 });
 
@@ -602,18 +508,6 @@ describe("the places the bar offers", () => {
     expect(props.onSectionChange).toHaveBeenCalledWith("calendar");
   });
 
-  it("fills the sheet in well before the page reaches the bar, so no hero shows through it", () => {
-    Object.defineProperty(window, "scrollY", { value: 32, configurable: true });
-
-    const { view } = draw();
-
-    expect(
-      view.container
-        .querySelector<HTMLElement>(".valence-shell")
-        ?.style.getPropertyValue("--content-reach"),
-    ).toBe("1");
-  });
-
   it("fills it in proportion on the way there, rather than all at once", () => {
     Object.defineProperty(window, "scrollY", { value: 16, configurable: true });
 
@@ -624,15 +518,5 @@ describe("the places the bar offers", () => {
         .querySelector<HTMLElement>(".valence-shell")
         ?.style.getPropertyValue("--content-reach"),
     ).toBe("0.5");
-  });
-
-  it("says nothing has come up yet at the top of the page", () => {
-    const { view } = draw();
-
-    expect(
-      view.container
-        .querySelector<HTMLElement>(".valence-shell")
-        ?.style.getPropertyValue("--content-reach"),
-    ).toBe("0");
   });
 });

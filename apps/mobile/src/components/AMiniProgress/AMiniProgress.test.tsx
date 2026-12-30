@@ -34,8 +34,4 @@ describe("AMiniProgress", () => {
 
     expect(theDrawnRoot()).toHaveProp("accessibilityElementsHidden", true);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AMiniProgress.displayName).toBe("AMiniProgress");
-  });
 });

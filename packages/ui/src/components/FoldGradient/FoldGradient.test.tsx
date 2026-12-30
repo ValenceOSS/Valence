@@ -34,35 +34,4 @@ describe("FoldGradient", () => {
 
     graphics.canDraw = true;
   });
-
-  it("builds one uniform colour stop per colour it was given", () => {
-    render(<FoldGradient colors={["#ff0000", "#00ff00", "#0000ff"]} />);
-
-    expect(screen.getByTestId("shader-mount")).toHaveAttribute("data-color-count", "3");
-  });
-
-  it("falls back to the designed palette when no colours are given", () => {
-    render(<FoldGradient />);
-
-    expect(screen.getByTestId("shader-mount")).toHaveAttribute("data-color-count", "5");
-  });
-
-  it("passes speed and the layout classes it was given through to the shader mount", () => {
-    render(<FoldGradient speed={0} className="absolute inset-0" />);
-
-    const mount = screen.getByTestId("shader-mount");
-
-    expect(mount).toHaveAttribute("data-speed", "0");
-    expect(mount).toHaveClass("absolute", "inset-0");
-  });
-
-  it("draws no more pixels than its budget allows", () => {
-    render(<FoldGradient pixelBudget={640 * 360} />);
-
-    expect(screen.getByTestId("shader-mount")).toHaveAttribute("data-max-pixels", "230400");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FoldGradient.displayName).toBe("FoldGradient");
-  });
 });

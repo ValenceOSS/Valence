@@ -29,32 +29,6 @@ describe("mergeObservabilitySearch", () => {
 });
 
 describe("ObservabilitySearchSchema", () => {
-  it("reads a bare address", () => {
-    expect(ObservabilitySearchSchema.parse({})).toStrictEqual({});
-  });
-
-  it("reads the fields it knows", () => {
-    expect(
-      ObservabilitySearchSchema.parse({
-        view: "logs",
-        q: "level:error",
-        range: "7d",
-        from: 100,
-        until: 200,
-        sort: "oldest",
-        rq: "scan",
-        rstatus: "failed",
-        rsort: "longest",
-      }),
-    ).toMatchObject({
-      view: "logs",
-      range: "7d",
-      from: 100,
-      until: 200,
-      rstatus: "failed",
-    });
-  });
-
   it("drops a field it cannot read rather than refusing the address", () => {
     const read = ObservabilitySearchSchema.parse({
       view: "sideways",

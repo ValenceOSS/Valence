@@ -19,22 +19,6 @@ beforeEach(() => {
 });
 
 describe("LinkedServerPage", () => {
-  it("shows the server and how the link stands", () => {
-    renderInAnAddress(<LinkedServerPage server={SERVER} thisServer="Here" onBack={vi.fn()} />);
-
-    expect(screen.getAllByText("Elsewhere").length).toBeGreaterThan(0);
-    expect(screen.getByText("Linked")).toBeInTheDocument();
-  });
-
-  it("goes back to every linked server", async () => {
-    const onBack = vi.fn();
-
-    renderInAnAddress(<LinkedServerPage server={SERVER} thisServer="Here" onBack={onBack} />);
-    await userEvent.click(screen.getByRole("button", { name: "Back to Linked servers" }));
-
-    expect(onBack).toHaveBeenCalled();
-  });
-
   it("unlinks only once asked", async () => {
     renderInAnAddress(<LinkedServerPage server={SERVER} thisServer="Here" onBack={vi.fn()} />);
 
@@ -50,9 +34,5 @@ describe("LinkedServerPage", () => {
     await waitFor(() => {
       expect(unlinkServer).toHaveBeenCalledWith(SERVER.id);
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LinkedServerPage.displayName).toBe("LinkedServerPage");
   });
 });

@@ -19,10 +19,4 @@ describe("canShowOnDiscord", () => {
 
     expect(canShowOnDiscord()).toBe(false);
   });
-
-  it("says no on a TV", () => {
-    installPlatform(aFakePlatform({ thisClientKind: () => "tv" }));
-
-    expect(canShowOnDiscord()).toBe(false);
-  });
 });

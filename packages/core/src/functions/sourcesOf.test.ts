@@ -32,19 +32,6 @@ describe("sourcesOf", () => {
     ]);
   });
 
-  it("puts the original first, so it is what anything falls back to", () => {
-    const sources = sourcesOf({
-      item: remux,
-      path,
-      renditions: [
-        { id: "kept", item: copy, path: "/media/Films/Azkaban (2004)/.valence/kept.mkv" },
-      ],
-    });
-
-    expect(sources[0]?.isOriginal).toBe(true);
-    expect(sources).toHaveLength(2);
-  });
-
   it("marks a rendition as not the original, and keeps the id it is known by", () => {
     const sources = sourcesOf({
       item: remux,

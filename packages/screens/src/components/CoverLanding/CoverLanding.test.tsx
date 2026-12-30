@@ -48,8 +48,4 @@ describe("CoverLanding", () => {
 
     expect(screen.getByText("Cover").parentElement).not.toHaveClass("invisible");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CoverLanding.displayName).toBe("CoverLanding");
-  });
 });

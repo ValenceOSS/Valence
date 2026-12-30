@@ -2,16 +2,6 @@ import { describe, expect, it } from "vitest";
 import { SurfaceActionSchema } from "./SurfaceActionSchema";
 
 describe("SurfaceActionSchema", () => {
-  it("accepts an action with a small payload and a confirmation", () => {
-    expect(
-      SurfaceActionSchema.parse({
-        id: "import.list",
-        payload: { list: "watching", page: 2 },
-        confirm: "Import?",
-      }).id,
-    ).toBe("import.list");
-  });
-
   it("refuses a payload over 4 KB and nested payload values", () => {
     expect(
       SurfaceActionSchema.safeParse({

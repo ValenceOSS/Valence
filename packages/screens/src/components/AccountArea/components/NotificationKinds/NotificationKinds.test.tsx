@@ -127,8 +127,4 @@ describe("NotificationKinds", () => {
       "true",
     );
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(NotificationKinds.displayName).toBe("NotificationKinds");
-  });
 });

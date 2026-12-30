@@ -33,8 +33,4 @@ describe("ALanguageChoice", () => {
 
     expect(chosenLanguageHere()).toBe("it");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ALanguageChoice.displayName).toBe("ALanguageChoice");
-  });
 });

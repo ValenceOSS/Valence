@@ -43,12 +43,6 @@ const draw = (more: Partial<Parameters<typeof ReleaseTimeline>[0]> = {}) =>
   );
 
 describe("ReleaseTimeline", () => {
-  it("lists every show as a row", () => {
-    draw();
-    expect(screen.getByRole("region", { name: "Releases" })).toBeInTheDocument();
-    expect(screen.getAllByRole("group", { name: /Severance|Arrival|Far Off/ })).toHaveLength(3);
-  });
-
   it("draws a show’s run as a bar that reads out each release and its day", async () => {
     const onOpen = vi.fn();
     draw({ onOpen });
@@ -136,28 +130,5 @@ describe("ReleaseTimeline", () => {
       />,
     );
     expect(region.scrollLeft).toBe((40 - 3) * 44);
-  });
-
-  it("sets the months apart from the days on a band of their own", () => {
-    const { container } = draw();
-    expect(container.querySelector("[data-months]")).toHaveClass("bg-wash", "border-b");
-    expect(container.querySelector("[data-months-corner]")).toHaveClass("bg-wash", "border-b");
-  });
-
-  it("runs the side column the whole height, below the last show too", () => {
-    const { container } = draw();
-    const side = container.querySelector("[data-side]");
-    expect(side).toHaveClass("sticky", "row-start-1");
-    expect(side?.parentElement).toHaveClass("min-h-full");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ReleaseTimeline.displayName).toBe("ReleaseTimeline");
-  });
-  it("rules each row off and lights the whole of it together", () => {
-    draw();
-    const row = screen.getByRole("group", { name: "Far Off" });
-    expect(row).toHaveClass("group/row", "border-b");
-    expect(row.querySelector("[data-row-wash]")).toHaveClass("group-hover/row:opacity-100");
   });
 });

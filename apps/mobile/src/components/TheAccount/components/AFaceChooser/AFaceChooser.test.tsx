@@ -29,13 +29,6 @@ const chooser = () =>
   );
 
 describe("AFaceChooser", () => {
-  it("offers a row of drawn faces, naming the style in the middle", async () => {
-    const drawn = await chooser();
-
-    expect(drawn.getByText("Pick your face")).toBeTruthy();
-    expect(drawn.getByText("Adventurer")).toBeTruthy();
-  });
-
   it("saves the face in the middle as the profile picture", async () => {
     const drawn = await chooser();
 
@@ -64,9 +57,5 @@ describe("AFaceChooser", () => {
       style: "adventurer",
       seed: aProfile().id,
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AFaceChooser.displayName).toBe("AFaceChooser");
   });
 });

@@ -18,8 +18,4 @@ describe("RichTextFieldDemo", () => {
 
     expect(sent.textContent).toBe("Back soon");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RichTextFieldDemo.displayName).toBe("RichTextFieldDemo");
-  });
 });

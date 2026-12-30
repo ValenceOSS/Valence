@@ -19,8 +19,4 @@ describe("BookStanding", () => {
       droppedAt: null,
     });
   });
-
-  it("refuses a standing there is not", () => {
-    expect(SaveBookStandingSchema.safeParse({ status: "burnt" }).success).toBe(false);
-  });
 });

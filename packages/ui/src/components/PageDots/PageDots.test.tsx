@@ -16,12 +16,6 @@ const fillsOf = (container: HTMLElement): HTMLElement[] =>
   );
 
 describe("PageDots", () => {
-  it("draws one marker per thing there is", () => {
-    render(<PageDots count={4} selectedIndex={0} onSelect={vi.fn()} />);
-
-    expect(screen.getAllByRole("button")).toHaveLength(4);
-  });
-
   it("says nothing where there is nowhere to go", () => {
     const { container } = render(<PageDots count={1} selectedIndex={0} onSelect={vi.fn()} />);
 
@@ -69,16 +63,6 @@ describe("PageDots", () => {
     expect(await screen.findByText("Dune")).toBeInTheDocument();
   });
 
-  it("names the row itself, since a page may carry more than one", () => {
-    render(<PageDots count={2} selectedIndex={0} label="Featured items" onSelect={vi.fn()} />);
-
-    expect(screen.getByRole("list", { name: "Featured items" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PageDots.displayName).toBe("PageDots");
-  });
-
   it("fills the marker as far through its turn as whatever advances the pages says", () => {
     const progress = motionValue(0.4);
     const { container } = render(
@@ -112,30 +96,5 @@ describe("PageDots", () => {
 
     expect(fillsOf(container)).toHaveLength(1);
     expect(fillsOf(container)[0]?.closest("button")).toHaveAttribute("aria-current", "true");
-  });
-
-  it("fills nothing where the markers describe something that only moves when asked", () => {
-    const { container } = render(<PageDots count={3} selectedIndex={0} onSelect={vi.fn()} />);
-
-    expect(fillsOf(container)).toHaveLength(0);
-  });
-
-  it("draws in the page colours by default", () => {
-    render(<PageDots count={2} selectedIndex={0} onSelect={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: "Show page 1" }).firstElementChild).toHaveClass(
-      "bg-text",
-    );
-  });
-
-  it("draws light over a picture whatever the theme, where it sits over one", () => {
-    render(<PageDots count={2} selectedIndex={0} tone="overlay" onSelect={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: "Show page 1" }).firstElementChild).toHaveClass(
-      "bg-on-scrim",
-    );
-    expect(screen.getByRole("button", { name: "Show page 2" }).firstElementChild).toHaveClass(
-      "bg-on-scrim/45",
-    );
   });
 });

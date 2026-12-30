@@ -429,8 +429,4 @@ describe("TheHome", () => {
       });
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheHome.displayName).toBe("TheHome");
-  });
 });

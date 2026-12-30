@@ -62,8 +62,4 @@ describe("AdminSearch", () => {
 
     expect(screen.queryByRole("option", { name: /Create webhook/ })).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AdminSearch.displayName).toBe("AdminSearch");
-  });
 });

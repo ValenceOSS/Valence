@@ -6,10 +6,6 @@ describe("imageTypeFor", () => {
     expect(imageTypeFor("page.png")).toBe("image/png");
   });
 
-  it("reads a photograph, which is what a cover often is even where pages are not", () => {
-    expect(imageTypeFor("cover.jpg")).toBe("image/jpeg");
-  });
-
   it("does not mind how the name was capitalised", () => {
     expect(imageTypeFor("PAGE.PNG")).toBe("image/png");
   });

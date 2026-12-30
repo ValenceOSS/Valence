@@ -29,10 +29,6 @@ describe("describeQuality", () => {
     expect(describeQuality(3840, 2160, "HDR10")).toBe("4K HDR10");
   });
 
-  it("says nothing about range for an ordinary file", () => {
-    expect(describeQuality(1920, 1080, "SDR")).toBe("1080p");
-  });
-
   it("forgives a release a few rows short of the round number", () => {
     expect(describeQuality(1920, 1040, "SDR")).toBe("1080p");
     expect(describeQuality(3840, 2076, "SDR")).toBe("4K");

@@ -115,10 +115,6 @@ describe("PlaylistDialog", () => {
     expect(await screen.findByText("Couldn’t create the playlist.")).toBeInTheDocument();
   });
 
-  it("sets a display name so devtools can identify it", () => {
-    expect(PlaylistDialog.displayName).toBe("PlaylistDialog");
-  });
-
   it("makes a smart playlist from its rules, fifty shuffled songs to begin with", async () => {
     renderInAnAddress(<PlaylistDialog isOpen isSmart onClose={vi.fn()} />);
 

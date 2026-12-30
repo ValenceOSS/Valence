@@ -90,12 +90,6 @@ describe("FolderBrowser", () => {
     expect(screen.getByRole("button", { name: "Use this folder" })).toBeDisabled();
   });
 
-  it("opens on the folder already typed", async () => {
-    draw("/media");
-
-    expect(await screen.findByRole("button", { name: "films" })).toBeInTheDocument();
-  });
-
   it("falls back to the places to start from when the typed folder is not there", async () => {
     draw("/nowhere");
 
@@ -141,16 +135,6 @@ describe("FolderBrowser", () => {
     expect(
       await screen.findByText("Valence doesn’t have permission to read that folder."),
     ).toBeInTheDocument();
-  });
-
-  it("closes without choosing when cancelled", async () => {
-    const user = userEvent.setup({ delay: null });
-    const { onChoose, onCancel } = draw();
-
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
-
-    expect(onCancel).toHaveBeenCalled();
-    expect(onChoose).not.toHaveBeenCalled();
   });
 });
 

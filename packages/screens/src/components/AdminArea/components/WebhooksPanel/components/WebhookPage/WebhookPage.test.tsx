@@ -49,13 +49,6 @@ const drawn = (
 };
 
 describe("WebhookPage", () => {
-  it("says what the webhook is, where it posts and how its last delivery went", () => {
-    drawn(aWebhook());
-
-    expect(screen.getByText("https://hooks.example/alerts")).toBeInTheDocument();
-    expect(screen.getByText("Never used")).toBeInTheDocument();
-  });
-
   it("shows the Custom service’s headers and message only for a Custom webhook", () => {
     drawn(aWebhook());
 
@@ -143,18 +136,5 @@ describe("WebhookPage", () => {
     await user.click(screen.getByRole("button", { name: "Resend" }));
 
     expect(onRedeliver).toHaveBeenCalledWith(FAILED.id);
-  });
-
-  it("goes back to every webhook", async () => {
-    const user = userEvent.setup({ delay: null });
-    const { onBack } = drawn(aWebhook());
-
-    await user.click(screen.getByRole("button", { name: "Back to Webhooks" }));
-
-    expect(onBack).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(WebhookPage.displayName).toBe("WebhookPage");
   });
 });

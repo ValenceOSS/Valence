@@ -185,8 +185,4 @@ describe("GiveUpRulesList", () => {
 
     expect(await screen.findByRole("button", { name: /Try again/ })).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(GiveUpRulesList.displayName).toBe("GiveUpRulesList");
-  });
 });
