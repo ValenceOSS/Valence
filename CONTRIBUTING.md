@@ -75,6 +75,11 @@ pnpm fixtures:sync --tier 1
 Tests requiring an absent tier skip with a message naming the command; they
 never silently pass.
 
+Changed a screen the website shows? Its home page is made of screenshots of the
+app, so take them again before a release: seven views, each light and dark, in
+`apps/landing/public/features` at 480, 960 and 1600 pixels wide, and the picture
+at the top in `apps/landing/public/desktop`.
+
 `pnpm install` reports an unmet peer and it is expected:
 
 ```

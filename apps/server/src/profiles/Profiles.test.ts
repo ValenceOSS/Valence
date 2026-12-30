@@ -2,6 +2,7 @@ import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONT
 import { describe, expect, it } from 'vitest';
 import sharp from 'sharp';
 import { z } from 'zod';
+import { ProfileLookSchema } from '@ValenceContracts/schemas/ProfileLook';
 import { createApp } from '@ValenceServer/App';
 import { createMemoryAuth } from '@ValenceServer/auth/createMemoryAuth';
 import { createMemoryLibraryService } from '@ValenceServer/library/createMemoryLibraryService';
@@ -296,6 +297,36 @@ describe('profiles over HTTP', () => {
     );
 
     expect(listed.profiles[0]?.discordPresence).toEqual(chosen);
+  });
+
+  it('remembers a border, a name style and a theme, and leaves them alone when not sent', async () => {
+    const { app, auth } = build();
+    const cookie = await signUpForTest(app, auth, CREDENTIALS);
+    const [profile] = await read(app, cookie);
+    const look = {
+      border: { kind: 'glow', colour: '#e86a85', to: '#3a0f14' },
+      nameStyle: { font: 'manrope', colour: '#ffffff', to: '#e86a85', effect: 'shadow' },
+      theme: { from: '#3a0f14', to: '#e86a85' },
+    };
+    const change = async (body: object) =>
+      app.request(`${BASE}/api/profiles/${profile?.id ?? ''}`, {
+        method: 'PATCH',
+        headers: { 'content-type': 'application/json', cookie, origin: BASE },
+        body: JSON.stringify({ name: profile?.name ?? '', colour: '#3a8ee8', ...body }),
+      });
+
+    expect((await change({ look })).status).toBe(204);
+    expect((await change({})).status).toBe(204);
+
+    const listed = z
+      .object({ profiles: z.array(z.object({ look: ProfileLookSchema.optional() })) })
+      .parse(
+        await (
+          await app.request(`${BASE}/api/profiles`, { headers: { cookie, origin: BASE } })
+        ).json(),
+      );
+
+    expect(listed.profiles[0]?.look).toEqual(look);
   });
 
   it('changes the address of a picture when the picture changes', async () => {

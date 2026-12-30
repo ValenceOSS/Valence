@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { NotificationClick, PushMessage } from './pushWorker';
 
 type WorkerEvent = PushMessage | NotificationClick;
@@ -134,8 +134,8 @@ describe('pushWorker', () => {
 
     await Promise.all(waiting);
 
-    expect(shown[0]?.title).toBe(say('common.valence'));
-    expect(shown[0]?.body).toBe(say('common.somethingNewToWatch'));
+    expect(shown[0]?.title).toBe(t('common.valence'));
+    expect(shown[0]?.body).toBe(t('common.somethingNewToWatch'));
   });
 
   it('shows a plain notice over a push that arrives without words', async () => {
@@ -145,8 +145,8 @@ describe('pushWorker', () => {
 
     await Promise.all(waiting);
 
-    expect(shown[0]?.title).toBe(say('common.valence'));
-    expect(shown[0]?.body).toBe(say('common.somethingNewToWatch'));
+    expect(shown[0]?.title).toBe(t('common.valence'));
+    expect(shown[0]?.body).toBe(t('common.somethingNewToWatch'));
   });
 
   it('sends a click with no window open to one at the link', async () => {

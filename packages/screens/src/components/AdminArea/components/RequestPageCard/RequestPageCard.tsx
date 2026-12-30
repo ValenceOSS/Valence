@@ -8,7 +8,7 @@ import { aboutQueries } from '@ValenceClient/query/aboutQueries';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { useSavedSetting } from '@ValenceScreens/admin/useSavedSetting';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { RequestPageCardProps } from './RequestPageCard.types';
 
 /**
@@ -21,27 +21,27 @@ import type { RequestPageCardProps } from './RequestPageCard.types';
 const RequestPageCard = ({ overview }: RequestPageCardProps) => {
   const cache = useQueryClient();
   const canPlay = overview?.settings.fetchesCatalogueTrailers ?? false;
-  const title = say('screens.adminArea.requestPageCard.backgroundTrailers');
+  const title = t('screens.adminArea.requestPageCard.backgroundTrailers');
 
   const [plays, changePlays] = useSavedSetting(
     overview?.settings.playsCatalogueTrailers ?? false,
     savePlaysCatalogueTrailers,
     {
-      done: say('screens.adminArea.settingsPanel.trailerPlayingSettingSaved'),
-      failed: say('screens.adminArea.settingsPanel.theTrailerPlayingSettingCouldNotBe'),
+      done: t('screens.adminArea.settingsPanel.trailerPlayingSettingSaved'),
+      failed: t('screens.adminArea.settingsPanel.theTrailerPlayingSettingCouldNotBe'),
       onSaved: () => {
         void cache.invalidateQueries({ queryKey: adminQueries.overview().queryKey });
       },
     },
   );
 
-  const calendarTitle = say('common.calendar');
+  const calendarTitle = t('common.calendar');
   const [showsCalendar, changeShowsCalendar] = useSavedSetting(
     overview?.settings.showsCalendar ?? false,
     saveShowsCalendar,
     {
-      done: say('screens.adminArea.requestPageCard.calendarSettingSaved'),
-      failed: say('screens.adminArea.requestPageCard.theCalendarSettingCouldNotBeSaved'),
+      done: t('screens.adminArea.requestPageCard.calendarSettingSaved'),
+      failed: t('screens.adminArea.requestPageCard.theCalendarSettingCouldNotBeSaved'),
       onSaved: () => {
         void cache.invalidateQueries({ queryKey: adminQueries.overview().queryKey });
         void cache.invalidateQueries({ queryKey: aboutQueries.server().queryKey });
@@ -50,21 +50,21 @@ const RequestPageCard = ({ overview }: RequestPageCardProps) => {
   );
 
   return (
-    <PanelCard title={say('screens.adminArea.requestPageCard.requestPage')} isFlush>
+    <PanelCard title={t('screens.adminArea.requestPageCard.requestPage')} isFlush>
       <SettingList isInset>
         <SettingRow
           title={title}
           info={
             <PanelCardInfo
-              label={say('screens.adminArea.statStrip.aboutLabel', { label: title })}
-              detail={say('screens.adminArea.requestPageCard.backgroundTrailersAbout')}
+              label={t('screens.adminArea.statStrip.aboutLabel', { label: title })}
+              detail={t('screens.adminArea.requestPageCard.backgroundTrailersAbout')}
               align="start"
             />
           }
           description={
             canPlay
-              ? say('screens.adminArea.requestPageCard.backgroundTrailersDetail')
-              : say('screens.adminArea.requestPageCard.needsTrailersTurnedOn')
+              ? t('screens.adminArea.requestPageCard.backgroundTrailersDetail')
+              : t('screens.adminArea.requestPageCard.needsTrailersTurnedOn')
           }
         >
           <Switch
@@ -80,7 +80,7 @@ const RequestPageCard = ({ overview }: RequestPageCardProps) => {
 
         <SettingRow
           title={calendarTitle}
-          description={say('screens.adminArea.requestPageCard.calendarDetail')}
+          description={t('screens.adminArea.requestPageCard.calendarDetail')}
         >
           <Switch
             label={calendarTitle}

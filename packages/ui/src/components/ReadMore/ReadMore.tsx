@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '@ValenceUI/cn';
 import { Button } from '@ValenceUI/Button';
 import type { ReadMoreProps } from './ReadMore.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CLAMP_CLASSES: Record<number, string> = {
   2: 'line-clamp-2',
@@ -32,8 +32,8 @@ const CLAMP_CLASSES: Record<number, string> = {
 const ReadMore = ({
   children,
   lines = 6,
-  moreLabel = say('common.readMore'),
-  lessLabel = say('common.readLess'),
+  moreLabel = t('common.readMore'),
+  lessLabel = t('common.readLess'),
   className,
 }: ReadMoreProps) => {
   const textRef = useRef<HTMLParagraphElement>(null);

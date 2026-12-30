@@ -11,7 +11,7 @@ import { ActionRow } from '@ValenceTv/components/ActionRow/ActionRow';
 import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { tokens } from '@ValenceTv/theme/tokens';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const WIDTH = 820;
@@ -32,10 +32,10 @@ const SoundPanel = () => {
   return (
     <FocusGuide style={styles.panel} trapsLeft trapsRight trapsUp trapsDown>
       <FadeIn>
-        <Text style={styles.title}>{say('common.quality')}</Text>
+        <Text style={styles.title}>{t('common.quality')}</Text>
 
         <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
-          <Text style={styles.heading}>{say('screens.nowPlayingBar.streamingQuality')}</Text>
+          <Text style={styles.heading}>{t('screens.nowPlayingBar.streamingQuality')}</Text>
 
           {AUDIO_QUALITIES.map((quality) => {
             const choice = describeAudioQuality(quality, track);
@@ -57,7 +57,7 @@ const SoundPanel = () => {
 
           {track === null ? null : <Text style={styles.file}>{whatTheFileHolds(track)}</Text>}
 
-          <Text style={styles.heading}>{say('client.music.levellingChoices.volumeLevelling')}</Text>
+          <Text style={styles.heading}>{t('client.music.levellingChoices.volumeLevelling')}</Text>
 
           {levellingChoices().map((choice) => (
             <ActionRow
@@ -71,7 +71,7 @@ const SoundPanel = () => {
             />
           ))}
 
-          <Text style={styles.heading}>{say('client.music.crossfadeChoices.crossfade')}</Text>
+          <Text style={styles.heading}>{t('client.music.crossfadeChoices.crossfade')}</Text>
 
           {crossfadeChoices().map((choice) => (
             <ActionRow

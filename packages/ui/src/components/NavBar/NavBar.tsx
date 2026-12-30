@@ -14,7 +14,7 @@ import { menuGroupsOf } from '@ValenceUI/menuGroupsOf';
 import { letterArrival, openSpring, popArrival } from '@ValenceUI/animations/reveal';
 import { useOpenAction } from './useOpenAction';
 import type { NavBarProps } from './NavBar.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TOOL_STEP = 0.05;
 
@@ -164,7 +164,7 @@ const NavBar = ({
       />
 
       <nav
-        aria-label={say('common.sections')}
+        aria-label={t('common.sections')}
         onPointerLeave={() => {
           setPointedAt(null);
         }}
@@ -181,7 +181,7 @@ const NavBar = ({
           {brand === undefined ? null : <span className="flex shrink-0 items-center">{brand}</span>}
 
           <ActionMenu
-            label={say('common.places')}
+            label={t('common.places')}
             className="shrink-0 md:hidden"
             trigger={<Icon of={MenuIcon} size={20} />}
             groups={[
@@ -190,7 +190,7 @@ const NavBar = ({
                   id: item.id,
                   label: item.label,
                   ...(item.icon === undefined ? {} : { icon: item.icon }),
-                  ...(item.id === selectedId ? { detail: say('common.here') } : {}),
+                  ...(item.id === selectedId ? { detail: t('common.here') } : {}),
                   onChoose: () => {
                     onSelect(item.id);
                   },

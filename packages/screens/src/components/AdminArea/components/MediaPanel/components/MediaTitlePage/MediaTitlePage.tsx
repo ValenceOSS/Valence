@@ -1,4 +1,7 @@
 import { ExtraChoiceDialog } from './components/ExtraChoiceDialog/ExtraChoiceDialog';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
+import { TitleChapters } from './components/TitleChapters/TitleChapters';
 import { SkipMarkers } from './components/SkipMarkers/SkipMarkers';
 import { EpisodeNumberDialog } from './components/EpisodeNumberDialog/EpisodeNumberDialog';
 import { EpisodeOrderPicker } from './components/EpisodeOrderPicker/EpisodeOrderPicker';
@@ -9,8 +12,8 @@ import { useMemo, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
-import { TomatoMark } from '@ValenceUI/TomatoMark';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
+import { TomatoMark } from '@ValenceScreens/components/TomatoMark/TomatoMark';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
 import { MediaFacts } from '@ValenceScreens/components/MediaFacts/MediaFacts';
 import { TitleBadges } from '@ValenceScreens/components/TitleBadges/TitleBadges';
 import { HOME, writeLocation } from '@ValenceClient/navigation/readLocation';
@@ -32,19 +35,20 @@ import { artworkUrl } from '@ValenceClient/library/artworkUrl';
 import { sharpestStepOf } from '@ValenceCore/functions/sharpestStepOf';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { DataTable } from '@ValenceUI/DataTable';
-import { Icon } from '@ValenceUI/Icon';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TabPanel } from '@ValenceUI/TabPanel';
-import { TabRow } from '@ValenceUI/TabRow';
-import { Tabs } from '@ValenceUI/Tabs';
-import { useTravelDirection } from '@ValenceUI/useTravelDirection';
-import { revealTransition, revealVariants } from '@ValenceUI/animations/reveal';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
+import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
+import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
+import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
 import { TitleDetails } from './components/TitleDetails/TitleDetails';
 import { TitleHistory } from './components/TitleHistory/TitleHistory';
 import { TitlePartPage } from './components/TitlePartPage/TitlePartPage';
@@ -54,7 +58,6 @@ import { folderOf } from '@ValenceCore/functions/folderOf';
 import { RefreshTitleDialog } from './components/RefreshTitleDialog/RefreshTitleDialog';
 import { useTitleChange } from './components/TitleDetails/useTitleChange';
 import { unmatchTitle } from '@ValenceClient/admin/unmatchTitle';
-import { notify } from '@ValenceUI/notify';
 import { watchJob } from '@ValenceScreens/components/AdminArea/scanCoordinator';
 import { SeasonList } from '@ValenceScreens/components/AdminArea/components/SeasonList/SeasonList';
 import { seasonsOfShow } from '@ValenceScreens/components/AdminArea/components/MediaPanel/seasonsOfShow';
@@ -65,8 +68,8 @@ import { describeSince } from '@ValenceScreens/components/AdminArea/describeSinc
 import { describeAudio } from '@ValenceScreens/components/AdminArea/components/MediaPanel/describeAudio';
 import { describeNumber } from '@ValenceScreens/components/AdminArea/components/MediaPanel/describeNumber';
 import { describeTitle } from '@ValenceScreens/components/AdminArea/components/MediaPanel/describeTitle';
-import { say } from '@ValenceI18n/say';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import { t } from '@ValenceI18n/t';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { MediaTitle } from '@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types';
 import type { MediaTitlePageProps } from './MediaTitlePage.types';
 import type { ReactNode } from 'react';
@@ -80,7 +83,8 @@ import {
   Unlink as UnlinkFilledIcon,
   Wrench as WrenchFilledIcon,
 } from '@keyline-icons/react/fill';
-import type { ActionMenuItem } from '@ValenceUI/ActionMenu.types';
+import type { FolderColumn } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/FolderView.types';
+import type { MenuChoice } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
 import type { Library, MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { LibraryEntry } from '@ValenceContracts/schemas/LibraryFiles';
 import { MediaTitleHero } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/MediaTitleHero/MediaTitleHero';
@@ -92,7 +96,7 @@ import type {
 import { ArtworkChooser } from '@ValenceScreens/components/AdminArea/components/ArtworkChooser/ArtworkChooser';
 import { TitlePeople } from './components/TitlePeople/TitlePeople';
 import { TITLE_TABS } from '@ValenceScreens/components/AdminArea/components/MediaPanel/TITLE_TABS';
-import { useShortcut } from '@ValenceUI/useShortcut';
+import { useShortcut } from '@ValenceLabs/core/functions/useShortcut';
 import type { TitleEpisode, TitleSeason } from '@ValenceClient/requests/seasonsOfTitle';
 
 const NOWHERE: TitlePlace = { tab: 'details', season: null, episode: null, isSeasonPage: false };
@@ -135,10 +139,10 @@ const describeMatch = (title: MediaTitle): string | null => {
   }
 
   if (id === null || id === undefined) {
-    return say('screens.importWizard.importReportView.matched');
+    return t('screens.importWizard.importReportView.matched');
   }
 
-  return /^\d+$/u.test(id) ? [say('screens.adminArea.sourcedField.tmdb'), id].join(' ') : id;
+  return /^\d+$/u.test(id) ? [t('screens.adminArea.sourcedField.tmdb'), id].join(' ') : id;
 };
 
 /**
@@ -225,7 +229,6 @@ const MediaTitlePage = ({
       (one !== 'seasons' || title.kind === 'series') && (one !== 'artwork' || title.isMatched),
   );
   const tab = tabs.includes(at.tab) ? at.tab : 'details';
-  const travel = useTravelDirection([...tabs], tab);
 
   const prefersReducedMotion = useReducedMotionConfig();
   const show = useQuery({
@@ -242,12 +245,26 @@ const MediaTitlePage = ({
     enabled: requesting.data?.isEnabled === true,
   });
 
+  const requests = useQuery({
+    ...requestsQueries.mediaRequests(),
+    enabled: title.kind === 'series' && requesting.data?.isEnabled === true,
+  });
+  const showTmdbId = show.data?.tmdbId ?? null;
+  const asked =
+    requests.data?.filter((one) => one.kind === 'series' && one.tmdbId === showTmdbId) ?? null;
+  const showRequest = asked?.find((one) => one.libraryId === title.libraryId) ?? null;
+  const areRequestsRead = requesting.data?.isEnabled === true && asked !== null;
   const seasons = useMemo(
     () =>
       show.data === undefined || show.data === null
         ? []
-        : seasonsOfShow(show.data, paths, localDayOf()),
-    [show.data, paths],
+        : seasonsOfShow(
+            show.data,
+            paths,
+            localDayOf(),
+            areRequestsRead ? { request: showRequest } : null,
+          ),
+    [show.data, paths, areRequestsRead, showRequest],
   );
 
   /**
@@ -373,15 +390,15 @@ const MediaTitlePage = ({
         : [
             {
               id: 'lock',
-              label: say('screens.adminArea.mediaTitlePage.lockAllFields'),
-              icon: <Icon of={LockFilledIcon} size={15} />,
+              label: t('screens.adminArea.mediaTitlePage.lockAllFields'),
+              icon: LockFilledIcon,
               onChoose: () => {
                 void change(
                   { lock: unlocked },
-                  say('screens.adminArea.mediaTitlePage.lockedEveryField'),
+                  t('screens.adminArea.mediaTitlePage.lockedEveryField'),
                 ).then((outcome) => {
                   if (!outcome.isSaved) {
-                    notify.failed(outcome.reason);
+                    failed(outcome.reason);
                   }
                 });
               },
@@ -392,15 +409,15 @@ const MediaTitlePage = ({
         : [
             {
               id: 'unlock',
-              label: say('screens.adminArea.mediaPanel.unlockAllFields'),
-              icon: <Icon of={UnlockFilledIcon} size={15} />,
+              label: t('screens.adminArea.mediaPanel.unlockAllFields'),
+              icon: UnlockFilledIcon,
               onChoose: () => {
                 void change(
                   { reset: locked },
-                  say('screens.adminArea.mediaTitlePage.unlockedEveryField'),
+                  t('screens.adminArea.mediaTitlePage.unlockedEveryField'),
                 ).then((outcome) => {
                   if (!outcome.isSaved) {
-                    notify.failed(outcome.reason);
+                    failed(outcome.reason);
                   }
                 });
               },
@@ -410,8 +427,8 @@ const MediaTitlePage = ({
         ? [
             {
               id: 'unmatch',
-              label: say('screens.adminArea.mediaTitlePage.unmatch'),
-              icon: <Icon of={UnlinkFilledIcon} size={15} />,
+              label: t('screens.adminArea.mediaTitlePage.unmatch'),
+              icon: UnlinkFilledIcon,
               onChoose: () => {
                 setIsUnmatching(true);
               },
@@ -430,7 +447,7 @@ const MediaTitlePage = ({
   ].filter((group) => group.length > 0);
   const match = describeMatch(title);
   const totalBytes = leaves.reduce((sum, leaf) => sum + (leaf.lead.sizeBytes ?? 0), 0);
-  const filesWord = say('common.files');
+  const filesWord = t('common.files');
   const nameOfLeaf = (leaf: MediaTitle) =>
     leaf.kind === 'episode'
       ? `S${(leaf.lead.seasonNumber ?? 0).toString()} ${describeNumber(leaf.lead)} · ${leaf.name}`
@@ -478,17 +495,17 @@ const MediaTitlePage = ({
    * @param entry - The entry.
    * @returns The groups of actions.
    */
-  const mediaActionsOf = (entry: LibraryEntry): ActionMenuItem[][] => {
+  const mediaActionsOf = (entry: LibraryEntry): MenuChoice[][] => {
     const leaf = entry.mediaId === null ? undefined : leafById.get(entry.mediaId);
     const { mediaId } = entry;
-    const extraItems: ActionMenuItem[][] =
+    const extraItems: MenuChoice[][] =
       title.kind !== 'film' || mediaId === null || mediaId === title.lead.id || entry.isFolder
         ? []
         : [
             [
               {
                 id: 'extra',
-                label: say('screens.adminArea.extraChoice.markAsAnExtra'),
+                label: t('screens.adminArea.extraChoice.markAsAnExtra'),
                 onChoose: () => {
                   setMarkingExtra({ mediaId, name: entry.name, isExtra: entry.status === 'extra' });
                 },
@@ -516,17 +533,15 @@ const MediaTitlePage = ({
   const ofVideo = (entry: LibraryEntry, draw: (leaf: MediaTitle) => ReactNode): ReactNode => {
     const leaf = entry.mediaId === null ? undefined : leafById.get(entry.mediaId);
 
-    return leaf === undefined ? <span className="text-text-muted">—</span> : draw(leaf);
+    return leaf === undefined ? <span className="text-muted">—</span> : draw(leaf);
   };
 
-  const mediaColumns: DataTableColumn<LibraryEntry>[] = [
+  const mediaColumns: FolderColumn[] = [
     {
       id: 'quality',
-      header: say('common.quality'),
-      meta: { hidesOnPhones: true },
-      enableSorting: false,
-      cell: ({ row }) =>
-        ofVideo(row.original, (leaf) => {
+      header: t('common.quality'),
+      cell: (entry) =>
+        ofVideo(entry, (leaf) => {
           const range = describeRange(leaf.lead.videoRange);
 
           return (
@@ -539,32 +554,26 @@ const MediaTitlePage = ({
     },
     {
       id: 'video',
-      header: say('common.video'),
-      meta: { hidesOnPhones: true },
-      enableSorting: false,
-      cell: ({ row }) =>
-        ofVideo(row.original, (leaf) => (
-          <span className="text-text-muted">{leaf.lead.videoCodec.toUpperCase()}</span>
+      header: t('common.video'),
+      cell: (entry) =>
+        ofVideo(entry, (leaf) => (
+          <span className="text-muted">{leaf.lead.videoCodec.toUpperCase()}</span>
         )),
     },
     {
       id: 'audio',
-      header: say('common.audio'),
-      meta: { hidesOnPhones: true },
-      enableSorting: false,
-      cell: ({ row }) =>
-        ofVideo(row.original, (leaf) => (
-          <span className="whitespace-nowrap text-text-muted">{describeAudio(leaf.lead)}</span>
+      header: t('common.audio'),
+      cell: (entry) =>
+        ofVideo(entry, (leaf) => (
+          <span className="whitespace-nowrap text-muted">{describeAudio(leaf.lead)}</span>
         )),
     },
     {
       id: 'length',
-      header: say('screens.adminArea.titlePage.trackTable.length'),
-      meta: { hidesOnPhones: true },
-      enableSorting: false,
-      cell: ({ row }) =>
-        ofVideo(row.original, (leaf) => (
-          <span className="tabular-nums text-text-muted">
+      header: t('screens.adminArea.titlePage.trackTable.length'),
+      cell: (entry) =>
+        ofVideo(entry, (leaf) => (
+          <span className="tabular-nums text-muted">
             {formatDuration(leaf.lead.durationSeconds)}
           </span>
         )),
@@ -575,15 +584,13 @@ const MediaTitlePage = ({
     {
       id: 'name',
       header:
-        title.kind === 'series'
-          ? say('common.episode')
-          : say('desktop.main.theApplicationMenu.file'),
+        title.kind === 'series' ? t('common.episode') : t('desktop.main.theApplicationMenu.file'),
       accessorFn: (leaf) => leaf.order,
       cell: ({ row }) => <span className="truncate text-text">{nameOfLeaf(row.original)}</span>,
     },
     {
       id: 'quality',
-      header: say('common.quality'),
+      header: t('common.quality'),
       meta: { hidesOnPhones: true },
       cell: ({ row }) => {
         const range = describeRange(row.original.lead.videoRange);
@@ -598,37 +605,35 @@ const MediaTitlePage = ({
     },
     {
       id: 'video',
-      header: say('common.video'),
+      header: t('common.video'),
       meta: { hidesOnPhones: true },
       cell: ({ row }) => (
-        <span className="text-text-muted">{row.original.lead.videoCodec.toUpperCase()}</span>
+        <span className="text-muted">{row.original.lead.videoCodec.toUpperCase()}</span>
       ),
     },
     {
       id: 'audio',
-      header: say('common.audio'),
+      header: t('common.audio'),
       meta: { hidesOnPhones: true },
       cell: ({ row }) => (
-        <span className="whitespace-nowrap text-text-muted">
-          {describeAudio(row.original.lead)}
-        </span>
+        <span className="whitespace-nowrap text-muted">{describeAudio(row.original.lead)}</span>
       ),
     },
     {
       id: 'length',
-      header: say('screens.adminArea.titlePage.trackTable.length'),
+      header: t('screens.adminArea.titlePage.trackTable.length'),
       meta: { hidesOnPhones: true },
       cell: ({ row }) => (
-        <span className="tabular-nums text-text-muted">
+        <span className="tabular-nums text-muted">
           {formatDuration(row.original.lead.durationSeconds)}
         </span>
       ),
     },
     {
       id: 'size',
-      header: say('common.size'),
+      header: t('common.size'),
       cell: ({ row }) => (
-        <span className="tabular-nums text-text-muted">
+        <span className="tabular-nums text-muted">
           {row.original.lead.sizeBytes === null || row.original.lead.sizeBytes === undefined
             ? '—'
             : formatBytes(row.original.lead.sizeBytes)}
@@ -639,13 +644,13 @@ const MediaTitlePage = ({
       id: 'act',
       header: '',
       enableSorting: false,
-      meta: { shrinks: true },
+      meta: { end: true },
       cell: ({ row }) => {
         const groups = actionsFor(row.original);
 
         return groups.length === 0 ? null : (
-          <ActionMenu
-            label={say('common.actionsForName', { name: row.original.name })}
+          <GroupedMenu
+            label={t('common.actionsForName', { name: row.original.name })}
             groups={groups.map((items) => ({ items }))}
           />
         );
@@ -654,11 +659,11 @@ const MediaTitlePage = ({
   ];
 
   if ((at.episode !== null || at.isSeasonPage) && title.kind === 'series' && show.isPending) {
-    return <Spinner isCentered size="sm" label={say('common.loading')} />;
+    return <Spinner center="area" size="sm" label={t('common.loading')} />;
   }
 
-  const mediaCrumb = { id: 'media', label: say('common.media') };
-  const showCrumb = { id: 'show', label: title.name };
+  const mediaCrumb = { value: 'media', label: t('common.media') };
+  const showCrumb = { value: 'show', label: title.name };
 
   /**
    * Follows a step of a season's or an episode's trail back up.
@@ -685,7 +690,7 @@ const MediaTitlePage = ({
     const episodeId = at.episode;
     const leaf = leafById.get(episodeId);
     const seasonName = episodeSeason.name ?? nameSeason(episodeSeason.season);
-    const code = say('common.searchWhatEpisode', {
+    const code = t('common.searchWhatEpisode', {
       season: episodeSeason.season.toString().padStart(2, '0'),
       episode: openEpisodeOf.episode.toString().padStart(2, '0'),
     });
@@ -717,8 +722,8 @@ const MediaTitlePage = ({
         trail={[
           mediaCrumb,
           showCrumb,
-          { id: 'season', label: seasonName },
-          { id: 'here', label: name },
+          { value: 'season', label: seasonName },
+          { value: 'here', label: name },
         ]}
         onTrail={(id) => {
           followTrail(id, episodeSeason.season);
@@ -730,23 +735,23 @@ const MediaTitlePage = ({
           </>
         }
         facts={[
-          { label: say('common.show'), value: title.name },
+          { label: t('common.show'), value: title.name },
           ...(aired === null
             ? []
-            : [{ label: say('screens.adminArea.titleDetails.airDate'), value: aired }]),
+            : [{ label: t('screens.adminArea.titleDetails.airDate'), value: aired }]),
           ...(leaf === undefined
             ? []
             : [
                 {
-                  label: say('screens.adminArea.titlePage.trackTable.length'),
+                  label: t('screens.adminArea.titlePage.trackTable.length'),
                   value: formatDuration(leaf.lead.durationSeconds),
                 },
                 {
-                  label: say('common.size'),
+                  label: t('common.size'),
                   value: formatBytes(leaf.lead.sizeBytes ?? 0),
                 },
                 {
-                  label: say('common.added'),
+                  label: t('common.added'),
                   value: new Date(leaf.addedAt).toLocaleDateString(undefined, {
                     dateStyle: 'medium',
                   }),
@@ -762,7 +767,7 @@ const MediaTitlePage = ({
                 setIsNumbering(true);
               }}
             >
-              {say('screens.adminArea.episodeNumberDialog.changeTheEpisode')}
+              {t('screens.adminArea.episodeNumberDialog.changeTheEpisode')}
               <Icon of={HashFilledIcon} size={14} />
             </Button>
             <EpisodeNumberDialog
@@ -783,14 +788,14 @@ const MediaTitlePage = ({
                 size="sm"
                 disabled={one.isDisabled === true}
                 onClick={one.onChoose}
+                icon={one.icon}
               >
                 {one.label}
-                {one.icon}
               </Button>
             ))}
             {groups.length === 0 ? null : (
-              <ActionMenu
-                label={say('common.actionsForName', { name })}
+              <GroupedMenu
+                label={t('common.actionsForName', { name })}
                 size="sm"
                 groups={groups.map((items) => ({ items }))}
               />
@@ -801,14 +806,15 @@ const MediaTitlePage = ({
         onTab={(tab) => {
           moveTo({ ...at, tab });
         }}
-        filesLabel={say('desktop.main.theApplicationMenu.file')}
+        filesLabel={t('desktop.main.theApplicationMenu.file')}
         files={
           <div className="flex flex-col gap-4">
+            <TitleChapters mediaId={episodeId} name={name} />
             <SkipMarkers mediaId={episodeId} isEpisode />
-            <PanelCard title={say('desktop.main.theApplicationMenu.file')} isFlush>
+            <Card title={t('desktop.main.theApplicationMenu.file')} padding="none">
               {place === null || file === null ? (
                 <DataTable
-                  label={say('desktop.main.theApplicationMenu.file')}
+                  label={t('desktop.main.theApplicationMenu.file')}
                   columns={fileColumns}
                   rows={leaf === undefined ? [] : [leaf]}
                   getRowId={(row) => row.id}
@@ -834,7 +840,7 @@ const MediaTitlePage = ({
                   actionsOf={mediaActionsOf}
                 />
               )}
-            </PanelCard>
+            </Card>
           </div>
         }
         onPrevious={
@@ -878,25 +884,25 @@ const MediaTitlePage = ({
             ? null
             : artworkUrl(title.posterFrom, 'poster', { size: 'medium' })
         }
-        trail={[mediaCrumb, showCrumb, { id: 'here', label: seasonName }]}
+        trail={[mediaCrumb, showCrumb, { value: 'here', label: seasonName }]}
         onTrail={(id) => {
           followTrail(id, seasonPage.season);
         }}
         badges={null}
         facts={[
-          { label: say('common.show'), value: title.name },
+          { label: t('common.show'), value: title.name },
           {
-            label: say('common.episodes'),
-            value: say('screens.adminArea.titlePage.seasonList.heldOfTotal', {
+            label: t('common.episodes'),
+            value: t('screens.adminArea.titlePage.seasonList.heldOfTotal', {
               held: held.toString(),
               total: seasonPage.episodes.length.toString(),
             }),
           },
           ...(aired === null
             ? []
-            : [{ label: say('screens.adminArea.titleDetails.airDate'), value: aired }]),
+            : [{ label: t('screens.adminArea.titleDetails.airDate'), value: aired }]),
           {
-            label: say('common.size'),
+            label: t('common.size'),
             value: formatBytes(
               seasonLeaves.reduce((sum, leaf) => sum + (leaf.lead.sizeBytes ?? 0), 0),
             ),
@@ -905,8 +911,8 @@ const MediaTitlePage = ({
             ? []
             : [
                 {
-                  label: say('screens.adminArea.seasonSourceDialog.episodesFrom'),
-                  value: say('screens.adminArea.seasonSourceDialog.showSeason', {
+                  label: t('screens.adminArea.seasonSourceDialog.episodesFrom'),
+                  value: t('screens.adminArea.seasonSourceDialog.showSeason', {
                     show: nameOfCatalogueShow(seasonFrom),
                     season: seasonFrom.externalSeason.toString(),
                   }),
@@ -923,7 +929,7 @@ const MediaTitlePage = ({
                   setIsSourcing(true);
                 }}
               >
-                {say('screens.adminArea.seasonSourceDialog.fixSeasonMatch')}
+                {t('screens.adminArea.seasonSourceDialog.fixSeasonMatch')}
                 <Icon of={WrenchFilledIcon} size={14} />
               </Button>
               <SeasonSourceDialog
@@ -945,9 +951,9 @@ const MediaTitlePage = ({
         onTab={(tab) => {
           moveTo({ ...at, tab });
         }}
-        filesLabel={say('common.episodes')}
+        filesLabel={t('common.episodes')}
         files={
-          <PanelCard title={say('common.episodes')} isFlush>
+          <Card title={t('common.episodes')} padding="none">
             <EpisodeTable
               label={seasonName}
               season={seasonPage.season}
@@ -957,7 +963,7 @@ const MediaTitlePage = ({
                 openEpisode(seasonPage, episode);
               }}
             />
-          </PanelCard>
+          </Card>
         }
         onPrevious={
           previousSeason === undefined
@@ -996,9 +1002,8 @@ const MediaTitlePage = ({
         transition={revealTransition(prefersReducedMotion, 'heavy')}
       >
         <div className="flex items-center justify-between gap-3">
-          <Button variant="ghost" size="sm" onClick={onBack}>
-            <Icon of={ChevronLeftIcon} size={15} />
-            {say('common.media')}
+          <Button variant="ghost" size="sm" onClick={onBack} icon={ChevronLeftIcon}>
+            {t('common.media')}
           </Button>
 
           {onPrevious === undefined && onNext === undefined ? null : (
@@ -1006,25 +1011,21 @@ const MediaTitlePage = ({
               <Button
                 variant="secondary"
                 size="sm"
-                isIconOnly
-                label={say('common.previous')}
+                label={t('common.previous')}
                 shortcut={['K']}
                 disabled={onPrevious === undefined}
                 {...(onPrevious === undefined ? {} : { onClick: onPrevious })}
-              >
-                <Icon of={MoveLeftIcon} size={15} />
-              </Button>
+                icon={MoveLeftIcon}
+              ></Button>
               <Button
                 variant="secondary"
                 size="sm"
-                isIconOnly
-                label={say('common.next')}
+                label={t('common.next')}
                 shortcut={['J']}
                 disabled={onNext === undefined}
                 {...(onNext === undefined ? {} : { onClick: onNext })}
-              >
-                <Icon of={MoveRightIcon} size={15} />
-              </Button>
+                icon={MoveRightIcon}
+              ></Button>
             </span>
           )}
         </div>
@@ -1053,7 +1054,7 @@ const MediaTitlePage = ({
                   tone="muted"
                 />
                 {tomato === null ? null : (
-                  <span className="flex items-center gap-1.5 text-base tabular-nums text-text-muted">
+                  <span className="flex items-center gap-1.5 text-base tabular-nums text-muted">
                     <TomatoMark score={tomato} />
                     <FormattedNumber value={tomato} suffix="%" />
                   </span>
@@ -1063,40 +1064,40 @@ const MediaTitlePage = ({
               <span className="flex flex-wrap items-center gap-2">
                 {title.isMatched ? null : (
                   <Badge size="sm" tone="warning">
-                    {say('screens.adminArea.mediaPanel.unmatched')}
+                    {t('screens.adminArea.mediaPanel.unmatched')}
                   </Badge>
                 )}
                 {isRefreshing ? (
-                  <Badge size="sm" tone="busy">
-                    {say('screens.adminArea.mediaTitlePage.refreshing')}
+                  <Badge size="sm" tone="working">
+                    {t('screens.adminArea.mediaTitlePage.refreshing')}
                   </Badge>
                 ) : null}
                 <TitleBadges detail={detail.data ?? null} isBrief />
               </span>
 
               {words.length === 0 ? null : (
-                <span className="text-sm text-text-muted">{words.join(' · ')}</span>
+                <span className="text-sm text-muted">{words.join(' · ')}</span>
               )}
             </span>
           }
           facts={[
-            ...(library === null ? [] : [{ label: say('common.library'), value: library.name }]),
+            ...(library === null ? [] : [{ label: t('common.library'), value: library.name }]),
             ...(title.kind === 'series'
-              ? [{ label: say('common.episodes'), value: describeTitle(title) }]
+              ? [{ label: t('common.episodes'), value: describeTitle(title) }]
               : []),
-            ...(match === null ? [] : [{ label: say('common.catalogue'), value: match }]),
+            ...(match === null ? [] : [{ label: t('common.catalogue'), value: match }]),
             {
-              label: say('common.added'),
+              label: t('common.added'),
               value: new Date(title.addedAt).toLocaleDateString(undefined, { dateStyle: 'medium' }),
             },
-            { label: say('common.files'), value: leaves.length.toLocaleString() },
-            { label: say('common.size'), value: formatBytes(totalBytes) },
+            { label: t('common.files'), value: leaves.length.toLocaleString() },
+            { label: t('common.size'), value: formatBytes(totalBytes) },
           ]}
           actions={
             <>
               {fix === undefined ? null : (
                 <Button variant="secondary" size="sm" onClick={fix.onChoose}>
-                  {say('screens.adminArea.mediaTitlePage.fixMatch')}
+                  {t('screens.adminArea.mediaTitlePage.fixMatch')}
                   <Icon of={WrenchFilledIcon} size={14} />
                 </Button>
               )}
@@ -1107,7 +1108,7 @@ const MediaTitlePage = ({
                   setIsRefreshOpen(true);
                 }}
               >
-                {say('screens.adminArea.refreshTitleDialog.refresh')}
+                {t('screens.adminArea.refreshTitleDialog.refresh')}
                 <Icon of={RefreshCwFilledIcon} size={14} />
               </Button>
               {title.kind === 'series' && showId === null ? null : (
@@ -1118,7 +1119,7 @@ const MediaTitlePage = ({
                     setIsInTheApp(true);
                   }}
                 >
-                  {say('screens.adminArea.mediaTitlePage.showInTheApp')}
+                  {t('screens.adminArea.mediaTitlePage.showInTheApp')}
                   <Icon of={AppWindowFilledIcon} size={14} />
                 </Button>
               )}
@@ -1130,13 +1131,13 @@ const MediaTitlePage = ({
                     onOpenInCatalogue({ tab: catalogueEntry.tab, title: catalogueEntry.key });
                   }}
                 >
-                  {say('screens.adminArea.mediaTitlePage.openInCatalogue')}
+                  {t('screens.adminArea.mediaTitlePage.openInCatalogue')}
                   <Icon of={ArrowUpRightFilledIcon} size={14} />
                 </Button>
               )}
               {moreActions.length === 0 ? null : (
-                <ActionMenu
-                  label={say('common.moreForName', { name: title.name })}
+                <GroupedMenu
+                  label={t('common.moreForName', { name: title.name })}
                   size="sm"
                   groups={moreActions.map((items) => ({ items }))}
                 />
@@ -1144,29 +1145,23 @@ const MediaTitlePage = ({
             </>
           }
           tabs={
-            <TabRow
-              label={say('screens.adminArea.mediaTitlePage.whatToShowOfTheTitle')}
-              tone="underlined"
+            <TabList
+              label={t('screens.adminArea.mediaTitlePage.whatToShowOfTheTitle')}
+              look="underline"
               size="sm"
-              value={tab}
-              groups={[
-                {
-                  items: [
-                    { id: 'details', label: say('common.details') },
-                    ...(title.kind === 'series'
-                      ? [{ id: 'seasons', label: say('screens.seasonChooser.seasons') }]
-                      : []),
-                    { id: 'people', label: say('common.people') },
-                    ...(title.isMatched ? [{ id: 'artwork', label: say('common.artwork') }] : []),
-                    { id: 'files', label: filesWord },
-                    { id: 'history', label: say('common.history') },
-                  ],
-                },
-              ]}
-            />
+            >
+              <Tab value="details">{t('common.details')}</Tab>
+              {title.kind === 'series' ? (
+                <Tab value="seasons">{t('screens.seasonChooser.seasons')}</Tab>
+              ) : null}
+              <Tab value="people">{t('common.people')}</Tab>
+              {title.isMatched ? <Tab value="artwork">{t('common.artwork')}</Tab> : null}
+              <Tab value="files">{filesWord}</Tab>
+              <Tab value="history">{t('common.history')}</Tab>
+            </TabList>
           }
         >
-          <TabPanel value="details" travel={travel}>
+          <TabPanel value="details">
             <TitleDetails
               mediaId={title.lead.id}
               scope="title"
@@ -1178,7 +1173,7 @@ const MediaTitlePage = ({
                 ? {}
                 : {
                     after: {
-                      label: say('common.collections'),
+                      label: t('common.collections'),
                       content: (
                         <TitleCollections
                           subject={
@@ -1195,7 +1190,7 @@ const MediaTitlePage = ({
           </TabPanel>
 
           {title.kind === 'series' ? (
-            <TabPanel value="seasons" travel={travel}>
+            <TabPanel value="seasons">
               <div className="flex flex-col gap-4">
                 <EpisodeOrderPicker mediaId={title.lead.id} onChanged={follow} />
                 <SeasonList
@@ -1207,7 +1202,7 @@ const MediaTitlePage = ({
                       : [
                           {
                             id: 'edit',
-                            label: say('screens.adminArea.mediaTitlePage.openTheSeasonsPage'),
+                            label: t('screens.adminArea.mediaTitlePage.openTheSeasonsPage'),
                             onChoose: () => {
                               openSeasonPage(season.season);
                             },
@@ -1224,7 +1219,7 @@ const MediaTitlePage = ({
             </TabPanel>
           ) : null}
 
-          <TabPanel value="people" travel={travel}>
+          <TabPanel value="people">
             <TitlePeople
               mediaId={title.lead.id}
               onShowHistory={() => {
@@ -1234,8 +1229,8 @@ const MediaTitlePage = ({
           </TabPanel>
 
           {title.isMatched ? (
-            <TabPanel value="artwork" travel={travel}>
-              <PanelCard title={say('screens.adminArea.artworkChooser.picturesOfTheTitle')}>
+            <TabPanel value="artwork">
+              <Card title={t('screens.adminArea.artworkChooser.picturesOfTheTitle')}>
                 <ArtworkChooser
                   subject={{
                     mediaId: title.lead.id,
@@ -1245,11 +1240,11 @@ const MediaTitlePage = ({
                   }}
                   onChanged={follow}
                 />
-              </PanelCard>
+              </Card>
             </TabPanel>
           ) : null}
 
-          <TabPanel value="files" travel={travel}>
+          <TabPanel value="files">
             <div className="flex flex-col gap-4">
               {title.kind === 'film' && title.parts.length > 1 ? (
                 <TitleVersions
@@ -1264,7 +1259,12 @@ const MediaTitlePage = ({
                       })}
                 />
               ) : null}
-              {title.kind === 'film' ? <SkipMarkers mediaId={title.lead.id} /> : null}
+              {title.kind === 'film' ? (
+                <>
+                  <TitleChapters mediaId={title.lead.id} name={title.name} />
+                  <SkipMarkers mediaId={title.lead.id} />
+                </>
+              ) : null}
               <ExtraChoiceDialog
                 key={markingExtra?.mediaId ?? 'none'}
                 file={markingExtra}
@@ -1277,7 +1277,7 @@ const MediaTitlePage = ({
                   onFilesChanged?.();
                 }}
               />
-              <PanelCard title={filesWord} isFlush>
+              <Card title={filesWord} padding="none">
                 {place === null ? (
                   <DataTable
                     label={filesWord}
@@ -1304,10 +1304,10 @@ const MediaTitlePage = ({
                     actionsOf={mediaActionsOf}
                   />
                 )}
-              </PanelCard>
+              </Card>
 
               {pastReencodes.length === 0 ? null : (
-                <PanelCard title={say('screens.adminArea.mediaTitlePage.reEncodes')} isFlush>
+                <Card title={t('screens.adminArea.mediaTitlePage.reEncodes')} padding="none">
                   <ul className="flex flex-col divide-y divide-[color-mix(in_oklab,var(--color-text)_6%,transparent)] px-5">
                     {pastReencodes.map((one) => (
                       <li
@@ -1320,13 +1320,13 @@ const MediaTitlePage = ({
                               ? one.title
                               : `${one.seriesTitle} · ${one.title}`}
                           </span>
-                          <span className="text-xs text-text-muted">
-                            {say('screens.adminArea.mediaTitlePage.askedWhen', {
+                          <span className="text-xs text-muted">
+                            {t('screens.adminArea.mediaTitlePage.askedWhen', {
                               when: describeSince(one.askedAt, Date.now()),
                             })}
                           </span>
                         </span>
-                        <span className="flex items-center gap-4 text-text-muted">
+                        <span className="flex items-center gap-4 text-muted">
                           <span className="tabular-nums">
                             {formatBytes(one.originalSizeBytes)} →{' '}
                             {one.producedBytes === null ? '…' : formatBytes(one.producedBytes)}
@@ -1336,12 +1336,12 @@ const MediaTitlePage = ({
                       </li>
                     ))}
                   </ul>
-                </PanelCard>
+                </Card>
               )}
             </div>
           </TabPanel>
 
-          <TabPanel value="history" travel={travel}>
+          <TabPanel value="history">
             <TitleHistory
               mediaId={title.lead.id}
               scope="title"
@@ -1351,24 +1351,26 @@ const MediaTitlePage = ({
         </MediaTitleHero>
       </motion.div>
 
-      <ConfirmDialog
-        isOpen={isUnmatching}
-        title={say('screens.adminArea.mediaTitlePage.unmatchName', { name: title.name })}
-        detail={say('screens.adminArea.mediaTitlePage.itGoesBackToItsFileName')}
-        confirmLabel={say('screens.adminArea.mediaTitlePage.unmatch')}
-        onClose={() => {
-          setIsUnmatching(false);
+      <AlertDialog
+        open={isUnmatching}
+        title={t('screens.adminArea.mediaTitlePage.unmatchName', { name: title.name })}
+        detail={t('screens.adminArea.mediaTitlePage.itGoesBackToItsFileName')}
+        confirmLabel={t('screens.adminArea.mediaTitlePage.unmatch')}
+        onOpenChange={(open) => {
+          if (!open) {
+            setIsUnmatching(false);
+          }
         }}
         onConfirm={() => {
           setIsUnmatching(false);
           void unmatchTitle(title.lead.id).then((answer) => {
             if (answer.kind === 'refused') {
-              notify.failed(answer.reason);
+              failed(answer.reason);
 
               return;
             }
 
-            notify.worked(say('screens.adminArea.correctionPicker.itWillSayWhatItsFiles'));
+            worked(t('screens.adminArea.correctionPicker.itWillSayWhatItsFiles'));
             follow(answer.jobId);
           });
         }}

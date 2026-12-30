@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import {
   REENCODE_MODES,
@@ -164,7 +164,10 @@ describe('ReencodeStartedSchema', () => {
       refused: [
         {
           mediaId,
-          refusal: { code: 'BeingWatched', detail: sayVerbatim('Somebody is watching it now.') },
+          refusal: {
+            code: 'BeingWatched',
+            detail: verbatimMessage('Somebody is watching it now.'),
+          },
         },
       ],
     });

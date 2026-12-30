@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it, vi } from 'vitest';
 import { createApp } from '@ValenceServer/App';
 import { signUpForTest } from '@ValenceServer/auth/signUpForTest';
@@ -23,7 +23,7 @@ const CREDENTIALS = {
 
 const reason: Reason = {
   code: 'ClientSupportsSource',
-  detail: sayVerbatim('Client declares support'),
+  detail: verbatimMessage('Client declares support'),
 };
 
 const plan: PlaybackPlan = {

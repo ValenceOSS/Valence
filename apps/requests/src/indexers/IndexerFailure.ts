@@ -1,14 +1,22 @@
 import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
-import { SaidError } from '@ValenceI18n/SaidError';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Pause } from '@ValenceRequests/indexers/Pause';
+import { MessageError } from '@ValenceI18n/MessageError';
+import type { Message } from '@ValenceI18n/MessageSchema';
 
-class IndexerFailure extends SaidError {
+class IndexerFailure extends MessageError {
   public readonly problemCode: ProblemCode | null;
 
-  public constructor(said: Said, problemCode: ProblemCode | null = null) {
+  public readonly pause: Pause | null;
+
+  public constructor(
+    said: Message,
+    problemCode: ProblemCode | null = null,
+    pause: Pause | null = null,
+  ) {
     super(said);
     this.name = 'IndexerFailure';
     this.problemCode = problemCode;
+    this.pause = pause;
   }
 }
 

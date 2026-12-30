@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -81,7 +81,7 @@ describe('openComicZip', () => {
 
     await writeFile(path, 'this is not a zip');
 
-    const reasons: Said[] = [];
+    const reasons: Message[] = [];
 
     expect(await openComicZip(path, (reason) => reasons.push(reason))).toBeNull();
     expect(reasons.map((reason) => [reason.code, reason.values])).toStrictEqual([
@@ -93,7 +93,7 @@ describe('openComicZip', () => {
     const path = await anArchive('empty.cbz', {
       'ComicInfo.xml': new TextEncoder().encode('<ComicInfo />'),
     });
-    const reasons: Said[] = [];
+    const reasons: Message[] = [];
 
     expect(await openComicZip(path, (reason) => reasons.push(reason))).toBeNull();
     expect(reasons.map((reason) => reason.code)).toStrictEqual([

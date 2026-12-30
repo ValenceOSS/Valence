@@ -12,7 +12,7 @@ import {
   GitMerge as GitMergeFilledIcon,
   Wrench as WrenchFilledIcon,
 } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { CorrectionPicker } from '@ValenceScreens/components/AdminArea/components/CorrectionPicker/CorrectionPicker';
 import { MusicMatchList } from '@ValenceScreens/components/AdminArea/components/MusicMatchList/MusicMatchList';
@@ -23,12 +23,11 @@ import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviews
 import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
 import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
 import { MergeArtistsDialog } from '@ValenceScreens/components/MusicPage/components/ArtistView/components/MergeArtistsDialog/MergeArtistsDialog';
-import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Icon } from '@ValenceUI/Icon';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { Skeleton } from '@ValenceUI/Skeleton';
+import { AnimatedHeight } from '@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
 import {
   albumArtworkUrl,
   artistImageUrl,
@@ -43,7 +42,7 @@ import { AlbumShelf } from '@ValenceScreens/components/AlbumShelf/AlbumShelf';
 import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
 import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
 import { MissingSongDialog } from '@ValenceScreens/components/MissingSongDialog/MissingSongDialog';
-import { Switch } from '@ValenceUI/Switch';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
 import { firstOfTheMix } from '@ValenceClient/music/firstOfTheMix';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
@@ -57,8 +56,7 @@ import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/
 import { ArtistDiscography } from '@ValenceScreens/components/MusicPage/components/ArtistView/components/ArtistDiscography/ArtistDiscography';
 import { ArtistStory } from '@ValenceScreens/components/MusicPage/components/ArtistView/components/ArtistStory/ArtistStory';
 import type { ArtistViewProps } from './ArtistView.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const LEAST_TILES_WHILE_READING = 6;
 
@@ -119,9 +117,9 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
 
   if (asked.isError) {
     return (
-      <CouldNotRead
-        said={say('screens.musicPage.artistView.thisArtistCouldNotBeRead')}
-        isTryingAgain={asked.isFetching}
+      <ErrorState
+        title={t('screens.musicPage.artistView.thisArtistCouldNotBeRead')}
+        tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
         }}
@@ -133,7 +131,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
     return (
       <div className={`flex flex-col gap-4 py-8 ${MUSIC_LANES.page}`}>
         <Skeleton
-          label={say('screens.musicPage.artistView.readingTheArtist')}
+          label={t('screens.musicPage.artistView.readingTheArtist')}
           shape="round"
           className="size-48"
         />
@@ -184,7 +182,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
   return (
     <article className="flex flex-col">
       <MusicHeader
-        eyebrow={say('common.artist')}
+        eyebrow={t('common.artist')}
         title={artist.name}
         backdrop={banner ?? picture}
         backdropLook={banner !== null || artist.hasImage ? 'sharp' : 'melted'}
@@ -196,12 +194,12 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
         details={
           <span>
             {albumsOut.length === 0
-              ? sayCount('common.count.albums', artist.albumCount)
-              : say('common.ownedOfAlbumsInYourLibrary', {
+              ? t('common.count.albums', { count: artist.albumCount })
+              : t('common.ownedOfAlbumsInYourLibrary', {
                   owned: albumsOut.filter((release) => release.albumId !== null).length.toString(),
                   count: albumsOut.length.toString(),
                 })}{' '}
-            · {sayCount('common.count.songs', artist.trackCount)}
+            · {t('common.count.songs', { count: artist.trackCount })}
           </span>
         }
         actions={
@@ -209,14 +207,15 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
             <PlayAndShuffle
               tracks={songs}
               source={source}
-              playLabel={say('common.play')}
-              shuffleLabel={say('common.shuffle')}
+              playLabel={t('common.play')}
+              shuffleLabel={t('common.shuffle')}
             />
             <Button
               variant="ghost"
-              size="none"
-              label={isFollowed ? say('common.following') : say('common.follow')}
-              isActive={isFollowed}
+              size="lg"
+              icon={isFollowed ? CheckIcon : PlusIcon}
+              label={isFollowed ? t('common.following') : t('common.follow')}
+              pressed={isFollowed}
               onClick={() => {
                 const next = !isFollowed;
 
@@ -233,28 +232,27 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
                   });
                 });
               }}
-            >
-              <Icon of={isFollowed ? CheckIcon : PlusIcon} size={20} />
-            </Button>
+            />
             {may('media.override') ? (
-              <ActionMenu
-                label={say('common.moreForName', { name: artist.name })}
-                trigger={<Icon of={MoreHorizontalIcon} size={22} />}
+              <GroupedMenu
+                label={t('common.moreForName', { name: artist.name })}
+                icon={MoreHorizontalIcon}
+                size="md"
                 groups={[
                   {
                     items: [
                       {
                         id: 'match',
-                        label: say('screens.adminArea.mediaTitlePage.fixMatch'),
-                        icon: <Icon of={WrenchFilledIcon} size={16} />,
+                        label: t('screens.adminArea.mediaTitlePage.fixMatch'),
+                        icon: WrenchFilledIcon,
                         onChoose: () => {
                           setIsMatching(true);
                         },
                       },
                       {
                         id: 'merge',
-                        label: say('screens.musicPage.artistView.mergeArtists'),
-                        icon: <Icon of={GitMergeFilledIcon} size={16} />,
+                        label: t('screens.musicPage.artistView.mergeArtists'),
+                        icon: GitMergeFilledIcon,
                         onChoose: () => {
                           setIsMerging(true);
                         },
@@ -276,26 +274,26 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
             <Skeleton className="h-14 w-full" />
           </div>
         ) : songs.length === 0 && mixed.missing.length === 0 ? (
-          <NothingHere
-            of={UserIcon}
-            title={say('screens.musicPage.artistView.nothingOfTheirsYouCanHear')}
+          <EmptyState
+            icon={UserIcon}
+            title={t('screens.musicPage.artistView.nothingOfTheirsYouCanHear')}
           />
         ) : (
           <section
             ref={songsSection}
-            aria-label={say('common.songs2')}
+            aria-label={t('common.songs2')}
             className={`flex flex-col gap-3 ${MUSIC_LANES.tracks}`}
           >
             <div className="flex items-center justify-between gap-4 px-3">
               <h2 className="text-lg font-semibold tracking-tight text-text">
-                {say('common.songs2')}
+                {t('common.songs2')}
               </h2>
               {mixed.missing.length === 0 ? null : (
                 <Switch
-                  label={say('screens.musicPage.artistView.onlySongsInYourLibrary')}
+                  label={t('screens.musicPage.artistView.onlySongsInYourLibrary')}
                   className="w-auto"
-                  isOn={isLibraryOnly}
-                  onToggle={() => {
+                  checked={isLibraryOnly}
+                  onCheckedChange={() => {
                     setIsLibraryOnly(!isLibraryOnly);
                   }}
                 />
@@ -303,7 +301,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
             </div>
             <AnimatedHeight>
               <TrackList
-                label={say('screens.musicPage.artistView.songsByName', { name: artist.name })}
+                label={t('screens.musicPage.artistView.songsByName', { name: artist.name })}
                 tracks={shown.tracks}
                 missing={missing}
                 showsArtwork
@@ -316,11 +314,11 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
             {rowCount > SONGS_AT_FIRST ? (
               <div className="flex px-3">
                 <Button
-                  variant="subtle"
-                  size="none"
-                  label={isAllOfIt ? say('common.showFewer') : say('common.showAll')}
-                  hasTooltip={false}
-                  className="text-sm"
+                  variant="ghost"
+                  size="sm"
+                  tooltip={false}
+                  morph={false}
+                  className="text-muted"
                   onClick={() => {
                     const section = songsSection.current;
 
@@ -334,7 +332,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
                     setIsAllOfIt(!isAllOfIt);
                   }}
                 >
-                  {isAllOfIt ? say('common.showFewer') : say('common.showAll')}
+                  {isAllOfIt ? t('common.showFewer') : t('common.showAll')}
                 </Button>
               </div>
             ) : null}
@@ -343,7 +341,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
 
         {discography.isPending ? (
           <MusicShelf
-            heading={say('common.fullDiscography')}
+            heading={t('common.fullDiscography')}
             layout="grid"
             tiles={Array.from(
               {
@@ -357,7 +355,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
                 tile:
                   at === 0 ? (
                     <Skeleton
-                      label={say('common.fullDiscography')}
+                      label={t('common.fullDiscography')}
                       className="aspect-square w-full"
                     />
                   ) : (
@@ -370,12 +368,12 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
           <ArtistDiscography releases={releases} />
         ) : (
           <AlbumShelf
-            heading={say('common.albums')}
+            heading={t('common.albums')}
             albums={albums}
             detailOf={(album) =>
               [
                 album.year?.toString(),
-                album.isCompilation ? say('common.compilation') : say('common.album'),
+                album.isCompilation ? t('common.compilation') : t('common.album'),
               ]
                 .filter((part) => part !== undefined)
                 .join(' · ')
@@ -383,7 +381,7 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
           />
         )}
 
-        <AlbumShelf heading={say('common.appearsOn')} albums={appearsOn} />
+        <AlbumShelf heading={t('common.appearsOn')} albums={appearsOn} />
 
         <ArtistStory artistId={artist.id} name={artist.name} />
 
@@ -391,9 +389,9 @@ const ArtistView = ({ artistId }: ArtistViewProps) => {
       </div>
 
       <CorrectionPicker<MusicCatalogueHit>
-        title={isMatching ? say('screens.adminArea.mediaTitlePage.fixMatch') : null}
-        detail={say('screens.musicPage.artistView.choosingOneInYourLibraryMerges')}
-        searchLabel={say('screens.adminArea.askForMediaDialog.searchForAnArtist')}
+        title={isMatching ? t('screens.adminArea.mediaTitlePage.fixMatch') : null}
+        detail={t('screens.musicPage.artistView.choosingOneInYourLibraryMerges')}
+        searchLabel={t('screens.adminArea.askForMediaDialog.searchForAnArtist')}
         startingQuery={artist.name}
         search={searchArtistMatches}
         drawMatches={(matches, _busyId, choose) => (

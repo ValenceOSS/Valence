@@ -5,7 +5,7 @@ import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
 import { PLAYBACK_RATES } from '@ValenceClient/playback/PLAYBACK_RATES';
 import { describePlaybackRate } from '@ValenceClient/playback/describePlaybackRate';
 import type { TheSpeedProps } from './TheSpeed.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   stop: { alignItems: 'center', width: 76 },
@@ -36,10 +36,10 @@ const TheSpeed = ({ rate, onRate, onClose }: TheSpeedProps) => {
   };
 
   return (
-    <APlayerPanel label={say('phone.watching.closeTheSpeed')} onClose={onClose} isACard>
+    <APlayerPanel label={t('phone.watching.closeTheSpeed')} onClose={onClose} isACard>
       <View style={styles.whole}>
         <ASystemSlider
-          label={say('common.speed')}
+          label={t('common.speed')}
           value={at}
           furthest={PLAYBACK_RATES.length - 1}
           tint={PLAYER_LOOK.colours.text}

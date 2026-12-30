@@ -1,8 +1,8 @@
-import { useElementWidth } from '@ValenceUI/useElementWidth';
+import { useElementWidth } from '@ValenceLabs/core/functions/useElementWidth';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { thumbnailAt } from '@ValenceClient/playback/fetchTrickplay';
 import type { TrickplayFrameProps } from './TrickplayFrame.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PLACEHOLDER = { width: 320, height: 180 };
 
@@ -34,7 +34,7 @@ const TrickplayFrame = ({ trickplay, seconds, isFluid = false }: TrickplayFrameP
         {thumbnail === null ? null : (
           <div
             role="img"
-            aria-label={say('screens.videoPlayer.trickplayFrame.previewAtSeconds', {
+            aria-label={t('screens.videoPlayer.trickplayFrame.previewAtSeconds', {
               seconds: formatDuration(seconds),
             })}
             className="absolute top-0 start-0 origin-top-left bg-no-repeat"
@@ -67,7 +67,7 @@ const TrickplayFrame = ({ trickplay, seconds, isFluid = false }: TrickplayFrameP
   return (
     <div
       role="img"
-      aria-label={say('screens.videoPlayer.trickplayFrame.previewAtSeconds', {
+      aria-label={t('screens.videoPlayer.trickplayFrame.previewAtSeconds', {
         seconds: formatDuration(seconds),
       })}
       className="rounded-lg bg-surface bg-no-repeat"

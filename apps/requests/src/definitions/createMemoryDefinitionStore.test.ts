@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { createMemoryDefinitionStore } from './createMemoryDefinitionStore';
 import type { DefinitionRecord } from './DefinitionRecord';
@@ -65,7 +65,10 @@ describe('createMemoryDefinitionStore', () => {
 
     expect(await store.readState()).toEqual({ updatedAt: null, problem: null });
 
-    await store.writeState({ updatedAt: '2026-09-19T00:00:00.000Z', problem: sayVerbatim('x') });
+    await store.writeState({
+      updatedAt: '2026-09-19T00:00:00.000Z',
+      problem: verbatimMessage('x'),
+    });
 
     expect(await store.readState()).toEqual({
       updatedAt: '2026-09-19T00:00:00.000Z',

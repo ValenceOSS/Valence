@@ -1,11 +1,11 @@
 import { resolveQualityStep } from '@ValenceCore/functions/resolveQualityStep';
 import { keptCopiesFor } from '@ValenceCore/functions/keptCopiesFor';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { isDirectPlay } from '@ValenceCore/functions/isDirectPlay';
 import { chooseSource } from '@ValenceCore/functions/chooseSource';
 import type { ChosenSource } from '@ValenceCore/functions/chooseSource';
 import { audioStreamInLanguage } from '@ValenceCore/functions/audioStreamInLanguage';
-import { audioStreamMatching } from '@ValenceCore/functions/audioStreamMatching';
 import { sourcesOf } from '@ValenceCore/functions/sourcesOf';
 import { sdrRungFor } from '@ValenceCore/functions/sdrRungFor';
 import type { negotiatePlayback } from '@ValenceCore/functions/negotiatePlayback';
@@ -35,7 +35,6 @@ import type {
   TranscoderCapabilities,
   TranscoderStreamedFile,
 } from '@ValenceServer/transcoder/TranscoderClient';
-import { saying } from '@ValenceI18n/saying';
 import { problemOfStartFailure } from '@ValenceServer/playback/problemOfStartFailure';
 import { isTrickplayAddress } from '@ValenceServer/playback/isTrickplayAddress';
 import { readStreamedPath } from '@ValenceServer/streamSources/readStreamedPath';
@@ -104,8 +103,8 @@ const asDelivered = (
       reason: {
         code: 'VideoNotSegmentable',
         detail: started.encodedForKeyframes
-          ? saying('server.playback.playbackService.thisBrowserStartsOnlyOnIdr')
-          : saying('server.playback.playbackService.theSourceCannotBeCutInto'),
+          ? toMessage('server.playback.playbackService.thisBrowserStartsOnlyOnIdr')
+          : toMessage('server.playback.playbackService.theSourceCannotBeCutInto'),
       },
     },
   };
@@ -293,6 +292,7 @@ const createPlaybackService = ({
         requestedQuality: requestedQuality ?? 'original',
         preferredAudioLanguage,
         askedAudioLanguage,
+        chosenAudioStream: chosenTrack ?? null,
         chosenSubtitleStreamIndex,
         subtitleBurnIn,
         converted: converted ?? null,
@@ -325,6 +325,7 @@ const createPlaybackService = ({
                   requestedQuality: qualityCeiling ?? 'original',
                   preferredAudioLanguage,
                   askedAudioLanguage,
+                  chosenAudioStream: chosenTrack ?? null,
                   chosenSubtitleStreamIndex,
                   subtitleBurnIn,
                 }),
@@ -339,6 +340,7 @@ const createPlaybackService = ({
           ? sdrRungFor(chosen, profile, {
               preferredAudioLanguage,
               askedAudioLanguage,
+              chosenAudioStream: chosenTrack ?? null,
               chosenSubtitleStreamIndex,
               subtitleBurnIn,
             })
@@ -382,12 +384,9 @@ const createPlaybackService = ({
       const accel = await forcedAccel();
       const able = await capabilities();
       const trackIn = (weighed: ChosenSource): number | null =>
-        audioStreamIndex === undefined
-          ? weighed.plan.audio.streamIndex
-          : weighed.source.isOriginal || chosenTrack === undefined
-            ? audioStreamIndex
-            : (audioStreamMatching(chosenTrack, weighed.source.item.audioStreams)?.index ??
-              weighed.plan.audio.streamIndex);
+        audioStreamIndex !== undefined && chosenTrack === undefined
+          ? audioStreamIndex
+          : weighed.plan.audio.streamIndex;
       const specFor = (weighed: ChosenSource) => {
         const item = weighed.source.item;
         const track = trackIn(weighed);
@@ -478,8 +477,8 @@ const createPlaybackService = ({
           kind: 'failed',
           reason:
             error instanceof Error
-              ? sayVerbatim(describeFailure(error))
-              : saying('server.playback.playbackService.theMediaServiceFailed'),
+              ? verbatimMessage(describeFailure(error))
+              : toMessage('server.playback.playbackService.theMediaServiceFailed'),
           problem: error instanceof Error ? problemOfStartFailure(error) : 'unknown',
         };
       }

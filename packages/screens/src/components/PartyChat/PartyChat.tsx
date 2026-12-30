@@ -4,7 +4,7 @@ import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { cn } from '@ValenceLabs/core/functions/cn';
 import { PARTY_CHAT_LIMIT } from '@ValenceContracts/schemas/WatchParty';
 import type { PartyChatProps } from './PartyChat.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What everybody in a watch party has said, newest at the foot, and somewhere to say something. The
@@ -29,11 +29,11 @@ const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
 
   return (
     <div className="flex flex-col gap-3">
-      <h3 className="sr-only">{say('common.partyChat.chat')}</h3>
+      <h3 className="sr-only">{t('common.partyChat.chat')}</h3>
       <div className="flex flex-col gap-3">
         {lines.length === 0 ? (
           <p className="m-0 py-6 text-center text-xs text-muted">
-            {say('common.partyChat.nothingSaidYet')}
+            {t('common.partyChat.nothingSaidYet')}
           </p>
         ) : (
           <ol
@@ -53,7 +53,7 @@ const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
                   )}
                 >
                   {line.byConnectionId === meConnectionId
-                    ? say('screens.ratingPanel.you')
+                    ? t('screens.ratingPanel.you')
                     : line.byName}
                 </span>
                 <span className="text-text">{line.text}</span>
@@ -74,8 +74,8 @@ const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
           }}
         >
           <Input
-            aria-label={say('common.partyChat.saySomething')}
-            placeholder={say('common.partyChat.saySomething')}
+            aria-label={t('common.partyChat.saySomething')}
+            placeholder={t('common.partyChat.saySomething')}
             size="sm"
             value={draft}
             autoComplete="off"
@@ -84,7 +84,7 @@ const PartyChat = ({ lines, meConnectionId, onWrite }: PartyChatProps) => {
           />
 
           <Button type="submit" variant="primary" size="sm" disabled={isEmpty}>
-            {say('screens.adminArea.sessionMessageDialog.send')}
+            {t('screens.adminArea.sessionMessageDialog.send')}
           </Button>
         </form>
       </div>

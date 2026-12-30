@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { PluginThemeRowProps } from './PluginThemeRow.types';
 
 const OWN = 'valence';
@@ -26,39 +26,31 @@ const PluginThemeRow = ({ choice, onChoose }: PluginThemeRowProps) => {
   const options = [
     {
       id: OWN,
-      label: say('common.valence'),
-      detail: say('screens.accountArea.pluginThemeRow.theColoursValenceComesWith'),
+      label: t('common.valence'),
+      detail: t('screens.accountArea.pluginThemeRow.theColoursValenceComesWith'),
     },
     ...themes.map((theme) => ({
       id: `${theme.pluginId}/${theme.id}`,
       label: theme.name,
-      detail: say('common.fromPluginName', { pluginName: theme.pluginName }),
+      detail: t('common.fromPluginName', { pluginName: theme.pluginName }),
     })),
   ];
   const selected = options.some((option) => option.id === choice) ? (choice ?? OWN) : OWN;
 
   return (
-    <SettingRow
-      title={say('common.colours')}
-      description={say('screens.accountArea.pluginThemeRow.aThemeFromAPluginReplaces')}
+    <ListRow
+      title={t('common.colours')}
+      description={t('screens.accountArea.pluginThemeRow.aThemeFromAPluginReplaces')}
     >
-      <OptionMenu
-        label={say('common.colours')}
-        triggerShape="field"
-        align="end"
-        trigger={options.find((option) => option.id === selected)?.label ?? say('common.valence')}
-        groups={[
-          {
-            name: say('common.colours'),
-            options,
-            selectedId: selected,
-            onSelect: (id) => {
-              onChoose(id === OWN ? null : id);
-            },
-          },
-        ]}
+      <SettingChoice
+        label={t('common.colours')}
+        options={options}
+        selectedId={selected}
+        onSelect={(id) => {
+          onChoose(id === OWN ? null : id);
+        }}
       />
-    </SettingRow>
+    </ListRow>
   );
 };
 

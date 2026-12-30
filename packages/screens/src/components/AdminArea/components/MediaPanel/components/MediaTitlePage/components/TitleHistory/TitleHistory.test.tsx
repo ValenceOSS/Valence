@@ -12,7 +12,8 @@ vi.mock('@ValenceClient/admin/fetchTitleMetadata', () => ({
   editTitleMetadata: vi.fn(),
   fetchTitleMetadata: vi.fn(),
 }));
-vi.mock('@ValenceUI/notify', () => ({ notify: { worked: vi.fn(), failed: vi.fn() } }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: vi.fn() }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: vi.fn() }));
 
 describe('TitleHistory', () => {
   it('lists each change with who made it and what each field went from and to, and undoes one', async () => {

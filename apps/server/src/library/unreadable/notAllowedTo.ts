@@ -1,5 +1,5 @@
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 
 /**
  * Says this server is not allowed to read a file or open a folder, naming the user and group it
@@ -15,14 +15,14 @@ const notAllowedTo = (
   process.getgid === undefined
     ? null
     : { uid: process.getuid(), gid: process.getgid() },
-): Said =>
+): Message =>
   account === null
-    ? saying(
+    ? toMessage(
         what === 'file'
           ? 'server.library.unreadable.fileNotAllowed'
           : 'server.library.unreadable.folderNotAllowed',
       )
-    : saying(
+    : toMessage(
         what === 'file'
           ? 'server.library.unreadable.fileNotAllowedAs'
           : 'server.library.unreadable.folderNotAllowedAs',

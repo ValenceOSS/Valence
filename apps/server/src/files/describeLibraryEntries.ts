@@ -7,7 +7,7 @@ import { isUploadableTo } from '@ValenceContracts/functions/isUploadableTo';
 import type { FileStatus } from '@ValenceContracts/schemas/LibraryFiles';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
 import type { MediaOrigin } from '@ValenceContracts/schemas/MediaOrigin';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 
 type ListedEntry = { name: string; path: string; isFolder: boolean };
 
@@ -27,7 +27,7 @@ type EntryFacts = {
   films: Readonly<Record<string, { rootId: string; title: string }>>;
   books: Readonly<Record<string, { id: string; title: string }>>;
   leftOut: readonly { path: string; isFolder: boolean }[];
-  issues: Readonly<Record<string, Said>>;
+  issues: Readonly<Record<string, Message>>;
 };
 
 type EntryDescription = {
@@ -36,7 +36,7 @@ type EntryDescription = {
   title: string | null;
   titleId: string | null;
   status: FileStatus | null;
-  reason: Said | null;
+  reason: Message | null;
   belongsTo: string | null;
   origin?: MediaOrigin;
 };

@@ -2,7 +2,7 @@ import type { PointerEvent } from 'react';
 import { Delete as DeleteIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { PinPadProps } from './PinPad.types';
 
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const;
@@ -65,7 +65,7 @@ const PinPad = ({ onDigit, onDelete, isDisabled }: PinPadProps) => {
         size="none"
         isPill
         isIconOnly
-        label={say('common.delete')}
+        label={t('common.delete')}
         className={KEY}
         disabled={isDisabled}
         onPointerDown={keepsTheFocus}

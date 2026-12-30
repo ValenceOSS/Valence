@@ -4,7 +4,7 @@ import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
 import { readFromServer } from '@ValenceClient/query/readFromServer';
 import { HouseholdSchema, OnboardingSchema } from '@ValenceContracts/schemas/Household';
 import type { Household, HouseholdRequest, Onboarding } from '@ValenceContracts/schemas/Household';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The household, and whether anybody has finished setting it up.
@@ -54,7 +54,7 @@ const uploadHouseholdPhoto = async (
   }).catch(() => null);
 
   if (response === null) {
-    return say('common.thatPictureCouldNotBeSent');
+    return t('common.thatPictureCouldNotBeSent');
   }
 
   if (response.ok) {
@@ -63,7 +63,7 @@ const uploadHouseholdPhoto = async (
 
   const said = RefusalSchema.safeParse(await response.json().catch(() => null));
 
-  return said.success ? said.data.error : say('common.thatPictureCouldNotBeUsed');
+  return said.success ? said.data.error : t('common.thatPictureCouldNotBeUsed');
 };
 
 /**

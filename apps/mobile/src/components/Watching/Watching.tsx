@@ -86,7 +86,7 @@ import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
 import { useTheWait } from '@ValenceMobile/components/Watching/useTheWait';
 import { TheAudioAndSubtitles } from '@ValenceMobile/components/Watching/components/TheAudioAndSubtitles/TheAudioAndSubtitles';
 import { TheSubtitleSearch } from '@ValenceMobile/components/Watching/components/TheSubtitleSearch/TheSubtitleSearch';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { useMayFindSubtitles } from '@ValenceClient/session/useMayFindSubtitles';
 import { TheSpeed } from '@ValenceMobile/components/Watching/components/TheSpeed/TheSpeed';
 import { useOnScreen } from '@ValenceClient/playback/useOnScreen';
 import { TheOnScreen } from '@ValenceMobile/components/Watching/components/TheOnScreen/TheOnScreen';
@@ -116,7 +116,7 @@ import type { SubtitleTrack } from '@ValenceClient/playback/fetchSubtitles';
 import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
 import type { StartedSession } from '@ValenceClient/playback/startPlaybackSession';
 import type { StreamReading } from '@ValenceClient/playback/describeStreamStats';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ThePlaybackProblem } from './components/ThePlaybackProblem/ThePlaybackProblem';
 import { describePlaybackProblem } from '@ValenceClient/playback/describePlaybackProblem';
 import { describeProblemDetails } from '@ValenceClient/playback/describeProblemDetails';
@@ -429,7 +429,7 @@ const Watching = ({
   const [heard, setHeard] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const isKept = kept !== undefined;
-  const mayFindSubtitles = useWhatIMayDo().may('media.override') && !isKept;
+  const mayFindSubtitles = useMayFindSubtitles() && !isKept;
   const { maxQuality: qualityLimit } = useQualityLimit();
   const frames = useQuery({
     queryKey: ['playback', 'trickplay', mediaId],
@@ -1133,7 +1133,7 @@ const Watching = ({
       player.play();
     },
     onRefused: () => {
-      Alert.alert(say('screens.videoPlayer.thatDeviceWouldNotTakeThis'));
+      Alert.alert(t('screens.videoPlayer.thatDeviceWouldNotTakeThis'));
     },
   });
 
@@ -1396,7 +1396,7 @@ const Watching = ({
       onPresenceEvent((event) => {
         if (event.kind === 'stopped') {
           player.pause();
-          Alert.alert(say('phone.watching.playbackWasStopped'), event.reason);
+          Alert.alert(t('phone.watching.playbackWasStopped'), event.reason);
           onDone();
 
           return;
@@ -1535,10 +1535,10 @@ const Watching = ({
   const chosenQuality = asking.requestedQuality ?? 'auto';
   const qualityLabel =
     chosenQuality === 'auto'
-      ? say('common.auto')
+      ? t('common.auto')
       : chosenQuality === 'original'
         ? title.data === undefined || title.data === null
-          ? say('common.original')
+          ? t('common.original')
           : originalLabel(title.data)
         : (QUALITY_STEPS.find((step) => step.id === chosenQuality)?.label ?? chosenQuality);
 
@@ -1578,7 +1578,7 @@ const Watching = ({
         <Button
           tone="bare"
           fills
-          label={areControlsUp ? say('common.hideTheControls') : say('common.showTheControls')}
+          label={areControlsUp ? t('common.hideTheControls') : t('common.showTheControls')}
           onPress={isLocked ? toggleTheControls : tapped}
         />
 
@@ -1821,7 +1821,7 @@ const Watching = ({
                 : [
                     {
                       icon: SlidersHorizontal,
-                      label: say('common.quality'),
+                      label: t('common.quality'),
                       value: qualityLabel,
                       onPress: () => {
                         setPanel('quality');
@@ -1830,7 +1830,7 @@ const Watching = ({
                   ]),
               {
                 icon: Gauge,
-                label: say('screens.videoPlayer.playerControls.playbackSpeed'),
+                label: t('screens.videoPlayer.playerControls.playbackSpeed'),
                 value: describePlaybackRate(rate),
                 onPress: () => {
                   setPanel('speed');
@@ -1841,7 +1841,7 @@ const Watching = ({
                 : [
                     {
                       icon: AudioLines,
-                      label: say('common.audio'),
+                      label: t('common.audio'),
                       value:
                         settings.audio.choices.find(
                           (choice) => choice.id === settings.audio?.chosen,
@@ -1856,11 +1856,11 @@ const Watching = ({
                 : [
                     {
                       icon: MessageSquareLines,
-                      label: say('common.subtitles'),
+                      label: t('common.subtitles'),
                       value:
                         settings.subtitles?.choices.find(
                           (choice) => choice.id === settings.subtitles?.chosen,
-                        )?.label ?? say('common.off'),
+                        )?.label ?? t('common.off'),
                       onPress: () => {
                         setPanel('subtitles');
                       },
@@ -1871,7 +1871,7 @@ const Watching = ({
                 : [
                     {
                       icon: Captions,
-                      label: say('common.captionSettings'),
+                      label: t('common.captionSettings'),
                       onPress: () => {
                         setPanel('style');
                       },
@@ -1888,7 +1888,7 @@ const Watching = ({
 
         {panel === 'quality' && settings.quality !== null ? (
           <APlayerPanel
-            label={say('phone.watching.closeTheQuality')}
+            label={t('phone.watching.closeTheQuality')}
             onClose={backToSettings}
             isACard
           >
@@ -1939,7 +1939,7 @@ const Watching = ({
           >
             <View style={styles.reconnectingPill}>
               <Words size="small" colour="#ffffff" isStrong>
-                {say('client.playback.playbackProblems.reconnecting')}
+                {t('client.playback.playbackProblems.reconnecting')}
               </Words>
             </View>
           </View>

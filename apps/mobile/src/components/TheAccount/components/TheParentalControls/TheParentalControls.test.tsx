@@ -15,13 +15,14 @@ import { fetchThisServerFace } from '@ValenceClient/linking/fetchThisServerFace'
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { fetchProfileLibraries } from '@ValenceClient/profiles/fetchProfileLibraries';
 import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
+import { fetchProfilePlugins } from '@ValenceClient/profiles/fetchProfilePlugins';
 import { fetchProfileTitles } from '@ValenceClient/profiles/fetchProfileTitles';
 import { reachInWords } from '@ValenceClient/profiles/reachInWords';
 import { fetchProfileScreenTime } from '@ValenceClient/screenTime/fetchProfileScreenTime';
 import type { ProfileLibrary } from '@ValenceContracts/schemas/ProfileLibraries';
 import type { ProfileScreenTime } from '@ValenceContracts/schemas/ScreenTime';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { aProfile } from '@ValenceMobile/testing/aProfile';
 import { TheParentalControls } from './TheParentalControls';
 
@@ -31,6 +32,12 @@ jest.mock('@ValenceClient/profiles/changeProfiles', () => ({ changeProfiles: jes
 
 jest.mock('@ValenceClient/profiles/fetchProfileLibraries', () => ({
   fetchProfileLibraries: jest.fn(),
+}));
+
+jest.mock('@ValenceClient/about/useServerHas', () => ({ useServerHas: () => true }));
+
+jest.mock('@ValenceClient/profiles/fetchProfilePlugins', () => ({
+  fetchProfilePlugins: jest.fn(),
 }));
 
 jest.mock('@ValenceClient/profiles/fetchProfileTitles', () => ({ fetchProfileTitles: jest.fn() }));
@@ -92,7 +99,7 @@ const aTitle = (effect: 'allow' | 'deny', at: number) => ({
   artworkMediaId: null,
 });
 
-const KIDS = say('screens.householdProfiles.makeNameAKidsProfile', { name: 'Sam' });
+const KIDS = t('screens.householdProfiles.makeNameAKidsProfile', { name: 'Sam' });
 
 /**
  * Has the account hold an owner and Sam.
@@ -136,6 +143,7 @@ beforeEach(() => {
   jest.mocked(changeProfiles).mockReset().mockResolvedValue(null);
   jest.mocked(fetchProfileLibraries).mockResolvedValue([aShelf()]);
   jest.mocked(fetchProfileTitles).mockResolvedValue([]);
+  jest.mocked(fetchProfilePlugins).mockReset().mockResolvedValue([]);
   jest.mocked(fetchProfileScreenTime).mockResolvedValue(aStanding());
   jest.mocked(fetchLinkedServerFaces).mockResolvedValue([]);
   jest.mocked(fetchThisServerFace).mockResolvedValue({
@@ -154,7 +162,7 @@ describe('TheParentalControls', () => {
     });
 
     expect(
-      await screen.findByText(say('screens.householdProfiles.theProfilesCouldNotBeRead')),
+      await screen.findByText(t('screens.householdProfiles.theProfilesCouldNotBeRead')),
     ).toBeTruthy();
   });
 
@@ -163,7 +171,7 @@ describe('TheParentalControls', () => {
 
     expect(screen.getByRole('switch', { name: KIDS, checked: true })).toBeTruthy();
     expect(
-      screen.getByText(say('screens.householdProfiles.turningItOffLiftsEveryLimit')),
+      screen.getByText(t('screens.householdProfiles.turningItOffLiftsEveryLimit')),
     ).toBeTruthy();
 
     await fireEvent(screen.getByRole('switch', { name: KIDS }), 'valueChange', false);
@@ -175,15 +183,47 @@ describe('TheParentalControls', () => {
     });
   });
 
+  it('turns a plugin suitable for children off for the child', async () => {
+    jest
+      .mocked(fetchProfilePlugins)
+      .mockResolvedValue([
+        { id: 'gentle', name: 'Gentle picks', description: 'Calm things.', isAllowed: true },
+      ]);
+
+    await drawing();
+
+    const toggle = await screen.findByRole('switch', {
+      name: t('screens.householdProfiles.letNameUsePlugin', {
+        name: 'Sam',
+        plugin: 'Gentle picks',
+      }),
+      checked: true,
+    });
+
+    await fireEvent(toggle, 'valueChange', false);
+
+    expect(changeProfiles).toHaveBeenCalledWith({
+      path: `/${SAM.id}/plugins/gentle`,
+      method: 'PUT',
+      body: { isAllowed: false },
+    });
+  });
+
+  it('asks about plugins only for a child', async () => {
+    holding(aProfile({ hasPin: true }), { ...SAM, isKids: false });
+    await drawing();
+
+    expect(fetchProfilePlugins).not.toHaveBeenCalled();
+    expect(screen.queryByText(t('common.plugins'))).toBeNull();
+  });
+
   it('asks the owner for a PIN before changing anything, where the owner has none', async () => {
     holding(aProfile());
 
     await drawing();
     await fireEvent(screen.getByRole('switch', { name: KIDS }), 'valueChange', false);
 
-    expect(
-      await screen.findByText(say('screens.householdProfiles.chooseYourPinFirst')),
-    ).toBeTruthy();
+    expect(await screen.findByText(t('screens.householdProfiles.chooseYourPinFirst'))).toBeTruthy();
     expect(changeProfiles).not.toHaveBeenCalled();
   });
 
@@ -192,9 +232,9 @@ describe('TheParentalControls', () => {
 
     await drawing(onOpen);
 
-    const row = screen.getByRole('button', { name: say('screens.householdProfiles.screenTime') });
+    const row = screen.getByRole('button', { name: t('screens.householdProfiles.screenTime') });
 
-    expect(await within(row).findByText(say('common.off'))).toBeTruthy();
+    expect(await within(row).findByText(t('common.off'))).toBeTruthy();
 
     await userEvent.press(row);
 
@@ -218,8 +258,8 @@ describe('TheParentalControls', () => {
 
     expect(
       await within(
-        screen.getByRole('button', { name: say('screens.householdProfiles.screenTime') }),
-      ).findByText(say('common.on')),
+        screen.getByRole('button', { name: t('screens.householdProfiles.screenTime') }),
+      ).findByText(t('common.on')),
     ).toBeTruthy();
   });
 
@@ -239,7 +279,7 @@ describe('TheParentalControls', () => {
       within(shows).getByText(reachInWords(aShelf({ kind: 'shows', maximumAge: 12 }))),
     ).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Films' })).toBeTruthy();
-    expect(screen.queryByText(say('common.thisServer'))).toBeNull();
+    expect(screen.queryByText(t('common.thisServer'))).toBeNull();
   });
 
   it('groups the libraries under the server each is on, where some come from linked servers', async () => {
@@ -257,7 +297,7 @@ describe('TheParentalControls', () => {
     await screen.findByText('Marques’s server');
 
     const words = theWordsInOrder();
-    const order = [say('common.thisServer'), 'Films', 'Marques’s server', 'Anime'].map((word) =>
+    const order = [t('common.thisServer'), 'Films', 'Marques’s server', 'Anime'].map((word) =>
       words.indexOf(word),
     );
 
@@ -280,7 +320,7 @@ describe('TheParentalControls', () => {
     await drawing();
 
     expect(await screen.findByText('Marques')).toBeTruthy();
-    expect(screen.queryByText(say('common.thisServer'))).toBeNull();
+    expect(screen.queryByText(t('common.thisServer'))).toBeNull();
   });
 
   it('says there are no libraries yet', async () => {
@@ -288,14 +328,14 @@ describe('TheParentalControls', () => {
 
     await drawing();
 
-    expect(await screen.findByText(say('common.thereAreNoLibrariesYet'))).toBeTruthy();
+    expect(await screen.findByText(t('common.thereAreNoLibrariesYet'))).toBeTruthy();
   });
 
   it('keeps the profile out of a library chosen in its sheet', async () => {
     await drawing();
     await userEvent.press(await screen.findByRole('button', { name: 'Films' }));
     await userEvent.press(
-      screen.getByRole('button', { name: say('screens.libraryReachList.noAccess') }),
+      screen.getByRole('button', { name: t('screens.libraryReachList.noAccess') }),
     );
 
     await waitFor(() => {
@@ -313,7 +353,7 @@ describe('TheParentalControls', () => {
     await drawing();
     await userEvent.press(await screen.findByRole('button', { name: 'Films' }));
     await userEvent.press(
-      screen.getByRole('button', { name: say('screens.adminArea.ageChoices.upTo12') }),
+      screen.getByRole('button', { name: t('screens.adminArea.ageChoices.upTo12') }),
     );
 
     await waitFor(() => {
@@ -336,7 +376,7 @@ describe('TheParentalControls', () => {
 
     expect(
       screen.queryByRole('switch', {
-        name: say('screens.householdProfiles.hideExplicitSongsFromName', { name: 'Sam' }),
+        name: t('screens.householdProfiles.hideExplicitSongsFromName', { name: 'Sam' }),
       }),
     ).toBeNull();
   });
@@ -350,7 +390,7 @@ describe('TheParentalControls', () => {
 
     expect(
       await screen.findByRole('switch', {
-        name: say('screens.householdProfiles.hideExplicitSongsFromName', { name: 'Sam' }),
+        name: t('screens.householdProfiles.hideExplicitSongsFromName', { name: 'Sam' }),
       }),
     ).toBeTruthy();
   });
@@ -364,8 +404,8 @@ describe('TheParentalControls', () => {
 
     await drawing(onOpen);
 
-    const blocked = screen.getByRole('button', { name: say('common.blocked') });
-    const allowed = screen.getByRole('button', { name: say('common.allowed') });
+    const blocked = screen.getByRole('button', { name: t('common.blocked') });
+    const allowed = screen.getByRole('button', { name: t('common.allowed') });
 
     expect(await within(blocked).findByText('2')).toBeTruthy();
     expect(within(allowed).getByText('1')).toBeTruthy();
@@ -381,7 +421,7 @@ describe('TheParentalControls', () => {
     await drawing();
     await fireEvent(
       screen.getByRole('switch', {
-        name: say('screens.householdProfiles.letNameJoinWatchParties', { name: 'Sam' }),
+        name: t('screens.householdProfiles.letNameJoinWatchParties', { name: 'Sam' }),
       }),
       'valueChange',
       false,

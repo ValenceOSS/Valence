@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -23,7 +23,7 @@ describe('ArrQueueTable', () => {
               id: '6b2e3d4c-5f6a-4b7c-9d8e-0f1a2b3c4d5e',
               name: 'Series',
               kind: 'sonarr',
-              problem: sayVerbatim('Couldn’t connect to Series'),
+              problem: verbatimMessage('Couldn’t connect to Series'),
               problemCode: 'ArrAppUnreachable',
             },
           ],
@@ -50,7 +50,7 @@ describe('ArrQueueTable', () => {
               leftBytes: null,
               secondsLeft: null,
               downloadClient: null,
-              problem: sayVerbatim('No files found are eligible for import'),
+              problem: verbatimMessage('No files found are eligible for import'),
             },
             {
               id: 7,

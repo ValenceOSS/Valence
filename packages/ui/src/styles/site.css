@@ -1,3 +1,7 @@
+:root {
+  overscroll-behavior-y: auto;
+}
+
 html {
   font-size: max(100%, min(1vw, 1.78vh));
 }

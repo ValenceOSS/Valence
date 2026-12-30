@@ -57,6 +57,19 @@ describe('Badge', () => {
         }
   });
 
+  it('shines work under way by itself, and nothing else unless asked', () => {
+    const { container } = render(
+      <>
+        <Badge tone="working">Scanning</Badge>
+        <Badge tone="working" shine={false}>
+          Paused
+        </Badge>
+        <Badge tone="pending">Queued</Badge>
+      </>,
+    );
+    expect(container.querySelectorAll('[data-shine]')).toHaveLength(1);
+  });
+
   it('shows a mark alone at either size, hidden from readers without a label', () => {
     const { container, rerender } = render(<Badge tone="info" size="md" />);
     expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
@@ -74,5 +87,16 @@ describe('Badge', () => {
       </Badge>,
     );
     expect(container.firstElementChild).toHaveAttribute('data-soft');
+  });
+
+  it('fills with its own colour when told not to be soft', () => {
+    const { container } = render(
+      <Badge colour="#00ff00" soft={false}>
+        Films
+      </Badge>,
+    );
+
+    expect(container.firstElementChild).not.toHaveAttribute('data-soft');
+    expect(container.firstElementChild).toHaveAttribute('data-tone', 'custom');
   });
 });

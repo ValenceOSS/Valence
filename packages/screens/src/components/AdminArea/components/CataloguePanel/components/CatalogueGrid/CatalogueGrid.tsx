@@ -1,13 +1,14 @@
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { MediaCard } from '@ValenceUI/MediaCard';
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
-import { useMatchesMedia } from '@ValenceUI/useMatchesMedia';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { MediaTile } from '@ValenceLabs/core/components/MediaTile/MediaTile';
+import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
+import { useMatchesMedia } from '@ValenceLabs/core/functions/useMatchesMedia';
 import { catalogueArtUrl } from '@ValenceClient/requests/catalogueArtUrl';
 import { TITLE_STATUS_TONES } from '@ValenceScreens/requests/TITLE_STATUS_TONES';
 import { meterOf } from './meterOf';
 import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
 import type { CatalogueGridProps } from './CatalogueGrid.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CARD_WIDTHS: Readonly<Record<MediaGridSize, number>> = {
   small: 130,
@@ -57,7 +58,7 @@ const CatalogueGrid = ({
   return (
     <VirtualGrid
       count={entries.length}
-      label={say('screens.adminArea.cataloguePanel.titles')}
+      label={t('screens.adminArea.cataloguePanel.titles')}
       leastCardWidth={least}
       rowHeight={least * (isSquare ? 1 : POSTER_TO_WIDTH) + UNDER_A_CARD}
     >
@@ -74,28 +75,31 @@ const CatalogueGrid = ({
 
         return (
           <div className="relative">
-            <MediaCard
+            <MediaTile
               title={entry.title}
               subtitle={entry.subtitle ?? entry.year?.toString() ?? ''}
-              {...(imageUrl === null ? {} : { imageUrl })}
+              picture={imageUrl}
               shape={isSquare ? 'square' : 'poster'}
-              status={{
-                label: meter.label,
-                tone: TITLE_STATUS_TONES[entry.status].badge,
-                isIconOnly: true,
-                icon: TITLE_STATUS_TONES[entry.status].icon,
-                count:
-                  entry.status === 'library' && entry.held < entry.total
-                    ? say('screens.adminArea.titlePage.seasonList.heldOfTotal', {
-                        held: entry.held.toString(),
-                        total: entry.total.toString(),
-                      })
-                    : undefined,
-              }}
-              {...(meter.fraction < 1 && (entry.held > 0 || entry.status === 'missing')
+              corner={
+                <span role="img" aria-label={meter.label} className="flex">
+                  <Badge
+                    size="xs"
+                    tone={TITLE_STATUS_TONES[entry.status].badge}
+                    icon={TITLE_STATUS_TONES[entry.status].icon ?? null}
+                  >
+                    {entry.status === 'library' && entry.held < entry.total
+                      ? t('screens.adminArea.titlePage.seasonList.heldOfTotal', {
+                          held: entry.held.toString(),
+                          total: entry.total.toString(),
+                        })
+                      : undefined}
+                  </Badge>
+                </span>
+              }
+              {...(meter.value < 100 && (entry.held > 0 || entry.status === 'missing')
                 ? { meter }
                 : {})}
-              onSelect={() => {
+              onPress={() => {
                 if (isChoosable) {
                   onChoose(entry.key, !chosen.has(entry.key));
                 } else {
@@ -105,10 +109,10 @@ const CatalogueGrid = ({
             />
 
             {isChoosable ? (
-              <span className="absolute start-2 top-2 rounded-md bg-[var(--card-face)] p-1 shadow-[var(--shadow-raised)]">
+              <span className="absolute start-2 top-2 rounded-md z-20 bg-raised p-1 shadow-raise">
                 <Checkbox
-                  label={say('common.selectTitle', { title: entry.title })}
-                  isLabelHidden
+                  label={t('common.selectTitle', { title: entry.title })}
+                  hideLabel
                   checked={chosen.has(entry.key)}
                   onCheckedChange={(isChosen) => {
                     onChoose(entry.key, isChosen);

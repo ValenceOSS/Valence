@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { SendBody } from '@ValenceClient/library/sendBody';
 
 const BODILESS_STATUSES = new Set([204, 205, 304]);
@@ -21,7 +21,7 @@ const sendWithProgress: SendBody = (address, { method, body, signal }, onSent) =
   new Promise((resolve, reject) => {
     if (signal?.aborted === true) {
       reject(
-        new DOMException(say('screens.admin.sendWithProgress.theUploadWasStopped'), 'AbortError'),
+        new DOMException(t('screens.admin.sendWithProgress.theUploadWasStopped'), 'AbortError'),
       );
 
       return;
@@ -48,11 +48,11 @@ const sendWithProgress: SendBody = (address, { method, body, signal }, onSent) =
     });
     sending.addEventListener('error', () => {
       signal?.removeEventListener('abort', cancel);
-      reject(new TypeError(say('screens.admin.sendWithProgress.theConnectionDropped')));
+      reject(new TypeError(t('screens.admin.sendWithProgress.theConnectionDropped')));
     });
     sending.addEventListener('abort', () => {
       reject(
-        new DOMException(say('screens.admin.sendWithProgress.theUploadWasStopped'), 'AbortError'),
+        new DOMException(t('screens.admin.sendWithProgress.theUploadWasStopped'), 'AbortError'),
       );
     });
     signal?.addEventListener('abort', cancel, { once: true });

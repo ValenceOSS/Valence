@@ -31,7 +31,7 @@ const Card = ({
     );
   const head = headed ? (
     <header
-      className="v-card-head grid gap-1 [padding:8px_8px_8px_16px] data-tabbed:pb-0 [.v-card[data-look=shell]>&]:[padding:4px_4px_8px_12px] [.v-card[data-look=shell]>&[data-tabbed]]:pb-0"
+      className="v-card-head grid gap-1 [padding:8px_8px_8px_16px] data-tabbed:pb-0 [.v-card[data-look=shell]>&_.v-tab-list[data-look=underline]]:[box-shadow:none]! [.v-card[data-look=shell]>&]:[padding:4px_4px_8px_12px] [.v-card[data-look=shell]>&[data-tabbed]]:pb-0"
       data-tabbed={tabs === undefined ? undefined : ''}
     >
       {title === undefined && actions === undefined ? null : (
@@ -39,7 +39,7 @@ const Card = ({
           {title === undefined ? null : (
             <h3
               id={heading}
-              className="v-card-title m-0 min-w-0 flex-[1_1_auto] truncate font-sans text-[14px] leading-5 font-semibold tracking-[0] [.v-card[data-look=shell]_&]:text-[13px] [.v-card[data-look=shell]_&]:font-medium [.v-card[data-look=shell]_&]:text-muted [.v-card[data-look=shell]_.v-card-head[data-tabbed]_&]:text-[15px] [.v-card[data-look=shell]_.v-card-head[data-tabbed]_&]:text-text [.v-card[data-compact]_&&]:text-[12px]"
+              className="v-card-title m-0 min-w-0 flex-[1_1_auto] truncate font-sans text-[14px] leading-5 font-semibold tracking-[0] [.v-card[data-look=shell]_&]:text-[13px] [.v-card[data-look=shell]_&]:font-medium [.v-card[data-look=shell]_&]:text-muted [.v-card[data-compact]_&&]:text-[12px]"
             >
               {title}
             </h3>

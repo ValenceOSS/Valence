@@ -1,25 +1,35 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import {
+  Info as InfoIcon,
+  MoreHorizontal as MoreHorizontalIcon,
+  Pin as PinFilledIcon,
+  Search as SearchIcon,
+} from '@keyline-icons/react/fill';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { JobRunMix } from '@ValenceScreens/components/ObservabilityPage/components/JobRunMix/JobRunMix';
-import { cn } from '@ValenceUI/cn';
-import { Icon } from '@ValenceUI/Icon';
-import { Info as InfoIcon, Pin as PinFilledIcon } from '@keyline-icons/react/fill';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { DataTable } from '@ValenceUI/DataTable';
-import { JOB_RUN_FILTERS, JobRunFilterSchema } from '@ValenceContracts/schemas/JobRun';
-import { FilterSplit } from '@ValenceUI/FilterSplit';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { ScopedField } from '@ValenceUI/ScopedField';
-import { Well } from '@ValenceUI/Well';
-import { HoverCard } from '@ValenceUI/HoverCard';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { notify } from '@ValenceUI/notify';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import { JOB_RUN_FILTERS } from '@ValenceContracts/schemas/JobRun';
+import { FilterSplit } from '@ValenceLabs/core/components/FilterSplit/FilterSplit';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { PreviewCard } from '@ValenceLabs/core/components/PreviewCard/PreviewCard';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { keepPreviousData, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { RunningWorkDialog } from '@ValenceScreens/components/AdminArea/components/RunningWorkDialog/RunningWorkDialog';
 import { describeRunIssues } from './describeRunIssues';
@@ -37,8 +47,8 @@ import { logRangeStart } from '@ValenceClient/admin/logRanges';
 import { logSearchFromView } from '@ValenceClient/admin/logSearchFromView';
 import { logViewFromSearch } from '@ValenceClient/admin/logViewFromSearch';
 import { timeRangeChoice } from '@ValenceScreens/components/ObservabilityPage/components/TimeRangeMenu/timeRangeChoice';
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type {
   JobRunPage,
   JobRunRecord,
@@ -50,7 +60,6 @@ import { RUN_FILTER_LOOKS } from '@ValenceScreens/status/RUN_FILTER_LOOKS';
 import { queryOfRunFilter } from '@ValenceScreens/status/queryOfRunFilter';
 import { describeRunStatus } from '@ValenceScreens/status/describeRunStatus';
 import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
-import { say } from '@ValenceI18n/say';
 import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
 import { usePageIsShown } from '@ValenceScreens/visibility/usePageIsShown';
 
@@ -67,18 +76,18 @@ const runId = (record: JobRunRecord): string => record.id;
 const SORTS: readonly { id: JobRunSort; label: string; detail: string }[] = [
   {
     id: 'newest',
-    label: say('common.newestFirst'),
-    detail: say('screens.observabilityPage.jobHistory.whatJustRan'),
+    label: t('common.newestFirst'),
+    detail: t('screens.observabilityPage.jobHistory.whatJustRan'),
   },
   {
     id: 'oldest',
-    label: say('common.oldestFirst'),
-    detail: say('screens.observabilityPage.jobHistory.inTheOrderItHappened'),
+    label: t('common.oldestFirst'),
+    detail: t('screens.observabilityPage.jobHistory.inTheOrderItHappened'),
   },
   {
     id: 'longest',
-    label: say('screens.observabilityPage.jobHistory.longestFirst'),
-    detail: say('screens.observabilityPage.jobHistory.whatTookTheMostTime'),
+    label: t('screens.observabilityPage.jobHistory.longestFirst'),
+    detail: t('screens.observabilityPage.jobHistory.whatTookTheMostTime'),
   },
 ];
 
@@ -95,15 +104,15 @@ const describeAgo = (atMs: number): string => {
   const minutes = Math.round((Date.now() - atMs) / 60_000);
 
   if (minutes < 1) {
-    return say('client.history.describeWhen.justNow');
+    return t('client.history.describeWhen.justNow');
   }
 
   if (minutes < 60) {
-    return say('client.history.describeWhen.minutesMinAgo', { minutes: minutes.toString() });
+    return t('client.history.describeWhen.minutesMinAgo', { minutes: minutes.toString() });
   }
 
   if (minutes < 24 * 60) {
-    return say('screens.observabilityPage.jobHistory.hoursAgo', {
+    return t('screens.observabilityPage.jobHistory.hoursAgo', {
       hours: Math.round(minutes / 60).toString(),
     });
   }
@@ -115,10 +124,10 @@ const describeTook = (ms: number): string =>
   ms < 1000
     ? ''
     : ms < 60_000
-      ? say('screens.observabilityPage.jobHistory.seconds', {
+      ? t('screens.observabilityPage.jobHistory.seconds', {
           seconds: Math.round(ms / 1000).toString(),
         })
-      : say('screens.observabilityPage.jobHistory.minutesAndSeconds', {
+      : t('screens.observabilityPage.jobHistory.minutesAndSeconds', {
           minutes: Math.floor(ms / 60_000).toString(),
           seconds: Math.round((ms % 60_000) / 1000).toString(),
         });
@@ -136,8 +145,8 @@ const describeWhen = (record: JobRunRecord): string => {
   }
 
   return record.startedAtMs === null
-    ? say('common.queued')
-    : say('screens.observabilityPage.jobHistory.running');
+    ? t('common.queued')
+    : t('screens.observabilityPage.jobHistory.running');
 };
 
 /**
@@ -167,7 +176,10 @@ const JobHistoryPanel = ({
   const [openWorkFor, setOpenWorkFor] = useState<string | null>(null);
 
   const labels = useMemo(
-    () => new Map(definitions.map((definition) => [definition.kind, sayAgain(definition.label)])),
+    () =>
+      new Map(
+        definitions.map((definition) => [definition.kind, translateMessage(definition.label)]),
+      ),
     [definitions],
   );
 
@@ -294,33 +306,25 @@ const JobHistoryPanel = ({
   const issues = askedIssues.data ?? [];
   const openRun = records.find((record) => record.id === openIssuesFor);
   const failure = openRun?.errorMessage ?? null;
-  const issuesText = describeRunIssues(failure === null ? null : sayAgain(failure), issues);
+  const issuesText = describeRunIssues(failure === null ? null : translateMessage(failure), issues);
   const openWork = records.find((record) => record.id === openWorkFor);
   const countOf = (filter: JobRunFilter): number =>
     askedCounts[JOB_RUN_FILTERS.indexOf(filter)]?.data?.total ?? 0;
   const groups: FilterGroup[] = [
     {
-      name: say('common.status'),
+      name: t('common.status'),
       isSingle: true,
       options: JOB_RUN_FILTERS.map((filter) => ({
         id: `status:${filter}`,
         label: RUN_FILTER_LOOKS[filter].label,
-        icon: <span className={cn('size-2 rounded-full', RUN_FILTER_LOOKS[filter].dot)} />,
-        detail: <FormattedNumber value={countOf(filter)} />,
       })),
-      any: {
-        icon: <span className="size-2 rounded-full border border-text-muted" />,
-        detail: (
-          <FormattedNumber value={JOB_RUN_FILTERS.reduce((sum, one) => sum + countOf(one), 0)} />
-        ),
-      },
     },
     {
-      name: say('common.job'),
+      name: t('common.job'),
       isSingle: true,
       options: definitions.map((definition) => ({
         id: `kind:${definition.kind}`,
-        label: sayAgain(definition.label),
+        label: translateMessage(definition.label),
       })),
     },
   ];
@@ -417,7 +421,7 @@ const JobHistoryPanel = ({
     () => [
       {
         id: 'kind',
-        header: say('common.job'),
+        header: t('common.job'),
         enableSorting: false,
         accessorFn: (record) => describeJobKind(record.kind, labels),
         cell: ({ row }) => (
@@ -427,7 +431,7 @@ const JobHistoryPanel = ({
                 <Icon
                   of={PinFilledIcon}
                   size={14}
-                  label={say('screens.observabilityPage.jobHistory.pinnedToTheTop')}
+                  label={t('screens.observabilityPage.jobHistory.pinnedToTheTop')}
                   className="shrink-0"
                 />
               ) : null}
@@ -435,25 +439,25 @@ const JobHistoryPanel = ({
                 {describeJobKind(row.original.kind, labels)}
               </span>
             </span>
-            <span className="truncate text-xs text-text-muted xl:hidden">
+            <span className="truncate text-xs text-muted xl:hidden">
               {describeRunSubject(row.original.subject, libraries, row.original.kind).name}
             </span>
             {row.original.progress === null || row.original.status === 'completed' ? null : (
               <span className="mt-1 flex w-56 max-w-full flex-col gap-1 xl:hidden">
-                <span className="flex items-baseline justify-between gap-3 whitespace-nowrap text-xs text-text-muted">
+                <span className="flex items-baseline justify-between gap-3 whitespace-nowrap text-xs text-muted">
                   <span className="truncate">
-                    {describeWords(sayAgain(row.original.progress.phase))}
+                    {describeWords(translateMessage(row.original.progress.phase))}
                   </span>
                   <span className="tabular-nums">
-                    {say('common.doneOfTotal', {
+                    {t('common.doneOfTotal', {
                       done: row.original.progress.processed.toLocaleString(),
                       total: row.original.progress.total.toLocaleString(),
                     })}
                   </span>
                 </span>
-                <ProgressBar
-                  isFull
-                  label={say('screens.observabilityPage.jobHistory.kindProgress', {
+                <Progress
+                  full
+                  label={t('screens.observabilityPage.jobHistory.kindProgress', {
                     kind: describeJobKind(row.original.kind, labels),
                   })}
                   value={row.original.progress.processed}
@@ -465,11 +469,11 @@ const JobHistoryPanel = ({
               <span
                 className={cn(
                   'line-clamp-2 whitespace-normal text-xs leading-snug',
-                  row.original.status === 'failed' ? 'text-danger' : 'text-text-muted',
+                  row.original.status === 'failed' ? 'text-error' : 'text-muted',
                 )}
-                title={sayAgain(row.original.errorMessage)}
+                title={translateMessage(row.original.errorMessage)}
               >
-                {sayAgain(row.original.errorMessage)}
+                {translateMessage(row.original.errorMessage)}
               </span>
             )}
           </span>
@@ -477,44 +481,42 @@ const JobHistoryPanel = ({
       },
       {
         id: 'status',
-        header: say('common.status'),
+        header: t('common.status'),
         enableSorting: false,
         accessorFn: (record) => record.status,
         cell: ({ row }) => (
           <span className="flex items-center gap-1.5">
             {row.original.isPaused === true ? (
-              <Badge size="sm" tone="waiting">
-                {say('common.paused')}
+              <Badge size="sm" tone="pending">
+                {t('common.paused')}
               </Badge>
             ) : (
-              <Badge size="sm" tone={describeRunStatus(row.original).tone}>
+              <Badge size="sm" tone={STATUS_BADGE_TONES[describeRunStatus(row.original).tone]}>
                 {describeRunStatus(row.original).label}
               </Badge>
             )}
 
             {row.original.status === 'running' ? (
               <Button
-                variant="subtle"
-                size="none"
-                isIconOnly
-                label={say('screens.observabilityPage.jobHistory.whatKindIsDoing', {
+                variant="ghost"
+                size="xs"
+                label={t('screens.observabilityPage.jobHistory.whatKindIsDoing', {
                   kind: describeJobKind(row.original.kind, labels),
                 })}
                 onClick={() => {
                   setOpenWorkFor(row.original.id);
                 }}
-              >
-                <Icon of={InfoIcon} size={15} />
-              </Button>
+                icon={InfoIcon}
+              />
             ) : null}
           </span>
         ),
       },
       {
         id: 'subject',
-        header: say('common.subject'),
+        header: t('common.subject'),
         enableSorting: false,
-        meta: { showsOnlyWhenWide: true },
+        meta: { hidesOnPhones: true },
         accessorFn: (record) => describeRunSubject(record.subject, libraries, record.kind).name,
         cell: ({ row }) => {
           const { name, library } = describeRunSubject(
@@ -526,12 +528,12 @@ const JobHistoryPanel = ({
           return (
             <span className="flex max-w-[12rem] min-w-0 flex-col">
               <span className="flex min-w-0 items-center gap-1.5">
-                <span className="truncate text-text-muted" title={name}>
+                <span className="truncate text-muted" title={name}>
                   {name}
                 </span>
 
                 {row.original.subject === null ? null : (
-                  <HoverCard
+                  <PreviewCard
                     side="top"
                     align="start"
                     detail={
@@ -539,26 +541,26 @@ const JobHistoryPanel = ({
                         {library === null ? null : (
                           <>
                             <div className="flex flex-col">
-                              <dt className="text-text-muted">{say('common.library')}</dt>
+                              <dt className="text-muted">{t('common.library')}</dt>
                               <dd className="text-text">{library.name}</dd>
                             </div>
 
                             <div className="flex flex-col">
-                              <dt className="text-text-muted">{say('common.kind')}</dt>
+                              <dt className="text-muted">{t('common.kind')}</dt>
                               <dd className="text-text">
                                 {LIBRARY_KIND_NAMES[library.kind].label}
                               </dd>
                             </div>
 
                             <div className="flex flex-col">
-                              <dt className="text-text-muted">
-                                {say('screens.observabilityPage.jobHistory.folder')}
+                              <dt className="text-muted">
+                                {t('screens.observabilityPage.jobHistory.folder')}
                               </dt>
                               <dd className="break-all text-text">{library.path}</dd>
                             </div>
 
                             <div className="flex flex-col">
-                              <dt className="text-text-muted">{say('common.items')}</dt>
+                              <dt className="text-muted">{t('common.items')}</dt>
                               <dd className="tabular-nums text-text">
                                 {library.itemCount.toString()}
                               </dd>
@@ -567,21 +569,21 @@ const JobHistoryPanel = ({
                         )}
 
                         <div className="flex flex-col">
-                          <dt className="text-text-muted">
-                            {library === null ? say('common.subject') : 'ID'}
+                          <dt className="text-muted">
+                            {library === null ? t('common.subject') : 'ID'}
                           </dt>
                           <dd className="break-all text-text">{row.original.subject}</dd>
                         </div>
 
                         <div className="flex flex-col">
-                          <dt className="text-text-muted">{say('common.run')}</dt>
+                          <dt className="text-muted">{t('common.run')}</dt>
                           <dd className="break-all text-text">{row.original.id}</dd>
                         </div>
                       </dl>
                     }
                   >
                     <Icon of={InfoIcon} size={15} tone="muted" className="shrink-0" />
-                  </HoverCard>
+                  </PreviewCard>
                 )}
               </span>
             </span>
@@ -590,9 +592,9 @@ const JobHistoryPanel = ({
       },
       {
         id: 'progress',
-        header: say('common.progress'),
+        header: t('common.progress'),
         enableSorting: false,
-        meta: { showsOnlyWhenWide: true },
+        meta: { hidesOnPhones: true },
         cell: ({ row }) => {
           const progress = row.original.progress;
 
@@ -603,11 +605,11 @@ const JobHistoryPanel = ({
           return (
             <span className="flex w-48 flex-col gap-1.5">
               <span className="flex items-baseline justify-between gap-3 whitespace-nowrap text-xs">
-                <span className="truncate text-text-muted">
-                  {describeWords(sayAgain(progress.phase))}
+                <span className="truncate text-muted">
+                  {describeWords(translateMessage(progress.phase))}
                 </span>
 
-                <span className="tabular-nums text-text-muted">
+                <span className="tabular-nums text-muted">
                   <Sentence
                     words="common.doneOfTotal"
                     fillings={{
@@ -626,9 +628,9 @@ const JobHistoryPanel = ({
                 </span>
               </span>
 
-              <ProgressBar
-                isFull
-                label={say('screens.observabilityPage.jobHistory.kindProgress', {
+              <Progress
+                full
+                label={t('screens.observabilityPage.jobHistory.kindProgress', {
                   kind: describeJobKind(row.original.kind, labels),
                 })}
                 value={progress.processed}
@@ -640,11 +642,11 @@ const JobHistoryPanel = ({
       },
       {
         id: 'when',
-        header: say('screens.observabilityPage.jobHistory.when'),
+        header: t('screens.observabilityPage.jobHistory.when'),
         accessorFn: (record) => record.finishedAtMs ?? record.startedAtMs ?? 0,
         cell: ({ row }) => (
           <span
-            className="whitespace-nowrap tabular-nums text-text-muted"
+            className="whitespace-nowrap tabular-nums text-muted"
             title={describeMoment(row.original.finishedAtMs)}
           >
             {row.original.finishedAtMs === null
@@ -655,12 +657,12 @@ const JobHistoryPanel = ({
       },
       {
         id: 'took',
-        header: say('common.took'),
+        header: t('common.took'),
         enableSorting: false,
-        meta: { shrinks: true },
+        meta: { end: true },
         cell: ({ row }) =>
           row.original.startedAtMs === null || row.original.finishedAtMs === null ? null : (
-            <span className="block whitespace-nowrap text-end tabular-nums text-text-muted">
+            <span className="block whitespace-nowrap text-end tabular-nums text-muted">
               {describeTook(row.original.finishedAtMs - row.original.startedAtMs)}
             </span>
           ),
@@ -671,8 +673,9 @@ const JobHistoryPanel = ({
         enableSorting: false,
         cell: ({ row }) => (
           <span className="flex justify-end">
-            <ActionMenu
-              label={say('screens.observabilityPage.jobHistory.actionsForKind', {
+            <GroupedMenu
+              icon={MoreHorizontalIcon}
+              label={t('screens.observabilityPage.jobHistory.actionsForKind', {
                 kind: describeJobKind(row.original.kind, labels),
               })}
               groups={[
@@ -681,22 +684,22 @@ const JobHistoryPanel = ({
                     {
                       id: 'pin',
                       label: pinned.has(row.original.id)
-                        ? say('screens.observabilityPage.jobHistory.unpinFromTheTop')
-                        : say('screens.observabilityPage.jobHistory.pinToTheTop'),
+                        ? t('screens.observabilityPage.jobHistory.unpinFromTheTop')
+                        : t('screens.observabilityPage.jobHistory.pinToTheTop'),
                       onChoose: () => {
                         togglePin(row.original.id);
                       },
                     },
                     {
                       id: 'trace',
-                      label: say('screens.observabilityPage.jobHistory.traceThisRun'),
+                      label: t('screens.observabilityPage.jobHistory.traceThisRun'),
                       onChoose: () => {
                         onTrace(row.original.id);
                       },
                     },
                     {
                       id: 'logs',
-                      label: say('common.readTheLogs'),
+                      label: t('common.readTheLogs'),
                       onChoose: () => {
                         onViewLogs(row.original.id);
                       },
@@ -706,7 +709,7 @@ const JobHistoryPanel = ({
                       : [
                           {
                             id: 'issues',
-                            label: say('screens.observabilityPage.jobHistory.viewIssues'),
+                            label: t('screens.observabilityPage.jobHistory.viewIssues'),
                             onChoose: () => {
                               setOpenIssuesFor(row.original.id);
                             },
@@ -722,8 +725,8 @@ const JobHistoryPanel = ({
                             id: 'pause',
                             label:
                               row.original.isPaused === true
-                                ? say('common.resume')
-                                : say('common.pause'),
+                                ? t('common.resume')
+                                : t('common.pause'),
                             onChoose: () => {
                               void (
                                 row.original.isPaused === true
@@ -734,7 +737,7 @@ const JobHistoryPanel = ({
                           },
                           {
                             id: 'cancel',
-                            label: say('common.cancel'),
+                            label: t('common.cancel'),
                             isDestructive: true,
                             onChoose: () => {
                               void cancelJob(row.original.id).then(refreshHistory);
@@ -756,51 +759,63 @@ const JobHistoryPanel = ({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        <ScopedField
-          label={say('screens.observabilityPage.jobHistory.searchJobRuns')}
-          isLabelHidden
-          placeholder={say('screens.observabilityPage.jobHistory.searchByJobLibraryErrorOr')}
-          value={typed}
-          onValueChange={setTyped}
-          choices={[
-            timeRangeChoice(search, onSearchChange),
-            {
-              label: say('common.order'),
-              options: SORTS.map((one) => ({ id: one.id, label: one.label, detail: one.detail })),
-              value: sort,
-              onChange: (id) => {
-                const found = SORTS.find((one) => one.id === id);
-
-                if (found !== undefined) {
-                  onSearchChange({ rsort: found.id === 'newest' ? undefined : found.id });
-                }
-              },
-            },
-          ]}
-          className="min-w-[24rem] flex-1"
-        />
+        <div className="min-w-56 flex-1">
+          <Input
+            size="sm"
+            icon={SearchIcon}
+            type="search"
+            aria-label={t('screens.observabilityPage.jobHistory.searchJobRuns')}
+            placeholder={t('screens.observabilityPage.jobHistory.searchByJobLibraryErrorOr')}
+            value={typed}
+            onValueChange={setTyped}
+          />
+        </div>
 
         <FilterSplit
-          label={say('screens.observabilityPage.jobHistory.filterJobRuns')}
+          size="sm"
+          scope={timeRangeChoice(search, onSearchChange)}
+          label={t('screens.observabilityPage.jobHistory.filterJobRuns')}
           groups={groups}
           selected={chosen}
           onChange={changeFilters}
         />
 
+        <div className="w-40 shrink-0">
+          <Select
+            size="sm"
+            aria-label={t('common.order')}
+            value={sort}
+            onValueChange={(id) => {
+              const found = SORTS.find((one) => one.id === id);
+
+              if (found !== undefined) {
+                onSearchChange({ rsort: found.id === 'newest' ? undefined : found.id });
+              }
+            }}
+          >
+            {SORTS.map((one) => (
+              <SelectItem key={one.id} value={one.id} detail={one.detail}>
+                {one.label}
+              </SelectItem>
+            ))}
+          </Select>
+        </div>
+
         <Button
           variant="secondary"
-          size="md"
+          size="sm"
+          pressed={showsRoutine}
           onClick={() => {
             setShowsRoutine(!showsRoutine);
           }}
         >
           {showsRoutine
-            ? say('screens.observabilityPage.jobHistory.hideRoutineChecks')
-            : say('screens.observabilityPage.jobHistory.showRoutineChecks')}
+            ? t('screens.observabilityPage.jobHistory.hideRoutineChecks')
+            : t('screens.observabilityPage.jobHistory.showRoutineChecks')}
         </Button>
       </div>
 
-      <Well>
+      <Card look="well">
         <JobRunMix
           running={countOf('running')}
           completed={countOf('completed')}
@@ -812,11 +827,11 @@ const JobHistoryPanel = ({
             onSearchChange({ rstatus: filter === rstatus ? undefined : filter, rpage: undefined });
           }}
         />
-      </Well>
+      </Card>
 
       <DataTable
         className="m-0 in-[.valence-card-face]:-mx-4 in-[.valence-card-face]:-mb-4"
-        label={say('screens.observabilityPage.jobHistory.whatTheJobQueueHasRun')}
+        label={t('screens.observabilityPage.jobHistory.whatTheJobQueueHasRun')}
         columns={columns.filter(
           (column) =>
             (column.id !== 'progress' ||
@@ -839,36 +854,21 @@ const JobHistoryPanel = ({
         }}
         getRowId={runId}
         onChooseRow={traceRun}
-        sorting={sort === 'longest' ? null : { id: 'when', isDescending: sort === 'newest' }}
+        sorting={sort === 'longest' ? null : { id: 'when', descending: sort === 'newest' }}
         onSortingChange={(next) => {
           onSearchChange({
-            rsort: next === null || next.isDescending ? undefined : 'oldest',
+            rsort: next === null || next.descending ? undefined : 'oldest',
             rpage: undefined,
           });
         }}
-        filters={{
-          ...(rstatus === undefined ? {} : { status: rstatus }),
-          ...(rsubject === undefined ? {} : { subject: rsubject }),
-        }}
-        onFiltersChange={(id, value) => {
-          if (id === 'status') {
-            const status = JobRunFilterSchema.safeParse(value);
-
-            onSearchChange({ rstatus: status.success ? status.data : undefined, rpage: undefined });
-          }
-
-          if (id === 'subject') {
-            onSearchChange({ rsubject: value, rpage: undefined });
-          }
-        }}
         height="fill"
         pageSize={ROWS_PER_PAGE}
-        emptyMessage={
+        empty={
           askedHistory.isError
-            ? say('screens.observabilityPage.jobHistory.jobHistoryCouldNotBeRead')
+            ? t('screens.observabilityPage.jobHistory.jobHistoryCouldNotBeRead')
             : askedHistory.isPending
-              ? say('screens.observabilityPage.jobHistory.readingJobHistory')
-              : say('screens.observabilityPage.jobHistory.noJobRunsMatchThis')
+              ? t('screens.observabilityPage.jobHistory.readingJobHistory')
+              : t('screens.observabilityPage.jobHistory.noJobRunsMatchThis')
         }
       />
 
@@ -882,7 +882,7 @@ const JobHistoryPanel = ({
                 {
                   label: describeJobKind(openWork.kind, labels),
                   ...openWork.progress,
-                  phase: sayAgain(openWork.progress.phase),
+                  phase: translateMessage(openWork.progress.phase),
                 },
               ]
         }
@@ -893,22 +893,30 @@ const JobHistoryPanel = ({
       />
 
       <Dialog
-        label={say('screens.observabilityPage.jobHistory.jobRunIssues')}
-        isOpen={openIssuesFor !== null}
-        onClose={closeIssues}
+        label={t('screens.observabilityPage.jobHistory.jobRunIssues')}
+        open={openIssuesFor !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            closeIssues();
+          }
+        }}
       >
         {openIssuesFor === null ? null : (
           <>
-            <DialogTitle title={say('screens.observabilityPage.jobHistory.issuesFromThisRun')} />
+            <DialogHeader close closeLabel={t('common.close')}>
+              <DialogTitle>
+                {t('screens.observabilityPage.jobHistory.issuesFromThisRun')}
+              </DialogTitle>
+            </DialogHeader>
 
             <DialogContent>
               {askedIssues.isPending ? (
-                <p className="text-sm text-text-muted">
-                  {say('screens.observabilityPage.jobHistory.readingIssues')}
+                <p className="text-sm text-muted">
+                  {t('screens.observabilityPage.jobHistory.readingIssues')}
                 </p>
               ) : issuesText === '' ? (
-                <p className="text-sm text-text-muted">
-                  {say('screens.observabilityPage.jobHistory.noIssuesWereRecordedForThis')}
+                <p className="text-sm text-muted">
+                  {t('screens.observabilityPage.jobHistory.noIssuesWereRecordedForThis')}
                 </p>
               ) : (
                 <pre className="whitespace-pre-wrap break-words font-mono text-xs text-text">
@@ -918,13 +926,13 @@ const JobHistoryPanel = ({
             </DialogContent>
 
             <DialogFooter
-              dismiss={{ label: say('common.close'), onChoose: closeIssues }}
+              dismiss={{ label: t('common.close'), onChoose: closeIssues }}
               confirm={{
-                label: say('common.copy'),
-                isDisabled: issuesText === '',
+                label: t('common.copy'),
+                disabled: issuesText === '',
                 onChoose: () => {
                   void navigator.clipboard.writeText(issuesText).then(() => {
-                    notify.worked(say('common.copiedToTheClipboard'));
+                    worked(t('common.copiedToTheClipboard'));
                   });
                 },
               }}

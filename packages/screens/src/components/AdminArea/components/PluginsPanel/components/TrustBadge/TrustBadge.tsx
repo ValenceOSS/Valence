@@ -1,6 +1,6 @@
-import { Badge } from '@ValenceUI/Badge';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import type { TrustBadgeProps } from './TrustBadge.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Who vouches for a plugin: Valence, a key this server trusts, or nobody.
@@ -11,21 +11,23 @@ import { say } from '@ValenceI18n/say';
 const TrustBadge = ({ trust, isAsking = false }: TrustBadgeProps) => (
   <Badge
     size="sm"
+    soft
+    icon={null}
     tone={
       trust === 'official'
         ? 'quiet'
         : trust === 'trusted'
           ? 'accent'
           : isAsking
-            ? 'danger'
+            ? 'error'
             : 'warning'
     }
   >
     {trust === 'official'
-      ? say('common.official')
+      ? t('common.official')
       : trust === 'trusted'
-        ? say('screens.pluginsPanel.trustBadge.keyYouTrust')
-        : say('common.notSigned')}
+        ? t('screens.pluginsPanel.trustBadge.keyYouTrust')
+        : t('common.notSigned')}
   </Badge>
 );
 

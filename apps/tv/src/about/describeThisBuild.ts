@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 import { z } from 'zod';
 import { describeTheServer } from '@ValenceClient/about/describeTheServer';
 import type { About } from '@ValenceContracts/schemas/About';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const BuildSchema = z.object({ build: z.object({ version: z.string(), commit: z.string() }) });
 
@@ -26,13 +26,13 @@ const describeThisBuild = (
   const read = BuildSchema.safeParse(Constants.expoConfig?.extra);
   const parts = [
     read.success
-      ? say('tv.about.describeThisBuild.valenceVersionCommit', {
+      ? t('tv.about.describeThisBuild.valenceVersionCommit', {
           version: read.data.build.version,
           commit: read.data.build.commit,
         })
       : null,
     system === 'android'
-      ? say('tv.about.describeThisBuild.androidApiLevel', { level: String(version) })
+      ? t('tv.about.describeThisBuild.androidApiLevel', { level: String(version) })
       : `tvOS ${String(version)}`,
     describeTheServer(server),
   ].filter((part) => part !== null);

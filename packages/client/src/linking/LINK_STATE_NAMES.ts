@@ -1,13 +1,13 @@
 import type { LinkState } from '@ValenceContracts/schemas/LinkedServer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LINK_STATE_NAMES: Readonly<Record<LinkState, string>> = {
-  awaitingThem: say('common.linkState.awaitingThem'),
-  awaitingUs: say('common.linkState.awaitingUs'),
-  linked: say('common.linkState.linked'),
-  refused: say('common.refused'),
-  unlinkedByThem: say('common.linkState.unlinkedByThem'),
-  unlinked: say('common.linkState.unlinked'),
+  awaitingThem: t('common.linkState.awaitingThem'),
+  awaitingUs: t('common.linkState.awaitingUs'),
+  linked: t('common.linkState.linked'),
+  refused: t('common.refused'),
+  unlinkedByThem: t('common.linkState.unlinkedByThem'),
+  unlinked: t('common.linkState.unlinked'),
 };
 
 export { LINK_STATE_NAMES };

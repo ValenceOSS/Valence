@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { mountArguments } from './mountArguments';
 import { rcloneEnvironment } from './rcloneEnvironment';
 import { remoteOf } from './remoteOf';
@@ -43,7 +43,7 @@ const whyFrom = (said: string): string => {
     .map((line) => line.trim())
     .filter((line) => line !== '');
 
-  return (lines.slice(-2).join(' ') || say('server.buckets.rcloneStoppedWithoutSayingWhy')).slice(
+  return (lines.slice(-2).join(' ') || t('server.buckets.rcloneStoppedWithoutSayingWhy')).slice(
     0,
     400,
   );
@@ -154,7 +154,7 @@ const createBucketMounts = ({
     if (isCurrent() && mount.state.state === 'mounting') {
       mount.state = {
         state: 'failed',
-        reason: say('server.buckets.rcloneDidNotMountTheBucketInTime'),
+        reason: t('server.buckets.rcloneDidNotMountTheBucketInTime'),
       };
     }
   };

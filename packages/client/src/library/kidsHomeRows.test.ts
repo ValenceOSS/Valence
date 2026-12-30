@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { kidsHomeRows } from './kidsHomeRows';
 import type { KidsHomeRowsInput } from './kidsHomeRows';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const media = (id: string, changes: Partial<MediaSummary> = {}): MediaSummary => ({
   id,
@@ -67,11 +67,11 @@ describe('kidsHomeRows', () => {
       'kids-films',
     ]);
     expect(rows.map((rail) => rail.title)).toEqual([
-      say('common.continueWatching'),
+      t('common.continueWatching'),
       'Bluey',
       'Dinosaurs',
-      say('common.shows'),
-      say('common.films'),
+      t('common.shows'),
+      t('common.films'),
     ]);
   });
 
@@ -81,7 +81,7 @@ describe('kidsHomeRows', () => {
 
     expect(first).toMatchObject({
       id: 'your-shows',
-      title: say('common.yourShows'),
+      title: t('common.yourShows'),
       items: loved,
       standsForShows: true,
       isRound: true,

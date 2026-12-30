@@ -1,6 +1,6 @@
 import { identifyDevice } from '@ValenceCore/functions/identifyDevice';
 import { nameTheClient } from '@ValenceCore/functions/nameTheClient';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 import { hintsAboutThisBrowser } from '@ValenceWeb/platform/hintsAboutThisBrowser';
 
 /**
@@ -11,7 +11,7 @@ import { hintsAboutThisBrowser } from '@ValenceWeb/platform/hintsAboutThisBrowse
  * @returns The browser as a person would describe it.
  */
 const describeThisBrowser = (): string =>
-  sayAgain(
+  translateMessage(
     nameTheClient(
       identifyDevice({ userAgent: navigator.userAgent, hints: hintsAboutThisBrowser() }),
     ),

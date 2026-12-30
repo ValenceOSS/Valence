@@ -10,14 +10,13 @@ import {
   Play as PlayFilledIcon,
   SkipForward as SkipForwardFilledIcon,
 } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
 import { tracksFor } from '@ValenceClient/music/tracksFor';
-import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
+import type { MenuGroup } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
 import type { MusicPlayer } from '@ValenceClient/music/createMusicPlayer';
 import type { MusicView } from '@ValenceClient/music/musicView';
 import { playlistGroupFor } from './playlistGroupFor';
 import type { MyPlaylists } from '@ValenceClient/music/useMyPlaylists.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What can be done to an album, an artist, a playlist or somebody's liked songs from wherever it is
@@ -40,7 +39,7 @@ const musicMenuFor = (
   player: MusicPlayer,
   open: (view: MusicView) => void,
   playlists?: MyPlaylists,
-): ActionMenuGroup[] => {
+): MenuGroup[] => {
   const withSongs = (then: (found: NonNullable<Awaited<ReturnType<typeof tracksFor>>>) => void) => {
     void tracksFor(view, name).then((found) => {
       if (found !== null && found.tracks.length > 0) {
@@ -54,8 +53,8 @@ const musicMenuFor = (
       items: [
         {
           id: 'play',
-          label: say('common.play'),
-          icon: <Icon of={PlayFilledIcon} size={16} />,
+          label: t('common.play'),
+          icon: PlayFilledIcon,
           onChoose: () => {
             withSongs(({ tracks, source, isOrdered }) => {
               player.play(tracks, 0, { source, isOrdered });
@@ -64,8 +63,8 @@ const musicMenuFor = (
         },
         {
           id: 'shuffle',
-          label: say('common.shuffle'),
-          icon: <Icon of={ShuffleIcon} size={16} />,
+          label: t('common.shuffle'),
+          icon: ShuffleIcon,
           onChoose: () => {
             withSongs(({ tracks, source }) => {
               player.play(tracks, Math.floor(Math.random() * tracks.length), {
@@ -77,8 +76,8 @@ const musicMenuFor = (
         },
         {
           id: 'radio',
-          label: say('screens.musicMenuFor.goToRadio'),
-          icon: <Icon of={RadioIcon} size={16} />,
+          label: t('screens.musicMenuFor.goToRadio'),
+          icon: RadioIcon,
           onChoose: () => {
             withSongs(({ tracks }) => {
               void startRadio(player, tracks, writeMusicView(view) ?? 'home', name);
@@ -87,8 +86,8 @@ const musicMenuFor = (
         },
         {
           id: 'next',
-          label: say('common.playNext'),
-          icon: <Icon of={SkipForwardFilledIcon} size={16} />,
+          label: t('common.playNext'),
+          icon: SkipForwardFilledIcon,
           onChoose: () => {
             withSongs(({ tracks }) => {
               player.playNext(tracks);
@@ -97,8 +96,8 @@ const musicMenuFor = (
         },
         {
           id: 'queue',
-          label: say('common.addToQueue'),
-          icon: <Icon of={ListPlusIcon} size={16} />,
+          label: t('common.addToQueue'),
+          icon: ListPlusIcon,
           onChoose: () => {
             withSongs(({ tracks }) => {
               player.addToQueue(tracks);
@@ -121,8 +120,8 @@ const musicMenuFor = (
       items: [
         {
           id: 'open',
-          label: say('common.openName', { name }),
-          icon: <Icon of={EyeIcon} size={16} />,
+          label: t('common.openName', { name }),
+          icon: EyeIcon,
           onChoose: () => {
             open(view);
           },

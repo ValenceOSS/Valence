@@ -1,4 +1,5 @@
-import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
+import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
+import { t } from '@ValenceI18n/t';
 import { notify } from '@ValenceUI/notify';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useZodForm } from '@ValenceClient/forms/useZodForm';
@@ -21,7 +22,6 @@ import { USUAL_ADDRESSES, arrAppFormFor, choosingArrKind } from './readArrAppFor
 import type { TryVerdict } from '@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types';
 import type { ArrAppForm } from './readArrAppForm';
 import type { ArrAppDialogProps } from './ArrAppDialog.types';
-import { say } from '@ValenceI18n/say';
 
 const KINDS = ARR_APP_KINDS.map((kind) => ({ id: kind, label: ARR_APP_NAMES[kind] }));
 
@@ -72,13 +72,13 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
       : changeArrApp(app.id, draft));
 
     if (value === null) {
-      return refusal?.message ?? say('common.thatCouldNotBeSaved');
+      return refusal?.message ?? t('common.thatCouldNotBeSaved');
     }
 
     notify.worked(
       app === null
-        ? say('common.addedName', { name: value.name })
-        : say('common.savedName', { name: value.name }),
+        ? t('common.addedName', { name: value.name })
+        : t('common.savedName', { name: value.name }),
     );
     onSaved(value);
     onClose();
@@ -151,10 +151,10 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
         setVersion(value?.version ?? null);
         setProblem(
           value === null
-            ? (refusal?.message ?? say('common.itCouldNotBeTried'))
+            ? (refusal?.message ?? t('common.itCouldNotBeTried'))
             : value.isWorking
               ? null
-              : (sayAgainIfAny(value.problem) ?? say('common.itDidNotAnswer')),
+              : (translateMessageIfAny(value.problem) ?? t('common.itDidNotAnswer')),
         );
       })
       .finally(() => {
@@ -168,24 +168,24 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
 
   const title =
     app === null
-      ? say('screens.adminArea.arrAppDialog.connectAnApp')
-      : say('common.changeName', { name: app.name });
+      ? t('screens.adminArea.arrAppDialog.connectAnApp')
+      : t('common.changeName', { name: app.name });
 
   return (
     <DialogCompanion label={title} isOpen={isOpen} onClose={onClose}>
       <DialogTitle
         size="compact"
         title={title}
-        detail={say('screens.adminArea.arrAppDialog.keepTheAppsYouAlreadyRun')}
+        detail={t('screens.adminArea.arrAppDialog.keepTheAppsYouAlreadyRun')}
       />
 
       <Form label={title} onSubmit={form.submit} isDialog>
         <DialogContent className="flex flex-col gap-6">
           <div className="flex flex-col gap-4">
             {app === null ? (
-              <FormField label={say('screens.adminArea.arrAppDialog.app')}>
+              <FormField label={t('screens.adminArea.arrAppDialog.app')}>
                 <SegmentedRow
-                  label={say('screens.adminArea.arrAppDialog.app')}
+                  label={t('screens.adminArea.arrAppDialog.app')}
                   size="sm"
                   items={KINDS}
                   value={values.kind}
@@ -201,7 +201,7 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
             ) : null}
 
             <TextField
-              label={say('common.name')}
+              label={t('common.name')}
               {...form.text('name')}
               placeholder={ARR_APP_NAMES[values.kind]}
               required
@@ -210,8 +210,8 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
             <Switch
               label={
                 values.kind === 'prowlarr'
-                  ? say('screens.adminArea.arrAppDialog.keepItsIndexersInStep')
-                  : say('screens.adminArea.arrAppDialog.handItRequests')
+                  ? t('screens.adminArea.arrAppDialog.keepItsIndexersInStep')
+                  : t('screens.adminArea.arrAppDialog.handItRequests')
               }
               isOn={values.isEnabled}
               onToggle={() => {
@@ -220,25 +220,25 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
             />
           </div>
 
-          <HeadedSection title={say('common.connection')}>
+          <HeadedSection title={t('common.connection')}>
             <div className="flex flex-col gap-4">
               <TextField
-                label={say('common.address')}
+                label={t('common.address')}
                 type="url"
                 {...form.text('url')}
                 placeholder={USUAL_ADDRESSES[values.kind]}
-                description={say('screens.adminArea.arrAppDialog.whereTheRequestsServiceReachesIt')}
+                description={t('screens.adminArea.arrAppDialog.whereTheRequestsServiceReachesIt')}
                 required
               />
 
               <TextField
-                label={say('common.aPIKey')}
+                label={t('common.aPIKey')}
                 type="password"
                 {...form.text('apiKey')}
                 description={
                   app?.hasApiKey === true
-                    ? say('screens.adminArea.indexerDialog.aKeyIsKeptTypeA')
-                    : say('screens.adminArea.arrAppDialog.itIsUnderSettingsGeneral')
+                    ? t('screens.adminArea.indexerDialog.aKeyIsKeptTypeA')
+                    : t('screens.adminArea.arrAppDialog.itIsUnderSettingsGeneral')
                 }
                 autoComplete="off"
               />
@@ -246,20 +246,20 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
           </HeadedSection>
 
           {values.kind === 'prowlarr' ? null : (
-            <HeadedSection title={say('screens.adminArea.arrAppDialog.whereItsLibraryIs')}>
+            <HeadedSection title={t('screens.adminArea.arrAppDialog.whereItsLibraryIs')}>
               <FormField
-                label={say('screens.adminArea.arrAppDialog.mapItsFoldersOntoValences')}
-                description={say('screens.adminArea.arrAppDialog.onlyWhereTheAppAndValence')}
+                label={t('screens.adminArea.arrAppDialog.mapItsFoldersOntoValences')}
+                description={t('screens.adminArea.arrAppDialog.onlyWhereTheAppAndValence')}
               >
                 <div className="grid gap-3 sm:grid-cols-2">
                   <TextField
-                    label={say('screens.adminArea.arrAppDialog.asTheAppSeesIt')}
+                    label={t('screens.adminArea.arrAppDialog.asTheAppSeesIt')}
                     {...form.text('remotePath')}
                     placeholder="/movies"
                   />
 
                   <TextField
-                    label={say('screens.adminArea.downloadClientDialog.asValenceSeesIt')}
+                    label={t('screens.adminArea.downloadClientDialog.asValenceSeesIt')}
                     {...form.text('localPath')}
                     placeholder="/media/Films"
                   />
@@ -272,8 +272,8 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
             {verdict !== 'working'
               ? ''
               : version === null
-                ? say('screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking')
-                : say('screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion', { version })}
+                ? t('screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking')
+                : t('screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion', { version })}
           </p>
         </DialogContent>
 
@@ -281,7 +281,7 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
           note={problem ?? form.problem}
           dismiss={{ onChoose: onClose }}
           confirm={{
-            label: app === null ? say('common.connect') : say('common.save'),
+            label: app === null ? t('common.connect') : t('common.save'),
             isSubmit: true,
             isLoading: form.isSubmitting,
             isDisabled: isTrying,

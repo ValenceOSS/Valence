@@ -1,4 +1,4 @@
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { createApp } from '@ValenceServer/App';
@@ -51,9 +51,9 @@ const DeviceListSchema = z.object({
   devices: z.array(
     z.object({
       id: z.string(),
-      name: SaidSchema,
-      device: SaidSchema.nullable(),
-      client: SaidSchema.nullable(),
+      name: MessageSchema,
+      device: MessageSchema.nullable(),
+      client: MessageSchema.nullable(),
       renamed: z.string().nullable(),
       address: z.string().nullable(),
       isCurrent: z.boolean(),
@@ -299,7 +299,7 @@ describe('devices over HTTP', () => {
       headers: { cookie, origin: BASE },
     });
     const asking = z
-      .object({ device: SaidSchema, client: SaidSchema, address: z.string().nullable() })
+      .object({ device: MessageSchema, client: MessageSchema, address: z.string().nullable() })
       .parse(await answer.json());
 
     expect(answer.status).toBe(200);

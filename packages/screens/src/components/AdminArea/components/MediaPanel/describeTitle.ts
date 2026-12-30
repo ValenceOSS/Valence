@@ -1,6 +1,6 @@
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { describePicture } from '@ValenceClient/library/describePicture';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { MediaTitle } from './MediaTitle.types';
 
 /**
@@ -15,25 +15,26 @@ const describeTitle = (title: MediaTitle): string => {
   const episodes = title.row?.episodes ?? title.episodes.length;
 
   if (title.kind === 'film' && editions > 1) {
-    return sayCount('common.count.editions', editions);
+    return t('common.count.editions', { count: editions });
   }
 
   if (title.kind === 'episode' && title.parts.length > 0) {
-    return `${formatDuration(title.lead.durationSeconds)} · ${sayCount('common.count.editions', title.parts.length)}`;
+    return `${formatDuration(title.lead.durationSeconds)} · ${t('common.count.editions', { count: title.parts.length })}`;
   }
 
   if (title.kind === 'season') {
-    return sayCount('common.count.episodes', title.episodes.length);
+    return t('common.count.episodes', { count: title.episodes.length });
   }
 
   if (title.kind === 'series') {
     const total = title.row?.episodeTotal ?? null;
 
-    return `${sayCount('common.count.seasons', title.seasons)} · ${
+    return `${t('common.count.seasons', { count: title.seasons })} · ${
       total === null || total < episodes
-        ? sayCount('common.count.episodes', episodes)
-        : sayCount('screens.adminArea.describeTitle.count.haveOfEpisodes', total, {
+        ? t('common.count.episodes', { count: episodes })
+        : t('screens.adminArea.describeTitle.count.haveOfEpisodes', {
             have: episodes.toLocaleString(),
+            count: total,
           })
     }`;
   }

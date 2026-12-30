@@ -1,4 +1,5 @@
 import type { DeviceForm, DeviceSystem } from '@ValenceContracts/schemas/DeviceIdentity';
+import { isAndroidAsAComputer } from '@ValenceCore/functions/isAndroidAsAComputer';
 
 type SeenSystem = { system: DeviceSystem; form: DeviceForm };
 
@@ -18,7 +19,8 @@ const SYSTEMS: readonly (SeenSystem & { pattern: RegExp })[] = [
 /**
  * Which system a browser runs on, and so what shape of thing it is, from its user agent: an iPhone or
  * an iPad by name, an Android phone where it says it is mobile and an Android tablet where it does
- * not, a Chromebook by its own mark rather than as the Linux it says it also is, and a computer by its
+ * not, Samsung Internet asking for the desktop site as an Android phone rather than the Linux computer
+ * it claims, a Chromebook by its own mark rather than as the Linux it says it also is, and a computer by its
  * system.
  *
  * @param userAgent - What the browser says it is.
@@ -27,6 +29,10 @@ const SYSTEMS: readonly (SeenSystem & { pattern: RegExp })[] = [
 const systemOf = (userAgent: string): SeenSystem | null => {
   if (ANDROID.test(userAgent)) {
     return { system: 'android', form: ANDROID_PHONE.test(userAgent) ? 'phone' : 'tablet' };
+  }
+
+  if (isAndroidAsAComputer(userAgent)) {
+    return { system: 'android', form: 'phone' };
   }
 
   const seen = SYSTEMS.find(({ pattern }) => pattern.test(userAgent));

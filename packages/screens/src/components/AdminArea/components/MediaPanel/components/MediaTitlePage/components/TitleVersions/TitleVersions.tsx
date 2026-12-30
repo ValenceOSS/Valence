@@ -1,14 +1,15 @@
 import { useState } from 'react';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { useQueryClient } from '@tanstack/react-query';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { notify } from '@ValenceUI/notify';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { chooseVersion } from '@ValenceClient/admin/chooseVersion';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { VersionRow } from './components/VersionRow/VersionRow';
 import type { VersionChoiceRequest } from '@ValenceContracts/schemas/VersionChoice';
 import type { TitleVersionsProps } from './TitleVersions.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A film's versions on its Files tab, such as a theatrical and an extended cut: what each is
@@ -30,18 +31,18 @@ const TitleVersions = ({ versions, paths, onSplit }: TitleVersionsProps) => {
     setBusy(null);
 
     if (problem !== null) {
-      notify.failed(problem.problem);
+      failed(problem.problem);
 
       return;
     }
 
-    notify.worked(say('screens.adminArea.titleDetails.saved'));
+    worked(t('screens.adminArea.titleDetails.saved'));
     await cache.invalidateQueries({ queryKey: adminQueries.key });
     await cache.invalidateQueries({ queryKey: libraryQueries.key });
   };
 
   return (
-    <PanelCard title={say('screens.adminArea.titleVersions.versions')}>
+    <Card title={t('screens.adminArea.titleVersions.versions')}>
       <div className="@container flex flex-col gap-1">
         <ul className="flex flex-col divide-y divide-line">
           {versions.map((version, at) => {
@@ -71,11 +72,11 @@ const TitleVersions = ({ versions, paths, onSplit }: TitleVersionsProps) => {
             );
           })}
         </ul>
-        <p className="font-body text-xs text-text-muted">
-          {say('screens.adminArea.titleVersions.namesAndTheDefaultAreKept')}
+        <p className="font-body text-xs text-muted">
+          {t('screens.adminArea.titleVersions.namesAndTheDefaultAreKept')}
         </p>
       </div>
-    </PanelCard>
+    </Card>
   );
 };
 

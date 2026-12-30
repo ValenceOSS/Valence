@@ -34,4 +34,23 @@ describe('desktopSystemOf', () => {
       ),
     ).toBeNull();
   });
+
+  it('offers nothing to an Android device asking for the desktop site', () => {
+    const chrome = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140.0 Safari/537.36';
+
+    expect(desktopSystemOf(chrome, 5, 'Linux armv81')).toBeNull();
+    expect(
+      desktopSystemOf(
+        'Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0',
+        5,
+        'Linux armv81',
+      ),
+    ).toBeNull();
+    expect(desktopSystemOf(chrome, 5, 'Linux x86_64')).toBe('linux');
+    expect(
+      desktopSystemOf(
+        'Mozilla/5.0 (X11; Linux x86_64) SamsungBrowser/28.0 Chrome/130.0 Safari/537.36',
+      ),
+    ).toBeNull();
+  });
 });

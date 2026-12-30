@@ -1,11 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { TitlesRow } from './TitlesRow';
 
-const BLOCKED = say('phone.theAccount.parentalControls.blockedTitles');
+const BLOCKED = t('phone.theAccount.parentalControls.blockedTitles');
 
 describe('TitlesRow', () => {
   it('says which titles it opens and how many there are', () => {
@@ -13,15 +12,15 @@ describe('TitlesRow', () => {
 
     const row = screen.getByRole('button', { name: new RegExp(BLOCKED, 'u') });
 
-    expect(row).toHaveTextContent(BLOCKED);
-    expect(row).toHaveTextContent(sayCount('common.count.titles', 3));
+    expect(screen.getByText(BLOCKED)).toBeInTheDocument();
+    expect(row).toHaveTextContent(t('common.count.titles', { count: 3 }));
   });
 
   it('says one title as one', () => {
     render(<TitlesRow title={BLOCKED} count={1} onOpen={vi.fn()} />);
 
     expect(screen.getByRole('button', { name: new RegExp(BLOCKED, 'u') })).toHaveTextContent(
-      sayCount('common.count.titles', 1),
+      t('common.count.titles', { count: 1 }),
     );
   });
 
@@ -29,7 +28,7 @@ describe('TitlesRow', () => {
     render(<TitlesRow title={BLOCKED} count={0} onOpen={vi.fn()} />);
 
     expect(screen.getByRole('button', { name: new RegExp(BLOCKED, 'u') })).toHaveTextContent(
-      sayCount('common.count.titles', 0),
+      t('common.count.titles', { count: 0 }),
     );
   });
 
@@ -37,7 +36,7 @@ describe('TitlesRow', () => {
     render(<TitlesRow title={BLOCKED} count={null} onOpen={vi.fn()} />);
 
     expect(screen.getByRole('button', { name: BLOCKED })).toBeInTheDocument();
-    expect(screen.queryByText(sayCount('common.count.titles', 0))).not.toBeInTheDocument();
+    expect(screen.queryByText(t('common.count.titles', { count: 0 }))).not.toBeInTheDocument();
   });
 
   it('opens the page when pressed', async () => {

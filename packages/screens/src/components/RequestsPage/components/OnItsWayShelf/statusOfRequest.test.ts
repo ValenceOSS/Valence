@@ -14,7 +14,7 @@ describe('statusOfRequest', () => {
       secondsLeft: null,
     });
 
-    expect(status.tone).toBe('busy');
+    expect(status.tone).toBe('working');
     expect(status.label).toMatch(/40%$/);
   });
 

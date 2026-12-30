@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChoicePanel } from '@ValenceTv/components/ChoicePanel/ChoicePanel';
 import { useMenuToClose } from '@ValenceTv/navigation/useMenuToClose';
 import type { FilterPanelProps } from './FilterPanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ANY = 'any';
 
@@ -34,20 +34,19 @@ const FilterPanel = ({ groups, selected, onChange, onClose }: FilterPanelProps) 
   if (group === null) {
     return (
       <ChoicePanel
-        title={say('common.filters')}
+        title={t('common.filters')}
         onClose={onClose}
         choices={[
           ...groups.map((one) => ({
             id: one.name,
             label: one.name,
-            detail:
-              one.options.find((option) => selected.has(option.id))?.label ?? say('common.any'),
+            detail: one.options.find((option) => selected.has(option.id))?.label ?? t('common.any'),
             isSet: one.options.some((option) => selected.has(option.id)),
             isCurrent: false,
           })),
           ...(selected.size === 0
             ? []
-            : [{ id: CLEAR, label: say('common.clear'), isCurrent: false }]),
+            : [{ id: CLEAR, label: t('common.clear'), isCurrent: false }]),
         ]}
         onChoose={(id) => {
           if (id === CLEAR) {
@@ -69,7 +68,7 @@ const FilterPanel = ({ groups, selected, onChange, onClose }: FilterPanelProps) 
       choices={[
         {
           id: ANY,
-          label: say('common.any'),
+          label: t('common.any'),
           isCurrent: group.options.every((option) => !selected.has(option.id)),
         },
         ...group.options.map((option) => ({

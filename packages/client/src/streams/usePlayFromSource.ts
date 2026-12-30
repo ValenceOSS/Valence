@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { streamQueries } from '@ValenceClient/query/streamQueries';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { StreamOffer } from '@ValenceContracts/schemas/StreamOffer';
 import { fetchStreamOffers } from './fetchStreamOffers';
 import { pickStreamOffer } from './pickStreamOffer';
@@ -90,7 +90,7 @@ const usePlayFromSource = (
       }
 
       if (played.kind === 'preparing') {
-        setProblem(say('client.streams.usePlayFromSource.theSourceIsStillGettingIt'));
+        setProblem(t('client.streams.usePlayFromSource.theSourceIsStillGettingIt'));
 
         return;
       }
@@ -148,7 +148,7 @@ const usePlayFromSource = (
 
           if (chosen === null) {
             if (found.offers.length === 0 && found.problems.length === 0) {
-              setProblem(say('client.streams.usePlayFromSource.noSourceHasThisFilmRight'));
+              setProblem(t('client.streams.usePlayFromSource.noSourceHasThisFilmRight'));
             } else {
               setIsPickerOpen(true);
             }
@@ -165,7 +165,7 @@ const usePlayFromSource = (
         })
         .catch(() => {
           if (isLatest()) {
-            setProblem(say('client.streams.usePlayFromSource.couldNotLookForSources'));
+            setProblem(t('client.streams.usePlayFromSource.couldNotLookForSources'));
           }
         })
         .finally(() => {

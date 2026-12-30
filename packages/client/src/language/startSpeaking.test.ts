@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { say } from '@ValenceI18n/say';
-import { speakLanguage } from '@ValenceI18n/speakLanguage';
+import { t } from '@ValenceI18n/t';
+import { switchLanguage } from '@ValenceI18n/switchLanguage';
 import { aStillPlatform } from '@ValenceClient/platform/aStillPlatform';
 import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
 import { chooseLanguageHere } from './chooseLanguageHere';
@@ -11,7 +11,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  speakLanguage('en');
+  switchLanguage('en');
   forgetPlatform();
 });
 
@@ -21,7 +21,7 @@ describe('startSpeaking', () => {
 
     expect(await startSpeaking(['de-AT', 'en'], loadWords)).toBe('de');
     expect(loadWords).toHaveBeenCalledWith('de');
-    expect(say('common.cancel')).toBe('Abbrechen');
+    expect(t('common.cancel')).toBe('Abbrechen');
   });
 
   it('prefers a language chosen on the device over the device’s own', async () => {
@@ -39,6 +39,6 @@ describe('startSpeaking', () => {
 
   it('falls back to English where the words cannot be fetched', async () => {
     expect(await startSpeaking(['de'], () => Promise.reject(new Error('offline')))).toBe('en');
-    expect(say('common.cancel')).toBe('Cancel');
+    expect(t('common.cancel')).toBe('Cancel');
   });
 });

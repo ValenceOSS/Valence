@@ -1,6 +1,6 @@
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { say } from '@ValenceI18n/say';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { t } from '@ValenceI18n/t';
 import type { PosterMatchListProps } from './PosterMatchList.types';
 
 const GOOD_FIT = 85;
@@ -18,15 +18,16 @@ const PosterMatchList = ({ matches, busyId = null, onChoose }: PosterMatchListPr
     {matches.map((match) => (
       <li key={match.id}>
         <Button
-          variant="row"
-          size="none"
-          className="items-start gap-4 p-2"
-          isLoading={busyId === match.id}
+          variant="ghost"
+          size="xs"
+          morph={false}
+          className="w-full items-start gap-4 p-2 h-auto justify-start whitespace-normal text-start [&>.v-btn-text]:contents"
+          loading={busyId === match.id}
           onClick={() => {
             onChoose(match.id);
           }}
         >
-          <span className="relative aspect-[2/3] w-14 shrink-0 overflow-hidden rounded-lg bg-surface-raised">
+          <span className="relative aspect-[2/3] w-14 shrink-0 overflow-hidden rounded-lg bg-raised">
             {match.posterUrl === null ? null : (
               <img
                 src={match.posterUrl}
@@ -45,11 +46,11 @@ const PosterMatchList = ({ matches, busyId = null, onChoose }: PosterMatchListPr
               </span>
               {match.score === undefined ? null : (
                 <Badge size="sm" tone={match.score >= GOOD_FIT ? 'success' : 'quiet'}>
-                  {say('common.percent', { value: match.score.toString() })}
+                  {t('common.percent', { value: match.score.toString() })}
                 </Badge>
               )}
             </span>
-            <span className="line-clamp-2 font-body text-xs text-text-muted">{match.detail}</span>
+            <span className="line-clamp-2 font-body text-xs text-muted">{match.detail}</span>
           </span>
         </Button>
       </li>

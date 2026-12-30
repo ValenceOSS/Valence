@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { createMemoryEmailSendStore } from './createMemoryEmailSendStore';
 
 describe('createMemoryEmailSendStore', () => {
@@ -10,7 +10,7 @@ describe('createMemoryEmailSendStore', () => {
       kind: 'test',
       recipient: 'a@example.com',
       idempotencyKey: 'a',
-      failure: sayVerbatim('timed out'),
+      failure: verbatimMessage('timed out'),
     });
     await store.record({
       kind: 'test',

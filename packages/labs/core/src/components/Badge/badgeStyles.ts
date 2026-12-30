@@ -21,7 +21,7 @@ const badgeStyles = cva(
           '[--ink:var(--color-error-ink)] [--on:var(--color-error-on)] [--tone:var(--color-error)] bg-(--tone) text-(--on)',
         info: '[--ink:var(--color-info-ink)] [--on:var(--color-info-on)] [--tone:var(--color-info)] bg-(--tone) text-(--on)',
         working:
-          '[--ink:var(--color-info-ink)] [--on:var(--color-info-on)] [--tone:var(--color-info)] bg-(--tone) text-(--on)',
+          '[--ink:var(--color-attention-ink)] [--on:var(--color-attention-on)] [--tone:var(--color-attention)] bg-(--tone) text-(--on)',
         contrast: '[--on:var(--color-text)] [--tone:var(--color-muted)] bg-text text-surface',
         overlay:
           '[--on:var(--color-text)] [--tone:var(--color-muted)] bg-(--badge-overlay) text-white backdrop-blur-[12px]',
@@ -30,7 +30,7 @@ const badgeStyles = cva(
         dashed:
           '[--on:var(--color-text)] [--tone:var(--color-muted)] relative bg-transparent text-inherit [--dash:color-mix(in_oklab,currentColor_55%,transparent)] [--radius:calc(var(--h-badge,24px)/2)] [--sw:1.5px]',
         custom:
-          '[--ink:color-mix(in_oklab,var(--tone)_70%,var(--color-text))] [--on:var(--color-text)] bg-(--tone) text-(--on)',
+          '[--ink:color-mix(in_oklab,var(--tone)_70%,var(--color-text))] [--on:oklch(from_var(--tone)_calc(clamp(0,(0.68_-_l)*100,1)*0.78_+_0.2)_calc(c*0.35)_h)] bg-(--tone) text-(--on)',
       },
       size: {
         xs: 'h-[18px] gap-[3px] px-1.5 text-[11px] leading-none',

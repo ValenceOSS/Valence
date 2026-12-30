@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -53,7 +53,7 @@ const PROWLARR = anApp({
   name: 'Indexers',
   kind: 'prowlarr',
   isWorking: false,
-  lastProblem: sayVerbatim('Indexers rejected its API key'),
+  lastProblem: verbatimMessage('Indexers rejected its API key'),
   lastProblemCode: 'ArrAppKeyRefused',
 });
 

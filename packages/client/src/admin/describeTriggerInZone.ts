@@ -1,6 +1,6 @@
 import { instantOf } from '@ValenceClient/admin/instantOf';
 import type { ScheduleTrigger } from '@ValenceClient/admin/fetchAdmin';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type DescribeTriggerInZoneOptions = {
   trigger: ScheduleTrigger;
@@ -68,7 +68,7 @@ const describeTriggerInZone = ({
   }).format(instant);
 
   if (trigger.kind === 'daily') {
-    return say('client.admin.describeTriggerInZone.clockYourTime', { clock });
+    return t('client.admin.describeTriggerInZone.clockYourTime', { clock });
   }
 
   const day = new Intl.DateTimeFormat('en-GB', {
@@ -76,7 +76,7 @@ const describeTriggerInZone = ({
     weekday: 'long',
   }).format(instant);
 
-  return say('client.admin.describeTriggerInZone.dayAtClockYourTime', { day, clock });
+  return t('client.admin.describeTriggerInZone.dayAtClockYourTime', { day, clock });
 };
 
 export type { DescribeTriggerInZoneOptions };

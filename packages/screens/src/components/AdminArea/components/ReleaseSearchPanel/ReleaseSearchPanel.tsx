@@ -1,21 +1,22 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
-  ChevronsUpDown as ChevronsUpDownIcon,
   Download as DownloadFilledIcon,
   Link2 as Link2FilledIcon,
   Send as SendFilledIcon,
   SquareArrowUpRight as SquareArrowUpRightFilledIcon,
 } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { DataTable } from '@ValenceUI/DataTable';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { fetchRelease } from '@ValenceClient/requests/fetchIndexers';
@@ -26,17 +27,17 @@ import { LIBRARY_KINDS } from '@ValenceContracts/schemas/Library';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
 import type { StringKey } from '@ValenceI18n/StringKey';
 import { downloadFile } from '@ValenceScreens/admin/downloadFile';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { releaseColumns } from '@ValenceScreens/components/AdminArea/releaseColumns';
 import { IndexerReportList } from '@ValenceScreens/components/AdminArea/components/IndexerReportList/IndexerReportList';
 import { inReleaseOrder } from './inReleaseOrder';
 import { describeWhereItGoes } from './describeWhereItGoes';
 import { libraryKindOf } from './libraryKindOf';
 import { profilesForMode } from './profilesForMode';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { IndexerSearchMode, Release, ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
 import type { ReleaseSearchPanelProps } from './ReleaseSearchPanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SEND_AS = {
   movies: 'screens.adminArea.releaseSearchPanel.sendToNameAsAFilm',
@@ -48,11 +49,11 @@ const SEND_AS = {
 } as const satisfies Readonly<Record<LibraryKind, StringKey>>;
 
 const MODES: readonly { id: IndexerSearchMode; label: string }[] = [
-  { id: 'search', label: say('common.anything') },
-  { id: 'movie', label: say('common.films') },
-  { id: 'tv', label: say('common.series') },
-  { id: 'music', label: say('common.music') },
-  { id: 'book', label: say('common.books') },
+  { id: 'search', label: t('common.anything') },
+  { id: 'movie', label: t('common.films') },
+  { id: 'tv', label: t('common.series') },
+  { id: 'music', label: t('common.music') },
+  { id: 'book', label: t('common.books') },
 ];
 
 /**
@@ -137,7 +138,7 @@ const ReleaseSearchPanel = ({
             }
 
             setSaid({
-              text: say('screens.adminArea.releaseSearchPanel.sendingTitleToName', {
+              text: t('screens.adminArea.releaseSearchPanel.sendingTitleToName', {
                 title,
                 name: target.name,
               }),
@@ -159,11 +160,11 @@ const ReleaseSearchPanel = ({
                   ? {
                       text:
                         refusal?.message ??
-                        say('screens.adminArea.releaseSearchPanel.titleCouldNotBeSent', { title }),
+                        t('screens.adminArea.releaseSearchPanel.titleCouldNotBeSent', { title }),
                       isProblem: true,
                     }
                   : {
-                      text: say('screens.adminArea.releaseSearchPanel.sentTitleToClientName', {
+                      text: t('screens.adminArea.releaseSearchPanel.sentTitleToClientName', {
                         title,
                         clientName: value.clientName,
                       }),
@@ -176,8 +177,8 @@ const ReleaseSearchPanel = ({
           const save = () => {
             setSaid({
               text: isUsenet
-                ? say('screens.adminArea.releaseSearchPanel.fetchingTheNzb')
-                : say('screens.adminArea.releaseSearchPanel.fetchingTheTorrent'),
+                ? t('screens.adminArea.releaseSearchPanel.fetchingTheNzb')
+                : t('screens.adminArea.releaseSearchPanel.fetchingTheTorrent'),
               isProblem: false,
             });
 
@@ -187,8 +188,8 @@ const ReleaseSearchPanel = ({
                   text:
                     refusal?.message ??
                     (isUsenet
-                      ? say('screens.adminArea.releaseSearchPanel.theNzbCouldNotBeFetched')
-                      : say('screens.adminArea.releaseSearchPanel.theTorrentCouldNotBeFetched')),
+                      ? t('screens.adminArea.releaseSearchPanel.theNzbCouldNotBeFetched')
+                      : t('screens.adminArea.releaseSearchPanel.theTorrentCouldNotBeFetched')),
                   isProblem: true,
                 });
 
@@ -198,7 +199,7 @@ const ReleaseSearchPanel = ({
               if (value.kind === 'magnet') {
                 await navigator.clipboard.writeText(value.url);
                 setSaid({
-                  text: say('screens.adminArea.releaseSearchPanel.thatReleaseIsAMagnetLink'),
+                  text: t('screens.adminArea.releaseSearchPanel.thatReleaseIsAMagnetLink'),
                   isProblem: false,
                 });
 
@@ -207,7 +208,7 @@ const ReleaseSearchPanel = ({
 
               downloadFile(value.name, value.file);
               setSaid({
-                text: say('screens.adminArea.releaseSearchPanel.savedTitle', { title }),
+                text: t('screens.adminArea.releaseSearchPanel.savedTitle', { title }),
                 isProblem: false,
               });
             });
@@ -215,8 +216,8 @@ const ReleaseSearchPanel = ({
 
           return (
             <span className="flex justify-end">
-              <ActionMenu
-                label={say('common.actionsForTitle', { title })}
+              <GroupedMenu
+                label={t('common.actionsForTitle', { title })}
                 groups={[
                   {
                     items: [
@@ -226,19 +227,17 @@ const ReleaseSearchPanel = ({
                               id: 'send',
                               label:
                                 protocol === 'usenet'
-                                  ? say('screens.adminArea.releaseSearchPanel.sendToAUsenetClient')
-                                  : say(
-                                      'screens.adminArea.releaseSearchPanel.sendToATorrentClient',
-                                    ),
+                                  ? t('screens.adminArea.releaseSearchPanel.sendToAUsenetClient')
+                                  : t('screens.adminArea.releaseSearchPanel.sendToATorrentClient'),
                               detail:
                                 protocol === 'usenet'
-                                  ? say(
+                                  ? t(
                                       'screens.adminArea.releaseSearchPanel.noUsenetClientIsSwitchedOn',
                                     )
-                                  : say(
+                                  : t(
                                       'screens.adminArea.releaseSearchPanel.noTorrentClientIsSwitchedOn',
                                     ),
-                              icon: <Icon of={SendFilledIcon} size={15} />,
+                              icon: SendFilledIcon,
                               isDisabled: true,
                               onChoose: () => undefined,
                             },
@@ -247,8 +246,8 @@ const ReleaseSearchPanel = ({
                             id: `send-${sending}`,
                             label:
                               libraryKind === null
-                                ? say(SEND_AS[sending], { name: target.name })
-                                : say('screens.adminArea.releaseSearchPanel.sendToName', {
+                                ? t(SEND_AS[sending], { name: target.name })
+                                : t('screens.adminArea.releaseSearchPanel.sendToName', {
                                     name: target.name,
                                   }),
                             detail: describeWhereItGoes(
@@ -256,7 +255,7 @@ const ReleaseSearchPanel = ({
                               libraries.data ?? [],
                               target.categories[categoryKindOf(sending)],
                             ),
-                            icon: <Icon of={SendFilledIcon} size={15} />,
+                            icon: SendFilledIcon,
                             isDisabled: address === null,
                             onChoose: () => {
                               send(sending);
@@ -264,13 +263,13 @@ const ReleaseSearchPanel = ({
                           }))),
                       {
                         id: 'magnet',
-                        label: say('screens.adminArea.releaseSearchPanel.copyTheMagnetLink'),
-                        icon: <Icon of={Link2FilledIcon} size={15} />,
+                        label: t('screens.adminArea.releaseSearchPanel.copyTheMagnetLink'),
+                        icon: Link2FilledIcon,
                         isDisabled: magnetUrl === null,
                         onChoose: () => {
                           void navigator.clipboard.writeText(magnetUrl ?? '').then(() => {
                             setSaid({
-                              text: say(
+                              text: t(
                                 'screens.adminArea.releaseSearchPanel.theMagnetLinkHasBeenCopied',
                               ),
                               isProblem: false,
@@ -281,19 +280,19 @@ const ReleaseSearchPanel = ({
                       {
                         id: 'download',
                         label: isUsenet
-                          ? say('screens.adminArea.releaseSearchPanel.saveTheNzb')
-                          : say('screens.adminArea.releaseSearchPanel.saveTheTorrent'),
-                        detail: say(
+                          ? t('screens.adminArea.releaseSearchPanel.saveTheNzb')
+                          : t('screens.adminArea.releaseSearchPanel.saveTheTorrent'),
+                        detail: t(
                           'screens.adminArea.releaseSearchPanel.fetchedThroughValenceWithWhateverThe',
                         ),
-                        icon: <Icon of={DownloadFilledIcon} size={15} />,
+                        icon: DownloadFilledIcon,
                         isDisabled: downloadUrl === null,
                         onChoose: save,
                       },
                       {
                         id: 'page',
-                        label: say('screens.adminArea.releaseSearchPanel.openItsPage'),
-                        icon: <Icon of={SquareArrowUpRightFilledIcon} size={15} />,
+                        label: t('screens.adminArea.releaseSearchPanel.openItsPage'),
+                        icon: SquareArrowUpRightFilledIcon,
                         isDisabled: infoUrl === null,
                         onChoose: () => {
                           window.open(infoUrl ?? '', '_blank', 'noopener,noreferrer');
@@ -345,7 +344,7 @@ const ReleaseSearchPanel = ({
   );
 
   return (
-    <PanelCard title={say('common.search')} isFlush>
+    <Card title={t('common.search')} padding="none">
       <form
         className="flex flex-col gap-3 p-4"
         onSubmit={(event) => {
@@ -354,106 +353,106 @@ const ReleaseSearchPanel = ({
         }}
       >
         <div className="flex flex-wrap items-end gap-3">
-          <TextField
-            label={say('screens.adminArea.releaseSearchPanel.searchFor')}
-            type="search"
-            value={query}
-            onValueChange={setQuery}
-            placeholder={say('screens.adminArea.releaseSearchPanel.dunePartTwo2160p')}
+          <Field
+            label={t('screens.adminArea.releaseSearchPanel.searchFor')}
             className="min-w-0 flex-1"
-          />
+          >
+            <Input
+              type="search"
+              value={query}
+              onValueChange={setQuery}
+              placeholder={t('screens.adminArea.releaseSearchPanel.dunePartTwo2160p')}
+            />
+          </Field>
 
           {mode !== 'tv' ? null : (
             <>
-              <TextField
-                label={say('common.season')}
-                type="number"
-                min={0}
-                value={season}
-                onValueChange={setSeason}
-                className="w-24"
-              />
+              <Field label={t('common.season')} className="w-24">
+                <Input type="number" min={0} value={season} onValueChange={setSeason} />
+              </Field>
 
-              <TextField
-                label={say('common.episode')}
-                type="number"
-                min={0}
-                value={episode}
-                onValueChange={setEpisode}
-                className="w-24"
-              />
+              <Field label={t('common.episode')} className="w-24">
+                <Input type="number" min={0} value={episode} onValueChange={setEpisode} />
+              </Field>
             </>
           )}
 
-          <Button type="submit" variant="glossy" disabled={query.trim() === '' || found.isFetching}>
-            {say('common.search')}
+          <Button
+            type="submit"
+            variant="primary"
+            disabled={query.trim() === '' || found.isFetching}
+          >
+            {t('common.search')}
           </Button>
         </div>
 
         <div className="flex flex-wrap items-end gap-3">
-          <SegmentedRow
-            label={say('screens.adminArea.addLibraryDialog.type')}
+          <ToggleGroup
+            label={t('screens.adminArea.addLibraryDialog.type')}
             size="sm"
-            items={MODES}
             value={mode}
-            onSelect={(next) => {
-              const chosen = MODES.find((one) => one.id === next)?.id;
+            onValueChange={(next) => {
+              if (next !== '') {
+                ((next) => {
+                  const chosen = MODES.find((one) => one.id === next)?.id;
 
-              if (chosen === undefined) {
-                return;
-              }
+                  if (chosen === undefined) {
+                    return;
+                  }
 
-              setMode(chosen);
+                  setMode(chosen);
 
-              if (
-                !profilesForMode(profiles.data ?? [], chosen).some((one) => one.id === profileId)
-              ) {
-                setProfileId(null);
+                  if (
+                    !profilesForMode(profiles.data ?? [], chosen).some(
+                      (one) => one.id === profileId,
+                    )
+                  ) {
+                    setProfileId(null);
+                  }
+                })(next);
               }
             }}
-          />
+          >
+            {MODES.map((item) => (
+              <Toggle key={item.id} value={item.id}>
+                {item.label}
+              </Toggle>
+            ))}
+          </ToggleGroup>
 
-          <OptionMenu
-            label={say('screens.adminArea.releaseSearchPanel.judgeAgainst')}
-            groups={[
-              {
-                name: say('screens.adminArea.releaseSearchPanel.judgeAgainst'),
-                selectedId: profileId ?? 'none',
-                onSelect: (next) => {
-                  setProfileId(next === 'none' ? null : next);
-                },
-                options: [
-                  { id: 'none', label: say('screens.adminArea.releaseSearchPanel.noProfile') },
-                  ...offered.map((one) => ({ id: one.id, label: one.name })),
-                ],
-              },
-            ]}
-            trigger={
-              <>
-                <span className="truncate">
-                  {profile === null
-                    ? say('screens.adminArea.releaseSearchPanel.noProfile')
-                    : say('screens.adminArea.releaseSearchPanel.judgedAgainstName', {
-                        name: profile.name,
-                      })}
-                </span>
-                <Icon of={ChevronsUpDownIcon} size={15} className="shrink-0" />
-              </>
-            }
-            triggerShape="field"
-            align="start"
-          />
+          <Select
+            aria-label={t('screens.adminArea.releaseSearchPanel.judgeAgainst')}
+            value={profileId ?? 'none'}
+            onValueChange={(next) => {
+              if (next !== null) {
+                setProfileId(next === 'none' ? null : next);
+              }
+            }}
+            className="w-64 max-w-full"
+          >
+            <SelectItem value="none">
+              {t('screens.adminArea.releaseSearchPanel.noProfile')}
+            </SelectItem>
+            {offered.map((one) => (
+              <SelectItem key={one.id} value={one.id}>
+                {t('screens.adminArea.releaseSearchPanel.judgedAgainstName', { name: one.name })}
+              </SelectItem>
+            ))}
+          </Select>
 
           {profile?.kind !== 'video' ? null : (
-            <TextField
-              label={say('screens.adminArea.releaseSearchPanel.runningTimeMinutes')}
-              type="number"
-              min={1}
-              value={runtime}
-              onValueChange={setRuntime}
-              placeholder={say('screens.adminArea.releaseSearchPanel.forJudgingSize')}
+            <Field
+              label={t('screens.adminArea.releaseSearchPanel.runningTimeMinutes')}
               className="w-48"
-            />
+            >
+              <Input
+                type="number"
+                min={1}
+                value={runtime}
+                onValueChange={setRuntime}
+                placeholder={t('screens.adminArea.releaseSearchPanel.forJudgingSize')}
+              />
+            </Field>
           )}
         </div>
       </form>
@@ -461,44 +460,46 @@ const ReleaseSearchPanel = ({
       {said === null ? null : (
         <p
           role="status"
-          className={`px-4 pb-3 text-sm ${said.isProblem ? 'text-danger' : 'text-text-muted'}`}
+          className={`px-4 pb-3 text-sm ${said.isProblem ? 'text-error' : 'text-muted'}`}
         >
           {said.text}
         </p>
       )}
 
       {asked === null ? (
-        <p className="px-4 pb-6 text-sm text-text-muted">
-          {say('screens.adminArea.releaseSearchPanel.searchEveryEnabledIndexerAtOnce')}
+        <p className="px-4 pb-6 text-sm text-muted">
+          {t('screens.adminArea.releaseSearchPanel.searchEveryEnabledIndexerAtOnce')}
         </p>
       ) : found.isError ? (
-        <CouldNotRead
-          said={say('common.theSearchCouldNotBeRead')}
-          isTryingAgain={found.isFetching}
+        <ErrorState
+          tryAgainLabel={t('common.tryAgain')}
+          size="compact"
+          title={t('common.theSearchCouldNotBeRead')}
+          tryingAgain={found.isFetching}
           onTryAgain={() => {
             void found.refetch();
           }}
         />
       ) : found.isPending ? (
-        <Spinner isCentered label={say('common.askingEveryIndexer')} size="sm" />
+        <Spinner center="area" label={t('common.askingEveryIndexer')} size="sm" />
       ) : (
         <div className="flex flex-col gap-3">
           <IndexerReportList reports={found.data.indexers} />
 
           <DataTable
-            label={say('common.releasesFound')}
+            label={t('common.releasesFound')}
             columns={columns}
             rows={releases}
             getRowId={(release) => release.id}
-            emptyMessage={
+            empty={
               found.data.indexers.length === 0
-                ? say('screens.adminArea.releaseSearchPanel.noIndexerIsSwitchedOnSo')
-                : say('screens.adminArea.releaseSearchPanel.nothingWasFoundTryFewerWords')
+                ? t('screens.adminArea.releaseSearchPanel.noIndexerIsSwitchedOnSo')
+                : t('screens.adminArea.releaseSearchPanel.nothingWasFoundTryFewerWords')
             }
           />
         </div>
       )}
-    </PanelCard>
+    </Card>
   );
 };
 

@@ -21,7 +21,7 @@ import type { HWEvent } from 'react-native';
 import type { GuideCell } from '@ValenceClient/live/guideCellsOf';
 import type { LiveChannel, LiveProgramme } from '@ValenceContracts/schemas/LiveTv';
 import type { LiveGuideProps } from './LiveGuide.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -103,7 +103,7 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
   const keepChannel = useKeepLiveChannel(
     useCallback(() => {
       setKept(null);
-      Alert.alert(say('common.liveTv'), say('screens.liveTvPage.thatCouldNotBeKept'));
+      Alert.alert(t('common.liveTv'), t('screens.liveTvPage.thatCouldNotBeKept'));
     }, []),
   );
 
@@ -275,7 +275,7 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
   if (channels.length === 0) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.empty}>{say('screens.liveTvPage.noLiveChannelsYet')}</Text>
+        <Text style={styles.empty}>{t('screens.liveTvPage.noLiveChannelsYet')}</Text>
       </View>
     );
   }
@@ -286,8 +286,8 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
   return (
     <View style={styles.page}>
       <View style={styles.head}>
-        <Text style={styles.title}>{say('common.liveTv')}</Text>
-        <Text style={styles.hint}>{say('tv.liveGuide.holdToKeepOrLeftForEarlier')}</Text>
+        <Text style={styles.title}>{t('common.liveTv')}</Text>
+        <Text style={styles.hint}>{t('tv.liveGuide.holdToKeepOrLeftForEarlier')}</Text>
       </View>
 
       <View style={styles.times}>

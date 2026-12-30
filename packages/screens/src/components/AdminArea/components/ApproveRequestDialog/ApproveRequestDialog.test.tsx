@@ -101,8 +101,8 @@ describe('ApproveRequestDialog', () => {
 
     expect(await screen.findByRole('dialog', { name: 'Edit Dune' })).toBeInTheDocument();
 
-    await user.click(await screen.findByRole('button', { name: /Quality/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Ultra HD' }));
+    await user.click(await screen.findByRole('combobox', { name: /Quality/ }));
+    await user.click(await screen.findByRole('option', { name: 'Ultra HD' }));
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
@@ -121,8 +121,8 @@ describe('ApproveRequestDialog', () => {
     );
     const { rerender } = renderInAnAddress(shown(aMediaRequest()));
 
-    await user.click(await screen.findByRole('button', { name: /Quality/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Ultra HD' }));
+    await user.click(await screen.findByRole('combobox', { name: /Quality/ }));
+    await user.click(await screen.findByRole('option', { name: 'Ultra HD' }));
     rerender(shown(null));
     rerender(shown(aMediaRequest()));
     await user.click(await screen.findByRole('button', { name: 'Save' }));
@@ -176,8 +176,8 @@ describe('ApproveRequestDialog', () => {
       <ApproveRequestDialog request={DUNE} onClose={vi.fn()} onApproved={vi.fn()} />,
     );
 
-    await user.click(await screen.findByRole('button', { name: /Quality/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Ultra HD' }));
+    await user.click(await screen.findByRole('combobox', { name: /Quality/ }));
+    await user.click(await screen.findByRole('option', { name: 'Ultra HD' }));
     await user.click(screen.getByRole('button', { name: 'Approve' }));
 
     await waitFor(() => {

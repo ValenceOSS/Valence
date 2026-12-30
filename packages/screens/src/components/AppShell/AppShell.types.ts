@@ -1,4 +1,4 @@
-import type { NavBarChoices } from '@ValenceUI/NavBar.types';
+import type { TabNavChoices } from '@ValenceLabs/core/components/Tabs/Tabs.types';
 import type { ReactNode } from 'react';
 import type { ShellHistoryProps } from './components/ShellHistory/ShellHistory.types';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
@@ -62,8 +62,8 @@ type AppShellProps = {
   isWallOpen?: boolean;
   onOpenWall?: () => void;
   libraryKinds?: LibraryKind[];
-  libraryChoices?: Partial<Record<'films' | 'shows' | 'read', NavBarChoices>>;
-  requestsChoices?: NavBarChoices;
+  libraryChoices?: Partial<Record<'films' | 'shows' | 'read', TabNavChoices>>;
+  requestsChoices?: TabNavChoices;
   stocked?: ShellSection[];
   mayRequest?: boolean;
   onOpenFavourites?: () => void;

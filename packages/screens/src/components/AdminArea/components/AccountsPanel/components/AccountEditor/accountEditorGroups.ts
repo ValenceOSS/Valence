@@ -16,8 +16,8 @@ import {
   UserPen as UserPenFilledIcon,
   Users as UsersFilledIcon,
 } from '@keyline-icons/react/fill';
-import { say } from '@ValenceI18n/say';
-import type { SidebarGroupData } from '@ValenceUI/Sidebar.types';
+import { t } from '@ValenceI18n/t';
+import type { SidebarGroupData } from '@ValenceLabs/core/components/Sidebar/Sidebar.types';
 
 /**
  * The pages of somebody else's account in the groups an administrator finds them in, laid out as
@@ -32,35 +32,37 @@ const accountEditorGroups = (may: {
   giveRoles: boolean;
 }): SidebarGroupData[] => [
   {
+    id: 'account',
     items: [
       {
-        id: 'profile',
-        label: say('common.profile'),
+        value: 'profile',
+        label: t('common.profile'),
         icon: UserPenIcon,
         activeIcon: UserPenFilledIcon,
       },
     ],
   },
   {
-    label: say('common.signInAndDevices'),
+    id: 'signing-in',
+    label: t('common.signInAndDevices'),
     items: [
       {
-        id: 'profiles',
-        label: say('common.profiles'),
+        value: 'profiles',
+        label: t('common.profiles'),
         icon: UsersIcon,
         activeIcon: UsersFilledIcon,
       },
       {
-        id: 'signIn',
-        label: say('common.security'),
+        value: 'signIn',
+        label: t('common.security'),
         icon: ShieldCheckIcon,
         activeIcon: ShieldCheckFilledIcon,
       },
       ...(may.manageAccounts
         ? [
             {
-              id: 'devices',
-              label: say('common.devices'),
+              value: 'devices',
+              label: t('common.devices'),
               icon: LaptopSmartphoneIcon,
               activeIcon: LaptopSmartphoneFilledIcon,
             },
@@ -69,27 +71,28 @@ const accountEditorGroups = (may: {
     ],
   },
   {
-    label: say('common.access'),
+    id: 'access',
+    label: t('common.access'),
     items: [
       {
-        id: 'libraries',
-        label: say('common.libraries'),
+        value: 'libraries',
+        label: t('common.libraries'),
         icon: FoldersIcon,
         activeIcon: FoldersFilledIcon,
       },
       ...(may.giveRoles
         ? [
             {
-              id: 'roles',
-              label: say('common.roles'),
+              value: 'roles',
+              label: t('common.roles'),
               icon: ShieldUserIcon,
               activeIcon: ShieldUserFilledIcon,
             },
           ]
         : []),
       {
-        id: 'streaming',
-        label: say('client.admin.groupPermissions.streaming'),
+        value: 'streaming',
+        label: t('client.admin.groupPermissions.streaming'),
         icon: GaugeIcon,
         activeIcon: GaugeFilledIcon,
       },

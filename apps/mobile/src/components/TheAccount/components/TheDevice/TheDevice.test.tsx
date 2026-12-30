@@ -1,5 +1,5 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import { say } from '@ValenceI18n/say';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { t } from '@ValenceI18n/t';
 import { ReadDeviceSchema } from '@ValenceContracts/schemas/SignedInDevice';
 import { act, fireEvent, render, userEvent, waitFor } from '@testing-library/react-native';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
@@ -14,7 +14,7 @@ jest.mock('@ValenceClient/session/fetchMyPermissions');
 const aDevice = (id: string, name: string, isCurrent: boolean, more: object = {}) =>
   ReadDeviceSchema.parse({
     id,
-    name: sayVerbatim(name),
+    name: verbatimMessage(name),
     address: null,
     signedInAt: '2026-09-20T10:00:00.000Z',
     expiresAt: '2026-10-20T10:00:00.000Z',
@@ -22,7 +22,7 @@ const aDevice = (id: string, name: string, isCurrent: boolean, more: object = {}
     ...more,
   });
 
-const SIGN_OUT = say('common.signItOut');
+const SIGN_OUT = t('common.signItOut');
 
 /**
  * Agrees to sign the device out where the phone asks first.
@@ -58,7 +58,7 @@ describe('TheDevice', () => {
       wrapper: CacheScope,
     });
 
-    expect(await drawn.findByText(say('screens.adminArea.overviewPanel.activeNow'))).toBeTruthy();
+    expect(await drawn.findByText(t('screens.adminArea.overviewPanel.activeNow'))).toBeTruthy();
     expect(drawn.getByText('203.0.113.4')).toBeTruthy();
   });
 
@@ -67,7 +67,7 @@ describe('TheDevice', () => {
       wrapper: CacheScope,
     });
 
-    expect(await drawn.findByText(say('common.thoseCouldNotBeRead'))).toBeTruthy();
+    expect(await drawn.findByText(t('common.thoseCouldNotBeRead'))).toBeTruthy();
   });
 
   it('gives the device a name of the owner’s own', async () => {
@@ -76,8 +76,8 @@ describe('TheDevice', () => {
       wrapper: CacheScope,
     });
 
-    await fireEvent.changeText(await drawn.findByLabelText(say('common.name')), ' Lounge ');
-    await userEvent.press(drawn.getByRole('button', { name: say('common.save') }));
+    await fireEvent.changeText(await drawn.findByLabelText(t('common.name')), ' Lounge ');
+    await userEvent.press(drawn.getByRole('button', { name: t('common.save') }));
 
     expect(renameDevice).toHaveBeenCalledWith('tv', 'Lounge');
   });
@@ -88,11 +88,11 @@ describe('TheDevice', () => {
       wrapper: CacheScope,
     });
 
-    await fireEvent.changeText(await drawn.findByLabelText(say('common.name')), 'Lounge');
-    await userEvent.press(drawn.getByRole('button', { name: say('common.save') }));
+    await fireEvent.changeText(await drawn.findByLabelText(t('common.name')), 'Lounge');
+    await userEvent.press(drawn.getByRole('button', { name: t('common.save') }));
 
     expect(
-      await drawn.findByText(say('screens.accountArea.deviceList.thatDeviceCouldNotBeRenamed')),
+      await drawn.findByText(t('screens.accountArea.deviceList.thatDeviceCouldNotBeRenamed')),
     ).toBeTruthy();
   });
 
@@ -111,7 +111,7 @@ describe('TheDevice', () => {
     await waitFor(() => {
       expect(onGone).toHaveBeenCalled();
     });
-    expect(drawn.queryByText(say('error.common.thatCouldNotBeDone'))).toBeNull();
+    expect(drawn.queryByText(t('error.common.thatCouldNotBeDone'))).toBeNull();
   });
 
   it('stays, and says so, where the device could not be signed out', async () => {
@@ -125,7 +125,7 @@ describe('TheDevice', () => {
     await userEvent.press(await drawn.findByRole('button', { name: SIGN_OUT }));
     await agreeToSignItOut(asking);
 
-    expect(await drawn.findByText(say('error.common.thatCouldNotBeDone'))).toBeTruthy();
+    expect(await drawn.findByText(t('error.common.thatCouldNotBeDone'))).toBeTruthy();
     expect(onGone).not.toHaveBeenCalled();
   });
 
@@ -134,7 +134,7 @@ describe('TheDevice', () => {
       wrapper: CacheScope,
     });
 
-    expect(await drawn.findByLabelText(say('common.name'))).toBeTruthy();
+    expect(await drawn.findByLabelText(t('common.name'))).toBeTruthy();
     expect(drawn.queryByRole('button', { name: SIGN_OUT })).toBeNull();
   });
 
@@ -149,7 +149,7 @@ describe('TheDevice', () => {
     expect(await drawn.findByText('203.0.113.4')).toBeTruthy();
     await act(() => Promise.resolve());
 
-    expect(drawn.queryByLabelText(say('common.name'))).toBeNull();
+    expect(drawn.queryByLabelText(t('common.name'))).toBeNull();
     expect(drawn.queryByRole('button', { name: SIGN_OUT })).toBeNull();
   });
 });

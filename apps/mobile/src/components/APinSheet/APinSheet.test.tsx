@@ -1,17 +1,17 @@
 import { act, render, userEvent, waitFor } from '@testing-library/react-native';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { typeOnThePad } from '@ValenceMobile/testing/typeOnThePad';
 import { APinSheet } from './APinSheet';
 
-const TITLE = say('screens.householdProfiles.pinForName', { name: 'Dan' });
+const TITLE = t('screens.householdProfiles.pinForName', { name: 'Dan' });
 
-const WHY = say('screens.householdProfiles.chooseYourPinFirst');
+const WHY = t('screens.householdProfiles.chooseYourPinFirst');
 
-const PIN = say('screens.whoIsWatching.newPin');
+const PIN = t('screens.whoIsWatching.newPin');
 
-const AGAIN = say('screens.whoIsWatching.typeThePinAgain');
+const AGAIN = t('screens.whoIsWatching.typeThePinAgain');
 
-const MISMATCH = say('screens.whoIsWatching.thosePinsDoNotMatch');
+const MISMATCH = t('screens.whoIsWatching.thosePinsDoNotMatch');
 
 const REFUSED = 'That PIN is too easy to guess.';
 
@@ -124,7 +124,7 @@ describe('APinSheet', () => {
     await drawn.findByText(AGAIN);
 
     const [close] = drawn.getAllByRole('button', {
-      name: say('common.close'),
+      name: t('common.close'),
       includeHiddenElements: true,
     });
 
@@ -155,7 +155,7 @@ describe('APinSheet', () => {
     });
 
     const [close] = drawn.getAllByRole('button', {
-      name: say('common.close'),
+      name: t('common.close'),
       includeHiddenElements: true,
     });
 

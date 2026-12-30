@@ -5,9 +5,9 @@ const ruleTester = aRuleTester();
 
 ruleTester.run('no-hard-coded-strings', noHardCodedStrings, {
   valid: [
-    { code: "const it = say('offline.heading');" },
-    { code: "import { say } from '@ValenceI18n/say';" },
-    { code: 'const it = <p className="flex items-center gap-2">{say(\'a.b\')}</p>;' },
+    { code: "const it = t('offline.heading');" },
+    { code: "import { t } from '@ValenceI18n/t';" },
+    { code: 'const it = <p className="flex items-center gap-2">{t(\'a.b\')}</p>;' },
     { code: "const it = cn('relative flex h-9', isOn && 'text-text');" },
     { code: "const it = 'valence-rail relative isolate flex w-fit items-center';" },
     { code: "const it = { label: 'px-3 py-1.5 text-xs uppercase tracking-[0.14em]' };" },
@@ -16,7 +16,7 @@ ruleTester.run('no-hard-coded-strings', noHardCodedStrings, {
     { code: "log.info('The scan finished');" },
     { code: "log('Listening on port 3000.');" },
     { code: "const it = { label: '1080p' };" },
-    { code: "const it = rate === 1 ? say('common.normal') : `${rate.toString()}x`;" },
+    { code: "const it = rate === 1 ? t('common.normal') : `${rate.toString()}x`;" },
     { code: "const it = <Tile className={count === 1 ? 'col-span-2' : 'col-span-1'} />;" },
     { code: 'const it = { sans: \'system-ui, "Segoe UI", Roboto, sans-serif\' };' },
     { code: 'const it = { transform: `translate3d(${x}px, ${y}px, 0)` };' },
@@ -28,7 +28,7 @@ ruleTester.run('no-hard-coded-strings', noHardCodedStrings, {
     { code: 'const it = `valence.shared.${bookId}`;' },
     { code: "const it = 'valence.held.resume.';" },
     { code: "const it = isShared ? 'public, max-age=604800, immutable' : 'no-store';" },
-    { code: 'const it = saying(`server.jobs.phase.${phase}`);' },
+    { code: 'const it = toMessage(`server.jobs.phase.${phase}`);' },
     { code: "const it = line.slice('Dialogue:'.length);" },
     { code: "context.res.headers.append('Vary', 'Origin');" },
     { code: "const it = { 'Access-Control-Allow-Methods': 'GET, POST, PUT' };" },

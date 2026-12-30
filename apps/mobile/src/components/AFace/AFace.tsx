@@ -19,7 +19,7 @@ import { placedPicture } from '@ValenceCore/pictures/placedPicture';
 import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
 import { ATonedPicture } from '@ValenceMobile/components/ATonedPicture/ATonedPicture';
 import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { AFaceProps } from './AFace.types';
 import { wallFaceSide } from '@ValenceMobile/components/AFace/wallFaceSide';
 import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
@@ -361,7 +361,7 @@ const AFace = ({
       {profile.needsAPin === true && !isLarge && !isSmall && sideAsked === undefined ? (
         <Animated.View style={nameMotion}>
           <Words size="small" tone="muted" lines={1}>
-            {say('screens.profileFace.pinSetupRequired')}
+            {t('screens.profileFace.pinSetupRequired')}
           </Words>
         </Animated.View>
       ) : null}

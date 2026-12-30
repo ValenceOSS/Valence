@@ -6,7 +6,8 @@ import { artworkRevisions } from '@ValenceClient/library/artworkRevisions';
 import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
 import type { HigherProfileAsks } from '@ValenceContracts/schemas/HigherProfileAsks';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
+import { t } from '@ValenceI18n/t';
 import { readFromServerOrAbsent } from '@ValenceClient/query/readFromServerOrAbsent';
 import { z } from 'zod';
 import {
@@ -23,7 +24,6 @@ import type {
   MediaSummary,
   PreviewMoment,
 } from '@ValenceContracts/schemas/Library';
-import { say } from '@ValenceI18n/say';
 import { inGroupsOf } from '@ValenceCore/functions/inGroupsOf';
 import { MOST_IDS_IN_AN_ADDRESS } from '@ValenceClient/query/MOST_IDS_IN_AN_ADDRESS';
 
@@ -37,7 +37,7 @@ const ScanJobSchema = z.object({ jobId: z.string(), state: ScanStateSchema });
 const ScanProgressSchema = z.object({
   jobId: z.string(),
   state: ScanStateSchema,
-  phase: SaidSchema.nullable(),
+  phase: MessageSchema.nullable(),
   processed: z.number().int().nonnegative().nullable(),
   total: z.number().int().nonnegative().nullable(),
   item: z.string().nullable().default(null),
@@ -450,7 +450,7 @@ const correctMatch = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: say('common.theServerCouldNotBeReached') };
+    return { problem: t('common.theServerCouldNotBeReached') };
   }
 
   const answer = AnswerSchema.safeParse(await response.json().catch(() => null));
@@ -463,7 +463,7 @@ const correctMatch = async (
     problem:
       answer.success && 'error' in answer.data
         ? answer.data.error
-        : say('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
   };
 };
 
@@ -489,7 +489,7 @@ const moveMedia = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: say('common.theServerCouldNotBeReached') };
+    return { problem: t('common.theServerCouldNotBeReached') };
   }
 
   const answer = z
@@ -504,7 +504,7 @@ const moveMedia = async (
     problem:
       answer.success && 'error' in answer.data
         ? answer.data.error
-        : say('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
   };
 };
 
@@ -580,7 +580,7 @@ const setPreviewMoment = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: say('common.theServerCouldNotBeReached') };
+    return { problem: t('common.theServerCouldNotBeReached') };
   }
 
   const answer = PreviewMomentAnswerSchema.safeParse(await response.json().catch(() => null));
@@ -593,7 +593,7 @@ const setPreviewMoment = async (
     problem:
       answer.success && 'error' in answer.data
         ? answer.data.error
-        : say('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
   };
 };
 

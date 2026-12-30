@@ -1,10 +1,8 @@
-import { ChevronsUpDown as ChevronsUpDownIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { durationWheels } from '@ValenceClient/screenTime/durationWheels';
 import type { DurationMenusProps } from './DurationMenus.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A length of time chosen on two menus side by side, hours and minutes in fives, as the phone
@@ -25,44 +23,38 @@ const DurationMenus = ({ minutes, mostHours, onChange }: DurationMenusProps) => 
     sayOne: (each: number) => string,
     choose: (each: number) => number,
   ) => (
-    <OptionMenu
-      label={label}
-      groups={[
-        {
-          name: label,
-          selectedId: String(chosen),
-          onSelect: (id) => {
-            onChange(kept(choose(Number.parseInt(id, 10))));
-          },
-          options: choices.map((each) => ({ id: String(each), label: sayOne(each) })),
-        },
-      ]}
-      trigger={
-        <>
-          <span className="truncate">{sayOne(chosen)}</span>
-          <Icon of={ChevronsUpDownIcon} size={14} className="shrink-0" />
-        </>
-      }
-      triggerShape="field"
-      align="center"
+    <Select
+      aria-label={label}
+      value={String(chosen)}
+      onValueChange={(id) => {
+        if (id !== null) {
+          onChange(kept(choose(Number.parseInt(id, 10))));
+        }
+      }}
       className="min-w-0 flex-1"
-    />
+    >
+      {choices.map((each) => (
+        <SelectItem key={each} value={String(each)}>
+          {sayOne(each)}
+        </SelectItem>
+      ))}
+    </Select>
   );
 
   return (
     <div className="flex gap-3">
       {menu(
-        say('screens.adminArea.addTriggerDialog.hours'),
+        t('screens.adminArea.addTriggerDialog.hours'),
         hours,
         hourChoices,
-        (each) => sayCount('common.count.hoursShort', each),
+        (each) => t('common.count.hoursShort', { count: each }),
         (each) => each * 60 + over,
       )}
       {menu(
-        say('screens.adminArea.addTriggerDialog.minutes'),
+        t('screens.adminArea.addTriggerDialog.minutes'),
         over,
         minuteChoices,
-        (each) => sayCount('common.count.minutesShort', each),
+        (each) => t('common.count.minutesShort', { count: each }),
         (each) => hours * 60 + each,
       )}
     </div>

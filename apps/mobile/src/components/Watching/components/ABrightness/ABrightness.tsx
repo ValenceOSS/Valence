@@ -6,7 +6,7 @@ import { PanResponder, StyleSheet, View } from 'react-native';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
 import type { ABrightnessProps } from './ABrightness.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TALL = 130;
 
@@ -75,7 +75,7 @@ const ABrightness = ({ onTouched }: ABrightnessProps) => {
   return (
     <View
       style={styles.whole}
-      accessibilityLabel={say('phone.watching.brightness')}
+      accessibilityLabel={t('phone.watching.brightness')}
       accessibilityRole="adjustable"
     >
       <Icon of={Sun} size={PLAYER_LOOK.icon} colour={PLAYER_LOOK.colours.text} />

@@ -1,7 +1,7 @@
 import { sortKeyOf } from '@ValenceCore/functions/sortKeyOf';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { MediaTitle } from './MediaTitle.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Orders episodes as they are watched: by season, then by number, with anything unnumbered last.
@@ -52,7 +52,7 @@ const editionRow = (edition: MediaSummary, at: number): MediaTitle => ({
   id: `edition ${edition.id}`,
   libraryId: edition.libraryId,
   kind: 'version',
-  name: edition.versionLabel ?? say('common.original'),
+  name: edition.versionLabel ?? t('common.original'),
   order: inOrder(at),
   year: null,
   lead: edition,
@@ -102,10 +102,10 @@ const episodeRow = (episode: MediaSummary, others: readonly MediaSummary[] = [])
  */
 const nameOfSeason = (season: number | null): string =>
   season === null
-    ? say('screens.mediaPanel.gatherTitles.noSeason')
+    ? t('screens.mediaPanel.gatherTitles.noSeason')
     : season === 0
-      ? say('common.specials')
-      : say('screens.mediaPanel.gatherTitles.seasonSeason', { season: season.toString() });
+      ? t('common.specials')
+      : t('screens.mediaPanel.gatherTitles.seasonSeason', { season: season.toString() });
 
 /**
  * Where a season sorts among the others: numbered seasons in order, then the specials, then

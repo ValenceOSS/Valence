@@ -56,13 +56,23 @@ import { EditableListPage } from '@ValenceLabsSite/pages/EditableListPage';
 import { AvatarTimelinePage } from '@ValenceLabsSite/pages/AvatarTimelinePage';
 import { MediaPlayerPage } from '@ValenceLabsSite/pages/MediaPlayerPage';
 import { ProgrammeGuidePage } from '@ValenceLabsSite/pages/ProgrammeGuidePage';
+import { ReleaseTimelinePage } from '@ValenceLabsSite/pages/ReleaseTimelinePage';
+import { MediaTilePage } from '@ValenceLabsSite/pages/MediaTilePage';
+import { FilterMenuPage } from '@ValenceLabsSite/pages/FilterMenuPage';
 import { ListPage } from '@ValenceLabsSite/pages/ListPage';
+import { FeedRowPage } from '@ValenceLabsSite/pages/FeedRowPage';
+import { AvatarBorderPage } from '@ValenceLabsSite/pages/AvatarBorderPage';
+import { ChoiceTilePage } from '@ValenceLabsSite/pages/ChoiceTilePage';
+import { GifPickerPage } from '@ValenceLabsSite/pages/GifPickerPage';
+import { GradientTilePage } from '@ValenceLabsSite/pages/GradientTilePage';
+import { StyledNamePage } from '@ValenceLabsSite/pages/StyledNamePage';
 import { SectionPage } from '@ValenceLabsSite/pages/SectionPage';
 import { ScrollAreaPage } from '@ValenceLabsSite/pages/ScrollAreaPage';
 import { CollapsiblePage } from '@ValenceLabsSite/pages/CollapsiblePage';
 import { ResizablePage } from '@ValenceLabsSite/pages/ResizablePage';
 import { AvatarPage } from '@ValenceLabsSite/pages/AvatarPage';
 import { DataTablePage } from '@ValenceLabsSite/pages/DataTablePage';
+import { FileManagerPage } from '@ValenceLabsSite/pages/FileManagerPage';
 import { RailCardPage } from '@ValenceLabsSite/pages/RailCardPage';
 import { PhotoGridPage } from '@ValenceLabsSite/pages/PhotoGridPage';
 import { PhotoViewerPage } from '@ValenceLabsSite/pages/PhotoViewerPage';
@@ -86,6 +96,8 @@ import { InputGroupPage } from '@ValenceLabsSite/pages/InputGroupPage';
 import { InputPage } from '@ValenceLabsSite/pages/InputPage';
 import { LabelPage } from '@ValenceLabsSite/pages/LabelPage';
 import { OtpInputPage } from '@ValenceLabsSite/pages/OtpInputPage';
+import { PinFieldPage } from '@ValenceLabsSite/pages/PinFieldPage';
+import { BrandGlyphPage } from '@ValenceLabsSite/pages/BrandGlyphPage';
 import { SelectPage } from '@ValenceLabsSite/pages/SelectPage';
 import { DropdownPage } from '@ValenceLabsSite/pages/DropdownPage';
 import { TodoPage } from '@ValenceLabsSite/pages/TodoPage';
@@ -105,6 +117,8 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   label: LabelPage,
   combobox: ComboboxPage,
   'otp-input': OtpInputPage,
+  'pin-field': PinFieldPage,
+  'brand-glyph': BrandGlyphPage,
   'file-input': FileInputPage,
   'colour-input': ColourInputPage,
   'rich-text-input': RichTextInputPage,
@@ -134,6 +148,9 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   progress: ProgressPage,
   'avatar-timeline': AvatarTimelinePage,
   'programme-guide': ProgrammeGuidePage,
+  'release-timeline': ReleaseTimelinePage,
+  'media-tile': MediaTilePage,
+  'filter-menu': FilterMenuPage,
   'media-player': MediaPlayerPage,
   spinner: SpinnerPage,
   skeleton: SkeletonPage,
@@ -141,6 +158,12 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   'error-state': ErrorStatePage,
   card: CardPage,
   list: ListPage,
+  'feed-row': FeedRowPage,
+  'avatar-border': AvatarBorderPage,
+  'choice-tile': ChoiceTilePage,
+  'gif-picker': GifPickerPage,
+  'gradient-tile': GradientTilePage,
+  'styled-name': StyledNamePage,
   'editable-list': EditableListPage,
   section: SectionPage,
   'scroll-area': ScrollAreaPage,
@@ -148,6 +171,7 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   resizable: ResizablePage,
   avatar: AvatarPage,
   'data-table': DataTablePage,
+  'file-manager': FileManagerPage,
   rail: RailPage,
   'area-chart': AreaChartPage,
   'trend-chart': TrendChartPage,

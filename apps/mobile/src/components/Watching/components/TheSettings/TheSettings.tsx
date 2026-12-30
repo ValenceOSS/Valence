@@ -6,7 +6,7 @@ import { APlayerPanel } from '@ValenceMobile/components/Watching/components/APla
 import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import type { TheSettingsProps } from './TheSettings.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const { colours } = PLAYER_LOOK;
 
@@ -33,8 +33,8 @@ const styles = StyleSheet.create({
  * @param onClose - Told to put the card away.
  */
 const TheSettings = ({ settings, onClose }: TheSettingsProps) => (
-  <APlayerPanel label={say('common.settings')} onClose={onClose} isACard>
-    <Text style={PLAYER_LOOK.styles.heading}>{say('common.settings')}</Text>
+  <APlayerPanel label={t('common.settings')} onClose={onClose} isACard>
+    <Text style={PLAYER_LOOK.styles.heading}>{t('common.settings')}</Text>
 
     <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
       {settings.map((setting) => (

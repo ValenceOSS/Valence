@@ -59,7 +59,10 @@ describe('XtreamCategoryPicker', () => {
     });
 
     expect(screen.getByText('No category matches that.')).toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: 'Every category shown' })).toBeDisabled();
+    expect(screen.getByRole('checkbox', { name: 'Every category shown' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 
   it('says which categories hold channels for adults', () => {

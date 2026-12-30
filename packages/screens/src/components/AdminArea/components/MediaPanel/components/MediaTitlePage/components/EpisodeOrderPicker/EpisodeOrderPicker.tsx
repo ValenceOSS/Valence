@@ -1,13 +1,15 @@
 import { useState } from 'react';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SelectField } from '@ValenceUI/SelectField';
-import { notify } from '@ValenceUI/notify';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { chooseEpisodeOrder } from '@ValenceClient/admin/chooseEpisodeOrder';
 import { fetchEpisodeOrders } from '@ValenceClient/admin/fetchEpisodeOrders';
 import type { EpisodeOrderPickerProps } from './EpisodeOrderPicker.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const OWN = 'tmdb';
 
@@ -34,7 +36,7 @@ const EpisodeOrderPicker = ({ mediaId, onChanged }: EpisodeOrderPickerProps) => 
   }
 
   const options = [
-    { id: OWN, label: say('screens.adminArea.episodeOrderPicker.tmdbsOwnOrder') },
+    { id: OWN, label: t('screens.adminArea.episodeOrderPicker.tmdbsOwnOrder') },
     ...orders.data.orders.map((order) => ({ id: order.id, label: order.name })),
   ];
 
@@ -47,7 +49,7 @@ const EpisodeOrderPicker = ({ mediaId, onChanged }: EpisodeOrderPickerProps) => 
     setAsking(null);
 
     if (answer.kind === 'refused') {
-      notify.failed(answer.reason);
+      failed(answer.reason);
 
       return;
     }
@@ -57,37 +59,51 @@ const EpisodeOrderPicker = ({ mediaId, onChanged }: EpisodeOrderPickerProps) => 
   };
 
   return (
-    <PanelCard title={say('screens.adminArea.episodeOrderPicker.episodeOrder')}>
+    <Card title={t('screens.adminArea.episodeOrderPicker.episodeOrder')}>
       <div className="flex flex-col gap-2">
-        <p className="font-body text-xs text-text-muted">
-          {say('screens.adminArea.episodeOrderPicker.whichOrderTheFilesFollow')}
+        <p className="font-body text-xs text-muted">
+          {t('screens.adminArea.episodeOrderPicker.whichOrderTheFilesFollow')}
         </p>
-        <SelectField
-          label={say('screens.adminArea.episodeOrderPicker.episodeOrder')}
-          isLabelHidden
-          size="sm"
-          options={options}
-          value={orders.data.chosen ?? OWN}
-          onSelect={(id) => {
-            const name = options.find((one) => one.id === id)?.label ?? id;
-
-            if (id !== (orders.data.chosen ?? OWN)) {
-              setAsking({ id, name });
-            }
-          }}
+        <Field
+          label={t('screens.adminArea.episodeOrderPicker.episodeOrder')}
+          hideLabel
           className="max-w-xs"
-        />
+        >
+          <Select
+            size="sm"
+            value={orders.data.chosen ?? OWN}
+            onValueChange={(id) => {
+              if (id !== null) {
+                ((id) => {
+                  const name = options.find((one) => one.id === id)?.label ?? id;
+
+                  if (id !== (orders.data.chosen ?? OWN)) {
+                    setAsking({ id, name });
+                  }
+                })(id);
+              }
+            }}
+          >
+            {options.map((option) => (
+              <SelectItem key={option.id} value={option.id}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
+        </Field>
       </div>
-      <ConfirmDialog
-        title={say('screens.adminArea.episodeOrderPicker.numberByName', {
+      <AlertDialog
+        title={t('screens.adminArea.episodeOrderPicker.numberByName', {
           order: asking?.name ?? '',
         })}
-        detail={say('screens.adminArea.episodeOrderPicker.everyEpisodeIsReadAgain')}
-        confirmLabel={say('screens.adminArea.episodeOrderPicker.useThisOrder')}
-        isBusy={isBusy}
-        isOpen={asking !== null}
-        onClose={() => {
-          setAsking(null);
+        detail={t('screens.adminArea.episodeOrderPicker.everyEpisodeIsReadAgain')}
+        confirmLabel={t('screens.adminArea.episodeOrderPicker.useThisOrder')}
+        busy={isBusy}
+        open={asking !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setAsking(null);
+          }
         }}
         onConfirm={() => {
           if (asking !== null) {
@@ -95,7 +111,7 @@ const EpisodeOrderPicker = ({ mediaId, onChanged }: EpisodeOrderPickerProps) => 
           }
         }}
       />
-    </PanelCard>
+    </Card>
   );
 };
 

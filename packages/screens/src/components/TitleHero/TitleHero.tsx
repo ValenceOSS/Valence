@@ -1,4 +1,3 @@
-import { BackdropScrim } from '@ValenceUI/BackdropScrim';
 import type { TitleHeroProps } from './TitleHero.types';
 
 const FADES_OUT = 'valence-fades-in-the-dark';
@@ -22,7 +21,10 @@ const TitleHero = ({ preview, children, lead, corner, ref }: TitleHeroProps) => 
   <div ref={ref} className="relative -mx-3 -mt-3 sm:-mx-4 sm:-mt-4">
     <div className={`relative h-[clamp(22rem,58vh,34rem)] ${FADES_OUT}`}>
       {preview}
-      <BackdropScrim />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-linear-to-t from-void/80 via-void/25 to-transparent"
+      />
     </div>
 
     {lead === undefined ? null : (

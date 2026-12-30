@@ -11,7 +11,7 @@ import * as Keyline from '@keyline-icons/react-native/fill';
 import { glyphFor } from '@ValenceSDK/surface/glyphFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { PluginBlockProps } from './PluginBlock.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const styles = StyleSheet.create({
@@ -109,7 +109,7 @@ const PluginBlock = ({
       return (
         <Button
           label={block.label}
-          detail={isOn ? say('common.on') : say('common.off')}
+          detail={isOn ? t('common.on') : t('common.off')}
           variant="secondary"
           isWide
           isLoading={isActing && block.action !== undefined}
@@ -150,7 +150,7 @@ const PluginBlock = ({
       return (
         <Button
           label={block.label}
-          detail={block.options[at]?.label ?? say('common.nothingChosen')}
+          detail={block.options[at]?.label ?? t('common.nothingChosen')}
           variant="secondary"
           isWide
           onPress={() => {
@@ -184,7 +184,7 @@ const PluginBlock = ({
     case 'link':
       return (
         <Text style={styles.small}>
-          {say('tv.pluginSurface.pluginBlock.labelOpenThisOnYourPhone', { label: block.label })}
+          {t('tv.pluginSurface.pluginBlock.labelOpenThisOnYourPhone', { label: block.label })}
         </Text>
       );
 

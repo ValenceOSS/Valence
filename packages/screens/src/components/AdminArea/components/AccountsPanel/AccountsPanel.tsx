@@ -51,7 +51,7 @@ import type { Account } from '@ValenceClient/admin/fetchAccounts';
 import type { Refusal } from '@ValenceClient/admin/fetchRoles';
 import type { Role } from '@ValenceContracts/schemas/Permission';
 import { PanelCard } from '@ValenceUI/PanelCard';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
 
 type Asked = { kind: 'ban' | 'remove'; account: Account };
@@ -65,10 +65,10 @@ const SKELETON_ROWS = 4;
 const NO_LINKS: ReadonlyMap<string, IssuedSetupLink> = new Map();
 
 const DOING_WORDS: Readonly<Record<Doing, () => string>> = {
-  watching: () => say('screens.adminArea.accountsPanel.watchingNow'),
-  listening: () => say('screens.adminArea.accountsPanel.listeningNow'),
-  reading: () => say('screens.adminArea.accountsPanel.readingNow'),
-  online: () => say('screens.adminArea.accountsPanel.onlineNow'),
+  watching: () => t('screens.adminArea.accountsPanel.watchingNow'),
+  listening: () => t('screens.adminArea.accountsPanel.listeningNow'),
+  reading: () => t('screens.adminArea.accountsPanel.readingNow'),
+  online: () => t('screens.adminArea.accountsPanel.onlineNow'),
 };
 
 /**
@@ -90,6 +90,8 @@ const bucketOf = (account: Account): Showing | null => {
 const NO_ACCOUNTS: Account[] = [];
 
 const NO_ROLES: Role[] = [];
+
+const NOBODY: readonly string[] = [];
 
 /**
  * The roles worth showing on an account's row: all of them, less any role every account holds,
@@ -137,6 +139,8 @@ const AccountsPanel = () => {
 
   const accounts = askedAccounts.data?.accounts ?? NO_ACCOUNTS;
   const canEmailSetupLinks = askedAccounts.data?.canEmailSetupLinks ?? false;
+  const outOfReachIds = askedAccounts.data?.outOfReach ?? NOBODY;
+  const outOfReach = useMemo(() => new Set(outOfReachIds), [outOfReachIds]);
   const roles = askedRoles.data?.roles ?? NO_ROLES;
   const picked = accounts.find((account) => account.id === accountId) ?? null;
   const [now] = useState(() => Date.now());
@@ -188,10 +192,10 @@ const AccountsPanel = () => {
   const copyLink = useCallback((link: IssuedSetupLink) => {
     void navigator.clipboard.writeText(link.url).then(
       () => {
-        notify.worked(say('screens.adminArea.accountsPanel.copiedTheSetupLink'));
+        notify.worked(t('screens.adminArea.accountsPanel.copiedTheSetupLink'));
       },
       () => {
-        notify.failed(say('screens.adminArea.accountsPanel.theLinkCouldNotBeCopied'));
+        notify.failed(t('screens.adminArea.accountsPanel.theLinkCouldNotBeCopied'));
       },
     );
   }, []);
@@ -226,7 +230,7 @@ const AccountsPanel = () => {
       }
 
       tellOutcome(
-        say('screens.addAccountDialog.sentTheLinkToEmail', { email: account.email ?? '' }),
+        t('screens.addAccountDialog.sentTheLinkToEmail', { email: account.email ?? '' }),
         sent.kind === 'refused' ? (sent.refusal?.message ?? null) : null,
       );
       await reload();
@@ -278,13 +282,13 @@ const AccountsPanel = () => {
     () => [
       {
         id: 'name',
-        header: say('common.name'),
+        header: t('common.name'),
         accessorFn: (account) => account.name,
         cell: ({ row }) => (
           <Button
             variant="bare"
             size="none"
-            label={say('common.editName', { name: row.original.name })}
+            label={t('common.editName', { name: row.original.name })}
             hasTooltip={false}
             className="flex min-w-0 items-center gap-3 text-start"
             onClick={() => {
@@ -306,7 +310,7 @@ const AccountsPanel = () => {
               <span className="truncate text-xs text-text-muted">
                 {row.original.email === null || row.original.username === null
                   ? accountHandleOf(row.original)
-                  : say('screens.adminArea.accountsPanel.handleAndEmail', {
+                  : t('screens.adminArea.accountsPanel.handleAndEmail', {
                       handle: accountHandleOf({ username: row.original.username }),
                       email: row.original.email,
                     })}
@@ -317,12 +321,12 @@ const AccountsPanel = () => {
       },
       {
         id: 'roles',
-        header: say('common.roles'),
+        header: t('common.roles'),
         enableSorting: false,
         cell: ({ row }) =>
           row.original.roles.length === 0 ? (
             <span className="text-xs text-text-muted">
-              {say('screens.adminArea.accountsPanel.noRoles')}
+              {t('screens.adminArea.accountsPanel.noRoles')}
             </span>
           ) : (
             <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -340,13 +344,13 @@ const AccountsPanel = () => {
       },
       {
         id: 'state',
-        header: say('common.status'),
+        header: t('common.status'),
         accessorFn: (account) => accountStandingOf(account),
         cell: ({ row }) => <AccountStanding account={row.original} now={now} />,
       },
       {
         id: 'signedIn',
-        header: say('screens.adminArea.accountsPanel.lastSignedIn'),
+        header: t('screens.adminArea.accountsPanel.lastSignedIn'),
         accessorFn: (account) => account.lastSignedInAt ?? '',
         cell: ({ row }) => {
           const isDoing = doing.get(row.original.id);
@@ -366,7 +370,7 @@ const AccountsPanel = () => {
               }
             >
               {row.original.lastSignedInAt === null
-                ? say('common.never')
+                ? t('common.never')
                 : describeSince(row.original.lastSignedInAt, now)}
             </span>
           );
@@ -393,7 +397,7 @@ const AccountsPanel = () => {
                     void makeLink(account);
                   }}
                 >
-                  {say('screens.setupLinkSection.newLink')}
+                  {t('screens.setupLinkSection.newLink')}
                   <Icon of={RefreshCwIcon} size={14} />
                 </Button>
               ) : (
@@ -404,19 +408,19 @@ const AccountsPanel = () => {
                     copyLink(link);
                   }}
                 >
-                  {say('common.copyLink')}
+                  {t('common.copyLink')}
                   <Icon of={CopyIcon} size={14} />
                 </Button>
               )}
 
               <ActionMenu
-                label={say('common.actionsForName', { name: account.name })}
+                label={t('common.actionsForName', { name: account.name })}
                 groups={[
                   {
                     items: [
                       {
                         id: 'edit',
-                        label: say('screens.adminArea.accountsPanel.editAccount'),
+                        label: t('screens.adminArea.accountsPanel.editAccount'),
                         icon: <Icon of={UserPenFilledIcon} size={15} />,
                         onChoose: () => {
                           openEditor(account.id);
@@ -431,7 +435,7 @@ const AccountsPanel = () => {
                         : [
                             {
                               id: 'copy',
-                              label: say('common.copyLink'),
+                              label: t('common.copyLink'),
                               icon: <Icon of={CopyIcon} size={15} />,
                               onChoose: () => {
                                 copyLink(link);
@@ -441,8 +445,8 @@ const AccountsPanel = () => {
                       {
                         id: 'link',
                         label: isWaiting
-                          ? say('screens.setupLinkSection.newLink')
-                          : say('screens.adminArea.accountsPanel.sendASetupLink'),
+                          ? t('screens.setupLinkSection.newLink')
+                          : t('screens.adminArea.accountsPanel.sendASetupLink'),
                         icon: <Icon of={LinkFilledIcon} size={15} />,
                         onChoose: () => {
                           void makeLink(account);
@@ -453,7 +457,7 @@ const AccountsPanel = () => {
                         : [
                             {
                               id: 'email',
-                              label: say('screens.setupLinkHandover.sendByEmail'),
+                              label: t('screens.setupLinkHandover.sendByEmail'),
                               icon: <Icon of={MailFilledIcon} size={15} />,
                               onChoose: () => {
                                 void emailLink(account);
@@ -465,13 +469,13 @@ const AccountsPanel = () => {
                         : [
                             {
                               id: 'revoke',
-                              label: say('common.withdrawIt'),
+                              label: t('common.withdrawIt'),
                               icon: <Icon of={UnlinkFilledIcon} size={15} />,
                               onChoose: () => {
                                 hold(account.id, null);
                                 void act(
                                   () => revokeSetupLink(account.id),
-                                  say('screens.setupLinkSection.theLinkNoLongerWorks'),
+                                  t('screens.setupLinkSection.theLinkNoLongerWorks'),
                                 );
                               },
                             },
@@ -479,21 +483,21 @@ const AccountsPanel = () => {
                     ],
                   },
                   {
-                    items: [
-                      ...(!mayManageAccounts
+                    items:
+                      !mayManageAccounts || outOfReach.has(account.id)
                         ? []
                         : [
                             {
                               id: 'ban',
                               label: account.isBanned
-                                ? say('common.letBackIn')
-                                : say('screens.adminArea.accountsPanel.ban'),
+                                ? t('common.letBackIn')
+                                : t('screens.adminArea.accountsPanel.ban'),
                               icon: <Icon of={BanFilledIcon} size={15} />,
                               onChoose: () => {
                                 if (account.isBanned) {
                                   void act(
                                     () => unbanAccount(account.id),
-                                    say('screens.adminArea.accountsPanel.accountUnbanned'),
+                                    t('screens.adminArea.accountsPanel.accountUnbanned'),
                                   );
 
                                   return;
@@ -502,17 +506,16 @@ const AccountsPanel = () => {
                                 setAsking({ kind: 'ban', account });
                               },
                             },
-                          ]),
-                      {
-                        id: 'remove',
-                        label: say('screens.adminArea.accountsPanel.deleteAccount'),
-                        icon: <Icon of={BinFilledIcon} size={15} />,
-                        isDestructive: true,
-                        onChoose: () => {
-                          setAsking({ kind: 'remove', account });
-                        },
-                      },
-                    ],
+                            {
+                              id: 'remove',
+                              label: t('screens.adminArea.accountsPanel.deleteAccount'),
+                              icon: <Icon of={BinFilledIcon} size={15} />,
+                              isDestructive: true,
+                              onChoose: () => {
+                                setAsking({ kind: 'remove', account });
+                              },
+                            },
+                          ],
                   },
                 ]}
               />
@@ -526,6 +529,7 @@ const AccountsPanel = () => {
       doing,
       everyonesRoles,
       mayManageAccounts,
+      outOfReach,
       roleColours,
       held,
       now,
@@ -543,15 +547,15 @@ const AccountsPanel = () => {
   return (
     <div className="flex flex-col gap-4">
       <ConfirmDialog
-        title={say('screens.adminArea.accountsPanel.deleteThisAccount')}
+        title={t('screens.adminArea.accountsPanel.deleteThisAccount')}
         detail={
           asking?.kind === 'remove'
-            ? say('screens.adminArea.accountsPanel.nameGoesAndSoDoesEvery', {
+            ? t('screens.adminArea.accountsPanel.nameGoesAndSoDoesEvery', {
                 name: asking.account.name,
               })
             : ''
         }
-        confirmLabel={say('screens.adminArea.accountsPanel.deleteAccount')}
+        confirmLabel={t('screens.adminArea.accountsPanel.deleteAccount')}
         isDestructive
         isOpen={asking?.kind === 'remove'}
         onClose={() => {
@@ -567,7 +571,7 @@ const AccountsPanel = () => {
           setAsking(null);
           void act(
             () => removeAccount(account.id),
-            say('common.deletedName', { name: account.name }),
+            t('common.deletedName', { name: account.name }),
           );
         }}
       />
@@ -587,7 +591,7 @@ const AccountsPanel = () => {
           setAsking(null);
           void act(
             () => banAccount(account.id, reason),
-            say('screens.adminArea.accountsPanel.bannedName', { name: account.name }),
+            t('screens.adminArea.accountsPanel.bannedName', { name: account.name }),
           );
         }}
       />
@@ -621,31 +625,31 @@ const AccountsPanel = () => {
       )}
 
       <PanelCard
-        title={say('common.accounts')}
+        title={t('common.accounts')}
         isFlush
         actions={
           <>
             <ScopedField
-              label={say('screens.adminArea.accountsPanel.findSomebodyByNameOrUsername')}
+              label={t('screens.adminArea.accountsPanel.findSomebodyByNameOrUsername')}
               isLabelHidden
-              placeholder={say('common.findSomebody')}
+              placeholder={t('common.findSomebody')}
               value={search}
               onValueChange={setSearch}
               choices={[
                 {
-                  label: say('screens.adminArea.accountsPanel.whoToShow'),
+                  label: t('screens.adminArea.accountsPanel.whoToShow'),
                   options: SHOWINGS.map((one) => ({
                     id: one,
                     label:
                       one === 'everyone'
-                        ? say('screens.adminArea.accountsPanel.everyoneCount', {
+                        ? t('screens.adminArea.accountsPanel.everyoneCount', {
                             count: counts.everyone,
                           })
                         : one === 'waiting'
-                          ? say('screens.adminArea.accountsPanel.waitingForSetupCount', {
+                          ? t('screens.adminArea.accountsPanel.waitingForSetupCount', {
                               count: counts.waiting,
                             })
-                          : say('screens.adminArea.accountsPanel.bannedCount', {
+                          : t('screens.adminArea.accountsPanel.bannedCount', {
                               count: counts.banned,
                             }),
                   })),
@@ -668,14 +672,14 @@ const AccountsPanel = () => {
                 setIsAddingAccount(true);
               }}
             >
-              {say('screens.addAccountDialog.addAnAccount')}
+              {t('screens.addAccountDialog.addAnAccount')}
             </PanelCardAction>
           </>
         }
       >
         {askedAccounts.isError ? (
           <CouldNotRead
-            said={say('screens.adminArea.accountsPanel.theAccountsCouldNotBeRead')}
+            said={t('screens.adminArea.accountsPanel.theAccountsCouldNotBeRead')}
             isTryingAgain={askedAccounts.isFetching}
             onTryAgain={() => {
               void askedAccounts.refetch();
@@ -686,7 +690,7 @@ const AccountsPanel = () => {
           <div
             className="flex flex-col gap-3 p-5"
             aria-busy
-            aria-label={say('screens.adminArea.accountsPanel.readingTheAccounts')}
+            aria-label={t('screens.adminArea.accountsPanel.readingTheAccounts')}
           >
             {Array.from({ length: SKELETON_ROWS }, (_, at) => (
               <div key={at} className="flex items-center gap-3">
@@ -699,7 +703,7 @@ const AccountsPanel = () => {
         ) : accounts.length === 0 ? (
           <NothingHere
             of={UsersIcon}
-            title={say('screens.adminArea.accountsPanel.nobodyHasAnAccountYet')}
+            title={t('screens.adminArea.accountsPanel.nobodyHasAnAccountYet')}
             action={
               <Button
                 variant="secondary"
@@ -709,20 +713,20 @@ const AccountsPanel = () => {
                 }}
               >
                 <Icon of={PlusIcon} size={15} />
-                {say('screens.addAccountDialog.addAnAccount')}
+                {t('screens.addAccountDialog.addAnAccount')}
               </Button>
             }
           />
         ) : (
           <div className="flex flex-col">
             <DataTable
-              label={say('common.accounts')}
+              label={t('common.accounts')}
               columns={columns}
               rows={shown}
               getRowId={(account) => account.id}
               pageSize={25}
               height="fills"
-              emptyMessage={say('common.nobodyHereMatchesThat')}
+              emptyMessage={t('common.nobodyHereMatchesThat')}
             />
           </div>
         )}
@@ -744,6 +748,7 @@ const AccountsPanel = () => {
           }
         }}
         canEmailSetupLinks={canEmailSetupLinks}
+        isOutOfReach={picked !== null && outOfReach.has(picked.id)}
         roles={roles}
         onChanged={reload}
         onBan={(account) => {
@@ -752,7 +757,7 @@ const AccountsPanel = () => {
         onLetBackIn={(account) => {
           void act(
             () => unbanAccount(account.id),
-            say('screens.adminArea.accountsPanel.accountUnbanned'),
+            t('screens.adminArea.accountsPanel.accountUnbanned'),
           );
         }}
       />

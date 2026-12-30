@@ -1,3 +1,4 @@
+import { toMessage } from '@ValenceI18n/toMessage';
 import { render, userEvent } from '@testing-library/react-native';
 import { aMediaRequest } from '@ValenceClient/testing/aMediaRequest';
 import { RequestCard } from '@ValenceTv/components/RequestCard/RequestCard';
@@ -53,6 +54,22 @@ describe('RequestCard', () => {
     );
 
     expect(drawn.getByText('In the library')).toBeTruthy();
+  });
+
+  it('says its files are missing once it left the library', async () => {
+    const drawn = await render(
+      <RequestCard
+        request={aMediaRequest({
+          state: 'failed',
+          problem: toMessage('common.noLongerInTheLibrary'),
+        })}
+        going={null}
+        onPress={jest.fn()}
+        onFocus={jest.fn()}
+      />,
+    );
+
+    expect(drawn.getByText('Files missing')).toBeTruthy();
   });
 
   it('hands over the request it stands for when chosen', async () => {

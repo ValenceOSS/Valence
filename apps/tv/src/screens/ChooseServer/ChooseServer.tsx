@@ -23,19 +23,19 @@ import { ServerCard } from '@ValenceTv/screens/ChooseServer/components/ServerCar
 import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
 import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
 import type { ChooseServerProps } from './ChooseServer.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const MARK = { width: 110, height: 80 };
 
 const WHICH_SERVER: Record<TvKind, () => string> = {
-  appleTv: () => say('tv.chooseServer.chooseTheServerThisAppleTV'),
-  androidTv: () => say('tv.chooseServer.chooseTheServerThisAndroidTV'),
-  fireTv: () => say('tv.chooseServer.chooseTheServerThisFireTV'),
-  lgTv: () => say('tv.chooseServer.chooseTheServerThisTV'),
-  samsungTv: () => say('tv.chooseServer.chooseTheServerThisTV'),
-  xbox: () => say('tv.chooseServer.chooseTheServerThisXbox'),
-  smartTv: () => say('tv.chooseServer.chooseTheServerThisTV'),
+  appleTv: () => t('tv.chooseServer.chooseTheServerThisAppleTV'),
+  androidTv: () => t('tv.chooseServer.chooseTheServerThisAndroidTV'),
+  fireTv: () => t('tv.chooseServer.chooseTheServerThisFireTV'),
+  lgTv: () => t('tv.chooseServer.chooseTheServerThisTV'),
+  samsungTv: () => t('tv.chooseServer.chooseTheServerThisTV'),
+  xbox: () => t('tv.chooseServer.chooseTheServerThisXbox'),
+  smartTv: () => t('tv.chooseServer.chooseTheServerThisTV'),
 };
 
 /**
@@ -78,7 +78,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
   const [problem, setProblem] = useState<string | null>(
     couldNotReach === undefined
       ? null
-      : say('tv.chooseServer.valenceAtCouldNotReachCouldNotBe', { couldNotReach }),
+      : t('tv.chooseServer.valenceAtCouldNotReachCouldNotBe', { couldNotReach }),
   );
   const [isAsking, setIsAsking] = useState(false);
   const [isTyping, setIsTyping] = useState(couldNotReach !== undefined && recent.length === 0);
@@ -113,7 +113,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
     }
 
     setIsAsking(false);
-    setProblem(say('common.nothingAnsweredAtAddressCheckThe', { address: addresses[0] ?? '' }));
+    setProblem(t('common.nothingAnsweredAtAddressCheckThe', { address: addresses[0] ?? '' }));
   };
 
   const connect = () => {
@@ -138,7 +138,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
       <Rising>
         <View style={styles.top}>
           <LayersMark width={MARK.width} height={MARK.height} />
-          <Text style={styles.title}>{say('common.whichValenceIsYours')}</Text>
+          <Text style={styles.title}>{t('common.whichValenceIsYours')}</Text>
           <Text style={styles.lead}>{whichServerFor(whichTv())}</Text>
         </View>
       </Rising>
@@ -147,7 +147,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
         <Rising>
           <View style={styles.typing}>
             <TextField
-              label={say('common.serverAddress')}
+              label={t('common.serverAddress')}
               value={typed}
               onChange={setTyped}
               onSubmit={connect}
@@ -156,14 +156,14 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
               hasPreferredFocus
             />
 
-            <Text style={styles.hint}>{say('common.theAddressYouWouldOpenIn')}</Text>
+            <Text style={styles.hint}>{t('common.theAddressYouWouldOpenIn')}</Text>
 
             {problem === null ? null : <Text style={styles.problem}>{problem}</Text>}
 
             <View style={styles.typingActions}>
               <View style={styles.half}>
                 <Button
-                  label={isAsking ? say('tv.chooseServer.lookingForIt') : say('common.connect')}
+                  label={isAsking ? t('tv.chooseServer.lookingForIt') : t('common.connect')}
                   variant="primary"
                   isWide
                   isDisabled={isAsking}
@@ -172,7 +172,7 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
               </View>
               <View style={styles.half}>
                 <Button
-                  label={say('common.back')}
+                  label={t('common.back')}
                   variant="secondary"
                   isWide
                   onPress={backToTheServers}
@@ -211,11 +211,11 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
                 <ServerCard
                   name={
                     names.has(address)
-                      ? (names.get(address) ?? say('common.valence'))
+                      ? (names.get(address) ?? t('common.valence'))
                       : withoutScheme(address)
                   }
                   address={
-                    names.has(address) ? withoutScheme(address) : say('tv.chooseServer.usedBefore')
+                    names.has(address) ? withoutScheme(address) : t('tv.chooseServer.usedBefore')
                   }
                   logo={brands.get(address)?.logo ?? null}
                   backdrop={backdrops.get(address) ?? null}
@@ -230,8 +230,8 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
 
             <Rising turn={1 + nearby.length + used.length}>
               <ServerCard
-                name={say('common.anotherAddress')}
-                address={say('tv.chooseServer.typeItIn')}
+                name={t('common.anotherAddress')}
+                address={t('tv.chooseServer.typeItIn')}
                 icon={Plus}
                 hasPreferredFocus={nearby.length === 0 && used.length === 0}
                 onPress={() => {
@@ -253,10 +253,10 @@ const ChooseServer = ({ onChosen, couldNotReach }: ChooseServerProps) => {
             )}
             <Text style={styles.lookingWords}>
               {nearby.length === 0
-                ? say('tv.chooseServer.lookingOnYourNetwork')
+                ? t('tv.chooseServer.lookingOnYourNetwork')
                 : nearby.length === 1
-                  ? say('tv.chooseServer.found1ValenceOnYourNetwork')
-                  : say('tv.chooseServer.foundLengthOnYourNetwork', {
+                  ? t('tv.chooseServer.found1ValenceOnYourNetwork')
+                  : t('tv.chooseServer.foundLengthOnYourNetwork', {
                       length: nearby.length.toString(),
                     })}
             </Text>

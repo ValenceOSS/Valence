@@ -7,7 +7,7 @@ import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import type { ReactNode } from 'react';
 import type { MediaFactsProps } from './MediaFacts.types';
 import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SIZES = {
   inherit: '',
@@ -53,7 +53,7 @@ const MediaFacts = ({
             key: 'episode',
             said: (
               <span className="tabular-nums">
-                {say('screens.mediaFacts.ePEpisodeNumber', {
+                {t('screens.mediaFacts.ePEpisodeNumber', {
                   episodeNumber: describeEpisodeNumbers(
                     media.episodeNumber,
                     media.episodeNumberEnd,
@@ -70,7 +70,7 @@ const MediaFacts = ({
             key: 'season',
             said: (
               <span className="tabular-nums">
-                {say('screens.mediaFacts.sSeasonNumber', { seasonNumber: media.seasonNumber })}
+                {t('screens.mediaFacts.sSeasonNumber', { seasonNumber: media.seasonNumber })}
               </span>
             ),
           },

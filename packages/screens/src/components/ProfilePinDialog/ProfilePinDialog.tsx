@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { useChoosingAPin } from '@ValenceClient/profiles/useChoosingAPin';
 import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { PinField } from '@ValenceUI/PinField';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { PinField } from '@ValenceLabs/core/components/PinField/PinField';
 import type { ProfilePinDialogProps } from './ProfilePinDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks for a new PIN for a profile, twice, so a slip of the finger does not lock somebody out, and
@@ -30,28 +32,35 @@ const ProfilePinDialog = ({ name, why, isOpen, onClose, onSave }: ProfilePinDial
     onClose();
   };
 
-  const title = say('screens.householdProfiles.pinForName', { name });
+  const title = t('screens.householdProfiles.pinForName', { name });
 
   return (
-    <Dialog label={title} isOpen={isOpen} onClose={close}>
-      <DialogTitle
-        size="compact"
-        title={title}
-        {...(why === undefined ? {} : { detail: why, isDetailWrapped: true })}
-      />
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
+    >
+      <DialogHeader compact>
+        <DialogTitle>{title}</DialogTitle>
+        {why === undefined ? null : <DialogSubtitle>{why}</DialogSubtitle>}
+      </DialogHeader>
 
       <DialogContent>
         <PinField
           label={
             choosing.isAgain
-              ? say('screens.whoIsWatching.typeThePinAgain')
-              : say('screens.whoIsWatching.newPin')
+              ? t('screens.whoIsWatching.typeThePinAgain')
+              : t('screens.whoIsWatching.newPin')
           }
-          digits={PIN_DIGITS}
-          isNew
+          length={PIN_DIGITS}
+          choosing
           value={choosing.typed}
           onValueChange={choosing.type}
-          onFull={(typed) => {
+          onComplete={(typed) => {
             const pin = choosing.full(typed);
 
             if (pin === null) {
@@ -73,15 +82,16 @@ const ProfilePinDialog = ({ name, why, isOpen, onClose, onSave }: ProfilePinDial
             });
           }}
           {...(choosing.isMismatched
-            ? { error: say('screens.whoIsWatching.thosePinsDoNotMatch') }
+            ? { error: t('screens.whoIsWatching.thosePinsDoNotMatch') }
             : {})}
           wrongs={refusals + choosing.misses}
-          isDisabled={isSaving}
-          hasFocusOnMount
+          disabled={isSaving}
+          autoFocus
+          deleteLabel={t('common.delete')}
         />
       </DialogContent>
 
-      <DialogFooter dismiss={{ label: say('common.cancel'), onChoose: close }} />
+      <DialogFooter dismiss={{ label: t('common.cancel'), onChoose: close }} />
     </Dialog>
   );
 };

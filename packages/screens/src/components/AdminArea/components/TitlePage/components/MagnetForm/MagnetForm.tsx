@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { TextField } from '@ValenceUI/TextField';
-import { notify } from '@ValenceUI/notify';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { pickMediaRelease } from '@ValenceClient/requests/fetchMediaRequests';
 import { releaseFromMagnet } from '@ValenceClient/requests/releaseFromMagnet';
 import type { SearchScope } from '@ValenceContracts/schemas/MediaRequest';
 import type { MagnetFormProps } from './MagnetForm.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What a magnet link for a title is named before anybody says otherwise: the season or episode it
@@ -61,7 +62,7 @@ const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
           setIsOpen(true);
         }}
       >
-        {say('screens.adminArea.titlePage.magnetForm.addAMagnetLink')}
+        {t('screens.adminArea.titlePage.magnetForm.addAMagnetLink')}
       </Button>
     );
   }
@@ -76,7 +77,7 @@ const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
         const release = releaseFromMagnet(magnet, shown);
 
         if (release === null) {
-          setProblem(say('screens.adminArea.titlePage.magnetForm.thatIsNotAMagnetLink'));
+          setProblem(t('screens.adminArea.titlePage.magnetForm.thatIsNotAMagnetLink'));
 
           return;
         }
@@ -88,15 +89,13 @@ const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
             if (value === null) {
               setProblem(
                 refusal?.message ??
-                  say(
-                    'screens.requestDetailDialog.requestReleasesTab.thatReleaseCouldNotBeFetched',
-                  ),
+                  t('screens.requestDetailDialog.requestReleasesTab.thatReleaseCouldNotBeFetched'),
               );
 
               return;
             }
 
-            notify.worked(say('screens.adminArea.titlePage.magnetForm.downloadingTheMagnetLink'));
+            worked(t('screens.adminArea.titlePage.magnetForm.downloadingTheMagnetLink'));
             onPicked(value);
           })
           .finally(() => {
@@ -104,30 +103,27 @@ const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
           });
       }}
     >
-      <TextField
-        label={say('screens.adminArea.titlePage.magnetForm.magnetLink')}
-        value={magnet}
-        onValueChange={setMagnet}
-        placeholder={say('screens.adminArea.titlePage.magnetForm.aMagnetLinkLooksLike')}
-        hasFocusOnMount
+      <Field
+        label={t('screens.adminArea.titlePage.magnetForm.magnetLink')}
         {...(problem === null ? {} : { error: problem })}
-      />
-
-      <TextField
-        label={say('screens.adminArea.titlePage.magnetForm.whatItHolds')}
-        description={say('screens.adminArea.titlePage.magnetForm.itsNameSaysWhichEpisodes')}
-        value={shown}
-        onValueChange={setName}
-      />
-
-      <Button
-        type="submit"
-        variant="secondary"
-        size="sm"
-        className="self-end"
-        isLoading={isSending}
       >
-        {say('common.downloadIt')}
+        <Input
+          value={magnet}
+          onValueChange={setMagnet}
+          placeholder={t('screens.adminArea.titlePage.magnetForm.aMagnetLinkLooksLike')}
+          autoFocus
+        />
+      </Field>
+
+      <Field
+        label={t('screens.adminArea.titlePage.magnetForm.whatItHolds')}
+        description={t('screens.adminArea.titlePage.magnetForm.itsNameSaysWhichEpisodes')}
+      >
+        <Input value={shown} onValueChange={setName} />
+      </Field>
+
+      <Button type="submit" variant="secondary" size="sm" className="self-end" loading={isSending}>
+        {t('common.downloadIt')}
       </Button>
     </form>
   );

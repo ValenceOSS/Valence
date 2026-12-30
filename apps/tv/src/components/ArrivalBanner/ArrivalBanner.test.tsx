@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { act, render } from '@testing-library/react-native';
 import { ArrivalBanner } from '@ValenceTv/components/ArrivalBanner/ArrivalBanner';
 import type { Notification } from '@ValenceContracts/schemas/Notification';
@@ -25,8 +25,8 @@ jest.mock('react-native/Libraries/Components/TV/TVEventHandler', () => ({
 const ARRIVAL: Notification = {
   id: '00000000-0000-4000-8000-000000000001',
   event: 'requests.available',
-  title: sayVerbatim('Arrival is ready to watch'),
-  body: sayVerbatim('The film you asked for has arrived.'),
+  title: verbatimMessage('Arrival is ready to watch'),
+  body: verbatimMessage('The film you asked for has arrived.'),
   link: '/media/00000000-0000-4000-8000-000000000002',
   picture: null,
   createdAt: '2026-09-23T00:00:00.000Z',

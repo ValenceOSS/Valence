@@ -8,7 +8,7 @@ import { useWhereTheSongIs } from '@ValenceMobile/components/TheMusicPlayer/useW
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheLyricsProps } from './TheLyrics.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const FADES_IN_OVER = 24;
@@ -42,7 +42,7 @@ const TheLyrics = ({ trackId, onSeek }: TheLyricsProps) => {
   if (lines.length === 0) {
     return (
       <Words tone="muted" isCentred>
-        {say('phone.theMusicPlayer.theLyrics.thereAreNoWordsForThis')}
+        {t('phone.theMusicPlayer.theLyrics.thereAreNoWordsForThis')}
       </Words>
     );
   }

@@ -5,7 +5,7 @@ import type {
   ArrPathMapping,
 } from '@ValenceContracts/schemas/ArrImport';
 import type { ArrSourceRow } from './ArrImportStep.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What to ask the server for, from the import step's form: each app given both an address and a
@@ -29,7 +29,7 @@ const askOf = (
   if (halfDone !== undefined) {
     return {
       ask: null,
-      problem: say('screens.importWizard.arrImportStep.giveNameAnAddressAndAKey', {
+      problem: t('screens.importWizard.arrImportStep.giveNameAnAddressAndAKey', {
         name: ARR_IMPORT_SOURCE_NAMES[halfDone.kind],
       }),
     };
@@ -40,7 +40,7 @@ const askOf = (
     .map((row) => ({ kind: row.kind, url: row.url.trim(), apiKey: row.apiKey.trim() }));
 
   if (sources.length === 0) {
-    return { ask: null, problem: say('screens.importWizard.arrImportStep.giveAtLeastOneApp') };
+    return { ask: null, problem: t('screens.importWizard.arrImportStep.giveAtLeastOneApp') };
   }
 
   return {

@@ -19,7 +19,7 @@ import { lineFor } from '@ValenceTv/theme/lineFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { EnterPasswordProps } from './EnterPassword.types';
 import { useIsDemoServer } from '@ValenceClient/about/useIsDemoServer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const RESET_PAGE = '/reset-password';
@@ -73,7 +73,7 @@ const EnterPassword = ({
     const [faceAt, markAt] = await Promise.all([whereFaceIs(), whereMarkIs()]);
 
     if (!(await onSignedIn({ face: faceAt, mark: markAt }))) {
-      setProblem(say('common.couldNotReachTheServerCheck'));
+      setProblem(t('common.couldNotReachTheServerCheck'));
       setIsAsking(false);
     }
   };
@@ -83,7 +83,7 @@ const EnterPassword = ({
       .then(([faceAt, markAt]) => onSignedIn({ face: faceAt, mark: markAt }))
       .then((isRead) => {
         if (!isRead) {
-          setProblem(say('common.couldNotReachTheServerCheck'));
+          setProblem(t('common.couldNotReachTheServerCheck'));
         }
       });
   };
@@ -142,7 +142,7 @@ const EnterPassword = ({
     const accepted = await (isTotp ? verifyTotp(said) : verifyBackupCode(said)).catch(() => null);
 
     if (accepted === null) {
-      setProblem(say('common.couldNotReachTheServerCheck'));
+      setProblem(t('common.couldNotReachTheServerCheck'));
       setIsAsking(false);
 
       return;
@@ -150,7 +150,7 @@ const EnterPassword = ({
 
     await settle(
       accepted,
-      isTotp ? say('common.thatCodeIsNotValidTry') : say('common.thatBackupCodeIsNotValid'),
+      isTotp ? t('common.thatCodeIsNotValidTry') : t('common.thatBackupCodeIsNotValid'),
     );
   };
 
@@ -205,12 +205,12 @@ const EnterPassword = ({
                 <>
                   <Text style={styles.note}>
                     {isTotp
-                      ? say('common.enterTheCurrentCodeFromYour')
-                      : say('common.enterOneOfTheBackupCodes')}
+                      ? t('common.enterTheCurrentCodeFromYour')
+                      : t('common.enterOneOfTheBackupCodes')}
                   </Text>
                   <TextField
                     key={isTotp ? 'code' : 'backup'}
-                    label={isTotp ? say('common.authenticatorCode') : say('common.backupCode')}
+                    label={isTotp ? t('common.authenticatorCode') : t('common.backupCode')}
                     value={code}
                     onChange={setCode}
                     onSubmit={() => {
@@ -223,7 +223,7 @@ const EnterPassword = ({
               ) : (
                 <TextField
                   key="password"
-                  label={say('common.password')}
+                  label={t('common.password')}
                   value={password}
                   onChange={setPassword}
                   onSubmit={() => {
@@ -239,10 +239,10 @@ const EnterPassword = ({
               <Button
                 label={
                   isAsking
-                    ? say('tv.enterPassword.signingIn')
+                    ? t('tv.enterPassword.signingIn')
                     : needsCode
-                      ? say('common.continue')
-                      : say('screens.profileGate.signIn')
+                      ? t('common.continue')
+                      : t('screens.profileGate.signIn')
                 }
                 variant="secondary"
                 isWide
@@ -256,8 +256,8 @@ const EnterPassword = ({
                 <Button
                   label={
                     isTotp
-                      ? say('common.useABackupCodeInstead')
-                      : say('common.useMyAuthenticatorAppInstead')
+                      ? t('common.useABackupCodeInstead')
+                      : t('common.useMyAuthenticatorAppInstead')
                   }
                   icon={isTotp ? KeyRound : Smartphone}
                   isIconAfter
@@ -270,14 +270,14 @@ const EnterPassword = ({
                   }}
                 />
               ) : !canReset ? (
-                <Text style={styles.note}>{say('common.askYourServerAdminForANewPassword')}</Text>
+                <Text style={styles.note}>{t('common.askYourServerAdminForANewPassword')}</Text>
               ) : reset === 'sent' ? (
                 <Text style={styles.note}>
-                  {say('phone.askForThePassword.aLinkIsOnItsWay', { name: profile.name })}
+                  {t('phone.askForThePassword.aLinkIsOnItsWay', { name: profile.name })}
                 </Text>
               ) : (
                 <Button
-                  label={say('common.forgotYourPassword')}
+                  label={t('common.forgotYourPassword')}
                   isPill
                   variant="soft"
                   isLoading={reset === 'asking'}
@@ -288,7 +288,7 @@ const EnterPassword = ({
               )}
 
               {reset === 'failed' && !needsCode ? (
-                <Text style={styles.problem}>{say('error.common.thatCouldNotBeDone')}</Text>
+                <Text style={styles.problem}>{t('error.common.thatCouldNotBeDone')}</Text>
               ) : null}
             </View>
           </Rising>
@@ -297,14 +297,14 @@ const EnterPassword = ({
         <Rising after={ARRIVES_AFTER_MS} turn={2} stretches>
           <View style={styles.between}>
             <View style={styles.rule} />
-            <Text style={styles.or}>{say('tv.enterPassword.or')}</Text>
+            <Text style={styles.or}>{t('tv.enterPassword.or')}</Text>
             <View style={styles.rule} />
           </View>
         </Rising>
 
         <Rising after={ARRIVES_AFTER_MS} turn={3}>
           <View style={styles.side}>
-            <Text style={styles.heading}>{say('common.signInWithYourPhone')}</Text>
+            <Text style={styles.heading}>{t('common.signInWithYourPhone')}</Text>
             <PhoneSignIn onSignedIn={inByPhone} isStacked />
           </View>
         </Rising>
@@ -312,7 +312,7 @@ const EnterPassword = ({
 
       <Rising after={ARRIVES_AFTER_MS} turn={4}>
         <Button
-          label={say('common.somebodyElse')}
+          label={t('common.somebodyElse')}
           icon={ChevronLeft}
           isIconAfter
           isPill

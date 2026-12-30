@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { readScanState } from '@ValenceClient/library/fetchLibrary';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 import type { ScanFollowerProps } from './ScanFollower.types';
 import { usePageIsShown } from '@ValenceScreens/visibility/usePageIsShown';
 
@@ -52,7 +52,7 @@ const ScanFollower = ({ jobId, name, onSettled }: ScanFollowerProps) => {
           if (isLive) {
             setSeen({
               state: read.state,
-              phase: read.phase === null ? null : sayAgain(read.phase),
+              phase: read.phase === null ? null : translateMessage(read.phase),
               processed: read.processed,
               total: read.total,
             });
@@ -76,15 +76,15 @@ const ScanFollower = ({ jobId, name, onSettled }: ScanFollowerProps) => {
     <div className="flex flex-col gap-2">
       <span className="truncate text-xs text-text-muted">
         {seen.state === 'completed'
-          ? say('screens.importWizard.scanFollower.scanned')
+          ? t('screens.importWizard.scanFollower.scanned')
           : seen.state === 'failed'
-            ? say('screens.importWizard.scanFollower.theScanFailed')
-            : (seen.phase ?? say('common.queued'))}
+            ? t('screens.importWizard.scanFollower.theScanFailed')
+            : (seen.phase ?? t('common.queued'))}
       </span>
 
-      <ProgressBar
-        isFull
-        label={say('screens.importWizard.scanFollower.scanningName', { name })}
+      <Progress
+        full
+        label={t('screens.importWizard.scanFollower.scanningName', { name })}
         value={seen.state === 'completed' ? 100 : fraction}
         max={100}
       />

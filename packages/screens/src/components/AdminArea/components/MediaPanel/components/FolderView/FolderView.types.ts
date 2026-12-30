@@ -1,7 +1,14 @@
-import type { ActionMenuItem } from '@ValenceUI/ActionMenu.types';
-import type { DataTableColumn, DataTableSorting } from '@ValenceUI/DataTable.types';
+import type { ReactNode } from 'react';
+import type { MenuChoice } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
 import type { LibraryEntry } from '@ValenceContracts/schemas/LibraryFiles';
 import type { Library } from '@ValenceContracts/schemas/Library';
+
+type FolderColumn = {
+  id: string;
+  header: string;
+  size?: number | undefined;
+  cell: (entry: LibraryEntry) => ReactNode;
+};
 
 type FolderViewProps = {
   libraries: readonly Library[];
@@ -14,14 +21,9 @@ type FolderViewProps = {
   root?: string | null;
   search?: string;
   keeps?: (entry: LibraryEntry) => boolean;
-  columns?: readonly DataTableColumn<LibraryEntry>[];
-  actionsOf?: (entry: LibraryEntry) => ActionMenuItem[][];
+  columns?: readonly FolderColumn[];
+  actionsOf?: (entry: LibraryEntry) => MenuChoice[][];
   hidesTitles?: boolean;
 };
 
-type FolderPlace = {
-  sorting: DataTableSorting | null;
-  page: number;
-};
-
-export type { FolderPlace, FolderViewProps };
+export type { FolderColumn, FolderViewProps };

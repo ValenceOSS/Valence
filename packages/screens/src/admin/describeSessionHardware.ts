@@ -1,5 +1,5 @@
 import type { PlaybackHardware } from '@ValenceContracts/schemas/PlaybackHardware';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { nameOfAccel } from '@ValenceScreens/admin/nameOfAccel';
 import { shortDeviceName } from '@ValenceScreens/admin/shortDeviceName';
 
@@ -10,7 +10,7 @@ import { shortDeviceName } from '@ValenceScreens/admin/shortDeviceName';
  * @returns The device and the backend, together.
  */
 const describeSessionHardware = (hardware: PlaybackHardware): string =>
-  say('screens.adminArea.sessionHardware.deviceAccel', {
+  t('screens.adminArea.sessionHardware.deviceAccel', {
     device: shortDeviceName(hardware.deviceName),
     accel: nameOfAccel(hardware.accel),
   });

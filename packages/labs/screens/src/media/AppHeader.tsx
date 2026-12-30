@@ -18,8 +18,7 @@ import {
   Tv as TvFill,
 } from '@keyline-icons/react/fill';
 import { useState } from 'react';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { TabNav } from '@ValenceLabs/core/components/TabNav/TabNav';
 import { TooltipGroup } from '@ValenceLabs/core/components/TooltipGroup/TooltipGroup';
@@ -37,19 +36,19 @@ type AppHeaderProps = {
 const AppHeader = ({ place, href, profile, downloading, unread }: AppHeaderProps) => {
   const [at, setAt] = useState(place);
   const places = [
-    { value: 'home', label: say('common.home'), href, icon: Home, activeIcon: HomeFill },
-    { value: 'shows', label: say('common.shows'), href, icon: Tv, activeIcon: TvFill },
-    { value: 'films', label: say('common.films'), href, icon: Film, activeIcon: FilmFill },
+    { value: 'home', label: t('common.home'), href, icon: Home, activeIcon: HomeFill },
+    { value: 'shows', label: t('common.shows'), href, icon: Tv, activeIcon: TvFill },
+    { value: 'films', label: t('common.films'), href, icon: Film, activeIcon: FilmFill },
     {
       value: 'audio',
-      label: say('common.audio'),
+      label: t('common.audio'),
       href,
       icon: Headphones,
       activeIcon: HeadphonesFill,
     },
     {
       value: 'discover',
-      label: say('common.discover'),
+      label: t('common.discover'),
       href,
       icon: Compass,
       activeIcon: CompassFill,
@@ -57,9 +56,9 @@ const AppHeader = ({ place, href, profile, downloading, unread }: AppHeaderProps
   ];
   return (
     <header className="mx-header">
-      <span className="mx-brand">{say('common.valence')}</span>
+      <span className="mx-brand">{t('common.valence')}</span>
       <TabNav
-        label={say('common.places')}
+        label={t('common.places')}
         items={places}
         value={at}
         onNavigate={setAt}
@@ -67,42 +66,37 @@ const AppHeader = ({ place, href, profile, downloading, unread }: AppHeaderProps
       />
       <div className="mx-header-end">
         <TooltipGroup side="bottom">
-          <div className="mx-dock" role="toolbar" aria-label={say('labsScreens.quickActions')}>
+          <div className="mx-dock" role="toolbar" aria-label={t('labsScreens.quickActions')}>
             <Button
               variant="ghost"
               shape="pill"
               icon={Download}
-              label={say('common.downloads')}
+              label={t('common.downloads')}
               count={downloading}
-              countLabel={sayCount('common.count.downloading', downloading)}
+              countLabel={t('common.count.downloading', { count: downloading })}
             />
             <Button
               variant="ghost"
               shape="pill"
               icon={Search}
-              label={say('common.search')}
+              label={t('common.search')}
               shortcut="/"
             />
-            <Button
-              variant="ghost"
-              shape="pill"
-              icon={Dice5}
-              label={say('labsScreens.surpriseMe')}
-            />
+            <Button variant="ghost" shape="pill" icon={Dice5} label={t('labsScreens.surpriseMe')} />
             <Button
               variant="ghost"
               shape="pill"
               icon={Maximize2}
-              label={say('screens.readerChrome.fillTheScreen')}
+              label={t('screens.readerChrome.fillTheScreen')}
             />
             <Button
               variant="ghost"
               shape="pill"
               icon={Bell}
-              label={say('common.notifications')}
+              label={t('common.notifications')}
               count={unread}
               countMax={9}
-              countLabel={say('desktop.main.showTheUnreadCount.countUnread', { count: unread })}
+              countLabel={t('desktop.main.showTheUnreadCount.countUnread', { count: unread })}
             />
           </div>
         </TooltipGroup>

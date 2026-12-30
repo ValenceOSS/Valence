@@ -1,7 +1,7 @@
 import { readRefusal } from '@ValenceClient/admin/readRefusal';
 import { ViewerProfileSchema } from '@ValenceContracts/schemas/ViewerProfile';
 import type { ProfileColour, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { profilesAddress } from './profilesAddress';
 
 /**
@@ -26,7 +26,7 @@ const addProfile = async (newcomer: {
   }).catch(() => null);
 
   if (response === null) {
-    return { refused: say('common.valenceCouldNotBeReached') };
+    return { refused: t('common.valenceCouldNotBeReached') };
   }
 
   const refusal = await readRefusal(response);
@@ -39,7 +39,7 @@ const addProfile = async (newcomer: {
 
   return added.success
     ? { added: added.data }
-    : { refused: say('client.admin.readRefusal.thatCouldNotBeDoneTry') };
+    : { refused: t('client.admin.readRefusal.thatCouldNotBeDoneTry') };
 };
 
 export { addProfile };

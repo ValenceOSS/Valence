@@ -1,11 +1,10 @@
-import { Info as InfoFilledIcon } from '@keyline-icons/react/fill';
-import { HoverCard } from '@ValenceUI/HoverCard';
-import { Icon } from '@ValenceUI/Icon';
-import { MultiSelectField } from '@ValenceUI/MultiSelectField';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
 import { RELEASE_TYPE_NAMES } from '@ValenceClient/requests/RELEASE_TYPE_NAMES';
 import type { ReleaseTypeChooserProps } from './ReleaseTypeChooser.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Which kinds of an artist's releases to fetch, now and as new ones come out — albums, EPs,
@@ -17,30 +16,28 @@ import { say } from '@ValenceI18n/say';
  */
 const ReleaseTypeChooser = ({ value, onChange }: ReleaseTypeChooserProps) => (
   <div className="flex items-center gap-1.5">
-    <MultiSelectField
-      label={say('common.releases')}
-      isLabelHidden
-      placeholder={say('common.none')}
+    <Select
+      multiple
+      aria-label={t('common.releases')}
+      size="sm"
+      placeholder={t('common.none')}
       className="flex-1"
-      options={RELEASE_TYPES.map((type) => ({ id: type, label: RELEASE_TYPE_NAMES[type].label }))}
-      value={value}
-      onChange={(next) => {
+      value={[...value]}
+      onValueChange={(next) => {
         onChange(RELEASE_TYPES.filter((type) => next.includes(type)));
       }}
-    />
-
-    <HoverCard
-      side="bottom"
-      align="end"
-      detail={say('screens.releaseTypeChooser.whichOfTheirReleasesAreFetched')}
     >
-      <Icon
-        of={InfoFilledIcon}
-        size={15}
-        tone="muted"
-        label={say('screens.adminArea.statStrip.aboutLabel', { label: say('common.releases') })}
-      />
-    </HoverCard>
+      {RELEASE_TYPES.map((type) => (
+        <SelectItem key={type} value={type}>
+          {RELEASE_TYPE_NAMES[type].label}
+        </SelectItem>
+      ))}
+    </Select>
+
+    <PanelCardInfo
+      label={t('screens.adminArea.statStrip.aboutLabel', { label: t('common.releases') })}
+      detail={t('screens.releaseTypeChooser.whichOfTheirReleasesAreFetched')}
+    />
   </div>
 );
 

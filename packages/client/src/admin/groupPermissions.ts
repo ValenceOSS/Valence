@@ -1,5 +1,5 @@
 import type { Permission } from '@ValenceContracts/schemas/Permission';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type PermissionGroup = {
   id: string;
@@ -30,19 +30,19 @@ const ADMIN_GROUPS: ReadonlySet<string> = new Set([
 ]);
 
 const GROUP_LABELS: Record<string, string> = {
-  administrator: say('common.everything'),
-  library: say('common.libraries'),
-  jobs: say('common.jobs'),
-  media: say('common.media'),
-  sharing: say('client.admin.groupPermissions.sharing'),
-  streaming: say('client.admin.groupPermissions.streaming'),
-  requests: say('common.requests'),
-  requestsAdmin: say('common.requests'),
-  sharingAdmin: say('client.admin.groupPermissions.sharing'),
-  account: say('common.accounts'),
-  own: say('client.admin.groupPermissions.theirOwnAccount'),
-  watching: say('common.watching'),
-  server: say('common.server'),
+  administrator: t('common.everything'),
+  library: t('common.libraries'),
+  jobs: t('common.jobs'),
+  media: t('common.media'),
+  sharing: t('client.admin.groupPermissions.sharing'),
+  streaming: t('client.admin.groupPermissions.streaming'),
+  requests: t('common.requests'),
+  requestsAdmin: t('common.requests'),
+  sharingAdmin: t('client.admin.groupPermissions.sharing'),
+  account: t('common.accounts'),
+  own: t('client.admin.groupPermissions.theirOwnAccount'),
+  watching: t('common.watching'),
+  server: t('common.server'),
 };
 
 /**

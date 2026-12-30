@@ -1,5 +1,5 @@
 import type { ColumnDef, RowData } from '@tanstack/react-table';
-import type { PointerEvent, ReactNode } from 'react';
+import type { ComponentProps, PointerEvent, ReactNode } from 'react';
 import type { dataTableFeatures } from './dataTableFeatures';
 
 type DataTableColumnMeta = {
@@ -17,6 +17,12 @@ type DataTableSorting = { id: string; descending: boolean };
 
 type DataTableColumn<Row extends RowData> = ColumnDef<typeof dataTableFeatures, Row>;
 
+type DataTableRowProps = Omit<ComponentProps<'tr'>, 'children' | 'className' | 'style'> & {
+  selected?: boolean | undefined;
+  'data-entry'?: string | undefined;
+  'data-drop'?: '' | undefined;
+};
+
 type DataTableProps<Row extends RowData> = {
   label: string;
   columns: DataTableColumn<Row>[];
@@ -29,8 +35,10 @@ type DataTableProps<Row extends RowData> = {
   loadingMore?: boolean | undefined;
   empty?: ReactNode | undefined;
   onChooseRow?: ((row: Row) => void) | undefined;
+  rowProps?: ((row: Row) => DataTableRowProps) | undefined;
   expandsOnChoose?: boolean | undefined;
   getSubRows?: (row: Row) => Row[] | undefined;
+  canOpen?: ((row: Row) => boolean) | undefined;
   openAtFirst?: boolean | undefined;
   onReorder?: ((ids: string[]) => void) | undefined;
   toolbar?: ReactNode | undefined;
@@ -49,6 +57,7 @@ type DataTableProps<Row extends RowData> = {
   height?: 'auto' | 'compact' | 'short' | 'fill' | undefined;
   sorting?: DataTableSorting | null | undefined;
   onSortingChange?: (sorting: DataTableSorting | null) => void;
+  sortsHeldRows?: boolean | undefined;
   look?: 'framed' | 'flush' | undefined;
   widths?: 'set' | 'fit' | undefined;
   className?: string | undefined;
@@ -61,6 +70,9 @@ type SelectionBarProps = {
   selectingAll?: boolean | undefined;
   children?: ReactNode | undefined;
   onClear: () => void;
+  countLabel?: string | undefined;
+  selectAllLabel?: string | undefined;
+  clearLabel?: string | undefined;
   className?: string | undefined;
 };
 
@@ -80,6 +92,7 @@ export type {
   DataTableColumn,
   DataTableColumnMeta,
   DataTableProps,
+  DataTableRowProps,
   DataTableSorting,
   ReorderGripProps,
   RowOpenerProps,

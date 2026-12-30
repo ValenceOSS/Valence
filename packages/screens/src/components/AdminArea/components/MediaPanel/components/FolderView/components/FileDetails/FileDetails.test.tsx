@@ -56,31 +56,17 @@ afterEach(() => {
 });
 
 describe('FileDetails', () => {
-  it('stands beside the list on a wide screen, saying what the folder holds', () => {
-    screenIs(true);
+  it('says what the open folder holds while nothing is chosen', () => {
     draw([]);
 
-    expect(screen.getByRole('complementary', { name: 'Details' })).toBeInTheDocument();
+    expect(screen.getByText(/Choose a file or folder to see more/)).toBeInTheDocument();
   });
 
-  it('shows on a phone only once something is chosen, under the list', () => {
-    screenIs(false);
+  it('tells about the one thing chosen, and where it sits', () => {
+    draw([FILE]);
 
-    const { rerender } = draw([]);
-
-    expect(screen.queryByRole('complementary', { name: 'Details' })).not.toBeInTheDocument();
-
-    rerender(
-      <FileDetails
-        kind="movies"
-        where={{ name: 'Films', path: '/films', holds: 1 }}
-        selected={[FILE]}
-        shownPath={(path) => path}
-        onClear={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByRole('complementary', { name: 'Details' })).toHaveTextContent('A film.mkv');
+    expect(screen.queryByText(/Choose a file or folder to see more/)).not.toBeInTheDocument();
+    expect(screen.getByText('Size')).toBeInTheDocument();
   });
 
   it('says where a hard-linked file came from, and that it shares its space, on rows of their own', () => {

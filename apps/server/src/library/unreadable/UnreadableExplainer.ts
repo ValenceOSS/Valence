@@ -1,8 +1,8 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 
 type UnreadableExplainer = {
-  accessProblemOf?: (path: string) => Promise<Said | null>;
-  problemOfUnreadablePath?: (path: string) => Promise<Said>;
+  accessProblemOf?: (path: string) => Promise<Message | null>;
+  problemOfUnreadablePath?: (path: string) => Promise<Message>;
 };
 
 export type { UnreadableExplainer };

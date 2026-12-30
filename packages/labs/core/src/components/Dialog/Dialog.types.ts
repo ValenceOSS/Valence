@@ -4,7 +4,8 @@ type DialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   children: ReactNode;
-  size?: 'default' | 'stage' | 'cover' | 'full' | undefined;
+  size?: 'default' | 'stage' | 'sheet' | 'cover' | 'full' | undefined;
+  closeLabel?: string | undefined;
   edge?: string | undefined;
   holdsOutsideClicks?: boolean | undefined;
   instant?: boolean | undefined;
@@ -35,7 +36,9 @@ type DialogAction = {
 };
 
 type DialogFooterProps = {
-  confirm?: DialogAction & { destructive?: boolean | undefined; submit?: boolean | undefined };
+  confirm?:
+    | (DialogAction & { destructive?: boolean | undefined; submit?: boolean | undefined })
+    | undefined;
   dismiss?: DialogAction | undefined;
   lead?: ReactNode | undefined;
   note?: string | undefined;

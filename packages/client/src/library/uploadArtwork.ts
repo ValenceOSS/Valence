@@ -2,7 +2,7 @@ import { withFrameQuery } from '@ValenceContracts/functions/withFrameQuery';
 import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
 import { z } from 'zod';
 import type { ArtworkKind } from '@ValenceContracts/schemas/ArtworkChoice';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const AnswerSchema = z.union([
   z.object({ jobId: z.string().nullable() }),
@@ -35,7 +35,7 @@ const uploadArtwork = async (
   ).catch(() => null);
 
   if (response === null) {
-    return { problem: say('common.theServerCouldNotBeReached') };
+    return { problem: t('common.theServerCouldNotBeReached') };
   }
 
   const answer = AnswerSchema.safeParse(await response.json().catch(() => null));
@@ -48,7 +48,7 @@ const uploadArtwork = async (
     problem:
       answer.success && 'error' in answer.data
         ? answer.data.error
-        : say('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
   };
 };
 

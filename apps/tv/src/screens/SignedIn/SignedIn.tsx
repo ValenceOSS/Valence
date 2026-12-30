@@ -91,7 +91,7 @@ import type { Tab } from '@ValenceTv/navigation/Tab';
 import type { MusicItem } from '@ValenceTv/music/MusicItem';
 import type { HWEvent } from 'react-native';
 import type { SignedInProps } from './SignedIn.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { giveFocusTo } from '@ValenceTv/navigation/giveFocusTo';
 import { nativeTagOf } from '@ValenceTv/navigation/nativeTagOf';
@@ -803,7 +803,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
 
   useEffect(() => {
     if (partyNotice !== null && !isPlayerUp.current) {
-      Alert.alert(say('common.partyMenu.watchParty'), partyNotice);
+      Alert.alert(t('common.partyMenu.watchParty'), partyNotice);
     }
   }, [partyNotice]);
 
@@ -1230,7 +1230,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
         <CornerCard
           key={warnings}
           icon={Hourglass}
-          says={say('screens.screenTime.fiveMinutesOfScreenTimeLeft')}
+          says={t('screens.screenTime.fiveMinutesOfScreenTimeLeft')}
           isUnderTheBar
         />
       )}

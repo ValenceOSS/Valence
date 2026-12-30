@@ -1,5 +1,5 @@
-import { BarList } from '@ValenceUI/BarList';
-import { say } from '@ValenceI18n/say';
+import { BarList } from '@ValenceScreens/components/BarList/BarList';
+import { t } from '@ValenceI18n/t';
 import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
 import type { MostWatchedListProps } from './MostWatchedList.types';
 
@@ -12,11 +12,11 @@ import type { MostWatchedListProps } from './MostWatchedList.types';
  */
 const MostWatchedList = ({ titles, limit = 10 }: MostWatchedListProps) => (
   <BarList
-    label={say('screens.adminArea.mostWatchedList.mostWatched')}
+    label={t('screens.adminArea.mostWatchedList.mostWatched')}
     className="max-h-[14rem]"
-    heading={say('common.title')}
-    valueHeading={say('screens.importWizard.importReportView.plays')}
-    emptyMessage={say('screens.adminArea.mostWatchedList.nothingWasWatched')}
+    heading={t('common.title')}
+    valueHeading={t('screens.importWizard.importReportView.plays')}
+    emptyMessage={t('screens.adminArea.mostWatchedList.nothingWasWatched')}
     items={titles.slice(0, limit).map((title) => ({
       id: title.seriesId ?? title.mediaItemId,
       label: title.title,

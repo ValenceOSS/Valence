@@ -1,5 +1,5 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
 import { agreeRange } from '@ValenceCore/functions/findSharedAudio';
 import { blackEnough, findCreditsInFrames, findTheCut } from './findCreditsInFrames';
@@ -38,7 +38,7 @@ type CreateCreditsSegmentProviderOptions = {
   transcoder: Transcoder;
   matcher: AudioMatcher;
   atOnce?: number;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
 };
 
 /**
@@ -115,7 +115,7 @@ type Listening = {
   matcher: AudioMatcher;
   atOnce: number;
   correlationId?: string;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
 };
 
 /**
@@ -157,7 +157,7 @@ const listenForSharedEndings = async (
         item.path,
         error instanceof Error
           ? reasonOfMediaServiceFailure(error)
-          : saying('server.segments.creditsSegmentProvider.couldNotBeRead'),
+          : toMessage('server.segments.creditsSegmentProvider.couldNotBeRead'),
       );
 
       return null;
@@ -284,7 +284,7 @@ const createCreditsSegmentProvider = ({
           item.path,
           error instanceof Error
             ? reasonOfMediaServiceFailure(error)
-            : saying('server.segments.creditsSegmentProvider.couldNotBeRead'),
+            : toMessage('server.segments.creditsSegmentProvider.couldNotBeRead'),
         );
 
         return { item, chapters, picture: null };

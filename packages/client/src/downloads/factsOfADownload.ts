@@ -3,7 +3,7 @@ import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
 import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
 import type { Download } from '@ValenceContracts/schemas/Download';
 import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What there is to know about a download at a glance: its quality, how large it is and how long it
@@ -26,7 +26,7 @@ const factsOfADownload = (
     quality === null
       ? null
       : quality === 'original'
-        ? say('common.original')
+        ? t('common.original')
         : (QUALITY_STEPS.find((step) => step.id === quality)?.label ?? quality),
     size === null || size === 0 ? null : formatBytes(size),
     runs === null ? null : howLongItRuns(runs),

@@ -3,7 +3,7 @@ import type { ApiKey } from '@ValenceContracts/schemas/ApiKey';
 import { PanelCard } from '@ValenceUI/PanelCard';
 import { ApiKeyList } from '@ValenceScreens/components/ApiKeyPanel/components/ApiKeyList/ApiKeyList';
 import { nothing } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ApiKeysPictureProps } from './ApiKeysPicture.types';
 
 const MINUTE = 60_000;
@@ -71,7 +71,7 @@ const ApiKeysPicture = ({ isActed = false, isCopied = false }: ApiKeysPicturePro
   const [now] = useState(() => Date.now());
 
   return (
-    <PanelCard title={say('screens.accountArea.aPIKeys')} isFlush className="w-full text-left">
+    <PanelCard title={t('screens.accountArea.aPIKeys')} isFlush className="w-full text-left">
       <ApiKeyList
         keys={keysAt(now, isActed)}
         made={isActed ? { name: DISCORD_BOT, key: 'vk_Hn4r8TzQ2mWc07bdLxCo' } : null}

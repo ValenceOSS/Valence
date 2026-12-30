@@ -52,7 +52,7 @@ import type {
   AccountWithoutPasswordOutcome,
   AccountWithoutPasswordRequest,
 } from '@ValenceServer/accounts/createAccountWithoutPassword';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type {
   FolderReach,
   QueueControl,
@@ -63,6 +63,7 @@ import type { ValenceAuth } from '@ValenceServer/auth/Auth';
 import type { SettingsStore } from '@ValenceServer/settings/ServerSettings';
 import type { LibraryService } from '@ValenceServer/library/LibraryService';
 import type { SubtitleService } from '@ValenceServer/subtitles/SubtitleService';
+import type { ChapterTitlesService } from '@ValenceServer/chapters/ChapterTitlesService';
 import type { SegmentService } from '@ValenceServer/segments/SegmentService';
 import type { WatchProgressService } from '@ValenceServer/progress/WatchProgressService';
 import type { DownloadService } from '@ValenceServer/downloads/DownloadService';
@@ -159,7 +160,7 @@ type CreateAppOptions = {
   demoAccounts?: readonly string[];
   countUsers: () => Promise<number>;
   promoteToAdmin: (email: string) => Promise<string | null>;
-  setupCode?: { matches: (typed: string) => boolean };
+  setupCode?: { matches: (typed: string) => boolean; finish?: () => Promise<void> };
   library: LibraryService;
   playback: PlaybackService;
   permissions?: PermissionService;
@@ -264,6 +265,9 @@ type CreateAppOptions = {
   buckets?: BucketMounts;
   books?: BookService;
   audiobookCatalogue?: AudiobookCatalogue;
+  chapterTitles?: ChapterTitlesService;
+  onChaptersWanted?: () => void;
+  canListenForChapters?: () => Promise<boolean>;
   bookDetails?: (ask: BookDetailsAsk) => Promise<BookAboutFound | null>;
   titleMetadata?: TitleMetadataService;
   titleList?: TitleListService;
@@ -325,7 +329,7 @@ type CreateAppOptions = {
   placeDevices?: () => Promise<void>;
   folderReach?: (folders: readonly string[]) => Promise<FolderReach[] | null>;
   monitor?: () => Promise<JsonValue>;
-  stalledJobs?: () => (JobStall & { label: Said })[];
+  stalledJobs?: () => (JobStall & { label: Message })[];
   artworkUsage?: () => { count: number; bytes: number; atMs: number } | null;
   bookPageUsage?: () => { count: number; bytes: number; atMs: number } | null;
   libraryBytes?: () => Promise<number>;

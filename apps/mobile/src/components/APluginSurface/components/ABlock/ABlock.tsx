@@ -16,7 +16,7 @@ import { pluginImageUrl } from '@ValenceClient/plugins/pluginImageUrl';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { ABlockProps } from './ABlock.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   group: { gap: 12 },
@@ -155,7 +155,7 @@ const ABlock = ({
           )}
           <HowFar
             fraction={block.value}
-            label={block.label ?? say('common.progress')}
+            label={block.label ?? t('common.progress')}
             thickness={4}
           />
         </View>
@@ -176,7 +176,7 @@ const ABlock = ({
         <Button
           tone="ghost"
           icon={ArrowUpRight}
-          label={say('phone.aPluginSurface.aBlock.labelOpensInTheBrowser', { label: block.label })}
+          label={t('phone.aPluginSurface.aBlock.labelOpensInTheBrowser', { label: block.label })}
           onPress={() => {
             if (block.url.startsWith('https://')) {
               void Linking.openURL(block.url);

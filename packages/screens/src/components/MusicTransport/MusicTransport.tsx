@@ -15,12 +15,14 @@ import {
 } from '@keyline-icons/react/fill';
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Slider } from '@ValenceUI/Slider';
-import { Spinner } from '@ValenceUI/Spinner';
-import { cn } from '@ValenceUI/cn';
-import { fadeVariants, spring, stillTransition } from '@ValenceUI/animations/reveal';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
+import { spring } from '@ValenceLabs/core/animations/spring';
+import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { BarButton } from '@ValenceScreens/components/BarButton/BarButton';
 import { useListeningParty } from '@ValenceClient/party/listeningParty';
@@ -28,7 +30,7 @@ import { listenerControls } from '@ValenceClient/party/listenerControls';
 import { shuffleModeOf } from '@ValenceClient/music/shuffleModeOf';
 import type { Variants } from 'motion/react';
 import type { MusicTransportProps } from './MusicTransport.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const POPPING: Variants = {
   hidden: { opacity: 0, scale: 0.5 },
@@ -37,15 +39,15 @@ const POPPING: Variants = {
 };
 
 const SHUFFLE_LABELS = {
-  off: say('common.shuffle'),
-  on: say('common.smartShuffle'),
-  smart: say('common.stopShuffling'),
+  off: t('common.shuffle'),
+  on: t('common.smartShuffle'),
+  smart: t('common.stopShuffling'),
 } as const;
 
 const REPEAT_LABELS = {
-  off: say('common.repeatEverything'),
-  all: say('common.repeatThisSong'),
-  one: say('common.stopRepeating'),
+  off: t('common.repeatEverything'),
+  all: t('common.repeatThisSong'),
+  one: t('common.stopRepeating'),
 } as const;
 
 /**
@@ -105,15 +107,15 @@ const MusicTransport = ({
 
   const scrubber = (
     <Slider
-      label={say('screens.musicTransport.whereTheSongIs')}
-      tone={isImmersive ? 'overlay' : 'glass'}
+      aria-label={t('screens.musicTransport.whereTheSongIs')}
+      tone={isImmersive ? 'overlay' : 'page'}
       value={Math.min(position, shown.durationSeconds)}
       max={Math.max(shown.durationSeconds, 1)}
       step={1}
       valueLabel={(value) => formatDuration(value)}
-      isDisabled={!maySeek}
-      revealsThumb
-      isSlim={!isImmersive}
+      disabled={!maySeek}
+      revealHandle
+      slim={!isImmersive}
       className="min-w-0 flex-1"
       onValueChange={setScrubbedTo}
       onValueCommit={seek}
@@ -126,7 +128,6 @@ const MusicTransport = ({
       glyph={ShuffleIcon}
       litGlyph={ShuffleFilledIcon}
       {...(shuffling === 'smart' ? { badge: SparkleFilledIcon } : {})}
-      gesture="tumble"
       isLit={shuffling !== 'off'}
       isDisabled={isIdle || isSingle || isOrdered || shown.remote !== null || isFollowing}
       className={isImmersive ? '' : 'hidden md:inline-flex'}
@@ -141,7 +142,6 @@ const MusicTransport = ({
       label={REPEAT_LABELS[repeat]}
       glyph={repeat === 'one' ? Repeat1Icon : RepeatIcon}
       litGlyph={repeat === 'one' ? Repeat1FilledIcon : RepeatFilledIcon}
-      gesture="spin"
       isLit={repeat !== 'off'}
       isDisabled={isIdle || isSingle || isOrdered || shown.remote !== null || isFollowing}
       className={isImmersive ? '' : 'hidden md:inline-flex'}
@@ -154,7 +154,7 @@ const MusicTransport = ({
   const middle = (
     <>
       <BarButton
-        label={say('common.previous')}
+        label={t('common.previous')}
         glyph={SkipBackFilledIcon}
         iconSize={iconSize}
         isDisabled={isIdle || isSingle || isFollowing}
@@ -164,12 +164,13 @@ const MusicTransport = ({
       />
 
       <Button
-        variant="confirm"
+        shape="pill"
         size={isImmersive ? 'md' : 'sm'}
-        isIconOnly
-        label={shown.isPlaying ? say('common.pause') : say('common.play')}
+        aria-label={shown.isPlaying ? t('common.pause') : t('common.play')}
+        tooltip={false}
+        morph={false}
         className={cn(
-          'relative active:scale-[0.95] motion-reduce:active:scale-100',
+          'relative p-0',
           isImmersive ? 'size-16 rounded-[1.25rem]' : 'size-9 rounded-full',
         )}
         disabled={!mayPlayPause}
@@ -188,7 +189,7 @@ const MusicTransport = ({
             className="flex"
           >
             {shown.isLoading && shown.isPlaying ? (
-              <Spinner size="sm" label={say('common.loading')} />
+              <Spinner size="sm" label={t('common.loading')} />
             ) : (
               <Icon
                 of={shown.isPlaying ? PauseFilledIcon : PlayFilledIcon}
@@ -200,7 +201,7 @@ const MusicTransport = ({
       </Button>
 
       <BarButton
-        label={say('common.next')}
+        label={t('common.next')}
         glyph={SkipForwardFilledIcon}
         iconSize={iconSize}
         isDisabled={isIdle || isSingle || isFollowing}
@@ -240,19 +241,19 @@ const MusicTransport = ({
       </div>
 
       {isLive ? (
-        <div className="flex h-5 items-center gap-2 text-xs text-text-muted">
+        <div className="flex h-5 items-center gap-2 text-xs text-muted">
           <span className="font-semibold uppercase tracking-[0.12em] text-text">
-            {say('common.live')}
+            {t('common.live')}
           </span>
           {live.how === null ? null : <span>{live.how}</span>}
         </div>
       ) : (
         <div className="flex w-full items-center gap-2">
-          <span className="w-10 text-end text-xs tabular-nums text-text-muted">
+          <span className="w-10 text-end text-xs tabular-nums text-muted">
             {formatDuration(position)}
           </span>
           {scrubber}
-          <span className="w-10 text-xs tabular-nums text-text-muted">
+          <span className="w-10 text-xs tabular-nums text-muted">
             {formatDuration(shown.durationSeconds)}
           </span>
         </div>

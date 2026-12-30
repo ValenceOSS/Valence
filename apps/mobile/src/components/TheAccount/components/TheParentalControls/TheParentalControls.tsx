@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Ban, CircleCheck, Hourglass } from '@keyline-icons/react-native';
 import { StyleSheet, View } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
+import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { reachInWords } from '@ValenceClient/profiles/reachInWords';
 import { useManageProfiles } from '@ValenceClient/profiles/useManageProfiles';
 import { linkingQueries } from '@ValenceClient/query/linkingQueries';
@@ -21,7 +22,7 @@ import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRo
 import { useOwnersPinFirst } from '@ValenceMobile/components/TheAccount/useOwnersPinFirst';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheParentalControlsProps } from './TheParentalControls.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   padded: { padding: 16 },
@@ -30,8 +31,8 @@ const styles = StyleSheet.create({
 /**
  * What one profile may watch and do, as the account's owner sets it: a child's profile or not, how
  * far it may watch in each library, its screen time, on a page of its own, explicit songs, single
- * titles blocked or allowed, and asking for things, joining watch parties and changing its own
- * settings. Each change is kept as it is made, once the owner's own profile has a PIN, since a
+ * titles blocked or allowed, asking for things, joining watch parties and changing its own
+ * settings, and the plugins a child may use. Each change is kept as it is made, once the owner's own profile has a PIN, since a
  * limit a child can undo by choosing the owner's profile is no limit.
  *
  * @param profileId - The profile.
@@ -45,17 +46,23 @@ const TheParentalControls = ({ profileId, onOpen }: TheParentalControlsProps) =>
   const list = useQuery(profileQueries.list());
   const shelves = useQuery(profileQueries.libraries(profileId));
   const titles = useQuery(profileQueries.titles(profileId));
+  const hasChildPlugins = useServerHas('profiles.childPlugins') === true;
   const screenTime = useQuery(screenTimeQueries.ofProfile(profileId));
   const faces = useQuery(linkingQueries.faces());
   const here = useQuery(linkingQueries.here());
   const [shown, setShown] = useState<Partial<ProfileControls>>({});
   const [problem, setProblem] = useState<string | null>(null);
   const [choosingId, setChoosingId] = useState<string | null>(null);
+  const [allowing, setAllowing] = useState<{ id: string; isAllowed: boolean } | null>(null);
   const profile = list.data?.profiles.find((one) => one.id === profileId) ?? null;
+  const plugins = useQuery({
+    ...profileQueries.plugins(profileId),
+    enabled: hasChildPlugins && profile?.isKids === true,
+  });
 
   if (profile === null) {
     return list.isError ? (
-      <Words tone="danger">{say('screens.householdProfiles.theProfilesCouldNotBeRead')}</Words>
+      <Words tone="danger">{t('screens.householdProfiles.theProfilesCouldNotBeRead')}</Words>
     ) : (
       <ASpinner colour={colours.textMuted} />
     );
@@ -80,6 +87,18 @@ const TheParentalControls = ({ profileId, onOpen }: TheParentalControlsProps) =>
       setShown((now) => ({ ...now, [key]: isOn }));
       await act({ path: `/${profile.id}/controls`, method: 'PATCH', body: { [key]: isOn } });
       setShown((now) => Object.fromEntries(Object.entries(now).filter(([held]) => held !== key)));
+    });
+  };
+
+  const allow = (id: string, isAllowed: boolean) => {
+    first(async () => {
+      setAllowing({ id, isAllowed });
+      await act({
+        path: `/${profile.id}/plugins/${encodeURIComponent(id)}`,
+        method: 'PUT',
+        body: { isAllowed },
+      });
+      setAllowing(null);
     });
   };
 
@@ -159,41 +178,41 @@ const TheParentalControls = ({ profileId, onOpen }: TheParentalControlsProps) =>
       <AGroup>
         {toggle(
           'isKids',
-          say('screens.profileFace.kidsProfile'),
-          say(
+          t('screens.profileFace.kidsProfile'),
+          t(
             profile.isKids
               ? 'screens.householdProfiles.turningItOffLiftsEveryLimit'
               : 'screens.householdProfiles.aSimplerHomeForChildren',
           ),
-          say('screens.householdProfiles.makeNameAKidsProfile', { name }),
+          t('screens.householdProfiles.makeNameAKidsProfile', { name }),
         )}
       </AGroup>
 
       <AGroup>
         <AnAccountRow
           icon={Hourglass}
-          says={say('screens.householdProfiles.screenTime')}
+          says={t('screens.householdProfiles.screenTime')}
           {...(screenTime.data === undefined
             ? {}
-            : { value: say(screenTime.data.rules === null ? 'common.off' : 'common.on') })}
+            : { value: t(screenTime.data.rules === null ? 'common.off' : 'common.on') })}
           onPress={() => {
             onOpen('screenTime');
           }}
         />
       </AGroup>
 
-      <AGroup title={say('screens.householdProfiles.whatNameCanWatch', { name })}>
+      <AGroup title={t('screens.householdProfiles.whatNameCanWatch', { name })}>
         {shelves.data === undefined ? (
           <View style={styles.padded}>
             {shelves.isError ? (
-              <Words tone="danger">{say('common.thatCouldNotBeRead')}</Words>
+              <Words tone="danger">{t('common.thatCouldNotBeRead')}</Words>
             ) : (
               <ASpinner colour={colours.textMuted} />
             )}
           </View>
         ) : all.length === 0 ? (
           <View style={styles.padded}>
-            <Words tone="muted">{say('common.thereAreNoLibrariesYet')}</Words>
+            <Words tone="muted">{t('common.thereAreNoLibrariesYet')}</Words>
           </View>
         ) : servers.length === 0 ? (
           own.map(rowOf)
@@ -205,7 +224,7 @@ const TheParentalControls = ({ profileId, onOpen }: TheParentalControlsProps) =>
                   <AServerHeading
                     key="here"
                     serverId={null}
-                    name={say('common.thisServer')}
+                    name={t('common.thisServer')}
                     colour={here.data?.colour ?? colours.textMuted}
                     pictureAt={here.data?.pictureAt ?? null}
                   />,
@@ -230,20 +249,20 @@ const TheParentalControls = ({ profileId, onOpen }: TheParentalControlsProps) =>
       </AGroup>
 
       {hearsMusic ? (
-        <AGroup title={say('common.music')}>
+        <AGroup title={t('common.music')}>
           {toggle(
             'hidesExplicitMusic',
-            say('screens.householdProfiles.hideExplicitSongs'),
-            say('screens.householdProfiles.songsMarkedExplicitStayHidden'),
-            say('screens.householdProfiles.hideExplicitSongsFromName', { name }),
+            t('screens.householdProfiles.hideExplicitSongs'),
+            t('screens.householdProfiles.songsMarkedExplicitStayHidden'),
+            t('screens.householdProfiles.hideExplicitSongsFromName', { name }),
           )}
         </AGroup>
       ) : null}
 
-      <AGroup title={say('screens.householdProfiles.singleTitles')}>
+      <AGroup title={t('screens.householdProfiles.singleTitles')}>
         <AnAccountRow
           icon={Ban}
-          says={say('common.blocked')}
+          says={t('common.blocked')}
           {...countOf('deny')}
           onPress={() => {
             onOpen('blocked');
@@ -251,7 +270,7 @@ const TheParentalControls = ({ profileId, onOpen }: TheParentalControlsProps) =>
         />
         <AnAccountRow
           icon={CircleCheck}
-          says={say('common.allowed')}
+          says={t('common.allowed')}
           {...countOf('allow')}
           onPress={() => {
             onOpen('allowed');
@@ -259,26 +278,51 @@ const TheParentalControls = ({ profileId, onOpen }: TheParentalControlsProps) =>
         />
       </AGroup>
 
-      <AGroup title={say('screens.householdProfiles.whatNameCanDo', { name })}>
+      <AGroup title={t('screens.householdProfiles.whatNameCanDo', { name })}>
         {toggle(
           'mayRequest',
-          say('common.requests'),
-          say('screens.householdProfiles.askForThingsToBeAdded'),
-          say('screens.householdProfiles.letNameAskForThings', { name }),
+          t('common.requests'),
+          t('screens.householdProfiles.askForThingsToBeAdded'),
+          t('screens.householdProfiles.letNameAskForThings', { name }),
         )}
         {toggle(
           'mayJoinParties',
-          say('screens.householdProfiles.watchParties'),
-          say('screens.householdProfiles.joinAWatchParty'),
-          say('screens.householdProfiles.letNameJoinWatchParties', { name }),
+          t('screens.householdProfiles.watchParties'),
+          t('screens.householdProfiles.joinAWatchParty'),
+          t('screens.householdProfiles.letNameJoinWatchParties', { name }),
         )}
         {toggle(
           'mayChangeSettings',
-          say('common.settings'),
-          say('screens.householdProfiles.changeTheirOwnSettings'),
-          say('screens.householdProfiles.letNameChangeTheirOwnSettings', { name }),
+          t('common.settings'),
+          t('screens.householdProfiles.changeTheirOwnSettings'),
+          t('screens.householdProfiles.letNameChangeTheirOwnSettings', { name }),
         )}
       </AGroup>
+
+      {!profile.isKids || plugins.data === undefined || plugins.data.length === 0 ? null : (
+        <>
+          <AGroup title={t('common.plugins')}>
+            {plugins.data.map((plugin) => (
+              <AControlRow
+                key={plugin.id}
+                title={plugin.name}
+                detail={plugin.description}
+                label={t('screens.householdProfiles.letNameUsePlugin', {
+                  name,
+                  plugin: plugin.name,
+                })}
+                isOn={allowing?.id === plugin.id ? allowing.isAllowed : plugin.isAllowed}
+                onToggle={(isOn) => {
+                  allow(plugin.id, isOn);
+                }}
+              />
+            ))}
+          </AGroup>
+          <Words size="small" tone="muted">
+            {t('screens.householdProfiles.theseSayTheySuitChildren', { name })}
+          </Words>
+        </>
+      )}
 
       {problem === null ? null : <Words tone="danger">{problem}</Words>}
 

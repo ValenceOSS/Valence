@@ -8,7 +8,7 @@ import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { Field } from '@ValenceLabs/core/components/Field/Field';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import type { PartyPasswordDialogProps } from './PartyPasswordDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks for the password on a party somebody has been invited to.
@@ -36,7 +36,7 @@ const PartyPasswordDialog = ({ isOpen, wasWrong, onJoin, onClose }: PartyPasswor
 
   return (
     <Dialog
-      label={say('common.partyPasswordDialog.watchPartyPassword')}
+      label={t('common.partyPasswordDialog.watchPartyPassword')}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -46,18 +46,16 @@ const PartyPasswordDialog = ({ isOpen, wasWrong, onJoin, onClose }: PartyPasswor
       focusFirst
     >
       <DialogHeader>
-        <DialogTitle>{say('common.partyPasswordDialog.thisWatchPartyHasAPassword')}</DialogTitle>
+        <DialogTitle>{t('common.partyPasswordDialog.thisWatchPartyHasAPassword')}</DialogTitle>
         <DialogSubtitle>
-          {say('common.partyPasswordDialog.whoeverInvitedYouSetOneAsk')}
+          {t('common.partyPasswordDialog.whoeverInvitedYouSetOneAsk')}
         </DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         <Field
-          label={say('common.password')}
-          {...(wasWrong
-            ? { error: say('common.partyPasswordDialog.thatIsNotThePasswordFor') }
-            : {})}
+          label={t('common.password')}
+          {...(wasWrong ? { error: t('common.partyPasswordDialog.thatIsNotThePasswordFor') } : {})}
         >
           <Input
             type="password"
@@ -74,9 +72,9 @@ const PartyPasswordDialog = ({ isOpen, wasWrong, onJoin, onClose }: PartyPasswor
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: say('common.notNow'), onChoose: onClose }}
+        dismiss={{ label: t('common.notNow'), onChoose: onClose }}
         confirm={{
-          label: say('common.partyPasswordDialog.join'),
+          label: t('common.partyPasswordDialog.join'),
           onChoose: join,
           disabled: password.length === 0,
         }}

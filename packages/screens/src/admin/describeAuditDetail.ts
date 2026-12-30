@@ -3,70 +3,71 @@ import { describePermission } from '@ValenceClient/admin/describePermission';
 import { describeWords } from '@ValenceClient/admin/describeWords';
 import { PermissionSchema } from '@ValenceContracts/schemas/Permission';
 import type { AuditEntry } from '@ValenceContracts/schemas/Audit';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const NAMED_SETTINGS: Readonly<Record<string, string>> = {
-  catalogueApiKey: say('screens.adminArea.settingsPanel.catalogueKey'),
-  audioDbKey: say('screens.adminArea.settingsPanel.theAudioDBKey'),
-  omdbKey: say('screens.adminArea.settingsPanel.oMDbKey'),
-  fanartKey: say('screens.adminArea.onlineServicesCard.fanartTv'),
-  hardwareAccel: say('screens.adminArea.settingsPanel.hardwareAcceleration'),
-  spreadAcrossDevices: say('screens.adminArea.devicePlacement.useMoreThanOne'),
-  hardwareDevices: say('screens.adminArea.graphicsDevices'),
-  whenDevicesFull: say('screens.adminArea.devicePlacement.whenEveryDeviceIsFull'),
-  previewQuality: say('screens.adminArea.settingsPanel.previewQuality'),
-  usesKeyframeThumbnails: say('screens.adminArea.settingsPanel.fastThumbnails'),
-  certificationRegion: say('screens.adminArea.settingsPanel.ageCertificates'),
-  showsProfilesBeforeSignIn: say('screens.adminArea.settingsPanel.showWhoLivesHere'),
-  allowedApps: say('screens.adminArea.settingsPanel.appsThatCanSignIn'),
-  fetchesCatalogueTrailers: say('screens.adminArea.settingsPanel.fetchTrailersFromTheCatalogue'),
-  playsCatalogueTrailers: say('screens.adminArea.settingsPanel.playTrailersBehindTitlesToRequest'),
-  usesShortSegments: say('screens.adminArea.settingsPanel.shortSegments'),
-  playsEpisodesGapless: say('screens.adminArea.settingsPanel.gaplessEpisodes'),
-  fetchesMusicDetails: say('screens.adminArea.settingsPanel.fetchMusicDetailsFromTheWeb'),
-  findsFaces: say('screens.adminArea.onScreenCard.findTheCast'),
-  findsSongs: say('screens.adminArea.onScreenCard.findSongs'),
-  controlsConnectedApps: say('screens.adminArea.arrAppsPanel.connectedApps'),
-  roundness: say('screens.adminArea.settingsPanel.roundness'),
-  language: say('screens.adminArea.settingsPanel.serverLanguage'),
-  hiddenAlerts: say('screens.adminArea.adminSections.alerts'),
-  keepsDownloadsForDays: say('screens.adminArea.settingsPanel.preparedDownloads'),
-  wayInMessage: say('screens.adminArea.wayInMessageRow.messageOnTheWayIn'),
-  telemetryEnabled: say('common.shareAnonymousUsageStatistics'),
-  usesPushRelay: say('screens.adminArea.phoneNotificationsRow.phoneNotifications'),
-  telemetryInstallId: say('screens.adminArea.telemetryPreviewDialog.installId'),
-  email: say('common.email'),
-  subtitles: say('common.subtitles'),
-  preTranscoding: say('common.preTranscoding'),
-  brand: say('screens.adminArea.brandCard.yourOwnBrand'),
-  logo: say('screens.adminArea.artworkPicker.logo'),
-  announcement: say('screens.announcementBanner.announcement'),
-  splashscreen: say('screens.adminArea.settingsPanel.pictureBehindTheWayIn'),
-  preRoll: say('screens.adminArea.preRollCard.preRoll'),
-  storage: say('screens.adminArea.storage'),
+  catalogueApiKey: t('screens.adminArea.settingsPanel.catalogueKey'),
+  audioDbKey: t('screens.adminArea.settingsPanel.theAudioDBKey'),
+  omdbKey: t('screens.adminArea.settingsPanel.oMDbKey'),
+  fanartKey: t('screens.adminArea.onlineServicesCard.fanartTv'),
+  klipyKey: t('screens.adminArea.onlineServicesCard.klipy'),
+  hardwareAccel: t('screens.adminArea.settingsPanel.hardwareAcceleration'),
+  spreadAcrossDevices: t('screens.adminArea.devicePlacement.useMoreThanOne'),
+  hardwareDevices: t('screens.adminArea.graphicsDevices'),
+  whenDevicesFull: t('screens.adminArea.devicePlacement.whenEveryDeviceIsFull'),
+  previewQuality: t('screens.adminArea.settingsPanel.previewQuality'),
+  usesKeyframeThumbnails: t('screens.adminArea.settingsPanel.fastThumbnails'),
+  certificationRegion: t('screens.adminArea.settingsPanel.ageCertificates'),
+  showsProfilesBeforeSignIn: t('screens.adminArea.settingsPanel.showWhoLivesHere'),
+  allowedApps: t('screens.adminArea.settingsPanel.appsThatCanSignIn'),
+  fetchesCatalogueTrailers: t('screens.adminArea.settingsPanel.fetchTrailersFromTheCatalogue'),
+  playsCatalogueTrailers: t('screens.adminArea.settingsPanel.playTrailersBehindTitlesToRequest'),
+  usesShortSegments: t('screens.adminArea.settingsPanel.shortSegments'),
+  playsEpisodesGapless: t('screens.adminArea.settingsPanel.gaplessEpisodes'),
+  fetchesMusicDetails: t('screens.adminArea.settingsPanel.fetchMusicDetailsFromTheWeb'),
+  findsFaces: t('screens.adminArea.onScreenCard.findTheCast'),
+  findsSongs: t('screens.adminArea.onScreenCard.findSongs'),
+  controlsConnectedApps: t('screens.adminArea.arrAppsPanel.connectedApps'),
+  roundness: t('screens.adminArea.settingsPanel.roundness'),
+  language: t('screens.adminArea.settingsPanel.serverLanguage'),
+  hiddenAlerts: t('screens.adminArea.adminSections.alerts'),
+  keepsDownloadsForDays: t('screens.adminArea.settingsPanel.preparedDownloads'),
+  wayInMessage: t('screens.adminArea.wayInMessageRow.messageOnTheWayIn'),
+  telemetryEnabled: t('common.shareAnonymousUsageStatistics'),
+  usesPushRelay: t('screens.adminArea.phoneNotificationsRow.phoneNotifications'),
+  telemetryInstallId: t('screens.adminArea.telemetryPreviewDialog.installId'),
+  email: t('common.email'),
+  subtitles: t('common.subtitles'),
+  preTranscoding: t('common.preTranscoding'),
+  brand: t('screens.adminArea.brandCard.yourOwnBrand'),
+  logo: t('screens.adminArea.artworkPicker.logo'),
+  announcement: t('screens.announcementBanner.announcement'),
+  splashscreen: t('screens.adminArea.settingsPanel.pictureBehindTheWayIn'),
+  chapters: t('screens.adminArea.chapterTitles.chapterTitles'),
+  preRoll: t('screens.adminArea.preRollCard.preRoll'),
+  storage: t('screens.adminArea.storage'),
 };
 
 const NAMED_FIELDS: Readonly<Record<string, string>> = {
-  name: say('common.name'),
-  username: say('common.username'),
-  email: say('common.email'),
-  discordId: say('screens.adminArea.webhookFields.discord'),
-  libraries: say('common.libraries'),
+  name: t('common.name'),
+  username: t('common.username'),
+  email: t('common.email'),
+  discordId: t('screens.adminArea.webhookFields.discord'),
+  libraries: t('common.libraries'),
 };
 
 const NAMED_ARTWORK: Readonly<Record<string, string>> = {
-  poster: say('screens.adminArea.artworkPicker.poster'),
-  backdrop: say('screens.adminArea.artworkPicker.backdrop'),
-  logo: say('screens.adminArea.artworkPicker.logo'),
+  poster: t('screens.adminArea.artworkPicker.poster'),
+  backdrop: t('screens.adminArea.artworkPicker.backdrop'),
+  logo: t('screens.adminArea.artworkPicker.logo'),
 };
 
 const WAYS_IN: Readonly<Record<string, string>> = {
-  password: say('screens.admin.describeAuditDetail.withAPassword'),
-  passkey: say('screens.admin.describeAuditDetail.withAPasskey'),
-  twoFactor: say('screens.admin.describeAuditDetail.withATwoFactorCode'),
-  deviceCode: say('screens.admin.describeAuditDetail.withACodeFromAnotherDevice'),
-  link: say('screens.admin.describeAuditDetail.withASignInLink'),
+  password: t('screens.admin.describeAuditDetail.withAPassword'),
+  passkey: t('screens.admin.describeAuditDetail.withAPasskey'),
+  twoFactor: t('screens.admin.describeAuditDetail.withATwoFactorCode'),
+  deviceCode: t('screens.admin.describeAuditDetail.withACodeFromAnotherDevice'),
+  link: t('screens.admin.describeAuditDetail.withASignInLink'),
 };
 
 const LISTED = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
@@ -99,12 +100,12 @@ const describeOverride = (permission: string, effect: string | undefined): strin
   const named = known.success ? describePermission(known.data) : describeWords(permission);
 
   if (effect === 'allow') {
-    return say('screens.admin.describeAuditDetail.permissionAllowed', { permission: named });
+    return t('screens.admin.describeAuditDetail.permissionAllowed', { permission: named });
   }
 
   return effect === 'deny'
-    ? say('screens.admin.describeAuditDetail.permissionRefused', { permission: named })
-    : say('screens.admin.describeAuditDetail.permissionFromRoles', { permission: named });
+    ? t('screens.admin.describeAuditDetail.permissionRefused', { permission: named })
+    : t('screens.admin.describeAuditDetail.permissionFromRoles', { permission: named });
 };
 
 /**
@@ -130,7 +131,7 @@ const describeAuditDetail = (
   }
 
   if (Number.isInteger(attempts) && attempts > 1) {
-    said.push(sayCount('screens.admin.describeAuditDetail.attempts', attempts));
+    said.push(t('screens.admin.describeAuditDetail.attempts', { count: attempts }));
   }
 
   if (detail['job'] !== undefined) {
@@ -139,30 +140,30 @@ const describeAuditDetail = (
 
   if (detail['episodeTitle'] !== undefined) {
     said.push(
-      say('screens.admin.describeAuditDetail.calledTitle', { title: detail['episodeTitle'] }),
+      t('screens.admin.describeAuditDetail.calledTitle', { title: detail['episodeTitle'] }),
     );
   }
 
   if (detail['season'] !== undefined && detail['episode'] !== undefined) {
     said.push(
-      say('screens.admin.describeAuditDetail.seasonAndEpisode', {
+      t('screens.admin.describeAuditDetail.seasonAndEpisode', {
         season: detail['season'],
         episode: detail['episode'],
       }),
     );
   } else if (detail['season'] !== undefined) {
-    said.push(say('common.seasonSeasonNumber', { seasonNumber: detail['season'] }));
+    said.push(t('common.seasonSeasonNumber', { seasonNumber: detail['season'] }));
   }
 
   if (detail['year'] !== undefined) {
-    said.push(say('screens.admin.describeAuditDetail.fromYear', { year: detail['year'] }));
+    said.push(t('screens.admin.describeAuditDetail.fromYear', { year: detail['year'] }));
   }
 
   if (detail['version'] !== undefined) {
     said.push(
       entry.action.startsWith('plugin.')
         ? detail['version']
-        : say('screens.admin.describeAuditDetail.versionVersion', { version: detail['version'] }),
+        : t('screens.admin.describeAuditDetail.versionVersion', { version: detail['version'] }),
     );
   }
 
@@ -172,14 +173,14 @@ const describeAuditDetail = (
 
   if (detail['catalogueId'] !== undefined) {
     said.push(
-      say('screens.admin.describeAuditDetail.nowCatalogueEntry', { id: detail['catalogueId'] }),
+      t('screens.admin.describeAuditDetail.nowCatalogueEntry', { id: detail['catalogueId'] }),
     );
   }
 
   if (detail['to'] !== undefined) {
     said.push(
       entry.action === 'media.moved'
-        ? say('screens.admin.describeAuditDetail.toLibrary', { library: detail['to'] })
+        ? t('screens.admin.describeAuditDetail.toLibrary', { library: detail['to'] })
         : detail['to'],
     );
   }
@@ -189,12 +190,12 @@ const describeAuditDetail = (
   }
 
   if (detail['library'] !== undefined && detail['library'] !== '') {
-    said.push(say('screens.admin.describeAuditDetail.inLibrary', { library: detail['library'] }));
+    said.push(t('screens.admin.describeAuditDetail.inLibrary', { library: detail['library'] }));
   }
 
   if (detail['account'] !== undefined) {
     said.push(
-      say('screens.admin.describeAuditDetail.onTheAccountOfName', { name: detail['account'] }),
+      t('screens.admin.describeAuditDetail.onTheAccountOfName', { name: detail['account'] }),
     );
   }
 
@@ -213,35 +214,35 @@ const describeAuditDetail = (
   if (detail['enabled'] !== undefined) {
     said.push(
       detail['enabled'] === 'true'
-        ? say('screens.admin.describeAuditDetail.keyTurnedOn')
-        : say('screens.admin.describeAuditDetail.keyTurnedOff'),
+        ? t('screens.admin.describeAuditDetail.keyTurnedOn')
+        : t('screens.admin.describeAuditDetail.keyTurnedOff'),
     );
   }
 
   if (detail['host'] !== undefined && detail['host'] !== '') {
-    said.push(say('screens.admin.describeAuditDetail.sendsToHost', { host: detail['host'] }));
+    said.push(t('screens.admin.describeAuditDetail.sendsToHost', { host: detail['host'] }));
   }
 
   if (detail['watcher'] !== undefined) {
-    said.push(say('screens.admin.describeAuditDetail.watchedByName', { name: detail['watcher'] }));
+    said.push(t('screens.admin.describeAuditDetail.watchedByName', { name: detail['watcher'] }));
   }
 
   if (detail['device'] !== undefined) {
-    said.push(say('screens.admin.describeAuditDetail.onDevice', { device: detail['device'] }));
+    said.push(t('screens.admin.describeAuditDetail.onDevice', { device: detail['device'] }));
   }
 
   if (detail['force'] === 'true') {
-    said.push(say('screens.admin.describeAuditDetail.everyFileReadAgain'));
+    said.push(t('screens.admin.describeAuditDetail.everyFileReadAgain'));
   }
 
   if (detail['files'] === 'deleted') {
-    said.push(say('screens.admin.describeAuditDetail.filesDeletedToo'));
+    said.push(t('screens.admin.describeAuditDetail.filesDeletedToo'));
   } else if (Number.isInteger(files) && files > 0) {
-    said.push(sayCount('common.count.files', files));
+    said.push(t('common.count.files', { count: files }));
   }
 
   if (detail['reason'] !== undefined && detail['reason'] !== '') {
-    said.push(say('screens.admin.describeAuditDetail.becauseReason', { reason: detail['reason'] }));
+    said.push(t('screens.admin.describeAuditDetail.becauseReason', { reason: detail['reason'] }));
   }
 
   return said.filter((one) => one !== '');

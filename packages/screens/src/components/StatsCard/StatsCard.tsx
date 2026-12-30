@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import type { StatsCardProps } from './StatsCard.types';
 
 /**
@@ -11,11 +11,11 @@ import type { StatsCardProps } from './StatsCard.types';
  * @param className - Extra classes for the caller's own layout.
  */
 const StatsCard = ({ name, children, className }: StatsCardProps) => (
-  <PanelCard title={name} isCompact isFlush className={cn('min-w-0', className)}>
+  <Card look="raised" title={name} compact padding="none" className={cn('min-w-0', className)}>
     <dl className="grid flex-1 grid-cols-[auto_minmax(0,1fr)] content-start gap-x-3 gap-y-1.5 p-2.5">
       {children}
     </dl>
-  </PanelCard>
+  </Card>
 );
 
 StatsCard.displayName = 'StatsCard';

@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 import { deviceName, isDevice, modelName } from 'expo-device';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What to call this phone in the list of sessions somebody is reading.
@@ -21,10 +21,10 @@ const describeThisPhone = (): string => {
   }
 
   const name = isDevice
-    ? (deviceName ?? modelName ?? say('phone.platform.describeThisPhone.aPhone'))
-    : say('phone.platform.describeThisPhone.anEmulator');
+    ? (deviceName ?? modelName ?? t('phone.platform.describeThisPhone.aPhone'))
+    : t('phone.platform.describeThisPhone.anEmulator');
 
-  return say('phone.platform.describeThisPhone.nameOnAndroid', { name });
+  return t('phone.platform.describeThisPhone.nameOnAndroid', { name });
 };
 
 export { describeThisPhone };

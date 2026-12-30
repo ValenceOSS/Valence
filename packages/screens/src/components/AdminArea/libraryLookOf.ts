@@ -1,8 +1,8 @@
 import { Book as BookIcon } from '@keyline-icons/react/fill';
 import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
-import { say } from '@ValenceI18n/say';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import { t } from '@ValenceI18n/t';
 
 /**
  * How a library is drawn — its icon and the colour it is known by — from its kind, except that a
@@ -15,8 +15,8 @@ import { say } from '@ValenceI18n/say';
 const libraryLookOf = (
   kind: LibraryKind,
   flavour: string | null | undefined,
-): { label: string; icon: IconGlyph; colour: string } =>
-  kind === 'books' && flavour === say('screens.addLibraryDialog.libraryPresets.manga')
+): { label: string; icon: Glyph; colour: string } =>
+  kind === 'books' && flavour === t('screens.addLibraryDialog.libraryPresets.manga')
     ? { label: flavour, icon: BookIcon, colour: 'var(--color-outbound)' }
     : LIBRARY_KIND_NAMES[kind];
 

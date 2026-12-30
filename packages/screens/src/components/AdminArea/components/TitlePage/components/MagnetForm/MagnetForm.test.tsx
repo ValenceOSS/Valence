@@ -2,7 +2,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { aMediaRequest } from '@ValenceClient/testing/aMediaRequest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { MagnetForm } from './MagnetForm';
 
@@ -71,7 +71,7 @@ describe('MagnetForm', () => {
   it('says what is wrong with a link, and why the title would not take it', async () => {
     pickMediaRelease.mockResolvedValue({
       value: null,
-      refusal: sayVerbatim('It holds no episode this title is waiting for'),
+      refusal: verbatimMessage('It holds no episode this title is waiting for'),
     });
 
     const user = await pasting('https://animetracker.example/view/1');

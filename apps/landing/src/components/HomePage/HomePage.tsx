@@ -10,12 +10,13 @@ import { LandingLink } from '@ValenceLanding/components/LandingLink/LandingLink'
 import { HomeNav } from '@ValenceLanding/components/HomePage/components/HomeNav/HomeNav';
 import { HomeIntro } from '@ValenceLanding/components/HomePage/components/HomeIntro/HomeIntro';
 import { DitherGradient } from '@ValenceUI/DitherGradient';
+import { useMatchesMedia } from '@ValenceUI/useMatchesMedia';
 import { DITHER_STOPS } from '@ValenceUI/DitherGradient/DITHER_STOPS';
 
 const HERO_STOPS = DITHER_STOPS.toReversed();
 
 /**
- * getvalence.app itself: one card across the top, filled with slowly drifting dithered blues
+ * getvalence.app itself: one card across the top, filled with dithered blues, drifting slowly but held still on a touch screen,
  * running light at its top centre to dark at its edges and foot, with what Valence is centred near
  * its top and the Mac app beneath it between two phones, all running off the card's foot. It all rises in as the page
  * opens. A slowly drifting row of what it is built with follows, then what it does, one kind at a time beside its picture, then a way to download the
@@ -23,12 +24,20 @@ const HERO_STOPS = DITHER_STOPS.toReversed();
  * servers, then a short call to get started, and the footer closes the page.
  */
 const HomePage = () => {
+  const isCoarse = !useMatchesMedia('(pointer: fine)');
+
   return (
     <>
       <HomeNav isShown />
       <div className="flex flex-col bg-[var(--home-back)]">
         <div className="relative flex flex-col items-center overflow-hidden bg-[var(--home-card)] pt-[clamp(9.5rem,11vw,11rem)]">
-          <DitherGradient isShown isFromTop stops={HERO_STOPS} className="absolute inset-0" />
+          <DitherGradient
+            isShown
+            isFromTop
+            isFrozen={isCoarse}
+            stops={HERO_STOPS}
+            className="absolute inset-0"
+          />
           <div className="relative">
             <HomeIntro isShown />
           </div>

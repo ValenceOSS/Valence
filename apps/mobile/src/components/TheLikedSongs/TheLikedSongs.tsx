@@ -13,11 +13,10 @@ import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHer
 import { coverAlbumsOf } from '@ValenceClient/music/coverAlbumsOf';
 import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
 import type { TheLikedSongsProps } from './TheLikedSongs.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
-const SOURCE = { kind: 'liked' as const, id: null, name: say('common.likedSongs') };
+const SOURCE = { kind: 'liked' as const, id: null, name: t('common.likedSongs') };
 
 /**
  * Every song this profile has liked, newest first, as the web's liked songs page draws them, with a
@@ -52,7 +51,7 @@ const TheLikedSongs = ({ onAlbum, onArtist, onPlaylist, onBack }: TheLikedSongsP
       {...(onPlaylist === undefined ? {} : { onPlaylist })}
       drawnIn={(rows: ScreenRows) => (
         <AMusicScreen
-          title={say('common.likedSongs')}
+          title={t('common.likedSongs')}
           artwork={null}
           albumIds={covers}
           standIn={Heart}
@@ -60,8 +59,8 @@ const TheLikedSongs = ({ onAlbum, onArtist, onPlaylist, onBack }: TheLikedSongsP
           rows={rows}
         >
           <AMusicHead
-            kind={say('common.playlist')}
-            detail={sayCount('common.count.songs', tracks.length)}
+            kind={t('common.playlist')}
+            detail={t('common.count.songs', { count: tracks.length })}
             canPlay={tracks.length > 0}
             onPlay={() => {
               player.play(tracks, 0, { source: SOURCE });
@@ -78,7 +77,7 @@ const TheLikedSongs = ({ onAlbum, onArtist, onPlaylist, onBack }: TheLikedSongsP
                 isRound
                 kind="liked"
                 id="liked"
-                title={say('common.likedSongs')}
+                title={t('common.likedSongs')}
                 tracks={tracks}
                 toKeep={(quality) => ({ kind: 'liked', tracks, quality })}
               />
@@ -88,8 +87,8 @@ const TheLikedSongs = ({ onAlbum, onArtist, onPlaylist, onBack }: TheLikedSongsP
           {tracks.length === 0 ? (
             <ANothingHere
               of={Heart}
-              title={say('phone.theLikedSongs.noLikedSongsYet')}
-              detail={say('phone.theLikedSongs.songsYouLikeWillBeHere')}
+              title={t('phone.theLikedSongs.noLikedSongsYet')}
+              detail={t('phone.theLikedSongs.songsYouLikeWillBeHere')}
             />
           ) : null}
         </AMusicScreen>

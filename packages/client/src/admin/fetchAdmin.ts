@@ -9,7 +9,8 @@ import {
   BookListeningSessionSchema,
   ReadingSessionSchema,
 } from '@ValenceContracts/schemas/BookRemote';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
+import { t } from '@ValenceI18n/t';
 import { RoundnessSchema } from '@ValenceContracts/schemas/Roundness';
 import type { Roundness } from '@ValenceContracts/schemas/Roundness';
 import { SpokenLanguageSchema } from '@ValenceContracts/schemas/SpokenLanguage';
@@ -41,7 +42,6 @@ import { getRealtimeClient } from '@ValenceClient/realtime/getRealtimeClient';
 import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClient';
 import type { ScanJob } from '@ValenceClient/library/fetchLibrary';
 import type { LibraryPart } from '@ValenceContracts/schemas/LibraryPart';
-import { say } from '@ValenceI18n/say';
 import { AllowedAppsSchema } from '@ValenceContracts/schemas/AllowedApps';
 import type { AllowedApps } from '@ValenceContracts/schemas/AllowedApps';
 import { ToneMappingSchema } from '@ValenceContracts/schemas/ToneMapping';
@@ -67,6 +67,7 @@ const AdminOverviewSchema = z.object({
     hasAudioDbKey: z.boolean().default(false),
     hasOmdbKey: z.boolean().default(false),
     hasFanartKey: z.boolean().default(false),
+    hasKlipyKey: z.boolean().optional(),
     hasLastFmKey: z.boolean().optional(),
     musicBrainz: MusicBrainzServerSchema.optional(),
     musicBrainzIsReachable: z.boolean().nullable().optional(),
@@ -146,10 +147,10 @@ const AdminOverviewSchema = z.object({
         .array(
           z.object({
             kind: z.string(),
-            label: SaidSchema,
+            label: MessageSchema,
             failures: z.number(),
             everSucceeded: z.boolean(),
-            reason: SaidSchema,
+            reason: MessageSchema,
           }),
         )
         .default([]),
@@ -301,8 +302,8 @@ const ActiveSessionSchema = z.object({
   guestOf: z.string().nullable().default(null),
   fromServer: z.string().nullable().default(null),
   deviceLabel: z.string(),
-  device: SaidSchema.nullable().default(null),
-  client: SaidSchema.nullable().default(null),
+  device: MessageSchema.nullable().default(null),
+  client: MessageSchema.nullable().default(null),
   identity: DeviceIdentitySchema.nullable().catch(null).default(null),
   userAgent: z.string().nullable().default(null),
   clientKind: ClientKindSchema.default('browser'),
@@ -345,9 +346,9 @@ const ActiveSessionSchema = z.object({
 
 const JobDefinitionSchema = z.object({
   kind: z.string(),
-  label: SaidSchema,
+  label: MessageSchema,
   group: JobGroupSchema,
-  description: SaidSchema,
+  description: MessageSchema,
   needsLibrary: z.boolean(),
   destructive: z.boolean(),
   takesParts: z.boolean(),
@@ -409,7 +410,7 @@ const RunningScansSchema = z.object({
       jobId: z.string(),
       kind: z.string(),
       libraryId: z.string().nullable(),
-      phase: SaidSchema.nullable(),
+      phase: MessageSchema.nullable(),
       processed: z.number().nullable(),
       total: z.number().nullable(),
       item: z.string().nullable().default(null),
@@ -1303,7 +1304,7 @@ const saveSplashscreen = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: say('common.theServerCouldNotBeReached') };
+    return { problem: t('common.theServerCouldNotBeReached') };
   }
 
   const answer = SplashscreenAnswerSchema.safeParse(await response.json().catch(() => null));
@@ -1316,7 +1317,7 @@ const saveSplashscreen = async (
     problem:
       answer.success && 'error' in answer.data
         ? answer.data.error
-        : say('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
   };
 };
 

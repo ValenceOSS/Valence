@@ -1,22 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { menuGroupsOf } from '@ValenceUI/menuGroupsOf';
+import { hasRequestFailed } from '@ValenceContracts/functions/hasRequestFailed';
 import { librariesByPlace } from '@ValenceClient/library/librariesByPlace';
 import { linkingQueries } from '@ValenceClient/query/linkingQueries';
-import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
+import {
+  ArrowDownWideNarrow as ArrowDownWideNarrowIcon,
+  Search as SearchIcon,
+} from '@keyline-icons/react';
 import {
   Eye as EyeFilledIcon,
   Plus as PlusFilledIcon,
   Search as SearchFilledIcon,
 } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { Spinner } from '@ValenceUI/Spinner';
-import { ScopedField } from '@ValenceUI/ScopedField';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { LibraryPlaceSelect } from '@ValenceScreens/components/LibraryPlaceSelect/LibraryPlaceSelect';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useLookAgainWhenShown } from '@ValenceClient/query/useLookAgainWhenShown';
 import { freshnessOf } from '@ValenceClient/query/freshnessOf';
@@ -27,7 +32,8 @@ import { catalogueTabsOf } from '@ValenceClient/requests/catalogueTabsOf';
 import { LIBRARY_KIND_OF_TAB } from '@ValenceClient/requests/LIBRARY_KIND_OF_TAB';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { GridSizeChooser } from '@ValenceScreens/components/GridSizeChooser/GridSizeChooser';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { FreshnessNote } from '@ValenceScreens/components/FreshnessNote/FreshnessNote';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
 import { readGridSize, saveGridSize } from '@ValenceScreens/library/gridSizePreference';
 import { AskForMediaDialog } from '@ValenceScreens/components/AdminArea/components/AskForMediaDialog/AskForMediaDialog';
@@ -40,24 +46,23 @@ import type { CatalogueTab, TitleStatus } from '@ValenceContracts/schemas/AdminC
 import type { CatalogueKind, CatalogueSort } from '@ValenceClient/requests/CatalogueView.types';
 import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
 import type { CataloguePanelProps } from './CataloguePanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
-import { sayCount } from '@ValenceI18n/sayCount';
 
 const TAB_NAMES: Readonly<Record<CatalogueTab, string>> = {
-  films: say('common.films'),
-  shows: say('common.shows'),
-  anime: say('common.anime'),
-  music: say('common.music'),
-  books: say('common.books'),
+  films: t('common.films'),
+  shows: t('common.shows'),
+  anime: t('common.anime'),
+  music: t('common.music'),
+  books: t('common.books'),
 };
 
 const PLACEHOLDERS: Readonly<Record<CatalogueTab, string>> = {
-  films: say('screens.adminArea.cataloguePanel.findAFilm'),
-  shows: say('screens.adminArea.cataloguePanel.findAShow'),
-  anime: say('screens.adminArea.cataloguePanel.findAnAnime'),
-  music: say('screens.adminArea.cataloguePanel.findAnArtistOrAlbum'),
-  books: say('screens.adminArea.cataloguePanel.findABookOrAuthor'),
+  films: t('screens.adminArea.cataloguePanel.findAFilm'),
+  shows: t('screens.adminArea.cataloguePanel.findAShow'),
+  anime: t('screens.adminArea.cataloguePanel.findAnAnime'),
+  music: t('screens.adminArea.cataloguePanel.findAnArtistOrAlbum'),
+  books: t('screens.adminArea.cataloguePanel.findABookOrAuthor'),
 };
 
 const KINDS: Readonly<
@@ -67,20 +72,20 @@ const KINDS: Readonly<
   shows: null,
   anime: null,
   music: [
-    { id: 'all', label: say('common.all') },
-    { id: 'artist', label: say('common.artists') },
-    { id: 'album', label: say('common.albums') },
+    { id: 'all', label: t('common.all') },
+    { id: 'artist', label: t('common.artists') },
+    { id: 'album', label: t('common.albums') },
   ],
   books: [
-    { id: 'all', label: say('common.all') },
-    { id: 'ebook', label: say('screens.adminArea.cataloguePanel.ebooks') },
-    { id: 'audiobook', label: say('screens.adminArea.cataloguePanel.audiobooks') },
+    { id: 'all', label: t('common.all') },
+    { id: 'ebook', label: t('screens.adminArea.cataloguePanel.ebooks') },
+    { id: 'audiobook', label: t('screens.adminArea.cataloguePanel.audiobooks') },
   ],
 };
 
 const SORTS: readonly { id: CatalogueSort; label: string }[] = [
-  { id: 'recent', label: say('common.recentlyAdded') },
-  { id: 'title', label: say('common.title') },
+  { id: 'recent', label: t('common.recentlyAdded') },
+  { id: 'title', label: t('common.title') },
 ];
 
 /**
@@ -90,13 +95,6 @@ const SORTS: readonly { id: CatalogueSort; label: string }[] = [
  * @param text - The choice in force.
  * @returns The trigger's contents.
  */
-const fieldTrigger = (text: string) => (
-  <>
-    <span>{text}</span>
-    <Icon of={ChevronDownIcon} size={14} className="valence-chevron shrink-0" />
-  </>
-);
-
 /**
  * Admin › Requests › Catalogue: every title the libraries hold and every title asked for, one kind
  * of library at a time, chosen beside the sort, as posters with a bar under each saying where it
@@ -196,9 +194,7 @@ const CataloguePanel = ({
   });
   const counts = countTitleStatuses(inTab);
   const failedRequests = new Set<string | null>(
-    (requests.data ?? [])
-      .filter((request) => request.state === 'failed')
-      .map((request) => request.id),
+    (requests.data ?? []).filter(hasRequestFailed).map((request) => request.id),
   );
   const chosenRequests = (requests.data ?? []).filter((request) =>
     shown.some((entry) => chosen.has(entry.key) && entry.requestId === request.id),
@@ -228,17 +224,17 @@ const CataloguePanel = ({
     )
       .then(({ value, refusal }) => {
         if (value === null) {
-          notify.failed(refusal?.message ?? say('screens.adminArea.cataloguePanel.couldNotDecide'));
+          failed(refusal?.message ?? t('screens.adminArea.cataloguePanel.couldNotDecide'));
 
           return;
         }
 
-        notify.worked(
-          sayCount(
+        worked(
+          t(
             decision === 'approve'
               ? 'screens.adminArea.cataloguePanel.countApproved'
               : 'screens.adminArea.cataloguePanel.countDeclined',
-            value.decided.length,
+            { count: value.decided.length },
           ),
         );
         setChosen(new Set());
@@ -256,17 +252,17 @@ const CataloguePanel = ({
     void searchMissing()
       .then(({ value, refusal }) => {
         if (value === null) {
-          notify.failed(
-            refusal?.message ?? say('screens.adminArea.cataloguePanel.theSearchCouldNotStart'),
-          );
+          failed(refusal?.message ?? t('screens.adminArea.cataloguePanel.theSearchCouldNotStart'));
 
           return;
         }
 
-        notify.worked(
+        worked(
           value.searched === 0
-            ? say('screens.adminArea.cataloguePanel.nothingIsMissing')
-            : sayCount('screens.adminArea.cataloguePanel.searchingAgainForCount', value.searched),
+            ? t('screens.adminArea.cataloguePanel.nothingIsMissing')
+            : t('screens.adminArea.cataloguePanel.searchingAgainForCount', {
+                count: value.searched,
+              }),
         );
       })
       .then(reread)
@@ -296,18 +292,20 @@ const CataloguePanel = ({
   const kinds = KINDS[tab];
 
   return (
-    <PanelCard
-      title={say('common.catalogue')}
-      freshness={freshnessOf([catalogue], isLookingAgain)}
+    <Card
+      title={t('common.catalogue')}
       actions={
         <>
-          <ConfirmDialog
-            isOpen={isConfirmingSearch}
-            title={say('screens.adminArea.cataloguePanel.searchForEverythingMissing')}
-            detail={say('screens.adminArea.cataloguePanel.searchForEverythingMissingDetail')}
-            confirmLabel={say('common.search')}
-            onClose={() => {
-              setIsConfirmingSearch(false);
+          <FreshnessNote {...freshnessOf([catalogue], isLookingAgain)} />
+          <AlertDialog
+            open={isConfirmingSearch}
+            title={t('screens.adminArea.cataloguePanel.searchForEverythingMissing')}
+            detail={t('screens.adminArea.cataloguePanel.searchForEverythingMissingDetail')}
+            confirmLabel={t('common.search')}
+            onOpenChange={(open) => {
+              if (!open) {
+                setIsConfirmingSearch(false);
+              }
             }}
             onConfirm={() => {
               setIsConfirmingSearch(false);
@@ -322,7 +320,7 @@ const CataloguePanel = ({
               setIsConfirmingSearch(true);
             }}
           >
-            {say('screens.adminArea.cataloguePanel.searchAllMissing')}
+            {t('screens.adminArea.cataloguePanel.searchAllMissing')}
           </PanelCardAction>
 
           <PanelCardAction
@@ -331,7 +329,7 @@ const CataloguePanel = ({
               setIsFollowingAll(true);
             }}
           >
-            {say('screens.adminArea.cataloguePanel.followAll')}
+            {t('screens.adminArea.cataloguePanel.followAll')}
           </PanelCardAction>
 
           <PanelCardAction
@@ -340,7 +338,7 @@ const CataloguePanel = ({
               setIsAdding(true);
             }}
           >
-            {say('screens.adminArea.cataloguePanel.addATitle')}
+            {t('screens.adminArea.cataloguePanel.addATitle')}
           </PanelCardAction>
         </>
       }
@@ -383,77 +381,87 @@ const CataloguePanel = ({
       />
 
       <div className="flex flex-col gap-4">
-        <div className="sticky top-[calc(var(--valence-window-bar,0px)+var(--admin-chrome,0px))] z-20 -mx-4 -mt-4 flex flex-col gap-3 rounded-t-xl bg-[var(--card-face)] px-4 pb-3 pt-4">
+        <div className="sticky top-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,0px))] z-20 -mx-4 -mt-4 flex flex-col gap-3 rounded-t-xl bg-[var(--card-face)] px-4 pb-3 pt-4">
           <div className="flex flex-wrap items-center gap-2">
-            <ScopedField
-              label={say('common.findATitle')}
-              isLabelHidden
-              value={query}
-              onValueChange={setQuery}
-              placeholder={PLACEHOLDERS[tab]}
-              choices={
-                tabs.length < 2
-                  ? []
-                  : [
-                      {
-                        label: say('screens.adminArea.cataloguePanel.kindsOfLibrary'),
-                        options: tabs.map((id) => {
-                          const failed = new Set(
-                            (catalogue.data ?? [])
-                              .filter((entry) => entry.tab === id && entry.requestId !== null)
-                              .map((entry) => entry.requestId)
-                              .filter((requestId) => failedRequests.has(requestId)),
-                          ).size;
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+              <Input
+                size="sm"
+                icon={SearchIcon}
+                type="search"
+                aria-label={t('common.findATitle')}
+                value={query}
+                onValueChange={setQuery}
+                placeholder={PLACEHOLDERS[tab]}
+                className="min-w-56 flex-1"
+              />
+              {tabs.length < 2 ? null : (
+                <Select
+                  size="sm"
+                  aria-label={t('screens.adminArea.cataloguePanel.kindsOfLibrary')}
+                  className="w-44 flex-none"
+                  value={tab}
+                  onValueChange={(next) => {
+                    if (next !== null) {
+                      ((next) => {
+                        const found = tabs.find((one) => one === next);
 
-                          return {
-                            id,
-                            label:
-                              failed === 0
-                                ? TAB_NAMES[id]
-                                : sayCount(
-                                    'screens.adminArea.cataloguePanel.count.nameFailed',
-                                    failed,
-                                    {
-                                      name: TAB_NAMES[id],
-                                    },
-                                  ),
-                          };
-                        }),
-                        value: tab,
-                        onChange: (next) => {
-                          const found = tabs.find((one) => one === next);
+                        if (found !== undefined) {
+                          setKind('all');
+                          setLibraryId(null);
+                          setChosen(new Set());
+                          onTab(found);
+                        }
+                      })(next);
+                    }
+                  }}
+                >
+                  {tabs
+                    .map((id) => {
+                      const failed = new Set(
+                        (catalogue.data ?? [])
+                          .filter((entry) => entry.tab === id && entry.requestId !== null)
+                          .map((entry) => entry.requestId)
+                          .filter((requestId) => failedRequests.has(requestId)),
+                      ).size;
 
-                          if (found !== undefined) {
-                            setKind('all');
-                            setLibraryId(null);
-                            setChosen(new Set());
-                            onTab(found);
-                          }
-                        },
-                      },
-                    ]
-              }
-              className="w-full sm:w-96"
-            />
+                      return {
+                        id,
+                        label:
+                          failed === 0
+                            ? TAB_NAMES[id]
+                            : t('screens.adminArea.cataloguePanel.count.nameFailed', {
+                                name: TAB_NAMES[id],
+                                count: failed,
+                              }),
+                      };
+                    })
+                    .map((option) => (
+                      <SelectItem key={option.id} value={option.id}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                </Select>
+              )}
+            </div>
 
             <span className="flex-1" />
 
             {counts.toApprove === 0 ? null : isChoosing ? (
               <span className="flex items-center gap-2">
-                <span className="text-sm text-text-muted">
-                  {sayCount('common.count.selected', chosenRequests.length)}
+                <span className="text-sm text-muted">
+                  {t('common.count.selected', { count: chosenRequests.length })}
                 </span>
 
                 <Button
                   variant="secondary"
                   size="md"
-                  isLoading={isDeciding}
+                  loading={isDeciding}
                   disabled={chosenRequests.length === 0}
                   onClick={() => {
                     decide('approve');
                   }}
                 >
-                  {say('common.approve')}
+                  {t('common.approve')}
                 </Button>
 
                 <Button
@@ -464,7 +472,7 @@ const CataloguePanel = ({
                     setIsDeclining(true);
                   }}
                 >
-                  {say('common.refuse')}
+                  {t('common.refuse')}
                 </Button>
 
                 <Button
@@ -475,7 +483,7 @@ const CataloguePanel = ({
                     setChosen(new Set());
                   }}
                 >
-                  {say('common.done')}
+                  {t('common.done')}
                 </Button>
               </span>
             ) : (
@@ -486,84 +494,69 @@ const CataloguePanel = ({
                   setIsChoosing(true);
                 }}
               >
-                {say('screens.adminArea.cataloguePanel.chooseSeveral')}
+                {t('screens.adminArea.cataloguePanel.chooseSeveral')}
               </Button>
             )}
 
             {tabLibraries.length < 2 ? null : (
-              <OptionMenu
-                label={say('common.whichLibrary')}
-                triggerShape="field"
-                className="w-auto"
-                trigger={fieldTrigger(
-                  library?.name ?? say('screens.adminArea.cataloguePanel.allLibraries'),
-                )}
-                groups={menuGroupsOf(
-                  say('common.whichLibrary'),
-                  [
-                    { id: 'all', label: say('screens.adminArea.cataloguePanel.allLibraries') },
-                    ...librariesByPlace(tabLibraries, faces.data ?? []).map((one) => ({
-                      id: one.library.id,
-                      label: one.library.name,
-                      group: one.group,
-                    })),
-                  ],
-                  library?.id ?? 'all',
-                  (next) => {
-                    setLibraryId(next === 'all' ? null : next);
-                    setChosen(new Set());
-                  },
-                )}
+              <LibraryPlaceSelect
+                label={t('common.whichLibrary')}
+                places={librariesByPlace(tabLibraries, faces.data ?? []).map((one) => ({
+                  id: one.library.id,
+                  label: one.library.name,
+                  group: one.group,
+                }))}
+                value={library?.id ?? 'all'}
+                onValueChange={(next) => {
+                  setLibraryId(next === 'all' ? null : next);
+                  setChosen(new Set());
+                }}
+                everything={t('screens.adminArea.cataloguePanel.allLibraries')}
               />
             )}
 
             {kinds === null ? null : (
-              <OptionMenu
-                label={say('common.kind')}
-                triggerShape="field"
-                className="w-auto"
-                trigger={fieldTrigger(kinds.find((one) => one.id === kind)?.label ?? '')}
-                groups={[
-                  {
-                    name: say('common.kind'),
-                    selectedId: kind,
-                    onSelect: (next) => {
-                      const found = kinds.find((one) => one.id === next);
+              <Select
+                size="sm"
+                aria-label={t('common.kind')}
+                className="w-44 flex-none"
+                value={kind}
+                onValueChange={(next) => {
+                  const found = kinds.find((one) => one.id === next);
 
-                      if (found !== undefined) {
-                        setKind(found.id);
-                      }
-                    },
-                    options: [...kinds],
-                  },
-                ]}
-              />
+                  if (found !== undefined) {
+                    setKind(found.id);
+                  }
+                }}
+              >
+                {kinds.map((one) => (
+                  <SelectItem key={one.id} value={one.id}>
+                    {one.label}
+                  </SelectItem>
+                ))}
+              </Select>
             )}
 
-            <OptionMenu
-              label={say('screens.adminArea.cataloguePanel.sort')}
-              triggerShape="field"
-              className="w-auto"
-              trigger={fieldTrigger(
-                say('screens.adminArea.cataloguePanel.sortSort', {
-                  sort: SORTS.find((one) => one.id === sort)?.label ?? '',
-                }),
-              )}
-              groups={[
-                {
-                  name: say('screens.adminArea.cataloguePanel.sort'),
-                  selectedId: sort,
-                  onSelect: (next) => {
-                    const found = SORTS.find((one) => one.id === next);
+            <Select
+              size="sm"
+              icon={ArrowDownWideNarrowIcon}
+              aria-label={t('screens.adminArea.cataloguePanel.sort')}
+              className="w-48 flex-none"
+              value={sort}
+              onValueChange={(next) => {
+                const found = SORTS.find((one) => one.id === next);
 
-                    if (found !== undefined) {
-                      setSort(found.id);
-                    }
-                  },
-                  options: [...SORTS],
-                },
-              ]}
-            />
+                if (found !== undefined) {
+                  setSort(found.id);
+                }
+              }}
+            >
+              {SORTS.map((one) => (
+                <SelectItem key={one.id} value={one.id}>
+                  {one.label}
+                </SelectItem>
+              ))}
+            </Select>
 
             <GridSizeChooser
               value={size}
@@ -586,20 +579,22 @@ const CataloguePanel = ({
         </div>
 
         {catalogue.isLoadingError ? (
-          <CouldNotRead
-            said={say('screens.adminArea.cataloguePanel.theCatalogueCouldNotBeRead')}
-            isTryingAgain={catalogue.isFetching}
+          <ErrorState
+            tryAgainLabel={t('common.tryAgain')}
+            size="compact"
+            title={t('screens.adminArea.cataloguePanel.theCatalogueCouldNotBeRead')}
+            tryingAgain={catalogue.isFetching}
             onTryAgain={() => {
               void catalogue.refetch();
             }}
           />
         ) : catalogue.isPending ? (
-          <Spinner isCentered size="sm" label={say('screens.adminArea.cataloguePanel.reading')} />
+          <Spinner center="area" size="sm" label={t('screens.adminArea.cataloguePanel.reading')} />
         ) : shown.length === 0 ? (
-          <p className="py-16 text-center text-sm text-text-muted">
+          <p className="py-16 text-center text-sm text-muted">
             {inTab.length === 0
-              ? say('ui.dataTable.nothingHereYet')
-              : say('screens.adminArea.cataloguePanel.nothingMatches')}
+              ? t('ui.dataTable.nothingHereYet')
+              : t('screens.adminArea.cataloguePanel.nothingMatches')}
           </p>
         ) : (
           <CatalogueGrid
@@ -615,7 +610,7 @@ const CataloguePanel = ({
           />
         )}
       </div>
-    </PanelCard>
+    </Card>
   );
 };
 

@@ -1,4 +1,7 @@
+import { searchCopyOf } from '@ValenceServer/db/postgres/searchCopyOf';
+import { namesWithin } from '@ValenceServer/db/postgres/namesWithin';
 import { MUSIC_PLAYED_FROM_KINDS } from '@ValenceContracts/schemas/MusicPlayedFrom';
+import type { ProfileLook } from '@ValenceContracts/schemas/ProfileLook';
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
 import { COVER_SHAPES } from '@ValenceContracts/schemas/CoverShape';
@@ -21,7 +24,7 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
 import type { HeldAppearances, HeldSongs } from '@ValenceServer/onScreen/HeldOnScreen';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
 import type { XtreamSettings } from '@ValenceServer/live/XtreamSettings';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
@@ -242,6 +245,7 @@ const viewerProfile = pgTable(
     avatarSeed: text('avatarSeed'),
     photoPath: text('photoPath'),
     avatarLook: jsonb('avatarLook').$type<Avatar>(),
+    profileLook: jsonb('profileLook').$type<ProfileLook>(),
     askStillWatchingAfter: integer('askStillWatchingAfter').notNull().default(4),
     showsWhatIamWatching: boolean('showsWhatIamWatching').notNull().default(false),
     discordPresence: jsonb('discordPresence').$type<DiscordPresence>(),
@@ -645,7 +649,7 @@ const preparedDownload = pgTable(
     bytesPerSecond: bigint('bytesPerSecond', { mode: 'number' }),
     secondsLeft: integer('secondsLeft'),
     sizeBytes: bigint('sizeBytes', { mode: 'number' }),
-    failure: jsonb('failure').$type<Said>(),
+    failure: jsonb('failure').$type<Message>(),
     askedFromClientId: text('askedFromClientId'),
     askedAt: timestamp('askedAt').notNull().defaultNow(),
     readyAt: timestamp('readyAt'),
@@ -792,7 +796,7 @@ const jobRun = pgTable(
     startedAt: timestamp('startedAt'),
     finishedAt: timestamp('finishedAt'),
     progress: jsonb('progress'),
-    errorMessage: jsonb('errorMessage').$type<Said>(),
+    errorMessage: jsonb('errorMessage').$type<Message>(),
     createdAt: timestamp('createdAt').notNull().defaultNow(),
   },
   (table) => [
@@ -809,7 +813,7 @@ const jobRunIssue = pgTable(
       .notNull()
       .references(() => jobRun.id, { onDelete: 'cascade' }),
     path: text('path').notNull(),
-    reason: jsonb('reason').$type<Said>().notNull(),
+    reason: jsonb('reason').$type<Message>().notNull(),
     atMs: bigint('atMs', { mode: 'number' }).notNull(),
   },
   (table) => [index('job_run_issue_run_idx').on(table.jobRunId)],
@@ -1136,6 +1140,9 @@ const series = pgTable(
       .references(() => library.id, { onDelete: 'cascade' }),
     key: text('key').notNull(),
     title: text('title').notNull(),
+    searchTitle: text('searchTitle').generatedAlwaysAs(
+      searchCopyOf(sql`${sql.identifier('title')}`),
+    ),
     externalId: text('externalId'),
     anilistId: integer('anilistId'),
     malId: integer('malId'),
@@ -1176,6 +1183,9 @@ const mediaItem = pgTable(
       .references(() => library.id, { onDelete: 'cascade' }),
     path: text('path').notNull(),
     title: text('title').notNull(),
+    searchTitle: text('searchTitle').generatedAlwaysAs(
+      searchCopyOf(sql`${sql.identifier('title')}`),
+    ),
     sortTitle: text('sortTitle'),
     originalTitle: text('originalTitle'),
     year: integer('year'),
@@ -1202,6 +1212,8 @@ const mediaItem = pgTable(
     audioStreams: jsonb('audioStreams').notNull(),
     subtitleStreams: jsonb('subtitleStreams').notNull(),
     chapters: jsonb('chapters'),
+    foundChapters: jsonb('foundChapters'),
+    chapterEdits: jsonb('chapterEdits'),
     parentId: text('parentId').references((): AnyPgColumn => mediaItem.id, {
       onDelete: 'cascade',
     }),
@@ -1222,6 +1234,9 @@ const mediaItem = pgTable(
     rottenTomatoes: integer('rottenTomatoes'),
     seriesId: text('seriesId').references(() => series.id, { onDelete: 'set null' }),
     seriesTitle: text('seriesTitle'),
+    searchSeriesTitle: text('searchSeriesTitle').generatedAlwaysAs(
+      searchCopyOf(sql`${sql.identifier('seriesTitle')}`),
+    ),
     seriesSortTitle: text('seriesSortTitle'),
     certifications: jsonb('certifications'),
     contentAdvice: jsonb('contentAdvice'),
@@ -1236,6 +1251,12 @@ const mediaItem = pgTable(
     studios: jsonb('studios'),
     networks: jsonb('networks'),
     castMembers: jsonb('castMembers'),
+    searchDetails: text('searchDetails').generatedAlwaysAs(
+      searchCopyOf(sql`${sql.identifier('overview')}`, sql`${sql.identifier('tagline')}`),
+    ),
+    searchCast: text('searchCast').generatedAlwaysAs(
+      searchCopyOf(namesWithin(sql`${sql.identifier('castMembers')}`)),
+    ),
     rating: real('rating'),
     posterUrl: text('posterUrl'),
     backdropUrl: text('backdropUrl'),
@@ -1377,7 +1398,7 @@ const reencodeRequest = pgTable(
     producedBytes: bigint('producedBytes', { mode: 'number' }),
     progress: integer('progress').notNull().default(0),
     bytesPerSecond: bigint('bytesPerSecond', { mode: 'number' }),
-    failure: jsonb('failure').$type<Said>(),
+    failure: jsonb('failure').$type<Message>(),
     askedBy: text('askedBy'),
     askedAt: timestamp('askedAt').notNull().defaultNow(),
     startedAt: timestamp('startedAt'),
@@ -1412,7 +1433,7 @@ const preTranscodeRefusal = pgTable(
       .references(() => mediaItem.id, { onDelete: 'cascade' }),
     target: text('target').notNull(),
     code: text('code').notNull(),
-    detail: jsonb('detail').$type<Said>().notNull(),
+    detail: jsonb('detail').$type<Message>().notNull(),
     refusedAt: timestamp('refusedAt').notNull().defaultNow(),
   },
   (table) => [primaryKey({ columns: [table.mediaItemId, table.target] })],
@@ -1427,6 +1448,9 @@ const book = pgTable(
       .references(() => library.id, { onDelete: 'cascade' }),
     path: text('path').notNull(),
     title: text('title').notNull(),
+    searchTitle: text('searchTitle').generatedAlwaysAs(
+      searchCopyOf(sql`${sql.identifier('title')}`),
+    ),
     layout: text('layout').notNull(),
     direction: text('direction').notNull(),
     year: integer('year'),
@@ -1444,6 +1468,8 @@ const book = pgTable(
     language: text('language'),
     keptFields: jsonb('keptFields'),
     matchedChapters: jsonb('matchedChapters'),
+    foundChapters: jsonb('foundChapters'),
+    chapterEdits: jsonb('chapterEdits'),
     matchState: text('matchState', { enum: AUDIOBOOK_MATCH_STATES }),
     isAbridged: boolean('isAbridged'),
     isCorrected: boolean('isCorrected').notNull().default(false),
@@ -1585,6 +1611,7 @@ const musicArtist = pgTable(
       .notNull()
       .references(() => library.id, { onDelete: 'cascade' }),
     name: text('name').notNull(),
+    searchName: text('searchName').generatedAlwaysAs(searchCopyOf(sql`${sql.identifier('name')}`)),
     nameKey: text('nameKey').notNull(),
     sortName: text('sortName').notNull(),
     musicbrainzId: text('musicbrainzId'),
@@ -1632,6 +1659,9 @@ const musicAlbum = pgTable(
       .notNull()
       .references(() => musicArtist.id, { onDelete: 'cascade' }),
     title: text('title').notNull(),
+    searchTitle: text('searchTitle').generatedAlwaysAs(
+      searchCopyOf(sql`${sql.identifier('title')}`),
+    ),
     titleKey: text('titleKey').notNull(),
     year: integer('year'),
     genres: jsonb('genres'),
@@ -2172,8 +2202,8 @@ const notification = pgTable(
       .references(() => user.id, { onDelete: 'cascade' }),
     profileId: text('profileId').references(() => viewerProfile.id, { onDelete: 'cascade' }),
     event: text('event').notNull(),
-    title: jsonb('title').$type<Said>().notNull(),
-    body: jsonb('body').$type<Said>().notNull(),
+    title: jsonb('title').$type<Message>().notNull(),
+    body: jsonb('body').$type<Message>().notNull(),
     link: text('link'),
     picture: jsonb('picture').$type<NotificationPicture>(),
     createdAt: timestamp('createdAt').notNull().defaultNow(),
@@ -2318,7 +2348,7 @@ const pluginInstallation = pgTable('plugin_installation', {
   installedBy: text('installedBy').references(() => user.id, { onDelete: 'set null' }),
   installedAt: timestamp('installedAt').notNull().defaultNow(),
   updatedAt: timestamp('updatedAt').notNull().defaultNow(),
-  problem: jsonb('problem').$type<Said>(),
+  problem: jsonb('problem').$type<Message>(),
 });
 
 const pluginStorage = pgTable(
@@ -2463,6 +2493,20 @@ const pluginHomeRow = pgTable(
   (table) => [primaryKey({ columns: [table.pluginId, table.profileId, table.rowId] })],
 );
 
+const pluginKeptFromChild = pgTable(
+  'plugin_kept_from_child',
+  {
+    pluginId: text('pluginId')
+      .notNull()
+      .references(() => pluginInstallation.id, { onDelete: 'cascade' }),
+    profileId: text('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    turnedOffAt: timestamp('turnedOffAt').notNull().defaultNow(),
+  },
+  (table) => [primaryKey({ columns: [table.pluginId, table.profileId] })],
+);
+
 const collection = pgTable(
   'collection',
   {
@@ -2536,7 +2580,7 @@ const emailSend = pgTable(
     recipient: text('recipient').notNull(),
     idempotencyKey: text('idempotencyKey').notNull().unique(),
     state: text('state').notNull(),
-    failure: jsonb('failure').$type<Said>(),
+    failure: jsonb('failure').$type<Message>(),
     createdAt: timestamp('createdAt').notNull().defaultNow(),
   },
   (table) => [
@@ -2576,7 +2620,7 @@ const importRun = pgTable(
     options: jsonb('options').notNull().default({}),
     cursor: jsonb('cursor'),
     report: jsonb('report'),
-    failure: jsonb('failure').$type<Said>(),
+    failure: jsonb('failure').$type<Message>(),
     jobId: text('jobId'),
     createdAt: timestamp('createdAt').notNull().defaultNow(),
     startedAt: timestamp('startedAt'),
@@ -2635,7 +2679,7 @@ const liveSource = pgTable('live_source', {
   playlist: text('playlist'),
   channelCount: integer('channelCount').notNull().default(0),
   refreshedAt: timestamp('refreshedAt'),
-  problem: jsonb('problem').$type<Said>(),
+  problem: jsonb('problem').$type<Message>(),
   xtream: jsonb('xtream').$type<XtreamSettings>(),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
 });
@@ -2832,6 +2876,7 @@ export {
   pluginCredential,
   pluginProfile,
   pluginHomeRow,
+  pluginKeptFromChild,
   pluginSecret,
   accountActivity,
   watchHistory,

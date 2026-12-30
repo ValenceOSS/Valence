@@ -5,7 +5,7 @@ import { sizeOf } from './sizeOf';
 import { wordsOf } from './wordsOf';
 import { scoreOf } from './scoreOf';
 import type { ProfileForm } from './readProfileForm';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const profileFormSchema = z
   .custom<ProfileForm>(() => true)
@@ -18,7 +18,7 @@ const profileFormSchema = z
       context.addIssue({
         code: 'custom',
         path: ['name'],
-        message: say('screens.profileEditor.readProfileForm.giveTheProfileAName'),
+        message: t('screens.profileEditor.readProfileForm.giveTheProfileAName'),
       });
     }
 
@@ -26,7 +26,7 @@ const profileFormSchema = z
       context.addIssue({
         code: 'custom',
         path: ['qualities'],
-        message: say('screens.profileEditor.readProfileForm.allowAtLeastOneQuality'),
+        message: t('screens.profileEditor.readProfileForm.allowAtLeastOneQuality'),
       });
     }
 
@@ -34,7 +34,7 @@ const profileFormSchema = z
       context.addIssue({
         code: 'custom',
         path: ['formats'],
-        message: say('screens.profileEditor.readProfileForm.nameEveryFormat'),
+        message: t('screens.profileEditor.readProfileForm.nameEveryFormat'),
       });
     }
 
@@ -46,7 +46,7 @@ const profileFormSchema = z
       context.addIssue({
         code: 'custom',
         path: ['formats'],
-        message: say('screens.profileEditor.readProfileForm.giveEveryConditionAValue'),
+        message: t('screens.profileEditor.readProfileForm.giveEveryConditionAValue'),
       });
     }
 
@@ -58,7 +58,7 @@ const profileFormSchema = z
       context.addIssue({
         code: 'custom',
         path: ['formats'],
-        message: say('screens.profileEditor.readProfileForm.scoresAreWholeNumbers'),
+        message: t('screens.profileEditor.readProfileForm.scoresAreWholeNumbers'),
       });
     }
 
@@ -75,7 +75,7 @@ const profileFormSchema = z
       context.addIssue({
         code: 'custom',
         path: ['sizes'],
-        message: say('screens.profileEditor.readProfileForm.theLargestSizeHasToBe'),
+        message: t('screens.profileEditor.readProfileForm.theLargestSizeHasToBe'),
       });
     }
 
@@ -83,7 +83,7 @@ const profileFormSchema = z
       context.addIssue({
         code: 'custom',
         path: ['musicQualities'],
-        message: say('screens.profileEditor.readProfileForm.allowAtLeastOneFormat'),
+        message: t('screens.profileEditor.readProfileForm.allowAtLeastOneFormat'),
       });
     }
 
@@ -91,7 +91,7 @@ const profileFormSchema = z
       context.addIssue({
         code: 'custom',
         path: ['largestMb'],
-        message: say('screens.profileEditor.readProfileForm.aSizeIsANumberOf'),
+        message: t('screens.profileEditor.readProfileForm.aSizeIsANumberOf'),
       });
     } else if (
       isMusic &&
@@ -104,7 +104,7 @@ const profileFormSchema = z
       context.addIssue({
         code: 'custom',
         path: ['largestMb'],
-        message: say('screens.profileEditor.readProfileForm.theLargestSizeHasToBe'),
+        message: t('screens.profileEditor.readProfileForm.theLargestSizeHasToBe'),
       });
     }
   })

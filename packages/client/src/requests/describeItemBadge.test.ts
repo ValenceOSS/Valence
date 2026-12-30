@@ -1,4 +1,5 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { describeItemBadge } from './describeItemBadge';
 import type { RequestItem } from '@ValenceContracts/schemas/MediaRequest';
@@ -45,7 +46,7 @@ describe('describeItemBadge', () => {
     ).toMatchObject({ label: 'Downloading', detail: 'Show.S01E01.1080p' });
     expect(
       describeItemBadge(
-        item({ state: 'failed', problem: sayVerbatim('No release was good enough') }),
+        item({ state: 'failed', problem: verbatimMessage('No release was good enough') }),
         TODAY,
       ),
     ).toMatchObject({ label: 'Failed', tone: 'danger', detail: 'No release was good enough' });
@@ -56,5 +57,14 @@ describe('describeItemBadge', () => {
       label: 'In the library',
       tone: 'success',
     });
+  });
+
+  it('says an episode’s files are missing once it left the library', () => {
+    expect(
+      describeItemBadge(
+        item({ state: 'failed', problem: toMessage('common.noLongerInTheLibrary') }),
+        TODAY,
+      ),
+    ).toEqual({ label: 'Files missing', tone: 'ended', detail: 'No longer in the library' });
   });
 });

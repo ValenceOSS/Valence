@@ -1,4 +1,4 @@
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 
 const SETTLED = new Set<MediaRequest['state']>(['available', 'refused']);
@@ -21,7 +21,7 @@ const withLibraryGone = (
       : {
           ...request,
           state: 'failed',
-          problem: saying('server.requests.noLibraryToPutThisIn'),
+          problem: toMessage('server.requests.noLibraryToPutThisIn'),
           problemCode: null,
         },
   );

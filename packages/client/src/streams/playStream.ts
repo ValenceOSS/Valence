@@ -4,7 +4,7 @@ import { PlaybackProblemSchema } from '@ValenceContracts/schemas/PlaybackProblem
 import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
 import { StreamPlayedSchema } from '@ValenceContracts/schemas/StreamOffer';
 import type { StreamPlayed } from '@ValenceContracts/schemas/StreamOffer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type StreamPlayAnswer =
   | StreamPlayed
@@ -46,7 +46,7 @@ const playStream = async (streamId: string): Promise<StreamPlayAnswer> => {
   if (response === null) {
     return {
       kind: 'refused',
-      message: say('common.theServerCouldNotBeReached'),
+      message: t('common.theServerCouldNotBeReached'),
       problem: 'unreachable',
       isGone: false,
       isForbidden: false,
@@ -72,7 +72,7 @@ const playStream = async (streamId: string): Promise<StreamPlayAnswer> => {
     kind: 'refused',
     message: refused.success
       ? refused.data.error
-      : say('client.admin.readRefusal.thatCouldNotBeDoneTry'),
+      : t('client.admin.readRefusal.thatCouldNotBeDoneTry'),
     problem: refused.success ? (refused.data.problem ?? null) : null,
     isGone: response.status === GONE,
     isForbidden: response.status === UNAUTHORISED || response.status === FORBIDDEN,

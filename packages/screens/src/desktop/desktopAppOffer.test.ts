@@ -30,6 +30,15 @@ describe('desktopAppOffer', () => {
     expect(desktopAppOffer()).toBeNull();
   });
 
+  it('offers nothing on an Android phone asking for the desktop site', () => {
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36',
+    );
+    vi.spyOn(navigator, 'platform', 'get').mockReturnValue('Linux armv81');
+
+    expect(desktopAppOffer()).toBeNull();
+  });
+
   it('offers nothing to a client that is not a browser', () => {
     installPlatform(aFakePlatform({ thisClientKind: () => 'desktop' }));
 

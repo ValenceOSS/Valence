@@ -1,18 +1,18 @@
 import type { Browser } from '@ValenceContracts/schemas/Browser';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const BROWSER_NAMES: Readonly<Record<Browser, string>> = {
-  chrome: say('common.chrome'),
-  chromium: say('common.chromium'),
-  edge: say('common.edge'),
-  opera: say('common.opera'),
-  brave: say('common.brave'),
-  vivaldi: say('common.vivaldi'),
-  samsungInternet: say('common.samsungInternet'),
-  yandex: say('common.yandexBrowser'),
-  duckDuckGo: say('common.duckDuckGo'),
-  firefox: say('common.firefox'),
-  safari: say('common.safari'),
+  chrome: t('common.chrome'),
+  chromium: t('common.chromium'),
+  edge: t('common.edge'),
+  opera: t('common.opera'),
+  brave: t('common.brave'),
+  vivaldi: t('common.vivaldi'),
+  samsungInternet: t('common.samsungInternet'),
+  yandex: t('common.yandexBrowser'),
+  duckDuckGo: t('common.duckDuckGo'),
+  firefox: t('common.firefox'),
+  safari: t('common.safari'),
 };
 
 export { BROWSER_NAMES };

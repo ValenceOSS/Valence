@@ -49,7 +49,7 @@ describe('UpdatesPanel', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Show' }));
 
-    expect(await screen.findByText('docker compose pull')).toBeInTheDocument();
+    expect(await screen.findByDisplayValue('docker compose pull')).toBeInTheDocument();
     expect(window.localStorage.getItem('valence.updateStepsShown')).toBe('true');
   });
 
@@ -150,9 +150,9 @@ describe('UpdatesPanel', () => {
         name: 'fix: admin badges count what their pages list (#797)',
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText('An update is out')).toBeInTheDocument();
+    expect(screen.getByText('A newer dev build is out')).toBeInTheDocument();
     expect(screen.getByText('1806279')).toBeInTheDocument();
-    expect(screen.getByText('3 commits on main since this build')).toBeInTheDocument();
+    expect(screen.getByText('3 new commits in the newest dev build')).toBeInTheDocument();
     expect(screen.getByText('And 2 more commits on GitHub')).toBeInTheDocument();
     expect(screen.queryByText(/Use the dev tag/)).not.toBeInTheDocument();
 

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { ProblemCodeFieldSchema } from './ProblemCode';
 import { JudgementSchema } from './QualityProfile';
 
@@ -54,10 +54,11 @@ const IndexerSchema = z.object({
   timeoutSeconds: z.number().int().min(5).max(120),
   capabilities: IndexerCapabilitiesSchema.nullable(),
   failures: z.number().int().nonnegative(),
-  lastProblem: SaidSchema.nullable(),
+  lastProblem: MessageSchema.nullable(),
   lastProblemCode: ProblemCodeFieldSchema,
   lastFailedAt: z.string().datetime().nullable(),
-  turnedOffBecause: SaidSchema.nullable(),
+  restsUntil: z.string().datetime().nullish(),
+  turnedOffBecause: MessageSchema.nullable(),
   sourceAppId: z.string().uuid().nullable().default(null),
   sourceIndexerId: z.number().int().nullable().default(null),
   libraryIds: z.array(z.string()).default([]),
@@ -102,7 +103,7 @@ const IndexerChangeSchema = z.object({
 
 const IndexerTestSchema = z.object({
   isWorking: z.boolean(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
   capabilities: IndexerCapabilitiesSchema.nullable(),
   captcha: z.object({ image: z.string() }).nullable().default(null),
@@ -159,7 +160,7 @@ const IndexerSearchReportSchema = z.object({
   indexerName: z.string(),
   found: z.number().int().nonnegative(),
   tookMs: z.number().int().nonnegative(),
-  problem: SaidSchema.nullable(),
+  problem: MessageSchema.nullable(),
   problemCode: ProblemCodeFieldSchema,
 });
 
@@ -177,7 +178,7 @@ const IndexerHealthSchema = z.object({
     z.object({
       id: z.string().uuid(),
       name: z.string(),
-      problem: SaidSchema,
+      problem: MessageSchema,
       problemCode: ProblemCodeFieldSchema,
     }),
   ),

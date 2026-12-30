@@ -6,10 +6,10 @@ import type { FiledOrigins } from '@ValenceContracts/schemas/MediaOrigin';
 import type { ServiceConsole } from '@ValenceContracts/schemas/ServiceConsole';
 import { queryOfScope } from '@ValenceServer/requests/queryOfScope';
 import { refuseWith } from '@ValenceI18n/refuseWith';
-import { saidFrom } from '@ValenceI18n/saidFrom';
+import { messageFrom } from '@ValenceI18n/messageFrom';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
 import type { RefusalBody } from '@ValenceI18n/RefusalBody';
 import { refuse } from '@ValenceI18n/refuse';
 import { z } from 'zod';
@@ -134,12 +134,12 @@ import type {
 
 type RequestsReading =
   | { kind: 'answered'; status: RequestsStatus }
-  | { kind: 'silent'; reason: Said; problemCode: ProblemCode };
+  | { kind: 'silent'; reason: Message; problemCode: ProblemCode };
 
 type RequestsAnswer<Value> =
   | { kind: 'answered'; value: Value }
   | { kind: 'refused'; status: 400 | 404; refusal: RefusalBody }
-  | { kind: 'silent'; reason: Said; problemCode: ProblemCode };
+  | { kind: 'silent'; reason: Message; problemCode: ProblemCode };
 
 type ReleaseDownload =
   | { kind: 'magnet'; url: string }
@@ -217,7 +217,7 @@ const createRequestsClient = ({
       if (response.status === 401) {
         return {
           kind: 'silent',
-          reason: saying('server.requests.requestsClient.secretRefused', {
+          reason: toMessage('server.requests.requestsClient.secretRefused', {
             address,
           }),
           problemCode: 'RequestsSecretRefused',
@@ -239,7 +239,7 @@ const createRequestsClient = ({
       if (!response.ok) {
         return {
           kind: 'silent',
-          reason: saying('server.requests.addressAnsweredStatus', {
+          reason: toMessage('server.requests.addressAnsweredStatus', {
             address,
             status: response.status,
           }),
@@ -257,8 +257,8 @@ const createRequestsClient = ({
         kind: 'silent',
         reason:
           error instanceof z.ZodError || error instanceof SyntaxError
-            ? saying('server.requests.requestsClient.addressAnsweredButNotAsThe', { address })
-            : saying('server.requests.requestsClient.addressDidNotAnswer', { address }),
+            ? toMessage('server.requests.requestsClient.addressAnsweredButNotAsThe', { address })
+            : toMessage('server.requests.requestsClient.addressDidNotAnswer', { address }),
         problemCode: 'RequestsUnreachable',
       };
     }
@@ -289,7 +289,7 @@ const createRequestsClient = ({
             reason:
               answer.kind === 'silent'
                 ? answer.reason
-                : saying('server.requests.requestsClient.addressRefusedToSayHowIt', { address }),
+                : toMessage('server.requests.requestsClient.addressRefusedToSayHowIt', { address }),
             problemCode: answer.kind === 'silent' ? answer.problemCode : 'RequestsUnreachable',
           };
     },
@@ -376,8 +376,11 @@ const createRequestsClient = ({
 
         const refusal = RefusalSchema.safeParse(await response.json().catch(() => ({})));
         const said = refusal.success
-          ? saidFrom(refusal.data)
-          : saying('server.requests.addressAnsweredStatus', { address, status: response.status });
+          ? messageFrom(refusal.data)
+          : toMessage('server.requests.addressAnsweredStatus', {
+              address,
+              status: response.status,
+            });
 
         return response.status === 400 || response.status === 404
           ? { kind: 'refused', status: response.status, refusal: refuseWith(said) }
@@ -385,7 +388,7 @@ const createRequestsClient = ({
       } catch {
         return {
           kind: 'silent',
-          reason: saying('server.requests.requestsClient.addressDidNotAnswer', { address }),
+          reason: toMessage('server.requests.requestsClient.addressDidNotAnswer', { address }),
           problemCode: 'RequestsUnreachable',
         };
       }
@@ -520,7 +523,7 @@ const createRequestsClient = ({
     streamDownloads: async (
       onFrame: (frame: DownloadStreamFrame) => void,
       signal: AbortSignal,
-    ): Promise<Said> => {
+    ): Promise<Message> => {
       let response: Response;
 
       try {
@@ -529,11 +532,11 @@ const createRequestsClient = ({
           signal,
         });
       } catch {
-        return saying('server.requests.requestsClient.addressDidNotAnswer', { address });
+        return toMessage('server.requests.requestsClient.addressDidNotAnswer', { address });
       }
 
       if (!response.ok || response.body === null) {
-        return saying('server.requests.addressAnsweredStatus', {
+        return toMessage('server.requests.addressAnsweredStatus', {
           address,
           status: response.status,
         });
@@ -556,12 +559,12 @@ const createRequestsClient = ({
           }
         });
       } catch {
-        return saying('server.requests.requestsClient.addressStoppedStreamingTheDownloads', {
+        return toMessage('server.requests.requestsClient.addressStoppedStreamingTheDownloads', {
           address,
         });
       }
 
-      return saying('server.requests.requestsClient.addressClosedTheStreamOfDownloads', {
+      return toMessage('server.requests.requestsClient.addressClosedTheStreamOfDownloads', {
         address,
       });
     },
@@ -569,7 +572,7 @@ const createRequestsClient = ({
     streamPluginCalls: async (
       onCall: (call: PluginCall) => void,
       signal: AbortSignal,
-    ): Promise<Said> => {
+    ): Promise<Message> => {
       let response: Response;
 
       try {
@@ -578,11 +581,11 @@ const createRequestsClient = ({
           signal,
         });
       } catch {
-        return saying('server.requests.requestsClient.addressDidNotAnswer', { address });
+        return toMessage('server.requests.requestsClient.addressDidNotAnswer', { address });
       }
 
       if (!response.ok || response.body === null) {
-        return saying('server.requests.addressAnsweredStatus', {
+        return toMessage('server.requests.addressAnsweredStatus', {
           address,
           status: response.status,
         });
@@ -605,12 +608,12 @@ const createRequestsClient = ({
           }
         });
       } catch {
-        return saying('server.requests.requestsClient.addressStoppedStreamingPluginCalls', {
+        return toMessage('server.requests.requestsClient.addressStoppedStreamingPluginCalls', {
           address,
         });
       }
 
-      return saying('server.requests.requestsClient.addressClosedTheStreamOfPluginCalls', {
+      return toMessage('server.requests.requestsClient.addressClosedTheStreamOfPluginCalls', {
         address,
       });
     },
@@ -674,13 +677,18 @@ const createRequestsClient = ({
       call(`${withRequest(id)}/arrivals`, (body) => MediaRequestArrivedSchema.parse(body), {
         method: 'POST',
         body: arrivals,
+        waitMs: CLIENT_TIMEOUT_MS,
       }),
 
     requestLeft: (
       id: string,
       departure: MediaRequestDeparture,
     ): Promise<RequestsAnswer<MediaRequest>> =>
-      call(`${withRequest(id)}/left`, readRequest, { method: 'POST', body: departure }),
+      call(`${withRequest(id)}/left`, readRequest, {
+        method: 'POST',
+        body: departure,
+        waitMs: CLIENT_TIMEOUT_MS,
+      }),
 
     listArrApps: (): Promise<RequestsAnswer<ArrApp[]>> =>
       call('/api/arr-apps', (body) => z.array(ArrAppSchema).parse(body)),
@@ -741,7 +749,11 @@ const createRequestsClient = ({
       id: string,
       update: RequestCatalogueUpdate,
     ): Promise<RequestsAnswer<MediaRequest>> =>
-      call(`${withRequest(id)}/catalogue`, readRequest, { method: 'PUT', body: update }),
+      call(`${withRequest(id)}/catalogue`, readRequest, {
+        method: 'PUT',
+        body: update,
+        waitMs: CLIENT_TIMEOUT_MS,
+      }),
 
     releasesForDraft: (draft: MediaRequestDraft): Promise<RequestsAnswer<ReleaseSearchOutcome>> =>
       call('/api/requests/releases', (body) => ReleaseSearchOutcomeSchema.parse(body), {
@@ -879,7 +891,7 @@ const createRequestsClient = ({
       call(
         `${withRequest(id)}/files/delete`,
         (body) => z.object({ folders: z.array(z.string()) }).parse(body),
-        { method: 'POST' },
+        { method: 'POST', waitMs: REFRESH_TIMEOUT_MS },
       ),
 
     joinRequest: (id: string, asker: Requester): Promise<RequestsAnswer<MediaRequest>> =>
@@ -932,6 +944,7 @@ const createRequestsClient = ({
     removeRequest: (id: string, isDeletingDownloads = false): Promise<RequestsAnswer<null>> =>
       call(`${withRequest(id)}${isDeletingDownloads ? '?deleteDownloads=true' : ''}`, () => null, {
         method: 'DELETE',
+        waitMs: CLIENT_TIMEOUT_MS,
       }),
 
     followedRequests: (): Promise<RequestsAnswer<FollowedRequest[]>> =>

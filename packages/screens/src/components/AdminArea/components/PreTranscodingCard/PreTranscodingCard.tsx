@@ -2,16 +2,17 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus as PlusIcon } from '@keyline-icons/react';
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Badge } from '@ValenceUI/Badge';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { Icon } from '@ValenceUI/Icon';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { SelectField } from '@ValenceUI/SelectField';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { freshnessOf } from '@ValenceClient/query/freshnessOf';
 import { useLookAgainWhenShown } from '@ValenceClient/query/useLookAgainWhenShown';
@@ -28,13 +29,14 @@ import {
 import { failureOfAnswer, failureOfMissing } from '@ValenceScreens/admin/failureOf';
 import { readBitrate } from '@ValenceScreens/admin/readBitrate';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
+import { FreshnessNote } from '@ValenceScreens/components/FreshnessNote/FreshnessNote';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
 import { LibraryPicker } from '@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker';
 import { StatStrip } from '@ValenceScreens/components/AdminArea/components/StatStrip/StatStrip';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { describeHour } from './describeHour';
 import { LadderTable } from './components/LadderTable/LadderTable';
 import type {
@@ -197,7 +199,7 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
       waiting.current = null;
       void store(
         { ...nextDraft, isPaused: saved.isPaused, targets: targetsOf(nextRungs) },
-        say('screens.adminArea.preTranscodingCard.savedPreTranscoding'),
+        t('screens.adminArea.preTranscodingCard.savedPreTranscoding'),
       ).then(() => {
         setIsEdited(false);
       });
@@ -244,8 +246,8 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
 
     setIsRunning(false);
     tellOutcome(
-      say('screens.adminArea.preTranscodingCard.theNextCopyIsBeingMade'),
-      failureOfAnswer(isQueued, say('screens.adminArea.preTranscodingCard.thereIsNothingToMakeA')),
+      t('screens.adminArea.preTranscodingCard.theNextCopyIsBeingMade'),
+      failureOfAnswer(isQueued, t('screens.adminArea.preTranscodingCard.thereIsNothingToMakeA')),
     );
     void cache.invalidateQueries({ queryKey: adminQueries.preTranscoding().queryKey });
     void cache.invalidateQueries({ queryKey: adminQueries.reencodes().queryKey });
@@ -257,32 +259,32 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
 
   if (asked.isLoadingError) {
     return (
-      <PanelCard title={say('common.preTranscoding')}>
-        <p className="text-sm text-text-muted">
-          {say('screens.adminArea.preTranscodingCard.preTranscodingCouldNotBeRead')}
+      <Card title={t('common.preTranscoding')}>
+        <p className="text-sm text-muted">
+          {t('screens.adminArea.preTranscodingCard.preTranscodingCouldNotBeRead')}
         </p>
-      </PanelCard>
+      </Card>
     );
   }
 
   if (asked.isPending) {
     return (
-      <PanelCard title={say('common.preTranscoding')}>
+      <Card title={t('common.preTranscoding')}>
         <Spinner
-          isCentered
+          center="area"
           size="sm"
-          label={say('screens.adminArea.preTranscodingCard.readingThePreTranscodingSettings')}
+          label={t('screens.adminArea.preTranscodingCard.readingThePreTranscodingSettings')}
         />
-      </PanelCard>
+      </Card>
     );
   }
 
   return (
-    <PanelCard
-      title={say('common.preTranscoding')}
-      freshness={freshnessOf([asked], isLookingAgain)}
+    <Card
+      title={t('common.preTranscoding')}
       actions={
         <>
+          <FreshnessNote {...freshnessOf([asked], isLookingAgain)} />
           {saved.isEnabled ? (
             <>
               <PanelCardAction
@@ -292,12 +294,12 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
                   void store(
                     { ...saved, isPaused: !saved.isPaused },
                     saved.isPaused
-                      ? say('screens.adminArea.preTranscodingCard.preTranscodingCarriesOn')
-                      : say('screens.adminArea.preTranscodingCard.preTranscodingIsPaused'),
+                      ? t('screens.adminArea.preTranscodingCard.preTranscodingCarriesOn')
+                      : t('screens.adminArea.preTranscodingCard.preTranscodingIsPaused'),
                   );
                 }}
               >
-                {saved.isPaused ? say('common.resume') : say('common.pause')}
+                {saved.isPaused ? t('common.resume') : t('common.pause')}
               </PanelCardAction>
 
               <PanelCardAction
@@ -305,23 +307,23 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
                 isLoading={isRunning}
                 onClick={() => void runNow()}
               >
-                {say('screens.adminArea.preTranscodingCard.makeTheNextCopyNow')}
+                {t('screens.adminArea.preTranscodingCard.makeTheNextCopyNow')}
               </PanelCardAction>
             </>
           ) : null}
           <Switch
-            label={say('common.preTranscoding')}
-            isLabelHidden
-            isOn={draft.isEnabled}
-            onToggle={() => {
+            label={t('common.preTranscoding')}
+            hideLabel
+            checked={draft.isEnabled}
+            onCheckedChange={() => {
               change({ isEnabled: !draft.isEnabled });
             }}
           />
           <PanelCardInfo
-            label={say('screens.adminArea.statStrip.aboutLabel', {
-              label: say('common.preTranscoding'),
+            label={t('screens.adminArea.statStrip.aboutLabel', {
+              label: t('common.preTranscoding'),
             })}
-            detail={say('screens.adminArea.preTranscodingCard.keepsACopyOfEachFilm')}
+            detail={t('screens.adminArea.preTranscodingCard.keepsACopyOfEachFilm')}
           />
         </>
       }
@@ -331,40 +333,40 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
           <StatStrip
             stats={[
               {
-                label: say('screens.adminArea.preTranscodingCard.copiesMade'),
+                label: t('screens.adminArea.preTranscodingCard.copiesMade'),
                 value: status.copiesMade.toString(),
               },
               {
-                label: say('screens.adminArea.preTranscodingCard.stillToMake'),
+                label: t('screens.adminArea.preTranscodingCard.stillToMake'),
                 value: status.stillNeeded.toString(),
               },
               {
-                label: say('screens.adminArea.preTranscodingCard.passedOver'),
+                label: t('screens.adminArea.preTranscodingCard.passedOver'),
                 value: status.givenUp.toString(),
-                detail: say('screens.adminArea.preTranscodingCard.refusedOrFailedTwice'),
+                detail: t('screens.adminArea.preTranscodingCard.refusedOrFailedTwice'),
               },
               {
-                label: say('screens.adminArea.preTranscodingCard.rightNow'),
+                label: t('screens.adminArea.preTranscodingCard.rightNow'),
                 value: saved.isPaused
-                  ? say('common.paused')
+                  ? t('common.paused')
                   : status.isInWindow
-                    ? say('common.working')
-                    : say('screens.adminArea.preTranscodingCard.waitingForQuietHours'),
+                    ? t('common.working')
+                    : t('screens.adminArea.preTranscodingCard.waitingForQuietHours'),
               },
             ]}
           />
         )}
 
         {current === null ? null : (
-          <ProgressBar
-            label={say('screens.adminArea.preTranscodingCard.makingACopyOfTitle', {
+          <Progress
+            label={t('screens.adminArea.preTranscodingCard.makingACopyOfTitle', {
               title: current.title,
             })}
             value={current.state === 'queued' ? 0 : current.progress}
             max={1}
-            readout={
-              <span className="font-body text-xs text-text-muted">
-                {say('screens.adminArea.preTranscodingCard.makingACopyOfTitle', {
+            detail={
+              <span className="font-body text-xs text-muted">
+                {t('screens.adminArea.preTranscodingCard.makingACopyOfTitle', {
                   title: current.title,
                 })}
                 {` · ${describeReencodeState(current.state)}`}
@@ -376,32 +378,41 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
           />
         )}
 
-        <SettingList>
+        <List>
           <div className={draft.libraryIds === null ? 'flex flex-col' : 'flex flex-col pb-4'}>
-            <SettingRow
-              title={say('common.libraries')}
+            <ListRow
+              title={t('common.libraries')}
               description={
                 draft.libraryIds === null
-                  ? say('screens.adminArea.preTranscodingCard.everyFilmAndSeriesLibrary')
-                  : say('screens.adminArea.preTranscodingCard.onlyTheLibrariesChosenBelow')
+                  ? t('screens.adminArea.preTranscodingCard.everyFilmAndSeriesLibrary')
+                  : t('screens.adminArea.preTranscodingCard.onlyTheLibrariesChosenBelow')
               }
             >
-              <SegmentedRow
-                label={say('common.libraries')}
+              <ToggleGroup
+                label={t('common.libraries')}
                 size="sm"
-                tone="accent"
-                items={[
-                  { id: 'all', label: say('common.all') },
-                  { id: 'chosen', label: say('common.choose') },
-                ]}
                 value={draft.libraryIds === null ? 'all' : 'chosen'}
-                onSelect={(id) => {
-                  change({
-                    libraryIds: id === 'all' ? null : videoLibraries.map((library) => library.id),
-                  });
+                onValueChange={(next) => {
+                  if (next !== '') {
+                    ((id) => {
+                      change({
+                        libraryIds:
+                          id === 'all' ? null : videoLibraries.map((library) => library.id),
+                      });
+                    })(next);
+                  }
                 }}
-              />
-            </SettingRow>
+              >
+                {[
+                  { id: 'all', label: t('common.all') },
+                  { id: 'chosen', label: t('common.choose') },
+                ].map((item) => (
+                  <Toggle key={item.id} value={item.id}>
+                    {item.label}
+                  </Toggle>
+                ))}
+              </ToggleGroup>
+            </ListRow>
 
             {draft.libraryIds === null ? null : (
               <LibraryPicker
@@ -415,20 +426,21 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
           </div>
 
           <div className="flex flex-col">
-            <SettingRow
-              title={say('screens.adminArea.preTranscodingCard.versions')}
+            <ListRow
+              title={t('screens.adminArea.preTranscodingCard.versions')}
               info={
                 <PanelCardInfo
-                  label={say('screens.adminArea.preTranscodingCard.aboutVersions')}
+                  label={t('screens.adminArea.preTranscodingCard.aboutVersions')}
                   align="start"
-                  detail={say('screens.adminArea.preTranscodingCard.versionsAbout')}
+                  detail={t('screens.adminArea.preTranscodingCard.versionsAbout')}
                 />
               }
-              description={say('screens.adminArea.preTranscodingCard.eachFilmGetsACopy')}
+              description={t('screens.adminArea.preTranscodingCard.eachFilmGetsACopy')}
             >
               <Button
                 variant="secondary"
                 size="sm"
+                icon={PlusIcon}
                 disabled={rungs.length >= MOST_PRE_TRANSCODE_TARGETS}
                 onClick={() => {
                   changeRungs((before) => [
@@ -437,10 +449,9 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
                   ]);
                 }}
               >
-                <Icon of={PlusIcon} size={14} />
-                {say('screens.adminArea.preTranscodingCard.addAVersion')}
+                {t('screens.adminArea.preTranscodingCard.addAVersion')}
               </Button>
-            </SettingRow>
+            </ListRow>
 
             <LadderTable
               rungs={tableRungs}
@@ -467,22 +478,22 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
             />
           </div>
 
-          <SettingRow
-            title={say('screens.adminArea.preTranscodingCard.compressLosslessAudio')}
+          <ListRow
+            title={t('screens.adminArea.preTranscodingCard.compressLosslessAudio')}
             info={
               <PanelCardInfo
-                label={say('screens.adminArea.preTranscodingCard.aboutCompressingLosslessAudio')}
+                label={t('screens.adminArea.preTranscodingCard.aboutCompressingLosslessAudio')}
                 align="start"
-                detail={say('screens.adminArea.preTranscodingCard.compressLosslessAudioAbout')}
+                detail={t('screens.adminArea.preTranscodingCard.compressLosslessAudioAbout')}
               />
             }
-            description={say('screens.adminArea.preTranscodingCard.shrinksTrueHdAndDtsHd')}
+            description={t('screens.adminArea.preTranscodingCard.shrinksTrueHdAndDtsHd')}
           >
             <Switch
-              label={say('screens.adminArea.preTranscodingCard.compressLosslessAudio')}
-              isLabelHidden
-              isOn={compressesAudio}
-              onToggle={() => {
+              label={t('screens.adminArea.preTranscodingCard.compressLosslessAudio')}
+              hideLabel
+              checked={compressesAudio}
+              onCheckedChange={() => {
                 changeRungs((before) =>
                   before.map((rung) => ({
                     ...rung,
@@ -491,26 +502,26 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
                 );
               }}
             />
-          </SettingRow>
+          </ListRow>
 
-          <SettingRow
-            title={say('screens.adminArea.preTranscodingCard.keepTheOriginal')}
+          <ListRow
+            title={t('screens.adminArea.preTranscodingCard.keepTheOriginal')}
             description={
               draft.keepsOriginal
-                ? say('screens.adminArea.preTranscodingCard.theOriginalFileStays')
-                : say('screens.adminArea.preTranscodingCard.theOriginalFileIsDeleted')
+                ? t('screens.adminArea.preTranscodingCard.theOriginalFileStays')
+                : t('screens.adminArea.preTranscodingCard.theOriginalFileIsDeleted')
             }
           >
             {draft.keepsOriginal ? null : (
               <Badge tone="warning">
-                {say('screens.adminArea.preTranscodingCard.deletesOriginals')}
+                {t('screens.adminArea.preTranscodingCard.deletesOriginals')}
               </Badge>
             )}
             <Switch
-              label={say('screens.adminArea.preTranscodingCard.keepTheOriginal')}
-              isLabelHidden
-              isOn={draft.keepsOriginal}
-              onToggle={() => {
+              label={t('screens.adminArea.preTranscodingCard.keepTheOriginal')}
+              hideLabel
+              checked={draft.keepsOriginal}
+              onCheckedChange={() => {
                 if (draft.keepsOriginal) {
                   setIsConfirmingDelete(true);
 
@@ -520,88 +531,114 @@ const PreTranscodingCard = ({ libraries }: PreTranscodingCardProps) => {
                 change({ keepsOriginal: true });
               }}
             />
-          </SettingRow>
+          </ListRow>
 
-          <SettingRow
-            title={say('screens.observabilityPage.jobHealth.runs')}
+          <ListRow
+            title={t('screens.observabilityPage.jobHealth.runs')}
             info={
               <PanelCardInfo
-                label={say('screens.adminArea.preTranscodingCard.aboutWhenItRuns')}
+                label={t('screens.adminArea.preTranscodingCard.aboutWhenItRuns')}
                 align="start"
-                detail={say('screens.adminArea.preTranscodingCard.whenItRunsAbout', {
+                detail={t('screens.adminArea.preTranscodingCard.whenItRunsAbout', {
                   timezone: status?.timezone ?? '',
                 })}
               />
             }
             description={
               draft.schedule === 'window'
-                ? say('screens.adminArea.preTranscodingCard.onlyDuringQuietHours')
-                : say('screens.adminArea.preTranscodingCard.atAnyHour')
+                ? t('screens.adminArea.preTranscodingCard.onlyDuringQuietHours')
+                : t('screens.adminArea.preTranscodingCard.atAnyHour')
             }
           >
             {draft.schedule === 'window' ? (
               <>
-                <SelectField
-                  label={say('screens.adminArea.preTranscodingCard.startingAt')}
-                  isLabelHidden
+                <Select
+                  aria-label={t('screens.adminArea.preTranscodingCard.startingAt')}
                   size="sm"
-                  options={HOUR_CHOICES}
+                  className="w-24"
                   value={draft.windowStartHour.toString()}
-                  onSelect={(id) => {
-                    change({ windowStartHour: Number(id) });
+                  onValueChange={(next) => {
+                    if (next !== null) {
+                      ((id) => {
+                        change({ windowStartHour: Number(id) });
+                      })(next);
+                    }
                   }}
-                  className="w-24"
-                />
+                >
+                  {HOUR_CHOICES.map((option) => (
+                    <SelectItem key={option.id} value={option.id}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </Select>
 
-                <span className="text-sm text-text-muted">–</span>
+                <span className="text-sm text-muted">–</span>
 
-                <SelectField
-                  label={say('screens.adminArea.preTranscodingCard.endingAt')}
-                  isLabelHidden
+                <Select
+                  aria-label={t('screens.adminArea.preTranscodingCard.endingAt')}
                   size="sm"
-                  options={HOUR_CHOICES}
-                  value={draft.windowEndHour.toString()}
-                  onSelect={(id) => {
-                    change({ windowEndHour: Number(id) });
-                  }}
                   className="w-24"
-                />
+                  value={draft.windowEndHour.toString()}
+                  onValueChange={(next) => {
+                    if (next !== null) {
+                      ((id) => {
+                        change({ windowEndHour: Number(id) });
+                      })(next);
+                    }
+                  }}
+                >
+                  {HOUR_CHOICES.map((option) => (
+                    <SelectItem key={option.id} value={option.id}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </Select>
               </>
             ) : null}
 
-            <SegmentedRow
-              label={say('screens.observabilityPage.jobHealth.runs')}
+            <ToggleGroup
+              label={t('screens.observabilityPage.jobHealth.runs')}
               size="sm"
-              tone="accent"
-              items={[
-                { id: 'window', label: say('screens.adminArea.preTranscodingCard.quietHours') },
-                { id: 'untilDone', label: say('screens.adminArea.preTranscodingCard.anyTime') },
-              ]}
               value={draft.schedule}
-              onSelect={(id) => {
-                change({ schedule: id === 'untilDone' ? 'untilDone' : 'window' });
+              onValueChange={(next) => {
+                if (next !== '') {
+                  ((id) => {
+                    change({ schedule: id === 'untilDone' ? 'untilDone' : 'window' });
+                  })(next);
+                }
               }}
-            />
-          </SettingRow>
-        </SettingList>
+            >
+              {[
+                { id: 'window', label: t('screens.adminArea.preTranscodingCard.quietHours') },
+                { id: 'untilDone', label: t('screens.adminArea.preTranscodingCard.anyTime') },
+              ].map((item) => (
+                <Toggle key={item.id} value={item.id}>
+                  {item.label}
+                </Toggle>
+              ))}
+            </ToggleGroup>
+          </ListRow>
+        </List>
 
-        <ConfirmDialog
-          isOpen={isConfirmingDelete}
-          isDestructive
-          title={say('screens.adminArea.preTranscodingCard.deleteOriginalsAsk')}
-          detail={say('screens.adminArea.preTranscodingCard.deleteOriginalsDetail')}
-          confirmLabel={say('screens.adminArea.preTranscodingCard.deleteOriginals')}
-          dismissLabel={say('common.keepThem')}
-          onClose={() => {
-            setIsConfirmingDelete(false);
+        <AlertDialog
+          open={isConfirmingDelete}
+          onOpenChange={(open) => {
+            if (!open) {
+              setIsConfirmingDelete(false);
+            }
           }}
+          destructive
+          title={t('screens.adminArea.preTranscodingCard.deleteOriginalsAsk')}
+          detail={t('screens.adminArea.preTranscodingCard.deleteOriginalsDetail')}
+          confirmLabel={t('screens.adminArea.preTranscodingCard.deleteOriginals')}
+          dismissLabel={t('common.keepThem')}
           onConfirm={() => {
             setIsConfirmingDelete(false);
             change({ keepsOriginal: false });
           }}
         />
       </div>
-    </PanelCard>
+    </Card>
   );
 };
 

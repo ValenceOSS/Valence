@@ -8,7 +8,7 @@ import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
 import { MOST_PROFILES } from '@ValenceContracts/constants/MOST_PROFILES';
 import { colourOfTheNextProfile } from '@ValenceContracts/functions/colourOfTheNextProfile';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { aProfile } from '@ValenceMobile/testing/aProfile';
 import { typeOnThePad } from '@ValenceMobile/testing/typeOnThePad';
 import { Alert } from 'react-native';
@@ -27,7 +27,7 @@ const SAM = aProfile({
   isOwner: false,
 });
 
-const ADD_SOMEBODY = say('screens.setupWizard.householdStep.addSomebody');
+const ADD_SOMEBODY = t('screens.setupWizard.householdStep.addSomebody');
 
 const SHEET_GONE_MS = 3000;
 
@@ -50,15 +50,15 @@ const holding = (profiles: ViewerProfile[]) => {
  */
 const adding = async (name: string, isChild: boolean) => {
   await userEvent.press(await screen.findByRole('button', { name: ADD_SOMEBODY }));
-  await fireEvent.changeText(screen.getByLabelText(say('common.name')), name);
+  await fireEvent.changeText(screen.getByLabelText(t('common.name')), name);
 
   if (isChild) {
     await userEvent.press(
-      screen.getByRole('button', { name: say('screens.householdProfiles.child') }),
+      screen.getByRole('button', { name: t('screens.householdProfiles.child') }),
     );
   }
 
-  await userEvent.press(screen.getByRole('button', { name: say('common.add') }));
+  await userEvent.press(screen.getByRole('button', { name: t('common.add') }));
 };
 
 beforeEach(() => {
@@ -87,7 +87,7 @@ describe('TheProfiles', () => {
     await render(<TheProfiles onOpen={jest.fn()} />, { wrapper: CacheScope });
 
     expect(
-      await screen.findByText(say('screens.householdProfiles.theProfilesCouldNotBeRead')),
+      await screen.findByText(t('screens.householdProfiles.theProfilesCouldNotBeRead')),
     ).toBeTruthy();
   });
 
@@ -101,7 +101,7 @@ describe('TheProfiles', () => {
     await render(<TheProfiles onOpen={jest.fn()} />, { wrapper: CacheScope });
 
     expect(
-      await screen.findByText(say('screens.householdProfiles.anAccountHoldsSixProfiles')),
+      await screen.findByText(t('screens.householdProfiles.anAccountHoldsSixProfiles')),
     ).toBeTruthy();
     expect(screen.queryByRole('button', { name: ADD_SOMEBODY })).toBeNull();
   });
@@ -110,11 +110,11 @@ describe('TheProfiles', () => {
     await render(<TheProfiles onOpen={jest.fn()} />, { wrapper: CacheScope });
     await userEvent.press(await screen.findByRole('button', { name: ADD_SOMEBODY }));
 
-    expect(screen.getByRole('button', { name: say('common.add') })).toBeDisabled();
+    expect(screen.getByRole('button', { name: t('common.add') })).toBeDisabled();
 
-    await fireEvent.changeText(screen.getByLabelText(say('common.name')), '   ');
+    await fireEvent.changeText(screen.getByLabelText(t('common.name')), '   ');
 
-    expect(screen.getByRole('button', { name: say('common.add') })).toBeDisabled();
+    expect(screen.getByRole('button', { name: t('common.add') })).toBeDisabled();
   });
 
   it('adds somebody by name, in the next colour, as a grown-up unless told otherwise', async () => {
@@ -171,7 +171,7 @@ describe('TheProfiles', () => {
 
     expect(
       await screen.findByText(
-        say('screens.householdProfiles.chooseYourPinFirst'),
+        t('screens.householdProfiles.chooseYourPinFirst'),
         {},
         { timeout: SHEET_GONE_MS },
       ),
@@ -180,7 +180,7 @@ describe('TheProfiles', () => {
     expect(addProfile).not.toHaveBeenCalled();
 
     await typeOnThePad('2468');
-    await screen.findByText(say('screens.whoIsWatching.typeThePinAgain'));
+    await screen.findByText(t('screens.whoIsWatching.typeThePinAgain'));
     await typeOnThePad('2468');
 
     await waitFor(() => {
@@ -205,14 +205,14 @@ describe('TheProfiles', () => {
 
     expect(
       await screen.findByText(
-        say('screens.householdProfiles.chooseYourPinFirst'),
+        t('screens.householdProfiles.chooseYourPinFirst'),
         {},
         { timeout: SHEET_GONE_MS },
       ),
     ).toBeTruthy();
 
     const close = screen
-      .getAllByRole('button', { name: say('common.close'), includeHiddenElements: true })
+      .getAllByRole('button', { name: t('common.close'), includeHiddenElements: true })
       .at(-1);
 
     if (close === undefined) {
@@ -222,7 +222,7 @@ describe('TheProfiles', () => {
     await userEvent.press(close);
 
     await waitFor(() => {
-      expect(screen.queryByText(say('screens.householdProfiles.chooseYourPinFirst'))).toBeNull();
+      expect(screen.queryByText(t('screens.householdProfiles.chooseYourPinFirst'))).toBeNull();
     });
     expect(addProfile).not.toHaveBeenCalled();
     expect(changeProfiles).not.toHaveBeenCalled();

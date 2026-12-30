@@ -61,6 +61,12 @@ const DeviceProfileSchema = z.object({
   surroundAudioCodec: AudioCodecSchema.nullish().describe(
     'What this client would have a track of three to six channels encoded to, where its own player decodes something better suited to surround than the transcoding profile names. E-AC-3 is the one a server acts on; anything else, or absent, means the transcoding profile decides.',
   ),
+  prefersUntouchedSound: z
+    .boolean()
+    .optional()
+    .describe(
+      'Whether this client would sooner play another soundtrack untouched than have surround it cannot play converted: the 5.1 Dolby Digital track beside a 7.1 DTS one, say. Only one in the same language, not titled as anything else and with every channel up to 5.1 stands in, and never for a soundtrack a viewer chose. Absent means the file\u2019s own soundtrack is always played, which is right for a device wired to more than six speakers.',
+    ),
   maxAudioSampleRate: z.number().int().positive().nullish(),
   unsupportedAudioProfiles: z.array(z.string()).default([]),
   supportedSubtitleFormats: z.array(SubtitleFormatSchema),

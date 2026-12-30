@@ -7,7 +7,7 @@ import type { BookDetail } from '@ValenceContracts/schemas/Book';
 import type { KeptListening } from '@ValenceContracts/schemas/KeptListening';
 import type { AudioQuality, MusicAlbumDetail, MusicTrack } from '@ValenceContracts/schemas/Music';
 import type { PlaylistDetail } from '@ValenceContracts/schemas/Playlist';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type ListeningToKeep =
   | { kind: 'album'; detail: MusicAlbumDetail; quality: AudioQuality }
@@ -73,7 +73,7 @@ const keptListeningOf = (toKeep: ListeningToKeep, keptAt = new Date()): KeptList
       ...common,
       kind: 'liked',
       id: 'liked',
-      title: say('common.likedSongs'),
+      title: t('common.likedSongs'),
       byline: null,
       artworkFrom: null,
       quality: toKeep.quality,

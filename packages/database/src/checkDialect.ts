@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { dialectOfUrl } from './dialectOfUrl';
 import type { Dialect } from './Dialect';
 
@@ -14,7 +14,7 @@ const checkDialect = (databaseUrl: string, built: Dialect): void => {
   const asked = dialectOfUrl(databaseUrl);
 
   if (asked !== built) {
-    throw new Error(say('database.builtForAnotherDatabase', { built, asked }));
+    throw new Error(t('database.builtForAnotherDatabase', { built, asked }));
   }
 };
 

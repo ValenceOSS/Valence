@@ -1,10 +1,8 @@
 import { sourceOfMix } from '@ValenceScreens/music/sourceOfMix';
-import { SpacedTime } from '@ValenceUI/SpacedTime';
+import { SpacedTime } from '@ValenceLabs/core/components/SpacedTime/SpacedTime';
 import { useEffect, useRef, useState } from 'react';
 import { Download as DownloadIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { PLAY_ON_ARTWORK } from '@ValenceScreens/music/PLAY_ON_ARTWORK';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { useMixFaces } from '@ValenceScreens/music/useMixFaces';
 import { MixAlbumsDialog } from './components/MixAlbumsDialog/MixAlbumsDialog';
 import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
@@ -12,8 +10,8 @@ import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
 import type { MixAlbum } from './components/MixAlbumsDialog/MixAlbumsDialog.types';
 import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
 import { useQuery } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Skeleton } from '@ValenceUI/Skeleton';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
@@ -29,8 +27,7 @@ import { useSuggestionBlocks } from '@ValenceClient/music/useSuggestionBlocks';
 import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
 import type { TrackListMissingSong } from '@ValenceScreens/components/TrackList/TrackList.types';
 import type { MixViewProps } from './MixView.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * One of the mixes Valence made for this profile today, drawn as a playlist is: a cover of the
@@ -159,9 +156,9 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
 
   if (asked.isError) {
     return (
-      <CouldNotRead
-        said={say('error.music.thereIsNoSuchMixToday')}
-        isTryingAgain={asked.isFetching}
+      <ErrorState
+        title={t('error.music.thereIsNoSuchMixToday')}
+        tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
         }}
@@ -172,7 +169,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
   return (
     <article className="flex flex-col">
       <MusicHeader
-        eyebrow={say('common.mixByValence')}
+        eyebrow={t('common.mixByValence')}
         title={title}
         backdrop={heading}
         faces={isStation ? stationFaces.map((face) => ({ src: face.src, label: face.name })) : []}
@@ -183,43 +180,40 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
         }
         details={
           <span>
-            {mix?.detail} · {sayCount('common.count.songs', tracks.length)} ·{' '}
+            {mix?.detail} · {t('common.count.songs', { count: tracks.length })} ·{' '}
             <SpacedTime time={formatDuration(total)} />
             {missing.length === 0
               ? null
-              : ` · ${sayCount('common.count.songsNotInYourLibrary', missing.length)}`}
+              : ` · ${t('common.count.songsNotInYourLibrary', { count: missing.length })}`}
           </span>
         }
         actions={
           isOnlyAsked ? (
             <Button
-              variant="confirm"
-              size="none"
+              size="lg"
+              icon={DownloadIcon}
               data-music-play
-              className={PLAY_ON_ARTWORK}
+              className="w-full"
               onClick={askForMissing}
             >
-              {say('common.request')}
-              <Icon of={DownloadIcon} size={20} />
+              {t('common.request')}
             </Button>
           ) : (
             <>
               <PlayAndShuffle
                 tracks={tracks}
                 source={source}
-                playLabel={say('common.play')}
-                shuffleLabel={say('common.shuffle')}
+                playLabel={t('common.play')}
+                shuffleLabel={t('common.shuffle')}
               />
               {mayAskForMissing ? (
                 <Button
                   variant="ghost"
-                  size="md"
-                  isIconOnly
-                  label={say('screens.musicPage.mixView.requestTheMissingSongs')}
+                  size="lg"
+                  label={t('screens.musicPage.mixView.requestTheMissingSongs')}
                   onClick={askForMissing}
-                >
-                  <Icon of={DownloadIcon} size={22} />
-                </Button>
+                  icon={DownloadIcon}
+                />
               ) : null}
             </>
           )
@@ -228,7 +222,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
 
       <div className={`pb-3 ${MUSIC_LANES.tracks}`}>
         {asked.isPending ? (
-          <Skeleton label={say('common.madeForYou')} className="h-40 w-full" />
+          <Skeleton label={t('common.madeForYou')} className="h-40 w-full" />
         ) : (
           <TrackList
             hasHeading

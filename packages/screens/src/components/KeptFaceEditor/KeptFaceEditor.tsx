@@ -1,4 +1,4 @@
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { FaceEditor } from '@ValenceScreens/components/FaceEditor/FaceEditor';
 import { useKeepFace } from '@ValenceScreens/profiles/useKeepFace';
 import type { KeptFaceEditorProps } from './KeptFaceEditor.types';
@@ -21,7 +21,11 @@ const KeptFaceEditor = ({ profile, isOpen, onClose, onSending, onKept }: KeptFac
       isOpen={isOpen}
       onClose={onClose}
       profile={profile}
-      start={{ avatar: profile.avatar, photo: null, colour: profile.colour }}
+      start={{
+        avatar: profile.avatar,
+        photo: null,
+        colour: profile.colour,
+      }}
       onUse={(choice) => {
         onClose();
         onSending(choice.photo);
@@ -32,7 +36,7 @@ const KeptFaceEditor = ({ profile, isOpen, onClose, onSending, onKept }: KeptFac
           if (refused === null) {
             onKept?.();
           } else {
-            notify.failed(refused);
+            failed(refused);
           }
         });
       }}

@@ -4,7 +4,7 @@ import { standingOf } from '@ValenceRequests/solver/standingOf';
 import type { PageAnswer } from '@ValenceRequests/solver/PageAnswerSchema';
 import type { PageRequest } from '@ValenceRequests/solver/PageRequest';
 import type { SitePage } from '@ValenceRequests/solver/toSitePage';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 type Solved = { answer: PageAnswer; bytes: Buffer };
 
@@ -24,7 +24,7 @@ const askThrough = async (page: SitePage, request: PageRequest): Promise<Solved 
 
   if (standing === 'blocked') {
     throw new IndexerFailure(
-      saying('requests.solver.solveRequest.theSitesCloudflareRefusesThisAddress'),
+      toMessage('requests.solver.solveRequest.theSitesCloudflareRefusesThisAddress'),
       'CloudflareRefusesAddress',
     );
   }

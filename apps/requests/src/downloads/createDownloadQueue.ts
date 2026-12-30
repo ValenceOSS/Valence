@@ -1,5 +1,7 @@
 import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { t } from '@ValenceI18n/t';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { FilesJudged } from '@ValenceRequests/downloads/FilesJudged';
 import type { FilingBoard } from '@ValenceRequests/downloads/FilingBoard';
 import { NOTHING_JUDGED } from '@ValenceRequests/downloads/NOTHING_JUDGED';
@@ -36,8 +38,6 @@ import type {
 import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
 import type { Schedule } from '@ValenceRequests/timing/Schedule';
 import type { Indexer } from '@ValenceContracts/schemas/Indexer';
-import { say } from '@ValenceI18n/say';
-import { saying } from '@ValenceI18n/saying';
 import type { TorrentLayout } from '@ValenceRequests/downloads/TorrentLayout';
 
 type CreateDownloadQueueOptions = {
@@ -79,7 +79,7 @@ type Live = Pick<
 
 type ClientReading = {
   isReachable: boolean;
-  problem: Said | null;
+  problem: Message | null;
   problemCode: ProblemCode | null;
   downloadBytesPerSecond: number | null;
   uploadBytesPerSecond: number | null;
@@ -90,7 +90,7 @@ const WATCHED_EVERY_MS = 2000;
 
 const IDLE_EVERY_MS = 30_000;
 
-const UNASKABLE = saying('common.theClientCouldNotBeAsked');
+const UNASKABLE = toMessage('common.theClientCouldNotBeAsked');
 
 const PROGRESS_WORTH_KEEPING = 0.01;
 
@@ -217,7 +217,7 @@ const createDownloadQueue = ({
       clientId: record.clientId,
       clientName:
         named.get(record.clientId)?.name ??
-        say('requests.downloads.downloadQueue.aClientThatHasGone'),
+        t('requests.downloads.downloadQueue.aClientThatHasGone'),
       protocol: record.protocol,
       libraryKind: record.libraryKind,
       title: record.title,
@@ -315,7 +315,7 @@ const createDownloadQueue = ({
         kind: 'failed',
         title: record.title,
         clientName,
-        problem: saying('requests.downloads.downloadQueue.itIsNoLongerInClientName', {
+        problem: toMessage('requests.downloads.downloadQueue.itIsNoLongerInClientName', {
           clientName,
         }),
       });
@@ -374,7 +374,7 @@ const createDownloadQueue = ({
         clientName,
         problem:
           next.problem ??
-          saying('requests.downloads.downloadQueue.clientNameSaysItFailed', { clientName }),
+          toMessage('requests.downloads.downloadQueue.clientNameSaysItFailed', { clientName }),
       });
     }
   };
@@ -433,12 +433,12 @@ const createDownloadQueue = ({
 
     const problem =
       sorted.program !== null
-        ? saying('requests.downloads.downloadQueue.itHoldsAProgramProgramWhich', {
+        ? toMessage('requests.downloads.downloadQueue.itHoldsAProgramProgramWhich', {
             program: sorted.program,
           })
         : sorted.hasWanted
           ? judged.refusal
-          : saying('requests.downloads.downloadQueue.itHoldsNothingValenceCanFile');
+          : toMessage('requests.downloads.downloadQueue.itHoldsNothingValenceCanFile');
 
     if (problem === null) {
       const skipping = new Set(judged.skipping);
@@ -559,7 +559,7 @@ const createDownloadQueue = ({
           } catch (error) {
             readings.set(client.id, {
               isReachable: false,
-              problem: error instanceof DownloadClientFailure ? error.said : UNASKABLE,
+              problem: error instanceof DownloadClientFailure ? error.translatable : UNASKABLE,
               problemCode: error instanceof DownloadClientFailure ? error.problemCode : null,
               downloadBytesPerSecond: null,
               uploadBytesPerSecond: null,
@@ -607,7 +607,7 @@ const createDownloadQueue = ({
   const act = async (
     id: string,
     what: (found: { record: SentDownloadRecord; client: DownloadClientRecord }) => Promise<void>,
-  ): Promise<QueuedDownload | { refused: Said } | null> => {
+  ): Promise<QueuedDownload | { refused: Message } | null> => {
     const found = await find(id);
 
     if (found === null) {
@@ -617,7 +617,7 @@ const createDownloadQueue = ({
     try {
       await what(found);
     } catch (error) {
-      return { refused: error instanceof DownloadClientFailure ? error.said : UNASKABLE };
+      return { refused: error instanceof DownloadClientFailure ? error.translatable : UNASKABLE };
     }
 
     await check();
@@ -647,12 +647,12 @@ const createDownloadQueue = ({
         return {
           refused:
             wanted === undefined
-              ? saying(
+              ? toMessage(
                   read.protocol === 'torrent'
                     ? 'requests.downloads.noTorrentClient'
                     : 'requests.downloads.noUsenetClient',
                 )
-              : saying('requests.downloads.downloadQueue.thatDownloadClientIsNotSet'),
+              : toMessage('requests.downloads.downloadQueue.thatDownloadClientIsNotSet'),
           problemCode: null,
           isTheRelease: false,
         };
@@ -660,7 +660,7 @@ const createDownloadQueue = ({
 
       if (protocolOfClient(client) !== read.protocol) {
         return {
-          refused: saying('requests.downloads.downloadQueue.nameCannotTakeAProtocolRelease', {
+          refused: toMessage('requests.downloads.downloadQueue.nameCannotTakeAProtocolRelease', {
             name: client.name,
             protocol: read.protocol,
           }),
@@ -673,7 +673,7 @@ const createDownloadQueue = ({
 
       if (read.url.startsWith('magnet:') && !isSingleMagnetLink(read.url)) {
         return {
-          refused: saying('requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent'),
+          refused: toMessage('requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent'),
           problemCode: null,
           isTheRelease: true,
         };
@@ -685,9 +685,9 @@ const createDownloadQueue = ({
           : await fetchRelease(read.indexerId, read.url);
       } catch (error) {
         return error instanceof IndexerFailure
-          ? { refused: error.said, problemCode: error.problemCode, isTheRelease: true }
+          ? { refused: error.translatable, problemCode: error.problemCode, isTheRelease: true }
           : {
-              refused: saying('requests.app.theReleaseCouldNotBeFetched'),
+              refused: toMessage('requests.app.theReleaseCouldNotBeFetched'),
               problemCode: null,
               isTheRelease: true,
             };
@@ -695,7 +695,7 @@ const createDownloadQueue = ({
 
       if (file === null) {
         return {
-          refused: saying('requests.downloads.downloadQueue.theIndexerThatFoundItIs'),
+          refused: toMessage('requests.downloads.downloadQueue.theIndexerThatFoundItIs'),
           problemCode: null,
           isTheRelease: true,
         };
@@ -710,7 +710,7 @@ const createDownloadQueue = ({
       } catch (error) {
         return error instanceof DownloadClientFailure
           ? {
-              refused: error.said,
+              refused: error.translatable,
               problemCode: error.problemCode,
               isTheRelease: error.isTheRelease,
             }
@@ -791,7 +791,7 @@ const createDownloadQueue = ({
     resume: (id: string) =>
       act(id, ({ record, client }) => clients.adapterOf(client).resume(record.remoteId)),
 
-    remove: async (id: string, deleteData: boolean): Promise<boolean | { refused: Said }> => {
+    remove: async (id: string, deleteData: boolean): Promise<boolean | { refused: Message }> => {
       const found = await find(id);
 
       if (found === null) {
@@ -801,7 +801,7 @@ const createDownloadQueue = ({
       try {
         await clients.adapterOf(found.client).remove(found.record.remoteId, deleteData);
       } catch (error) {
-        return { refused: error instanceof DownloadClientFailure ? error.said : UNASKABLE };
+        return { refused: error instanceof DownloadClientFailure ? error.translatable : UNASKABLE };
       }
 
       live.delete(id);

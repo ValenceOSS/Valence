@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   startScan,
@@ -72,13 +72,13 @@ describe('scanCoordinator', () => {
     readScanStateMock
       .mockResolvedValueOnce({
         state: 'running',
-        phase: sayVerbatim('probing'),
+        phase: verbatimMessage('probing'),
         processed: 1,
         total: 4,
       })
       .mockResolvedValueOnce({
         state: 'completed',
-        phase: sayVerbatim('probing'),
+        phase: verbatimMessage('probing'),
         processed: 4,
         total: 4,
       });
@@ -147,13 +147,13 @@ describe('scanCoordinator', () => {
     regenerateLibraryPreviewsMock.mockResolvedValue({ jobId: 'job-5', state: 'queued' });
     readScanStateMock.mockResolvedValueOnce({
       state: 'running',
-      phase: sayVerbatim('previews'),
+      phase: verbatimMessage('previews'),
       processed: 1,
       total: 2,
     });
     readScanStateMock.mockResolvedValueOnce({
       state: 'completed',
-      phase: sayVerbatim('previews'),
+      phase: verbatimMessage('previews'),
       processed: 2,
       total: 2,
     });
@@ -192,13 +192,13 @@ describe('scanCoordinator', () => {
     readScanStateMock
       .mockResolvedValueOnce({
         state: 'running',
-        phase: sayVerbatim('probing'),
+        phase: verbatimMessage('probing'),
         processed: 1,
         total: 2,
       })
       .mockResolvedValueOnce({
         state: 'completed',
-        phase: sayVerbatim('probing'),
+        phase: verbatimMessage('probing'),
         processed: 2,
         total: 2,
       });
@@ -263,7 +263,7 @@ describe('a page opened while a scan is already running', () => {
         jobId: 'job-9',
         kind: 'scan',
         libraryId: 'library-1',
-        phase: sayVerbatim('probing'),
+        phase: verbatimMessage('probing'),
         processed: 3,
         total: 12,
       },
@@ -278,7 +278,7 @@ describe('a page opened while a scan is already running', () => {
           resolve({
             jobId: 'job-9',
             state: 'completed',
-            phase: sayVerbatim('probing'),
+            phase: verbatimMessage('probing'),
             processed: 12,
             total: 12,
           });
@@ -350,7 +350,7 @@ describe('stopping a job', () => {
         jobId: 'job-9',
         kind: 'scan',
         libraryId: 'library-1',
-        phase: sayVerbatim('probing'),
+        phase: verbatimMessage('probing'),
         processed: 3,
         total: 12,
       },
@@ -453,7 +453,7 @@ describe('reading a library again', () => {
         jobId: 'job-reading',
         kind: 'scan',
         libraryId: 'library-1',
-        phase: sayVerbatim('probing'),
+        phase: verbatimMessage('probing'),
         processed: 2,
         total: 9,
       },
@@ -461,7 +461,7 @@ describe('reading a library again', () => {
         jobId: 'job-sheets',
         kind: 'library.regenerateTrickplay',
         libraryId: 'library-1',
-        phase: sayVerbatim('trickplay'),
+        phase: verbatimMessage('trickplay'),
         processed: 1,
         total: 300,
       },
@@ -501,7 +501,7 @@ describe('reading a library again', () => {
         jobId: 'job-sheets',
         kind: 'library.regenerateTrickplay',
         libraryId: 'library-1',
-        phase: sayVerbatim('trickplay'),
+        phase: verbatimMessage('trickplay'),
         processed: 1,
         total: 300,
       },

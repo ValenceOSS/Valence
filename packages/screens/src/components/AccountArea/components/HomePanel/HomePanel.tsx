@@ -1,16 +1,18 @@
-import { MultiSelectField } from '@ValenceUI/MultiSelectField';
-import { OriginMark } from '@ValenceUI/OriginMark';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Switch } from '@ValenceUI/Switch';
+import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { useHomePageChoices } from '@ValenceClient/home/useHomePageChoices';
 import { useServerHas } from '@ValenceClient/about/useServerHas';
 import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
 import { leavingOff } from '@ValenceClient/home/leavingOff';
-import { notify } from '@ValenceUI/notify';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { useLibrariesByOrigin } from '@ValenceScreens/linking/useLibrariesByOrigin';
 import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
@@ -18,7 +20,7 @@ import type {
   HomePreferences,
   HomePreferencesChange,
 } from '@ValenceContracts/schemas/HomePreferences';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SECTIONS = ['music', 'audiobooks'] as const;
 
@@ -47,24 +49,20 @@ const HomePanel = () => {
   const save = (asked: (was: HomePreferences) => HomePreferencesChange) => {
     void change(asked).then((isKept) => {
       if (!isKept) {
-        notify.failed(say('common.couldNotSaveYourHomePage'));
+        failed(t('common.couldNotSaveYourHomePage'));
       }
     });
   };
 
   if (isUnreadable || preferences === null) {
     return (
-      <PanelCard title={say('common.libraries')} isFlush>
+      <Card title={t('common.libraries')}>
         {isUnreadable ? (
-          <CouldNotRead
-            className="p-4"
-            said={say('common.thatCouldNotBeRead')}
-            onTryAgain={readAgain}
-          />
+          <ErrorState title={t('common.thatCouldNotBeRead')} onTryAgain={readAgain} />
         ) : (
-          <Spinner isCentered label={say('common.homePage')} size="sm" />
+          <Spinner center="area" label={t('common.homePage')} size="sm" />
         )}
-      </PanelCard>
+      </Card>
     );
   }
 
@@ -72,93 +70,105 @@ const HomePanel = () => {
     const look = libraryLookOf(kind, null);
 
     return (
-      <SettingRow
+      <ListRow
         key={kind}
         title={look.label}
-        icon={<IconTile of={look.icon} colour={look.colour} />}
+        media={<IconTile of={look.icon} colour={look.colour} />}
       >
         <Switch
-          label={say('common.showNameOnHome', { name: look.label })}
-          isLabelHidden
-          isOn={!preferences.leftOutSections.includes(kind)}
-          onToggle={() => {
+          label={t('common.showNameOnHome', { name: look.label })}
+          hideLabel
+          checked={!preferences.leftOutSections.includes(kind)}
+          onCheckedChange={() => {
             save(leavingOff('section', kind));
           }}
         />
-      </SettingRow>
+      </ListRow>
     );
   });
   const shown =
     sections.length === 0 || places.some((place) => place.key === HERE)
       ? places
-      : [{ key: HERE, name: say('common.thisServer'), mark: undefined, libraries: [] }, ...places];
+      : [{ key: HERE, name: t('common.thisServer'), mark: undefined, libraries: [] }, ...places];
 
   return (
     <>
       {shown.length === 0 ? null : (
-        <PanelCard title={say('common.libraries')} isFlush>
-          <div className="flex flex-col gap-3">
-            {shown.map((place) => (
-              <div key={place.key} className="flex flex-col gap-1">
-                {shown.length === 1 ? null : (
-                  <span className="flex items-center gap-2 px-4 text-xs font-medium text-text-muted">
-                    {place.mark === undefined ? null : <OriginMark {...place.mark} />}
+        <Card title={t('common.libraries')} padding="none">
+          {shown.map((place) => (
+            <List key={place.key} inset>
+              {shown.length === 1 ? null : (
+                <ListHeading>
+                  <span className="flex items-center gap-2">
+                    {place.mark === undefined ? null : (
+                      <Avatar
+                        name={place.mark.label}
+                        initials={place.mark.initial}
+                        colour={place.mark.colour}
+                        src={place.mark.pictureUrl ?? null}
+                        size="xs"
+                        tooltip={false}
+                      />
+                    )}
                     {place.name}
                   </span>
-                )}
+                </ListHeading>
+              )}
 
-                <SettingList isInset>
-                  {place.libraries.map((shelf) => {
-                    const isShown = !preferences.leftOutLibraryIds.includes(shelf.id);
-                    const look = libraryLookOf(shelf.kind, shelf.flavour);
+              {place.libraries.map((shelf) => {
+                const isShown = !preferences.leftOutLibraryIds.includes(shelf.id);
+                const look = libraryLookOf(shelf.kind, shelf.flavour);
 
-                    return (
-                      <SettingRow
-                        key={shelf.id}
-                        title={shelf.name}
-                        icon={<IconTile of={look.icon} colour={look.colour} />}
-                      >
-                        <Switch
-                          label={say('common.showNameOnHome', { name: shelf.name })}
-                          isLabelHidden
-                          isOn={isShown}
-                          onToggle={() => {
-                            save(leavingOff('library', shelf.id));
-                          }}
-                        />
-                      </SettingRow>
-                    );
-                  })}
+                return (
+                  <ListRow
+                    key={shelf.id}
+                    title={shelf.name}
+                    media={<IconTile of={look.icon} colour={look.colour} />}
+                  >
+                    <Switch
+                      label={t('common.showNameOnHome', { name: shelf.name })}
+                      hideLabel
+                      checked={isShown}
+                      onCheckedChange={() => {
+                        save(leavingOff('library', shelf.id));
+                      }}
+                    />
+                  </ListRow>
+                );
+              })}
 
-                  {place.key === HERE ? sectionRows : null}
-                </SettingList>
-              </div>
-            ))}
-          </div>
-        </PanelCard>
+              {place.key === HERE ? sectionRows : null}
+            </List>
+          ))}
+        </Card>
       )}
 
-      <PanelCard title={say('common.genres')} isFlush>
-        <SettingList isInset>
-          <SettingRow
-            title={say('common.genresToLeaveOff')}
-            description={say('common.titlesWithTheseGenresStayOffYourHomePage')}
+      <Card title={t('common.genres')} padding="none">
+        <List inset>
+          <ListRow
+            title={t('common.genresToLeaveOff')}
+            description={t('common.titlesWithTheseGenresStayOffYourHomePage')}
           >
-            <MultiSelectField
-              label={say('common.genresToLeaveOff')}
-              isLabelHidden
+            <Select
+              multiple
+              aria-label={t('common.genresToLeaveOff')}
               size="sm"
-              options={genres.map((genre) => ({ id: genre, label: genre }))}
-              value={preferences.leftOutGenres}
-              placeholder={say('common.none')}
-              onChange={(next) => {
+              value={[...preferences.leftOutGenres]}
+              placeholder={t('common.none')}
+              onValueChange={(next) => {
                 save(() => ({ leftOutGenres: next }));
               }}
               className="w-56"
-            />
-          </SettingRow>
-        </SettingList>
-      </PanelCard>
+            >
+              {genres.map((genre) => (
+                <SelectItem key={genre} value={genre}>
+                  {genre}
+                </SelectItem>
+              ))}
+            </Select>
+          </ListRow>
+        </List>
+      </Card>
     </>
   );
 };

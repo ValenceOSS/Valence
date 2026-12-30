@@ -1,18 +1,16 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const WORDS: Record<string, string> = {
-  scan: say('screens.adminArea.describeScanKind.scanning'),
-  rescan: say('screens.adminArea.describeScanKind.readingEveryFileIn'),
-  regeneratePreviews: say('screens.adminArea.describeScanKind.regeneratingPreviewsFor'),
-  'library.scan': say('screens.adminArea.describeScanKind.scanning'),
-  'library.readAgain': say('screens.adminArea.describeScanKind.readingTheCorrectedFilesIn'),
-  'library.regeneratePreviews': say('screens.adminArea.describeScanKind.regeneratingPreviewsFor'),
-  'library.regenerateTrickplay': say(
-    'screens.adminArea.describeScanKind.regeneratingThumbnailsFor',
-  ),
-  'library.detectSegments': say('screens.adminArea.describeScanKind.detectingIntrosIn'),
-  'library.reset': say('screens.adminArea.describeScanKind.rebuilding'),
-  'library.clearParts': say('screens.adminArea.describeScanKind.clearingPartsOf'),
+  scan: t('screens.adminArea.describeScanKind.scanning'),
+  rescan: t('screens.adminArea.describeScanKind.readingEveryFileIn'),
+  regeneratePreviews: t('screens.adminArea.describeScanKind.regeneratingPreviewsFor'),
+  'library.scan': t('screens.adminArea.describeScanKind.scanning'),
+  'library.readAgain': t('screens.adminArea.describeScanKind.readingTheCorrectedFilesIn'),
+  'library.regeneratePreviews': t('screens.adminArea.describeScanKind.regeneratingPreviewsFor'),
+  'library.regenerateTrickplay': t('screens.adminArea.describeScanKind.regeneratingThumbnailsFor'),
+  'library.detectSegments': t('screens.adminArea.describeScanKind.detectingIntrosIn'),
+  'library.reset': t('screens.adminArea.describeScanKind.rebuilding'),
+  'library.clearParts': t('screens.adminArea.describeScanKind.clearingPartsOf'),
 };
 
 /**
@@ -24,6 +22,6 @@ const WORDS: Record<string, string> = {
  * @returns The phrase to show.
  */
 const describeScanKind = (kind: string, libraryName: string): string =>
-  `${WORDS[kind] ?? say('screens.adminArea.describeScanKind.workingOn')} ${libraryName}`;
+  `${WORDS[kind] ?? t('screens.adminArea.describeScanKind.workingOn')} ${libraryName}`;
 
 export { describeScanKind };

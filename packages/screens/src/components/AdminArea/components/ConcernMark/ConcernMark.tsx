@@ -1,13 +1,13 @@
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { Info as InfoIcon, TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react/fill';
 import type { ConcernTone } from '@ValenceScreens/components/AdminArea/collectConcerns';
 import type { ConcernMarkProps } from './ConcernMark.types';
 
 const TONE_CLASSES: Record<ConcernTone, string> = {
-  broken: 'text-danger',
+  broken: 'text-error',
   attention: 'text-busy',
-  setup: 'text-text-muted',
+  setup: 'text-muted',
 };
 
 /**

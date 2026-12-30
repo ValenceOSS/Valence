@@ -1,4 +1,7 @@
 import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
+import { PLAIN_LOOK } from '@ValenceContracts/schemas/ProfileLook';
+import { readStoredLook } from '@ValenceServer/profiles/readStoredLook';
+import type { ProfileLook } from '@ValenceContracts/schemas/ProfileLook';
 import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
 import { SpokenLanguageSchema } from '@ValenceContracts/schemas/SpokenLanguage';
 import { countAffected } from '@ValenceDatabase/countAffected';
@@ -37,7 +40,7 @@ import {
   DiscordPresenceSchema,
 } from '@ValenceContracts/schemas/DiscordPresence';
 import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { MOST_PROFILES } from '@ValenceContracts/constants/MOST_PROFILES';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 
@@ -51,6 +54,7 @@ type ProfileRow = {
   avatarSeed: string | null;
   photoPath: string | null;
   avatarLook: ViewerProfile['avatar'] | null;
+  profileLook: ProfileLook | null;
   askStillWatchingAfter: number;
   showsWhatIamWatching: boolean;
   discordPresence: DiscordPresence | null;
@@ -158,6 +162,7 @@ const toProfile = (row: ProfileRow): ViewerProfile => ({
   hidesExplicitMusic: row.hidesExplicitMusic,
   mayJoinParties: row.mayJoinParties,
   mayChangeSettings: row.mayChangeSettings,
+  ...(row.profileLook === null ? {} : { look: readStoredLook(row.profileLook) ?? PLAIN_LOOK }),
   createdAt: row.createdAt.toISOString(),
   updatedAt: row.updatedAt.toISOString(),
 });
@@ -210,6 +215,7 @@ const COLUMNS = {
   avatarSeed: viewerProfile.avatarSeed,
   photoPath: viewerProfile.photoPath,
   avatarLook: viewerProfile.avatarLook,
+  profileLook: viewerProfile.profileLook,
   askStillWatchingAfter: viewerProfile.askStillWatchingAfter,
   showsWhatIamWatching: viewerProfile.showsWhatIamWatching,
   discordPresence: viewerProfile.discordPresence,
@@ -316,7 +322,7 @@ const createDatabaseProfileService = (
         {
           id: randomUUID(),
           userId,
-          name: name.trim() === '' ? say('server.profiles.databaseProfileService.me') : name.trim(),
+          name: name.trim() === '' ? t('server.profiles.databaseProfileService.me') : name.trim(),
           colour: DEFAULT_COLOUR,
           isOwner: true,
         },
@@ -403,6 +409,7 @@ const createDatabaseProfileService = (
               ? {}
               : { showsOnScreen: request.showsOnScreen }),
             ...(request.language === undefined ? {} : { language: request.language }),
+            ...(request.look === undefined ? {} : { profileLook: request.look }),
             name: request.name,
             colour: request.colour,
             updatedAt: new Date(),

@@ -86,6 +86,13 @@ const ColourInputPage = () => {
             </Field>
           </Row>
         </Demo>
+        <Demo title="Swatch alone">
+          <div className="flex items-center gap-3">
+            <ColourInput look="swatch" aria-label="Top colour" defaultValue="#e86a85" />
+            <ColourInput look="swatch" aria-label="Bottom colour" defaultValue="#3a0f14" />
+          </div>
+        </Demo>
+
         <Demo title="In a form">
           <Form onFormSubmit={(v) => setSent(String(v.colour))}>
             <Field name="colour" label="Library colour">

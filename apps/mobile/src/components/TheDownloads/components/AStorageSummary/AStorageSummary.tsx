@@ -7,7 +7,7 @@ import { thePhonesDiskSpace } from '@ValenceMobile/platform/thePhonesDiskSpace';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AStorageSummaryProps } from './AStorageSummary.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LEAST_SEEN = 4;
 
@@ -55,7 +55,7 @@ const AStorageSummary = ({ kept }: AStorageSummaryProps) => {
     <View style={styles.whole}>
       <View style={styles.figure}>
         <Words size="title">{formatBytes(keptBytes)}</Words>
-        <Words tone="muted">{say('phone.theDownloads.usedByValence')}</Words>
+        <Words tone="muted">{t('phone.theDownloads.usedByValence')}</Words>
       </View>
 
       <View style={[styles.bar, { backgroundColor: colours.border }]}>
@@ -88,7 +88,7 @@ const AStorageSummary = ({ kept }: AStorageSummaryProps) => {
 
       {disk === null ? null : (
         <Words size="small" tone="muted">
-          {say('phone.theDownloads.restOfThePhone', {
+          {t('phone.theDownloads.restOfThePhone', {
             others: formatBytes(others),
             free: formatBytes(disk.free),
             total: formatBytes(disk.total),

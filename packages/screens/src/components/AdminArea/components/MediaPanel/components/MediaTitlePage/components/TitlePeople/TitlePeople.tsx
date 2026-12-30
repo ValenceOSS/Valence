@@ -1,14 +1,15 @@
 import { labelOfField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { User as UserIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Icon } from '@ValenceUI/Icon';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { findCataloguePeople } from '@ValenceClient/admin/findCataloguePeople';
 import { useSettled } from '@ValenceClient/timing/useSettled';
@@ -18,7 +19,7 @@ import { CastRow } from './components/CastRow/CastRow';
 import { castOfValue } from './castOfValue';
 import type { CastEntry, TitleEditRequest } from '@ValenceContracts/schemas/TitleEdit';
 import type { TitlePeopleProps } from './TitlePeople.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TYPING_SETTLES_MS = 400;
 
@@ -51,18 +52,20 @@ const TitlePeople = ({
   });
 
   if (metadata.isPending) {
-    return <Spinner isCentered size="sm" label={say('common.loading')} />;
+    return <Spinner center="area" size="sm" label={t('common.loading')} />;
   }
 
   if (metadata.isError) {
     return (
-      <CouldNotRead
-        said={say('screens.adminArea.titleDetails.theDetailsCouldNotBeRead')}
-        why={metadata.error.message}
+      <ErrorState
+        tryAgainLabel={t('common.tryAgain')}
+        size="compact"
+        title={t('screens.adminArea.titleDetails.theDetailsCouldNotBeRead')}
+        {...(metadata.error.message ? { detail: metadata.error.message } : {})}
         onTryAgain={() => {
           void metadata.refetch();
         }}
-        isTryingAgain={metadata.isFetching}
+        tryingAgain={metadata.isFetching}
       />
     );
   }
@@ -77,7 +80,7 @@ const TitlePeople = ({
       setIsBusy(false);
 
       if (!outcome.isSaved) {
-        notify.failed(outcome.reason);
+        failed(outcome.reason);
       }
     });
   };
@@ -108,9 +111,9 @@ const TitlePeople = ({
 
   return (
     <div className="@container min-w-0">
-      <PanelCard title={say('common.people')}>
+      <Card title={t('common.people')}>
         <SourcedField
-          label={field === 'cast' ? say('common.cast') : labelOfField(field, 'episode')}
+          label={field === 'cast' ? t('common.cast') : labelOfField(field, 'episode')}
           state={state}
           isBusy={isBusy}
           {...(onShowHistory === undefined ? {} : { onShowHistory })}
@@ -126,34 +129,35 @@ const TitlePeople = ({
         >
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
-              <TextField
-                label={say('screens.adminArea.titlePeople.addAPerson')}
-                value={typed}
-                onValueChange={setTyped}
-                onKeyDown={(event) => {
-                  if (event.key === 'Escape') {
-                    setTyped('');
-                  }
-                }}
-              />
+              <Field label={t('screens.adminArea.titlePeople.addAPerson')}>
+                <Input
+                  value={typed}
+                  onValueChange={setTyped}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Escape') {
+                      setTyped('');
+                    }
+                  }}
+                />
+              </Field>
               {looking.length < 2 ? null : (
                 <ul className="flex flex-col divide-y divide-line rounded-lg ring-1 ring-line">
                   {found.isFetching && people.length === 0 ? (
                     <li className="p-3">
                       <Spinner
                         size="sm"
-                        label={say('screens.adminArea.titlePeople.lookingInTheCatalogue')}
+                        label={t('screens.adminArea.titlePeople.lookingInTheCatalogue')}
                       />
                     </li>
                   ) : null}
                   {!found.isFetching && people.length === 0 ? (
-                    <li className="p-3 font-body text-sm text-text-muted">
-                      {say('screens.adminArea.titlePeople.noOneInTheCatalogue')}
+                    <li className="p-3 font-body text-sm text-muted">
+                      {t('screens.adminArea.titlePeople.noOneInTheCatalogue')}
                     </li>
                   ) : null}
                   {people.map((person) => (
                     <li key={person.personId} className="flex items-center gap-3 p-2">
-                      <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-raised text-text-muted">
+                      <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-raised text-muted">
                         {person.imageUrl === null ? (
                           <Icon of={UserIcon} size={16} />
                         ) : (
@@ -168,8 +172,8 @@ const TitlePeople = ({
                       <span className="flex min-w-0 flex-1 flex-col">
                         <span className="truncate font-body text-sm text-text">{person.name}</span>
                         {person.knownFor === null ? null : (
-                          <span className="truncate font-body text-xs text-text-muted">
-                            {say('screens.adminArea.titlePeople.knownForWorks', {
+                          <span className="truncate font-body text-xs text-muted">
+                            {t('screens.adminArea.titlePeople.knownForWorks', {
                               works: person.knownFor,
                             })}
                           </span>
@@ -178,7 +182,9 @@ const TitlePeople = ({
                       <Button
                         variant="secondary"
                         size="sm"
-                        label={say('screens.adminArea.titlePeople.addName', { name: person.name })}
+                        aria-label={t('screens.adminArea.titlePeople.addName', {
+                          name: person.name,
+                        })}
                         onClick={() => {
                           add({
                             personId: person.personId,
@@ -188,7 +194,7 @@ const TitlePeople = ({
                           });
                         }}
                       >
-                        {say('common.add')}
+                        {t('common.add')}
                       </Button>
                     </li>
                   ))}
@@ -200,7 +206,7 @@ const TitlePeople = ({
                         add({ personId: null, name: looking, role: '', imageUrl: null });
                       }}
                     >
-                      {say('screens.adminArea.titlePeople.addNameByNameOnly', { name: looking })}
+                      {t('screens.adminArea.titlePeople.addNameByNameOnly', { name: looking })}
                     </Button>
                     <Button
                       variant="ghost"
@@ -209,7 +215,7 @@ const TitlePeople = ({
                         setTyped('');
                       }}
                     >
-                      {say('common.cancel')}
+                      {t('common.cancel')}
                     </Button>
                   </li>
                 </ul>
@@ -217,13 +223,13 @@ const TitlePeople = ({
             </div>
 
             {cast.length === 0 ? (
-              <p className="font-body text-sm text-text-muted">
-                {say('screens.adminArea.titlePeople.nobodyIsInTheCast')}
+              <p className="font-body text-sm text-muted">
+                {t('screens.adminArea.titlePeople.nobodyIsInTheCast')}
               </p>
             ) : (
               <div className="flex flex-col gap-1">
-                <p className="font-body text-xs text-text-muted">
-                  {say('screens.adminArea.titlePeople.castOrderSaysWhoIsBilledFirst')}
+                <p className="font-body text-xs text-muted">
+                  {t('screens.adminArea.titlePeople.castOrderSaysWhoIsBilledFirst')}
                 </p>
                 <ul className="flex flex-col divide-y divide-line">
                   {cast.map((member, at) => (
@@ -264,7 +270,7 @@ const TitlePeople = ({
             )}
           </div>
         </SourcedField>
-      </PanelCard>
+      </Card>
     </div>
   );
 };

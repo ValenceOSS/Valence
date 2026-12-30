@@ -1,4 +1,4 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 import {
   scanLibrary,
   resetLibrary,
@@ -165,7 +165,7 @@ const runAndTrack = async (
       track(key, {
         libraryId,
         kind,
-        phase: found.phase === null ? null : sayAgain(found.phase),
+        phase: found.phase === null ? null : translateMessage(found.phase),
         item: found.item,
         processed: found.processed,
         total: found.total,
@@ -203,7 +203,7 @@ const resumeRunning = async (): Promise<void> => {
         track(key, {
           libraryId,
           kind: scan.kind,
-          phase: scan.phase === null ? null : sayAgain(scan.phase),
+          phase: scan.phase === null ? null : translateMessage(scan.phase),
           item: scan.item,
           processed: scan.processed,
           total: scan.total,
@@ -215,7 +215,7 @@ const resumeRunning = async (): Promise<void> => {
             track(key, {
               libraryId,
               kind: scan.kind,
-              phase: found.phase === null ? null : sayAgain(found.phase),
+              phase: found.phase === null ? null : translateMessage(found.phase),
               item: found.item,
               processed: found.processed,
               total: found.total,

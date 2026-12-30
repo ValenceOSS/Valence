@@ -61,15 +61,15 @@ describe('ServerCard', () => {
 
     renderWithAnswers(<ServerCard overview={anAdminOverview({ language: 'fr' })} />);
 
-    expect(screen.getByRole('button', { name: /^Language/ })).toHaveTextContent('Français');
+    expect(screen.getByRole('combobox', { name: /^Language/ })).toHaveTextContent('Français');
 
-    await user.click(screen.getByRole('button', { name: /^Language/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Deutsch' }));
+    await user.click(screen.getByRole('combobox', { name: /^Language/ }));
+    await user.click(await screen.findByRole('option', { name: 'Deutsch' }));
 
     expect(saved.saveServerLanguage).toHaveBeenCalledWith('de');
 
-    await user.click(screen.getByRole('button', { name: /^Language/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Each device’s own' }));
+    await user.click(screen.getByRole('combobox', { name: /^Language/ }));
+    await user.click(await screen.findByRole('option', { name: 'Each device’s own' }));
 
     expect(saved.saveServerLanguage).toHaveBeenCalledWith(null);
   });

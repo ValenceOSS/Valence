@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { DownloadClientFailure } from '@ValenceRequests/downloads/DownloadClientFailure';
 import type { PluginCall } from '@ValenceContracts/schemas/PluginCall';
 import { createPluginCallChannel } from './createPluginCallChannel';
@@ -11,7 +11,7 @@ const problemOf = async (promise: Promise<object>): Promise<string> => {
     return 'none';
   } catch (error) {
     return error instanceof DownloadClientFailure
-      ? (error.said.code ?? error.said.message)
+      ? (error.translatable.code ?? error.translatable.message)
       : 'other';
   }
 };
@@ -46,7 +46,7 @@ describe('the channel to plugins in the Valence server', () => {
     const channel = createPluginCallChannel();
 
     channel.listen((call) => {
-      channel.answer(call.id, { ok: false, problem: sayVerbatim('The service is down.') });
+      channel.answer(call.id, { ok: false, problem: verbatimMessage('The service is down.') });
     });
 
     expect(await problemOf(channel.call('p', 'c', 'test', {}))).toBe('The service is down.');

@@ -36,23 +36,23 @@ import { moveProfile } from './moveProfile';
 import type { DataTableColumn } from '@ValenceUI/DataTable.types';
 import type { ProfileKind, QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
 import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const KINDS: readonly { id: ProfileKind | 'all'; label: string; empty: string }[] = [
   {
     id: 'all',
-    label: say('common.all'),
-    empty: say('screens.adminArea.profilesPanel.noProfilesYet'),
+    label: t('common.all'),
+    empty: t('screens.adminArea.profilesPanel.noProfilesYet'),
   },
   {
     id: 'video',
-    label: say('common.filmsAndSeries'),
-    empty: say('screens.adminArea.profilesPanel.noProfilesForFilmsOrSeries'),
+    label: t('common.filmsAndSeries'),
+    empty: t('screens.adminArea.profilesPanel.noProfilesForFilmsOrSeries'),
   },
   {
     id: 'music',
-    label: say('common.music'),
-    empty: say('screens.adminArea.profilesPanel.noProfilesForMusicYet'),
+    label: t('common.music'),
+    empty: t('screens.adminArea.profilesPanel.noProfilesForMusicYet'),
   },
 ];
 
@@ -121,10 +121,7 @@ const ProfilesPanel = () => {
 
     const { refusal } = await reorderProfiles(ids);
 
-    tellOutcome(
-      say('screens.adminArea.profilesPanel.profilesPutInOrder'),
-      failureOfRefusal(refusal),
-    );
+    tellOutcome(t('screens.adminArea.profilesPanel.profilesPutInOrder'), failureOfRefusal(refusal));
     void cache.invalidateQueries({ queryKey: requestsQueries.profiles().queryKey });
   };
 
@@ -160,7 +157,7 @@ const ProfilesPanel = () => {
       {
         id: 'name',
         meta: { fills: true },
-        header: say('common.profile'),
+        header: t('common.profile'),
         accessorFn: (profile) => profile.name,
         cell: ({ row }) => (
           <span className="flex min-w-0 max-w-xl flex-col gap-0.5">
@@ -175,7 +172,7 @@ const ProfilesPanel = () => {
 
             {row.original.kind === 'video' && row.original.isFallback && !row.original.isDefault ? (
               <span className="truncate text-xs font-medium text-text-muted">
-                {say('screens.adminArea.profilesPanel.usedWhenNoQualityIsChosen')}
+                {t('screens.adminArea.profilesPanel.usedWhenNoQualityIsChosen')}
               </span>
             ) : null}
           </span>
@@ -184,7 +181,7 @@ const ProfilesPanel = () => {
       {
         id: 'upgrades',
         meta: { hidesOnPhones: true, width: 'w-36 min-w-36' },
-        header: say('common.upgrades'),
+        header: t('common.upgrades'),
         accessorFn: (profile) => describeProfile(profile).upgrades,
         cell: ({ row }) => (
           <span className="text-xs text-text-muted">{describeProfile(row.original).upgrades}</span>
@@ -193,7 +190,7 @@ const ProfilesPanel = () => {
       {
         id: 'askers',
         meta: { hidesOnPhones: true, width: 'w-48 min-w-48' },
-        header: say('common.whoCanUseIt'),
+        header: t('common.whoCanUseIt'),
         accessorFn: (profile) => describeAskers(profile),
         cell: ({ row }) => (
           <span className="text-xs text-text-muted">{describeAskers(row.original)}</span>
@@ -202,14 +199,14 @@ const ProfilesPanel = () => {
       {
         id: 'libraries',
         meta: { hidesOnPhones: true, width: 'w-48 min-w-48' },
-        header: say('common.usedFor'),
+        header: t('common.usedFor'),
         accessorFn: (profile) => profile.libraryIds.length,
         cell: ({ row }) => (
           <span className="text-xs text-text-muted">
             {row.original.libraryIds.length === 0
-              ? say('common.everyLibrary2')
+              ? t('common.everyLibrary2')
               : row.original.libraryIds
-                  .map((id) => named.get(id) ?? say('common.aLibraryThatHasGone'))
+                  .map((id) => named.get(id) ?? t('common.aLibraryThatHasGone'))
                   .join(', ')}
           </span>
         ),
@@ -221,7 +218,7 @@ const ProfilesPanel = () => {
             items: [
               {
                 id: 'change',
-                label: say('common.change'),
+                label: t('common.change'),
                 icon: <Icon of={PenFilledIcon} size={15} />,
                 onChoose: () => {
                   setEditing(item);
@@ -232,7 +229,7 @@ const ProfilesPanel = () => {
                 : [
                     {
                       id: 'up',
-                      label: say('common.moveUp'),
+                      label: t('common.moveUp'),
                       icon: <Icon of={ArrowUpFilledIcon} size={15} />,
                       onChoose: () => {
                         move(item, -1);
@@ -244,7 +241,7 @@ const ProfilesPanel = () => {
                 : [
                     {
                       id: 'down',
-                      label: say('common.moveDown'),
+                      label: t('common.moveDown'),
                       icon: <Icon of={ArrowDownFilledIcon} size={15} />,
                       onChoose: () => {
                         move(item, 1);
@@ -253,8 +250,8 @@ const ProfilesPanel = () => {
                   ]),
               {
                 id: 'try',
-                label: say('screens.adminArea.profilesPanel.tryIt'),
-                detail: say('screens.adminArea.profilesPanel.searchesTheIndexersAndShows'),
+                label: t('screens.adminArea.profilesPanel.tryIt'),
+                detail: t('screens.adminArea.profilesPanel.searchesTheIndexersAndShows'),
                 icon: <Icon of={SearchListFilledIcon} size={15} />,
                 onChoose: () => {
                   setTrying(item);
@@ -269,7 +266,7 @@ const ProfilesPanel = () => {
                   items: [
                     {
                       id: 'remove',
-                      label: say('common.forget'),
+                      label: t('common.forget'),
                       icon: <Icon of={BinFilledIcon} size={15} />,
                       isDestructive: true,
                       onChoose: () => {
@@ -305,12 +302,12 @@ const ProfilesPanel = () => {
       }}
     >
       <PanelCard
-        title={say('screens.importWizard.arrImportStep.qualityProfiles')}
+        title={t('screens.importWizard.arrImportStep.qualityProfiles')}
         isFlush
         actions={
           <>
             <PanelCardChoice
-              label={say('screens.adminArea.profilesPanel.whichProfilesToShow')}
+              label={t('screens.adminArea.profilesPanel.whichProfilesToShow')}
               options={KINDS.map(({ id, label }) => ({ id, label }))}
               value={shown}
               onSelect={(next) => {
@@ -325,7 +322,7 @@ const ProfilesPanel = () => {
                 setIsAdding(true);
               }}
             >
-              {say('screens.adminArea.profilesPanel.addQualityProfile')}
+              {t('screens.adminArea.profilesPanel.addQualityProfile')}
             </PanelCardAction>
           </>
         }
@@ -334,9 +331,9 @@ const ProfilesPanel = () => {
           title={
             trying === null
               ? null
-              : say('screens.adminArea.profilesPanel.tryName', { name: trying.name })
+              : t('screens.adminArea.profilesPanel.tryName', { name: trying.name })
           }
-          detail={say('screens.adminArea.profilesPanel.searchesTheIndexersAndShows')}
+          detail={t('screens.adminArea.profilesPanel.searchesTheIndexersAndShows')}
           profileId={trying?.id ?? null}
           onClose={() => {
             setTrying(null);
@@ -358,11 +355,11 @@ const ProfilesPanel = () => {
         <ConfirmDialog
           title={
             removing === null
-              ? say('screens.adminArea.profilesPanel.removeThisProfile')
-              : say('common.removeName', { name: removing.name })
+              ? t('screens.adminArea.profilesPanel.removeThisProfile')
+              : t('common.removeName', { name: removing.name })
           }
-          detail={say('screens.adminArea.profilesPanel.searchesCanNoLongerBeJudged')}
-          confirmLabel={say('common.forget')}
+          detail={t('screens.adminArea.profilesPanel.searchesCanNoLongerBeJudged')}
+          confirmLabel={t('common.forget')}
           isDestructive
           isOpen={removing !== null}
           onClose={() => {
@@ -377,7 +374,7 @@ const ProfilesPanel = () => {
               void removeProfile(gone.id)
                 .then((refusal) => {
                   tellOutcome(
-                    say('common.removedName', { name: gone.name }),
+                    t('common.removedName', { name: gone.name }),
                     failureOfRefusal(refusal),
                   );
                   setProblem(refusal?.message ?? null);
@@ -395,14 +392,14 @@ const ProfilesPanel = () => {
 
         {profiles.isError ? (
           <CouldNotRead
-            said={say('screens.adminArea.profilesPanel.theProfilesCouldNotBeRead')}
+            said={t('screens.adminArea.profilesPanel.theProfilesCouldNotBeRead')}
             isTryingAgain={profiles.isFetching}
             onTryAgain={() => {
               void profiles.refetch();
             }}
           />
         ) : profiles.isPending ? (
-          <Spinner isCentered label={say('screens.profileGate.readingWhoIsHere')} size="sm" />
+          <Spinner isCentered label={t('screens.profileGate.readingWhoIsHere')} size="sm" />
         ) : (
           KINDS.map((kind) => (
             <TabPanel key={kind.id} value={kind.id}>
@@ -415,15 +412,15 @@ const ProfilesPanel = () => {
                     : ['movies', 'shows', 'anime', 'music'],
               ) ? (
                 <p className="px-4 pt-3 text-sm text-text-muted">
-                  {say('screens.adminArea.profilesPanel.everyLibraryHandsOff')}
+                  {t('screens.adminArea.profilesPanel.everyLibraryHandsOff')}
                 </p>
               ) : null}
 
               {kind.id !== 'all' && isUnused(kind.id) ? (
                 <p className="px-4 pt-3 text-sm text-text-muted">
                   {kind.id === 'video'
-                    ? say('screens.adminArea.profilesPanel.noVideoLibraryTakesRequests')
-                    : say('screens.adminArea.profilesPanel.noMusicLibraryTakesRequests')}
+                    ? t('screens.adminArea.profilesPanel.noVideoLibraryTakesRequests')
+                    : t('screens.adminArea.profilesPanel.noMusicLibraryTakesRequests')}
                 </p>
               ) : null}
 

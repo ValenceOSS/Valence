@@ -13,8 +13,7 @@ import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { APosterProps } from './APoster.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const RATIO = 3 / 2;
 
@@ -138,7 +137,7 @@ const APoster = ({
             style={[styles.count, { backgroundColor: PILL, borderColor: PILL }]}
             accessible
             accessibilityRole="image"
-            accessibilityLabel={countLabel ?? sayCount('common.countEpisodesLeft', count)}
+            accessibilityLabel={countLabel ?? t('common.countEpisodesLeft', { count })}
           >
             <Text style={[styles.countWords, { color: PILL_INK }]}>
               {count > 99 ? '99+' : count.toString()}
@@ -151,7 +150,7 @@ const APoster = ({
             style={[styles.seen, { backgroundColor: withAlpha('#000000', 0.6) }]}
             accessible
             accessibilityRole="image"
-            accessibilityLabel={say('common.watched')}
+            accessibilityLabel={t('common.watched')}
           >
             <Icon of={Check} size={14} colour="#ffffff" />
           </View>
@@ -175,7 +174,7 @@ const APoster = ({
 
         {watched > 0 && watched < 1 ? (
           <View style={styles.howFar}>
-            <HowFar fraction={watched} label={say('common.howFarThroughTitle', { title })} />
+            <HowFar fraction={watched} label={t('common.howFarThroughTitle', { title })} />
           </View>
         ) : null}
       </View>

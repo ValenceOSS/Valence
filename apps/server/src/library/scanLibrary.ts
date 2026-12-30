@@ -12,7 +12,8 @@ import { underAnyOf } from '@ValenceServer/library/underAnyOf';
 import { joinedProbe } from '@ValenceServer/library/joinedProbe';
 import { discFolderOf } from '@ValenceServer/library/naming/discFolderOf';
 import { keepMainDiscStreams } from '@ValenceServer/library/placement/keepMainDiscStreams';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { isMediaFile } from './isMediaFile';
 import { resolveMetadata } from './MetadataProvider';
 import { createFilenameMetadataProvider } from './createFilenameMetadataProvider';
@@ -29,7 +30,6 @@ import type { EpisodeNumbering } from './EpisodeNumbering.types';
 import type { ExternalIds } from './naming/ExternalIds.types';
 import type { MediaProbe, Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
 import type { ExtraKind, ScanResult } from '@ValenceContracts/schemas/Library';
-import { saying } from '@ValenceI18n/saying';
 import { seriesFolderUnder } from './placement/seriesFolderUnder';
 import { filesToLookUpAgain } from './filesToLookUpAgain';
 import { reachOfEachSeries } from './reachOfEachSeries';
@@ -153,7 +153,7 @@ type ScanLibraryOptions = {
   metadataLanguage?: string | null;
   usesOriginalTitle?: boolean;
   atOnce?: number;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
   onProgress?: (phase: ScanPhase, processed: number, total: number, item?: string) => void;
   onAdded?: (item: ScannedItem) => void;
   onRemoved?: (items: ScannedItem[]) => void;
@@ -559,7 +559,7 @@ const scanLibrary = async ({
               (await files.accessProblemOf?.(first)) ??
                 (error instanceof Error
                   ? reasonOfProbeFailure(error)
-                  : saying('server.library.scanLibrary.probeFailed')),
+                  : toMessage('server.library.scanLibrary.probeFailed')),
             );
 
             return undefined;
@@ -575,7 +575,7 @@ const scanLibrary = async ({
 
     if (read === null) {
       unjoined.add(first);
-      onProblem?.(first, saying('server.library.scanLibrary.thePartsOfThisFilmCannotBe'));
+      onProblem?.(first, toMessage('server.library.scanLibrary.thePartsOfThisFilmCannotBe'));
       continue;
     }
 
@@ -714,7 +714,7 @@ const scanLibrary = async ({
 
       if (asParts !== undefined && read === null) {
         failed += 1;
-        onProblem?.(file.path, saying('server.library.scanLibrary.thePartsOfThisFilmCannotBe'));
+        onProblem?.(file.path, toMessage('server.library.scanLibrary.thePartsOfThisFilmCannotBe'));
 
         return false;
       }
@@ -731,7 +731,7 @@ const scanLibrary = async ({
 
       if (probe.video === null) {
         failed += 1;
-        onProblem?.(file.path, saying('server.library.scanLibrary.noVideoStream'));
+        onProblem?.(file.path, toMessage('server.library.scanLibrary.noVideoStream'));
 
         return false;
       }
@@ -817,7 +817,7 @@ const scanLibrary = async ({
               (name, reason) =>
                 onProblem?.(
                   file.path,
-                  saying('server.library.scanLibrary.metadataProviderNameFailedReason', {
+                  toMessage('server.library.scanLibrary.metadataProviderNameFailedReason', {
                     name,
                     reason,
                   }),
@@ -830,7 +830,7 @@ const scanLibrary = async ({
         failed += 1;
         onProblem?.(
           file.path,
-          saying('server.library.scanLibrary.noMetadataProviderCouldNameThis'),
+          toMessage('server.library.scanLibrary.noMetadataProviderCouldNameThis'),
         );
 
         return false;
@@ -847,7 +847,7 @@ const scanLibrary = async ({
         failed += 1;
         onProblem?.(
           file.path,
-          saying('server.library.scanLibrary.theCatalogueDidNotAnswerKeeping'),
+          toMessage('server.library.scanLibrary.theCatalogueDidNotAnswerKeeping'),
         );
 
         return false;
@@ -917,7 +917,7 @@ const scanLibrary = async ({
         (await files.accessProblemOf?.(file.path)) ??
           (error instanceof Error
             ? reasonOfProbeFailure(error)
-            : saying('server.library.scanLibrary.probeFailed')),
+            : toMessage('server.library.scanLibrary.probeFailed')),
       );
 
       if (failedInARow >= GIVE_UP_AFTER && !(await isReachable(transcoder))) {
@@ -936,17 +936,17 @@ const scanLibrary = async ({
   const hasGone = outcomes.some((gaveUp) => gaveUp);
 
   if (hasVanished) {
-    onProblem?.(within, saying('server.library.scanLibrary.nothingWasFoundWhereThisLibrary'));
+    onProblem?.(within, toMessage('server.library.scanLibrary.nothingWasFoundWhereThisLibrary'));
   }
 
   if (hasGone) {
-    onProblem?.(within, saying('server.library.scanLibrary.theMediaServiceStoppedAnsweringSo'));
+    onProblem?.(within, toMessage('server.library.scanLibrary.theMediaServiceStoppedAnsweringSo'));
 
     return { added, updated, removed: 0, failed };
   }
 
   if (isCancelled?.() === true) {
-    onProblem?.(within, saying('server.library.scanLibrary.thisScanWasStoppedBeforeIt'));
+    onProblem?.(within, toMessage('server.library.scanLibrary.thisScanWasStoppedBeforeIt'));
 
     return { added, updated, removed: 0, failed };
   }

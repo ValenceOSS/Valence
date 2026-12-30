@@ -15,10 +15,10 @@ name: 'Build: Desktop app'
 # It builds; it does not publish. release.yml takes what it produced and hangs it on the release, and
 # desktop-dev.yml hangs a dev channel build on the dev channel's.
 #
-# What it hands over is more than the installers. The desktop app updates itself with
-# electron-updater, which finds a new version by reading latest.yml, latest-mac.yml or
-# latest-linux.yml (latest-linux-arm64.yml on ARM64) off the release, downloads the file named there, and uses the .blockmap beside
-# it to fetch only what changed. On macOS what it installs is the .zip rather than the .dmg. Without
+# What it hands over is more than the installers. The desktop app offers new versions
+# through electron-updater, which finds a new version by reading latest.yml, latest-mac.yml or
+# latest-linux.yml (latest-linux-arm64.yml on ARM64) off the release, downloads the file named there
+# once somebody asks for it, and uses the .blockmap beside it to fetch only what changed. On macOS what it installs is the .zip rather than the .dmg. Without
 # those, a release looks like no release at all to every copy already installed.
 #
 # Each installer is also handed over by itself, unzipped, so one can be downloaded straight off the
@@ -240,7 +240,9 @@ jobs:
       # release, and its version names the channel, so the builder writes dev.yml beside it rather
       # than latest.yml and the app it builds asks for that. The updater only takes what is newer
       # than what it is running, which is why desktop-dev.yml counts its builds up rather than
-      # naming them after a commit.
+      # naming them after a commit. GitHub answers a request for several parts of a file at once with
+      # a 501, so the updater is told to ask for them one at a time, as it does by itself for a
+      # release. Otherwise every update falls back to downloading the whole app.
       - name: Stamp the release's version on it
         shell: bash
         working-directory: apps/desktop
@@ -249,7 +251,7 @@ jobs:
             npm pkg set version="${TAG#v}"
           elif [ -n "$DEV_VERSION" ]; then
             npm pkg set version="$DEV_VERSION"
-            npm pkg set --json "build.publish={\"provider\":\"generic\",\"url\":\"https://github.com/${REPO}/releases/download/desktop-dev\",\"channel\":\"dev\"}"
+            npm pkg set --json "build.publish={\"provider\":\"generic\",\"url\":\"https://github.com/${REPO}/releases/download/desktop-dev\",\"channel\":\"dev\",\"useMultipleRangeRequest\":false}"
           else
             npm pkg set version="0.0.0-dev"
           fi

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { aDeviceProfile } from '@ValenceServer/testing/aDeviceProfile';
 import { aLinkedAskerAnswering } from '@ValenceServer/testing/aLinkedAskerAnswering';
 import { createLinkedPlayback } from './createLinkedPlayback';
@@ -17,7 +17,7 @@ const SESSION = `linked~${FILMS}~s1`;
 
 const A_TICKET = 'aTicketOfFortyThreeCharactersInBase64url_-0';
 
-const reason: Reason = { code: 'ClientSupportsSource', detail: sayVerbatim('It plays') };
+const reason: Reason = { code: 'ClientSupportsSource', detail: verbatimMessage('It plays') };
 
 const plan: PlaybackPlan = {
   mediaId: THERE,

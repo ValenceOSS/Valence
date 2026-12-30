@@ -90,7 +90,7 @@ describe('TrustedKeysCard', () => {
 
     expect(saveTrustedKeys).not.toHaveBeenCalled();
 
-    const dialog = await screen.findByRole('dialog');
+    const dialog = await screen.findByRole('alertdialog');
 
     await userEvent.click(within(dialog).getByRole('button', { name: 'Remove' }));
 

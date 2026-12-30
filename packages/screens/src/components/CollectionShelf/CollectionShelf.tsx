@@ -5,7 +5,7 @@ import { collectionsHolding } from '@ValenceClient/collections/collectionsHoldin
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { CollectionTile } from '@ValenceScreens/components/CollectionTile/CollectionTile';
 import type { CollectionShelfProps } from './CollectionShelf.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A row of the collections of films, or of programmes — the sagas, box sets and bodies of work that
@@ -28,7 +28,7 @@ const CollectionShelf = ({ holds, onOpen, className }: CollectionShelfProps) => 
     return null;
   }
 
-  const title = say('common.collections');
+  const title = t('common.collections');
 
   return (
     <Rail
@@ -36,9 +36,9 @@ const CollectionShelf = ({ holds, onOpen, className }: CollectionShelfProps) => 
       count={collections.length}
       cards="poster"
       turnLabels={{
-        group: say('ui.rail.turnTitle', { title }),
-        back: say('ui.rail.backAPageOfTitle', { title }),
-        forward: say('ui.rail.forwardAPageOfTitle', { title }),
+        group: t('ui.rail.turnTitle', { title }),
+        back: t('ui.rail.backAPageOfTitle', { title }),
+        forward: t('ui.rail.forwardAPageOfTitle', { title }),
       }}
       {...(className === undefined ? {} : { className })}
     >

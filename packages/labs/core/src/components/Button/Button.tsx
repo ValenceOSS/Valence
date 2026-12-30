@@ -1,4 +1,5 @@
 import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
+import { useRowSize } from '@ValenceLabs/core/components/ListRow/useRowSize';
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
 import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { Button as BaseButton } from '@base-ui/react/button';
@@ -62,7 +63,7 @@ const Button = ({
   const morph = useWidthMorph(ref, morphs && swap === undefined && hold === undefined);
   const held = useHoldToConfirm(hold);
   const group = useInputGroup();
-  const size = sizeProp ?? group?.size ?? 'md';
+  const size = useRowSize(sizeProp ?? group?.size ?? 'md');
   const shape = shapeProp ?? group?.shape ?? 'rounded';
   const container = partOf<{ children: ReactNode }>(children, ButtonContainer);
   const menu = partOf<ButtonMenuProps>(children, ButtonMenu);
@@ -75,6 +76,7 @@ const Button = ({
   const hasText = content.length > 0;
   const counted = count !== undefined && count > 0;
   const iconOnly = !hasText && Boolean(Icon);
+  const isTooSmallToCount = iconOnly && size === 'xs';
   const look = (onlyIcon: boolean) => ({
     className: cn(
       buttonStyles({
@@ -122,7 +124,7 @@ const Button = ({
       ) : null}
       {Icon ? <Icon className="v-ic" aria-hidden="true" /> : null}
       {hasText && swap === undefined && hold === undefined ? (
-        <span className="v-btn-text inline-flex min-w-0 items-center gap-1.5 has-[>.v-badge]:flex-1 has-[>.v-badge]:justify-between has-[>.v-badge]:gap-3">
+        <span className="v-btn-text inline-flex min-w-0 items-center gap-1.5 has-[>.v-badge,>.v-kbd]:flex-1 has-[>.v-badge,>.v-kbd]:justify-between has-[>.v-badge,>.v-kbd]:gap-3">
           {content}
         </span>
       ) : null}
@@ -161,7 +163,7 @@ const Button = ({
           aria-hidden="true"
           ref={(el) => el?.style.setProperty('--hold-for', `${held.duration}ms`)}
         >
-          <span className="v-btn-text inline-flex min-w-0 items-center gap-1.5 has-[>.v-badge]:flex-1 has-[>.v-badge]:justify-between has-[>.v-badge]:gap-3">
+          <span className="v-btn-text inline-flex min-w-0 items-center gap-1.5 has-[>.v-badge,>.v-kbd]:flex-1 has-[>.v-badge,>.v-kbd]:justify-between has-[>.v-badge,>.v-kbd]:gap-3">
             {content}
           </span>
         </span>
@@ -177,7 +179,14 @@ const Button = ({
           <Progress label={progressLabel} value={progress} thin />
         </span>
       )}
-      {counted ? (
+      {counted && isTooSmallToCount ? (
+        <span
+          data-slot="count-dot"
+          className="pointer-events-none absolute start-[calc(var(--h)*0.7)] top-[calc(var(--h)*0.12)] size-1.5 rounded-full bg-(--mark) [corner-shape:round]"
+          aria-hidden="true"
+        />
+      ) : null}
+      {counted && !isTooSmallToCount ? (
         <span
           className={cn(
             'pointer-events-none absolute top-[calc(var(--h)*-0.06)] flex [direction:ltr] [&>.v-badge]:[box-shadow:0_0_0_2px_var(--ring,var(--color-surface))]',
@@ -214,14 +223,19 @@ const Button = ({
     );
   if (menu) {
     return (
-      <DropdownRoot>
+      <DropdownRoot
+        {...(menu.props.onOpenChange === undefined
+          ? {}
+          : { onOpenChange: menu.props.onOpenChange })}
+      >
         {named(
           <DropdownTrigger
             {...rest}
             ref={morph}
             {...look(iconOnly)}
             disabled={disabled || loading}
-            aria-label={spoken}
+            aria-label={spoken ?? rest['aria-label']}
+            data-pressed={pressed ? '' : undefined}
           >
             {face}
           </DropdownTrigger>,

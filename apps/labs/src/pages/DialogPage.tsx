@@ -1,3 +1,4 @@
+import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
 import { SquarePen } from '@keyline-icons/react';
 import { Info, Sparkles } from '@keyline-icons/react/fill';
 import { useState } from 'react';
@@ -160,6 +161,75 @@ const EditDetails = () => {
 };
 EditDetails.displayName = 'EditDetails';
 
+const SHEET_RESULTS = [
+  'Arrival',
+  'Blade Runner 2049',
+  'Dune',
+  'Dune: Part Two',
+  'Enemy',
+  'Incendies',
+  'Prisoners',
+  'Sicario',
+  'Contact',
+  'Interstellar',
+  'Gravity',
+  'Moon',
+  'Annihilation',
+  'Ex Machina',
+  'Under the Skin',
+  'Solaris',
+  'Stalker',
+  'Children of Men',
+  'Her',
+  'Gattaca',
+  'Primer',
+  'Coherence',
+  'Sunshine',
+  'The Martian',
+  'First Man',
+  'Ad Astra',
+  'Tenet',
+  'Inception',
+] as const;
+
+const SheetDialog = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        Open a sheet
+      </Button>
+      <Dialog open={open} onOpenChange={setOpen} size="sheet" label="Search">
+        <div className="flex shrink-0 flex-col gap-2 border-b border-line px-6 pt-8 pb-4">
+          <Input
+            aria-label="Search"
+            look="bare"
+            size="xl"
+            type="search"
+            autoFocus
+            placeholder="Everything you own"
+          />
+          <p className="text-muted">
+            The sheet size rises from the foot of the screen and stands almost its whole height, for
+            something you stay in a while, like search. Pull its grabber down, or tap it, to lower
+            it. What it finds scrolls beneath the field.
+          </p>
+        </div>
+        <ScrollArea className="flex-1" label="Results">
+          <ul className="flex flex-col px-6 py-4">
+            {SHEET_RESULTS.map((title) => (
+              <li key={title} className="border-b border-line py-3 last:border-b-0">
+                {title}
+              </li>
+            ))}
+          </ul>
+        </ScrollArea>
+      </Dialog>
+    </>
+  );
+};
+SheetDialog.displayName = 'SheetDialog';
+
 const StageDialog = () => {
   const [open, setOpen] = useState(false);
   return (
@@ -303,11 +373,16 @@ const DialogPage = () => (
     </Section>
     <Section
       title="Sizes and holding"
-      note="The stage size is wider and taller, for a title's page. edge tints the shell's rim with the artwork's colour, as the show, film and book dialogs do. holdsOutsideClicks keeps a dialog open through clicks outside and Escape, for something that shouldn't be lost halfway. DialogHeader's close puts a close button in the header and actions holds anything beside it, such as help; a held dialog leaves close out. The footer can carry a note, which is read out when it appears."
+      note="The stage size is wider and taller, for a title's page. The sheet size rises from the foot of the screen, with a grabber that pulls it away. edge tints the shell's rim with the artwork's colour, as the show, film and book dialogs do. holdsOutsideClicks keeps a dialog open through clicks outside and Escape, for something that shouldn't be lost halfway. DialogHeader's close puts a close button in the header and actions holds anything beside it, such as help; a held dialog leaves close out. The footer can carry a note, which is read out when it appears."
     >
       <Demo title="Stage, with an edge">
         <Row>
           <StageDialog />
+        </Row>
+      </Demo>
+      <Demo title="Sheet">
+        <Row>
+          <SheetDialog />
         </Row>
       </Demo>
       <Demo title="Held">

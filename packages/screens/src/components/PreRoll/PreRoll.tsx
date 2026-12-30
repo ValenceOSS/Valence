@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { VideoSurface } from '@ValenceUI/VideoSurface';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { VideoSurface } from '@ValenceLabs/core/components/VideoSurface/VideoSurface';
 import type { PreRollProps } from './PreRoll.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const GIVES_UP_AFTER_MILLISECONDS = 6_000;
 
@@ -63,7 +63,7 @@ const PreRoll = ({ address, label, onDone }: PreRollProps) => {
 
       <div className="absolute end-6 bottom-6">
         <Button variant="secondary" size="sm" onClick={onDone}>
-          {say('common.skip')}
+          {t('common.skip')}
         </Button>
       </div>
     </motion.div>

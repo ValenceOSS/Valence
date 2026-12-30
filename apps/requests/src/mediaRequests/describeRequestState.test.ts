@@ -1,4 +1,5 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { describeRequestState } from './describeRequestState';
 import type { RequestItemState } from '@ValenceContracts/schemas/MediaRequest';
@@ -11,7 +12,7 @@ const APPROVED = { approval: 'approved' as const, problem: null, problemCode: nu
 const items = (...states: RequestItemState[]) =>
   states.map((state) => ({
     state,
-    problem: state === 'failed' ? sayVerbatim('It went wrong') : null,
+    problem: state === 'failed' ? verbatimMessage('It went wrong') : null,
     problemCode: null,
   }));
 
@@ -61,7 +62,7 @@ describe('describeRequestState', () => {
   it('says what went wrong with the request itself first', () => {
     expect(
       describeRequestState(
-        { approval: 'approved', problem: sayVerbatim('No library'), problemCode: null },
+        { approval: 'approved', problem: verbatimMessage('No library'), problemCode: null },
         items('wanted'),
       ),
     ).toEqual({ state: 'wanted', problem: 'No library', problemCode: null });
@@ -72,7 +73,7 @@ describe('describeRequestState', () => {
       describeRequestState(APPROVED, [
         {
           state: 'filing',
-          problem: sayVerbatim('May not write'),
+          problem: verbatimMessage('May not write'),
           problemCode: 'MayNotWriteToLibrary',
         },
       ]),
@@ -81,7 +82,7 @@ describe('describeRequestState', () => {
       describeRequestState(
         {
           approval: 'approved',
-          problem: sayVerbatim('Refused'),
+          problem: verbatimMessage('Refused'),
           problemCode: 'CloudflareRefusesAddress',
         },
         items('wanted'),
@@ -101,5 +102,25 @@ describe('describeRequestState', () => {
         },
       ]).state,
     ).toBe('available');
+  });
+
+  it('says what went wrong fetching one episode before what has only left the library', () => {
+    const gone = {
+      state: 'failed' as const,
+      problem: toMessage('common.noLongerInTheLibrary'),
+      problemCode: null,
+    };
+    const broken = {
+      state: 'failed' as const,
+      problem: verbatimMessage('No seeders'),
+      problemCode: null,
+    };
+
+    expect(describeRequestState(APPROVED, [gone, broken]).problem).toEqual(broken.problem);
+    expect(describeRequestState(APPROVED, [gone, gone])).toMatchObject({
+      state: 'failed',
+      problem: gone.problem,
+    });
+    expect(describeRequestState(APPROVED, [gone, { ...broken, problem: null }]).problem).toBeNull();
   });
 });

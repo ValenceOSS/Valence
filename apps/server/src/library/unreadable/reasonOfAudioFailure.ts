@@ -1,7 +1,7 @@
 import { extname } from 'node:path';
-import { say } from '@ValenceI18n/say';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { t } from '@ValenceI18n/t';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { SoundlessFileError } from './SoundlessFileError';
 import { readerFrameOf } from './readerFrameOf';
 
@@ -37,7 +37,7 @@ const detailOf = (error: Error, frame: string | null): string => {
 
   return frame === null
     ? named
-    : say('server.library.unreadable.detailInReader', { detail: named, frame });
+    : t('server.library.unreadable.detailInReader', { detail: named, frame });
 };
 
 /**
@@ -50,7 +50,7 @@ const detailOf = (error: Error, frame: string | null): string => {
  * @param error - What reading it threw.
  * @returns The reason to keep against the file.
  */
-const reasonOfAudioFailure = (path: string, error: Error): Said => {
+const reasonOfAudioFailure = (path: string, error: Error): Message => {
   if (error instanceof SoundlessFileError) {
     return error.reason;
   }
@@ -59,23 +59,23 @@ const reasonOfAudioFailure = (path: string, error: Error): Said => {
   const detail = detailOf(error, frame);
 
   if (error.name === 'CouldNotDetermineFileTypeError') {
-    return saying('server.library.unreadable.unknownKind', {
+    return toMessage('server.library.unreadable.unknownKind', {
       extension: extname(path).slice(1).toLowerCase(),
       detail,
     });
   }
 
   if (error.name === 'UnsupportedFileTypeError') {
-    return saying('server.library.unreadable.unsupported', { detail });
+    return toMessage('server.library.unreadable.unsupported', { detail });
   }
 
   if (frame !== null && /picture/iu.test(frame)) {
-    return saying('server.library.unreadable.damagedPicture', { detail });
+    return toMessage('server.library.unreadable.damagedPicture', { detail });
   }
 
   return DAMAGED.has(error.name)
-    ? saying('server.library.unreadable.damaged', { detail })
-    : saying('server.library.unreadable.failed', { detail });
+    ? toMessage('server.library.unreadable.damaged', { detail })
+    : toMessage('server.library.unreadable.failed', { detail });
 };
 
 export { reasonOfAudioFailure };

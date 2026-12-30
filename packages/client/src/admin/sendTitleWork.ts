@@ -1,5 +1,5 @@
 import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { z } from 'zod';
 
 const ReachedSchema = z.object({ corrected: z.number(), jobId: z.string().nullable() });
@@ -30,7 +30,7 @@ const sendTitleWork = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { kind: 'refused', reason: say('common.theServerCouldNotBeReached') };
+    return { kind: 'refused', reason: t('common.theServerCouldNotBeReached') };
   }
 
   const answer = await response.json().catch(() => null);
@@ -46,7 +46,7 @@ const sendTitleWork = async (
     kind: 'refused',
     reason: refused.success
       ? refused.data.error
-      : say('common.theServerAnsweredStatus', { status: response.status.toString() }),
+      : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
   };
 };
 

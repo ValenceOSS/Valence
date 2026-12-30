@@ -59,9 +59,23 @@ describe('TitleShelf', () => {
     expect(onAsk).toHaveBeenCalledWith('film:438631');
   });
 
+  it('shows the whole list it was taken from', async () => {
+    const onBrowse = vi.fn();
+
+    render(<TitleShelf shelf={SHELF} onAsk={vi.fn()} onBrowse={onBrowse} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'See all of trending films' }));
+
+    expect(onBrowse).toHaveBeenCalledWith(SHELF.browse);
+  });
+
   it('leads nowhere further where the shelf was not taken from a list', () => {
     render(<TitleShelf shelf={{ ...SHELF, browse: null }} onAsk={vi.fn()} onBrowse={vi.fn()} />);
 
-    expect(screen.queryByText('See more')).not.toBeInTheDocument();
+    expect(screen.queryByText('See all')).not.toBeInTheDocument();
+  });
+
+  it('has a display name', () => {
+    expect(TitleShelf.displayName).toBe('TitleShelf');
   });
 });

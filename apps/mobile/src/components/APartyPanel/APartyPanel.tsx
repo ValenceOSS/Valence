@@ -27,8 +27,7 @@ import { faceOfAskable } from '@ValenceClient/party/faceOfAskable';
 import { AFace } from '@ValenceMobile/components/AFace/AFace';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import type { APartyPanelProps } from './APartyPanel.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const HERE = 'here';
 
@@ -113,7 +112,7 @@ const APartyPanel = ({
         {children}
       </ABottomSheet>
     ) : (
-      <APlayerPanel label={say('common.partyPanel.closeTheParty')} onClose={onClose}>
+      <APlayerPanel label={t('common.partyPanel.closeTheParty')} onClose={onClose}>
         <ScrollView
           contentContainerStyle={styles.whole}
           keyboardShouldPersistTaps="handled"
@@ -129,15 +128,15 @@ const APartyPanel = ({
     return panel(
       <View style={styles.section}>
         <Text style={styles.label}>
-          {say('common.partyPasswordDialog.thisWatchPartyHasAPassword')}
+          {t('common.partyPasswordDialog.thisWatchPartyHasAPassword')}
         </Text>
         <Text style={styles.note}>
           {passwordWanted.wasWrong
-            ? say('common.partyPasswordDialog.thatIsNotThePasswordFor')
-            : say('common.partyPasswordDialog.whoeverInvitedYouSetOneAsk')}
+            ? t('common.partyPasswordDialog.thatIsNotThePasswordFor')
+            : t('common.partyPasswordDialog.whoeverInvitedYouSetOneAsk')}
         </Text>
         <TextField
-          label={say('common.partyPasswordDialog.watchPartyPassword')}
+          label={t('common.partyPasswordDialog.watchPartyPassword')}
           value={password}
           onValueChange={setPassword}
           isSecret
@@ -156,14 +155,14 @@ const APartyPanel = ({
             onPress={() => {
               watchParty.join(passwordWanted.partyId, password);
             }}
-            says={say('common.partyPasswordDialog.join')}
+            says={t('common.partyPasswordDialog.join')}
           />
           <APanelButton
             onPress={() => {
               watchParty.stopAsking();
               onClose();
             }}
-            says={say('common.notNow')}
+            says={t('common.notNow')}
           />
         </View>
       </View>,
@@ -173,9 +172,9 @@ const APartyPanel = ({
   if (party === null && kind === 'listen' && watchParty.party !== null) {
     return panel(
       <View style={styles.section}>
-        <Text style={styles.label}>{say('common.listeningPartyPanel.youAreInAWatchParty')}</Text>
+        <Text style={styles.label}>{t('common.listeningPartyPanel.youAreInAWatchParty')}</Text>
         <Text style={styles.note}>
-          {say('common.listeningPartyPanel.leaveItBeforeStartingAParty')}
+          {t('common.listeningPartyPanel.leaveItBeforeStartingAParty')}
         </Text>
       </View>,
     );
@@ -186,7 +185,7 @@ const APartyPanel = ({
       <View style={styles.section}>
         <Text style={styles.note}>
           {mediaId === null
-            ? say('common.listeningPartyPanel.playSomethingThenStartAParty')
+            ? t('common.listeningPartyPanel.playSomethingThenStartAParty')
             : words.intro}
         </Text>
         <APanelButton
@@ -218,20 +217,20 @@ const APartyPanel = ({
     <>
       <View>
         <Text style={styles.heading}>
-          {sayCount('common.partyPanel.countInTheParty', party.members.length)}
+          {t('common.partyPanel.countInTheParty', { count: party.members.length })}
         </Text>
 
         {!party.isHeld || waitingFor.length === 0 ? null : (
           <Text style={styles.warning}>
             {waitingFor.length === 1
-              ? say('common.partyPanel.waitingForNameToCatchUp', { name: waitingFor[0] ?? '' })
-              : sayCount('common.partyPanel.waitingForPeopleToCatchUp', waitingFor.length)}
+              ? t('common.partyPanel.waitingForNameToCatchUp', { name: waitingFor[0] ?? '' })
+              : t('common.partyPanel.waitingForPeopleToCatchUp', { count: waitingFor.length })}
           </Text>
         )}
 
         {timekeeper === undefined || durationSeconds <= 0 ? null : (
           <ASharedTimeline
-            label={say('screens.partyPanel.whereEverybodyIs')}
+            label={t('screens.partyPanel.whereEverybodyIs')}
             durationSeconds={durationSeconds}
             filledSeconds={whereTheRoomIs(timekeeper, atMs)}
             elapsed={formatDuration(Math.min(whereTheRoomIs(timekeeper, atMs), durationSeconds))}
@@ -240,7 +239,7 @@ const APartyPanel = ({
               id: member.connectionId,
               atSeconds: whereTheRoomIs(member, atMs),
               initial: profileInitial(member.name),
-              label: say('screens.partyPanel.nameAtPosition', {
+              label: t('screens.partyPanel.nameAtPosition', {
                 name: member.name,
                 position: formatDuration(Math.min(whereTheRoomIs(member, atMs), durationSeconds)),
               }),
@@ -257,13 +256,13 @@ const APartyPanel = ({
             <View key={member.connectionId} style={styles.member}>
               <View style={styles.row}>
                 <Text style={styles.label} numberOfLines={1}>
-                  {isMe ? say('common.partyPanel.nameYou', { name: member.name }) : member.name}
+                  {isMe ? t('common.partyPanel.nameYou', { name: member.name }) : member.name}
                 </Text>
                 <Text style={styles.detail}>
                   {[
                     ROLE_NAMES[member.role],
                     member.connectionId === party.timekeeperId
-                      ? say('common.partyPanel.keepingTime')
+                      ? t('common.partyPanel.keepingTime')
                       : null,
                     sayActivity(member, party, words),
                     drift,
@@ -286,18 +285,18 @@ const APartyPanel = ({
                   >
                     <Text style={styles.textAction}>
                       {member.role === 'coHost'
-                        ? say('common.partyPanel.makeAGuest')
-                        : say('common.partyPanel.makeACoHost')}
+                        ? t('common.partyPanel.makeAGuest')
+                        : t('common.partyPanel.makeACoHost')}
                     </Text>
                   </Button>
                   <Button
                     tone="bare"
-                    label={say('common.partyPanel.removeNameFromTheParty', { name: member.name })}
+                    label={t('common.partyPanel.removeNameFromTheParty', { name: member.name })}
                     onPress={() => {
                       watchParty.remove(member.connectionId);
                     }}
                   >
-                    <Text style={styles.textAction}>{say('common.forget')}</Text>
+                    <Text style={styles.textAction}>{t('common.forget')}</Text>
                   </Button>
                 </View>
               )}
@@ -307,26 +306,26 @@ const APartyPanel = ({
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.heading}>{say('common.partyPanel.ask')}</Text>
+        <Text style={styles.heading}>{t('common.partyPanel.ask')}</Text>
         <Text style={styles.note}>{words.invitation}</Text>
         <APanelButton
           onPress={() => {
             void Share.share({ url: invitation, message: invitation });
           }}
-          says={say('common.partyPanel.shareTheInvitation')}
+          says={t('common.partyPanel.shareTheInvitation')}
         />
       </View>
 
       {!mayAsk || elsewhere.length === 0 ? null : (
         <View>
-          <Text style={styles.heading}>{say('common.partyPanel.askAlong')}</Text>
-          <Text style={styles.note}>{say('common.partyPanel.askSomebodyAlongTheyAreTold')}</Text>
+          <Text style={styles.heading}>{t('common.partyPanel.askAlong')}</Text>
+          <Text style={styles.note}>{t('common.partyPanel.askSomebodyAlongTheyAreTold')}</Text>
 
           {askableGroups(elsewhere).map((group) => (
             <View key={group.server?.id ?? HERE}>
               {group.server === null ? null : (
                 <Text style={[styles.detail, styles.serverHeading]}>
-                  {say('common.partyPanel.membersFromServer', { server: group.server.name })}
+                  {t('common.partyPanel.membersFromServer', { server: group.server.name })}
                 </Text>
               )}
 
@@ -335,7 +334,7 @@ const APartyPanel = ({
                   key={person.id}
                   tone="bare"
                   isDisabled={asked.includes(person.id)}
-                  label={say('common.partyPanel.askNameAlong', { name: person.name })}
+                  label={t('common.partyPanel.askNameAlong', { name: person.name })}
                   onPress={() => {
                     setAsked((already) => [...already, person.id]);
                     watchParty.ask(person.id);
@@ -348,8 +347,8 @@ const APartyPanel = ({
                     </Text>
                     <Text style={styles.detail}>
                       {asked.includes(person.id)
-                        ? say('common.partyPanel.asked')
-                        : say('common.partyPanel.ask')}
+                        ? t('common.partyPanel.asked')
+                        : t('common.partyPanel.ask')}
                     </Text>
                   </View>
                 </Button>
@@ -361,16 +360,16 @@ const APartyPanel = ({
 
       {kind !== 'watch' || !party.chatIsOn ? null : (
         <View style={styles.section}>
-          <Text style={styles.heading}>{say('common.partyChat.chat')}</Text>
+          <Text style={styles.heading}>{t('common.partyChat.chat')}</Text>
 
           {watchParty.chat.length === 0 ? (
-            <Text style={styles.note}>{say('common.partyChat.nothingSaidYet')}</Text>
+            <Text style={styles.note}>{t('common.partyChat.nothingSaidYet')}</Text>
           ) : (
             watchParty.chat.map((line) => (
               <Text key={line.id} style={styles.label}>
                 <Text style={styles.detail}>
                   {line.byConnectionId === watchParty.meConnectionId
-                    ? say('screens.ratingPanel.you')
+                    ? t('screens.ratingPanel.you')
                     : line.byName}
                   {'  '}
                 </Text>
@@ -380,11 +379,11 @@ const APartyPanel = ({
           )}
 
           <TextField
-            label={say('common.partyChat.saySomething')}
+            label={t('common.partyChat.saySomething')}
             isLabelHidden
             value={draft}
             onValueChange={setDraft}
-            placeholder={say('common.partyChat.saySomething')}
+            placeholder={t('common.partyChat.saySomething')}
             fills="none"
           />
 
@@ -396,7 +395,7 @@ const APartyPanel = ({
                 watchParty.write(draft);
                 setDraft('');
               }}
-              says={say('screens.adminArea.sessionMessageDialog.send')}
+              says={t('screens.adminArea.sessionMessageDialog.send')}
             />
           </View>
         </View>
@@ -404,12 +403,12 @@ const APartyPanel = ({
 
       {!isHost ? null : (
         <View style={styles.section}>
-          <Text style={styles.heading}>{say('common.partyPanel.controls')}</Text>
+          <Text style={styles.heading}>{t('common.partyPanel.controls')}</Text>
 
           <View style={styles.setting}>
-            <Text style={styles.label}>{say('common.partyPanel.everyoneCanPlayPause')}</Text>
+            <Text style={styles.label}>{t('common.partyPanel.everyoneCanPlayPause')}</Text>
             <Toggle
-              label={say('common.partyPanel.everyoneCanPlayPause')}
+              label={t('common.partyPanel.everyoneCanPlayPause')}
               isOn={party.everyoneMayPlayPause}
               onToggle={(isOn) => {
                 watchParty.loosen({ everyoneMayPlayPause: isOn });
@@ -418,9 +417,9 @@ const APartyPanel = ({
           </View>
 
           <View style={styles.setting}>
-            <Text style={styles.label}>{say('common.partyPanel.everyoneCanScrub')}</Text>
+            <Text style={styles.label}>{t('common.partyPanel.everyoneCanScrub')}</Text>
             <Toggle
-              label={say('common.partyPanel.everyoneCanScrub')}
+              label={t('common.partyPanel.everyoneCanScrub')}
               isOn={party.everyoneMaySeek}
               onToggle={(isOn) => {
                 watchParty.loosen({ everyoneMaySeek: isOn });
@@ -431,9 +430,9 @@ const APartyPanel = ({
           {kind !== 'watch' ? null : (
             <>
               <View style={styles.setting}>
-                <Text style={styles.label}>{say('common.partyChat.everyoneCanChat')}</Text>
+                <Text style={styles.label}>{t('common.partyChat.everyoneCanChat')}</Text>
                 <Toggle
-                  label={say('common.partyChat.everyoneCanChat')}
+                  label={t('common.partyChat.everyoneCanChat')}
                   isOn={party.chatIsOn}
                   onToggle={(isOn) => {
                     watchParty.loosen({ chatIsOn: isOn });
@@ -445,21 +444,21 @@ const APartyPanel = ({
 
           <Text style={styles.note}>
             {party.hasPassword
-              ? say('common.partyPanel.thisPartyHasAPasswordAnybody')
-              : say('common.partyPanel.aPasswordAsksAnybodyOpeningThe')}
+              ? t('common.partyPanel.thisPartyHasAPasswordAnybody')
+              : t('common.partyPanel.aPasswordAsksAnybodyOpeningThe')}
           </Text>
 
-          <Text style={styles.heading}>{say('common.password')}</Text>
+          <Text style={styles.heading}>{t('common.password')}</Text>
 
           <TextField
-            label={say('common.password')}
+            label={t('common.password')}
             isLabelHidden
             value={newPassword}
             onValueChange={setNewPassword}
             placeholder={
               party.hasPassword
-                ? say('common.partyPanel.setANewOne')
-                : say('common.partyPanel.noPassword')
+                ? t('common.partyPanel.setANewOne')
+                : t('common.partyPanel.noPassword')
             }
             isSecret
             fills="none"
@@ -473,7 +472,7 @@ const APartyPanel = ({
                 watchParty.setPassword(newPassword);
                 setNewPassword('');
               }}
-              says={say('common.partyPanel.set')}
+              says={t('common.partyPanel.set')}
             />
 
             {party.hasPassword ? (
@@ -482,7 +481,7 @@ const APartyPanel = ({
                   watchParty.setPassword(null);
                   setNewPassword('');
                 }}
-                says={say('common.clear')}
+                says={t('common.clear')}
               />
             ) : null}
           </View>
@@ -494,7 +493,7 @@ const APartyPanel = ({
           watchParty.leave();
           onClose();
         }}
-        says={say('common.partyPanel.leave')}
+        says={t('common.partyPanel.leave')}
       />
     </>,
   );

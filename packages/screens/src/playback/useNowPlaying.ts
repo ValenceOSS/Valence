@@ -6,7 +6,7 @@ import {
   artworkTheSystemAccepts,
 } from '@ValenceScreens/playback/artworkTheSystemAccepts';
 import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { claimTheSystemsControls } from '@ValenceScreens/playback/claimTheSystemsControls';
 import type { Claim } from '@ValenceScreens/playback/claimTheSystemsControls';
 
@@ -56,7 +56,7 @@ const whichEpisode = (media: NowPlaying['media']): string => {
     return '';
   }
 
-  return say('screens.playback.useNowPlaying.seriesSeasonNumberEpisodeEpisodeNumber', {
+  return t('screens.playback.useNowPlaying.seriesSeasonNumberEpisodeEpisodeNumber', {
     seasonNumber: seasonNumber.toString(),
     episodeNumber: describeEpisodeNumbers(episodeNumber, media.episodeNumberEnd),
   });
@@ -141,9 +141,7 @@ const useNowPlaying = ({
       metadata: {
         title,
         artist:
-          typeof seriesTitle === 'string' && seriesTitle !== ''
-            ? seriesTitle
-            : say('common.valence'),
+          typeof seriesTitle === 'string' && seriesTitle !== '' ? seriesTitle : t('common.valence'),
         album: episode,
         artwork,
       },

@@ -62,4 +62,17 @@ describe('nameTheStanding', () => {
       )?.look,
     ).toBe('queued');
   });
+
+  it('says a request’s files are missing once its title left the library', () => {
+    expect(
+      nameTheStanding(
+        standing({
+          status: 'requested',
+          requestId: '00000000-0000-4000-8000-000000000001',
+          requestState: 'failed',
+          isGone: true,
+        }),
+      ),
+    ).toEqual({ look: 'stopped', label: 'Files missing' });
+  });
 });

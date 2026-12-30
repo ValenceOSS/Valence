@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -38,8 +38,8 @@ const STARTED_EVENT: JobEvent = {
 const DEFINITIONS: JobDefinition[] = [
   {
     kind: 'library.regeneratePreviews',
-    label: sayVerbatim('Generate missing previews'),
-    description: sayVerbatim('Renders preview clips for items that have none.'),
+    label: verbatimMessage('Generate missing previews'),
+    description: verbatimMessage('Renders preview clips for items that have none.'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -56,7 +56,7 @@ const record = (overrides: Partial<JobRunRecord> = {}): JobRunRecord => ({
   subject: 'Movies',
   startedAtMs: 1_700_000_000_000,
   finishedAtMs: 1_700_000_005_000,
-  progress: { phase: sayVerbatim('previews'), processed: 4, total: 10 },
+  progress: { phase: verbatimMessage('previews'), processed: 4, total: 10 },
   errorMessage: null,
   createdAtMs: 1_700_000_000_000,
   ...overrides,
@@ -68,7 +68,7 @@ const issue = (overrides: Partial<JobRunIssue> = {}): JobRunIssue => ({
   id: 'issue-1',
   jobRunId: 'run-1',
   path: '/media/movies/broken.mkv',
-  reason: sayVerbatim('ffmpeg exited with a non-zero status'),
+  reason: verbatimMessage('ffmpeg exited with a non-zero status'),
   atMs: 1_700_000_001_000,
   ...overrides,
 });
@@ -142,7 +142,7 @@ describe('JobHistory', () => {
 
   it('shows why a run failed alongside its subject', async () => {
     askedHistory.mockResolvedValue(
-      page([record({ status: 'failed', errorMessage: sayVerbatim('no such path') })]),
+      page([record({ status: 'failed', errorMessage: verbatimMessage('no such path') })]),
     );
 
     renderHistory(
@@ -158,7 +158,7 @@ describe('JobHistory', () => {
     );
 
     expect(await screen.findByText('no such path')).toBeInTheDocument();
-    expect(screen.getByText('no such path')).toHaveClass('text-danger');
+    expect(screen.getByText('no such path')).toHaveClass('text-error');
   });
 
   it('says a stopped run was stopped, and why, without painting it as a failure', async () => {
@@ -166,7 +166,7 @@ describe('JobHistory', () => {
       page([
         record({
           status: 'stopped',
-          errorMessage: sayVerbatim('The server restarted while this was running.'),
+          errorMessage: verbatimMessage('The server restarted while this was running.'),
         }),
       ]),
     );
@@ -185,8 +185,8 @@ describe('JobHistory', () => {
 
     const reason = await screen.findByText('The server restarted while this was running.');
 
-    expect(reason).toHaveClass('text-text-muted');
-    expect(reason).not.toHaveClass('text-danger');
+    expect(reason).toHaveClass('text-muted');
+    expect(reason).not.toHaveClass('text-error');
     expect(screen.getAllByText('Stopped').length).toBeGreaterThan(0);
   });
 
@@ -443,7 +443,7 @@ describe('JobHistory', () => {
       'Failed query: select "path", "sizeBytes" from "media_item" where "libraryId" = $1';
 
     askedHistory.mockResolvedValue(
-      page([record({ status: 'failed', errorMessage: sayVerbatim(message) })]),
+      page([record({ status: 'failed', errorMessage: verbatimMessage(message) })]),
     );
     askedIssues.mockResolvedValue([]);
 
@@ -477,7 +477,7 @@ describe('JobHistory', () => {
     const actor = userEvent.setup({ delay: null });
 
     askedHistory.mockResolvedValue(
-      page([record({ status: 'failed', errorMessage: sayVerbatim('It stopped.') })]),
+      page([record({ status: 'failed', errorMessage: verbatimMessage('It stopped.') })]),
     );
     askedIssues.mockResolvedValue([issue()]);
 
@@ -619,7 +619,7 @@ describe('JobHistory', () => {
     vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText: copied } });
 
     askedHistory.mockResolvedValue(
-      page([record({ status: 'failed', errorMessage: sayVerbatim('It stopped.') })]),
+      page([record({ status: 'failed', errorMessage: verbatimMessage('It stopped.') })]),
     );
     askedIssues.mockResolvedValue([issue()]);
 
@@ -778,8 +778,8 @@ describe('JobHistory', () => {
 
       drawHistory();
       await screen.findByText('Generate missing previews');
-      await userEvent.click(screen.getByRole('button', { name: 'Order' }));
-      await userEvent.click(await screen.findByRole('menuitemradio', { name: /Longest first/ }));
+      await userEvent.click(screen.getByRole('combobox', { name: 'Order' }));
+      await userEvent.click(await screen.findByRole('option', { name: /Longest first/ }));
 
       await waitFor(() => {
         expect(askedHistory.mock.calls.at(-1)?.[0]).toMatchObject({ sort: 'longest' });
@@ -832,8 +832,8 @@ describe('JobHistory', () => {
     it('pins a run to the top from its menu, marks it, and keeps it there', async () => {
       askedHistory.mockResolvedValue(
         page([
-          record({ id: 'a', errorMessage: sayVerbatim('first one') }),
-          record({ id: 'b', errorMessage: sayVerbatim('second one') }),
+          record({ id: 'a', errorMessage: verbatimMessage('first one') }),
+          record({ id: 'b', errorMessage: verbatimMessage('second one') }),
         ]),
       );
 
@@ -862,8 +862,8 @@ describe('JobHistory', () => {
       window.localStorage.setItem('valence.pinnedJobRuns', '["b"]');
       askedHistory.mockResolvedValue(
         page([
-          record({ id: 'a', errorMessage: sayVerbatim('first one') }),
-          record({ id: 'b', errorMessage: sayVerbatim('second one') }),
+          record({ id: 'a', errorMessage: verbatimMessage('first one') }),
+          record({ id: 'b', errorMessage: verbatimMessage('second one') }),
         ]),
       );
 

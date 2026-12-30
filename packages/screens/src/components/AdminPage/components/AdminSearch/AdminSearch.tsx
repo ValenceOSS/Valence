@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Search as SearchIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { CommandPalette } from '@ValenceUI/CommandPalette';
-import { Icon } from '@ValenceUI/Icon';
-import { Kbd } from '@ValenceUI/Kbd';
-import { say } from '@ValenceI18n/say';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { CommandPalette } from '@ValenceLabs/core/components/CommandPalette/CommandPalette';
+import { Kbd } from '@ValenceLabs/core/components/Kbd/Kbd';
+import { t } from '@ValenceI18n/t';
 import { fuzzyScore } from '@ValenceCore/functions/fuzzyScore';
 import { requestAdminCommand } from '@ValenceScreens/admin/pendingAdminCommand';
 import { ADMIN_COMMANDS } from '@ValenceScreens/components/AdminArea/adminCommands';
@@ -15,7 +14,7 @@ const ACTION_PREFIX = 'do:';
 const SHORTCUT =
   typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
     ? ['⌘', 'K']
-    : [say('common.controlKey'), 'K'];
+    : [t('common.controlKey'), 'K'];
 
 /**
  * A way to every page of the admin area by name: a search bar at the head of the sidebar, or a
@@ -72,7 +71,7 @@ const AdminSearch = ({ sections, isCompact, onGo }: AdminSearchProps) => {
   ).map(({ id, label, detail }) => ({ id, label, detail }));
   const pages = sections
     .map((section) => ({
-      heading: section.label ?? say('screens.adminPage.adminSearch.general'),
+      heading: section.label ?? t('screens.adminPage.adminSearch.general'),
       items: ranked(
         section.items.map((item) => ({
           id: item.id,
@@ -83,7 +82,7 @@ const AdminSearch = ({ sections, isCompact, onGo }: AdminSearchProps) => {
     }))
     .filter((group) => group.items.length > 0);
   const groups = [
-    ...(actions.length === 0 ? [] : [{ heading: say('common.actions'), items: actions }]),
+    ...(actions.length === 0 ? [] : [{ heading: t('common.actions'), items: actions }]),
     ...pages,
   ];
 
@@ -96,16 +95,14 @@ const AdminSearch = ({ sections, isCompact, onGo }: AdminSearchProps) => {
     <>
       {isCompact ? (
         <Button
-          isIconOnly
           variant="ghost"
           size="sm"
-          label={say('screens.adminPage.adminSearch.searchTheAdminArea')}
+          label={t('screens.adminPage.adminSearch.searchTheAdminArea')}
           onClick={() => {
             setIsOpen(true);
           }}
-        >
-          <Icon of={SearchIcon} size={16} />
-        </Button>
+          icon={SearchIcon}
+        />
       ) : (
         <Button
           variant="secondary"
@@ -113,23 +110,25 @@ const AdminSearch = ({ sections, isCompact, onGo }: AdminSearchProps) => {
           onClick={() => {
             setIsOpen(true);
           }}
-          className="w-full justify-between pe-1.5 font-normal text-text-muted"
+          className="w-full justify-between pe-1.5 font-normal text-muted"
         >
-          <span className="truncate">
-            {say('screens.adminPage.adminSearch.searchTheAdminArea')}
-          </span>
+          <span className="truncate">{t('screens.adminPage.adminSearch.searchTheAdminArea')}</span>
           <Kbd keys={SHORTCUT} size="sm" />
         </Button>
       )}
 
       <CommandPalette
-        label={say('screens.adminPage.adminSearch.searchTheAdminArea')}
-        isOpen={isOpen}
-        onClose={close}
+        label={t('screens.adminPage.adminSearch.searchTheAdminArea')}
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (!open) {
+            close();
+          }
+        }}
         query={query}
         onQueryChange={setQuery}
         groups={groups}
-        placeholder={say('screens.adminPage.adminSearch.findAPage')}
+        placeholder={t('screens.adminPage.adminSearch.findAPage')}
         onSelect={(id) => {
           close();
 

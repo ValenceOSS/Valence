@@ -14,7 +14,7 @@ import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
 import { giveFocusTo } from '@ValenceTv/navigation/giveFocusTo';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { AppearancePageProps } from './AppearancePage.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const VALENCE = 'valence';
@@ -56,7 +56,7 @@ const AppearancePage = ({
   const list =
     open === 'language' ? (
       <ChoicePanel
-        title={say('common.language')}
+        title={t('common.language')}
         onClose={close}
         choices={languages.map((one) => ({ ...one, isCurrent: one.id === language }))}
         onChoose={(id) => {
@@ -66,10 +66,10 @@ const AppearancePage = ({
       />
     ) : open === 'theme' ? (
       <ChoicePanel
-        title={say('common.theme')}
+        title={t('common.theme')}
         onClose={close}
         choices={[
-          { id: VALENCE, label: say('common.valence'), isCurrent: choice === null },
+          { id: VALENCE, label: t('common.valence'), isCurrent: choice === null },
           ...themes.map((theme) => {
             const id = `${theme.pluginId}/${theme.id}`;
 
@@ -93,15 +93,15 @@ const AppearancePage = ({
     ) : null;
 
   return (
-    <AccountPane title={say('common.appearance')} list={list} onCloseList={close}>
+    <AccountPane title={t('common.appearance')} list={list} onCloseList={close}>
       <SettingGroup>
         {hasThemes ? (
           <SettingRow
             ref={themeRow}
-            label={say('common.theme')}
+            label={t('common.theme')}
             detail={
               themes.find((theme) => `${theme.pluginId}/${theme.id}` === choice)?.name ??
-              say('common.valence')
+              t('common.valence')
             }
             opensAList
             onFocus={onTop}
@@ -114,7 +114,7 @@ const AppearancePage = ({
 
         <SettingRow
           ref={languageRow}
-          label={say('common.language')}
+          label={t('common.language')}
           detail={languages.find((one) => one.id === language)?.label ?? language}
           opensAList
           onFocus={hasThemes ? onBelow : onTop}
@@ -126,11 +126,11 @@ const AppearancePage = ({
       </SettingGroup>
 
       {isThemeNextTime ? (
-        <Text style={styles.note}>{say('tv.account.themeChoice.valenceOpensInThisThemeThe')}</Text>
+        <Text style={styles.note}>{t('tv.account.themeChoice.valenceOpensInThisThemeThe')}</Text>
       ) : null}
 
       {isTurningNextTime ? (
-        <Text style={styles.note}>{say('common.layoutTurnsNextTime')}</Text>
+        <Text style={styles.note}>{t('common.layoutTurnsNextTime')}</Text>
       ) : null}
     </AccountPane>
   );

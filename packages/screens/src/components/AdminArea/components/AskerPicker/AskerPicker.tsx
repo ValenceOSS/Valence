@@ -1,4 +1,4 @@
-import { Checkbox } from '@ValenceUI/Checkbox';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
 import type { AskerPickerProps } from './AskerPicker.types';
 
 /**
@@ -25,7 +25,7 @@ const AskerPicker = ({
   isDisabled = false,
 }: AskerPickerProps) => (
   <fieldset className="flex flex-col gap-3">
-    <legend className="mb-3 text-xs font-medium text-text-muted">{legend}</legend>
+    <legend className="mb-3 text-xs font-medium text-muted">{legend}</legend>
 
     <Checkbox
       label={everyLabel}

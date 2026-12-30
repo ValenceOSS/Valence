@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { StyleSheet, View } from 'react-native';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { collapseToShows } from '@ValenceCore/functions/collapseToShows';
@@ -9,7 +9,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { useGridCells } from '@ValenceMobile/hooks/useGridCells';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { TheResultsProps } from './TheResults.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const AS_MANY_AS_ARE_WORTH_SHOWING = 60;
@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
 
 /**
  * What the library holds under what somebody typed, a programme once however many of its episodes
- * match.
+ * match. What was found stays while the next answer is on its way.
  *
  * @param asked - What they typed.
  * @param kind - Films or programmes only, or null for both.
@@ -39,15 +39,16 @@ const TheResultsSection = ({
 }: TheResultsProps) => {
   const colours = useTheColours();
   const { cell } = useGridCells();
-  const found = useQuery(
-    libraryQueries.across(libraryIds, {
+  const found = useQuery({
+    ...libraryQueries.across(libraryIds, {
       search: asked,
       limit: AS_MANY_AS_ARE_WORTH_SHOWING,
       ...(kind === null ? {} : { kind }),
     }),
-  );
+    ...(libraryIds.length === 0 ? {} : { placeholderData: keepPreviousData }),
+  });
 
-  if (found.isPending) {
+  if (found.isPending || (found.isPlaceholderData && found.data.length === 0)) {
     return <ASpinner colour={colours.textMuted} />;
   }
 
@@ -56,7 +57,7 @@ const TheResultsSection = ({
   if (results.length === 0) {
     return (
       <Words tone="muted">
-        {say('phone.theSearch.theResults.nothingCalledAskedInTheLibrary', { asked })}
+        {t('phone.theSearch.theResults.nothingCalledAskedInTheLibrary', { asked })}
       </Words>
     );
   }

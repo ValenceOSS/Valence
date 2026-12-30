@@ -3,7 +3,7 @@ import { VALENCE_BRAND } from './VALENCE_BRAND';
 import { WEBHOOK_PAYLOAD_VERSION } from '@ValenceContracts/schemas/Webhook';
 import { deliverWebhook } from './deliverWebhook';
 import { createPinnedWebhookFetcher } from './createPinnedWebhookFetcher';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { signWebhookPayload, WEBHOOK_SIGNATURE_HEADER } from './signWebhookPayload';
 import type { WebhookPayload } from '@ValenceContracts/schemas/Webhook';
 import type { WebhookDestination, WebhookFetcher } from './deliverWebhook';
@@ -81,7 +81,7 @@ describe('deliverWebhook', () => {
     expect(attempt).toStrictEqual({
       ok: false,
       status: null,
-      error: say('error.webhook.valenceWillNotSendToTheLocalNetwork'),
+      error: t('error.webhook.valenceWillNotSendToTheLocalNetwork'),
     });
   });
 

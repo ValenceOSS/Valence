@@ -10,7 +10,7 @@ import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
 import { WIDEST_BUTTON } from '@ValenceMobile/theme/WIDEST_BUTTON';
 import type { APlayButtonProps } from './APlayButton.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TALL = 52;
 
@@ -111,12 +111,12 @@ const APlayButton = ({
     given ??
     (onStartAgain === undefined
       ? undefined
-      : { icon: RotateCcw, label: say('common.startAgain'), onPress: onStartAgain });
+      : { icon: RotateCcw, label: t('common.startAgain'), onPress: onStartAgain });
   const asides = [
     ...(aside === undefined ? [] : [aside]),
     ...(onShuffle === undefined
       ? []
-      : [{ icon: Shuffle, label: say('common.shuffleEpisodes'), onPress: onShuffle }]),
+      : [{ icon: Shuffle, label: t('common.shuffleEpisodes'), onPress: onShuffle }]),
   ];
   const play = (
     <Button

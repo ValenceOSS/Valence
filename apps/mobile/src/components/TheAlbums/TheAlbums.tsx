@@ -14,13 +14,13 @@ import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { useAskAboutAnAlbum } from '@ValenceMobile/music/useAskAboutAnAlbum';
 import type { AlbumOrder } from '@ValenceClient/music/fetchMusic';
 import type { TheAlbumsProps } from './TheAlbums.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const ORDERS: readonly { id: AlbumOrder; label: string }[] = [
-  { id: 'recent', label: say('common.recentlyAdded') },
-  { id: 'title', label: say('common.aZ') },
-  { id: 'year', label: say('common.year') },
+  { id: 'recent', label: t('common.recentlyAdded') },
+  { id: 'title', label: t('common.aZ') },
+  { id: 'year', label: t('common.year') },
 ];
 
 const ACROSS = 2;
@@ -47,11 +47,11 @@ const TheAlbums = ({ onlyCompilations = false, onAlbum, onBack }: TheAlbumsProps
         <>
           <Words size="title">
             {onlyCompilations
-              ? say('client.requests.releaseTypeNames.compilations')
-              : say('common.albums')}
+              ? t('client.requests.releaseTypeNames.compilations')
+              : t('common.albums')}
           </Words>
           <SegmentedRow
-            label={say('common.putTheAlbumsInOrderBy')}
+            label={t('common.putTheAlbumsInOrderBy')}
             items={ORDERS}
             value={order}
             onSelect={(id) => {
@@ -60,20 +60,20 @@ const TheAlbums = ({ onlyCompilations = false, onAlbum, onBack }: TheAlbumsProps
           />
           {albums.isPending ? <ASpinner colour={colours.textMuted} /> : null}
           {albums.isError ? (
-            <Words tone="danger">{say('common.yourAlbumsCouldNotBeRead')}</Words>
+            <Words tone="danger">{t('common.yourAlbumsCouldNotBeRead')}</Words>
           ) : null}
           {albums.isSuccess && albums.data.length === 0 ? (
             <ANothingHere
               of={Record}
               title={
                 onlyCompilations
-                  ? say('screens.musicPage.albumsView.noCompilationsYet')
-                  : say('common.noAlbumsYet')
+                  ? t('screens.musicPage.albumsView.noCompilationsYet')
+                  : t('common.noAlbumsYet')
               }
               detail={
                 onlyCompilations
-                  ? say('screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists')
-                  : say('common.onceAMusicLibraryHasBeen')
+                  ? t('screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists')
+                  : t('common.onceAMusicLibraryHasBeen')
               }
             />
           ) : null}

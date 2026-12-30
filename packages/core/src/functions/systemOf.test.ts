@@ -27,6 +27,14 @@ describe('systemOf', () => {
     );
   });
 
+  it('takes Samsung Internet asking for the desktop site for the Android phone it is on', () => {
+    expect(
+      systemOf(
+        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/28.0 Chrome/130.0.0.0 Safari/537.36',
+      ),
+    ).toEqual({ system: 'android', form: 'phone' });
+  });
+
   it('names a Chromebook as one, not as the Linux it also says it is', () => {
     expect(systemOf('Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) Chrome/138.0 Safari/537.36')).toEqual(
       {

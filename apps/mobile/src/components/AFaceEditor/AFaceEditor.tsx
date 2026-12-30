@@ -23,7 +23,7 @@ import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
 import type { LetterFont } from '@ValenceContracts/schemas/LetterFont';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 import type { AFaceEditorProps } from './AFaceEditor.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PREVIEW = 180;
 
@@ -118,7 +118,7 @@ const AFaceEditor = ({
   return (
     <AFloatingCard
       isOpen={isOpen}
-      title={say('screens.faceEditor.yourFace')}
+      title={t('screens.faceEditor.yourFace')}
       onClose={onClose}
       footer={
         <Button
@@ -129,13 +129,13 @@ const AFaceEditor = ({
             onUse({ avatar, colour, file: mode === 'photo' ? (picked?.uri ?? null) : null });
           }}
         >
-          {say('screens.faceEditor.useThisFace')}
+          {t('screens.faceEditor.useThisFace')}
         </Button>
       }
     >
       <View style={styles.editor}>
         <SegmentedRow
-          label={say('screens.faceEditor.kindOfFace')}
+          label={t('screens.faceEditor.kindOfFace')}
           items={FACE_MODES}
           value={mode}
           fills
@@ -166,7 +166,7 @@ const AFaceEditor = ({
                 onFrame={setFrame}
               />
               <Words size="small" tone="muted">
-                {say('common.dragToMovePinchToZoom')}
+                {t('common.dragToMovePinchToZoom')}
               </Words>
             </>
           )}

@@ -1,4 +1,4 @@
-import { and, eq, ne, notExists, sql } from 'drizzle-orm';
+import { and, eq, ne, notExists, notInArray, sql } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
 import { library, linkedServer, mediaItem } from '#dialect/Schema';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
@@ -22,12 +22,13 @@ const fromLinkedServersOnly = (db: AnyValenceDatabase, of: 'library' | 'item'): 
             and(eq(linkedServer.id, library.linkedServerId), ne(linkedServer.state, 'linked')),
           ),
       )
-    : notExists(
+    : notInArray(
+        mediaItem.libraryId,
         db
-          .select({ one: sql`1` })
+          .select({ id: library.id })
           .from(library)
           .innerJoin(linkedServer, eq(linkedServer.id, library.linkedServerId))
-          .where(and(eq(library.id, mediaItem.libraryId), ne(linkedServer.state, 'linked'))),
+          .where(ne(linkedServer.state, 'linked')),
       );
 
 export { fromLinkedServersOnly };

@@ -1,5 +1,4 @@
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { AdminShare } from '@ValenceContracts/schemas/Share';
 
 /**
@@ -10,19 +9,19 @@ import type { AdminShare } from '@ValenceContracts/schemas/Share';
  */
 const describeShareOpens = (share: AdminShare): string => {
   if (share.viewCap !== null) {
-    return say('common.doneOfTotal', {
+    return t('common.doneOfTotal', {
       done: share.views.toString(),
       total: share.viewCap.toString(),
     });
   }
 
   if (share.views === 0) {
-    return say('common.never');
+    return t('common.never');
   }
 
   return share.views === 1
-    ? say('screens.adminArea.sharesPanel.once')
-    : sayCount('common.count.times', share.views);
+    ? t('screens.adminArea.sharesPanel.once')
+    : t('common.count.times', { count: share.views });
 };
 
 export { describeShareOpens };

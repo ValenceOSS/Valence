@@ -3,7 +3,8 @@ import { reasonOfAudioFailure } from '@ValenceServer/library/unreadable/reasonOf
 import { reportUnreadablePaths } from '@ValenceServer/library/unreadable/reportUnreadablePaths';
 import { underAnyOf } from '@ValenceServer/library/underAnyOf';
 import { narratorsOf } from './narratorsOf';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { basename, dirname, relative, sep } from 'node:path';
 import { bookFormatOf, openBookFile } from './openBookFile';
 import { authorFromPath } from '@ValenceServer/books/authorFromPath';
@@ -16,7 +17,6 @@ import { readChapterNumberFromPath } from './readChapterNumberFromPath';
 import { directionFor, isAudiobookFormat } from '@ValenceContracts/schemas/Book';
 import type { BookFormat, BookLayout, ChapterMark } from '@ValenceContracts/schemas/Book';
 import type { ScanResult } from '@ValenceContracts/schemas/Library';
-import { saying } from '@ValenceI18n/saying';
 
 type ScanFindings = {
   files: ScannedFile[];
@@ -97,7 +97,7 @@ type ScanBookLibraryOptions = {
   store: BookStore;
   force?: boolean;
   isListenedOnly?: boolean;
-  onProblem?: (path: string, reason: Said) => void;
+  onProblem?: (path: string, reason: Message) => void;
   onProgress?: (processed: number, total: number) => void;
   onAdded?: (book: ArrivedBook) => void;
   isCancelled?: () => boolean;
@@ -277,7 +277,7 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
     onProgress?.(processed, changed.length);
 
     const format = bookFormatOf(file.path);
-    const explained: Said[] = [];
+    const explained: Message[] = [];
     const thrown: Error[] = [];
     const read = await openBookFile(file.path, undefined, (reason) => {
       explained.push(reason);
@@ -304,10 +304,10 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
           file.path,
           (await files.accessProblemOf?.(file.path)) ??
             (error === undefined
-              ? saying('server.books.scanBookLibrary.thatFileCouldNotBeOpened')
+              ? toMessage('server.books.scanBookLibrary.thatFileCouldNotBeOpened')
               : format !== null && isAudiobookFormat(format)
                 ? reasonOfAudioFailure(file.path, error)
-                : saying('server.library.unreadable.failed', { detail: error.message })),
+                : toMessage('server.library.unreadable.failed', { detail: error.message })),
         );
       }
 
@@ -319,7 +319,10 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
 
     if (opened.layout !== 'audio' && settled !== undefined && settled !== opened.layout) {
       failed += 1;
-      onProblem?.(file.path, saying('server.books.scanBookLibrary.thatBookAlreadyReadsAnotherWay'));
+      onProblem?.(
+        file.path,
+        toMessage('server.books.scanBookLibrary.thatBookAlreadyReadsAnotherWay'),
+      );
 
       continue;
     }
@@ -406,7 +409,7 @@ const scanBookLibrary = async (options: ScanBookLibraryOptions): Promise<ScanRes
   const hasVanished = within === undefined && found.length === 0 && gone.length > 0;
 
   if (hasVanished) {
-    onProblem?.(root, saying('server.library.scanLibrary.nothingWasFoundWhereThisLibrary'));
+    onProblem?.(root, toMessage('server.library.scanLibrary.nothingWasFoundWhereThisLibrary'));
   }
 
   const now = new Date();

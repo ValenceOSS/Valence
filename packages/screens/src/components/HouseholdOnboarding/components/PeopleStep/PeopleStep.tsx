@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { ProfileRoster } from '@ValenceScreens/components/ProfileRoster/ProfileRoster';
 import { ForgetProfileButton } from '@ValenceScreens/components/ForgetProfileButton/ForgetProfileButton';
 import type { ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
 import type { PeopleStepProps } from './PeopleStep.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Asks who else watches on this account while it is being set up, so each of them gets a profile
@@ -52,19 +52,21 @@ const PeopleStep = ({ onDone }: PeopleStepProps) => {
       />
 
       {problem === null ? null : (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-sm font-medium text-error-ink">
           {problem}
         </p>
       )}
 
       <Button
-        variant="glossy"
+        variant="primary"
         size="lg"
-        className="w-full"
+        shape="pill"
+        morph={false}
+        className="self-start"
         disabled={!list.isSuccess}
         onClick={onDone}
       >
-        {profiles.length > 1 ? say('common.continue') : say('common.notNow')}
+        {profiles.length > 1 ? t('common.continue') : t('common.notNow')}
       </Button>
     </div>
   );

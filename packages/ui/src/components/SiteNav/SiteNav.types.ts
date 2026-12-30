@@ -29,6 +29,7 @@ type SiteNavProps = {
   tools?: ReactNode;
   isShown?: boolean;
   hasSpacer?: boolean;
+  isOverHero?: boolean;
 };
 
 export type { NavGroup, NavItem, NavTarget, SiteNavProps };

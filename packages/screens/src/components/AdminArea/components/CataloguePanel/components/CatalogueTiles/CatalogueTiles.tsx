@@ -1,16 +1,15 @@
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { ToneMark } from '@ValenceUI/ToneMark';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
 import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
 import { TITLE_STATUSES } from '@ValenceContracts/schemas/AdminCatalogue';
 import { TITLE_STATUS_TONES } from '@ValenceScreens/requests/TITLE_STATUS_TONES';
 import type { TitleStatus } from '@ValenceContracts/schemas/AdminCatalogue';
 import type { CatalogueTilesProps } from './CatalogueTiles.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
- * The Catalogue's statuses as a row of pills to filter by, each with its mark, its name and how
+ * The Catalogue's statuses as a row of choices to filter by, each with its mark, its name and how
  * many titles stand there, the same mark each poster wears. A status nothing stands at is left out,
  * unless it is the one chosen.
  *
@@ -25,7 +24,7 @@ const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps)
     label: string;
     count: number;
   }[] = [
-    { id: 'all', label: say('common.everything'), count: total },
+    { id: 'all', label: t('common.everything'), count: total },
     ...TITLE_STATUSES.filter((status) => counts[status] > 0 || status === value).map((status) => ({
       id: status,
       label: TITLE_STATUS_NAMES[status],
@@ -34,43 +33,39 @@ const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps)
   ];
 
   return (
-    <div
-      role="radiogroup"
-      aria-label={say('common.status')}
-      className="valence-rail -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1"
-    >
-      {pills.map((pill) => (
-        <Button
-          key={pill.id}
-          variant="bare"
-          size="none"
-          role="radio"
-          aria-checked={pill.id === value}
-          onClick={() => {
-            onChange(pill.id);
-          }}
-          className={cn(
-            'flex h-8 shrink-0 items-center gap-2 rounded-full border ps-3 pe-1.5 text-[0.8125rem] font-medium transition-colors',
-            pill.id === value
-              ? 'border-[var(--surface-line)] bg-[var(--surface-active)] text-text'
-              : 'border-transparent text-text-muted hover:bg-[var(--surface-hover)] hover:text-text',
-          )}
-        >
-          {pill.id === 'all' ? null : (
-            <ToneMark
-              tone={TITLE_STATUS_TONES[pill.id].badge}
-              icon={TITLE_STATUS_TONES[pill.id].icon}
-            />
-          )}
-          {pill.label}
-          <Badge
-            size="count"
-            className={cn('min-w-6', pill.id === value && 'bg-text/15 text-text')}
-          >
-            {pill.count.toLocaleString()}
-          </Badge>
-        </Button>
-      ))}
+    <div className="valence-rail -mx-1 overflow-x-auto px-1 pb-1">
+      <ToggleGroup
+        label={t('common.status')}
+        size="sm"
+        value={value}
+        onValueChange={(next) => {
+          const chosen = pills.find((pill) => pill.id === next);
+
+          if (chosen !== undefined) {
+            onChange(chosen.id);
+          }
+        }}
+        className="w-max"
+      >
+        {pills.map((pill) => (
+          <Toggle key={pill.id} value={pill.id}>
+            <span className="flex items-center gap-2">
+              {pill.id === 'all' ? null : (
+                <Badge
+                  size="xs"
+                  tone={TITLE_STATUS_TONES[pill.id].badge}
+                  icon={TITLE_STATUS_TONES[pill.id].icon ?? null}
+                  aria-hidden="true"
+                />
+              )}
+              {pill.label}
+              <Badge size="count" tone={pill.id === value ? 'contrast' : 'quiet'}>
+                {pill.count.toLocaleString()}
+              </Badge>
+            </span>
+          </Toggle>
+        ))}
+      </ToggleGroup>
     </div>
   );
 };

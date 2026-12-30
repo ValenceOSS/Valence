@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { describeCeiling } from '@ValenceContracts/schemas/LibraryAccess';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
 import type { LibraryReach } from '@ValenceContracts/schemas/LibraryAccess';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { LibraryReachList } from './LibraryReachList';
 
 const SHELF: LibraryReach = {
@@ -25,7 +25,7 @@ const LIMITED: LibraryReach = { ...SHELF, mayView: true, maximumAge: 12 };
  * @returns Its accessible name.
  */
 const rowName = (library: string) =>
-  say('screens.libraryReachList.whatNameCanWatchInLibrary', { name: 'Kit', library });
+  t('screens.libraryReachList.whatNameCanWatchInLibrary', { name: 'Kit', library });
 
 /**
  * Opens the menu of the films library.
@@ -44,10 +44,10 @@ describe('LibraryReachList', () => {
   it('says there is nothing to decide where there are no libraries', () => {
     render(<LibraryReachList shelves={[]} whose="Kit" onChange={vi.fn()} />);
 
-    expect(screen.getByText(say('common.thereAreNoLibrariesYet'))).toBeInTheDocument();
+    expect(screen.getByText(t('common.thereAreNoLibrariesYet'))).toBeInTheDocument();
   });
 
-  it('makes each library one whole row that opens its menu, holding its name and reach', () => {
+  it('names each library and gives it one button that opens its menu, saying its reach', () => {
     render(
       <LibraryReachList
         shelves={[LIMITED, { ...SHELF, id: 'shows', name: 'Shows' }]}
@@ -59,9 +59,8 @@ describe('LibraryReachList', () => {
     const films = screen.getByRole('button', { name: rowName('Films') });
 
     expect(screen.getAllByRole('button')).toHaveLength(2);
-    expect(films).toHaveTextContent('Films');
+    expect(screen.getByText('Films')).toBeInTheDocument();
     expect(films).toHaveTextContent(describeCeiling(12));
-    expect(films).toHaveClass('w-full');
   });
 
   it('sets each linked server’s libraries apart under its name, after this server’s own', () => {
@@ -83,9 +82,9 @@ describe('LibraryReachList', () => {
     );
 
     const linked = screen.getByRole('region', {
-      name: say('common.fromName', { name: 'Marques’s server' }),
+      name: t('common.fromName', { name: 'Marques’s server' }),
     });
-    const here = screen.getByRole('region', { name: say('common.thisServer') });
+    const here = screen.getByRole('region', { name: t('common.thisServer') });
 
     expect(within(linked).getByText('Shows')).toBeInTheDocument();
     expect(within(linked).getByText('M')).toBeInTheDocument();
@@ -99,7 +98,7 @@ describe('LibraryReachList', () => {
     render(<LibraryReachList shelves={[SHELF]} whose="Kit" onChange={vi.fn()} />);
 
     expect(screen.queryByRole('region')).not.toBeInTheDocument();
-    expect(screen.queryByText(say('common.thisServer'))).not.toBeInTheDocument();
+    expect(screen.queryByText(t('common.thisServer'))).not.toBeInTheDocument();
   });
 
   it('draws each library with its plain icon where it has one', () => {
@@ -144,19 +143,19 @@ describe('LibraryReachList', () => {
     );
 
     expect(screen.getByRole('button', { name: rowName('Films') })).toHaveTextContent(
-      say('screens.libraryReachList.noAccess'),
+      t('screens.libraryReachList.noAccess'),
     );
     expect(screen.getByRole('button', { name: rowName('Shows') })).toHaveTextContent(
       describeCeiling(12),
     );
     expect(screen.getByRole('button', { name: rowName('Anime') })).toHaveTextContent(
-      say('screens.libraryReachList.ceilingAndUnrated', { ceiling: describeCeiling(12) }),
+      t('screens.libraryReachList.ceilingAndUnrated', { ceiling: describeCeiling(12) }),
     );
     expect(screen.getByRole('button', { name: rowName('Home videos') })).toHaveTextContent(
       describeCeiling(null),
     );
     expect(screen.getByRole('button', { name: rowName('Music') })).toHaveTextContent(
-      say('common.allowed'),
+      t('common.allowed'),
     );
   });
 
@@ -169,7 +168,7 @@ describe('LibraryReachList', () => {
 
     await actor.click(
       await screen.findByRole('menuitemradio', {
-        name: new RegExp(`^${say('screens.adminArea.ageChoices.upTo12')}`, 'u'),
+        name: new RegExp(`^${t('screens.adminArea.ageChoices.upTo12')}`, 'u'),
       }),
     );
 
@@ -185,7 +184,7 @@ describe('LibraryReachList', () => {
 
     await actor.click(
       await screen.findByRole('menuitemradio', {
-        name: new RegExp(`^${say('common.noCeiling')}`, 'u'),
+        name: new RegExp(`^${t('common.noCeiling')}`, 'u'),
       }),
     );
 
@@ -201,7 +200,7 @@ describe('LibraryReachList', () => {
 
     await actor.click(
       await screen.findByRole('menuitemradio', {
-        name: new RegExp(`^${say('screens.libraryReachList.noAccess')}`, 'u'),
+        name: new RegExp(`^${t('screens.libraryReachList.noAccess')}`, 'u'),
       }),
     );
 
@@ -215,7 +214,7 @@ describe('LibraryReachList', () => {
 
     const actor = await openFilms();
     const unrated = await screen.findByRole('menuitemcheckbox', {
-      name: say('common.allowUnrated'),
+      name: t('common.allowUnrated'),
     });
 
     expect(unrated).not.toBeChecked();
@@ -232,7 +231,7 @@ describe('LibraryReachList', () => {
 
     await openFilms();
     await screen.findByRole('menuitemradio', {
-      name: new RegExp(`^${say('screens.libraryReachList.noAccess')}`, 'u'),
+      name: new RegExp(`^${t('screens.libraryReachList.noAccess')}`, 'u'),
     });
 
     expect(screen.queryByRole('menuitemcheckbox')).not.toBeInTheDocument();
@@ -257,7 +256,7 @@ describe('LibraryReachList', () => {
         shelves={[LIMITED]}
         whose="Kit"
         onChange={vi.fn()}
-        agesFor={() => [{ id: 'none', label: say('common.allowed') }]}
+        agesFor={() => [{ id: 'none', label: t('common.allowed') }]}
       />,
     );
 
@@ -266,9 +265,8 @@ describe('LibraryReachList', () => {
     expect(
       (await screen.findAllByRole('menuitemradio')).map((option) => option.textContent),
     ).toEqual([
-      say('screens.libraryReachList.noAccess') +
-        say('screens.libraryReachList.nothingInThisLibrary'),
-      say('common.allowed'),
+      t('screens.libraryReachList.noAccess') + t('screens.libraryReachList.nothingInThisLibrary'),
+      t('common.allowed'),
     ]);
   });
 

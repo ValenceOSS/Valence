@@ -1,4 +1,4 @@
-import { StarRating } from '@ValenceUI/StarRating';
+import { Rating } from '@ValenceLabs/core/components/Rating/Rating';
 import { useQuery } from '@tanstack/react-query';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
@@ -6,8 +6,7 @@ import { useStars } from '@ValenceClient/library/useStars';
 import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
 import type { HouseholdRating } from '@ValenceContracts/schemas/Rating';
 import type { RatingPanelProps } from './RatingPanel.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const NOTHING: HouseholdRating = { average: null, count: 0 };
 
@@ -42,17 +41,14 @@ const RatingPanel = ({ subject, title, onRate, isBare = false, className }: Rati
     <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
       <div className="flex flex-col gap-1.5">
         <span className="text-xs font-medium text-text-muted">
-          {say('phone.theStars.personalRating')}
+          {t('phone.theStars.personalRating')}
         </span>
 
-        <StarRating
-          stars={stars}
-          label={title}
-          onRate={(given) => {
+        <Rating
+          value={stars}
+          aria-label={title}
+          onValueChange={(given) => {
             onRate(given);
-          }}
-          onClear={() => {
-            onRate(null);
           }}
         />
       </div>
@@ -60,18 +56,19 @@ const RatingPanel = ({ subject, title, onRate, isBare = false, className }: Rati
       {household.average === null ? null : (
         <div className="flex flex-col gap-1.5">
           <span className="text-xs font-medium text-text-muted">
-            {say('screens.ratingPanel.household')}
+            {t('screens.ratingPanel.household')}
           </span>
 
           <span className="flex items-center gap-2">
-            <StarRating
-              stars={household.average}
-              label={say('screens.ratingPanel.titleHousehold', { title })}
+            <Rating
+              value={household.average}
+              aria-label={t('screens.ratingPanel.titleHousehold', { title })}
               size="sm"
+              readOnly
             />
             <span className="text-sm tabular-nums text-text">{household.average.toFixed(1)}</span>
             <span className="font-body text-xs text-text-muted">
-              {sayCount('screens.ratingPanel.fromCountRating', household.count)}
+              {t('screens.ratingPanel.fromCountRating', { count: household.count })}
             </span>
           </span>
         </div>
@@ -83,7 +80,7 @@ const RatingPanel = ({ subject, title, onRate, isBare = false, className }: Rati
     <div className={className}>{ratings}</div>
   ) : (
     <DialogSection
-      heading={say('screens.ratingPanel.ratings')}
+      heading={t('screens.ratingPanel.ratings')}
       {...(className === undefined ? {} : { className })}
     >
       {ratings}

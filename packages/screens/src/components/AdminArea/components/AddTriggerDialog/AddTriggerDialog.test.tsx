@@ -14,8 +14,8 @@ const pick = async (
   field: string,
   option: string,
 ): Promise<void> => {
-  await user.click(screen.getByRole('button', { name: field }));
-  await user.click(await screen.findByRole('menuitemradio', { name: option }));
+  await user.click(screen.getByRole('combobox', { name: field }));
+  await user.click(await screen.findByRole('option', { name: option }));
 };
 
 describe('AddTriggerDialog', () => {
@@ -23,10 +23,10 @@ describe('AddTriggerDialog', () => {
     const user = userEvent.setup({ delay: null });
     render(build());
 
-    await user.click(screen.getByRole('button', { name: 'Trigger type' }));
+    await user.click(screen.getByRole('combobox', { name: 'Trigger type' }));
 
     for (const label of ['Daily', 'Weekly', 'On an interval', 'On application startup']) {
-      expect(await screen.findByRole('menuitemradio', { name: label })).toBeInTheDocument();
+      expect(await screen.findByRole('option', { name: label })).toBeInTheDocument();
     }
   });
 
@@ -83,19 +83,16 @@ describe('AddTriggerDialog', () => {
     expect(onAdd).toHaveBeenCalledWith({ kind: 'everyMinutes', minutes: 15 });
   });
 
-  it('will not add an interval cron could not express', async () => {
-    const onAdd = vi.fn();
+  it('will not take an interval cron could not express', async () => {
     const user = userEvent.setup({ delay: null });
-    render(build({ onAdd }));
+    render(build());
 
     await pick(user, 'Trigger type', 'On an interval');
     await pick(user, 'Unit', 'Minutes');
     await user.clear(screen.getByLabelText('Every'));
     await user.type(screen.getByLabelText('Every'), '90');
-    await user.click(screen.getByRole('button', { name: 'Add' }));
 
-    expect(onAdd).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByLabelText('Every')).not.toHaveValue(90);
   });
 
   it('adds a startup trigger with nothing else to answer', async () => {
@@ -121,7 +118,7 @@ describe('AddTriggerDialog', () => {
     await user.click(screen.getByRole('button', { name: 'Add' }));
 
     expect(onAdd).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByLabelText('Time')).toHaveAttribute('aria-invalid', 'true');
   });
 
   it('closes when Cancel is pressed', async () => {

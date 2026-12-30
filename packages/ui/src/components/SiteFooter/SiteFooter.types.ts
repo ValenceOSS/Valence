@@ -1,6 +1,6 @@
 import type { ComponentType, FocusEvent, ReactNode } from 'react';
 import type { ValenceSite } from '@ValenceCore/project/ValenceSite';
-import type { say } from '@ValenceI18n/say';
+import type { t } from '@ValenceI18n/t';
 
 type InSiteLinkProps = {
   to: string;
@@ -16,7 +16,7 @@ type SiteFooterProps = {
   InSiteLink: ComponentType<InSiteLinkProps>;
 };
 
-type FooterString = Parameters<typeof say>[0];
+type FooterString = Parameters<typeof t>[0];
 
 type FooterLink = { label: FooterString } & (
   | { site: ValenceSite; path: string }

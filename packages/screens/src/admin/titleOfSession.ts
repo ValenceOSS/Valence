@@ -1,5 +1,5 @@
 import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What somebody has open, in a line: the show or film they are watching, the track and its artists
@@ -18,7 +18,7 @@ const titleOfSession = ({ playback, listening, bookListening, reading }: ActiveS
       ? `${listening.title} · ${listening.artists.join(', ')}`
       : book !== null
         ? [book.title, ...book.authors].join(' · ')
-        : say('screens.adminArea.sessionCard.notWatchingAnything'))
+        : t('screens.adminArea.sessionCard.notWatchingAnything'))
   );
 };
 

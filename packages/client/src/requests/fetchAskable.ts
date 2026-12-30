@@ -29,7 +29,7 @@ import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
 import { MissingAlbumsSchema } from '@ValenceContracts/schemas/MissingAlbums';
 import type { MissingAlbums } from '@ValenceContracts/schemas/MissingAlbums';
 import { sendToRequests } from '@ValenceClient/requests/sendToRequests';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Reads the shelves of things to ask for: what is trending, popular and coming, each saying
@@ -200,7 +200,7 @@ const findMissingAlbums = async (playlistId: string): Promise<MissingAlbums> => 
   );
 
   if (sent.value === null) {
-    throw new Error(sent.refusal?.message ?? say('common.theServerCouldNotBeReached'));
+    throw new Error(sent.refusal?.message ?? t('common.theServerCouldNotBeReached'));
   }
 
   return sent.value;

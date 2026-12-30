@@ -39,7 +39,7 @@ import type { ComingUp } from '@ValenceContracts/schemas/Show';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { AShelfOf } from '@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf.types';
 import type { TheHomeProps } from './TheHome.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { TABS_FOLLOW_SCROLLING } from '@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
@@ -329,19 +329,19 @@ const TheHomePage = ({
           isKids ? (
             <ANothingHere
               of={Film}
-              title={say('common.nothingToWatchYet')}
-              detail={say('common.askTheOwnerToLetYouWatchMore')}
+              title={t('common.nothingToWatchYet')}
+              detail={t('common.askTheOwnerToLetYouWatchMore')}
             />
           ) : librariesAre === 'missing' ? (
             <ANothingHere
               of={FolderOpen}
-              title={say('common.noLibrariesYet')}
+              title={t('common.noLibrariesYet')}
               detail={howToFillIt('noLibraries', false)}
             />
           ) : (
             <ANothingHere
               of={Film}
-              title={say('common.nothingToWatchYet')}
+              title={t('common.nothingToWatchYet')}
               detail={howToFillIt('everyLibrary', false)}
             />
           )

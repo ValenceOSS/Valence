@@ -1,9 +1,9 @@
-import { cn } from '@ValenceUI/cn';
-import { Logo } from '@ValenceUI/Logo';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
 import { chartCoverUrl } from '@ValenceClient/music/chartCoverUrl';
 import { cityCoverUrl } from '@ValenceClient/music/cityCoverUrl';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { regionName } from '@ValenceScreens/live/regionName';
 import type { ChartArtworkProps } from './ChartArtwork.types';
 
@@ -21,7 +21,7 @@ import type { ChartArtworkProps } from './ChartArtwork.types';
  */
 const ChartArtwork = ({ size, place, country, isCity = false }: ChartArtworkProps) => {
   const named = country === null || isCity ? place : regionName(country);
-  const label = say('screens.chartArtwork.topSizePlace', { size: size.toString(), place: named });
+  const label = t('screens.chartArtwork.topSizePlace', { size: size.toString(), place: named });
   const shadow = isCity ? '' : 'drop-shadow-[var(--shadow-legible)]';
 
   return (
@@ -62,7 +62,7 @@ const ChartArtwork = ({ size, place, country, isCity = false }: ChartArtworkProp
           shadow,
         )}
       >
-        {say('screens.chartArtwork.topSize', { size: size.toString() })}
+        {t('screens.chartArtwork.topSize', { size: size.toString() })}
       </span>
       <span className="absolute inset-x-[6cqi] bottom-[4.5cqi] line-clamp-2 pb-[0.12em] text-[13cqi] font-extrabold leading-[1.08] tracking-[-0.03em] text-on-scrim drop-shadow-[var(--shadow-legible)]">
         {named}

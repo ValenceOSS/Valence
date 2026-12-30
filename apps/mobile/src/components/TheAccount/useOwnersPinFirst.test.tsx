@@ -7,7 +7,7 @@ import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
 import { aProfile } from '@ValenceMobile/testing/aProfile';
 import { typeOnThePad } from '@ValenceMobile/testing/typeOnThePad';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useOwnersPinFirst } from './useOwnersPinFirst';
 
 jest.mock('@ValenceClient/profiles/changeProfiles', () => ({ changeProfiles: jest.fn() }));
@@ -18,9 +18,9 @@ const OWNER = aProfile({ name: 'Dan', isOwner: true, hasPin: false });
 
 const KID = aProfile({ id: '00000000-0000-4000-8000-000000000003', name: 'Mia', isOwner: false });
 
-const WHY = say('screens.householdProfiles.chooseYourPinFirst');
+const WHY = t('screens.householdProfiles.chooseYourPinFirst');
 
-const AGAIN = say('screens.whoIsWatching.typeThePinAgain');
+const AGAIN = t('screens.whoIsWatching.typeThePinAgain');
 
 /**
  * A page that makes one change behind the owner's PIN, once the profiles have been read, and draws
@@ -126,7 +126,7 @@ describe('useOwnersPinFirst', () => {
 
     expect(await drawn.findByText(WHY)).toBeTruthy();
     expect(
-      drawn.getByText(say('screens.householdProfiles.pinForName', { name: 'Dan' })),
+      drawn.getByText(t('screens.householdProfiles.pinForName', { name: 'Dan' })),
     ).toBeTruthy();
     expect(then).not.toHaveBeenCalled();
   });
@@ -214,9 +214,7 @@ describe('useOwnersPinFirst', () => {
     await userEvent.press(drawn.getByText('make the change'));
 
     await waitFor(() => {
-      expect(alert).toHaveBeenCalledWith(
-        say('screens.householdProfiles.theProfilesCouldNotBeRead'),
-      );
+      expect(alert).toHaveBeenCalledWith(t('screens.householdProfiles.theProfilesCouldNotBeRead'));
     });
     expect(then).not.toHaveBeenCalled();
     expect(drawn.queryByText(WHY)).toBeNull();
@@ -265,7 +263,7 @@ describe('useOwnersPinFirst', () => {
     expect(await drawn.findByText(WHY)).toBeTruthy();
 
     const [close] = drawn.getAllByRole('button', {
-      name: say('common.close'),
+      name: t('common.close'),
       includeHiddenElements: true,
     });
 

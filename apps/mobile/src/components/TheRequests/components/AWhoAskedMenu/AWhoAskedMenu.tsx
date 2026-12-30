@@ -3,7 +3,7 @@ import { ListFilter } from '@keyline-icons/react-native';
 import { AMenu } from '@ValenceMobile/components/AMenu/AMenu';
 import { Button } from '@ValenceMobile/components/Button/Button';
 import type { AWhoAskedMenuProps } from './AWhoAskedMenu.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const EVERYONE = 'everyone';
 
@@ -22,12 +22,12 @@ const AWhoAskedMenu = ({ people, chosen, onChoose }: AWhoAskedMenuProps) =>
   people.length < 2 ? null : (
     <View style={styles.filter}>
       <AMenu
-        label={say('phone.theRequests.showRequestsFrom')}
-        title={say('phone.theRequests.showRequestsFrom')}
+        label={t('phone.theRequests.showRequestsFrom')}
+        title={t('phone.theRequests.showRequestsFrom')}
         items={[
           {
             id: EVERYONE,
-            label: say('common.everyone'),
+            label: t('common.everyone'),
             symbol: 'person.2',
             isChosen: chosen === null,
             onChoose: () => {
@@ -48,7 +48,7 @@ const AWhoAskedMenu = ({ people, chosen, onChoose }: AWhoAskedMenuProps) =>
         ]}
       >
         <Button tone="ghost" icon={ListFilter}>
-          {chosen === null ? say('common.everyone') : chosen[1].name}
+          {chosen === null ? t('common.everyone') : chosen[1].name}
         </Button>
       </AMenu>
     </View>

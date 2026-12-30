@@ -10,12 +10,12 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { keepPluginTheme } from '@ValenceClient/plugins/keepPluginTheme';
 import { usePluginThemeChoice } from '@ValenceClient/plugins/usePluginThemeChoice';
 import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SCHEMES = [
-  { id: 'system', label: say('common.system') },
-  { id: 'light', label: say('common.light') },
-  { id: 'dark', label: say('common.dark') },
+  { id: 'system', label: t('common.system') },
+  { id: 'light', label: t('common.light') },
+  { id: 'dark', label: t('common.dark') },
 ] as const;
 
 const styles = StyleSheet.create({
@@ -36,14 +36,14 @@ const AThemeChoice = () => {
   const themes = contributions.data?.themes ?? [];
 
   return (
-    <AGroup title={say('common.theme')}>
+    <AGroup title={t('common.theme')}>
       <View style={styles.row}>
         <Words size="small" tone="muted">
-          {say('phone.aThemeChoice.lightDarkOrAsThePhoneIs')}
+          {t('phone.aThemeChoice.lightDarkOrAsThePhoneIs')}
         </Words>
 
         <SegmentedRow
-          label={say('common.theme')}
+          label={t('common.theme')}
           items={SCHEMES}
           value={theme}
           onSelect={(said) => {
@@ -56,7 +56,7 @@ const AThemeChoice = () => {
       {themes.length === 0 ? null : (
         <View style={styles.themes}>
           <Words size="small" tone="muted">
-            {say('common.themesFromPlugins')}
+            {t('common.themesFromPlugins')}
           </Words>
 
           <Button
@@ -69,7 +69,7 @@ const AThemeChoice = () => {
               plugin.choose(null);
             }}
           >
-            {say('common.valence')}
+            {t('common.valence')}
           </Button>
 
           {themes.map((each) => {
@@ -82,7 +82,7 @@ const AThemeChoice = () => {
                 tone={isChosen ? 'bold' : 'ghost'}
                 isWide
                 isChosen={isChosen}
-                label={say('phone.aThemeChoice.nameFromPluginName', {
+                label={t('phone.aThemeChoice.nameFromPluginName', {
                   name: each.name,
                   pluginName: each.pluginName,
                 })}

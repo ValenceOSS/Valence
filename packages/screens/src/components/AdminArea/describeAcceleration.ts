@@ -1,5 +1,5 @@
 import { accelerationOptions } from '@ValenceScreens/components/AdminArea/accelerationOptions';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type Acceleration = {
   label: string;
@@ -29,9 +29,9 @@ const nameOf = (id: string): string =>
 const describeAcceleration = (forced: string, probed: string[]): Acceleration => {
   if (forced === 'none') {
     return {
-      label: say('screens.adminArea.describeAcceleration.softwareOnlyForced'),
+      label: t('screens.adminArea.describeAcceleration.softwareOnlyForced'),
       tone: 'warning',
-      detail: say('screens.adminArea.describeAcceleration.hardwareEncodingIsTurnedOffSo'),
+      detail: t('screens.adminArea.describeAcceleration.hardwareEncodingIsTurnedOffSo'),
     };
   }
 
@@ -40,30 +40,30 @@ const describeAcceleration = (forced: string, probed: string[]): Acceleration =>
     const isUnverified = !probed.includes(forced);
 
     return {
-      label: say('screens.adminArea.describeAcceleration.nameForced', { name }),
+      label: t('screens.adminArea.describeAcceleration.nameForced', { name }),
       tone: isUnverified ? 'danger' : 'quiet',
       detail: isUnverified
-        ? say('screens.adminArea.describeAcceleration.thisMachineNeverProvedItCan', { name })
-        : say('screens.adminArea.describeAcceleration.nameWasChosenRatherThanLeft', { name }),
+        ? t('screens.adminArea.describeAcceleration.thisMachineNeverProvedItCan', { name })
+        : t('screens.adminArea.describeAcceleration.nameWasChosenRatherThanLeft', { name }),
     };
   }
 
   if (probed.length === 0) {
     return {
-      label: say('common.softwareOnly'),
+      label: t('common.softwareOnly'),
       tone: 'quiet',
-      detail: say('screens.adminArea.describeAcceleration.thisMachineProvedNoHardwareEncoder'),
+      detail: t('screens.adminArea.describeAcceleration.thisMachineProvedNoHardwareEncoder'),
     };
   }
 
   const names = probed.map((id) => nameOf(id));
 
   return {
-    label: say('screens.adminArea.describeAcceleration.valueAutomatic', {
+    label: t('screens.adminArea.describeAcceleration.valueAutomatic', {
       value: names.join(', '),
     }),
     tone: 'quiet',
-    detail: say('screens.adminArea.describeAcceleration.valenceUsesWhicheverBackendTheMachine', {
+    detail: t('screens.adminArea.describeAcceleration.valenceUsesWhicheverBackendTheMachine', {
       value: names.join(' and '),
     }),
   };

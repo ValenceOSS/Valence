@@ -8,6 +8,8 @@ import { BubbleWord } from '@ValenceLanding/components/HomePage/components/HomeI
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { TooltipScope } from '@ValenceUI/TooltipScope';
+import { cn } from '@ValenceUI/cn';
+import { ON_BLUE } from '@ValenceLanding/tokens/ON_BLUE';
 import { DOCS_URL } from '@ValenceLanding/content/DOCS_URL';
 import { DocsGlyph } from '@ValenceUI/DocsGlyph';
 import { DownloadGlyph } from '@ValenceUI/DownloadGlyph';
@@ -43,7 +45,7 @@ const HomeIntro = ({ isShown }: HomeIntroProps) => {
       variants={staggerVariants}
       initial={isStill ? false : 'hidden'}
       animate={isShown ? 'shown' : 'hidden'}
-      className="flex flex-col items-center px-6 text-center [--color-text:var(--color-on-scrim)]"
+      className={cn(ON_BLUE, 'flex flex-col items-center px-6 text-center')}
     >
       <motion.div variants={rise} transition={settle} className="relative">
         <h1

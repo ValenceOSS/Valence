@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { reportUnreadablePaths } from './reportUnreadablePaths';
 
 describe('reportUnreadablePaths', () => {
@@ -8,13 +8,13 @@ describe('reportUnreadablePaths', () => {
 
     await reportUnreadablePaths(
       ['/books/Locked', '/books/Other'],
-      (path) => Promise.resolve(sayVerbatim(`no entry to ${path}`)),
+      (path) => Promise.resolve(verbatimMessage(`no entry to ${path}`)),
       onProblem,
     );
 
     expect(onProblem.mock.calls).toEqual([
-      ['/books/Locked', sayVerbatim('no entry to /books/Locked')],
-      ['/books/Other', sayVerbatim('no entry to /books/Other')],
+      ['/books/Locked', verbatimMessage('no entry to /books/Locked')],
+      ['/books/Other', verbatimMessage('no entry to /books/Other')],
     ]);
   });
 

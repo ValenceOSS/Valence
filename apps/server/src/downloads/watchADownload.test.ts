@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it, vi } from 'vitest';
 import { watchADownload } from './watchADownload';
 import type { Download } from '@ValenceContracts/schemas/Download';
@@ -62,7 +62,7 @@ describe('watchADownload', () => {
       {
         ...PREPARING,
         state: 'failed',
-        failure: sayVerbatim('The media service could not prepare it.'),
+        failure: verbatimMessage('The media service could not prepare it.'),
       },
     ]);
 

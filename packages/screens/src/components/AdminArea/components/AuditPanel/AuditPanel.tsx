@@ -17,20 +17,21 @@ import {
   User as UserIcon,
   Users as UsersIcon,
   Webhook as WebhookIcon,
+  Search as SearchIcon,
 } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
 import { DeviceLabel } from '@ValenceScreens/components/DeviceLabel/DeviceLabel';
 import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { DataTable } from '@ValenceUI/DataTable';
-import { FilterSplit } from '@ValenceUI/FilterSplit';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { ScopedField } from '@ValenceUI/ScopedField';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
+import { FilterSplit } from '@ValenceLabs/core/components/FilterSplit/FilterSplit';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { LOG_RANGES, logRangeStart } from '@ValenceClient/admin/logRanges';
 import type { LogRangeId } from '@ValenceClient/admin/logRanges';
@@ -47,8 +48,8 @@ import { describeAuditDetail } from '@ValenceScreens/admin/describeAuditDetail';
 import { useAnchoredNow } from '@ValenceScreens/admin/useAnchoredNow';
 import { useTicking } from '@ValenceScreens/clock/useTicking';
 import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 
 const TYPING_MS = 350;
 
@@ -73,8 +74,8 @@ const whoDid = (entry: AuditEntry): string => {
   }
 
   return entry.actorId === null && entry.action.startsWith('auth.')
-    ? say('screens.adminArea.auditPanel.nobodySignedIn')
-    : say('screens.adminArea.auditPanel.somebodySinceRemoved');
+    ? t('screens.adminArea.auditPanel.nobodySignedIn')
+    : t('screens.adminArea.auditPanel.somebodySinceRemoved');
 };
 
 /**
@@ -102,9 +103,9 @@ const whereFrom = (entry: AuditEntry): { device: string | null; address: string 
   }
 
   return {
-    device: say('common.deviceThroughClient', {
-      device: sayAgain(nameTheDevice(identity)),
-      client: sayAgain(nameTheClient(identity)),
+    device: t('common.deviceThroughClient', {
+      device: translateMessage(nameTheDevice(identity)),
+      client: translateMessage(nameTheClient(identity)),
     }),
     address,
   };
@@ -183,7 +184,7 @@ const AuditPanel = () => {
   const people = useQuery(adminQueries.accounts());
   const jobs = useQuery(adminQueries.jobs());
   const jobLabels = useMemo(
-    () => new Map((jobs.data ?? []).map((job) => [job.kind, sayAgain(job.label)])),
+    () => new Map((jobs.data ?? []).map((job) => [job.kind, translateMessage(job.label)])),
     [jobs.data],
   );
   const entries = asked.data?.pages.flatMap((page) => page.entries) ?? [];
@@ -192,7 +193,7 @@ const AuditPanel = () => {
   const groups = useMemo<FilterGroup[]>(
     () => [
       {
-        name: say('screens.adminArea.addLibraryDialog.type'),
+        name: t('screens.adminArea.addLibraryDialog.type'),
         isSingle: true,
         options: AUDIT_CATEGORIES.map((id) => ({
           id: `${CATEGORY}${id}`,
@@ -200,7 +201,7 @@ const AuditPanel = () => {
         })),
       },
       {
-        name: say('common.person'),
+        name: t('common.person'),
         isSingle: true,
         options: (people.data ?? []).map((person) => ({
           id: `${PERSON}${person.id}`,
@@ -223,11 +224,11 @@ const AuditPanel = () => {
     () => [
       {
         id: 'at',
-        header: say('screens.observabilityPage.jobHistory.when'),
+        header: t('screens.observabilityPage.jobHistory.when'),
         accessorFn: (entry) => entry.at,
         cell: ({ row }) => (
           <Tooltip label={new Date(row.original.at).toLocaleString()}>
-            <span className="whitespace-nowrap tabular-nums text-text-muted">
+            <span className="whitespace-nowrap tabular-nums text-muted">
               {describeSince(row.original.at, now)}
             </span>
           </Tooltip>
@@ -236,7 +237,7 @@ const AuditPanel = () => {
       {
         id: 'actor',
         enableSorting: false,
-        header: say('common.person'),
+        header: t('common.person'),
         accessorFn: whoDid,
         cell: ({ row }) => {
           const account = (people.data ?? []).find((one) => one.id === row.original.actorId);
@@ -252,15 +253,15 @@ const AuditPanel = () => {
               ) : (
                 <span
                   aria-hidden
-                  title={say('screens.adminArea.auditPanel.thisAccountNoLongerExists')}
-                  className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--surface-hover)] text-[0.6875rem] font-semibold text-text-muted"
+                  title={t('screens.adminArea.auditPanel.thisAccountNoLongerExists')}
+                  className="flex size-6 shrink-0 items-center justify-center rounded-full bg-wash-hover text-[0.6875rem] font-semibold text-muted"
                 >
                   {row.original.actorName.charAt(0).toUpperCase()}
                 </span>
               )}
               <span
                 className={
-                  row.original.actorName === '' ? 'truncate text-text-muted' : 'truncate text-text'
+                  row.original.actorName === '' ? 'truncate text-muted' : 'truncate text-text'
                 }
               >
                 {whoDid(row.original)}
@@ -272,7 +273,7 @@ const AuditPanel = () => {
       {
         id: 'action',
         enableSorting: false,
-        header: say('screens.adminArea.auditPanel.action'),
+        header: t('screens.adminArea.auditPanel.action'),
         accessorFn: (entry) => AUDIT_ACTION_NAMES[entry.action],
         cell: ({ row }) => (
           <span className="flex min-w-0 flex-col gap-0.5">
@@ -287,7 +288,7 @@ const AuditPanel = () => {
             </span>
 
             {row.original.target === null ? null : (
-              <span className="max-w-[40vw] truncate text-xs text-text-muted sm:hidden">
+              <span className="max-w-[40vw] truncate text-xs text-muted sm:hidden">
                 {row.original.target}
               </span>
             )}
@@ -298,7 +299,7 @@ const AuditPanel = () => {
         id: 'target',
         enableSorting: false,
         meta: { hidesOnPhones: true },
-        header: say('screens.adminArea.auditPanel.item'),
+        header: t('screens.adminArea.auditPanel.item'),
         accessorFn: (entry) => entry.target ?? '',
         cell: ({ row }) => {
           const detail = describeAuditDetail(row.original, jobLabels);
@@ -316,7 +317,7 @@ const AuditPanel = () => {
 
               {detail.length === 0 ? null : (
                 <Tooltip label={detail.join(' · ')}>
-                  <span className="truncate text-xs text-text-muted">{detail.join(' · ')}</span>
+                  <span className="truncate text-xs text-muted">{detail.join(' · ')}</span>
                 </Tooltip>
               )}
             </span>
@@ -327,7 +328,7 @@ const AuditPanel = () => {
         id: 'where',
         enableSorting: false,
         meta: { hidesOnPhones: true },
-        header: say('common.device'),
+        header: t('common.device'),
         accessorFn: (entry) => entry.address ?? '',
         cell: ({ row }) => {
           const { device, address } = whereFrom(row.original);
@@ -349,7 +350,7 @@ const AuditPanel = () => {
                   <span className="truncate">{tool}</span>
                 </span>
                 {address === null ? null : (
-                  <span className="truncate text-xs tabular-nums text-text-muted">{address}</span>
+                  <span className="truncate text-xs tabular-nums text-muted">{address}</span>
                 )}
               </span>
             );
@@ -361,27 +362,27 @@ const AuditPanel = () => {
                 <span className="flex min-w-0 items-center gap-1.5 text-text">
                   <Icon of={KeyIcon} size={14} tone="muted" className="shrink-0" />
                   <span className="truncate">
-                    {say('screens.adminArea.auditPanel.apiKeyName', { name: viaKey })}
+                    {t('screens.adminArea.auditPanel.apiKeyName', { name: viaKey })}
                   </span>
                 </span>
                 {address === null ? null : (
-                  <span className="truncate text-xs tabular-nums text-text-muted">{address}</span>
+                  <span className="truncate text-xs tabular-nums text-muted">{address}</span>
                 )}
               </span>
             );
           }
 
           return device === null && address === null ? (
-            <span className="text-text-muted">—</span>
+            <span className="text-muted">—</span>
           ) : (
             <span className="flex max-w-[16rem] min-w-0 flex-col gap-0.5">
               {device === null || row.original.userAgent === null ? null : (
                 <span className="truncate text-text">
                   <DeviceLabel
-                    device={sayAgain(
+                    device={translateMessage(
                       nameTheDevice(identifyDevice({ userAgent: row.original.userAgent })),
                     )}
-                    client={sayAgain(
+                    client={translateMessage(
                       nameTheClient(identifyDevice({ userAgent: row.original.userAgent })),
                     )}
                     identity={identifyDevice({ userAgent: row.original.userAgent })}
@@ -390,7 +391,7 @@ const AuditPanel = () => {
                 </span>
               )}
               {address === null ? null : (
-                <span className="truncate text-xs tabular-nums text-text-muted">{address}</span>
+                <span className="truncate text-xs tabular-nums text-muted">{address}</span>
               )}
             </span>
           );
@@ -401,46 +402,48 @@ const AuditPanel = () => {
   );
 
   return (
-    <PanelCard
-      title={say('screens.adminArea.adminSections.auditLog')}
-      isFlush
+    <Card
+      title={t('screens.adminArea.adminSections.auditLog')}
+      padding="none"
       actions={
         <PanelCardInfo
-          label={say('screens.adminArea.auditPanel.aboutTheAuditLog')}
-          detail={say('screens.adminArea.auditPanel.everySignInAndChange')}
+          label={t('screens.adminArea.auditPanel.aboutTheAuditLog')}
+          detail={t('screens.adminArea.auditPanel.everySignInAndChange')}
         />
       }
     >
       <div className="flex flex-wrap items-center gap-2 p-3">
-        <ScopedField
-          label={say('screens.adminArea.auditPanel.searchTheAuditLog')}
-          isLabelHidden
-          placeholder={say('screens.adminArea.auditPanel.searchByWhoWhatOrAddress')}
-          value={typed}
-          onValueChange={setTyped}
-          choices={[
-            {
-              label: say('screens.observabilityPage.timeRangeMenu.timeRange'),
-              options: LOG_RANGES.map((one) => ({
-                id: one.id,
-                label:
-                  one.id === EVERY_TIME
-                    ? say('screens.adminArea.preTranscodingCard.anyTime')
-                    : one.label,
-              })),
-              value: range,
-              onChange: (id) => {
-                setRange(LOG_RANGES.find((one) => one.id === id)?.id ?? EVERY_TIME);
-              },
-            },
-          ]}
-          className="min-w-56 flex-1"
-        />
+        <div className="min-w-56 flex-1">
+          <Input
+            size="sm"
+            icon={SearchIcon}
+            type="search"
+            aria-label={t('screens.adminArea.auditPanel.searchTheAuditLog')}
+            placeholder={t('screens.adminArea.auditPanel.searchByWhoWhatOrAddress')}
+            value={typed}
+            onValueChange={setTyped}
+          />
+        </div>
 
         <FilterSplit
-          label={say('screens.adminArea.auditPanel.filterTheAuditLog')}
+          size="sm"
+          label={t('screens.adminArea.auditPanel.filterTheAuditLog')}
           groups={groups}
           selected={chosen}
+          scope={{
+            label: t('screens.observabilityPage.timeRangeMenu.timeRange'),
+            options: LOG_RANGES.map((one) => ({
+              id: one.id,
+              label:
+                one.id === EVERY_TIME
+                  ? t('screens.adminArea.preTranscodingCard.anyTime')
+                  : one.label,
+            })),
+            value: range,
+            onChange: (id) => {
+              setRange(LOG_RANGES.find((one) => one.id === id)?.id ?? EVERY_TIME);
+            },
+          }}
           onChange={(next) => {
             const picked = [...next];
 
@@ -453,23 +456,26 @@ const AuditPanel = () => {
       </div>
 
       {asked.isError ? (
-        <CouldNotRead
-          said={say('screens.adminArea.auditPanel.theAuditLogCouldNotBeRead')}
-          isTryingAgain={asked.isFetching}
+        <ErrorState
+          size="compact"
+          title={t('screens.adminArea.auditPanel.theAuditLogCouldNotBeRead')}
+          tryAgainLabel={t('common.tryAgain')}
+          tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
           }}
         />
       ) : asked.isPending ? (
         <Spinner
-          isCentered
+          center="area"
           size="sm"
-          label={say('screens.adminArea.auditPanel.readingTheAuditLog')}
+          label={t('screens.adminArea.auditPanel.readingTheAuditLog')}
         />
       ) : (
         <DataTable
-          height="fills"
-          label={say('screens.adminArea.adminSections.auditLog')}
+          height="fill"
+          look="flush"
+          label={t('screens.adminArea.adminSections.auditLog')}
           columns={columns}
           rows={entries}
           pageSize={PAGE_SIZE}
@@ -483,18 +489,18 @@ const AuditPanel = () => {
             }
           }}
           getRowId={(entry) => entry.id}
-          sorting={{ id: 'at', isDescending: order === 'newest' }}
+          sorting={{ id: 'at', descending: order === 'newest' }}
           onSortingChange={(next) => {
-            setOrder(next !== null && !next.isDescending ? 'oldest' : 'newest');
+            setOrder(next !== null && !next.descending ? 'oldest' : 'newest');
           }}
-          emptyMessage={
+          empty={
             isNarrowed
-              ? say('screens.adminArea.auditPanel.nothingMatchesThat')
-              : say('screens.adminArea.auditPanel.nothingHasBeenChangedYet')
+              ? t('screens.adminArea.auditPanel.nothingMatchesThat')
+              : t('screens.adminArea.auditPanel.nothingHasBeenChangedYet')
           }
         />
       )}
-    </PanelCard>
+    </Card>
   );
 };
 

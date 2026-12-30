@@ -21,7 +21,7 @@ import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThis
 import type { DownloadResumable } from 'expo-file-system/legacy';
 import type { DeviceStore, HeldFiles } from '@ValenceClient/platform/Platform.types';
 import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const INDEX = 'valence.held';
 
@@ -261,7 +261,7 @@ const thePhonesHeldFiles = (
       change(row.downloadId, {
         state: 'failed',
         bytesPerSecond: null,
-        failure: say('phone.platform.thePhonesHeldFiles.theFileCouldNotBeFetched'),
+        failure: t('phone.platform.thePhonesHeldFiles.theFileCouldNotBeFetched'),
       });
 
       return;
@@ -275,7 +275,7 @@ const thePhonesHeldFiles = (
       change(row.downloadId, {
         state: 'failed',
         bytesPerSecond: null,
-        failure: say('phone.platform.thePhonesHeldFiles.theFileArrivedIncomplete'),
+        failure: t('phone.platform.thePhonesHeldFiles.theFileArrivedIncomplete'),
       });
 
       return;

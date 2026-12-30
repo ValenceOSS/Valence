@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { describeSkip, skippableAt } from '@ValenceClient/playback/fetchSegments';
 import { useSkippingIntros } from '@ValenceClient/playback/useSkippingIntros';
 import { TheNotice } from '@ValenceMobile/components/TheNotice/TheNotice';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { nextEpisodeOfferAt } from '@ValenceClient/playback/nextEpisodeOfferAt';
 import { TheNextEpisode } from '@ValenceMobile/components/Watching/components/TheNextEpisode/TheNextEpisode';
 import { TheControls } from '@ValenceMobile/components/Watching/components/TheControls/TheControls';
@@ -105,9 +105,9 @@ const TheMovingParts = ({
 
       {skipping.skipped === null ? null : (
         <TheNotice
-          says={say('common.introSkipped')}
+          says={t('common.introSkipped')}
           onDismiss={skipping.onForget}
-          action={{ label: say('common.watchTheIntro'), onPress: skipping.onWatchIt }}
+          action={{ label: t('common.watchTheIntro'), onPress: skipping.onWatchIt }}
         />
       )}
 

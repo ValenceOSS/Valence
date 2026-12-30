@@ -29,7 +29,7 @@ describe('followTheUpdates', () => {
 
   it('knows of nothing until a release is found', () => {
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater: aUpdater(),
       onChange: vi.fn(),
       log: vi.fn(),
@@ -43,7 +43,7 @@ describe('followTheUpdates', () => {
     const onChange = vi.fn();
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater,
       onChange,
       log: vi.fn(),
@@ -60,7 +60,7 @@ describe('followTheUpdates', () => {
     const onChange = vi.fn();
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater,
       onChange,
       log: vi.fn(),
@@ -76,7 +76,7 @@ describe('followTheUpdates', () => {
     const onChange = vi.fn<(update: DesktopUpdate) => void>();
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater,
       onChange,
       log: vi.fn(),
@@ -94,11 +94,11 @@ describe('followTheUpdates', () => {
     ]);
   });
 
-  it('restarts into the release the moment it is on disk, since the answer was already yes', async () => {
+  it('restarts into the release the moment it is on disk, since the answer was already yes', () => {
     const updater = aUpdater({ downloadUpdate: () => new Promise(() => undefined) });
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater,
       onChange: vi.fn(),
       log: vi.fn(),
@@ -107,41 +107,32 @@ describe('followTheUpdates', () => {
     followed.download();
     updater.emit('update-downloaded', { version: '1.2.0' });
 
-    await vi.waitFor(() => {
-      expect(updater.quitAndInstall).toHaveBeenCalledWith(true, true);
-    });
+    expect(updater.quitAndInstall).toHaveBeenCalledWith(true, true);
   });
 
-  it('puts up what there is to see during the install before restarting, and not after', async () => {
+  it('does what comes before the restart first, then restarts', () => {
     const updater = aUpdater({ downloadUpdate: () => new Promise(() => undefined) });
-    let letItRestart: () => void = () => undefined;
-    const beforeInstalling = vi.fn(
-      () =>
-        new Promise<void>((resolve) => {
-          letItRestart = resolve;
-        }),
-    );
+    const beforeInstalling = vi.fn();
 
     followed = followTheUpdates({ beforeInstalling, updater, onChange: vi.fn(), log: vi.fn() });
     updater.emit('update-available', { version: '1.2.0' });
     followed.download();
     updater.emit('update-downloaded', { version: '1.2.0' });
 
-    expect(beforeInstalling).toHaveBeenCalledWith('1.2.0');
-    expect(updater.quitAndInstall).not.toHaveBeenCalled();
-
-    letItRestart();
-
-    await vi.waitFor(() => {
-      expect(updater.quitAndInstall).toHaveBeenCalledOnce();
-    });
+    expect(beforeInstalling).toHaveBeenCalledExactlyOnceWith('1.2.0');
+    expect(updater.quitAndInstall).toHaveBeenCalledOnce();
+    expect(beforeInstalling).toHaveBeenCalledBefore(updater.quitAndInstall);
   });
 
-  it('installs anyway when what comes before the restart fails', async () => {
-    const updater = aUpdater({ downloadUpdate: () => new Promise(() => undefined) });
+  it('says an install failed when it is still running to say so, and tries again when asked', () => {
+    const updater = aUpdater();
+
+    updater.quitAndInstall.mockImplementationOnce(() => {
+      updater.emit('error', new Error('EACCES'));
+    });
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.reject(new Error('no window')),
+      beforeInstalling: vi.fn(),
       updater,
       onChange: vi.fn(),
       log: vi.fn(),
@@ -150,16 +141,56 @@ describe('followTheUpdates', () => {
     followed.download();
     updater.emit('update-downloaded', { version: '1.2.0' });
 
-    await vi.waitFor(() => {
-      expect(updater.quitAndInstall).toHaveBeenCalledWith(true, true);
+    expect(followed.now()).toEqual({ kind: 'failed', version: '1.2.0' });
+
+    followed.download();
+    updater.emit('update-downloaded', { version: '1.2.0' });
+
+    expect(updater.downloadUpdate).toHaveBeenCalledTimes(2);
+    expect(updater.quitAndInstall).toHaveBeenCalledTimes(2);
+  });
+
+  it('leaves a download running through an error that is not from installing it', () => {
+    const updater = aUpdater({ downloadUpdate: () => new Promise(() => undefined) });
+
+    followed = followTheUpdates({
+      beforeInstalling: vi.fn(),
+      updater,
+      onChange: vi.fn(),
+      log: vi.fn(),
     });
+    updater.emit('update-available', { version: '1.2.0' });
+    followed.download();
+    updater.emit('error', new Error('net::ERR_CONNECTION_RESET'));
+
+    expect(followed.now()).toEqual({ kind: 'downloading', version: '1.2.0', percent: 0 });
+  });
+
+  it('installs anyway when what comes before the restart fails', () => {
+    const updater = aUpdater({ downloadUpdate: () => new Promise(() => undefined) });
+    const log = vi.fn();
+
+    followed = followTheUpdates({
+      beforeInstalling: () => {
+        throw new Error('disk full');
+      },
+      updater,
+      onChange: vi.fn(),
+      log,
+    });
+    updater.emit('update-available', { version: '1.2.0' });
+    followed.download();
+    updater.emit('update-downloaded', { version: '1.2.0' });
+
+    expect(updater.quitAndInstall).toHaveBeenCalledWith(true, true);
+    expect(log).toHaveBeenCalledWith('Could not prepare to install: disk full');
   });
 
   it('fetches nothing where there is nothing to fetch', () => {
     const updater = aUpdater();
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater,
       onChange: vi.fn(),
       log: vi.fn(),
@@ -174,7 +205,7 @@ describe('followTheUpdates', () => {
     const onChange = vi.fn();
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater,
       onChange,
       log: vi.fn(),
@@ -198,7 +229,7 @@ describe('followTheUpdates', () => {
     const updater = aUpdater({ downloadUpdate: () => new Promise(() => undefined) });
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater,
       onChange: vi.fn(),
       log: vi.fn(),
@@ -215,7 +246,7 @@ describe('followTheUpdates', () => {
     const log = vi.fn();
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater,
       onChange: vi.fn(),
       log,
@@ -232,7 +263,7 @@ describe('followTheUpdates', () => {
     const updater = aUpdater();
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater,
       onChange: vi.fn(),
       log: vi.fn(),
@@ -247,7 +278,7 @@ describe('followTheUpdates', () => {
     const updater = aUpdater({ checkForUpdates: () => Promise.reject(new Error('offline')) });
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater,
       every: 1000,
       onChange: vi.fn(),
@@ -265,7 +296,7 @@ describe('followTheUpdates', () => {
     const updater = aUpdater({ downloadUpdate: () => new Promise(() => undefined) });
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater,
       every: 1000,
       onChange: vi.fn(),
@@ -285,7 +316,7 @@ describe('followTheUpdates', () => {
     const updater = aUpdater();
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater,
       every: 1000,
       onChange: vi.fn(),
@@ -312,7 +343,7 @@ describe('followTheUpdates', () => {
     const updater = aUpdater({ checkForUpdates: () => new Promise(() => undefined) });
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater,
       every: 1000,
       onChange: vi.fn(),
@@ -330,7 +361,7 @@ describe('followTheUpdates', () => {
     const updater = aUpdater();
 
     followed = followTheUpdates({
-      beforeInstalling: () => Promise.resolve(),
+      beforeInstalling: vi.fn(),
       updater,
       every: 1000,
       onChange: vi.fn(),

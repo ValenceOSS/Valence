@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { aFakeSourceFetch } from './aFakeSourceFetch';
 import { aHousehold } from '@ValenceServer/testing/aHousehold';
 import { aLibraryToImportInto } from './aLibraryToImportInto';
@@ -123,7 +123,7 @@ describe('createImportService', { timeout: 60_000 }, () => {
         aSourceToImport({
           users: () =>
             Promise.reject(
-              new SourceFailure(saying('server.imports.mediaBrowserReader.thereIsNobodyOnIt')),
+              new SourceFailure(toMessage('server.imports.mediaBrowserReader.thereIsNobodyOnIt')),
             ),
         }),
     });
@@ -212,7 +212,7 @@ describe('createImportService', { timeout: 60_000 }, () => {
         aSourceToImport({
           libraries: () =>
             Promise.reject(
-              new SourceFailure(saying('server.imports.mediaBrowserReader.thereIsNobodyOnIt')),
+              new SourceFailure(toMessage('server.imports.mediaBrowserReader.thereIsNobodyOnIt')),
             ),
         }),
     });
@@ -237,7 +237,7 @@ describe('createImportService', { timeout: 60_000 }, () => {
       }),
     ).toEqual({
       kind: 'refused',
-      reason: saying('server.imports.importService.thatLibraryIsNotInValence'),
+      reason: toMessage('server.imports.importService.thatLibraryIsNotInValence'),
     });
     expect((await services.store.links(source.id, 'library')).has('lib-films|/data/other')).toBe(
       false,
@@ -348,7 +348,7 @@ describe('createImportService', { timeout: 60_000 }, () => {
 
     services.jobs.reportProgress(
       'job-1',
-      saying('server.imports.progress.readingWhatEachPersonWatched'),
+      toMessage('server.imports.progress.readingWhatEachPersonWatched'),
       1,
       4,
     );
@@ -417,7 +417,7 @@ describe('createImportService', { timeout: 60_000 }, () => {
           identify: () =>
             Promise.reject(
               new SourceFailure(
-                saying('server.imports.sourceCaller.nameRefusedTheKey', { name: 'Jellyfin' }),
+                toMessage('server.imports.sourceCaller.nameRefusedTheKey', { name: 'Jellyfin' }),
               ),
             ),
         }),

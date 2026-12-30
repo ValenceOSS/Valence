@@ -1,5 +1,5 @@
 import type { Book } from '@ValenceContracts/schemas/Book';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type PlaceInSeries = { word: string; label: string };
 
@@ -19,8 +19,8 @@ const placeInSeries = (book: Book): PlaceInSeries | null => {
   const position = book.series.position.toString();
 
   return {
-    word: say('client.books.placeInSeries.position', { position }),
-    label: say('screens.adminArea.fileStreams.seriesAndPosition', {
+    word: t('client.books.placeInSeries.position', { position }),
+    label: t('screens.adminArea.fileStreams.seriesAndPosition', {
       series: book.series.name,
       position,
     }),

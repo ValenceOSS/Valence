@@ -44,7 +44,7 @@ const setupCompleteRoute = createRoute({
       content: { 'application/json': { schema: SetupError } },
     },
     403: {
-      description: 'The setup code is not the one in the server log',
+      description: 'The setup code is not the one the server made when it last started',
       content: { 'application/json': { schema: SetupError } },
     },
     400: {

@@ -1,13 +1,14 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import { useState } from 'react';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { LibraryPicker } from '@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker';
 import type { RunLibraryJobDialogProps } from './RunLibraryJobDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
 
 /**
  * Asks which libraries a library job should run against before it starts, every one of them ticked
@@ -42,62 +43,62 @@ const RunLibraryJobDialog = ({
     <Dialog
       label={
         definition === null
-          ? say('screens.adminArea.runLibraryJobDialog.runThisJob')
-          : say('common.runLabel', { label: sayAgain(definition.label) })
+          ? t('screens.adminArea.runLibraryJobDialog.runThisJob')
+          : t('common.runLabel', { label: translateMessage(definition.label) })
       }
-      isOpen={definition !== null}
-      onClose={onClose}
+      open={definition !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
     >
       {definition === null ? null : (
         <>
-          <DialogTitle
-            title={
-              definition.destructive
-                ? say('screens.adminArea.runLibraryJobDialog.actionQuestion', {
-                    action: sayAgain(definition.label),
+          <DialogHeader close closeLabel={t('common.close')}>
+            <DialogTitle>
+              {definition.destructive
+                ? t('screens.adminArea.runLibraryJobDialog.actionQuestion', {
+                    action: translateMessage(definition.label),
                   })
-                : sayAgain(definition.label)
-            }
-            detail={
-              definition.destructive
-                ? say('common.descriptionThisCannotBeUndone', {
-                    description: sayAgain(definition.description),
+                : translateMessage(definition.label)}
+            </DialogTitle>
+            <DialogSubtitle>
+              {definition.destructive
+                ? t('common.descriptionThisCannotBeUndone', {
+                    description: translateMessage(definition.description),
                   })
-                : sayAgain(definition.description)
-            }
-          />
+                : translateMessage(definition.description)}
+            </DialogSubtitle>
+          </DialogHeader>
 
           <DialogContent>
             <LibraryPicker libraries={libraries} chosen={chosen} onChange={setChosen} />
           </DialogContent>
 
           <DialogFooter
-            dismiss={{ onChoose: onClose }}
+            dismiss={{ label: t('common.cancel'), onChoose: onClose }}
             confirm={{
               label:
                 picked.length === libraries.length
                   ? definition.destructive
-                    ? say('screens.adminArea.runLibraryJobDialog.actionOnEveryLibrary', {
-                        action: sayAgain(definition.label),
+                    ? t('screens.adminArea.runLibraryJobDialog.actionOnEveryLibrary', {
+                        action: translateMessage(definition.label),
                       })
-                    : say('screens.adminArea.runLibraryJobDialog.runOnEveryLibrary')
+                    : t('screens.adminArea.runLibraryJobDialog.runOnEveryLibrary')
                   : definition.destructive
-                    ? sayCount(
-                        'screens.adminArea.runLibraryJobDialog.actionOnCountLibraries',
-                        picked.length,
-                        {
-                          action: sayAgain(definition.label),
-                        },
-                      )
-                    : sayCount(
-                        'screens.adminArea.runLibraryJobDialog.runOnCountLibraries',
-                        picked.length,
-                      ),
+                    ? t('screens.adminArea.runLibraryJobDialog.actionOnCountLibraries', {
+                        action: translateMessage(definition.label),
+                        count: picked.length,
+                      })
+                    : t('screens.adminArea.runLibraryJobDialog.runOnCountLibraries', {
+                        count: picked.length,
+                      }),
               onChoose: () => {
                 onRun(definition.kind, picked);
               },
-              isDisabled: picked.length === 0,
-              isDestructive: definition.destructive,
+              disabled: picked.length === 0,
+              destructive: definition.destructive,
             }}
           />
         </>

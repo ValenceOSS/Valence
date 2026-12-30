@@ -1,7 +1,7 @@
 import { constants } from 'node:fs';
 import { access, stat } from 'node:fs/promises';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { notAllowedTo } from './notAllowedTo';
 
 /**
@@ -11,14 +11,14 @@ import { notAllowedTo } from './notAllowedTo';
  * @param path - The file.
  * @returns Why it cannot be read, or nothing where it can be and its contents are to blame.
  */
-const accessProblemOf = async (path: string): Promise<Said | null> => {
+const accessProblemOf = async (path: string): Promise<Message | null> => {
   const found = await stat(path).then(
     (stats) => ({ stats, code: null }),
     (error: NodeJS.ErrnoException) => ({ stats: null, code: error.code ?? null }),
   );
 
   if (found.code === 'ENOENT') {
-    return saying('server.library.unreadable.isGone');
+    return toMessage('server.library.unreadable.isGone');
   }
 
   if (found.code === 'EACCES' || found.code === 'EPERM') {
@@ -35,7 +35,7 @@ const accessProblemOf = async (path: string): Promise<Said | null> => {
   }
 
   return found.stats?.isFile() === true && found.stats.size === 0
-    ? saying('server.library.unreadable.isEmpty')
+    ? toMessage('server.library.unreadable.isEmpty')
     : null;
 };
 

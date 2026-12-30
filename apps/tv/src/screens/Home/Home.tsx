@@ -25,7 +25,7 @@ import { tokens } from '@ValenceTv/theme/tokens';
 import { UNDER_THE_BAR } from '@ValenceTv/theme/UNDER_THE_BAR';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { HomeProps } from './Home.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const HERO_SAMPLE = 40;
@@ -228,7 +228,7 @@ const HomePage = ({
   if (home.rails.length === 0 && !hasFavourites) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.empty}>{say('common.nothingToWatchYet')}</Text>
+        <Text style={styles.empty}>{t('common.nothingToWatchYet')}</Text>
       </View>
     );
   }

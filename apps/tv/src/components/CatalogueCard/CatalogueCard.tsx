@@ -10,7 +10,7 @@ import { Icon } from '@ValenceTv/components/Icon/Icon';
 import { cardSizes } from '@ValenceTv/components/MediaCard/cardSizes';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { CatalogueCardProps } from './CatalogueCard.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
@@ -41,7 +41,7 @@ const CatalogueCard = ({ title, onPress, width }: CatalogueCardProps) => {
         <Artwork path={title.posterUrl} style={StyleSheet.absoluteFill} />
 
         {isWatched ? (
-          <View style={styles.had} accessible accessibilityLabel={say('common.watched')}>
+          <View style={styles.had} accessible accessibilityLabel={t('common.watched')}>
             <Icon of={Check} size={26} colour={tokens.colours.onWhite} />
           </View>
         ) : null}

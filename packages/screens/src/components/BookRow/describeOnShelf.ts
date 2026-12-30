@@ -1,6 +1,5 @@
 import type { Book } from '@ValenceContracts/schemas/Book';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What goes under a book on a shelf: who wrote an ebook or an audiobook, or how many chapters a
@@ -13,9 +12,9 @@ const describeOnShelf = (book: Book): string =>
   book.layout === 'reflow' || book.layout === 'audio'
     ? book.authors === null || book.authors.length === 0
       ? book.layout === 'audio'
-        ? say('common.audiobook')
-        : say('common.ebook')
+        ? t('common.audiobook')
+        : t('common.ebook')
       : book.authors.join(', ')
-    : sayCount('common.count.chapters', book.chapterCount);
+    : t('common.count.chapters', { count: book.chapterCount });
 
 export { describeOnShelf };

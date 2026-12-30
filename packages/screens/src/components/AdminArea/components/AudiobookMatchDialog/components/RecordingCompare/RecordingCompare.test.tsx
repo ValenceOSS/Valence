@@ -121,8 +121,14 @@ describe('RecordingCompare', () => {
 
     await userEvent.click(screen.getByRole('switch', { name: 'Show unchanged' }));
 
-    expect(screen.getByRole('checkbox', { name: /Authors/ })).toBeDisabled();
-    expect(screen.getByRole('checkbox', { name: /Series/ })).toBeDisabled();
+    expect(screen.getByRole('checkbox', { name: /Authors/ })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+    expect(screen.getByRole('checkbox', { name: /Series/ })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 
   it('sets a display name so devtools can identify it', () => {

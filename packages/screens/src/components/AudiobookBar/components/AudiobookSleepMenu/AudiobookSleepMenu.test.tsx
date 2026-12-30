@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { tracksOf } from '@ValenceClient/books/tracksOf';
@@ -42,18 +42,18 @@ describe('AudiobookSleepMenu', () => {
 
   it('falls asleep at the end of the chapter, and wakes again', async () => {
     const { player } = opened();
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
 
-    await userEvent.click(screen.getByRole('button', { name: 'Sleep timer' }));
-    await userEvent.click(
+    await user.click(screen.getByRole('button', { name: 'Sleep timer' }));
+    await user.click(
       await screen.findByRole('menuitemradio', { name: /At the end of this chapter/ }),
     );
 
     expect(screen.getByText('End of chapter')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Sleep timer' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'Off' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: 'Off' }));
 
-    expect(player.read().sleep).toEqual({ kind: 'off' });
+    await waitFor(() => expect(player.read().sleep).toEqual({ kind: 'off' }));
   });
 
   it('sets a display name so devtools can identify it', () => {

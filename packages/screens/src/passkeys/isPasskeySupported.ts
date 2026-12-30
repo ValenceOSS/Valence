@@ -1,6 +1,6 @@
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { whyNoPasskeysAt } from '@ValenceClient/session/whyNoPasskeysAt';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Whether this browser's page can make and use passkeys itself, which needs the credential
@@ -41,7 +41,7 @@ const describePasskeyUnavailability = (): string | null => {
   }
 
   if (passkeys.kind === 'through-a-sign-in-page') {
-    return say('screens.passkeys.isPasskeySupported.passkeysAreAddedFromValenceIn');
+    return t('screens.passkeys.isPasskeySupported.passkeysAreAddedFromValenceIn');
   }
 
   if (passkeys.kind === 'through-the-system') {
@@ -49,11 +49,11 @@ const describePasskeyUnavailability = (): string | null => {
   }
 
   if (typeof window === 'undefined') {
-    return say('screens.passkeys.isPasskeySupported.passkeysAreNotAvailableHere');
+    return t('screens.passkeys.isPasskeySupported.passkeysAreNotAvailableHere');
   }
 
   if (!window.isSecureContext) {
-    return say('screens.passkeys.isPasskeySupported.passkeysNeedASecureConnectionReach');
+    return t('screens.passkeys.isPasskeySupported.passkeysNeedASecureConnectionReach');
   }
 
   const unable = whyNoPasskeysAt(window.location.origin);
@@ -63,7 +63,7 @@ const describePasskeyUnavailability = (): string | null => {
   }
 
   if (typeof window.PublicKeyCredential !== 'function') {
-    return say('screens.passkeys.isPasskeySupported.thisBrowserDoesNotSupportPasskeys');
+    return t('screens.passkeys.isPasskeySupported.thisBrowserDoesNotSupportPasskeys');
   }
 
   return null;

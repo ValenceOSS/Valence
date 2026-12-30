@@ -1,4 +1,5 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { z } from 'zod';
 import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
 import { createClientCaller } from '@ValenceRequests/downloads/createClientCaller';
@@ -12,7 +13,6 @@ import type {
 } from '@ValenceRequests/downloads/DownloadClientAdapter';
 import type { QueuedDownloadState } from '@ValenceContracts/schemas/DownloadQueue';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { saying } from '@ValenceI18n/saying';
 
 const INCOMPLETE_WARNINGS: readonly string[] = [
   'WARNING/DAMAGED',
@@ -71,7 +71,7 @@ const GROUP_STATES: Readonly<Record<string, QueuedDownloadState>> = {
  */
 const readHistoryStatus = (
   status: string,
-): { state: QueuedDownloadState; problem: Said | null } => {
+): { state: QueuedDownloadState; problem: Message | null } => {
   if (status.startsWith('SUCCESS')) {
     return { state: 'done', problem: null };
   }
@@ -83,7 +83,7 @@ const readHistoryStatus = (
         : status === OUT_OF_SPACE
           ? 'paused'
           : 'done',
-      problem: saying('requests.downloads.nzbgetAdapter.nZBGetFinishedItWithAWarning', {
+      problem: toMessage('requests.downloads.nzbgetAdapter.nZBGetFinishedItWithAWarning', {
         status,
       }),
     };
@@ -94,14 +94,14 @@ const readHistoryStatus = (
       state: 'failed',
       problem:
         status === 'DELETED/DUPE'
-          ? saying('requests.downloads.nzbgetAdapter.nZBGetDroppedItAsADuplicate')
-          : saying('requests.downloads.nzbgetAdapter.itWasDeletedInNZBGet'),
+          ? toMessage('requests.downloads.nzbgetAdapter.nZBGetDroppedItAsADuplicate')
+          : toMessage('requests.downloads.nzbgetAdapter.itWasDeletedInNZBGet'),
     };
   }
 
   return {
     state: 'failed',
-    problem: saying('requests.downloads.nzbgetAdapter.nZBGetCouldNotFinishItStatus', { status }),
+    problem: toMessage('requests.downloads.nzbgetAdapter.nZBGetCouldNotFinishItStatus', { status }),
   };
 };
 
@@ -137,11 +137,11 @@ const createNzbgetAdapter = (
     if (!response.ok) {
       throw response.status === 401 || response.status === 403
         ? new DownloadClientFailure(
-            saying('common.nameRefusedTheUsernameOrPassword', { name: settings.name }),
+            toMessage('common.nameRefusedTheUsernameOrPassword', { name: settings.name }),
             'DownloadClientLoginRefused',
           )
         : new DownloadClientFailure(
-            saying('requests.downloads.clientAnsweredStatus', {
+            toMessage('requests.downloads.clientAnsweredStatus', {
               name: settings.name,
               status: response.status,
             }),
@@ -152,7 +152,7 @@ const createNzbgetAdapter = (
 
     if (!answer.success) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.nzbgetAdapter.nameAnsweredButNotAsNZBGet', {
+        toMessage('requests.downloads.nzbgetAdapter.nameAnsweredButNotAsNZBGet', {
           name: settings.name,
         }),
       );
@@ -160,7 +160,7 @@ const createNzbgetAdapter = (
 
     if ('error' in answer.data) {
       throw new DownloadClientFailure(
-        saying('requests.downloads.clientSaid', {
+        toMessage('requests.downloads.clientSaid', {
           name: settings.name,
           said: answer.data.error.message,
         }),
@@ -182,13 +182,13 @@ const createNzbgetAdapter = (
     add: async (file, title, category) => {
       if (file.kind === 'link') {
         throw new DownloadClientFailure(
-          saying('common.nameTakesNoDirectDownloads', { name: settings.name }),
+          toMessage('common.nameTakesNoDirectDownloads', { name: settings.name }),
         );
       }
 
       if (file.kind !== 'nzb') {
         throw new DownloadClientFailure(
-          saying('common.nameTakesNZBsNotTorrents', { name: settings.name }),
+          toMessage('common.nameTakesNZBsNotTorrents', { name: settings.name }),
         );
       }
 
@@ -212,7 +212,7 @@ const createNzbgetAdapter = (
 
       if (id <= 0) {
         throw new DownloadClientFailure(
-          saying('common.nameWouldNotTakeTheNZB', { name: settings.name }),
+          toMessage('common.nameWouldNotTakeTheNZB', { name: settings.name }),
         );
       }
 

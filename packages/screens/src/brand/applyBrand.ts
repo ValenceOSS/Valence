@@ -1,5 +1,5 @@
 import type { Brand } from '@ValenceContracts/schemas/Brand';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { accentStyleOf } from '@ValenceScreens/theme/accentStyleOf';
 
 const STYLE_ID = 'valence-brand';
@@ -38,7 +38,7 @@ const headElement = <T extends Element>(doc: Document, selector: string, make: (
  * @param doc - The document to mark, which is the real one in everything but a test.
  */
 const applyBrand = (brand: Brand, doc: Document = document): void => {
-  doc.title = brand.name ?? say('common.valence');
+  doc.title = brand.name ?? t('common.valence');
 
   const description = doc.head.querySelector('meta[name="description"]');
 

@@ -2,6 +2,7 @@ import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
 import { askThrough } from '@ValenceRequests/solver/askThrough';
 import type { Solved } from '@ValenceRequests/solver/askThrough';
+import { checkFailed } from '@ValenceRequests/solver/checkFailed';
 import { createGate } from '@ValenceRequests/solver/createGate';
 import { inTime } from '@ValenceRequests/solver/inTime';
 import { solveRequest } from '@ValenceRequests/solver/solveRequest';
@@ -10,7 +11,7 @@ import type { PageRequest } from '@ValenceRequests/solver/PageRequest';
 import type { SiteAgent } from '@ValenceRequests/solver/createSiteAgent';
 import type { SitePool } from '@ValenceRequests/solver/createSitePool';
 import type { SitePage } from '@ValenceRequests/solver/toSitePage';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 type Agent = Pick<
   SiteAgent,
@@ -80,11 +81,10 @@ const createSolver = <A extends Agent>({
   now = Date.now,
 }: CreateSolverOptions<A>) => {
   const timedOut = (): IndexerFailure =>
-    new IndexerFailure(
-      saying('requests.solver.timedOutGettingPast', {
+    checkFailed(
+      toMessage('requests.solver.timedOutGettingPast', {
         seconds: Math.round(timeoutMs / 1000).toString(),
       }),
-      'CloudflareCheckFailed',
     );
 
   const turns = createGate(1);
@@ -213,7 +213,9 @@ const createSolver = <A extends Agent>({
       const failed = failedChecks.get(hostname);
 
       if (failed !== undefined && ticket <= failed.upTo) {
-        return Promise.reject(new IndexerFailure(failed.failure.said, failed.failure.problemCode));
+        const { translatable, problemCode, pause } = failed.failure;
+
+        return Promise.reject(new IndexerFailure(translatable, problemCode, pause));
       }
 
       return noted(

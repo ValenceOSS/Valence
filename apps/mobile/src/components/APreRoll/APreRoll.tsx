@@ -10,7 +10,7 @@ import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThis
 import { turnThisPhoneSideways } from '@ValenceMobile/platform/turnThisPhoneSideways';
 import type { VideoSource } from 'expo-video';
 import type { APreRollProps } from './APreRoll.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const GIVES_UP_AFTER_MILLISECONDS = 6_000;
 
@@ -96,7 +96,7 @@ const APreRoll = ({ address, onDone }: APreRollProps) => {
         ]}
       >
         <Button tone="ghost" onPress={onDone}>
-          {say('common.skip')}
+          {t('common.skip')}
         </Button>
       </View>
     </View>

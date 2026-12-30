@@ -6,6 +6,7 @@ import type {
   SeasonFolder,
 } from '@ValenceContracts/schemas/MediaRequest';
 import type { RequestSearching } from '@ValenceContracts/schemas/RequestNow';
+import type { BulkRecordStore } from '@ValenceRequests/stores/BulkRecordStore';
 import type { RecordStore } from '@ValenceRequests/stores/RecordStore';
 
 type MediaRequestRecord = Omit<
@@ -34,6 +35,7 @@ type MediaRequestRecord = Omit<
   searching?: RequestSearching | null;
 };
 
-type MediaRequestStore = RecordStore<MediaRequestRecord>;
+type MediaRequestStore = RecordStore<MediaRequestRecord> &
+  Pick<BulkRecordStore<MediaRequestRecord>, 'removeAll'>;
 
 export type { MediaRequestRecord, MediaRequestStore };

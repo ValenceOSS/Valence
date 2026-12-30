@@ -15,8 +15,7 @@ import { SettingRow } from '@ValenceTv/components/SettingRow/SettingRow';
 import { AccountPane } from '@ValenceTv/screens/Account/components/AccountPane/AccountPane';
 import type { ProfileChange } from '@ValenceClient/profiles/ProfileChange';
 import type { PlaybackPageProps } from './PlaybackPage.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What happens while the profile watching watches, as a page of its account: skipping intros,
@@ -43,7 +42,7 @@ const PlaybackPage = ({ onTop, onBelow }: PlaybackPageProps) => {
   const keep = (asked: ProfileChange) => {
     void change(asked).then((isKept) => {
       if (!isKept) {
-        Alert.alert(say('common.playback'), say('common.thoseChangesWereNotSaved'));
+        Alert.alert(t('common.playback'), t('common.thoseChangesWereNotSaved'));
       }
     });
   };
@@ -60,19 +59,19 @@ const PlaybackPage = ({ onTop, onBelow }: PlaybackPageProps) => {
 
   return (
     <AccountPane
-      title={say('common.playback')}
+      title={t('common.playback')}
       onCloseList={close}
       list={
         isChoosingHowOften ? (
           <ChoicePanel
-            title={say('common.askIfYouAreStillWatching')}
+            title={t('common.askIfYouAreStillWatching')}
             onClose={close}
             choices={STILL_WATCHING_CHOICES.map((choice) => ({
               id: choice.id,
               label:
                 choice.id === 'off'
                   ? choice.label
-                  : sayCount('common.count.episodes', Number(choice.id)),
+                  : t('common.count.episodes', { count: Number(choice.id) }),
               isCurrent: choice.id === howOften,
             }))}
             onChoose={(id) => {
@@ -86,9 +85,9 @@ const PlaybackPage = ({ onTop, onBelow }: PlaybackPageProps) => {
       <SettingGroup>
         {canSkipIntros ? (
           <SettingRow
-            label={say('screens.accountArea.profileSettings.skipIntrosAutomatically')}
-            hint={say('screens.accountArea.short.skipIntros')}
-            detail={profile.skipsIntros ? say('common.on') : say('common.off')}
+            label={t('screens.accountArea.profileSettings.skipIntrosAutomatically')}
+            hint={t('screens.accountArea.short.skipIntros')}
+            detail={profile.skipsIntros ? t('common.on') : t('common.off')}
             isSet={profile.skipsIntros}
             onFocus={onTop}
             onPress={() => {
@@ -99,12 +98,12 @@ const PlaybackPage = ({ onTop, onBelow }: PlaybackPageProps) => {
 
         <SettingRow
           ref={howOftenRow}
-          label={say('common.askIfYouAreStillWatching')}
-          hint={say('screens.accountArea.short.stillWatching')}
+          label={t('common.askIfYouAreStillWatching')}
+          hint={t('screens.accountArea.short.stillWatching')}
           detail={
             howOften === 'off'
-              ? say('common.never')
-              : sayCount('common.count.episodes', profile.askStillWatchingAfter)
+              ? t('common.never')
+              : t('common.count.episodes', { count: profile.askStillWatchingAfter })
           }
           isSet={howOften !== 'off'}
           opensAList
@@ -116,9 +115,9 @@ const PlaybackPage = ({ onTop, onBelow }: PlaybackPageProps) => {
 
         {hasLinkedServers ? (
           <SettingRow
-            label={say('screens.accountArea.profileSettings.preferTheBestCopy')}
-            hint={say('screens.accountArea.short.bestVersion')}
-            detail={profile.prefersBestCopy ? say('common.on') : say('common.off')}
+            label={t('screens.accountArea.profileSettings.preferTheBestCopy')}
+            hint={t('screens.accountArea.short.bestVersion')}
+            detail={profile.prefersBestCopy ? t('common.on') : t('common.off')}
             isSet={profile.prefersBestCopy}
             onFocus={onBelow}
             onPress={() => {

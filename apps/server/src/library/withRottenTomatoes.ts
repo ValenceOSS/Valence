@@ -3,7 +3,7 @@ import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
 import { createExpiringCache } from '@ValenceServer/library/createExpiringCache';
 import type { MetadataProvider } from '@ValenceServer/library/MetadataProvider';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SCORE_KEPT_FOR_MS = 24 * 60 * 60 * 1000;
 
@@ -100,7 +100,7 @@ const withRottenTomatoes = (
 
       if (!answered.ok) {
         onProblem?.(
-          say('server.library.withRottenTomatoes.oMDbAnsweredImdbIdWithAnError', { imdbId }),
+          t('server.library.withRottenTomatoes.oMDbAnsweredImdbIdWithAnError', { imdbId }),
         );
 
         return null;
@@ -112,7 +112,7 @@ const withRottenTomatoes = (
 
       return score;
     } catch {
-      onProblem?.(say('server.library.withRottenTomatoes.oMDbCouldNotBeReachedFor', { imdbId }));
+      onProblem?.(t('server.library.withRottenTomatoes.oMDbCouldNotBeReachedFor', { imdbId }));
 
       return null;
     }

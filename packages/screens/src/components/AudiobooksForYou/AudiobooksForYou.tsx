@@ -5,7 +5,7 @@ import { isToHear } from '@ValenceClient/books/isToHear';
 import { stillListening } from '@ValenceClient/books/stillListening';
 import { useEveryBook } from '@ValenceClient/books/useEveryBook';
 import { BookRow } from '@ValenceScreens/components/BookRow/BookRow';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { AudiobooksForYouProps } from './AudiobooksForYou.types';
 
 const ROW_LENGTH = 20;
@@ -30,7 +30,7 @@ const AudiobooksForYou = ({ onOpen }: AudiobooksForYouProps) => {
 
   return books.length === 0 ? null : (
     <BookRow
-      title={say('screens.audiobooksForYou.audiobooksForYou')}
+      title={t('screens.audiobooksForYou.audiobooksForYou')}
       books={books}
       onOpen={onOpen}
       isHeard

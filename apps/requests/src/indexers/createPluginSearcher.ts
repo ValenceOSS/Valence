@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { SearchAnswerSchema } from '@ValenceSDK/downloadClients/SearchAnswerSchema';
 import type { SearchAsk } from '@ValenceSDK/downloadClients/SearchAskSchema';
 import type { Release, ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
 import type { ReleaseSearcher } from '@ValenceRequests/indexers/ReleaseSearcher';
 import type { DownloadClientRecord } from '@ValenceRequests/downloads/DownloadClientRecord';
@@ -60,7 +60,7 @@ const createPluginSearcher = (
 
     if (!read.success || 'refused' in read.data) {
       throw new IndexerFailure(
-        saying('requests.indexers.pluginSearcher.nameCouldNotSearch', { name: client.name }),
+        toMessage('requests.indexers.pluginSearcher.nameCouldNotSearch', { name: client.name }),
       );
     }
 

@@ -96,6 +96,7 @@ const useFreshFromTheSocket = (client: SaysWhatChanged | null = getRealtimeClien
 
         void cache.invalidateQueries({ queryKey: sessionQueries.key });
         void cache.invalidateQueries({ queryKey: profileQueries.key });
+        void cache.invalidateQueries({ queryKey: pluginQueries.key });
       }),
 
       client.subscribe('requests', () => {

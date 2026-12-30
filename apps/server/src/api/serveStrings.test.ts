@@ -13,10 +13,7 @@ import { serveStrings } from './serveStrings';
 const aServer = (): OpenAPIHono => {
   const folder = mkdtempSync(join(tmpdir(), 'strings-'));
 
-  writeFileSync(
-    join(folder, 'strings-de.json'),
-    JSON.stringify([{ handler: 'common.cancel', text: 'Abbrechen', context: 'A button.' }]),
-  );
+  writeFileSync(join(folder, 'de.json'), JSON.stringify({ 'common.cancel': 'Abbrechen' }));
 
   const app = new OpenAPIHono();
 

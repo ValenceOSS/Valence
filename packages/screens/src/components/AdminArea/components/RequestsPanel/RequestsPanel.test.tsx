@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -151,7 +151,7 @@ describe('RequestsPanel', () => {
             {
               id: '0f8fad5b-d9cb-469f-a165-70867728950e',
               name: 'Jackett',
-              problem: sayVerbatim('Timed out'),
+              problem: verbatimMessage('Timed out'),
               problemCode: null,
             },
           ],
@@ -178,7 +178,7 @@ describe('RequestsPanel', () => {
           failing: codes.map((code, at) => ({
             id: `0f8fad5b-d9cb-469f-a165-7086772895${at.toString().padStart(2, '0')}`,
             name: `Indexer ${at.toString()}`,
-            problem: sayVerbatim('It went wrong'),
+            problem: verbatimMessage('It went wrong'),
             problemCode: code,
           })),
         },
@@ -191,7 +191,7 @@ describe('RequestsPanel', () => {
     const one = renderInAnAddress(<RequestsPanel />);
 
     expect(await screen.findByText('1 failing')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'How to fix this' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^How to fix this/ })).toHaveAttribute(
       'href',
       'https://docs.getvalence.app/install/requesting#a-sites-cloudflare-refuses-your-address',
     );
@@ -203,7 +203,7 @@ describe('RequestsPanel', () => {
     renderInAnAddress(<RequestsPanel />);
 
     expect(await screen.findByText('2 failing')).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'How to fix this' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /^How to fix this/ })).not.toBeInTheDocument();
   });
 
   it('says every indexer is working where none are failing', async () => {

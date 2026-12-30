@@ -23,7 +23,7 @@ import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
 import type { ACalendarSubscribeSheetProps } from './ACalendarSubscribeSheet.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const GOOGLE_CALENDAR = 'https://calendar.google.com/calendar/render';
@@ -88,14 +88,14 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
     doing: () => Promise<boolean>,
   ) => {
     Alert.alert(asking.title, asking.detail, [
-      { text: say('common.keepIt'), style: 'cancel' },
+      { text: t('common.keepIt'), style: 'cancel' },
       {
         text: asking.yes,
         style: 'destructive',
         onPress: () => {
           void doing().then(async (isDone) => {
             if (!isDone) {
-              Alert.alert(say('common.theCalendarLinkCouldNotBeChanged'));
+              Alert.alert(t('common.theCalendarLinkCouldNotBeChanged'));
 
               return;
             }
@@ -149,14 +149,14 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
   );
 
   return (
-    <ASheet isOpen={isOpen} title={say('common.addToCalendar')} onClose={onClose}>
+    <ASheet isOpen={isOpen} title={t('common.addToCalendar')} onClose={onClose}>
       <View style={styles.whole}>
-        <Words tone="muted">{say('common.subscribeToYourReleaseCalendar')}</Words>
+        <Words tone="muted">{t('common.subscribeToYourReleaseCalendar')}</Words>
 
         {token === null && hasFailed ? (
           <View style={styles.waiting}>
             <Words tone="danger" isCentred>
-              {say('common.theCalendarLinkCouldNotBeMade')}
+              {t('common.theCalendarLinkCouldNotBeMade')}
             </Words>
             <Button
               tone="quiet"
@@ -164,7 +164,7 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
                 setHasFailed(false);
               }}
             >
-              {say('common.tryAgain')}
+              {t('common.tryAgain')}
             </Button>
           </View>
         ) : token === null ? (
@@ -175,7 +175,7 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
           <AGroup>
             {aRow({
               id: 'phone',
-              label: say('common.appleCalendarOrOutlook'),
+              label: t('common.appleCalendarOrOutlook'),
               of: CalendarPlusIcon,
               act: ({ subscription }) => {
                 void Linking.openURL(subscription);
@@ -183,7 +183,7 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
             })}
             {aRow({
               id: 'google',
-              label: say('common.googleCalendar'),
+              label: t('common.googleCalendar'),
               of: GlobeIcon,
               act: ({ subscription }) => {
                 void Linking.openURL(
@@ -193,7 +193,7 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
             })}
             {aRow({
               id: 'share',
-              label: say('common.shareLink'),
+              label: t('common.shareLink'),
               of: ShareIcon,
               act: ({ page }) => {
                 void Share.share({ url: page, message: page });
@@ -203,25 +203,25 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
         )}
 
         {feed === null || token === null ? null : (
-          <AGroup title={say('common.calendarLink')}>
+          <AGroup title={t('common.calendarLink')}>
             <View style={styles.said}>
               <Words size="small" tone="muted">
                 {readAt === null
-                  ? say('common.notReadByACalendarApp')
-                  : say('common.lastReadLastReadAt', { lastReadAt: readAt })}
+                  ? t('common.notReadByACalendarApp')
+                  : t('common.lastReadLastReadAt', { lastReadAt: readAt })}
               </Words>
             </View>
             {aRow({
               id: 'renew',
-              label: say('common.makeANewLink'),
+              label: t('common.makeANewLink'),
               of: RenewIcon,
               isKeptOpen: true,
               act: () => {
                 confirm(
                   {
-                    title: say('common.makeANewCalendarLink'),
-                    detail: say('common.theLinkYouHaveNowStops'),
-                    yes: say('common.makeANewLink'),
+                    title: t('common.makeANewCalendarLink'),
+                    detail: t('common.theLinkYouHaveNowStops'),
+                    yes: t('common.makeANewLink'),
                   },
                   async () => (await renewCalendarFeed()) !== null,
                 );
@@ -229,15 +229,15 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
             })}
             {aRow({
               id: 'stop',
-              label: say('common.turnOff'),
+              label: t('common.turnOff'),
               of: TurnOffIcon,
               ink: colours.danger,
               act: () => {
                 confirm(
                   {
-                    title: say('common.turnOffYourCalendarLink'),
-                    detail: say('common.calendarAppsSubscribedToIt'),
-                    yes: say('common.turnOff'),
+                    title: t('common.turnOffYourCalendarLink'),
+                    detail: t('common.calendarAppsSubscribedToIt'),
+                    yes: t('common.turnOff'),
                   },
                   stopCalendarFeed,
                 );

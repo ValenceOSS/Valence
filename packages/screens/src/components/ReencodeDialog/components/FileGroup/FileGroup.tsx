@@ -1,17 +1,13 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { RowFoldButton } from '@ValenceScreens/components/AdminArea/components/RowFoldButton/RowFoldButton';
 import { CODEC_NAMES } from '@ValenceCore/functions/renditionLabel';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { FileGroupProps } from './FileGroup.types';
 import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * How large a file is, or that nobody recorded it.
@@ -22,7 +18,7 @@ import { sayCount } from '@ValenceI18n/sayCount';
 const describeSize = (sizeBytes: number | null | undefined): string =>
   typeof sizeBytes === 'number' && sizeBytes > 0
     ? formatBytes(sizeBytes)
-    : say('screens.reencodeDialog.fileGroup.sizeNotRecorded');
+    : t('screens.reencodeDialog.fileGroup.sizeNotRecorded');
 
 /**
  * What one file inside a thing is called: the episode by its number where it has one, the cut by
@@ -33,7 +29,7 @@ const describeSize = (sizeBytes: number | null | undefined): string =>
  */
 const withinGroup = (item: MediaSummary): string => {
   if (typeof item.seasonNumber === 'number' && typeof item.episodeNumber === 'number') {
-    return say('screens.reencodeDialog.fileGroup.sSeasonNumberEEpisodeNumberTitle', {
+    return t('screens.reencodeDialog.fileGroup.sSeasonNumberEEpisodeNumberTitle', {
       seasonNumber: item.seasonNumber.toString(),
       episodeNumber: describeEpisodeNumbers(item.episodeNumber, item.episodeNumberEnd),
       title: item.title,
@@ -83,7 +79,7 @@ const FileGroup = ({ group, chosen, refusalFor, onToggle }: FileGroupProps) => {
 
   if (only !== undefined) {
     return (
-      <li className="rounded-md px-2 py-1.5 hover:bg-shade/20">
+      <li className="rounded-md px-2 py-1.5 pointer-fine:hover:bg-wash">
         <Checkbox
           label={group.title}
           description={factsOf(only, refusalFor(only.id))}
@@ -98,48 +94,31 @@ const FileGroup = ({ group, chosen, refusalFor, onToggle }: FileGroupProps) => {
 
   return (
     <li className="rounded-md">
-      <div className="flex items-center gap-1 px-2 py-1.5 hover:bg-shade/20">
-        <Button
-          variant="subtle"
-          size="none"
-          aria-expanded={isOpen}
+      <div className="flex items-center gap-1 px-2 py-1.5 pointer-fine:hover:bg-wash">
+        <RowFoldButton
           label={
             isOpen
-              ? say('screens.adminArea.mediaRequestsPanel.hideWhatTitleIsMadeOf', {
+              ? t('screens.adminArea.mediaRequestsPanel.hideWhatTitleIsMadeOf', {
                   title: group.title,
                 })
-              : say('screens.adminArea.mediaRequestsPanel.showWhatTitleIsMadeOf', {
+              : t('screens.adminArea.mediaRequestsPanel.showWhatTitleIsMadeOf', {
                   title: group.title,
                 })
           }
-          isIconOnly
-          hasTooltip={false}
-          className="flex size-6 shrink-0 items-center justify-center"
-          onClick={() => {
+          isOpen={isOpen}
+          onToggle={() => {
             setIsOpen((was) => !was);
           }}
-        >
-          <Icon
-            of={ChevronDownIcon}
-            size={16}
-            className={cn(
-              'transition-transform duration-[var(--duration-fast)] motion-reduce:transition-none',
-              isOpen ? '' : '-rotate-90',
-            )}
-          />
-        </Button>
+        />
 
         <Checkbox
           label={group.title}
-          description={sayCount(
-            'screens.reencodeDialog.fileGroup.countFilesSize',
-            group.items.length,
-            {
-              size: describeSize(group.sizeBytes),
-            },
-          )}
+          description={t('screens.reencodeDialog.fileGroup.countFilesSize', {
+            size: describeSize(group.sizeBytes),
+            count: group.items.length,
+          })}
           checked={takenCount === group.items.length}
-          isMixed={takenCount > 0 && takenCount < group.items.length}
+          indeterminate={takenCount > 0 && takenCount < group.items.length}
           onCheckedChange={(next) => {
             onToggle(group.items, next);
           }}
@@ -155,7 +134,7 @@ const FileGroup = ({ group, chosen, refusalFor, onToggle }: FileGroupProps) => {
             className="overflow-hidden ps-8"
           >
             {group.items.map((item) => (
-              <li key={item.id} className="rounded-md px-2 py-1.5 hover:bg-shade/20">
+              <li key={item.id} className="rounded-md px-2 py-1.5 pointer-fine:hover:bg-wash">
                 <Checkbox
                   label={withinGroup(item)}
                   description={factsOf(item, refusalFor(item.id))}

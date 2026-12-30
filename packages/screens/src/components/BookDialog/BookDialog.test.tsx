@@ -138,9 +138,9 @@ describe('BookDialog', () => {
   it('cuts what it is about to a few lines, so a long one leaves the rest within reach', async () => {
     open();
 
-    expect(await screen.findByText('It is a truth universally acknowledged.')).toHaveClass(
-      'line-clamp-5',
-    );
+    const about = await screen.findByText('It is a truth universally acknowledged.');
+
+    expect(about.style.getPropertyValue('--lines')).toBe('5');
   });
 
   it('says what a matched audiobook is called in full, who reads it, who published it, whether it is abridged and how long it lasts', async () => {

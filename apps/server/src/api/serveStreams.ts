@@ -1,7 +1,7 @@
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
 import { refuseWith } from '@ValenceI18n/refuseWith';
-import { SaidError } from '@ValenceI18n/SaidError';
+import { MessageError } from '@ValenceI18n/MessageError';
 import { PinnedRequestRefusal } from '@ValenceCore/network/PinnedRequestRefusal';
 import { TranscoderError } from '@ValenceServer/transcoder/TranscoderClient';
 import type { StreamTitle } from '@ValenceSDK/sources/StreamTitleSchema';
@@ -81,13 +81,13 @@ const serveStreams = (app: OpenAPIHono, context: AppContext): void => {
     } catch (error) {
       if (error instanceof StreamRefusal) {
         return error.problem === 'unreadable'
-          ? asked.json(refuseWith(error.said), 403)
-          : asked.json({ ...refuseWith(error.said), problem: error.problem }, 409);
+          ? asked.json(refuseWith(error.translatable), 403)
+          : asked.json({ ...refuseWith(error.translatable), problem: error.problem }, 409);
       }
 
-      if (error instanceof SaidError) {
+      if (error instanceof MessageError) {
         return asked.json(
-          { ...refuseWith(error.said), problem: 'sourceUnreachable' as const },
+          { ...refuseWith(error.translatable), problem: 'sourceUnreachable' as const },
           409,
         );
       }

@@ -1,9 +1,8 @@
 import { Callout } from '@ValenceUI/Callout';
 import { ProgressBar } from '@ValenceUI/ProgressBar';
 import type { ArrImportOutcomeProps } from './ArrImportOutcome.types';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 
 /**
  * How bringing a setup in went: what was added and what Valence had already, how far asking for
@@ -16,11 +15,11 @@ import { sayCount } from '@ValenceI18n/sayCount';
 const ArrImportOutcome = ({ applied, asked, isAsking }: ArrImportOutcomeProps) => {
   const total = applied.wanted.length;
   const problems = [
-    ...applied.problems.map(sayAgain),
+    ...applied.problems.map(translateMessage),
     ...asked.failed.map((one) =>
-      say('screens.importWizard.arrImportStep.titleProblem', {
+      t('screens.importWizard.arrImportStep.titleProblem', {
         title: one.title === '' ? one.key : one.title,
-        problem: sayAgain(one.problem),
+        problem: translateMessage(one.problem),
       }),
     ),
   ];
@@ -29,13 +28,13 @@ const ArrImportOutcome = ({ applied, asked, isAsking }: ArrImportOutcomeProps) =
     <div className="flex flex-col gap-4">
       <ul className="flex flex-col gap-1 text-sm text-text">
         <li>
-          {say('screens.importWizard.arrImportStep.clientsAddedKept', {
+          {t('screens.importWizard.arrImportStep.clientsAddedKept', {
             added: applied.clients.added.toString(),
             kept: applied.clients.kept.toString(),
           })}
         </li>
         <li>
-          {say('screens.importWizard.arrImportStep.indexersAddedKept', {
+          {t('screens.importWizard.arrImportStep.indexersAddedKept', {
             added: (applied.indexers.added + (applied.prowlarr?.added ?? 0)).toString(),
             kept: (
               applied.indexers.kept +
@@ -45,13 +44,13 @@ const ArrImportOutcome = ({ applied, asked, isAsking }: ArrImportOutcomeProps) =
           })}
         </li>
         <li>
-          {say('screens.importWizard.arrImportStep.profilesAddedKept', {
+          {t('screens.importWizard.arrImportStep.profilesAddedKept', {
             added: applied.profiles.added.toString(),
             kept: applied.profiles.kept.toString(),
           })}
         </li>
         <li>
-          {say('screens.importWizard.arrImportStep.appsConnectedKept', {
+          {t('screens.importWizard.arrImportStep.appsConnectedKept', {
             added: applied.apps.added.toString(),
             kept: applied.apps.kept.toString(),
           })}
@@ -60,10 +59,10 @@ const ArrImportOutcome = ({ applied, asked, isAsking }: ArrImportOutcomeProps) =
 
       {total === 0 ? null : (
         <ProgressBar
-          label={say('screens.importWizard.arrImportStep.askingForWhatWasWaitedFor')}
+          label={t('screens.importWizard.arrImportStep.askingForWhatWasWaitedFor')}
           value={asked.done}
           max={total}
-          readout={say('common.doneOfTotal', {
+          readout={t('common.doneOfTotal', {
             done: asked.done.toString(),
             total: total.toString(),
           })}
@@ -72,8 +71,9 @@ const ArrImportOutcome = ({ applied, asked, isAsking }: ArrImportOutcomeProps) =
 
       {isAsking || total === 0 ? null : (
         <p className="text-sm text-text">
-          {sayCount('screens.importWizard.arrImportStep.requestsMadeAlready', asked.made, {
+          {t('screens.importWizard.arrImportStep.requestsMadeAlready', {
             already: asked.already.toString(),
+            count: asked.made,
           })}
         </p>
       )}
@@ -81,7 +81,7 @@ const ArrImportOutcome = ({ applied, asked, isAsking }: ArrImportOutcomeProps) =
       {problems.length === 0 ? null : (
         <Callout
           tone="warning"
-          title={say('screens.importWizard.arrImportStep.someThingsCouldNotBeDone')}
+          title={t('screens.importWizard.arrImportStep.someThingsCouldNotBeDone')}
         >
           <ul className="flex flex-col gap-0.5">
             {problems.map((problem, index) => (

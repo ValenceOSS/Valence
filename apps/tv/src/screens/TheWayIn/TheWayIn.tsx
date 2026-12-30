@@ -29,7 +29,7 @@ import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import { useThisAppIsTurnedOff } from '@ValenceClient/about/useThisAppIsTurnedOff';
 import { Button } from '@ValenceTv/components/Button/Button';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { Leaving, Spot } from '@ValenceTv/components/Flight/Flight.types';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
@@ -204,10 +204,10 @@ const TheWayIn = () => {
     if (isTurnedOff) {
       return (
         <View style={[styles.waiting, styles.turnedOff]}>
-          <Text style={styles.headline}>{say('common.thisAppIsTurnedOffHere')}</Text>
-          <Text style={styles.reason}>{say('common.whoeverRunsThisServerHasTurned')}</Text>
+          <Text style={styles.headline}>{t('common.thisAppIsTurnedOffHere')}</Text>
+          <Text style={styles.reason}>{t('common.whoeverRunsThisServerHasTurned')}</Text>
           <Button
-            label={say('common.changeServerButton')}
+            label={t('common.changeServerButton')}
             icon={Server}
             variant="secondary"
             hasPreferredFocus

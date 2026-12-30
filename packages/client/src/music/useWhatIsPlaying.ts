@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { musicQueries } from '@ValenceClient/query/musicQueries';
 import { radioQueries } from '@ValenceClient/query/radioQueries';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { LiveStation } from '@ValenceClient/music/LiveStation';
 import type { MusicPlayerState, RemoteDevice } from '@ValenceClient/music/createMusicPlayer';
 import type { AudioQuality } from '@ValenceContracts/schemas/Music';
@@ -97,7 +97,7 @@ const useWhatIsPlaying = (
     return {
       trackId: `live:${live.key}`,
       title: title ?? live.name,
-      artists: [{ id: null, name: title === null ? say('client.music.liveRadio') : live.name }],
+      artists: [{ id: null, name: title === null ? t('client.music.liveRadio') : live.name }],
       albumId: '',
       albumTitle: live.name,
       hasArtwork: false,

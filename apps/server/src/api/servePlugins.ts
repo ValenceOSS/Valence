@@ -1,6 +1,7 @@
 import { ARTWORK_WIDTHS } from '@ValenceContracts/constants/ARTWORK_WIDTHS';
 import { bodyLimit } from 'hono/body-limit';
-import { saidFrom } from '@ValenceI18n/saidFrom';
+import { messageFrom } from '@ValenceI18n/messageFrom';
+import { t } from '@ValenceI18n/t';
 import { refuseWith } from '@ValenceI18n/refuseWith';
 import { PACKAGE_LIMITS } from '@ValenceSDK/package/PACKAGE_LIMITS';
 import { readSessionOnce } from '@ValenceServer/auth/readSessionOnce';
@@ -41,7 +42,6 @@ import type { PluginViewer } from '@ValenceServer/plugins/service/PluginViewer';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
-import { say } from '@ValenceI18n/say';
 import { ROUTE_LIMITS } from '@ValenceSDK/routes/ROUTE_LIMITS';
 import { renditionFor } from '@ValenceServer/music/renditionFor';
 import type { Context } from 'hono';
@@ -92,8 +92,9 @@ const PICTURE_HEADERS = {
 
 /**
  * Registers the plugin endpoints: managing plugins, for administrators, and using them — their
- * pages, panels, themes, pictures and connected accounts — for anybody signed in but a child's
- * profile, which is offered none and turned away from each as if there were no such plugin.
+ * pages, panels, themes, pictures and connected accounts — for anybody signed in. A child's profile
+ * is offered only the plugins that may serve it, is told of the rest that there is no such plugin,
+ * and may neither connect an outside account nor make an app password.
  *
  * @param app - The application to register them on.
  * @param context - What they are answered with.
@@ -123,9 +124,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
     return (await requires(headers, 'server.plugins')) ? 'allowed' : 403;
   };
 
-  const viewerOf = async (
-    headers: Headers,
-  ): Promise<(PluginViewer & { isChild: boolean }) | null> => {
+  const viewerOf = async (headers: Headers): Promise<PluginViewer | null> => {
     const session = await readSessionOnce(auth, headers);
 
     if (session === null) {
@@ -201,7 +200,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     return context.json(
       plugins === undefined
-        ? { isReachable: false, problem: saidFrom(NOT_SET_UP), signedBy: null, plugins: [] }
+        ? { isReachable: false, problem: messageFrom(NOT_SET_UP), signedBy: null, plugins: [] }
         : await plugins.readCatalogue(),
       200,
     );
@@ -442,10 +441,6 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_SIGNED_IN, 401);
     }
 
-    if (viewer.isChild) {
-      return context.json({ pages: [], panels: [], themes: [], nodes: [] }, 200);
-    }
-
     const draws = placesAsked(context.req.valid('query').places);
 
     if (plugins === undefined) {
@@ -472,10 +467,6 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_SIGNED_IN, 401);
     }
 
-    if (viewer.isChild) {
-      return context.json(NO_SUCH, 404);
-    }
-
     const { id, page } = context.req.valid('param');
     const { draws } = context.req.valid('query');
     const drawn = await plugins?.render(id, { kind: 'page', id: page, subject: null }, viewer);
@@ -490,10 +481,6 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (viewer === null) {
       return context.json(NOT_SIGNED_IN, 401);
-    }
-
-    if (viewer.isChild) {
-      return context.json(NO_SUCH, 404);
     }
 
     const { id, page } = context.req.valid('param');
@@ -523,10 +510,6 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_SIGNED_IN, 401);
     }
 
-    if (viewer.isChild) {
-      return context.json(NO_SUCH, 404);
-    }
-
     const { id, panel } = context.req.valid('param');
     const { kind, subject, draws } = context.req.valid('query');
     const drawn = await plugins?.render(
@@ -549,10 +532,6 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (viewer === null) {
       return context.json(NOT_SIGNED_IN, 401);
-    }
-
-    if (viewer.isChild) {
-      return context.json(NO_SUCH, 404);
     }
 
     const { id, panel } = context.req.valid('param');
@@ -586,12 +565,8 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_SIGNED_IN, 401);
     }
 
-    if (viewer.isChild) {
-      return context.json(NO_SUCH, 404);
-    }
-
     const { id, name } = context.req.valid('param');
-    const asset = await plugins?.asset(id, name);
+    const asset = await plugins?.asset(id, name, viewer);
 
     if (asset === undefined || asset === null) {
       return context.json(NO_SUCH, 404);
@@ -609,10 +584,6 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (viewer === null) {
       return context.json(NOT_SIGNED_IN, 401);
-    }
-
-    if (viewer.isChild) {
-      return context.json(NO_SUCH, 404);
     }
 
     const { url, size } = context.req.valid('query');
@@ -645,7 +616,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (viewer?.isChild === true) {
       return context.html(
-        connectionPage(say('server.plugins.thatAccountWasNotConnected'), NO_SUCH.error),
+        connectionPage(t('server.plugins.thatAccountWasNotConnected'), NO_SUCH.error),
         422,
         PAGE_HEADERS,
       );
@@ -660,7 +631,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
     if (started === undefined || 'problem' in started) {
       return context.html(
         connectionPage(
-          say('server.plugins.thatAccountWasNotConnected'),
+          t('server.plugins.thatAccountWasNotConnected'),
           started?.problem.message ?? NOT_SET_UP.error,
         ),
         422,
@@ -688,10 +659,10 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
     if (plugins === undefined || state === undefined || code === undefined) {
       return context.html(
         connectionPage(
-          say('server.plugins.thatAccountWasNotConnected'),
+          t('server.plugins.thatAccountWasNotConnected'),
           error === undefined
-            ? say('server.plugins.theConnectionDidNotFinishGo')
-            : say('server.plugins.theConnectionWasTurnedDownGo'),
+            ? t('server.plugins.theConnectionDidNotFinishGo')
+            : t('server.plugins.theConnectionWasTurnedDownGo'),
         ),
         422,
         PAGE_HEADERS,
@@ -702,7 +673,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (!finished.ok) {
       return context.html(
-        connectionPage(say('server.plugins.thatAccountWasNotConnected'), finished.problem.message),
+        connectionPage(t('server.plugins.thatAccountWasNotConnected'), finished.problem.message),
         422,
         PAGE_HEADERS,
       );
@@ -713,10 +684,7 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     return context.html(
-      connectionPage(
-        say('server.plugins.connected'),
-        say('server.plugins.youCanCloseThisAndReturn'),
-      ),
+      connectionPage(t('server.plugins.connected'), t('server.plugins.youCanCloseThisAndReturn')),
       200,
       PAGE_HEADERS,
     );
@@ -749,10 +717,6 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_SIGNED_IN, 401);
     }
 
-    if (viewer.isChild) {
-      return context.json({ rows: [] }, 200);
-    }
-
     const homeLeavesOut = await homeLeavesOutOf(viewer.reads);
 
     return context.json(
@@ -770,10 +734,6 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_SIGNED_IN, 401);
     }
 
-    if (viewer.isChild) {
-      return context.json({ rows: [] }, 200);
-    }
-
     return context.json({ rows: (await plugins?.homeRowChoices(viewer)) ?? [] }, 200);
   });
 
@@ -782,10 +742,6 @@ const servePlugins = (app: OpenAPIHono, context: AppContext): void => {
 
     if (viewer === null) {
       return context.json(NOT_SIGNED_IN, 401);
-    }
-
-    if (viewer.isChild) {
-      return context.json(NO_SUCH, 404);
     }
 
     const { id, row } = context.req.valid('param');

@@ -1,5 +1,5 @@
 import { describeCalendarEntry } from '@ValenceClient/calendar/describeCalendarEntry';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
 
 /**
@@ -22,14 +22,14 @@ const describeCalendarRun = (entries: readonly CalendarEntry[]): string => {
   }
 
   if (first.episode.seasonNumber === last.episode.seasonNumber) {
-    return say('client.calendar.describeCalendarRun.episodesInSeason', {
+    return t('client.calendar.describeCalendarRun.episodesInSeason', {
       seasonNumber: first.episode.seasonNumber.toString(),
       firstEpisode: first.episode.episodeNumber.toString(),
       lastEpisode: last.episode.episodeNumber.toString(),
     });
   }
 
-  return say('client.calendar.describeCalendarRun.episodesAcrossSeasons', {
+  return t('client.calendar.describeCalendarRun.episodesAcrossSeasons', {
     firstSeason: first.episode.seasonNumber.toString(),
     firstEpisode: first.episode.episodeNumber.toString(),
     lastSeason: last.episode.seasonNumber.toString(),

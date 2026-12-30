@@ -1,10 +1,10 @@
 import { z } from 'zod';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { readXtreamJson } from './readXtreamJson';
 import { xtreamApiAddressOf } from './xtreamApiAddressOf';
 import { XtreamNumberSchema } from './XtreamNumberSchema';
 import type { XtreamLogin } from '@ValenceContracts/schemas/LiveTv';
-import type { Said } from '@ValenceI18n/SaidSchema';
 
 type XtreamLineup = {
   categories: { id: string; name: string }[];
@@ -66,7 +66,7 @@ const StreamsSchema = z.array(
 const readXtreamLineup = async (
   login: XtreamLogin,
   fetcher: typeof fetch,
-): Promise<XtreamLineup | Said> => {
+): Promise<XtreamLineup | Message> => {
   const [categories, streams] = await Promise.all([
     readXtreamJson(
       xtreamApiAddressOf(login, 'player_api.php', { action: 'get_live_categories' }),
@@ -83,7 +83,7 @@ const readXtreamLineup = async (
   ]);
 
   if (categories === null || streams === null) {
-    return saying('server.live.theProvidersChannelsCouldNotBeRead');
+    return toMessage('server.live.theProvidersChannelsCouldNotBeRead');
   }
 
   return {

@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { QrCode } from '@ValenceUI/QrCode';
-import { TextField } from '@ValenceUI/TextField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { QrCode } from '@ValenceLabs/core/components/QrCode/QrCode';
 import { disableTwoFactor, enableTwoFactor, verifyTotp } from '@ValenceClient/session/auth';
 import { readTotpSecret, formatTotpSecret } from './readTotpSecret';
 import type { Enrollment, SetupStage, TwoFactorSetupProps } from './TwoFactorSetup.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Turns two-factor on and off for an account. Enrolling asks for the password again, shows the secret
@@ -34,7 +35,7 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
 
   const begin = async () => {
     if (password.length === 0) {
-      setError(say('screens.twoFactorSetup.enterYourPasswordToContinue'));
+      setError(t('screens.twoFactorSetup.enterYourPasswordToContinue'));
 
       return;
     }
@@ -46,7 +47,7 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
       const started = await enableTwoFactor(password);
 
       if (started === null) {
-        setError(say('screens.twoFactorSetup.thatPasswordIsIncorrect'));
+        setError(t('screens.twoFactorSetup.thatPasswordIsIncorrect'));
 
         return;
       }
@@ -59,7 +60,7 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
       setPassword('');
       setStage('showSecret');
     } catch {
-      setError(say('common.couldNotReachTheServerCheck'));
+      setError(t('common.couldNotReachTheServerCheck'));
     } finally {
       setIsBusy(false);
     }
@@ -67,7 +68,7 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
 
   const confirm = async () => {
     if (!/^\d{6}$/.test(code.trim())) {
-      setError(say('screens.twoFactorSetup.authenticatorCodesAre6Digits'));
+      setError(t('screens.twoFactorSetup.authenticatorCodesAre6Digits'));
 
       return;
     }
@@ -77,7 +78,7 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
 
     try {
       if (!(await verifyTotp(code.trim()))) {
-        setError(say('common.thatCodeIsNotValidTry'));
+        setError(t('common.thatCodeIsNotValidTry'));
 
         return;
       }
@@ -85,7 +86,7 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
       reset();
       onChanged();
     } catch {
-      setError(say('common.couldNotReachTheServerCheck'));
+      setError(t('common.couldNotReachTheServerCheck'));
     } finally {
       setIsBusy(false);
     }
@@ -93,7 +94,7 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
 
   const disable = async () => {
     if (password.length === 0) {
-      setError(say('screens.twoFactorSetup.enterYourPasswordToContinue'));
+      setError(t('screens.twoFactorSetup.enterYourPasswordToContinue'));
 
       return;
     }
@@ -103,7 +104,7 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
 
     try {
       if (!(await disableTwoFactor(password))) {
-        setError(say('screens.twoFactorSetup.thatPasswordIsIncorrect'));
+        setError(t('screens.twoFactorSetup.thatPasswordIsIncorrect'));
 
         return;
       }
@@ -111,7 +112,7 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
       reset();
       onChanged();
     } catch {
-      setError(say('common.couldNotReachTheServerCheck'));
+      setError(t('common.couldNotReachTheServerCheck'));
     } finally {
       setIsBusy(false);
     }
@@ -119,15 +120,13 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
 
   return (
     <div className="flex flex-col">
-      <SettingRow
-        title={say('common.twoStepSignIn')}
+      <ListRow
+        title={t('common.twoStepSignIn')}
         description={
-          isEnabled
-            ? say('common.yourAccountAsksForACode')
-            : say('common.aCodeFromAnAuthenticatorApp')
+          isEnabled ? t('common.yourAccountAsksForACode') : t('common.aCodeFromAnAuthenticatorApp')
         }
       >
-        {stage !== 'idle' ? null : isEnabled ? (
+        {stage !== 'idle' ? undefined : isEnabled ? (
           <Button
             variant="secondary"
             size="sm"
@@ -135,24 +134,24 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
               setStage('disable');
             }}
           >
-            {say('common.turnOff')}
+            {t('common.turnOff')}
           </Button>
         ) : (
           <Button
-            variant="glossy"
+            variant="primary"
             size="sm"
             onClick={() => {
               setStage('confirmPassword');
             }}
           >
-            {say('common.setUp')}
+            {t('common.setUp')}
           </Button>
         )}
-      </SettingRow>
+      </ListRow>
 
-      <div className="flex flex-col gap-4 empty:hidden [&:not(:empty)]:px-5 [&:not(:empty)]:pb-5">
+      <div className="flex flex-col gap-4 empty:hidden [&:not(:empty)]:pb-4">
         {error === null ? null : (
-          <p role="alert" className="text-sm text-danger">
+          <p role="alert" className="text-sm text-error">
             {error}
           </p>
         )}
@@ -166,21 +165,24 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
               void (stage === 'disable' ? disable() : begin());
             }}
           >
-            <TextField
-              label={say('common.password')}
-              type="password"
-              value={password}
-              onValueChange={setPassword}
-              autoComplete="current-password"
-              description={say('common.confirmItIsYouBeforeChanging')}
-            />
+            <Field
+              label={t('common.password')}
+              description={t('common.confirmItIsYouBeforeChanging')}
+            >
+              <Input
+                type="password"
+                value={password}
+                onValueChange={setPassword}
+                autoComplete="current-password"
+              />
+            </Field>
 
             <div className="flex gap-2">
-              <Button type="submit" isLoading={isBusy}>
-                {say('common.continue')}
+              <Button type="submit" variant="primary" loading={isBusy}>
+                {t('common.continue')}
               </Button>
               <Button type="button" variant="ghost" onClick={reset}>
-                {say('common.cancel')}
+                {t('common.cancel')}
               </Button>
             </div>
           </form>
@@ -188,30 +190,30 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
 
         {stage === 'showSecret' && enrollment !== null ? (
           <div className="flex flex-col gap-4">
-            <p className="text-sm text-text-muted">
-              {say('screens.twoFactorSetup.scanThisWithYourAuthenticatorApp')}
+            <p className="text-sm text-text/60">
+              {t('screens.twoFactorSetup.scanThisWithYourAuthenticatorApp')}
             </p>
 
             <QrCode
               value={enrollment.totpURI}
-              label={say('screens.twoFactorSetup.twoFactorSetupQRCode')}
+              label={t('screens.twoFactorSetup.twoFactorSetupQRCode')}
             />
 
             <div className="flex flex-col gap-1">
               <span className="text-sm font-medium text-text">
-                {say('screens.twoFactorSetup.setupKey')}
+                {t('screens.twoFactorSetup.setupKey')}
               </span>
-              <code className="rounded-md bg-surface-raised px-3 py-2 font-mono text-sm text-text">
+              <code className="rounded-[calc(12px*var(--round))] bg-wash px-3 py-2 font-mono text-sm text-text">
                 {formatTotpSecret(enrollment.secret)}
               </code>
             </div>
 
             <div className="flex flex-col gap-1">
               <span className="text-sm font-medium text-text">
-                {say('screens.twoFactorSetup.backupCodes')}
+                {t('screens.twoFactorSetup.backupCodes')}
               </span>
-              <p className="text-sm text-text-muted">{say('common.saveTheseNowEachWorksOnce')}</p>
-              <ul className="grid grid-cols-2 gap-1 rounded-md bg-surface-raised p-3 font-mono text-sm text-text">
+              <p className="text-sm text-text/60">{t('common.saveTheseNowEachWorksOnce')}</p>
+              <ul className="grid grid-cols-2 gap-1 rounded-[calc(12px*var(--round))] bg-wash p-3 font-mono text-sm text-text">
                 {enrollment.backupCodes.map((backupCode) => (
                   <li key={backupCode}>{backupCode}</li>
                 ))}
@@ -226,21 +228,25 @@ const TwoFactorSetup = ({ isEnabled, onChanged }: TwoFactorSetupProps) => {
                 void confirm();
               }}
             >
-              <TextField
-                label={say('common.authenticatorCode')}
-                value={code}
-                onValueChange={setCode}
-                autoComplete="one-time-code"
-                placeholder="123456"
-                description={say('common.enterACodeFromYourApp')}
-              />
+              <Field
+                label={t('common.authenticatorCode')}
+                description={t('common.enterACodeFromYourApp')}
+              >
+                <Input
+                  value={code}
+                  onValueChange={setCode}
+                  autoComplete="one-time-code"
+                  inputMode="numeric"
+                  placeholder="123456"
+                />
+              </Field>
 
               <div className="flex gap-2">
-                <Button type="submit" isLoading={isBusy}>
-                  {say('common.turnOnTwoFactor')}
+                <Button type="submit" variant="primary" loading={isBusy}>
+                  {t('common.turnOnTwoFactor')}
                 </Button>
                 <Button type="button" variant="ghost" onClick={reset}>
-                  {say('common.cancel')}
+                  {t('common.cancel')}
                 </Button>
               </div>
             </form>

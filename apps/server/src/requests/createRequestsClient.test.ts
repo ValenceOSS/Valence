@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { GIVE_UP_DEFAULTS } from '@ValenceContracts/schemas/GiveUpRules';
 import { describe, expect, it, vi } from 'vitest';
 import { createRequestsClient } from './createRequestsClient';
@@ -29,6 +29,8 @@ const A_STATUS = {
  */
 const answering = (status: number, body: object) =>
   vi.fn(() => Promise.resolve(new Response(JSON.stringify(body), { status })));
+
+const DID_NOT_ANSWER = 'server.requests.requestsClient.addressDidNotAnswer';
 
 describe('createRequestsClient', () => {
   it('reads what the service says about itself, presenting the secret', async () => {
@@ -1091,7 +1093,7 @@ describe('createRequestsClient with requests for films and series', () => {
   it('reads what a request has done', async () => {
     expect(
       await aClient(200, [
-        { id: 1, at: '2026-09-19T00:00:00.000Z', message: sayVerbatim('Searched for it.') },
+        { id: 1, at: '2026-09-19T00:00:00.000Z', message: verbatimMessage('Searched for it.') },
       ]).client.requestLog(REQUEST.id),
     ).toMatchObject({ kind: 'answered', value: [{ message: 'Searched for it.' }] });
   });
@@ -1144,6 +1146,37 @@ describe('createRequestsClient with requests for films and series', () => {
       ).kind,
     ).toBe('refused');
     expect((await aClient(204, null).client.removeRequest(REQUEST.id)).kind).toBe('answered');
+  });
+
+  it('waits longer than for an ordinary answer while a request is removed or its files change', async () => {
+    const fetch = vi.fn(
+      (_url: string, { signal }: { signal: AbortSignal }) =>
+        new Promise<Response>((resolve, reject) => {
+          const answer = setTimeout(() => {
+            resolve(new Response(null, { status: 204 }));
+          }, 60);
+
+          signal.addEventListener('abort', () => {
+            clearTimeout(answer);
+            reject(new Error('Gave up'));
+          });
+        }),
+    );
+    const client = createRequestsClient({
+      address: 'http://requests:8421',
+      secret: A_SECRET,
+      fetch,
+      timeoutMs: 10,
+    });
+    const slowly = await Promise.all([
+      client.removeRequest(REQUEST.id),
+      client.requestLeft(REQUEST.id, { mediaId: null }).catch(() => null),
+      client.leaveRequest(REQUEST.id, 'someone', null),
+    ]);
+
+    expect(slowly[0]).toEqual({ kind: 'answered', value: null });
+    expect(slowly[1]).not.toMatchObject({ reason: { code: DID_NOT_ANSWER } });
+    expect(slowly[2]).toMatchObject({ kind: 'silent', reason: { code: DID_NOT_ANSWER } });
   });
 
   it('lists a handed-off request’s releases from its app, and sends a pick there', async () => {
@@ -1203,7 +1236,7 @@ describe('createRequestsClient with requests for films and series', () => {
         requestId: REQUEST.id,
         title: 'Dune.2021.720p',
         indexerId: null,
-        reason: sayVerbatim('Download failed'),
+        reason: verbatimMessage('Download failed'),
         at: '2026-10-01T10:00:00.000Z',
       },
     ]);

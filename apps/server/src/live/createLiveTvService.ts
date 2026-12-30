@@ -11,7 +11,8 @@ import { checkChannel } from './checkChannel';
 import { isLocalWebAddress } from './isLocalWebAddress';
 import type { Resolve } from './isPublicWebAddress';
 import { checkEmbed } from './checkEmbed';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { isHlsPlaylist } from './isHlsPlaylist';
 import { liveChannelIdOf } from './liveChannelIdOf';
 import { likelyRegionOf } from './likelyRegionOf';
@@ -39,7 +40,6 @@ import type {
   XtreamLogin,
 } from '@ValenceContracts/schemas/LiveTv';
 import type { LiveRoutes } from './createLiveRoutes';
-import type { Said } from '@ValenceI18n/SaidSchema';
 import type { LiveTvService } from './LiveTvService';
 import type { LiveTvStore, StoredLiveChannel, StoredLiveSource } from './LiveTvStore';
 import type { ParsedChannel } from './ParsedChannel';
@@ -153,9 +153,9 @@ const createLiveTvService = ({
     source: StoredLiveSource,
     text: string | null,
     streamUrl: string | null,
-  ): { channels: ParsedChannel[]; guideUrl: string | null } | Said => {
+  ): { channels: ParsedChannel[]; guideUrl: string | null } | Message => {
     if (text === null) {
-      return saying('server.live.thePlaylistCouldNotBeRead');
+      return toMessage('server.live.thePlaylistCouldNotBeRead');
     }
 
     if (isHlsPlaylist(text) && streamUrl !== null) {
@@ -164,12 +164,14 @@ const createLiveTvService = ({
 
     const parsed = parseM3u(text);
 
-    return parsed.channels.length === 0 ? saying('server.live.thePlaylistHasNoChannels') : parsed;
+    return parsed.channels.length === 0
+      ? toMessage('server.live.thePlaylistHasNoChannels')
+      : parsed;
   };
 
   const channelsOf = async (
     source: StoredLiveSource,
-  ): Promise<{ channels: ParsedChannel[]; guideUrl: string | null } | Said> => {
+  ): Promise<{ channels: ParsedChannel[]; guideUrl: string | null } | Message> => {
     switch (source.kind) {
       case 'stream':
       case 'embed':
@@ -189,7 +191,7 @@ const createLiveTvService = ({
           source.address === null ? null : await readTunerLineup(source.address, fetcher);
 
         return lineup === null
-          ? saying('server.live.theTunerCouldNotBeReached')
+          ? toMessage('server.live.theTunerCouldNotBeReached')
           : { channels: lineup, guideUrl: null };
       }
       case 'xtream':
@@ -252,11 +254,11 @@ const createLiveTvService = ({
 
   const readXtream = async (
     source: StoredLiveSource,
-  ): Promise<{ channels: ParsedChannel[]; guideUrl: string | null } | Said> => {
+  ): Promise<{ channels: ParsedChannel[]; guideUrl: string | null } | Message> => {
     const login = loginOf(source);
 
     if (login === null || source.xtream === null) {
-      return saying('server.live.theProviderRefusedTheLogin');
+      return toMessage('server.live.theProviderRefusedTheLogin');
     }
 
     const send = sendingAs(source);
@@ -272,8 +274,8 @@ const createLiveTvService = ({
 
     if (account.status === 'expired' || account.status === 'disabled') {
       return account.status === 'expired'
-        ? saying('server.live.theAccountHasExpired')
-        : saying('server.live.theAccountIsDisabled');
+        ? toMessage('server.live.theAccountHasExpired')
+        : toMessage('server.live.theAccountIsDisabled');
     }
 
     const lineup = await readXtreamLineup(login, send);
@@ -288,7 +290,7 @@ const createLiveTvService = ({
     });
 
     return channels.length === 0
-      ? saying('server.live.thePlaylistHasNoChannels')
+      ? toMessage('server.live.thePlaylistHasNoChannels')
       : { channels, guideUrl: xtreamApiAddressOf(login, 'xmltv.php') };
   };
 
@@ -298,7 +300,7 @@ const createLiveTvService = ({
     try {
       return await readAgain(source);
     } catch (error) {
-      const problem = saying('server.live.thePlaylistCouldNotBeRead');
+      const problem = toMessage('server.live.thePlaylistCouldNotBeRead');
 
       warn(
         `live tv: reading ${source.name} failed part of the way through: ${error instanceof Error ? error.message : String(error)}`,
@@ -377,7 +379,7 @@ const createLiveTvService = ({
     }
 
     const problem =
-      guides.length < guideUrls.length ? saying('server.live.theGuideCouldNotBeRead') : null;
+      guides.length < guideUrls.length ? toMessage('server.live.theGuideCouldNotBeRead') : null;
 
     await store.changeSource(source.id, {
       channelCount: channels.length,
@@ -417,7 +419,7 @@ const createLiveTvService = ({
     login: XtreamLogin,
     chosen: string[] | null,
     send: typeof fetch = sendingAsAgent(ourUserAgent),
-  ): Promise<XtreamCategories | Said> => {
+  ): Promise<XtreamCategories | Message> => {
     const read = await readXtreamAccount(login, now(), send);
 
     if ('code' in read) {
@@ -428,8 +430,8 @@ const createLiveTvService = ({
 
     if (account.status === 'expired' || account.status === 'disabled') {
       return account.status === 'expired'
-        ? saying('server.live.theAccountHasExpired')
-        : saying('server.live.theAccountIsDisabled');
+        ? toMessage('server.live.theAccountHasExpired')
+        : toMessage('server.live.theAccountIsDisabled');
     }
 
     const lineup = await readXtreamLineup(login, send);
@@ -511,7 +513,7 @@ const createLiveTvService = ({
         start > now().getTime() ||
         start < now().getTime() - held.archiveDays * DAY_MS
       ) {
-        return saying('error.live.thatProgrammeCannotBeCaughtUpOn');
+        return toMessage('error.live.thatProgrammeCannotBeCaughtUpOn');
       }
 
       const read = await readXtreamAccount(held.login, now(), held.send);
@@ -640,7 +642,7 @@ const createLiveTvService = ({
           : LiveAddressSchema.safeParse(change.logoUrl);
 
       if ((address !== undefined && !address.success) || (logo !== undefined && !logo.success)) {
-        return saying('error.live.thatAddressCannotBeRead');
+        return toMessage('error.live.thatAddressCannotBeRead');
       }
 
       const xtream: XtreamSettings | null =

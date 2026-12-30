@@ -1,4 +1,4 @@
-import type { TagSuggestion } from '@ValenceUI/TagField.types';
+import type { TagSuggestion } from '@ValenceScreens/components/TagsField/TagsField.types';
 import type {
   TitleEditRequest,
   TitleField,

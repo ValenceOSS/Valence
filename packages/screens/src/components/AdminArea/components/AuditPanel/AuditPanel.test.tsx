@@ -184,13 +184,13 @@ describe('AuditPanel', () => {
     ];
     drawn();
 
-    expect(await screen.findByText('1–25')).toBeInTheDocument();
+    expect(await screen.findByText('Rows 1–25')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Next page' }));
 
     expect(await screen.findByText('Person 26')).toBeInTheDocument();
     expect(asked.some((url) => url.includes('cursor=more'))).toBe(true);
-    expect(screen.getByText('26–28 of 28')).toBeInTheDocument();
+    expect(screen.getByText('Rows 26–28 of 28')).toBeInTheDocument();
   });
 
   it('goes back to the first page when what it is narrowed to changes', async () => {

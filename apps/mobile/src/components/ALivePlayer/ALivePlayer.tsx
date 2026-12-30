@@ -40,7 +40,7 @@ import { TheCatchUp } from '@ValenceMobile/components/ALivePlayer/components/The
 import type { LiveLeaving, LiveRecording } from '@ValenceContracts/schemas/LiveTv';
 import type { VideoSource, VideoView as VideoViewRef } from 'expo-video';
 import type { ALivePlayerProps } from './ALivePlayer.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const LEAVE_THEM_UP_FOR = 4000;
@@ -263,7 +263,7 @@ const TheLivePicture = ({
       const stream = sent.value;
 
       if (stream === null) {
-        setRefusal(sent.refusal?.message ?? say('screens.liveTvPage.thatChannelCouldNotBePlayed'));
+        setRefusal(sent.refusal?.message ?? t('screens.liveTvPage.thatChannelCouldNotBePlayed'));
 
         return;
       }
@@ -313,7 +313,7 @@ const TheLivePicture = ({
       },
       onGaveUp: () => {
         stopRecovering.current = null;
-        setRefusal(say('screens.liveTvPage.thatChannelCouldNotBePlayed'));
+        setRefusal(t('screens.liveTvPage.thatChannelCouldNotBePlayed'));
       },
     });
   }, [player, recording, setTunedAgain]);
@@ -428,7 +428,7 @@ const TheLivePicture = ({
       <Button
         tone="bare"
         fills
-        label={areUp ? say('common.hideTheControls') : say('common.showTheControls')}
+        label={areUp ? t('common.hideTheControls') : t('common.showTheControls')}
         onPress={() => {
           if (areUp) {
             setAreUp(false);
@@ -443,7 +443,7 @@ const TheLivePicture = ({
           <Animated.View style={{ opacity: hiddenWithTheControls }}>
             <ASpinner colour={colours.text} />
           </Animated.View>
-          <Text style={styles.said}>{say('screens.liveTvPage.tuningInName', { name })}</Text>
+          <Text style={styles.said}>{t('screens.liveTvPage.tuningInName', { name })}</Text>
         </Animated.View>
       ) : null}
 
@@ -468,12 +468,12 @@ const TheLivePicture = ({
       >
         <View style={styles.head} pointerEvents="box-none">
           {recording === null ? (
-            <Text style={styles.live}>{say('common.live').toUpperCase()}</Text>
+            <Text style={styles.live}>{t('common.live').toUpperCase()}</Text>
           ) : (
-            <Button tone="bare" label={say('screens.liveTvPage.backToLive')} onPress={backToLive}>
+            <Button tone="bare" label={t('screens.liveTvPage.backToLive')} onPress={backToLive}>
               <APlayerCapsule>
                 <View style={styles.backToLiveRoom}>
-                  <Text style={styles.backToLive}>{say('screens.liveTvPage.backToLive')}</Text>
+                  <Text style={styles.backToLive}>{t('screens.liveTvPage.backToLive')}</Text>
                 </View>
               </APlayerCapsule>
             </Button>
@@ -488,7 +488,7 @@ const TheLivePicture = ({
                 <Button
                   tone="bare"
                   isChosen={recording !== null}
-                  label={say('screens.liveTvPage.catchUp')}
+                  label={t('screens.liveTvPage.catchUp')}
                   onPress={() => {
                     keepThemUp();
                     setIsCatchingUp(true);
@@ -505,8 +505,8 @@ const TheLivePicture = ({
                 isChosen={channel.isFavourite}
                 label={
                   channel.isFavourite
-                    ? say('screens.liveTvPage.stopKeepingName', { name })
-                    : say('screens.liveTvPage.keepName', { name })
+                    ? t('screens.liveTvPage.stopKeepingName', { name })
+                    : t('screens.liveTvPage.keepName', { name })
                 }
                 onPress={() => {
                   keepThemUp();
@@ -531,7 +531,7 @@ const TheLivePicture = ({
 
               <Button
                 tone="bare"
-                label={say('screens.videoPlayer.playerControls.popOut')}
+                label={t('screens.videoPlayer.playerControls.popOut')}
                 isDisabled={isRefused}
                 onPress={() => {
                   void picture.current?.startPictureInPicture().catch(() => undefined);
@@ -545,7 +545,7 @@ const TheLivePicture = ({
 
             <Button
               tone="bare"
-              label={say('phone.watching.theControls.stopWatching')}
+              label={t('phone.watching.theControls.stopWatching')}
               onPress={onClose}
             >
               <APlayerCircle>
@@ -559,7 +559,7 @@ const TheLivePicture = ({
           <View style={styles.middleRow} pointerEvents="box-none">
             <Button
               tone="bare"
-              label={say('phone.liveTv.previousChannel')}
+              label={t('phone.liveTv.previousChannel')}
               isDisabled={onPrevious === undefined}
               onPress={() => {
                 onPrevious?.();
@@ -574,7 +574,7 @@ const TheLivePicture = ({
 
             <Button
               tone="bare"
-              label={isPlaying && !isRefused ? say('common.pause') : say('common.play')}
+              label={isPlaying && !isRefused ? t('common.pause') : t('common.play')}
               isDisabled={isRefused}
               onPress={() => {
                 keepThemUp();
@@ -607,7 +607,7 @@ const TheLivePicture = ({
 
             <Button
               tone="bare"
-              label={say('phone.liveTv.nextChannel')}
+              label={t('phone.liveTv.nextChannel')}
               isDisabled={onNext === undefined}
               onPress={() => {
                 onNext?.();
@@ -625,7 +625,7 @@ const TheLivePicture = ({
         {recording === null ? (
           <View style={styles.foot} pointerEvents="none">
             <Text style={styles.onNow} numberOfLines={1}>
-              {onNow === null ? say('screens.liveTvPage.liveNowNoGuide') : onNow.title}
+              {onNow === null ? t('screens.liveTvPage.liveNowNoGuide') : onNow.title}
             </Text>
 
             {onNow === null || through === null ? null : (
@@ -640,7 +640,7 @@ const TheLivePicture = ({
 
             {upNext === null ? null : (
               <Text style={styles.next} numberOfLines={1}>
-                {say('screens.liveTvPage.nextTimeTitle', {
+                {t('screens.liveTvPage.nextTimeTitle', {
                   time: liveClockTime(upNext.startsAt),
                   title: upNext.title,
                 })}
@@ -657,7 +657,7 @@ const TheLivePicture = ({
               <Text style={styles.clock}>{liveClockTime(recording.startsAt)}</Text>
               <View style={styles.scrubber}>
                 <Slider
-                  label={say('common.moveThroughTitle', { title: recording.title })}
+                  label={t('common.moveThroughTitle', { title: recording.title })}
                   value={Math.min(from + played, runsFor)}
                   furthest={runsFor}
                   colour={colours.text}
@@ -695,7 +695,7 @@ const TheLivePicture = ({
             </View>
 
             <Text style={styles.next} numberOfLines={1}>
-              {say('screens.liveTvPage.dayStartToEnd', {
+              {t('screens.liveTvPage.dayStartToEnd', {
                 day: groupRecordingsByDay([recording], now)[0]?.day ?? '',
                 start: liveClockTime(recording.startsAt),
                 end: liveClockTime(recording.endsAt),

@@ -4,7 +4,7 @@ import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { TextField } from '@ValenceUI/TextField';
 import type { PathMapping } from '@ValenceContracts/schemas/MediaImport';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { PathMappingsProps } from './PathMappings.types';
 
 /**
@@ -31,7 +31,7 @@ const PathMappings = ({ sourceName, mappings, isSaving, onSave }: PathMappingsPr
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-text-muted">
-        {say('screens.importWizard.pathMappings.sourceAndValenceMaySeeTheSameFiles', {
+        {t('screens.importWizard.pathMappings.sourceAndValenceMaySeeTheSameFiles', {
           source: sourceName,
         })}
       </p>
@@ -40,9 +40,9 @@ const PathMappings = ({ sourceName, mappings, isSaving, onSave }: PathMappingsPr
         <div key={index} className="flex flex-wrap items-end gap-2">
           <TextField
             className="min-w-48 flex-1"
-            label={say('screens.importWizard.pathMappings.onSource', { source: sourceName })}
+            label={t('screens.importWizard.pathMappings.onSource', { source: sourceName })}
             value={row.from}
-            placeholder={say('screens.importWizard.pathMappings.sourceFolderExample')}
+            placeholder={t('screens.importWizard.pathMappings.sourceFolderExample')}
             onValueChange={(from) => {
               change(index, { from });
             }}
@@ -50,9 +50,9 @@ const PathMappings = ({ sourceName, mappings, isSaving, onSave }: PathMappingsPr
 
           <TextField
             className="min-w-48 flex-1"
-            label={say('screens.importWizard.pathMappings.inValence')}
+            label={t('screens.importWizard.pathMappings.inValence')}
             value={row.to}
-            placeholder={say('screens.importWizard.pathMappings.valenceFolderExample')}
+            placeholder={t('screens.importWizard.pathMappings.valenceFolderExample')}
             onValueChange={(to) => {
               change(index, { to });
             }}
@@ -62,7 +62,7 @@ const PathMappings = ({ sourceName, mappings, isSaving, onSave }: PathMappingsPr
             variant="ghost"
             size="sm"
             isIconOnly
-            label={say('screens.importWizard.pathMappings.removeThisPair')}
+            label={t('screens.importWizard.pathMappings.removeThisPair')}
             onClick={() => {
               setRows((held) => held.filter((_, at) => at !== index));
             }}
@@ -80,7 +80,7 @@ const PathMappings = ({ sourceName, mappings, isSaving, onSave }: PathMappingsPr
           }}
         >
           <Icon of={PlusIcon} size={16} />
-          {say('screens.importWizard.pathMappings.addAFolder')}
+          {t('screens.importWizard.pathMappings.addAFolder')}
         </Button>
 
         <Button
@@ -90,7 +90,7 @@ const PathMappings = ({ sourceName, mappings, isSaving, onSave }: PathMappingsPr
             onSave(rows.filter((row) => row.from.trim() !== '' && row.to.trim() !== ''));
           }}
         >
-          {say('screens.importWizard.pathMappings.saveAndLookAgain')}
+          {t('screens.importWizard.pathMappings.saveAndLookAgain')}
         </Button>
       </div>
     </div>

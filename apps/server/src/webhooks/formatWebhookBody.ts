@@ -31,14 +31,13 @@ import type {
   WebhookPayload,
   WebhookPreset,
 } from '@ValenceContracts/schemas/Webhook';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { nameOfAsker } from '@ValenceContracts/functions/nameOfAsker';
-import { sayCount } from '@ValenceI18n/sayCount';
 
 const HOW_PLAYED: Record<PlaybackMode, string> = {
-  DirectPlay: say('server.webhooks.formatWebhookBody.sentAsItLies'),
+  DirectPlay: t('server.webhooks.formatWebhookBody.sentAsItLies'),
   Remux: 'repackaged but not re-encoded',
-  DirectStream: say('server.webhooks.formatWebhookBody.withOnlyTheSoundConverted'),
+  DirectStream: t('server.webhooks.formatWebhookBody.withOnlyTheSoundConverted'),
   Transcode: 'transcoded',
 };
 
@@ -65,13 +64,13 @@ type WebhookReceiver = {
 const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
   switch (payload.event) {
     case 'webhook.test': {
-      return say('server.webhooks.testSentence', { server: serverName });
+      return t('server.webhooks.testSentence', { server: serverName });
     }
 
     case 'job.completed': {
       return payload.data.subjectName === null
-        ? say('common.labelFinished', { label: payload.data.label })
-        : say('server.webhooks.formatWebhookBody.labelForSubjectFinished', {
+        ? t('common.labelFinished', { label: payload.data.label })
+        : t('server.webhooks.formatWebhookBody.labelForSubjectFinished', {
             label: payload.data.label,
             subject: payload.data.subjectName,
           });
@@ -79,11 +78,11 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
 
     case 'job.failed': {
       return payload.data.subjectName === null
-        ? say('server.webhooks.formatWebhookBody.labelFailed', {
+        ? t('server.webhooks.formatWebhookBody.labelFailed', {
             label: payload.data.label,
             reason: payload.data.reason,
           })
-        : say('server.webhooks.formatWebhookBody.labelForSubjectFailed', {
+        : t('server.webhooks.formatWebhookBody.labelForSubjectFailed', {
             label: payload.data.label,
             subject: payload.data.subjectName,
             reason: payload.data.reason,
@@ -93,16 +92,16 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
     case 'library.scanned': {
       const said = payload.data.libraries.map((one) => {
         const counts = [
-          sayCount('server.jobs.phase.arrived', one.added),
-          sayCount('common.count.updated', one.updated),
-          sayCount('common.count.removed', one.removed),
-          ...(one.failed === 0 ? [] : [sayCount('common.count.unreadable', one.failed)]),
+          t('server.jobs.phase.arrived', { count: one.added }),
+          t('common.count.updated', { count: one.updated }),
+          t('common.count.removed', { count: one.removed }),
+          ...(one.failed === 0 ? [] : [t('common.count.unreadable', { count: one.failed })]),
         ];
         const named = one.arrived.map(describeArrival).join(', ');
         const listed =
           one.arrivedNotListed === 0
             ? named
-            : say('server.webhooks.formatWebhookBody.namedAndMore', {
+            : t('server.webhooks.formatWebhookBody.namedAndMore', {
                 named,
                 count: one.arrivedNotListed.toString(),
               });
@@ -115,61 +114,61 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
     }
 
     case 'catalogue.unreachable': {
-      return say('server.webhooks.formatWebhookBody.theCatalogueCouldNotBeReached');
+      return t('server.webhooks.formatWebhookBody.theCatalogueCouldNotBeReached');
     }
 
     case 'catalogue.reachable': {
-      return say('server.webhooks.formatWebhookBody.theCatalogueCanBeReachedAgain');
+      return t('server.webhooks.formatWebhookBody.theCatalogueCanBeReachedAgain');
     }
 
     case 'transcoder.unreachable': {
-      return say('server.webhooks.formatWebhookBody.theTranscoderCouldNotBeReached', {
+      return t('server.webhooks.formatWebhookBody.theTranscoderCouldNotBeReached', {
         reason: payload.data.reason,
       });
     }
 
     case 'transcoder.reachable': {
-      return say('server.webhooks.formatWebhookBody.theTranscoderIsAnsweringAgainNothing');
+      return t('server.webhooks.formatWebhookBody.theTranscoderIsAnsweringAgainNothing');
     }
 
     case 'requests.unreachable': {
-      return say('server.webhooks.formatWebhookBody.theRequestsServiceCouldNotBe', {
+      return t('server.webhooks.formatWebhookBody.theRequestsServiceCouldNotBe', {
         reason: payload.data.reason,
       });
     }
 
     case 'requests.reachable': {
-      return say('server.webhooks.formatWebhookBody.theRequestsServiceIsAnsweringAgain');
+      return t('server.webhooks.formatWebhookBody.theRequestsServiceIsAnsweringAgain');
     }
 
     case 'requests.vpnDown': {
-      return say('server.webhooks.formatWebhookBody.vpnDown', {
+      return t('server.webhooks.formatWebhookBody.vpnDown', {
         reason: payload.data.reason,
       });
     }
 
     case 'requests.indexerFailing': {
-      return say('server.webhooks.formatWebhookBody.theIndexerNameKeepsFailingProblem', {
+      return t('server.webhooks.formatWebhookBody.theIndexerNameKeepsFailingProblem', {
         name: payload.data.name,
         problem: payload.data.problem,
       });
     }
 
     case 'requests.indexerWorking': {
-      return say('server.webhooks.formatWebhookBody.theIndexerNameIsAnsweringAgain', {
+      return t('server.webhooks.formatWebhookBody.theIndexerNameIsAnsweringAgain', {
         name: payload.data.name,
       });
     }
 
     case 'requests.downloadStarted': {
-      return say('server.webhooks.formatWebhookBody.titleWasSentToClient', {
+      return t('server.webhooks.formatWebhookBody.titleWasSentToClient', {
         title: payload.data.title,
         client: payload.data.client,
       });
     }
 
     case 'requests.downloadFailed': {
-      return say('server.webhooks.formatWebhookBody.titleFailedInClientProblem', {
+      return t('server.webhooks.formatWebhookBody.titleFailedInClientProblem', {
         title: payload.data.title,
         client: payload.data.client,
         problem: payload.data.problem,
@@ -177,7 +176,7 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
     }
 
     case 'requests.made': {
-      return say('server.webhooks.formatWebhookBody.requestedByAskedForTheKindTitle', {
+      return t('server.webhooks.formatWebhookBody.requestedByAskedForTheKindTitle', {
         requestedBy: nameOfAsker({
           profileName: payload.data.profileName,
           household: payload.data.requestedBy,
@@ -189,10 +188,10 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
 
     case 'requests.approved': {
       return payload.data.approvedBy === null
-        ? say('server.webhooks.formatWebhookBody.titleWasApprovedAsItWas', {
+        ? t('server.webhooks.formatWebhookBody.titleWasApprovedAsItWas', {
             title: payload.data.title,
           })
-        : say('server.webhooks.formatWebhookBody.approvedByApprovedTitle', {
+        : t('server.webhooks.formatWebhookBody.approvedByApprovedTitle', {
             approvedBy: payload.data.approvedBy,
             title: payload.data.title,
           });
@@ -200,22 +199,22 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
 
     case 'requests.refused': {
       return payload.data.reason === null
-        ? say('server.webhooks.formatWebhookBody.titleWasRefused', { title: payload.data.title })
-        : say('server.webhooks.formatWebhookBody.titleWasRefusedReason', {
+        ? t('server.webhooks.formatWebhookBody.titleWasRefused', { title: payload.data.title })
+        : t('server.webhooks.formatWebhookBody.titleWasRefusedReason', {
             title: payload.data.title,
             reason: payload.data.reason,
           });
     }
 
     case 'requests.chosen': {
-      return say('server.webhooks.formatWebhookBody.releaseWasChosenForTitle', {
+      return t('server.webhooks.formatWebhookBody.releaseWasChosenForTitle', {
         release: payload.data.release,
         title: payload.data.title,
       });
     }
 
     case 'requests.filed': {
-      return say('server.webhooks.formatWebhookBody.titleWasFiledIntoFolder', {
+      return t('server.webhooks.formatWebhookBody.titleWasFiledIntoFolder', {
         title: payload.data.title,
         folder: payload.data.folder,
       });
@@ -234,14 +233,14 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
         case 'artist':
         case 'album':
         case 'song':
-          return say('server.webhooks.formatWebhookBody.titleIsReadyToListenToAsRequested', ready);
+          return t('server.webhooks.formatWebhookBody.titleIsReadyToListenToAsRequested', ready);
         case 'book':
         case 'bookSeries':
-          return say('server.webhooks.formatWebhookBody.titleIsReadyToReadAsRequested', ready);
+          return t('server.webhooks.formatWebhookBody.titleIsReadyToReadAsRequested', ready);
         case 'film':
         case 'series':
         case undefined:
-          return say('server.webhooks.formatWebhookBody.titleIsReadyToWatchAs', ready);
+          return t('server.webhooks.formatWebhookBody.titleIsReadyToWatchAs', ready);
       }
     }
 
@@ -251,8 +250,8 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
       );
 
       return where.length === 0
-        ? say('server.webhooks.formatWebhookBody.vpnUp')
-        : say('server.webhooks.formatWebhookBody.vpnUpFrom', {
+        ? t('server.webhooks.formatWebhookBody.vpnUp')
+        : t('server.webhooks.formatWebhookBody.vpnUpFrom', {
             address: where.join(', '),
           });
     }
@@ -264,7 +263,7 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
     }
 
     case 'job.working': {
-      return say('server.webhooks.formatWebhookBody.labelHasRunWithoutFailingNothing', {
+      return t('server.webhooks.formatWebhookBody.labelHasRunWithoutFailingNothing', {
         label: payload.data.label,
       });
     }
@@ -273,14 +272,14 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
       const { title, series, releaseDate, change } = payload.data;
 
       return releaseDate === null
-        ? say('server.webhooks.formatWebhookBody.titleIsNewInSeries', { title, series })
+        ? t('server.webhooks.formatWebhookBody.titleIsNewInSeries', { title, series })
         : change === 'added'
-          ? say('server.webhooks.formatWebhookBody.titleIsNewInSeriesOutOn', {
+          ? t('server.webhooks.formatWebhookBody.titleIsNewInSeriesOutOn', {
               title,
               series,
               date: releaseDate,
             })
-          : say('server.webhooks.formatWebhookBody.titleInSeriesIsNowOutOn', {
+          : t('server.webhooks.formatWebhookBody.titleInSeriesIsNowOutOn', {
               title,
               series,
               date: releaseDate,
@@ -288,7 +287,7 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
     }
 
     case 'disk.low': {
-      return say('server.webhooks.formatWebhookBody.mountPointIsRunningOutOfRoom', {
+      return t('server.webhooks.formatWebhookBody.mountPointIsRunningOutOfRoom', {
         mountPoint: payload.data.mountPoint,
         availableBytes: formatBytes(payload.data.availableBytes),
         totalBytes: formatBytes(payload.data.totalBytes),
@@ -296,7 +295,7 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
     }
 
     case 'disk.recovered': {
-      return say('server.webhooks.formatWebhookBody.mountPointHasRoomAgainAvailableBytesFree', {
+      return t('server.webhooks.formatWebhookBody.mountPointHasRoomAgainAvailableBytesFree', {
         mountPoint: payload.data.mountPoint,
         availableBytes: formatBytes(payload.data.availableBytes),
       });
@@ -307,8 +306,8 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
       const deviceLabel = deviceInASentence(payload.data);
 
       return address === null
-        ? say('server.webhooks.formatWebhookBody.nameSignedInOnDevice', { name, deviceLabel })
-        : say('server.webhooks.formatWebhookBody.nameSignedInOnDeviceFromAddress', {
+        ? t('server.webhooks.formatWebhookBody.nameSignedInOnDevice', { name, deviceLabel })
+        : t('server.webhooks.formatWebhookBody.nameSignedInOnDeviceFromAddress', {
             name,
             deviceLabel,
             address,
@@ -324,8 +323,8 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
       });
 
       return address === null
-        ? say('server.webhooks.formatWebhookBody.nameIsWatchingOnDevice', { name, deviceLabel })
-        : say('server.webhooks.formatWebhookBody.nameIsWatchingOnDeviceFromAddress', {
+        ? t('server.webhooks.formatWebhookBody.nameIsWatchingOnDevice', { name, deviceLabel })
+        : t('server.webhooks.formatWebhookBody.nameIsWatchingOnDeviceFromAddress', {
             name,
             deviceLabel,
             address,
@@ -337,12 +336,12 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
       const deviceLabel = deviceInASentence(payload.data);
 
       return address === null
-        ? say('server.webhooks.formatWebhookBody.signInRefusedOnDevice', {
+        ? t('server.webhooks.formatWebhookBody.signInRefusedOnDevice', {
             identifier,
             deviceLabel,
             reason,
           })
-        : say('server.webhooks.formatWebhookBody.signInRefusedOnDeviceFromAddress', {
+        : t('server.webhooks.formatWebhookBody.signInRefusedOnDeviceFromAddress', {
             identifier,
             deviceLabel,
             address,
@@ -351,38 +350,38 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
     }
 
     case 'account.created': {
-      return say('server.webhooks.formatWebhookBody.nameNowHasAnAccount', {
+      return t('server.webhooks.formatWebhookBody.nameNowHasAnAccount', {
         name: payload.data.name,
       });
     }
 
     case 'account.deleted': {
-      return say('server.webhooks.formatWebhookBody.nameSAccountWasDeleted', {
+      return t('server.webhooks.formatWebhookBody.nameSAccountWasDeleted', {
         name: payload.data.name,
       });
     }
 
     case 'account.roleChanged': {
       return payload.data.change === 'given'
-        ? say('server.webhooks.formatWebhookBody.nameWasGivenRole', {
+        ? t('server.webhooks.formatWebhookBody.nameWasGivenRole', {
             name: payload.data.name,
             role: payload.data.role,
           })
-        : say('server.webhooks.formatWebhookBody.nameNoLongerHasRole', {
+        : t('server.webhooks.formatWebhookBody.nameNoLongerHasRole', {
             name: payload.data.name,
             role: payload.data.role,
           });
     }
 
     case 'media.added': {
-      return say('server.webhooks.formatWebhookBody.itemArrived', {
+      return t('server.webhooks.formatWebhookBody.itemArrived', {
         item: nameOfItem(payload.data),
         library: payload.data.libraryName,
       });
     }
 
     case 'media.removed': {
-      return say('server.webhooks.formatWebhookBody.itemGone', {
+      return t('server.webhooks.formatWebhookBody.itemGone', {
         item: nameOfItem(payload.data),
         library: payload.data.libraryName,
       });
@@ -397,7 +396,7 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
       };
 
       if (payload.data.fromServer !== null) {
-        return say(
+        return t(
           isListening
             ? 'server.webhooks.formatWebhookBody.startedListeningFromAnotherServer'
             : 'server.webhooks.formatWebhookBody.startedWatchingFromAnotherServer',
@@ -405,7 +404,7 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
         );
       }
 
-      return say(
+      return t(
         isListening
           ? 'server.webhooks.formatWebhookBody.startedListening'
           : 'server.webhooks.formatWebhookBody.startedWatching',
@@ -419,13 +418,13 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
       const isListening = isListenedTo(payload.data.item.kind);
 
       if (positionSeconds === null || durationSeconds === null || durationSeconds === 0) {
-        return say(
+        return t(
           isListening ? 'server.webhooks.stoppedListening' : 'server.webhooks.stoppedWatching',
           watched,
         );
       }
 
-      return say(
+      return t(
         isListening
           ? 'server.webhooks.stoppedListeningPartWay'
           : 'server.webhooks.stoppedWatchingPartWay',
@@ -441,8 +440,8 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
       };
 
       return payload.data.address === null
-        ? say('server.webhooks.openedServerOn', opened)
-        : say('server.webhooks.openedServerOnFrom', { ...opened, address: payload.data.address });
+        ? t('server.webhooks.openedServerOn', opened)
+        : t('server.webhooks.openedServerOnFrom', { ...opened, address: payload.data.address });
     }
 
     case 'session.ended': {
@@ -454,8 +453,8 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
       };
 
       return span === null
-        ? say('server.webhooks.closedServerOn', closed)
-        : say('server.webhooks.closedServerOnAfter', { ...closed, span });
+        ? t('server.webhooks.closedServerOn', closed)
+        : t('server.webhooks.closedServerOnAfter', { ...closed, span });
     }
 
     case 'plugin.event': {
@@ -474,7 +473,7 @@ const sentenceFor = (payload: WebhookPayload, serverName: string): string => {
 const withHowToFix = (sentence: string, docs: string | null): string =>
   docs === null
     ? sentence
-    : say('server.webhooks.withHowToFix', {
+    : t('server.webhooks.withHowToFix', {
         sentence: sentence.endsWith('.') ? sentence : `${sentence}.`,
         docs,
       });
@@ -592,7 +591,7 @@ const formatWebhookBody = (
 
       return rendered.problem === null
         ? { body: rendered.body, contentType }
-        : { body: '', contentType, problem: say(templateProblemKey(rendered.problem)) };
+        : { body: '', contentType, problem: t(templateProblemKey(rendered.problem)) };
     }
   }
 };

@@ -40,8 +40,7 @@ import { usePlayFromSource } from '@ValenceClient/streams/usePlayFromSource';
 import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
 import { theTvsProfile } from '@ValenceTv/playback/theTvsProfile';
 import type { AskPageProps } from './AskPage.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const FOLLOWED_EVERY_MS = 5000;
@@ -52,9 +51,9 @@ const MOST_PER_GROUP = 8;
 
 const SEASON_SAYS: Record<CatalogueSeason['standing'], string | null> = {
   askable: null,
-  partly: say('common.partlyHere'),
-  requested: say('common.requested'),
-  library: say('common.inTheLibrary'),
+  partly: t('common.partlyHere'),
+  requested: t('common.requested'),
+  library: t('common.inTheLibrary'),
 };
 
 /**
@@ -161,7 +160,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
         {found.isPending ? (
           <ActivityIndicator size="large" color={tokens.colours.text} />
         ) : (
-          <Text style={styles.problem}>{say('tv.askPage.thisTitleCouldNotBeFound')}</Text>
+          <Text style={styles.problem}>{t('tv.askPage.thisTitleCouldNotBeFound')}</Text>
         )}
       </View>
     );
@@ -199,7 +198,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
     void askForMedia(asked)
       .then(({ value, refusal }) => {
         if (value === null) {
-          setProblem(refusal?.message ?? say('common.thatCouldNotBeRequested'));
+          setProblem(refusal?.message ?? t('common.thatCouldNotBeRequested'));
           setAsking(null);
           refresh();
 
@@ -228,7 +227,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
         refresh();
       })
       .catch(() => {
-        setProblem(say('common.thatCouldNotBeRequested'));
+        setProblem(t('common.thatCouldNotBeRequested'));
       })
       .finally(() => {
         setIsBusy(false);
@@ -270,13 +269,13 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
     }
 
     Alert.alert(
-      say('common.cancelTitle', { title: title.title }),
+      t('common.cancelTitle', { title: title.title }),
       (request === null ? null : describeOthersStillWanting(askersOf(request), asMe)) ??
-        say('common.itWillNotBeFetchedAnd'),
+        t('common.itWillNotBeFetchedAnd'),
       [
-        { text: say('common.keepIt'), style: 'cancel' },
+        { text: t('common.keepIt'), style: 'cancel' },
         {
-          text: say('common.cancelRequest'),
+          text: t('common.cancelRequest'),
           style: 'destructive',
           onPress: () => {
             cancel(requestId);
@@ -306,7 +305,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
       stillPath={backdrop}
       facts={joinFacts([
         title.year?.toString(),
-        kind === 'series' ? say('common.series') : null,
+        kind === 'series' ? t('common.series') : null,
         title.runtimeMinutes === null ? null : formatDuration(title.runtimeMinutes * 60),
         title.genres.slice(0, 2).join(', '),
       ])}
@@ -318,13 +317,13 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
       credits={[
         ...(starring.length === 0
           ? []
-          : [say('common.starringValue', { value: starring.join(', ') })]),
+          : [t('common.starringValue', { value: starring.join(', ') })]),
         ...(whoElse === null ? [] : [whoElse]),
         ...(myProfileAsk === null ? [] : [myProfileAsk]),
       ]}
     >
       {going === null ? null : (
-        <DownloadPanel label={standing?.label ?? say('common.downloading')} progress={going} />
+        <DownloadPanel label={standing?.label ?? t('common.downloading')} progress={going} />
       )}
 
       {isStreamable && streaming.isPickerOpen ? (
@@ -333,10 +332,10 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
             {streaming.isFailed ? (
               <>
                 <Text style={styles.problem}>
-                  {say('screens.chooseSourceDialog.couldNotLookForSources')}
+                  {t('screens.chooseSourceDialog.couldNotLookForSources')}
                 </Text>
                 <ActionRow
-                  label={say('common.tryAgain')}
+                  label={t('common.tryAgain')}
                   icon={RotateCw}
                   hasPreferredFocus
                   onPress={streaming.lookAgain}
@@ -346,16 +345,16 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
               <View style={styles.looking}>
                 <ActivityIndicator color={tokens.colours.text} />
                 <Text style={styles.problem}>
-                  {say('screens.chooseSourceDialog.lookingForSources')}
+                  {t('screens.chooseSourceDialog.lookingForSources')}
                 </Text>
               </View>
             ) : sourceGroups.groups.length === 0 ? (
               <>
                 <Text style={styles.problem}>
-                  {say('screens.chooseSourceDialog.noneOfTheSourcesHaveThis')}
+                  {t('screens.chooseSourceDialog.noneOfTheSourcesHaveThis')}
                 </Text>
                 <ActionRow
-                  label={say('common.tryAgain')}
+                  label={t('common.tryAgain')}
                   icon={RotateCw}
                   hasPreferredFocus
                   onPress={streaming.lookAgain}
@@ -379,7 +378,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
                           key={offer.id}
                           label={
                             offer.id === streaming.bestId
-                              ? `${summary} · ${say('screens.chooseSourceDialog.bestMatch')}`
+                              ? `${summary} · ${t('screens.chooseSourceDialog.bestMatch')}`
                               : summary
                           }
                           detail={detail}
@@ -395,7 +394,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
 
                     {group.offers.length > shown.length ? (
                       <ActionRow
-                        label={say('common.showMore')}
+                        label={t('common.showMore')}
                         icon={ChevronDown}
                         onPress={() => {
                           setShownMore(new Set([...shownMore, group.id]));
@@ -411,11 +410,10 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
               <ActionRow
                 label={
                   isShowingLater
-                    ? say('screens.chooseSourceDialog.hideSourcesThatDownloadFirst')
-                    : sayCount(
-                        'screens.chooseSourceDialog.count.showSourcesThatDownloadFirst',
-                        sourceGroups.laterCount,
-                      )
+                    ? t('screens.chooseSourceDialog.hideSourcesThatDownloadFirst')
+                    : t('screens.chooseSourceDialog.count.showSourcesThatDownloadFirst', {
+                        count: sourceGroups.laterCount,
+                      })
                 }
                 icon={ChevronDown}
                 onPress={() => {
@@ -425,7 +423,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
             ) : null}
 
             <ActionRow
-              label={say('common.notNow')}
+              label={t('common.notNow')}
               icon={X}
               hasPreferredFocus={streaming.isLooking}
               onPress={streaming.closePicker}
@@ -443,7 +441,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
           {choices.map((choice, at) => (
             <ActionRow
               key={choice.id}
-              label={say('tv.askPage.requestInName', { name: choice.name })}
+              label={t('tv.askPage.requestInName', { name: choice.name })}
               icon={Plus}
               hasPreferredFocus={at === 0}
               onPress={() => {
@@ -454,7 +452,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
             />
           ))}
           <ActionRow
-            label={say('common.notNow')}
+            label={t('common.notNow')}
             icon={X}
             onPress={() => {
               setAsking(null);
@@ -467,7 +465,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
           kind === 'film' &&
           title.standing.mediaId !== null ? (
             <ActionRow
-              label={say('common.open')}
+              label={t('common.open')}
               icon={Play}
               hasPreferredFocus
               onPress={() => {
@@ -483,8 +481,8 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
               <ActionRow
                 label={
                   streaming.isFinding || streaming.isStarting
-                    ? say('common.starting')
-                    : say('common.play')
+                    ? t('common.starting')
+                    : t('common.play')
                 }
                 icon={Play}
                 hasPreferredFocus
@@ -495,7 +493,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
                 }}
               />
               <ActionRow
-                label={say('common.sources')}
+                label={t('common.sources')}
                 icon={ListVideo}
                 onPress={streaming.openPicker}
               />
@@ -504,8 +502,8 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
 
           {isElsewhere && kind === 'film' && title.standing.mediaId !== null ? (
             <ActionRow
-              label={say('common.watchOnName', {
-                name: title.standing.fromServer ?? say('common.linkedServers'),
+              label={t('common.watchOnName', {
+                name: title.standing.fromServer ?? t('common.linkedServers'),
               })}
               icon={Play}
               hasPreferredFocus={!isStreamable}
@@ -521,10 +519,10 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
             <ActionRow
               label={
                 isBusy
-                  ? say('tv.askPage.requesting')
+                  ? t('tv.askPage.requesting')
                   : isElsewhere
-                    ? say('common.requestHere')
-                    : say('common.request')
+                    ? t('common.requestHere')
+                    : t('common.request')
               }
               icon={Plus}
               hasPreferredFocus={!isElsewhere && !isStreamable}
@@ -542,7 +540,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
                 .map((server) => (
                   <ActionRow
                     key={server.id}
-                    label={say('common.askName', { name: server.name })}
+                    label={t('common.askName', { name: server.name })}
                     icon={Plus}
                     onPress={() => {
                       if (isBusy) {
@@ -568,11 +566,13 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
                 const isChoosable = season.standing === 'askable' || season.standing === 'partly';
                 const label =
                   season.name === null || season.name === undefined
-                    ? sayCount('tv.askPage.seasonEpisodes', season.episodeCount, {
+                    ? t('tv.askPage.seasonEpisodes', {
                         season: season.season.toString(),
+                        count: season.episodeCount,
                       })
-                    : sayCount('tv.askPage.courEpisodes', season.episodeCount, {
+                    : t('tv.askPage.courEpisodes', {
                         name: season.name,
+                        count: season.episodeCount,
                       });
 
                 return (
@@ -592,7 +592,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
 
           {kind === 'series' && canRequest && (seasons.data ?? []).length > 0 ? (
             <ActionRow
-              label={say('common.getNewSeasonsAsTheyCome')}
+              label={t('common.getNewSeasonsAsTheyCome')}
               {...(followsNew ? { icon: Check } : {})}
               onPress={() => {
                 setFollowsNew(!followsNew);
@@ -604,10 +604,10 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
             <ActionRow
               label={
                 isBusy
-                  ? say('tv.askPage.requesting')
+                  ? t('tv.askPage.requesting')
                   : picked.size === 1
-                    ? say('tv.askPage.request1Season')
-                    : say('tv.askPage.requestSizeSeasons', { size: picked.size.toString() })
+                    ? t('tv.askPage.request1Season')
+                    : t('tv.askPage.requestSizeSeasons', { size: picked.size.toString() })
               }
               icon={Plus}
               hasPreferredFocus
@@ -628,7 +628,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
 
           {isJoinable ? (
             <ActionRow
-              label={say('common.iWantThisToo')}
+              label={t('common.iWantThisToo')}
               icon={Plus}
               hasPreferredFocus={!isOpenable && !isStreamable}
               onPress={() => {
@@ -641,7 +641,7 @@ const AskPage = ({ kind, id, onOpenFilm, onPlay, onLight }: AskPageProps) => {
 
           {mayCancel ? (
             <ActionRow
-              label={say('common.cancelRequest')}
+              label={t('common.cancelRequest')}
               icon={X}
               hasPreferredFocus={!isAskable && !isOpenable && !isStreamable}
               onPress={() => {

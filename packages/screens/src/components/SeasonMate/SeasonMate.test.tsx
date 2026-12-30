@@ -45,11 +45,11 @@ describe('SeasonMate', () => {
   it('draws how far it was watched beneath its picture, only while part watched', () => {
     const { rerender } = render(<SeasonMate episode={episode} watched={0.5} onSelect={vi.fn()} />);
 
-    expect(screen.getByRole('img', { name: '50% watched' })).toBeInTheDocument();
+    expect(screen.getByRole('progressbar', { name: '50% watched' })).toBeInTheDocument();
 
     rerender(<SeasonMate episode={episode} watched={1} onSelect={vi.fn()} />);
 
-    expect(screen.queryByRole('img', { name: /% watched/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('progressbar', { name: /% watched/ })).not.toBeInTheDocument();
     expect(screen.getByText('23:05 · Watched')).toBeInTheDocument();
   });
 

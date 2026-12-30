@@ -10,7 +10,7 @@ import { theColours } from '@ValenceMobile/theme/theColours';
 import { chooseFromTheMenu } from '@ValenceMobile/testing/chooseFromTheMenu';
 import { theMenu } from '@ValenceMobile/testing/theMenu';
 import { typeOnThePad } from '@ValenceMobile/testing/typeOnThePad';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ScreenTimeIsUp } from './ScreenTimeIsUp';
 
 jest.mock('@ValenceClient/screenTime/askForMoreTime', () => ({ askForMoreTime: jest.fn() }));
@@ -99,8 +99,8 @@ describe('ScreenTimeIsUp', () => {
     expect(
       drawn.getByText('Whoever owns the account can give more time with their PIN.'),
     ).toBeTruthy();
-    expect(theMenu(say('screens.adminArea.addTriggerDialog.hours')).props.selection).toBe('0');
-    expect(theMenu(say('screens.adminArea.addTriggerDialog.minutes')).props.selection).toBe('15');
+    expect(theMenu(t('screens.adminArea.addTriggerDialog.hours')).props.selection).toBe('0');
+    expect(theMenu(t('screens.adminArea.addTriggerDialog.minutes')).props.selection).toBe('15');
     expect(drawn.getByText('Owner’s PIN')).toBeTruthy();
     expect(drawn.getByRole('button', { name: '1' })).toBeEnabled();
     expect(asking).not.toHaveBeenCalled();
@@ -112,7 +112,7 @@ describe('ScreenTimeIsUp', () => {
     const drawn = await draw();
 
     await toThePin(drawn);
-    await chooseFromTheMenu(say('screens.adminArea.addTriggerDialog.hours'), '1');
+    await chooseFromTheMenu(t('screens.adminArea.addTriggerDialog.hours'), '1');
     await typeOnThePad('2468');
 
     await waitFor(() => {

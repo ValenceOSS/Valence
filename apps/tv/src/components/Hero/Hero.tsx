@@ -24,7 +24,7 @@ import { useHandOff } from '@ValenceTv/navigation/useHandOff';
 import { tokens } from '@ValenceTv/theme/tokens';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { HeroProps } from './Hero.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { Shade } from '@ValenceTv/components/Shade/Shade';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
@@ -146,7 +146,7 @@ const Hero = ({
                 {joinFacts([
                   typeof media.rating === 'number' ? `★ ${media.rating.toFixed(1)}` : null,
                   media.year?.toString(),
-                  isSeries ? say('common.series') : formatDuration(media.durationSeconds),
+                  isSeries ? t('common.series') : formatDuration(media.durationSeconds),
                 ])}
               </Text>
 
@@ -183,8 +183,8 @@ const Hero = ({
             ref={playRef}
             label={
               resume === null
-                ? say('common.play')
-                : say('tv.hero.resumeResume', { resume: formatDuration(resume) })
+                ? t('common.play')
+                : t('tv.hero.resumeResume', { resume: formatDuration(resume) })
             }
             icon={Play}
             variant="confirm"
@@ -204,7 +204,7 @@ const Hero = ({
             }}
           />
           <Button
-            label={say('common.moreInfo')}
+            label={t('common.moreInfo')}
             icon={Info}
             variant="glass"
             size="play"

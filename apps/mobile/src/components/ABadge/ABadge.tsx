@@ -7,7 +7,7 @@ import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { fillOn } from '@ValenceMobile/theme/fillOn';
 import { GROUND } from '@ValenceMobile/theme/GROUND';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import type { ABadgeProps } from './ABadge.types';
 
@@ -111,7 +111,7 @@ const ABadge = ({ children, tone = 'plain', icon, isLarge = false }: ABadgeProps
       {icon !== undefined ? (
         <Icon of={icon} size={isLarge ? 15 : 13} colour={drawn.ink} />
       ) : tone === 'busy' ? (
-        <ASpinner colour={drawn.ink} size={isLarge ? 15 : 13} label={say('common.inProgress')} />
+        <ASpinner colour={drawn.ink} size={isLarge ? 15 : 13} label={t('common.inProgress')} />
       ) : null}
     </View>
   );

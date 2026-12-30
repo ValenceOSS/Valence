@@ -5,17 +5,17 @@ import { PluginActAnswerSchema } from '@ValenceContracts/schemas/Plugin';
 import type { SurfaceActRequest } from '@ValenceSDK/surface/SurfaceActRequestSchema';
 import type { PluginPlace } from '@ValenceClient/plugins/PluginPlace';
 import type { SurfaceAnswer } from '@ValenceClient/plugins/SurfaceAnswer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PluginPathSchema = z
   .string()
   .regex(
     /^\/api\/plugins\/[^/?#]+\//u,
-    say('client.plugins.actOnPluginSurface.onlyThisServersOwnPluginAddresses'),
+    t('client.plugins.actOnPluginSurface.onlyThisServersOwnPluginAddresses'),
   )
   .refine(
     (to) => !to.includes('//') && !to.includes('\\'),
-    say('client.plugins.actOnPluginSurface.onlyAPathOnThisServer'),
+    t('client.plugins.actOnPluginSurface.onlyAPathOnThisServer'),
   );
 
 /**
@@ -46,7 +46,7 @@ const actOnPluginSurface = async (
         fields: request.fields,
       },
     },
-    say('client.plugins.actOnPluginSurface.thePluginCouldNotDoThat'),
+    t('client.plugins.actOnPluginSurface.thePluginCouldNotDoThat'),
   );
 
   const read = PluginActAnswerSchema.parse(answer);

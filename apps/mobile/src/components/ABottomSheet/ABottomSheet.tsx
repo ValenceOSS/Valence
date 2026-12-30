@@ -28,7 +28,7 @@ import { theColours } from '@ValenceMobile/theme/theColours';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import type { ABottomSheetProps } from './ABottomSheet.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ROUND = 28;
 
@@ -97,7 +97,7 @@ const ABottomSheet = ({
   isOpen,
   label,
   title,
-  closeLabel = say('common.close'),
+  closeLabel = t('common.close'),
   onClose,
   isTall = false,
   children,
@@ -296,7 +296,7 @@ const ABottomSheet = ({
         <Pressable
           style={StyleSheet.absoluteFill}
           accessibilityRole="button"
-          accessibilityLabel={say('common.close')}
+          accessibilityLabel={t('common.close')}
           onPress={onClose}
         />
       </Animated.View>

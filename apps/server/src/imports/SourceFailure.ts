@@ -1,10 +1,10 @@
-import { SaidError } from '@ValenceI18n/SaidError';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { MessageError } from '@ValenceI18n/MessageError';
+import type { Message } from '@ValenceI18n/MessageSchema';
 
-class SourceFailure extends SaidError {
+class SourceFailure extends MessageError {
   public readonly status: number | null;
 
-  public constructor(said: Said, status: number | null = null) {
+  public constructor(said: Message, status: number | null = null) {
     super(said);
     this.name = 'SourceFailure';
     this.status = status;

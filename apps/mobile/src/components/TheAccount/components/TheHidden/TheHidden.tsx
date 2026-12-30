@@ -11,7 +11,7 @@ import { ALibrarySwitch } from '@ValenceMobile/components/ALibrarySwitch/ALibrar
 import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
 import { libraryGlyphOf } from '@ValenceNative/library/libraryGlyphOf';
 import { useConfirmHiding } from '@ValenceNative/library/useConfirmHiding';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { TheHiddenProps } from './TheHidden.types';
 
 /**
@@ -36,7 +36,7 @@ const TheHidden = ({ onOpen }: TheHiddenProps) => {
 
   return (
     <>
-      <AGroup title={say('common.wholeLibraries')}>
+      <AGroup title={t('common.wholeLibraries')}>
         <ALibrariesByServer
           libraries={libraries}
           rowOf={(library) => (
@@ -44,7 +44,7 @@ const TheHidden = ({ onOpen }: TheHiddenProps) => {
               key={library.id}
               kind={library.kind}
               name={library.name}
-              label={say('screens.accountArea.hiddenPanel.hideTheWholeNameLibrary', {
+              label={t('screens.accountArea.hiddenPanel.hideTheWholeNameLibrary', {
                 name: library.name,
               })}
               isOn={hiding.isHidden({ kind: 'library', subjectId: library.id })}
@@ -60,7 +60,7 @@ const TheHidden = ({ onOpen }: TheHiddenProps) => {
         />
       </AGroup>
 
-      <AGroup title={say('screens.householdProfiles.singleTitles')}>
+      <AGroup title={t('screens.householdProfiles.singleTitles')}>
         {hiddenByKind(listed, hiding.entries).map(({ kind, hidden }) => (
           <AnAccountRow
             key={kind}

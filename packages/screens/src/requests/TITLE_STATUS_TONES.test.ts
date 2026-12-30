@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { TITLE_STATUS_TONES } from './TITLE_STATUS_TONES';
 
 describe('TITLE_STATUS_TONES', () => {
-  it('colours a failed title as danger everywhere it is drawn', () => {
+  it('colours a failed title as an error everywhere it is drawn', () => {
     expect(TITLE_STATUS_TONES.failed).toEqual({
-      badge: 'danger',
-      meter: 'danger',
+      badge: 'error',
+      meter: 'error',
     });
   });
 
@@ -14,7 +14,7 @@ describe('TITLE_STATUS_TONES', () => {
     expect(TITLE_STATUS_TONES.notFollowed.icon).toBeDefined();
   });
 
-  it('draws what is missing as the gap left in what is held', () => {
-    expect(TITLE_STATUS_TONES.missing.meter).toBe('gap');
+  it('draws what is missing as a warning in what is held', () => {
+    expect(TITLE_STATUS_TONES.missing.meter).toBe('warning');
   });
 });

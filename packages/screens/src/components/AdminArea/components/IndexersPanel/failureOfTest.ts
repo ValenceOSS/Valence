@@ -1,7 +1,7 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
+import { t } from '@ValenceI18n/t';
 import type { Sent } from '@ValenceClient/requests/sendToRequests';
 import type { IndexerTest } from '@ValenceContracts/schemas/Indexer';
-import { say } from '@ValenceI18n/say';
 
 /**
  * Says why testing an indexer failed, naming it: the server's refusal where it refused, or the
@@ -15,12 +15,12 @@ const failureOfTest = (name: string, { value, refusal }: Sent<IndexerTest>): str
   refusal === null
     ? value?.isWorking === false
       ? value.problem === null
-        ? say('screens.adminArea.downloadsPanel.nameDidNotAnswer', { name })
-        : say('screens.adminArea.downloadsPanel.nameProblem', {
+        ? t('screens.adminArea.downloadsPanel.nameDidNotAnswer', { name })
+        : t('screens.adminArea.downloadsPanel.nameProblem', {
             name,
-            problem: sayAgain(value.problem),
+            problem: translateMessage(value.problem),
           })
       : null
-    : say('screens.adminArea.downloadsPanel.nameProblem', { name, problem: refusal.message });
+    : t('screens.adminArea.downloadsPanel.nameProblem', { name, problem: refusal.message });
 
 export { failureOfTest };

@@ -7,7 +7,7 @@ const ROOT = join(import.meta.dirname, '..', '..', '..', '..');
 
 const OUT = join(ROOT, 'apps', 'desktop', 'dist-native');
 
-const say = (line: string): void => {
+const print = (line: string): void => {
   process.stdout.write(`${line}\n`);
 };
 
@@ -46,9 +46,9 @@ for (const arch of archs) {
   const plan = planNativeBuild(process.platform, arch);
 
   if (plan.kind === 'none') {
-    say(`Nothing native to build on this machine for ${arch}.`);
+    print(`Nothing native to build on this machine for ${arch}.`);
   } else if (!hasCargo && isOptional) {
-    say(
+    print(
       'cargo was not found, so the desktop app starts without its native module and cannot use passkeys.',
     );
   } else {
@@ -59,6 +59,6 @@ for (const arch of archs) {
 
     rmSync(out, { force: true });
     copyFileSync(join(ROOT, plan.library), out);
-    say(`Built ${out}.`);
+    print(`Built ${out}.`);
   }
 }

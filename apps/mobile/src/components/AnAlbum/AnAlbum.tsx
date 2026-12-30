@@ -20,8 +20,7 @@ import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
 import type { AnAlbumProps } from './AnAlbum.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 /**
@@ -61,7 +60,7 @@ const AnAlbum = ({
   if (read.data === undefined) {
     return (
       <Screen centres onBack={onBack}>
-        <Words tone="danger">{say('phone.anAlbum.thatAlbumCouldNotBeRead')}</Words>
+        <Words tone="danger">{t('phone.anAlbum.thatAlbumCouldNotBeRead')}</Words>
       </Screen>
     );
   }
@@ -70,7 +69,7 @@ const AnAlbum = ({
   const source = { kind: 'album' as const, id: album.id, name: album.title };
   const detail = [
     album.year === null ? null : album.year.toString(),
-    sayCount('common.count.songs', album.trackCount),
+    t('common.count.songs', { count: album.trackCount }),
     howLongItRuns(album.durationSeconds),
   ].filter((part) => part !== null);
 
@@ -92,7 +91,7 @@ const AnAlbum = ({
           afterRows={<APluginPanels on="album" subjectId={albumId} />}
         >
           <AMusicHead
-            kind={album.isCompilation ? say('common.compilation') : say('common.album')}
+            kind={album.isCompilation ? t('common.compilation') : t('common.album')}
             detail={detail.join(' · ')}
             canPlay={tracks.length > 0}
             onPlay={() => {
@@ -108,13 +107,13 @@ const AnAlbum = ({
             {album.isCompilation && onCompilations !== undefined && hasCompilations ? (
               <ARoundAction
                 icon={Users}
-                says={say('client.requests.releaseTypeNames.compilations')}
+                says={t('client.requests.releaseTypeNames.compilations')}
                 onPress={onCompilations}
               />
             ) : (
               <ARoundAction
                 icon={User}
-                says={say('common.artist')}
+                says={t('common.artist')}
                 onPress={() => {
                   onArtist(album.artist.id);
                 }}
@@ -123,7 +122,7 @@ const AnAlbum = ({
             {tracks.length === 0 ? null : (
               <ARoundAction
                 icon={ListPlus}
-                says={say('common.addToPlaylist')}
+                says={t('common.addToPlaylist')}
                 onPress={() => {
                   askWhichPlaylist(
                     album.title,

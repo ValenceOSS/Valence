@@ -167,9 +167,9 @@ describe('DevicePlacement', () => {
 
     render(<DevicePlacement overview={overview(true)} devices={TWO} />);
 
-    await user.click(screen.getByRole('button', { name: /When every device is full/ }));
+    await user.click(screen.getByRole('combobox', { name: /When every device is full/ }));
     await user.click(
-      await screen.findByRole('menuitemradio', { name: /Put it on the first device anyway/ }),
+      await screen.findByRole('option', { name: /Put it on the first device anyway/ }),
     );
 
     expect(saveDevicePlacement).toHaveBeenCalledWith({ whenDevicesFull: 'preferred' });

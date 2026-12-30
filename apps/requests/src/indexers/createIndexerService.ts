@@ -1,4 +1,5 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { randomUUID } from 'node:crypto';
 import { IndexerDraftSchema, ReleaseSearchSchema } from '@ValenceContracts/schemas/Indexer';
 import { settingsOf } from '@ValenceRequests/cardigann/settingsOf';
@@ -28,9 +29,9 @@ import type { IndexerClient } from '@ValenceRequests/indexers/createIndexerClien
 import type { IndexerRecord, IndexerStore } from '@ValenceRequests/indexers/IndexerRecord';
 import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
 import type { ReleaseSearcher } from '@ValenceRequests/indexers/ReleaseSearcher';
-import { saying } from '@ValenceI18n/saying';
 import { withoutRepeats } from '@ValenceRequests/releases/withoutRepeats';
-import { restOf } from '@ValenceRequests/indexers/restOf';
+import type { Pause } from '@ValenceRequests/indexers/Pause';
+import { restAfter } from '@ValenceRequests/indexers/restAfter';
 import { idsTakenBy } from '@ValenceRequests/indexers/idsTakenBy';
 import { protocolOfIndexer } from '@ValenceRequests/indexers/protocolOfIndexer';
 import { MUSIC_SOURCE_KINDS } from '@ValenceContracts/schemas/MusicSources';
@@ -51,7 +52,7 @@ const TURN_OFF_AFTER = 5;
 
 const FAILING_AFTER = 3;
 
-const UNASKABLE = saying('requests.indexers.indexerService.theIndexerCouldNotBeAsked');
+const UNASKABLE = toMessage('requests.indexers.indexerService.theIndexerCouldNotBeAsked');
 
 const CAPTCHA = 'CAPTCHA';
 
@@ -112,7 +113,9 @@ const mergeSettings = (
  * An indexer that keeps failing rests rather than being asked every time, with the reason kept beside
  * it: after a few failures in a row it counts as failing, which the server hears about, and after a
  * few more it rests, skipped for five minutes and then for longer after each failure that follows,
- * up to a day, and is asked again on its own after each rest. Any answer at all clears the count and
+ * up to a day, and is asked again on its own after each rest. A failure that says how long to leave
+ * the site alone, as a failed browser check or a site refusing too many requests does, rests it from
+ * the first, without calling it failing any sooner. Any answer at all clears the count and
  * the reason, and so does switching it on or off by hand. One somebody switched off themselves stays
  * off. One an earlier version switched off for its failures rests like any other. A site asking for a captcha is not a failure; it is a question for whoever is
  * setting it up.
@@ -184,6 +187,7 @@ const createIndexerService = ({
       lastProblem: record.lastProblem,
       lastProblemCode: record.lastProblemCode,
       lastFailedAt: record.lastFailedAt,
+      restsUntil: record.restsUntil,
       turnedOffBecause: record.turnedOffBecause,
       sourceAppId: record.sourceAppId,
       sourceIndexerId: record.sourceIndexerId,
@@ -200,6 +204,7 @@ const createIndexerService = ({
       failures: 0,
       lastProblem: null,
       lastProblemCode: null,
+      restsUntil: null,
       ...(record.turnedOffBecause === null ? {} : { isEnabled: true, turnedOffBecause: null }),
       ...(record.failures > 0 || Object.keys(changes).length > 0
         ? { updatedAt: now().toISOString() }
@@ -207,19 +212,26 @@ const createIndexerService = ({
     });
   };
 
-  const failed = async (record: IndexerRecord, problem: Said, problemCode: ProblemCode | null) => {
+  const failed = async (
+    record: IndexerRecord,
+    problem: Message,
+    problemCode: ProblemCode | null,
+    pause: Pause | null,
+  ) => {
     const failures = record.failures + 1;
-    const isResting = failures >= turnOffAfter;
+    const at = now().getTime();
+    const rest = restAfter(failures, pause, turnOffAfter);
 
     await store.update(record.id, {
       session: record.session,
       failures,
       lastProblem: problem,
       lastProblemCode: problemCode,
-      lastFailedAt: now().toISOString(),
-      ...(isResting
+      lastFailedAt: new Date(at).toISOString(),
+      ...(rest === null ? {} : { restsUntil: new Date(at + rest).toISOString() }),
+      ...(failures >= turnOffAfter
         ? {
-            turnedOffBecause: saying(
+            turnedOffBecause: toMessage(
               'requests.indexers.indexerService.restingAfterFailuresFailuresIn',
               { failures: failures.toString(), problem },
             ),
@@ -274,11 +286,12 @@ const createIndexerService = ({
   };
 
   const isResting = (record: IndexerRecord): boolean =>
-    record.failures >= turnOffAfter &&
-    record.lastFailedAt !== null &&
-    now().getTime() - Date.parse(record.lastFailedAt) < restOf(record.failures - turnOffAfter);
+    record.restsUntil !== null && now().getTime() < Date.parse(record.restsUntil);
 
-  const tryOut = async (record: IndexerRecord): Promise<IndexerTest> => {
+  const tryOut = async (
+    record: IndexerRecord,
+    onFailure: (pause: Pause | null) => void = () => {},
+  ): Promise<IndexerTest> => {
     try {
       return {
         isWorking: true,
@@ -288,9 +301,11 @@ const createIndexerService = ({
         captcha: null,
       };
     } catch (error) {
+      onFailure(error instanceof IndexerFailure ? error.pause : null);
+
       return {
         isWorking: false,
-        problem: error instanceof IndexerFailure ? error.said : UNASKABLE,
+        problem: error instanceof IndexerFailure ? error.translatable : UNASKABLE,
         problemCode: error instanceof IndexerFailure ? error.problemCode : null,
         capabilities: null,
         captcha: error instanceof CaptchaNeeded ? { image: error.image } : null,
@@ -306,8 +321,8 @@ const createIndexerService = ({
       return {
         problem:
           read.definitionId === null
-            ? saying('requests.indexers.noDefinitionNamedAtAll')
-            : saying('requests.indexers.noDefinitionNamed', { definition: read.definitionId }),
+            ? toMessage('requests.indexers.noDefinitionNamedAtAll')
+            : toMessage('requests.indexers.noDefinitionNamed', { definition: read.definitionId }),
       };
     }
 
@@ -324,7 +339,7 @@ const createIndexerService = ({
           .map(shown),
       ),
 
-    add: async (draft: IndexerDraft): Promise<Indexer | { refused: Said }> => {
+    add: async (draft: IndexerDraft): Promise<Indexer | { refused: Message }> => {
       const prepared = await fromDraft(draft, null);
 
       if ('problem' in prepared) {
@@ -347,6 +362,7 @@ const createIndexerService = ({
           lastProblem: null,
           lastProblemCode: null,
           lastFailedAt: null,
+          restsUntil: null,
           turnedOffBecause: null,
           sourceAppId: null,
           sourceIndexerId: null,
@@ -375,7 +391,13 @@ const createIndexerService = ({
           ? {}
           : { settings: mergeSettings(current.settings, given, secrets) }),
         ...(isSwitchedOn || isSwitchedOff
-          ? { turnedOffBecause: null, failures: 0, lastProblem: null, lastProblemCode: null }
+          ? {
+              turnedOffBecause: null,
+              failures: 0,
+              lastProblem: null,
+              lastProblemCode: null,
+              restsUntil: null,
+            }
           : {}),
         ...(isMoved ? { capabilities: null } : {}),
         ...(isMoved || isReconfigured ? { session: null } : {}),
@@ -394,7 +416,10 @@ const createIndexerService = ({
         return null;
       }
 
-      const outcome = await tryOut(record);
+      let pause: Pause | null = null;
+      const outcome = await tryOut(record, (carried) => {
+        pause = carried;
+      });
 
       if (outcome.isWorking) {
         await succeeded(record, {
@@ -402,7 +427,7 @@ const createIndexerService = ({
           ...(record.turnedOffBecause === null ? {} : { isEnabled: true, turnedOffBecause: null }),
         });
       } else if (outcome.captcha === null) {
-        await failed(record, outcome.problem ?? UNASKABLE, outcome.problemCode);
+        await failed(record, outcome.problem ?? UNASKABLE, outcome.problemCode, pause);
       } else {
         await store.update(record.id, { session: record.session });
       }
@@ -443,6 +468,7 @@ const createIndexerService = ({
         lastProblem: null,
         lastProblemCode: null,
         lastFailedAt: null,
+        restsUntil: null,
         turnedOffBecause: null,
         sourceAppId: kept?.sourceAppId ?? null,
         sourceIndexerId: kept?.sourceIndexerId ?? null,
@@ -535,10 +561,15 @@ const createIndexerService = ({
               },
             };
           } catch (error) {
-            const problem = error instanceof IndexerFailure ? error.said : UNASKABLE;
+            const problem = error instanceof IndexerFailure ? error.translatable : UNASKABLE;
             const problemCode = error instanceof IndexerFailure ? error.problemCode : null;
 
-            await failed(record, problem, problemCode);
+            await failed(
+              record,
+              problem,
+              problemCode,
+              error instanceof IndexerFailure ? error.pause : null,
+            );
             progress[index] = { name: record.name, state: 'failed', found: 0 };
             await report();
 
@@ -590,7 +621,7 @@ const createIndexerService = ({
                 indexerName: searcher.name,
                 found: 0,
                 tookMs: Date.now() - started,
-                problem: error instanceof IndexerFailure ? error.said : UNASKABLE,
+                problem: error instanceof IndexerFailure ? error.translatable : UNASKABLE,
                 problemCode: error instanceof IndexerFailure ? error.problemCode : null,
               },
             };
@@ -676,7 +707,7 @@ const createIndexerService = ({
                     id: record.id,
                     name: record.name,
                     problem:
-                      record.lastProblem ?? saying('requests.indexers.indexerService.failing'),
+                      record.lastProblem ?? toMessage('requests.indexers.indexerService.failing'),
                     problemCode: record.lastProblemCode ?? 'IndexerFailing',
                   },
                 ]

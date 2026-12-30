@@ -8,8 +8,7 @@ import { SettingRow } from '@ValenceUI/SettingRow';
 import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
 import { groupCategories } from './groupCategories';
 import type { CategoryPickerProps } from './CategoryPicker.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const TURNS = 'transition-transform duration-[var(--duration-fast)] motion-reduce:transition-none';
 
@@ -36,11 +35,11 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
   return (
     <div className="flex flex-col">
       <SettingRow
-        title={say('common.categories')}
+        title={t('common.categories')}
         info={
           <SettingInfo
-            name={say('common.categories')}
-            detail={say('screens.adminArea.indexerDialog.onlySearchTheseChooseNoneTo')}
+            name={t('common.categories')}
+            detail={t('screens.adminArea.indexerDialog.onlySearchTheseChooseNoneTo')}
           />
         }
       >
@@ -53,8 +52,8 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
           }}
         >
           {chosen.length === 0
-            ? say('common.all')
-            : sayCount('common.count.selected', chosen.length)}
+            ? t('common.all')
+            : t('common.count.selected', { count: chosen.length })}
           <Icon of={ChevronDownIcon} size={14} className={cn(TURNS, isOpen ? 'rotate-180' : '')} />
         </Button>
       </SettingRow>
@@ -84,7 +83,7 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
                   {hasMembers ? (
                     <>
                       <span className="text-xs text-text-muted tabular-nums">
-                        {say('common.doneOfTotal', {
+                        {t('common.doneOfTotal', {
                           done: count.toString(),
                           total: ids.length.toString(),
                         })}
@@ -97,10 +96,10 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
                         aria-expanded={isGroupOpen}
                         label={
                           isGroupOpen
-                            ? say('screens.adminArea.mediaRequestsPanel.hideWhatTitleIsMadeOf', {
+                            ? t('screens.adminArea.mediaRequestsPanel.hideWhatTitleIsMadeOf', {
                                 title: group.name,
                               })
-                            : say('screens.adminArea.mediaRequestsPanel.showWhatTitleIsMadeOf', {
+                            : t('screens.adminArea.mediaRequestsPanel.showWhatTitleIsMadeOf', {
                                 title: group.name,
                               })
                         }

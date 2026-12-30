@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
@@ -22,6 +22,21 @@ describe('StationTile', () => {
     await userEvent.click(screen.getByRole('button', { name: /Jazz FM/ }));
 
     expect(play).toHaveBeenCalledWith(aRadioStation());
+  });
+
+  it('draws its initials in place of a logo that will not load', () => {
+    const { container } = renderInAnAddress(
+      <StationTile station={aRadioStation({ logoUrl: 'https://radio.test/gone.png' })} />,
+    );
+    const logo = container.querySelector('img[src="https://radio.test/gone.png"]');
+
+    expect(logo).not.toBeNull();
+
+    if (logo !== null) {
+      fireEvent.error(logo);
+    }
+
+    expect(container.querySelector('img[src="https://radio.test/gone.png"]')).toBeNull();
   });
 
   it('marks a favourite', () => {

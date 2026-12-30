@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { JsonValueSchema } from './JsonValue';
 
 const PLUGIN_CALL_METHODS = ['test', 'add', 'status', 'files', 'remove', 'search'] as const;
@@ -18,7 +18,7 @@ const PluginCallAnswerSchema = z.discriminatedUnion('ok', [
     value: JsonValueSchema,
     linkHosts: z.array(z.string().max(255)).max(20),
   }),
-  z.object({ ok: z.literal(false), problem: SaidSchema }),
+  z.object({ ok: z.literal(false), problem: MessageSchema }),
 ]);
 
 type PluginCall = z.infer<typeof PluginCallSchema>;

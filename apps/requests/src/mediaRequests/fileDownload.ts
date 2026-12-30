@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { BEING_CHECKED } from '@ValenceRequests/mediaRequests/BEING_CHECKED';
 import { rename, unlink } from 'node:fs/promises';
 import { dirname, extname } from 'node:path';
@@ -33,7 +33,7 @@ type Filed = {
   filed: ReadonlyMap<string, string>;
   named?: ReadonlyMap<string, string>;
   missing: readonly string[];
-  refused: ReadonlyMap<string, Said>;
+  refused: ReadonlyMap<string, Message>;
 };
 
 /**
@@ -161,14 +161,14 @@ const fileDownload = async (
   contentPath: string,
   isKeepingSource: boolean,
   probe: ProbeClient = () => Promise.resolve(null),
-  refuses: (found: Partial<ParsedRelease>) => Said | null = () => null,
+  refuses: (found: Partial<ParsedRelease>) => Message | null = () => null,
 ): Promise<Filed> => {
   const files = await findDownloadedFiles(contentPath);
   const videos = files.filter(isFeature);
   const filed = new Map<string, string>();
   const named = new Map<string, string>();
   const missing: string[] = [];
-  const refused = new Map<string, Said>();
+  const refused = new Map<string, Message>();
 
   const found = items.map((item) => ({
     item,

@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { TextField } from '@ValenceUI/TextField';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListGroup } from '@ValenceLabs/core/components/ListGroup/ListGroup';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { useSuggestionBlocks } from '@ValenceClient/music/useSuggestionBlocks';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The artists and genres this profile never wants suggested, each with a way to let it be suggested
@@ -14,66 +16,59 @@ import { say } from '@ValenceI18n/say';
 const NeverSuggested = () => {
   const { artists, genres, unblockArtist, blockGenre, unblockGenre } = useSuggestionBlocks();
   const [genre, setGenre] = useState('');
+  const isEmpty = artists.length === 0 && genres.length === 0;
 
   const row = (name: string, onAllow: () => void) => (
-    <li key={name} className="flex items-center justify-between gap-3 py-1.5">
-      <span className="min-w-0 truncate text-sm text-text">{name}</span>
+    <ListRow key={name} title={name}>
       <Button
-        isIconOnly
         variant="ghost"
         size="sm"
-        label={say('screens.neverSuggested.suggestNameAgain', { name })}
+        icon={XIcon}
+        label={t('screens.neverSuggested.suggestNameAgain', { name })}
         onClick={onAllow}
-      >
-        <Icon of={XIcon} size={14} />
-      </Button>
-    </li>
+      />
+    </ListRow>
   );
 
   return (
-    <section
-      aria-label={say('screens.neverSuggested.neverSuggested')}
-      className="flex flex-col gap-3"
-    >
-      <SettingRow
-        title={say('screens.neverSuggested.neverSuggested')}
-        {...(artists.length === 0 && genres.length === 0
-          ? { description: say('screens.neverSuggested.nothingBlocked') }
-          : {})}
-        className="py-0"
-      />
+    <section aria-label={t('screens.neverSuggested.neverSuggested')}>
+      <ListGroup
+        title={t('screens.neverSuggested.neverSuggested')}
+        {...(isEmpty ? { description: t('screens.neverSuggested.nothingBlocked') } : {})}
+      >
+        {isEmpty ? null : (
+          <List inset>
+            {artists.map((name) =>
+              row(name, () => {
+                void unblockArtist(name);
+              }),
+            )}
+            {genres.map((name) =>
+              row(name, () => {
+                void unblockGenre(name);
+              }),
+            )}
+          </List>
+        )}
 
-      {artists.length === 0 && genres.length === 0 ? null : (
-        <ul className="flex flex-col divide-y divide-border">
-          {artists.map((name) =>
-            row(name, () => {
-              void unblockArtist(name);
-            }),
-          )}
-          {genres.map((name) =>
-            row(name, () => {
-              void unblockGenre(name);
-            }),
-          )}
-        </ul>
-      )}
+        <Field label={t('screens.neverSuggested.neverSuggestAGenre')} hideLabel>
+          <Input
+            size="sm"
+            placeholder={t('screens.neverSuggested.genreExample')}
+            value={genre}
+            onValueChange={setGenre}
+            onKeyDown={(event) => {
+              const named = genre.trim();
 
-      <TextField
-        size="sm"
-        label={say('screens.neverSuggested.neverSuggestAGenre')}
-        placeholder={say('screens.neverSuggested.genreExample')}
-        value={genre}
-        onValueChange={setGenre}
-        onKeyDown={(event) => {
-          const named = genre.trim();
-
-          if (event.key === 'Enter' && named !== '' && !genres.includes(named)) {
-            event.preventDefault();
-            void blockGenre(named);
-            setGenre('');
-          }
-        }}
-      />
+              if (event.key === 'Enter' && named !== '' && !genres.includes(named)) {
+                event.preventDefault();
+                void blockGenre(named);
+                setGenre('');
+              }
+            }}
+          />
+        </Field>
+      </ListGroup>
     </section>
   );
 };

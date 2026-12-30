@@ -1,4 +1,6 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import { t } from '@ValenceI18n/t';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { load } from 'cheerio';
 import { applyFilters } from '@ValenceRequests/cardigann/applyFilters';
 import { buildMagnet } from '@ValenceRequests/cardigann/buildMagnet';
@@ -17,6 +19,7 @@ import { readSearchResults } from '@ValenceRequests/cardigann/readSearchResults'
 import type { SearchResultsReader } from '@ValenceRequests/cardigann/SearchResultsReader';
 import { renderTemplate } from '@ValenceRequests/cardigann/renderTemplate';
 import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
+import { pauseAskedFor } from '@ValenceRequests/indexers/pauseAskedFor';
 import type { Release, ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
 import type {
   CardigannDefinition,
@@ -30,8 +33,6 @@ import type { SiteRequest } from '@ValenceRequests/cardigann/SiteRequest';
 import type { SiteSession } from '@ValenceRequests/cardigann/SiteSession';
 import type { TemplateValue } from '@ValenceRequests/cardigann/TemplateVariables';
 import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
-import { say } from '@ValenceI18n/say';
-import { saying } from '@ValenceI18n/saying';
 
 type CreateCardigannIndexerOptions = {
   definition: CardigannDefinition;
@@ -141,7 +142,7 @@ const createCardigannIndexer = ({
       await wait();
     }
 
-    return client.send(request, {
+    const response = await client.send(request, {
       session,
       encoding: definition.encoding,
       timeoutSeconds,
@@ -150,6 +151,18 @@ const createCardigannIndexer = ({
       trustedHosts: [new URL(siteLink).host],
       isTheSite,
     });
+
+    if (response.status === 429) {
+      throw new IndexerFailure(
+        toMessage('requests.cardigann.cardigannIndexer.theSiteAnsweredStatus', {
+          status: response.status.toString(),
+        }),
+        null,
+        pauseAskedFor(response.retryAfter, now()),
+      );
+    }
+
+    return response;
   };
 
   const headersFor = (variables: Record<string, TemplateValue>, block: Record<string, string>) =>
@@ -163,7 +176,7 @@ const createCardigannIndexer = ({
   ) => {
     if (response.status === 401) {
       throw new IndexerFailure(
-        saying('requests.cardigann.cardigannIndexer.theSiteRefusedTheLoginCheck'),
+        toMessage('requests.cardigann.cardigannIndexer.theSiteRefusedTheLoginCheck'),
       );
     }
 
@@ -185,11 +198,11 @@ const createCardigannIndexer = ({
               );
 
         throw new IndexerFailure(
-          saying('requests.cardigann.cardigannIndexer.siteRefusedLoginSaying', {
+          toMessage('requests.cardigann.cardigannIndexer.siteRefusedLoginSaying', {
             reason:
               (message ?? '').trim() === ''
-                ? saying('common.noReasonGiven')
-                : sayVerbatim((message ?? '').trim()),
+                ? toMessage('common.noReasonGiven')
+                : verbatimMessage((message ?? '').trim()),
           }),
         );
       }
@@ -297,7 +310,7 @@ const createCardigannIndexer = ({
 
         if (form.length === 0) {
           throw new IndexerFailure(
-            saying('requests.cardigann.loginPageHasNoForm', { form: block.form ?? 'form' }),
+            toMessage('requests.cardigann.loginPageHasNoForm', { form: block.form ?? 'form' }),
           );
         }
 
@@ -322,7 +335,7 @@ const createCardigannIndexer = ({
 
           if (name === undefined) {
             throw new IndexerFailure(
-              saying('requests.cardigann.cardigannIndexer.theSitesLoginFormHasNo', { key }),
+              toMessage('requests.cardigann.cardigannIndexer.theSitesLoginFormHasNo', { key }),
             );
           }
 
@@ -399,7 +412,7 @@ const createCardigannIndexer = ({
       }
       default:
         throw new IndexerFailure(
-          saying('requests.cardigann.cardigannIndexer.theDefinitionLogsInWithMethod', {
+          toMessage('requests.cardigann.cardigannIndexer.theDefinitionLogsInWithMethod', {
             method: block.method,
           }),
         );
@@ -415,7 +428,7 @@ const createCardigannIndexer = ({
 
       if (needsLogin(tested)) {
         throw new IndexerFailure(
-          saying('requests.cardigann.cardigannIndexer.loggingInToTheSiteDid'),
+          toMessage('requests.cardigann.cardigannIndexer.loggingInToTheSiteDid'),
         );
       }
     }
@@ -460,14 +473,14 @@ const createCardigannIndexer = ({
 
         if (needsLogin(response, follows)) {
           throw new IndexerFailure(
-            saying('requests.cardigann.cardigannIndexer.theSiteStillAsksToLog'),
+            toMessage('requests.cardigann.cardigannIndexer.theSiteStillAsksToLog'),
           );
         }
       }
 
       if (response.redirectedTo !== null && !follows) {
         throw new IndexerFailure(
-          saying('requests.cardigann.cardigannIndexer.theSiteSentTheSearchSomewhere', {
+          toMessage('requests.cardigann.cardigannIndexer.theSiteSentTheSearchSomewhere', {
             redirectedTo: response.redirectedTo,
           }),
         );
@@ -475,7 +488,7 @@ const createCardigannIndexer = ({
 
       if (response.status >= 400) {
         throw new IndexerFailure(
-          saying('requests.cardigann.cardigannIndexer.theSiteAnsweredStatus', {
+          toMessage('requests.cardigann.cardigannIndexer.theSiteAnsweredStatus', {
             status: response.status.toString(),
           }),
         );
@@ -553,7 +566,7 @@ const createCardigannIndexer = ({
   const magnetFile = (url: string): ReleaseFile => {
     if (!isSingleMagnetLink(url)) {
       throw new IndexerFailure(
-        saying('requests.cardigann.cardigannIndexer.theSiteAnsweredTheDownloadWith'),
+        toMessage('requests.cardigann.cardigannIndexer.theSiteAnsweredTheDownloadWith'),
       );
     }
 
@@ -596,7 +609,7 @@ const createCardigannIndexer = ({
       '.DownloadUri.Query': address.search,
       ...Object.fromEntries(
         [...address.searchParams].map(([key, value]) => [
-          say('requests.cardigann.cardigannIndexer.downloadUriQueryKey', { key }),
+          t('requests.cardigann.cardigannIndexer.downloadUriQueryKey', { key }),
           value,
         ]),
       ),
@@ -649,7 +662,7 @@ const createCardigannIndexer = ({
 
       if (hash === null || title === null) {
         throw new IndexerFailure(
-          saying('requests.cardigann.cardigannIndexer.theReleasesPageDidNotGive'),
+          toMessage('requests.cardigann.cardigannIndexer.theReleasesPageDidNotGive'),
         );
       }
 
@@ -679,7 +692,7 @@ const createCardigannIndexer = ({
 
     if ((block?.selectors ?? []).length > 0) {
       throw new IndexerFailure(
-        saying('requests.cardigann.cardigannIndexer.noneOfTheDefinitionsDownloadLinks'),
+        toMessage('requests.cardigann.cardigannIndexer.noneOfTheDefinitionsDownloadLinks'),
       );
     }
 
@@ -696,7 +709,7 @@ const createCardigannIndexer = ({
 
     if (!isTorrent(final.bytes)) {
       throw new IndexerFailure(
-        saying('requests.cardigann.cardigannIndexer.theSiteAnsweredTheDownloadWith'),
+        toMessage('requests.cardigann.cardigannIndexer.theSiteAnsweredTheDownloadWith'),
       );
     }
 

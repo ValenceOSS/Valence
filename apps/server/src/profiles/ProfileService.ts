@@ -1,6 +1,7 @@
 import type { Avatar, ProfileColour, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import type { PictureFault } from './whatIsWrongWithThePicture';
 import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
+import type { ProfileLook } from '@ValenceContracts/schemas/ProfileLook';
 import type { Language } from '@ValenceI18n/LANGUAGES';
 import type {
   ProfileControls,
@@ -19,6 +20,7 @@ type ProfileRequest = {
   skipsIntros?: boolean;
   showsOnScreen?: boolean;
   language?: Language | null;
+  look?: ProfileLook;
 };
 
 type ProfileStanding = {

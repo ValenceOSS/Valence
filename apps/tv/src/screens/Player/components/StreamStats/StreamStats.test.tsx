@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { render } from '@testing-library/react-native';
 import { MediaDetailSchema } from '@ValenceContracts/schemas/Library';
 import { StreamStats } from '@ValenceTv/screens/Player/components/StreamStats/StreamStats';
@@ -35,7 +35,7 @@ const SESSION: StartedSession = {
     container: {
       kind: 'remux',
       target: 'mp4',
-      reason: { code: 'ContainerNotSupported', detail: sayVerbatim('mkv is not played here') },
+      reason: { code: 'ContainerNotSupported', detail: verbatimMessage('mkv is not played here') },
     },
     video: {
       kind: 'transcode',
@@ -44,19 +44,19 @@ const SESSION: StartedSession = {
       maxBitrateKbps: 8000,
       maxWidth: 1920,
       maxHeight: 1080,
-      reason: { code: 'VideoResolutionAboveLimit', detail: sayVerbatim('too large') },
+      reason: { code: 'VideoResolutionAboveLimit', detail: verbatimMessage('too large') },
     },
     audio: {
       kind: 'passthrough',
       streamIndex: 1,
-      reason: { code: 'ClientSupportsSource', detail: sayVerbatim('eac3 plays as it is') },
+      reason: { code: 'ClientSupportsSource', detail: verbatimMessage('eac3 plays as it is') },
     },
     subtitles: {
       kind: 'none',
-      reason: { code: 'ClientSupportsSource', detail: sayVerbatim('none selected') },
+      reason: { code: 'ClientSupportsSource', detail: verbatimMessage('none selected') },
     },
   },
-  warnings: [sayVerbatim('Tone mapped'), sayVerbatim('Slow disk')],
+  warnings: [verbatimMessage('Tone mapped'), verbatimMessage('Slow disk')],
   reuse: 'whole',
   keptCopies: [],
 };

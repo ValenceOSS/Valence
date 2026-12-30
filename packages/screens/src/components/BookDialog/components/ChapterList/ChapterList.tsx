@@ -1,10 +1,9 @@
 import { Check as CheckIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { SlidingList } from '@ValenceScreens/components/SlidingList/SlidingList';
 import type { ChapterListProps } from './ChapterList.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * A book's chapters, in order, numbered in their titles: what each is called, how many pages it runs to, and how much of it
@@ -17,7 +16,7 @@ import { sayCount } from '@ValenceI18n/sayCount';
  */
 const ChapterList = ({ chapters, read, onOpen }: ChapterListProps) => (
   <SlidingList
-    label={say('common.chapters')}
+    label={t('common.chapters')}
     items={chapters}
     keyOf={(chapter) => chapter.id}
     renderItem={(chapter) => {
@@ -26,35 +25,35 @@ const ChapterList = ({ chapters, read, onOpen }: ChapterListProps) => (
 
       return (
         <Button
-          variant="bare"
-          size="none"
-          label={say('common.readTitle', { title: chapter.title })}
-          hasTooltip={false}
+          variant="plain"
+          morph={false}
+          tooltip={false}
+          aria-label={t('common.readTitle', { title: chapter.title })}
           onClick={() => {
             onOpen(chapter.id);
           }}
-          className="relative flex w-full items-center gap-4 py-3 text-start"
+          className="relative flex h-auto w-full items-center justify-start gap-4 rounded-none px-0 py-3 text-start"
         >
           <span className="flex min-w-0 flex-1 flex-col gap-1.5">
             <span className="truncate text-sm font-medium text-text">
               {`${chapter.number.toString()}. ${chapter.title}`}
             </span>
 
-            <span className="flex items-center gap-3 font-body text-xs text-text-muted">
+            <span className="flex items-center gap-3 font-body text-xs text-muted">
               <span className="shrink-0">
                 {chapter.pageCount === null
-                  ? say('screens.bookDialog.chapterList.reflowsToFit')
-                  : sayCount('common.count.pages', chapter.pageCount)}
+                  ? t('screens.bookDialog.chapterList.reflowsToFit')
+                  : t('common.count.pages', { count: chapter.pageCount })}
               </span>
 
               {fraction > 0 && !isRead ? (
                 <span
                   role="progressbar"
-                  aria-label={say('common.howFarThroughTitle', { title: chapter.title })}
+                  aria-label={t('common.howFarThroughTitle', { title: chapter.title })}
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={Math.round(fraction * 100)}
-                  className="h-1 w-24 overflow-hidden rounded-full bg-[var(--surface-line)]"
+                  className="h-1 w-24 overflow-hidden rounded-full bg-[var(--color-border)]"
                 >
                   <span
                     className="block h-full rounded-full bg-primary"
@@ -65,14 +64,14 @@ const ChapterList = ({ chapters, read, onOpen }: ChapterListProps) => (
 
               {fraction > 0 && !isRead ? (
                 <span className="tabular-nums">
-                  {say('common.percentRead', { percent: Math.round(fraction * 100).toString() })}
+                  {t('common.percentRead', { percent: Math.round(fraction * 100).toString() })}
                 </span>
               ) : null}
             </span>
           </span>
 
           {isRead ? (
-            <span role="img" aria-label={say('common.read')} className="shrink-0 text-text-muted">
+            <span role="img" aria-label={t('common.read')} className="shrink-0 text-muted">
               <Icon of={CheckIcon} size={16} />
             </span>
           ) : null}

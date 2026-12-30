@@ -42,7 +42,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { drawsNatively } from '@ValenceMobile/platform/drawsNatively';
 import type { ListeningPanel } from '@ValenceClient/books/listeningChoices';
 import type { TheListeningPlayerProps } from './TheListeningPlayer.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const TITLE_ROOM = 90;
 
@@ -127,7 +127,7 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
     return (
       <Screen centres onBack={onBack} goesBackDown>
         <Words tone="muted" isCentred>
-          {say('common.nothingIsPlaying')}
+          {t('common.nothingIsPlaying')}
         </Words>
       </Screen>
     );
@@ -141,20 +141,20 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
     <View style={styles.extras}>
       <ARoundAction
         icon={SkipBack}
-        says={say('common.chapterBefore')}
+        says={t('common.chapterBefore')}
         onPress={() => {
           goToChapterBeside(player, -1);
         }}
       />
 
       {drawsNatively() ? (
-        <ARoundAction drawn={<AirPlayButton isBare />} says={say('phone.theMusicPlayer.airPlay')} />
+        <ARoundAction drawn={<AirPlayButton isBare />} says={t('phone.theMusicPlayer.airPlay')} />
       ) : null}
 
       {isSideBySide ? null : (
         <ARoundAction
           icon={ListOrdered}
-          says={say('common.chapters')}
+          says={t('common.chapters')}
           isChosen={panel === 'chapters'}
           isLit={panel === 'chapters'}
           onPress={() => {
@@ -165,7 +165,7 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
 
       <ARoundAction
         icon={SkipForward}
-        says={say('common.nextChapter')}
+        says={t('common.nextChapter')}
         onPress={() => {
           goToChapterBeside(player, 1);
         }}
@@ -223,7 +223,7 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
             <View style={styles.controls}>
               <Button
                 tone="bare"
-                label={say('phone.theListeningPlayer.speedSpeed', {
+                label={t('phone.theListeningPlayer.speedSpeed', {
                   speed: state.speed.toString(),
                 })}
                 isChosen={isFaster}
@@ -236,7 +236,7 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
 
               <Button
                 tone="bare"
-                label={say('common.backBackSecondsSeconds', {
+                label={t('common.backBackSecondsSeconds', {
                   backSeconds: LISTENING_CHOICES.backSeconds.toString(),
                 })}
                 onPress={() => {
@@ -250,7 +250,7 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
 
               <Button
                 tone="bare"
-                label={state.isPlaying ? say('common.pause') : say('common.play')}
+                label={state.isPlaying ? t('common.pause') : t('common.play')}
                 onPress={() => {
                   player.toggle();
                 }}
@@ -266,7 +266,7 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
 
               <Button
                 tone="bare"
-                label={say('common.onForwardSecondsSeconds', {
+                label={t('common.onForwardSecondsSeconds', {
                   forwardSeconds: LISTENING_CHOICES.forwardSeconds.toString(),
                 })}
                 onPress={() => {
@@ -281,9 +281,7 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
               <Button
                 tone="bare"
                 label={
-                  isSleeping
-                    ? say('phone.theListeningPlayer.sleepTimerOn2')
-                    : say('common.sleepTimer')
+                  isSleeping ? t('phone.theListeningPlayer.sleepTimerOn2') : t('common.sleepTimer')
                 }
                 isChosen={isSleeping}
                 onPress={() => {
@@ -303,9 +301,9 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
                 {[
                   isFaster ? `${state.speed.toString()}×` : null,
                   state.sleep.kind === 'endOfChapter'
-                    ? say('phone.theListeningPlayer.stopsAtTheEndOfThis')
+                    ? t('phone.theListeningPlayer.stopsAtTheEndOfThis')
                     : isSleeping
-                      ? say('phone.theListeningPlayer.sleepTimerOn')
+                      ? t('phone.theListeningPlayer.sleepTimerOn')
                       : null,
                 ]
                   .filter((part) => part !== null)

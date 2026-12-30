@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { FilterBar } from '@ValenceUI/FilterBar';
+import { FilterMenu } from '@ValenceLabs/core/components/FilterMenu/FilterMenu';
 import { RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
 import { RELEASE_TYPE_NAMES } from '@ValenceClient/requests/RELEASE_TYPE_NAMES';
 import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
@@ -14,9 +14,9 @@ import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
 import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { DiscographyRelease } from '@ValenceContracts/schemas/ArtistDiscography';
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
+import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
 import type { ArtistDiscographyProps } from './ArtistDiscography.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Whether a release passes the filters chosen: in the library or missing from it, and of the types
@@ -64,15 +64,15 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
   const shown = releases.filter((release) => isShown(release, chosen));
   const groups: FilterGroup[] = [
     {
-      name: say('common.inTheLibrary'),
+      name: t('common.inTheLibrary'),
       isSingle: true,
       options: [
-        { id: 'owned', label: say('common.inYourLibrary') },
-        { id: 'missing', label: say('client.requests.titleStatusNames.missing') },
+        { id: 'owned', label: t('common.inYourLibrary') },
+        { id: 'missing', label: t('client.requests.titleStatusNames.missing') },
       ],
     },
     {
-      name: say('common.kind'),
+      name: t('common.kind'),
       options: kinds.map((type) => ({ id: `type:${type}`, label: RELEASE_TYPE_NAMES[type].label })),
     },
   ];
@@ -133,12 +133,16 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
 
   return (
     <MusicShelf
-      heading={say('common.fullDiscography')}
+      heading={t('common.fullDiscography')}
       layout="grid"
       count={shown.length}
       action={
-        <FilterBar
-          label={say('screens.musicPage.artistDiscography.filterTheDiscography')}
+        <FilterMenu
+          label={t('screens.musicPage.artistDiscography.filterTheDiscography')}
+          showsWords
+          filtersLabel={t('common.filters')}
+          clearLabel={t('ui.filterMenu.clearFilters')}
+          countLabel={(count) => t('common.countFiltersOn', { count })}
           groups={groups}
           selected={chosen}
           onChange={setChosen}
@@ -172,7 +176,7 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
                   <CoverOrigin name={`album:${albumId}`}>{cover}</CoverOrigin>
                 )
               }
-              {...(albumId === null ? {} : { badge: say('common.inYourLibrary') })}
+              {...(albumId === null ? {} : { badge: t('common.inYourLibrary') })}
               {...(albumId === null
                 ? {
                     onPointingAt: () => {

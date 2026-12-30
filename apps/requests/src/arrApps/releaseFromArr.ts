@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
 import type { ArrRelease } from '@ValenceRequests/arrApps/schemas/ArrReleaseSchema';
 import type { Release } from '@ValenceContracts/schemas/Indexer';
@@ -51,7 +51,7 @@ const releaseFromArr = (
       quality: found.qualityWeight ?? 0,
       score: found.customFormatScore ?? 0,
       isRejected: found.rejected,
-      rejections: found.rejections.map((rejection) => sayVerbatim(rejection)),
+      rejections: found.rejections.map((rejection) => verbatimMessage(rejection)),
       reasons: [],
     },
   };

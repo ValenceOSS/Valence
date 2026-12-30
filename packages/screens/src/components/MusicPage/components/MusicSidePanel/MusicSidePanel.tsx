@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { setMusicPanel } from '@ValenceScreens/music/musicPanel';
 import { DevicesPanel } from '@ValenceScreens/components/MusicPage/components/DevicesPanel/DevicesPanel';
 import { ListeningPartyPanel } from '@ValenceScreens/components/MusicPage/components/ListeningPartyPanel/ListeningPartyPanel';
@@ -10,7 +9,7 @@ import { LyricsPanel } from '@ValenceScreens/components/MusicPage/components/Lyr
 import { QueuePanel } from '@ValenceScreens/components/MusicPage/components/QueuePanel/QueuePanel';
 import type { MusicPanel } from '@ValenceScreens/music/musicPanel';
 import type { MusicSidePanelProps } from './MusicSidePanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const OPEN_WIDTH = '22.5rem';
 
@@ -21,10 +20,10 @@ const MOVING = { duration: 0.32, ease: [0.32, 0.72, 0, 1] } as const;
 const STILL = { duration: 0 } as const;
 
 const TABS = [
-  { id: 'lyrics', label: say('common.lyrics') },
-  { id: 'queue', label: say('common.queue') },
-  { id: 'devices', label: say('common.playOnAnotherDevice') },
-  { id: 'party', label: say('common.listeningParty') },
+  { id: 'lyrics', label: t('common.lyrics') },
+  { id: 'queue', label: t('common.queue') },
+  { id: 'devices', label: t('common.playOnAnotherDevice') },
+  { id: 'party', label: t('common.listeningParty') },
 ] as const;
 
 /**
@@ -60,7 +59,7 @@ const MusicSidePanel = ({ panel }: MusicSidePanelProps) => {
 
   return (
     <motion.aside
-      aria-label={isOpen ? title : say('common.music')}
+      aria-label={isOpen ? title : t('common.music')}
       initial={false}
       animate={{ width: isOpen ? OPEN_WIDTH : FOLDED_WIDTH }}
       transition={isStill ? STILL : MOVING}
@@ -79,27 +78,25 @@ const MusicSidePanel = ({ panel }: MusicSidePanelProps) => {
           animate={{ opacity: isOpen ? 1 : 0 }}
           transition={isStill ? STILL : MOVING}
           inert={!isOpen}
-          className="absolute inset-y-0 start-2 flex w-[22rem] flex-col overflow-hidden rounded-[1.25rem] border border-[var(--surface-line)] bg-[var(--frame-panel)] shadow-[var(--shadow-raised)]"
+          className="absolute inset-y-0 start-2 flex w-[22rem] flex-col overflow-hidden rounded-panel border border-line bg-panel shadow-[var(--shadow-raise)]"
         >
           <div className="flex shrink-0 items-center justify-between gap-1 px-4 pt-3 pb-2">
             <h2 className="text-base font-semibold tracking-tight text-text">{title}</h2>
 
             <Button
               variant="ghost"
-              size="xs"
-              isIconOnly
-              label={say('screens.musicPage.closePANELTITLES', {
+              size="sm"
+              icon={XIcon}
+              label={t('screens.musicPage.closePANELTITLES', {
                 PANEL_TITLES: title.toLowerCase(),
               })}
               onClick={() => {
                 setMusicPanel(null);
               }}
-            >
-              <Icon of={XIcon} size={16} />
-            </Button>
+            />
           </div>
 
-          <div className="valence-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-6">
+          <div className="min-h-0 [scrollbar-width:thin] flex-1 overflow-y-auto overscroll-contain px-3 pb-6">
             {shown === 'queue' ? (
               <QueuePanel />
             ) : shown === 'lyrics' ? (

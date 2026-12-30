@@ -4,7 +4,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheServer } from '@ValenceMobile/hooks/useTheServer';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   note: {
@@ -44,16 +44,16 @@ const TheServerIsAway = () => {
         <View style={styles.words}>
           <Words size="small">
             {address === null
-              ? say('common.cantReachYourServer')
-              : say('common.cantReachAddress', { address })}
+              ? t('common.cantReachYourServer')
+              : t('common.cantReachAddress', { address })}
           </Words>
           <Words size="small" tone="muted">
-            {say('phone.theServerIsAway.tryingAgainEveryFewSeconds')}
+            {t('phone.theServerIsAway.tryingAgainEveryFewSeconds')}
           </Words>
         </View>
 
         <Button tone="quiet" onPress={tryNow}>
-          {say('phone.theServerIsAway.tryNow')}
+          {t('phone.theServerIsAway.tryNow')}
         </Button>
       </View>
     </View>

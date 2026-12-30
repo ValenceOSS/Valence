@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it, vi } from 'vitest';
 import { createJobHealthWatch } from './createJobHealthWatch';
 
@@ -6,7 +6,7 @@ const finished = (kind: string, reason: string | null) => ({
   kind,
   jobId: 'job',
   subject: null,
-  reason: reason === null ? null : sayVerbatim(reason),
+  reason: reason === null ? null : verbatimMessage(reason),
   wasStopped: false,
 });
 

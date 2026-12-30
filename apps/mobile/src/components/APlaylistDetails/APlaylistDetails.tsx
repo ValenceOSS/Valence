@@ -7,7 +7,7 @@ import { TextField } from '@ValenceMobile/components/TextField/TextField';
 import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import type { APlaylistDetailsProps } from './APlaylistDetails.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   ordered: { alignItems: 'center', flexDirection: 'row', gap: 12 },
@@ -45,7 +45,7 @@ const APlaylistDetails = ({ isOpen, editing, onClose, onDone }: APlaylistDetails
     const called = name.trim();
 
     if (called === '') {
-      setProblem(say('common.aPlaylistNeedsAName'));
+      setProblem(t('common.aPlaylistNeedsAName'));
 
       return;
     }
@@ -64,7 +64,7 @@ const APlaylistDetails = ({ isOpen, editing, onClose, onDone }: APlaylistDetails
       setIsSaving(false);
 
       if (made === null) {
-        setProblem(say('common.thatPlaylistCouldNotBeMade'));
+        setProblem(t('common.thatPlaylistCouldNotBeMade'));
 
         return;
       }
@@ -83,7 +83,7 @@ const APlaylistDetails = ({ isOpen, editing, onClose, onDone }: APlaylistDetails
     setIsSaving(false);
 
     if (!isSaved) {
-      setProblem(say('common.thatCouldNotBeSaved'));
+      setProblem(t('common.thatCouldNotBeSaved'));
 
       return;
     }
@@ -94,32 +94,32 @@ const APlaylistDetails = ({ isOpen, editing, onClose, onDone }: APlaylistDetails
   return (
     <ASheet
       isOpen={isOpen}
-      title={editing === null ? say('common.newPlaylist') : say('common.editPlaylist')}
-      closeLabel={say('common.cancel')}
+      title={editing === null ? t('common.newPlaylist') : t('common.editPlaylist')}
+      closeLabel={t('common.cancel')}
       onClose={onClose}
     >
       <TextField
-        label={say('common.name')}
+        label={t('common.name')}
         value={name}
         onValueChange={setName}
-        placeholder={say('common.name')}
+        placeholder={t('common.name')}
       />
       <TextField
-        label={say('common.description')}
+        label={t('common.description')}
         value={description}
         onValueChange={setDescription}
-        placeholder={say('common.description')}
+        placeholder={t('common.description')}
       />
 
       {editing?.isSmart === true ? null : (
         <View style={styles.ordered}>
           <View style={styles.orderedWords}>
-            <Words>{say('common.theOrderMatters')}</Words>
+            <Words>{t('common.theOrderMatters')}</Words>
             <Words size="small" tone="muted">
-              {say('common.forChaptersASeriesInRelease')}
+              {t('common.forChaptersASeriesInRelease')}
             </Words>
           </View>
-          <Toggle label={say('common.theOrderMatters')} isOn={isOrdered} onToggle={setIsOrdered} />
+          <Toggle label={t('common.theOrderMatters')} isOn={isOrdered} onToggle={setIsOrdered} />
         </View>
       )}
 
@@ -131,7 +131,7 @@ const APlaylistDetails = ({ isOpen, editing, onClose, onDone }: APlaylistDetails
           void save();
         }}
       >
-        {editing === null ? say('common.create') : say('common.save')}
+        {editing === null ? t('common.create') : t('common.save')}
       </Button>
     </ASheet>
   );

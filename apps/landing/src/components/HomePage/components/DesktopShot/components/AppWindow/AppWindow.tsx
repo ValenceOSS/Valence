@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { pageScrollerContext } from '@ValenceUI/pageScrollerContext';
+import { pageScrollerContext as labsPageScroller } from '@ValenceLabs/core/functions/pageScrollerContext';
 import { AppShell } from '@ValenceScreens/components/AppShell/AppShell';
 import { FITTED_SECTIONS } from '@ValenceScreens/components/ValenceShell/FITTED_SECTIONS';
 import { ShellMood } from '@ValenceScreens/components/ValenceShell/components/ShellMood/ShellMood';
@@ -76,25 +77,27 @@ const AppWindow = ({ here, children }: AppWindowProps) => {
           }}
         >
           <pageScrollerContext.Provider value={frame}>
-            <ShowcaseScope seed={seedTheFrame}>
-              <AppShell
-                section={here}
-                isFitted={FITTED_SECTIONS.has(here)}
-                onSectionChange={ignore}
-                isAccountOpen={false}
-                onOpenAccount={ignore}
-                onOpenAdmin={ignore}
-                isDownloadsOpen={false}
-                onOpenDownloads={ignore}
-                isSearchOpen={false}
-                onOpenSearch={ignore}
-                accountName="Marques"
-                mayRequest
-                background={<ShellMood section={here} />}
-              >
-                {children}
-              </AppShell>
-            </ShowcaseScope>
+            <labsPageScroller.Provider value={frame}>
+              <ShowcaseScope seed={seedTheFrame}>
+                <AppShell
+                  section={here}
+                  isFitted={FITTED_SECTIONS.has(here)}
+                  onSectionChange={ignore}
+                  isAccountOpen={false}
+                  onOpenAccount={ignore}
+                  onOpenAdmin={ignore}
+                  isDownloadsOpen={false}
+                  onOpenDownloads={ignore}
+                  isSearchOpen={false}
+                  onOpenSearch={ignore}
+                  accountName="Marques"
+                  mayRequest
+                  background={<ShellMood section={here} />}
+                >
+                  {children}
+                </AppShell>
+              </ShowcaseScope>
+            </labsPageScroller.Provider>
           </pageScrollerContext.Provider>
         </div>
       </div>

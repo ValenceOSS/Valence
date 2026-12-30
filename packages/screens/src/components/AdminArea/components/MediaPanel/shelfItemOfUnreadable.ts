@@ -1,6 +1,6 @@
 import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 import { pathInLibrary } from '@ValenceScreens/components/AdminArea/pathInLibrary';
 import { folderOfUnreadable } from './folderOfUnreadable';
 import { nameOfUnreadable } from './nameOfUnreadable';
@@ -24,8 +24,8 @@ const shelfItemOfUnreadable = (
   id: `unreadable:${file.path}`,
   name: nameOfUnreadable(file, libraryPath),
   year: null,
-  detail: say('screens.adminArea.mediaPanel.notInTheLibraryReason', {
-    reason: sayAgain(file.reason),
+  detail: t('screens.adminArea.mediaPanel.notInTheLibraryReason', {
+    reason: translateMessage(file.reason),
   }),
   cover: null,
   isSquare,

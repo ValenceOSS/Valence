@@ -45,9 +45,8 @@ import { whereFrom } from '@ValenceClient/linking/whereFrom';
 import { usePreferredCopy } from '@ValenceClient/linking/usePreferredCopy';
 import { whichCopyToPlay } from '@ValenceClient/linking/whichCopyToPlay';
 import type { FilmPageProps } from './FilmPage.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { LikeThisShelf } from '@ValenceTv/components/LikeThisShelf/LikeThisShelf';
-import { sayCount } from '@ValenceI18n/sayCount';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const STARRING = 4;
@@ -98,7 +97,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
         {detail.isPending ? (
           <ActivityIndicator size="large" color={tokens.colours.text} />
         ) : (
-          <Text style={styles.problem}>{say('tv.filmPage.thisFilmCouldNotBeFound')}</Text>
+          <Text style={styles.problem}>{t('tv.filmPage.thisFilmCouldNotBeFound')}</Text>
         )}
       </View>
     );
@@ -148,7 +147,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
       tagline={film.metadata.tagline}
       overview={film.metadata.overview}
       credits={
-        starring.length === 0 ? [] : [say('common.starringValue', { value: starring.join(', ') })]
+        starring.length === 0 ? [] : [t('common.starringValue', { value: starring.join(', ') })]
       }
       below={
         <>
@@ -166,8 +165,8 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
       <ActionRow
         label={
           resume === null
-            ? say('common.play')
-            : say('common.resumeFromResume', { resume: formatDuration(resume) })
+            ? t('common.play')
+            : t('common.resumeFromResume', { resume: formatDuration(resume) })
         }
         icon={Play}
         hasPreferredFocus
@@ -181,7 +180,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
 
       {resume === null ? null : (
         <ActionRow
-          label={say('tv.filmPage.playFromTheBeginning')}
+          label={t('tv.filmPage.playFromTheBeginning')}
           icon={RotateCcw}
           onPress={() => {
             onPlay(summary, 0);
@@ -191,8 +190,8 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
 
       {versions.length === 0 ? null : (
         <ActionRow
-          label={say('common.whichVersionToPlay')}
-          detail={offered.find((one) => one.id === summary.id)?.label ?? say('common.original')}
+          label={t('common.whichVersionToPlay')}
+          detail={offered.find((one) => one.id === summary.id)?.label ?? t('common.original')}
           icon={ChevronsUpDown}
           onPress={() => {
             setPanel('version');
@@ -202,7 +201,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
 
       {trailer === null ? null : (
         <ActionRow
-          label={say('common.trailer')}
+          label={t('common.trailer')}
           icon={SquarePlay}
           onPress={() => {
             onPlay(trailer, 0);
@@ -211,7 +210,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
       )}
 
       <ActionRow
-        label={say('phone.aTitle.favourite')}
+        label={t('phone.aTitle.favourite')}
         icon={favourites.isKept(film.id) ? HeartFilled : Heart}
         onPress={() => {
           favourites.toggle(film.id);
@@ -220,7 +219,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
 
       <ActionRow
         label={
-          watched?.isFinished === true ? say('common.markAsUnwatched') : say('common.markAsWatched')
+          watched?.isFinished === true ? t('common.markAsUnwatched') : t('common.markAsWatched')
         }
         icon={CircleCheck}
         onPress={() => {
@@ -230,8 +229,8 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
 
       {isKids ? null : (
         <ActionRow
-          label={stars === null ? say('tv.rating.rateIt') : say('common.yourRating')}
-          {...(stars === null ? {} : { detail: sayCount('common.count.stars', stars) })}
+          label={stars === null ? t('tv.rating.rateIt') : t('common.yourRating')}
+          {...(stars === null ? {} : { detail: t('common.count.stars', { count: stars }) })}
           icon={Star}
           onPress={() => {
             setPanel('rating');
@@ -241,7 +240,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
 
       {mayChangeSettings ? (
         <ActionRow
-          label={say('common.hide')}
+          label={t('common.hide')}
           icon={EyeOff}
           onPress={() => {
             hiding.ask(summariseDetail(film));
@@ -268,7 +267,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
 
       {panel === 'version' ? (
         <ChoicePanel
-          title={say('common.whichVersionToPlay')}
+          title={t('common.whichVersionToPlay')}
           choices={offered.map((one) => ({ ...one, isCurrent: one.id === summary.id }))}
           onChoose={(id) => {
             setChosenVersion(id);

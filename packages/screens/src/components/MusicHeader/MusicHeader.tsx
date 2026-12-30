@@ -1,6 +1,8 @@
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { revealTransition, revealVariants, staggerVariants } from '@ValenceUI/animations/reveal';
-import { cn } from '@ValenceUI/cn';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
+import { staggerVariants } from '@ValenceLabs/core/animations/staggerVariants';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { MusicBackdrop } from '@ValenceScreens/components/MusicBackdrop/MusicBackdrop';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import type { MusicHeaderProps } from './MusicHeader.types';
@@ -10,7 +12,7 @@ const SQUARES_ON_ARTWORK = [
   '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:items-center [&_:is(button,label):not([data-music-play],[data-music-play]_*)]:justify-center',
   '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:rounded-[0.875rem] [&_:is(button,label):not([data-music-play],[data-music-play]_*)]:text-[var(--on-page-control)]',
   '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:bg-[color-mix(in_oklab,var(--title-tint,var(--page-control))_var(--page-control-tint-share),var(--page-control))]',
-  '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:hover-hover:hover:bg-[var(--page-control-hover)]',
+  '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:pointer-fine:hover:bg-[var(--page-control-hover)]',
   '[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:active:scale-[0.96]',
   'md:[&_[data-music-play]]:me-auto md:[&_[data-music-play]]:w-[21rem]',
 ].join(' ');
@@ -85,7 +87,7 @@ const MusicHeader = ({
             <motion.div
               variants={rises}
               transition={moves}
-              className="hidden w-40 shrink-0 shadow-[var(--shadow-raised)] sm:block lg:w-52"
+              className="hidden w-40 shrink-0 shadow-[var(--shadow-raise)] sm:block lg:w-52"
             >
               {artwork}
             </motion.div>

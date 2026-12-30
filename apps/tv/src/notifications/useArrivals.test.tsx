@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { useArrivals } from '@ValenceTv/notifications/useArrivals';
@@ -22,8 +22,8 @@ jest.mock('@ValenceClient/notifications/fetchNotifications', () => ({
 const aNotice = (id: string, overrides: Partial<Notification> = {}): Notification => ({
   id,
   event: 'requests.available',
-  title: sayVerbatim('Dune is here'),
-  body: sayVerbatim('Ready to watch'),
+  title: verbatimMessage('Dune is here'),
+  body: verbatimMessage('Ready to watch'),
   link: '/?item=dune',
   picture: null,
   createdAt: '2026-09-23T00:00:00.000Z',

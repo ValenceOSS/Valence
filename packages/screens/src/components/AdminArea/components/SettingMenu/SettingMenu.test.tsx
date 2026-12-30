@@ -15,12 +15,18 @@ describe('SettingMenu', () => {
 
     render(<SettingMenu label="Age ratings" value="GB" options={OPTIONS} onSelect={onSelect} />);
 
-    expect(screen.getByRole('button', { name: /Age ratings/ })).toHaveTextContent('United Kingdom');
+    expect(screen.getByRole('combobox', { name: /Age ratings/ })).toHaveTextContent(
+      'United Kingdom',
+    );
 
-    await user.click(screen.getByRole('button', { name: /Age ratings/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'United States' }));
+    await user.click(screen.getByRole('combobox', { name: /Age ratings/ }));
+    await user.click(await screen.findByRole('option', { name: 'United States' }));
 
     expect(onSelect).toHaveBeenCalledWith('US');
+  });
+
+  it('sets a display name so devtools can identify it', () => {
+    expect(SettingMenu.displayName).toBe('SettingMenu');
   });
 
   it('falls back to the words it is given where the value is none of the options', () => {
@@ -34,6 +40,6 @@ describe('SettingMenu', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: /Hardware/ })).toHaveTextContent('Automatic');
+    expect(screen.getByRole('combobox', { name: /Hardware/ })).toHaveTextContent('Automatic');
   });
 });

@@ -21,7 +21,7 @@ import {
 import { checkEmbed } from '@ValenceServer/live/checkEmbed';
 import { isKeptFromAdultChannels } from '@ValenceServer/live/isKeptFromAdultChannels';
 import { LiveWatchAskSchema } from '@ValenceContracts/schemas/LiveTv';
-import { sayingCount } from '@ValenceI18n/sayingCount';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { createPublicOnlyFetch } from '@ValenceServer/live/createPublicOnlyFetch';
 import { probeStream } from '@ValenceServer/live/probeStream';
 import { UPLOADED_LOGO } from '@ValenceServer/live/UPLOADED_LOGO';
@@ -212,7 +212,7 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if (roomFor !== null && joined !== null && joined.others >= roomFor) {
-      return refuseWith(sayingCount('error.live.count.allStreamsAreInUse', roomFor));
+      return refuseWith(toMessage('error.live.count.allStreamsAreInUse', { count: roomFor }));
     }
 
     const { routes } = liveTv;
@@ -289,7 +289,7 @@ const serveLiveTv = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if (roomFor !== null && joined !== null && joined.others >= roomFor) {
-      return refuseWith(sayingCount('error.live.count.allStreamsAreInUse', roomFor));
+      return refuseWith(toMessage('error.live.count.allStreamsAreInUse', { count: roomFor }));
     }
 
     const manifestUrl = (await liveTv?.startTranscoded?.(recording, null, true)) ?? null;

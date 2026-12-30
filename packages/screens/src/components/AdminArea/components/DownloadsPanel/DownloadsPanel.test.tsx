@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -397,7 +397,7 @@ describe('DownloadsPanel', () => {
     testDownloadClient.mockResolvedValueOnce({
       value: {
         isWorking: false,
-        problem: sayVerbatim('refused the password'),
+        problem: verbatimMessage('refused the password'),
         problemCode: null,
         version: null,
       },

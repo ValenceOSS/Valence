@@ -7,7 +7,7 @@ import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
 import { useSavedSetting } from '@ValenceScreens/admin/useSavedSetting';
 import { ReleaseTypeChooser } from '@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
 import type { ArtistRequestsCardProps } from './ArtistRequestsCard.types';
 
@@ -24,8 +24,8 @@ const ArtistRequestsCard = ({ overview }: ArtistRequestsCardProps) => {
     overview?.settings.requestReleaseTypes ?? DEFAULT_RELEASE_TYPES,
     saveRequestReleaseTypes,
     {
-      done: say('screens.adminArea.settingsPanel.releaseTypesSaved'),
-      failed: say('screens.adminArea.settingsPanel.theReleaseTypesCouldNotBe'),
+      done: t('screens.adminArea.settingsPanel.releaseTypesSaved'),
+      failed: t('screens.adminArea.settingsPanel.theReleaseTypesCouldNotBe'),
       onSaved: () => {
         void cache.invalidateQueries({ queryKey: adminQueries.overview().queryKey });
       },
@@ -33,11 +33,11 @@ const ArtistRequestsCard = ({ overview }: ArtistRequestsCardProps) => {
   );
 
   return (
-    <PanelCard title={say('screens.adminArea.artistRequestsCard.artistRequests')} isFlush>
+    <PanelCard title={t('screens.adminArea.artistRequestsCard.artistRequests')} isFlush>
       <SettingList isInset>
         <SettingRow
-          title={say('screens.adminArea.artistRequestsCard.artistReleases')}
-          description={say('screens.adminArea.artistRequestsCard.artistReleasesDetail')}
+          title={t('screens.adminArea.artistRequestsCard.artistReleases')}
+          description={t('screens.adminArea.artistRequestsCard.artistReleasesDetail')}
         >
           <div className="w-72 max-w-full">
             <ReleaseTypeChooser

@@ -1,4 +1,8 @@
+import { searchCopyOf } from '@ValenceServer/db/mysql/searchCopyOf';
+import { namesWithin } from '@ValenceServer/db/mysql/namesWithin';
+import { searchCopy } from '@ValenceDatabase/mysql/columns/searchCopy';
 import { MUSIC_PLAYED_FROM_KINDS } from '@ValenceContracts/schemas/MusicPlayedFrom';
+import type { ProfileLook } from '@ValenceContracts/schemas/ProfileLook';
 import { HIGHER_PROFILE_ASKS } from '@ValenceContracts/schemas/HigherProfileAsks';
 import { ARTIST_SEPARATORS } from '@ValenceContracts/schemas/ArtistSeparators';
 import { COVER_SHAPES } from '@ValenceContracts/schemas/CoverShape';
@@ -22,7 +26,7 @@ import {
 } from 'drizzle-orm/mysql-core';
 import type { HeldAppearances, HeldSongs } from '@ValenceServer/onScreen/HeldOnScreen';
 import type { AnyMySqlColumn } from 'drizzle-orm/mysql-core';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
 import type { XtreamSettings } from '@ValenceServer/live/XtreamSettings';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
@@ -250,6 +254,7 @@ const viewerProfile = mysqlTable(
     avatarSeed: mediumtext('avatarSeed'),
     photoPath: mediumtext('photoPath'),
     avatarLook: jsonColumn('avatarLook').$type<Avatar>(),
+    profileLook: jsonColumn('profileLook').$type<ProfileLook>(),
     askStillWatchingAfter: int('askStillWatchingAfter').notNull().default(4),
     showsWhatIamWatching: boolean('showsWhatIamWatching').notNull().default(false),
     discordPresence: jsonColumn('discordPresence').$type<DiscordPresence>(),
@@ -622,7 +627,7 @@ const preparedDownload = mysqlTable(
     bytesPerSecond: bigint('bytesPerSecond', { mode: 'number' }),
     secondsLeft: int('secondsLeft'),
     sizeBytes: bigint('sizeBytes', { mode: 'number' }),
-    failure: jsonColumn('failure').$type<Said>(),
+    failure: jsonColumn('failure').$type<Message>(),
     askedFromClientId: mediumtext('askedFromClientId'),
     askedAt: momentNow('askedAt').notNull(),
     readyAt: moment('readyAt'),
@@ -766,7 +771,7 @@ const jobRun = mysqlTable(
     startedAt: moment('startedAt'),
     finishedAt: moment('finishedAt'),
     progress: jsonColumn('progress'),
-    errorMessage: jsonColumn('errorMessage').$type<Said>(),
+    errorMessage: jsonColumn('errorMessage').$type<Message>(),
     createdAt: momentNow('createdAt').notNull(),
   },
   (table) => [
@@ -783,7 +788,7 @@ const jobRunIssue = mysqlTable(
       .notNull()
       .references(() => jobRun.id, { onDelete: 'cascade' }),
     path: mediumtext('path').notNull(),
-    reason: jsonColumn('reason').$type<Said>().notNull(),
+    reason: jsonColumn('reason').$type<Message>().notNull(),
     atMs: bigint('atMs', { mode: 'number' }).notNull(),
   },
   (table) => [index('job_run_issue_run_idx').on(table.jobRunId)],
@@ -1120,6 +1125,7 @@ const series = mysqlTable(
     key: varchar('key', { length: 4096 }).notNull(),
     keyHash: hashOf('keyHash', 'key'),
     title: mediumtext('title').notNull(),
+    searchTitle: searchCopy('searchTitle', searchCopyOf(sql`${sql.identifier('title')}`)),
     externalId: mediumtext('externalId'),
     anilistId: int('anilistId'),
     malId: int('malId'),
@@ -1161,6 +1167,7 @@ const mediaItem = mysqlTable(
     path: varchar('path', { length: 4096 }).notNull(),
     pathHash: hashOf('pathHash', 'path'),
     title: varchar('title', { length: 768 }).notNull(),
+    searchTitle: searchCopy('searchTitle', searchCopyOf(sql`${sql.identifier('title')}`)),
     sortTitle: varchar('sortTitle', { length: 768 }),
     originalTitle: mediumtext('originalTitle'),
     year: int('year'),
@@ -1187,6 +1194,8 @@ const mediaItem = mysqlTable(
     audioStreams: jsonColumn('audioStreams').notNull(),
     subtitleStreams: jsonColumn('subtitleStreams').notNull(),
     chapters: jsonColumn('chapters'),
+    foundChapters: jsonColumn('foundChapters'),
+    chapterEdits: jsonColumn('chapterEdits'),
     parentId: identifier('parentId').references((): AnyMySqlColumn => mediaItem.id, {
       onDelete: 'cascade',
     }),
@@ -1207,6 +1216,10 @@ const mediaItem = mysqlTable(
     rottenTomatoes: int('rottenTomatoes'),
     seriesId: identifier('seriesId').references(() => series.id, { onDelete: 'set null' }),
     seriesTitle: varchar('seriesTitle', { length: 512 }),
+    searchSeriesTitle: searchCopy(
+      'searchSeriesTitle',
+      searchCopyOf(sql`${sql.identifier('seriesTitle')}`),
+    ),
     seriesSortTitle: varchar('seriesSortTitle', { length: 512 }),
     certifications: jsonColumn('certifications'),
     contentAdvice: jsonColumn('contentAdvice'),
@@ -1221,6 +1234,14 @@ const mediaItem = mysqlTable(
     studios: jsonColumn('studios'),
     networks: jsonColumn('networks'),
     castMembers: jsonColumn('castMembers'),
+    searchDetails: searchCopy(
+      'searchDetails',
+      searchCopyOf(sql`${sql.identifier('overview')}`, sql`${sql.identifier('tagline')}`),
+    ),
+    searchCast: searchCopy(
+      'searchCast',
+      searchCopyOf(namesWithin(sql`${sql.identifier('castMembers')}`)),
+    ),
     rating: float('rating'),
     posterUrl: mediumtext('posterUrl'),
     backdropUrl: mediumtext('backdropUrl'),
@@ -1362,7 +1383,7 @@ const reencodeRequest = mysqlTable(
     producedBytes: bigint('producedBytes', { mode: 'number' }),
     progress: int('progress').notNull().default(0),
     bytesPerSecond: bigint('bytesPerSecond', { mode: 'number' }),
-    failure: jsonColumn('failure').$type<Said>(),
+    failure: jsonColumn('failure').$type<Message>(),
     askedBy: mediumtext('askedBy'),
     askedAt: momentNow('askedAt').notNull(),
     startedAt: moment('startedAt'),
@@ -1397,7 +1418,7 @@ const preTranscodeRefusal = mysqlTable(
       .references(() => mediaItem.id, { onDelete: 'cascade' }),
     target: varchar('target', { length: 191 }).notNull(),
     code: varchar('code', { length: 64 }).notNull(),
-    detail: jsonColumn('detail').$type<Said>().notNull(),
+    detail: jsonColumn('detail').$type<Message>().notNull(),
     refusedAt: momentNow('refusedAt').notNull(),
   },
   (table) => [primaryKey({ columns: [table.mediaItemId, table.target] })],
@@ -1413,6 +1434,7 @@ const book = mysqlTable(
     path: varchar('path', { length: 4096 }).notNull(),
     pathHash: hashOf('pathHash', 'path'),
     title: varchar('title', { length: 768 }).notNull(),
+    searchTitle: searchCopy('searchTitle', searchCopyOf(sql`${sql.identifier('title')}`)),
     layout: mediumtext('layout').notNull(),
     direction: mediumtext('direction').notNull(),
     year: int('year'),
@@ -1430,6 +1452,8 @@ const book = mysqlTable(
     language: varchar('language', { length: 64 }),
     keptFields: jsonColumn('keptFields'),
     matchedChapters: jsonColumn('matchedChapters'),
+    foundChapters: jsonColumn('foundChapters'),
+    chapterEdits: jsonColumn('chapterEdits'),
     matchState: varchar('matchState', { length: 16, enum: AUDIOBOOK_MATCH_STATES }),
     isAbridged: boolean('isAbridged'),
     isCorrected: boolean('isCorrected').notNull().default(false),
@@ -1572,6 +1596,7 @@ const musicArtist = mysqlTable(
       .notNull()
       .references(() => library.id, { onDelete: 'cascade' }),
     name: mediumtext('name').notNull(),
+    searchName: searchCopy('searchName', searchCopyOf(sql`${sql.identifier('name')}`)),
     nameKey: varchar('nameKey', { length: 512 }).notNull(),
     sortName: varchar('sortName', { length: 512 }).notNull(),
     musicbrainzId: mediumtext('musicbrainzId'),
@@ -1619,6 +1644,7 @@ const musicAlbum = mysqlTable(
       .notNull()
       .references(() => musicArtist.id, { onDelete: 'cascade' }),
     title: mediumtext('title').notNull(),
+    searchTitle: searchCopy('searchTitle', searchCopyOf(sql`${sql.identifier('title')}`)),
     titleKey: varchar('titleKey', { length: 512 }).notNull(),
     year: int('year'),
     genres: jsonColumn('genres'),
@@ -2163,8 +2189,8 @@ const notification = mysqlTable(
       .references(() => user.id, { onDelete: 'cascade' }),
     profileId: identifier('profileId').references(() => viewerProfile.id, { onDelete: 'cascade' }),
     event: mediumtext('event').notNull(),
-    title: jsonColumn('title').$type<Said>().notNull(),
-    body: jsonColumn('body').$type<Said>().notNull(),
+    title: jsonColumn('title').$type<Message>().notNull(),
+    body: jsonColumn('body').$type<Message>().notNull(),
     link: mediumtext('link'),
     picture: jsonColumn('picture').$type<NotificationPicture>(),
     createdAt: momentNow('createdAt').notNull(),
@@ -2315,7 +2341,7 @@ const pluginInstallation = mysqlTable('plugin_installation', {
   installedBy: identifier('installedBy').references(() => user.id, { onDelete: 'set null' }),
   installedAt: momentNow('installedAt').notNull(),
   updatedAt: momentNow('updatedAt').notNull(),
-  problem: jsonColumn('problem').$type<Said>(),
+  problem: jsonColumn('problem').$type<Message>(),
 });
 
 const pluginStorage = mysqlTable(
@@ -2460,6 +2486,20 @@ const pluginHomeRow = mysqlTable(
   (table) => [primaryKey({ columns: [table.pluginId, table.profileId, table.rowId] })],
 );
 
+const pluginKeptFromChild = mysqlTable(
+  'plugin_kept_from_child',
+  {
+    pluginId: identifier('pluginId')
+      .notNull()
+      .references(() => pluginInstallation.id, { onDelete: 'cascade' }),
+    profileId: identifier('profileId')
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: 'cascade' }),
+    turnedOffAt: momentNow('turnedOffAt').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.pluginId, table.profileId] })],
+);
+
 const collection = mysqlTable(
   'collection',
   {
@@ -2527,7 +2567,7 @@ const emailSend = mysqlTable(
     recipient: mediumtext('recipient').notNull(),
     idempotencyKey: varchar('idempotencyKey', { length: 255 }).notNull().unique(),
     state: varchar('state', { length: 16 }).notNull(),
-    failure: jsonColumn('failure').$type<Said>(),
+    failure: jsonColumn('failure').$type<Message>(),
     createdAt: momentNow('createdAt').notNull(),
   },
   (table) => [
@@ -2571,7 +2611,7 @@ const importRun = mysqlTable(
       .$defaultFn(() => ({})),
     cursor: jsonColumn('cursor'),
     report: jsonColumn('report'),
-    failure: jsonColumn('failure').$type<Said>(),
+    failure: jsonColumn('failure').$type<Message>(),
     jobId: identifier('jobId'),
     createdAt: momentNow('createdAt').notNull(),
     startedAt: moment('startedAt'),
@@ -2631,7 +2671,7 @@ const liveSource = mysqlTable('live_source', {
   playlist: longtext('playlist'),
   channelCount: int('channelCount').notNull().default(0),
   refreshedAt: moment('refreshedAt'),
-  problem: jsonColumn('problem').$type<Said>(),
+  problem: jsonColumn('problem').$type<Message>(),
   xtream: jsonColumn('xtream').$type<XtreamSettings>(),
   createdAt: momentNow('createdAt').notNull(),
 });
@@ -2828,6 +2868,7 @@ export {
   pluginCredential,
   pluginProfile,
   pluginHomeRow,
+  pluginKeptFromChild,
   pluginSecret,
   accountActivity,
   watchHistory,

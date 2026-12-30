@@ -13,8 +13,7 @@ import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
 import { isPlayingFrom } from '@ValenceScreens/music/isPlayingFrom';
 import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
 import type { PlaylistShelfProps } from './PlaylistShelf.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The line under a playlist's name: whose it is where it is somebody else's, and how much is in it,
@@ -28,9 +27,9 @@ const describePlaylist = (playlist: PlaylistSummary): string =>
     playlist.isMine
       ? null
       : playlist.owner === null
-        ? say('screens.playlistShelf.byARemovedProfile')
-        : say('screens.playlistShelf.byOwner', { owner: playlist.owner.name }),
-    sayCount('common.count.items', playlist.entryCount + playlist.missingCount),
+        ? t('screens.playlistShelf.byARemovedProfile')
+        : t('screens.playlistShelf.byOwner', { owner: playlist.owner.name }),
+    t('common.count.items', { count: playlist.entryCount + playlist.missingCount }),
   ]
     .filter((part) => part !== null)
     .join(' · ');
@@ -42,7 +41,7 @@ const describePlaylist = (playlist: PlaylistSummary): string =>
  * @param about - One line under the heading saying what the shelf holds and why.
  * @param heading - What the playlists are.
  * @param playlists - The playlists.
- * @param layout - A rail to page through, or a grid that wraps, for a page that is only this.
+ * @param layout - A rail to page through, a grid that wraps, or a grid that is the whole page.
  * @param action - Anything to do with the whole shelf, beside its heading.
  * @param leading - A tile to put before the playlists, such as somebody's liked songs.
  * @param folders - Folders of playlists to put before them, each opening its own page.
@@ -82,7 +81,7 @@ const PlaylistShelf = ({
           tile: (
             <MusicTile
               title={folder.name}
-              detail={sayCount('common.count.playlists', count)}
+              detail={t('common.count.playlists', { count })}
               artwork={
                 <PlaylistCover
                   name={folder.name}

@@ -7,7 +7,7 @@ import { SOURCE_TROUBLE_RESPONSE } from './SOURCE_TROUBLE_RESPONSE';
 import { StreamLimitSchema } from '@ValenceContracts/schemas/StreamLimit';
 import { HardwareSchema } from '@ValenceContracts/schemas/Hardware';
 import { RecentViewingListSchema } from '@ValenceContracts/schemas/RecentViewing';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { DeviceIdentityWireSchema } from '@ValenceContracts/schemas/DeviceIdentity';
 import { createRoute, z } from '@hono/zod-openapi';
 import { HiddenAlertsSchema } from '@ValenceContracts/schemas/AdminAlert';
@@ -76,6 +76,7 @@ const AdminSettingsSchema = z
     hasAudioDbKey: z.boolean(),
     hasOmdbKey: z.boolean(),
     hasFanartKey: z.boolean().optional(),
+    hasKlipyKey: z.boolean().optional(),
     hasLastFmKey: z.boolean().optional(),
     musicBrainz: MusicBrainzServerSchema.optional(),
     musicBrainzIsReachable: z.boolean().nullable().optional(),
@@ -168,10 +169,10 @@ const AdminOverviewSchema = z
         stalled: z.array(
           z.object({
             kind: z.string(),
-            label: SaidSchema,
+            label: MessageSchema,
             failures: z.number().int().positive(),
             everSucceeded: z.boolean(),
-            reason: SaidSchema,
+            reason: MessageSchema,
           }),
         ),
       })
@@ -193,6 +194,7 @@ const AdminSettingsRequestSchema = z
     audioDbKey: z.string().optional(),
     omdbKey: z.string().optional(),
     fanartKey: z.string().optional(),
+    klipyKey: z.string().optional(),
     lastFmKey: z.string().optional(),
     musicBrainz: MusicBrainzServerChangeSchema.optional(),
     youTubeKey: z.string().optional(),
@@ -290,8 +292,8 @@ const AdminSessionSchema = z
     guestOf: z.string().nullable(),
     fromServer: z.string().nullable(),
     deviceLabel: z.string(),
-    device: SaidSchema,
-    client: SaidSchema.nullable(),
+    device: MessageSchema,
+    client: MessageSchema.nullable(),
     identity: DeviceIdentityWireSchema.nullable(),
     userAgent: z.string().nullable(),
     connectedAt: z.number(),
@@ -482,9 +484,9 @@ const adminSettingsRoute = createRoute({
 const AdminJobDefinitionSchema = z
   .object({
     kind: z.string(),
-    label: SaidSchema,
+    label: MessageSchema,
     group: JobGroupSchema,
-    description: SaidSchema,
+    description: MessageSchema,
     needsLibrary: z.boolean(),
     destructive: z.boolean(),
     takesParts: z.boolean(),

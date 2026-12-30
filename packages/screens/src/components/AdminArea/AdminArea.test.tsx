@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import userEvent from '@testing-library/user-event';
@@ -11,8 +11,9 @@ import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
 import { ADMIN_NOTICES } from '@ValenceScreens/components/AdminPage/ADMIN_NOTICES';
 import type { Connect, Handlers } from '@ValenceClient/realtime/createRealtimeClient';
 import { useState } from 'react';
-import { TabRow } from '@ValenceUI/TabRow';
-import { Tabs } from '@ValenceUI/Tabs';
+import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
+import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
+import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
 import { ADMIN_PANELS, ADMIN_SECTIONS } from './adminSections';
 import { AdminArea } from './AdminArea';
 import type { AdminAreaProps } from './AdminArea.types';
@@ -261,7 +262,7 @@ type FakeSession = {
 
 const planReason: Reason = {
   code: 'ClientSupportsSource',
-  detail: sayVerbatim('Client declares support'),
+  detail: verbatimMessage('Client declares support'),
 };
 
 const FAKE_PLAN: PlaybackPlan = {
@@ -275,8 +276,8 @@ const FAKE_PLAN: PlaybackPlan = {
 const JOB_DEFINITIONS = [
   {
     kind: 'library.scan',
-    label: sayVerbatim('Scan for changes'),
-    description: sayVerbatim('Finds new, changed and removed files.'),
+    label: verbatimMessage('Scan for changes'),
+    description: verbatimMessage('Finds new, changed and removed files.'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -286,8 +287,10 @@ const JOB_DEFINITIONS = [
   },
   {
     kind: 'library.regeneratePreviews',
-    label: sayVerbatim('Regenerate previews'),
-    description: sayVerbatim("Rebuilds preview clips using the library's forced audio language."),
+    label: verbatimMessage('Regenerate previews'),
+    description: verbatimMessage(
+      "Rebuilds preview clips using the library's forced audio language.",
+    ),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -297,8 +300,8 @@ const JOB_DEFINITIONS = [
   },
   {
     kind: 'library.regenerateTrickplay',
-    label: sayVerbatim('Regenerate thumbnails'),
-    description: sayVerbatim('Rebuilds scrubbing thumbnail sheets for every item.'),
+    label: verbatimMessage('Regenerate thumbnails'),
+    description: verbatimMessage('Rebuilds scrubbing thumbnail sheets for every item.'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -308,8 +311,8 @@ const JOB_DEFINITIONS = [
   },
   {
     kind: 'library.detectSegments',
-    label: sayVerbatim('Detect intros and outros'),
-    description: sayVerbatim('Finds skippable segments using chapters and audio fingerprints.'),
+    label: verbatimMessage('Detect intros and outros'),
+    description: verbatimMessage('Finds skippable segments using chapters and audio fingerprints.'),
     needsLibrary: true,
     destructive: false,
     takesParts: false,
@@ -319,8 +322,8 @@ const JOB_DEFINITIONS = [
   },
   {
     kind: 'library.reset',
-    label: sayVerbatim('Reset and rebuild'),
-    description: sayVerbatim('Deletes everything in the library, then scans it from nothing.'),
+    label: verbatimMessage('Reset and rebuild'),
+    description: verbatimMessage('Deletes everything in the library, then scans it from nothing.'),
     needsLibrary: true,
     destructive: true,
     takesParts: false,
@@ -391,7 +394,7 @@ const respondWith =
           Promise.resolve({
             jobId: 'scan-job',
             state: 'completed',
-            phase: sayVerbatim('previews'),
+            phase: verbatimMessage('previews'),
             processed: 1,
             total: 1,
           }),
@@ -563,26 +566,31 @@ const TheAdmin = ({
 
   return (
     <Tabs value={showing} onValueChange={move}>
-      <TabRow
-        tone="underlined"
-        groups={ADMIN_SECTIONS.map((section) => ({
-          ...(section.label === null ? {} : { label: section.label }),
-          items: section.items,
-        }))}
-        label="Sections"
-        value={showing}
-      />
+      <TabList label="Sections" look="underline">
+        {ADMIN_SECTIONS.flatMap(
+          (section): readonly { id: string; label: string }[] => section.items,
+        ).map((item) => (
+          <Tab key={item.id} value={item.id}>
+            {item.label}
+          </Tab>
+        ))}
+      </TabList>
 
       <AdminArea panel={showing} onPanel={move} {...rest} />
     </Tabs>
   );
 };
 
+const cpuReads = (figure: string): boolean =>
+  screen.queryByRole('region', { name: 'CPU' })?.textContent.includes(figure) ?? false;
+
 describe('AdminArea', () => {
   it('keeps the figures worth half an eye on', async () => {
     renderInAnAddress(<TheAdmin />);
 
-    expect(await screen.findByText('42%')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(cpuReads('42%')).toBe(true);
+    });
   });
 
   it('says how busy the processor of the whole machine is', async () => {
@@ -605,7 +613,7 @@ describe('AdminArea', () => {
     renderInAnAddress(<TheAdmin />);
 
     await waitFor(() => {
-      expect(screen.getByText('41%')).toBeInTheDocument();
+      expect(screen.getByRole('region', { name: 'Graphics' })).toHaveTextContent('41%');
     });
 
     monitorArrives({
@@ -644,7 +652,7 @@ describe('AdminArea', () => {
     renderInAnAddress(<TheAdmin />);
 
     await waitFor(() => {
-      expect(screen.getByText('42%')).toBeInTheDocument();
+      expect(cpuReads('42%')).toBe(true);
     });
 
     expect(connections).toBe(1);
@@ -654,7 +662,7 @@ describe('AdminArea', () => {
     renderInAnAddress(<TheAdmin />);
 
     await waitFor(() => {
-      expect(screen.getByText('42%')).toBeInTheDocument();
+      expect(cpuReads('42%')).toBe(true);
     });
 
     monitorArrives({
@@ -662,20 +670,22 @@ describe('AdminArea', () => {
       resources: { ...MONITOR.resources, systemCpuPercent: 91 },
     });
 
-    expect((await screen.findAllByText('91%')).length).toBeGreaterThan(0);
+    await waitFor(() => {
+      expect(cpuReads('91%')).toBe(true);
+    });
   });
 
   it('stops watching once the page is left', async () => {
     const { unmount } = renderInAnAddress(<TheAdmin />);
 
     await waitFor(() => {
-      expect(screen.getByText('42%')).toBeInTheDocument();
+      expect(cpuReads('42%')).toBe(true);
     });
 
     unmount();
     monitorArrives({ ...MONITOR, resources: { ...MONITOR.resources, systemCpuPercent: 91 } });
 
-    expect(screen.queryAllByText('91%')).toHaveLength(0);
+    expect(cpuReads('91%')).toBe(false);
   });
 
   it('stops following the machine while the page is hidden, and follows it again once shown', async () => {
@@ -684,7 +694,7 @@ describe('AdminArea', () => {
     renderInAnAddress(<TheAdmin />);
 
     await waitFor(() => {
-      expect(screen.getByText('42%')).toBeInTheDocument();
+      expect(cpuReads('42%')).toBe(true);
     });
 
     shows.mockReturnValue('hidden');
@@ -693,7 +703,7 @@ describe('AdminArea', () => {
     });
     monitorArrives({ ...MONITOR, resources: { ...MONITOR.resources, systemCpuPercent: 91 } });
 
-    expect(screen.queryAllByText('91%')).toHaveLength(0);
+    expect(cpuReads('91%')).toBe(false);
 
     shows.mockReturnValue('visible');
     act(() => {
@@ -701,7 +711,9 @@ describe('AdminArea', () => {
     });
     monitorArrives({ ...MONITOR, resources: { ...MONITOR.resources, systemCpuPercent: 77 } });
 
-    expect((await screen.findAllByText('77%')).length).toBeGreaterThan(0);
+    await waitFor(() => {
+      expect(cpuReads('77%')).toBe(true);
+    });
 
     shows.mockRestore();
   });
@@ -709,7 +721,9 @@ describe('AdminArea', () => {
   it('shows what the media service is working on', async () => {
     renderInAnAddress(<TheAdmin />);
 
-    await screen.findByText('42%');
+    await waitFor(() => {
+      expect(cpuReads('42%')).toBe(true);
+    });
 
     const runningNow = screen.getByText('Running now').closest('section');
 
@@ -752,7 +766,7 @@ describe('AdminArea', () => {
           publicAddress: null,
           country: null,
           checkedAt: '2026-09-19T12:00:00.000Z',
-          problem: sayVerbatim('The VPN tunnel is stopped'),
+          problem: verbatimMessage('The VPN tunnel is stopped'),
         },
         indexers: { total: 0, enabled: 0, failing: [] },
       },
@@ -836,7 +850,7 @@ describe('AdminArea', () => {
                       {
                         id: '0f8fad5b-d9cb-469f-a165-70867728950e',
                         name: 'Jackett',
-                        problem: sayVerbatim('Timed out'),
+                        problem: verbatimMessage('Timed out'),
                         problemCode: null,
                       },
                     ],
@@ -900,7 +914,7 @@ describe('AdminArea', () => {
                     startedAtMs: 0,
                     finishedAtMs: 900,
                     progress: null,
-                    errorMessage: sayVerbatim('no such encoder'),
+                    errorMessage: verbatimMessage('no such encoder'),
                     createdAtMs: 0,
                   },
                 ],
@@ -937,7 +951,7 @@ describe('AdminArea', () => {
                     startedAtMs: 0,
                     finishedAtMs: 900,
                     progress: null,
-                    errorMessage: sayVerbatim('no such encoder'),
+                    errorMessage: verbatimMessage('no such encoder'),
                     createdAtMs: 0,
                   },
                 ],
@@ -1236,7 +1250,9 @@ describe('AdminArea', () => {
 
     await goTo(actor, 'Libraries');
 
-    expect(screen.getByText('Movies')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getAllByText('Movies')).toHaveLength(1);
+    });
     expect(screen.getByText(/\/media\/movies/)).toBeInTheDocument();
   });
 
@@ -1248,8 +1264,8 @@ describe('AdminArea', () => {
     await goTo(actor, 'Libraries');
     await chooseLibrary(actor, 'Movies', /Library settings/);
 
-    expect(await screen.findByRole('dialog', { name: 'Movies settings' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Force default audio track' })).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: 'Movies' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Force default audio track' })).toBeInTheDocument();
   });
 
   it('adds a library from the dialog', async () => {
@@ -1339,7 +1355,7 @@ describe('AdminArea', () => {
     await chooseLibraryAction(actor, 'Reset and rebuild');
 
     expect(
-      await screen.findByRole('dialog', { name: 'Reset and rebuild every library?' }),
+      await screen.findByRole('alertdialog', { name: 'Reset and rebuild every library?' }),
     ).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalledWith(
       expect.stringContaining('/reset'),
@@ -1355,7 +1371,7 @@ describe('AdminArea', () => {
     await goTo(actor, 'Libraries');
     await chooseLibraryAction(actor, 'Reset and rebuild');
 
-    const dialog = await screen.findByRole('dialog', {
+    const dialog = await screen.findByRole('alertdialog', {
       name: 'Reset and rebuild every library?',
     });
 
@@ -1376,7 +1392,7 @@ describe('AdminArea', () => {
     await goTo(actor, 'Libraries');
     await chooseLibraryAction(actor, 'Reset and rebuild');
 
-    const dialog = await screen.findByRole('dialog', {
+    const dialog = await screen.findByRole('alertdialog', {
       name: 'Reset and rebuild every library?',
     });
 
@@ -1436,14 +1452,14 @@ describe('AdminArea', () => {
                 ? {
                     jobId: 'scan-job',
                     state: 'running',
-                    phase: sayVerbatim('probing'),
+                    phase: verbatimMessage('probing'),
                     processed: 3,
                     total: 10,
                   }
                 : {
                     jobId: 'scan-job',
                     state: 'completed',
-                    phase: sayVerbatim('previews'),
+                    phase: verbatimMessage('previews'),
                     processed: 10,
                     total: 10,
                   },
@@ -1493,7 +1509,7 @@ describe('AdminArea', () => {
             ? {
                 jobId: 'scan-job',
                 state: 'running',
-                phase: sayVerbatim('probing'),
+                phase: verbatimMessage('probing'),
                 processed: 1,
                 total: 1,
               }
@@ -1501,14 +1517,14 @@ describe('AdminArea', () => {
               ? {
                   jobId: 'scan-job',
                   state: 'running',
-                  phase: sayVerbatim('previews'),
+                  phase: verbatimMessage('previews'),
                   processed: 0,
                   total: 1,
                 }
               : {
                   jobId: 'scan-job',
                   state: 'completed',
-                  phase: sayVerbatim('previews'),
+                  phase: verbatimMessage('previews'),
                   processed: 1,
                   total: 1,
                 };
@@ -1693,7 +1709,9 @@ describe('AdminArea', () => {
 
       renderInAnAddress(<TheAdmin />);
 
-      expect(await screen.findByText('42%')).toBeInTheDocument();
+      await waitFor(() => {
+        expect(cpuReads('42%')).toBe(true);
+      });
       expect(screen.queryByRole('region', { name: 'Set up Valence' })).not.toBeInTheDocument();
     });
   });

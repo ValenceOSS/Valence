@@ -4,7 +4,7 @@ import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
 import { speakerAudio } from '@ValenceMobile/audio/speakerAudio';
 import { castAudio } from '@ValenceMobile/music/castAudio';
 import { castableAudio } from '@ValenceMobile/music/castableAudio';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { CastSession } from 'react-native-google-cast';
 import type { NativeMusic } from '@ValenceMobile/music/NativeMusic.types';
 import type { CastableMusic } from './theCastableMusic.types';
@@ -63,7 +63,7 @@ const theCastableMusic = (
       .then((device) => {
         castable.castTo(
           session.client,
-          device?.friendlyName ?? say('phone.aDevicesSheet.chromecast'),
+          device?.friendlyName ?? t('phone.aDevicesSheet.chromecast'),
         );
       });
   };

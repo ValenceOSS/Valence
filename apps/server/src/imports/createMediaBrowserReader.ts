@@ -2,7 +2,7 @@
 import { MOST_SOURCE_ITEMS } from './MOST_SOURCE_ITEMS';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
 import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import {
   IntroSkipperTimestampsSchema,
   MediaBrowserFolderQuerySchema,
@@ -117,11 +117,11 @@ const createMediaBrowserReader = ({
     const looksLikeJellyfin = (info.ProductName ?? '') !== '';
 
     if (kind === 'jellyfin' && !looksLikeJellyfin) {
-      throw new SourceFailure(saying('server.imports.mediaBrowserReader.thisLooksLikeEmby'));
+      throw new SourceFailure(toMessage('server.imports.mediaBrowserReader.thisLooksLikeEmby'));
     }
 
     if (kind === 'emby' && looksLikeJellyfin) {
-      throw new SourceFailure(saying('server.imports.mediaBrowserReader.thisLooksLikeJellyfin'));
+      throw new SourceFailure(toMessage('server.imports.mediaBrowserReader.thisLooksLikeJellyfin'));
     }
 
     await caller.json(`${prefix}/System/Info`, MediaBrowserPublicInfoSchema);
@@ -162,7 +162,7 @@ const createMediaBrowserReader = ({
     const chosen = users.find((user) => user.Policy?.IsAdministrator === true) ?? users[0];
 
     if (chosen === undefined) {
-      throw new SourceFailure(saying('server.imports.mediaBrowserReader.thereIsNobodyOnIt'));
+      throw new SourceFailure(toMessage('server.imports.mediaBrowserReader.thereIsNobodyOnIt'));
     }
 
     return chosen.Id;

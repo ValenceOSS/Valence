@@ -12,7 +12,7 @@ import { cn } from '@ValenceLabs/core/functions/cn';
 import { chartStyles } from '@ValenceLabs/graphs/components/Chart/chartStyles';
 import { chartAxisStyles } from '@ValenceLabs/graphs/components/Chart/chartAxisStyles';
 
-const EDGE = { top: 8, right: 52, bottom: 4, left: 0 };
+const EDGE = { top: 8, right: 60, bottom: 4, left: 0 };
 
 /** How several readings moved over the same stretch of time: one main line with the strongest fill and others laid over it each in its own colour, on dashed rows with their values down the end, and a tip telling every reading at the point under the pointer. */
 const TrendChart = ({
@@ -126,7 +126,7 @@ const TrendChart = ({
                       hideTicks
                       tickFormat={(v) => tickOf(Number(v))}
                       axisClassName={chartAxisStyles({ size: 'trend' })}
-                      tickLabelProps={{ textAnchor: 'start', dx: 14, dy: 4 }}
+                      tickLabelProps={{ textAnchor: 'start', dx: 12, dy: 4 }}
                     />
                   )}
                   <rect

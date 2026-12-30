@@ -1,5 +1,5 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it, vi } from 'vitest';
 import { relayDownloads } from './relayDownloads';
 import type {
@@ -31,7 +31,7 @@ const aRelay = (streams: DownloadStreamFrame[][]) => {
     events: ServiceEvent[];
     acknowledged: number[][];
     connected: number;
-    lost: Said[];
+    lost: Message[];
     waited: number[];
   } = { queues: [], events: [], acknowledged: [], connected: 0, lost: [], waited: [] };
 
@@ -43,7 +43,7 @@ const aRelay = (streams: DownloadStreamFrame[][]) => {
 
       opened += 1;
 
-      return Promise.resolve(sayVerbatim(`stream ${opened.toString()} ended`));
+      return Promise.resolve(verbatimMessage(`stream ${opened.toString()} ended`));
     },
     onQueue: (queue) => heard.queues.push(queue),
     onEvent: (event) => {
@@ -112,7 +112,7 @@ describe('relayDownloads', () => {
         onFrame({ kind: 'events', events: [anEvent(1), anEvent(2)] });
         opened += 1;
 
-        return Promise.resolve(sayVerbatim('ended'));
+        return Promise.resolve(verbatimMessage('ended'));
       },
       onQueue: () => undefined,
       onEvent: (event) => {
@@ -151,7 +151,7 @@ describe('relayDownloads', () => {
           onFrame({ kind: 'events', events: [anEvent(1)] });
           opened += 1;
 
-          return Promise.resolve(sayVerbatim('ended'));
+          return Promise.resolve(verbatimMessage('ended'));
         },
         onQueue: () => undefined,
         onEvent: () => undefined,
@@ -175,7 +175,7 @@ describe('relayDownloads', () => {
         onFrame({ kind: 'events', events: opened === 0 ? many : [anEvent(1), anEvent(1001)] });
         opened += 1;
 
-        return Promise.resolve(sayVerbatim('ended'));
+        return Promise.resolve(verbatimMessage('ended'));
       },
       onQueue: () => undefined,
       onEvent,

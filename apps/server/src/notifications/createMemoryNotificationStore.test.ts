@@ -1,12 +1,12 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryNotificationStore } from './createMemoryNotificationStore';
 import type { NotificationStore } from './NotificationStore';
 
 const someNews = {
   event: 'media.added' as const,
-  title: sayVerbatim('Something new to watch'),
-  body: sayVerbatim('12 episodes · The Office'),
+  title: verbatimMessage('Something new to watch'),
+  body: verbatimMessage('12 episodes · The Office'),
   link: '/?show=s1',
 };
 
@@ -58,7 +58,7 @@ describe('createMemoryNotificationStore', () => {
     await store.notify([{ userId: 'alice', profileId: null }], someNews);
     await store.notify([{ userId: 'alice', profileId: null }], {
       ...someNews,
-      body: sayVerbatim('later'),
+      body: verbatimMessage('later'),
     });
 
     const listed = await store.list({ userId: 'alice', profileId: null }, 10);
@@ -77,7 +77,7 @@ describe('createMemoryNotificationStore', () => {
     await store.notify([{ userId: 'alice', profileId: null }], someNews);
     await store.notify([{ userId: 'alice', profileId: null }], {
       ...someNews,
-      body: sayVerbatim('second'),
+      body: verbatimMessage('second'),
     });
 
     const [newest] = await store.list({ userId: 'alice', profileId: null }, 10);
@@ -123,8 +123,8 @@ describe('clearing and expiring', () => {
     const store = createMemoryNotificationStore({ listAccountIds: () => Promise.resolve(['a']) });
     const [written] = await store.notify([{ userId: 'a', profileId: null }], {
       event: 'media.added',
-      title: sayVerbatim('A film'),
-      body: sayVerbatim('arrived'),
+      title: verbatimMessage('A film'),
+      body: verbatimMessage('arrived'),
       link: null,
     });
 
@@ -138,14 +138,14 @@ describe('clearing and expiring', () => {
 
     await store.notify([{ userId: 'a', profileId: null }], {
       event: 'media.added',
-      title: sayVerbatim('One'),
-      body: sayVerbatim(''),
+      title: verbatimMessage('One'),
+      body: verbatimMessage(''),
       link: null,
     });
     await store.notify([{ userId: 'a', profileId: null }], {
       event: 'media.added',
-      title: sayVerbatim('Two'),
-      body: sayVerbatim(''),
+      title: verbatimMessage('Two'),
+      body: verbatimMessage(''),
       link: null,
     });
 
@@ -166,8 +166,8 @@ describe('clearing and expiring', () => {
       ],
       {
         event: 'media.added',
-        title: sayVerbatim('One'),
-        body: sayVerbatim(''),
+        title: verbatimMessage('One'),
+        body: verbatimMessage(''),
         link: null,
       },
     );
@@ -185,8 +185,8 @@ describe('clearing and expiring', () => {
 
     await store.notify([{ userId: 'a', profileId: null }], {
       event: 'media.added',
-      title: sayVerbatim('One'),
-      body: sayVerbatim(''),
+      title: verbatimMessage('One'),
+      body: verbatimMessage(''),
       link: null,
     });
 
@@ -205,8 +205,8 @@ describe('clearing and expiring', () => {
 
     await store.notify([{ userId: 'a', profileId: null }], {
       event: 'media.added',
-      title: sayVerbatim('One'),
-      body: sayVerbatim(''),
+      title: verbatimMessage('One'),
+      body: verbatimMessage(''),
       link: null,
     });
 
@@ -224,8 +224,8 @@ describe('notifications for one profile', () => {
     const store = createMemoryNotificationStore();
     const note = {
       event: 'requests.available' as const,
-      title: sayVerbatim('t'),
-      body: sayVerbatim('b'),
+      title: verbatimMessage('t'),
+      body: verbatimMessage('b'),
       link: null,
     };
 
@@ -241,8 +241,8 @@ describe('notifications for one profile', () => {
     const store = createMemoryNotificationStore();
     const note = {
       event: 'requests.available' as const,
-      title: sayVerbatim('t'),
-      body: sayVerbatim('b'),
+      title: verbatimMessage('t'),
+      body: verbatimMessage('b'),
       link: null,
     };
 

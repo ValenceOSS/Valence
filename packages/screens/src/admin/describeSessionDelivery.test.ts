@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { describeSessionDelivery } from './describeSessionDelivery';
 import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
@@ -6,7 +6,7 @@ import type { PlaybackPlan, Reason } from '@ValenceContracts/schemas/PlaybackPla
 
 const reason: Reason = {
   code: 'ClientSupportsSource',
-  detail: sayVerbatim('The client takes it as it is'),
+  detail: verbatimMessage('The client takes it as it is'),
 };
 
 const PLAN: PlaybackPlan = {

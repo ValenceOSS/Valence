@@ -115,8 +115,7 @@ import { ChooseSourceDialog } from '@ValenceScreens/components/ChooseSourceDialo
 import type { DialogConfirmation } from '@ValenceUI/DialogFooter.types';
 import type { AskableDialogProps } from './AskableDialog.types';
 import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const FOLLOWED_EVERY_MS = 5000;
 
@@ -130,17 +129,17 @@ const BOOK_FORMAT_CHOICES: readonly {
   label: () => string;
   icon: IconGlyph;
 }[] = [
-  { id: 'ebook', formats: ['ebook'], label: () => say('common.ebook'), icon: BookOpenIcon },
+  { id: 'ebook', formats: ['ebook'], label: () => t('common.ebook'), icon: BookOpenIcon },
   {
     id: 'audiobook',
     formats: ['audiobook'],
-    label: () => say('common.audiobook'),
+    label: () => t('common.audiobook'),
     icon: HeadphonesIcon,
   },
   {
     id: 'both',
     formats: ['ebook', 'audiobook'],
-    label: () => say('screens.bookDialog.ebookAndAudiobook'),
+    label: () => t('screens.bookDialog.ebookAndAudiobook'),
     icon: LayersIcon,
   },
 ];
@@ -354,7 +353,7 @@ const AskableDialog = ({
     void askForMedia(asked)
       .then(({ value, refusal }) => {
         if (value === null) {
-          setProblem(refusal?.message ?? say('common.thatCouldNotBeRequested'));
+          setProblem(refusal?.message ?? t('common.thatCouldNotBeRequested'));
 
           return;
         }
@@ -374,7 +373,7 @@ const AskableDialog = ({
     void joinMediaRequest(requestId)
       .then(({ value, refusal }) => {
         if (value === null) {
-          setProblem(refusal?.message ?? say('common.thatCouldNotBeRequested'));
+          setProblem(refusal?.message ?? t('common.thatCouldNotBeRequested'));
 
           return;
         }
@@ -382,7 +381,7 @@ const AskableDialog = ({
         void cache.invalidateQueries({ queryKey: requestsQueries.key });
       })
       .catch(() => {
-        setProblem(say('common.thatCouldNotBeRequested'));
+        setProblem(t('common.thatCouldNotBeRequested'));
       })
       .finally(() => {
         setIsAsking(false);
@@ -427,8 +426,8 @@ const AskableDialog = ({
       ? undefined
       : isElsewhere && title.standing.mediaId !== null
         ? {
-            label: say('common.watchOnName', {
-              name: title.standing.fromServer ?? say('common.linkedServers'),
+            label: t('common.watchOnName', {
+              name: title.standing.fromServer ?? t('common.linkedServers'),
             }),
             onChoose: () => {
               if (title.standing.mediaId !== null) {
@@ -440,8 +439,8 @@ const AskableDialog = ({
           ? {
               label:
                 title.kind === 'artist'
-                  ? say('screens.askableDialog.watchThisArtist')
-                  : say('common.request'),
+                  ? t('screens.askableDialog.watchThisArtist')
+                  : t('common.request'),
               isDisabled: !isReady,
               isLoading: isAsking,
               onChoose: () => {
@@ -452,7 +451,7 @@ const AskableDialog = ({
             }
           : isAddingSeasons
             ? {
-                label: say('common.addSeasons'),
+                label: t('common.addSeasons'),
                 isDisabled: !hasMoreToAdd,
                 isLoading: isAsking,
                 onChoose: () => {
@@ -472,7 +471,7 @@ const AskableDialog = ({
               }
             : isJoinable && title.standing.requestId !== null
               ? {
-                  label: say('common.iWantThisToo'),
+                  label: t('common.iWantThisToo'),
                   isLoading: isAsking,
                   onChoose: () => {
                     if (title.standing.requestId !== null) {
@@ -486,12 +485,12 @@ const AskableDialog = ({
     problem ??
     (isStreamable ? streaming.problem : null) ??
     (isUnrequestable && title.standing.status === 'askable'
-      ? say('common.noLibraryTakesRequestsForThis')
+      ? t('common.noLibraryTakesRequestsForThis')
       : null);
 
   const mainAction: (DialogConfirmation & { icon: IconGlyph }) | null = isStreamable
     ? {
-        label: say('common.play'),
+        label: t('common.play'),
         icon: PlayFilledIcon,
         isLoading: streaming.isFinding || streaming.isStarting,
         onChoose: streaming.start,
@@ -509,8 +508,8 @@ const AskableDialog = ({
       : [
           {
             id: 'trailer',
-            label: say('common.watchTheTrailer'),
-            icon: <Icon of={SquarePlayIcon} size={20} />,
+            label: t('common.watchTheTrailer'),
+            icon: SquarePlayIcon,
             onChoose: () => {
               setIsWatchingTrailer(true);
             },
@@ -520,8 +519,8 @@ const AskableDialog = ({
       ? [
           {
             id: 'sources',
-            label: say('common.sources'),
-            icon: <Icon of={ListVideoIcon} size={20} />,
+            label: t('common.sources'),
+            icon: ListVideoIcon,
             onChoose: streaming.openPicker,
           },
         ]
@@ -531,7 +530,7 @@ const AskableDialog = ({
           {
             id: 'request',
             label: requestAction.label,
-            icon: <Icon of={PlusIcon} size={20} />,
+            icon: PlusIcon,
             isDisabled: requestAction.isDisabled === true || requestAction.isLoading === true,
             onChoose: () => {
               requestAction.onChoose?.();
@@ -543,8 +542,8 @@ const AskableDialog = ({
       ? [
           {
             id: 'request-here',
-            label: say('common.requestHere'),
-            icon: <Icon of={PlusIcon} size={20} />,
+            label: t('common.requestHere'),
+            icon: PlusIcon,
             isDisabled: !isReady || isAsking,
             onChoose: () => {
               ask(askingFor(title, seasons, releaseTypes, followsNew, bookFormats, isWholeSeries));
@@ -578,8 +577,8 @@ const AskableDialog = ({
           .filter((server) => server.takesRequests && server.isReachable)
           .map((server) => ({
             id: `ask-${server.id}`,
-            label: say('common.askName', { name: server.name }),
-            icon: <Icon of={SendIcon} size={20} />,
+            label: t('common.askName', { name: server.name }),
+            icon: SendIcon,
             isDisabled: !isReady || askingElsewhere === server.id,
             onChoose: () => {
               setAskingElsewhere(server.id);
@@ -590,7 +589,7 @@ const AskableDialog = ({
               )
                 .then((sent) => {
                   tellOutcome(
-                    say('screens.askableDialog.askedNameForTitle', {
+                    t('screens.askableDialog.askedNameForTitle', {
                       name: server.name,
                       title: title.title,
                     }),
@@ -606,8 +605,8 @@ const AskableDialog = ({
       ? [
           {
             id: 'cancel',
-            label: say('common.cancelRequest'),
-            icon: <Icon of={CircleXIcon} size={20} />,
+            label: t('common.cancelRequest'),
+            icon: CircleXIcon,
             onChoose: () => {
               setIsCancelling(true);
             },
@@ -642,7 +641,7 @@ const AskableDialog = ({
                 groups={[
                   formatChoices.length > 1
                     ? {
-                        name: say('screens.adminArea.profileEditor.formats'),
+                        name: t('screens.adminArea.profileEditor.formats'),
                         items: formatChoices.map((choice) => ({
                           id: choice.id,
                           label: choice.label(),
@@ -663,7 +662,7 @@ const AskableDialog = ({
                         })),
                       }
                     : {
-                        name: say('common.quality'),
+                        name: t('common.quality'),
                         items: choices.map((choice) => ({
                           id: choice.id,
                           label: choice.name,
@@ -697,9 +696,9 @@ const AskableDialog = ({
 
         {actions.length === 0 ? null : (
           <RoundActions
-            label={say('screens.askableDialog.moreToDoWithThis')}
+            label={t('screens.askableDialog.moreToDoWithThis')}
             actions={actions}
-            isCompact
+
             className="md:ms-auto"
           />
         )}
@@ -710,7 +709,7 @@ const AskableDialog = ({
     <>
       {found.isError ? (
         <CouldNotRead
-          said={say('screens.askableDialog.thisTitleCouldNotBeRead')}
+          said={t('screens.askableDialog.thisTitleCouldNotBeRead')}
           why={saidByTheServer(found.error)}
           isTryingAgain={found.isFetching}
           onTryAgain={() => {
@@ -722,9 +721,9 @@ const AskableDialog = ({
           aria-busy
           className="flex min-h-[24rem] flex-col items-center justify-center gap-3 text-text-muted"
         >
-          <Spinner size="lg" label={say('screens.askableDialog.fetchingItsDetails')} />
+          <Spinner size="lg" label={t('screens.askableDialog.fetchingItsDetails')} />
           <span aria-hidden className="text-sm font-medium">
-            {say('screens.askableDialog.fetchingItsDetails')}
+            {t('screens.askableDialog.fetchingItsDetails')}
           </span>
         </div>
       ) : (
@@ -735,15 +734,13 @@ const AskableDialog = ({
                 <>
                   <>
                     <MusicHeader
-                      eyebrow={
-                        arriving.kind === 'artist' ? say('common.artist') : say('common.album')
-                      }
+                      eyebrow={arriving.kind === 'artist' ? t('common.artist') : t('common.album')}
                       title={arriving.title}
                       backdrop={arriving.posterUrl}
                       artwork={
                         <MusicArtwork
                           src={arriving.posterUrl}
-                          label={say('common.theCoverOfTitle', { title: arriving.title })}
+                          label={t('common.theCoverOfTitle', { title: arriving.title })}
                           shape={arriving.kind === 'artist' ? 'round' : 'square'}
                           className="w-full"
                         />
@@ -766,7 +763,7 @@ const AskableDialog = ({
                   </>
                   <div aria-busy className="flex flex-col gap-2 px-1 pb-8 pt-10 sm:px-2">
                     <Skeleton
-                      label={say('screens.askableDialog.fetchingItsDetails')}
+                      label={t('screens.askableDialog.fetchingItsDetails')}
                       className="h-6 w-24"
                     />
                     {ARRIVING_SONG_ROWS.map((row) => (
@@ -782,8 +779,8 @@ const AskableDialog = ({
                     <MusicHeader
                       eyebrow={
                         title.kind === 'artist'
-                          ? say('common.artist')
-                          : (title.albumFacts?.type ?? say('common.album'))
+                          ? t('common.artist')
+                          : (title.albumFacts?.type ?? t('common.album'))
                       }
                       title={title.title}
                       backdrop={artistPicture ?? title.posterUrl}
@@ -791,7 +788,7 @@ const AskableDialog = ({
                       artwork={
                         <MusicArtwork
                           src={title.posterUrl}
-                          label={say('common.theCoverOfTitle', { title: title.title })}
+                          label={t('common.theCoverOfTitle', { title: title.title })}
                           shape={title.kind === 'artist' ? 'round' : 'square'}
                           className="w-full"
                         />
@@ -822,7 +819,7 @@ const AskableDialog = ({
                               : nameTheReleaseDay(title.albumFacts.releasedOn),
                             title.tracks.length === 0
                               ? null
-                              : sayCount('common.count.songs', title.tracks.length),
+                              : t('common.count.songs', { count: title.tracks.length }),
                             albumSeconds === 0 ? null : formatDuration(albumSeconds),
                           ]
                             .filter((fact) => fact !== null)
@@ -851,7 +848,7 @@ const AskableDialog = ({
                       <div className="flex flex-col gap-2 px-2 pb-4 sm:px-3">
                         {going === null ? null : (
                           <ProgressBar
-                            label={say('common.howFarTitleHasDownloaded', { title: title.title })}
+                            label={t('common.howFarTitleHasDownloaded', { title: title.title })}
                             value={Math.round(going.progress * 1000) / 10}
                             className="max-w-md"
                             readout={<DownloadProgressReadout progress={going} />}
@@ -886,7 +883,7 @@ const AskableDialog = ({
                   <TitleHero
                     preview={
                       <TrailerBackdrop
-                        label={say('common.titleTheTrailer', { title: title.title })}
+                        label={t('common.titleTheTrailer', { title: title.title })}
                         trailerUrl={
                           title.backdropUrl === null ||
                           title.trailerKey === null ||
@@ -901,8 +898,8 @@ const AskableDialog = ({
                             <ArtworkBackButton
                               label={
                                 backLabel === undefined
-                                  ? say('common.back')
-                                  : say('common.backToName', { name: backLabel })
+                                  ? t('common.back')
+                                  : t('common.backToName', { name: backLabel })
                               }
                               onBack={onBack}
                             />
@@ -936,7 +933,7 @@ const AskableDialog = ({
                           <DialogHeadlinePart className="hidden w-32 sm:flex">
                             <MusicArtwork
                               src={title.posterUrl}
-                              label={say('common.theCoverOfTitle', { title: title.title })}
+                              label={t('common.theCoverOfTitle', { title: title.title })}
                               shape={title.kind === 'artist' ? 'round' : 'square'}
                               isLifted
                               className="w-full"
@@ -987,7 +984,7 @@ const AskableDialog = ({
                           {going === null ? null : (
                             <DialogHeadlinePart>
                               <ProgressBar
-                                label={say('common.howFarTitleHasDownloaded', {
+                                label={t('common.howFarTitleHasDownloaded', {
                                   title: title.title,
                                 })}
                                 value={Math.round(going.progress * 1000) / 10}
@@ -1033,7 +1030,7 @@ const AskableDialog = ({
                             describeAskableFacts({ ...title, genres: [] }),
                             told?.pages === null || told?.pages === undefined
                               ? null
-                              : sayCount('common.count.pages', told.pages),
+                              : t('common.count.pages', { count: told.pages }),
                           ]
                             .filter((fact) => fact !== null && fact !== '')
                             .join(' · ')}
@@ -1076,7 +1073,7 @@ const AskableDialog = ({
                   <DialogHeadlinePart className="flex flex-col gap-3 text-sm leading-relaxed">
                     {title.cast.length === 0 ? null : (
                       <p>
-                        <span className="text-text-muted">{say('common.cast')}: </span>
+                        <span className="text-text-muted">{t('common.cast')}: </span>
                         <span className="text-text">
                           {title.cast
                             .slice(0, 3)
@@ -1089,7 +1086,7 @@ const AskableDialog = ({
                     {(title.narrators ?? []).length === 0 ? null : (
                       <p>
                         <span className="text-text-muted">
-                          {say('screens.askableDialog.readBy')}:{' '}
+                          {t('screens.askableDialog.readBy')}:{' '}
                         </span>
                         <span className="text-text">
                           {(title.narrators ?? []).slice(0, 3).join(', ')}
@@ -1099,7 +1096,7 @@ const AskableDialog = ({
 
                     {genres.length === 0 ? null : (
                       <p>
-                        <span className="text-text-muted">{say('common.genres')}: </span>
+                        <span className="text-text-muted">{t('common.genres')}: </span>
                         <span className="text-text">{genres.join(', ')}</span>
                       </p>
                     )}
@@ -1107,7 +1104,7 @@ const AskableDialog = ({
                     {told?.publishers[0] === undefined ? null : (
                       <p>
                         <span className="text-text-muted">
-                          {say('screens.bookDialog.publisher')}:{' '}
+                          {t('screens.bookDialog.publisher')}:{' '}
                         </span>
                         <span className="text-text">{told.publishers[0]}</span>
                       </p>
@@ -1115,7 +1112,7 @@ const AskableDialog = ({
 
                     {told?.languages[0] === undefined ? null : (
                       <p>
-                        <span className="text-text-muted">{say('common.language')}: </span>
+                        <span className="text-text-muted">{t('common.language')}: </span>
                         <span className="text-text">{told.languages[0]}</span>
                       </p>
                     )}
@@ -1123,16 +1120,16 @@ const AskableDialog = ({
                     {told?.rating === null || told?.rating === undefined ? null : (
                       <p>
                         <span className="text-text-muted">
-                          {say('screens.bookDialog.readersRating')}:{' '}
+                          {t('screens.bookDialog.readersRating')}:{' '}
                         </span>
                         <span className="text-text">
-                          {say('screens.bookDialog.ratingOutOfFive', {
+                          {t('screens.bookDialog.ratingOutOfFive', {
                             rating: told.rating.average.toFixed(1),
                           })}
                         </span>
                         <span className="text-text-muted">
                           {' · '}
-                          {sayCount('screens.bookDialog.count.ratings', told.rating.count)}
+                          {t('screens.bookDialog.count.ratings', { count: told.rating.count })}
                         </span>
                       </p>
                     )}
@@ -1141,7 +1138,7 @@ const AskableDialog = ({
 
                 <DialogSections isOpen className="flex flex-col gap-10 px-1 pb-8 pt-10 sm:px-2">
                   {title.tracks.length === 0 || (isPage && isMusicRequest(title.kind)) ? null : (
-                    <DialogSection heading={say('common.songs2')}>
+                    <DialogSection heading={t('common.songs2')}>
                       <AlbumTracks
                         tracks={title.tracks}
                         label={title.label}
@@ -1182,10 +1179,10 @@ const AskableDialog = ({
                     title.series !== undefined ? (
                     <DialogSection>
                       <Checkbox
-                        label={say('screens.askableDialog.everyBookInSeries', {
+                        label={t('screens.askableDialog.everyBookInSeries', {
                           series: title.series.name,
                         })}
-                        description={say('screens.askableDialog.andItsNewBooks')}
+                        description={t('screens.askableDialog.andItsNewBooks')}
                         checked={isWholeSeries}
                         onCheckedChange={setIsWholeSeries}
                       />
@@ -1201,19 +1198,19 @@ const AskableDialog = ({
                           <span className="group flex items-center gap-3 py-2">
                             <MusicArtwork
                               src={album.coverUrl}
-                              label={say('common.theCoverOfTitle', { title: album.title })}
+                              label={t('common.theCoverOfTitle', { title: album.title })}
                               className="size-12 shrink-0"
                             />
                             <span className="flex min-w-0 flex-1 flex-col">
                               <span className="truncate text-sm text-text">{album.title}</span>
                               <span className="text-xs text-text-muted">
                                 {album.firstReleased?.slice(0, 4) ??
-                                  say('screens.askableDialog.noYearGiven')}
+                                  t('screens.askableDialog.noYearGiven')}
                               </span>
                             </span>
                             {!kinds.has('album') ? null : askedAlbums.has(album.id) ? (
                               <Badge size="sm" tone={STATUS_LOOK.queued.tone}>
-                                {say('common.requested')}
+                                {t('common.requested')}
                               </Badge>
                             ) : (
                               <Button
@@ -1226,7 +1223,7 @@ const AskableDialog = ({
                                   });
                                 }}
                               >
-                                {say('common.request')}
+                                {t('common.request')}
                               </Button>
                             )}
                           </span>
@@ -1294,9 +1291,7 @@ const AskableDialog = ({
       />
       <Dialog
         label={
-          title === null
-            ? say('common.trailer')
-            : say('common.titleTheTrailer', { title: title.title })
+          title === null ? t('common.trailer') : t('common.titleTheTrailer', { title: title.title })
         }
         isOpen={isWatchingTrailer && trailerKey !== null}
         className="sm:w-[min(64rem,94vw)]"
@@ -1309,8 +1304,8 @@ const AskableDialog = ({
             <EmbeddedVideo
               label={
                 title === null
-                  ? say('common.trailer')
-                  : say('common.titleTheTrailer', { title: title.title })
+                  ? t('common.trailer')
+                  : t('common.titleTheTrailer', { title: title.title })
               }
               src={catalogueTrailerUrl(trailerKey)}
             />
@@ -1358,14 +1353,14 @@ const AskableDialog = ({
       <ConfirmDialog
         title={
           title === null
-            ? say('common.cancelThisRequest')
-            : say('common.cancelTitle', { title: title.title })
+            ? t('common.cancelThisRequest')
+            : t('common.cancelTitle', { title: title.title })
         }
         detail={
           (request === null ? null : describeOthersStillWanting(askersOf(request), asMe)) ??
-          say('common.itWillNotBeFetchedAnd')
+          t('common.itWillNotBeFetchedAnd')
         }
-        confirmLabel={say('common.cancelRequest')}
+        confirmLabel={t('common.cancelRequest')}
         isDestructive
         isOpen={isCancelling}
         onClose={() => {
@@ -1400,7 +1395,7 @@ const AskableDialog = ({
 
   return (
     <Dialog
-      label={title?.title ?? say('screens.askableDialog.somethingToAskFor')}
+      label={title?.title ?? t('screens.askableDialog.somethingToAskFor')}
       isOpen={named !== null && heldId === null}
       onClose={onClose}
       size="stage"

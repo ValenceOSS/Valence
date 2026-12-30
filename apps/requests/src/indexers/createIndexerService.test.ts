@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it, vi } from 'vitest';
 import { IndexerFailure } from './IndexerFailure';
 import { CaptchaNeeded } from './CaptchaNeeded';
@@ -49,6 +49,7 @@ const anIndexer = (overrides: Partial<IndexerRecord> = {}): IndexerRecord => ({
   lastProblem: null,
   lastProblemCode: null,
   lastFailedAt: null,
+  restsUntil: null,
   turnedOffBecause: null,
   sourceAppId: null,
   sourceIndexerId: null,
@@ -197,7 +198,7 @@ describe('createIndexerService', () => {
       anIndexer({
         isEnabled: false,
         failures: 5,
-        turnedOffBecause: sayVerbatim('Turned off after 5 failures'),
+        turnedOffBecause: verbatimMessage('Turned off after 5 failures'),
       }),
     ]);
 
@@ -218,7 +219,7 @@ describe('createIndexerService', () => {
 
   it('tests an indexer, keeping what it can do and clearing its failures', async () => {
     const { service, store } = aService([
-      anIndexer({ failures: 2, lastProblem: sayVerbatim('Timed out') }),
+      anIndexer({ failures: 2, lastProblem: verbatimMessage('Timed out') }),
     ]);
 
     expect(await service.test(anIndexer().id)).toEqual({
@@ -241,7 +242,7 @@ describe('createIndexerService', () => {
       anIndexer({
         isEnabled: false,
         failures: 5,
-        turnedOffBecause: sayVerbatim(
+        turnedOffBecause: verbatimMessage(
           'Turned off after 5 failures in a row: The site could not be reached',
         ),
       }),
@@ -265,7 +266,7 @@ describe('createIndexerService', () => {
   });
 
   it('keeps why Valence turned an indexer off when it is saved still off', async () => {
-    const reason = sayVerbatim(
+    const reason = verbatimMessage(
       'Turned off after 5 failures in a row: The site could not be reached',
     );
     const { service, store } = aService([
@@ -284,7 +285,7 @@ describe('createIndexerService', () => {
     const { service, store } = aService(
       [anIndexer()],
       aClient({
-        capabilities: new IndexerFailure(sayVerbatim('The indexer rejected the API key')),
+        capabilities: new IndexerFailure(verbatimMessage('The indexer rejected the API key')),
       }),
     );
 
@@ -305,7 +306,7 @@ describe('createIndexerService', () => {
 
   it('keeps what kind of failure it was, from the test and from a search', async () => {
     const blocked = new IndexerFailure(
-      sayVerbatim('The site’s Cloudflare refuses this address outright'),
+      verbatimMessage('The site’s Cloudflare refuses this address outright'),
       'CloudflareRefusesAddress',
     );
     const { service, store } = aService(
@@ -563,7 +564,9 @@ describe('createIndexerService', () => {
       aClient({
         search: (indexer) => {
           if (indexer.id === SECOND) {
-            throw new IndexerFailure(sayVerbatim('The indexer didn’t respond within 30 seconds'));
+            throw new IndexerFailure(
+              verbatimMessage('The indexer didn’t respond within 30 seconds'),
+            );
           }
 
           return [aRelease(indexer, 'Dune')];
@@ -586,7 +589,7 @@ describe('createIndexerService', () => {
       aClient({
         search: (indexer) => {
           if (indexer.id === SECOND) {
-            throw new IndexerFailure(sayVerbatim('No answer'));
+            throw new IndexerFailure(verbatimMessage('No answer'));
           }
 
           return [aRelease(indexer, 'Dune'), aRelease(indexer, 'Dune.2021')];
@@ -630,7 +633,7 @@ describe('createIndexerService', () => {
     const { service, store } = aService(
       [anIndexer({ failures: 4 })],
       aClient({
-        capabilities: new IndexerFailure(sayVerbatim('Couldn’t connect to the indexer')),
+        capabilities: new IndexerFailure(verbatimMessage('Couldn’t connect to the indexer')),
       }),
     );
 
@@ -647,15 +650,15 @@ describe('createIndexerService', () => {
   it('skips a resting indexer until its rest is over, then asks it again', async () => {
     const failedAt = (minutesAgo: number) =>
       new Date(NOW.getTime() - minutesAgo * 60_000).toISOString();
-    const resting = { failures: 6, turnedOffBecause: sayVerbatim('Resting'), isEnabled: true };
+    const resting = { failures: 6, turnedOffBecause: verbatimMessage('Resting'), isEnabled: true };
     const { service: early, client: notAsked } = aService([
-      anIndexer({ ...resting, lastFailedAt: failedAt(10) }),
+      anIndexer({ ...resting, lastFailedAt: failedAt(10), restsUntil: failedAt(-5) }),
     ]);
     const {
       service: rested,
       client: asked,
       store,
-    } = aService([anIndexer({ ...resting, lastFailedAt: failedAt(20) })]);
+    } = aService([anIndexer({ ...resting, lastFailedAt: failedAt(20), restsUntil: failedAt(5) })]);
 
     await early.search({ query: 'x' });
     await rested.search({ query: 'x' });
@@ -668,12 +671,82 @@ describe('createIndexerService', () => {
     });
   });
 
+  it('rests an indexer from its first failure when that carries a pause, without calling it failing', async () => {
+    const { service, client, store } = aService(
+      [anIndexer()],
+      aClient({
+        search: () => {
+          throw new IndexerFailure(verbatimMessage('Timed out'), 'CloudflareCheckFailed', {
+            ms: 60_000,
+            isExact: false,
+          });
+        },
+      }),
+    );
+
+    await service.search({ query: 'x' });
+    await service.search({ query: 'x' });
+
+    expect(client.search).toHaveBeenCalledTimes(1);
+    expect(await store.find(anIndexer().id)).toMatchObject({
+      failures: 1,
+      restsUntil: new Date(NOW.getTime() + 60_000).toISOString(),
+      turnedOffBecause: null,
+    });
+    expect((await service.health()).failing).toEqual([]);
+  });
+
+  it('rests an indexer the same way when a test of it fails', async () => {
+    const { service, store } = aService(
+      [anIndexer({ failures: 1 })],
+      aClient({
+        capabilities: new IndexerFailure(verbatimMessage('Timed out'), 'CloudflareCheckFailed', {
+          ms: 60_000,
+          isExact: false,
+        }),
+      }),
+    );
+
+    await service.test(anIndexer().id);
+
+    expect((await store.find(anIndexer().id))?.restsUntil).toBe(
+      new Date(NOW.getTime() + 5 * 60_000).toISOString(),
+    );
+  });
+
+  it('keeps a rest already set when a failure without one of its own follows', async () => {
+    const restsUntil = new Date(NOW.getTime() + 60_000).toISOString();
+    const { service, store } = aService(
+      [anIndexer({ failures: 1, restsUntil })],
+      aClient({ capabilities: new IndexerFailure(verbatimMessage('The site returned 500')) }),
+    );
+
+    await service.test(anIndexer().id);
+
+    expect(await store.find(anIndexer().id)).toMatchObject({ failures: 2, restsUntil });
+  });
+
+  it('ends a rest when a test passes, or when somebody switches it off and on', async () => {
+    const paused = anIndexer({
+      failures: 1,
+      restsUntil: new Date(NOW.getTime() + 60_000).toISOString(),
+    });
+    const tested = aService([paused]);
+    const switched = aService([paused]);
+
+    await tested.service.test(paused.id);
+    await switched.service.change(paused.id, { isEnabled: false });
+
+    expect((await tested.store.find(paused.id))?.restsUntil).toBeNull();
+    expect((await switched.store.find(paused.id))?.restsUntil).toBeNull();
+  });
+
   it('asks an indexer switched off for its failures by an earlier version again, once rested', async () => {
     const { service, client, store } = aService([
       anIndexer({
         isEnabled: false,
         failures: 5,
-        turnedOffBecause: sayVerbatim('Turned off after 5 failures'),
+        turnedOffBecause: verbatimMessage('Turned off after 5 failures'),
         lastFailedAt: '2020-01-01T00:00:00.000Z',
       }),
     ]);
@@ -699,7 +772,7 @@ describe('createIndexerService', () => {
         id: SECOND,
         name: 'Flaky',
         failures: 3,
-        lastProblem: sayVerbatim('Timed out'),
+        lastProblem: verbatimMessage('Timed out'),
         lastProblemCode: 'CloudflareCheckFailed',
       }),
       anIndexer({
@@ -707,7 +780,7 @@ describe('createIndexerService', () => {
         name: 'Off',
         isEnabled: false,
         failures: 5,
-        turnedOffBecause: sayVerbatim('Turned off after 5 failures'),
+        turnedOffBecause: verbatimMessage('Turned off after 5 failures'),
       }),
       anIndexer({ id: '1b4e28ba-2fa1-41d2-883f-0016d3cca427', name: 'Quiet', failures: 3 }),
     ]);
@@ -985,7 +1058,7 @@ search:
     it('passes on why a release could not be fetched', async () => {
       const { service } = withDefinitions(
         [kept()],
-        aClient({ download: new IndexerFailure(sayVerbatim('Gone')) }),
+        aClient({ download: new IndexerFailure(verbatimMessage('Gone')) }),
       );
 
       await expect(service.download(kept().id, 'https://alpha.example/dl/1')).rejects.toThrow(

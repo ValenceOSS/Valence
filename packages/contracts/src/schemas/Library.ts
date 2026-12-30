@@ -6,7 +6,7 @@ import { ArtworkAddressesSchema } from './ArtworkAddresses';
 import { MediaItemSchema } from './MediaItem';
 import { FulfilmentSchema } from './ArrApp';
 import { HigherProfileAsksSchema } from './HigherProfileAsks';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 const LIBRARY_KINDS = ['movies', 'shows', 'anime', 'music', 'books', 'audiobooks'] as const;
 
 const EXTRA_KINDS = [
@@ -25,16 +25,16 @@ const EXTRA_KINDS = [
 const ExtraKindSchema = z.enum(EXTRA_KINDS);
 
 const EXTRA_KIND_LABELS: Record<z.infer<typeof ExtraKindSchema>, string> = {
-  trailer: say('common.trailer'),
-  behindTheScenes: say('contracts.schemas.library.behindTheScenes'),
-  deletedScene: say('contracts.schemas.library.deletedScene'),
-  featurette: say('contracts.schemas.library.featurette'),
-  interview: say('contracts.schemas.library.interview'),
-  scene: say('contracts.schemas.library.scene'),
-  clip: say('contracts.schemas.library.clip'),
-  short: say('contracts.schemas.library.short'),
-  sample: say('contracts.schemas.library.sample'),
-  other: say('contracts.schemas.library.extra'),
+  trailer: t('common.trailer'),
+  behindTheScenes: t('contracts.schemas.library.behindTheScenes'),
+  deletedScene: t('contracts.schemas.library.deletedScene'),
+  featurette: t('contracts.schemas.library.featurette'),
+  interview: t('contracts.schemas.library.interview'),
+  scene: t('contracts.schemas.library.scene'),
+  clip: t('contracts.schemas.library.clip'),
+  short: t('contracts.schemas.library.short'),
+  sample: t('contracts.schemas.library.sample'),
+  other: t('contracts.schemas.library.extra'),
 };
 
 const SELECTABLE_LIBRARY_KINDS = [

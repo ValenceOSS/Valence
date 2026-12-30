@@ -1,14 +1,14 @@
-import { Badge } from '@ValenceUI/Badge';
-import { say } from '@ValenceI18n/say';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { t } from '@ValenceI18n/t';
 import type { BrowserPlayerGap } from '@ValenceClient/playback/BrowserPlayerGap';
 import type { BrowserPlayerStatusProps } from './BrowserPlayerStatus.types';
 
 const GAPS: Record<BrowserPlayerGap, string> = {
-  address: say('screens.accountArea.browserPlayer.needsASecureAddress'),
-  decoder: say('screens.accountArea.browserPlayer.cannotDecodeVideoItself'),
-  streaming: say('screens.accountArea.browserPlayer.cannotStreamIntoItsOwnPlayer'),
-  gpu: say('screens.accountArea.browserPlayer.needsWebGpu'),
-  codecs: say('screens.accountArea.browserPlayer.decodesNoVideoFormats'),
+  address: t('screens.accountArea.browserPlayer.needsASecureAddress'),
+  decoder: t('screens.accountArea.browserPlayer.cannotDecodeVideoItself'),
+  streaming: t('screens.accountArea.browserPlayer.cannotStreamIntoItsOwnPlayer'),
+  gpu: t('screens.accountArea.browserPlayer.needsWebGpu'),
+  codecs: t('screens.accountArea.browserPlayer.decodesNoVideoFormats'),
 };
 
 /**
@@ -22,14 +22,14 @@ const BrowserPlayerStatus = ({ player }: BrowserPlayerStatusProps) => {
   switch (player.state) {
     case 'checking':
       return (
-        <Badge size="sm" tone="busy">
-          {say('screens.accountArea.browserPlayer.checkingThisBrowser')}
+        <Badge size="sm" tone="working">
+          {t('screens.accountArea.browserPlayer.checkingThisBrowser')}
         </Badge>
       );
     case 'ready':
       return (
         <Badge size="sm" tone="success">
-          {say('screens.accountArea.browserPlayer.supportedHere')}
+          {t('screens.accountArea.browserPlayer.supportedHere')}
         </Badge>
       );
     case 'partial':
@@ -37,7 +37,7 @@ const BrowserPlayerStatus = ({ player }: BrowserPlayerStatusProps) => {
       return (
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <Badge size="sm" tone={player.state === 'partial' ? 'warning' : 'ended'}>
-            {say(
+            {t(
               player.state === 'partial'
                 ? 'screens.accountArea.browserPlayer.partlySupportedHere'
                 : 'screens.accountArea.browserPlayer.notSupportedHere',

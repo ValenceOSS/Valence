@@ -1,7 +1,6 @@
 import { ArrowLeft as ArrowLeftIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { say } from '@ValenceI18n/say';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { t } from '@ValenceI18n/t';
 import type { AccountPageHeadProps } from './AccountPageHead.types';
 
 /**
@@ -18,13 +17,11 @@ const AccountPageHead = ({ title, detail, onBack }: AccountPageHeadProps) => (
       <Button
         variant="ghost"
         size="sm"
-        isIconOnly
-        label={say('common.back')}
+        label={t('common.back')}
         onClick={onBack}
         className="-ms-2 mb-2 self-start"
-      >
-        <Icon of={ArrowLeftIcon} size={16} />
-      </Button>
+        icon={ArrowLeftIcon}
+      />
     )}
 
     <h2 className="truncate text-3xl font-bold tracking-tight text-text">{title}</h2>

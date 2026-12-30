@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
@@ -1338,7 +1338,7 @@ describe('requests for films and series, through the server', () => {
     problem: null,
     problemCode: null,
     approval: 'approved',
-    refusedBecause: sayVerbatim('No room'),
+    refusedBecause: verbatimMessage('No room'),
     requestedBy: { id: 'someone-else', name: 'Someone' },
     seasons: null,
     releaseTypes: null,
@@ -1446,7 +1446,7 @@ describe('requests for films and series, through the server', () => {
           requestId: REQUEST.id,
           title: 'Dune.2021.2160p',
           indexerId: null,
-          reason: sayVerbatim('It stalled'),
+          reason: verbatimMessage('It stalled'),
           at: '2026-09-19T00:00:00.000Z',
         },
       ]);
@@ -1454,7 +1454,7 @@ describe('requests for films and series, through the server', () => {
 
     if (url.endsWith('/log')) {
       return Response.json([
-        { id: 1, at: '2026-09-19T00:00:00.000Z', message: sayVerbatim('Searched.') },
+        { id: 1, at: '2026-09-19T00:00:00.000Z', message: verbatimMessage('Searched.') },
       ]);
     }
 
@@ -1920,7 +1920,7 @@ describe('requests for films and series, through the server', () => {
     );
   });
 
-  it('says a season the library already holds is here, whoever fetched it', async () => {
+  it('says a season the library already holds is here, whoever fetched it, and what it is matched to', async () => {
     const asking = await build({
       isOn: true,
       granted: ['requests.ask'],
@@ -1929,6 +1929,8 @@ describe('requests for films and series, through the server', () => {
         ...NO_DISCOVERY,
         lookup: {
           ...NO_DISCOVERY.lookup,
+          matchedSeasons: () =>
+            Promise.resolve(new Map([[1, { title: 'The Revival', year: 2024 }]])),
           episodesHeld: (tmdbId: string) =>
             Promise.resolve(tmdbId === '95396' ? new Map([[1, 2]]) : new Map<number, number>()),
         },
@@ -1946,7 +1948,13 @@ describe('requests for films and series, through the server', () => {
 
     expect(await (await asking.ask('/api/requests/catalogue/series/95396/seasons')).json()).toEqual(
       [
-        { season: 1, episodeCount: 2, firstAired: '2022-02-18', standing: 'library' },
+        {
+          season: 1,
+          episodeCount: 2,
+          firstAired: '2022-02-18',
+          standing: 'library',
+          matchedTo: { title: 'The Revival', year: 2024 },
+        },
         { season: 2, episodeCount: 1, firstAired: null, standing: 'askable' },
       ],
     );

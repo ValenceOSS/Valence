@@ -18,7 +18,7 @@ import { notify } from '@ValenceUI/notify';
 import { ColourRail } from '@ValenceScreens/components/ColourRail/ColourRail';
 import { isColouredByItsPicture } from '@ValenceContracts/functions/isColouredByItsPicture';
 import { useSettlingColour } from '@ValenceScreens/profiles/useSettlingColour';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { AccountProfilePageProps } from './AccountProfilePage.types';
 
 /**
@@ -103,7 +103,7 @@ const AccountProfilePage = ({
                 size="none"
                 isPill
                 isIconOnly
-                label={say('common.changePicture')}
+                label={t('common.changePicture')}
                 isLoading={isSendingFace}
                 onClick={onChangeFace}
                 className="relative shrink-0 self-center"
@@ -118,11 +118,11 @@ const AccountProfilePage = ({
 
             <div className="flex min-w-0 max-w-64 flex-[1_1_10rem] flex-col gap-1.5">
               <span className="text-[0.9375rem] font-semibold leading-tight text-text">
-                {say('common.name')}
+                {t('common.name')}
               </span>
 
               <TextField
-                label={say('common.name')}
+                label={t('common.name')}
                 isLabelHidden
                 value={name.value}
                 onValueChange={(next) => {
@@ -130,7 +130,7 @@ const AccountProfilePage = ({
                 }}
                 onBlur={name.onBlur}
                 onKeyDown={name.onKeyDown}
-                {...(name.value.trim() === '' ? { error: say('common.enterAName') } : {})}
+                {...(name.value.trim() === '' ? { error: t('common.enterAName') } : {})}
                 size="lg"
               />
             </div>
@@ -146,9 +146,9 @@ const AccountProfilePage = ({
         </SettingList>
       </PanelCard>
 
-      <PanelCard title={say('common.signingIn')} isFlush>
+      <PanelCard title={t('common.signingIn')} isFlush>
         <SettingList isInset>
-          <SettingRow title={say('common.username')}>
+          <SettingRow title={t('common.username')}>
             <UsernameField
               value={username.value}
               onValueChange={username.onValueChange}
@@ -157,7 +157,7 @@ const AccountProfilePage = ({
               userId={account.id}
               current={account.username}
               {...(account.username !== null && username.value.trim() === ''
-                ? { problem: say('common.enterAUsername') }
+                ? { problem: t('common.enterAUsername') }
                 : {})}
               isLabelHidden
               className="w-64"
@@ -165,11 +165,11 @@ const AccountProfilePage = ({
           </SettingRow>
 
           <SettingRow
-            title={say('common.email')}
-            description={say('screens.adminArea.accountsPanel.leaveItEmptyForNoAddress')}
+            title={t('common.email')}
+            description={t('screens.adminArea.accountsPanel.leaveItEmptyForNoAddress')}
           >
             <TextField
-              label={say('common.email')}
+              label={t('common.email')}
               isLabelHidden
               type="email"
               value={email.value}
@@ -182,14 +182,14 @@ const AccountProfilePage = ({
         </SettingList>
       </PanelCard>
 
-      <PanelCard title={say('screens.adminArea.webhookFields.discord')} isFlush>
+      <PanelCard title={t('screens.adminArea.webhookFields.discord')} isFlush>
         <SettingList isInset>
           <SettingRow
-            title={say('screens.adminArea.accountsPanel.discordIdOptional')}
-            description={say('screens.adminArea.accountsPanel.discordIdMentionedOnRequests')}
+            title={t('screens.adminArea.accountsPanel.discordIdOptional')}
+            description={t('screens.adminArea.accountsPanel.discordIdMentionedOnRequests')}
           >
             <TextField
-              label={say('screens.adminArea.accountsPanel.discordIdOptional')}
+              label={t('screens.adminArea.accountsPanel.discordIdOptional')}
               isLabelHidden
               value={discordId.value}
               onValueChange={discordId.onValueChange}
@@ -198,7 +198,7 @@ const AccountProfilePage = ({
               autoComplete="off"
               {...(isDiscordId(discordId.value)
                 ? {}
-                : { error: say('screens.adminArea.accountsPanel.discordIdIsDigits') })}
+                : { error: t('screens.adminArea.accountsPanel.discordIdIsDigits') })}
               className="w-64"
             />
           </SettingRow>

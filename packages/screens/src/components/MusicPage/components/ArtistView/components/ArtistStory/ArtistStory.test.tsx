@@ -34,7 +34,7 @@ describe('ArtistStory', () => {
 
     expect(await screen.findByRole('region', { name: 'About Sleep Token' })).toBeInTheDocument();
     expect(screen.getByText('A masked band from London.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'From Wikipedia' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^From Wikipedia/u })).toHaveAttribute(
       'href',
       'https://en.wikipedia.org/wiki/Sleep_Token',
     );

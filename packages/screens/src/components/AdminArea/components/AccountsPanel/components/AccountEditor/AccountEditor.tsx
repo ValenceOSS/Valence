@@ -5,7 +5,7 @@ import { AccountWindow } from '@ValenceScreens/components/AccountWindow/AccountW
 import { HouseholdProfiles } from '@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles';
 import { DeviceList } from '@ValenceScreens/components/DeviceList/DeviceList';
 import { AccountStreamLimits } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountStreamLimits/AccountStreamLimits';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { accountEditorGroups } from './accountEditorGroups';
 import { accountEditorPageDetail } from './accountEditorPageDetail';
 import { AccountEditorHead } from './components/AccountEditorHead/AccountEditorHead';
@@ -40,7 +40,7 @@ const isPage = (page: string): page is AccountEditorPage =>
  * whose it is and every page of it down the left, lit in the account's colour, and the page chosen
  * beside them. Every change is kept the moment it is made, so there is no button to save and nothing
  * outstanding when it is shut. Banning, or letting a banned account back in, sits at the foot of the
- * list where somebody's own account offers to sign out.
+ * list where somebody's own account offers to sign out, unless the account is out of reach.
  *
  * @param account - The account, or nothing while none is open.
  * @param page - Which page is showing.
@@ -50,6 +50,7 @@ const isPage = (page: string): page is AccountEditorPage =>
  * @param held - The setup link made for it on this page, the only time it can be shown.
  * @param onHeld - Told of a setup link made or stopped.
  * @param canEmailSetupLinks - Whether the server sends setup links by email.
+ * @param isOutOfReach - Whether the server would refuse to ban it, as it does somebody's own account.
  * @param roles - Every role on the server.
  * @param onChanged - Told once something changed, so the account is read again.
  * @param onBan - Told to ask about banning it.
@@ -64,6 +65,7 @@ const AccountEditor = ({
   held,
   onHeld,
   canEmailSetupLinks,
+  isOutOfReach,
   roles,
   onChanged,
   onBan,
@@ -80,8 +82,8 @@ const AccountEditor = ({
     giveRoles: mayGiveRoles,
   });
   const pages = groups.flatMap((group) => group.items);
-  const chosen = pages.find((candidate) => candidate.id === page) ?? pages.at(0);
-  const showing = chosen !== undefined && isPage(chosen.id) ? chosen.id : 'profile';
+  const chosen = pages.find((candidate) => candidate.value === page) ?? pages.at(0);
+  const showing = chosen !== undefined && isPage(chosen.value) ? chosen.value : 'profile';
   const readAgain = () => {
     void onChanged();
   };
@@ -96,7 +98,7 @@ const AccountEditor = ({
     <>
       <AccountWindow
         label={
-          account === null ? say('common.account') : say('common.editName', { name: account.name })
+          account === null ? t('common.account') : t('common.editName', { name: account.name })
         }
         isOpen={account !== null}
         onClose={onClose}
@@ -113,13 +115,13 @@ const AccountEditor = ({
         }
         groups={groups}
         actions={
-          account === null || !mayManageAccounts
+          account === null || !mayManageAccounts || isOutOfReach
             ? []
             : [
                 account.isBanned
                   ? {
                       id: 'letBackIn',
-                      label: say('common.letBackIn'),
+                      label: t('common.letBackIn'),
                       icon: UserCheckIcon,
                       onChoose: () => {
                         onLetBackIn(account);
@@ -127,7 +129,7 @@ const AccountEditor = ({
                     }
                   : {
                       id: 'ban',
-                      label: say('screens.adminArea.accountsPanel.ban'),
+                      label: t('screens.adminArea.accountsPanel.ban'),
                       icon: BanIcon,
                       isDestructive: true,
                       onChoose: () => {
@@ -143,7 +145,7 @@ const AccountEditor = ({
             onPage(next);
           }
         }}
-        title={chosen?.label ?? say('common.profile')}
+        title={chosen?.label ?? t('common.profile')}
         fills={showing === 'devices'}
         detail={accountEditorPageDetail(showing)}
       >

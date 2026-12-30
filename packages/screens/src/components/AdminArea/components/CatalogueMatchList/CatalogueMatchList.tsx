@@ -1,7 +1,7 @@
 import { PosterMatchList } from '@ValenceScreens/components/AdminArea/components/PosterMatchList/PosterMatchList';
 import type { CatalogueMatch } from '@ValenceClient/admin/fetchAdmin';
 import type { CatalogueMatchListProps } from './CatalogueMatchList.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Tells a film from a programme that shares its catalogue number.
@@ -34,7 +34,7 @@ const CatalogueMatchList = ({
         id: keyOf(match),
         title: match.title,
         year: match.year,
-        detail: match.overview ?? say('common.noSynopsis'),
+        detail: match.overview ?? t('common.noSynopsis'),
         posterUrl: match.posterUrl,
         ...(scoreOf === undefined ? {} : { score: scoreOf(match) }),
       }))}

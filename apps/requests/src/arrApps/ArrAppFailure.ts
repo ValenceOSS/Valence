@@ -1,14 +1,14 @@
 import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
-import { SaidError } from '@ValenceI18n/SaidError';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { MessageError } from '@ValenceI18n/MessageError';
+import type { Message } from '@ValenceI18n/MessageSchema';
 
-class ArrAppFailure extends SaidError {
+class ArrAppFailure extends MessageError {
   public readonly problemCode: ProblemCode | null;
 
   public readonly status: number | null;
 
   public constructor(
-    said: Said,
+    said: Message,
     problemCode: ProblemCode | null = null,
     status: number | null = null,
   ) {

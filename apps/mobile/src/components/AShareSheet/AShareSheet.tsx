@@ -13,12 +13,12 @@ import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRo
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import type { AShareSheetProps } from './AShareSheet.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { AChoiceMenu } from '@ValenceMobile/components/AChoiceMenu/AChoiceMenu';
 
 const WHAT = [
-  { id: 'item', label: say('common.justThisEpisode') },
-  { id: 'series', label: say('common.theWholeProgramme') },
+  { id: 'item', label: t('common.justThisEpisode') },
+  { id: 'series', label: t('common.theWholeProgramme') },
 ] as const;
 
 const styles = StyleSheet.create({
@@ -81,7 +81,7 @@ const AShareSheet = ({ subject, onClose }: AShareSheetProps) => {
     setIsWorking(false);
 
     if (made === null) {
-      setRefusal(say('common.thatCouldNotBeSharedYou'));
+      setRefusal(t('common.thatCouldNotBeSharedYou'));
 
       return;
     }
@@ -93,16 +93,16 @@ const AShareSheet = ({ subject, onClose }: AShareSheetProps) => {
   return (
     <ASheet
       isOpen={subject !== null}
-      title={say('phone.aShareSheet.shareNamed', { named })}
+      title={t('phone.aShareSheet.shareNamed', { named })}
       onClose={onClose}
     >
       {link === null ? (
         <>
           {isEpisode ? (
             <View style={styles.choice}>
-              <Words size="heading">{say('common.whatToShare')}</Words>
+              <Words size="heading">{t('common.whatToShare')}</Words>
               <SegmentedRow
-                label={say('common.whatToShare')}
+                label={t('common.whatToShare')}
                 items={WHAT}
                 value={what}
                 onSelect={setWhat}
@@ -111,9 +111,9 @@ const AShareSheet = ({ subject, onClose }: AShareSheetProps) => {
           ) : null}
 
           <View style={styles.choice}>
-            <Words size="heading">{say('common.lasts')}</Words>
+            <Words size="heading">{t('common.lasts')}</Words>
             <AChoiceMenu
-              label={say('common.linkWorksFor')}
+              label={t('common.linkWorksFor')}
               items={SHARE_LASTS}
               value={lasts}
               onSelect={setLasts}
@@ -121,15 +121,15 @@ const AShareSheet = ({ subject, onClose }: AShareSheetProps) => {
           </View>
 
           <View style={styles.choice}>
-            <Words size="heading">{say('phone.aShareSheet.whoCanOpenIt')}</Words>
+            <Words size="heading">{t('phone.aShareSheet.whoCanOpenIt')}</Words>
             <AChoiceMenu
-              label={say('phone.aShareSheet.howManyPeopleCanOpenIt')}
+              label={t('phone.aShareSheet.howManyPeopleCanOpenIt')}
               items={SHARE_CAPS}
               value={cap}
               onSelect={setCap}
             />
             <Words size="small" tone="muted">
-              {say('phone.aShareSheet.whicheverRunsOutFirstEndsThe')}
+              {t('phone.aShareSheet.whicheverRunsOutFirstEndsThe')}
             </Words>
           </View>
 
@@ -142,12 +142,12 @@ const AShareSheet = ({ subject, onClose }: AShareSheetProps) => {
               void make();
             }}
           >
-            {say('common.makeALink')}
+            {t('common.makeALink')}
           </Button>
         </>
       ) : (
         <>
-          <Words tone="muted">{say('phone.aShareSheet.thisLinkIsShownOnlyOnce')}</Words>
+          <Words tone="muted">{t('phone.aShareSheet.thisLinkIsShownOnlyOnce')}</Words>
           <Words isSelectable>{link}</Words>
           <Button
             isWide
@@ -156,7 +156,7 @@ const AShareSheet = ({ subject, onClose }: AShareSheetProps) => {
               void Share.share({ url: link, message: link });
             }}
           >
-            {say('common.shareLink')}
+            {t('common.shareLink')}
           </Button>
         </>
       )}

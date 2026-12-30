@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { SaidError } from '@ValenceI18n/SaidError';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { MessageError } from '@ValenceI18n/MessageError';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { PluginDownloadClient } from '@ValenceServer/plugins/service/createContributionCalls';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import { answerPluginCall } from './answerPluginCall';
@@ -49,13 +49,13 @@ describe('answering a plugin call from the requests service', () => {
   it('answers what went wrong, in words', async () => {
     const client = aClient();
 
-    client.test = () => Promise.reject(new SaidError(sayVerbatim('Down.')));
+    client.test = () => Promise.reject(new MessageError(verbatimMessage('Down.')));
 
     const plugins = { downloadClient: () => client, linkHostsOf: () => Promise.resolve([]) };
 
     expect(await answerPluginCall(callOf('test', {}), plugins)).toEqual({
       ok: false,
-      problem: sayVerbatim('Down.'),
+      problem: verbatimMessage('Down.'),
     });
     expect(await answerPluginCall(callOf('add', { kind: 'nonsense' }), plugins)).toMatchObject({
       ok: false,

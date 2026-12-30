@@ -4,7 +4,7 @@ import type { QueryKey } from '@tanstack/react-query';
 import type { Sent } from '@ValenceClient/requests/sendToRequests';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Saves settings sent whole, showing each change at once and saving them one after another in the
@@ -36,7 +36,7 @@ const useSavesInTurn = <Settings>(
       .then(
         ({ refusal }) => {
           tellOutcome(
-            say('screens.adminArea.giveUpRulesList.whatSaved', { what }),
+            t('screens.adminArea.giveUpRulesList.whatSaved', { what }),
             failureOfRefusal(refusal),
           );
           isOutOfStep.current ||= refusal !== null;
@@ -44,7 +44,7 @@ const useSavesInTurn = <Settings>(
         () => {
           tellOutcome(
             '',
-            say('screens.downloadsPanel.giveUpRulesList.whatCouldNotBeSaved', { what }),
+            t('screens.downloadsPanel.giveUpRulesList.whatCouldNotBeSaved', { what }),
           );
           isOutOfStep.current = true;
         },

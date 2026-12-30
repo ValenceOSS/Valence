@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { testAndSayWhy } from './testAndSayWhy';
 import type * as Indexers from '@ValenceClient/requests/fetchIndexers';
@@ -36,7 +36,7 @@ describe('testAndSayWhy', () => {
     testIndexer.mockResolvedValue({
       value: {
         isWorking: false,
-        problem: sayVerbatim('Timed out'),
+        problem: verbatimMessage('Timed out'),
         problemCode: null,
         capabilities: null,
         captcha: null,

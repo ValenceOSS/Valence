@@ -1,9 +1,9 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
 import type { HeldSegment } from './HeldSegment';
 import type { MediaProbe } from '@ValenceServer/transcoder/TranscoderClient';
-import { saying } from '@ValenceI18n/saying';
 import { describeFailure } from '@ValenceServer/logging/describeFailure';
 
 type SegmentCandidate = {
@@ -97,7 +97,7 @@ type Detection = {
 const resolveSegments = async (
   providers: SegmentProvider[],
   group: SegmentCandidate[],
-  onProblem?: (provider: string, reason: Said) => void,
+  onProblem?: (provider: string, reason: Message) => void,
   onItemDone?: () => void,
   correlationId?: string,
 ): Promise<Detection> => {
@@ -115,8 +115,8 @@ const resolveSegments = async (
       onProblem?.(
         provider.name,
         error instanceof Error
-          ? sayVerbatim(describeFailure(error))
-          : saying('server.segments.segmentProvider.detectionFailed'),
+          ? verbatimMessage(describeFailure(error))
+          : toMessage('server.segments.segmentProvider.detectionFailed'),
       );
 
       continue;

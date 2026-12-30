@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@ValenceUI/Button';
 import { TextField } from '@ValenceUI/TextField';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { SavedTextProps } from './SavedText.types';
 
 const FINE = () => null;
@@ -53,7 +53,7 @@ const SavedText = ({ label, saved, onSave, problemOf = FINE, type = 'text' }: Sa
               });
           }}
         >
-          {say('common.save')}
+          {t('common.save')}
         </Button>
       ) : null}
     </span>

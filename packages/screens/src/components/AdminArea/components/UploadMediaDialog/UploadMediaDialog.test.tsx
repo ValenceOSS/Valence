@@ -120,7 +120,7 @@ describe('UploadMediaDialog', () => {
   it('names the library the files are going to', () => {
     draw();
 
-    expect(screen.getByRole('dialog', { name: 'Upload media' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Upload to Films' })).toBeInTheDocument();
     expect(screen.getByText('Upload to Films')).toBeInTheDocument();
   });
 

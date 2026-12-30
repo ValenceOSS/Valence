@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { createDatabaseMediaRequestStore } from './createDatabaseMediaRequestStore';
 import { createDatabaseRequestItemStore } from './createDatabaseRequestItemStore';
@@ -42,5 +43,53 @@ describe('createDatabaseRequestItemStore', () => {
     );
 
     expect((await store.listOf?.(other))?.map((item) => item.requestId)).toEqual([other]);
+  });
+
+  it('adds, changes and removes several at once, more than fit in one statement', async () => {
+    const db = await aScratchDatabase();
+    const store = createDatabaseRequestItemStore(db);
+    const episodes = Array.from({ length: 501 }, (_, at) =>
+      aRequestItem({ id: randomUUID(), season: 1, episode: at + 1 }),
+    );
+    const [first, second, ...others] = episodes.map(({ id }) => id);
+
+    if (first === undefined || second === undefined) {
+      throw new Error('There are no episodes to change');
+    }
+
+    await createDatabaseMediaRequestStore(db).insert(aMediaRequest());
+    await store.insertAll(episodes);
+
+    const filed = { state: 'filed' as const, updatedAt: '2026-09-20T00:00:00.000Z' };
+
+    await store.updateAll([
+      ...others.map((id) => ({ id, changes: filed })),
+      { id: first, changes: { title: 'Renamed' } },
+    ]);
+
+    const kept = new Map((await store.list()).map((item) => [item.id, item]));
+
+    expect(kept.size).toBe(501);
+    expect(others.every((id) => kept.get(id)?.state === 'filed')).toBe(true);
+    expect(kept.get(others[0] ?? '')?.updatedAt).toBe('2026-09-20T00:00:00.000Z');
+    expect(kept.get(first)).toEqual({ ...episodes[0], title: 'Renamed' });
+    expect(kept.get(second)).toEqual(episodes[1]);
+
+    await store.removeAll([second, ...others]);
+
+    expect((await store.list()).map(({ id }) => id)).toEqual([first]);
+  });
+
+  it('does nothing when given nothing to add, change or remove', async () => {
+    const db = await aScratchDatabase();
+    const store = createDatabaseRequestItemStore(db);
+
+    await createDatabaseMediaRequestStore(db).insert(aMediaRequest());
+    await store.insert(aRequestItem());
+    await store.insertAll([]);
+    await store.updateAll([]);
+    await store.removeAll([]);
+
+    expect(await store.list()).toEqual([aRequestItem()]);
   });
 });

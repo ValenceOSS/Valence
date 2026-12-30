@@ -13,8 +13,8 @@ import { lineFor } from '@ValenceTv/theme/lineFor';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { DeviceGrant } from '@ValenceClient/session/auth';
 import type { PhoneSignInProps } from './PhoneSignIn.types';
-import { say } from '@ValenceI18n/say';
-import { sayParts } from '@ValenceI18n/sayParts';
+import { t } from '@ValenceI18n/t';
+import { tParts } from '@ValenceI18n/tParts';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SLOWS_BY_SECONDS = 5;
@@ -66,9 +66,9 @@ const PhoneSignIn = ({ onSignedIn, isStacked = false }: PhoneSignInProps) => {
       if (outcome.kind === 'refused' || outcome.kind === 'expired' || outcome.kind === 'failed') {
         setProblem(
           outcome.kind === 'refused'
-            ? say('tv.phoneSignIn.thatPhoneSaidNo')
+            ? t('tv.phoneSignIn.thatPhoneSaidNo')
             : outcome.kind === 'expired'
-              ? say('tv.phoneSignIn.thatCodeRanOutHereIs')
+              ? t('tv.phoneSignIn.thatCodeRanOutHereIs')
               : outcome.reason,
         );
         setAttempt((was) => was + 1);
@@ -90,7 +90,7 @@ const PhoneSignIn = ({ onSignedIn, isStacked = false }: PhoneSignInProps) => {
 
       if (started === null) {
         setGrant(null);
-        setProblem(say('tv.phoneSignIn.thisValenceWouldNotStartA'));
+        setProblem(t('tv.phoneSignIn.thisValenceWouldNotStartA'));
 
         return;
       }
@@ -121,7 +121,7 @@ const PhoneSignIn = ({ onSignedIn, isStacked = false }: PhoneSignInProps) => {
           <>
             <Text style={styles.problem}>{problem}</Text>
             <Button
-              label={say('common.tryAgain')}
+              label={t('common.tryAgain')}
               icon={RotateCcw}
               isIconAfter
               variant="secondary"
@@ -142,11 +142,11 @@ const PhoneSignIn = ({ onSignedIn, isStacked = false }: PhoneSignInProps) => {
       <QrCode
         value={anAddressAPhoneCanReach(grant.verificationUri, origin)}
         size={isStacked ? 300 : 360}
-        label={say('common.aCodeToScanWithYour')}
+        label={t('common.aCodeToScanWithYour')}
       />
 
       <View style={[styles.steps, isStacked && styles.stackedSteps]}>
-        {sayParts('tv.phoneSignIn.scanTheCodeOrGoToAndEnter', {
+        {tParts('tv.phoneSignIn.scanTheCodeOrGoToAndEnter', {
           address: (
             <Text style={styles.address}>
               {whereToTypeTheCode(anAddressAPhoneCanReach(grant.verificationUri, origin))}

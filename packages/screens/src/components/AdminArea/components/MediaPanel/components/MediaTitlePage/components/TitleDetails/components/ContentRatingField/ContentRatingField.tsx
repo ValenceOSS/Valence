@@ -1,16 +1,18 @@
 import { useState } from 'react';
 import { CERTIFICATE_AGES } from '@ValenceCore/constants/CERTIFICATE_AGES';
 import { ChevronRight as ChevronRightIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { SelectField } from '@ValenceUI/SelectField';
-import { TextField } from '@ValenceUI/TextField';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { regionName } from '@ValenceScreens/live/regionName';
 import { describeRatingAge } from './describeRatingAge';
 import type { ContentRatingFieldProps } from './ContentRatingField.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const COUNTRY_CODE = /^[a-z]{2}$/iu;
 
@@ -71,42 +73,59 @@ const ContentRatingField = ({
         className={cn('grid items-start gap-4 @xl:grid-cols-2', isOpen ? '@4xl:grid-cols-4' : '')}
       >
         {known === undefined ? (
-          <TextField
+          <Field
             label={regionName(region)}
-            isLabelHidden
-            value={own}
-            disabled={isDisabled}
+            hideLabel
             {...(ownAge === null ? {} : { description: ownAge, descriptionPlacement: 'below' })}
-            onValueChange={(next) => {
-              rate(region, next);
-            }}
-          />
+          >
+            <Input
+              value={own}
+              disabled={isDisabled}
+              onValueChange={(next) => {
+                rate(region, next);
+              }}
+            />
+          </Field>
         ) : (
-          <SelectField
-            label={regionName(region)}
-            isLabelHidden
-            value={own}
-            isDisabled={isDisabled}
-            options={[
-              { id: '', label: say('screens.adminArea.contentRatingField.noRating') },
-              ...Object.keys(known).flatMap((rating) => {
-                const age = describeRatingAge(region, rating);
+          <Field label={regionName(region)} hideLabel>
+            <Select
+              value={own}
+              disabled={isDisabled}
+              onValueChange={(id) => {
+                if (id !== null) {
+                  ((rating) => {
+                    rate(region, rating);
+                  })(id);
+                }
+              }}
+            >
+              {[
+                { id: '', label: t('screens.adminArea.contentRatingField.noRating') },
+                ...Object.keys(known).flatMap((rating) => {
+                  const age = describeRatingAge(region, rating);
 
-                return age === null ? [] : [{ id: rating, label: rating, detail: age }];
-              }),
-              ...(own !== '' && !Object.hasOwn(known, own) ? [{ id: own, label: own }] : []),
-            ]}
-            onSelect={(rating) => {
-              rate(region, rating);
-            }}
-          />
+                  return age === null ? [] : [{ id: rating, label: rating, detail: age }];
+                }),
+                ...(own !== '' && !Object.hasOwn(known, own) ? [{ id: own, label: own }] : []),
+              ].map((option) => (
+                <SelectItem
+                  key={option.id}
+                  value={option.id}
+                  detail={'detail' in option ? option.detail : undefined}
+                >
+                  {option.label}
+                </SelectItem>
+              ))}
+            </Select>
+          </Field>
         )}
 
         <Button
-          variant="bare"
-          size="none"
+          variant="plain"
+          size="xs"
           aria-expanded={isOpen}
-          className="flex h-8 items-center gap-2 self-start text-[0.8125rem] text-text"
+          morph={false}
+          className="flex h-8 items-center justify-start gap-2 self-start text-[0.8125rem] text-text [&>.v-btn-text]:contents"
           onClick={() => {
             setIsOpen(!isOpen);
           }}
@@ -119,26 +138,26 @@ const ContentRatingField = ({
               isOpen ? 'rotate-90' : '',
             )}
           />
-          {say('screens.adminArea.contentRatingField.otherCountries')}
+          {t('screens.adminArea.contentRatingField.otherCountries')}
           <Badge size="sm">{others.length.toLocaleString()}</Badge>
         </Button>
       </div>
 
       {isOpen ? (
-        <div className="flex flex-col gap-3 rounded-lg border border-[var(--surface-line)] p-3">
+        <div className="flex flex-col gap-3 rounded-lg border border-line p-3">
           {others.length === 0 ? null : (
             <div className="grid grid-cols-2 gap-3 @xl:grid-cols-4 @4xl:grid-cols-6 @6xl:grid-cols-8">
               {others.map((country) => (
-                <TextField
-                  key={country}
-                  label={regionName(country)}
-                  size="sm"
-                  value={ratings[country] ?? ''}
-                  disabled={isDisabled}
-                  onValueChange={(next) => {
-                    rate(country, next);
-                  }}
-                />
+                <Field key={country} label={regionName(country)}>
+                  <Input
+                    size="sm"
+                    value={ratings[country] ?? ''}
+                    disabled={isDisabled}
+                    onValueChange={(next) => {
+                      rate(country, next);
+                    }}
+                  />
+                </Field>
               ))}
             </div>
           )}
@@ -155,17 +174,20 @@ const ContentRatingField = ({
                 }
               }}
             >
-              <TextField
-                label={say('screens.adminArea.contentRatingField.countryCode')}
-                isLabelHidden
-                size="sm"
-                placeholder={say('screens.adminArea.contentRatingField.countryCode')}
-                value={typed}
-                onValueChange={setTyped}
+              <Field
+                label={t('screens.adminArea.contentRatingField.countryCode')}
+                hideLabel
                 className="w-36"
-              />
+              >
+                <Input
+                  size="sm"
+                  placeholder={t('screens.adminArea.contentRatingField.countryCode')}
+                  value={typed}
+                  onValueChange={setTyped}
+                />
+              </Field>
               <Button type="submit" variant="secondary" size="sm" disabled={!canAdd}>
-                {say('screens.adminArea.contentRatingField.addCountry')}
+                {t('screens.adminArea.contentRatingField.addCountry')}
               </Button>
             </form>
           )}

@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "4f0179be-5c8c-478f-8d6f-a95ee8ebd0a5",
+  "id": "be94796a-cc7e-477f-aceb-fe667382bd84",
   "prevId": "e46100da-45a9-46e1-8a7e-c28d4838f771",
   "tables": {
     "account": {
@@ -6350,86 +6350,6 @@
           "name": "media_left_out_id",
           "columns": [
             "id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "checkConstraint": {}
-    },
-    "media_on_screen": {
-      "name": "media_on_screen",
-      "columns": {
-        "mediaItemId": {
-          "name": "mediaItemId",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "faces": {
-          "name": "faces",
-          "type": "json",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "facesOf": {
-          "name": "facesOf",
-          "type": "varchar(255)",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "facesAgainAfter": {
-          "name": "facesAgainAfter",
-          "type": "datetime(3)",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "songs": {
-          "name": "songs",
-          "type": "json",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "songsOf": {
-          "name": "songsOf",
-          "type": "varchar(255)",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "songsAgainAfter": {
-          "name": "songsAgainAfter",
-          "type": "datetime(3)",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "media_on_screen_mediaItemId_media_item_id_fk": {
-          "name": "media_on_screen_mediaItemId_media_item_id_fk",
-          "tableFrom": "media_on_screen",
-          "tableTo": "media_item",
-          "columnsFrom": [
-            "mediaItemId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "media_on_screen_mediaItemId": {
-          "name": "media_on_screen_mediaItemId",
-          "columns": [
-            "mediaItemId"
           ]
         }
       },
@@ -14530,6 +14450,13 @@
           "notNull": false,
           "autoincrement": false
         },
+        "profileLook": {
+          "name": "profileLook",
+          "type": "json",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "askStillWatchingAfter": {
           "name": "askStillWatchingAfter",
           "type": "int",
@@ -14576,14 +14503,6 @@
           "notNull": true,
           "autoincrement": false,
           "default": false
-        },
-        "showsOnScreen": {
-          "name": "showsOnScreen",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": true
         },
         "language": {
           "name": "language",

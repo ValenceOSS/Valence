@@ -1,17 +1,17 @@
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { useState } from 'react';
 import { Unlink as UnlinkIcon } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { FramedPicture } from '@ValenceUI/FramedPicture';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { posterOfShare } from '@ValenceClient/sharing/posterOfShare';
 import { nameTheNextEpisode } from '@ValenceClient/playback/nameTheNextEpisode';
 import { saidOpened } from '@ValenceClient/sharing/saidOpened';
 import { saidWhen } from '@ValenceClient/format/saidWhen';
 import { shareStanding } from '@ValenceClient/sharing/shareStanding';
 import { untilWhen } from '@ValenceClient/sharing/untilWhen';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { ShareRowProps } from './ShareRow.types';
 
 const POSTER_ASPECT = 2 / 3;
@@ -33,11 +33,11 @@ const ShareRow = ({ share, now, onWithdraw }: ShareRowProps) => {
   const made = saidWhen(share.createdAt);
   const opened =
     share.views === 0
-      ? say('screens.accountArea.sharePanel.notOpenedYet')
-      : say('screens.accountArea.sharePanel.openedTimes', { times: saidOpened(share) });
+      ? t('screens.accountArea.sharePanel.notOpenedYet')
+      : t('screens.accountArea.sharePanel.openedTimes', { times: saidOpened(share) });
   const episode =
     share.kind === 'series'
-      ? say('common.wholeSeries')
+      ? t('common.wholeSeries')
       : share.episode === null
         ? null
         : nameTheNextEpisode({
@@ -48,67 +48,63 @@ const ShareRow = ({ share, now, onWithdraw }: ShareRowProps) => {
   const under = episode === '' ? null : episode;
 
   return (
-    <div
-      role="listitem"
-      className="flex items-center gap-4 border-b border-[var(--surface-line)] px-4 py-3 last:border-b-0"
+    <ListRow
+      title={share.title}
+      media={
+        <span
+          className={cn(
+            'block w-12 overflow-hidden rounded-md bg-wash',
+            standing.isLive ? '' : 'opacity-50 grayscale',
+          )}
+        >
+          {poster === null || isMissing ? (
+            <span className="block aspect-[2/3]" />
+          ) : (
+            <FramedPicture
+              src={poster}
+              frame={null}
+              aspect={POSTER_ASPECT}
+              onError={() => {
+                setIsMissing(true);
+              }}
+            />
+          )}
+        </span>
+      }
+      description={
+        <span className="flex flex-col items-start gap-1">
+          {under === null ? null : <span>{under}</span>}
+          <span>
+            {[made === null ? null : t('common.madeCreatedAt', { createdAt: made }), opened]
+              .filter((part) => part !== null)
+              .join(' · ')}
+          </span>
+          <span className="flex items-center gap-2">
+            <Badge
+              size="sm"
+              tone={standing.isLive ? 'success' : standing.canWithdraw ? 'warning' : 'ended'}
+            >
+              {standing.label}
+            </Badge>
+            {standing.canWithdraw ? <span>{untilWhen(share)}</span> : null}
+          </span>
+        </span>
+      }
     >
-      <div
-        className={cn(
-          'w-12 shrink-0 overflow-hidden rounded-md bg-[var(--surface-hover)]',
-          standing.isLive ? '' : 'opacity-50 grayscale',
-        )}
-      >
-        {poster === null || isMissing ? (
-          <div className="aspect-[2/3]" />
-        ) : (
-          <FramedPicture
-            src={poster}
-            frame={null}
-            aspect={POSTER_ASPECT}
-            onError={() => {
-              setIsMissing(true);
-            }}
-          />
-        )}
-      </div>
-
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="truncate text-[0.9375rem] font-semibold text-text">{share.title}</span>
-        {under === null ? null : (
-          <span className="truncate text-[0.8125rem] text-text-muted">{under}</span>
-        )}
-        <span className="truncate text-xs text-text-muted">
-          {[made === null ? null : say('common.madeCreatedAt', { createdAt: made }), opened]
-            .filter((part) => part !== null)
-            .join(' · ')}
-        </span>
-        <span className="mt-1 flex min-w-0 items-center gap-2">
-          <Badge
-            size="sm"
-            tone={standing.isLive ? 'success' : standing.canWithdraw ? 'warning' : 'ended'}
-          >
-            {standing.label}
-          </Badge>
-          {standing.canWithdraw ? (
-            <span className="truncate text-xs text-text-muted">{untilWhen(share)}</span>
-          ) : null}
-        </span>
-      </div>
-
       {standing.canWithdraw ? (
         <Button
           variant="secondary"
           size="sm"
-          aria-label={say('common.withdrawTheLinkToTitle', { title: share.title })}
+          icon={UnlinkIcon}
+          aria-label={t('common.withdrawTheLinkToTitle', { title: share.title })}
           onClick={() => {
             onWithdraw(share);
           }}
         >
-          {say('common.withdraw')}
-          <Icon of={UnlinkIcon} size={14} />
+          {t('common.withdraw')}
         </Button>
       ) : null}
-    </div>
+    </ListRow>
   );
 };
 

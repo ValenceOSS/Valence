@@ -1,13 +1,13 @@
 import { desktopSystemOf } from '@ValenceClient/platform/desktopSystemOf';
 import { platformInUse } from '@ValenceClient/platform/installPlatform';
 import { isTheDesktopClient } from '@ValenceScreens/desktop/theDesktopShell';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { DesktopSystem } from '@ValenceClient/platform/desktopSystemOf';
 
 const SYSTEM_NAMES: Record<DesktopSystem, () => string> = {
-  mac: () => say('common.mac'),
-  windows: () => say('common.windows'),
-  linux: () => say('common.linux'),
+  mac: () => t('common.mac'),
+  windows: () => t('common.windows'),
+  linux: () => t('common.linux'),
 };
 
 /**
@@ -22,7 +22,7 @@ const desktopAppOffer = (): string | null => {
     return null;
   }
 
-  const system = desktopSystemOf(navigator.userAgent, navigator.maxTouchPoints);
+  const system = desktopSystemOf(navigator.userAgent, navigator.maxTouchPoints, navigator.platform);
 
   return system === null ? null : SYSTEM_NAMES[system]();
 };

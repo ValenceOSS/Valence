@@ -1,10 +1,10 @@
 import { useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { notify } from '@ValenceUI/notify';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { signOut } from '@ValenceClient/session/auth';
 import { forgetWhatWasRead } from '@ValenceClient/session/forgetWhatWasRead';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Ends the session and puts the app back at the way in, from anywhere that offers to — the account
@@ -23,7 +23,7 @@ const useSignOut = (): (() => Promise<void>) => {
     const ended = await signOut();
 
     if (!ended) {
-      notify.failed(say('screens.session.useSignOut.youAreStillSignedInThe'));
+      failed(t('screens.session.useSignOut.youAreStillSignedInThe'));
 
       return;
     }

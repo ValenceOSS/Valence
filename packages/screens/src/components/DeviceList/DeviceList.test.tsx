@@ -1,6 +1,6 @@
 import { ReadDeviceSchema } from '@ValenceContracts/schemas/SignedInDevice';
 import { DeviceIdentitySchema } from '@ValenceContracts/schemas/DeviceIdentity';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -40,12 +40,13 @@ vi.mock('@ValenceClient/admin/fetchAccountSessions', () => ({
 const failed = vi.hoisted(() => vi.fn<(message: string) => void>());
 const worked = vi.hoisted(() => vi.fn<(message: string) => void>());
 
-vi.mock('@ValenceUI/notify', () => ({ notify: { failed, worked } }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked }));
 
 const device = (overrides: Partial<Device> = {}): Device =>
   ReadDeviceSchema.parse({
     id: 'session-1',
-    name: sayVerbatim('Chrome on macOS'),
+    name: verbatimMessage('Chrome on macOS'),
     address: '10.0.0.2',
     signedInAt: '2026-08-10T09:00:00.000Z',
     expiresAt: '2026-09-10T00:00:00.000Z',
@@ -92,7 +93,7 @@ describe('DeviceList', () => {
   it('lists everywhere this account is signed in', async () => {
     fetchDevices.mockResolvedValue([
       device(),
-      device({ id: 'session-2', name: sayVerbatim('Safari on iPhone') }),
+      device({ id: 'session-2', name: verbatimMessage('Safari on iPhone') }),
     ]);
 
     render(<DeviceList />);
@@ -149,7 +150,10 @@ describe('DeviceList', () => {
 
   it('names a device apart from what it reaches Valence through', async () => {
     fetchDevices.mockResolvedValue([
-      device({ device: sayVerbatim('Dan’s MacBook Pro'), client: sayVerbatim('Chrome on macOS') }),
+      device({
+        device: verbatimMessage('Dan’s MacBook Pro'),
+        client: verbatimMessage('Chrome on macOS'),
+      }),
     ]);
 
     render(<DeviceList />);
@@ -178,7 +182,7 @@ describe('DeviceList', () => {
 
     fetchDevices.mockResolvedValue([
       device({
-        device: sayVerbatim('Work laptop'),
+        device: verbatimMessage('Work laptop'),
         renamed: 'Work laptop',
         identity: DeviceIdentitySchema.parse({
           app: 'browser',
@@ -299,7 +303,7 @@ describe('DeviceList', () => {
   it('shows every other device at once, for the page to scroll through', async () => {
     fetchDevices.mockResolvedValue(
       Array.from({ length: 12 }, (_, at) =>
-        device({ id: `session-${at.toString()}`, name: sayVerbatim(`Phone ${at.toString()}`) }),
+        device({ id: `session-${at.toString()}`, name: verbatimMessage(`Phone ${at.toString()}`) }),
       ),
     );
 

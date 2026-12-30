@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bin as BinFilledIcon, Tape as TapeIcon } from '@keyline-icons/react/fill';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { NothingHere } from '@ValenceUI/NothingHere';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { removeRendition } from '@ValenceClient/admin/fetchReencodes';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
@@ -13,7 +15,7 @@ import { failureOfAnswer } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
 import type { KeptCopiesDialogProps } from './KeptCopiesDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The copies kept alongside one film or episode — whether an administrator kept one or
@@ -36,8 +38,8 @@ const KeptCopiesDialog = ({ subject, onClose }: KeptCopiesDialogProps) => {
 
     setRemoving(null);
     tellOutcome(
-      say('screens.adminArea.keptCopiesDialog.removedTheCopy'),
-      failureOfAnswer(isGone, say('screens.adminArea.keptCopiesDialog.thatCopyCouldNotBeRemoved')),
+      t('screens.adminArea.keptCopiesDialog.removedTheCopy'),
+      failureOfAnswer(isGone, t('screens.adminArea.keptCopiesDialog.thatCopyCouldNotBeRemoved')),
     );
     void cache.invalidateQueries({
       queryKey: adminQueries.renditions(subject?.mediaId ?? null).queryKey,
@@ -47,46 +49,51 @@ const KeptCopiesDialog = ({ subject, onClose }: KeptCopiesDialogProps) => {
 
   const title =
     subject === null
-      ? say('screens.adminArea.keptCopiesDialog.keptCopies')
-      : say('screens.adminArea.keptCopiesDialog.copiesKeptOfName', { name: subject.name });
+      ? t('screens.adminArea.keptCopiesDialog.keptCopies')
+      : t('screens.adminArea.keptCopiesDialog.copiesKeptOfName', { name: subject.name });
 
   return (
     <Dialog
       label={title}
-      isOpen={subject !== null}
-      onClose={onClose}
+      open={subject !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
       className="sm:w-[min(36rem,92vw)]"
     >
-      <DialogTitle
-        title={title}
-        detail={say('screens.adminArea.keptCopiesDialog.aDevicePlaysTheLargestCopy')}
-      />
+      <DialogHeader>
+        <DialogTitle>{title}</DialogTitle>
+        <DialogSubtitle>
+          {t('screens.adminArea.keptCopiesDialog.aDevicePlaysTheLargestCopy')}
+        </DialogSubtitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-3">
+      <DialogContent>
         {asked.isError ? (
-          <p className="text-sm text-text-muted">
-            {say('screens.adminArea.keptCopiesDialog.theCopiesCouldNotBeRead')}
+          <p className="text-sm text-muted">
+            {t('screens.adminArea.keptCopiesDialog.theCopiesCouldNotBeRead')}
           </p>
         ) : copies.length === 0 ? (
-          <NothingHere
-            of={TapeIcon}
-            title={say('screens.adminArea.keptCopiesDialog.noCopiesAreKept')}
-            detail={say('screens.adminArea.keptCopiesDialog.aCopyIsMadeByKeeping')}
+          <EmptyState
+            size="compact"
+            icon={TapeIcon}
+            title={t('screens.adminArea.keptCopiesDialog.noCopiesAreKept')}
+            detail={t('screens.adminArea.keptCopiesDialog.aCopyIsMadeByKeeping')}
           />
         ) : (
           <ul className="flex flex-col gap-2">
             {copies.map((copy) => (
               <li
                 key={copy.id}
-                className="flex items-center justify-between gap-4 rounded-lg border border-line bg-subtle p-3"
+                className="flex items-center justify-between gap-4 rounded-lg border border-line bg-wash p-3"
               >
                 <span className="flex min-w-0 flex-col">
                   <span className="truncate text-sm text-text">
                     {copy.label} · {formatBytes(copy.sizeBytes)}
                   </span>
-                  <span className="truncate font-body text-xs text-text-muted">
-                    {copy.fileName}
-                  </span>
+                  <span className="truncate font-body text-xs text-muted">{copy.fileName}</span>
                 </span>
 
                 <PanelCardAction
@@ -96,7 +103,7 @@ const KeptCopiesDialog = ({ subject, onClose }: KeptCopiesDialogProps) => {
                     void remove(copy.id);
                   }}
                 >
-                  {say('common.forget')}
+                  {t('common.forget')}
                 </PanelCardAction>
               </li>
             ))}
@@ -104,7 +111,7 @@ const KeptCopiesDialog = ({ subject, onClose }: KeptCopiesDialogProps) => {
         )}
       </DialogContent>
 
-      <DialogFooter dismiss={{ label: say('common.close'), onChoose: onClose }} />
+      <DialogFooter dismiss={{ label: t('common.close'), onChoose: onClose }} />
     </Dialog>
   );
 };

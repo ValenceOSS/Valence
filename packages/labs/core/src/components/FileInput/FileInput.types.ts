@@ -3,7 +3,7 @@ import type { ButtonLook } from '@ValenceLabs/core/components/Button/Button.type
 import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 
 type FileInputProps = Omit<ButtonLook, 'disabled'> & {
-  look?: 'button' | 'field' | 'drop' | undefined;
+  look?: 'button' | 'field' | 'drop' | 'tile' | undefined;
   accept?: string | undefined;
   multiple?: boolean | undefined;
   folder?: boolean | undefined;
@@ -34,6 +34,7 @@ type DroppedReader = {
 type DroppedEntry = {
   isFile: boolean;
   isDirectory: boolean;
+  fullPath?: string | undefined;
   file?: ((done: (file: File) => void, failed: () => void) => void) | undefined;
   createReader?: (() => DroppedReader) | undefined;
 };

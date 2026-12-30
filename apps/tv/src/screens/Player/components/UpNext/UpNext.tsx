@@ -10,8 +10,7 @@ import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
 import { Button } from '@ValenceTv/components/Button/Button';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { UpNextProps } from './UpNext.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { giveFocusTo } from '@ValenceTv/navigation/giveFocusTo';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
@@ -178,11 +177,11 @@ const UpNext = ({ episode, isAsking, offer, onPlay, onStay }: UpNextProps) => {
 
         <View style={styles.heading}>
           <Text style={styles.label}>
-            {isAsking ? say('common.areYouStillWatching') : say('common.nextEpisode')}
+            {isAsking ? t('common.areYouStillWatching') : t('common.nextEpisode')}
           </Text>
           {isCounting && isStill ? (
             <Text style={styles.label}>
-              {sayCount('common.startsInCountSeconds', Math.ceil(offer.secondsLeft))}
+              {t('common.startsInCountSeconds', { count: Math.ceil(offer.secondsLeft) })}
             </Text>
           ) : null}
         </View>
@@ -193,9 +192,7 @@ const UpNext = ({ episode, isAsking, offer, onPlay, onStay }: UpNextProps) => {
         <View style={styles.actions}>
           <View style={styles.action}>
             <Button
-              label={
-                isAsking ? say('tv.player.upNext.keepWatching') : say('common.playNextEpisode')
-              }
+              label={isAsking ? t('tv.player.upNext.keepWatching') : t('common.playNextEpisode')}
               icon={SkipForward}
               variant="confirm"
               size="md"
@@ -213,7 +210,7 @@ const UpNext = ({ episode, isAsking, offer, onPlay, onStay }: UpNextProps) => {
           </View>
           <View style={styles.action}>
             <Button
-              label={isAsking ? say('common.cancel') : say('common.watchCredits')}
+              label={isAsking ? t('common.cancel') : t('common.watchCredits')}
               {...(isAsking ? { icon: X } : {})}
               variant="overlay"
               size="md"

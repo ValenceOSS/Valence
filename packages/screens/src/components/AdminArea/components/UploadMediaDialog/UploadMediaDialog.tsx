@@ -5,19 +5,20 @@ import {
   Folder as FolderIcon,
   Info as InfoIcon,
 } from '@keyline-icons/react/fill';
-import { cn } from '@ValenceUI/cn';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { FilePicker } from '@ValenceUI/FilePicker';
-import { Icon } from '@ValenceUI/Icon';
-import { DoneMark } from '@ValenceUI/DoneMark';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
 import { uploadMedia } from '@ValenceClient/library/uploadMedia';
 import { sendWithProgress } from '@ValenceScreens/admin/sendWithProgress';
 import { giveUpUpload } from '@ValenceClient/library/giveUpUpload';
@@ -33,20 +34,19 @@ import { readingOf } from '@ValenceScreens/components/AdminArea/readingOf';
 import { queueUploads } from './queueUploads';
 import { speedOfUpload } from './speedOfUpload';
 import type { UploadSample } from './speedOfUpload';
-import type { BadgeTone } from '@ValenceUI/Badge.types';
+import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
 import type { QueuedUpload, UploadMediaDialogProps, UploadStatus } from './UploadMediaDialog.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const MOST_SKIPPED_NAMED = 12;
 
 const FIGURE_SPACE = '\u2007';
 
 const STATUS_WORDS: Record<UploadStatus, { label: string; tone: BadgeTone }> = {
-  waiting: { label: say('common.waiting'), tone: 'quiet' },
-  uploading: { label: say('screens.adminArea.uploadMediaDialog.uploading'), tone: 'busy' },
-  done: { label: say('screens.adminArea.uploadMediaDialog.uploaded'), tone: 'success' },
-  failed: { label: say('common.failed'), tone: 'danger' },
+  waiting: { label: t('common.waiting'), tone: 'quiet' },
+  uploading: { label: t('screens.adminArea.uploadMediaDialog.uploading'), tone: 'working' },
+  done: { label: t('screens.adminArea.uploadMediaDialog.uploaded'), tone: 'success' },
+  failed: { label: t('common.failed'), tone: 'error' },
 };
 
 /**
@@ -70,12 +70,14 @@ const STATUS_WORDS: Record<UploadStatus, { label: string; tone: BadgeTone }> = {
  *   it is not the library's own.
  * @param onClose - Called when it is dismissed.
  * @param onUploaded - Called with the library once something has been uploaded into it.
+ * @param dropped - Files dragged onto a folder to upload, queued as the dialog opens with them.
  */
 const UploadMediaDialog = ({
   library,
   folder = '',
   onClose,
   onUploaded,
+  dropped,
 }: UploadMediaDialogProps) => {
   const into = folder.replace(/^\/+|\/+$/g, '');
 
@@ -132,6 +134,16 @@ const UploadMediaDialog = ({
     setHasFinished(false);
     setScan('none');
   };
+
+  const [took, setTook] = useState(dropped);
+
+  if (took !== dropped) {
+    setTook(dropped);
+
+    if (dropped !== undefined && dropped.length > 0) {
+      add([...dropped]);
+    }
+  }
 
   const change = (id: string, status: UploadStatus, message: string | null = null) => {
     setItems((current) =>
@@ -200,7 +212,7 @@ const UploadMediaDialog = ({
         const said =
           error instanceof Error
             ? error.message
-            : say('screens.adminArea.uploadMediaDialog.theFileCouldNotBeUploaded');
+            : t('screens.adminArea.uploadMediaDialog.theFileCouldNotBeUploaded');
 
         if (isStopped()) {
           change(item.id, 'waiting');
@@ -209,7 +221,7 @@ const UploadMediaDialog = ({
             item.id,
             'failed',
             canCarryOn
-              ? say('screens.adminArea.uploadMediaDialog.saidPressUploadToCarryOn', { said })
+              ? t('screens.adminArea.uploadMediaDialog.saidPressUploadToCarryOn', { said })
               : said,
           );
         }
@@ -224,11 +236,12 @@ const UploadMediaDialog = ({
     const failed = isStopped() ? 0 : items.filter((one) => one.status !== 'done').length - uploaded;
 
     tellOutcome(
-      sayCount('screens.adminArea.uploadMediaDialog.uploadedCountFilesToName', uploaded, {
+      t('screens.adminArea.uploadMediaDialog.uploadedCountFilesToName', {
         name: library.name,
+        count: uploaded,
       }),
       uploaded === 0 || failed > 0
-        ? sayCount('screens.adminArea.uploadMediaDialog.countFilesCouldNotBeUploaded', failed)
+        ? t('screens.adminArea.uploadMediaDialog.countFilesCouldNotBeUploaded', { count: failed })
         : null,
     );
 
@@ -268,31 +281,31 @@ const UploadMediaDialog = ({
     return found;
   }, []);
   const folderPicker = (className: string) => (
-    <FilePicker
-      label={say('screens.adminArea.uploadMediaDialog.chooseAFolderToUpload')}
+    <FileInput
+      aria-label={t('screens.adminArea.uploadMediaDialog.chooseAFolderToUpload')}
       variant="secondary"
       size="sm"
       disabled={isUploading}
-      isFolder
-      onPickMany={add}
+      folder
+      icon={FolderIcon}
+      value={[]}
+      onFilesChange={add}
       className={className}
     >
-      {say('screens.adminArea.uploadMediaDialog.chooseAFolder')}
-      <Icon of={FolderIcon} size={14} />
-    </FilePicker>
+      {t('screens.adminArea.uploadMediaDialog.chooseAFolder')}
+    </FileInput>
   );
   const skippedNote =
     skipped.length === 0 ? null : (
       <Tooltip
-        label={say('screens.adminArea.uploadMediaDialog.skippedFiles')}
+        label={t('screens.adminArea.uploadMediaDialog.skippedFiles')}
         detail={[
           ...skipped.slice(0, MOST_SKIPPED_NAMED),
           ...(skipped.length > MOST_SKIPPED_NAMED
             ? [
-                sayCount(
-                  'screens.adminArea.uploadMediaDialog.andCountMoreFiles',
-                  skipped.length - MOST_SKIPPED_NAMED,
-                ),
+                t('screens.adminArea.uploadMediaDialog.andCountMoreFiles', {
+                  count: skipped.length - MOST_SKIPPED_NAMED,
+                }),
               ]
             : []),
         ].join('\n')}
@@ -300,12 +313,12 @@ const UploadMediaDialog = ({
       >
         <span
           tabIndex={0}
-          className="flex w-fit cursor-default items-center gap-2 rounded-sm text-xs text-text-muted outline-none focus-visible:focus-ring"
+          className="flex w-fit cursor-default items-center gap-2 rounded-sm text-xs text-muted outline-none focus-visible:focus-ring"
         >
           <Icon of={InfoIcon} size={14} />
           {skipped.length === 1
-            ? say('screens.adminArea.uploadMediaDialog.n1FileWasLeftOutBecause')
-            : sayCount('screens.adminArea.uploadMediaDialog.filesLeftOut', skipped.length)}
+            ? t('screens.adminArea.uploadMediaDialog.n1FileWasLeftOutBecause')
+            : t('screens.adminArea.uploadMediaDialog.filesLeftOut', { count: skipped.length })}
         </span>
       </Tooltip>
     );
@@ -317,324 +330,337 @@ const UploadMediaDialog = ({
   }, [currentId]);
 
   return (
-    <DialogCompanion label={say('common.uploadMedia')} isOpen={library !== null} onClose={close}>
-      <DialogTitle
-        size="compact"
-        title={
-          into !== ''
-            ? say('screens.adminArea.uploadMediaDialog.uploadToName', {
+    <Dialog
+      label={t('common.uploadMedia')}
+      open={library !== null}
+      onOpenChange={(open) => {
+        if (!open) {
+          close();
+        }
+      }}
+    >
+      <DialogHeader compact>
+        <DialogTitle>
+          {into !== ''
+            ? t('screens.adminArea.uploadMediaDialog.uploadToName', {
                 name: into.split('/').at(-1) ?? into,
               })
             : library === null
-              ? say('screens.adminArea.uploadMediaDialog.uploadToALibrary')
-              : say('screens.adminArea.uploadMediaDialog.uploadToName', { name: library.name })
-        }
-        {...(into === ''
-          ? {}
-          : {
-              detail:
-                library === null
-                  ? say('screens.adminArea.uploadMediaDialog.inTheLibraryAtPath', { path: into })
-                  : say('screens.adminArea.uploadMediaDialog.inNameAtPath', {
-                      name: library.name,
-                      path: into,
-                    }),
-            })}
-      />
-
-      <DialogContent className="flex flex-col gap-4">
-        {items.length === 0 ? (
-          <>
-            <FilePicker
-              label={say('screens.adminArea.uploadMediaDialog.chooseFilesToUpload')}
-              isDropZone
-              disabled={isUploading}
-              accept={acceptList}
-              onPickMany={add}
-            >
-              <Icon of={FileArrowUpIcon} size={28} />
-
-              <span className="text-base font-medium text-text">
-                {say('screens.adminArea.uploadMediaDialog.dropFilesOrFoldersHere')}
-              </span>
-
-              <span>{say('screens.adminArea.uploadMediaDialog.orPressToChooseFiles')}</span>
-
-              <span className="mt-1 max-w-full text-xs text-text-muted">
-                {library === null
-                  ? say('screens.adminArea.uploadMediaDialog.thisLibraryTakesExtensions', {
-                      extensions: shownExtensions,
-                    })
-                  : say('screens.adminArea.uploadMediaDialog.nameTakesExtensions', {
-                      name: library.name,
-                      extensions: shownExtensions,
-                    })}
-              </span>
-            </FilePicker>
-
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-xs text-text-muted">
-                {say('screens.adminArea.uploadMediaDialog.foldersKeepTheFoldersTheyWere')}
-              </span>
-
-              {folderPicker('shrink-0')}
-            </div>
-          </>
-        ) : (
-          <div className="flex items-stretch gap-2">
-            <FilePicker
-              label={say('screens.adminArea.uploadMediaDialog.chooseFilesToUpload')}
-              isDropZone
-              disabled={isUploading}
-              accept={acceptList}
-              onPickMany={add}
-              className="min-w-0 flex-1 flex-row justify-start gap-3 rounded-lg px-4 py-3 text-start"
-            >
-              <Icon of={FileArrowUpIcon} size={18} />
-
-              <span className="min-w-0 truncate">
-                <span className="font-medium text-text">
-                  {say('screens.adminArea.uploadMediaDialog.dropFilesOrFoldersHere')}
-                </span>{' '}
-                {say('screens.adminArea.uploadMediaDialog.orPressToChooseFiles')}
-              </span>
-            </FilePicker>
-
-            {folderPicker('h-auto shrink-0 rounded-lg px-4 text-sm')}
-          </div>
+              ? t('screens.adminArea.uploadMediaDialog.uploadToALibrary')
+              : t('screens.adminArea.uploadMediaDialog.uploadToName', { name: library.name })}
+        </DialogTitle>
+        {into === '' ? null : (
+          <DialogSubtitle>
+            {library === null
+              ? t('screens.adminArea.uploadMediaDialog.inTheLibraryAtPath', { path: into })
+              : t('screens.adminArea.uploadMediaDialog.inNameAtPath', {
+                  name: library.name,
+                  path: into,
+                })}
+          </DialogSubtitle>
         )}
+      </DialogHeader>
 
-        {unfinished.length === 0 || isUploading ? null : (
-          <section
-            aria-label={say('screens.adminArea.uploadMediaDialog.unfinishedUploads')}
-            className="flex flex-col gap-1.5"
-          >
-            <p className="text-xs text-text-muted">
-              {unfinished.length === 1
-                ? say('screens.adminArea.uploadMediaDialog.oneUploadWasLeftUnfinishedChoose')
-                : sayCount(
-                    'screens.adminArea.uploadMediaDialog.uploadsLeftUnfinished',
-                    unfinished.length,
-                  )}
-            </p>
-
-            <ul className="flex flex-col gap-1">
-              {unfinished.map((upload) => (
-                <li
-                  key={upload.key}
-                  className="flex items-center justify-between gap-3 rounded-md px-2 py-1 text-sm"
-                >
-                  <span className="min-w-0 truncate text-text">{upload.path}</span>
-
-                  <span className="flex shrink-0 items-center gap-2">
-                    <span className="tabular-nums text-xs text-text-muted">
-                      {formatBytes(upload.bytes)}
-                    </span>
-
-                    <Button
-                      variant="ghost"
-                      size="xs"
-                      label={say('screens.adminArea.uploadMediaDialog.forgetPath', {
-                        path: upload.path,
-                      })}
-                      onClick={() => {
-                        void giveUpUpload(upload).then(() => {
-                          setUnfinishedSeen((seen) => seen + 1);
-                        });
-                      }}
-                    >
-                      {say('common.forget')}
-                    </Button>
+      <DialogContent>
+        <div className="flex flex-col gap-4">
+          {items.length === 0 ? (
+            <>
+              <FileInput
+                look="drop"
+                aria-label={t('screens.adminArea.uploadMediaDialog.chooseFilesToUpload')}
+                multiple
+                disabled={isUploading}
+                accept={acceptList}
+                icon={FileArrowUpIcon}
+                value={[]}
+                onFilesChange={add}
+                onReject={add}
+              >
+                <span className="flex flex-col items-center gap-1">
+                  <span className="text-base font-medium text-text">
+                    {t('screens.adminArea.uploadMediaDialog.dropFilesOrFoldersHere')}
                   </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
 
-        {items.length === 0 ? (
-          skippedNote
-        ) : (
-          <section className="flex flex-col overflow-hidden rounded-xl border border-[var(--surface-line)]">
-            <div className="flex flex-col gap-2 border-b border-[var(--surface-line)] bg-[var(--surface-hover)] px-4 py-3">
-              {hasStarted ? (
-                <>
-                  <div className="flex items-baseline justify-between gap-3 text-sm">
-                    <span className="font-medium text-text">
-                      {current === null
-                        ? sayCount(
-                            'screens.adminArea.uploadMediaDialog.uploadedDoneOfCount',
-                            items.length,
-                            { done: done.toString() },
-                          )
-                        : items.length === 1
-                          ? say('screens.adminArea.uploadMediaDialog.uploading')
-                          : say('screens.adminArea.uploadMediaDialog.uploadingFileAtOfCount', {
-                              at: (items.indexOf(current) + 1).toString(),
-                              count: items.length.toString(),
-                            })}
-                    </span>
+                  <span>{t('screens.adminArea.uploadMediaDialog.orPressToChooseFiles')}</span>
 
-                    <span className="shrink-0 tabular-nums text-xs text-text-muted">
-                      {say('common.doneOfTotal', {
-                        done: formatBytes(sentBytes, 2),
-                        total: formatBytes(totalBytes, 2),
-                      })}
-                    </span>
-                  </div>
-
-                  <ProgressBar
-                    label={say('screens.adminArea.uploadMediaDialog.uploaded')}
-                    value={sentBytes}
-                    max={Math.max(totalBytes, 1)}
-                    isFull
-                  />
-
-                  {isUploading ? (
-                    <span className="h-4 tabular-nums text-xs text-text-muted">
-                      {speed === null || speed <= 0
-                        ? null
-                        : say('screens.adminArea.uploadMediaDialog.speedAndTimeLeft', {
-                            speed: formatBytes(speed),
-                            timeLeft: describeTimeToGo(leftBytes / speed),
-                          })}
-                    </span>
-                  ) : null}
-                </>
-              ) : (
-                <span className="text-sm font-medium text-text">
-                  {sayCount('screens.adminArea.uploadMediaDialog.countFilesOfSize', items.length, {
-                    size: formatBytes(totalBytes),
-                  })}
+                  <span className="mt-1 max-w-full text-xs text-muted">
+                    {library === null
+                      ? t('screens.adminArea.uploadMediaDialog.thisLibraryTakesExtensions', {
+                          extensions: shownExtensions,
+                        })
+                      : t('screens.adminArea.uploadMediaDialog.nameTakesExtensions', {
+                          name: library.name,
+                          extensions: shownExtensions,
+                        })}
+                  </span>
                 </span>
-              )}
+              </FileInput>
+
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs text-muted">
+                  {t('screens.adminArea.uploadMediaDialog.foldersKeepTheFoldersTheyWere')}
+                </span>
+
+                {folderPicker('shrink-0')}
+              </div>
+            </>
+          ) : (
+            <div className="flex items-stretch gap-2">
+              <FileInput
+                look="drop"
+                aria-label={t('screens.adminArea.uploadMediaDialog.chooseFilesToUpload')}
+                multiple
+                disabled={isUploading}
+                accept={acceptList}
+                icon={FileArrowUpIcon}
+                value={[]}
+                onFilesChange={add}
+                onReject={add}
+                className="min-w-0 flex-1"
+              >
+                <span className="font-medium text-text">
+                  {t('screens.adminArea.uploadMediaDialog.dropFilesOrFoldersHere')}
+                </span>{' '}
+                {t('screens.adminArea.uploadMediaDialog.orPressToChooseFiles')}
+              </FileInput>
+
+              {folderPicker('shrink-0 self-center')}
             </div>
+          )}
 
-            <ul
-              aria-label={say('screens.adminArea.uploadMediaDialog.filesToUpload')}
-              className="valence-rail flex max-h-80 flex-col overflow-y-auto p-2"
+          {unfinished.length === 0 || isUploading ? null : (
+            <section
+              aria-label={t('screens.adminArea.uploadMediaDialog.unfinishedUploads')}
+              className="flex flex-col gap-1.5"
             >
-              {groups.map((group) => (
-                <li key={group.folder} className="flex flex-col">
-                  {group.folder === '' ? null : (
-                    <span className="truncate px-2 pb-1 pt-2 text-xs font-medium text-text-muted">
-                      {group.folder.split('/').join(' / ')}
-                    </span>
-                  )}
+              <p className="text-xs text-muted">
+                {unfinished.length === 1
+                  ? t('screens.adminArea.uploadMediaDialog.oneUploadWasLeftUnfinishedChoose')
+                  : t('screens.adminArea.uploadMediaDialog.uploadsLeftUnfinished', {
+                      count: unfinished.length,
+                    })}
+              </p>
 
-                  <ul className="flex flex-col">
-                    {group.items.map((item) => (
-                      <li
-                        key={item.id}
-                        ref={(row) => {
-                          if (row === null) {
-                            rows.current.delete(item.id);
-                          } else {
-                            rows.current.set(item.id, row);
-                          }
+              <ul className="flex flex-col gap-1">
+                {unfinished.map((upload) => (
+                  <li
+                    key={upload.key}
+                    className="flex items-center justify-between gap-3 rounded-md px-2 py-1 text-sm"
+                  >
+                    <span className="min-w-0 truncate text-text">{upload.path}</span>
+
+                    <span className="flex shrink-0 items-center gap-2">
+                      <span className="tabular-nums text-xs text-muted">
+                        {formatBytes(upload.bytes)}
+                      </span>
+
+                      <Button
+                        variant="ghost"
+                        size="xs"
+                        aria-label={t('screens.adminArea.uploadMediaDialog.forgetPath', {
+                          path: upload.path,
+                        })}
+                        onClick={() => {
+                          void giveUpUpload(upload).then(() => {
+                            setUnfinishedSeen((seen) => seen + 1);
+                          });
                         }}
-                        className={cn(
-                          'flex flex-col gap-1 rounded-md px-2 py-1.5 text-sm',
-                          item.status === 'uploading' ? 'bg-[var(--surface-hover)]' : '',
-                        )}
                       >
-                        <span className="flex items-center justify-between gap-3">
-                          <span title={item.path} className="min-w-0 truncate text-text">
-                            {item.path.split('/').at(-1) ?? item.path}
-                          </span>
+                        {t('common.forget')}
+                      </Button>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-                          <span className="flex shrink-0 items-center gap-2">
-                            <span className="tabular-nums text-xs text-text-muted">
-                              {formatBytes(item.file.size)}
+          {items.length === 0 ? (
+            skippedNote
+          ) : (
+            <section className="flex flex-col overflow-hidden rounded-xl border border-line">
+              <div className="flex flex-col gap-2 border-b border-line bg-wash px-4 py-3">
+                {hasStarted ? (
+                  <>
+                    <div className="flex items-baseline justify-between gap-3 text-sm">
+                      <span className="font-medium text-text">
+                        {current === null
+                          ? t('screens.adminArea.uploadMediaDialog.uploadedDoneOfCount', {
+                              done: done.toString(),
+                              count: items.length,
+                            })
+                          : items.length === 1
+                            ? t('screens.adminArea.uploadMediaDialog.uploading')
+                            : t('screens.adminArea.uploadMediaDialog.uploadingFileAtOfCount', {
+                                at: (items.indexOf(current) + 1).toString(),
+                                count: items.length.toString(),
+                              })}
+                      </span>
+
+                      <span className="shrink-0 tabular-nums text-xs text-muted">
+                        {t('common.doneOfTotal', {
+                          done: formatBytes(sentBytes, 2),
+                          total: formatBytes(totalBytes, 2),
+                        })}
+                      </span>
+                    </div>
+
+                    <Progress
+                      label={t('screens.adminArea.uploadMediaDialog.uploaded')}
+                      value={sentBytes}
+                      max={Math.max(totalBytes, 1)}
+                      full
+                    />
+
+                    {isUploading ? (
+                      <span className="h-4 tabular-nums text-xs text-muted">
+                        {speed === null || speed <= 0
+                          ? null
+                          : t('screens.adminArea.uploadMediaDialog.speedAndTimeLeft', {
+                              speed: formatBytes(speed),
+                              timeLeft: describeTimeToGo(leftBytes / speed),
+                            })}
+                      </span>
+                    ) : null}
+                  </>
+                ) : (
+                  <span className="text-sm font-medium text-text">
+                    {t('screens.adminArea.uploadMediaDialog.countFilesOfSize', {
+                      size: formatBytes(totalBytes),
+                      count: items.length,
+                    })}
+                  </span>
+                )}
+              </div>
+
+              <ul
+                aria-label={t('screens.adminArea.uploadMediaDialog.filesToUpload')}
+                className="valence-rail flex max-h-80 flex-col overflow-y-auto p-2"
+              >
+                {groups.map((group) => (
+                  <li key={group.folder} className="flex flex-col">
+                    {group.folder === '' ? null : (
+                      <span className="truncate px-2 pb-1 pt-2 text-xs font-medium text-muted">
+                        {group.folder.split('/').join(' / ')}
+                      </span>
+                    )}
+
+                    <ul className="flex flex-col">
+                      {group.items.map((item) => (
+                        <li
+                          key={item.id}
+                          ref={(row) => {
+                            if (row === null) {
+                              rows.current.delete(item.id);
+                            } else {
+                              rows.current.set(item.id, row);
+                            }
+                          }}
+                          className={cn(
+                            'flex flex-col gap-1 rounded-md px-2 py-1.5 text-sm',
+                            item.status === 'uploading' ? 'bg-wash' : '',
+                          )}
+                        >
+                          <span className="flex items-center justify-between gap-3">
+                            <span title={item.path} className="min-w-0 truncate text-text">
+                              {item.path.split('/').at(-1) ?? item.path}
                             </span>
 
-                            <Badge
-                              size="sm"
-                              tone={STATUS_WORDS[item.status].tone}
-                              className="tabular-nums"
-                            >
-                              {item.status === 'uploading'
-                                ? say('screens.adminArea.uploadMediaDialog.uploadingPercent', {
-                                    percent: Math.min(99, Math.floor((arrived[item.id] ?? 0) * 100))
-                                      .toString()
-                                      .padStart(2, FIGURE_SPACE),
-                                  })
-                                : STATUS_WORDS[item.status].label}
-                            </Badge>
+                            <span className="flex shrink-0 items-center gap-2">
+                              <span className="tabular-nums text-xs text-muted">
+                                {formatBytes(item.file.size)}
+                              </span>
+
+                              <Badge
+                                size="sm"
+                                tone={STATUS_WORDS[item.status].tone}
+                                className="tabular-nums"
+                              >
+                                {item.status === 'uploading'
+                                  ? t('screens.adminArea.uploadMediaDialog.uploadingPercent', {
+                                      percent: Math.min(
+                                        99,
+                                        Math.floor((arrived[item.id] ?? 0) * 100),
+                                      )
+                                        .toString()
+                                        .padStart(2, FIGURE_SPACE),
+                                    })
+                                  : STATUS_WORDS[item.status].label}
+                              </Badge>
+                            </span>
                           </span>
-                        </span>
 
-                        {item.status === 'uploading' && items.length > 1 ? (
-                          <ProgressBar
-                            label={say('screens.adminArea.uploadMediaDialog.uploading')}
-                            value={(arrived[item.id] ?? 0) * 100}
-                            isFull
-                            isThin
-                          />
-                        ) : null}
+                          {item.status === 'uploading' && items.length > 1 ? (
+                            <Progress
+                              label={t('screens.adminArea.uploadMediaDialog.uploading')}
+                              value={(arrived[item.id] ?? 0) * 100}
+                              full
+                              thin
+                            />
+                          ) : null}
 
-                        {item.message === null ? null : (
-                          <span role="alert" className="text-xs text-danger">
-                            {item.message}
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
+                          {item.message === null ? null : (
+                            <span role="alert" className="text-xs text-error">
+                              {item.message}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
 
-            {skipped.length === 0 ? null : (
-              <div className="border-t border-[var(--surface-line)] px-4 py-2.5">{skippedNote}</div>
-            )}
-          </section>
-        )}
+              {skipped.length === 0 ? null : (
+                <div className="border-t border-line px-4 py-2.5">{skippedNote}</div>
+              )}
+            </section>
+          )}
 
-        {scan === 'none' || library === null ? null : (
-          <p role="status" className="flex items-center gap-2 text-sm text-text-muted">
-            {scan === 'done' ? (
-              <DoneMark />
-            ) : (
-              <span aria-hidden>
-                <Spinner size="sm" label={say('common.working')} />
+          {scan === 'none' || library === null ? null : (
+            <p role="status" className="flex items-center gap-2 text-sm text-muted">
+              <span aria-hidden className="flex">
+                <Spinner
+                  size="sm"
+                  status={scan === 'done' ? 'done' : 'running'}
+                  label={t('common.working')}
+                />
               </span>
-            )}
-            {scan === 'done'
-              ? sayCount(
-                  'screens.adminArea.uploadMediaDialog.countFilesUploadedAndScannedIntoName',
-                  done,
-                  { name: library.name },
-                )
-              : sayCount(
-                  'screens.adminArea.uploadMediaDialog.countFilesUploadedTheLibraryIsBeingScanned',
-                  done,
-                )}
-          </p>
-        )}
+              {scan === 'done'
+                ? t('screens.adminArea.uploadMediaDialog.countFilesUploadedAndScannedIntoName', {
+                    name: library.name,
+                    count: done,
+                  })
+                : t(
+                    'screens.adminArea.uploadMediaDialog.countFilesUploadedTheLibraryIsBeingScanned',
+                    { count: done },
+                  )}
+            </p>
+          )}
+        </div>
       </DialogContent>
 
       <DialogFooter
         dismiss={
           isUploading
             ? {
-                label: say('common.stop'),
+                label: t('common.stop'),
                 onChoose: () => {
                   stopping.current?.abort();
                 },
               }
-            : { label: hasFinished ? say('common.close') : say('common.cancel'), onChoose: close }
+            : { label: hasFinished ? t('common.close') : t('common.cancel'), onChoose: close }
         }
         confirm={{
-          label: say('common.upload'),
+          label: t('common.upload'),
           onChoose: () => {
             void send();
           },
-          isLoading: isUploading,
-          isDisabled: isNothingToSend,
+          loading: isUploading,
+          disabled: isNothingToSend,
         }}
       />
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

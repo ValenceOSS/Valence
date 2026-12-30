@@ -7,7 +7,7 @@ import { SceneCursor } from '@ValenceLanding/components/HomePage/components/Feat
 import { ShowcaseScope } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope';
 import { aShowcaseSession } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/DevicesVignette/aShowcaseSession';
 import { nothing } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FINDS_IT_DIRECT = 116;
 
@@ -92,7 +92,7 @@ const DevicesScene = () => {
     <AbsoluteFill>
       <ShowcaseScope>
         <PanelCard
-          title={say('common.sessions')}
+          title={t('common.sessions')}
           hasFace={false}
           className="absolute left-2 top-6 w-[37.5rem] text-left"
         >

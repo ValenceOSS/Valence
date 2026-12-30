@@ -149,8 +149,8 @@ const open = () => {
  * @param kind - The kind, as the menu names it.
  */
 const pickKind = async (user: ReturnType<typeof userEvent.setup>, kind: string) => {
-  await user.click(screen.getByRole('button', { name: 'Type' }));
-  await user.click(await screen.findByRole('menuitemradio', { name: kind }));
+  await user.click(screen.getByRole('combobox', { name: 'Type' }));
+  await user.click(await screen.findByRole('option', { name: kind }));
 };
 
 describe('AskForMediaDialog', () => {
@@ -176,11 +176,11 @@ describe('AskForMediaDialog', () => {
     await user.type(screen.getByRole('searchbox', { name: 'Search for a film' }), 'Dune');
     await user.click(screen.getByRole('button', { name: 'Search' }));
     await user.click(await screen.findByRole('button', { name: /Dune \(2021\)/ }));
-    await user.click(screen.getByRole('button', { name: 'Quality' }));
+    await user.click(screen.getByRole('combobox', { name: 'Quality' }));
 
-    expect(screen.queryByRole('menuitemradio', { name: 'Lossless' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Lossless' })).not.toBeInTheDocument();
 
-    await user.click(await screen.findByRole('menuitemradio', { name: 'UHD' }));
+    await user.click(await screen.findByRole('option', { name: 'UHD' }));
     await user.click(screen.getByRole('button', { name: 'Request' }));
 
     await waitFor(() => {
@@ -206,13 +206,15 @@ describe('AskForMediaDialog', () => {
     await user.click(await screen.findByRole('button', { name: /Pink Floyd/ }));
 
     expect(screen.getByText('1965 · UK rock band')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Releases' })).toHaveTextContent('Albums');
+    expect(screen.getByRole('combobox', { name: 'Releases' })).toHaveTextContent('Albums');
 
-    await user.click(screen.getByRole('button', { name: 'Releases' }));
-    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Live' }));
+    await user.click(screen.getByRole('combobox', { name: 'Releases' }));
+    await userEvent
+      .setup({ pointerEventsCheck: 0 })
+      .click(await screen.findByRole('option', { name: 'Live' }));
     await user.keyboard('{Escape}');
 
-    expect(screen.queryByRole('button', { name: 'Quality' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Quality' })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Request' }));
 
@@ -265,7 +267,7 @@ describe('AskForMediaDialog', () => {
     await user.click(screen.getByRole('button', { name: 'Search' }));
     await user.click(await screen.findByRole('button', { name: /Project Hail Mary/ }));
 
-    expect(screen.queryByRole('button', { name: 'Quality' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Quality' })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Request' }));
 

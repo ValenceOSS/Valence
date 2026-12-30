@@ -141,7 +141,7 @@ describe('RequestsPage', () => {
 
     renderInAShell(<RequestsPage />);
 
-    expect(await screen.findByRole('textbox', { name: 'Search for a book' })).toBeInTheDocument();
+    expect(await screen.findByRole('searchbox', { name: 'Search for a book' })).toBeInTheDocument();
   });
 
   it('shows your own requests where the address asks for them', async () => {

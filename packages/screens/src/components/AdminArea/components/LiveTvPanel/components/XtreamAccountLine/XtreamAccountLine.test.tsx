@@ -62,6 +62,6 @@ describe('XtreamAccountLine', () => {
       account: { status: 'expired', expiresAt: null, maxConnections: 2, activeConnections: null },
     });
 
-    expect(await screen.findByText(/Account expired/)).toHaveClass('text-danger');
+    expect(await screen.findByText(/Account expired/)).toHaveClass('text-error');
   });
 });

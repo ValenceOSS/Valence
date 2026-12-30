@@ -1,5 +1,5 @@
 import type { Language } from '@ValenceI18n/LANGUAGES';
-import { speakLanguage } from '@ValenceI18n/speakLanguage';
+import { switchLanguage } from '@ValenceI18n/switchLanguage';
 import { languageToSpeak } from './languageToSpeak';
 import { readKeptWords } from './readKeptWords';
 
@@ -16,9 +16,9 @@ const speakTheKeptWords = (wanted: readonly string[]): Language => {
   const kept = readKeptWords();
 
   if (language !== 'en' && kept !== null && kept.language === language) {
-    speakLanguage(language, kept.words);
+    switchLanguage(language, kept.words);
   } else {
-    speakLanguage('en');
+    switchLanguage('en');
   }
 
   return language;

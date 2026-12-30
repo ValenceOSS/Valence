@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { previewRequestFor } from '@ValenceServer/library/previewRequestFor';
 import type { PreviewMoment } from '@ValenceContracts/schemas/Library';
 import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
@@ -33,7 +33,7 @@ type SweepArtefactCacheOptions = {
     sweepPreviews: (keep: PreviewSweepSubject[]) => Promise<SweepReport>;
     sweepTrickplay: (keep: TrickplayRequest[]) => Promise<SweepReport>;
   };
-  onProblem?: (what: string, reason: Said) => void;
+  onProblem?: (what: string, reason: Message) => void;
 };
 
 const nothing: SweepReport = { removed: 0, freedBytes: 0, kept: 0, tooNew: 0 };

@@ -6,6 +6,7 @@ import type {
 import type { SetupLinkService } from '@ValenceServer/accounts/setupLinks/SetupLinkService';
 import { z } from 'zod';
 import { createApp } from '@ValenceServer/App';
+import type { CreateAppOptions } from '@ValenceServer/api/CreateAppOptions';
 import { createMemoryAuth } from '@ValenceServer/auth/createMemoryAuth';
 import { signUpForTest, makeAdministrator, TEST_ORIGIN } from '@ValenceServer/auth/signUpForTest';
 import { createMemoryPermissionService } from '@ValenceServer/auth/createMemoryPermissionService';
@@ -36,6 +37,10 @@ const AccountsSchema = z.object({
     }),
   ),
 });
+
+type ListedAccount = Awaited<ReturnType<NonNullable<CreateAppOptions['listUsers']>>>[number];
+
+const OutOfReachSchema = z.object({ outOfReach: z.array(z.string()) });
 
 const build = () => {
   const { auth, settings, store } = createMemoryAuth();
@@ -79,6 +84,34 @@ const build = () => {
   unbanAccount.mockResolvedValue(true);
   removeAccount.mockResolvedValue(true);
 
+  const listUsers = vi.fn<() => Promise<ListedAccount[]>>();
+
+  listUsers.mockResolvedValue([
+    {
+      id: 'usr_1',
+      name: 'Dan',
+      email: 'dan@valence.local',
+      role: 'admin',
+      createdAt: '2026-01-01T00:00:00.000Z',
+    },
+    {
+      id: OTHER,
+      name: 'Sam',
+      email: 'sam@valence.local',
+      role: null,
+      createdAt: '2026-01-01T00:00:00.000Z',
+    },
+    {
+      id: NEW,
+      name: 'Alex',
+      email: `${NEW}@no-email.invalid`,
+      username: 'alex',
+      role: null,
+      createdAt: '2026-01-01T00:00:00.000Z',
+      canSignIn: false,
+    },
+  ]);
+
   const profiles = createMemoryProfileService();
 
   const app = createApp({
@@ -95,32 +128,7 @@ const build = () => {
     editAccount,
     countUsers: () => Promise.resolve(1),
     promoteToAdmin: () => Promise.resolve(null),
-    listUsers: () =>
-      Promise.resolve([
-        {
-          id: 'usr_1',
-          name: 'Dan',
-          email: 'dan@valence.local',
-          role: 'admin',
-          createdAt: '2026-01-01T00:00:00.000Z',
-        },
-        {
-          id: OTHER,
-          name: 'Sam',
-          email: 'sam@valence.local',
-          role: null,
-          createdAt: '2026-01-01T00:00:00.000Z',
-        },
-        {
-          id: NEW,
-          name: 'Alex',
-          email: `${NEW}@no-email.invalid`,
-          username: 'alex',
-          role: null,
-          createdAt: '2026-01-01T00:00:00.000Z',
-          canSignIn: false,
-        },
-      ]),
+    listUsers,
     library: createMemoryLibraryService(),
     playback: createMemoryPlaybackService(),
     segments: createMemorySegmentService(),
@@ -134,7 +142,9 @@ const build = () => {
     app,
     auth,
     profiles,
+    settings,
     store,
+    listUsers,
     permissions,
     banAccount,
     unbanAccount,
@@ -303,6 +313,45 @@ describe('account administration', () => {
       );
 
       expect(body.accounts.find((account) => account.id === OTHER)?.position).toBeNull();
+    });
+  });
+
+  describe('saying which accounts are out of reach', () => {
+    it('names the owner and anybody at or above the actor, and nobody below', async () => {
+      const context = await signedInWith(['account.manage'], 100);
+      const level = await context.permissions.createRole({
+        name: 'Level',
+        position: 100,
+        color: null,
+        permissions: [],
+      });
+
+      await context.permissions.assignRole(OTHER, level.id);
+      await context.settings.write({ ownerAccountId: 'usr_1' });
+
+      const response = await context.request('/api/admin/accounts');
+
+      expect(OutOfReachSchema.parse(await response.json()).outOfReach).toEqual(['usr_1', OTHER]);
+    });
+
+    it('names only their own account to the owner, however senior the rest are', async () => {
+      const context = await signedInWith(['administrator']);
+
+      await makeAdministrator(context.permissions, OTHER);
+      await context.settings.write({ ownerAccountId: context.actorId });
+      context.listUsers.mockResolvedValue(
+        [context.actorId, OTHER].map((id) => ({
+          id,
+          name: id,
+          email: `${id}@valence.local`,
+          role: null,
+          createdAt: '2026-01-01T00:00:00.000Z',
+        })),
+      );
+
+      const response = await context.request('/api/admin/accounts');
+
+      expect(OutOfReachSchema.parse(await response.json()).outOfReach).toEqual([context.actorId]);
     });
   });
 
@@ -849,6 +898,10 @@ describe('a server with no way to act on accounts', () => {
     const response = await request('/api/admin/accounts', 'GET');
 
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ accounts: [], canEmailSetupLinks: false });
+    expect(await response.json()).toEqual({
+      accounts: [],
+      canEmailSetupLinks: false,
+      outOfReach: [],
+    });
   });
 });

@@ -6,7 +6,7 @@ import { withAlpha } from '@ValenceCore/functions/withAlpha';
 import { readableParts } from '@ValenceTv/library/readableParts';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { BiographyReaderProps } from './BiographyReader.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 /**
@@ -28,7 +28,7 @@ const BiographyReader = ({ name, biography, onClose }: BiographyReaderProps) => 
   return (
     <View style={styles.scrim}>
       <View style={styles.column}>
-        <Text style={styles.heading}>{say('common.aboutName', { name })}</Text>
+        <Text style={styles.heading}>{t('common.aboutName', { name })}</Text>
 
         <FocusGuide trapsUp trapsDown trapsLeft trapsRight style={styles.reading}>
           <ScrollView style={styles.reading} contentContainerStyle={styles.inside}>

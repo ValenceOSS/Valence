@@ -14,7 +14,7 @@ import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRo
 import { AControlRow } from '@ValenceMobile/components/AControlRow/AControlRow';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const styles = StyleSheet.create({
   asks: { gap: 4 },
@@ -41,7 +41,7 @@ const TheWhileWatching = () => {
     return asked.isPending ? (
       <ASpinner colour={colours.textMuted} />
     ) : (
-      <Words tone="danger">{say('phone.theAccount.theProfile.thatProfileCouldNotBeRead')}</Words>
+      <Words tone="danger">{t('phone.theAccount.theProfile.thatProfileCouldNotBeRead')}</Words>
     );
   }
 
@@ -54,7 +54,7 @@ const TheWhileWatching = () => {
     setRefusal(null);
     void change(chosen).then((isKept) => {
       if (!isKept) {
-        setRefusal(say('common.thoseChangesWereNotSaved'));
+        setRefusal(t('common.thoseChangesWereNotSaved'));
       }
     });
   };
@@ -64,14 +64,14 @@ const TheWhileWatching = () => {
       <AGroup>
         <View style={styles.row}>
           <View style={styles.asks}>
-            <Words>{say('common.askIfYouAreStillWatching')}</Words>
+            <Words>{t('common.askIfYouAreStillWatching')}</Words>
             <Words size="small" tone="muted">
-              {say('screens.accountArea.short.stillWatching')}
+              {t('screens.accountArea.short.stillWatching')}
             </Words>
           </View>
 
           <SegmentedRow
-            label={say('common.askIfYouAreStillWatching')}
+            label={t('common.askIfYouAreStillWatching')}
             items={STILL_WATCHING_CHOICES}
             value={
               profile.askStillWatchingAfter === STILL_WATCHING_OFF
@@ -89,9 +89,9 @@ const TheWhileWatching = () => {
 
         {hasLinkedServers ? (
           <AControlRow
-            title={say('screens.accountArea.profileSettings.preferTheBestCopy')}
-            detail={say('screens.accountArea.profileSettings.whereALinkedServerHasABetter')}
-            label={say('screens.accountArea.profileSettings.preferTheBestCopy')}
+            title={t('screens.accountArea.profileSettings.preferTheBestCopy')}
+            detail={t('screens.accountArea.profileSettings.whereALinkedServerHasABetter')}
+            label={t('screens.accountArea.profileSettings.preferTheBestCopy')}
             isOn={profile.prefersBestCopy}
             onToggle={(isOn) => {
               keep({ prefersBestCopy: isOn });
@@ -101,9 +101,9 @@ const TheWhileWatching = () => {
 
         {canSkipIntros ? (
           <AControlRow
-            title={say('screens.accountArea.profileSettings.skipIntrosAutomatically')}
-            detail={say('screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro')}
-            label={say('screens.accountArea.profileSettings.skipIntrosAutomatically')}
+            title={t('screens.accountArea.profileSettings.skipIntrosAutomatically')}
+            detail={t('screens.accountArea.profileSettings.jumpsPastAnEpisodesIntro')}
+            label={t('screens.accountArea.profileSettings.skipIntrosAutomatically')}
             isOn={profile.skipsIntros}
             onToggle={(isOn) => {
               keep({ skipsIntros: isOn });

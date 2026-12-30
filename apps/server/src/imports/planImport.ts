@@ -1,6 +1,5 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
-import { saying } from '@ValenceI18n/saying';
-import { sayingCount } from '@ValenceI18n/sayingCount';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type {
   MediaImportReport,
   MediaImportReportPerson,
@@ -57,7 +56,7 @@ const planImport = async (
 
   jobs.reportProgress(
     jobId,
-    saying('server.imports.progress.readingTheLibrariesOnSource', { source: sourceName }),
+    toMessage('server.imports.progress.readingTheLibrariesOnSource', { source: sourceName }),
     0,
     1,
   );
@@ -71,7 +70,7 @@ const planImport = async (
     onLibrary: (done, total, name) => {
       jobs.reportProgress(
         jobId,
-        saying('server.imports.progress.readingTheLibrariesOnSource', { source: sourceName }),
+        toMessage('server.imports.progress.readingTheLibrariesOnSource', { source: sourceName }),
         done,
         total,
         name,
@@ -90,7 +89,7 @@ const planImport = async (
 
     jobs.reportProgress(
       jobId,
-      saying('server.imports.progress.readingWhatEachPersonWatched'),
+      toMessage('server.imports.progress.readingWhatEachPersonWatched'),
       done,
       users.length,
       user.name,
@@ -145,7 +144,7 @@ const planImport = async (
 
   jobs.reportProgress(
     jobId,
-    saying('server.imports.progress.readingCollectionsAndPlaylists'),
+    toMessage('server.imports.progress.readingCollectionsAndPlaylists'),
     0,
     1,
   );
@@ -177,28 +176,30 @@ const planImport = async (
     return match.kind === 'item' && (kind === 'movie' || kind === 'episode');
   }).length;
 
-  const notBroughtAcross: Said[] = [
-    saying('server.imports.planImport.passwordsStayBehind'),
-    saying('server.imports.planImport.languagePreferencesStayBehind'),
+  const notBroughtAcross: Message[] = [
+    toMessage('server.imports.planImport.passwordsStayBehind'),
+    toMessage('server.imports.planImport.languagePreferencesStayBehind'),
   ];
 
   if (source.kind === 'plex') {
-    notBroughtAcross.push(saying('server.imports.planImport.plexWatchlistsStayBehind'));
+    notBroughtAcross.push(toMessage('server.imports.planImport.plexWatchlistsStayBehind'));
   } else {
     notBroughtAcross.push(
-      saying('server.imports.planImport.playCountsAreSpreadOnSource', { source: sourceName }),
-      saying('server.imports.planImport.likesStayBehind'),
+      toMessage('server.imports.planImport.playCountsAreSpreadOnSource', { source: sourceName }),
+      toMessage('server.imports.planImport.likesStayBehind'),
     );
   }
 
   if (unkeptFavourites > 0) {
     notBroughtAcross.push(
-      sayingCount('server.imports.planImport.favouriteProgrammesStayBehind', unkeptFavourites),
+      toMessage('server.imports.planImport.favouriteProgrammesStayBehind', {
+        count: unkeptFavourites,
+      }),
     );
   }
 
   if (services.collections === null && collections.length > 0) {
-    notBroughtAcross.push(saying('server.imports.planImport.collectionsAreOff'));
+    notBroughtAcross.push(toMessage('server.imports.planImport.collectionsAreOff'));
   }
 
   const report: MediaImportReport = {

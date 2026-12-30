@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { isAnEmulator } from '@ValenceTv/platform/isAnEmulator';
 import { theKindOfTv } from '@ValenceTv/platform/theKindOfTv';
 
@@ -19,7 +19,7 @@ const describeThisTv = (
   isEmulated: boolean = isAnEmulator(),
 ): string => {
   if (isEmulated) {
-    return say('tv.platform.describeThisTv.androidTvEmulator');
+    return t('tv.platform.describeThisTv.androidTvEmulator');
   }
 
   return deviceName !== null && deviceName.trim() !== '' ? deviceName.trim() : theKindOfTv();

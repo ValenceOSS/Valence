@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MOST_TO_OFFER = 16;
 
@@ -7,7 +7,7 @@ const QUEUE_CONCURRENCY_CHOICES = Array.from({ length: MOST_TO_OFFER }, (_, inde
 
   return {
     id: count,
-    label: `${count}${say('screens.observabilityPage.queueConcurrency.atATime')}`,
+    label: `${count}${t('screens.observabilityPage.queueConcurrency.atATime')}`,
   };
 });
 

@@ -9,7 +9,7 @@ import type {
   MediaImportStatus,
   PathMapping,
 } from '@ValenceContracts/schemas/MediaImport';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ImportStep } from './components/ImportStep/ImportStep';
 import { LibrariesStep } from './components/LibrariesStep/LibrariesStep';
 import { PeopleStep } from './components/PeopleStep/PeopleStep';
@@ -38,13 +38,13 @@ const STEPS: readonly ImportStepId[] = [
  */
 const titleOf = (step: ImportStepId): string =>
   ({
-    source: say('screens.importWizard.whereIsEverythingComingFrom'),
-    people: say('screens.importWizard.whoComesAcross'),
-    libraries: say('common.libraries'),
-    plan: say('screens.importWizard.whatWillComeAcross'),
-    importing: say('common.filing'),
-    requests: say('common.requests'),
-    links: say('screens.importWizard.handOutTheLinks'),
+    source: t('screens.importWizard.whereIsEverythingComingFrom'),
+    people: t('screens.importWizard.whoComesAcross'),
+    libraries: t('common.libraries'),
+    plan: t('screens.importWizard.whatWillComeAcross'),
+    importing: t('common.filing'),
+    requests: t('common.requests'),
+    links: t('screens.importWizard.handOutTheLinks'),
   })[step];
 
 /**
@@ -69,7 +69,7 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
     const answer = await fetchImportStatus();
 
     if (answer.kind === 'refused') {
-      setProblem(answer.refusal?.message ?? say('error.common.thatCouldNotBeDone'));
+      setProblem(answer.refusal?.message ?? t('error.common.thatCouldNotBeDone'));
 
       return;
     }
@@ -111,7 +111,7 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
 
   if (status === null) {
     return (
-      <Spinner isCentered size="sm" label={say('screens.importWizard.readingWhatIsConnected')} />
+      <Spinner isCentered size="sm" label={t('screens.importWizard.readingWhatIsConnected')} />
     );
   }
 
@@ -133,11 +133,11 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
   return (
     <section
       className="flex flex-col gap-6"
-      aria-label={say('screens.adminArea.adminSections.import')}
+      aria-label={t('screens.adminArea.adminSections.import')}
     >
       <header className="flex flex-col gap-1">
         <span className="text-xs font-medium text-text-muted">
-          {say('common.stepNumberOfTotal', {
+          {t('common.stepNumberOfTotal', {
             number: (STEPS.indexOf(step) + 1).toString(),
             total: STEPS.length.toString(),
           })}

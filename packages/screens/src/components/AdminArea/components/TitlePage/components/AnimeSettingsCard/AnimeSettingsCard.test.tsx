@@ -40,8 +40,8 @@ describe('AnimeSettingsCard', () => {
 
     render(<AnimeSettingsCard {...given} />);
 
-    await user.click(screen.getByRole('button', { name: /Speech/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Dual audio' }));
+    await user.click(screen.getByRole('combobox', { name: /Speech/ }));
+    await user.click(await screen.findByRole('option', { name: 'Dual audio' }));
 
     expect(given.onChangeAudio).toHaveBeenCalledWith('dual');
   });
@@ -64,8 +64,8 @@ describe('AnimeSettingsCard', () => {
 
     render(<AnimeSettingsCard {...given} />);
 
-    await user.click(screen.getByRole('button', { name: /Cours/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: /“Arcs” episode group/ }));
+    await user.click(screen.getByRole('combobox', { name: /Cours/ }));
+    await user.click(await screen.findByRole('option', { name: /“Arcs” episode group/ }));
 
     expect(given.onChangeCourOrder).toHaveBeenCalledWith('group:aaaaaaaaaaaaaaaaaaaaaaaa');
   });

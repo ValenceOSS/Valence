@@ -1,4 +1,5 @@
 import { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group';
+import { useRowSize } from '@ValenceLabs/core/components/ListRow/useRowSize';
 import { useMemo, useRef, useState } from 'react';
 import { ToggleGroupContext } from './ToggleGroupContext';
 import type { ToggleGroupProps } from './ToggleGroup.types';
@@ -10,17 +11,20 @@ import { toggleGroupStyles } from './toggleGroupStyles';
 const listOf = (v: string | readonly string[] | undefined): string[] =>
   v === undefined ? [] : typeof v === 'string' ? [v] : [...v];
 
-/** A row of toggles: a segmented control where exactly one is chosen, or a set of tools that each switch on and off. */
+/** A row of toggles: a segmented control where exactly one is chosen, or a set of tools that each switch on and off. The card tone sinks a segmented row into a darker track with a grey pick, for one that sits in a menu, and the pill shape rounds it fully to sit among pill controls. */
 const ToggleGroup = (props: ToggleGroupProps) => {
   const {
     label,
     look = 'segmented',
-    size = 'md',
+    size: sizeProp = 'md',
     fill = false,
+    tone,
+    shape,
     disabled,
     className,
     children,
   } = props;
+  const size = useRowSize(sizeProp);
   const [inner, setInner] = useState<string[]>(listOf(props.defaultValue));
   const value = props.value === undefined ? inner : listOf(props.value);
   const root = useRef<HTMLDivElement>(null);
@@ -41,6 +45,8 @@ const ToggleGroup = (props: ToggleGroupProps) => {
         data-look={look}
         data-size={size}
         data-fill={fill || undefined}
+        data-tone={tone}
+        data-shape={shape}
         multiple={props.multiple ?? false}
         value={value}
         onValueChange={change}

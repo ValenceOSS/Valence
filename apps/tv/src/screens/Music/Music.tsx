@@ -48,7 +48,7 @@ import type { MusicItem } from '@ValenceTv/music/MusicItem';
 import type { SongsWanted } from '@ValenceClient/music/SongsWanted';
 import type { MusicTrack } from '@ValenceContracts/schemas/Music';
 import type { MusicProps } from './Music.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ACROSS = 4;
 
@@ -88,7 +88,7 @@ const EVERY_SONG: SongsWanted = {
   quality: null,
 };
 
-const SONGS = { kind: 'tracks', id: null, name: say('common.songs2') } as const;
+const SONGS = { kind: 'tracks', id: null, name: t('common.songs2') } as const;
 
 /**
  * Leaves out a second way to the same album, artist or playlist, keeping the first.
@@ -272,18 +272,18 @@ const MusicPage = ({
         .map((shelf) => ({
           title:
             shelf.kind === 'nextInSeries'
-              ? say('common.nextInYourSeries')
+              ? t('common.nextInYourSeries')
               : shelf.kind === 'upcoming'
-                ? say('server.catalogue.discoverShelves.comingSoon')
+                ? t('server.catalogue.discoverShelves.comingSoon')
                 : shelf.kind === 'becauseYouFinished'
-                  ? say('common.becauseYouFinishedName', { name: shelf.about ?? '' })
+                  ? t('common.becauseYouFinishedName', { name: shelf.about ?? '' })
                   : shelf.kind === 'narrator'
-                    ? say('common.readByName', { name: shelf.about ?? '' })
+                    ? t('common.readByName', { name: shelf.about ?? '' })
                     : shelf.kind === 'author'
-                      ? say('common.moreFromName', { name: shelf.about ?? '' })
+                      ? t('common.moreFromName', { name: shelf.about ?? '' })
                       : shelf.kind === 'similarSeries'
-                        ? say('common.seriesLikeYours')
-                        : say('common.popularAudiobooks'),
+                        ? t('common.seriesLikeYours')
+                        : t('common.popularAudiobooks'),
           items: shelf.books.flatMap((book) =>
             book.bookId === null
               ? []
@@ -314,7 +314,7 @@ const MusicPage = ({
 
     return [
       {
-        title: say('common.continueListening'),
+        title: t('common.continueListening'),
         items: [
           ...stillListening(listening.data ?? NOTHING).map(({ book, detail }) =>
             bookItem(book, detail, onOpenBook),
@@ -327,55 +327,55 @@ const MusicPage = ({
       {
         title:
           name === undefined
-            ? say('common.madeForYou')
-            : say('screens.musicPage.musicHome.madeForName', { name }),
+            ? t('common.madeForYou')
+            : t('screens.musicPage.musicHome.madeForName', { name }),
         items: shelved.madeFor.map(mixItem),
       },
       ...discoveredOf('nextInSeries'),
       {
-        title: say('screens.musicPage.musicHome.recommendedStations'),
+        title: t('screens.musicPage.musicHome.recommendedStations'),
         items: shelved.stations.map(mixItem),
       },
       {
-        title: say('screens.musicPage.musicHome.recents'),
+        title: t('screens.musicPage.musicHome.recents'),
         items: heard.slice(0, RECENT).map(albumItem),
       },
       {
-        title: say('tv.music.yourTopArtists'),
+        title: t('tv.music.yourTopArtists'),
         items: topArtistsOf(heard, everyone, RECENT).map(artistItem),
       },
       {
-        title: say('tv.music.albumsYouMightLike'),
+        title: t('tv.music.albumsYouMightLike'),
         items: albumsYouMightLike(albums.data ?? NOTHING, heard, everyone, RECENT).map(albumItem),
       },
-      { title: say('screens.musicPage.musicHome.yourTopMixes'), items: shelved.top.map(mixItem) },
-      { title: say('common.recentlyAdded'), items: recent },
+      { title: t('screens.musicPage.musicHome.yourTopMixes'), items: shelved.top.map(mixItem) },
+      { title: t('common.recentlyAdded'), items: recent },
       {
-        title: say('common.yourPlaylists'),
+        title: t('common.yourPlaylists'),
         items: [LIKED_SONGS, ...minePlaylists.map(playlistItem)],
       },
       {
-        title: say('common.newEpisodes'),
+        title: t('common.newEpisodes'),
         items: (heardPodcasts?.newest ?? NOTHING).map((episode) =>
           episodeItem(episode, playEpisodeHere),
         ),
       },
       ...discoveredOf('upcoming'),
       {
-        title: say('common.yourStations'),
+        title: t('common.yourStations'),
         items: (stations?.favourites ?? NOTHING).map((station) =>
           stationItem(station, playStationHere),
         ),
       },
       {
-        title: say('common.sharedWithYou'),
+        title: t('common.sharedWithYou'),
         items: (playlists.data ?? NOTHING).filter((playlist) => !playlist.isMine).map(playlistItem),
       },
       {
-        title: say('client.requests.releaseTypeNames.compilations'),
+        title: t('client.requests.releaseTypeNames.compilations'),
         items: (compilations.data ?? NOTHING).map(albumItem),
       },
-      { title: say('common.artists'), items: everyArtist },
+      { title: t('common.artists'), items: everyArtist },
     ].filter((shelf) => shelf.items.length > 0);
   }, [
     albums.data,
@@ -439,8 +439,8 @@ const MusicPage = ({
                   {
                     kind: 'folder' as const,
                     id: `back:${opened.folder.id}`,
-                    title: above === null ? say('common.playlists') : above.folder.name,
-                    detail: say('common.back'),
+                    title: above === null ? t('common.playlists') : above.folder.name,
+                    detail: t('common.back'),
                     art: null,
                     view: null,
                     act: () => {
@@ -457,19 +457,19 @@ const MusicPage = ({
         return {
           shelves: [
             {
-              title: say('common.yourShows'),
+              title: t('common.yourShows'),
               items: (heardPodcasts?.shows ?? NOTHING).map((show) =>
                 podcastItem(show, onOpenPodcast),
               ),
             },
             {
-              title: say('common.continueListening'),
+              title: t('common.continueListening'),
               items: (heardPodcasts?.continuing ?? NOTHING).map((episode) =>
                 episodeItem(episode, playEpisodeHere),
               ),
             },
             {
-              title: say('common.newEpisodes'),
+              title: t('common.newEpisodes'),
               items: (heardPodcasts?.newest ?? NOTHING).map((episode) =>
                 episodeItem(episode, playEpisodeHere),
               ),
@@ -484,19 +484,19 @@ const MusicPage = ({
         return {
           shelves: [
             {
-              title: say('common.yourStations'),
+              title: t('common.yourStations'),
               items: (stations?.favourites ?? NOTHING).map((station) =>
                 stationItem(station, playStationHere),
               ),
             },
             {
-              title: say('common.playedLately'),
+              title: t('common.playedLately'),
               items: (stations?.recent ?? NOTHING).map((station) =>
                 stationItem(station, playStationHere),
               ),
             },
             {
-              title: say('common.rising'),
+              title: t('common.rising'),
               items: (rising.data ?? NOTHING).map((station) =>
                 stationItem(station, playStationHere),
               ),
@@ -509,7 +509,7 @@ const MusicPage = ({
         return {
           shelves: [
             {
-              title: say('common.continueListening'),
+              title: t('common.continueListening'),
               items: stillListening(listening.data ?? NOTHING).map(({ book, detail }) =>
                 bookItem(book, detail, onOpenBook),
               ),
@@ -604,20 +604,20 @@ const MusicPage = ({
   if (isHome && recent.length === 0 && (playlists.data ?? NOTHING).length === 0) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.empty}>{say('common.noMusicYet')}</Text>
+        <Text style={styles.empty}>{t('common.noMusicYet')}</Text>
       </View>
     );
   }
 
   const names: Record<Section, string> = {
-    home: say('common.home'),
-    songs: say('common.songs2'),
-    albums: say('common.albums'),
-    artists: say('common.artists'),
-    playlists: say('common.playlists'),
-    podcasts: say('common.podcasts'),
-    radio: say('screens.mixArtwork.station'),
-    audiobooks: say('screens.adminArea.cataloguePanel.audiobooks'),
+    home: t('common.home'),
+    songs: t('common.songs2'),
+    albums: t('common.albums'),
+    artists: t('common.artists'),
+    playlists: t('common.playlists'),
+    podcasts: t('common.podcasts'),
+    radio: t('screens.mixArtwork.station'),
+    audiobooks: t('screens.adminArea.cataloguePanel.audiobooks'),
   };
 
   const top = (
@@ -670,7 +670,7 @@ const MusicPage = ({
     <View style={styles.page} onLayout={room.onLayout}>
       <View style={styles.hero}>
         <Text numberOfLines={1} style={styles.name}>
-          {shown?.title ?? say('common.audio')}
+          {shown?.title ?? t('common.audio')}
         </Text>
         {shown === null ? null : <Text style={styles.detail}>{shown.detail}</Text>}
       </View>

@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -54,8 +54,8 @@ const OPERATOR = {
 const A_NOTICE = {
   id: '11111111-1111-4111-8111-111111111111',
   event: 'media.added',
-  title: sayVerbatim('Arrival'),
-  body: sayVerbatim('Added to Films'),
+  title: verbatimMessage('Arrival'),
+  body: verbatimMessage('Added to Films'),
   link: null,
   createdAt: '2026-08-10T00:00:00.000Z',
   readAt: null,
@@ -225,9 +225,9 @@ describe('ValenceShell', () => {
 
     renderTheApp();
 
-    const bar = await screen.findByRole('navigation', { name: 'Sections' });
+    await screen.findByRole('navigation', { name: 'Sections' });
 
-    await actor.click(within(bar).getByRole('button', { name: 'Account' }));
+    await actor.click(screen.getByRole('button', { name: 'Account' }));
 
     expect(await screen.findByRole('menuitem', { name: 'Admin' })).toBeInTheDocument();
   });
@@ -239,9 +239,9 @@ describe('ValenceShell', () => {
 
     renderTheApp();
 
-    const bar = await screen.findByRole('navigation', { name: 'Sections' });
+    await screen.findByRole('navigation', { name: 'Sections' });
 
-    await actor.click(within(bar).getByRole('button', { name: 'Account' }));
+    await actor.click(screen.getByRole('button', { name: 'Account' }));
 
     expect(await screen.findByRole('menuitem', { name: 'My account' })).toBeInTheDocument();
     expect(screen.queryByRole('menuitem', { name: 'Admin' })).not.toBeInTheDocument();
@@ -414,9 +414,9 @@ describe('ValenceShell', () => {
 
     renderTheApp();
 
-    const dock = await screen.findByRole('navigation', { name: 'Sections' });
+    await screen.findByRole('navigation', { name: 'Sections' });
 
-    await actor.click(within(dock).getByRole('button', { name: 'Search' }));
+    await actor.click(screen.getByRole('button', { name: 'Search' }));
 
     await waitFor(() => {
       expect(window.location.search).toContain('search=open');
@@ -520,7 +520,7 @@ describe('choosing a library from the bar', () => {
 
     const bar = await screen.findByRole('navigation', { name: 'Sections' });
 
-    await actor.click(await within(bar).findByRole('button', { name: 'Programme library' }));
+    await actor.click(await within(bar).findByRole('button', { name: 'Shows' }));
     await actor.click(await screen.findByRole('menuitemradio', { name: /Anime/ }));
 
     await waitFor(() => {

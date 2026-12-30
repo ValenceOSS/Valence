@@ -1,5 +1,5 @@
 import type { CAPTION_FONTS } from '@ValenceClient/playback/CAPTION_FONTS';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Names a caption font the way the settings offer it.
@@ -10,21 +10,21 @@ import { say } from '@ValenceI18n/say';
 const nameCaptionFont = (font: (typeof CAPTION_FONTS)[number]): string => {
   switch (font) {
     case 'sans':
-      return say('common.sans');
+      return t('common.sans');
     case 'serif':
-      return say('common.serif');
+      return t('common.serif');
     case 'mono':
-      return say('common.mono');
+      return t('common.mono');
     case 'typewriter':
-      return say('client.playback.nameCaptionFont.typewriter');
+      return t('client.playback.nameCaptionFont.typewriter');
     case 'casual':
-      return say('common.casual');
+      return t('common.casual');
     case 'script':
-      return say('client.playback.nameCaptionFont.script');
+      return t('client.playback.nameCaptionFont.script');
     case 'smallCapitals':
-      return say('client.playback.nameCaptionFont.smallCapitals');
+      return t('client.playback.nameCaptionFont.smallCapitals');
     case 'condensed':
-      return say('client.playback.nameCaptionFont.condensed');
+      return t('client.playback.nameCaptionFont.condensed');
   }
 };
 

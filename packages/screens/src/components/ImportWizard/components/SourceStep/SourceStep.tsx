@@ -6,7 +6,7 @@ import { connectImportSource } from '@ValenceClient/imports/connectImportSource'
 import { forgetImportSource } from '@ValenceClient/imports/forgetImportSource';
 import { MediaImportKindSchema } from '@ValenceContracts/schemas/MediaImport';
 import type { MediaImportKind } from '@ValenceContracts/schemas/MediaImport';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { PanelCard } from '@ValenceUI/PanelCard';
 import type { SourceStepProps } from './SourceStep.types';
 
@@ -19,23 +19,23 @@ import type { SourceStepProps } from './SourceStep.types';
 const wordsFor = (kind: MediaImportKind) =>
   kind === 'plex'
     ? {
-        title: say('screens.importWizard.sourceStep.plex'),
-        address: say('screens.importWizard.sourceStep.plexAddressExample'),
-        key: say('screens.importWizard.sourceStep.plexToken'),
-        where: say('screens.importWizard.sourceStep.whereToFindAPlexToken'),
+        title: t('screens.importWizard.sourceStep.plex'),
+        address: t('screens.importWizard.sourceStep.plexAddressExample'),
+        key: t('screens.importWizard.sourceStep.plexToken'),
+        where: t('screens.importWizard.sourceStep.whereToFindAPlexToken'),
       }
     : kind === 'emby'
       ? {
-          title: say('screens.importWizard.sourceStep.emby'),
-          address: say('screens.importWizard.sourceStep.mediaBrowserAddressExample'),
-          key: say('common.aPIKey'),
-          where: say('screens.importWizard.sourceStep.whereToFindAnEmbyKey'),
+          title: t('screens.importWizard.sourceStep.emby'),
+          address: t('screens.importWizard.sourceStep.mediaBrowserAddressExample'),
+          key: t('common.aPIKey'),
+          where: t('screens.importWizard.sourceStep.whereToFindAnEmbyKey'),
         }
       : {
-          title: say('screens.importWizard.sourceStep.jellyfin'),
-          address: say('screens.importWizard.sourceStep.mediaBrowserAddressExample'),
-          key: say('common.aPIKey'),
-          where: say('screens.importWizard.sourceStep.whereToFindAJellyfinKey'),
+          title: t('screens.importWizard.sourceStep.jellyfin'),
+          address: t('screens.importWizard.sourceStep.mediaBrowserAddressExample'),
+          key: t('common.aPIKey'),
+          where: t('screens.importWizard.sourceStep.whereToFindAJellyfinKey'),
         };
 
 /**
@@ -63,7 +63,7 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
     setIsConnecting(false);
 
     if (answer.kind === 'refused') {
-      setProblem(answer.refusal?.message ?? say('error.common.thatCouldNotBeDone'));
+      setProblem(answer.refusal?.message ?? t('error.common.thatCouldNotBeDone'));
 
       return;
     }
@@ -74,12 +74,12 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
   return (
     <div className="flex flex-col gap-6">
       {sources.length === 0 ? null : (
-        <PanelCard title={say('screens.importWizard.sourceStep.connectedBefore')}>
+        <PanelCard title={t('screens.importWizard.sourceStep.connectedBefore')}>
           <ul className="flex flex-col gap-2">
             {sources.map((source) => (
               <li key={source.id} className="flex items-center justify-between gap-3">
                 <span className="min-w-0 truncate text-sm text-text">
-                  {say('screens.importWizard.sourceStep.nameAtAddress', {
+                  {t('screens.importWizard.sourceStep.nameAtAddress', {
                     name: source.name,
                     address: source.url,
                   })}
@@ -97,7 +97,7 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
                       });
                     }}
                   >
-                    {say('common.forget')}
+                    {t('common.forget')}
                   </Button>
 
                   <Button
@@ -107,7 +107,7 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
                       onConnected(source);
                     }}
                   >
-                    {say('screens.importWizard.sourceStep.carryOn')}
+                    {t('screens.importWizard.sourceStep.carryOn')}
                   </Button>
                 </span>
               </li>
@@ -116,10 +116,10 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
         </PanelCard>
       )}
 
-      <PanelCard title={say('common.server')}>
+      <PanelCard title={t('common.server')}>
         <div className="flex flex-col gap-4">
           <ChoiceList
-            label={say('screens.importWizard.sourceStep.whereIsEverythingNow')}
+            label={t('screens.importWizard.sourceStep.whereIsEverythingNow')}
             value={kind}
             onChoose={(chosen) => {
               const read = MediaImportKindSchema.safeParse(chosen);
@@ -134,19 +134,19 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
               title: wordsFor(one).title,
               detail:
                 one === 'plex'
-                  ? say('screens.importWizard.sourceStep.signsInWithPlexToken')
-                  : say('screens.importWizard.sourceStep.signsInWithApiKey'),
+                  ? t('screens.importWizard.sourceStep.signsInWithPlexToken')
+                  : t('screens.importWizard.sourceStep.signsInWithApiKey'),
             }))}
           />
 
           <TextField
-            label={say('common.address')}
+            label={t('common.address')}
             type="url"
             value={url}
             onValueChange={setUrl}
             placeholder={words.address}
             autoComplete="url"
-            description={say('screens.importWizard.sourceStep.theAddressValenceCanReachItOn')}
+            description={t('screens.importWizard.sourceStep.theAddressValenceCanReachItOn')}
           />
 
           <TextField
@@ -169,7 +169,7 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
                 void connect();
               }}
             >
-              {say('common.connect')}
+              {t('common.connect')}
             </Button>
           </div>
         </div>

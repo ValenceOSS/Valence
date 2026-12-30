@@ -14,6 +14,7 @@ const CatalogueStandingSchema = z.object({
   mediaId: z.string().nullable(),
   requestId: z.string().uuid().nullable(),
   requestState: MediaRequestStateSchema.nullable(),
+  isGone: z.boolean().optional(),
   fromServer: z.string().nullable().optional(),
   askedBy: z.array(RequesterSchema).optional(),
 });

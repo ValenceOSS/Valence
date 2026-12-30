@@ -3,14 +3,14 @@ import type {
   CatalogueBrowseKind,
   CatalogueList,
 } from '@ValenceContracts/schemas/CatalogueTitle';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const KIND_WORDS: Record<CatalogueBrowseKind, string> = { film: 'films', series: 'series' };
 
 const LIST_WORDS: Record<CatalogueList, string> = {
-  trending: say('screens.requests.describeBrowsing.trending'),
-  popular: say('common.popular'),
-  upcoming: say('common.upcoming'),
+  trending: t('screens.requests.describeBrowsing.trending'),
+  popular: t('common.popular'),
+  upcoming: t('common.upcoming'),
 };
 
 /**
@@ -24,6 +24,6 @@ const LIST_WORDS: Record<CatalogueList, string> = {
 const describeBrowsing = (browsing: CatalogueBrowse, studioName: string | null = null): string =>
   browsing.studio === null
     ? `${LIST_WORDS[browsing.list]} ${KIND_WORDS[browsing.kind]}`
-    : `${studioName ?? say('screens.requests.describeBrowsing.studio')} ${KIND_WORDS[browsing.kind]}`;
+    : `${studioName ?? t('screens.requests.describeBrowsing.studio')} ${KIND_WORDS[browsing.kind]}`;
 
 export { describeBrowsing };

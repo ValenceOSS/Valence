@@ -1,7 +1,7 @@
 import { alwaysReachable } from '@ValenceClient/platform/alwaysReachable';
 import { noFilesAreKept } from '@ValenceClient/platform/noFilesAreKept';
 import { noListeningFilesAreKept } from '@ValenceClient/platform/noListeningFilesAreKept';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { Platform } from '@ValenceClient/platform/Platform.types';
 
 /**
@@ -24,7 +24,7 @@ const aStillPlatform = (): Platform => {
       },
     },
     serverAddress: () => null,
-    describeThisClient: () => say('common.valence'),
+    describeThisClient: () => t('common.valence'),
     describeThisDevice: () => ({}),
     openSocket: () => ({ send: () => {}, close: () => {} }),
     thisClientId: () => 'client-1',

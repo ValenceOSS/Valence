@@ -21,7 +21,7 @@ import {
 import type { AppContext } from '@ValenceServer/api/AppContext';
 import type { OpenAPIHono } from '@hono/zod-openapi';
 import { refuse } from '@ValenceI18n/refuse';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { Context } from 'hono';
 import type { RefusalBody } from '@ValenceI18n/RefusalBody';
 import { realEmailOf } from '@ValenceContracts/functions/realEmailOf';
@@ -111,14 +111,31 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
   };
 
   app.openapi(listAccountsRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'account.manage'))) {
+    const actor = await readActor(context.req.raw.headers);
+
+    if (actor === null || !actor.permissions.has('account.manage')) {
       return context.json(refuse('common.thatIsForAdministrators'), 403);
     }
 
+    const accounts = await describeAccounts();
+    const ownerId = await theOwner();
+
     return context.json(
       {
-        accounts: await describeAccounts(),
+        accounts,
         canEmailSetupLinks: await email.isOn('setupLinks'),
+        outOfReach: accounts
+          .filter(
+            (account) =>
+              checkAccountAction({
+                actorId: actor.id,
+                ownerId,
+                actorHighestPosition: actor.highestPosition,
+                targetId: account.id,
+                targetHighestPosition: account.position,
+              }) !== null,
+          )
+          .map((account) => account.id),
       },
       200,
     );
@@ -160,10 +177,7 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refuse('error.account.noSuchAccount'), 404);
     }
 
-    await endWhatSignInsHeld(
-      { accountId: userId },
-      say('server.account.signedOutByAnAdministrator'),
-    );
+    await endWhatSignInsHeld({ accountId: userId }, t('server.account.signedOutByAnAdministrator'));
 
     await recordAudit(
       context,
@@ -244,10 +258,7 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refuse('error.account.noSuchAccount'), 404);
     }
 
-    await endWhatSignInsHeld(
-      { accountId: userId },
-      say('server.account.signedOutByAnAdministrator'),
-    );
+    await endWhatSignInsHeld({ accountId: userId }, t('server.account.signedOutByAnAdministrator'));
 
     await recordAudit(context, 'account.removed', removedName);
 
@@ -420,10 +431,7 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refuse('error.account.noSuchAccount'), 404);
     }
 
-    await endWhatSignInsHeld(
-      { accountId: userId },
-      say('server.account.signedOutByAnAdministrator'),
-    );
+    await endWhatSignInsHeld({ accountId: userId }, t('server.account.signedOutByAnAdministrator'));
 
     await recordAudit(context, 'account.passwordReset', await nameOfAccount(userId));
 
@@ -475,10 +483,7 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     await endAccountSessions?.(userId);
-    await endWhatSignInsHeld(
-      { accountId: userId },
-      say('server.account.signedOutByAnAdministrator'),
-    );
+    await endWhatSignInsHeld({ accountId: userId }, t('server.account.signedOutByAnAdministrator'));
 
     await recordAudit(context, 'account.signedOutEverywhere', await nameOfAccount(userId));
 
@@ -541,7 +546,7 @@ const serveAccount = (app: OpenAPIHono, context: AppContext): void => {
     );
     await endWhatSignInsHeld(
       { sessionIds: device.sessionIds },
-      say('server.account.signedOutByAnAdministrator'),
+      t('server.account.signedOutByAnAdministrator'),
     );
 
     await recordAudit(context, 'account.sessionEnded', await nameOfAccount(userId));

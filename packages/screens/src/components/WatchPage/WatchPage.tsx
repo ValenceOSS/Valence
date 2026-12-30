@@ -26,7 +26,7 @@ import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { useShell } from '@ValenceClient/shell/useShell';
 import { useQuietMusic } from '@ValenceScreens/music/useQuietMusic';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PROGRESS_EVERY_SECONDS = 5;
 
@@ -210,7 +210,7 @@ const WatchPage = () => {
   if (!isCarryingOn && beginning.kind === 'wait') {
     return (
       <SplashScreenWithBrand
-        label={say('common.joiningTheWatchParty')}
+        label={t('common.joiningTheWatchParty')}
         hasMark={true}
         marksPlace="valence-mark"
       />
@@ -226,7 +226,7 @@ const WatchPage = () => {
       <main className="valence-below-the-bar z-40 flex flex-col bg-shade">
         <PreRoll
           address={preRoll.address}
-          label={say('common.loadingTitle', { title: shown.title })}
+          label={t('common.loadingTitle', { title: shown.title })}
           onDone={preRoll.onDone}
         />
       </main>

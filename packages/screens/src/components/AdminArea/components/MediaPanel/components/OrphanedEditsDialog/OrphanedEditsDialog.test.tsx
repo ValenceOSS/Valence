@@ -61,9 +61,9 @@ describe('OrphanedEditsDialog', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Delete' }));
 
-    const asking = (await screen.findAllByRole('dialog')).at(-1);
+    const asking = await screen.findByRole('alertdialog');
 
-    await user.click(within(asking ?? document.body).getByRole('button', { name: 'Delete' }));
+    await user.click(within(asking).getByRole('button', { name: 'Delete' }));
 
     await waitFor(() => {
       expect(server.forget).toHaveBeenCalledWith({ libraryId: 'lib', key: 'movie:9' });

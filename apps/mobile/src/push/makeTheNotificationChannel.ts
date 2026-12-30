@@ -1,6 +1,6 @@
 import { AndroidImportance, setNotificationChannelAsync } from 'expo-notifications';
 import { Platform } from 'react-native';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { NOTIFICATION_CHANNEL } from './NOTIFICATION_CHANNEL';
 
 /**
@@ -14,7 +14,7 @@ const makeTheNotificationChannel = async (): Promise<void> => {
   }
 
   await setNotificationChannelAsync(NOTIFICATION_CHANNEL, {
-    name: say('phone.makeTheNotificationChannel.fromYourServer'),
+    name: t('phone.makeTheNotificationChannel.fromYourServer'),
     importance: AndroidImportance.HIGH,
   }).catch(() => null);
 };

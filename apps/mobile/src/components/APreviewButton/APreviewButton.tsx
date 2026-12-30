@@ -7,7 +7,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Icon } from '@ValenceMobile/components/Icon/Icon';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { APreviewButtonProps } from './APreviewButton.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const NUMBER_EDGE = 30;
 
@@ -129,8 +129,8 @@ const APreviewButton = ({ src, title, over, otherwise = null }: APreviewButtonPr
       fills={isOnCover}
       label={
         preview.isPlaying
-          ? say('screens.previewButton.stopThePreviewOf', { title })
-          : say('screens.previewButton.playAPreviewOf', { title })
+          ? t('screens.previewButton.stopThePreviewOf', { title })
+          : t('screens.previewButton.playAPreviewOf', { title })
       }
       isChosen={preview.isPlaying}
       onPress={preview.toggle}

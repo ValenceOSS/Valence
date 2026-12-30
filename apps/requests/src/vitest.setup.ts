@@ -1,4 +1,4 @@
 import { expect } from 'vitest';
-import { saidMatchesItsEnglish } from '@ValenceI18n/testing/saidMatchesItsEnglish';
+import { messageMatchesTranslation } from '@ValenceI18n/testing/messageMatchesTranslation';
 
-expect.addEqualityTesters([saidMatchesItsEnglish]);
+expect.addEqualityTesters([messageMatchesTranslation]);

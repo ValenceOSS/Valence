@@ -10,6 +10,7 @@ type ShelfItem = {
   sizeBytes: number | null;
   addedAt: string;
   onCorrect: (() => void) | null;
+  onEditChapters?: () => void;
   place: { shown: string; folder: string } | null;
   unreadable?: UnreadableFile;
   readAgain?: readonly string[];

@@ -1,7 +1,7 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { DataTable } from '@ValenceUI/DataTable';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
 import { releaseColumns } from './releaseColumns';
 import type { Release } from '@ValenceContracts/schemas/Indexer';
 import type { Judgement } from '@ValenceContracts/schemas/QualityProfile';
@@ -61,8 +61,8 @@ const judged = (releaseId: string, score: number, rejections: string[] = []): Ju
   },
   score,
   isRejected: rejections.length > 0,
-  rejections: rejections.map(sayVerbatim),
-  reasons: [sayVerbatim('1080p, the first preference')],
+  rejections: rejections.map(verbatimMessage),
+  reasons: [verbatimMessage('1080p, the first preference')],
 });
 
 describe('releaseColumns', () => {

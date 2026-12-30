@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ProgressLineProps } from './ProgressLine.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const HEIGHT = 8;
 
@@ -17,7 +17,7 @@ const ProgressLine = ({ fraction, isInline = false, isBelow = false }: ProgressL
   <View
     accessible
     accessibilityRole="progressbar"
-    accessibilityLabel={say('common.watched')}
+    accessibilityLabel={t('common.watched')}
     accessibilityValue={{
       min: 0,
       max: 100,

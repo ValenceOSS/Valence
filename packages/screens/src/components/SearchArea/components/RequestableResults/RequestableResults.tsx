@@ -1,9 +1,9 @@
 import { useDiscoverSearch } from '@ValenceClient/requests/useDiscoverSearch';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { SearchSkeletons } from '@ValenceScreens/components/SearchArea/components/SearchSkeletons/SearchSkeletons';
 import { DiscoverResults } from '@ValenceScreens/components/RequestsPage/components/DiscoverResults/DiscoverResults';
 import type { RequestableResultsProps } from './RequestableResults.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const EVERY_KIND = ['films', 'shows', 'artists', 'books'] as const;
 
@@ -19,7 +19,6 @@ const EVERY_KIND = ['films', 'shows', 'artists', 'books'] as const;
  * @param onAsk - Called with the title to open, as its address names it.
  * @param onSeeAll - Called with the kind and the words, to show everything found of that kind.
  * @param className - Extra classes for the caller's own layout.
- * @param style - Extra style, such as how long it waits to rise in.
  */
 const RequestableResults = ({
   query,
@@ -27,7 +26,6 @@ const RequestableResults = ({
   onAsk,
   onSeeAll,
   className,
-  style,
 }: RequestableResultsProps) => {
   const found = useDiscoverSearch(query);
   const has = (kind: 'films' | 'shows' | 'artists' | 'books') =>
@@ -44,12 +42,11 @@ const RequestableResults = ({
 
   return (
     <section
-      aria-label={say('common.whatThereIsToAskFor')}
-      className={cn('flex flex-col gap-6 border-t border-[var(--card-face-line)] pt-8', className)}
-      style={style}
+      aria-label={t('common.whatThereIsToAskFor')}
+      className={cn('flex flex-col gap-6 border-t border-line pt-8', className)}
     >
       <h2 className="font-display text-2xl font-medium tracking-tight text-text">
-        {say('common.whatThereIsToAskFor')}
+        {t('common.whatThereIsToAskFor')}
       </h2>
 
       {isEmpty ? null : (
@@ -62,7 +59,7 @@ const RequestableResults = ({
       )}
 
       {coming.length === 0 ? null : (
-        <SearchSkeletons kinds={coming} titles={{ films: say('common.movies') }} />
+        <SearchSkeletons kinds={coming} titles={{ films: t('common.movies') }} />
       )}
     </section>
   );

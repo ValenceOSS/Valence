@@ -48,7 +48,10 @@ describe('SubtitlesCard', () => {
     draw();
 
     expect(await screen.findByText(/Whisper isn’t installed/u)).toBeInTheDocument();
-    expect(screen.getByRole('switch', { name: 'Write subtitles with Whisper' })).toBeDisabled();
+    expect(screen.getByRole('switch', { name: 'Write subtitles with Whisper' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 
   it('saves writing with Whisper as it is turned on, and then shows how it listens', async () => {
@@ -58,7 +61,7 @@ describe('SubtitlesCard', () => {
       await screen.findByRole('switch', { name: 'Write subtitles with Whisper' }),
     );
 
-    expect(screen.getByRole('button', { name: /Language spoken/ })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: /Language spoken/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Save' })).toBeNull();
 
     await waitFor(() => {

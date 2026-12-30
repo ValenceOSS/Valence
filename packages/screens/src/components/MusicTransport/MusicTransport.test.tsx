@@ -54,8 +54,7 @@ describe('MusicTransport', () => {
 
     render(<MusicTransport state={player.read()} shown={SHOWN} player={player} look="immersive" />);
 
-    expect(screen.getByText('1:05')).toBeInTheDocument();
-    expect(screen.getByText('-2:16')).toBeInTheDocument();
+    expect(screen.getByText('-2:16').previousElementSibling).toHaveTextContent('1:05');
     expect(screen.getByRole('button', { name: 'Shuffle' })).toBeInTheDocument();
   });
 

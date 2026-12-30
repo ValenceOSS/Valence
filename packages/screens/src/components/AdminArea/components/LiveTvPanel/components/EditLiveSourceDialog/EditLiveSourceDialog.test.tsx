@@ -165,14 +165,14 @@ describe('EditLiveSourceDialog', () => {
     changeLiveSource.mockResolvedValue({ value: XTREAM, refusal: null });
     drawn(XTREAM);
 
-    expect(screen.getByRole('button', { name: 'User agent' })).toHaveTextContent('Valence/1.4.0');
+    expect(screen.getByRole('combobox', { name: 'User agent' })).toHaveTextContent('Valence/1.4.0');
 
-    await userEvent.click(screen.getByRole('button', { name: 'User agent' }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'User agent' }));
     expect(await screen.findByText(XTREAM_USER_AGENTS.vlc)).toBeInTheDocument();
 
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: /^VLC/u }));
+    await userEvent.click(await screen.findByRole('option', { name: /^VLC/u }));
 
-    expect(screen.getByRole('button', { name: 'User agent' })).toHaveTextContent(
+    expect(screen.getByRole('combobox', { name: 'User agent' })).toHaveTextContent(
       XTREAM_USER_AGENTS.vlc,
     );
 
@@ -193,8 +193,8 @@ describe('EditLiveSourceDialog', () => {
 
     expect(screen.queryByLabelText('User agent to send')).not.toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'User agent' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: /^Custom/u }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'User agent' }));
+    await userEvent.click(await screen.findByRole('option', { name: /^Custom/u }));
     await userEvent.type(screen.getByLabelText('User agent to send'), 'SomePlayer/1.0', {
       delay: null,
     });
@@ -211,8 +211,8 @@ describe('EditLiveSourceDialog', () => {
 
     expect(screen.getByLabelText('User agent to send')).toHaveValue('SomePlayer/1.0');
 
-    await userEvent.click(screen.getByRole('button', { name: 'User agent' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: /^Valence/u }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'User agent' }));
+    await userEvent.click(await screen.findByRole('option', { name: /^Valence/u }));
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {

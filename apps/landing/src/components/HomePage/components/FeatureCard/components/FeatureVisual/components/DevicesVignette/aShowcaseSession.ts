@@ -1,7 +1,7 @@
 import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
 import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
 import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 
 type ShowcaseSessionOf = {
   id: string;
@@ -23,7 +23,7 @@ const LASTS_SECONDS = 3120;
  * @returns The plan the server would have made.
  */
 const planOf = (isConverting: boolean): PlaybackPlan => {
-  const asItIs = { code: 'ClientSupportsSource', detail: sayVerbatim('') } as const;
+  const asItIs = { code: 'ClientSupportsSource', detail: verbatimMessage('') } as const;
 
   return {
     mediaId: 'showcase',
@@ -36,7 +36,7 @@ const planOf = (isConverting: boolean): PlaybackPlan => {
           maxBitrateKbps: 8000,
           maxWidth: 1920,
           maxHeight: 1080,
-          reason: { code: 'VideoCodecNotSupported', detail: sayVerbatim('') },
+          reason: { code: 'VideoCodecNotSupported', detail: verbatimMessage('') },
         }
       : { kind: 'passthrough', reason: asItIs },
     audio: { kind: 'passthrough', streamIndex: 1, reason: asItIs },

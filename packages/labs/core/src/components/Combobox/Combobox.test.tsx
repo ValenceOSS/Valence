@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Film, Tag } from '@keyline-icons/react';
 import { describe, expect, it, vi } from 'vitest';
@@ -109,5 +109,43 @@ describe('Combobox', () => {
     await userEvent.keyboard('{Escape}');
     rerender(<Combobox multiple aria-label="Genres" options={options} value={['crime', 'Noir']} />);
     expect(screen.getByRole('button', { name: 'Remove Noir' })).toBeInTheDocument();
+  });
+
+  it('takes each word before a separator as a chip, spelled as its option is', async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Combobox
+        multiple
+        creatable
+        separator=","
+        aria-label="Genres"
+        options={options}
+        onValueChange={onValueChange}
+      />,
+    );
+    await userEvent.type(screen.getByRole('combobox', { name: 'Genres' }), 'drama, noir,');
+    expect(onValueChange).toHaveBeenLastCalledWith(['drama', 'noir']);
+  });
+
+  it('moves a chip by dragging it or with alt and an arrow when sortable', () => {
+    const onValueChange = vi.fn();
+    render(
+      <Combobox
+        multiple
+        sortable
+        aria-label="Genres"
+        options={options}
+        value={['drama', 'crime', 'comedy']}
+        onValueChange={onValueChange}
+      />,
+    );
+    const drama = screen.getByText('Drama');
+    const comedy = screen.getByText('Comedy');
+    fireEvent.dragStart(drama);
+    fireEvent.dragOver(comedy);
+    fireEvent.drop(comedy);
+    expect(onValueChange).toHaveBeenLastCalledWith(['crime', 'comedy', 'drama']);
+    fireEvent.keyDown(comedy, { key: 'ArrowLeft', altKey: true });
+    expect(onValueChange).toHaveBeenLastCalledWith(['drama', 'comedy', 'crime']);
   });
 });

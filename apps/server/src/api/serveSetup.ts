@@ -74,6 +74,8 @@ const serveSetup = (app: OpenAPIHono, context: AppContext): void => {
         return context.json(refuse('error.setup.theAdministratorAccountCouldNotBe'), 400);
       }
 
+      await setupCode?.finish?.();
+
       const userId = signedUp.data.user.id;
       const held = email ?? placeholderEmailOf(userId);
 

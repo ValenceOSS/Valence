@@ -10,8 +10,7 @@ import { Button } from '@ValenceMobile/components/Button/Button';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { AChooseSourceSheetProps } from './AChooseSourceSheet.types';
 
 const MOST_PER_GROUP = 8;
@@ -66,40 +65,40 @@ const AChooseSourceSheet = ({
   return (
     <ABottomSheet
       isOpen={isOpen}
-      label={say('screens.chooseSourceDialog.sourcesForTitle', { title })}
-      title={say('common.playName', { name: title })}
+      label={t('screens.chooseSourceDialog.sourcesForTitle', { title })}
+      title={t('common.playName', { name: title })}
       onClose={onClose}
       isTall
     >
       <View style={styles.whole}>
         <Words size="small" tone="muted">
           {isAnyReady || found.length === 0
-            ? say('screens.chooseSourceDialog.instantSourcesStartStraightAway')
-            : say('screens.chooseSourceDialog.noneCanStartStraightAway')}
+            ? t('screens.chooseSourceDialog.instantSourcesStartStraightAway')
+            : t('screens.chooseSourceDialog.noneCanStartStraightAway')}
         </Words>
 
         {problem === null ? null : <Words tone="danger">{problem}</Words>}
 
         {isFailed ? (
           <View style={styles.waiting}>
-            <Words tone="danger">{say('screens.chooseSourceDialog.couldNotLookForSources')}</Words>
+            <Words tone="danger">{t('screens.chooseSourceDialog.couldNotLookForSources')}</Words>
             <Button tone="quiet" onPress={onTryAgain}>
-              {say('common.tryAgain')}
+              {t('common.tryAgain')}
             </Button>
           </View>
         ) : isLooking ? (
           <View style={styles.waiting}>
             <ASpinner colour={colours.textMuted} />
-            <Words tone="muted">{say('screens.chooseSourceDialog.lookingForSources')}</Words>
+            <Words tone="muted">{t('screens.chooseSourceDialog.lookingForSources')}</Words>
           </View>
         ) : found.length === 0 ? (
           <View style={styles.waiting}>
-            <Words isStrong>{say('screens.chooseSourceDialog.noSourcesFound')}</Words>
+            <Words isStrong>{t('screens.chooseSourceDialog.noSourcesFound')}</Words>
             <Words tone="muted" isCentred>
-              {say('screens.chooseSourceDialog.noneOfTheSourcesHaveThis')}
+              {t('screens.chooseSourceDialog.noneOfTheSourcesHaveThis')}
             </Words>
             <Button tone="quiet" onPress={onTryAgain}>
-              {say('common.tryAgain')}
+              {t('common.tryAgain')}
             </Button>
           </View>
         ) : (
@@ -125,8 +124,8 @@ const AChooseSourceSheet = ({
                       tone="bare"
                       label={
                         offer.id === bestId
-                          ? `${say('screens.chooseSourceDialog.playSummaryFromSource', { summary, source: offer.sourceName })} · ${say('screens.chooseSourceDialog.bestMatch')}`
-                          : say('screens.chooseSourceDialog.playSummaryFromSource', {
+                          ? `${t('screens.chooseSourceDialog.playSummaryFromSource', { summary, source: offer.sourceName })} · ${t('screens.chooseSourceDialog.bestMatch')}`
+                          : t('screens.chooseSourceDialog.playSummaryFromSource', {
                               summary,
                               source: offer.sourceName,
                             })
@@ -143,7 +142,7 @@ const AChooseSourceSheet = ({
                           <Words isStrong>{summary}</Words>
                           {offer.id === bestId ? (
                             <ABadge tone="accent">
-                              {say('screens.chooseSourceDialog.bestMatch')}
+                              {t('screens.chooseSourceDialog.bestMatch')}
                             </ABadge>
                           ) : null}
                         </View>
@@ -162,7 +161,7 @@ const AChooseSourceSheet = ({
                       setShownMore(new Set([...shownMore, group.id]));
                     }}
                   >
-                    {say('common.showMore')}
+                    {t('common.showMore')}
                   </Button>
                 ) : null}
               </View>
@@ -178,11 +177,10 @@ const AChooseSourceSheet = ({
             }}
           >
             {isShowingLater
-              ? say('screens.chooseSourceDialog.hideSourcesThatDownloadFirst')
-              : sayCount(
-                  'screens.chooseSourceDialog.count.showSourcesThatDownloadFirst',
-                  laterCount,
-                )}
+              ? t('screens.chooseSourceDialog.hideSourcesThatDownloadFirst')
+              : t('screens.chooseSourceDialog.count.showSourcesThatDownloadFirst', {
+                  count: laterCount,
+                })}
           </Button>
         ) : null}
 

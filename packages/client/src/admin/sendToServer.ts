@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { readRefusal } from './readRefusal';
 import type { Refusal } from './readRefusal';
 
@@ -28,7 +28,7 @@ const sendToServer = async <Value>(
   }).catch(() => null);
 
   if (response === null) {
-    return { kind: 'refused', refusal: { message: say('common.theServerCouldNotBeReached') } };
+    return { kind: 'refused', refusal: { message: t('common.theServerCouldNotBeReached') } };
   }
 
   if (!response.ok) {
@@ -41,7 +41,7 @@ const sendToServer = async <Value>(
     ? { kind: 'answered', value: read.data }
     : {
         kind: 'refused',
-        refusal: { message: say('client.admin.readRefusal.thatCouldNotBeDoneTry') },
+        refusal: { message: t('client.admin.readRefusal.thatCouldNotBeDoneTry') },
       };
 };
 

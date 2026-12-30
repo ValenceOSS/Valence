@@ -8,9 +8,9 @@ import { openPinnedRequest } from '@ValenceCore/network/openPinnedRequest';
 import type { PinnedAnswer, PinnedRequestInit } from '@ValenceCore/network/openPinnedRequest';
 import { PinnedRequestRefusal } from '@ValenceCore/network/PinnedRequestRefusal';
 import type { DevHost } from '@ValenceCore/network/readDevHosts';
-import { saying } from '@ValenceI18n/saying';
-import { SaidError } from '@ValenceI18n/SaidError';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { MessageError } from '@ValenceI18n/MessageError';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { RemoteFile } from '@ValenceSDK/remoteFiles/RemoteFileSchema';
 
 type LinkedFiles = { files: RemoteFile[]; linkHosts: readonly string[] };
@@ -29,7 +29,7 @@ type FetchState =
       bytesPerSecond: number | null;
     }
   | { phase: 'done'; path: string; totalBytes: number }
-  | { phase: 'failed'; problem: Said };
+  | { phase: 'failed'; problem: Message };
 
 type Open = (
   address: string,
@@ -120,7 +120,7 @@ const createLinkFetcher = ({
   const waiting: { key: string; job: FetchJob }[] = [];
   let running = 0;
 
-  const fail = (key: string, problem: Said): void => {
+  const fail = (key: string, problem: Message): void => {
     states.set(key, { phase: 'failed', problem });
   };
 
@@ -183,8 +183,8 @@ const createLinkFetcher = ({
         if ((answer.status !== 200 && answer.status !== 206) || startsAt !== from) {
           answer.body.resume();
 
-          throw new SaidError(
-            saying('requests.downloads.linkFetcher.nameCouldNotBeDownloadedStatus', {
+          throw new MessageError(
+            toMessage('requests.downloads.linkFetcher.nameCouldNotBeDownloadedStatus', {
               name: file.name,
               status: answer.status,
             }),
@@ -201,8 +201,8 @@ const createLinkFetcher = ({
 
               if (written > file.sizeBytes) {
                 next(
-                  new SaidError(
-                    saying('requests.downloads.linkFetcher.nameWasNotTheSizeThe', {
+                  new MessageError(
+                    toMessage('requests.downloads.linkFetcher.nameWasNotTheSizeThe', {
                       name: file.name,
                     }),
                   ),
@@ -226,7 +226,7 @@ const createLinkFetcher = ({
       } catch (error) {
         if (
           signal.aborted ||
-          error instanceof SaidError ||
+          error instanceof MessageError ||
           (error instanceof PinnedRequestRefusal && error.reason !== 'slow')
         ) {
           throw error;
@@ -234,8 +234,8 @@ const createLinkFetcher = ({
       }
     }
 
-    throw new SaidError(
-      saying('requests.downloads.linkFetcher.nameKeptStoppingPartWay', { name: file.name }),
+    throw new MessageError(
+      toMessage('requests.downloads.linkFetcher.nameKeptStoppingPartWay', { name: file.name }),
     );
   };
 
@@ -252,8 +252,8 @@ const createLinkFetcher = ({
       const target = resolve(folder, file.name);
 
       if (!target.startsWith(`${folder}${sep}`)) {
-        throw new SaidError(
-          saying('requests.downloads.linkFetcher.nameWouldLeaveTheDownloadFolder', {
+        throw new MessageError(
+          toMessage('requests.downloads.linkFetcher.nameWouldLeaveTheDownloadFolder', {
             name: file.name,
           }),
         );
@@ -276,8 +276,8 @@ const createLinkFetcher = ({
     });
 
     if (verdict === 'willNotFit') {
-      throw new SaidError(
-        saying('requests.downloads.linkFetcher.thereIsNotRoomInFolder', { folder }),
+      throw new MessageError(
+        toMessage('requests.downloads.linkFetcher.thereIsNotRoomInFolder', { folder }),
       );
     }
 
@@ -342,13 +342,13 @@ const createLinkFetcher = ({
           if (!stop.signal.aborted) {
             fail(
               taken.key,
-              error instanceof SaidError
-                ? error.said
+              error instanceof MessageError
+                ? error.translatable
                 : error instanceof PinnedRequestRefusal
-                  ? saying('requests.downloads.linkFetcher.aLinkWentToHostWhich', {
+                  ? toMessage('requests.downloads.linkFetcher.aLinkWentToHostWhich', {
                       host: error.hostname,
                     })
-                  : saying('requests.downloads.linkFetcher.theFilesCouldNotBeDownloaded'),
+                  : toMessage('requests.downloads.linkFetcher.theFilesCouldNotBeDownloaded'),
             );
           }
         })

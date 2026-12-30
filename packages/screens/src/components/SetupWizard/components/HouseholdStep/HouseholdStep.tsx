@@ -7,7 +7,7 @@ import { Spinner } from '@ValenceUI/Spinner';
 import { createProfile } from '@ValenceClient/profiles/fetchProfiles';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ForgetProfileButton } from '@ValenceScreens/components/ForgetProfileButton/ForgetProfileButton';
 import { PasskeyOffer } from '@ValenceScreens/components/PasskeyOffer/PasskeyOffer';
 import { ProfileRoster } from '@ValenceScreens/components/ProfileRoster/ProfileRoster';
@@ -40,7 +40,7 @@ const HouseholdStep = ({ onBack, onContinue }: HouseholdStepProps) => {
     const isAdded = await createProfile(name, colour);
 
     if (!isAdded) {
-      setProblem(say('screens.setupWizard.householdStep.thatPersonCouldNotBeAdded'));
+      setProblem(t('screens.setupWizard.householdStep.thatPersonCouldNotBeAdded'));
 
       return false;
     }
@@ -52,22 +52,22 @@ const HouseholdStep = ({ onBack, onContinue }: HouseholdStepProps) => {
 
   return (
     <SetupStepFrame
-      title={say('screens.setupWizard.householdStep.whoWatchesHereHeading')}
-      lead={say('screens.setupWizard.householdStep.eachPersonGetsAProfile')}
+      title={t('screens.setupWizard.householdStep.whoWatchesHereHeading')}
+      lead={t('screens.setupWizard.householdStep.eachPersonGetsAProfile')}
       back={
         <Button variant="ghost" onClick={onBack}>
-          {say('common.back')}
+          {t('common.back')}
         </Button>
       }
       actions={
         <Button variant="confirm" size="lg" disabled={people.isPending} onClick={onContinue}>
-          {say('common.continue')}
+          {t('common.continue')}
           <Icon of={ArrowRightIcon} size={16} />
         </Button>
       }
     >
       {people.isPending ? (
-        <Spinner size="sm" label={say('screens.profileGate.readingWhoIsHere')} />
+        <Spinner size="sm" label={t('screens.profileGate.readingWhoIsHere')} />
       ) : (
         <>
           <section className="flex flex-col gap-3">
@@ -93,11 +93,11 @@ const HouseholdStep = ({ onBack, onContinue }: HouseholdStepProps) => {
 
           <section className="flex flex-col gap-3">
             <h2 className="text-sm font-semibold text-text">
-              {say('screens.householdOnboarding.passkey')}
+              {t('screens.householdOnboarding.passkey')}
             </h2>
 
             <p className="text-sm leading-relaxed text-text-muted">
-              {say('screens.householdOnboarding.aPasskeyIsOptional')}
+              {t('screens.householdOnboarding.aPasskeyIsOptional')}
             </p>
 
             <PasskeyOffer className="max-w-sm" />

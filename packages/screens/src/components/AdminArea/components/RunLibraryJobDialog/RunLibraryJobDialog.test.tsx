@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -8,8 +8,8 @@ import type { Library } from '@ValenceContracts/schemas/Library';
 
 const SCAN: JobDefinition = {
   kind: 'library.scan',
-  label: sayVerbatim('Scan for changes'),
-  description: sayVerbatim('Finds new, changed and removed files.'),
+  label: verbatimMessage('Scan for changes'),
+  description: verbatimMessage('Finds new, changed and removed files.'),
   needsLibrary: true,
   destructive: false,
   takesParts: false,
@@ -20,8 +20,8 @@ const SCAN: JobDefinition = {
 
 const RESET: JobDefinition = {
   kind: 'library.reset',
-  label: sayVerbatim('Reset and rebuild'),
-  description: sayVerbatim('Deletes every item and starts again.'),
+  label: verbatimMessage('Reset and rebuild'),
+  description: verbatimMessage('Deletes every item and starts again.'),
   needsLibrary: true,
   destructive: true,
   takesParts: false,
@@ -127,9 +127,9 @@ describe('RunLibraryJobDialog', () => {
 
     expect(screen.getByRole('heading', { name: 'Reset and rebuild?' })).toBeInTheDocument();
     expect(screen.getByText(/can’t be undone/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Reset and rebuild on every library' })).toHaveClass(
-      'bg-danger',
-    );
+    expect(
+      screen.getByRole('button', { name: 'Reset and rebuild on every library' }),
+    ).toHaveAttribute('data-variant', 'error');
   });
 
   it('lets the operator back out', async () => {

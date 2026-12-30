@@ -71,6 +71,16 @@ const mediaSays = (
 };
 
 describe('useFreshFromTheSocket', () => {
+  it('reads what plugins add again when a profile changes, as when a parent turns one off', () => {
+    const invalidate = vi.spyOn(cache, 'invalidateQueries').mockResolvedValue(undefined);
+    const socket = aSocket();
+
+    listening(socket);
+    socket.say('profile', { ...ANYTHING, topic: 'profile' });
+
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: pluginQueries.key });
+  });
+
   it('throws away the library when the server says the media changed', () => {
     const invalidate = vi.spyOn(cache, 'invalidateQueries').mockResolvedValue(undefined);
     const socket = aSocket();

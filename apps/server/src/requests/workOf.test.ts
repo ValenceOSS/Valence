@@ -1,5 +1,7 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { toMessage } from '@ValenceI18n/toMessage';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
+import { aShownRequestItem } from '@ValenceServer/testing/aShownRequestItem';
 import { workOf } from './workOf';
 import type { DownloadClientState, QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
 import type { MediaRequest, MediaRequestState } from '@ValenceContracts/schemas/MediaRequest';
@@ -11,7 +13,13 @@ const aRequest = (
   state: MediaRequestState,
   approval: MediaRequest['approval'] = 'approved',
   updatedAt = '2026-09-19T10:00:00.000Z',
-): Pick<MediaRequest, 'state' | 'approval' | 'updatedAt'> => ({ state, approval, updatedAt });
+): Pick<MediaRequest, 'state' | 'problem' | 'items' | 'approval' | 'updatedAt'> => ({
+  state,
+  problem: null,
+  items: [],
+  approval,
+  updatedAt,
+});
 
 /**
  * A download coming down at the speed given.
@@ -31,7 +39,7 @@ const aClient = (
   name,
   isReachable,
   isEnabled,
-  problem: isReachable ? null : sayVerbatim('No answer'),
+  problem: isReachable ? null : verbatimMessage('No answer'),
 });
 
 describe('workOf', () => {
@@ -92,5 +100,17 @@ describe('workOf', () => {
       downloadBytesPerSecond: 0,
       clients: { total: 0, reachable: 0, failing: [] },
     });
+  });
+
+  it('does not count what only left the library as having failed', () => {
+    const left = aShownRequestItem({
+      state: 'failed',
+      problem: toMessage('common.noLongerInTheLibrary'),
+    });
+    const gone = { ...aRequest('failed'), items: [left] };
+    const both = { ...gone, items: [left, aShownRequestItem({ state: 'failed' })] };
+
+    expect(workOf([gone], null, '2026-09-19').failed).toBe(0);
+    expect(workOf([gone, both, aRequest('failed')], null, '2026-09-19').failed).toBe(2);
   });
 });

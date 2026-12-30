@@ -1,12 +1,13 @@
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { mediaItem, seasonSource, series } from '#dialect/Schema';
 import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
 import { folderOfSeriesKey } from './folderOfSeriesKey';
+import { isSeasonHeld } from './isSeasonHeld';
 import type { SeasonSourceRow } from './SeasonSourceRow.types';
 
 /**
  * Reads where each season of a file's programme is read from when somebody said it is another
- * catalogue entry's.
+ * catalogue entry's, leaving out a season with no files left.
  *
  * @param db - The database.
  * @param mediaId - Any file of the programme.
@@ -49,7 +50,7 @@ const seasonSourcesOfFile = async (
       year: seasonSource.year,
     })
     .from(seasonSource)
-    .where(eq(seasonSource.seriesId, row.seriesId));
+    .where(and(eq(seasonSource.seriesId, row.seriesId), isSeasonHeld(db)));
 
   return {
     libraryId: row.libraryId,

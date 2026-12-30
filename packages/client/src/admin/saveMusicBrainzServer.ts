@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { readRefusal } from '@ValenceClient/admin/readRefusal';
 import type { Refusal } from '@ValenceClient/admin/readRefusal';
 import type { MusicBrainzServerChange } from '@ValenceContracts/schemas/MusicBrainzServer';
@@ -20,7 +20,7 @@ const saveMusicBrainzServer = async (musicBrainz: MusicBrainzServerChange): Prom
   }).catch(() => null);
 
   return response === null
-    ? { message: say('common.theServerCouldNotBeReached') }
+    ? { message: t('common.theServerCouldNotBeReached') }
     : readRefusal(response);
 };
 

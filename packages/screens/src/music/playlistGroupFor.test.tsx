@@ -1,13 +1,13 @@
 import { waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { notify } from '@ValenceUI/notify';
 import { addToPlaylist, createPlaylist } from '@ValenceClient/music/fetchPlaylists';
 import { playlistGroupFor } from './playlistGroupFor';
 import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
 
-vi.mock('@ValenceUI/notify', () => ({
-  notify: { worked: vi.fn(), failed: vi.fn(), say: vi.fn() },
-}));
+const notify = vi.hoisted(() => ({ worked: vi.fn(), failed: vi.fn() }));
+
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: notify.worked }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
 
 vi.mock('@ValenceClient/music/fetchPlaylists', () => ({
   createPlaylist: vi.fn(),

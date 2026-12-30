@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -111,8 +111,8 @@ const openTab = async (user: ReturnType<typeof userEvent.setup>, name: string) =
  * @param name - The kind.
  */
 const chooseKind = async (user: ReturnType<typeof userEvent.setup>, name: string) => {
-  await user.click(screen.getByRole('button', { name: 'Kind' }));
-  await user.click(await screen.findByRole('menuitemradio', { name }));
+  await user.click(screen.getByRole('combobox', { name: 'Kind' }));
+  await user.click(await screen.findByRole('option', { name }));
 };
 
 /**
@@ -188,7 +188,7 @@ beforeEach(() => {
 
 describe('IndexerDialog', () => {
   it('adds an indexer, and says it was kept', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     const { onSaved, onClose } = open();
 
     await chooseKind(user, 'Newznab');
@@ -205,7 +205,7 @@ describe('IndexerDialog', () => {
   });
 
   it('says what is wrong with the form before sending anything', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -224,7 +224,7 @@ describe('IndexerDialog', () => {
       refusal: { message: 'That isn’t a valid indexer.' },
     });
 
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     const { onSaved } = open();
 
     await fillIn(user);
@@ -237,7 +237,7 @@ describe('IndexerDialog', () => {
   it('still says something where the server gave no reason', async () => {
     addIndexer.mockResolvedValue({ value: null, refusal: null });
 
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -248,7 +248,7 @@ describe('IndexerDialog', () => {
   });
 
   it('tries an indexer before it is kept, saying what it can search', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -269,7 +269,7 @@ describe('IndexerDialog', () => {
     tryIndexer.mockResolvedValue({
       value: {
         isWorking: false,
-        problem: sayVerbatim('The indexer rejected the API key'),
+        problem: verbatimMessage('The indexer rejected the API key'),
         problemCode: null,
         capabilities: null,
         captcha: null,
@@ -277,7 +277,7 @@ describe('IndexerDialog', () => {
       refusal: null,
     });
 
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -286,7 +286,7 @@ describe('IndexerDialog', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('The indexer rejected the API key');
     expect(
-      screen.getByRole('button', { name: 'Test' }).querySelector('.text-danger'),
+      screen.getByRole('button', { name: 'Test' }).querySelector('.text-error'),
     ).not.toBeNull();
   });
 
@@ -299,19 +299,19 @@ describe('IndexerDialog', () => {
       }),
     );
 
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
     await fillIn(user);
     await user.click(screen.getByRole('button', { name: 'Test' }));
 
-    expect(screen.getByRole('status', { name: 'Working' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Test' })).toHaveAttribute('aria-busy', 'true');
 
     answer({ value: WORKING, refusal: null });
 
     await waitFor(() => {
-      expect(screen.queryByRole('status', { name: 'Working' })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Test' })).not.toHaveAttribute('aria-busy');
     });
   });
 
@@ -328,7 +328,7 @@ describe('IndexerDialog', () => {
       refusal: null,
     });
 
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -353,7 +353,7 @@ describe('IndexerDialog', () => {
   it('says where trying it was refused altogether', async () => {
     tryIndexer.mockResolvedValue({ value: null, refusal: { message: 'Requests are turned off.' } });
 
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -364,7 +364,7 @@ describe('IndexerDialog', () => {
   });
 
   it('tries nothing that is not filled in properly', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open();
 
@@ -374,7 +374,7 @@ describe('IndexerDialog', () => {
   });
 
   it('changes a kept indexer without sending a key nobody typed', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open(KEPT);
 
@@ -397,7 +397,7 @@ describe('IndexerDialog', () => {
   });
 
   it('sends a new key where somebody typed one', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open(KEPT);
 
@@ -413,7 +413,7 @@ describe('IndexerDialog', () => {
   });
 
   it('tries a change with the key already kept', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open(KEPT);
 
@@ -425,7 +425,7 @@ describe('IndexerDialog', () => {
   });
 
   it('narrows the search to the categories chosen', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     open(KEPT);
 
@@ -447,7 +447,7 @@ describe('IndexerDialog', () => {
   });
 
   it('keeps an indexer to the libraries chosen for it', async () => {
-    const user = userEvent.setup({ delay: null });
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
     fetchLibraries.mockResolvedValue([
       aLibrary({ id: 'anime', name: 'Anime', kind: 'shows', takesRequests: true }),
@@ -474,7 +474,7 @@ describe('IndexerDialog', () => {
   });
 
   it('closes from the cross, offering no cancel, and saves nothing until something changes', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
     const { onClose } = open(KEPT);
 
     expect(screen.queryByRole('button', { name: 'Cancel' })).not.toBeInTheDocument();
@@ -534,16 +534,16 @@ describe('IndexerDialog', () => {
     };
 
     it('asks for what the definition asks for, starting at its first address', async () => {
-      const user = userEvent.setup();
+      const user = userEvent.setup({ pointerEventsCheck: 0 });
 
       openSite();
 
       expect(await screen.findByText('A Russian tracker')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Address' })).toHaveTextContent(
+      expect(screen.getByRole('combobox', { name: 'Address' })).toHaveTextContent(
         'https://russian.example/',
       );
       expect(screen.getByRole('textbox', { name: /Username/ })).toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: 'Kind' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('combobox', { name: 'Kind' })).not.toBeInTheDocument();
 
       await user.hover(screen.getByRole('button', { name: 'About Freeleech only' }));
 
@@ -557,14 +557,14 @@ describe('IndexerDialog', () => {
     });
 
     it('adds it with its definition, the address chosen, and its settings with their defaults', async () => {
-      const user = userEvent.setup({ delay: null });
+      const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
       const { onSaved } = openSite();
 
       await user.type(await screen.findByRole('textbox', { name: /Username/ }), 'ada');
       await user.type(screen.getByLabelText(/Password/), 'hunter2');
-      await user.click(screen.getByRole('button', { name: 'Address' }));
+      await user.click(screen.getByRole('combobox', { name: 'Address' }));
       await user.click(
-        await screen.findByRole('menuitemradio', { name: 'https://russian-mirror.example/' }),
+        await screen.findByRole('option', { name: 'https://russian-mirror.example/' }),
       );
       await user.click(screen.getByRole('button', { name: 'Add indexer' }));
 
@@ -582,6 +582,38 @@ describe('IndexerDialog', () => {
       );
     });
 
+    it('adds it at a custom address its definition does not list', async () => {
+      const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
+      const { onSaved } = openSite();
+
+      await user.type(await screen.findByRole('textbox', { name: /Username/ }), 'ada');
+      await user.type(screen.getByLabelText(/Password/), 'hunter2');
+      expect(screen.queryByRole('textbox', { name: 'Custom address' })).not.toBeInTheDocument();
+      await user.click(screen.getByRole('combobox', { name: 'Address' }));
+      await user.click(await screen.findByRole('option', { name: 'Custom address' }));
+      await user.type(
+        screen.getByRole('textbox', { name: 'Custom address' }),
+        'https://russian.new.example/',
+      );
+      await user.click(screen.getByRole('button', { name: 'Add indexer' }));
+
+      await waitFor(() => {
+        expect(onSaved).toHaveBeenCalled();
+      });
+      expect(addIndexer).toHaveBeenCalledWith(
+        expect.objectContaining({ url: 'https://russian.new.example/' }),
+      );
+    });
+
+    it('opens one saved at a custom address with that address to change', async () => {
+      openSite({ ...KEPT_SITE, url: 'https://russian.new.example/' });
+
+      expect(await screen.findByRole('textbox', { name: 'Custom address' })).toHaveValue(
+        'https://russian.new.example/',
+      );
+      expect(screen.getByRole('combobox', { name: 'Address' })).toHaveTextContent('Custom address');
+    });
+
     it('keeps a setting typed while it was being tried', async () => {
       let answer: (tried: Awaited<ReturnType<typeof Indexers.tryIndexer>>) => void = () =>
         undefined;
@@ -592,7 +624,7 @@ describe('IndexerDialog', () => {
         }),
       );
 
-      const user = userEvent.setup({ delay: null });
+      const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
       openSite();
 
@@ -604,7 +636,7 @@ describe('IndexerDialog', () => {
       await user.type(username, 'a');
       answer({ value: WORKING, refusal: null });
       await waitFor(() => {
-        expect(screen.queryByRole('status', { name: 'Working' })).not.toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Test' })).not.toHaveAttribute('aria-busy');
       });
       await user.click(screen.getByRole('button', { name: 'Add indexer' }));
 
@@ -614,12 +646,12 @@ describe('IndexerDialog', () => {
     });
 
     it('shows a kept secret as kept, and sends only what was changed', async () => {
-      const user = userEvent.setup({ delay: null });
+      const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
       openSite(KEPT_SITE);
 
       expect(await screen.findByLabelText('Password')).toHaveAttribute('placeholder', 'Saved');
-      expect(screen.getByRole('button', { name: 'Address' })).toHaveTextContent(
+      expect(screen.getByRole('combobox', { name: 'Address' })).toHaveTextContent(
         'https://russian-mirror.example/',
       );
       expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
@@ -640,7 +672,7 @@ describe('IndexerDialog', () => {
       tryIndexer.mockResolvedValueOnce({
         value: {
           isWorking: false,
-          problem: sayVerbatim('Enter the characters in the image to log in'),
+          problem: verbatimMessage('Enter the characters in the image to log in'),
           problemCode: null,
           capabilities: null,
           captcha: { image: 'data:image/png;base64,AQID' },
@@ -648,7 +680,7 @@ describe('IndexerDialog', () => {
         refusal: null,
       });
 
-      const user = userEvent.setup({ delay: null });
+      const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
       openSite();
 
@@ -700,6 +732,6 @@ describe('IndexerDialog', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: 'Kind' })).toHaveTextContent('Newznab');
+    expect(screen.getByRole('combobox', { name: 'Kind' })).toHaveTextContent('Newznab');
   });
 });

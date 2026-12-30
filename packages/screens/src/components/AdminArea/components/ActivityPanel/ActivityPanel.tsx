@@ -1,5 +1,5 @@
-import { Spinner } from '@ValenceUI/Spinner';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
 import { namesOfSession } from '@ValenceScreens/devices/namesOfSession';
 import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
 import { nameOfSession } from '@ValenceScreens/admin/nameOfSession';
@@ -12,19 +12,17 @@ import {
 } from '@ValenceScreens/components/AdminArea/sessionLayoutPreference';
 import { readGridSize, saveGridSize } from '@ValenceScreens/library/gridSizePreference';
 import { GridSizeChooser } from '@ValenceScreens/components/GridSizeChooser/GridSizeChooser';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { SessionTable } from '@ValenceScreens/components/AdminArea/components/SessionTable/SessionTable';
 import { Grid2x2 as CardsIcon, Table as TableIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
 import type { ActivityPanelProps } from './ActivityPanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const LAYOUTS = [
-  { id: 'table', label: say('screens.adminArea.activityPanel.showAsATable'), glyph: TableIcon },
-  { id: 'cards', label: say('screens.adminArea.activityPanel.showAsCards'), glyph: CardsIcon },
+  { id: 'table', label: t('screens.adminArea.activityPanel.showAsATable'), glyph: TableIcon },
+  { id: 'cards', label: t('screens.adminArea.activityPanel.showAsCards'), glyph: CardsIcon },
 ] as const;
 
 const CARD_SIZE_KEY = 'valence.sessionCardSize';
@@ -66,15 +64,14 @@ const ActivityPanel = ({
   const watcher = sessions.find((session) => session.clientId === messaging);
 
   return (
-    <PanelCard
-      title={say('common.sessions')}
-      isFlush={layout === 'table'}
-      hasFace={layout !== 'cards'}
+    <Card
+      title={t('common.sessions')}
+      padding={layout === 'table' ? 'none' : 'md'}
+      {...(layout === 'cards' ? { look: 'plain' as const } : {})}
       actions={
         <>
           {layout === 'cards' ? (
             <GridSizeChooser
-              look="joined"
               value={size}
               onValueChange={(chosen) => {
                 setSize(chosen);
@@ -82,37 +79,28 @@ const ActivityPanel = ({
               }}
             />
           ) : null}
-          <div
-            role="group"
-            aria-label={say('screens.adminArea.activityPanel.showSessionsAs')}
-            className={JOINED_LOOKS.track}
+          <ToggleGroup
+            label={t('screens.adminArea.activityPanel.showSessionsAs')}
+            size="sm"
+            value={layout}
+            onValueChange={(id) => {
+              const chosen = LAYOUTS.find((one) => one.id === id);
+
+              if (chosen !== undefined) {
+                setLayout(chosen.id);
+                saveSessionLayout(chosen.id);
+              }
+            }}
           >
             {LAYOUTS.map((one) => (
-              <Button
-                key={one.id}
-                variant="bare"
-                size="none"
-                label={one.label}
-                aria-pressed={layout === one.id}
-                className={cn(
-                  JOINED_LOOKS.segment,
-                  'inline-flex items-center px-2.5',
-                  layout === one.id ? 'bg-[var(--surface-active)]' : 'text-text-muted',
-                )}
-                onClick={() => {
-                  setLayout(one.id);
-                  saveSessionLayout(one.id);
-                }}
-              >
-                <Icon of={one.glyph} size={15} />
-              </Button>
+              <Toggle key={one.id} value={one.id} icon={one.glyph} label={one.label} />
             ))}
-          </div>
+          </ToggleGroup>
         </>
       }
     >
       {isReading ? (
-        <Spinner isCentered size="sm" label={say('common.loading')} />
+        <Spinner center="area" size="sm" label={t('common.loading')} />
       ) : layout === 'table' ? (
         <SessionTable
           sessions={sessions}
@@ -153,18 +141,20 @@ const ActivityPanel = ({
           setMessaging(null);
         }}
       />
-      <ConfirmDialog
-        title={say('common.signThisDeviceOut')}
+      <AlertDialog
+        title={t('common.signThisDeviceOut')}
         detail={
           signingOut === null
             ? ''
-            : say('common.nameWillBeSignedOutAnd', { name: namesOfSession(signingOut).device })
+            : t('common.nameWillBeSignedOutAnd', { name: namesOfSession(signingOut).device })
         }
-        confirmLabel={say('common.signItOut')}
-        isDestructive
-        isOpen={signingOut !== null}
-        onClose={() => {
-          setSigningOut(null);
+        confirmLabel={t('common.signItOut')}
+        destructive
+        open={signingOut !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSigningOut(null);
+          }
         }}
         onConfirm={() => {
           const session = signingOut;
@@ -176,7 +166,7 @@ const ActivityPanel = ({
           }
         }}
       />
-    </PanelCard>
+    </Card>
   );
 };
 

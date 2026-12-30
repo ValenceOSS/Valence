@@ -4,7 +4,7 @@ import { bookQueries } from '@ValenceClient/query/bookQueries';
 import { BookRow } from '@ValenceScreens/components/BookRow/BookRow';
 import { stillListening } from '@ValenceClient/books/stillListening';
 import type { ContinueListeningProps } from './ContinueListening.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The audiobooks somebody is partway through, most recently heard first, each saying the chapter
@@ -36,7 +36,7 @@ const ContinueListening = ({ onOpen }: ContinueListeningProps) => {
 
   return (
     <BookRow
-      title={say('common.continueListening')}
+      title={t('common.continueListening')}
       books={unfinished.map(({ book }) => book)}
       progress={progress}
       onOpen={onOpen}

@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { describeSubtitleLabel } from './describeSubtitleLabel';
 import { trackId } from './SubtitleService';
 import type { SubtitleService, SubtitleTrack } from './SubtitleService';
@@ -98,7 +98,7 @@ const createGeneratedSubtitleService = ({
           `${found.path}#generated#${saved.whisperModel}#${saved.whisperLanguage ?? 'auto'}#${String(saved.translatesToEnglish)}`,
         ),
         language: heard.language,
-        label: say('server.subtitles.generated.languageGenerated', {
+        label: t('server.subtitles.generated.languageGenerated', {
           language: describeSubtitleLabel(heard.language, false, false),
         }),
         format: 'generated',

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { whichTv } from '@ValenceTv/native/whichTv';
 import { theController } from '@ValenceTv/remote/theController';
 import { tokens } from '@ValenceTv/theme/tokens';
@@ -24,7 +24,7 @@ const ControllerHint = () => {
   return (
     <View style={styles.along} pointerEvents="none">
       <View style={styles.hint}>
-        <Text style={styles.words}>{say('tv.controllerHint.holdMenuThenChooseGameControls')}</Text>
+        <Text style={styles.words}>{t('tv.controllerHint.holdMenuThenChooseGameControls')}</Text>
       </View>
     </View>
   );

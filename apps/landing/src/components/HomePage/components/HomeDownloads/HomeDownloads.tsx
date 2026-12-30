@@ -16,6 +16,7 @@ import { BrandGlyph } from '@ValenceUI/BrandGlyph';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { cn } from '@ValenceUI/cn';
+import { ON_BLUE } from '@ValenceLanding/tokens/ON_BLUE';
 import { Link as TextLink } from '@ValenceUI/Link';
 import { SegmentedRow } from '@ValenceUI/SegmentedRow';
 import { TooltipScope } from '@ValenceUI/TooltipScope';
@@ -119,7 +120,8 @@ const HomeDownloads = ({ heading, asked = null }: HomeDownloadsProps) => {
     <section aria-label="Download Valence" className="bg-[var(--home-back)]">
       <div
         className={cn(
-          'relative isolate flex flex-col gap-10 overflow-hidden p-6 [--color-text-muted:color-mix(in_oklab,var(--color-on-scrim)_72%,transparent)] [--color-text:var(--color-on-scrim)] sm:p-8',
+          ON_BLUE,
+          'relative isolate flex flex-col gap-10 overflow-hidden p-6 [--color-text-muted:color-mix(in_oklab,var(--color-on-scrim)_72%,transparent)] sm:p-8',
           heading === undefined
             ? ''
             : 'pt-[clamp(8rem,10vw,9.5rem)] sm:pt-[clamp(8rem,10vw,9.5rem)]',

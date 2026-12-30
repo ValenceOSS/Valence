@@ -21,7 +21,8 @@ vi.mock('@ValenceClient/library/fetchLibrary', () => ({
 }));
 vi.mock('@ValenceClient/admin/fetchMatchPreview', () => ({ fetchMatchPreview: previewOf }));
 vi.mock('@ValenceClient/admin/fetchTitleFiles', () => ({ fetchTitleFiles: filesOf }));
-vi.mock('@ValenceUI/notify', () => ({ notify: { worked: vi.fn(), failed: vi.fn() } }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: vi.fn() }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: vi.fn() }));
 
 const FILM = aMediaSummary({ id: '00000000-0000-4000-8000-000000000001', title: 'A wrong film' });
 

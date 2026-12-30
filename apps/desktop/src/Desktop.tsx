@@ -28,11 +28,11 @@ import { useServerIsLost } from '@ValenceClient/offline/useServerIsLost';
 import '@ValenceDesktop/TheWindow.types';
 import { useThisAppIsTurnedOff } from '@ValenceClient/about/useThisAppIsTurnedOff';
 import { ProblemCard } from '@ValenceScreens/components/ProblemCard/ProblemCard';
-import { Button } from '@ValenceUI/Button';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Ban as BanIcon } from '@keyline-icons/react';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
-const router = buildRouter(say('common.valence'));
+const router = buildRouter(t('common.valence'));
 
 /**
  * Asks a server for its brand through the window, which reaches servers a page cannot.
@@ -200,8 +200,8 @@ const Desktop = () => {
       ) : isTurnedOff ? (
         <ProblemCard
           icon={BanIcon}
-          headline={say('common.thisAppIsTurnedOffHere')}
-          reason={say('common.whoeverRunsThisServerHasTurned')}
+          headline={t('common.thisAppIsTurnedOffHere')}
+          reason={t('common.whoeverRunsThisServerHasTurned')}
           actions={
             <Button
               variant="secondary"
@@ -209,7 +209,7 @@ const Desktop = () => {
                 setServer(null);
               }}
             >
-              {say('common.changeServerButton')}
+              {t('common.changeServerButton')}
             </Button>
           }
         />

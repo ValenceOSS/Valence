@@ -19,7 +19,7 @@ import type { OpenedShare } from '@ValenceClient/sharing/fetchShares';
 import type { ShareEnding } from '@ValenceContracts/schemas/Share';
 import type { ShareAreaProps } from './ShareArea.types';
 import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type Standing =
   | { kind: 'reading' }
@@ -53,7 +53,7 @@ const ShareArea = ({
   onPlay,
   resumeFor,
   ended,
-  name = say('common.valence'),
+  name = t('common.valence'),
   onRead,
 }: ShareAreaProps) => {
   const [standing, setStanding] = useState<Standing>({ kind: 'reading' });
@@ -102,8 +102,8 @@ const ShareArea = ({
         <EmptyState
           size="page"
           icon={told?.icon ?? UnlinkIcon}
-          title={told?.said ?? say('error.common.thisLinkDoesNotWork')}
-          detail={told?.detail ?? say('screens.shareArea.askWhoeverSentItForA')}
+          title={told?.said ?? t('error.common.thisLinkDoesNotWork')}
+          detail={told?.detail ?? t('screens.shareArea.askWhoeverSentItForA')}
         />
       </main>
     );
@@ -112,7 +112,7 @@ const ShareArea = ({
   if (standing.kind !== 'opened') {
     return (
       <main className="flex min-h-svh items-center justify-center">
-        <Spinner size="lg" label={say('screens.shareArea.openingWhatWasSharedWithYou', { name })} />
+        <Spinner size="lg" label={t('screens.shareArea.openingWhatWasSharedWithYou', { name })} />
       </main>
     );
   }
@@ -125,7 +125,7 @@ const ShareArea = ({
     return (
       <main className="flex min-h-svh flex-col items-center justify-center gap-6 px-6 py-12 text-center">
         <span className="text-xs font-medium text-muted">
-          {say('screens.shareArea.sharedWithYouOnName', { name })}
+          {t('screens.shareArea.sharedWithYouOnName', { name })}
         </span>
 
         {book.hasCover ? (
@@ -155,12 +155,12 @@ const ShareArea = ({
               onRead(book);
             }}
           >
-            {say('common.read')}
+            {t('common.read')}
           </Button>
         )}
 
         <p className="max-w-[40ch] font-body text-xs text-muted">
-          {say('screens.shareArea.whereYouAreUpToIs')}
+          {t('screens.shareArea.whereYouAreUpToIs')}
         </p>
       </main>
     );
@@ -176,7 +176,7 @@ const ShareArea = ({
           size="page"
           icon={FilmIcon}
           title={share.title}
-          detail={say('screens.shareArea.thereIsNothingHereToWatch')}
+          detail={t('screens.shareArea.thereIsNothingHereToWatch')}
         />
       </main>
     );
@@ -185,7 +185,7 @@ const ShareArea = ({
   return (
     <main className="relative min-h-svh">
       <span className="pointer-events-none absolute start-5 top-6 z-20 text-xs font-medium text-muted sm:start-10">
-        {say('screens.shareArea.sharedWithYouOnName', { name })}
+        {t('screens.shareArea.sharedWithYouOnName', { name })}
       </span>
 
       <Hero

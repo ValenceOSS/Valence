@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { describe, expect, it } from 'vitest';
 import { NO_WORK, SOLVER_NOT_USED } from '@ValenceContracts/schemas/Requests';
 import { describeRequestsSolver } from './describeRequestsSolver';
@@ -58,7 +58,7 @@ describe('describeRequestsSolver', () => {
   it('says why the browser will not start', () => {
     expect(
       describeRequestsSolver(
-        hearing({ ...SOLVER_NOT_USED, startProblem: sayVerbatim('No browser installed') }),
+        hearing({ ...SOLVER_NOT_USED, startProblem: verbatimMessage('No browser installed') }),
       ),
     ).toMatchObject({
       label: 'Can’t start',
@@ -67,7 +67,7 @@ describe('describeRequestsSolver', () => {
     });
   });
 
-  it('says it is failing when its last request failed', () => {
+  it('stays online when one site fails while others get through, and names that site', () => {
     const described = describeRequestsSolver(
       hearing({
         ...SOLVER_NOT_USED,
@@ -75,12 +75,82 @@ describe('describeRequestsSolver', () => {
         failed: 1,
         lastPassedAt: '2026-09-28T11:00:00.000Z',
         lastFailedAt: '2026-09-28T11:30:00.000Z',
-        problem: sayVerbatim('Timed out'),
+        lastFailedSite: 'site.example',
+        problem: verbatimMessage('Timed out'),
       }),
     );
 
-    expect(described).toMatchObject({ label: 'Offline', tone: 'danger' });
-    expect(described.detail).toContain('Timed out');
+    expect(described).toMatchObject({ label: 'Online', tone: 'success' });
+    expect(described.detail).toMatch(/^site\.example last failed .+: Timed out\.$/u);
+    expect(described.help).not.toBeUndefined();
+  });
+
+  it('still names a failing site after another has got through', () => {
+    const described = describeRequestsSolver(
+      hearing({
+        ...SOLVER_NOT_USED,
+        passed: 1,
+        failed: 1,
+        lastPassedAt: '2026-09-28T11:40:00.000Z',
+        lastFailedAt: '2026-09-28T11:30:00.000Z',
+        lastFailedSite: 'site.example',
+        problem: verbatimMessage('Timed out'),
+      }),
+    );
+
+    expect(described.label).toBe('Online');
+    expect(described.detail).toContain('site.example');
+  });
+
+  it.each([
+    ['nothing ever has', null],
+    ['nothing has for over an hour', '2026-09-28T10:29:59.000Z'],
+  ])('warns that no site is getting through when %s', (_, lastPassedAt) => {
+    const described = describeRequestsSolver(
+      hearing({
+        ...SOLVER_NOT_USED,
+        failed: 1,
+        lastPassedAt,
+        lastFailedAt: '2026-09-28T11:30:00.000Z',
+        lastFailedSite: 'site.example',
+        problem: verbatimMessage('Timed out'),
+      }),
+    );
+
+    expect(described).toMatchObject({ label: 'No sites getting through', tone: 'warning' });
+    expect(described.detail).toContain('site.example');
+  });
+
+  it('says when it last failed without a site for a service too old to name one', () => {
+    const { lastFailedSite: _, ...older } = SOLVER_NOT_USED;
+
+    expect(
+      describeRequestsSolver(
+        hearing({
+          ...older,
+          failed: 1,
+          lastFailedAt: '2026-09-28T11:30:00.000Z',
+          problem: verbatimMessage('Timed out'),
+        }),
+      ).detail,
+    ).toMatch(/^Last failed .+: Timed out\.$/u);
+  });
+
+  it('is online once a site gets through, however long after a failure an older service still holds', () => {
+    const { lastFailedSite: _, ...older } = SOLVER_NOT_USED;
+
+    expect(
+      describeRequestsSolver(
+        hearing({
+          ...older,
+          passed: 1,
+          failed: 1,
+          lastFailedAt: '2026-09-28T08:00:00.000Z',
+          lastPassedAt: '2026-09-28T11:30:00.000Z',
+          problem: verbatimMessage('Timed out'),
+        }),
+      ),
+    ).toMatchObject({ label: 'Online', tone: 'success' });
   });
 
   it('calls an open browser working', () => {

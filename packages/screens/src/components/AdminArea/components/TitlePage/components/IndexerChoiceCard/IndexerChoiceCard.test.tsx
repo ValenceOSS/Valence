@@ -63,7 +63,7 @@ describe('IndexerChoiceCard', () => {
     );
 
     for (const box of screen.getAllByRole('checkbox')) {
-      expect(box).toBeDisabled();
+      expect(box).toHaveAttribute('aria-disabled', 'true');
     }
   });
 

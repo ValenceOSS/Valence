@@ -25,6 +25,10 @@ import {
   PRE_ROLL_DEFAULTS,
   PreRollSettingsSchema,
 } from '@ValenceContracts/schemas/PreRollSettings';
+import {
+  CHAPTER_SETTINGS_DEFAULTS,
+  ChapterSettingsSchema,
+} from '@ValenceContracts/schemas/ChapterSettings';
 import { EMAIL_DEFAULTS, EmailSettingsSchema } from '@ValenceContracts/schemas/EmailSettings';
 import { WayInMessageSchema } from '@ValenceContracts/schemas/WayInMessage';
 import {
@@ -70,6 +74,7 @@ const ServerSettingsSchema = z.object({
   audioDbKey: z.string().default(''),
   omdbKey: z.string().default(''),
   fanartKey: z.string().default(''),
+  klipyKey: z.string().default(''),
   lastFmKey: z.string().default(''),
   musicBrainz: MusicBrainzServerSchema.default(MUSICBRAINZ_SERVER_DEFAULTS),
   youTubeKey: z.string().default(''),
@@ -99,6 +104,7 @@ const ServerSettingsSchema = z.object({
   email: EmailSettingsSchema.default(EMAIL_DEFAULTS),
   subtitles: z.preprocess(withBazarrScores, SubtitleSettingsSchema).default(SUBTITLE_DEFAULTS),
   linking: LinkSettingsSchema.default(LINK_SETTINGS_DEFAULTS),
+  chapters: ChapterSettingsSchema.default(CHAPTER_SETTINGS_DEFAULTS),
   preRoll: PreRollSettingsSchema.default(PRE_ROLL_DEFAULTS),
   pluginTrustedKeys: z.array(z.object({ id: z.string(), publicKey: z.string() })).default([]),
   telemetryEnabled: z.boolean().default(false),

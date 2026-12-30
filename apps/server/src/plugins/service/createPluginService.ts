@@ -1,6 +1,8 @@
 import { asPersonLooking } from '@ValenceServer/plugins/broker/asPersonLooking';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
+import { t } from '@ValenceI18n/t';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { readPluginPackage } from '@ValenceSDK/package/readPluginPackage';
 import { sha256Of } from '@ValenceSDK/package/sha256Of';
@@ -54,7 +56,7 @@ import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
 import type { PluginEvent } from '@ValenceSDK/host/PluginDefinition';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
 import type { CatalogueClient } from '@ValenceServer/plugins/catalogue/createCatalogueClient';
-import type { PluginHost } from '@ValenceServer/plugins/broker/PluginHost';
+import type { PluginHost, PluginPerson } from '@ValenceServer/plugins/broker/PluginHost';
 import type { BrokerScope } from '@ValenceServer/plugins/broker/BrokerScope';
 import type {
   InstalledRecord,
@@ -64,8 +66,6 @@ import type {
 import type { CreatePluginRuntimeOptions } from '@ValenceServer/plugins/runtime/createPluginRuntime';
 import type { PluginViewer } from './PluginViewer';
 import type { TrustedKeys } from '@ValenceServer/plugins/keys/createTrustedKeys';
-import { say } from '@ValenceI18n/say';
-import { saying } from '@ValenceI18n/saying';
 import { accountPageAddress } from '@ValenceServer/plugins/service/accountPageAddress';
 import { createContributionCalls } from './createContributionCalls';
 import { createPluginRoutes } from '@ValenceServer/plugins/routes/createPluginRoutes';
@@ -76,6 +76,10 @@ import { HOME_ROW_LIMITS } from '@ValenceSDK/rows/HOME_ROW_LIMITS';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { Viewer } from '@ValenceServer/visibility/Viewer';
 import { homeRowKey } from './homeRowKey';
+import { asAChilds } from '@ValenceServer/plugins/children/asAChilds';
+import { mayServeChild } from '@ValenceServer/plugins/children/mayServeChild';
+import { personForPlugin } from '@ValenceServer/plugins/children/personForPlugin';
+import type { ProfilePlugin } from '@ValenceContracts/schemas/ProfilePlugins';
 
 type FetchFor = (
   pluginId: string,
@@ -156,6 +160,8 @@ const ASSET_TYPES: Readonly<Record<string, string>> = {
   jpg: 'image/jpeg',
   webp: 'image/webp',
 };
+
+type KeptHomeRow = { items: string[]; at: number; isChild: boolean };
 
 /**
  * Everything the server does with plugins, in one place the routes and the job queue talk to:
@@ -253,6 +259,27 @@ const createPluginService = ({
   const tickets = createConnectTickets({ now });
 
   const pictures = createDrawnPictures(now);
+
+  const personFor = (record: Pick<InstalledRecord, 'id' | 'manifest'>, profileId: string) =>
+    personForPlugin({ host, store }, record, profileId);
+
+  const readGrownUp = async (profileId: string): Promise<PluginPerson | null> => {
+    const person = await host.profiles.read(profileId);
+
+    return person === null || person.isChild ? null : person;
+  };
+
+  const servesFor = async (
+    viewer: { isChild: false } | Pick<PluginViewer, 'isChild' | 'profileId'>,
+  ): Promise<(plugin: Pick<InstalledRecord, 'id' | 'manifest'>) => boolean> => {
+    if (!('profileId' in viewer) || !viewer.isChild) {
+      return () => true;
+    }
+
+    const keptAway = await store.keptFromChild(viewer.profileId);
+
+    return (plugin) => mayServeChild(plugin, keptAway);
+  };
 
   const tellOfLapse = async ({ pluginId, profileId, provider }: Lapse) => {
     const record = await store.read(pluginId);
@@ -443,7 +470,7 @@ const createPluginService = ({
     store,
     invoke: (plugin, args, scope) =>
       runtime.invoke({ record: plugin.record, code: plugin.code }, 'route', args, scope),
-    readProfile: host.profiles.read,
+    readProfile: readGrownUp,
     viewerOf: host.viewerOf,
     seal: (secret) => sealSecret(sealingKey, secret),
     open: (sealed) => openSecret(sealingKey, sealed),
@@ -489,7 +516,10 @@ const createPluginService = ({
         if (
           found === null ||
           topic === undefined ||
-          !mayHearEvent(manifest?.permissions ?? [], topic)
+          !mayHearEvent(manifest?.permissions ?? [], topic) ||
+          (topic !== 'profile.removed' &&
+            event.profileId !== null &&
+            (await personFor(found.record, event.profileId)) === null)
         ) {
           return;
         }
@@ -554,8 +584,9 @@ const createPluginService = ({
   };
 
   /**
-   * Puts each event in the line of every plugin that may hear it. No plugin hears what a child's
-   * profile does, or anything else about one but that it was removed.
+   * Puts each event in the line of every plugin that may hear it. What a child's profile does
+   * reaches only a plugin that may serve that child and that the child has used, however much of
+   * the household it may hear, without the account or the app they were on.
    *
    * @param allEvents - What happened.
    */
@@ -567,18 +598,14 @@ const createPluginService = ({
         ),
       ),
     ];
-    const unknown = new Set(
-      (
-        await Promise.all(
-          named.map(async (id) => ((await host.profiles.read(id)) === null ? [id] : [])),
-        )
-      ).flat(),
+    const people = new Map(
+      await Promise.all(named.map(async (id) => [id, await host.profiles.read(id)] as const)),
     );
     const events = allEvents.filter(
       (event) =>
         event.topic === 'profile.removed' ||
         event.profileId === null ||
-        !unknown.has(event.profileId),
+        (people.get(event.profileId) ?? null) !== null,
     );
 
     if (events.length === 0) {
@@ -603,7 +630,7 @@ const createPluginService = ({
       const usedBy = await store.profilesOf(record.id);
       const accountsUsing = new Set(
         (await Promise.all(usedBy.map((profileId) => host.profiles.read(profileId)))).flatMap(
-          (profile) => (profile === null ? [] : [profile.accountId]),
+          (profile) => (profile === null || profile.isChild ? [] : [profile.accountId]),
         ),
       );
 
@@ -612,9 +639,21 @@ const createPluginService = ({
       );
 
       for (const event of heard) {
-        if (isForThem(event, new Set(usedBy), accountsUsing, hearsEverybody)) {
-          deliver(record.id, event, 0);
+        const isAChilds =
+          event.topic !== 'profile.removed' &&
+          event.profileId !== null &&
+          people.get(event.profileId)?.isChild === true;
+
+        const asHeard =
+          event.topic === 'requests.available' && !isAChilds
+            ? { ...event, profileId: null }
+            : event;
+
+        if (!isForThem(asHeard, new Set(usedBy), accountsUsing, hearsEverybody && !isAChilds)) {
+          continue;
         }
+
+        deliver(record.id, isAChilds ? asAChilds(event) : asHeard, 0);
       }
     };
 
@@ -697,7 +736,28 @@ const createPluginService = ({
     clearTimeout(timer);
   };
 
-  const homeRowAnswers = new Map<string, Map<string, { items: string[]; at: number }>>();
+  const homeRowAnswers = new Map<string, Map<string, KeptHomeRow>>();
+
+  /**
+   * What a plugin last answered for one person's row, where it was answered for them as they are
+   * now: an answer worked out for a grown-up is not shown to a child, nor the other way about.
+   *
+   * @param pluginId - The plugin.
+   * @param rowId - Its row.
+   * @param profileId - Whose row it is.
+   * @param isChild - Whether that profile is a child's.
+   * @returns The answer, or nothing where there is none to show.
+   */
+  const homeRowKept = (
+    pluginId: string,
+    rowId: string,
+    profileId: string,
+    isChild: boolean,
+  ): KeptHomeRow | undefined => {
+    const kept = homeRowAnswers.get(pluginId)?.get(homeRowKey(rowId, profileId));
+
+    return kept?.isChild === isChild ? kept : undefined;
+  };
 
   const homeRowsAsked = new Map<string, Promise<void>>();
 
@@ -731,6 +791,7 @@ const createPluginService = ({
 
     const generation = homeRowGenerations.get(pluginId) ?? 0;
     const version = homeRowVersions.get(slot) ?? 0;
+    let isChild = false;
     const keep = (items: string[]): void => {
       if (
         (homeRowGenerations.get(pluginId) ?? 0) !== generation ||
@@ -741,10 +802,11 @@ const createPluginService = ({
 
       homeRowAnswers.set(
         pluginId,
-        (homeRowAnswers.get(pluginId) ?? new Map<string, { items: string[]; at: number }>()).set(
-          key,
-          { items, at: now() },
-        ),
+        (homeRowAnswers.get(pluginId) ?? new Map<string, KeptHomeRow>()).set(key, {
+          items,
+          at: now(),
+          isChild,
+        }),
       );
     };
     const asked = (homeRowLines.get(pluginId) ?? Promise.resolve())
@@ -758,10 +820,18 @@ const createPluginService = ({
           return;
         }
 
+        const person = await personFor(found.record, profileId);
+
+        if (person === null) {
+          return;
+        }
+
+        isChild = person.isChild;
+
         const answer = await runtime.invoke(
           { record: found.record, code: found.code },
           'row',
-          { id: rowId, profileId },
+          { id: rowId, profileId, isChild },
           { kind: 'background', profileId, isHomeRow: true },
         );
         const read = HomeRowAnswerSchema.safeParse(JSON.parse(answer));
@@ -829,9 +899,7 @@ const createPluginService = ({
 
       return null;
     } catch (error) {
-      return error instanceof Error && error.message !== ''
-        ? error.message
-        : say('common.itFailed');
+      return error instanceof Error && error.message !== '' ? error.message : t('common.itFailed');
     }
   };
 
@@ -922,12 +990,12 @@ const createPluginService = ({
     trust: PluginTrust,
     accountId: string,
     extraWarnings: string[],
-  ): Promise<InstallPreview | { problem: Said }> => {
+  ): Promise<InstallPreview | { problem: Message }> => {
     const { manifest } = plugin;
 
     if (!satisfiesApiRange(manifest.apiVersion, apiVersion)) {
       return {
-        problem: saying('server.service.pluginService.nameWasWrittenForPluginAPI', {
+        problem: toMessage('server.service.pluginService.nameWasWrittenForPluginAPI', {
           plugin: manifest.name,
           wanted: manifest.apiVersion,
           offered: apiVersion,
@@ -939,7 +1007,7 @@ const createPluginService = ({
 
     if (existing?.trust === 'official' && trust !== 'official') {
       return {
-        problem: saying('server.service.pluginService.anUnsignedPackageCannotReplaceOfficial', {
+        problem: toMessage('server.service.pluginService.anUnsignedPackageCannotReplaceOfficial', {
           plugin: existing.manifest.name,
         }),
       };
@@ -958,7 +1026,7 @@ const createPluginService = ({
       ...extraWarnings,
       ...(existing !== null && compareVersions(manifest.version, existing.version) < 0
         ? [
-            say('server.service.pluginService.versionIsOlderThanTheInstalled', {
+            t('server.service.pluginService.versionIsOlderThanTheInstalled', {
               version: manifest.version,
               installed: existing.version,
             }),
@@ -967,7 +1035,7 @@ const createPluginService = ({
       ...(widened.length === 0
         ? []
         : [
-            say('server.service.pluginService.thisVersionAsksForMoreThan', {
+            t('server.service.pluginService.thisVersionAsksForMoreThan', {
               permissions: widened.map((each) => each.kind).join(', '),
             }),
           ]),
@@ -1030,14 +1098,14 @@ const createPluginService = ({
     if (upgrading.has(pluginId)) {
       const record = await store.read(pluginId);
 
-      return record === null
+      return record === null || !(await servesFor(viewer))(record)
         ? null
         : {
             surface: serviceNotice(
-              say('server.service.pluginService.nameIsBeingUpdated', {
+              t('server.service.pluginService.nameIsBeingUpdated', {
                 name: record.manifest.name,
               }),
-              say('server.service.pluginService.tryAgainInAMoment'),
+              t('server.service.pluginService.tryAgainInAMoment'),
             ),
             navigate: null,
           };
@@ -1050,6 +1118,11 @@ const createPluginService = ({
     }
 
     const { record, plugin, code } = found;
+
+    if (!(await servesFor(viewer))(record)) {
+      return null;
+    }
+
     const contributed =
       at.kind === 'page'
         ? record.manifest.contributes.pages.find((page) => page.id === at.id)
@@ -1081,11 +1154,17 @@ const createPluginService = ({
       profileId: viewer.profileId,
       accountId: viewer.accountId,
       isAdmin: viewer.isAdmin,
+      isChild: viewer.isChild,
       reads: viewer.reads,
     };
     const args = {
       id: at.id,
-      viewer: { profileId: viewer.profileId, isAdmin: viewer.isAdmin, nodes: held },
+      viewer: {
+        profileId: viewer.profileId,
+        isAdmin: viewer.isAdmin,
+        isChild: viewer.isChild,
+        nodes: held,
+      },
       subject: at.subject,
     };
     const assets = new Set(Object.keys(plugin.assets));
@@ -1115,10 +1194,10 @@ const createPluginService = ({
         );
 
         return serviceNotice(
-          say('server.service.pluginService.nameIsNotAnswering', {
+          t('server.service.pluginService.nameIsNotAnswering', {
             name: record.manifest.name,
           }),
-          say('server.service.pluginService.tryAgainInAMoment'),
+          t('server.service.pluginService.tryAgainInAMoment'),
         );
       }
     };
@@ -1128,6 +1207,19 @@ const createPluginService = ({
     }
 
     const provider = act.action.payload?.['provider'];
+
+    if (
+      viewer.isChild &&
+      (act.action.id === RESERVED_ACTIONS.connect || act.action.id === RESERVED_ACTIONS.disconnect)
+    ) {
+      return {
+        surface: serviceNotice(
+          t('server.plugins.thatAccountWasNotConnected'),
+          t('server.service.pluginService.aChildCannotConnectAnAccount'),
+        ),
+        navigate: null,
+      };
+    }
 
     if (act.action.id === RESERVED_ACTIONS.connect && typeof provider === 'string') {
       const ticket = tickets.issue({
@@ -1183,10 +1275,10 @@ const createPluginService = ({
 
       return {
         surface: serviceNotice(
-          say('server.service.pluginService.nameCouldNotDoThat', {
+          t('server.service.pluginService.nameCouldNotDoThat', {
             name: record.manifest.name,
           }),
-          say('server.service.pluginService.tryAgainInAMoment'),
+          t('server.service.pluginService.tryAgainInAMoment'),
         ),
         navigate: null,
       };
@@ -1252,7 +1344,7 @@ const createPluginService = ({
     previewFromCatalogue: async (
       id: string,
       accountId: string,
-    ): Promise<InstallPreview | { problem: Said }> => {
+    ): Promise<InstallPreview | { problem: Message }> => {
       const read = await catalogue.read();
       const listed = read.catalogue?.plugins.find((each) => each.id === id);
       const entry =
@@ -1260,7 +1352,8 @@ const createPluginService = ({
 
       if (entry === undefined) {
         return {
-          problem: read.problem ?? saying('server.service.pluginService.theCatalogueHasNoPluginBy'),
+          problem:
+            read.problem ?? toMessage('server.service.pluginService.theCatalogueHasNoPluginBy'),
         };
       }
 
@@ -1273,7 +1366,7 @@ const createPluginService = ({
       const opened = readPluginPackage(fetched.bytes);
 
       if (!opened.ok) {
-        return { problem: sayVerbatim(opened.problem) };
+        return { problem: verbatimMessage(opened.problem) };
       }
 
       if (
@@ -1281,7 +1374,7 @@ const createPluginService = ({
         opened.plugin.manifest.version !== entry.version
       ) {
         return {
-          problem: saying('server.service.pluginService.nameIsNotThePluginThe', {
+          problem: toMessage('server.service.pluginService.nameIsNotThePluginThe', {
             name: entry.name,
           }),
         };
@@ -1293,11 +1386,11 @@ const createPluginService = ({
       bytes: Uint8Array,
       signature: string | null,
       accountId: string,
-    ): Promise<InstallPreview | { problem: Said }> => {
+    ): Promise<InstallPreview | { problem: Message }> => {
       const opened = readPluginPackage(bytes);
 
       if (!opened.ok) {
-        return { problem: sayVerbatim(opened.problem) };
+        return { problem: verbatimMessage(opened.problem) };
       }
 
       const read = signature === null ? null : readSignatureFile(signature);
@@ -1310,31 +1403,31 @@ const createPluginService = ({
         signedBy === null ? 'unsigned' : Object.hasOwn(keys, signedBy) ? 'official' : 'trusted',
         accountId,
         signature !== null && signedBy === null
-          ? [say('server.service.pluginService.theSignatureThatCameWithIt')]
+          ? [t('server.service.pluginService.theSignatureThatCameWithIt')]
           : [],
       );
     },
     install: async (
       asked: { token: string; permissionsHash: string; acceptUnsigned: boolean },
       accountId: string,
-    ): Promise<InstalledPlugin | { refused: Said }> => {
+    ): Promise<InstalledPlugin | { refused: Message }> => {
       const waiting = pending.get(asked.token);
 
       if (waiting === undefined || waiting.expiresAt < now() || waiting.accountId !== accountId) {
         return {
-          refused: saying('server.service.pluginService.thatPreviewHasExpiredLookAt'),
+          refused: toMessage('server.service.pluginService.thatPreviewHasExpiredLookAt'),
         };
       }
 
       if (waiting.permissionsHash !== asked.permissionsHash) {
         return {
-          refused: saying('server.service.pluginService.thePermissionsAcceptedAreNotThe'),
+          refused: toMessage('server.service.pluginService.thePermissionsAcceptedAreNotThe'),
         };
       }
 
       if (waiting.trust === 'unsigned' && !asked.acceptUnsigned) {
         return {
-          refused: saying('server.service.pluginService.anUnsignedPluginIsOnlyInstalled'),
+          refused: toMessage('server.service.pluginService.anUnsignedPluginIsOnlyInstalled'),
         };
       }
 
@@ -1344,12 +1437,12 @@ const createPluginService = ({
 
       const done = await exclusively(
         manifest.id,
-        async (): Promise<{ saved: InstalledRecord } | { refused: Said }> => {
+        async (): Promise<{ saved: InstalledRecord } | { refused: Message }> => {
           const existing = await store.read(manifest.id);
 
           if (existing?.trust === 'official' && waiting.trust !== 'official') {
             return {
-              refused: saying(
+              refused: toMessage(
                 'server.service.pluginService.anUnsignedPackageCannotReplaceOfficial',
                 {
                   plugin: existing.manifest.name,
@@ -1405,7 +1498,7 @@ const createPluginService = ({
             announce({ pluginId: manifest.id, change: isBack ? 'updated' : 'disabled' });
 
             return {
-              refused: saying(
+              refused: toMessage(
                 isBack
                   ? 'server.service.pluginService.nameVersionCouldNotBringIts'
                   : 'server.service.pluginService.nameVersionCouldNotBringItsAndWasTurnedOff',
@@ -1421,7 +1514,7 @@ const createPluginService = ({
           const saved = await store.read(manifest.id);
 
           if (saved === null) {
-            return { refused: saying('server.service.pluginService.thePluginCouldNotBeKept') };
+            return { refused: toMessage('server.service.pluginService.thePluginCouldNotBeKept') };
           }
 
           log('info', `plugin ${manifest.id}: installed ${manifest.version} (${waiting.trust})`);
@@ -1442,10 +1535,10 @@ const createPluginService = ({
         isEnabled?: boolean | undefined;
         settings?: Record<string, string | boolean | number | null> | undefined;
       },
-    ): Promise<InstalledPlugin | { refused: Said } | null> => {
+    ): Promise<InstalledPlugin | { refused: Message } | null> => {
       const done = await exclusively(
         id,
-        async (): Promise<{ saved: InstalledRecord } | { refused: Said } | null> => {
+        async (): Promise<{ saved: InstalledRecord } | { refused: Message } | null> => {
           const record = await store.read(id);
 
           if (record === null) {
@@ -1515,10 +1608,10 @@ const createPluginService = ({
 
       return done === null || 'refused' in done ? done : summarise(done.saved, null);
     },
-    rollback: async (id: string): Promise<InstalledPlugin | { refused: Said } | null> => {
+    rollback: async (id: string): Promise<InstalledPlugin | { refused: Message } | null> => {
       const done = await exclusively(
         id,
-        async (): Promise<{ saved: InstalledRecord } | { refused: Said } | null> => {
+        async (): Promise<{ saved: InstalledRecord } | { refused: Message } | null> => {
           const record = await store.read(id);
 
           if (record === null) {
@@ -1526,14 +1619,16 @@ const createPluginService = ({
           }
 
           if (record.previousVersion === null) {
-            return { refused: saying('server.service.pluginService.noEarlierVersionOfThisPlugin') };
+            return {
+              refused: toMessage('server.service.pluginService.noEarlierVersionOfThisPlugin'),
+            };
           }
 
           runtime.stop(id);
           forgetHomeRows(id);
 
           if (!(await store.restorePrevious(id))) {
-            return { refused: saying('common.theEarlierVersionCouldNotBe') };
+            return { refused: toMessage('common.theEarlierVersionCouldNotBe') };
           }
 
           const saved = await store.read(id);
@@ -1631,19 +1726,27 @@ const createPluginService = ({
         return removed;
       });
     },
-    homeRows: async (viewer: Pick<PluginViewer, 'reads'>) => {
+    homeRows: async (viewer: Pick<PluginViewer, 'reads' | 'isChild' | 'profileId'>) => {
       if (viewer.reads.kind !== 'account' || viewer.reads.profileId === null) {
         return [];
       }
 
       const profileId = viewer.reads.profileId;
-      const chosen = await store.homeRowsOf(profileId);
+      const picked = viewer.isChild ? [] : await store.homeRowsOf(profileId);
 
-      if (chosen.length === 0) {
+      if (!viewer.isChild && picked.length === 0) {
         return [];
       }
 
-      const plugins = new Map((await store.manifests()).map((each) => [each.id, each]));
+      const serves = await servesFor(viewer);
+      const plugins = new Map(
+        (await store.manifests()).filter(serves).map((each) => [each.id, each]),
+      );
+      const chosen = viewer.isChild
+        ? [...plugins.values()].flatMap(({ id, manifest }) =>
+            manifest.contributes.rows.map((row) => ({ pluginId: id, rowId: row.id })),
+          )
+        : picked;
       const drawn = chosen.flatMap(({ pluginId, rowId }) => {
         const plugin = plugins.get(pluginId);
         const declared = plugin?.isEnabled
@@ -1654,7 +1757,7 @@ const createPluginService = ({
           return [];
         }
 
-        const kept = homeRowAnswers.get(pluginId)?.get(homeRowKey(rowId, profileId));
+        const kept = homeRowKept(pluginId, rowId, profileId, viewer.isChild);
 
         if (kept === undefined || now() - kept.at > HOME_ROW_LIMITS.freshMinutes * 60_000) {
           void askForHomeRow(pluginId, rowId, profileId);
@@ -1687,8 +1790,8 @@ const createPluginService = ({
         return items.length === 0 ? [] : [{ ...row, items }];
       });
     },
-    homeRowChoices: async (viewer: Pick<PluginViewer, 'reads'>) => {
-      if (viewer.reads.kind !== 'account' || viewer.reads.profileId === null) {
+    homeRowChoices: async (viewer: Pick<PluginViewer, 'reads' | 'isChild'>) => {
+      if (viewer.isChild || viewer.reads.kind !== 'account' || viewer.reads.profileId === null) {
         return [];
       }
 
@@ -1709,10 +1812,10 @@ const createPluginService = ({
     chooseHomeRow: async (
       pluginId: string,
       rowId: string,
-      viewer: Pick<PluginViewer, 'reads'>,
+      viewer: Pick<PluginViewer, 'reads' | 'isChild'>,
       isChosen: boolean,
     ): Promise<boolean> => {
-      if (viewer.reads.kind !== 'account' || viewer.reads.profileId === null) {
+      if (viewer.isChild || viewer.reads.kind !== 'account' || viewer.reads.profileId === null) {
         return false;
       }
 
@@ -1741,7 +1844,7 @@ const createPluginService = ({
 
       await store.chooseHomeRow(pluginId, profileId, rowId, true);
 
-      const kept = homeRowAnswers.get(pluginId)?.get(homeRowKey(rowId, profileId));
+      const kept = homeRowKept(pluginId, rowId, profileId, false);
 
       if (kept === undefined || now() - kept.at > HOME_ROW_LIMITS.freshMinutes * 60_000) {
         let timer: NodeJS.Timeout | undefined;
@@ -1758,11 +1861,15 @@ const createPluginService = ({
       return true;
     },
     contributions: async (
-      viewer: Pick<PluginViewer, 'isAdmin' | 'grants'>,
+      viewer: Pick<PluginViewer, 'isAdmin' | 'grants'> &
+        ({ isChild: false } | Pick<PluginViewer, 'isChild' | 'profileId'>),
     ): Promise<PluginContributions> => {
-      const enabled = (await store.list()).filter((record) => record.isEnabled);
+      const serves = await servesFor(viewer);
+      const enabled = (await store.list()).filter((record) => record.isEnabled && serves(record));
       const mayUse = (record: InstalledRecord, requires: string | undefined): boolean =>
         requires === undefined || nodesHeldBy(record.manifest, viewer.grants).includes(requires);
+
+      const offeredToGrownUps = viewer.isChild ? [] : enabled;
 
       return {
         pages: enabled.flatMap((record) =>
@@ -1796,7 +1903,7 @@ const createPluginService = ({
             pluginName: record.manifest.name,
           })),
         ),
-        downloadClients: enabled.flatMap((record) =>
+        downloadClients: offeredToGrownUps.flatMap((record) =>
           record.manifest.contributes.downloadClients.map((client) => ({
             pluginId: record.id,
             pluginName: record.manifest.name,
@@ -1805,7 +1912,7 @@ const createPluginService = ({
             protocol: client.protocol,
           })),
         ),
-        sources: enabled.flatMap((record) =>
+        sources: offeredToGrownUps.flatMap((record) =>
           record.manifest.contributes.sources.map((source) => ({
             pluginId: record.id,
             pluginName: record.manifest.name,
@@ -1813,12 +1920,12 @@ const createPluginService = ({
             title: source.title,
           })),
         ),
-        apps: enabled.flatMap((record) =>
+        apps: offeredToGrownUps.flatMap((record) =>
           routesTakingAppPasswords(record).length > 0
             ? [{ pluginId: record.id, pluginName: record.manifest.name }]
             : [],
         ),
-        nodes: enabled.flatMap((record) =>
+        nodes: offeredToGrownUps.flatMap((record) =>
           record.manifest.contributes.nodes.map((node) => ({
             node: `plugin.${record.id}.${node.id}` as const,
             pluginId: record.id,
@@ -1828,6 +1935,33 @@ const createPluginService = ({
           })),
         ),
       };
+    },
+    pluginsForChild: async (profileId: string): Promise<ProfilePlugin[]> => {
+      const keptAway = await store.keptFromChild(profileId);
+
+      return (await store.manifests())
+        .filter((plugin) => plugin.isEnabled && mayServeChild(plugin, []))
+        .map((plugin) => ({
+          id: plugin.id,
+          name: plugin.manifest.name,
+          description: plugin.manifest.description,
+          isAllowed: mayServeChild(plugin, keptAway),
+        }));
+    },
+    allowForChild: async (
+      pluginId: string,
+      profileId: string,
+      isAllowed: boolean,
+    ): Promise<boolean> => {
+      const plugin = (await store.manifests()).find((each) => each.id === pluginId);
+
+      if (plugin === undefined || !mayServeChild(plugin, [])) {
+        return false;
+      }
+
+      await store.keepFromChild(pluginId, profileId, !isAllowed);
+
+      return true;
     },
     downloadClient: contributionCalls.downloadClient,
     source: contributionCalls.source,
@@ -1845,7 +1979,7 @@ const createPluginService = ({
           };
     },
     makeAppPassword: async (pluginId: string, profileId: string, label: string) => {
-      const profile = await host.profiles.read(profileId);
+      const profile = await readGrownUp(profileId);
 
       if (profile === null) {
         return 'unknown';
@@ -1888,13 +2022,17 @@ const createPluginService = ({
     asset: async (
       pluginId: string,
       name: string,
+      viewer: Pick<PluginViewer, 'isChild' | 'profileId'>,
     ): Promise<{ body: Buffer; contentType: string } | null> => {
       const record = await store.read(pluginId);
-      const plugin = record === null ? null : unpack(record);
+
+      if (record === null || !(await servesFor(viewer))(record)) {
+        return null;
+      }
+
+      const plugin = unpack(record);
       const encoded =
-        record?.isEnabled === true || record?.manifest.icon === name
-          ? plugin?.assets[name]
-          : undefined;
+        record.isEnabled || record.manifest.icon === name ? plugin?.assets[name] : undefined;
       const extension = name.split('.').pop() ?? '';
       const contentType = ASSET_TYPES[extension];
 
@@ -1905,7 +2043,7 @@ const createPluginService = ({
     image: async (
       pluginId: string,
       url: string,
-      viewer: Pick<PluginViewer, 'profileId'>,
+      viewer: Pick<PluginViewer, 'isChild' | 'profileId'>,
       width?: number,
     ): Promise<{ body: Buffer; contentType: string } | 'tooOften' | null> => {
       const record = await store.read(pluginId);
@@ -1913,6 +2051,7 @@ const createPluginService = ({
       if (
         record === null ||
         !record.isEnabled ||
+        !(await servesFor(viewer))(record) ||
         !pictures.wasDrawn(pluginId, viewer.profileId, url)
       ) {
         return null;
@@ -1946,7 +2085,7 @@ const createPluginService = ({
       pluginId: string,
       providerId: string,
       asked: { ticket: string | null; viewer: PluginViewer | null; returnTo: string },
-    ): Promise<{ location: string; browser: string } | { problem: Said }> => {
+    ): Promise<{ location: string; browser: string } | { problem: Message }> => {
       const ticket =
         asked.ticket === null ? null : tickets.redeem(asked.ticket, pluginId, providerId);
 
@@ -1954,26 +2093,26 @@ const createPluginService = ({
         (asked.ticket !== null && ticket === null) ||
         (ticket !== null && asked.viewer !== null && asked.viewer.accountId !== ticket.accountId)
       ) {
-        return { problem: saying('server.service.pluginService.thatLinkHasExpiredGoBack') };
+        return { problem: toMessage('server.service.pluginService.thatLinkHasExpiredGoBack') };
       }
 
       const profileId = ticket?.profileId ?? asked.viewer?.profileId ?? null;
 
       if (profileId === null) {
-        return { problem: saying('server.service.pluginService.signInToValenceFirst') };
+        return { problem: toMessage('server.service.pluginService.signInToValenceFirst') };
       }
 
       const record = await store.read(pluginId);
 
-      if (record === null || !record.isEnabled) {
-        return { problem: saying('server.service.pluginService.thereIsNoSuchPlugin') };
+      if (record === null || !record.isEnabled || (await readGrownUp(profileId)) === null) {
+        return { problem: toMessage('server.service.pluginService.thereIsNoSuchPlugin') };
       }
 
       const found = credentialsFor(record, providerId);
 
       if (found === null) {
         return {
-          problem: saying('server.service.pluginService.nameHasNoAccountCalledProviderId', {
+          problem: toMessage('server.service.pluginService.nameHasNoAccountCalledProviderId', {
             name: record.manifest.name,
             providerId,
           }),
@@ -1982,7 +2121,7 @@ const createPluginService = ({
 
       if (found.credentials === null) {
         return {
-          problem: saying('server.service.pluginService.anAdministratorHasNotGivenName', {
+          problem: toMessage('server.service.pluginService.anAdministratorHasNotGivenName', {
             plugin: record.manifest.name,
             service: found.provider.name,
           }),
@@ -2014,7 +2153,7 @@ const createPluginService = ({
     finishConnection: async (answer: { state: string; code: string; browser: string }) => {
       const finished = await oauth.finish(answer);
 
-      if (finished.ok) {
+      if (finished.ok && (await readGrownUp(finished.profileId)) !== null) {
         void runnable(finished.pluginId).then((found) =>
           found === null
             ? undefined
@@ -2081,11 +2220,23 @@ const createPluginService = ({
           return;
         }
 
+        const person = job.profileId === null ? null : await personFor(found.record, job.profileId);
+
+        if (job.profileId !== null && person === null) {
+          return;
+        }
+
         await runtime.invoke(
           { record: found.record, code: found.code },
           'job',
           {
-            job: { id: jobId, kind: job.kind, attempt, profileId: job.profileId },
+            job: {
+              id: jobId,
+              kind: job.kind,
+              attempt,
+              profileId: job.profileId,
+              isChild: person?.isChild === true,
+            },
             payload: job.payload,
           },
           { kind: 'background', profileId: job.profileId, jobId },

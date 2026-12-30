@@ -23,8 +23,7 @@ import { PanelCard } from '@ValenceUI/PanelCard';
 import { useTicking } from '@ValenceScreens/clock/useTicking';
 import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY';
 import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The webhooks: a table of them, each opening onto a page of its own where it is set up, tested and
@@ -88,11 +87,11 @@ const WebhooksPanel = ({
     <ConfirmDialog
       title={
         deleting === null
-          ? say('screens.adminArea.webhooksPanel.deleteThisWebhook')
-          : say('common.deleteName', { name: deleting.name })
+          ? t('screens.adminArea.webhooksPanel.deleteThisWebhook')
+          : t('common.deleteName', { name: deleting.name })
       }
-      detail={say('screens.adminArea.webhooksPanel.nothingMoreWillBeSentThere')}
-      confirmLabel={say('common.delete')}
+      detail={t('screens.adminArea.webhooksPanel.nothingMoreWillBeSentThere')}
+      confirmLabel={t('common.delete')}
       isDestructive
       isOpen={deleting !== null}
       onClose={() => {
@@ -146,7 +145,7 @@ const WebhooksPanel = ({
   const columns: DataTableColumn<WebhookSubscription>[] = [
     {
       id: 'name',
-      header: say('common.name'),
+      header: t('common.name'),
       accessorFn: (webhook) => webhook.name,
       cell: ({ row }) => (
         <span className="flex min-w-0 items-center gap-3.5 py-3.5">
@@ -170,7 +169,7 @@ const WebhooksPanel = ({
     },
     {
       id: 'service',
-      header: say('screens.adminArea.bucketDialog.service'),
+      header: t('screens.adminArea.bucketDialog.service'),
       accessorFn: (webhook) => WEBHOOK_SERVICE_NAMES[webhook.preset],
       cell: ({ row }) => (
         <span className="text-text-muted">{WEBHOOK_SERVICE_NAMES[row.original.preset]}</span>
@@ -179,21 +178,21 @@ const WebhooksPanel = ({
     {
       id: 'events',
       meta: { hidesOnPhones: true },
-      header: say('screens.adminArea.webhooksPanel.sends'),
+      header: t('screens.adminArea.webhooksPanel.sends'),
       accessorFn: (webhook) => webhook.events.filter(isSubscribableEvent).length,
       cell: ({ row }) => {
         const count = row.original.events.filter(isSubscribableEvent).length;
 
         return (
           <span className="tabular-nums text-text-muted">
-            {sayCount('screens.observabilityPage.logExplorer.levelToggles.countEvents', count)}
+            {t('screens.observabilityPage.logExplorer.levelToggles.countEvents', { count })}
           </span>
         );
       },
     },
     {
       id: 'last',
-      header: say('screens.adminArea.webhooksPanel.lastDelivery'),
+      header: t('screens.adminArea.webhooksPanel.lastDelivery'),
       accessorFn: (webhook) => webhook.lastAttemptAt ?? '',
       cell: ({ row }) => {
         const last = lastDeliveryOf(row.original);
@@ -212,7 +211,7 @@ const WebhooksPanel = ({
     },
     {
       id: 'on',
-      header: say('common.on'),
+      header: t('common.on'),
       enableSorting: false,
       cell: ({ row }) => (
         <span
@@ -222,7 +221,7 @@ const WebhooksPanel = ({
           }}
         >
           <Switch
-            label={say('common.enabled')}
+            label={t('common.enabled')}
             isLabelHidden
             isOn={row.original.enabled}
             onToggle={() => {
@@ -245,7 +244,7 @@ const WebhooksPanel = ({
       />
 
       <PanelCard
-        title={say('common.webhooks')}
+        title={t('common.webhooks')}
         isFlush
         actions={
           <PanelCardAction
@@ -254,27 +253,27 @@ const WebhooksPanel = ({
               setIsAdding(true);
             }}
           >
-            {say('common.createWebhook')}
+            {t('common.createWebhook')}
           </PanelCardAction>
         }
       >
         {isUnreachable ? (
           <CouldNotRead
-            said={say('screens.adminArea.webhooksPanel.theWebhooksCouldNotBeRead')}
+            said={t('screens.adminArea.webhooksPanel.theWebhooksCouldNotBeRead')}
             isTryingAgain={isReadingAgain}
             onTryAgain={onReadAgain}
           />
         ) : isReading ? (
-          <Spinner isCentered size="sm" label={say('common.loading')} />
+          <Spinner isCentered size="sm" label={t('common.loading')} />
         ) : webhooks.length === 0 ? (
           <NothingHere
             of={EmptyWebhookIcon}
-            title={say('screens.adminArea.webhooksPanel.noWebhooksYetCreateOne')}
+            title={t('screens.adminArea.webhooksPanel.noWebhooksYetCreateOne')}
             isCompact
           />
         ) : (
           <DataTable
-            label={say('common.webhooks')}
+            label={t('common.webhooks')}
             columns={columns}
             rows={webhooks}
             getRowId={(webhook) => webhook.id}

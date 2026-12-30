@@ -25,10 +25,10 @@ describe('XtreamUserAgentField', () => {
   it('starts at Valence’s own, showing what it sends, and tells VLC’s once it is chosen', async () => {
     const { onChange } = drawn(null);
 
-    expect(screen.getByRole('button', { name: 'User agent' })).toHaveTextContent('Valence/1.4.0');
+    expect(screen.getByRole('combobox', { name: 'User agent' })).toHaveTextContent('Valence/1.4.0');
 
-    await userEvent.click(screen.getByRole('button', { name: 'User agent' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: /^VLC/u }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'User agent' }));
+    await userEvent.click(await screen.findByRole('option', { name: /^VLC/u }));
 
     expect(onChange).toHaveBeenLastCalledWith(XTREAM_USER_AGENTS.vlc);
   });
@@ -36,8 +36,8 @@ describe('XtreamUserAgentField', () => {
   it('tells what is typed once Custom is chosen, and Valence’s own while nothing is', async () => {
     const { onChange } = drawn(null);
 
-    await userEvent.click(screen.getByRole('button', { name: 'User agent' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: /^Custom/u }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'User agent' }));
+    await userEvent.click(await screen.findByRole('option', { name: /^Custom/u }));
 
     expect(onChange).toHaveBeenLastCalledWith(null);
 

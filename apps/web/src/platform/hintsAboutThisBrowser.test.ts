@@ -98,7 +98,22 @@ describe('hintsAboutThisBrowser', () => {
     aBrowser({ userAgent: AN_ANDROID_PHONE, maxTouchPoints: 5 });
     vi.stubGlobal('CSS', { supports: () => true });
 
-    await expect(hints()).resolves.not.toHaveProperty('system');
+    await expect(hints()).resolves.toMatchObject({ system: 'android', form: 'phone' });
+  });
+
+  it('says Samsung Internet asking for the desktop site is on an Android phone', async () => {
+    aBrowser({
+      userAgent:
+        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/28.0 Chrome/130.0.0.0 Safari/537.36',
+      maxTouchPoints: 5,
+    });
+    vi.stubGlobal('screen', { width: 412, height: 915 });
+
+    await expect(hints()).resolves.toEqual({
+      system: 'android',
+      form: 'phone',
+      browser: 'samsungInternet',
+    });
   });
 
   it('says Brave is Brave where it calls itself Chrome', async () => {

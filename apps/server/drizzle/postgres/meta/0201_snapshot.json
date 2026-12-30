@@ -1,5 +1,5 @@
 {
-  "id": "0f0e346a-e3a5-4446-a668-a29be67d7c2b",
+  "id": "692a4882-d62e-432e-88c9-c47764f647c8",
   "prevId": "256a6ccf-2626-4476-9e77-9ea940a76f43",
   "version": "7",
   "dialect": "postgresql",
@@ -6653,75 +6653,6 @@
           "tableTo": "library",
           "columnsFrom": [
             "libraryId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.media_on_screen": {
-      "name": "media_on_screen",
-      "schema": "",
-      "columns": {
-        "mediaItemId": {
-          "name": "mediaItemId",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "faces": {
-          "name": "faces",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "facesOf": {
-          "name": "facesOf",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "facesAgainAfter": {
-          "name": "facesAgainAfter",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "songs": {
-          "name": "songs",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "songsOf": {
-          "name": "songsOf",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "songsAgainAfter": {
-          "name": "songsAgainAfter",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "media_on_screen_mediaItemId_media_item_id_fk": {
-          "name": "media_on_screen_mediaItemId_media_item_id_fk",
-          "tableFrom": "media_on_screen",
-          "tableTo": "media_item",
-          "columnsFrom": [
-            "mediaItemId"
           ],
           "columnsTo": [
             "id"
@@ -15053,6 +14984,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "profileLook": {
+          "name": "profileLook",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
         "askStillWatchingAfter": {
           "name": "askStillWatchingAfter",
           "type": "integer",
@@ -15093,13 +15030,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": false
-        },
-        "showsOnScreen": {
-          "name": "showsOnScreen",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": true
         },
         "language": {
           "name": "language",

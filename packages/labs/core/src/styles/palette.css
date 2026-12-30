@@ -57,22 +57,22 @@
 
   --color-success-mark: var(--color-mint-mark);
   --color-success-ink: light-dark(var(--color-mint-ink), var(--color-mint));
-  --color-success-on: color-mix(in oklab, var(--color-mint) 24%, black);
+  --color-success-on: color-mix(in oklab, var(--color-mint) 36%, black);
   --color-warning-mark: var(--color-lemon-mark);
   --color-warning-ink: light-dark(var(--color-lemon-ink), var(--color-lemon));
-  --color-warning-on: color-mix(in oklab, var(--color-lemon) 24%, black);
+  --color-warning-on: color-mix(in oklab, var(--color-lemon) 36%, black);
   --color-attention: var(--color-peach);
   --color-attention-mark: var(--color-peach-mark);
   --color-attention-ink: light-dark(var(--color-peach-ink), var(--color-peach));
-  --color-attention-on: color-mix(in oklab, var(--color-peach) 24%, black);
+  --color-attention-on: color-mix(in oklab, var(--color-peach) 36%, black);
   --color-error: var(--color-coral);
   --color-error-mark: var(--color-coral-mark);
   --color-error-ink: light-dark(var(--color-coral-ink), var(--color-coral));
-  --color-error-on: color-mix(in oklab, var(--color-coral) 24%, black);
+  --color-error-on: color-mix(in oklab, var(--color-coral) 36%, black);
   --color-info: var(--color-periwinkle);
   --color-info-mark: var(--color-periwinkle-mark);
   --color-info-ink: light-dark(var(--color-periwinkle-ink), var(--color-periwinkle));
-  --color-info-on: color-mix(in oklab, var(--color-periwinkle) 24%, black);
+  --color-info-on: color-mix(in oklab, var(--color-periwinkle) 36%, black);
 
   --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
   --text-2xs: 11px;

@@ -8,9 +8,9 @@ import {
 } from '@ValenceClient/books/fetchAudiobookPreferences';
 import { useAudiobookWishes } from './useAudiobookWishes';
 
-const notify = vi.hoisted(() => ({ say: vi.fn() }));
+const toast = vi.hoisted(() => vi.fn());
 
-vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/say', () => ({ say: toast }));
 vi.mock('@ValenceClient/books/fetchAudiobookPreferences', () => ({
   fetchAudiobookPreferences: vi.fn(),
   followAudiobooks: vi.fn(),
@@ -20,7 +20,7 @@ vi.mock('@ValenceClient/books/fetchAudiobookPreferences', () => ({
 const SERIES = { kind: 'series', key: 'S1', name: 'Mistborn' } as const;
 
 afterEach(() => {
-  notify.say.mockReset();
+  toast.mockReset();
 });
 
 describe('useAudiobookWishes', () => {
@@ -38,13 +38,13 @@ describe('useAudiobookWishes', () => {
     result.current.follow(SERIES, false);
 
     await waitFor(() => {
-      expect(notify.say).toHaveBeenCalledWith('No longer following Mistborn.');
+      expect(toast).toHaveBeenCalledWith('No longer following Mistborn.');
     });
 
     result.current.follow(SERIES, true);
 
     await waitFor(() => {
-      expect(notify.say).toHaveBeenCalledWith('Following Mistborn.');
+      expect(toast).toHaveBeenCalledWith('Following Mistborn.');
     });
   });
 
@@ -61,19 +61,19 @@ describe('useAudiobookWishes', () => {
     result.current.hide(romance, true);
 
     await waitFor(() => {
-      expect(notify.say).toHaveBeenCalledWith('Romance won’t be suggested.');
+      expect(toast).toHaveBeenCalledWith('Romance won’t be suggested.');
     });
 
     result.current.hide(romance, false);
 
     await waitFor(() => {
-      expect(notify.say).toHaveBeenCalledWith('Romance can be suggested again.');
+      expect(toast).toHaveBeenCalledWith('Romance can be suggested again.');
     });
 
     result.current.hide(romance, true);
 
     await waitFor(() => {
-      expect(notify.say).toHaveBeenCalledWith('That couldn’t be saved. Try again.');
+      expect(toast).toHaveBeenCalledWith('That couldn’t be saved. Try again.');
     });
   });
 });

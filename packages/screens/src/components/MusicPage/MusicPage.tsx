@@ -1,14 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
 import { Menu as MenuIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { useMatchesMedia } from '@ValenceUI/useMatchesMedia';
-import { revealTransition, revealVariants } from '@ValenceUI/animations/reveal';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { useMatchesMedia } from '@ValenceLabs/core/functions/useMatchesMedia';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
 import { setMusicPanel, useMusicPanel } from '@ValenceScreens/music/musicPanel';
 import { MusicPanelEdge } from './components/MusicPanelEdge/MusicPanelEdge';
 import { readMusicPanelCollapsed } from '@ValenceScreens/music/musicPanelCollapsed';
@@ -52,7 +53,7 @@ import { QueuePanel } from './components/QueuePanel/QueuePanel';
 import { CoverFlight } from '@ValenceScreens/components/CoverFlight/CoverFlight';
 import { EditorsPlaylistView } from '@ValenceScreens/components/MusicPage/components/EditorsPlaylistView/EditorsPlaylistView';
 import type { MusicView } from '@ValenceClient/music/musicView';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ALL_THREE_FIT_FROM = '(min-width: 80rem)';
 
@@ -67,10 +68,10 @@ const HAS_A_HEAD: ReadonlySet<MusicView['kind']> = new Set([
 ]);
 
 const PANEL_TITLES = {
-  queue: say('common.queue'),
-  lyrics: say('common.lyrics'),
-  devices: say('common.playOnAnotherDevice'),
-  party: say('common.listeningParty'),
+  queue: t('common.queue'),
+  lyrics: t('common.lyrics'),
+  devices: t('common.playOnAnotherDevice'),
+  party: t('common.listeningParty'),
 } as const;
 
 /**
@@ -230,14 +231,14 @@ const MusicPage = () => {
 
   return (
     <main>
-      <h1 className="sr-only">{say('common.music')}</h1>
+      <h1 className="sr-only">{t('common.music')}</h1>
 
       <div className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance)-var(--music-bar-room,0px))] min-h-[28rem] flex-col transition-[height] duration-300 ease-out motion-reduce:transition-none lg:flex-row lg:px-2 lg:pb-2">
         {isWide ? (
           <aside
             className={cn(
               'hidden min-h-0 w-[18.5rem] shrink-0 overflow-hidden lg:me-2',
-              'bg-[var(--frame-panel)] lg:rounded-[1.25rem] lg:border lg:border-[var(--surface-line)] lg:shadow-[var(--shadow-raised)]',
+              'bg-panel lg:rounded-panel lg:border lg:border-line lg:shadow-[var(--shadow-raise)]',
               panel === null ? 'lg:block' : 'xl:block',
             )}
           >
@@ -246,21 +247,21 @@ const MusicPage = () => {
         ) : (
           <div className="flex shrink-0 justify-start px-3 py-2">
             <Button
-              variant="glossy"
+              variant="secondary"
               size="sm"
+              icon={MenuIcon}
               onClick={() => {
                 setIsLibraryOpen(true);
               }}
             >
-              {say('common.yourLibrary')}
-              <Icon of={MenuIcon} size={16} />
+              {t('common.yourLibrary')}
             </Button>
           </div>
         )}
 
         <section
-          aria-label={say('common.music')}
-          className="relative min-h-0 min-w-0 flex-1 overflow-hidden [container-type:size] [--card-shell:var(--frame-card)] [--music-lane:1rem] sm:[--music-lane:1.5rem] bg-[var(--frame-panel)] lg:rounded-[1.25rem] lg:border lg:border-[var(--surface-line)] lg:shadow-[var(--shadow-raised)]"
+          aria-label={t('common.music')}
+          className="relative min-h-0 min-w-0 flex-1 overflow-hidden [container-type:size] [--music-lane:1rem] sm:[--music-lane:1.5rem] bg-panel lg:rounded-panel lg:border lg:border-line lg:shadow-[var(--shadow-raise)]"
         >
           <div
             ref={scrollerRef}
@@ -306,7 +307,7 @@ const MusicPage = () => {
           <CoverFlight />
           {isWide && panel === null ? (
             <MusicPanelEdge
-              label={say('screens.musicPage.openTheSidePanel')}
+              label={t('screens.musicPage.openTheSidePanel')}
               onOpen={() => {
                 setMusicPanel(lastPanel);
               }}
@@ -318,29 +319,32 @@ const MusicPage = () => {
       </div>
 
       <Dialog
-        label={say('common.yourLibrary')}
-        isOpen={!isWide && isLibraryOpen}
-        onClose={() => {
-          setIsLibraryOpen(false);
-        }}
-        size="drawer"
+        label={t('common.yourLibrary')}
+        open={!isWide && isLibraryOpen}
+        onOpenChange={setIsLibraryOpen}
+        size="sheet"
+        closeLabel={t('common.close')}
       >
-        <DialogContent className="p-0">
+        <DialogContent>
           <MusicLibrary />
         </DialogContent>
       </Dialog>
 
       <Dialog
-        label={panel === null ? say('common.music') : PANEL_TITLES[panel]}
-        isOpen={!isWide && panel !== null}
-        onClose={() => {
-          setMusicPanel(null);
+        label={panel === null ? t('common.music') : PANEL_TITLES[panel]}
+        open={!isWide && panel !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setMusicPanel(null);
+          }
         }}
-        size="drawer"
+        size="sheet"
       >
         {panel === null ? null : (
           <>
-            <DialogTitle title={PANEL_TITLES[panel]} />
+            <DialogHeader close closeLabel={t('common.close')}>
+              <DialogTitle>{PANEL_TITLES[panel]}</DialogTitle>
+            </DialogHeader>
 
             <DialogContent>
               {panel === 'queue' ? (

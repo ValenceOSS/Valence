@@ -38,4 +38,21 @@ describe('DropdownRadioItem', () => {
       'false',
     );
   });
+
+  it('carries a quiet note at its end', async () => {
+    render(
+      <Menu>
+        <DropdownRadioGroup defaultValue="one">
+          <DropdownRadioItem value="one">Season 1</DropdownRadioItem>
+          <DropdownRadioItem value="specials" detail="Not in any library">
+            Specials
+          </DropdownRadioItem>
+        </DropdownRadioGroup>
+      </Menu>,
+    );
+    await open();
+    expect(await screen.findByRole('menuitemradio', { name: /Specials/u })).toHaveTextContent(
+      'Not in any library',
+    );
+  });
 });

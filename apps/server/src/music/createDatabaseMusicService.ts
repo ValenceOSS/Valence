@@ -1,3 +1,5 @@
+import { namedExactly } from '@ValenceServer/library/namedExactly';
+import { answersSearch } from '@ValenceServer/library/answersSearch';
 import { addToGroup } from '@ValenceCore/functions/addToGroup';
 import { IN_ALBUM_ORDER } from '@ValenceServer/music/IN_ALBUM_ORDER';
 import { NamesSchema } from '@ValenceServer/music/NamesSchema';
@@ -35,11 +37,9 @@ import {
   musicTrackArtist,
   rating,
 } from '#dialect/Schema';
-import { containsInsensitively } from '@ValenceDatabase/containsInsensitively';
 import { countAffected } from '@ValenceDatabase/countAffected';
 import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
 import { jsonTextElements } from '@ValenceDatabase/jsonTextElements';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
 import { nullsLast } from '@ValenceDatabase/nullsLast';
 import { random } from '@ValenceDatabase/random';
 import { truth } from '@ValenceDatabase/truth';
@@ -679,14 +679,13 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
     listSongs: async (viewer, query) => {
       const profileId = profileOf(viewer);
       const typed = query.q ?? '';
-      const like = typed === '' ? null : `%${likeLiterally(typed)}%`;
       const named = jsonTextElements(musicAlbum.genres, 'genre');
       const condition = and(
-        like === null
+        typed === ''
           ? undefined
           : or(
-              containsInsensitively(mediaItem.title, like),
-              containsInsensitively(musicAlbum.title, like),
+              answersSearch(typed, { copies: [mediaItem.searchTitle], shown: [mediaItem.title] }),
+              answersSearch(typed, { copies: [musicAlbum.searchTitle], shown: [musicAlbum.title] }),
               exists(
                 db
                   .select({ one: sql`1` })
@@ -695,7 +694,10 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
                   .where(
                     and(
                       eq(musicTrackArtist.mediaItemId, mediaItem.id),
-                      containsInsensitively(musicArtist.name, like),
+                      answersSearch(typed, {
+                        copies: [musicArtist.searchName],
+                        shown: [musicArtist.name],
+                      }),
                     ),
                   ),
               ),
@@ -910,25 +912,46 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         return { tracks: [], albums: [], artists: [] };
       }
 
-      const like = `%${likeLiterally(typed)}%`;
+      /**
+       * Puts what is called exactly what was typed ahead of what only holds it.
+       *
+       * @param copy - The copy of the name kept for searching.
+       * @param shown - The name.
+       * @returns The ordering.
+       */
+      const exactFirst = (copy: Column, shown: Column) =>
+        asc(sql`case when ${namedExactly(typed, { copy, shown })} then 0 else 1 end`);
 
       const [tracks, albums, artists] = await Promise.all([
         tracksWhere(
           viewer,
-          containsInsensitively(mediaItem.title, like),
-          [asc(sql`length(${mediaItem.title})`), asc(mediaItem.title)],
+          answersSearch(typed, { copies: [mediaItem.searchTitle], shown: [mediaItem.title] }),
+          [
+            exactFirst(mediaItem.searchTitle, mediaItem.title),
+            asc(sql`length(${mediaItem.title})`),
+            asc(mediaItem.title),
+          ],
           SEARCH_LIMIT,
         ),
         albumsWhere(
           viewer,
-          containsInsensitively(musicAlbum.title, like),
-          [asc(sql`length(${musicAlbum.title})`)],
+          answersSearch(typed, { copies: [musicAlbum.searchTitle], shown: [musicAlbum.title] }),
+          [
+            exactFirst(musicAlbum.searchTitle, musicAlbum.title),
+            asc(sql`length(${musicAlbum.title})`),
+          ],
           SEARCH_LIMIT,
         ),
         artistsWhere(
           viewer,
-          and(isAnAct, containsInsensitively(musicArtist.name, like)),
-          [asc(sql`length(${musicArtist.name})`)],
+          and(
+            isAnAct,
+            answersSearch(typed, { copies: [musicArtist.searchName], shown: [musicArtist.name] }),
+          ),
+          [
+            exactFirst(musicArtist.searchName, musicArtist.name),
+            asc(sql`length(${musicArtist.name})`),
+          ],
           SEARCH_LIMIT,
         ),
       ]);

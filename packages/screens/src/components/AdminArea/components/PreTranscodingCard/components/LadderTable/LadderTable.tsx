@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Bin as BinIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { DataTable } from '@ValenceUI/DataTable';
-import { Icon } from '@ValenceUI/Icon';
-import { SelectField } from '@ValenceUI/SelectField';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { CODEC_NAMES } from '@ValenceCore/functions/renditionLabel';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
 import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
 import { PRE_TRANSCODE_QUALITIES } from '@ValenceContracts/schemas/PreTranscoding';
 import { REENCODE_CODECS, REENCODE_CONTAINERS } from '@ValenceContracts/schemas/Reencode';
 import { readBitrate } from '@ValenceScreens/admin/readBitrate';
-import { say } from '@ValenceI18n/say';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import { t } from '@ValenceI18n/t';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { DraftRung, LadderTableProps } from './LadderTable.types';
 
 const QUALITY_CHOICES = PRE_TRANSCODE_QUALITIES.map((id) => ({
@@ -50,7 +50,7 @@ const LIMITS_KBPS = [
  * @returns The bitrate in words, like "4.5 Mb/s".
  */
 const mbps = (kbps: number): string =>
-  say('screens.adminArea.ladderTable.megabitsASecond', {
+  t('screens.adminArea.ladderTable.megabitsASecond', {
     megabits: (kbps / 1000).toLocaleString(undefined, { maximumFractionDigits: 2 }),
   });
 
@@ -91,8 +91,8 @@ const limitChoices = (current: string, quality: string) => {
     {
       id: 'auto',
       label: Number.isFinite(automatic)
-        ? say('screens.adminArea.ladderTable.automaticAt', { bitrate: mbps(automatic) })
-        : say('common.automatic'),
+        ? t('screens.adminArea.ladderTable.automaticAt', { bitrate: mbps(automatic) })
+        : t('common.automatic'),
     },
     ...[...extra, ...presets].sort((a, b) => Number(b.id) - Number(a.id)),
   ];
@@ -129,111 +129,142 @@ const LadderTable = ({
     () => [
       {
         id: 'quality',
-        header: say('common.quality'),
+        header: t('common.quality'),
         enableSorting: false,
         cell: ({ row }) => (
-          <SelectField
-            label={say('common.quality')}
-            isLabelHidden
+          <Select
+            aria-label={t('common.quality')}
             size="sm"
-            options={QUALITY_CHOICES}
             value={row.original.target.quality}
-            onSelect={(id) => {
-              told.current.onChange(row.original.id, {
-                quality: PRE_TRANSCODE_QUALITIES.find((one) => one === id) ?? '1080p',
-              });
+            onValueChange={(next) => {
+              if (next !== null) {
+                ((id) => {
+                  told.current.onChange(row.original.id, {
+                    quality: PRE_TRANSCODE_QUALITIES.find((one) => one === id) ?? '1080p',
+                  });
+                })(next);
+              }
             }}
-          />
+          >
+            {QUALITY_CHOICES.map((option) => (
+              <SelectItem key={option.id} value={option.id}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
         ),
       },
       {
         id: 'codec',
-        meta: { hasLineBefore: true },
-        header: say('screens.reencodeDialog.codec'),
+        meta: { lineBefore: true },
+        header: t('screens.reencodeDialog.codec'),
         enableSorting: false,
         cell: ({ row }) => (
-          <SelectField
-            label={say('screens.reencodeDialog.codec')}
-            isLabelHidden
+          <Select
+            aria-label={t('screens.reencodeDialog.codec')}
             size="sm"
-            options={CODEC_CHOICES}
             value={row.original.target.videoCodec}
-            onSelect={(id) => {
-              told.current.onChange(row.original.id, {
-                videoCodec: REENCODE_CODECS.find((one) => one === id) ?? 'h264',
-              });
+            onValueChange={(next) => {
+              if (next !== null) {
+                ((id) => {
+                  told.current.onChange(row.original.id, {
+                    videoCodec: REENCODE_CODECS.find((one) => one === id) ?? 'h264',
+                  });
+                })(next);
+              }
             }}
-          />
+          >
+            {CODEC_CHOICES.map((option) => (
+              <SelectItem key={option.id} value={option.id}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
         ),
       },
       {
         id: 'container',
-        meta: { hasLineBefore: true },
-        header: say('screens.adminArea.preTranscodingCard.container'),
+        meta: { lineBefore: true },
+        header: t('screens.adminArea.preTranscodingCard.container'),
         enableSorting: false,
         cell: ({ row }) => (
-          <SelectField
-            label={say('screens.adminArea.preTranscodingCard.container')}
-            isLabelHidden
+          <Select
+            aria-label={t('screens.adminArea.preTranscodingCard.container')}
             size="sm"
-            options={CONTAINER_CHOICES}
             value={row.original.target.container}
-            onSelect={(id) => {
-              told.current.onChange(row.original.id, {
-                container: REENCODE_CONTAINERS.find((one) => one === id) ?? 'mp4',
-              });
+            onValueChange={(next) => {
+              if (next !== null) {
+                ((id) => {
+                  told.current.onChange(row.original.id, {
+                    container: REENCODE_CONTAINERS.find((one) => one === id) ?? 'mp4',
+                  });
+                })(next);
+              }
             }}
-          />
+          >
+            {CONTAINER_CHOICES.map((option) => (
+              <SelectItem key={option.id} value={option.id}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
         ),
       },
       {
         id: 'ceiling',
-        meta: { hasLineBefore: true },
-        header: say('screens.adminArea.preTranscodingCard.bitrateCeiling'),
+        meta: { lineBefore: true },
+        header: t('screens.adminArea.preTranscodingCard.bitrateCeiling'),
         enableSorting: false,
         cell: ({ row }) => (
-          <SelectField
-            label={say('screens.adminArea.preTranscodingCard.bitrateCeiling')}
-            isLabelHidden
+          <Select
+            aria-label={t('screens.adminArea.preTranscodingCard.bitrateCeiling')}
             size="sm"
-            options={limitChoices(row.original.bitrate, row.original.target.quality)}
             value={chosenLimitOf(row.original.bitrate)}
-            onSelect={(id) => {
-              told.current.onBitrateChange(row.original.id, id === 'auto' ? '' : id);
+            onValueChange={(next) => {
+              if (next !== null) {
+                ((id) => {
+                  told.current.onBitrateChange(row.original.id, id === 'auto' ? '' : id);
+                })(next);
+              }
             }}
-          />
+          >
+            {limitChoices(row.original.bitrate, row.original.target.quality).map((option) => (
+              <SelectItem key={option.id} value={option.id}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
         ),
       },
       {
         id: 'progress',
-        header: say('screens.adminArea.preTranscodingCard.copiesMade'),
+        header: t('screens.adminArea.preTranscodingCard.copiesMade'),
         enableSorting: false,
-        meta: { shrinks: true },
         cell: ({ row }) => {
           const { progress, replacesOriginal } = row.original;
 
           return progress === null ? (
             replacesOriginal ? (
               <Badge size="sm" tone="warning">
-                {say('screens.adminArea.preTranscodingCard.replacesTheOriginal')}
+                {t('screens.adminArea.preTranscodingCard.replacesTheOriginal')}
               </Badge>
             ) : (
-              <span className="text-text-muted">—</span>
+              <span className="text-muted">—</span>
             )
           ) : (
             <span className="flex flex-col items-start gap-1 whitespace-nowrap tabular-nums">
               {replacesOriginal ? (
                 <Badge size="sm" tone="warning">
-                  {say('screens.adminArea.preTranscodingCard.replacesTheOriginal')}
+                  {t('screens.adminArea.preTranscodingCard.replacesTheOriginal')}
                 </Badge>
               ) : null}
               <span className="text-text">
-                {say('screens.adminArea.preTranscodingCard.madeOfAll', {
+                {t('screens.adminArea.preTranscodingCard.madeOfAll', {
                   made: progress.copiesMade.toString(),
                   all: (progress.copiesMade + progress.stillNeeded).toString(),
                 })}
               </span>
-              <span className="font-body text-xs text-text-muted">
+              <span className="font-body text-xs text-muted">
                 {formatBytes(progress.bytesKept)}
               </span>
             </span>
@@ -244,22 +275,20 @@ const LadderTable = ({
         id: 'remove',
         header: '',
         enableSorting: false,
-        meta: { shrinks: true },
+        meta: { end: true },
         cell: ({ row }) => (
           <Button
-            isIconOnly
             variant="ghost"
             size="sm"
-            label={say('screens.adminArea.preTranscodingCard.removeTheQualityRung', {
+            icon={BinIcon}
+            label={t('screens.adminArea.preTranscodingCard.removeTheQualityRung', {
               quality: qualityNameOf(row.original),
             })}
             disabled={rungs.length <= 1}
             onClick={() => {
               told.current.onRemove(row.original.id);
             }}
-          >
-            <Icon of={BinIcon} size={15} />
-          </Button>
+          />
         ),
       },
     ],
@@ -268,7 +297,7 @@ const LadderTable = ({
 
   return (
     <DataTable
-      label={say('screens.adminArea.preTranscodingCard.theLadder')}
+      label={t('screens.adminArea.preTranscodingCard.theLadder')}
       height="compact"
       columns={columns}
       rows={[...rungs]}

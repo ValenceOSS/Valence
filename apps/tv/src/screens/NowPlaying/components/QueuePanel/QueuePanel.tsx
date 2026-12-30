@@ -3,7 +3,7 @@ import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
 import { TrackRow } from '@ValenceTv/components/TrackRow/TrackRow';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { QueuePanelProps } from './QueuePanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
@@ -21,12 +21,10 @@ const WIDTH = 820;
 const QueuePanel = ({ upcoming, picks, onJump }: QueuePanelProps) => (
   <FocusGuide style={styles.panel} trapsLeft trapsRight trapsUp trapsDown>
     <FadeIn>
-      <Text style={styles.title}>{say('common.upNext')}</Text>
+      <Text style={styles.title}>{t('common.upNext')}</Text>
 
       {upcoming.length === 0 ? (
-        <Text style={styles.empty}>
-          {say('tv.nowPlaying.queuePanel.nothingPlaysAfterThisSong')}
-        </Text>
+        <Text style={styles.empty}>{t('tv.nowPlaying.queuePanel.nothingPlaysAfterThisSong')}</Text>
       ) : (
         <FlatList
           data={upcoming}

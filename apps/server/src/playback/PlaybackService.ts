@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
 import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
 import type { PlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
@@ -21,7 +21,7 @@ type Delivery =
 type StartedSession = Explanation & {
   sessionId: string;
   delivery: Delivery;
-  warnings: Said[];
+  warnings: Message[];
   reuse: TranscodeReuse | null;
   keptCopies: KeptCopy[];
   hardware?: PlaybackHardware | null;
@@ -30,8 +30,8 @@ type StartedSession = Explanation & {
 type StartOutcome =
   | { kind: 'started'; session: StartedSession }
   | { kind: 'notFound' }
-  | { kind: 'unsupported'; reason: Said }
-  | { kind: 'failed'; reason: Said; problem: PlaybackProblem };
+  | { kind: 'unsupported'; reason: Message }
+  | { kind: 'failed'; reason: Message; problem: PlaybackProblem };
 
 type SessionFile = {
   body: ReadableStream<Uint8Array>;

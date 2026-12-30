@@ -14,8 +14,8 @@ describe('PageCard', () => {
     const page = screen.getByText('Cards');
 
     expect(heading.closest('header')).not.toBeNull();
-    expect(page.closest('[data-slot="scroll-fade"]')).not.toBeNull();
-    expect(heading.closest('[data-slot="scroll-fade"]')).toBeNull();
+    expect(page.closest('[data-direction="vertical"]')).not.toBeNull();
+    expect(heading.closest('[data-direction="vertical"]')).toBeNull();
   });
 
   it('sets a display name so devtools can identify it', () => {

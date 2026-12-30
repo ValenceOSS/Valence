@@ -1,4 +1,6 @@
-import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
+import { holdsSearch } from '@ValenceCore/functions/holdsSearch';
+import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
+import { t } from '@ValenceI18n/t';
 import { Disc, Download as DownloadIcon, Film, Headphones, Tv } from '@keyline-icons/react-native';
 import {
   Bin as BinFilled,
@@ -26,7 +28,6 @@ import { downloadQueries } from '@ValenceClient/query/downloadQueries';
 import { ASplitButton } from '@ValenceMobile/components/ASplitButton/ASplitButton';
 import { ADownloadCard } from './components/ADownloadCard/ADownloadCard';
 import { AShowRow } from './components/AShowRow/AShowRow';
-import { sayCount } from '@ValenceI18n/sayCount';
 import { AStorageSummary } from './components/AStorageSummary/AStorageSummary';
 import { DOWNLOAD_KIND_COLOURS } from './DOWNLOAD_KIND_COLOURS';
 import { theColours } from '@ValenceMobile/theme/theColours';
@@ -46,7 +47,6 @@ import type { KeptListening } from '@ValenceContracts/schemas/KeptListening';
 import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
 import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
 import type { TheDownloadsProps } from './TheDownloads.types';
-import { say } from '@ValenceI18n/say';
 
 type ARow = {
   id: string;
@@ -197,24 +197,20 @@ const TheDownloads = ({
       })),
   ];
 
-  const wanted = searchingFor.trim().toLowerCase();
-  const shown =
-    wanted === '' ? rows : rows.filter((row) => row.title.toLowerCase().includes(wanted));
+  const shown = rows.filter((row) => holdsSearch(row.title, searchingFor));
   const listening = useKeptListening();
-  const listeningShown = listening.here.filter(
-    (kept) => wanted === '' || kept.title.toLowerCase().includes(wanted),
-  );
+  const listeningShown = listening.here.filter((kept) => holdsSearch(kept.title, searchingFor));
 
   const reread = () => cache.invalidateQueries({ queryKey: downloadQueries.all().queryKey });
 
   const forget = (row: ARow) => {
     Alert.alert(
-      say('common.forgetTitle', { title: row.title }),
-      say('phone.theDownloads.itComesOffThisPhoneAnd'),
+      t('common.forgetTitle', { title: row.title }),
+      t('phone.theDownloads.itComesOffThisPhoneAnd'),
       [
-        { text: say('common.keepIt'), style: 'cancel' },
+        { text: t('common.keepIt'), style: 'cancel' },
         {
-          text: say('phone.theDownloads.forgetIt'),
+          text: t('phone.theDownloads.forgetIt'),
           style: 'destructive',
           onPress: () => {
             void dropAFile(row.id)
@@ -251,13 +247,13 @@ const TheDownloads = ({
           : null;
     const says =
       file?.state === 'here'
-        ? say('common.onThisPhone')
+        ? t('common.onThisPhone')
         : file?.state === 'fetching'
           ? [
-              say('common.downloading'),
+              t('common.downloading'),
               file.ofBytes === null
                 ? null
-                : say('common.doneOfTotal', {
+                : t('common.doneOfTotal', {
                     done: formatBytes(file.bytes),
                     total: formatBytes(file.ofBytes),
                   }),
@@ -266,17 +262,17 @@ const TheDownloads = ({
               .filter((part) => part !== null)
               .join(' · ')
           : file?.state === 'paused'
-            ? say('common.paused')
+            ? t('common.paused')
             : file?.state === 'failed'
-              ? (file.failure ?? say('common.downloadFailed'))
+              ? (file.failure ?? t('common.downloadFailed'))
               : download?.state === 'preparing'
-                ? say('common.theServerIsPreparingIt')
+                ? t('common.theServerIsPreparingIt')
                 : download?.state === 'ready'
-                  ? say('phone.theDownloads.readyToFetch')
+                  ? t('phone.theDownloads.readyToFetch')
                   : download?.state === 'failed'
-                    ? (sayAgainIfAny(download.failure) ??
-                      say('phone.theDownloads.couldNotBePrepared'))
-                    : say('common.waiting');
+                    ? (translateMessageIfAny(download.failure) ??
+                      t('phone.theDownloads.couldNotBePrepared'))
+                    : t('common.waiting');
 
     const facts = factsOfADownload(download, file);
     const mediaId = file?.mediaId ?? download?.mediaId ?? null;
@@ -297,7 +293,7 @@ const TheDownloads = ({
         says={says}
         isFailed={file?.state === 'failed' || download?.state === 'failed'}
         fraction={fraction}
-        progressLabel={say('common.howFarTitleHasDownloaded', { title: row.title })}
+        progressLabel={t('common.howFarTitleHasDownloaded', { title: row.title })}
       >
         <ASplitButton
           parts={[
@@ -306,7 +302,7 @@ const TheDownloads = ({
                   {
                     icon: PlayFilled,
                     tone: 'bold' as const,
-                    label: say('phone.theDownloads.watchTitle', { title: row.title }),
+                    label: t('phone.theDownloads.watchTitle', { title: row.title }),
                     onPress: () => {
                       onWatch(file);
                     },
@@ -319,8 +315,8 @@ const TheDownloads = ({
                     icon: file.state === 'paused' ? PlayFilled : PauseFilled,
                     label:
                       file.state === 'paused'
-                        ? say('common.carryOnFetchingTitle', { title: row.title })
-                        : say('common.pauseTitle', { title: row.title }),
+                        ? t('common.carryOnFetchingTitle', { title: row.title })
+                        : t('common.pauseTitle', { title: row.title }),
                     onPress: () => {
                       void pauseAFile(row.id, file.state !== 'paused');
                     },
@@ -331,7 +327,7 @@ const TheDownloads = ({
               ? [
                   {
                     icon: RotateCcwFilled,
-                    label: say('phone.theDownloads.tryTitleAgain', { title: row.title }),
+                    label: t('phone.theDownloads.tryTitleAgain', { title: row.title }),
                     onPress: () => {
                       void pauseAFile(row.id, false);
                     },
@@ -342,7 +338,7 @@ const TheDownloads = ({
               ? [
                   {
                     icon: DownloadFilled,
-                    label: say('phone.theDownloads.keepTitleOnThisPhone', { title: row.title }),
+                    label: t('phone.theDownloads.keepTitleOnThisPhone', { title: row.title }),
                     onPress: () => {
                       void keepAFile(download);
                     },
@@ -352,7 +348,7 @@ const TheDownloads = ({
             {
               icon: BinFilled,
               tone: 'danger' as const,
-              label: say('phone.theDownloads.forgetTitle', { title: row.title }),
+              label: t('phone.theDownloads.forgetTitle', { title: row.title }),
               onPress: () => {
                 forget(row);
               },
@@ -395,7 +391,7 @@ const TheDownloads = ({
     {
       id: 'films' as const,
       icon: Film,
-      title: say('common.films'),
+      title: t('common.films'),
       lineFrom: ROW_WORDS_FROM,
       rows: shown.filter((row) => !isAnEpisode(row)).map(drawRow),
       bytes: bytesOfRows(shown.filter((row) => !isAnEpisode(row))),
@@ -404,7 +400,7 @@ const TheDownloads = ({
     {
       id: 'shows' as const,
       icon: Tv,
-      title: say('common.shows'),
+      title: t('common.shows'),
       lineFrom: ROW_WORDS_FROM,
       rows: shown.filter(isAnEpisode).map(drawRow),
       bytes: bytesOfRows(shown.filter(isAnEpisode)),
@@ -413,7 +409,7 @@ const TheDownloads = ({
     {
       id: 'music' as const,
       icon: Disc,
-      title: say('common.music'),
+      title: t('common.music'),
       lineFrom: 16,
       rows: listeningShown.filter((kept) => kept.kind !== 'audiobook').map(drawKept),
       bytes: bytesOfKept(listeningShown.filter((kept) => kept.kind !== 'audiobook')),
@@ -422,7 +418,7 @@ const TheDownloads = ({
     {
       id: 'audiobooks' as const,
       icon: Headphones,
-      title: say('screens.adminArea.cataloguePanel.audiobooks'),
+      title: t('screens.adminArea.cataloguePanel.audiobooks'),
       lineFrom: 16,
       rows: listeningShown.filter((kept) => kept.kind === 'audiobook').map(drawKept),
       bytes: bytesOfKept(listeningShown.filter((kept) => kept.kind === 'audiobook')),
@@ -444,12 +440,12 @@ const TheDownloads = ({
   const contents = (
     <>
       {hasAny && sections.length === 0 ? (
-        <Words tone="muted">{say('phone.theDownloads.noDownloadIsCalledThat')}</Words>
+        <Words tone="muted">{t('phone.theDownloads.noDownloadIsCalledThat')}</Words>
       ) : !hasAny ? (
         <ANothingHere
           of={DownloadIcon}
-          title={say('phone.theDownloads.nothingDownloadedYet')}
-          detail={say('phone.theDownloads.downloadSomethingFromItsPage')}
+          title={t('phone.theDownloads.nothingDownloadedYet')}
+          detail={t('phone.theDownloads.downloadSomethingFromItsPage')}
         />
       ) : opens !== undefined ? (
         <>
@@ -476,7 +472,7 @@ const TheDownloads = ({
           </AGroup>
           {comingRows.length + comingKept.length === 0 ? null : (
             <AGroup
-              title={say('phone.theDownloads.stillToDownload')}
+              title={t('phone.theDownloads.stillToDownload')}
               lineFrom={comingRows.length > 0 ? ROW_WORDS_FROM : 16}
             >
               {comingRows.map(drawRow)}
@@ -498,7 +494,7 @@ const TheDownloads = ({
               show={showTitleOf(episodes[0])}
               artwork={episodes[0] === undefined ? null : artworkOf(episodes[0])}
               facts={[
-                sayCount('common.count.episodes', episodes.length),
+                t('common.count.episodes', { count: episodes.length }),
                 formatBytes(bytesOfRows(episodes)),
               ].join(' · ')}
               onPress={() => {
@@ -537,7 +533,7 @@ const TheDownloads = ({
         {...(onBack === undefined ? {} : { onBack })}
         {...(onScrolled === undefined ? {} : { onScrolled })}
       >
-        {header ?? <ACardHead title={say('common.downloads')} />}
+        {header ?? <ACardHead title={t('common.downloads')} />}
         {contents}
       </Screen>
     </GROUPS_SEE_THROUGH.Provider>

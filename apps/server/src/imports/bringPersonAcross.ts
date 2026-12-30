@@ -1,8 +1,8 @@
 import { eq, isNotNull } from 'drizzle-orm';
 import { NO_EMAIL_DOMAIN } from '@ValenceContracts/constants/NO_EMAIL_DOMAIN';
 import type { MediaImportReportPerson } from '@ValenceContracts/schemas/MediaImport';
-import { say } from '@ValenceI18n/say';
-import { saying } from '@ValenceI18n/saying';
+import { t } from '@ValenceI18n/t';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { user as userTable } from '#dialect/Schema';
 import { deriveUsername } from '@ValenceServer/auth/deriveUsername';
 import type { ImportServices } from './ImportServices';
@@ -90,7 +90,7 @@ const bringPersonAcross = async (
     services.recordIssue(
       jobId,
       user.name,
-      saying('server.imports.bringPersonAcross.accountsCannotBeMadeHere'),
+      toMessage('server.imports.bringPersonAcross.accountsCannotBeMadeHere'),
     );
 
     return null;
@@ -134,7 +134,7 @@ const bringPersonAcross = async (
     services.recordIssue(
       jobId,
       user.name,
-      saying('server.imports.bringPersonAcross.theirAccountCouldNotBeMade'),
+      toMessage('server.imports.bringPersonAcross.theirAccountCouldNotBeMade'),
     );
 
     return null;
@@ -152,7 +152,7 @@ const bringPersonAcross = async (
       services.recordIssue(
         jobId,
         user.name,
-        saying('server.imports.bringPersonAcross.theirPictureCouldNotBeKept'),
+        toMessage('server.imports.bringPersonAcross.theirPictureCouldNotBeKept'),
       );
     }
   }
@@ -164,7 +164,7 @@ const bringPersonAcross = async (
   if (user.isDisabled) {
     await services.banAccount(
       made,
-      say('server.imports.bringPersonAcross.disabledOnSource', { source: context.sourceName }),
+      t('server.imports.bringPersonAcross.disabledOnSource', { source: context.sourceName }),
     );
   }
 

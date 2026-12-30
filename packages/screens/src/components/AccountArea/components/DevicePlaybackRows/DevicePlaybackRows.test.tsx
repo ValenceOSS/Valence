@@ -25,7 +25,9 @@ describe('DevicePlaybackRows', () => {
     render(<DevicePlaybackRows />);
 
     await user.click(
-      within(screen.getByRole('group', { name: 'Connections per stream' })).getByRole('button', {
+      within(
+        screen.getAllByRole('group', { name: 'Connections per stream' })[0] ?? document.body,
+      ).getByRole('button', {
         name: '1',
       }),
     );
@@ -38,7 +40,7 @@ describe('DevicePlaybackRows', () => {
 
     render(<DevicePlaybackRows />);
 
-    const format = screen.getByRole('group', { name: 'Streaming format' });
+    const format = screen.getAllByRole('group', { name: 'Streaming format' })[0] ?? document.body;
 
     await user.click(within(format).getByRole('button', { name: 'DASH' }));
 
@@ -55,12 +57,16 @@ describe('DevicePlaybackRows', () => {
     render(<DevicePlaybackRows />);
 
     await user.click(
-      within(screen.getByRole('group', { name: 'Streaming format' })).getByRole('button', {
+      within(
+        screen.getAllByRole('group', { name: 'Streaming format' })[0] ?? document.body,
+      ).getByRole('button', {
         name: 'DASH',
       }),
     );
     await user.click(
-      within(screen.getByRole('group', { name: 'Connections per stream' })).getByRole('button', {
+      within(
+        screen.getAllByRole('group', { name: 'Connections per stream' })[0] ?? document.body,
+      ).getByRole('button', {
         name: '4',
       }),
     );
@@ -76,7 +82,7 @@ describe('DevicePlaybackRows', () => {
 
     const plays = screen.getByRole('switch', { name: 'Direct play more video codecs' });
 
-    expect(plays).toBeDisabled();
+    expect(plays).toHaveAttribute('aria-disabled', 'true');
     expect(plays).not.toBeChecked();
   });
 

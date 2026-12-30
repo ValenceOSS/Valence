@@ -1,4 +1,5 @@
-import { sayAgainIfAny } from '@ValenceI18n/sayAgainIfAny';
+import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
+import { t } from '@ValenceI18n/t';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
@@ -40,8 +41,6 @@ import { describeSpeeds } from './describeSpeeds';
 import type { DownloadClient } from '@ValenceContracts/schemas/DownloadClient';
 import type { Library } from '@ValenceContracts/schemas/Library';
 import type { QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
 import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
 import { usePageIsShown } from '@ValenceScreens/visibility/usePageIsShown';
 
@@ -182,7 +181,7 @@ const DownloadsPanel = () => {
       act(
         download,
         pauseQueuedDownload,
-        say('screens.adminArea.downloadsPanel.pausedTitle', { title: download.title }),
+        t('screens.adminArea.downloadsPanel.pausedTitle', { title: download.title }),
       );
     },
     [act],
@@ -193,7 +192,7 @@ const DownloadsPanel = () => {
       act(
         download,
         (id) => fileQueuedDownload(id, libraryId),
-        say('screens.adminArea.downloadsPanel.titleWillBeImportedAsSoonAsItCan', {
+        t('screens.adminArea.downloadsPanel.titleWillBeImportedAsSoonAsItCan', {
           title: download.title,
         }),
       );
@@ -206,7 +205,7 @@ const DownloadsPanel = () => {
       act(
         download,
         resumeQueuedDownload,
-        say('screens.adminArea.downloadsPanel.resumedTitle', { title: download.title }),
+        t('screens.adminArea.downloadsPanel.resumedTitle', { title: download.title }),
       );
     },
     [act],
@@ -219,19 +218,19 @@ const DownloadsPanel = () => {
 
       void testDownloadClient(client.id)
         .then(({ value, refusal }) => {
-          const problem = value?.isWorking === false ? sayAgainIfAny(value.problem) : null;
+          const problem = value?.isWorking === false ? translateMessageIfAny(value.problem) : null;
           const failure =
             refusal?.message ??
             (value?.isWorking === false
               ? problem === null
-                ? say('screens.adminArea.downloadsPanel.nameDidNotAnswer', { name: client.name })
-                : say('screens.adminArea.downloadsPanel.nameProblem', {
+                ? t('screens.adminArea.downloadsPanel.nameDidNotAnswer', { name: client.name })
+                : t('screens.adminArea.downloadsPanel.nameProblem', {
                     name: client.name,
                     problem,
                   })
               : null);
 
-          tellOutcome(say('common.nameAnswered', { name: client.name }), failure);
+          tellOutcome(t('common.nameAnswered', { name: client.name }), failure);
           setProblem(failure);
         })
         .then(reread)
@@ -250,8 +249,8 @@ const DownloadsPanel = () => {
         .then(({ refusal }) => {
           tellOutcome(
             client.isEnabled
-              ? say('common.turnedOffName', { name: client.name })
-              : say('common.turnedOnName', { name: client.name }),
+              ? t('common.turnedOffName', { name: client.name })
+              : t('common.turnedOnName', { name: client.name }),
             failureOfRefusal(refusal),
           );
           setProblem(refusal?.message ?? null);
@@ -295,7 +294,7 @@ const DownloadsPanel = () => {
       }}
     >
       <PanelCard
-        title={say('common.downloads')}
+        title={t('common.downloads')}
         isFlush
         actions={
           <>
@@ -310,26 +309,26 @@ const DownloadsPanel = () => {
                   setIsAdding(true);
                 }}
               >
-                {say('common.addADownloadClient')}
+                {t('common.addADownloadClient')}
               </PanelCardAction>
             )}
           </>
         }
         below={
           <TabRow
-            label={say('screens.adminArea.downloadsPanel.whatToShowAboutDownloads')}
+            label={t('screens.adminArea.downloadsPanel.whatToShowAboutDownloads')}
             tone="underlined"
             size="sm"
             value={tab}
             groups={[
               {
                 items: [
-                  { id: 'queue', label: say('common.queue') },
+                  { id: 'queue', label: t('common.queue') },
                   ...(hasFulfillingApps
-                    ? [{ id: 'apps', label: say('screens.adminArea.arrAppsPanel.connectedApps') }]
+                    ? [{ id: 'apps', label: t('screens.adminArea.arrAppsPanel.connectedApps') }]
                     : []),
-                  { id: 'clients', label: say('screens.adminArea.downloadsPanel.clients') },
-                  { id: 'rules', label: say('screens.adminArea.downloadsPanel.rules') },
+                  { id: 'clients', label: t('screens.adminArea.downloadsPanel.clients') },
+                  { id: 'rules', label: t('screens.adminArea.downloadsPanel.rules') },
                 ],
               },
             ]}
@@ -351,11 +350,11 @@ const DownloadsPanel = () => {
         <ConfirmDialog
           title={
             removingClient === null
-              ? say('screens.adminArea.downloadsPanel.removeThisClient')
-              : say('common.removeName', { name: removingClient.name })
+              ? t('screens.adminArea.downloadsPanel.removeThisClient')
+              : t('common.removeName', { name: removingClient.name })
           }
-          detail={say('screens.adminArea.downloadsPanel.nothingWillBeSentToIt')}
-          confirmLabel={say('common.forget')}
+          detail={t('screens.adminArea.downloadsPanel.nothingWillBeSentToIt')}
+          confirmLabel={t('common.forget')}
           isDestructive
           isOpen={removingClient !== null}
           onClose={() => {
@@ -370,7 +369,7 @@ const DownloadsPanel = () => {
               void removeDownloadClient(gone.id)
                 .then((refusal) => {
                   tellOutcome(
-                    say('common.removedName', { name: gone.name }),
+                    t('common.removedName', { name: gone.name }),
                     failureOfRefusal(refusal),
                   );
                   setProblem(refusal?.message ?? null);
@@ -396,7 +395,7 @@ const DownloadsPanel = () => {
               act(
                 one,
                 async (id) => ({ refusal: await removeQueuedDownload(id, deleteData) }),
-                say('screens.adminArea.downloadsPanel.removedTitle', { title: one.title }),
+                t('screens.adminArea.downloadsPanel.removedTitle', { title: one.title }),
               );
 
               return;
@@ -406,7 +405,7 @@ const DownloadsPanel = () => {
             actOnMany(
               gone,
               async (id) => ({ refusal: await removeQueuedDownload(id, deleteData) }),
-              sayCount('screens.adminArea.downloadsPanel.removedCount', gone.length),
+              t('screens.adminArea.downloadsPanel.removedCount', { count: gone.length }),
             );
           }}
         />
@@ -420,14 +419,14 @@ const DownloadsPanel = () => {
         <TabPanel value="queue" travel={travel}>
           {queue.isError ? (
             <CouldNotRead
-              said={say('screens.adminArea.downloadsPanel.theDownloadsCouldNotBeRead')}
+              said={t('screens.adminArea.downloadsPanel.theDownloadsCouldNotBeRead')}
               isTryingAgain={queue.isFetching}
               onTryAgain={() => {
                 void queue.refetch();
               }}
             />
           ) : queue.isPending ? (
-            <Spinner isCentered label={say('common.readingTheDownloads')} size="sm" />
+            <Spinner isCentered label={t('common.readingTheDownloads')} size="sm" />
           ) : (
             <DownloadQueueTable
               fillsScreen
@@ -453,10 +452,9 @@ const DownloadsPanel = () => {
                           actOnMany(
                             pausing,
                             pauseQueuedDownload,
-                            sayCount(
-                              'screens.adminArea.downloadsPanel.pausedCount',
-                              pausing.length,
-                            ),
+                            t('screens.adminArea.downloadsPanel.pausedCount', {
+                              count: pausing.length,
+                            }),
                           );
                         }}
                         onResume={() => {
@@ -467,10 +465,9 @@ const DownloadsPanel = () => {
                           actOnMany(
                             resuming,
                             resumeQueuedDownload,
-                            sayCount(
-                              'screens.adminArea.downloadsPanel.resumedCount',
-                              resuming.length,
-                            ),
+                            t('screens.adminArea.downloadsPanel.resumedCount', {
+                              count: resuming.length,
+                            }),
                           );
                         }}
                         onRemove={() => {
@@ -495,7 +492,7 @@ const DownloadsPanel = () => {
         <TabPanel value="apps" travel={travel}>
           {arrQueue.isError ? (
             <CouldNotRead
-              said={say('screens.adminArea.downloadsPanel.theConnectedAppsQueuesCouldNot')}
+              said={t('screens.adminArea.downloadsPanel.theConnectedAppsQueuesCouldNot')}
               isTryingAgain={arrQueue.isFetching}
               onTryAgain={() => {
                 void arrQueue.refetch();
@@ -504,7 +501,7 @@ const DownloadsPanel = () => {
           ) : arrQueue.isPending ? (
             <Spinner
               isCentered
-              label={say('screens.adminArea.downloadsPanel.readingTheConnectedAppsQueues')}
+              label={t('screens.adminArea.downloadsPanel.readingTheConnectedAppsQueues')}
               size="sm"
             />
           ) : (
@@ -515,7 +512,7 @@ const DownloadsPanel = () => {
         <TabPanel value="clients" travel={travel}>
           {clients.isError ? (
             <CouldNotRead
-              said={say('screens.adminArea.downloadsPanel.theDownloadClientsCouldNotBeRead')}
+              said={t('screens.adminArea.downloadsPanel.theDownloadClientsCouldNotBeRead')}
               isTryingAgain={clients.isFetching}
               onTryAgain={() => {
                 void clients.refetch();
@@ -524,7 +521,7 @@ const DownloadsPanel = () => {
           ) : clients.isPending ? (
             <Spinner
               isCentered
-              label={say('screens.adminArea.downloadsPanel.readingTheDownloadClients')}
+              label={t('screens.adminArea.downloadsPanel.readingTheDownloadClients')}
               size="sm"
             />
           ) : (

@@ -4,9 +4,8 @@ import type {
   MediaImportCounts,
   MediaImportReportPerson,
 } from '@ValenceContracts/schemas/MediaImport';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 import { PanelCard } from '@ValenceUI/PanelCard';
 import type { ImportReportViewProps } from './ImportReportView.types';
 
@@ -17,26 +16,26 @@ import type { ImportReportViewProps } from './ImportReportView.types';
  * @returns The tiles.
  */
 const tilesOf = (counts: MediaImportCounts) => [
-  { id: 'people', label: say('common.people'), value: counts.people },
-  { id: 'libraries', label: say('common.libraries'), value: counts.libraries },
+  { id: 'people', label: t('common.people'), value: counts.people },
+  { id: 'libraries', label: t('common.libraries'), value: counts.libraries },
   {
     id: 'matched',
-    label: say('screens.importWizard.importReportView.matched'),
-    value: say('screens.importWizard.importReportView.matchedOfItems', {
+    label: t('screens.importWizard.importReportView.matched'),
+    value: t('screens.importWizard.importReportView.matchedOfItems', {
       matched: counts.matched.toString(),
       items: counts.items.toString(),
     }),
   },
-  { id: 'watched', label: say('common.watched'), value: counts.watched },
-  { id: 'resumes', label: say('common.inProgress'), value: counts.resumes },
-  { id: 'plays', label: say('screens.importWizard.importReportView.plays'), value: counts.plays },
-  { id: 'favourites', label: say('common.favourites'), value: counts.favourites },
-  { id: 'ratings', label: say('screens.ratingPanel.ratings'), value: counts.ratings },
-  { id: 'playlists', label: say('common.playlists'), value: counts.playlists },
-  { id: 'collections', label: say('common.collections'), value: counts.collections },
+  { id: 'watched', label: t('common.watched'), value: counts.watched },
+  { id: 'resumes', label: t('common.inProgress'), value: counts.resumes },
+  { id: 'plays', label: t('screens.importWizard.importReportView.plays'), value: counts.plays },
+  { id: 'favourites', label: t('common.favourites'), value: counts.favourites },
+  { id: 'ratings', label: t('screens.ratingPanel.ratings'), value: counts.ratings },
+  { id: 'playlists', label: t('common.playlists'), value: counts.playlists },
+  { id: 'collections', label: t('common.collections'), value: counts.collections },
   {
     id: 'markers',
-    label: say('screens.importWizard.importReportView.markers'),
+    label: t('screens.importWizard.importReportView.markers'),
     value: counts.markers,
   },
 ];
@@ -48,7 +47,7 @@ const tilesOf = (counts: MediaImportCounts) => [
  * @returns What they get.
  */
 const whatTheyGet = (person: MediaImportReportPerson): string =>
-  say('screens.importWizard.importReportView.watchedResumesPlaysFavouritesRatingsPlaylists', {
+  t('screens.importWizard.importReportView.watchedResumesPlaysFavouritesRatingsPlaylists', {
     watched: person.watched.toString(),
     resumes: person.resumes.toString(),
     plays: person.plays.toString(),
@@ -66,12 +65,12 @@ const whatTheyGet = (person: MediaImportReportPerson): string =>
 const whatTheyMaySee = (person: MediaImportReportPerson): string => {
   const libraries =
     person.libraries === null
-      ? say('common.everyLibrary2')
-      : sayCount('common.count.libraries', person.libraries);
+      ? t('common.everyLibrary2')
+      : t('common.count.libraries', { count: person.libraries });
 
   return person.maximumAge === null
     ? libraries
-    : say('screens.importWizard.importReportView.librariesUpToAge', {
+    : t('screens.importWizard.importReportView.librariesUpToAge', {
         libraries,
         age: person.maximumAge.toString(),
       });
@@ -87,18 +86,18 @@ const whatTheyMaySee = (person: MediaImportReportPerson): string => {
 const ImportReportView = ({ report }: ImportReportViewProps) => (
   <div className="flex flex-col gap-6">
     <StatStrip
-      label={say('screens.importWizard.importReportView.whatComesAcross')}
+      label={t('screens.importWizard.importReportView.whatComesAcross')}
       items={tilesOf(report.counts)}
     />
 
     {report.written === null ? null : (
       <StatStrip
-        label={say('screens.importWizard.importReportView.whatWasWritten')}
+        label={t('screens.importWizard.importReportView.whatWasWritten')}
         items={tilesOf(report.written)}
       />
     )}
 
-    <PanelCard title={say('common.people')}>
+    <PanelCard title={t('common.people')}>
       <ul className="flex flex-col gap-3">
         {report.people.map((person) => (
           <li key={person.sourceUserId} className="flex flex-col gap-1">
@@ -107,19 +106,19 @@ const ImportReportView = ({ report }: ImportReportViewProps) => (
 
               {person.isYou ? (
                 <Badge size="sm" tone="accent">
-                  {say('screens.ratingPanel.you')}
+                  {t('screens.ratingPanel.you')}
                 </Badge>
               ) : null}
 
               {person.isAdministrator ? (
                 <Badge size="sm" tone="quiet">
-                  {say('common.administrator')}
+                  {t('common.administrator')}
                 </Badge>
               ) : null}
 
               {person.outcome === 'failed' ? (
                 <Badge size="sm" tone="danger">
-                  {say('screens.importWizard.importReportView.couldNotBeBroughtAcross')}
+                  {t('screens.importWizard.importReportView.couldNotBeBroughtAcross')}
                 </Badge>
               ) : null}
             </span>
@@ -130,7 +129,7 @@ const ImportReportView = ({ report }: ImportReportViewProps) => (
                 <span className="text-xs text-text-muted">{whatTheyMaySee(person)}</span>
               </>
             ) : (
-              <span className="text-xs text-text-muted">{sayAgain(person.skipped)}</span>
+              <span className="text-xs text-text-muted">{translateMessage(person.skipped)}</span>
             )}
           </li>
         ))}
@@ -138,38 +137,37 @@ const ImportReportView = ({ report }: ImportReportViewProps) => (
     </PanelCard>
 
     {report.unmatchedTotal === 0 ? null : (
-      <PanelCard title={say('screens.importWizard.importReportView.notMatched')}>
+      <PanelCard title={t('screens.importWizard.importReportView.notMatched')}>
         <ul className="flex flex-col gap-2">
           {report.unmatched.map((item, index) => (
             <li key={`${item.title}-${index.toString()}`} className="flex flex-col">
               <span className="text-sm text-text">
                 {item.year === null
                   ? item.title
-                  : say('common.titleYear', {
+                  : t('common.titleYear', {
                       title: item.title,
                       year: item.year.toString(),
                     })}
               </span>
-              <span className="text-xs text-text-muted">{sayAgain(item.reason)}</span>
+              <span className="text-xs text-text-muted">{translateMessage(item.reason)}</span>
             </li>
           ))}
         </ul>
 
         {report.unmatchedTotal > report.unmatched.length ? (
           <p className="mt-3 text-sm text-text-muted">
-            {sayCount(
-              'screens.importWizard.importReportView.andCountMore',
-              report.unmatchedTotal - report.unmatched.length,
-            )}
+            {t('screens.importWizard.importReportView.andCountMore', {
+              count: report.unmatchedTotal - report.unmatched.length,
+            })}
           </p>
         ) : null}
       </PanelCard>
     )}
 
-    <PanelCard title={say('screens.importWizard.arrImportStep.notBroughtAcross')}>
+    <PanelCard title={t('screens.importWizard.arrImportStep.notBroughtAcross')}>
       <ul className="flex list-disc flex-col gap-1 ps-5 text-sm text-text-muted">
         {report.notBroughtAcross.map((said) => (
-          <li key={said.message}>{sayAgain(said)}</li>
+          <li key={said.message}>{translateMessage(said)}</li>
         ))}
       </ul>
     </PanelCard>

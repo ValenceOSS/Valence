@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
 import { useQueries } from '@tanstack/react-query';
 import { useForm } from '@tanstack/react-form';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { cn } from '@ValenceUI/cn';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { Badge } from '@ValenceUI/Badge';
-import { SectionIndex } from '@ValenceUI/SectionIndex';
-import { notify } from '@ValenceUI/notify';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { SectionIndex } from '@ValenceLabs/core/components/SectionIndex/SectionIndex';
 import { sortKeyOf } from '@ValenceCore/functions/sortKeyOf';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { FIELDS_OF_KIND } from '@ValenceContracts/schemas/TitleEdit';
@@ -19,8 +19,7 @@ import { MetadataField } from '@ValenceScreens/components/AdminArea/components/M
 import { CatalogueIdRow } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/CatalogueIdRow/CatalogueIdRow';
 import type { TitleField, TitleMetadata, TitleValue } from '@ValenceContracts/schemas/TitleEdit';
 import type { TitleFormProps } from './TitleForm.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const FULL_WIDTH: readonly TitleField[] = ['tagline', 'overview', 'note'];
 
@@ -141,7 +140,7 @@ const TitleForm = ({
       }
 
       if (!outcome.isSaved) {
-        notify.failed(outcome.reason);
+        failed(outcome.reason);
         form.setFieldValue(field, serverNow.current[field] ?? null, {
           dontRunListeners: true,
           dontUpdateMeta: true,
@@ -220,7 +219,7 @@ const TitleForm = ({
             {...(field === 'sortTitle'
               ? { placeholder: sortKeyOf(textOfValue(metadata.fields.title?.value ?? null)) }
               : field === 'trailer'
-                ? { placeholder: say('screens.adminArea.titleDetails.aYouTubeLinkOrVideoId') }
+                ? { placeholder: t('screens.adminArea.titleDetails.aYouTubeLinkOrVideoId') }
                 : {})}
             isLabelHidden={fields.length === 1}
             className={widthOf(field, fields)}
@@ -231,13 +230,13 @@ const TitleForm = ({
   };
 
   const changedNote = (count: number) =>
-    count === 0 ? undefined : sayCount('client.admin.describeScanResult.changed', count);
+    count === 0 ? undefined : t('client.admin.describeScanResult.changed', { count });
 
   return (
     <div className="@container min-w-0">
       <div className="flex flex-col gap-5 @5xl:grid @5xl:grid-cols-[13rem_minmax(0,1fr)] @5xl:gap-8">
         <SectionIndex
-          label={say('screens.adminArea.titleDetails.sectionsOfTheDetails')}
+          label={t('screens.adminArea.titleDetails.sectionsOfTheDetails')}
           sections={[
             ...sections.map(({ card, changed, id }) => {
               const note = changedNote(changed);
@@ -246,7 +245,7 @@ const TitleForm = ({
             }),
             ...(after === undefined ? [] : [{ id: 'title-after', label: after.label }]),
           ]}
-          className="sticky top-[calc(var(--valence-window-bar,0px)+var(--admin-chrome,3.5rem)+1rem)] hidden self-start pt-1.5 @5xl:flex"
+          className="sticky top-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,3.5rem)+1rem)] hidden self-start pt-1.5 @5xl:flex"
         />
 
         <div className="flex min-w-0 flex-col gap-5">
@@ -257,9 +256,9 @@ const TitleForm = ({
               <div
                 key={card.id}
                 id={id}
-                className="scroll-mt-[calc(var(--valence-window-bar,0px)+var(--admin-chrome,3.5rem)+1rem)]"
+                className="scroll-mt-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,3.5rem)+1rem)]"
               >
-                <PanelCard
+                <Card
                   title={card.title}
                   {...(note === undefined && card.about === undefined
                     ? {}
@@ -273,7 +272,7 @@ const TitleForm = ({
                             )}
                             {card.about === undefined ? null : (
                               <PanelCardInfo
-                                label={say('screens.adminArea.statStrip.aboutLabel', {
+                                label={t('screens.adminArea.statStrip.aboutLabel', {
                                   label: card.title,
                                 })}
                                 detail={card.about}
@@ -295,7 +294,7 @@ const TitleForm = ({
                     ) : null}
                     {fields.map((field) => fieldOf(field, fields))}
                   </div>
-                </PanelCard>
+                </Card>
               </div>
             );
           })}
@@ -303,7 +302,7 @@ const TitleForm = ({
           {after === undefined ? null : (
             <div
               id="title-after"
-              className="scroll-mt-[calc(var(--valence-window-bar,0px)+var(--admin-chrome,3.5rem)+1rem)]"
+              className="scroll-mt-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,3.5rem)+1rem)]"
             >
               {after.content}
             </div>

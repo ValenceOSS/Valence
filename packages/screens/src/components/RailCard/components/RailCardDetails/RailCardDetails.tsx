@@ -13,8 +13,7 @@ import { showSlug } from '@ValenceCore/functions/showSlug';
 import { MediaFacts } from '@ValenceScreens/components/MediaFacts/MediaFacts';
 import { PlayWithRestart } from '@ValenceScreens/components/PlayWithRestart/PlayWithRestart';
 import { TitleBadges } from '@ValenceScreens/components/TitleBadges/TitleBadges';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import type { RailCardDetailsProps } from './RailCardDetails.types';
 
 const GENRE_LIMIT = 3;
@@ -77,13 +76,13 @@ const RailCardDetails = ({
     ? show === null
       ? null
       : [
-          show.seasonCount === 1 ? null : sayCount('common.count.seasons', show.seasonCount),
-          sayCount('common.count.episodes', show.episodeCount),
+          show.seasonCount === 1 ? null : t('common.count.seasons', { count: show.seasonCount }),
+          t('common.count.episodes', { count: show.episodeCount }),
           unwatchedCount === undefined || (unwatchedCount === 0 && !isSeenThrough)
             ? null
             : unwatchedCount === 0
-              ? say('screens.railCard.allWatched')
-              : sayCount('screens.railCard.episodesLeft', unwatchedCount),
+              ? t('screens.railCard.allWatched')
+              : t('screens.railCard.episodesLeft', { count: unwatchedCount }),
         ]
           .filter((part) => part !== null)
           .join(' · ')
@@ -106,7 +105,7 @@ const RailCardDetails = ({
           variant="plain"
           morph={false}
           tooltip={false}
-          aria-label={say('screens.railCard.aboutSeriesTitle', { seriesTitle: media.seriesTitle })}
+          aria-label={t('screens.railCard.aboutSeriesTitle', { seriesTitle: media.seriesTitle })}
           onClick={(event) => {
             event.stopPropagation();
             onOpenShow(media);
@@ -165,7 +164,7 @@ const RailCardDetails = ({
                       variant="plain"
                       morph={false}
                       icon={MoreHorizontalIcon}
-                      label={say('screens.railCard.moreToDoWithTitle', { title: media.title })}
+                      label={t('screens.railCard.moreToDoWithTitle', { title: media.title })}
                       className={cn(shape, '[--h:40px]')}
                     >
                       <ButtonMenu>
@@ -214,15 +213,15 @@ const RailCardDetails = ({
             className="[--h:40px]"
             {...(resumeSeconds === undefined || shownFraction === undefined
               ? {}
-              : { progress: shownFraction * 100, progressLabel: say('common.watched') })}
+              : { progress: shownFraction * 100, progressLabel: t('common.watched') })}
             onClick={(event) => {
               event.stopPropagation();
               onPlay(media, resumeSeconds ?? 0);
             }}
           >
             {resumeSeconds === undefined
-              ? say('common.play')
-              : say('screens.railCard.resumeFromResumeSeconds', {
+              ? t('common.play')
+              : t('screens.railCard.resumeFromResumeSeconds', {
                   resumeSeconds: formatDuration(resumeSeconds),
                 })}
           </Button>

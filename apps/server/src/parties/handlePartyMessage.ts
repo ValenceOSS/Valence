@@ -7,7 +7,7 @@ import type {
   WatchParty,
 } from '@ValenceContracts/schemas/WatchParty';
 import type { PartyRegistry } from './createPartyRegistry';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 type PartySpeaker = {
   connectionId: string;
@@ -165,7 +165,7 @@ const handlePartyMessage = (
     });
 
     if (joined.kind === 'unknown') {
-      write({ kind: 'refused', why: saying('common.thatPartyIsNotRunning') });
+      write({ kind: 'refused', why: toMessage('common.thatPartyIsNotRunning') });
 
       return;
     }
@@ -173,7 +173,7 @@ const handlePartyMessage = (
     if (joined.kind === 'notWelcome') {
       write({
         kind: 'refused',
-        why: saying('server.parties.handlePartyMessage.theHostHasRemovedYouFrom'),
+        why: toMessage('server.parties.handlePartyMessage.theHostHasRemovedYouFrom'),
       });
 
       return;
@@ -207,7 +207,7 @@ const handlePartyMessage = (
     tellEveryone(binding, left);
     write({
       kind: 'refused',
-      why: saying('server.parties.handlePartyMessage.youHaveLeftTheParty'),
+      why: toMessage('server.parties.handlePartyMessage.youHaveLeftTheParty'),
     });
 
     return;
@@ -216,7 +216,10 @@ const handlePartyMessage = (
   const mine = registry.partyOf(who.connectionId);
 
   if (mine === null) {
-    write({ kind: 'refused', why: saying('server.parties.handlePartyMessage.youAreNotInAParty') });
+    write({
+      kind: 'refused',
+      why: toMessage('server.parties.handlePartyMessage.youAreNotInAParty'),
+    });
 
     return;
   }

@@ -8,7 +8,7 @@ import type { SiteRequest } from '@ValenceRequests/cardigann/SiteRequest';
 import type { SiteSession } from '@ValenceRequests/cardigann/SiteSession';
 import type { GuardFor } from '@ValenceRequests/network/GuardFor';
 import type { Solver } from '@ValenceRequests/solver/createSolver';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 
 type SiteFetch = (
   url: string,
@@ -26,6 +26,7 @@ type SiteResponse = {
   url: string;
   redirectedTo: string | null;
   contentType: string | null;
+  retryAfter: string | null;
   body: string;
   bytes: Uint8Array;
 };
@@ -135,7 +136,7 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
   ): Promise<SiteResponse> => {
     if (solver === null) {
       throw new IndexerFailure(
-        saying('requests.cardigann.siteClient.theSiteIsBehindCloudflaresBrowser'),
+        toMessage('requests.cardigann.siteClient.theSiteIsBehindCloudflaresBrowser'),
         'CloudflareCheckFailed',
       );
     }
@@ -156,7 +157,7 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
       throw error instanceof IndexerFailure
         ? error
         : new IndexerFailure(
-            saying('requests.cardigann.siteClient.theBrowserThatGetsPastCloudflares'),
+            toMessage('requests.cardigann.siteClient.theBrowserThatGetsPastCloudflares'),
             'CloudflareCheckFailed',
           );
     }
@@ -172,6 +173,7 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
       url: solution.url,
       redirectedTo: solution.url === from ? null : solution.url,
       contentType,
+      retryAfter: solution.headers['retry-after'] ?? null,
       body: readText(solution.bytes, contentType, options.encoding),
       bytes: solution.bytes,
     };
@@ -217,10 +219,10 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
       } catch (error) {
         throw new IndexerFailure(
           error instanceof Error && error.name === 'TimeoutError'
-            ? saying('requests.cardigann.siteClient.theSiteDidNotAnswerWithin', {
+            ? toMessage('requests.cardigann.siteClient.theSiteDidNotAnswerWithin', {
                 timeoutSeconds: options.timeoutSeconds.toString(),
               })
-            : saying('requests.cardigann.siteClient.theSiteCouldNotBeReached'),
+            : toMessage('requests.cardigann.siteClient.theSiteCouldNotBeReached'),
         );
       }
 
@@ -239,6 +241,7 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
             url: current.url,
             redirectedTo: next,
             contentType: response.headers.get('content-type'),
+            retryAfter: response.headers.get('retry-after'),
             body: '',
             bytes: new Uint8Array(),
           };
@@ -272,12 +275,15 @@ const createSiteClient = ({ fetch, solver = null, guard }: CreateSiteClientOptio
         url: current.url,
         redirectedTo: current.url === request.url ? null : current.url,
         contentType: response.headers.get('content-type'),
+        retryAfter: response.headers.get('retry-after'),
         body,
         bytes,
       };
     }
 
-    throw new IndexerFailure(saying('requests.cardigann.siteClient.theSiteRedirectedTooManyTimes'));
+    throw new IndexerFailure(
+      toMessage('requests.cardigann.siteClient.theSiteRedirectedTooManyTimes'),
+    );
   };
 
   return { send };

@@ -45,7 +45,7 @@ describe('ConcernList', () => {
       />,
     );
 
-    expect(screen.getAllByRole('link', { name: 'How to fix this' })).toHaveLength(1);
+    expect(screen.getAllByRole('link', { name: /^How to fix this/ })).toHaveLength(1);
   });
 
   it('opens the panel that explains one', async () => {

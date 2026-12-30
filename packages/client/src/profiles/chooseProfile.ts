@@ -3,7 +3,7 @@ import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
 import { ProfileChoiceRefusalSchema } from '@ValenceContracts/schemas/ProfilePin';
 import { ViewerProfileSchema } from '@ValenceContracts/schemas/ViewerProfile';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ASKS_FOR_A_NEW_PIN = new Set([
   'error.profiles.chooseANewPin',
@@ -49,7 +49,7 @@ const chooseProfile = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { kind: 'refused', reason: say('common.valenceCouldNotBeReached') };
+    return { kind: 'refused', reason: t('common.valenceCouldNotBeReached') };
   }
 
   const body = await response
@@ -62,13 +62,13 @@ const chooseProfile = async (
 
     return profile.success
       ? { kind: 'chosen', profile: profile.data }
-      : { kind: 'refused', reason: say('client.admin.readRefusal.thatCouldNotBeDoneTry') };
+      : { kind: 'refused', reason: t('client.admin.readRefusal.thatCouldNotBeDoneTry') };
   }
 
   const refusal = ProfileChoiceRefusalSchema.safeParse(body);
   const reason = refusal.success
     ? refusal.data.error
-    : say('client.admin.readRefusal.thatCouldNotBeDoneTry');
+    : t('client.admin.readRefusal.thatCouldNotBeDoneTry');
 
   if (response.status === 429) {
     return { kind: 'waiting', reason };

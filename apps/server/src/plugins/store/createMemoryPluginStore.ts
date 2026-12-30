@@ -18,6 +18,7 @@ const createMemoryPluginStore = (now: () => Date = () => new Date()): PluginStor
   const values = new Map<string, Map<string, { value: JsonValue; bytes: number }>>();
   const connections = new Map<string, ConnectionRecord>();
   const secrets = new Map<string, Map<string, string>>();
+  const keptFromChildren = new Map<string, Set<string>>();
   const homeRows = new Map<string, { profileId: string; rowId: string }[]>();
   const profiles = new Map<string, Set<string>>();
   const credentials = new Map<string, CredentialRecord>();
@@ -140,6 +141,7 @@ const createMemoryPluginStore = (now: () => Date = () => new Date()): PluginStor
       hooks.delete(id);
       profiles.delete(id);
       homeRows.delete(id);
+      keptFromChildren.delete(id);
 
       for (const [key, credential] of credentials) {
         if (credential.pluginId === id) {
@@ -239,6 +241,25 @@ const createMemoryPluginStore = (now: () => Date = () => new Date()): PluginStor
           ),
         ),
       ),
+    keptFromChild: (profileId) =>
+      Promise.resolve(
+        [...keptFromChildren].flatMap(([pluginId, kept]) =>
+          kept.has(profileId) ? [pluginId] : [],
+        ),
+      ),
+    keepFromChild: (pluginId, profileId, isKept) => {
+      const kept = keptFromChildren.get(pluginId) ?? new Set<string>();
+
+      if (isKept) {
+        kept.add(profileId);
+      } else {
+        kept.delete(profileId);
+      }
+
+      keptFromChildren.set(pluginId, kept);
+
+      return Promise.resolve();
+    },
     rememberProfile: (pluginId, profileId) => {
       const known = profiles.get(pluginId) ?? new Set<string>();
 

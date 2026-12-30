@@ -1,7 +1,7 @@
 import { cn } from '@ValenceUI/cn';
 import { Tooltip } from '@ValenceUI/Tooltip';
 import type { CountMarkProps } from './CountMark.types';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * How many more there are than a row of overlapping faces or marks draws, as a circle of the same
@@ -21,7 +21,7 @@ const CountMark = ({ count, label, className }: CountMarkProps) => (
         className,
       )}
     >
-      {sayCount('ui.countMark.plusCount', count)}
+      {t('ui.countMark.plusCount', { count })}
     </span>
   </Tooltip>
 );

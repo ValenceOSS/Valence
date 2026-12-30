@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Dialog } from '@ValenceUI/Dialog';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
 import { SearchArea } from '@ValenceScreens/components/SearchArea/SearchArea';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { useShell } from '@ValenceClient/shell/useShell';
@@ -10,7 +10,7 @@ import { ConfirmHiding } from '@ValenceScreens/components/ConfirmHiding/ConfirmH
 import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
 import { showSlug } from '@ValenceCore/functions/showSlug';
 import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { viewOfDiscoverFound } from '@ValenceScreens/requests/viewOfDiscoverFound';
 import { filtersOf } from '@ValenceScreens/navigation/filtersOf';
 
@@ -43,15 +43,18 @@ const SearchSheet = () => {
       <ConfirmHiding hiding={hiding} />
 
       <Dialog
-        label={say('common.search')}
-        isOpen={isOpen}
-        onClose={() => {
-          go({
-            finding: null,
-            ...(place.section === 'home' ? { genre: null, filters: null } : {}),
-          });
+        label={t('common.search')}
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (!open) {
+            go({
+              finding: null,
+              ...(place.section === 'home' ? { genre: null, filters: null } : {}),
+            });
+          }
         }}
         size="sheet"
+        closeLabel={t('common.close')}
       >
         <SearchArea
           search={place.finding ?? ''}

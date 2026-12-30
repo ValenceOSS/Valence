@@ -88,7 +88,7 @@ describe('SetupLinkSection', () => {
   it('shows the link it holds to hand over', () => {
     draw({ account: account(), held: LINK });
 
-    expect(screen.getByText(LINK.url)).toBeInTheDocument();
+    expect(screen.getByDisplayValue(LINK.url)).toBeInTheDocument();
   });
 
   it('offers an account in use a link to choose a new password', () => {

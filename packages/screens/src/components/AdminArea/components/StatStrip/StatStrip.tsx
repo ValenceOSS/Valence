@@ -1,7 +1,9 @@
-import { MeterTile } from '@ValenceUI/MeterTile';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { DitherSparkline } from '@ValenceLabs/graphs/components/DitherSparkline/DitherSparkline';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import type { StatStripProps } from './StatStrip.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const COLUMN_CLASSES: Record<number, string> = {
   1: 'lg:grid-cols-1',
@@ -17,50 +19,91 @@ const LAST_SPAN_CLASSES: Record<number, string> = {
   5: 'col-span-2 lg:col-span-4 2xl:col-span-1',
 };
 
+const WARNS_FROM = 0.75;
+
+const ALARMS_FROM = 0.9;
+
 /**
- * The figures that stay on screen whatever else is being read, each one compact row with what it
- * measures and, beside it, a line of its recent readings or, where there are none, a row of ticks
- * for how full it is. A figure that is really a summary of several others
- * carries an information mark, opening onto the detail rather than crowding it onto the tile itself.
- *
- * Fills one row rather than wrapping a lone figure onto a second, so a caller showing fewer figures
- * — a page that is not the overview, say — reads as a row meant to be that width rather than a grid
- * with a gap in it; where a figure is left over on a row of its own, it stretches across the row.
+ * The figures that stay on screen whatever else is being read, each a small card with what it
+ * measures, the figure told large with its unit beside it, and along the bottom edge a line of its
+ * recent readings over dithered squares of its colour or, where there are none, a bar for how full
+ * it is.
  *
  * @param stats - The figures to show, in the order they should read.
  */
-const StatStrip = ({ stats }: StatStripProps) => {
-  return (
-    <div className={`grid grid-cols-2 gap-3 ${COLUMN_CLASSES[stats.length] ?? 'lg:grid-cols-4'}`}>
-      {stats.map((stat, index) => (
-        <MeterTile
-          key={stat.label}
-          label={stat.label}
-          value={stat.value}
-          className={
-            index === stats.length - 1
-              ? `min-w-0 ${LAST_SPAN_CLASSES[stats.length] ?? ''}`
-              : 'min-w-0'
-          }
-          {...(stat.detail === undefined ? {} : { detail: stat.detail })}
-          {...(stat.fraction === undefined ? {} : { fraction: stat.fraction })}
-          {...(stat.history === undefined ? {} : { history: stat.history })}
-          {...(stat.info === undefined
-            ? {}
-            : {
-                icon: (
-                  <PanelCardInfo
-                    label={say('screens.adminArea.statStrip.aboutLabel', { label: stat.label })}
-                    detail={stat.info}
-                    isList
-                  />
-                ),
-              })}
-        />
-      ))}
-    </div>
-  );
-};
+const StatStrip = ({ stats }: StatStripProps) => (
+  <div className={`grid grid-cols-2 gap-3 ${COLUMN_CLASSES[stats.length] ?? 'lg:grid-cols-4'}`}>
+    {stats.map((stat, index) => (
+      <Card
+        key={stat.label}
+        title={stat.label}
+        compact
+        padding="none"
+        className={
+          index === stats.length - 1
+            ? `min-w-0 ${LAST_SPAN_CLASSES[stats.length] ?? ''}`
+            : 'min-w-0'
+        }
+        {...(stat.info === undefined
+          ? {}
+          : {
+              actions: (
+                <PanelCardInfo
+                  label={t('screens.adminArea.statStrip.aboutLabel', { label: stat.label })}
+                  detail={stat.info}
+                  isList
+                />
+              ),
+            })}
+      >
+        <div className="flex h-full min-w-0 flex-col overflow-hidden rounded-(--r)">
+          <div className="flex min-w-0 flex-col px-3 pt-2">
+            <span className="flex min-w-0 items-baseline gap-1.5 truncate text-2xl leading-8 font-semibold tracking-tight text-text tabular-nums">
+              {stat.value}
+              {stat.unit === undefined ? null : (
+                <span className="truncate text-sm font-normal tracking-normal text-muted">
+                  {stat.unit}
+                </span>
+              )}
+            </span>
+            {stat.detail === undefined ? null : (
+              <span className="w-0 min-w-full truncate text-[11px] leading-4 text-muted">
+                {stat.detail}
+              </span>
+            )}
+          </div>
+          {stat.trend === undefined || stat.trend.length < 2 ? (
+            stat.fraction === undefined ? null : (
+              <Progress
+                label={stat.label}
+                value={Math.round(stat.fraction * 100)}
+                thin
+                tone={
+                  stat.fraction >= ALARMS_FROM
+                    ? 'error'
+                    : stat.fraction >= WARNS_FROM
+                      ? 'warning'
+                      : 'primary'
+                }
+                className="mt-auto px-3 pt-3 pb-3"
+              />
+            )
+          ) : (
+            <DitherSparkline
+              label={t('screens.adminArea.statStrip.recentLabel', { label: stat.label })}
+              points={stat.trend}
+              max={stat.trendMax}
+              tone={stat.tone}
+              secondPoints={stat.secondTrend}
+              secondTone={stat.secondTone}
+              className="mt-auto h-12 shrink-0"
+            />
+          )}
+        </div>
+      </Card>
+    ))}
+  </div>
+);
 
 StatStrip.displayName = 'StatStrip';
 

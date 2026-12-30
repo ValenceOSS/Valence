@@ -1,12 +1,12 @@
 import type { Indexer, IndexerSearchMode } from '@ValenceContracts/schemas/Indexer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MODE_WORDS: Record<IndexerSearchMode, string> = {
-  search: say('screens.adminArea.describeIndexerSearches.keywords'),
-  movie: say('common.films'),
-  tv: say('common.series'),
-  music: say('common.music'),
-  book: say('common.books'),
+  search: t('screens.adminArea.describeIndexerSearches.keywords'),
+  movie: t('common.films'),
+  tv: t('common.series'),
+  music: t('common.music'),
+  book: t('common.books'),
 };
 
 /**
@@ -17,8 +17,8 @@ const MODE_WORDS: Record<IndexerSearchMode, string> = {
  */
 const describeIndexerSearches = (indexer: Indexer): string =>
   indexer.capabilities === null
-    ? say('screens.indexersPanel.describeIndexerSearches.testItToFindOut')
+    ? t('screens.indexersPanel.describeIndexerSearches.testItToFindOut')
     : indexer.capabilities.modes.map((one) => MODE_WORDS[one.mode]).join(' · ') ||
-      say('common.words');
+      t('common.words');
 
 export { describeIndexerSearches };

@@ -35,7 +35,7 @@ import { refuse } from '@ValenceI18n/refuse';
 import { screenTimeRefusalFor } from '@ValenceServer/screenTime/screenTimeRefusalFor';
 import { ClientKindSchema } from '@ValenceContracts/schemas/ClientKind';
 import { CLIENT_KIND_HEADER } from '@ValenceContracts/constants/CLIENT_KIND_HEADER';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { createRateLimiter } from '@ValenceServer/linking/createRateLimiter';
 import { createDirectTickets } from '@ValenceServer/linking/content/createDirectTickets';
 import { PLAYBACK_PROBLEMS } from '@ValenceContracts/schemas/PlaybackProblem';
@@ -445,7 +445,7 @@ const servePlayback = (app: OpenAPIHono, context: AppContext): void => {
 
     return context.body(frame, 200, {
       'content-type': 'image/jpeg',
-      'cache-control': say('server.playback.publicMaxAge31536000Immutable'),
+      'cache-control': t('server.playback.publicMaxAge31536000Immutable'),
     });
   });
 

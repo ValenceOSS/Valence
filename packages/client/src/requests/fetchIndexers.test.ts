@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   addIndexer,
@@ -44,7 +44,7 @@ const AN_INDEXER = {
 
 const A_TEST = {
   isWorking: false,
-  problem: sayVerbatim('The indexer rejected the API key'),
+  problem: verbatimMessage('The indexer rejected the API key'),
   problemCode: null,
   capabilities: null,
   captcha: null,

@@ -1,7 +1,10 @@
 import type { StartedSession } from '@ValenceClient/playback/startPlaybackSession';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 
-const ALL_RIGHT = { code: 'ClientSupportsSource' as const, detail: sayVerbatim('It plays here') };
+const ALL_RIGHT = {
+  code: 'ClientSupportsSource' as const,
+  detail: verbatimMessage('It plays here'),
+};
 
 /**
  * A session the server started, to hand to whatever plays it in a test.

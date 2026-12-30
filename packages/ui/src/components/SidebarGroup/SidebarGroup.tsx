@@ -9,7 +9,7 @@ import { Link } from '@ValenceUI/Link';
 import { SlidingMark } from '@ValenceUI/SlidingMark';
 import { cn } from '@ValenceUI/cn';
 import { stillTransition, spring } from '@ValenceUI/animations/reveal';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { SidebarCount } from './components/SidebarCount/SidebarCount';
 import type { SidebarGroupProps } from './SidebarGroup.types';
 
@@ -185,7 +185,7 @@ const SidebarGroup = ({
                         item.count === undefined || item.count === 0 ? 'ms-auto' : '',
                       )}
                     >
-                      <Spinner size="xs" label={say('common.running')} />
+                      <Spinner size="xs" label={t('common.running')} />
                     </span>
                   )}
                 </>
@@ -193,7 +193,7 @@ const SidebarGroup = ({
               const named =
                 item.count === undefined || item.count === 0
                   ? item.label
-                  : say('ui.sidebarGroup.labelWaiting', {
+                  : t('ui.sidebarGroup.labelWaiting', {
                       label: item.label,
                       count: item.count.toString(),
                     });

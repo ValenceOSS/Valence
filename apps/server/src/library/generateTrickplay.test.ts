@@ -1,4 +1,4 @@
-import { sayAgain } from '@ValenceI18n/sayAgain';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { generateTrickplay } from './generateTrickplay';
 import type { TrickplayParams, TrickplayStore } from './generateTrickplay';
@@ -374,7 +374,7 @@ describe('generateTrickplay', () => {
       },
       transcoder,
       trickplay: PARAMS,
-      onProblem: (_path, reason) => problems.push(sayAgain(reason)),
+      onProblem: (_path, reason) => problems.push(translateMessage(reason)),
     });
 
     await vi.advanceTimersByTimeAsync(45 * 60 * 1_000);
@@ -415,7 +415,7 @@ describe('generateTrickplay', () => {
       },
       transcoder,
       trickplay: PARAMS,
-      onProblem: (_path, reason) => problems.push(sayAgain(reason)),
+      onProblem: (_path, reason) => problems.push(translateMessage(reason)),
     });
 
     await vi.advanceTimersByTimeAsync(20_000);
@@ -581,7 +581,7 @@ describe('generateTrickplay', () => {
       },
       transcoder,
       trickplay: PARAMS,
-      onProblem: (_path, reason) => problems.push(sayAgain(reason)),
+      onProblem: (_path, reason) => problems.push(translateMessage(reason)),
     });
 
     expect(drawn).toEqual(['/media/broken.mkv']);

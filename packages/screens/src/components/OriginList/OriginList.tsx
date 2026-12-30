@@ -8,7 +8,7 @@ import { TextField } from '@ValenceUI/TextField';
 import { Tooltip } from '@ValenceUI/Tooltip';
 import { revealTransition } from '@ValenceUI/animations/reveal';
 import { readOrigin } from '@ValenceCore/network/readOrigin';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { OriginListProps } from './OriginList.types';
 
 /**
@@ -42,7 +42,7 @@ const OriginList = ({
     const origin = readOrigin(typed);
 
     if (origin === null) {
-      setTypedProblem(say('screens.originList.eachOriginMustBeAFull'));
+      setTypedProblem(t('screens.originList.eachOriginMustBeAFull'));
 
       return;
     }
@@ -76,17 +76,15 @@ const OriginList = ({
 
                 {origin === browserOrigin ? (
                   <Badge size="sm" tone="quiet">
-                    {say('screens.originList.thisBrowser')}
+                    {t('screens.originList.thisBrowser')}
                   </Badge>
                 ) : null}
 
                 {configuredOrigins.includes(origin) ? (
-                  <Tooltip label={say('screens.originList.setByTheEnvironment')}>
+                  <Tooltip label={t('screens.originList.setByTheEnvironment')}>
                     <span className="flex size-6 shrink-0 items-center justify-center text-text-muted">
                       <Icon of={LockIcon} size={14} />
-                      <span className="sr-only">
-                        {say('screens.originList.setByTheEnvironment')}
-                      </span>
+                      <span className="sr-only">{t('screens.originList.setByTheEnvironment')}</span>
                     </span>
                   </Tooltip>
                 ) : (
@@ -94,7 +92,7 @@ const OriginList = ({
                     variant="ghost"
                     size="xs"
                     isIconOnly
-                    label={say('screens.originList.stopTrustingOrigin', { origin })}
+                    label={t('screens.originList.stopTrustingOrigin', { origin })}
                     disabled={isDisabled}
                     onClick={() => {
                       onOriginsChange(origins.filter((held) => held !== origin));
@@ -110,14 +108,14 @@ const OriginList = ({
 
         {shown.length === 0 ? (
           <li className="px-4 py-3 text-sm text-text-muted">
-            {say('screens.originList.enterAtLeastOneOrigin')}
+            {t('screens.originList.enterAtLeastOneOrigin')}
           </li>
         ) : null}
       </ul>
 
       {unused.length === 0 ? null : (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-text-muted">{say('screens.originList.suggested')}</span>
+          <span className="text-xs text-text-muted">{t('screens.originList.suggested')}</span>
 
           {unused.map((origin) => (
             <Button
@@ -146,7 +144,7 @@ const OriginList = ({
         }}
       >
         <TextField
-          label={say('screens.originList.addAnotherAddress')}
+          label={t('screens.originList.addAnotherAddress')}
           isLabelHidden
           type="url"
           value={typed}
@@ -154,7 +152,7 @@ const OriginList = ({
             setTyped(value);
             setTypedProblem(null);
           }}
-          placeholder={say('screens.originList.originExample')}
+          placeholder={t('screens.originList.originExample')}
           disabled={isDisabled}
           className="min-w-0 flex-1"
           descriptionPlacement="below"
@@ -163,7 +161,7 @@ const OriginList = ({
 
         <Button type="submit" variant="secondary" disabled={isDisabled || typed.trim() === ''}>
           <Icon of={PlusIcon} size={16} />
-          {say('common.add')}
+          {t('common.add')}
         </Button>
       </form>
     </div>

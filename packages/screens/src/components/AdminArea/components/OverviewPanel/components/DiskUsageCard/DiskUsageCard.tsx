@@ -5,24 +5,19 @@ import {
   Layers as LayersIcon,
 } from '@keyline-icons/react/fill';
 import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
-import { RefreshCw as RefreshIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { DotBar } from '@ValenceUI/DotBar';
-import { ScrollFade } from '@ValenceUI/ScrollFade';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
-import { Icon } from '@ValenceUI/Icon';
+import { ShareBar } from '@ValenceLabs/core/components/ShareBar/ShareBar';
 import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { measureStorage } from '@ValenceClient/admin/fetchAdmin';
 import { driveKeyOf } from '@ValenceScreens/components/AdminArea/driveKeyOf';
 import { libraryDisks } from '@ValenceScreens/components/AdminArea/libraryDisks';
 import { libraryDrives } from '@ValenceScreens/components/AdminArea/libraryDrives';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
 import { valenceOwnBytes } from '@ValenceScreens/components/AdminArea/valenceOwnBytes';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { diskShares } from './diskShares';
+
 import type { DiskShare } from './diskShares';
-import type { DiskUsageCardProps } from './DiskUsageCard.types';
+import type { DiskUsageCardProps, UsedShare } from './DiskUsageCard.types';
 
 const COLOURS = {
   movies: LIBRARY_KIND_NAMES.movies.colour,
@@ -32,8 +27,7 @@ const COLOURS = {
   books: LIBRARY_KIND_NAMES.books.colour,
   audiobooks: LIBRARY_KIND_NAMES.audiobooks.colour,
   valence: 'var(--color-text)',
-  else: 'var(--color-text-muted)',
-  free: 'var(--color-border)',
+  else: 'var(--color-muted)',
 } as const;
 
 const ICONS = {
@@ -45,7 +39,6 @@ const ICONS = {
   audiobooks: LIBRARY_KIND_NAMES.audiobooks.icon,
   valence: LayersIcon,
   else: FileIcon,
-  free: HardDriveIcon,
 } as const;
 
 /**
@@ -54,7 +47,7 @@ const ICONS = {
  * @param share - The share.
  * @returns Its key into the colours and icons.
  */
-const lookOf = (share: DiskShare): keyof typeof COLOURS =>
+const lookOf = (share: UsedShare): keyof typeof COLOURS =>
   share.is === 'library' ? (share.libraryKind ?? 'movies') : share.is;
 
 /**
@@ -62,7 +55,6 @@ const lookOf = (share: DiskShare): keyof typeof COLOURS =>
  * keeps, everything else and the room left, with a legend beneath it. The figure at the top is the
  * room left, beside how big the disk is. Pointing at a part of the bar or the legend lights it and
  * says more about it above the bar; the largest library is described until anything is pointed at.
- * The disks can be counted again.
  *
  * Where the libraries are spread over several disks, each can be chosen in turn, starting with the
  * one with the least room left, the datasets of a ZFS pool counting as the one disk they share.
@@ -88,10 +80,7 @@ const DiskUsageCard = ({
   bookPages,
   onOpenLibrary,
 }: DiskUsageCardProps) => {
-  const [pointed, setPointed] = useState<string | null>(null);
-  const [isCounting, setIsCounting] = useState(false);
   const [chosenDrive, setChosenDrive] = useState<string | null>(null);
-  const { containerRef, rect, follow, clear } = useSlidingHighlight();
   const drives = libraryDrives(
     disks,
     libraries.map((library) => library.path),
@@ -101,8 +90,8 @@ const DiskUsageCard = ({
 
   if (disk === null) {
     return (
-      <p className="py-8 text-center text-sm text-text-muted">
-        {say('screens.adminArea.overviewPanel.diskUsageCard.notMeasured')}
+      <p className="py-8 text-center text-sm text-muted">
+        {t('screens.adminArea.overviewPanel.diskUsageCard.notMeasured')}
       </p>
     );
   }
@@ -128,13 +117,11 @@ const DiskUsageCard = ({
     onDisk,
     isValencesDrive ? valenceOwnBytes(cache, artwork, bookPages) : null,
     {
-      valence: say('screens.adminArea.overviewPanel.diskUsageCard.valencesFiles'),
-      else: say('screens.adminArea.overviewPanel.diskUsageCard.everythingElse'),
-      free: say('screens.adminArea.overviewPanel.diskUsageCard.free'),
+      valence: t('screens.adminArea.overviewPanel.diskUsageCard.valencesFiles'),
+      else: t('screens.adminArea.overviewPanel.diskUsageCard.everythingElse'),
+      free: t('screens.adminArea.overviewPanel.diskUsageCard.free'),
     },
   );
-  const largest = shares.find((share) => share.is === 'library') ?? shares[0];
-  const shown = shares.find((share) => share.id === pointed) ?? largest;
   const percent = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 1 });
 
   /**
@@ -145,13 +132,13 @@ const DiskUsageCard = ({
    */
   const aboutOf = (share: DiskShare): string => {
     if (share.is === 'library') {
-      return say('screens.adminArea.overviewPanel.diskUsageCard.shareOfTheDisk', {
+      return t('screens.adminArea.overviewPanel.diskUsageCard.shareOfTheDisk', {
         share: percent.format(share.bytes / disk.totalBytes),
       });
     }
 
     if (share.is === 'valence') {
-      return say('screens.adminArea.overviewPanel.diskUsageCard.valenceKeeps', {
+      return t('screens.adminArea.overviewPanel.diskUsageCard.valenceKeeps', {
         previews: formatBytes(cache?.previews.bytes ?? 0),
         trickplay: formatBytes(cache?.trickplay.bytes ?? 0),
         sessions: formatBytes(cache?.sessions.bytes ?? 0),
@@ -160,155 +147,73 @@ const DiskUsageCard = ({
     }
 
     return share.is === 'else'
-      ? say('screens.adminArea.overviewPanel.diskUsageCard.elseIs')
-      : say('screens.adminArea.overviewPanel.diskUsageCard.roomLeft', { mount: disk.mountPoint });
+      ? t('screens.adminArea.overviewPanel.diskUsageCard.elseIs')
+      : t('screens.adminArea.overviewPanel.diskUsageCard.roomLeft', { mount: disk.mountPoint });
   };
 
   return (
     <div className="flex flex-col gap-5">
       {drives.length < 2 ? null : (
-        <SegmentedRow
-          label={say('screens.adminArea.overviewPanel.diskUsageCard.whichDrive')}
+        <ToggleGroup
+          label={t('screens.adminArea.overviewPanel.diskUsageCard.whichDrive')}
           size="sm"
-          items={drives.map((drive) => ({
-            id: driveKeyOf(disks, drive),
-            label: say('screens.adminArea.overviewPanel.diskUsageCard.driveFull', {
-              mount: drive.mountPoint,
-              share: percent.format(
-                drive.totalBytes === 0
-                  ? 0
-                  : (drive.totalBytes - drive.availableBytes) / drive.totalBytes,
-              ),
-            }),
-          }))}
           value={driveKeyOf(disks, disk)}
-          onSelect={(key) => {
+          onValueChange={(key) => {
             setChosenDrive(key);
-            setPointed(null);
           }}
           className="self-start"
-        />
+        >
+          {drives.map((drive) => (
+            <Toggle key={driveKeyOf(disks, drive)} value={driveKeyOf(disks, drive)}>
+              {t('screens.adminArea.overviewPanel.diskUsageCard.driveFull', {
+                mount: drive.mountPoint,
+                share: percent.format(
+                  drive.totalBytes === 0
+                    ? 0
+                    : (drive.totalBytes - drive.availableBytes) / drive.totalBytes,
+                ),
+              })}
+            </Toggle>
+          ))}
+        </ToggleGroup>
       )}
 
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex flex-col gap-2">
-          <p className="flex flex-wrap items-baseline gap-x-2">
-            <span className="text-4xl font-semibold tracking-tight tabular-nums text-text">
-              {formatBytes(disk.availableBytes)}
-            </span>
-            <span className="text-lg text-text-muted">
-              {say('screens.adminArea.overviewPanel.diskUsageCard.freeOfTheDrive', {
-                total: formatBytes(disk.totalBytes),
-              })}
-            </span>
-          </p>
-
-          {shown === undefined ? null : (
-            <p className="flex h-6 min-w-0 items-center gap-x-2 overflow-hidden text-sm">
-              <span className="inline-flex shrink-0" style={{ color: COLOURS[lookOf(shown)] }}>
-                <Icon of={ICONS[lookOf(shown)]} size={16} tone="inherit" />
-              </span>
-              <span className="shrink-0 font-medium text-text">{shown.label}</span>
-              <span className="shrink-0 tabular-nums text-text-muted">
-                {formatBytes(shown.bytes)}
-              </span>
-              <span className="min-w-0 truncate text-text-muted" title={aboutOf(shown)}>
-                {aboutOf(shown)}
-              </span>
-            </p>
-          )}
-        </div>
-
-        <Button
-          variant="ghost"
-          size="sm"
-          isLoading={isCounting}
-          onClick={() => {
-            setIsCounting(true);
-            void measureStorage().finally(() => {
-              setIsCounting(false);
-            });
-          }}
-        >
-          <Icon of={RefreshIcon} size={16} tone="inherit" />
-          {say('screens.adminArea.overviewPanel.diskUsageCard.rescan')}
-        </Button>
-      </div>
-
-      <DotBar
-        label={say('screens.adminArea.overviewPanel.diskUsageCard.howTheDiskIsUsed', {
+      <ShareBar
+        label={t('screens.adminArea.overviewPanel.diskUsageCard.howTheDiskIsUsed', {
           mount: disk.mountPoint,
         })}
-        litId={pointed ?? largest?.id ?? null}
-        onPoint={setPointed}
-        segments={shares.map((share) => ({
-          id: share.id,
-          share: share.bytes / disk.totalBytes,
-          colour: COLOURS[lookOf(share)],
-        }))}
+        parts={shares
+          .filter((share): share is UsedShare => share.is !== 'free')
+          .map((share) => ({
+            id: share.id,
+            label: share.label,
+            amount: share.bytes,
+            colour: COLOURS[lookOf(share)],
+            icon: ICONS[lookOf(share)],
+            about: aboutOf(share),
+            ...(share.is === 'library' && onOpenLibrary !== undefined
+              ? {
+                  onOpen: () => {
+                    onOpenLibrary(share.id);
+                  },
+                }
+              : {}),
+          }))}
+        total={disk.totalBytes}
+        restLabel={t('screens.adminArea.overviewPanel.diskUsageCard.free')}
+        restIcon={HardDriveIcon}
+        restAbout={t('screens.adminArea.overviewPanel.diskUsageCard.roomLeft', {
+          mount: disk.mountPoint,
+        })}
+        format={(amount) => formatBytes(amount)}
+        headline={{
+          value: formatBytes(disk.availableBytes),
+          caption: t('screens.adminArea.overviewPanel.diskUsageCard.freeOfTheDrive', {
+            total: formatBytes(disk.totalBytes),
+          }),
+        }}
+        columns={2}
       />
-
-      <ScrollFade
-        className="max-h-44 pe-1"
-        label={say('screens.adminArea.overviewPanel.diskUsageCard.howTheDiskIsUsed', {
-          mount: disk.mountPoint,
-        })}
-      >
-        <div
-          ref={containerRef}
-          onPointerMove={follow}
-          onPointerLeave={clear}
-          onFocusCapture={follow}
-          onBlurCapture={clear}
-          className="relative"
-        >
-          <HoverHighlight rect={rect} radius="nested" />
-
-          <ul className="relative grid grid-cols-1 gap-1 sm:grid-cols-2">
-            {shares.map((share) => (
-              <li key={share.id}>
-                <Button
-                  variant="bare"
-                  size="none"
-                  hasTooltip={false}
-                  data-highlight={share.id}
-                  className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-start outline-none focus-visible:focus-ring"
-                  onClick={() => {
-                    if (share.is === 'library') {
-                      onOpenLibrary?.(share.id);
-                    }
-                  }}
-                  onPointerEnter={() => {
-                    setPointed(share.id);
-                  }}
-                  onPointerLeave={() => {
-                    setPointed(null);
-                  }}
-                  onFocus={() => {
-                    setPointed(share.id);
-                  }}
-                  onBlur={() => {
-                    setPointed(null);
-                  }}
-                >
-                  <span className="flex min-w-0 items-center gap-2.5">
-                    <span
-                      className="inline-flex shrink-0"
-                      style={{ color: COLOURS[lookOf(share)] }}
-                    >
-                      <Icon of={ICONS[lookOf(share)]} size={16} tone="inherit" />
-                    </span>
-                    <span className="truncate text-text">{share.label}</span>
-                  </span>
-                  <span className="shrink-0 tabular-nums text-text-muted">
-                    {formatBytes(share.bytes)}
-                  </span>
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </ScrollFade>
     </div>
   );
 };

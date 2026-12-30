@@ -51,14 +51,14 @@ import { SoundPanel } from './components/SoundPanel/SoundPanel';
 import { shuffleModeOf } from '@ValenceClient/music/shuffleModeOf';
 import type { HWEvent } from 'react-native';
 import type { NowPlayingProps } from './NowPlaying.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const SHUFFLE_LABELS = {
-  off: say('common.shuffle'),
-  on: say('tv.nowPlaying.shuffleIsOn'),
-  smart: say('tv.nowPlaying.smartShuffleIsOn'),
+  off: t('common.shuffle'),
+  on: t('tv.nowPlaying.shuffleIsOn'),
+  smart: t('tv.nowPlaying.smartShuffleIsOn'),
 } as const;
 
 const NO_PICKS: readonly string[] = [];
@@ -299,7 +299,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
         <Animated.View style={[styles.back, { opacity: fade }]}>
           <Button
             ref={setBackButton}
-            label={say('common.back')}
+            label={t('common.back')}
             icon={ChevronLeft}
             variant="overlay"
             size="md"
@@ -360,8 +360,8 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
                     <Button
                       label={
                         isLiked
-                          ? say('common.unlikeTitle', { title: shown.title })
-                          : say('common.likeTitle', { title: shown.title })
+                          ? t('common.unlikeTitle', { title: shown.title })
+                          : t('common.likeTitle', { title: shown.title })
                       }
                       icon={isLiked ? Heart : HeartOutline}
                       variant="ghost"
@@ -386,7 +386,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               )}
               {state.remote === null ? null : (
                 <Text style={styles.remote}>
-                  {say('common.playingOnLabel', { label: state.remote.label })}
+                  {t('common.playingOnLabel', { label: state.remote.label })}
                 </Text>
               )}
             </Animated.View>
@@ -417,7 +417,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.back')}
+                label={t('common.back')}
                 icon={SkipBack}
                 variant="ghost"
                 isIconOnly
@@ -427,7 +427,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={isPlaying ? say('common.pause') : say('common.play')}
+                label={isPlaying ? t('common.pause') : t('common.play')}
                 icon={isPlaying ? Pause : Play}
                 variant="ghost"
                 size="xl"
@@ -439,7 +439,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.next')}
+                label={t('common.next')}
                 icon={SkipForward}
                 variant="ghost"
                 isIconOnly
@@ -451,10 +451,10 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
                 onFocus={awayFromTheEdges}
                 label={
                   repeat === 'one'
-                    ? say('tv.nowPlaying.repeatingThisSong')
+                    ? t('tv.nowPlaying.repeatingThisSong')
                     : repeat === 'all'
-                      ? say('tv.nowPlaying.repeating')
-                      : say('tv.nowPlaying.repeat')
+                      ? t('tv.nowPlaying.repeating')
+                      : t('tv.nowPlaying.repeat')
                 }
                 icon={repeat === 'one' ? Repeat1 : Repeat}
                 variant={repeat === 'off' ? 'ghost' : 'soft'}
@@ -468,9 +468,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               <Button
                 onFocus={awayFromTheEdges}
                 label={
-                  isBesideWords
-                    ? say('tv.nowPlaying.hideTheWords')
-                    : say('tv.nowPlaying.showTheWords')
+                  isBesideWords ? t('tv.nowPlaying.hideTheWords') : t('tv.nowPlaying.showTheWords')
                 }
                 icon={Mic}
                 variant={isBesideWords ? 'soft' : 'ghost'}
@@ -483,7 +481,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.upNext')}
+                label={t('common.upNext')}
                 icon={ListMusic}
                 variant="ghost"
                 size="md"
@@ -494,7 +492,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.playOnAnotherDevice')}
+                label={t('common.playOnAnotherDevice')}
                 icon={LaptopSmartphone}
                 variant={state.remote === null ? 'ghost' : 'soft'}
                 size="md"
@@ -505,7 +503,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               />
               <Button
                 onFocus={awayFromTheEdges}
-                label={say('common.quality')}
+                label={t('common.quality')}
                 icon={SlidersHorizontal}
                 variant="ghost"
                 size="md"
@@ -517,7 +515,7 @@ const NowPlaying = ({ onEmpty, onBack, watchParty }: NowPlayingProps) => {
               {watchParty === undefined || !mayJoinParties ? null : (
                 <Button
                   onFocus={awayFromTheEdges}
-                  label={say('common.listeningParty')}
+                  label={t('common.listeningParty')}
                   icon={Users}
                   variant={listening === null ? 'ghost' : 'soft'}
                   size="md"

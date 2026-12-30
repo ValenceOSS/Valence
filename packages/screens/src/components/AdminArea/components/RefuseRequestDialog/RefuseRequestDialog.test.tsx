@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -17,7 +17,7 @@ vi.mock('@ValenceClient/requests/fetchMediaRequests', () => ({
 const REFUSED = aMediaRequest({
   approval: 'refused',
   state: 'refused',
-  refusedBecause: sayVerbatim('No room'),
+  refusedBecause: verbatimMessage('No room'),
 });
 
 beforeEach(() => {

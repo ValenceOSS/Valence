@@ -4,6 +4,7 @@ import { TooltipFace } from '@ValenceLabs/core/components/Tooltip/components/Too
 import { tooltipPanelStyles } from '@ValenceLabs/core/components/Tooltip/tooltipPanelStyles';
 import { tooltipPositionerStyles } from '@ValenceLabs/core/components/Tooltip/tooltipPositionerStyles';
 import { tooltipStyles } from '@ValenceLabs/core/components/Tooltip/tooltipStyles';
+import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
 
 /** A tooltip pinned to a point inside an element rather than to a control, such as the reading under the pointer on a chart: our tooltip's chip for a word or two, or the popover's panel for several rows. */
 const TooltipAt = ({
@@ -15,6 +16,7 @@ const TooltipAt = ({
   side = 'top',
   offset = 12,
 }: TooltipAtProps) => {
+  const home = usePortalContainer();
   const within = at?.within;
   const x = at?.x ?? 0;
   const y = at?.y ?? 0;
@@ -26,7 +28,7 @@ const TooltipAt = ({
   };
   return (
     <BaseTooltip.Root open={at !== null} disableHoverablePopup>
-      <BaseTooltip.Portal>
+      <BaseTooltip.Portal container={home}>
         <BaseTooltip.Positioner
           className={tooltipPositionerStyles({ grouped: false })}
           anchor={anchor}

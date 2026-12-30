@@ -122,7 +122,7 @@ jobs:
               echo 'expo=false' >> "$GITHUB_OUTPUT"
             fi
 
-            if echo "$changed" | grep -qE '^(apps/kodi/|packages/i18n/strings-|\.github/workflows/ci\.yml$)'; then
+            if echo "$changed" | grep -qE '^(apps/kodi/|packages/i18n/src/locales/|\.github/workflows/ci\.yml$)'; then
               echo 'kodi=true' >> "$GITHUB_OUTPUT"
             else
               echo 'kodi=false' >> "$GITHUB_OUTPUT"

@@ -2,15 +2,15 @@ import { PanelCardChoice } from '@ValenceScreens/components/PanelCardChoice/Pane
 import { RESOURCE_SAMPLE_RANGES } from '@ValenceContracts/schemas/ResourceSample';
 import type { PanelCardChoiceOption } from '@ValenceScreens/components/PanelCardChoice/PanelCardChoice.types';
 import type { LoadRange, LoadRangeToggleProps } from './LoadRangeToggle.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const VALID_RANGES: readonly LoadRange[] = ['minute', ...RESOURCE_SAMPLE_RANGES];
 
 const RANGE_NAMES: Readonly<Record<LoadRange, string>> = {
-  minute: say('screens.overviewPanel.loadRangeToggle.lastMinute'),
-  '24h': say('client.admin.logRanges.last24Hours'),
-  '3d': say('screens.overviewPanel.loadRangeToggle.last3Days'),
-  '7d': say('client.admin.logRanges.last7Days'),
+  minute: t('screens.overviewPanel.loadRangeToggle.lastMinute'),
+  '24h': t('client.admin.logRanges.last24Hours'),
+  '3d': t('screens.overviewPanel.loadRangeToggle.last3Days'),
+  '7d': t('client.admin.logRanges.last7Days'),
 };
 
 const OPTIONS: PanelCardChoiceOption[] = VALID_RANGES.map((range) => ({
@@ -37,7 +37,7 @@ const isLoadRange = (value: string): value is LoadRange =>
  */
 const LoadRangeToggle = ({ value, onChange }: LoadRangeToggleProps) => (
   <PanelCardChoice
-    label={say('screens.overviewPanel.loadRangeToggle.howFarBackToShowThe')}
+    label={t('screens.overviewPanel.loadRangeToggle.howFarBackToShowThe')}
     options={OPTIONS}
     value={value}
     onSelect={(id) => {

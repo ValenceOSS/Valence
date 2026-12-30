@@ -304,19 +304,25 @@ const props = {
 };
 
 /**
- * Opens one of the card's choices and takes the one named.
+ * Opens the library menu at the head of the titles and chooses a library from it.
  *
- * @param user - Who is pressing.
- * @param menu - What the choice is for.
- * @param choice - Which to take.
+ * @param user - Who is choosing.
+ * @param choice - The library's name.
  */
-const chooseFrom = async (
-  user: ReturnType<typeof userEvent.setup>,
-  menu: string,
-  choice: string,
-) => {
-  await user.click(screen.getByRole('button', { name: menu }));
-  await user.click(await screen.findByRole('menuitemradio', { name: choice }));
+const chooseLibrary = async (user: ReturnType<typeof userEvent.setup>, choice: string) => {
+  await user.click(screen.getByRole('button', { name: 'Which library' }));
+  await user.click(await screen.findByRole('menuitem', { name: choice }));
+};
+
+/**
+ * Opens the menu of which titles to list and chooses one from it.
+ *
+ * @param user - Who is choosing.
+ * @param choice - The choice, with its count.
+ */
+const chooseTitles = async (user: ReturnType<typeof userEvent.setup>, choice: string) => {
+  await user.click(screen.getByRole('button', { name: 'Which titles' }));
+  await user.click(await screen.findByRole('menuitem', { name: choice }));
 };
 
 /**
@@ -359,8 +365,10 @@ describe('MediaPanel', () => {
 
     rerender(<MediaPanel {...props} view="folders" onView={onView} />);
 
-    expect(screen.getByLabelText('Search files and folders')).toBeInTheDocument();
-    expect(screen.queryByLabelText('Find a series or film')).not.toBeInTheDocument();
+    expect(screen.getByRole('searchbox', { name: 'Search this folder' })).toBeInTheDocument();
+    expect(
+      screen.queryByRole('searchbox', { name: 'Find a series or film' }),
+    ).not.toBeInTheDocument();
   });
 
   it('narrows to what was searched for', async () => {
@@ -405,7 +413,7 @@ describe('MediaPanel', () => {
     await loaded();
 
     await user.click(screen.getByRole('button', { name: /Actions for/ }));
-    await user.click(screen.getByRole('menuitem', { name: /Wrong match/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Wrong match/ }));
 
     expect(onCorrect).toHaveBeenCalledWith(item());
   });
@@ -421,7 +429,7 @@ describe('MediaPanel', () => {
     await loaded();
 
     await user.click(screen.getByRole('button', { name: /Actions for/ }));
-    await user.click(screen.getByRole('menuitem', { name: /Choose artwork/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Choose artwork/ }));
 
     expect(onChooseArtwork).toHaveBeenCalledWith(
       expect.objectContaining({ mediaId: item().id, isSeries: false }),
@@ -453,7 +461,7 @@ describe('MediaPanel', () => {
     await loaded();
 
     await user.click(screen.getByRole('button', { name: /Actions for/ }));
-    await user.click(screen.getByRole('menuitem', { name: 'Choose the preview frame' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Choose the preview frame' }));
 
     expect(onChooseMoment).toHaveBeenCalledWith(item());
   });
@@ -487,7 +495,7 @@ describe('MediaPanel', () => {
     await loaded();
 
     await user.click(screen.getByRole('button', { name: /Actions for/ }));
-    await user.click(screen.getByRole('menuitem', { name: /Rebuild previews/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Rebuild previews/ }));
     await user.click(await screen.findByRole('button', { name: 'Rebuild previews' }));
 
     expect(onRebuildArtefacts).toHaveBeenCalledWith(expect.objectContaining({ id: 'item-1' }));
@@ -504,11 +512,12 @@ describe('MediaPanel', () => {
     await loaded();
 
     await user.click(screen.getByRole('button', { name: /Actions for/ }));
-    await user.click(screen.getByRole('menuitem', { name: /Rebuild previews/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Rebuild previews/ }));
 
     expect(onRebuildArtefacts).not.toHaveBeenCalled();
-    expect(await screen.findByRole('button', { name: 'Rebuild previews' })).toHaveClass(
-      'bg-danger',
+    expect(await screen.findByRole('button', { name: 'Rebuild previews' })).toHaveAttribute(
+      'data-variant',
+      'error',
     );
 
     await user.click(screen.getByRole('button', { name: 'Cancel' }));
@@ -526,7 +535,7 @@ describe('MediaPanel', () => {
     await loaded();
 
     await user.click(screen.getByRole('button', { name: /Actions for/ }));
-    await user.click(screen.getByRole('menuitem', { name: /Rebuild previews/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Rebuild previews/ }));
     await user.click(await screen.findByRole('button', { name: 'Rebuild previews' }));
     await user.click(screen.getByRole('button', { name: /Actions for/ }));
 
@@ -549,7 +558,7 @@ describe('MediaPanel', () => {
     await loaded();
 
     await user.click(screen.getByRole('button', { name: /Actions for/ }));
-    await user.click(screen.getByRole('menuitem', { name: /Rebuild previews/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Rebuild previews/ }));
     await user.click(await screen.findByRole('button', { name: 'Rebuild previews' }));
     await user.click(screen.getByRole('button', { name: /Actions for/ }));
 
@@ -581,7 +590,7 @@ describe('MediaPanel', () => {
     await loaded();
 
     await user.click(screen.getByRole('button', { name: /Actions for/ }));
-    await user.click(screen.getByRole('menuitem', { name: /Delete file/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Delete file/ }));
     await user.click(await screen.findByRole('button', { name: 'Delete file' }));
 
     await vi.waitFor(
@@ -605,7 +614,7 @@ describe('MediaPanel', () => {
     expect(screen.getByText('Parasite')).toBeInTheDocument();
     expect(screen.queryByText('From')).not.toBeInTheDocument();
 
-    await chooseFrom(user, 'Which library', 'Shows');
+    await chooseLibrary(user, 'Shows');
 
     expect(await screen.findByText('From')).toBeInTheDocument();
     expect(screen.queryByText('Parasite')).not.toBeInTheDocument();
@@ -622,9 +631,7 @@ describe('MediaPanel', () => {
 
     await user.click(screen.getByRole('button', { name: 'Which library' }));
 
-    expect(
-      await screen.findByRole('menuitemradio', { name: 'Shows (1 to fix)' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('menuitem', { name: 'Shows (1 to fix)' })).toBeInTheDocument();
   });
 
   it('lists a video a scan could not add, marked as not in the library, and opens its folder', async () => {
@@ -659,13 +666,14 @@ describe('MediaPanel', () => {
 
     await loaded();
 
-    expect(await screen.findByRole('button', { name: 'Unreadable 1' })).toBeInTheDocument();
+    await user.click(await screen.findByRole('button', { name: 'Which titles' }));
 
+    expect(await screen.findByRole('menuitem', { name: 'Unreadable 1' })).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
     await user.click(screen.getByRole('button', { name: 'Which library' }));
 
-    expect(
-      await screen.findByRole('menuitemradio', { name: 'Films (1 to fix)' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('menuitem', { name: 'Films (1 to fix)' })).toBeInTheDocument();
   });
 
   it('lists a series once, sized by all its episodes rather than one', async () => {
@@ -677,7 +685,7 @@ describe('MediaPanel', () => {
 
     await loaded();
 
-    await chooseFrom(user, 'Which library', 'Shows');
+    await chooseLibrary(user, 'Shows');
 
     const row = await screen.findByRole('row', { name: /From/ });
 
@@ -699,7 +707,7 @@ describe('MediaPanel', () => {
 
     await loaded();
 
-    await chooseFrom(user, 'Which library', 'Shows');
+    await chooseLibrary(user, 'Shows');
     await user.click(await screen.findByRole('button', { name: 'Show the episodes of From' }));
 
     const seasonOne = screen.getByRole('row', { name: /Season 1/ });
@@ -734,7 +742,7 @@ describe('MediaPanel', () => {
 
     await loaded();
 
-    await chooseFrom(user, 'Which library', 'Shows');
+    await chooseLibrary(user, 'Shows');
     await user.click(await screen.findByRole('button', { name: 'Show the episodes of From' }));
 
     expect(screen.getByRole('row', { name: /Pilot/ })).toHaveAttribute('data-depth', '1');
@@ -757,10 +765,10 @@ describe('MediaPanel', () => {
 
     await loaded();
 
-    await chooseFrom(user, 'Which library', 'Shows');
+    await chooseLibrary(user, 'Shows');
     await user.click(await screen.findByRole('button', { name: 'Show the episodes of From' }));
     await user.click(screen.getByRole('button', { name: 'Actions for Pilot' }));
-    await user.click(screen.getByRole('menuitem', { name: /Delete file/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Delete file/ }));
     await user.click(await screen.findByRole('button', { name: 'Delete file' }));
 
     expect(onDelete).toHaveBeenCalledWith(expect.objectContaining({ id: 'e1' }), false);
@@ -776,9 +784,9 @@ describe('MediaPanel', () => {
 
     await loaded();
 
-    await chooseFrom(user, 'Which library', 'Shows');
+    await chooseLibrary(user, 'Shows');
     await user.click(await screen.findByRole('button', { name: 'Actions for From' }));
-    await user.click(screen.getByRole('menuitem', { name: /Delete series/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Delete series/ }));
 
     expect(await screen.findByText('Delete every episode of From?')).toBeInTheDocument();
     expect(onDelete).not.toHaveBeenCalled();
@@ -809,7 +817,7 @@ describe('MediaPanel', () => {
 
     await loaded();
 
-    await chooseFrom(user, 'Which library', 'Shows');
+    await chooseLibrary(user, 'Shows');
     await user.click(await screen.findByRole('button', { name: 'Actions for From' }));
 
     expect(screen.queryByRole('menuitem', { name: /Delete series/ })).not.toBeInTheDocument();
@@ -831,9 +839,9 @@ describe('MediaPanel', () => {
 
     await loaded();
 
-    await chooseFrom(user, 'Which library', 'Shows');
+    await chooseLibrary(user, 'Shows');
     await user.click(await screen.findByRole('button', { name: 'Actions for From' }));
-    await user.click(screen.getByRole('menuitem', { name: /Re-encode every episode/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Re-encode every episode/ }));
 
     expect(onReencode).toHaveBeenCalledWith([
       expect.objectContaining({ id: 'e1' }),
@@ -852,7 +860,7 @@ describe('MediaPanel', () => {
     await loaded();
 
     await user.click(screen.getByRole('button', { name: /Actions for/ }));
-    await user.click(screen.getByRole('menuitem', { name: 'Saved copies' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Saved copies' }));
 
     expect(onShowCopies).toHaveBeenCalledWith(
       expect.objectContaining({ id: item().id }),
@@ -885,7 +893,7 @@ describe('MediaPanel', () => {
 
     expect(screen.getByText('Unmatched')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Unmatched 2' }));
+    await chooseTitles(user, 'Unmatched 2');
 
     expect(screen.queryByText('Parasite')).not.toBeInTheDocument();
     expect(screen.getByText('Heat')).toBeInTheDocument();
@@ -968,7 +976,7 @@ describe('MediaPanel', () => {
     expect(screen.getByTitle('Parasite (2019)/Parasite.mkv')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Actions for Parasite' }));
-    await user.click(screen.getByRole('menuitem', { name: 'Show in Folders' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Show in Folders' }));
 
     expect(onOpenFolder).toHaveBeenCalledWith('/media/films/Parasite (2019)');
   });
@@ -989,7 +997,7 @@ describe('MediaPanel', () => {
     await loaded();
 
     await user.click(screen.getByRole('button', { name: /Actions for/ }));
-    await user.click(screen.getByRole('menuitem', { name: 'Exclude from library' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Exclude from library' }));
 
     expect(await screen.findByText('Exclude Parasite?')).toBeInTheDocument();
     expect(screen.getByText('Parasite (2019)/Parasite.mkv')).toBeInTheDocument();
@@ -1019,9 +1027,9 @@ describe('MediaPanel', () => {
 
     await loaded();
 
-    await chooseFrom(user, 'Which library', 'Shows');
+    await chooseLibrary(user, 'Shows');
     await user.click(await screen.findByRole('button', { name: 'Actions for From' }));
-    await user.click(screen.getByRole('menuitem', { name: 'Exclude from library' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Exclude from library' }));
 
     expect(await screen.findByText('Exclude From?')).toBeInTheDocument();
     expect(screen.getByText(/this folder and everything in it/)).toBeInTheDocument();
@@ -1066,14 +1074,14 @@ describe('MediaPanel', () => {
 
     await loaded();
 
-    await chooseFrom(user, 'Which library', 'Shows');
+    await chooseLibrary(user, 'Shows');
 
     expect(await screen.findByTitle('From')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Show the episodes of From' }));
     await user.click(screen.getByRole('button', { name: 'Show the episodes in Season 2' }));
     await user.click(screen.getByRole('button', { name: 'Actions for Return' }));
-    await user.click(screen.getByRole('menuitem', { name: 'Show in Folders' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Show in Folders' }));
 
     expect(onOpenFolder).toHaveBeenCalledWith('/media/shows/From/Season 2');
   });
@@ -1114,15 +1122,19 @@ describe('MediaPanel', () => {
 
     await loaded();
 
-    await chooseFrom(user, 'Which library', 'Music');
+    await chooseLibrary(user, 'Music');
 
     expect(await screen.findByText('Blue')).toBeInTheDocument();
     expect(screen.getByText('Joni Mitchell · 10 tracks · 36:00')).toBeInTheDocument();
 
-    expect(screen.getByRole('button', { name: 'No cover 1' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Which titles' }));
+
+    expect(await screen.findByRole('menuitem', { name: 'No cover 1' })).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
 
     await user.click(screen.getByRole('button', { name: 'Actions for Blue' }));
-    await user.click(screen.getByRole('menuitem', { name: /Wrong match/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Wrong match/ }));
 
     expect(onCorrectAlbum).toHaveBeenCalledWith(blue);
     expect(screen.getByText('Joni Mitchell/Blue')).toBeInTheDocument();
@@ -1162,7 +1174,7 @@ describe('MediaPanel', () => {
 
     await loaded();
 
-    await chooseFrom(user, 'Which library', 'Books');
+    await chooseLibrary(user, 'Books');
 
     expect(await screen.findByText('Dune')).toBeInTheDocument();
     expect(screen.getByText('Frank Herbert · 48 chapters')).toBeInTheDocument();
@@ -1216,13 +1228,11 @@ describe('MediaPanel', () => {
     );
 
     await loaded();
-    await chooseFrom(user, 'Which library', 'Books');
+    await chooseLibrary(user, 'Books');
 
-    const tabs = screen
-      .getAllByRole('button', {
-        name: /^(All titles|Matched|Needs a look|Unmatched|No cover|Unreadable) \d+$/u,
-      })
-      .map((tab) => tab.textContent);
+    await user.click(screen.getByRole('button', { name: 'Which titles' }));
+
+    const tabs = (await screen.findAllByRole('menuitem')).map((tab) => tab.textContent);
 
     expect(tabs).toEqual([
       'All titles 3',
@@ -1233,7 +1243,7 @@ describe('MediaPanel', () => {
       'Unreadable 0',
     ]);
 
-    await user.click(screen.getByRole('button', { name: 'Needs a look 1' }));
+    await user.click(screen.getByRole('menuitem', { name: 'Needs a look 1' }));
 
     expect(screen.getByText('Unsure')).toBeInTheDocument();
     expect(screen.queryByText('Heard')).not.toBeInTheDocument();
@@ -1284,7 +1294,7 @@ describe('MediaPanel', () => {
     expect(screen.getByRole('row', { name: /Original/ })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Actions for Extended Cut' }));
-    await user.click(screen.getByRole('menuitem', { name: /Delete file/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Delete file/ }));
     await user.click(await screen.findByRole('button', { name: 'Delete file' }));
 
     expect(onDelete).toHaveBeenCalledWith(expect.objectContaining({ id: 'item-2' }), false);
@@ -1303,7 +1313,7 @@ describe('MediaPanel', () => {
 
     await loaded();
 
-    await chooseFrom(user, 'Which library', 'Shows');
+    await chooseLibrary(user, 'Shows');
     await user.click(await screen.findByRole('button', { name: 'Show the episodes of From' }));
 
     expect(screen.getAllByRole('row', { name: /Pilot/ })).toHaveLength(1);
@@ -1390,7 +1400,7 @@ describe('MediaPanel', () => {
     await user.click(screen.getByRole('button', { name: 'More' }));
     await user.click(await screen.findByRole('menuitem', { name: 'Delete' }));
 
-    const asking = await screen.findByRole('dialog');
+    const asking = await screen.findByRole('alertdialog');
 
     expect(within(asking).getByText('Delete 2 files?')).toBeInTheDocument();
 
@@ -1430,7 +1440,7 @@ describe('MediaPanel', () => {
 
     await user.click(screen.getByRole('button', { name: 'Parasite' }));
     await user.click(screen.getByRole('button', { name: 'Actions for Parasite' }));
-    await user.click(screen.getByRole('menuitem', { name: 'Open' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Open' }));
 
     expect(onOpenTitle).toHaveBeenNthCalledWith(1, 'item-1', NOWHERE);
     expect(onOpenTitle).toHaveBeenNthCalledWith(2, 'item-1', NOWHERE);
@@ -1491,7 +1501,7 @@ describe('MediaPanel', () => {
     );
     await user.click(await screen.findByRole('menuitem', { name: /Delete/ }));
 
-    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    expect(await screen.findByRole('alertdialog')).toBeInTheDocument();
   });
 
   it('forgets the titles chosen once the library, search or filter changes', async () => {

@@ -71,7 +71,7 @@ import { whichCopyToPlay } from '@ValenceClient/linking/whichCopyToPlay';
 import type { ShareSubject } from '@ValenceClient/sharing/newShareFor.types';
 import type { ATitleProps } from './ATitle.types';
 import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ALikeThisShelf } from '@ValenceMobile/components/ALikeThisShelf/ALikeThisShelf';
 import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
@@ -191,7 +191,7 @@ const ATitle = ({
   if (title === undefined || title === null) {
     return (
       <Screen centres onBack={onBack}>
-        <Words tone="danger">{say('common.thatTitleCouldNotBeRead')}</Words>
+        <Words tone="danger">{t('common.thatTitleCouldNotBeRead')}</Words>
       </Screen>
     );
   }
@@ -243,7 +243,7 @@ const ATitle = ({
       : [
           {
             id: 'trailer',
-            label: say('common.trailer'),
+            label: t('common.trailer'),
             symbol: 'play.rectangle' as const,
             onChoose: () => {
               if (trailer !== null) {
@@ -263,7 +263,7 @@ const ATitle = ({
       : [
           {
             id: 'together',
-            label: say('screens.mediaDetailDialog.watchTogether'),
+            label: t('screens.mediaDetailDialog.watchTogether'),
             symbol: 'person.2' as const,
             onChoose: () => {
               onStartParty(playing, carryOnAt ?? 0);
@@ -275,7 +275,7 @@ const ATitle = ({
       : [
           {
             id: 'collection',
-            label: say('common.addToACollection'),
+            label: t('common.addToACollection'),
             symbol: 'rectangle.stack.badge.plus' as const,
             onChoose: () => {
               setCollecting(
@@ -288,7 +288,7 @@ const ATitle = ({
       ? [
           {
             id: 'hide',
-            label: say('common.hide'),
+            label: t('common.hide'),
             symbol: 'eye.slash' as const,
             startsAGroup: true,
             onChoose: () => {
@@ -360,8 +360,8 @@ const ATitle = ({
             <APlayButton
               says={
                 carryOnAt === null
-                  ? say('common.play')
-                  : say('phone.aTitle.resumeFromCarryOnAt', { carryOnAt: howLongItRuns(carryOnAt) })
+                  ? t('common.play')
+                  : t('phone.aTitle.resumeFromCarryOnAt', { carryOnAt: howLongItRuns(carryOnAt) })
               }
               watched={carryOnAt === null || runs === 0 ? null : carryOnAt / runs}
               onPress={() => {
@@ -385,8 +385,8 @@ const ATitle = ({
             {programme === null ? null : (
               <AWideButton
                 icon={ListVideoFilled}
-                says={say('phone.aTitle.allEpisodes')}
-                label={say('phone.aTitle.allEpisodesOfTitle', { title: programme.title })}
+                says={t('phone.aTitle.allEpisodes')}
+                label={t('phone.aTitle.allEpisodesOfTitle', { title: programme.title })}
                 onPress={() => {
                   onLookAtShow(programme.libraryId, programme.id);
                 }}
@@ -400,7 +400,7 @@ const ATitle = ({
             <ARoundAction
               icon={isKept ? HeartFilled : Heart}
               ink={isKept ? colours.danger : colours.text}
-              says={say('phone.aTitle.favourite')}
+              says={t('phone.aTitle.favourite')}
               isChosen={isKept}
               onPress={() => {
                 favourites.toggle(mediaId);
@@ -409,7 +409,7 @@ const ATitle = ({
 
             <ARoundAction
               icon={isWatched ? CircleCheckFilled : CircleCheck}
-              says={say('common.watched')}
+              says={t('common.watched')}
               isChosen={isWatched}
               onPress={() => {
                 void markWatchedInPlace(cache, [title], !isWatched).catch(() => null);
@@ -422,14 +422,14 @@ const ATitle = ({
                 says={
                   held === null
                     ? preparing === null
-                      ? say('common.download')
-                      : say('phone.aTitle.preparingPercent', {
+                      ? t('common.download')
+                      : t('phone.aTitle.preparingPercent', {
                           percent: Math.round(preparing.progress * 100).toString(),
                         })
                     : held.state === 'here'
-                      ? say('common.downloaded')
+                      ? t('common.downloaded')
                       : held.ofBytes === null || held.ofBytes === 0
-                        ? say('common.downloading')
+                        ? t('common.downloading')
                         : `${Math.round((held.bytes / held.ofBytes) * 100).toString()}%`
                 }
                 isDisabled={held !== null || preparing !== null}
@@ -446,7 +446,7 @@ const ATitle = ({
             {mayShare ? (
               <ARoundAction
                 icon={Share}
-                says={say('common.share')}
+                says={t('common.share')}
                 onPress={() => {
                   setSharing({
                     kind: 'item',
@@ -462,8 +462,8 @@ const ATitle = ({
             ) : null}
 
             {more.length === 0 ? null : (
-              <AMenu label={say('common.more')} title={title.title} items={more}>
-                <ARoundAction icon={MoreHorizontal} says={say('common.more')} />
+              <AMenu label={t('common.more')} title={title.title} items={more}>
+                <ARoundAction icon={MoreHorizontal} says={t('common.more')} />
               </AMenu>
             )}
           </View>
@@ -509,12 +509,12 @@ const ATitle = ({
         {isKids || (details.length === 0 && versions.length === 0) ? null : (
           <ACardPart>
             <View style={styles.details}>
-              <Words size="heading">{say('common.details')}</Words>
+              <Words size="heading">{t('common.details')}</Words>
               <AGroup>
                 {versions.length === 0 ? null : (
                   <AMenu
-                    label={say('common.whichVersionToPlay')}
-                    title={say('common.whichVersionToPlay')}
+                    label={t('common.whichVersionToPlay')}
+                    title={t('common.whichVersionToPlay')}
                     items={offered.map((one) => ({
                       id: one.id,
                       label: one.label,
@@ -525,9 +525,9 @@ const ATitle = ({
                     }))}
                   >
                     <ADetailRow
-                      label={say('phone.aTitle.version')}
+                      label={t('phone.aTitle.version')}
                       value={
-                        offered.find((one) => one.id === playing)?.label ?? say('common.original')
+                        offered.find((one) => one.id === playing)?.label ?? t('common.original')
                       }
                       icon={ChevronsUpDown}
                     />
@@ -558,7 +558,7 @@ const ATitle = ({
 
         {extras.length === 0 ? null : (
           <ACardPart>
-            <AShelf title={say('common.extras')}>
+            <AShelf title={t('common.extras')}>
               {extras.map((extra) => (
                 <Button
                   key={extra.id}

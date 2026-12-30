@@ -14,7 +14,7 @@ import { Screen } from '@ValenceMobile/components/Screen/Screen';
 import { APinEntry } from '@ValenceMobile/components/APinEntry/APinEntry';
 import { Words } from '@ValenceMobile/components/Words/Words';
 import type { ScreenTimeIsUpProps } from './ScreenTimeIsUp.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FACE = 112;
 
@@ -45,8 +45,8 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
   const isBedtime = standing.state === 'bedtime';
   const title =
     watcher === null
-      ? say('phone.theScreenTime.addTime')
-      : say('phone.theScreenTime.addTimeForName', { name: watcher.name });
+      ? t('phone.theScreenTime.addTime')
+      : t('phone.theScreenTime.addTimeForName', { name: watcher.name });
 
   const stopAsking = () => {
     setIsAsking(false);
@@ -75,22 +75,22 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
           <View style={styles.said}>
             <Words size="display" isCentred>
               {isBedtime
-                ? say('screens.screenTime.itIsBedtime')
-                : say('screens.screenTime.thatIsItForToday')}
+                ? t('screens.screenTime.itIsBedtime')
+                : t('screens.screenTime.thatIsItForToday')}
             </Words>
 
             <Words tone="muted" isCentred>
               {isBedtime && standing.bedtime !== null
-                ? say('screens.screenTime.bedtimeEndsAtTime', {
+                ? t('screens.screenTime.bedtimeEndsAtTime', {
                     time: clockTimeOf(standing.bedtime.until),
                   })
-                : say('screens.screenTime.screenTimeStartsAgainTomorrow')}
+                : t('screens.screenTime.screenTimeStartsAgainTomorrow')}
             </Words>
           </View>
 
           <View style={styles.ways}>
             <Button tone="bold" onPress={onSwitchProfile}>
-              {say('screens.appShell.switchProfile')}
+              {t('screens.appShell.switchProfile')}
             </Button>
 
             {standing.mayAskForMore ? (
@@ -102,7 +102,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
                   setIsAsking(true);
                 }}
               >
-                {say('phone.theScreenTime.addTime')}
+                {t('phone.theScreenTime.addTime')}
               </Button>
             ) : null}
           </View>
@@ -112,7 +112,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
       <ABottomSheet isOpen={isAsking} label={title} title={title} onClose={stopAsking}>
         <View style={styles.asking}>
           <Words tone="muted" isCentred>
-            {say('screens.screenTime.theOwnerCanGiveMoreTime')}
+            {t('screens.screenTime.theOwnerCanGiveMoreTime')}
           </Words>
 
           <ADurationWheels
@@ -122,7 +122,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
           />
 
           <APinEntry
-            label={say('screens.screenTime.ownersPin')}
+            label={t('screens.screenTime.ownersPin')}
             value={giving.pin}
             onValueChange={giving.typePin}
             onFull={(pin) => {

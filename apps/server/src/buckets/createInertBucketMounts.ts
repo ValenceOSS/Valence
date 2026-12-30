@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { BucketMounts } from './BucketMounts';
 
 /**
@@ -15,7 +15,7 @@ const createInertBucketMounts = (root = '/buckets'): BucketMounts => ({
   stateOf: () => ({ state: 'unavailable' }),
   pathOf: (id) => join(root, id),
   test: () =>
-    Promise.resolve({ kind: 'refused', reason: say('server.buckets.bucketsCannotBeMountedHere') }),
+    Promise.resolve({ kind: 'refused', reason: t('server.buckets.bucketsCannotBeMountedHere') }),
 });
 
 export { createInertBucketMounts };

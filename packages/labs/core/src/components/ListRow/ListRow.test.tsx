@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { describe, expect, it } from 'vitest';
 import { ListRow } from './ListRow';
 
@@ -29,5 +30,25 @@ describe('ListRow', () => {
     );
     expect(container.firstElementChild?.className).not.toContain('flex-wrap');
     expect(screen.getByRole('group').className).not.toContain('justify-stretch');
+  });
+
+  it('sets what says more about it beside its title, outside the name its controls take', () => {
+    render(
+      <ListRow title="Language" info={<span>i</span>}>
+        <button type="button">English</button>
+      </ListRow>,
+    );
+    expect(screen.getByText('Language').nextElementSibling).toHaveTextContent('i');
+    expect(screen.getByRole('group', { name: 'Language' })).toBeInTheDocument();
+  });
+
+  it('stands a small control answering it level with the rest of the row', () => {
+    render(
+      <ListRow title="Keep prepared downloads">
+        <Button size="sm">Choose</Button>
+      </ListRow>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Choose' })).toHaveAttribute('data-size', 'md');
   });
 });

@@ -15,7 +15,7 @@ import type {
   Share,
   ShareEnding,
 } from '@ValenceContracts/schemas/Share';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const OpenedShareSchema = z.object({
   kind: z.enum(['item', 'series', 'book']),
@@ -130,7 +130,7 @@ const openShare = async (token: string): Promise<ShareOutcome> => {
 
       return {
         kind: 'gone',
-        reason: said.success ? said.data.error : say('common.thisLinkNoLongerWorks'),
+        reason: said.success ? said.data.error : t('common.thisLinkNoLongerWorks'),
         ended: said.success ? said.data.ended : 'withdrawn',
       };
     }

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { AnimeAudioPolicySchema } from './AnimeAudioPolicy';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import {
   MusicQualitySchema,
   ParsedReleaseSchema,
@@ -248,8 +248,8 @@ const JudgementSchema = z.object({
   score: z.number(),
   isRejected: z.boolean(),
   isInAnotherLanguage: z.boolean().optional(),
-  rejections: z.array(SaidSchema),
-  reasons: z.array(SaidSchema),
+  rejections: z.array(MessageSchema),
+  reasons: z.array(MessageSchema),
   holds: z
     .array(z.object({ season: z.number().int().nonnegative(), episode: z.number().int() }))
     .max(5000)

@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { mkdir, mkdtemp, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -266,7 +266,7 @@ describe('fileDownload', () => {
 
         return found.resolution === '2160p'
           ? null
-          : sayVerbatim('It’s 1080p, which this profile doesn’t allow');
+          : verbatimMessage('It’s 1080p, which this profile doesn’t allow');
       },
     );
 
@@ -292,7 +292,7 @@ describe('fileDownload', () => {
       release,
       true,
       () => Promise.resolve(null),
-      () => sayVerbatim('It is not what was asked for'),
+      () => verbatimMessage('It is not what was asked for'),
     );
 
     expect(refused.has('film')).toBe(true);
@@ -317,7 +317,7 @@ describe('fileDownload', () => {
           video: { codec: 'hevc', width: 3840, height: 1608 },
           audioStreams: [],
         }),
-      (found) => (found.resolution === '2160p' ? null : sayVerbatim('It is not 4K')),
+      (found) => (found.resolution === '2160p' ? null : verbatimMessage('It is not 4K')),
     );
 
     expect(refused.size).toBe(0);

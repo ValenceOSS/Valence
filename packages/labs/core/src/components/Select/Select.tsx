@@ -1,4 +1,5 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
+import { useRowSize } from '@ValenceLabs/core/components/ListRow/useRowSize';
 import { ChevronsUpDown } from '@keyline-icons/react/fill';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { closeMorph } from '@ValenceLabs/core/animations/closeMorph';
@@ -20,6 +21,7 @@ import { inputIconStyles } from '@ValenceLabs/core/components/Input/inputIconSty
 import { selectChevStyles } from './selectChevStyles';
 import { selectPopupStyles } from './selectPopupStyles';
 import { selectTriggerStyles } from './selectTriggerStyles';
+import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
 
 const face = (option: Option | undefined, showDetail: boolean) =>
   option === undefined ? null : (
@@ -56,6 +58,7 @@ const baseOf = <P extends SelectProps | MultiSelectProps>(p: P) => {
 
 /** One choice, or several, picked from a list that grows out of a box drawn like an Input. */
 const Select = (props: SelectProps | MultiSelectProps) => {
+  const home = usePortalContainer();
   const {
     size: sizeProp,
     shape: shapeProp,
@@ -69,7 +72,7 @@ const Select = (props: SelectProps | MultiSelectProps) => {
     onOpenChange,
   } = props;
   const group = useInputGroup();
-  const size = sizeProp ?? group?.size ?? 'md';
+  const size = useRowSize(sizeProp ?? group?.size ?? 'md');
   const shape = shapeProp ?? group?.shape ?? 'rounded';
   const options = useMemo(() => optionsOf(children), [children]);
   const byValue = useMemo(() => new Map(options.map((o) => [o.value, o])), [options]);
@@ -157,7 +160,7 @@ const Select = (props: SelectProps | MultiSelectProps) => {
           <ChevronsUpDown aria-hidden="true" />
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
-      <BaseSelect.Portal>
+      <BaseSelect.Portal container={home}>
         <BaseSelect.Positioner
           anchor={steady}
           className={dropdownPositionerStyles()}

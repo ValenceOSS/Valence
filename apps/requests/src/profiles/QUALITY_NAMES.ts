@@ -4,16 +4,16 @@ import type {
   Resolution,
 } from '@ValenceContracts/schemas/ParsedRelease';
 import { QUALITY_LABELS } from '@ValenceRequests/profiles/QUALITY_LABELS';
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 
-const QUALITY_NAMES: Readonly<Record<Resolution | ReleaseSource | MusicQuality, Said>> = {
+const QUALITY_NAMES: Readonly<Record<Resolution | ReleaseSource | MusicQuality, Message>> = {
   ...QUALITY_LABELS,
-  remux: saying('requests.profiles.qualityNames.aRemux'),
-  webdl: saying('requests.profiles.qualityNames.aWebDownload'),
-  webrip: saying('requests.profiles.qualityNames.aWebRip'),
-  telesync: saying('requests.profiles.qualityNames.aTelesync'),
-  cam: saying('requests.profiles.qualityNames.aCinemaRecording'),
+  remux: toMessage('requests.profiles.qualityNames.aRemux'),
+  webdl: toMessage('requests.profiles.qualityNames.aWebDownload'),
+  webrip: toMessage('requests.profiles.qualityNames.aWebRip'),
+  telesync: toMessage('requests.profiles.qualityNames.aTelesync'),
+  cam: toMessage('requests.profiles.qualityNames.aCinemaRecording'),
 };
 
 export { QUALITY_NAMES };

@@ -128,6 +128,7 @@ const createMemoryProfileService = (
         skipsIntros: request.skipsIntros ?? held.profile.skipsIntros,
         showsOnScreen: request.showsOnScreen ?? held.profile.showsOnScreen,
         language: request.language === undefined ? held.profile.language : request.language,
+        ...(request.look === undefined ? {} : { look: request.look }),
         updatedAt: stamp(),
       };
 

@@ -12,6 +12,7 @@ type PopoverProps = {
   align?: 'start' | 'center' | 'end' | undefined;
   offset?: number | undefined;
   className?: string | undefined;
+  padding?: 'none' | 'md' | undefined;
 };
 
 export type { PopoverProps };

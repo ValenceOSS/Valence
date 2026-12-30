@@ -1,7 +1,7 @@
 import { ArrReleaseSchema } from '@ValenceRequests/arrApps/schemas/ArrReleaseSchema';
 import { dirname } from 'node:path';
 import { z } from 'zod';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
 import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
 import type { ArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
@@ -32,7 +32,7 @@ const SETTLED = new Set<RequestItemRecord['state']>(['filed', 'available']);
  */
 const metadataProfileOf = (handOff: Fulfilment): number => {
   if (handOff.metadataProfileId === null) {
-    throw new ArrAppFailure(saying('requests.arrApps.handOff.lidarrNeedsAMetadataProfile'));
+    throw new ArrAppFailure(toMessage('requests.arrApps.handOff.lidarrNeedsAMetadataProfile'));
   }
 
   return handOff.metadataProfileId;
@@ -62,7 +62,7 @@ const isWhole = (album: LidarrAlbum): boolean => {
 const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffHandler => {
   const musicBrainzIdOf = (request: MediaRequestRecord): string => {
     if (request.musicBrainzId === null) {
-      throw new ArrAppFailure(saying('requests.arrApps.handOff.itHasNoMusicBrainzIdToHandOver'));
+      throw new ArrAppFailure(toMessage('requests.arrApps.handOff.itHasNoMusicBrainzIdToHandOver'));
     }
 
     return request.musicBrainzId;
@@ -107,7 +107,7 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
     });
 
     if (found?.artist === null || found?.artist === undefined) {
-      throw new ArrAppFailure(saying('requests.arrApps.handOff.lidarrCannotFindIt'));
+      throw new ArrAppFailure(toMessage('requests.arrApps.handOff.lidarrCannotFindIt'));
     }
 
     const { artist } = found;
@@ -175,7 +175,7 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
     });
 
     if (found === undefined) {
-      throw new ArrAppFailure(saying('requests.arrApps.handOff.lidarrCannotFindIt'));
+      throw new ArrAppFailure(toMessage('requests.arrApps.handOff.lidarrCannotFindIt'));
     }
 
     return (

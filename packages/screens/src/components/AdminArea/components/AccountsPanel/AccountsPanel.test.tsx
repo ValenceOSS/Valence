@@ -16,6 +16,8 @@ const accountMocks = vi.hoisted(() => ({
 
 vi.mock('@ValenceClient/admin/fetchAccounts', () => accountMocks);
 
+const reach = vi.hoisted(() => ({ outOfReach: new Array<string>() }));
+
 const linkMocks = vi.hoisted(() => ({
   canEmailSetupLinks: false,
   issueSetupLink: vi.fn(),
@@ -27,6 +29,7 @@ vi.mock('@ValenceClient/admin/fetchAccountList', () => ({
   fetchAccountList: async () => ({
     accounts: await accountMocks.fetchAccounts(),
     canEmailSetupLinks: linkMocks.canEmailSetupLinks,
+    outOfReach: reach.outOfReach,
   }),
 }));
 vi.mock('@ValenceClient/admin/issueSetupLink', () => ({
@@ -56,6 +59,8 @@ vi.mock('@ValenceClient/session/useWhatIMayDo', () => ({
 const notify = vi.hoisted(() => ({ failed: vi.fn(), worked: vi.fn() }));
 
 vi.mock('@ValenceUI/notify', () => ({ notify }));
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: notify.worked }));
 
 const mocks = vi.hoisted(() => ({
   fetchRoles: vi.fn(),
@@ -73,6 +78,7 @@ vi.mock(
       onPage,
       onClose,
       held,
+      isOutOfReach,
       roles,
       onChanged,
       onBan,
@@ -83,6 +89,7 @@ vi.mock(
           <p>{`On the ${page} page`}</p>
           <p>{held === null ? 'No link held' : held.url}</p>
           <p>{`${roles.length} roles to give`}</p>
+          <p>{isOutOfReach ? 'Out of reach' : 'Within reach'}</p>
           <button
             type="button"
             onClick={() => {
@@ -207,6 +214,7 @@ const edit = async (user: ReturnType<typeof userEvent.setup>, name: string) => {
 describe('AccountsPanel', () => {
   beforeEach(() => {
     granted.withheld.clear();
+    reach.outOfReach = [];
     notify.failed.mockReset();
     notify.worked.mockReset();
 
@@ -388,7 +396,7 @@ describe('AccountsPanel', () => {
       );
     });
 
-    it('offers no ban to somebody who may not ban', async () => {
+    it('offers neither a ban nor deletion to somebody who may not manage accounts', async () => {
       granted.withheld.add('account.manage');
 
       const user = userEvent.setup({ delay: null });
@@ -396,8 +404,54 @@ describe('AccountsPanel', () => {
 
       await user.click(await screen.findByRole('button', { name: 'Actions for Dan' }));
 
-      expect(await screen.findByRole('menuitem', { name: /Delete account/ })).toBeInTheDocument();
+      expect(await screen.findByRole('menuitem', { name: /Edit account/ })).toBeInTheDocument();
       expect(screen.queryByRole('menuitem', { name: /^Ban/ })).not.toBeInTheDocument();
+      expect(screen.queryByRole('menuitem', { name: /Delete account/ })).not.toBeInTheDocument();
+    });
+
+    it('offers neither a ban nor deletion on an account out of reach, and both on the rest', async () => {
+      reach.outOfReach = ['usr_1'];
+
+      const user = userEvent.setup({ delay: null });
+      renderInAnAddress(<AccountsPanel />);
+
+      await user.click(await screen.findByRole('button', { name: 'Actions for Dan' }));
+
+      expect(await screen.findByRole('menuitem', { name: /Edit account/ })).toBeInTheDocument();
+      expect(screen.queryByRole('menuitem', { name: /^Ban/ })).not.toBeInTheDocument();
+      expect(screen.queryByRole('menuitem', { name: /Delete account/ })).not.toBeInTheDocument();
+
+      await user.keyboard('{Escape}');
+      await user.click(await screen.findByRole('button', { name: 'Actions for Sam' }));
+
+      expect(await screen.findByRole('menuitem', { name: /^Ban/ })).toBeInTheDocument();
+      expect(screen.getByRole('menuitem', { name: /Delete account/ })).toBeInTheDocument();
+    });
+
+    it('does not offer to unban a banned account out of reach', async () => {
+      reach.outOfReach = ['usr_1'];
+      accountMocks.fetchAccounts.mockResolvedValue([account({ isBanned: true })]);
+
+      const user = userEvent.setup({ delay: null });
+      renderInAnAddress(<AccountsPanel />);
+
+      await user.click(await screen.findByRole('button', { name: 'Actions for Dan' }));
+
+      expect(await screen.findByRole('menuitem', { name: /Edit account/ })).toBeInTheDocument();
+      expect(screen.queryByRole('menuitem', { name: /^(Ban|Unban)/ })).not.toBeInTheDocument();
+    });
+
+    it('tells the editor whether the account it opened is out of reach', async () => {
+      reach.outOfReach = ['usr_1'];
+
+      const user = userEvent.setup({ delay: null });
+      renderInAnAddress(<AccountsPanel />);
+
+      expect(within(await edit(user, 'Dan')).getByText('Out of reach')).toBeInTheDocument();
+
+      await user.click(screen.getByRole('button', { name: 'Close the editor' }));
+
+      expect(within(await edit(user, 'Sam')).getByText('Within reach')).toBeInTheDocument();
     });
   });
 
@@ -421,7 +475,7 @@ describe('AccountsPanel', () => {
       await user.click(screen.getByRole('button', { name: 'Add' }));
 
       expect(accountMocks.inviteAccount).toHaveBeenCalledWith({ name: 'Alex', lifetimeDays: 7 });
-      expect(await screen.findByText(LINK.url)).toBeInTheDocument();
+      expect(await screen.findByDisplayValue(LINK.url)).toBeInTheDocument();
       expect(notify.worked).toHaveBeenCalledWith('Added Alex.');
     });
 

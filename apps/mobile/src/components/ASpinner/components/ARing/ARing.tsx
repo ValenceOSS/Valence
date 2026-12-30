@@ -6,7 +6,7 @@ import { segmentsLitAt } from '@ValenceCore/functions/segmentsLitAt';
 import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
 import { EASINGS } from '@ValenceMobile/theme/EASINGS';
 import type { ARingProps } from './ARing.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SEGMENTS = 8;
 
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
 const ARing = ({
   colour,
   size = 24,
-  label = say('common.reading'),
+  label = t('common.reading'),
   isFinishing = false,
   onFilled,
 }: ARingProps) => {

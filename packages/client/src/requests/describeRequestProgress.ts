@@ -1,7 +1,6 @@
 import { RELEASE_TYPE_NAMES } from '@ValenceClient/requests/RELEASE_TYPE_NAMES';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * How much of a series or an artist has arrived, counting only episodes that have aired and albums
@@ -22,10 +21,10 @@ const describeRequestProgress = (request: MediaRequest): string | null => {
     return request.artistName === null
       ? null
       : album === null
-        ? say('client.requests.describeRequestProgress.byArtistName', {
+        ? t('client.requests.describeRequestProgress.byArtistName', {
             artistName: request.artistName,
           })
-        : say('client.requests.describeRequestProgress.byArtistNameFromAlbum', {
+        : t('client.requests.describeRequestProgress.byArtistNameFromAlbum', {
             artistName: request.artistName,
             album,
           });
@@ -34,7 +33,7 @@ const describeRequestProgress = (request: MediaRequest): string | null => {
   if (request.kind === 'album') {
     return request.artistName === null
       ? null
-      : say('client.requests.describeRequestProgress.byArtistName', {
+      : t('client.requests.describeRequestProgress.byArtistName', {
           artistName: request.artistName,
         });
   }
@@ -46,21 +45,21 @@ const describeRequestProgress = (request: MediaRequest): string | null => {
     request.kind === 'artist'
       ? (request.releaseTypes ?? ['album']).map((type) => RELEASE_TYPE_NAMES[type].label).join(', ')
       : request.seasons === null
-        ? say('common.everySeason')
-        : sayCount('client.requests.describeRequestProgress.seasonsValue', request.seasons.length, {
+        ? t('common.everySeason')
+        : t('client.requests.describeRequestProgress.seasonsValue', {
             value: request.seasons.join(', '),
+            count: request.seasons.length,
           });
 
   return [
     asked,
-    sayCount(
+    t(
       request.kind === 'artist'
         ? 'client.requests.describeRequestProgress.albumsHere'
         : 'client.requests.describeRequestProgress.episodesHere',
-      out.length,
-      { here: here.length.toString() },
+      { here: here.length.toString(), count: out.length },
     ),
-    ...(downloading === 0 ? [] : [sayCount('common.count.downloading', downloading)]),
+    ...(downloading === 0 ? [] : [t('common.count.downloading', { count: downloading })]),
   ].join(' · ');
 };
 

@@ -1,6 +1,7 @@
 import { REQUEST_STATE_NAMES } from '@ValenceContracts/constants/REQUEST_STATE_NAMES';
+import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
 import type { CatalogueStanding } from '@ValenceContracts/schemas/CatalogueTitle';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What to call where a title stands, and which kind of state that is, for any client to draw in its
@@ -14,15 +15,18 @@ import { say } from '@ValenceI18n/say';
  */
 const nameTheStanding = (
   standing: CatalogueStanding,
-): { label: string; look: 'queued' | 'working' | 'attention' | 'done' | 'failed' } | null => {
+): {
+  label: string;
+  look: 'queued' | 'working' | 'attention' | 'done' | 'failed' | 'stopped';
+} | null => {
   if (standing.status === 'library') {
-    return { look: 'done', label: say('common.inTheLibrary') };
+    return { look: 'done', label: t('common.inTheLibrary') };
   }
 
   if (standing.status === 'linked' && standing.requestId === null) {
     return {
       look: 'done',
-      label: say('common.onName', { name: standing.fromServer ?? say('common.linkedServers') }),
+      label: t('common.onName', { name: standing.fromServer ?? t('common.linkedServers') }),
     };
   }
 
@@ -31,7 +35,11 @@ const nameTheStanding = (
   }
 
   if (standing.requestState === null) {
-    return { look: 'queued', label: say('common.requested') };
+    return { look: 'queued', label: t('common.requested') };
+  }
+
+  if (standing.isGone === true) {
+    return { look: 'stopped', label: TITLE_STATUS_NAMES.gone };
   }
 
   const label = REQUEST_STATE_NAMES[standing.requestState];

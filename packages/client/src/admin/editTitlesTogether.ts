@@ -5,7 +5,7 @@ import type {
   BulkTitleEditOutcome,
   BulkTitleEditRequest,
 } from '@ValenceContracts/schemas/BulkTitleEdit';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Makes one change to the metadata of many titles, kept as one change set.
@@ -20,7 +20,7 @@ const editTitlesTogether = async (request: BulkTitleEditRequest): Promise<BulkTi
     await changeOnServer(
       '/api/admin/titles/bulk',
       { method: 'POST', json: JsonValueSchema.parse(request) },
-      say('client.admin.fetchCorrections.thatCouldNotBeChanged'),
+      t('client.admin.fetchCorrections.thatCouldNotBeChanged'),
     ),
   );
 

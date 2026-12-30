@@ -6,7 +6,8 @@ const radioCheckStyles = cva(
     variants: {
       look: {
         rows: '',
-        tiles: 'absolute end-3 top-3',
+        tiles:
+          'absolute end-3 top-3 [.v-radio-picture:has(>:not(svg))~&]:top-auto [.v-radio-picture:has(>:not(svg))~&]:end-3.5 [.v-radio-picture:has(>:not(svg))~&]:bottom-3.5',
       },
     },
   },

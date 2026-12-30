@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { describeCeiling } from '@ValenceContracts/schemas/LibraryAccess';
 import type { LibraryKind } from '@ValenceContracts/schemas/Library';
 import type { LibraryReach } from '@ValenceContracts/schemas/LibraryAccess';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { reachInWords } from './reachInWords';
 
 const shelfOf = (
@@ -19,7 +19,7 @@ const shelfOf = (
 describe('reachInWords', () => {
   it('says there is no access where the profile may not view it', () => {
     expect(reachInWords(shelfOf({ mayView: false, maximumAge: 12 }))).toBe(
-      say('screens.libraryReachList.noAccess'),
+      t('screens.libraryReachList.noAccess'),
     );
   });
 
@@ -33,7 +33,7 @@ describe('reachInWords', () => {
 
   it('says a limit lets unrated titles through where it does', () => {
     expect(reachInWords(shelfOf({ kind: 'movies', maximumAge: 8, allowsUnrated: true }))).toBe(
-      say('screens.libraryReachList.ceilingAndUnrated', { ceiling: describeCeiling(8) }),
+      t('screens.libraryReachList.ceilingAndUnrated', { ceiling: describeCeiling(8) }),
     );
   });
 
@@ -44,12 +44,12 @@ describe('reachInWords', () => {
   });
 
   it('says only that a library with no ratings is allowed', () => {
-    expect(reachInWords(shelfOf({ kind: 'music' }))).toBe(say('common.allowed'));
+    expect(reachInWords(shelfOf({ kind: 'music' }))).toBe(t('common.allowed'));
   });
 
   it('still says no access to a library with no ratings that is shut', () => {
     expect(reachInWords(shelfOf({ kind: 'books', mayView: false }))).toBe(
-      say('screens.libraryReachList.noAccess'),
+      t('screens.libraryReachList.noAccess'),
     );
   });
 

@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { NoticeCard } from '@ValenceUI/NoticeCard';
-import { Spinner } from '@ValenceUI/Spinner';
-import { StepTrail } from '@ValenceUI/StepTrail';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { NoticeCard } from '@ValenceScreens/components/NoticeCard/NoticeCard';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { StepTrail } from '@ValenceScreens/components/StepTrail/StepTrail';
 import { describeScanPhase } from '@ValenceScreens/components/AdminArea/describeScanPhase';
 import { describeQueueKind } from '@ValenceScreens/components/AdminArea/describeQueueKind';
 import { summariseProgress } from '@ValenceScreens/components/AdminArea/components/JobRunner/summariseProgress';
-import type { StepTrailStep } from '@ValenceUI/StepTrail.types';
+import type { StepTrailStep } from '@ValenceScreens/components/StepTrail/StepTrail.types';
 import type { WorkUnderWayProps } from './WorkUnderWay.types';
-import { say } from '@ValenceI18n/say';
-import { sayAgain } from '@ValenceI18n/sayAgain';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
+import { t } from '@ValenceI18n/t';
+import { translateMessage } from '@ValenceI18n/translateMessage';
 
 /**
  * What Valence is working on, kept in the corner of every admin page so nobody has to go looking: a
@@ -47,7 +47,7 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
     );
     const summary = job.state === 'running' ? summariseProgress(theirs) : null;
     const name =
-      definition === undefined ? describeQueueKind(job.kind) : sayAgain(definition.label);
+      definition === undefined ? describeQueueKind(job.kind) : translateMessage(definition.label);
     const file = definition === undefined && job.subject !== '' ? job.subject : null;
     const said = [
       summary?.phase === null || summary?.phase === undefined
@@ -61,7 +61,7 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
       label: library === undefined || job.subject === '' ? name : `${name} · ${library.name}`,
       detail:
         job.state === 'queued'
-          ? [say('screens.adminArea.workUnderWay.waitingItsTurn'), file]
+          ? [t('screens.adminArea.workUnderWay.waitingItsTurn'), file]
               .filter((part) => part !== null)
               .join(' · ')
           : said.join(' · ') || undefined,
@@ -72,7 +72,7 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
             aside: {
               kind: 'badge' as const,
               tone: 'quiet' as const,
-              text: say('screens.importWizard.runProgress.processedOfTotal', {
+              text: t('screens.importWizard.runProgress.processedOfTotal', {
                 processed: summary.processed.toLocaleString(),
                 total: summary.total.toLocaleString(),
               }),
@@ -81,7 +81,7 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
     };
   });
 
-  const title = sayCount('screens.adminArea.workUnderWay.workingOn', jobs.length);
+  const title = t('screens.adminArea.workUnderWay.workingOn', { count: jobs.length });
   const isOpen = !isTucked && jobs.length > 0;
 
   useEffect(() => {
@@ -123,7 +123,7 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: isStill ? 0 : 0.25, ease: 'easeOut' }}
-            className="pointer-events-none fixed inset-0 -z-10 bg-[color-mix(in_oklab,var(--frame-back)_35%,transparent)] backdrop-blur-md"
+            className="pointer-events-none fixed inset-0 -z-10 bg-[color-mix(in_oklab,var(--color-surface)_35%,transparent)] backdrop-blur-md"
           />
         ) : null}
       </AnimatePresence>
@@ -145,17 +145,16 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
                   layoutId="work-under-way"
                   className="pointer-events-auto"
                   transition={morph}
-                  style={{ borderRadius: 999 }}
                   initial={isStill ? false : { opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                 >
                   <Button
-                    variant="raised"
+                    variant="secondary"
                     size="xl"
-                    isPill
                     label={title}
-                    hasTooltip={false}
+                    aria-label={title}
+                    tooltip={false}
                     onClick={() => {
                       setIsPointedAt(false);
                       setIsTucked(false);
@@ -208,21 +207,24 @@ const WorkUnderWay = ({ working, progress, definitions, libraries }: WorkUnderWa
                     tags={[
                       ...(running === 0
                         ? []
-                        : [sayCount('screens.cacheBreakdown.cacheRows.running', running)]),
+                        : [t('screens.cacheBreakdown.cacheRows.running', { count: running })]),
                       ...(waiting === 0
                         ? []
-                        : [sayCount('screens.adminArea.workUnderWay.waiting', waiting)]),
+                        : [t('screens.adminArea.workUnderWay.waiting', { count: waiting })]),
                     ]}
                     onDismiss={() => {
                       setIsTucked(true);
                     }}
                   >
-                    <div className="valence-scrollbar max-h-[45vh] overflow-y-auto">
+                    <ScrollArea
+                      label={t('screens.adminArea.workUnderWay.whatValenceIsDoing')}
+                      maxHeight="45vh"
+                    >
                       <StepTrail
-                        label={say('screens.adminArea.workUnderWay.whatValenceIsDoing')}
+                        label={t('screens.adminArea.workUnderWay.whatValenceIsDoing')}
                         steps={steps}
                       />
-                    </div>
+                    </ScrollArea>
                   </NoticeCard>
                 </motion.div>
               )}

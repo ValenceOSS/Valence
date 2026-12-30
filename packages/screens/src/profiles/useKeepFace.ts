@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { uploadProfilePhoto } from '@ValenceClient/profiles/fetchProfiles';
 import { useProfileChange } from '@ValenceClient/profiles/useProfileChange';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { FaceChoice } from '@ValenceScreens/components/FaceEditor/FaceEditor.types';
 
 /**
@@ -21,9 +21,12 @@ const useKeepFace = () => {
         return refused;
       }
 
-      const isKept = await change({ avatar: choice.avatar, colour: choice.colour });
+      const isKept = await change({
+        avatar: choice.avatar,
+        colour: choice.colour,
+      });
 
-      return isKept ? null : say('common.thoseChangesWereNotSaved');
+      return isKept ? null : t('common.thoseChangesWereNotSaved');
     },
     [change],
   );

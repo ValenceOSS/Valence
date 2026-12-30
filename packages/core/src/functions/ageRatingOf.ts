@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 type AgeRatingPicture =
   | 'bbfc-u'
   | 'bbfc-pg'
@@ -139,8 +139,8 @@ const ageRatingOf = (region: string, certification: string): AgeRating => {
     picture: PICTURES[place]?.[said] ?? null,
     label:
       board === undefined
-        ? say('core.ageRating.rated', { rating: said })
-        : say('core.ageRating.ratedBy', { rating: said, board }),
+        ? t('core.ageRating.rated', { rating: said })
+        : t('core.ageRating.ratedBy', { rating: said, board }),
   };
 };
 

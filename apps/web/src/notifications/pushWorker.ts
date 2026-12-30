@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { gatherNotices } from '@ValenceClient/notifications/gatherNotices';
 import type { Notice } from '@ValenceClient/notifications/gatherNotices';
 
@@ -50,8 +50,8 @@ declare function addEventListener(
 ): void;
 
 const PushContentSchema = z.object({
-  title: z.string().default(say('common.valence')),
-  body: z.string().default(say('common.somethingNewToWatch')),
+  title: z.string().default(t('common.valence')),
+  body: z.string().default(t('common.somethingNewToWatch')),
   link: z.string().nullish(),
 });
 

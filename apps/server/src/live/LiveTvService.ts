@@ -10,7 +10,7 @@ import type {
   XtreamCategories,
   XtreamLogin,
 } from '@ValenceContracts/schemas/LiveTv';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { StoredLiveChannel } from './LiveTvStore';
 
 type LiveTvService = {
@@ -18,19 +18,19 @@ type LiveTvService = {
   add: (source: NewLiveSource) => Promise<LiveSource>;
   remove: (id: string) => Promise<boolean>;
   refresh: (id: string) => Promise<LiveSource | null>;
-  xtreamCategories: (login: XtreamLogin) => Promise<XtreamCategories | Said>;
-  recordingsOf: (channelId: string) => Promise<LiveRecording[] | Said | null>;
+  xtreamCategories: (login: XtreamLogin) => Promise<XtreamCategories | Message>;
+  recordingsOf: (channelId: string) => Promise<LiveRecording[] | Message | null>;
   recordingAddressOf: (
     channelId: string,
     startsAt: Date,
     endsAt: Date,
-  ) => Promise<string | Said | null>;
-  accountOf: (sourceId: string) => Promise<XtreamAccount | Said | null>;
+  ) => Promise<string | Message | null>;
+  accountOf: (sourceId: string) => Promise<XtreamAccount | Message | null>;
   roomFor: (channel: StoredLiveChannel) => Promise<number | null>;
   isXtream: (channel: StoredLiveChannel) => Promise<boolean>;
-  xtreamCategoriesOf: (id: string) => Promise<XtreamCategories | Said | null>;
+  xtreamCategoriesOf: (id: string) => Promise<XtreamCategories | Message | null>;
   changeGuide: (id: string, guideUrl: string | null) => Promise<LiveSource | null>;
-  change: (id: string, change: LiveSourceChange) => Promise<LiveSource | Said | null>;
+  change: (id: string, change: LiveSourceChange) => Promise<LiveSource | Message | null>;
   changeLogo: (id: string, logoUrl: string | null) => Promise<LiveSource | null>;
   isEmbedded: (channel: StoredLiveChannel) => Promise<boolean>;
   isFromThePublicInternet: (channel: StoredLiveChannel) => Promise<boolean>;

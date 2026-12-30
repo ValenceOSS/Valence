@@ -1,6 +1,6 @@
 import type { FulfillingArrAppKind, Fulfilment } from '@ValenceContracts/schemas/ArrApp';
 import type { Library } from '@ValenceContracts/schemas/Library';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type FulfilmentForm = {
   appId: string;
@@ -65,14 +65,14 @@ const readFulfilmentForm = (
   if (form.rootFolderPath === '' || Number.isNaN(qualityProfileId)) {
     return {
       fulfilment: null,
-      problem: say('screens.adminArea.librarySettingsDialog.chooseARootFolderAndA'),
+      problem: t('screens.adminArea.librarySettingsDialog.chooseARootFolderAndA'),
     };
   }
 
   if (kind === 'lidarr' && Number.isNaN(metadataProfileId)) {
     return {
       fulfilment: null,
-      problem: say('screens.adminArea.librarySettingsDialog.chooseAMetadataProfileForLidarr'),
+      problem: t('screens.adminArea.librarySettingsDialog.chooseAMetadataProfileForLidarr'),
     };
   }
 

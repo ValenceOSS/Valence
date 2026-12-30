@@ -1,12 +1,12 @@
 import { useRef } from 'react';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { useQueryClient } from '@tanstack/react-query';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { editTitleMetadata, undoTitleChange } from '@ValenceClient/admin/fetchTitleMetadata';
-import { notify } from '@ValenceUI/notify';
 import type { TitleEditAnswer, TitleScope } from '@ValenceClient/admin/fetchTitleMetadata';
 import type { TitleEditRequest } from '@ValenceContracts/schemas/TitleEdit';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 const TOAST_LASTS_MS = 6000;
 
@@ -59,16 +59,15 @@ const useTitleChange = (mediaId: string, scope: TitleScope) => {
     void cache.invalidateQueries({ queryKey: adminQueries.everyFile([]).queryKey.slice(0, 2) });
 
     if (changeSetId !== null) {
-      notify.worked(
+      worked(
         said ??
-          sayCount(
-            'screens.adminArea.titleDetails.count.savedChanges',
-            counted(metadata.subject.key),
-          ),
+          t('screens.adminArea.titleDetails.count.savedChanges', {
+            count: counted(metadata.subject.key),
+          }),
         {
           id: `title-metadata-${metadata.subject.key}`,
           action: {
-            label: say('common.undo'),
+            label: t('common.undo'),
             onPress: () => {
               void undo(changeSetId);
             },
@@ -88,11 +87,11 @@ const useTitleChange = (mediaId: string, scope: TitleScope) => {
   const undo = async (changeSetId: string): Promise<void> => {
     const outcome = settle(
       await undoTitleChange(mediaId, scope, changeSetId),
-      say('screens.adminArea.titleDetails.undone'),
+      t('screens.adminArea.titleDetails.undone'),
     );
 
     if (!outcome.isSaved) {
-      notify.failed(outcome.reason);
+      failed(outcome.reason);
     }
   };
 

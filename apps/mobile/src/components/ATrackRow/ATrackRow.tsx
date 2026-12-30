@@ -10,7 +10,7 @@ import { AEqualiser } from '@ValenceMobile/components/AEqualiser/AEqualiser';
 import { asAClock } from '@ValenceMobile/components/Watching/asAClock';
 import { useTheColours } from '@ValenceMobile/theme/useTheColours';
 import type { ATrackRowProps } from './ATrackRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ART = 48;
 
@@ -71,7 +71,7 @@ const OneTrack = ({
       <View style={styles.said}>
         <Button
           tone="bare"
-          label={say('common.playTitle', { title: track.title })}
+          label={t('common.playTitle', { title: track.title })}
           onPress={() => {
             onPlay(at);
           }}
@@ -81,7 +81,7 @@ const OneTrack = ({
               <View style={styles.lead}>
                 {isCurrent ? (
                   <AEqualiser
-                    label={say('common.playing')}
+                    label={t('common.playing')}
                     isMoving={isPlaying}
                     colour={colours.accent}
                   />
@@ -96,11 +96,7 @@ const OneTrack = ({
                 <ARemotePicture style={styles.art} uri={artwork} />
                 {isCurrent ? (
                   <View style={[StyleSheet.absoluteFill, styles.over]}>
-                    <AEqualiser
-                      label={say('common.playing')}
-                      isMoving={isPlaying}
-                      colour="#ffffff"
-                    />
+                    <AEqualiser label={t('common.playing')} isMoving={isPlaying} colour="#ffffff" />
                   </View>
                 ) : null}
               </View>
@@ -114,7 +110,7 @@ const OneTrack = ({
                 {track.isExplicit ? (
                   <View style={[styles.explicit, { borderColor: colours.textMuted }]}>
                     <Words size="small" tone="muted" isStrong>
-                      {say('common.e')}
+                      {t('common.e')}
                     </Words>
                   </View>
                 ) : null}
@@ -138,8 +134,8 @@ const OneTrack = ({
                 {
                   icon: isLiked ? HeartFilled : Heart,
                   label: isLiked
-                    ? say('common.unlikeTitle', { title: track.title })
-                    : say('common.likeTitle', { title: track.title }),
+                    ? t('common.unlikeTitle', { title: track.title })
+                    : t('common.likeTitle', { title: track.title }),
                   isChosen: isLiked,
                   onPress: () => {
                     onLike(at);
@@ -148,7 +144,7 @@ const OneTrack = ({
               ]),
           {
             icon: MoreHorizontal,
-            label: say('common.moreForTitle', { title: track.title }),
+            label: t('common.moreForTitle', { title: track.title }),
             menu: { title: track.title, items: menuOf(at) },
           },
         ]}

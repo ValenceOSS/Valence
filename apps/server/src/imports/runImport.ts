@@ -5,7 +5,7 @@ import { eq } from 'drizzle-orm';
 import { MOST_COLLECTION_ENTRIES } from '@ValenceContracts/schemas/Collection';
 import type { CollectionSubject } from '@ValenceContracts/schemas/Collection';
 import type { MediaImportCounts, MediaImportReport } from '@ValenceContracts/schemas/MediaImport';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
 import { collection, favouriteArtist } from '#dialect/Schema';
 import { nameKey } from '@ValenceServer/music/nameKey';
@@ -109,7 +109,7 @@ const bringAccounts = async (state: RunState, users: readonly SourceUser[]): Pro
 
     services.jobs.reportProgress(
       jobId,
-      saying('server.imports.progress.bringingTheAccountsAcross'),
+      toMessage('server.imports.progress.bringingTheAccountsAcross'),
       index,
       users.length,
       user.name,
@@ -190,7 +190,7 @@ const setAccess = async (
   for (const [index, person] of people.entries()) {
     services.jobs.reportProgress(
       jobId,
-      saying('server.imports.progress.settingWhatEachPersonMaySee'),
+      toMessage('server.imports.progress.settingWhatEachPersonMaySee'),
       index,
       people.length,
       person.user.name,
@@ -263,7 +263,7 @@ const bringViewing = async (
 
     services.jobs.reportProgress(
       jobId,
-      saying('server.imports.progress.bringingEachPersonsWatchingAcross'),
+      toMessage('server.imports.progress.bringingEachPersonsWatchingAcross'),
       at,
       people.length,
       person.user.name,
@@ -370,7 +370,7 @@ const bringCollections = async (state: RunState, catalogue: SourceCatalogue): Pr
 
     services.jobs.reportProgress(
       jobId,
-      saying('server.imports.progress.buildingTheCollections'),
+      toMessage('server.imports.progress.buildingTheCollections'),
       index,
       found.length,
       one.name,
@@ -457,7 +457,7 @@ const bringPlaylists = async (
 
     services.jobs.reportProgress(
       jobId,
-      saying('server.imports.progress.bringingThePlaylistsAcross'),
+      toMessage('server.imports.progress.bringingThePlaylistsAcross'),
       index,
       people.length,
       person.user.name,
@@ -493,7 +493,7 @@ const bringPlaylists = async (
         });
 
         if (made === null) {
-          services.recordIssue(jobId, list.name, saying('common.thatPlaylistCouldNotBeMade'));
+          services.recordIssue(jobId, list.name, toMessage('common.thatPlaylistCouldNotBeMade'));
 
           continue;
         }
@@ -544,7 +544,7 @@ const bringMarkers = async (state: RunState, catalogue: SourceCatalogue): Promis
 
     services.jobs.reportProgress(
       jobId,
-      saying('server.imports.progress.bringingIntroAndCreditsMarkersAcross'),
+      toMessage('server.imports.progress.bringingIntroAndCreditsMarkersAcross'),
       index,
       items.length,
       item.title,
@@ -565,7 +565,7 @@ const bringMarkers = async (state: RunState, catalogue: SourceCatalogue): Promis
       services.recordIssue(
         jobId,
         item.title,
-        saying('server.imports.runImport.itsMarkersCouldNotBeRead'),
+        toMessage('server.imports.runImport.itsMarkersCouldNotBeRead'),
       );
     }
 
@@ -635,7 +635,9 @@ const runImport = async (
 
   services.jobs.reportProgress(
     jobId,
-    saying('server.imports.progress.matchingWhatIsOnSource', { source: state.report.source.name }),
+    toMessage('server.imports.progress.matchingWhatIsOnSource', {
+      source: state.report.source.name,
+    }),
     0,
     1,
   );
@@ -649,7 +651,7 @@ const runImport = async (
     onLibrary: (done, total, name) => {
       services.jobs.reportProgress(
         jobId,
-        saying('server.imports.progress.matchingWhatIsOnSource', {
+        toMessage('server.imports.progress.matchingWhatIsOnSource', {
           source: state.report.source.name,
         }),
         done,

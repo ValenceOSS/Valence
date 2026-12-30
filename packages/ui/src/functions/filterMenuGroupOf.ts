@@ -1,6 +1,6 @@
 import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
 import type { MenuGroup } from '@ValenceUI/OptionMenu.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ANY = '';
 
@@ -32,7 +32,7 @@ const filterMenuGroupOf = (
   return group.isSingle === true
     ? {
         name: group.name,
-        options: [{ ...group.any, id: ANY, label: say('common.any') }, ...options],
+        options: [{ ...group.any, id: ANY, label: t('common.any') }, ...options],
         selectedId: chosen[0] ?? ANY,
         onSelect: (id) => {
           onChange(new Set(id === ANY ? others : [...others, id]));

@@ -1,6 +1,6 @@
 import { useLikeThis } from '@ValenceClient/library/useLikeThis';
 import { Shelf } from '@ValenceTv/components/Shelf/Shelf';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { LikeThisShelfProps } from './LikeThisShelf.types';
 
 /**
@@ -15,7 +15,7 @@ const LikeThisShelf = ({ mediaId, progress, onOpen }: LikeThisShelfProps) => {
   const alike = useLikeThis(mediaId);
 
   return alike.length === 0 ? null : (
-    <Shelf title={say('common.moreLikeThis')} items={alike} progress={progress} onOpen={onOpen} />
+    <Shelf title={t('common.moreLikeThis')} items={alike} progress={progress} onOpen={onOpen} />
   );
 };
 

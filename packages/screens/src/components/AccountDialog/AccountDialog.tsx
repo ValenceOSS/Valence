@@ -1,8 +1,15 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { PLAIN_LOOK } from '@ValenceContracts/schemas/ProfileLook';
+import { failed } from '@ValenceLabs/core/components/Toast/failed';
+import { useProfileChange } from '@ValenceClient/profiles/useProfileChange';
+import { ProfileStudio } from '@ValenceScreens/components/ProfileStudio/ProfileStudio';
+import { useKeepFace } from '@ValenceScreens/profiles/useKeepFace';
+import type { ProfileDraft } from '@ValenceScreens/components/ProfileStudio/ProfileStudio.types';
 import { LogOut as LogOutIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { notify } from '@ValenceUI/notify';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { say as toast } from '@ValenceLabs/core/components/Toast/say';
 import { profileQueries } from '@ValenceClient/query/profileQueries';
 import { AccountArea } from '@ValenceScreens/components/AccountArea/AccountArea';
 import { AccountWindow } from '@ValenceScreens/components/AccountWindow/AccountWindow';
@@ -27,7 +34,7 @@ import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { requestsOfMine } from '@ValenceClient/requests/requestsOfMine';
 import { useMe } from '@ValenceClient/requests/useMe';
 import type { AccountDialogProps } from './AccountDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { tvBrowserOf } from '@ValenceCore/functions/tvBrowserOf';
 import { chooseTheLayout } from '@ValenceClient/platform/chooseTheLayout';
 
@@ -95,51 +102,110 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
   const chosen = isWaitingForTheOwner
     ? accountGroups({ ...where, isOwner: true })
         .flatMap((group) => group.items)
-        .find((page) => page.id === panel)
-    : (pages.find((page) => page.id === panel) ?? pages.at(0));
-  const showing = isWaitingForTheOwner ? panel : (chosen?.id ?? ACCOUNT_OPENS_ON);
+        .find((page) => page.value === panel)
+    : (pages.find((page) => page.value === panel) ?? pages.at(0));
+  const showing = isWaitingForTheOwner ? panel : (chosen?.value ?? ACCOUNT_OPENS_ON);
   const showingPlugin = pluginPages.find((page) => page.id === panel) ?? null;
   usePluginWithdrawn(showingPlugin?.pluginId ?? null, (change) => {
     onPanel(ACCOUNT_OPENS_ON);
-    notify.say(
-      saidWhenWithdrawn(showingPlugin?.pluginName ?? say('common.thatPlugin'), change.change),
-    );
+    toast(saidWhenWithdrawn(showingPlugin?.pluginName ?? t('common.thatPlugin'), change.change));
   });
 
   const readAgain = () => {
     void refresh();
   };
 
+  const [draft, setDraft] = useState<ProfileDraft | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const keepFace = useKeepFace();
+  const change = useProfileChange();
+  const kept = profile?.look ?? PLAIN_LOOK;
+  const isChanged =
+    draft !== null && (draft.face !== null || JSON.stringify(draft.look) !== JSON.stringify(kept));
+
+  if (!isOpen && draft !== null) {
+    setDraft(null);
+  }
+
+  const customise = () => {
+    setDraft({ look: kept, face: null });
+  };
+
+  const save = async () => {
+    if (profile === null || draft === null) {
+      return;
+    }
+
+    setIsSaving(true);
+
+    const refused = draft.face === null ? null : await keepFace(profile.id, draft.face);
+    const isKept = refused === null && (await change({ look: draft.look }));
+
+    setIsSaving(false);
+
+    if (!isKept) {
+      failed(refused ?? t('common.thoseChangesWereNotSaved'));
+
+      return;
+    }
+
+    toast(t('screens.profileStudio.saved'));
+    setDraft({ look: draft.look, face: null });
+    readAgain();
+  };
+
   return (
     <AccountWindow
-      label={say('screens.accountDialog.yourAccount')}
+      label={t('screens.accountDialog.yourAccount')}
       isOpen={isOpen}
       onClose={onClose}
       colour={profile?.colour ?? null}
+      theme={(draft?.look ?? kept).theme}
+      {...(draft === null || profile === null
+        ? {}
+        : {
+            aside: (
+              <ProfileStudio
+                profile={profile}
+                draft={draft}
+                onDraft={setDraft}
+                isChanged={isChanged}
+                isSaving={isSaving}
+                onSave={() => {
+                  void save();
+                }}
+                onReset={customise}
+                onBack={() => {
+                  setDraft(null);
+                }}
+              />
+            ),
+          })}
       lead={
         <AccountHead
+          draft={draft}
+          onEdit={customise}
           marks={
             <>
               {mayAdminister ? (
-                <Badge size="sm" tone="solid">
-                  {say('screens.accountDialog.admin')}
+                <Badge size="sm" tone="contrast">
+                  {t('screens.accountDialog.admin')}
                 </Badge>
               ) : null}
               {isDemo ? (
-                <Badge size="sm" tone="solid">
-                  {say('common.sharedDemo')}
+                <Badge size="sm" tone="contrast">
+                  {t('common.sharedDemo')}
                 </Badge>
               ) : null}
             </>
           }
-          onKept={readAgain}
         />
       }
       groups={groups}
       actions={[
         {
           id: SIGN_OUT,
-          label: say('common.signOut'),
+          label: t('common.signOut'),
           icon: LogOutIcon,
           isDestructive: true,
           onChoose: () => {
@@ -159,7 +225,7 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
                 chooseTheLayout('tv', document);
               }}
             >
-              {say('screens.accountDialog.useTheTvLayout')}
+              {t('screens.accountDialog.useTheTvLayout')}
             </Button>
           )}
 
@@ -168,16 +234,16 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
           </div>
         </>
       }
-      title={chosen?.label ?? say('common.profile')}
+      title={chosen?.label ?? t('common.profile')}
       fills={showing === 'devices'}
       detail={
         showingPlugin === null
           ? accountPageDetail(showing)
-          : say('common.fromPluginName', { pluginName: showingPlugin.pluginName })
+          : t('common.fromPluginName', { pluginName: showingPlugin.pluginName })
       }
     >
       {isDemo ? (
-        <p className="mb-4 text-sm text-text-muted">{say('common.thisIsASharedDemoAccount')}</p>
+        <p className="mb-4 text-sm text-muted">{t('common.thisIsASharedDemoAccount')}</p>
       ) : null}
 
       {isWaitingForTheOwner ? null : (
@@ -185,6 +251,7 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
           user={user}
           panel={showing}
           onChanged={readAgain}
+          onCustomise={customise}
           pluginPages={pluginPages}
           appPlugins={contributions.data?.apps ?? []}
         />

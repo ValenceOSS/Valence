@@ -35,6 +35,27 @@ describe('filesOf', () => {
     expect(await filesOf({ items, files: [] })).toEqual([a, b]);
   });
 
+  it('keeps where a file sat inside a dropped folder', async () => {
+    const inner = file('Arrival.mkv');
+    const loose = file('Dune.mkv');
+    const got = await filesOf({
+      items: [
+        {
+          webkitGetAsEntry: () => ({
+            ...fileEntry(inner),
+            fullPath: '/Arrival (2016)/Arrival.mkv',
+          }),
+        },
+        { webkitGetAsEntry: () => ({ ...fileEntry(loose), fullPath: '/Dune.mkv' }) },
+      ],
+      files: [],
+    });
+    expect(got.map((one) => one.webkitRelativePath || one.name)).toEqual([
+      'Arrival (2016)/Arrival.mkv',
+      'Dune.mkv',
+    ]);
+  });
+
   it('skips a file that cannot be read', async () => {
     const broken: DroppedEntry = {
       isFile: true,

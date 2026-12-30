@@ -1,6 +1,6 @@
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import type { SequencedCommand } from '@ValenceContracts/schemas/WatchParty';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What to tell the room about something somebody else just did to the picture.
@@ -24,21 +24,21 @@ const describeCommand = (
   }
 
   if (command.command.kind === 'play') {
-    return say('client.party.describeCommand.byNamePressedPlay', { byName: command.byName });
+    return t('client.party.describeCommand.byNamePressedPlay', { byName: command.byName });
   }
 
   if (command.command.kind === 'pause') {
-    return say('client.party.describeCommand.byNamePaused', { byName: command.byName });
+    return t('client.party.describeCommand.byNamePaused', { byName: command.byName });
   }
 
   if (command.command.kind === 'seek') {
-    return say('client.party.describeCommand.byNameSkippedToAtSeconds', {
+    return t('client.party.describeCommand.byNameSkippedToAtSeconds', {
       byName: command.byName,
       atSeconds: formatDuration(command.command.atSeconds),
     });
   }
 
-  return say('client.party.describeCommand.byNamePutSomethingElseOn', { byName: command.byName });
+  return t('client.party.describeCommand.byNamePutSomethingElseOn', { byName: command.byName });
 };
 
 export { describeCommand };

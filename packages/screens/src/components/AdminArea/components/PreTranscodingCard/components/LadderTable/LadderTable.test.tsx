@@ -56,8 +56,8 @@ describe('LadderTable', () => {
       throw new Error('The ladder drew no rows.');
     }
 
-    await user.click(within(first).getByRole('button', { name: /Bitrate ceiling/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: '1 Mb/s' }));
+    await user.click(within(first).getByRole('combobox', { name: /Bitrate ceiling/ }));
+    await user.click(await screen.findByRole('option', { name: '1 Mb/s' }));
 
     expect(on.onBitrateChange).toHaveBeenCalledWith('a', '1000');
   });
@@ -87,8 +87,8 @@ describe('LadderTable', () => {
 
     render(<LadderTable rungs={[rung('a', { bitrate: '1000' })]} {...on} />);
 
-    await user.click(screen.getByRole('button', { name: /Bitrate ceiling/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: /^Automatic/ }));
+    await user.click(screen.getByRole('combobox', { name: /Bitrate ceiling/ }));
+    await user.click(await screen.findByRole('option', { name: /^Automatic/ }));
 
     expect(on.onBitrateChange).toHaveBeenCalledWith('a', '');
   });

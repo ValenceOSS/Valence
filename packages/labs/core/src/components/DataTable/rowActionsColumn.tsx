@@ -5,10 +5,18 @@ import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
 import type { DataTableColumn } from './DataTable.types';
 
-/** A last column holding each row's own menu of actions, named after the row it acts on. */
+/**
+ * A last column holding each row's own menu of actions, named after the row it acts on.
+ *
+ * @param nameOf - What the row is called.
+ * @param menuOf - The row's menu, or null where it has none.
+ * @param labelOf - What its button is called, when not "Actions for" the row's name.
+ * @returns The column.
+ */
 const rowActionsColumn = <Row extends RowData>(
   nameOf: (row: Row) => string,
   menuOf: (row: Row) => ReactNode,
+  labelOf?: (row: Row) => string,
 ): DataTableColumn<Row> => ({
   id: 'actions',
   header: '',
@@ -24,7 +32,9 @@ const rowActionsColumn = <Row extends RowData>(
         variant="ghost"
         size="xs"
         icon={MoreHorizontal}
-        label={`Actions for ${nameOf(row.original)}`}
+        label={
+          labelOf === undefined ? `Actions for ${nameOf(row.original)}` : labelOf(row.original)
+        }
       >
         <ButtonMenu>{menu}</ButtonMenu>
       </Button>

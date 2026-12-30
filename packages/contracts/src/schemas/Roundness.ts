@@ -1,6 +1,6 @@
 import { BrandSchema, NO_BRAND } from './Brand';
 import { z } from 'zod';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const ROUNDNESS_LEVELS = ['sharp', 'soft', 'default', 'round'] as const;
 
@@ -16,10 +16,10 @@ const ROUNDNESS_SCALES: Readonly<Record<Roundness, number>> = {
 };
 
 const ROUNDNESS_LABELS: Readonly<Record<Roundness, string>> = {
-  sharp: say('contracts.schemas.roundness.sharp'),
-  soft: say('contracts.schemas.roundness.soft'),
-  default: say('common.default'),
-  round: say('contracts.schemas.roundness.round'),
+  sharp: t('contracts.schemas.roundness.sharp'),
+  soft: t('contracts.schemas.roundness.soft'),
+  default: t('common.default'),
+  round: t('contracts.schemas.roundness.round'),
 };
 
 const AppearanceSchema = z.object({

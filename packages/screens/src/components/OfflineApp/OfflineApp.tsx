@@ -4,10 +4,9 @@ import {
   Server as ServerIcon,
   Wifi as WifiIcon,
 } from '@keyline-icons/react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { NavBar } from '@ValenceUI/NavBar';
-import { Icon } from '@ValenceUI/Icon';
 import { Logo } from '@ValenceUI/Logo';
 import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
 import { useOfflineMode } from '@ValenceClient/offline/useOfflineMode';
@@ -22,7 +21,7 @@ import { AudiobookBar } from '@ValenceScreens/components/AudiobookBar/AudiobookB
 import { KeptListeningList } from '@ValenceScreens/components/KeptListeningList/KeptListeningList';
 import { OfflineMusicBar } from './components/OfflineMusicBar/OfflineMusicBar';
 import type { OfflineAppProps } from './OfflineApp.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Valence with no server: what is on this machine, and something to play it with.
@@ -80,36 +79,37 @@ const OfflineApp = ({ title }: OfflineAppProps) => {
         onSelect={() => {}}
         trailing={
           <>
-            <Badge size="sm" tone="quiet">
-              <Icon of={CloudOffIcon} size={14} />
-              {say('common.offline')}
+            <Badge size="sm" tone="quiet" soft icon={CloudOffIcon}>
+              {t('common.offline')}
             </Badge>
 
             {!isTheDesktopClient() ? null : (
               <Button
                 variant={isReachable ? 'ghost' : 'secondary'}
                 size="sm"
+                shape="pill"
+                icon={ServerIcon}
                 onClick={() => {
                   void askForADifferentServer();
                 }}
               >
-                <Icon of={ServerIcon} size={15} />
-                {say('common.changeServerButton')}
+                {t('common.changeServerButton')}
               </Button>
             )}
 
             {!isReachable ? null : (
               <Button
-                variant="glossy"
+                variant="primary"
                 size="sm"
+                shape="pill"
+                icon={WifiIcon}
                 onClick={() => {
                   goOffline(false);
                 }}
               >
-                <Icon of={WifiIcon} size={15} />
                 {isByChoice
-                  ? say('screens.offlineApp.goBackOnline')
-                  : say('screens.offlineApp.reconnect')}
+                  ? t('screens.offlineApp.goBackOnline')
+                  : t('screens.offlineApp.reconnect')}
               </Button>
             )}
           </>
@@ -119,13 +119,13 @@ const OfflineApp = ({ title }: OfflineAppProps) => {
       <main className="flex min-h-screen flex-col gap-10 px-4 pb-16 pt-28 sm:px-6">
         <header className="flex flex-col gap-1.5">
           <h1 className="font-sans text-3xl font-semibold tracking-tight text-text">
-            {say('common.onThisDevice')}
+            {t('common.onThisDevice')}
           </h1>
 
-          <p className="font-body text-sm text-text-muted">
+          <p className="text-sm text-muted">
             {isReachable
-              ? say('screens.offlineApp.youAreOfflineBecauseYouAsked')
-              : say('screens.offlineApp.valenceCannotBeReachedSoOnly')}
+              ? t('screens.offlineApp.youAreOfflineBecauseYouAsked')
+              : t('screens.offlineApp.valenceCannotBeReachedSoOnly')}
           </p>
         </header>
 

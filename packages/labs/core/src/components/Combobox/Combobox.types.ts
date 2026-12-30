@@ -38,6 +38,8 @@ type MultiComboboxProps = ComboboxLook & {
   value?: readonly string[] | undefined;
   defaultValue?: readonly string[] | undefined;
   onValueChange?: ((value: string[]) => void) | undefined;
+  sortable?: boolean | undefined;
+  separator?: string | undefined;
 };
 
 export type { ComboboxOption, ComboboxProps, MultiComboboxProps };

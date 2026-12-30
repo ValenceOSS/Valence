@@ -5,7 +5,7 @@ import type {
   MediaImportReport,
   MediaImportRunState,
 } from '@ValenceContracts/schemas/MediaImport';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 
 const IMPORT_PHASES = [
   'accounts',
@@ -58,7 +58,7 @@ type StoredImportRun = {
   options: ImportRunOptions;
   cursor: ImportCursor | null;
   report: MediaImportReport | null;
-  failure: Said | null;
+  failure: Message | null;
   jobId: string | null;
   createdAt: Date;
   startedAt: Date | null;

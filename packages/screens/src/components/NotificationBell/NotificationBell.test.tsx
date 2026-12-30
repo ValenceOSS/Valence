@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -8,8 +8,8 @@ import type { Notification } from '@ValenceContracts/schemas/Notification';
 const aNotification = (overrides: Partial<Notification> = {}): Notification => ({
   id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
   event: 'media.added',
-  title: sayVerbatim('Something new to watch'),
-  body: sayVerbatim('12 episodes — The Office'),
+  title: verbatimMessage('Something new to watch'),
+  body: verbatimMessage('12 episodes — The Office'),
   link: '/?show=s1',
   picture: null,
   createdAt: new Date().toISOString(),
@@ -35,7 +35,7 @@ const draw = (overrides: Partial<Parameters<typeof NotificationBell>[0]> = {}) =
 };
 
 const open = async (user: ReturnType<typeof userEvent.setup>) => {
-  await user.click(screen.getByRole('button', { name: 'Notifications' }));
+  await user.click(screen.getByRole('button', { name: /^Notifications/u }));
 };
 
 describe('NotificationBell', () => {
@@ -60,10 +60,10 @@ describe('NotificationBell', () => {
     expect(screen.getByText('3')).toBeInTheDocument();
   });
 
-  it('keeps the count small on the corner of the dock’s inbox, so the icon still reads', () => {
+  it('says how many are unread along with what it is', () => {
     draw({ unread: 3 });
 
-    expect(screen.getByText('3').closest('[class*="absolute"]')).toHaveClass('h-3.5', 'top-1');
+    expect(screen.getByRole('button', { name: 'Notifications, 3 unread' })).toBeInTheDocument();
   });
 
   it('stops counting past a point rather than reflowing the dock', () => {

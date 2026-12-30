@@ -181,16 +181,17 @@ set these on the requests service:
 | `DEFINITIONS_PATH`       | `definitions/v11`   |
 
 Some sites answer with Cloudflare's browser check rather than their pages. The
-requests service gets past it itself, with a headless Firefox built into its
-image — about 200 MB more to download — so there is nothing to set up. The
-browser starts only the first time a site answers with the check, that site's
-later requests are made from inside it, and it closes itself when no site has
-used it for about ten minutes. A site whose Cloudflare refuses your address
-outright ("Sorry, you have been blocked") cannot be got past by any browser,
-and its indexer says so.
+requests service gets past it itself, with a Firefox built into its image —
+about 470 MB of the download, with the fonts and system libraries it needs — so
+there is nothing to set up. The browser starts only the first time a site
+answers with the check, that site's later requests are made from inside it, and
+it closes itself when no site has used it for about ten minutes. A site whose
+Cloudflare refuses your address outright ("Sorry, you have been blocked") cannot
+be got past by any browser, and its indexer says so.
 
 Valence raises a warning, and sends the `requests.indexerFailing` webhook, when
-an enabled indexer fails three times in a row; five turn it off.
+an enabled indexer fails three times in a row; after five it rests, and a failed
+Cloudflare check or a `429` rests it from the first.
 `requests.indexerWorking` follows when it answers again.
 
 ### Download clients
@@ -449,16 +450,17 @@ server name and certificate paths with yours.
 
 Three kinds of image are published, and only one of them is `latest`:
 
-| Tag                                 | What it is                                                      | When it is built                                 |
-| ----------------------------------- | --------------------------------------------------------------- | ------------------------------------------------ |
-| `latest`, `1.0.0`, `1.0`, `1`       | A release                                                       | When a release is cut                            |
-| `1.0.1-dev`, `dev`, `sha-3a2e85d`   | The newest `main`, unreleased                                   | When a maintainer builds one from main           |
-| `3a2e85d-nightly`, `pr-123-nightly` | A build somebody asked for by hand, usually from a pull request | When the _Deploy: Preview image_ workflow is run |
+| Tag                                 | What it is                                                      | When it is built                                        |
+| ----------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
+| `latest`, `1.0.0`, `1.0`, `1`       | A release                                                       | When a release is cut                                   |
+| `1.0.1-dev`, `dev`, `sha-3a2e85d`   | `main` as it was when a maintainer last built it, unreleased    | When a maintainer runs the _Deploy: Dev image_ workflow |
+| `3a2e85d-nightly`, `pr-123-nightly` | A build somebody asked for by hand, usually from a pull request | When the _Deploy: Preview image_ workflow is run        |
 
 `latest` never moves for a merge or a nightly build, so a server following it only ever changes
 when a release is made. Use a `-dev` or `-nightly` tag to try something before it ships, and expect
-it to be rough. The version in a dev tag is the release being prepared, and the number in a nightly
-one is the commit it was built from.
+it to be rough. Dev images are built by hand rather than after every merge, so they can be behind
+`main`, and a merged change isn't in `dev` until the next build. The version in a dev tag is the
+release being prepared, and the number in a nightly one is the commit it was built from.
 
 ## Upgrading
 

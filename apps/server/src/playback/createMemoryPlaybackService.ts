@@ -1,4 +1,4 @@
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { negotiatePlayback } from '@ValenceCore/functions/negotiatePlayback';
 import { languageToHear } from '@ValenceCore/functions/languageToHear';
 import { resolveQualityStep } from '@ValenceCore/functions/resolveQualityStep';
@@ -82,7 +82,7 @@ const createMemoryPlaybackService = (
     if (state.unsupported === true) {
       return Promise.resolve({
         kind: 'unsupported' as const,
-        reason: saying('server.playback.memoryPlaybackService.thisServerHasNoWorkingEncoder'),
+        reason: toMessage('server.playback.memoryPlaybackService.thisServerHasNoWorkingEncoder'),
       });
     }
 
@@ -96,6 +96,10 @@ const createMemoryPlaybackService = (
         audioStreamIndex === undefined ? audioLanguage : undefined,
         null,
       ),
+      null,
+      null,
+      null,
+      audioStreamIndex,
     );
     const sessionId =
       audioStreamIndex === undefined

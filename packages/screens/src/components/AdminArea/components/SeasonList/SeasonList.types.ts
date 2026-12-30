@@ -1,6 +1,6 @@
 import type { TitleEpisode, TitleSeason } from '@ValenceClient/requests/seasonsOfTitle';
 import type { SearchScope } from '@ValenceContracts/schemas/MediaRequest';
-import type { ActionMenuItem } from '@ValenceUI/ActionMenu.types';
+import type { MenuChoice } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
 
 type SeasonListProps = {
   seasons: readonly TitleSeason[];
@@ -11,7 +11,7 @@ type SeasonListProps = {
   onOpenFolder?: (path: string) => void;
   onSearch?: (scope: SearchScope) => void;
   onInteractiveSearch?: (scope: SearchScope) => void;
-  actionsOf?: (season: TitleSeason) => ActionMenuItem[];
+  actionsOf?: (season: TitleSeason) => MenuChoice[];
   onOpenEpisode?: (season: TitleSeason, episode: TitleEpisode) => void;
   openSeason?: number | null;
   onOpenSeason?: (season: number | null) => void;

@@ -1,14 +1,14 @@
 import { render, userEvent } from '@testing-library/react-native';
 import { installPlatform } from '@ValenceClient/platform/installPlatform';
 import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { ANotification } from './ANotification';
 
 const NOTIFICATION = {
   id: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
   event: 'media.added',
-  title: sayVerbatim('New episode of MobLand'),
-  body: sayVerbatim('Season 2, episode 7'),
+  title: verbatimMessage('New episode of MobLand'),
+  body: verbatimMessage('Season 2, episode 7'),
   link: null,
   picture: null,
   createdAt: '2026-10-30T00:00:00.000Z',

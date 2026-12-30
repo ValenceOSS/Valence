@@ -21,7 +21,7 @@ import { lineFor } from '@ValenceTv/theme/lineFor';
 import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { StatisticsPageProps } from './StatisticsPage.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const ICONS = { watching: Film, music: Headphones, books: BookOpen } as const;
@@ -56,12 +56,12 @@ const StatisticsPage = ({ onTop }: StatisticsPageProps) => {
 
   return (
     <AccountPane
-      title={say('common.statistics')}
+      title={t('common.statistics')}
       onCloseList={close}
       list={
         isChoosing ? (
           <ChoicePanel
-            title={say('screens.adminArea.statisticsRangeChoice.howFarBackToLook')}
+            title={t('screens.adminArea.statisticsRangeChoice.howFarBackToLook')}
             onClose={close}
             choices={HISTORY_SUMMARY_RANGES.map((one) => ({
               id: one,
@@ -84,7 +84,7 @@ const StatisticsPage = ({ onTop }: StatisticsPageProps) => {
       <SettingGroup>
         <SettingRow
           ref={rangeRow}
-          label={say('screens.adminArea.statisticsRangeChoice.howFarBackToLook')}
+          label={t('screens.adminArea.statisticsRangeChoice.howFarBackToLook')}
           detail={historyRangeName(range)}
           opensAList
           onFocus={onTop}
@@ -95,7 +95,7 @@ const StatisticsPage = ({ onTop }: StatisticsPageProps) => {
       </SettingGroup>
 
       {summary !== undefined && rows.length === 0 ? (
-        <Text style={styles.nothing}>{say('screens.accountArea.nothingInThisTime')}</Text>
+        <Text style={styles.nothing}>{t('screens.accountArea.nothingInThisTime')}</Text>
       ) : null}
 
       {rows.length === 0 ? null : (

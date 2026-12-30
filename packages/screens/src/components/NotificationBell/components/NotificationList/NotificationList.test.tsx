@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -9,8 +9,8 @@ import type { NotificationListProps } from './NotificationList.types';
 const aNotification = (overrides: Partial<Notification> = {}): Notification => ({
   id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
   event: 'media.added',
-  title: sayVerbatim('Something new to watch'),
-  body: sayVerbatim('12 episodes — The Office'),
+  title: verbatimMessage('Something new to watch'),
+  body: verbatimMessage('12 episodes — The Office'),
   link: '/?show=s1',
   picture: null,
   createdAt: new Date().toISOString(),
@@ -20,7 +20,7 @@ const aNotification = (overrides: Partial<Notification> = {}): Notification => (
 
 const READ = aNotification({
   id: '3f2504e0-4f89-41d3-9a0c-0305e82c3302',
-  title: sayVerbatim('Scan finished'),
+  title: verbatimMessage('Scan finished'),
   link: null,
   picture: null,
   readAt: new Date().toISOString(),
@@ -47,7 +47,7 @@ describe('NotificationList', () => {
     draw();
 
     expect(screen.getByRole('heading', { name: 'Notifications' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Today' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Today' })).toBeInTheDocument();
     expect(screen.getByText('Something new to watch')).toBeInTheDocument();
     expect(screen.getByText('Scan finished')).toBeInTheDocument();
     expect(screen.getByText('New')).toBeInTheDocument();
@@ -116,9 +116,9 @@ describe('NotificationList', () => {
     const onToggle = vi.fn();
     const { user } = draw({ push: { isOn: false, onToggle } });
 
-    expect(screen.getByText('Send push notifications to this device')).toBeInTheDocument();
-
-    await user.click(screen.getByRole('switch'));
+    await user.click(
+      screen.getByRole('switch', { name: 'Send push notifications to this device' }),
+    );
 
     expect(onToggle).toHaveBeenCalledTimes(1);
   });

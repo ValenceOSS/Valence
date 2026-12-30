@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { StreamTrendProps } from './StreamTrend.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const CHART_HEIGHT = 90;
@@ -61,7 +61,7 @@ const StreamTrend = ({ title, label, values, ceiling, scale, newest, slots }: St
             </View>
           ))
         ) : (
-          <Text style={styles.nothing}>{say('ui.trendChart.nothingMeasuredYet')}</Text>
+          <Text style={styles.nothing}>{t('ui.trendChart.nothingMeasuredYet')}</Text>
         )}
       </View>
     </View>

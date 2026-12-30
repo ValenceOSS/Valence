@@ -170,6 +170,18 @@ const FileInputPage = () => {
         title="As a field"
         note="look='field' is an Input box that shows what was chosen and its size, with Browse at the end and × to clear. Inside a Field it's labelled and described like any control, and it fits in an InputGroup."
       >
+        <Demo title="Tile">
+          <FileInput
+            look="tile"
+            aria-label="Upload image"
+            accept="image/*"
+            icon={Image}
+            className="w-40"
+          >
+            Upload image
+          </FileInput>
+        </Demo>
+
         <Demo title="One file">
           <Field label="Subtitle file" description=".srt or .vtt">
             <FileInput look="field" accept=".srt,.vtt" placeholder="No subtitle chosen" />

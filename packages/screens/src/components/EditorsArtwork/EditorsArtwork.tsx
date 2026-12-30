@@ -1,7 +1,7 @@
 import { MixArtwork } from '@ValenceScreens/components/MixArtwork/MixArtwork';
 import { ChartArtwork } from '@ValenceScreens/components/ChartArtwork/ChartArtwork';
 import { catalogueArtistPictureUrl } from '@ValenceClient/music/catalogueArtistPictureUrl';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { EditorsArtworkProps } from './EditorsArtwork.types';
 
 /**
@@ -14,7 +14,7 @@ import type { EditorsArtworkProps } from './EditorsArtwork.types';
 const EditorsArtwork = ({ playlist }: EditorsArtworkProps) =>
   playlist.chart === null ? (
     <MixArtwork
-      badge={say('common.playlist')}
+      badge={t('common.playlist')}
       mix={{
         id: playlist.id,
         kind: 'mood',

@@ -1,8 +1,8 @@
-import type { BrandMarkName } from '@ValenceUI/BrandGlyph.types';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { BrandMarkName } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph.types';
+import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
 
 type IconTileProps = {
-  of: IconGlyph | BrandMarkName;
+  of: Glyph | BrandMarkName;
   colour: string | null;
 };
 

@@ -1,5 +1,4 @@
 import { cn } from '@ValenceUI/cn';
-import { AppWindow } from '@ValenceLanding/components/HomePage/components/DesktopShot/components/AppWindow/AppWindow';
 import { webpSourcesOf } from '@ValenceLanding/webpSourcesOf';
 import type { DesktopShotProps } from './DesktopShot.types';
 
@@ -11,14 +10,13 @@ const EASE =
   'motion-safe:delay-[500ms] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]';
 
 /**
- * The Mac app on frosted glass, rising into place: the picture of its home page, or the real app drawn round a page passed in.
+ * The Mac app on frosted glass, rising into place: the picture of its home page, or a window with whatever is passed in drawn inside it.
  *
  * @param isShown - Whether it has risen into place.
  * @param className - Where the caller places it.
- * @param here - Which place in the app's top bar is lit, where a page is drawn inside.
- * @param children - A page to draw inside the real app, in place of the picture of its home page.
+ * @param children - What to draw inside the window, in place of the picture of its home page.
  */
-const DesktopShot = ({ isShown, className, here = 'home', children }: DesktopShotProps) => {
+const DesktopShot = ({ isShown, className, children }: DesktopShotProps) => {
   const fade = cn(
     'motion-safe:transition-opacity',
     EASE,
@@ -58,7 +56,7 @@ const DesktopShot = ({ isShown, className, here = 'home', children }: DesktopSho
       ) : (
         <div className={cn('relative size-full', fade)}>
           <div className="absolute inset-[4.3125%_0.586%_0.9375%_0.586%] overflow-hidden rounded-[0.95%/1.6%]">
-            <AppWindow here={here}>{children}</AppWindow>
+            {children}
           </div>
           <img
             src={FRAME}

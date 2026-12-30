@@ -1,6 +1,6 @@
 import { ChangedEntrySchema } from '@ValenceContracts/schemas/LibraryFiles';
 import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Changes something inside a library from the file manager — deletes it, renames it where it is,
@@ -21,18 +21,18 @@ const changeLibraryFile = async (
       ? await changeOnServer(
           `/api/admin/files?${new URLSearchParams({ path }).toString()}`,
           { method: 'DELETE' },
-          say('client.admin.changeLibraryFile.thatCouldNotBeDeleted'),
+          t('client.admin.changeLibraryFile.thatCouldNotBeDeleted'),
         )
       : change.kind === 'rename'
         ? await changeOnServer(
             '/api/admin/files/rename',
             { method: 'POST', json: { path, name: change.name } },
-            say('client.admin.changeLibraryFile.thatCouldNotBeRenamed'),
+            t('client.admin.changeLibraryFile.thatCouldNotBeRenamed'),
           )
         : await changeOnServer(
             '/api/admin/files/move',
             { method: 'POST', json: { path, into: change.into } },
-            say('client.admin.changeLibraryFile.thatCouldNotBeMoved'),
+            t('client.admin.changeLibraryFile.thatCouldNotBeMoved'),
           );
 
   return ChangedEntrySchema.parse(answer).path;

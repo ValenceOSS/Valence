@@ -37,7 +37,8 @@ import { PartyChat } from '@ValenceScreens/components/PartyChat/PartyChat';
 import { whereTheRoomIs } from '@ValenceCore/functions/whereTheRoomIs';
 import { formatDuration } from '@ValenceCore/functions/formatDuration';
 import { TOGETHER_WITHIN_SECONDS } from '@ValenceCore/functions/whoIsHoldingUp';
-import { PROFILE_COLOURS, profileAvatarUrl } from '@ValenceContracts/schemas/ViewerProfile';
+import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
+import { pictureOfProfile } from '@ValenceScreens/profiles/pictureOfProfile';
 import { describeDrift } from '@ValenceClient/party/describeDrift';
 import { ROLE_NAMES } from '@ValenceClient/party/ROLE_NAMES';
 import { PARTY_WORDS } from '@ValenceClient/party/PARTY_WORDS';
@@ -49,9 +50,8 @@ import { askableGroups } from '@ValenceClient/party/askableGroups';
 import type { Askable } from '@ValenceClient/party/whoCanBeAsked';
 import type { PartyMember } from '@ValenceContracts/schemas/WatchParty';
 import type { PartyPanelProps } from './PartyPanel.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
-import { sayList } from '@ValenceI18n/sayList';
+import { t } from '@ValenceI18n/t';
+import { formatList } from '@ValenceI18n/formatList';
 
 const ACTIVITY_TONES = {
   doing: 'success',
@@ -90,12 +90,12 @@ const describeTogetherness = (
   const [only] = apart;
 
   if (only === undefined) {
-    return { text: say('common.inSync'), isTogether: true };
+    return { text: t('common.inSync'), isTogether: true };
   }
 
   if (apart.length > 1) {
     return {
-      text: sayCount('screens.partyPanel.countOutOfStep', apart.length),
+      text: t('screens.partyPanel.countOutOfStep', { count: apart.length }),
       isTogether: false,
     };
   }
@@ -106,8 +106,8 @@ const describeTogetherness = (
   return {
     text:
       behind > 0
-        ? say('screens.partyPanel.nameIsSecondsBehind', { name: only.name, seconds })
-        : say('screens.partyPanel.nameIsSecondsAhead', { name: only.name, seconds }),
+        ? t('screens.partyPanel.nameIsSecondsBehind', { name: only.name, seconds })
+        : t('screens.partyPanel.nameIsSecondsAhead', { name: only.name, seconds }),
     isTogether: false,
   };
 };
@@ -119,15 +119,6 @@ const describeTogetherness = (
  * @param person - Their profile, where this server has one.
  * @returns The address, or null.
  */
-const pictureOf = (person: Askable | undefined) =>
-  person?.updatedAt === undefined || person.avatar === undefined || person.avatar.kind === 'initial'
-    ? null
-    : profileAvatarUrl({
-        id: person.id,
-        updatedAt: person.updatedAt,
-        pictureUrl: person.pictureUrl,
-      });
-
 /**
  * Somebody's avatar, with their profile picture and colour where this server has a profile for them,
  * and their initials otherwise, as for somebody from a linked server.
@@ -143,7 +134,7 @@ const faceOf = (name: string, person: Askable | undefined, size: AvatarSize = 's
     size={size}
     tooltip={false}
     colour={person?.colour ?? PROFILE_COLOURS[0]}
-    src={pictureOf(person)}
+    src={pictureOfProfile(person)}
   />
 );
 
@@ -290,9 +281,9 @@ const PartyPanel = ({
   const [nextHost] = others;
   const afterLeaving =
     nextHost === undefined
-      ? say('common.partyPanel.youAreTheOnlyOneHere')
+      ? t('common.partyPanel.youAreTheOnlyOneHere')
       : me?.role === 'host'
-        ? say('common.partyPanel.nameBecomesTheHost', { name: nextHost.name })
+        ? t('common.partyPanel.nameBecomesTheHost', { name: nextHost.name })
         : words.othersCarryOn;
   const isHost = me?.role === 'host';
   const mayInvite = mayAsk && onAsk !== undefined && elsewhere.length > 0;
@@ -301,7 +292,7 @@ const PartyPanel = ({
     const activity = memberActivity(member, party);
     const about = [
       ROLE_NAMES[member.role],
-      member.connectionId === party.timekeeperId ? say('common.partyPanel.keepingTime') : null,
+      member.connectionId === party.timekeeperId ? t('common.partyPanel.keepingTime') : null,
       drift,
     ]
       .filter((part) => part !== null)
@@ -317,7 +308,7 @@ const PartyPanel = ({
         )}
         title={
           member.connectionId === meConnectionId
-            ? say('common.partyPanel.nameYou', { name: member.name })
+            ? t('common.partyPanel.nameYou', { name: member.name })
             : member.name
         }
         description={about}
@@ -332,7 +323,7 @@ const PartyPanel = ({
             variant="subtle"
             size="xs"
             icon={MoreHorizontalIcon}
-            label={say('common.actionsForName', { name: member.name })}
+            label={t('common.actionsForName', { name: member.name })}
             morph={false}
           >
             <ButtonMenu>
@@ -343,8 +334,8 @@ const PartyPanel = ({
                 }}
               >
                 {member.role === 'coHost'
-                  ? say('common.partyPanel.makeAGuest')
-                  : say('common.partyPanel.makeACoHost')}
+                  ? t('common.partyPanel.makeAGuest')
+                  : t('common.partyPanel.makeACoHost')}
               </DropdownItem>
               {onRemove === undefined ? null : (
                 <DropdownItem
@@ -354,7 +345,7 @@ const PartyPanel = ({
                     onRemove(member.connectionId);
                   }}
                 >
-                  {say('common.partyPanel.removeNameFromTheParty', {
+                  {t('common.partyPanel.removeNameFromTheParty', {
                     name: member.name,
                   })}
                 </DropdownItem>
@@ -376,7 +367,7 @@ const PartyPanel = ({
           <h2 className="m-0 text-[15px] font-semibold tracking-[-0.01em]">{words.title}</h2>
           <p className="m-0 flex min-w-0 items-center gap-1.5 text-xs text-muted">
             <span className="shrink-0">
-              {sayCount('common.partyPanel.countInTheParty', party.members.length)}
+              {t('common.partyPanel.countInTheParty', { count: party.members.length })}
             </span>
             {together === null ? null : (
               <>
@@ -406,7 +397,7 @@ const PartyPanel = ({
               setIsLeaving(true);
             }}
           >
-            {say('common.partyPanel.leave')}
+            {t('common.partyPanel.leave')}
           </Button>
         )}
 
@@ -416,8 +407,8 @@ const PartyPanel = ({
             onOpenChange={setIsLeaving}
             title={words.leaveQuestion}
             detail={afterLeaving}
-            confirmLabel={say('common.partyPanel.leave')}
-            dismissLabel={say('common.cancel')}
+            confirmLabel={t('common.partyPanel.leave')}
+            dismissLabel={t('common.cancel')}
             destructive
             onConfirm={() => {
               setIsLeaving(false);
@@ -429,13 +420,13 @@ const PartyPanel = ({
 
       {timekeeper === undefined || durationSeconds === undefined || durationSeconds <= 0 ? null : (
         <AvatarTimeline
-          label={say('screens.partyPanel.whereEverybodyIs')}
+          label={t('screens.partyPanel.whereEverybodyIs')}
           durationSeconds={durationSeconds}
           filledSeconds={whereTheRoomIs(timekeeper, atMs)}
           elapsed={formatDuration(Math.min(whereTheRoomIs(timekeeper, atMs), durationSeconds))}
           total={formatDuration(durationSeconds)}
-          alsoHereLabel={(names) => say('ui.sharedTimeline.alsoHere', { names: sayList(names) })}
-          groupLabel={sayList}
+          alsoHereLabel={(names) => t('ui.sharedTimeline.alsoHere', { names: formatList(names) })}
+          groupLabel={formatList}
           people={party.members.map((member) => {
             const position = formatDuration(
               Math.min(whereTheRoomIs(member, atMs), durationSeconds),
@@ -447,12 +438,12 @@ const PartyPanel = ({
               id: member.connectionId,
               atSeconds: whereTheRoomIs(member, atMs),
               name: member.name,
-              picture: pictureOf(person),
+              picture: pictureOfProfile(person),
               colour: person?.colour ?? PROFILE_COLOURS[0],
               label:
                 drift === null
-                  ? say('screens.partyPanel.nameAtPosition', { name: member.name, position })
-                  : say('screens.partyPanel.nameAtPositionDrift', {
+                  ? t('screens.partyPanel.nameAtPosition', { name: member.name, position })
+                  : t('screens.partyPanel.nameAtPositionDrift', {
                       name: member.name,
                       position,
                       drift,
@@ -468,8 +459,8 @@ const PartyPanel = ({
           icon={ClockIcon}
           title={
             waitingFor.length === 1
-              ? say('common.partyPanel.waitingForNameToCatchUp', { name: waitingFor[0] ?? '' })
-              : sayCount('common.partyPanel.waitingForPeopleToCatchUp', waitingFor.length)
+              ? t('common.partyPanel.waitingForNameToCatchUp', { name: waitingFor[0] ?? '' })
+              : t('common.partyPanel.waitingForPeopleToCatchUp', { count: waitingFor.length })
           }
         />
       )}
@@ -477,9 +468,9 @@ const PartyPanel = ({
       <Tabs defaultValue="people" className="flex min-h-0 flex-col gap-3">
         {!hasChat && !isHost ? null : (
           <TabList label={words.title} look="segmented" size="sm" fill>
-            <Tab value="people">{say('common.people')}</Tab>
-            {hasChat ? <Tab value="chat">{say('common.partyChat.chat')}</Tab> : null}
-            {isHost ? <Tab value="settings">{say('common.settings')}</Tab> : null}
+            <Tab value="people">{t('common.people')}</Tab>
+            {hasChat ? <Tab value="chat">{t('common.partyChat.chat')}</Tab> : null}
+            {isHost ? <Tab value="settings">{t('common.settings')}</Tab> : null}
           </TabList>
         )}
 
@@ -511,7 +502,7 @@ const PartyPanel = ({
                   setIsAllMembers(!isAllMembers);
                 }}
               >
-                {isAllMembers ? say('common.showFewer') : say('common.showAll')}
+                {isAllMembers ? t('common.showFewer') : t('common.showAll')}
                 {isAllMembers ? null : (
                   <span className="text-muted tabular-nums">{party.members.length}</span>
                 )}
@@ -520,10 +511,7 @@ const PartyPanel = ({
           )}
 
           {invitation === undefined ? null : (
-            <Field
-              label={say('common.partyPanel.shareTheInvitation')}
-              description={words.invitation}
-            >
+            <Field label={t('common.partyPanel.shareTheInvitation')} description={words.invitation}>
               <Input
                 value={invitation}
                 readOnly
@@ -542,7 +530,7 @@ const PartyPanel = ({
                       void onCopyInvitation?.(invitation).then(markCopied);
                     }}
                   >
-                    {hasCopied ? say('common.copied') : say('common.copy')}
+                    {hasCopied ? t('common.copied') : t('common.copy')}
                   </Button>
                 }
               />
@@ -550,16 +538,16 @@ const PartyPanel = ({
           )}
 
           {!mayInvite ? null : (
-            <Section title={say('common.partyPanel.askAlong')}>
+            <Section title={t('common.partyPanel.askAlong')}>
               <p className="m-0 text-xs text-muted">
-                {say('common.partyPanel.askSomebodyAlongTheyAreTold')}
+                {t('common.partyPanel.askSomebodyAlongTheyAreTold')}
               </p>
 
               {askableGroups(elsewhere).map((group) => (
                 <div key={group.server?.id ?? HERE} className="flex flex-col">
                   {group.server === null ? null : (
                     <p className="m-0 pt-2 pb-1 text-xs font-medium text-muted">
-                      {say('common.partyPanel.membersFromServer', { server: group.server.name })}
+                      {t('common.partyPanel.membersFromServer', { server: group.server.name })}
                     </p>
                   )}
 
@@ -577,15 +565,15 @@ const PartyPanel = ({
                           icon={asked.includes(person.id) ? CircleCheckFilledIcon : UserPlusIcon}
                           morph={false}
                           disabled={asked.includes(person.id)}
-                          aria-label={say('common.partyPanel.askNameAlong', { name: person.name })}
+                          aria-label={t('common.partyPanel.askNameAlong', { name: person.name })}
                           onClick={() => {
                             setAsked((already) => [...already, person.id]);
                             onAsk(person.id);
                           }}
                         >
                           {asked.includes(person.id)
-                            ? say('common.partyPanel.asked')
-                            : say('common.partyPanel.ask')}
+                            ? t('common.partyPanel.asked')
+                            : t('common.partyPanel.ask')}
                         </Button>
                       </ListRow>
                     ))}
@@ -608,7 +596,7 @@ const PartyPanel = ({
               {[
                 {
                   id: 'playPause',
-                  label: say('common.partyPanel.everyoneCanPlayPause'),
+                  label: t('common.partyPanel.everyoneCanPlayPause'),
                   isOn: party.everyoneMayPlayPause,
                   toggle: () => {
                     onLoosen?.({ everyoneMayPlayPause: !party.everyoneMayPlayPause });
@@ -616,7 +604,7 @@ const PartyPanel = ({
                 },
                 {
                   id: 'scrub',
-                  label: say('common.partyPanel.everyoneCanScrub'),
+                  label: t('common.partyPanel.everyoneCanScrub'),
                   isOn: party.everyoneMaySeek,
                   toggle: () => {
                     onLoosen?.({ everyoneMaySeek: !party.everyoneMaySeek });
@@ -627,7 +615,7 @@ const PartyPanel = ({
                   : [
                       {
                         id: 'chat',
-                        label: say('common.partyChat.everyoneCanChat'),
+                        label: t('common.partyChat.everyoneCanChat'),
                         isOn: party.chatIsOn,
                         toggle: () => {
                           onLoosen?.({ chatIsOn: !party.chatIsOn });
@@ -659,11 +647,11 @@ const PartyPanel = ({
                 }}
               >
                 <Field
-                  label={say('common.password')}
+                  label={t('common.password')}
                   description={
                     party.hasPassword
-                      ? say('common.partyPanel.thisPartyHasAPasswordAnybody')
-                      : say('common.partyPanel.aPasswordAsksAnybodyOpeningThe')
+                      ? t('common.partyPanel.thisPartyHasAPasswordAnybody')
+                      : t('common.partyPanel.aPasswordAsksAnybodyOpeningThe')
                   }
                 >
                   <Input
@@ -672,8 +660,8 @@ const PartyPanel = ({
                     value={password}
                     placeholder={
                       party.hasPassword
-                        ? say('common.partyPanel.setANewOne')
-                        : say('common.partyPanel.noPassword')
+                        ? t('common.partyPanel.setANewOne')
+                        : t('common.partyPanel.noPassword')
                     }
                     autoComplete="off"
                     onValueChange={setPassword}
@@ -688,7 +676,7 @@ const PartyPanel = ({
                               setPassword('');
                             }}
                           >
-                            {say('common.clear')}
+                            {t('common.clear')}
                           </Button>
                         )}
                         <Button
@@ -697,7 +685,7 @@ const PartyPanel = ({
                           size="xs"
                           disabled={password.length === 0}
                         >
-                          {say('common.partyPanel.set')}
+                          {t('common.partyPanel.set')}
                         </Button>
                       </span>
                     }

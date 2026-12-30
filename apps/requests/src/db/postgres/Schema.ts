@@ -23,7 +23,7 @@ import type {
 } from '@ValenceContracts/schemas/Anime';
 import { ARR_APP_KINDS } from '@ValenceContracts/schemas/ArrApp';
 import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import type { ReleaseIdentity } from '@ValenceRequests/mediaRequests/ReleaseIdentity';
 import {
   DEFAULT_DOWNLOAD_CATEGORIES,
@@ -126,10 +126,11 @@ const indexer = requestsSchema.table(
     seedRatio: doublePrecision('seed_ratio'),
     capabilities: jsonb('capabilities').$type<IndexerCapabilities>(),
     failures: integer('failures').notNull().default(0),
-    lastProblem: jsonb('last_problem').$type<Said>(),
+    lastProblem: jsonb('last_problem').$type<Message>(),
     lastProblemCode: text('last_problem_code').$type<ProblemCode>(),
     lastFailedAt: timestamp('last_failed_at', { withTimezone: true }),
-    turnedOffBecause: jsonb('turned_off_because').$type<Said>(),
+    restsUntil: timestamp('rests_until', { withTimezone: true }),
+    turnedOffBecause: jsonb('turned_off_because').$type<Message>(),
     sourceAppId: uuid('source_app_id'),
     sourceIndexerId: integer('source_indexer_id'),
     libraryIds: jsonb('library_ids').$type<string[]>().notNull().default([]),
@@ -186,7 +187,7 @@ const arrApp = requestsSchema.table('arr_app', {
   isWorking: boolean('is_working'),
   version: text('version'),
   lastCheckedAt: timestamp('last_checked_at', { withTimezone: true }),
-  lastProblem: jsonb('last_problem').$type<Said>(),
+  lastProblem: jsonb('last_problem').$type<Message>(),
   lastProblemCode: text('last_problem_code').$type<ProblemCode>(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
@@ -207,7 +208,7 @@ const sentDownload = requestsSchema.table(
     indexerName: text('indexer_name'),
     indexerId: uuid('indexer_id'),
     state: text('state', { enum: QUEUED_DOWNLOAD_STATES }).notNull().default('queued'),
-    problem: jsonb('problem').$type<Said>(),
+    problem: jsonb('problem').$type<Message>(),
     problemCode: text('problem_code').$type<ProblemCode>(),
     progress: doublePrecision('progress').notNull().default(0),
     sizeBytes: doublePrecision('size_bytes'),
@@ -218,7 +219,7 @@ const sentDownload = requestsSchema.table(
     libraryId: text('library_id'),
     libraryPath: text('library_path'),
     filedInto: text('filed_into'),
-    filingProblem: jsonb('filing_problem').$type<Said>(),
+    filingProblem: jsonb('filing_problem').$type<Message>(),
     filingProblemCode: text('filing_problem_code').$type<ProblemCode>(),
     filingAttempts: integer('filing_attempts').notNull().default(0),
     filesChecked: boolean('files_checked').notNull().default(false),
@@ -238,7 +239,7 @@ const serviceEvent = requestsSchema.table('download_event', {
   kind: text('kind').notNull(),
   title: text('title').notNull(),
   clientName: text('client_name'),
-  problem: jsonb('problem').$type<Said>(),
+  problem: jsonb('problem').$type<Message>(),
   details: jsonb('details').$type<Record<string, JsonValue>>().notNull().default({}),
   at: timestamp('at', { withTimezone: true }).notNull().defaultNow(),
 });
@@ -303,7 +304,7 @@ const mediaRequest = requestsSchema.table(
     libraryLanguage: text('library_language'),
     isPickedByHand: boolean('is_picked_by_hand').notNull().default(false),
     approval: text('approval', { enum: REQUEST_APPROVALS }).notNull().default('awaiting'),
-    refusedBecause: jsonb('refused_because').$type<Said>(),
+    refusedBecause: jsonb('refused_because').$type<Message>(),
     requestedById: text('requested_by_id').notNull(),
     requestedByName: text('requested_by_name').notNull(),
     requestedByProfile: jsonb('requested_by_profile').$type<AskingProfile>(),
@@ -343,7 +344,7 @@ const mediaRequest = requestsSchema.table(
     mediaId: text('media_id'),
     handOff: jsonb('hand_off').$type<Fulfilment>(),
     handOffId: integer('hand_off_id'),
-    problem: jsonb('problem').$type<Said>(),
+    problem: jsonb('problem').$type<Message>(),
     problemCode: text('problem_code').$type<ProblemCode>(),
     searching: jsonb('searching').$type<RequestSearching>(),
     catalogueCheckedAt: timestamp('catalogue_checked_at', { withTimezone: true })
@@ -376,7 +377,7 @@ const requestItem = requestsSchema.table(
     title: text('title').notNull(),
     airDate: text('air_date'),
     state: text('state', { enum: REQUEST_ITEM_STATES }).notNull().default('waiting'),
-    problem: jsonb('problem').$type<Said>(),
+    problem: jsonb('problem').$type<Message>(),
     problemCode: text('problem_code').$type<ProblemCode>(),
     releaseTitle: text('release_title'),
     indexerId: uuid('indexer_id'),
@@ -418,7 +419,7 @@ const blocklistedRelease = requestsSchema.table(
     title: text('title').notNull(),
     infoHash: text('info_hash'),
     indexerId: uuid('indexer_id'),
-    reason: jsonb('reason').$type<Said>().notNull(),
+    reason: jsonb('reason').$type<Message>().notNull(),
     at: timestamp('at', { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [unique('blocklisted_release_title').on(table.requestId, table.title)],
@@ -429,7 +430,7 @@ const requestLog = requestsSchema.table('request_log', {
   requestId: uuid('request_id')
     .notNull()
     .references(() => mediaRequest.id, { onDelete: 'cascade' }),
-  message: jsonb('message').$type<Said>().notNull(),
+  message: jsonb('message').$type<Message>().notNull(),
   problemCode: text('problem_code').$type<ProblemCode>(),
   at: timestamp('at', { withTimezone: true }).notNull().defaultNow(),
 });

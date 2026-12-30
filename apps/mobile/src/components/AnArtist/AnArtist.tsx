@@ -36,8 +36,7 @@ import { useAskAboutAnAlbum } from '@ValenceMobile/music/useAskAboutAnAlbum';
 import { AnArtistStory } from '@ValenceMobile/components/AnArtist/components/AnArtistStory/AnArtistStory';
 import type { MusicAlbum } from '@ValenceContracts/schemas/Music';
 import type { AnArtistProps } from './AnArtist.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
 
 const POPULAR_AT_FIRST = 5;
@@ -87,7 +86,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
   if (read.data === undefined) {
     return (
       <Screen centres onBack={onBack}>
-        <Words tone="danger">{say('phone.anArtist.thatArtistCouldNotBeRead')}</Words>
+        <Words tone="danger">{t('phone.anArtist.thatArtistCouldNotBeRead')}</Words>
       </Screen>
     );
   }
@@ -164,11 +163,11 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
       onBack={onBack}
     >
       <AMusicHead
-        kind={say('common.artist')}
+        kind={t('common.artist')}
         detail={
           albumsOut.length === 0
-            ? sayCount('common.count.albums', artist.albumCount)
-            : say('common.ownedOfAlbumsInYourLibrary', {
+            ? t('common.count.albums', { count: artist.albumCount })
+            : t('common.ownedOfAlbumsInYourLibrary', {
                 owned: albumsOut.filter((release) => release.albumId !== null).length.toString(),
                 count: albumsOut.length.toString(),
               })
@@ -186,7 +185,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
       >
         <ARoundAction
           icon={artist.isFavourite ? UserCheck : UserPlus}
-          says={artist.isFavourite ? say('common.following') : say('common.follow')}
+          says={artist.isFavourite ? t('common.following') : t('common.follow')}
           isChosen={artist.isFavourite}
           onPress={() => {
             void setArtistFollowed(artist.id, !artist.isFavourite).then(async () =>
@@ -198,10 +197,10 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
 
       {rowCount === 0 || top.isPending ? null : (
         <>
-          <Words size="heading">{say('common.popular')}</Words>
+          <Words size="heading">{t('common.popular')}</Words>
           {hasCatalogueSongs ? (
             <ALabelledToggle
-              label={say('screens.musicPage.artistView.onlySongsInYourLibrary')}
+              label={t('screens.musicPage.artistView.onlySongsInYourLibrary')}
               isOn={isLibraryOnly}
               onToggle={setIsLibraryOnly}
             />
@@ -221,15 +220,15 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
                 setIsAllOfIt((was) => !was);
               }}
             >
-              {isAllOfIt ? say('common.showFewer') : say('common.showAll')}
+              {isAllOfIt ? t('common.showFewer') : t('common.showAll')}
             </Button>
           ) : null}
         </>
       )}
 
-      {shelf(say('common.albums'), albums)}
+      {shelf(t('common.albums'), albums)}
       {missing.length === 0 ? null : (
-        <AShelf title={say('phone.anArtist.notInYourLibrary')}>
+        <AShelf title={t('phone.anArtist.notInYourLibrary')}>
           {missing.map((release) => (
             <AMusicTile
               key={release.id}
@@ -243,7 +242,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
           ))}
         </AShelf>
       )}
-      {shelf(say('common.appearsOn'), appearsOn)}
+      {shelf(t('common.appearsOn'), appearsOn)}
 
       <AnArtistStory artistId={artist.id} name={artist.name} />
 

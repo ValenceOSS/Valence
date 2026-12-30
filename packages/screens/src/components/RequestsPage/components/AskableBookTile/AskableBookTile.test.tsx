@@ -1,8 +1,19 @@
-import { render, screen } from '@testing-library/react';
+import { render as drawn, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { AskableBookTile } from './AskableBookTile';
 import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
+
+/**
+ * Draws with a cache of its own, since a tile asks what has been watched.
+ *
+ * @param children - What to draw.
+ * @returns What was drawn.
+ */
+const render = (children: ReactNode) =>
+  drawn(<QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>);
 
 const BOOK: CatalogueTitle = {
   kind: 'book',

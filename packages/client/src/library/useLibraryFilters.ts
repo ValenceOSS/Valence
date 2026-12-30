@@ -4,7 +4,7 @@ import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { buildFilterOptions } from '@ValenceClient/library/buildFilterOptions';
 import type { LibraryFacets } from '@ValenceContracts/schemas/Library';
 import type { FilterGroup } from '@ValenceClient/library/FilterGroup';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { OCCASIONS } from '@ValenceContracts/constants/OCCASIONS';
 import type { Occasion } from '@ValenceContracts/constants/OCCASIONS';
 
@@ -21,23 +21,23 @@ const NO_FACETS: LibraryFacets = {
 const NOTHING_CHOSEN: ReadonlySet<string> = new Set();
 
 const GROUPS = [
-  { name: say('common.genre'), prefix: 'genre:', isSingle: false },
+  { name: t('common.genre'), prefix: 'genre:', isSingle: false },
   {
-    name: say('client.library.useLibraryFilters.holiday'),
+    name: t('client.library.useLibraryFilters.holiday'),
     prefix: 'occasion:',
     isSingle: false,
   },
-  { name: say('common.rating'), prefix: 'rating:', isSingle: true },
-  { name: say('common.decade'), prefix: 'decade:', isSingle: false },
-  { name: say('common.yourRating'), prefix: 'yours:', isSingle: true },
+  { name: t('common.rating'), prefix: 'rating:', isSingle: true },
+  { name: t('common.decade'), prefix: 'decade:', isSingle: false },
+  { name: t('common.yourRating'), prefix: 'yours:', isSingle: true },
   {
-    name: say('client.library.useLibraryFilters.audioLanguage'),
+    name: t('client.library.useLibraryFilters.audioLanguage'),
     prefix: 'language:',
     isSingle: false,
   },
-  { name: say('common.audio'), prefix: 'sound:', isSingle: false },
+  { name: t('common.audio'), prefix: 'sound:', isSingle: false },
   {
-    name: say('client.library.useLibraryFilters.channelLayout'),
+    name: t('client.library.useLibraryFilters.channelLayout'),
     prefix: 'channels:',
     isSingle: false,
   },

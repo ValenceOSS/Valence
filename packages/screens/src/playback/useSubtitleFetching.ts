@@ -5,7 +5,7 @@ import { keepFoundSubtitle } from '@ValenceClient/library/keepFoundSubtitle';
 import { findSubtitles } from '@ValenceClient/library/findSubtitles';
 import type { SubtitleTrack } from '@ValenceClient/playback/fetchSubtitles';
 import { notify } from '@ValenceUI/notify';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { languageName } from '@ValenceClient/playback/languageName';
 
 /**
@@ -44,7 +44,7 @@ const useSubtitleFetching = (
 
       if (best === undefined) {
         notify.failed(
-          say('screens.playback.useSubtitleFetching.noneFound', { language: languageName(code) }),
+          t('screens.playback.useSubtitleFetching.noneFound', { language: languageName(code) }),
         );
 
         return;
@@ -67,7 +67,7 @@ const useSubtitleFetching = (
       }
     } catch {
       notify.failed(
-        say('screens.playback.useSubtitleFetching.couldNotFetch', { language: languageName(code) }),
+        t('screens.playback.useSubtitleFetching.couldNotFetch', { language: languageName(code) }),
       );
     } finally {
       setFetching(null);

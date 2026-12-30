@@ -1,5 +1,5 @@
 import type { Library } from '@ValenceContracts/schemas/Library';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type RunSubject = { name: string; library: Library | null };
 
@@ -14,18 +14,18 @@ const IDENTIFIER = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
  */
 const describeScope = (kind: string): string => {
   if (kind.startsWith('library.')) {
-    return say('common.everyLibrary2');
+    return t('common.everyLibrary2');
   }
 
   if (kind.startsWith('server.')) {
-    return say('common.thisServer');
+    return t('common.thisServer');
   }
 
   if (kind.startsWith('requests.')) {
-    return say('common.requests');
+    return t('common.requests');
   }
 
-  return kind.startsWith('catalogue.') ? say('common.theCatalogue') : say('common.everything');
+  return kind.startsWith('catalogue.') ? t('common.theCatalogue') : t('common.everything');
 };
 
 /**
@@ -52,7 +52,7 @@ const describeRunSubject = (
 
   if (library === null && IDENTIFIER.test(subject)) {
     return {
-      name: say('common.aLibraryThatHasGone'),
+      name: t('common.aLibraryThatHasGone'),
       library: null,
     };
   }

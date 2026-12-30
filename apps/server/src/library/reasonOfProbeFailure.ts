@@ -1,5 +1,5 @@
-import { saying } from '@ValenceI18n/saying';
-import type { Said } from '@ValenceI18n/SaidSchema';
+import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { TranscoderError } from '@ValenceServer/transcoder/TranscoderClient';
 import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
 
@@ -13,12 +13,12 @@ const COULD_NOT_PROBE = 400;
  * @param error - What reading the file threw.
  * @returns The reason to keep against the file.
  */
-const reasonOfProbeFailure = (error: Error): Said =>
+const reasonOfProbeFailure = (error: Error): Message =>
   !(error instanceof TranscoderError) || error.status !== COULD_NOT_PROBE
     ? reasonOfMediaServiceFailure(error)
     : error.answer === null
-      ? saying('server.library.reasonOfProbeFailure.thisFileCouldNotBeRead')
-      : saying('server.library.reasonOfProbeFailure.thisFileCouldNotBeReadBecause', {
+      ? toMessage('server.library.reasonOfProbeFailure.thisFileCouldNotBeRead')
+      : toMessage('server.library.reasonOfProbeFailure.thisFileCouldNotBeReadBecause', {
           detail: error.answer,
         });
 

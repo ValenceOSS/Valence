@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { TextField } from '@ValenceUI/TextField';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { isUsernameAvailable } from '@ValenceClient/admin/isUsernameAvailable';
 import { UsernameSchema } from '@ValenceContracts/schemas/SetupLink';
 import { MAXIMUM_USERNAME_LENGTH } from '@ValenceContracts/constants/MAXIMUM_USERNAME_LENGTH';
 import { MINIMUM_USERNAME_LENGTH } from '@ValenceContracts/constants/MINIMUM_USERNAME_LENGTH';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { UsernameFieldProps } from './UsernameField.types';
 
 type Checked = { username: string; isAvailable: boolean | null };
@@ -28,7 +29,6 @@ const PAUSE_MILLISECONDS = 300;
  * @param isLabelHidden - Whether its label is for screen readers only, where a row already names it.
  * @param onBlur - Told when it is left.
  * @param onKeyDown - Told of each key pressed in it.
- * @param descriptionPlacement - Where its explanation sits, as a text field places one.
  * @param className - Where it sits.
  */
 const UsernameField = ({
@@ -43,7 +43,6 @@ const UsernameField = ({
   isLabelHidden = false,
   onBlur,
   onKeyDown,
-  descriptionPlacement,
   className,
 }: UsernameFieldProps) => {
   const [checked, setChecked] = useState<Checked | null>(null);
@@ -71,7 +70,7 @@ const UsernameField = ({
     };
   }, [checksAvailability, wanted, userId, isUnchanged, isWellFormed]);
 
-  const rule = say('screens.usernameField.lettersDigitsDotsAndUnderscores', {
+  const rule = t('screens.usernameField.lettersDigitsDotsAndUnderscores', {
     least: MINIMUM_USERNAME_LENGTH,
     most: MAXIMUM_USERNAME_LENGTH,
   });
@@ -84,26 +83,28 @@ const UsernameField = ({
         : !isWellFormed
           ? rule
           : answer === false
-            ? say('error.account.thatUsernameIsAlreadyInUse')
+            ? t('error.account.thatUsernameIsAlreadyInUse')
             : undefined;
   const description =
     wanted !== '' && !isUnchanged && isWellFormed && answer === true
-      ? say('screens.usernameField.thatUsernameIsFree')
+      ? t('screens.usernameField.thatUsernameIsFree')
       : undefined;
 
   return (
-    <TextField
-      label={isOptional ? say('screens.usernameField.usernameOptional') : say('common.username')}
-      value={value}
-      onValueChange={onValueChange}
-      autoComplete={autoComplete}
-      isLabelHidden={isLabelHidden}
-      {...(onBlur === undefined ? {} : { onBlur })}
-      {...(onKeyDown === undefined ? {} : { onKeyDown })}
+    <Field
+      label={isOptional ? t('screens.usernameField.usernameOptional') : t('common.username')}
+      hideLabel={isLabelHidden}
       {...(error !== undefined ? { error } : description === undefined ? {} : { description })}
-      {...(descriptionPlacement === undefined ? {} : { descriptionPlacement })}
       {...(className === undefined ? {} : { className })}
-    />
+    >
+      <Input
+        value={value}
+        onValueChange={onValueChange}
+        autoComplete={autoComplete}
+        {...(onBlur === undefined ? {} : { onBlur })}
+        {...(onKeyDown === undefined ? {} : { onKeyDown })}
+      />
+    </Field>
   );
 };
 

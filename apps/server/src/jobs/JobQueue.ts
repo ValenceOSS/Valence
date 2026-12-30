@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { z } from 'zod';
 import { MediaRequestKindSchema } from '@ValenceContracts/schemas/MediaRequest';
 import { LibraryPartSchema } from '@ValenceContracts/schemas/LibraryPart';
@@ -182,6 +182,7 @@ const FETCH_SUBTITLES_JOB = 'library.fetchSubtitles';
 const WRITE_SUBTITLES_JOB = 'library.writeSubtitles';
 
 const FIND_ON_SCREEN_JOB = 'library.findOnScreen';
+const FIND_CHAPTERS_JOB = 'library.findChapters';
 
 const IMPORT_PLAN_JOB = 'import.plan';
 
@@ -203,7 +204,7 @@ const scheduleTriggerKind = (kind: string): string => `${kind}.scheduled`;
 type JobState = 'queued' | 'running' | 'completed' | 'failed' | 'unknown';
 
 type JobProgress = {
-  phase: Said;
+  phase: Message;
   processed: number;
   total: number;
   item: string | null;
@@ -234,7 +235,7 @@ type JobQueue = {
   readProgress: (jobId: string) => JobProgress | null;
   reportProgress: (
     jobId: string,
-    phase: Said,
+    phase: Message,
     processed: number,
     total: number,
     item?: string | null,
@@ -323,6 +324,7 @@ export {
   FETCH_SUBTITLES_JOB,
   WRITE_SUBTITLES_JOB,
   FIND_ON_SCREEN_JOB,
+  FIND_CHAPTERS_JOB,
   IMPORT_PLAN_JOB,
   IMPORT_RUN_JOB,
   ImportJobSchema,

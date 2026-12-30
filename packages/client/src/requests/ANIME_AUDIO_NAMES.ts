@@ -1,11 +1,11 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { AnimeAudioPolicy } from '@ValenceContracts/schemas/AnimeAudioPolicy';
 
 const ANIME_AUDIO_NAMES: Readonly<Record<AnimeAudioPolicy, string>> = {
-  subbed: say('common.subtitles'),
-  dubbed: say('client.requests.animeAudio.dubbed'),
-  dual: say('client.requests.animeAudio.dual'),
-  subbedUntilDubbed: say('client.requests.animeAudio.subbedUntilDubbed'),
+  subbed: t('common.subtitles'),
+  dubbed: t('client.requests.animeAudio.dubbed'),
+  dual: t('client.requests.animeAudio.dual'),
+  subbedUntilDubbed: t('client.requests.animeAudio.subbedUntilDubbed'),
 };
 
 export { ANIME_AUDIO_NAMES };

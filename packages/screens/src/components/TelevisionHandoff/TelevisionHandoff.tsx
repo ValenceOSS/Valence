@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { QrCode } from '@ValenceUI/QrCode';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { QrCode } from '@ValenceLabs/core/components/QrCode/QrCode';
+import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
 import { askWhetherTheDeviceMayIn, startDeviceGrant } from '@ValenceClient/session/auth';
 import { anAddressAPhoneCanReach } from '@ValenceClient/session/anAddressAPhoneCanReach';
 import { whereToTypeTheCode } from '@ValenceClient/session/whereToTypeTheCode';
 import type { DeviceGrant } from '@ValenceClient/session/auth';
 import type { TelevisionHandoffProps } from './TelevisionHandoff.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SLOWS_BY_SECONDS = 5;
 
@@ -47,7 +48,7 @@ const TelevisionHandoff = ({ name, onSignedIn }: TelevisionHandoffProps) => {
       }
 
       if (started === null) {
-        setProblem(say('common.valenceCouldNotBeReached'));
+        setProblem(t('common.valenceCouldNotBeReached'));
 
         return;
       }
@@ -83,13 +84,13 @@ const TelevisionHandoff = ({ name, onSignedIn }: TelevisionHandoffProps) => {
       }
 
       if (outcome.kind === 'refused') {
-        setProblem(say('screens.televisionHandoff.thatWasTurnedDownOnThe'));
+        setProblem(t('screens.televisionHandoff.thatWasTurnedDownOnThe'));
 
         return;
       }
 
       if (outcome.kind === 'expired') {
-        setProblem(say('screens.televisionHandoff.thatCodeRanOutAskFor'));
+        setProblem(t('screens.televisionHandoff.thatCodeRanOutAskFor'));
 
         return;
       }
@@ -123,48 +124,58 @@ const TelevisionHandoff = ({ name, onSignedIn }: TelevisionHandoffProps) => {
   }, [grant, onSignedIn]);
 
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-xl flex-col items-center justify-center gap-8 px-8 text-center">
-      <header className="flex flex-col gap-3">
-        <h1 className="text-3xl font-medium text-text">{say('common.signInWithYourPhone')}</h1>
+    <main className="relative isolate flex min-h-svh flex-col justify-end px-[clamp(2rem,6vw,7rem)] pt-16 pb-[clamp(3rem,10vh,7rem)]">
+      <WayInBackground />
 
-        <p className="text-base text-text-muted">
-          {say('screens.televisionHandoff.nobodyShouldHaveToSpellA', { value: name })}
-        </p>
-      </header>
+      <div className="flex w-full flex-wrap items-end justify-between gap-x-16 gap-y-10">
+        <div className="flex max-w-2xl flex-col items-start gap-6">
+          <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
+            {t('common.signInWithYourPhone')}
+          </h1>
 
-      {problem !== null ? (
-        <div className="flex flex-col items-center gap-4">
-          <p className="text-base text-danger">{problem}</p>
+          <p className="max-w-lg text-lg text-muted">
+            {t('screens.televisionHandoff.nobodyShouldHaveToSpellA', { value: name })}
+          </p>
 
-          <Button variant="glossy" size="lg" onClick={askAgain}>
-            {say('screens.televisionHandoff.askForAnotherCode')}
-          </Button>
+          {problem !== null ? (
+            <>
+              <p role="alert" className="text-lg font-medium text-error-ink">
+                {problem}
+              </p>
+
+              <Button variant="primary" size="lg" shape="pill" morph={false} onClick={askAgain}>
+                {t('screens.televisionHandoff.askForAnotherCode')}
+              </Button>
+            </>
+          ) : grant === null ? (
+            <Spinner label={t('screens.televisionHandoff.askingForACode')} size="lg" />
+          ) : (
+            <>
+              <p className="text-lg text-muted">
+                {whereToTypeTheCode(
+                  anAddressAPhoneCanReach(grant.verificationUri, window.location.origin),
+                )}
+              </p>
+
+              <p className="font-mono text-[clamp(3rem,6vw,5rem)] leading-none font-semibold tracking-[0.2em] text-text">
+                {grant.userCode}
+              </p>
+
+              <p role="status" className="text-base text-muted">
+                {t('screens.televisionHandoff.waitingForYouToSayYes')}
+              </p>
+            </>
+          )}
         </div>
-      ) : grant === null ? (
-        <Spinner label={say('screens.televisionHandoff.askingForACode')} size="lg" />
-      ) : (
-        <div className="flex flex-col items-center gap-6">
+
+        {grant === null || problem !== null ? null : (
           <QrCode
             value={anAddressAPhoneCanReach(grant.verificationUriComplete, window.location.origin)}
-            label={say('common.openThisOnYourPhone')}
-            size={200}
+            label={t('common.openThisOnYourPhone')}
+            size={220}
           />
-
-          <p className="text-base text-text-muted">
-            {whereToTypeTheCode(
-              anAddressAPhoneCanReach(grant.verificationUri, window.location.origin),
-            )}
-          </p>
-
-          <p className="font-mono text-5xl font-semibold tracking-[0.2em] text-text">
-            {grant.userCode}
-          </p>
-
-          <p className="text-sm text-text-muted">
-            {say('screens.televisionHandoff.waitingForYouToSayYes')}
-          </p>
-        </div>
-      )}
+        )}
+      </div>
     </main>
   );
 };

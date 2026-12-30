@@ -1,16 +1,16 @@
 import type { DownloadQuality } from '@ValenceContracts/schemas/Download';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const MEANINGS = {
-  original: say('core.describeQualityMeaning.exactlyWhatIsOnTheServer'),
-  '2160p': say('core.describeQualityMeaning.everyPixelTheFilmHasOn'),
-  '1440p': say('core.describeQualityMeaning.sharperThanMostStreamingServicesOnly'),
-  '1080p': say('core.describeQualityMeaning.aboutWhatAStreamingServiceGives'),
-  '720p': say('core.describeQualityMeaning.hardToTellApartFrom1080p'),
-  '480p': say('core.describeQualityMeaning.noticeablySofterStillPerfectlyWatchableGood'),
-  '360p': say('core.describeQualityMeaning.forWhenSpaceIsTightAnd'),
-  '240p': say('core.describeQualityMeaning.forWhenSpaceIsVeryTight'),
-  '144p': say('core.describeQualityMeaning.forWhenSpaceIsVeryTight'),
+  original: t('core.describeQualityMeaning.exactlyWhatIsOnTheServer'),
+  '2160p': t('core.describeQualityMeaning.everyPixelTheFilmHasOn'),
+  '1440p': t('core.describeQualityMeaning.sharperThanMostStreamingServicesOnly'),
+  '1080p': t('core.describeQualityMeaning.aboutWhatAStreamingServiceGives'),
+  '720p': t('core.describeQualityMeaning.hardToTellApartFrom1080p'),
+  '480p': t('core.describeQualityMeaning.noticeablySofterStillPerfectlyWatchableGood'),
+  '360p': t('core.describeQualityMeaning.forWhenSpaceIsTightAnd'),
+  '240p': t('core.describeQualityMeaning.forWhenSpaceIsVeryTight'),
+  '144p': t('core.describeQualityMeaning.forWhenSpaceIsVeryTight'),
 } as const satisfies Record<DownloadQuality, string>;
 
 /**

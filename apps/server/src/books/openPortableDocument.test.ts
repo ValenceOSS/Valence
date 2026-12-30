@@ -1,4 +1,4 @@
-import type { Said } from '@ValenceI18n/SaidSchema';
+import type { Message } from '@ValenceI18n/MessageSchema';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -74,7 +74,7 @@ describe('openPortableDocument', () => {
 
     await writeFile(wrong, 'this is not a document');
 
-    const reasons: Said[] = [];
+    const reasons: Message[] = [];
 
     expect(await openPortableDocument(wrong, (reason) => reasons.push(reason))).toBeNull();
     expect(reasons.map((reason) => reason.code)).toStrictEqual([

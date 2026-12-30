@@ -5,7 +5,7 @@ import { OptionMenu } from '@ValenceUI/OptionMenu';
 import { nameOfWait } from '@ValenceScreens/admin/nameOfWait';
 import { CustomWait } from './components/CustomWait/CustomWait';
 import type { WaitChoiceProps } from './WaitChoice.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const CUSTOM = 'custom';
 
@@ -46,8 +46,8 @@ const WaitChoice = ({
   const options = [
     ...(lead === undefined ? [] : [lead]),
     ...choices,
-    { id: CUSTOM, label: say('screens.adminArea.addLibraryDialog.custom') },
-    { id: NEVER, label: say('common.never') },
+    { id: CUSTOM, label: t('screens.adminArea.addLibraryDialog.custom') },
+    { id: NEVER, label: t('common.never') },
   ];
   const selectedId = isCustom
     ? CUSTOM
@@ -58,7 +58,7 @@ const WaitChoice = ({
         : String(value);
   const groups = [
     {
-      name: say('screens.giveUpRulesList.waitRow.giveUpAfter'),
+      name: t('screens.giveUpRulesList.waitRow.giveUpAfter'),
       selectedId,
       onSelect: (id: string) => {
         setIsTyping(id === CUSTOM);

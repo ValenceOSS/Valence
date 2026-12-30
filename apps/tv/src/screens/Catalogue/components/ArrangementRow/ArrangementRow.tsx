@@ -5,7 +5,7 @@ import { nameBrowseOrder } from '@ValenceClient/library/nameBrowseOrder';
 import { Button } from '@ValenceTv/components/Button/Button';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { ArrangementRowProps } from './ArrangementRow.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
 import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
 
@@ -61,7 +61,7 @@ const ArrangementRow = ({
       )}
 
       <Button
-        label={say('common.filters')}
+        label={t('common.filters')}
         variant={isFiltered ? 'primary' : 'soft'}
         size="md"
         isPill
@@ -71,7 +71,7 @@ const ArrangementRow = ({
       />
 
       <Button
-        label={say('common.onlyWhatYouHaveNotWatched')}
+        label={t('common.onlyWhatYouHaveNotWatched')}
         variant={arrangement.isHidingWatched ? 'primary' : 'soft'}
         size="md"
         isPill

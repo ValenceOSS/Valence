@@ -292,6 +292,18 @@ describe('createDatabaseMusicService', { timeout: STARTING_POSTGRES_MS }, () => 
     await expect(music.readArtist(viewer, various.id)).resolves.not.toBeNull();
   });
 
+  it('puts a song called exactly what was typed ahead of a shorter name holding it', async () => {
+    const { db, viewer, music, seed, kin } = await aShelf();
+
+    await db.update(mediaItem).set({ title: 'S.W.A.T.' }).where(eq(mediaItem.id, seed));
+    await db.update(mediaItem).set({ title: 'Swat 2' }).where(eq(mediaItem.id, kin));
+
+    expect((await music.search(viewer, 'swat')).tracks.map((track) => track.title)).toEqual([
+      'S.W.A.T.',
+      'Swat 2',
+    ]);
+  });
+
   it('searches whatever the case, and takes a % as written', async () => {
     const { viewer, music, low } = await aShelf();
 

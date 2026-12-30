@@ -3,7 +3,7 @@ import { describeSpeed } from '@ValenceClient/books/describeSpeed';
 import { tracksOf } from '@ValenceClient/books/tracksOf';
 import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
 import { aFakeAudiobookPlayer } from '@ValenceMobile/testing/aFakeAudiobookPlayer';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { TheChoices } from './TheChoices';
 
 let mockFake = aFakeAudiobookPlayer();
@@ -25,7 +25,7 @@ describe('TheChoices', () => {
   it('lists every chapter with how long it lasts, the one playing chosen', async () => {
     const drawn = await render(<TheChoices panel="chapters" onClose={jest.fn()} />);
 
-    expect(drawn.getByText(say('common.chapters'))).toBeTruthy();
+    expect(drawn.getByText(t('common.chapters'))).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'Part 1', selected: true })).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'The Institute', selected: false })).toBeTruthy();
     expect(drawn.getByRole('button', { name: 'The Passage', selected: false })).toBeTruthy();
@@ -47,17 +47,17 @@ describe('TheChoices', () => {
   it('plays faster, and sets a sleep timer', async () => {
     const speed = await render(<TheChoices panel="speed" onClose={jest.fn()} />);
 
-    expect(speed.getByText(say('common.speed'))).toBeTruthy();
+    expect(speed.getByText(t('common.speed'))).toBeTruthy();
     expect(speed.getByRole('button', { name: describeSpeed(1), selected: true })).toBeTruthy();
     await userEvent.press(speed.getByRole('button', { name: describeSpeed(1.5) }));
     await speed.unmount();
 
     const sleep = await render(<TheChoices panel="sleep" onClose={jest.fn()} />);
 
-    expect(sleep.getByText(say('common.sleepTimer'))).toBeTruthy();
-    expect(sleep.getByRole('button', { name: say('common.off'), selected: true })).toBeTruthy();
+    expect(sleep.getByText(t('common.sleepTimer'))).toBeTruthy();
+    expect(sleep.getByRole('button', { name: t('common.off'), selected: true })).toBeTruthy();
     await userEvent.press(
-      sleep.getByRole('button', { name: say('client.books.listeningChoices.endOfThisChapter') }),
+      sleep.getByRole('button', { name: t('client.books.listeningChoices.endOfThisChapter') }),
     );
 
     expect(mockFake.player.read().speed).toBe(1.5);

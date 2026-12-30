@@ -17,7 +17,7 @@ import { SettingRow } from '@ValenceTv/components/SettingRow/SettingRow';
 import { AccountPane } from '@ValenceTv/screens/Account/components/AccountPane/AccountPane';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { HomeChoicesPageProps } from './HomeChoicesPage.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { libraryGlyphOf } from '@ValenceNative/library/libraryGlyphOf';
 
 /**
@@ -45,7 +45,7 @@ const HomeChoicesPage = ({ onTop, onBelow }: HomeChoicesPageProps) => {
 
   const sayWhetherKept = (isKept: boolean) => {
     if (!isKept) {
-      Alert.alert(say('common.homePage'), say('common.couldNotSaveYourHomePage'));
+      Alert.alert(t('common.homePage'), t('common.couldNotSaveYourHomePage'));
     }
   };
 
@@ -70,7 +70,7 @@ const HomeChoicesPage = ({ onTop, onBelow }: HomeChoicesPageProps) => {
       return (
         <ServerHeading
           serverId={null}
-          name={say('common.thisServer')}
+          name={t('common.thisServer')}
           colour={here.data?.colour ?? tokens.colours.muted}
           pictureAt={here.data?.pictureAt ?? null}
         />
@@ -85,7 +85,7 @@ const HomeChoicesPage = ({ onTop, onBelow }: HomeChoicesPageProps) => {
         name={
           face?.name ??
           originOf(library.id)?.name ??
-          say('screens.adminArea.linkedServersPanel.linkedServer')
+          t('screens.adminArea.linkedServersPanel.linkedServer')
         }
         colour={face?.colour ?? tokens.colours.muted}
         pictureAt={face?.pictureAt ?? null}
@@ -103,7 +103,7 @@ const HomeChoicesPage = ({ onTop, onBelow }: HomeChoicesPageProps) => {
   const list =
     open === 'libraries' && preferences !== null ? (
       <ChoicePanel
-        title={say('common.libraries')}
+        title={t('common.libraries')}
         onClose={close}
         isMultiple
         choices={byServer.map((library, at) => ({
@@ -122,7 +122,7 @@ const HomeChoicesPage = ({ onTop, onBelow }: HomeChoicesPageProps) => {
       />
     ) : open === 'genres' && preferences !== null ? (
       <ChoicePanel
-        title={say('common.genresToLeaveOff')}
+        title={t('common.genresToLeaveOff')}
         onClose={close}
         isMultiple
         choices={genres.map((genre) => ({
@@ -137,12 +137,12 @@ const HomeChoicesPage = ({ onTop, onBelow }: HomeChoicesPageProps) => {
     ) : null;
 
   return (
-    <AccountPane title={say('common.homePage')} list={list} onCloseList={close}>
+    <AccountPane title={t('common.homePage')} list={list} onCloseList={close}>
       <SettingGroup>
         {isUnreadable ? (
           <SettingRow
-            label={say('common.thatCouldNotBeRead')}
-            detail={say('common.tryAgain')}
+            label={t('common.thatCouldNotBeRead')}
+            detail={t('common.tryAgain')}
             onFocus={onTop}
             onPress={readAgain}
           />
@@ -151,11 +151,11 @@ const HomeChoicesPage = ({ onTop, onBelow }: HomeChoicesPageProps) => {
         {hasLibraries ? (
           <SettingRow
             ref={librariesRow}
-            label={say('common.libraries')}
+            label={t('common.libraries')}
             detail={
               shown === libraries.length
-                ? say('common.all')
-                : say('common.doneOfTotal', {
+                ? t('common.all')
+                : t('common.doneOfTotal', {
                     done: shown.toString(),
                     total: libraries.length.toString(),
                   })
@@ -172,10 +172,10 @@ const HomeChoicesPage = ({ onTop, onBelow }: HomeChoicesPageProps) => {
         {hasGenres ? (
           <SettingRow
             ref={genresRow}
-            label={say('common.genresToLeaveOff')}
+            label={t('common.genresToLeaveOff')}
             detail={
               preferences.leftOutGenres.length === 0
-                ? say('common.none')
+                ? t('common.none')
                 : preferences.leftOutGenres.length.toString()
             }
             isSet={preferences.leftOutGenres.length > 0}
@@ -190,8 +190,8 @@ const HomeChoicesPage = ({ onTop, onBelow }: HomeChoicesPageProps) => {
 
         {hasSeasonalRows && profile !== null ? (
           <SettingRow
-            label={say('screens.accountArea.profileSettings.seasonalRows')}
-            detail={profile.showsSeasonalRows ? say('common.on') : say('common.off')}
+            label={t('screens.accountArea.profileSettings.seasonalRows')}
+            detail={profile.showsSeasonalRows ? t('common.on') : t('common.off')}
             isSet={profile.showsSeasonalRows}
             onFocus={!isUnreadable && !hasLibraries && !hasGenres ? onTop : onBelow}
             onPress={() => {

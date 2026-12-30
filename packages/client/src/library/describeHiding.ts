@@ -1,5 +1,5 @@
 import type { Asked } from '@ValenceClient/library/useHidden';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * What to ask before hiding something, and what hiding it does.
@@ -9,21 +9,21 @@ import { say } from '@ValenceI18n/say';
  * @returns The question and what it means.
  */
 const describeHiding = (asking: Asked, isShared: boolean): { title: string; detail: string } => ({
-  title: say('client.library.describeHiding.hideTitle', { title: asking.title }),
+  title: t('client.library.describeHiding.hideTitle', { title: asking.title }),
   detail:
     asking.kind === 'series'
-      ? say(
+      ? t(
           isShared
             ? 'client.library.describeHiding.everyEpisodeDisappearsForYou'
             : 'client.library.describeHiding.everyEpisodeDisappears',
         )
       : asking.kind === 'library'
-        ? say(
+        ? t(
             isShared
               ? 'client.library.describeHiding.everythingDisappearsForYou'
               : 'client.library.describeHiding.everythingDisappears',
           )
-        : say(
+        : t(
             isShared
               ? 'client.library.describeHiding.itDisappearsForYou'
               : 'client.library.describeHiding.itDisappearsFromYourRows',

@@ -3,7 +3,7 @@ import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
 import { BarButton } from '@ValenceScreens/components/BarButton/BarButton';
 import { KeepHeart } from '@ValenceScreens/components/KeepHeart/KeepHeart';
 import type { LikeTrackButtonProps } from './LikeTrackButton.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The heart beside the track that is playing, the same in the player's bar and in the full-screen
@@ -25,9 +25,8 @@ const LikeTrackButton = ({
 
   return (
     <BarButton
-      label={isLiked ? say('common.unlikeTitle', { title }) : say('common.likeTitle', { title })}
+      label={isLiked ? t('common.unlikeTitle', { title }) : t('common.likeTitle', { title })}
       face={<KeepHeart isKept={isLiked} size={18} />}
-      gesture="fill"
       isLit={isLiked}
       isDisabled={isDisabled}
       {...(className === undefined ? {} : { className })}

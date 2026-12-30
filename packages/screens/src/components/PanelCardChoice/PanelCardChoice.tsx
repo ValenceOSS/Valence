@@ -1,6 +1,10 @@
 import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
+import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
+import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import type { PanelCardChoiceProps } from './PanelCardChoice.types';
 
 /**
@@ -15,18 +19,26 @@ import type { PanelCardChoiceProps } from './PanelCardChoice.types';
  * @param onSelect - Told which was chosen.
  */
 const PanelCardChoice = ({ label, options, value, onSelect }: PanelCardChoiceProps) => (
-  <OptionMenu
-    label={label}
-    triggerShape="button"
-    align="end"
-    trigger={
-      <>
-        {options.find((option) => option.id === value)?.label ?? value}
-        <Icon of={ChevronDownIcon} size={14} />
-      </>
-    }
-    groups={[{ name: label, options: [...options], selectedId: value, onSelect }]}
-  />
+  <Button variant="ghost" size="xs" tooltip={false} aria-label={label}>
+    {options.find((option) => option.id === value)?.label ?? value}
+    <Icon of={ChevronDownIcon} size={14} />
+    <ButtonMenu align="end">
+      <DropdownGroup label={label}>
+        <DropdownRadioGroup
+          value={value}
+          onValueChange={(next: string) => {
+            onSelect(next);
+          }}
+        >
+          {options.map((option) => (
+            <DropdownRadioItem key={option.id} value={option.id} closeOnClick>
+              {option.label}
+            </DropdownRadioItem>
+          ))}
+        </DropdownRadioGroup>
+      </DropdownGroup>
+    </ButtonMenu>
+  </Button>
 );
 
 PanelCardChoice.displayName = 'PanelCardChoice';

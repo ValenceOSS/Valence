@@ -62,6 +62,20 @@ describe('Slider', () => {
     expect(screen.queryByText(/^at /u)).not.toBeInTheDocument();
   });
 
+  it('marks itself as previewing while the pointer shows a time, so the handle stops saying its own', () => {
+    trackAt(0, 200);
+    const { container } = render(
+      <Slider aria-label="Seek" max={100} renderPreview={(v) => <span>at {v}</span>} />,
+    );
+    const root = container.firstElementChild;
+    const control = controlOf('Seek');
+    expect(root).not.toHaveAttribute('data-previewing');
+    fireEvent.pointerEnter(control, { clientX: 100 });
+    expect(root).toHaveAttribute('data-previewing');
+    fireEvent.pointerLeave(control);
+    expect(root).not.toHaveAttribute('data-previewing');
+  });
+
   it('reads the pointer from the other end in a right-to-left page, and calmly when asked', () => {
     reduceMotion();
     trackAt(0, 200);
@@ -137,5 +151,13 @@ describe('Slider', () => {
       <Slider key="range" range aria-label="Years" max={10} handleLabels={['From', 'To']} />,
     );
     expect(screen.getByRole('slider', { name: 'To' })).toHaveAttribute('aria-valuenow', '10');
+  });
+
+  it('keeps its full-size knob inside its own width, so it never hangs past its column', () => {
+    const { container } = render(<Slider aria-label="Zoom" max={100} defaultValue={0} />);
+
+    expect(container.querySelector('.v-slider-control')).toHaveClass(
+      'group-not-data-slim/slider:mx-[calc(var(--kw)/2)]',
+    );
   });
 });

@@ -1,4 +1,4 @@
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -288,7 +288,7 @@ describe('DownloadClientDialog', () => {
     tryDownloadClient.mockResolvedValue({
       value: {
         isWorking: false,
-        problem: sayVerbatim('qBittorrent rejected the username or password'),
+        problem: verbatimMessage('qBittorrent rejected the username or password'),
         problemCode: null,
         version: null,
       },
@@ -307,7 +307,7 @@ describe('DownloadClientDialog', () => {
       'qBittorrent rejected the username or password',
     );
     expect(
-      screen.getByRole('button', { name: 'Test' }).querySelector('.text-danger'),
+      screen.getByRole('button', { name: 'Test' }).querySelector('.text-error'),
     ).not.toBeNull();
   });
 

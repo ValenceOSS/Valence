@@ -6,7 +6,7 @@ import {
   readLanguage,
 } from '@ValenceCore/functions/describeTrack';
 import { describeAudioCodec } from '@ValenceClient/library/describeAudioCodec';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { OCCASIONS } from '@ValenceContracts/constants/OCCASIONS';
 import { OCCASION_NAMES } from '@ValenceClient/library/OCCASION_NAMES';
 
@@ -72,10 +72,10 @@ const buildFilterOptions = (
   genres: facets.genres.map((genre) => ({ value: genre, label: genre })),
   decades: facets.decades.map((decade) => ({
     value: decade.toString(),
-    label: say('client.library.buildFilterOptions.decadeS', { decade: decade.toString() }),
+    label: t('client.library.buildFilterOptions.decadeS', { decade: decade.toString() }),
   })),
   occasions: OCCASIONS.filter((occasion) => facets.occasions.includes(occasion)).map(
-    (occasion) => ({ value: occasion, label: say(OCCASION_NAMES[occasion]) }),
+    (occasion) => ({ value: occasion, label: t(OCCASION_NAMES[occasion]) }),
   ),
   ratings: RATING_FLOORS.filter((floor) => facets.maxRating >= floor).map((floor) => ({
     value: floor.toString(),

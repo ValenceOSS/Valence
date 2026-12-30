@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Names somebody as a profile from its household, or by one name alone where the two are the same
@@ -19,7 +19,7 @@ const nameOfAsker = (who: {
 
   return who.household === null || who.household === who.profileName
     ? who.profileName
-    : say('common.profileFromHousehold', {
+    : t('common.profileFromHousehold', {
         profile: who.profileName,
         household: who.household,
       });

@@ -6,12 +6,12 @@ import { CUSTOM_WEBHOOK_FORMATS, CUSTOM_WEBHOOK_METHODS } from '@ValenceContract
 import { DEFAULT_CUSTOM_TEMPLATES } from '@ValenceContracts/constants/DEFAULT_CUSTOM_TEMPLATES';
 import type { CustomWebhookFormat } from '@ValenceContracts/schemas/Webhook';
 import type { CustomRequestRowsProps } from './CustomRequestRows.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FORMAT_NAMES: Readonly<Record<CustomWebhookFormat, string>> = {
   json: 'JSON',
-  text: say('screens.adminArea.customRequestRows.plainText'),
-  form: say('screens.adminArea.customRequestRows.form'),
+  text: t('screens.adminArea.customRequestRows.plainText'),
+  form: t('screens.adminArea.customRequestRows.form'),
 };
 
 /**
@@ -25,11 +25,11 @@ const FORMAT_NAMES: Readonly<Record<CustomWebhookFormat, string>> = {
 const CustomRequestRows = ({ setup, onChange }: CustomRequestRowsProps) => (
   <>
     <SettingRow
-      title={say('screens.adminArea.customRequestRows.method')}
-      description={say('screens.adminArea.customRequestRows.howEachMessageIsSent')}
+      title={t('screens.adminArea.customRequestRows.method')}
+      description={t('screens.adminArea.customRequestRows.howEachMessageIsSent')}
     >
       <SegmentedRow
-        label={say('screens.adminArea.customRequestRows.method')}
+        label={t('screens.adminArea.customRequestRows.method')}
         size="sm"
         items={CUSTOM_WEBHOOK_METHODS.map((method) => ({ id: method, label: method }))}
         value={setup.method}
@@ -43,11 +43,11 @@ const CustomRequestRows = ({ setup, onChange }: CustomRequestRowsProps) => (
       />
     </SettingRow>
     <SettingRow
-      title={say('screens.adminArea.customRequestRows.bodyFormat')}
-      description={say('screens.adminArea.customRequestRows.alsoSetsTheContentTypeHeader')}
+      title={t('screens.adminArea.customRequestRows.bodyFormat')}
+      description={t('screens.adminArea.customRequestRows.alsoSetsTheContentTypeHeader')}
     >
       <SelectField
-        label={say('screens.adminArea.customRequestRows.bodyFormat')}
+        label={t('screens.adminArea.customRequestRows.bodyFormat')}
         isLabelHidden
         size="sm"
         className="w-96 max-w-full"
@@ -75,11 +75,11 @@ const CustomRequestRows = ({ setup, onChange }: CustomRequestRowsProps) => (
       />
     </SettingRow>
     <SettingRow
-      title={say('screens.adminArea.customRequestRows.signEachMessage')}
-      description={say('screens.adminArea.customRequestRows.addsAnXValenceSignatureHeader')}
+      title={t('screens.adminArea.customRequestRows.signEachMessage')}
+      description={t('screens.adminArea.customRequestRows.addsAnXValenceSignatureHeader')}
     >
       <Switch
-        label={say('screens.adminArea.customRequestRows.signEachMessage')}
+        label={t('screens.adminArea.customRequestRows.signEachMessage')}
         isLabelHidden
         isOn={setup.isSigned}
         onToggle={() => {

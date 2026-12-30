@@ -8,7 +8,7 @@ import { MINUTES_IN } from '@ValenceScreens/admin/MINUTES_IN';
 import { unitOfWait } from '@ValenceScreens/admin/unitOfWait';
 import type { WaitUnit } from '@ValenceScreens/admin/WaitUnit';
 import type { CustomWaitProps } from './CustomWait.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const WHOLE = /^\d+$/u;
 
@@ -30,10 +30,10 @@ const isUnit = (id: string): id is WaitUnit => UNITS.some((unit) => unit === id)
  */
 const nameOfUnit = (unit: WaitUnit): string =>
   unit === 'minutes'
-    ? say('screens.adminArea.addTriggerDialog.minutes')
+    ? t('screens.adminArea.addTriggerDialog.minutes')
     : unit === 'hours'
-      ? say('screens.adminArea.addTriggerDialog.hours')
-      : say('screens.smartRules.days');
+      ? t('screens.adminArea.addTriggerDialog.hours')
+      : t('screens.smartRules.days');
 
 /**
  * A wait of somebody's own: a whole number in minutes, hours or days, the unit picked from a menu
@@ -89,7 +89,7 @@ const CustomWait = ({ label, value, most, hasFocusOnMount, onCommit }: CustomWai
         {...(trimmed === '' || isKeepable(minutesIn(unit))
           ? {}
           : {
-              error: say('screens.adminArea.addTriggerDialog.aWholeNumberFrom1To', {
+              error: t('screens.adminArea.addTriggerDialog.aWholeNumberFrom1To', {
                 most: Math.floor(most / MINUTES_IN[unit]).toString(),
               }),
             })}
@@ -105,10 +105,10 @@ const CustomWait = ({ label, value, most, hasFocusOnMount, onCommit }: CustomWai
         className="min-w-0 flex-1"
       />
       <OptionMenu
-        label={say('screens.adminArea.addTriggerDialog.unit')}
+        label={t('screens.adminArea.addTriggerDialog.unit')}
         groups={[
           {
-            name: say('screens.adminArea.addTriggerDialog.unit'),
+            name: t('screens.adminArea.addTriggerDialog.unit'),
             selectedId: unit,
             onSelect: (id) => {
               if (isUnit(id)) {

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { SaidError } from '@ValenceI18n/SaidError';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { MessageError } from '@ValenceI18n/MessageError';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { Release } from '@ValenceContracts/schemas/Indexer';
 import type { StreamsAsk } from '@ValenceSDK/sources/StreamsAskSchema';
 import { createStreamOffers } from './createStreamOffers';
@@ -81,7 +81,7 @@ const build = (
   const askSource = vi.fn((pluginId: string) => ({
     streams:
       pluginId === 'slow'
-        ? () => Promise.reject(new SaidError(sayVerbatim('Slow files is down.')))
+        ? () => Promise.reject(new MessageError(verbatimMessage('Slow files is down.')))
         : streams,
   }));
 
@@ -131,7 +131,7 @@ describe('what can play a film straight from a source', () => {
 
   it('says which source failed, and answers with the others', async () => {
     expect((await build().offers.offersFor(TITLE)).problems).toEqual([
-      sayVerbatim('Slow files is down.'),
+      verbatimMessage('Slow files is down.'),
     ]);
   });
 

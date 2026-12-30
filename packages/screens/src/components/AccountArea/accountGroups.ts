@@ -34,11 +34,11 @@ import {
   UserPen as UserPenFilledIcon,
   Users as UsersFilledIcon,
 } from '@keyline-icons/react/fill';
-import type { SidebarGroupData } from '@ValenceUI/Sidebar.types';
+import type { SidebarGroupData } from '@ValenceLabs/core/components/Sidebar/Sidebar.types';
 import { glyphFor } from '@ValenceSDK/surface/glyphFor';
 import { PLUGIN_PAGE_ICONS } from '@ValenceScreens/components/AccountArea/PLUGIN_PAGE_ICONS';
 import { PLUGIN_PAGE_ACTIVE_ICONS } from '@ValenceScreens/components/AccountArea/PLUGIN_PAGE_ACTIVE_ICONS';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { PluginAccountPage } from './AccountArea.types';
 
 const SETTINGS_PAGES: ReadonlySet<string> = new Set([
@@ -76,18 +76,19 @@ const accountGroups = (asked: {
 }): SidebarGroupData[] =>
   [
     {
+      id: 'account',
       items: [
         {
-          id: 'profile',
-          label: say('common.profile'),
+          value: 'profile',
+          label: t('common.profile'),
           icon: UserPenIcon,
           activeIcon: UserPenFilledIcon,
         },
         ...(asked.listsDownloads
           ? [
               {
-                id: 'downloads',
-                label: say('common.downloads'),
+                value: 'downloads',
+                label: t('common.downloads'),
                 icon: DownloadIcon,
                 activeIcon: DownloadFilledIcon,
                 count: asked.counts.downloads,
@@ -97,8 +98,8 @@ const accountGroups = (asked: {
         ...(asked.mayRequest
           ? [
               {
-                id: 'requests',
-                label: say('common.requests'),
+                value: 'requests',
+                label: t('common.requests'),
                 icon: MessageSquarePlusIcon,
                 activeIcon: MessageSquarePlusFilledIcon,
                 count: asked.counts.requests,
@@ -106,8 +107,8 @@ const accountGroups = (asked: {
             ]
           : []),
         {
-          id: 'inbox',
-          label: say('common.notifications'),
+          value: 'inbox',
+          label: t('common.notifications'),
           icon: InboxIcon,
           activeIcon: InboxFilledIcon,
           count: asked.counts.unread,
@@ -115,26 +116,32 @@ const accountGroups = (asked: {
       ],
     },
     {
-      label: say('common.preferences'),
+      id: 'preferences',
+      label: t('common.preferences'),
       items: [
         {
-          id: 'appearance',
-          label: say('common.appearance'),
+          value: 'appearance',
+          label: t('common.appearance'),
           icon: PaletteIcon,
           activeIcon: PaletteFilledIcon,
         },
         {
-          id: 'watching',
-          label: say('common.playback'),
+          value: 'watching',
+          label: t('common.playback'),
           icon: PlayIcon,
           activeIcon: PlayFilledIcon,
         },
-        { id: 'home', label: say('common.homePage'), icon: HomeIcon, activeIcon: HomeFilledIcon },
+        {
+          value: 'home',
+          label: t('common.homePage'),
+          icon: HomeIcon,
+          activeIcon: HomeFilledIcon,
+        },
         ...(asked.isOnTheDesktop
           ? [
               {
-                id: 'notifications',
-                label: say('screens.accountArea.profileSettings.desktopNotifications'),
+                value: 'notifications',
+                label: t('screens.accountArea.profileSettings.desktopNotifications'),
                 icon: BellIcon,
                 activeIcon: BellFilledIcon,
               },
@@ -143,8 +150,8 @@ const accountGroups = (asked: {
         ...(asked.showsDiscord
           ? [
               {
-                id: 'discord',
-                label: say('screens.adminArea.webhookFields.discord'),
+                value: 'discord',
+                label: t('screens.adminArea.webhookFields.discord'),
                 icon: BroadcastIcon,
                 activeIcon: BroadcastFilledIcon,
                 brand: 'discord' as const,
@@ -154,22 +161,23 @@ const accountGroups = (asked: {
       ],
     },
     {
-      label: say('common.signInAndDevices'),
+      id: 'signing-in',
+      label: t('common.signInAndDevices'),
       items: asked.isOwner
         ? [
             ...(asked.isDemo
               ? []
               : [
                   {
-                    id: 'profiles',
-                    label: say('common.profiles'),
+                    value: 'profiles',
+                    label: t('common.profiles'),
                     icon: UsersIcon,
                     activeIcon: UsersFilledIcon,
                   },
                 ]),
             {
-              id: 'security',
-              label: say('common.security'),
+              value: 'security',
+              label: t('common.security'),
               icon: ShieldCheckIcon,
               activeIcon: ShieldCheckFilledIcon,
             },
@@ -177,8 +185,8 @@ const accountGroups = (asked: {
               ? []
               : [
                   {
-                    id: 'devices',
-                    label: say('common.devices'),
+                    value: 'devices',
+                    label: t('common.devices'),
                     icon: LaptopSmartphoneIcon,
                     activeIcon: LaptopSmartphoneFilledIcon,
                   },
@@ -187,17 +195,18 @@ const accountGroups = (asked: {
         : [],
     },
     {
-      label: say('common.watchingAndSharing'),
+      id: 'watching-and-sharing',
+      label: t('common.watchingAndSharing'),
       items: [
         {
-          id: 'history',
-          label: say('common.history'),
+          value: 'history',
+          label: t('common.history'),
           icon: HistoryIcon,
           activeIcon: HistoryFilledIcon,
         },
         {
-          id: 'hidden',
-          label: say('common.hidden'),
+          value: 'hidden',
+          label: t('common.hidden'),
           icon: EyeOffIcon,
           activeIcon: EyeOffFilledIcon,
         },
@@ -205,8 +214,8 @@ const accountGroups = (asked: {
           ? []
           : [
               {
-                id: 'links',
-                label: say('common.sharedLinks'),
+                value: 'links',
+                label: t('common.sharedLinks'),
                 icon: LinkIcon,
                 activeIcon: LinkFilledIcon,
               },
@@ -214,9 +223,10 @@ const accountGroups = (asked: {
       ],
     },
     {
-      label: say('common.plugins'),
+      id: 'plugins',
+      label: t('common.plugins'),
       items: asked.pluginPages.map((page) => ({
-        id: page.id,
+        value: page.id,
         label: page.label,
         icon: page.icon === null ? SettingsIcon : glyphFor(PLUGIN_PAGE_ICONS, page.icon),
         activeIcon:
@@ -230,8 +240,8 @@ const accountGroups = (asked: {
         asked.mayChangeSettings === false
           ? group.items.filter(
               (item) =>
-                !SETTINGS_PAGES.has(item.id) &&
-                !asked.pluginPages.some((page) => page.id === item.id),
+                !SETTINGS_PAGES.has(item.value) &&
+                !asked.pluginPages.some((page) => page.id === item.value),
             )
           : group.items,
     }))

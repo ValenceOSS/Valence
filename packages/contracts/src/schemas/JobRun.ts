@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 
 const JOB_RUN_STATUSES = ['queued', 'running', 'completed', 'failed', 'stopped'] as const;
 
@@ -25,7 +25,7 @@ const JobRunFilterSchema = z.enum(JOB_RUN_FILTERS);
 const JobRunSortSchema = z.enum(JOB_RUN_SORTS);
 
 const JobRunProgressSchema = z.object({
-  phase: SaidSchema,
+  phase: MessageSchema,
   processed: z.number().int().nonnegative(),
   total: z.number().int().nonnegative(),
 });
@@ -39,7 +39,7 @@ const JobRunRecordSchema = z.object({
   finishedAtMs: z.number().int().nonnegative().nullable(),
   progress: JobRunProgressSchema.nullable(),
   isPaused: z.boolean().optional(),
-  errorMessage: SaidSchema.nullable(),
+  errorMessage: MessageSchema.nullable(),
   issueCount: z.number().int().nonnegative().optional(),
   createdAtMs: z.number().int().nonnegative(),
 });
@@ -48,7 +48,7 @@ const JobRunIssueSchema = z.object({
   id: z.string(),
   jobRunId: z.string(),
   path: z.string(),
-  reason: SaidSchema,
+  reason: MessageSchema,
   atMs: z.number().int().nonnegative(),
 });
 
@@ -98,7 +98,7 @@ const JobStartedEventSchema = z.object({
 const JobProgressEventSchema = z.object({
   event: z.literal('progress'),
   jobId: z.string(),
-  phase: SaidSchema,
+  phase: MessageSchema,
   processed: z.number().int().nonnegative(),
   total: z.number().int().nonnegative(),
   item: z.string().nullable().default(null),
@@ -107,7 +107,7 @@ const JobProgressEventSchema = z.object({
 const JobCompletedEventSchema = z.object({
   event: z.literal('completed'),
   kind: z.string(),
-  label: SaidSchema,
+  label: MessageSchema,
   jobId: z.string(),
   subject: z.string().nullable(),
   subjectName: z.string().nullable(),
@@ -116,7 +116,7 @@ const JobCompletedEventSchema = z.object({
 const JobStoppedEventSchema = z.object({
   event: z.literal('stopped'),
   kind: z.string(),
-  label: SaidSchema,
+  label: MessageSchema,
   jobId: z.string(),
   subject: z.string().nullable(),
   subjectName: z.string().nullable(),
@@ -125,11 +125,11 @@ const JobStoppedEventSchema = z.object({
 const JobFailedEventSchema = z.object({
   event: z.literal('failed'),
   kind: z.string(),
-  label: SaidSchema,
+  label: MessageSchema,
   jobId: z.string(),
   subject: z.string().nullable(),
   subjectName: z.string().nullable(),
-  reason: SaidSchema,
+  reason: MessageSchema,
 });
 
 const JobEventSchema = z.discriminatedUnion('event', [

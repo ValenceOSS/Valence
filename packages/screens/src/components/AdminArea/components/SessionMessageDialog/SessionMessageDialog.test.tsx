@@ -54,7 +54,10 @@ describe('SessionMessageDialog', () => {
     await actor.click(screen.getByRole('button', { name: 'Send' }));
 
     expect(onSend).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Message' })).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    );
   });
 
   it('will not send a line of only spaces', async () => {

@@ -7,7 +7,7 @@ import { CacheScope } from '@ValenceClient/testing/CacheScope';
 import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type {
   AFaceChoice,
   AFaceEditorProps,
@@ -108,7 +108,7 @@ describe('TheManagedProfile', () => {
     });
 
     expect(
-      await screen.findByText(say('screens.householdProfiles.theProfilesCouldNotBeRead')),
+      await screen.findByText(t('screens.householdProfiles.theProfilesCouldNotBeRead')),
     ).toBeTruthy();
   });
 
@@ -120,20 +120,20 @@ describe('TheManagedProfile', () => {
 
     const words = theWordsInOrder();
     const order = [
-      say('common.changePicture'),
-      say('common.name'),
-      say('common.colour'),
-      say('common.access'),
-      say('screens.householdProfiles.parentalControls'),
-      say('screens.householdProfiles.setAPin'),
-      say('screens.householdProfiles.makeOwner'),
-      say('common.forgetName', { name: 'Sam' }),
+      t('common.changePicture'),
+      t('common.name'),
+      t('common.colour'),
+      t('common.access'),
+      t('screens.householdProfiles.parentalControls'),
+      t('screens.householdProfiles.setAPin'),
+      t('screens.householdProfiles.makeOwner'),
+      t('common.forgetName', { name: 'Sam' }),
     ].map((word) => words.indexOf(word));
 
     expect(order).not.toContain(-1);
     expect(order).toEqual([...order].sort((one, other) => one - other));
     expect(
-      screen.queryByRole('button', { name: say('screens.householdProfiles.removeThePin') }),
+      screen.queryByRole('button', { name: t('screens.householdProfiles.removeThePin') }),
     ).toBeNull();
   });
 
@@ -145,7 +145,7 @@ describe('TheManagedProfile', () => {
     });
     await userEvent.press(
       await screen.findByRole('button', {
-        name: say('screens.householdProfiles.parentalControls'),
+        name: t('screens.householdProfiles.parentalControls'),
       }),
     );
 
@@ -159,13 +159,13 @@ describe('TheManagedProfile', () => {
     await screen.findByDisplayValue(OWNER.name);
 
     expect(
-      screen.queryByRole('button', { name: say('screens.householdProfiles.parentalControls') }),
+      screen.queryByRole('button', { name: t('screens.householdProfiles.parentalControls') }),
     ).toBeNull();
     expect(
-      screen.queryByRole('button', { name: say('screens.householdProfiles.makeOwner') }),
+      screen.queryByRole('button', { name: t('screens.householdProfiles.makeOwner') }),
     ).toBeNull();
     expect(
-      screen.queryByRole('button', { name: say('common.forgetName', { name: OWNER.name }) }),
+      screen.queryByRole('button', { name: t('common.forgetName', { name: OWNER.name }) }),
     ).toBeNull();
   });
 
@@ -177,7 +177,7 @@ describe('TheManagedProfile', () => {
     await screen.findByDisplayValue(SAM.name);
 
     expect(
-      screen.queryByRole('button', { name: say('screens.householdProfiles.parentalControls') }),
+      screen.queryByRole('button', { name: t('screens.householdProfiles.parentalControls') }),
     ).toBeNull();
   });
 
@@ -189,10 +189,10 @@ describe('TheManagedProfile', () => {
     });
 
     expect(
-      await screen.findByRole('button', { name: say('common.forgetName', { name: 'Sam' }) }),
+      await screen.findByRole('button', { name: t('common.forgetName', { name: 'Sam' }) }),
     ).toBeTruthy();
     expect(
-      screen.queryByRole('button', { name: say('screens.householdProfiles.makeOwner') }),
+      screen.queryByRole('button', { name: t('screens.householdProfiles.makeOwner') }),
     ).toBeNull();
   });
 
@@ -200,7 +200,7 @@ describe('TheManagedProfile', () => {
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
-    const name = await screen.findByLabelText(say('common.name'));
+    const name = await screen.findByLabelText(t('common.name'));
 
     await fireEvent.changeText(name, '  Samuel  ');
     await fireEvent(name, 'blur');
@@ -216,7 +216,7 @@ describe('TheManagedProfile', () => {
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
-    const name = await screen.findByLabelText(say('common.name'));
+    const name = await screen.findByLabelText(t('common.name'));
 
     await fireEvent.changeText(name, '   ');
     await fireEvent(name, 'blur');
@@ -231,7 +231,7 @@ describe('TheManagedProfile', () => {
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
-    await userEvent.press(await screen.findByText(say('common.changePicture')));
+    await userEvent.press(await screen.findByText(t('common.changePicture')));
     await userEvent.press(screen.getByText('use this face'));
 
     await waitFor(() => {
@@ -250,7 +250,7 @@ describe('TheManagedProfile', () => {
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
-    await userEvent.press(await screen.findByText(say('common.changePicture')));
+    await userEvent.press(await screen.findByText(t('common.changePicture')));
     await userEvent.press(screen.getByText('use this face'));
 
     expect(await screen.findByText('That photo is too large.')).toBeTruthy();
@@ -262,15 +262,15 @@ describe('TheManagedProfile', () => {
       wrapper: CacheScope,
     });
     await userEvent.press(
-      await screen.findByRole('button', { name: say('screens.householdProfiles.setAPin') }),
+      await screen.findByRole('button', { name: t('screens.householdProfiles.setAPin') }),
     );
 
     expect(
-      screen.getByText(say('screens.householdProfiles.pinForName', { name: 'Sam' })),
+      screen.getByText(t('screens.householdProfiles.pinForName', { name: 'Sam' })),
     ).toBeTruthy();
 
     await typeOnThePad('1357');
-    await screen.findByText(say('screens.whoIsWatching.typeThePinAgain'));
+    await screen.findByText(t('screens.whoIsWatching.typeThePinAgain'));
     await typeOnThePad('1357');
 
     await waitFor(() => {
@@ -291,16 +291,16 @@ describe('TheManagedProfile', () => {
     });
 
     expect(
-      await screen.findByRole('button', { name: say('screens.householdProfiles.changeThePin') }),
+      await screen.findByRole('button', { name: t('screens.householdProfiles.changeThePin') }),
     ).toBeTruthy();
 
     await userEvent.press(
-      screen.getByRole('button', { name: say('screens.householdProfiles.removeThePin') }),
+      screen.getByRole('button', { name: t('screens.householdProfiles.removeThePin') }),
     );
 
     expect(changeProfiles).not.toHaveBeenCalled();
 
-    await answer(say('screens.householdProfiles.removeThePin'));
+    await answer(t('screens.householdProfiles.removeThePin'));
 
     expect(changeProfiles).toHaveBeenCalledWith({
       path: `/${SAM.id}/pin`,
@@ -316,16 +316,16 @@ describe('TheManagedProfile', () => {
       wrapper: CacheScope,
     });
     await userEvent.press(
-      await screen.findByRole('button', { name: say('screens.householdProfiles.makeOwner') }),
+      await screen.findByRole('button', { name: t('screens.householdProfiles.makeOwner') }),
     );
 
     expect(asking).toHaveBeenLastCalledWith(
-      say('screens.householdProfiles.makeNameTheOwner', { name: 'Sam' }),
-      say('screens.householdProfiles.nameBecomesTheOwnerWithoutAPin', { name: 'Sam' }),
+      t('screens.householdProfiles.makeNameTheOwner', { name: 'Sam' }),
+      t('screens.householdProfiles.nameBecomesTheOwnerWithoutAPin', { name: 'Sam' }),
       expect.any(Array),
     );
 
-    await answer(say('screens.householdProfiles.makeOwner'));
+    await answer(t('screens.householdProfiles.makeOwner'));
 
     expect(changeProfiles).toHaveBeenCalledWith({ path: `/${SAM.id}/owner`, method: 'POST' });
   });
@@ -338,12 +338,12 @@ describe('TheManagedProfile', () => {
       wrapper: CacheScope,
     });
     await userEvent.press(
-      await screen.findByRole('button', { name: say('common.forgetName', { name: 'Sam' }) }),
+      await screen.findByRole('button', { name: t('common.forgetName', { name: 'Sam' }) }),
     );
 
     expect(onGone).not.toHaveBeenCalled();
 
-    await answer(say('common.forget'));
+    await answer(t('common.forget'));
 
     expect(changeProfiles).toHaveBeenCalledWith({ path: `/${SAM.id}`, method: 'DELETE' });
     await waitFor(() => {
@@ -360,9 +360,9 @@ describe('TheManagedProfile', () => {
       wrapper: CacheScope,
     });
     await userEvent.press(
-      await screen.findByRole('button', { name: say('common.forgetName', { name: 'Sam' }) }),
+      await screen.findByRole('button', { name: t('common.forgetName', { name: 'Sam' }) }),
     );
-    await answer(say('common.forget'));
+    await answer(t('common.forget'));
 
     expect(await screen.findByText('Valence could not be reached.')).toBeTruthy();
     expect(onGone).not.toHaveBeenCalled();

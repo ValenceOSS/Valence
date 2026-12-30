@@ -1,10 +1,5 @@
 import { ArrowDown, ArrowUp, ChevronsUpDown, Columns2, Filter, Search } from '@keyline-icons/react';
-import {
-  filterFn_equalsString,
-  filterFn_includesString,
-  flexRender,
-  useTable,
-} from '@tanstack/react-table';
+import { filterFn_equalsString, filterFn_includesString, useTable } from '@tanstack/react-table';
 import type {
   Updater,
   Column,
@@ -38,6 +33,7 @@ import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import type { DataTableColumn, DataTableProps } from './DataTable.types';
 import { dataTableFeatures } from './dataTableFeatures';
+import { drawnCell } from './drawnCell';
 import { ReorderGrip } from '@ValenceLabs/core/components/DataTable/components/ReorderGrip/ReorderGrip';
 import { RowOpener } from '@ValenceLabs/core/components/DataTable/components/RowOpener/RowOpener';
 import { SelectionBar } from '@ValenceLabs/core/components/DataTable/components/SelectionBar/SelectionBar';
@@ -73,8 +69,10 @@ const DataTable = <Row extends RowData>({
   loadingMore = false,
   empty = 'Nothing here yet.',
   onChooseRow,
+  rowProps,
   expandsOnChoose = false,
   getSubRows,
+  canOpen,
   openAtFirst = false,
   onReorder,
   toolbar,
@@ -93,6 +91,7 @@ const DataTable = <Row extends RowData>({
   height = 'compact',
   sorting: givenSorting,
   onSortingChange,
+  sortsHeldRows = false,
   look = 'framed',
   widths = 'set',
   className,
@@ -236,7 +235,7 @@ const DataTable = <Row extends RowData>({
           } satisfies DataTableColumn<Row>,
         ]
       : []),
-    ...(getSubRows === undefined
+    ...(!rows.some((row) => (getSubRows?.(row)?.length ?? 0) > 0 || canOpen?.(row) === true)
       ? []
       : [
           {
@@ -287,13 +286,16 @@ const DataTable = <Row extends RowData>({
     ],
     ...(getRowId === undefined ? {} : { getRowId: (row: Row) => getRowId(row) }),
     ...(getSubRows === undefined ? {} : { getSubRows }),
+    ...(canOpen === undefined
+      ? {}
+      : { getRowCanExpand: (row: { original: Row }) => canOpen(row.original) }),
     enableSorting: !reordering,
     defaultColumn: { enableHiding: false },
     enableColumnResizing: resizable,
     columnResizeMode: 'onChange',
     globalFilterFn: filterFn_includesString,
     manualPagination: totalRows !== undefined || onReachEnd !== undefined,
-    manualSorting: onSortingChange !== undefined,
+    manualSorting: onSortingChange !== undefined && !sortsHeldRows,
     paginateExpandedRows: false,
     autoResetExpanded: false,
     autoResetPageIndex: false,
@@ -411,7 +413,8 @@ const DataTable = <Row extends RowData>({
     edges();
     const watch = new ResizeObserver(edges);
     watch.observe(scroller);
-    if (scroller.firstElementChild !== null) watch.observe(scroller.firstElementChild);
+    const grid = scroller.querySelector(':scope > .v-table-grid');
+    if (grid !== null) watch.observe(grid);
     return () => watch.disconnect();
   });
 
@@ -493,7 +496,12 @@ const DataTable = <Row extends RowData>({
     mark.style.setProperty('width', `${scroller.scrollWidth}px`);
     const rows = body.current?.querySelectorAll('tr[data-id]');
     mark.toggleAttribute('data-first', rows?.[0] === row);
-    mark.toggleAttribute('data-last', rows?.[rows.length - 1] === row);
+    mark.toggleAttribute(
+      'data-last',
+      rows?.[rows.length - 1] === row &&
+        row.getBoundingClientRect().bottom >=
+          (scroller.closest('.v-table') ?? scroller).getBoundingClientRect().bottom - 2,
+    );
     if (jump) {
       void mark.offsetWidth;
       mark.style.removeProperty('transition');
@@ -625,7 +633,7 @@ const DataTable = <Row extends RowData>({
   return (
     <div
       className={cn(
-        'v-table flex min-w-0 flex-col font-sans text-text [--surface:var(--color-raised)] [--line:var(--color-border)] [--pad:16px] [&:dir(rtl)]:[--ahead:left] [&:dir(rtl)]:[--behind:right] data-[look=framed]:overflow-hidden data-[look=framed]:[border:1px_solid_var(--line)] data-[look=framed]:rounded-[calc(64px*var(--round))] data-[look=framed]:bg-(--surface) data-[look=flush]:p-px data-[look=flush]:[--surface:var(--color-raised)] data-grabbing:cursor-grabbing! data-grabbing:select-none [&[data-grabbing]_*]:cursor-grabbing! [&[data-grabbing]_*]:select-none [&[data-look=flush]_.v-table-grid_th]:text-muted',
+        'v-table flex min-w-0 flex-col font-sans text-text [--surface:var(--color-raised)] [--line:var(--color-border)] [--pad:16px] [&:dir(rtl)]:[--ahead:left] [&:dir(rtl)]:[--behind:right] data-[look=framed]:overflow-hidden data-[look=framed]:[border:1px_solid_var(--line)] [--frame-r:calc(64px*var(--round))] [.v-card-body>&]:[--frame-r:var(--r)] data-[look=framed]:rounded-(--frame-r) data-[look=framed]:bg-(--surface) data-[look=flush]:p-px data-[look=flush]:[--surface:var(--color-raised)] data-grabbing:cursor-grabbing! data-grabbing:select-none [&[data-grabbing]_*]:cursor-grabbing! [&[data-grabbing]_*]:select-none [&[data-look=flush]_.v-table-grid_th]:text-muted',
         className,
       )}
       data-look={look}
@@ -697,11 +705,11 @@ const DataTable = <Row extends RowData>({
       >
         <span
           ref={glide}
-          className="pointer-events-none absolute top-0 [left:0] z-0 h-0 rounded-none bg-wash opacity-0 [transition:transform_0.2s_var(--ease-out),height_0.2s_var(--ease-out),opacity_0.15s_ease] motion-reduce:[transition:none] motion-reduce:animate-none data-on:opacity-100 [&[data-last]]:[border-end-start-radius:calc(64px*var(--round)_-_1px)] [&[data-last]]:[border-end-end-radius:calc(64px*var(--round)_-_1px)] [.v-table[data-look=flush]_&[data-last]]:[border-end-start-radius:calc(var(--r,1px)_-_1px)] [.v-table[data-look=flush]_&[data-last]]:[border-end-end-radius:calc(var(--r,1px)_-_1px)] [.v-table[data-pinned]_&]:z-3"
+          className="pointer-events-none absolute top-0 [left:0] z-0 h-0 rounded-none bg-wash opacity-0 [transition:transform_0.2s_var(--ease-out),height_0.2s_var(--ease-out),opacity_0.15s_ease] motion-reduce:[transition:none] motion-reduce:animate-none data-on:opacity-100 [&[data-last]]:[border-end-start-radius:calc(var(--frame-r)_-_1px)] [&[data-last]]:[border-end-end-radius:calc(var(--frame-r)_-_1px)] [.v-table[data-look=flush]_&[data-last]]:[border-end-start-radius:calc(var(--r,1px)_-_1px)] [.v-table[data-look=flush]_&[data-last]]:[border-end-end-radius:calc(var(--r,1px)_-_1px)] [.v-table[data-pinned]_&]:z-3"
           aria-hidden="true"
         />
         <table
-          className="v-table-grid table-fixed border-separate border-spacing-0 text-[14px] data-[widths=fit]:w-full data-[widths=fit]:table-auto [&_th]:[padding:1px_var(--pad)_0] [&_th]:[text-align:start] [&_th]:align-middle [&_th]:whitespace-nowrap [&_th]:overflow-hidden [&_th]:text-ellipsis [&_td]:[padding:0_var(--pad)] [&_td]:[text-align:start] [&_td]:align-middle [&_td]:whitespace-nowrap [&_td]:overflow-hidden [&_td]:text-ellipsis [&_td]:bg-clip-padding [&_th]:sticky [&_th]:top-0 [&_th]:z-4 [&_th]:h-10 [&_th]:[border-block-end:1px_solid_var(--line)] [&_th]:[background:var(--surface)] [&_th]:text-[12px] [&_th]:font-medium [&_th]:text-muted [&_td]:relative [&_td]:z-1 [&_td]:h-12 [&_td]:[border-block-end:1px_solid_color-mix(in_oklab,var(--color-text)_6%,transparent)] [&_td]:[--lit:transparent] [&_td]:[--tick:transparent] [&_td]:[box-shadow:inset_0_0_0_999px_var(--lit),inset_0_0_0_999px_var(--tick)] [&_td]:[transition:box-shadow_0.15s_ease] [&_tbody_tr:last-child_td]:[border-block-end:0] [&_td[data-end]]:[text-align:end] [&_th[data-end]]:[text-align:end] [&_td[data-end]]:tabular-nums [&_[data-line]]:[border-inline-start:1px_solid_var(--line)] [&_[data-added]]:px-0 [&_[data-added]]:[text-align:center] [&_[data-added]]:text-clip [&_tr[data-depth]:not([data-depth='0'])_td[data-first]]:ps-[calc(var(--pad)_+_22px)] [&_tr[data-depth='2']_td[data-first]]:ps-[calc(var(--pad)_+_44px)] [&_tr:not([data-depth='0'])_td]:h-auto [&_tr:not([data-depth='0'])_td]:text-muted [&_[data-pin]]:sticky [&_[data-pin]]:z-2 [&_[data-pin]]:[background:var(--surface)] [&_th[data-pin]]:z-5 [&_[data-pin-edge]::after]:pointer-events-none [&_[data-pin-edge]::after]:absolute [&_[data-pin-edge]::after]:top-0 [&_[data-pin-edge]::after]:bottom-0 [&_[data-pin-edge]::after]:w-3.5 [&_[data-pin-edge]::after]:opacity-0 [&_[data-pin-edge]::after]:[transition:opacity_0.2s_ease] [&_[data-pin-edge]::after]:[content:''] [&_[data-pin=start][data-pin-edge]::after]:[inset-inline-end:-14px] [&_[data-pin=start][data-pin-edge]::after]:[background:linear-gradient(to_var(--ahead,right),color-mix(in_oklab,var(--color-black)_22%,transparent),transparent)] [&_[data-pin=end][data-pin-edge]::after]:[inset-inline-start:-14px] [&_[data-pin=end][data-pin-edge]::after]:[background:linear-gradient(to_var(--behind,left),color-mix(in_oklab,var(--color-black)_22%,transparent),transparent)] [&_[data-pin-edge]]:overflow-visible [&_tr[data-pressable]]:cursor-pointer [&_tr[data-pressable]]:[outline:none] [&_tr[data-pressable]:focus-visible_td]:[box-shadow:inset_0_2px_0_var(--color-ring),inset_0_-2px_0_var(--color-ring)] [&_tr[data-pressable]:focus-visible_td:first-child]:[box-shadow:inset_2px_2px_0_var(--color-ring),inset_0_-2px_0_var(--color-ring)] [&_tr[data-pressable]:focus-visible_td:last-child]:[box-shadow:inset_-2px_2px_0_var(--color-ring),inset_0_-2px_0_var(--color-ring)] [&_tr[data-grabbed]_td]:[background:color-mix(in_oklab,var(--color-text)_7%,var(--surface))] [&_tr[data-grabbed]_td]:[box-shadow:0_1px_0_var(--line),0_-1px_0_var(--line)] [&_tr[data-grabbed]]:relative [&_tr[data-grabbed]]:z-6 [@media(max-width:640px)]:[&_[data-phones='hide']]:hidden [&_[data-added]_.v-check]:flex [&_[data-added]_.v-check]:items-center [&_[data-added]_.v-check]:justify-center [&_[data-added]_.v-check]:gap-0 [&_[data-added]_.v-check-box]:m-0 [&_[data-added]_.v-th]:justify-center [&_th[data-added]_.v-table-th]:justify-center [&_.v-check-box[data-unchecked]]:bg-transparent [&_[data-center]]:px-0 [&_[data-center]]:[text-align:center] [&_tr[data-selected]_td]:[--tick:color-mix(in_oklab,var(--color-primary)_9%,transparent)] [&_th[data-end]_.v-table-th]:justify-end [&_th[data-end]_.v-table-sorter:not([aria-haspopup])]:justify-end [&_th[data-end]_.v-table-sorter_.v-table-sort]:order-[-1] [&_th[data-end]_.v-table-sorter_.v-table-sort]:[margin-inline:0_auto] [&_.v-table-th>:is(.v-table-sorter,.v-btn-group)]:[margin-inline:-9px_-7px] [&_.v-table-th>.v-table-sorter]:[padding-inline:9px_7px] [&_.v-table-th>.v-btn-group>.v-table-sorter]:ps-[9px] [&_th[data-end]_.v-table-sorter>.v-btn-text]:justify-end"
+          className="v-table-grid table-fixed border-separate border-spacing-0 text-[14px] data-[widths=fit]:w-full data-[widths=fit]:table-auto [&_th]:[padding:1px_var(--pad)_0] [&_th]:[text-align:start] [&_th]:align-middle [&_th]:whitespace-nowrap [&_th]:overflow-hidden [&_th]:text-ellipsis [&_td]:[padding:0_var(--pad)] [&_td]:[text-align:start] [&_td]:align-middle [&_td]:whitespace-nowrap [&_td]:overflow-hidden [&_td]:text-ellipsis [&_td]:bg-clip-padding [&_th]:sticky [&_th]:top-0 [&_th]:z-4 [&_th]:h-10 [&_th]:[border-block-end:1px_solid_var(--line)] [&_th]:[background:var(--surface)] [&_th]:text-[12px] [&_th]:font-medium [&_th]:text-muted [&_td]:relative [&_td]:z-1 [&_td]:h-12 [&_td]:[border-block-end:1px_solid_color-mix(in_oklab,var(--color-text)_6%,transparent)] [&_td]:[--lit:transparent] [&_td]:[--tick:transparent] [&_td]:[box-shadow:inset_0_0_0_999px_var(--lit),inset_0_0_0_999px_var(--tick)] [&_td]:[transition:box-shadow_0.15s_ease] [&_tbody_tr:last-child_td]:[border-block-end:0] [&_td[data-end]]:[text-align:end] [&_th[data-end]]:[text-align:end] [&_td[data-end]]:tabular-nums [&_[data-line]]:[border-inline-start:1px_solid_var(--line)] [&_[data-added]]:px-0 [&_[data-added]]:[text-align:center] [&_[data-added]]:text-clip [&_tr[data-depth]:not([data-depth='0'])_td[data-first]]:ps-[calc(var(--pad)_+_22px)] [&_tr[data-depth='2']_td[data-first]]:ps-[calc(var(--pad)_+_44px)] [&_tr:not([data-depth='0'])_td]:h-auto [&_tr:not([data-depth='0'])_td]:text-muted [&_[data-pin]]:sticky [&_[data-pin]]:z-2 [&_[data-pin]]:[background:var(--surface)] [&_th[data-pin]]:z-5 [&_[data-pin-edge]::after]:pointer-events-none [&_[data-pin-edge]::after]:absolute [&_[data-pin-edge]::after]:top-0 [&_[data-pin-edge]::after]:bottom-0 [&_[data-pin-edge]::after]:w-3.5 [&_[data-pin-edge]::after]:opacity-0 [&_[data-pin-edge]::after]:[transition:opacity_0.2s_ease] [&_[data-pin-edge]::after]:[content:''] [&_[data-pin=start][data-pin-edge]::after]:[inset-inline-end:-14px] [&_[data-pin=start][data-pin-edge]::after]:[background:linear-gradient(to_var(--ahead,right),color-mix(in_oklab,var(--color-black)_22%,transparent),transparent)] [&_[data-pin=end][data-pin-edge]::after]:[inset-inline-start:-14px] [&_[data-pin=end][data-pin-edge]::after]:[background:linear-gradient(to_var(--behind,left),color-mix(in_oklab,var(--color-black)_22%,transparent),transparent)] [&_[data-pin-edge]]:overflow-visible [&_tr[data-pressable]]:cursor-pointer [&_tr[data-pressable]]:[outline:none] [&_tr[data-pressable]:focus-visible_td]:[box-shadow:inset_0_2px_0_var(--color-ring),inset_0_-2px_0_var(--color-ring)] [&_tr[data-pressable]:focus-visible_td:first-child]:[box-shadow:inset_2px_2px_0_var(--color-ring),inset_0_-2px_0_var(--color-ring)] [&_tr[data-pressable]:focus-visible_td:last-child]:[box-shadow:inset_-2px_2px_0_var(--color-ring),inset_0_-2px_0_var(--color-ring)] [&_tr[data-grabbed]_td]:[background:color-mix(in_oklab,var(--color-text)_7%,var(--surface))] [&_tr[data-grabbed]_td]:[box-shadow:0_1px_0_var(--line),0_-1px_0_var(--line)] [&_tr[data-grabbed]]:relative [&_tr[data-grabbed]]:z-6 [@media(max-width:640px)]:[&_[data-phones='hide']]:hidden [&_[data-added]_.v-check]:flex [&_[data-added]_.v-check]:items-center [&_[data-added]_.v-check]:justify-center [&_[data-added]_.v-check]:gap-0 [&_[data-added]_.v-check-box]:m-0 [&_[data-added]_.v-th]:justify-center [&_th[data-added]_.v-table-th]:justify-center [&_.v-check-box[data-unchecked]]:bg-transparent [&_[data-center]]:px-0 [&_[data-center]]:[text-align:center] [&_tr[data-selected]_td]:[--tick:color-mix(in_oklab,var(--color-primary)_9%,transparent)] [&_tr[data-drop]_td]:[--tick:color-mix(in_oklab,var(--color-accent)_18%,transparent)] [&_th[data-end]_.v-table-th]:justify-end [&_th[data-end]_.v-table-sorter:not([aria-haspopup])]:justify-end [&_th[data-end]_.v-table-sorter_.v-table-sort]:order-[-1] [&_th[data-end]_.v-table-sorter_.v-table-sort]:[margin-inline:0_auto] [&_.v-table-th>:is(.v-table-sorter,.v-btn-group)]:[margin-inline:-9px_-7px] [&_.v-table-th>.v-table-sorter]:[padding-inline:9px_7px] [&_.v-table-th>.v-btn-group>.v-table-sorter]:ps-[9px] [&_th[data-end]_.v-table-sorter>.v-btn-text]:justify-end"
           data-widths={widths}
           aria-label={label}
           aria-rowcount={virtual || onReachEnd !== undefined ? (totalRows ?? -1) : undefined}
@@ -753,12 +761,12 @@ const DataTable = <Row extends RowData>({
                           >
                             {meta?.filterOptions === undefined ? (
                               <>
-                                {flexRender(header.column.columnDef.header, header.getContext())}
+                                {drawnCell(header.column.columnDef.header, header.getContext())}
                                 {sortMark(header.column.getIsSorted())}
                               </>
                             ) : (
                               <ButtonContainer>
-                                {flexRender(header.column.columnDef.header, header.getContext())}
+                                {drawnCell(header.column.columnDef.header, header.getContext())}
                                 {sortMark(header.column.getIsSorted())}
                                 <ButtonSplit
                                   label={meta.filterLabel ?? `Filter ${name}`}
@@ -773,7 +781,7 @@ const DataTable = <Row extends RowData>({
                           </Button>
                         ) : (
                           <>
-                            {flexRender(header.column.columnDef.header, header.getContext())}
+                            {drawnCell(header.column.columnDef.header, header.getContext())}
                             {meta?.filterOptions === undefined ? null : (
                               <Button
                                 variant="ghost"
@@ -850,6 +858,7 @@ const DataTable = <Row extends RowData>({
                     ...row.getEndVisibleCells(),
                   ];
                   const opens = pressable(row);
+                  const { selected: isPicked, ...extra } = rowProps?.(row.original) ?? {};
                   return (
                     <tr
                       key={row.id}
@@ -857,8 +866,8 @@ const DataTable = <Row extends RowData>({
                       data-index={virtual ? row.index : undefined}
                       data-id={row.id}
                       data-depth={row.depth}
-                      data-pressable={opens ? '' : undefined}
-                      data-selected={row.getIsSelected() ? '' : undefined}
+                      data-pressable={opens || extra.onClick !== undefined ? '' : undefined}
+                      data-selected={row.getIsSelected() || isPicked === true ? '' : undefined}
                       data-grabbed={row.id === grabbed ? '' : undefined}
                       tabIndex={opens ? 0 : undefined}
                       aria-expanded={row.getCanExpand() ? row.getIsExpanded() : undefined}
@@ -882,8 +891,10 @@ const DataTable = <Row extends RowData>({
                             }
                           : undefined
                       }
+                      {...extra}
                       onFocus={(event) => {
                         if (event.target === event.currentTarget) light(event.currentTarget);
+                        extra.onFocus?.(event);
                       }}
                     >
                       {cells.map((cell) => (
@@ -894,10 +905,10 @@ const DataTable = <Row extends RowData>({
                         >
                           {row.depth > 0 ? (
                             <div className="grid grid-rows-[1fr] [transition:grid-template-rows_0.28s_var(--ease-out),opacity_0.22s_ease] starting:grid-rows-[0fr] starting:opacity-0 motion-reduce:[transition:none] motion-reduce:animate-none [&>div]:flex [&>div]:min-h-0 [&>div]:items-center [&>div]:overflow-hidden [&>div>*]:my-2.5 [&>div:not(:has(>*))]:py-3 [.v-table-grid_td[data-end]_&>div]:justify-end">
-                              <div>{flexRender(cell.column.columnDef.cell, cell.getContext())}</div>
+                              <div>{drawnCell(cell.column.columnDef.cell, cell.getContext())}</div>
                             </div>
                           ) : (
-                            flexRender(cell.column.columnDef.cell, cell.getContext())
+                            drawnCell(cell.column.columnDef.cell, cell.getContext())
                           )}
                         </td>
                       ))}

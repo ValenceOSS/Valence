@@ -20,7 +20,7 @@ import { EASINGS } from '@ValenceMobile/theme/EASINGS';
 import { theColours } from '@ValenceMobile/theme/theColours';
 import type { ARectOnScreen } from '@ValenceMobile/carrying/makeTheCarried.types';
 import type { ASplashProps } from './ASplash.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const GROUND = { dark: '#1c1c1c', light: '#ffffff' } as const;
 
@@ -103,7 +103,7 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
   const isStill = usePrefersStillness();
   const colours = theColours[isDark ? 'dark' : 'light'];
   const [brand] = useState(() => readRememberedAppearance()?.brand ?? NO_BRAND);
-  const name = brand.name ?? say('common.valence');
+  const name = brand.name ?? t('common.valence');
   const [hasLanded, setHasLanded] = useState(false);
   const [hasArrived, setHasArrived] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
@@ -328,7 +328,7 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
       style={StyleSheet.absoluteFill}
       pointerEvents={isLeaving ? 'none' : 'auto'}
       accessibilityRole="progressbar"
-      accessibilityLabel={say('common.loading')}
+      accessibilityLabel={t('common.loading')}
     >
       <Animated.View
         style={[
@@ -376,7 +376,7 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
                           ink={colours.text}
                           isAnimated
                           loops={!isReady}
-                          label={say('common.valence')}
+                          label={t('common.valence')}
                         />
                       ) : (
                         <ARemotePicture

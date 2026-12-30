@@ -15,8 +15,7 @@ import { useProgress } from '@ValenceTv/library/useProgress';
 import { tokens } from '@ValenceTv/theme/tokens';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { PersonPageProps } from './PersonPage.types';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 
 const PORTRAIT = { width: 320, height: 480 };
@@ -81,9 +80,9 @@ const PersonPage = ({ personId, onOpen, onLight }: PersonPageProps) => {
   if ((person.isError && who === null) || (credits.isError && credits.data === undefined)) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.born}>{say('common.anythingAboutThemCouldNotBeRead')}</Text>
+        <Text style={styles.born}>{t('common.anythingAboutThemCouldNotBeRead')}</Text>
         <Button
-          label={say('common.tryAgain')}
+          label={t('common.tryAgain')}
           variant="secondary"
           hasPreferredFocus
           onPress={() => {
@@ -97,21 +96,21 @@ const PersonPage = ({ personId, onOpen, onLight }: PersonPageProps) => {
 
   const born = who === null ? null : describeBirthLine(who);
   const shelves = [
-    { title: say('common.films'), items: credits.data?.films ?? [] },
-    { title: say('common.programmes'), items: credits.data?.shows ?? [] },
-    { title: say('common.episodes'), items: credits.data?.episodes ?? [] },
+    { title: t('common.films'), items: credits.data?.films ?? [] },
+    { title: t('common.programmes'), items: credits.data?.shows ?? [] },
+    { title: t('common.episodes'), items: credits.data?.episodes ?? [] },
   ].filter((shelf) => shelf.items.length > 0);
 
   const counts = [
     credits.data === undefined || credits.data.films.length === 0
       ? null
-      : sayCount('common.count.films', credits.data.films.length),
+      : t('common.count.films', { count: credits.data.films.length }),
     credits.data === undefined || credits.data.shows.length === 0
       ? null
-      : sayCount('common.count.shows', credits.data.shows.length),
+      : t('common.count.shows', { count: credits.data.shows.length }),
     credits.data === undefined || credits.data.episodes.length === 0
       ? null
-      : sayCount('common.count.episodes', credits.data.episodes.length),
+      : t('common.count.episodes', { count: credits.data.episodes.length }),
   ].filter((count) => count !== null);
 
   return (
@@ -128,7 +127,7 @@ const PersonPage = ({ personId, onOpen, onLight }: PersonPageProps) => {
             </View>
 
             <View style={styles.words}>
-              <Text style={styles.name}>{who?.name ?? say('common.somebody')}</Text>
+              <Text style={styles.name}>{who?.name ?? t('common.somebody')}</Text>
               {born === null && counts.length === 0 ? null : (
                 <Text style={styles.born}>{joinFacts([born, ...counts])}</Text>
               )}
@@ -153,7 +152,7 @@ const PersonPage = ({ personId, onOpen, onLight }: PersonPageProps) => {
                     <View style={styles.more}>
                       <Button
                         ref={readMore}
-                        label={say('common.readMore')}
+                        label={t('common.readMore')}
                         variant="secondary"
                         onPress={() => {
                           setIsReading(true);

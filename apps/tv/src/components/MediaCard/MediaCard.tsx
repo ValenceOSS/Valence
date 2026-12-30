@@ -13,7 +13,7 @@ import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
 import { LETTER_INKS } from '@ValenceNative/library/LETTER_INKS';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { MediaCardProps, MediaCardShape } from './MediaCard.types';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { Shade } from '@ValenceTv/components/Shade/Shade';
 import { GrowsWhenLeftAlone } from '@ValenceTv/components/MediaCard/components/GrowsWhenLeftAlone/GrowsWhenLeftAlone';
 import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
@@ -148,7 +148,7 @@ const MediaCard = ({
         {unwatchedCount === undefined || unwatchedCount <= 0 ? null : (
           <CornerPill
             word={unwatchedCount > 99 ? '99+' : unwatchedCount.toString()}
-            label={sayCount('common.countEpisodesLeft', unwatchedCount)}
+            label={t('common.countEpisodesLeft', { count: unwatchedCount })}
           />
         )}
       </View>

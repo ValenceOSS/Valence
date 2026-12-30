@@ -39,7 +39,13 @@ export type { TabListProps, TabPanelProps, TabProps, TabsProps };
 
 type TabNavChoices = {
   label: string;
-  options: readonly { value: string; label: string; group?: string | undefined }[];
+  options: readonly {
+    value: string;
+    label: string;
+    group?: string | undefined;
+    face?: ReactNode | undefined;
+    nested?: boolean | undefined;
+  }[];
   value: string;
   onValueChange: (value: string) => void;
 };
@@ -74,6 +80,7 @@ type TabNavProps = {
   value: string;
   onNavigate?: ((value: string) => void) | undefined;
   look?: 'capsule' | 'bar' | undefined;
+  shape?: 'rounded' | 'pill' | undefined;
   defaultMenu?: string | undefined;
   className?: string | undefined;
 };

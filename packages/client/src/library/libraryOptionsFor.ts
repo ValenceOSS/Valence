@@ -2,7 +2,7 @@ import { WHERE_CHOICE } from './WHERE_CHOICE';
 import type { Library } from '@ValenceContracts/schemas/Library';
 import type { LinkedServerFace } from '@ValenceContracts/schemas/LinkSharing';
 import type { LibraryOption } from './LibraryOption';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The choices between some libraries, for a page that shows several: all of them, and then each
@@ -60,8 +60,8 @@ const libraryOptionsFor = (
   return [
     {
       id: every,
-      label: say('common.everywhere'),
-      shortLabel: say('common.everywhere'),
+      label: t('common.everywhere'),
+      shortLabel: t('common.everywhere'),
       isNested: false,
     },
     ...(own.length === 0
@@ -69,8 +69,8 @@ const libraryOptionsFor = (
       : [
           {
             id: WHERE_CHOICE.here,
-            label: say('common.here'),
-            shortLabel: say('common.thisServer'),
+            label: t('common.here'),
+            shortLabel: t('common.thisServer'),
             isNested: false,
           },
           ...beneath(own, (library) => library.name),

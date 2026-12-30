@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { MediaOriginSchema } from '@ValenceContracts/schemas/MediaOrigin';
 
 const FILE_STATUSES = [
@@ -32,7 +32,7 @@ const LibraryEntrySchema = z.object({
   title: z.string().nullish(),
   titleId: z.string().nullish(),
   status: z.enum(FILE_STATUSES).nullish(),
-  reason: SaidSchema.nullish(),
+  reason: MessageSchema.nullish(),
   belongsTo: z.string().nullish(),
   origin: MediaOriginSchema.nullish(),
 });

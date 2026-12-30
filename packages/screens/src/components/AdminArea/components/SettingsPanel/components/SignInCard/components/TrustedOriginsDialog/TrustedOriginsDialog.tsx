@@ -10,7 +10,7 @@ import { Icon } from '@ValenceUI/Icon';
 import { saveTrustedOrigins } from '@ValenceClient/admin/fetchAdmin';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { OriginList } from '@ValenceScreens/components/OriginList/OriginList';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import type { TrustedOriginsDialogProps } from './TrustedOriginsDialog.types';
 
 /**
@@ -56,8 +56,8 @@ const TrustedOriginsDialog = ({
     void saveTrustedOrigins(draft).then((saved) => {
       setIsSaving(false);
       tellOutcome(
-        say('screens.adminArea.trustedOriginsDialog.addressesSaved'),
-        saved ? null : say('screens.adminArea.trustedOriginsDialog.theAddressesCouldNotBeSaved'),
+        t('screens.adminArea.trustedOriginsDialog.addressesSaved'),
+        saved ? null : t('screens.adminArea.trustedOriginsDialog.theAddressesCouldNotBeSaved'),
       );
 
       if (saved) {
@@ -69,16 +69,16 @@ const TrustedOriginsDialog = ({
 
   return (
     <Dialog
-      label={say('screens.adminArea.trustedOriginsDialog.addressesValenceTrusts')}
+      label={t('screens.adminArea.trustedOriginsDialog.addressesValenceTrusts')}
       isOpen={isOpen}
       onClose={onClose}
       className="sm:w-[min(36rem,92vw)]"
     >
       <DialogTitle
-        title={say('screens.adminArea.trustedOriginsDialog.addressesValenceTrusts')}
-        detail={say('screens.adminArea.trustedOriginsDialog.signingInFromAnyOtherIsRefused')}
+        title={t('screens.adminArea.trustedOriginsDialog.addressesValenceTrusts')}
+        detail={t('screens.adminArea.trustedOriginsDialog.signingInFromAnyOtherIsRefused')}
       >
-        <Button isIconOnly variant="ghost" label={say('common.close')} size="sm" onClick={onClose}>
+        <Button isIconOnly variant="ghost" label={t('common.close')} size="sm" onClick={onClose}>
           <Icon of={XIcon} size={16} />
         </Button>
       </DialogTitle>
@@ -97,9 +97,9 @@ const TrustedOriginsDialog = ({
             <Callout
               tone="warning"
               icon={TriangleAlertIcon}
-              title={say('screens.adminArea.trustedOriginsDialog.thisBrowserWillBeRefused')}
+              title={t('screens.adminArea.trustedOriginsDialog.thisBrowserWillBeRefused')}
             >
-              {say('screens.adminArea.trustedOriginsDialog.thisBrowserWillBeRefusedDetail', {
+              {t('screens.adminArea.trustedOriginsDialog.thisBrowserWillBeRefusedDetail', {
                 origin: browserOrigin,
               })}
             </Callout>
@@ -110,7 +110,7 @@ const TrustedOriginsDialog = ({
       <DialogFooter
         dismiss={{ onChoose: onClose }}
         confirm={{
-          label: say('common.save'),
+          label: t('common.save'),
           onChoose: save,
           isLoading: isSaving,
           isDisabled: draft.length === 0 && configuredOrigins.length === 0,

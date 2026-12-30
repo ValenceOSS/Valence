@@ -1,4 +1,4 @@
-import { SaidSchema } from '@ValenceI18n/SaidSchema';
+import { MessageSchema } from '@ValenceI18n/MessageSchema';
 import { createRoute, z } from '@hono/zod-openapi';
 import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
 import { DeviceIdentityWireSchema } from '@ValenceContracts/schemas/DeviceIdentity';
@@ -67,8 +67,8 @@ const renameDeviceRoute = createRoute({
 
 const AskingDeviceSchema = z
   .object({
-    device: SaidSchema,
-    client: SaidSchema,
+    device: MessageSchema,
+    client: MessageSchema,
     address: z.string().nullable(),
     identity: DeviceIdentityWireSchema.nullable(),
   })

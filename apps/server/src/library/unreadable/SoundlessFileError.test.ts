@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { saying } from '@ValenceI18n/saying';
+import { toMessage } from '@ValenceI18n/toMessage';
 import { SoundlessFileError } from './SoundlessFileError';
 
 describe('SoundlessFileError', () => {
   it('carries the plain reason, and says it as its message', () => {
-    const reason = saying('server.library.unreadable.noSound');
+    const reason = toMessage('server.library.unreadable.noSound');
     const error = new SoundlessFileError(reason);
 
     expect(error.reason).toBe(reason);

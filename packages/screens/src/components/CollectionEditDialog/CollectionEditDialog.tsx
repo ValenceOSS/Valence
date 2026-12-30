@@ -19,7 +19,7 @@ import { draftOfTitleRules } from '@ValenceClient/smart/draftOfTitleRules';
 import { titleRulesOf } from '@ValenceClient/smart/titleRulesOf';
 import { SmartRulesEditor } from '@ValenceScreens/components/SmartRulesEditor/SmartRulesEditor';
 import type { CollectionEditDialogProps } from './CollectionEditDialog.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Makes a collection, or changes one: its name, what it gathers, and whether the order it is in
@@ -69,11 +69,11 @@ const CollectionEditDialog = ({
   const hasRulesItReads = collection === undefined || collection.rules !== null;
   const title = isSmart
     ? isNew
-      ? say('common.newSmartCollection')
-      : say('common.editSmartCollection')
+      ? t('common.newSmartCollection')
+      : t('common.editSmartCollection')
     : isNew
-      ? say('common.newCollection')
-      : say('screens.collectionEditDialog.editCollection');
+      ? t('common.newCollection')
+      : t('screens.collectionEditDialog.editCollection');
 
   const [wasOpen, setWasOpen] = useState(isOpen);
 
@@ -98,7 +98,7 @@ const CollectionEditDialog = ({
     const described = description.trim() === '' ? null : description.trim();
 
     if (trimmed === '') {
-      setProblem(say('screens.collectionEditDialog.aCollectionNeedsAName'));
+      setProblem(t('screens.collectionEditDialog.aCollectionNeedsAName'));
 
       return;
     }
@@ -141,8 +141,8 @@ const CollectionEditDialog = ({
     if (saved === null) {
       setProblem(
         isNew
-          ? say('screens.collectionEditDialog.thatCollectionCouldNotBeMade')
-          : say('common.thatCouldNotBeSaved'),
+          ? t('screens.collectionEditDialog.thatCollectionCouldNotBeMade')
+          : t('common.thatCouldNotBeSaved'),
       );
 
       return;
@@ -157,11 +157,11 @@ const CollectionEditDialog = ({
     <>
       {isNew && letsChooseSmart ? (
         <ListRow
-          title={say('common.smartCollection')}
-          description={say('common.fillsItselfFromItsRules')}
+          title={t('common.smartCollection')}
+          description={t('common.fillsItselfFromItsRules')}
         >
           <Switch
-            label={say('common.smartCollection')}
+            label={t('common.smartCollection')}
             hideLabel
             checked={isSmartChosen}
             onCheckedChange={setIsSmartChosen}
@@ -170,25 +170,25 @@ const CollectionEditDialog = ({
       ) : null}
 
       {isSmart && isNew && mayManage ? (
-        <ListRow title={say('screens.smartRules.whoSeesIt')}>
+        <ListRow title={t('screens.smartRules.whoSeesIt')}>
           <ToggleGroup
-            label={say('screens.smartRules.whoSeesIt')}
+            label={t('screens.smartRules.whoSeesIt')}
             size="sm"
             value={isForEveryone ? 'everyone' : 'me'}
             onValueChange={(next) => {
               setIsForEveryone(next === 'everyone');
             }}
           >
-            <Toggle value="me">{say('screens.smartRules.justMe')}</Toggle>
-            <Toggle value="everyone">{say('common.everyone')}</Toggle>
+            <Toggle value="me">{t('screens.smartRules.justMe')}</Toggle>
+            <Toggle value="everyone">{t('common.everyone')}</Toggle>
           </ToggleGroup>
         </ListRow>
       ) : null}
 
       {isMine ? (
-        <ListRow title={say('screens.smartRules.shareItWithEveryone')}>
+        <ListRow title={t('screens.smartRules.shareItWithEveryone')}>
           <Switch
-            label={say('screens.smartRules.shareItWithEveryone')}
+            label={t('screens.smartRules.shareItWithEveryone')}
             hideLabel
             checked={isShared}
             onCheckedChange={setIsShared}
@@ -215,7 +215,7 @@ const CollectionEditDialog = ({
 
       <DialogContent>
         <div className="flex flex-col gap-5">
-          <Field label={say('common.name')} {...(problem === null ? {} : { error: problem })}>
+          <Field label={t('common.name')} {...(problem === null ? {} : { error: problem })}>
             <Input
               value={name}
               onValueChange={(next) => {
@@ -225,10 +225,10 @@ const CollectionEditDialog = ({
             />
           </Field>
 
-          <Field label={say('common.description')}>
+          <Field label={t('common.description')}>
             <Input
               value={description}
-              placeholder={say('screens.collectionEditDialog.whatTheseHaveInCommon')}
+              placeholder={t('screens.collectionEditDialog.whatTheseHaveInCommon')}
               onValueChange={setDescription}
             />
           </Field>
@@ -237,7 +237,7 @@ const CollectionEditDialog = ({
             <>
               <List>{settings}</List>
               <p className="text-[0.8125rem] text-muted">
-                {say('common.theseRulesComeFromANewerValence')}
+                {t('common.theseRulesComeFromANewerValence')}
               </p>
             </>
           ) : isSmart ? (
@@ -248,11 +248,11 @@ const CollectionEditDialog = ({
             <List>
               {settings}
               <ListRow
-                title={say('common.theOrderMatters')}
-                description={say('screens.collectionEditDialog.forASagaWatchedInOrder')}
+                title={t('common.theOrderMatters')}
+                description={t('screens.collectionEditDialog.forASagaWatchedInOrder')}
               >
                 <Switch
-                  label={say('common.theOrderMatters')}
+                  label={t('common.theOrderMatters')}
                   hideLabel
                   checked={isOrdered}
                   onCheckedChange={setIsOrdered}
@@ -264,9 +264,9 @@ const CollectionEditDialog = ({
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: say('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
-          label: isNew ? say('common.create') : say('common.save'),
+          label: isNew ? t('common.create') : t('common.save'),
           onChoose: () => {
             void save();
           },

@@ -1,4 +1,4 @@
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const A_MINUTE = 60_000;
 const AN_HOUR = 60 * A_MINUTE;
@@ -24,31 +24,31 @@ const describeWhen = (at: Date, now: Date): string => {
   const since = now.getTime() - at.getTime();
 
   if (since < A_MINUTE) {
-    return say('client.history.describeWhen.justNow');
+    return t('client.history.describeWhen.justNow');
   }
 
   if (since < AN_HOUR) {
     const minutes = Math.floor(since / A_MINUTE);
 
-    return say('client.history.describeWhen.minutesMinAgo', { minutes: minutes.toString() });
+    return t('client.history.describeWhen.minutesMinAgo', { minutes: minutes.toString() });
   }
 
   if (since < A_DAY) {
     const hours = Math.floor(since / AN_HOUR);
 
     return hours === 1
-      ? say('client.history.describeWhen.anHourAgo')
-      : say('common.hoursHoursAgo', { hours: hours.toString() });
+      ? t('client.history.describeWhen.anHourAgo')
+      : t('common.hoursHoursAgo', { hours: hours.toString() });
   }
 
   if (since < 2 * A_DAY) {
-    return say('client.history.describeWhen.yesterday');
+    return t('client.history.describeWhen.yesterday');
   }
 
   if (since < A_WEEK) {
     const days = Math.floor(since / A_DAY);
 
-    return say('common.daysDaysAgo', { days: days.toString() });
+    return t('common.daysDaysAgo', { days: days.toString() });
   }
 
   return withYear.format(at);

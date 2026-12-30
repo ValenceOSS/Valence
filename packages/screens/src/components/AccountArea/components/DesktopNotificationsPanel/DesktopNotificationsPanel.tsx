@@ -1,9 +1,9 @@
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { List } from '@ValenceLabs/core/components/List/List';
 import { DesktopNoticesRow } from '@ValenceScreens/components/AccountArea/components/DesktopNoticesRow/DesktopNoticesRow';
 import { NotificationKinds } from '@ValenceScreens/components/AccountArea/components/NotificationKinds/NotificationKinds';
 import { useDeviceChoices } from '@ValenceScreens/profiles/useDeviceChoices';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The desktop app's notification settings as a page of the account: whether this computer shows
@@ -14,16 +14,16 @@ const DesktopNotificationsPanel = () => {
 
   return (
     <>
-      <PanelCard title={say('common.onThisDevice')} isFlush>
-        <SettingList isInset>
+      <Card title={t('common.onThisDevice')} padding="none">
+        <List inset>
           <DesktopNoticesRow
             isOn={choices.showsDesktopNotices}
             onToggle={() => {
               change({ showsDesktopNotices: !choices.showsDesktopNotices });
             }}
           />
-        </SettingList>
-      </PanelCard>
+        </List>
+      </Card>
 
       <NotificationKinds isDimmed={!choices.showsDesktopNotices} />
     </>

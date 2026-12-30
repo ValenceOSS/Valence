@@ -32,4 +32,18 @@ describe('DropdownGroup', () => {
       screen.getByRole('menuitem', { name: 'Title' }),
     );
   });
+
+  it('stands its items in a card', async () => {
+    render(
+      <Menu>
+        <DropdownGroup label="Account" look="card">
+          <DropdownItem>Help</DropdownItem>
+        </DropdownGroup>
+      </Menu>,
+    );
+    await open();
+    const group = await screen.findByRole('group', { name: 'Account' });
+    expect(group).toHaveAttribute('data-look', 'card');
+    expect(screen.getByRole('menuitem', { name: 'Help' }).parentElement).toHaveClass('p-1');
+  });
 });

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { sayVerbatim } from '@ValenceI18n/sayVerbatim';
+import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import { whatANotificationIsAbout } from './whatANotificationIsAbout';
 
-const SAID = sayVerbatim('Something happened');
+const SAID = verbatimMessage('Something happened');
 
 /**
  * Words a server sent under a code.

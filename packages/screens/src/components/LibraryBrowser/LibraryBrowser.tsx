@@ -1,20 +1,27 @@
 import { cardArtworkOf } from '@ValenceClient/library/cardArtworkOf';
 import { useArtworkWarming } from '@ValenceScreens/library/useArtworkWarming';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FolderOpen as FolderOpenIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { VirtualStack } from '@ValenceUI/VirtualStack';
-import { NothingHere } from '@ValenceUI/NothingHere';
+import { VirtualStack } from '@ValenceLabs/core/components/VirtualStack/VirtualStack';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { freshFlags } from '@ValenceClient/library/freshFlags';
-import { BackToTop } from '@ValenceUI/BackToTop';
+import { BackToTop } from '@ValenceScreens/components/BackToTop/BackToTop';
 import { ComingUp } from '@ValenceScreens/components/ComingUp/ComingUp';
 import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { Hero } from '@ValenceScreens/components/Hero/Hero';
 import { groupIntoRails, RESUMING } from '@ValenceClient/library/groupIntoRails';
 import type { Rail, RailOpens } from '@ValenceClient/library/groupIntoRails';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { showIdOf } from '@ValenceClient/library/showIdOf';
 import { pickUpFrom } from '@ValenceClient/library/pickUpFrom';
@@ -22,7 +29,7 @@ import { watchedAtFor } from '@ValenceClient/playback/watchedAtFor';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { viewingQueries } from '@ValenceClient/query/viewingQueries';
 import { pickFeatured } from '@ValenceClient/library/pickFeatured';
-import { cn } from '@ValenceUI/cn';
+import { cn } from '@ValenceLabs/core/functions/cn';
 import { ScreenTimeLeft } from '@ValenceScreens/components/ScreenTimeLeft/ScreenTimeLeft';
 import { ListeningRow } from './components/ListeningRow/ListeningRow';
 import { LISTENING_ROWS } from '@ValenceScreens/library/LISTENING_ROWS';
@@ -42,9 +49,9 @@ import { isOnItsFirstTry } from '@ValenceClient/query/isOnItsFirstTry';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import type { LibraryKind, MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { LibraryBrowserProps } from './LibraryBrowser.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { useKeepGenreOffHome } from '@ValenceScreens/home/useKeepGenreOffHome';
-import { thePageScroller } from '@ValenceUI/thePageScroller';
+import { thePageScroller } from '@ValenceLabs/core/functions/thePageScroller';
 
 const HERO_COUNT = 5;
 
@@ -94,6 +101,9 @@ const LISTENING_COMES_AFTER = 2;
  * hero or Coming up asked again after failing, rather than taking the page away while it is; and
  * it waits only for each one's first try, so one that fails shows the page rather than holding it
  * through every retry.
+ *
+ * Once everything is in, the page is made a slice at a time in the gaps between frames, and only
+ * said to be read once it is drawn, so whatever moves on the screen held over it keeps moving.
  *
  * @param search - What is in the search box.
  * @param onPlay - Told to open the page about something.
@@ -362,19 +372,21 @@ const LibraryBrowser = ({
     setHasArrived(true);
   }
 
+  const isStillToDraw = useDeferredValue(isReading) || isReading;
+
   const tellTheScreen = useRef(onReading);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     tellTheScreen.current = onReading;
   });
 
-  useEffect(() => {
-    tellTheScreen.current?.(isReading);
+  useLayoutEffect(() => {
+    tellTheScreen.current?.(isStillToDraw);
 
     return () => {
       tellTheScreen.current?.(false);
     };
-  }, [isReading]);
+  }, [isStillToDraw]);
 
   const told = useRef({ onPlay, onShow, onWatch, onOpenShow, onToggleKept, onHide });
 
@@ -465,9 +477,10 @@ const LibraryBrowser = ({
 
   if (askedFor.isError || page.isError) {
     return (
-      <CouldNotRead
-        said={say('common.yourLibraryCouldNotBeRead')}
-        isTryingAgain={askedFor.isFetching || page.isFetching}
+      <ErrorState
+        title={t('common.yourLibraryCouldNotBeRead')}
+        size="page"
+        tryingAgain={askedFor.isFetching || page.isFetching}
         onTryAgain={() => {
           void askedFor.refetch();
           void page.refetch();
@@ -476,10 +489,10 @@ const LibraryBrowser = ({
     );
   }
 
-  if (isReading) {
+  if (isStillToDraw) {
     return onReading !== undefined ? null : (
       <SplashScreenWithBrand
-        label={say('screens.libraryBrowser.readingYourLibrary')}
+        label={t('screens.libraryBrowser.readingYourLibrary')}
         hasMark={true}
         marksPlace="valence-mark"
       />
@@ -488,24 +501,18 @@ const LibraryBrowser = ({
 
   if (libraries.length === 0) {
     return (
-      <NothingHere
-        of={FolderOpenIcon}
-        title={say('common.noLibrariesYet')}
+      <EmptyState
+        icon={FolderOpenIcon}
+        title={t('common.noLibrariesYet')}
         detail={
           onAddLibrary === undefined
-            ? say('common.askTheServerAdminToAdd')
-            : say('common.addOneToGetStarted')
+            ? t('common.askTheServerAdminToAdd')
+            : t('common.addOneToGetStarted')
         }
-        fills
+        size="page"
         {...(onAddLibrary === undefined
           ? {}
-          : {
-              action: (
-                <Button variant="glossy" onClick={onAddLibrary}>
-                  {say('common.addALibrary')}
-                </Button>
-              ),
-            })}
+          : { action: { label: t('common.addALibrary'), onPress: onAddLibrary } })}
       />
     );
   }
@@ -514,23 +521,19 @@ const LibraryBrowser = ({
     const hasMusic = libraries.some((entry) => entry.kind === 'music');
 
     return (
-      <NothingHere
-        of={FolderOpenIcon}
-        title={say('common.nothingToWatchYet')}
-        detail={say('screens.libraryBrowser.thisServerHasNoFilmsOr')}
-        fills
+      <EmptyState
+        icon={FolderOpenIcon}
+        title={t('common.nothingToWatchYet')}
+        detail={t('screens.libraryBrowser.thisServerHasNoFilmsOr')}
+        size="page"
         {...(hasMusic
           ? {
-              action: (
-                <Button
-                  variant="glossy"
-                  onClick={() => {
-                    go({ section: 'music' });
-                  }}
-                >
-                  {say('screens.libraryBrowser.goToMusic')}
-                </Button>
-              ),
+              action: {
+                label: t('screens.libraryBrowser.goToMusic'),
+                onPress: () => {
+                  go({ section: 'music' });
+                },
+              },
             }
           : {})}
       />
@@ -583,7 +586,7 @@ const LibraryBrowser = ({
             hasSheet ? 'valence-sheet relative z-10 pb-16 pt-2' : '',
           )}
         >
-          {isHome ? <ScreenTimeLeft className="text-text-muted" /> : null}
+          {isHome ? <ScreenTimeLeft className="text-muted" /> : null}
 
           <AnimatePresence presenceAffectsLayout={false}>
             <motion.div key={appliedSearch} initial={false} animate="shown">
@@ -645,10 +648,7 @@ const LibraryBrowser = ({
                   {isHome && hasMore ? (
                     <div ref={setEnd} className="flex h-16 items-center justify-center">
                       {isReadingMore && isAtEnd ? (
-                        <Spinner
-                          size="sm"
-                          label={say('screens.libraryBrowser.findingMoreToWatch')}
-                        />
+                        <Spinner size="sm" label={t('screens.libraryBrowser.findingMoreToWatch')} />
                       ) : null}
                     </div>
                   ) : null}

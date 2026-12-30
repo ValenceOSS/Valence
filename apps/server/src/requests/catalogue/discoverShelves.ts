@@ -13,7 +13,7 @@ import type {
   CatalogueList,
   CatalogueStudio,
 } from '@ValenceContracts/schemas/CatalogueTitle';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 type UnstoodShelf = {
   id: string;
@@ -39,37 +39,37 @@ const VIDEO_SHELVES: readonly {
 }[] = [
   {
     id: 'trending-films',
-    title: say('server.catalogue.discoverShelves.trendingFilms'),
+    title: t('server.catalogue.discoverShelves.trendingFilms'),
     list: 'trending',
     kind: 'movie',
   },
   {
     id: 'trending-series',
-    title: say('server.catalogue.discoverShelves.trendingSeries'),
+    title: t('server.catalogue.discoverShelves.trendingSeries'),
     list: 'trending',
     kind: 'tv',
   },
   {
     id: 'popular-films',
-    title: say('server.catalogue.discoverShelves.popularFilms'),
+    title: t('server.catalogue.discoverShelves.popularFilms'),
     list: 'popular',
     kind: 'movie',
   },
   {
     id: 'popular-series',
-    title: say('server.catalogue.discoverShelves.popularSeries'),
+    title: t('server.catalogue.discoverShelves.popularSeries'),
     list: 'popular',
     kind: 'tv',
   },
   {
     id: 'coming-films',
-    title: say('server.catalogue.discoverShelves.comingSoon'),
+    title: t('server.catalogue.discoverShelves.comingSoon'),
     list: 'upcoming',
     kind: 'movie',
   },
   {
     id: 'airing-series',
-    title: say('server.catalogue.discoverShelves.onTheAir'),
+    title: t('server.catalogue.discoverShelves.onTheAir'),
     list: 'upcoming',
     kind: 'tv',
   },
@@ -148,13 +148,13 @@ const discoverShelves = async (
     ...video,
     {
       id: 'popular-albums',
-      title: say('server.catalogue.discoverShelves.popularAlbums'),
+      title: t('server.catalogue.discoverShelves.popularAlbums'),
       browse: null,
       titles: chartedTitles(charts, 'album').slice(0, ON_A_SHELF),
     },
     {
       id: 'popular-artists',
-      title: say('server.catalogue.discoverShelves.popularArtists'),
+      title: t('server.catalogue.discoverShelves.popularArtists'),
       browse: null,
       titles: chartedTitles(charts, 'artist').slice(0, ON_A_SHELF),
     },

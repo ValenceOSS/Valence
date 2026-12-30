@@ -1,6 +1,5 @@
 import type { CatalogueTitleDetail } from '@ValenceContracts/schemas/CatalogueTitle';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The facts said under a title's name: its year, how long it runs, and what kind of thing it is.
@@ -15,10 +14,10 @@ const describeAskableFacts = (
     title.runtimeMinutes === null
       ? null
       : title.runtimeMinutes < 60
-        ? sayCount('common.count.minutesShort', title.runtimeMinutes)
+        ? t('common.count.minutesShort', { count: title.runtimeMinutes })
         : title.runtimeMinutes % 60 === 0
-          ? sayCount('common.count.hoursShort', Math.floor(title.runtimeMinutes / 60))
-          : say('client.books.describeLength.hoursHOverMin', {
+          ? t('common.count.hoursShort', { count: Math.floor(title.runtimeMinutes / 60) })
+          : t('client.books.describeLength.hoursHOverMin', {
               hours: Math.floor(title.runtimeMinutes / 60).toString(),
               over: (title.runtimeMinutes % 60).toString(),
             });

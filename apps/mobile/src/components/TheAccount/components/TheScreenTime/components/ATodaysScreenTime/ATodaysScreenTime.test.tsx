@@ -5,12 +5,12 @@ import type { ScreenTimeStanding } from '@ValenceContracts/schemas/ScreenTime';
 import { chooseFromTheMenu } from '@ValenceMobile/testing/chooseFromTheMenu';
 import { theMenu } from '@ValenceMobile/testing/theMenu';
 import { theColours } from '@ValenceMobile/theme/theColours';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 import { ATodaysScreenTime } from './ATodaysScreenTime';
 
-const ADD_TIME = say('phone.theScreenTime.addTime');
+const ADD_TIME = t('phone.theScreenTime.addTime');
 
-const ASKING = say('phone.theScreenTime.addTimeForName', { name: 'Mia' });
+const ASKING = t('phone.theScreenTime.addTimeForName', { name: 'Mia' });
 
 /**
  * Where a profile stands today, with whatever a test changes.
@@ -37,10 +37,10 @@ describe('ATodaysScreenTime', () => {
 
     expect(drawn.getByText(hoursInWords(2100 / 3600))).toBeTruthy();
     expect(
-      drawn.getByText(say('phone.theScreenTime.ofAllowance', { allowance: hoursInWords(1) })),
+      drawn.getByText(t('phone.theScreenTime.ofAllowance', { allowance: hoursInWords(1) })),
     ).toBeTruthy();
     expect(
-      drawn.getByText(say('common.durationLeft', { timeLeft: hoursInWords(1500 / 3600) })),
+      drawn.getByText(t('common.durationLeft', { timeLeft: hoursInWords(1500 / 3600) })),
     ).toHaveStyle({ color: theColours.light.textMuted });
   });
 
@@ -54,7 +54,7 @@ describe('ATodaysScreenTime', () => {
       />,
     );
 
-    expect(drawn.getByText(say('phone.theScreenTime.timeIsUpForToday'))).toHaveStyle({
+    expect(drawn.getByText(t('phone.theScreenTime.timeIsUpForToday'))).toHaveStyle({
       color: theColours.light.danger,
     });
   });
@@ -69,7 +69,7 @@ describe('ATodaysScreenTime', () => {
       />,
     );
 
-    expect(drawn.getByText(say('phone.theScreenTime.timeIsUpForToday'))).toBeTruthy();
+    expect(drawn.getByText(t('phone.theScreenTime.timeIsUpForToday'))).toBeTruthy();
   });
 
   it('says it is bedtime and until when, quietly', async () => {
@@ -83,7 +83,7 @@ describe('ATodaysScreenTime', () => {
     );
 
     expect(
-      drawn.getByText(say('phone.theScreenTime.bedtimeUntil', { until: clockTimeOf(7 * 60) })),
+      drawn.getByText(t('phone.theScreenTime.bedtimeUntil', { until: clockTimeOf(7 * 60) })),
     ).toHaveStyle({ color: theColours.light.textMuted });
   });
 
@@ -97,8 +97,8 @@ describe('ATodaysScreenTime', () => {
       />,
     );
 
-    expect(drawn.getByText(say('phone.theScreenTime.usedToday'))).toBeTruthy();
-    expect(drawn.getByText(say('phone.theScreenTime.noLimitToday'))).toBeTruthy();
+    expect(drawn.getByText(t('phone.theScreenTime.usedToday'))).toBeTruthy();
+    expect(drawn.getByText(t('phone.theScreenTime.noLimitToday'))).toBeTruthy();
   });
 
   it('asks how much more time to give, starting from a quarter of an hour', async () => {
@@ -111,8 +111,8 @@ describe('ATodaysScreenTime', () => {
     await userEvent.press(drawn.getByRole('button', { name: ADD_TIME }));
 
     expect(await drawn.findByText(ASKING)).toBeTruthy();
-    expect(theMenu(say('screens.adminArea.addTriggerDialog.hours')).props.selection).toBe('0');
-    expect(theMenu(say('screens.adminArea.addTriggerDialog.minutes')).props.selection).toBe('15');
+    expect(theMenu(t('screens.adminArea.addTriggerDialog.hours')).props.selection).toBe('0');
+    expect(theMenu(t('screens.adminArea.addTriggerDialog.minutes')).props.selection).toBe('15');
   });
 
   it('gives the time chosen and puts the sheet away', async () => {
@@ -124,7 +124,7 @@ describe('ATodaysScreenTime', () => {
     await userEvent.press(drawn.getByRole('button', { name: ADD_TIME }));
     await userEvent.press(
       await drawn.findByRole('button', {
-        name: say('phone.theScreenTime.addSomeTime', { time: hoursInWords(0.25) }),
+        name: t('phone.theScreenTime.addSomeTime', { time: hoursInWords(0.25) }),
       }),
     );
 
@@ -142,10 +142,10 @@ describe('ATodaysScreenTime', () => {
 
     await userEvent.press(drawn.getByRole('button', { name: ADD_TIME }));
     await drawn.findByText(ASKING);
-    await chooseFromTheMenu(say('screens.adminArea.addTriggerDialog.hours'), '1');
+    await chooseFromTheMenu(t('screens.adminArea.addTriggerDialog.hours'), '1');
     await userEvent.press(
       drawn.getByRole('button', {
-        name: say('phone.theScreenTime.addSomeTime', { time: hoursInWords(1.25) }),
+        name: t('phone.theScreenTime.addSomeTime', { time: hoursInWords(1.25) }),
       }),
     );
 

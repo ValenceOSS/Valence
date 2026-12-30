@@ -8,18 +8,15 @@ import { fetchProfileTitles } from '@ValenceClient/profiles/fetchProfileTitles';
 import { fetchProfileScreenTime } from '@ValenceClient/screenTime/fetchProfileScreenTime';
 import type { ProfileScreenTime } from '@ValenceContracts/schemas/ScreenTime';
 import type * as FetchLibrary from '@ValenceClient/library/fetchLibrary';
-import { notify } from '@ValenceUI/notify';
 import type { ProfileLibrary } from '@ValenceContracts/schemas/ProfileLibraries';
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type * as Notify from '@ValenceUI/notify';
 import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
 import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
 import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
 import { describeCeiling } from '@ValenceContracts/schemas/LibraryAccess';
 import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
 import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
-import { say } from '@ValenceI18n/say';
-import { sayCount } from '@ValenceI18n/sayCount';
+import { t } from '@ValenceI18n/t';
 import { ProfileControlsDialog } from './ProfileControlsDialog';
 
 vi.mock('@ValenceClient/profiles/changeProfiles', () => ({ changeProfiles: vi.fn() }));
@@ -54,11 +51,11 @@ vi.mock('@ValenceClient/screenTime/fetchProfileScreenTime', () => ({
   fetchProfileScreenTime: vi.fn(),
 }));
 
-vi.mock('@ValenceUI/notify', async (importOriginal) => {
-  const original = await importOriginal<typeof Notify>();
+const notify = vi.hoisted(() => ({ failed: vi.fn(), worked: vi.fn() }));
 
-  return { ...original, notify: { ...original.notify, failed: vi.fn(), worked: vi.fn() } };
-});
+vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
+
+vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: notify.worked }));
 
 const changed = vi.mocked(changeProfiles);
 
@@ -104,11 +101,11 @@ const KID: ViewerProfile = {
 
 const KIDS_ONE: ViewerProfile = { ...KID, isKids: true };
 
-const TITLE = say('screens.householdProfiles.parentalControls');
+const TITLE = t('screens.householdProfiles.parentalControls');
 
-const BLOCKED = say('phone.theAccount.parentalControls.blockedTitles');
+const BLOCKED = t('phone.theAccount.parentalControls.blockedTitles');
 
-const ALLOWED = say('phone.theAccount.parentalControls.allowedTitles');
+const ALLOWED = t('phone.theAccount.parentalControls.allowedTitles');
 
 const aShelf = (overrides: Partial<ProfileLibrary> = {}): ProfileLibrary => ({
   id: 'films',
@@ -128,7 +125,7 @@ const aShelf = (overrides: Partial<ProfileLibrary> = {}): ProfileLibrary => ({
  * @returns Its accessible name.
  */
 const rowOf = (library: string) =>
-  say('screens.libraryReachList.whatNameCanWatchInLibrary', { name: 'Kid', library });
+  t('screens.libraryReachList.whatNameCanWatchInLibrary', { name: 'Kid', library });
 
 /**
  * Matches a menu choice by the start of its name, since its detail follows.
@@ -197,20 +194,20 @@ describe('ProfileControlsDialog', () => {
 
     expect(
       within(dialog).getByText(
-        say('screens.householdProfiles.whatNameMayWatchAndDo', { name: 'Kid' }),
+        t('screens.householdProfiles.whatNameMayWatchAndDo', { name: 'Kid' }),
       ),
     ).toBeInTheDocument();
     expect(
       within(dialog).getByRole('button', {
-        name: say('common.aboutName', {
-          name: say('screens.householdProfiles.whatNameCanWatch', { name: 'Kid' }),
+        name: t('common.aboutName', {
+          name: t('screens.householdProfiles.whatNameCanWatch', { name: 'Kid' }),
         }),
       }),
     ).toBeInTheDocument();
   });
 
   describe('the kids’ profile switch', () => {
-    const KIDS_SWITCH = say('screens.householdProfiles.makeNameAKidsProfile', { name: 'Kid' });
+    const KIDS_SWITCH = t('screens.householdProfiles.makeNameAKidsProfile', { name: 'Kid' });
 
     it('makes the profile a kids’ one', async () => {
       const { actor } = draw();
@@ -234,7 +231,7 @@ describe('ProfileControlsDialog', () => {
       draw();
 
       expect(
-        await screen.findByText(say('screens.householdProfiles.aSimplerHomeForChildren')),
+        await screen.findByText(t('screens.householdProfiles.aSimplerHomeForChildren')),
       ).toBeInTheDocument();
     });
 
@@ -242,7 +239,7 @@ describe('ProfileControlsDialog', () => {
       draw(KIDS_ONE);
 
       expect(
-        await screen.findByText(say('screens.householdProfiles.turningItOffLiftsEveryLimit')),
+        await screen.findByText(t('screens.householdProfiles.turningItOffLiftsEveryLimit')),
       ).toBeInTheDocument();
     });
 
@@ -253,7 +250,7 @@ describe('ProfileControlsDialog', () => {
 
       await waitFor(() => {
         expect(notify.worked).toHaveBeenCalledWith(
-          say('screens.householdProfiles.nameIsNowAKidsProfile', { name: 'Kid' }),
+          t('screens.householdProfiles.nameIsNowAKidsProfile', { name: 'Kid' }),
         );
       });
     });
@@ -293,7 +290,7 @@ describe('ProfileControlsDialog', () => {
       expect(changed).toHaveBeenCalledTimes(1);
       expect(
         screen.getByRole('switch', {
-          name: say('screens.householdProfiles.letNameAskForThings', { name: 'Kid' }),
+          name: t('screens.householdProfiles.letNameAskForThings', { name: 'Kid' }),
         }),
       ).toBeEnabled();
     });
@@ -314,7 +311,7 @@ describe('ProfileControlsDialog', () => {
       draw();
 
       const linked = await screen.findByRole('region', {
-        name: say('common.fromName', { name: 'Marques’s server' }),
+        name: t('common.fromName', { name: 'Marques’s server' }),
       });
 
       expect(within(linked).getByRole('button', { name: rowOf('Shows') })).toBeInTheDocument();
@@ -322,7 +319,7 @@ describe('ProfileControlsDialog', () => {
         within(linked).queryByRole('button', { name: rowOf('Films') }),
       ).not.toBeInTheDocument();
       expect(
-        within(screen.getByRole('region', { name: say('common.thisServer') })).getByRole('button', {
+        within(screen.getByRole('region', { name: t('common.thisServer') })).getByRole('button', {
           name: rowOf('Films'),
         }),
       ).toBeInTheDocument();
@@ -341,10 +338,10 @@ describe('ProfileControlsDialog', () => {
         describeCeiling(null),
       );
       expect(screen.getByRole('button', { name: rowOf('Shows') })).toHaveTextContent(
-        say('screens.libraryReachList.noAccess'),
+        t('screens.libraryReachList.noAccess'),
       );
       expect(screen.getByRole('button', { name: rowOf('Music') })).toHaveTextContent(
-        say('common.allowed'),
+        t('common.allowed'),
       );
     });
 
@@ -357,9 +354,9 @@ describe('ProfileControlsDialog', () => {
 
       draw();
 
-      expect(await screen.findByText(sayCount('common.count.items', 120))).toBeInTheDocument();
-      expect(screen.getByText(sayCount('common.count.items', 8))).toBeInTheDocument();
-      expect(screen.queryByText(sayCount('common.count.items', 40))).not.toBeInTheDocument();
+      expect(await screen.findByText(t('common.count.items', { count: 120 }))).toBeInTheDocument();
+      expect(screen.getByText(t('common.count.items', { count: 8 }))).toBeInTheDocument();
+      expect(screen.queryByText(t('common.count.items', { count: 40 }))).not.toBeInTheDocument();
     });
 
     it('says so where there are no libraries yet', async () => {
@@ -367,13 +364,13 @@ describe('ProfileControlsDialog', () => {
 
       draw();
 
-      expect(await screen.findByText(say('common.thereAreNoLibrariesYet'))).toBeInTheDocument();
+      expect(await screen.findByText(t('common.thereAreNoLibrariesYet'))).toBeInTheDocument();
     });
 
     it('hides a library from the profile', async () => {
       const { actor } = draw();
 
-      await pickForFilms(actor, say('screens.libraryReachList.noAccess'));
+      await pickForFilms(actor, t('screens.libraryReachList.noAccess'));
 
       await waitFor(() => {
         expect(changed).toHaveBeenCalledWith({
@@ -388,7 +385,7 @@ describe('ProfileControlsDialog', () => {
 
       const { actor } = draw();
 
-      await pickForFilms(actor, say('common.noCeiling'));
+      await pickForFilms(actor, t('common.noCeiling'));
 
       await waitFor(() => {
         expect(changed).toHaveBeenCalledWith({
@@ -403,7 +400,7 @@ describe('ProfileControlsDialog', () => {
 
       const { actor } = draw();
 
-      await pickForFilms(actor, say('screens.adminArea.ageChoices.upTo12'));
+      await pickForFilms(actor, t('screens.adminArea.ageChoices.upTo12'));
 
       await waitFor(() => {
         expect(changed).toHaveBeenCalledWith({
@@ -418,7 +415,7 @@ describe('ProfileControlsDialog', () => {
     it('holds the profile to an age in a library', async () => {
       const { actor } = draw();
 
-      await pickForFilms(actor, say('screens.adminArea.ageChoices.upTo12'));
+      await pickForFilms(actor, t('screens.adminArea.ageChoices.upTo12'));
 
       await waitFor(() => {
         expect(changed).toHaveBeenCalledWith({
@@ -434,7 +431,7 @@ describe('ProfileControlsDialog', () => {
 
       const { actor } = draw();
 
-      await pickForFilms(actor, say('common.noCeiling'));
+      await pickForFilms(actor, t('common.noCeiling'));
 
       await waitFor(() => {
         expect(changed).toHaveBeenCalledWith({
@@ -453,17 +450,17 @@ describe('ProfileControlsDialog', () => {
 
       expect(
         await screen.findByRole('menuitemradio', {
-          name: choice(say('screens.adminArea.ageChoices.upTo12')),
+          name: choice(t('screens.adminArea.ageChoices.upTo12')),
         }),
       ).toBeInTheDocument();
       expect(
         screen.queryByRole('menuitemradio', {
-          name: choice(say('screens.adminArea.ageChoices.upTo15')),
+          name: choice(t('screens.adminArea.ageChoices.upTo15')),
         }),
       ).not.toBeInTheDocument();
       expect(
         screen.queryByRole('menuitemradio', {
-          name: choice(say('screens.adminArea.ageChoices.upTo18')),
+          name: choice(t('screens.adminArea.ageChoices.upTo18')),
         }),
       ).not.toBeInTheDocument();
     });
@@ -477,21 +474,21 @@ describe('ProfileControlsDialog', () => {
 
       expect(
         await screen.findByRole('menuitemradio', {
-          name: choice(say('screens.adminArea.ageChoices.upTo12')),
+          name: choice(t('screens.adminArea.ageChoices.upTo12')),
         }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole('menuitemradio', {
-          name: choice(say('screens.adminArea.ageChoices.upTo8')),
+          name: choice(t('screens.adminArea.ageChoices.upTo8')),
         }),
       ).toBeInTheDocument();
       expect(
         screen.queryByRole('menuitemradio', {
-          name: choice(say('screens.adminArea.ageChoices.upTo15')),
+          name: choice(t('screens.adminArea.ageChoices.upTo15')),
         }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByRole('menuitemradio', { name: choice(say('common.noCeiling')) }),
+        screen.queryByRole('menuitemradio', { name: choice(t('common.noCeiling')) }),
       ).not.toBeInTheDocument();
     });
 
@@ -504,12 +501,12 @@ describe('ProfileControlsDialog', () => {
 
       expect(
         await screen.findByRole('menuitemradio', {
-          name: choice(say('screens.adminArea.ageChoices.upTo8')),
+          name: choice(t('screens.adminArea.ageChoices.upTo8')),
         }),
       ).toBeInTheDocument();
       expect(
         screen.queryByRole('menuitemradio', {
-          name: choice(say('screens.adminArea.ageChoices.upTo12')),
+          name: choice(t('screens.adminArea.ageChoices.upTo12')),
         }),
       ).not.toBeInTheDocument();
     });
@@ -524,11 +521,11 @@ describe('ProfileControlsDialog', () => {
       const choices = await screen.findAllByRole('menuitemradio');
 
       expect(choices).toHaveLength(2);
-      expect(choices[0]).toHaveAccessibleName(choice(say('screens.libraryReachList.noAccess')));
-      expect(choices[1]).toHaveAccessibleName(choice(say('common.allowed')));
+      expect(choices[0]).toHaveAccessibleName(choice(t('screens.libraryReachList.noAccess')));
+      expect(choices[1]).toHaveAccessibleName(choice(t('common.allowed')));
       expect(
         screen.queryByRole('menuitemradio', {
-          name: choice(say('screens.adminArea.ageChoices.upTo18')),
+          name: choice(t('screens.adminArea.ageChoices.upTo18')),
         }),
       ).not.toBeInTheDocument();
     });
@@ -543,7 +540,7 @@ describe('ProfileControlsDialog', () => {
 
       await openTheAgesOf(actor, 'Films');
       await actor.click(
-        await screen.findByRole('menuitemcheckbox', { name: say('common.allowUnrated') }),
+        await screen.findByRole('menuitemcheckbox', { name: t('common.allowUnrated') }),
       );
 
       await waitFor(() => {
@@ -560,7 +557,7 @@ describe('ProfileControlsDialog', () => {
 
       await actor.click(
         await screen.findByRole('switch', {
-          name: say('screens.householdProfiles.hideExplicitSongsFromName', { name: 'Kid' }),
+          name: t('screens.householdProfiles.hideExplicitSongsFromName', { name: 'Kid' }),
         }),
       );
 
@@ -606,9 +603,9 @@ describe('ProfileControlsDialog', () => {
       const allowed = screen.getByRole('button', { name: new RegExp(ALLOWED, 'u') });
 
       await waitFor(() => {
-        expect(blocked).toHaveTextContent(sayCount('common.count.titles', 2));
+        expect(blocked).toHaveTextContent(t('common.count.titles', { count: 2 }));
       });
-      expect(allowed).toHaveTextContent(sayCount('common.count.titles', 1));
+      expect(allowed).toHaveTextContent(t('common.count.titles', { count: 1 }));
       expect(screen.queryByText('A war film')).not.toBeInTheDocument();
       expect(fetchProfileTitles).toHaveBeenCalledWith(KID.id, undefined);
     });
@@ -619,10 +616,10 @@ describe('ProfileControlsDialog', () => {
       const blocked = await screen.findByRole('button', { name: new RegExp(BLOCKED, 'u') });
 
       await waitFor(() => {
-        expect(blocked).toHaveTextContent(sayCount('common.count.titles', 0));
+        expect(blocked).toHaveTextContent(t('common.count.titles', { count: 0 }));
       });
       expect(screen.getByRole('button', { name: new RegExp(ALLOWED, 'u') })).toHaveTextContent(
-        sayCount('common.count.titles', 0),
+        t('common.count.titles', { count: 0 }),
       );
     });
 
@@ -648,7 +645,7 @@ describe('ProfileControlsDialog', () => {
       const { actor } = draw();
 
       const asking = await screen.findByRole('switch', {
-        name: say('screens.householdProfiles.letNameAskForThings', { name: 'Kid' }),
+        name: t('screens.householdProfiles.letNameAskForThings', { name: 'Kid' }),
       });
 
       expect(asking).toBeChecked();
@@ -669,7 +666,7 @@ describe('ProfileControlsDialog', () => {
 
       await actor.click(
         await screen.findByRole('switch', {
-          name: say('screens.householdProfiles.letNameJoinWatchParties', { name: 'Kid' }),
+          name: t('screens.householdProfiles.letNameJoinWatchParties', { name: 'Kid' }),
         }),
       );
 
@@ -687,7 +684,7 @@ describe('ProfileControlsDialog', () => {
 
       await actor.click(
         await screen.findByRole('switch', {
-          name: say('screens.householdProfiles.letNameChangeTheirOwnSettings', { name: 'Kid' }),
+          name: t('screens.householdProfiles.letNameChangeTheirOwnSettings', { name: 'Kid' }),
         }),
       );
 
@@ -704,9 +701,9 @@ describe('ProfileControlsDialog', () => {
       draw();
 
       expect(
-        await screen.findByText(say('screens.householdProfiles.noDailyLimitOrBedtime')),
+        await screen.findByText(t('screens.householdProfiles.noDailyLimitOrBedtime')),
       ).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: choice(say('common.setUp')) })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: choice(t('common.setUp')) })).toBeInTheDocument();
     });
 
     it('lays out the profile’s screen time a row each, offering to change it', async () => {
@@ -725,18 +722,16 @@ describe('ProfileControlsDialog', () => {
       draw();
 
       expect(await screen.findByText(hoursInWords(1))).toBeInTheDocument();
-      expect(screen.getByText(say('common.noLimit'))).toBeInTheDocument();
+      expect(screen.getByText(t('common.noLimit'))).toBeInTheDocument();
       expect(
         screen.getByText(
-          say('screens.householdProfiles.bedtimeFromUntil', {
+          t('screens.householdProfiles.bedtimeFromUntil', {
             from: clockTimeOf(1200),
             until: clockTimeOf(420),
           }),
         ),
       ).toBeInTheDocument();
-      expect(
-        screen.getByRole('button', { name: choice(say('common.change')) }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: choice(t('common.change')) })).toBeInTheDocument();
     });
 
     it('opens the profile’s screen time', async () => {
@@ -745,7 +740,7 @@ describe('ProfileControlsDialog', () => {
       const dialog = await screen.findByRole('dialog', { name: TITLE });
 
       await actor.click(
-        await within(dialog).findByRole('button', { name: choice(say('common.setUp')) }),
+        await within(dialog).findByRole('button', { name: choice(t('common.setUp')) }),
       );
 
       expect(onScreenTime).toHaveBeenCalledWith(KID);
@@ -759,10 +754,10 @@ describe('ProfileControlsDialog', () => {
       const dialog = await screen.findByRole('dialog', { name: TITLE });
 
       expect(
-        within(dialog).queryByRole('button', { name: say('common.change') }),
+        within(dialog).queryByRole('button', { name: t('common.change') }),
       ).not.toBeInTheDocument();
       expect(
-        within(dialog).queryByRole('button', { name: say('common.setUp') }),
+        within(dialog).queryByRole('button', { name: t('common.setUp') }),
       ).not.toBeInTheDocument();
     });
   });
@@ -772,7 +767,7 @@ describe('ProfileControlsDialog', () => {
 
     const { actor } = draw();
 
-    await pickForFilms(actor, say('screens.libraryReachList.noAccess'));
+    await pickForFilms(actor, t('screens.libraryReachList.noAccess'));
 
     await waitFor(() => {
       expect(notify.failed).toHaveBeenCalledWith('That library is not on this account.');
@@ -783,7 +778,7 @@ describe('ProfileControlsDialog', () => {
     changed.mockResolvedValue('Only the owner can change this.');
 
     const { actor } = draw();
-    const asking = say('screens.householdProfiles.letNameAskForThings', { name: 'Kid' });
+    const asking = t('screens.householdProfiles.letNameAskForThings', { name: 'Kid' });
 
     await actor.click(await screen.findByRole('switch', { name: asking }));
 
@@ -797,7 +792,7 @@ describe('ProfileControlsDialog', () => {
   it('changes another account’s profile for an administrator', async () => {
     const { actor } = draw(KID, 'account-7');
 
-    await pickForFilms(actor, say('screens.libraryReachList.noAccess'));
+    await pickForFilms(actor, t('screens.libraryReachList.noAccess'));
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith({
@@ -811,7 +806,7 @@ describe('ProfileControlsDialog', () => {
 
     await actor.click(
       screen.getByRole('switch', {
-        name: say('screens.householdProfiles.makeNameAKidsProfile', { name: 'Kid' }),
+        name: t('screens.householdProfiles.makeNameAKidsProfile', { name: 'Kid' }),
       }),
     );
 
@@ -838,7 +833,7 @@ describe('ProfileControlsDialog', () => {
 
     const dialog = await screen.findByRole('dialog', { name: TITLE });
 
-    await actor.click(within(dialog).getByRole('button', { name: say('common.done') }));
+    await actor.click(within(dialog).getByRole('button', { name: t('common.done') }));
 
     expect(onClose).toHaveBeenCalled();
   });

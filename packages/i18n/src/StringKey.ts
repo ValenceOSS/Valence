@@ -1,5 +1,5 @@
-import type { ENGLISH } from './ENGLISH';
+import type English from './locales/en.json';
 
-type StringKey = keyof typeof ENGLISH;
+type StringKey = keyof typeof English;
 
 export type { StringKey };

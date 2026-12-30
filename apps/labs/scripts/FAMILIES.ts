@@ -58,6 +58,7 @@ const FAMILIES: Readonly<Record<string, readonly string[]>> = {
     'core/src/components/DataTable/components/SelectionBar',
   ],
   DatePicker: ['core/src/components/DatePicker'],
+  FileManager: ['core/src/components/FileManager'],
   Dialog: [
     'core/src/components/Dialog',
     'core/src/components/DialogContent',

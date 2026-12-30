@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Logo } from '@ValenceUI/Logo';
+import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
 import type { BrandLogoProps } from './BrandLogo.types';
 
 /**
@@ -23,7 +23,7 @@ const BrandLogo = ({ logo, size, label }: BrandLogoProps) => {
       alt=""
       width={size}
       height={size}
-      className="rounded-md object-contain"
+      className="rounded-[calc(8px*var(--round))] object-contain"
       onError={() => {
         setFailedLogo(logo);
       }}
