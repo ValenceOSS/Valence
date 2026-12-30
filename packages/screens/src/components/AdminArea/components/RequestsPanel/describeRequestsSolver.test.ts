@@ -62,7 +62,7 @@ describe('describeRequestsSolver', () => {
       ),
     ).toMatchObject({
       label: 'Can’t start',
-      tone: 'danger',
+      tone: 'error',
       detail: 'Couldn’t start: No browser installed',
     });
   });

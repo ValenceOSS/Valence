@@ -6734,6 +6734,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "Vælg alle downloads",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{done} af {size}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "Importér til {name}",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "Slutter",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

@@ -6916,6 +6916,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "בחר את כל ההורדות",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{done} מתוך {size}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "ייבא ל-{name}",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "מסתיים",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

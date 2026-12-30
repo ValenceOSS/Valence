@@ -6734,6 +6734,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "Chọn mọi lần tải về",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{done} trên {size}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "Nhập vào {name}",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "Hoàn tất",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

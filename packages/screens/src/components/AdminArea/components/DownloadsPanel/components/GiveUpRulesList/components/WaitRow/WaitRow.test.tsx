@@ -33,20 +33,20 @@ describe('WaitRow', () => {
     drawn(360);
 
     expect(screen.getByText('No peers are sending it.')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Stalled/ })).toHaveTextContent('Six hours');
+    expect(screen.getByRole('combobox', { name: /Stalled/ })).toHaveTextContent('Six hours');
   });
 
   it('tells the wait chosen, and null for never', async () => {
     const actor = userEvent.setup();
     const { onChange } = drawn(360);
 
-    await actor.click(screen.getByRole('button', { name: /Stalled/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: /A day/ }));
+    await actor.click(screen.getByRole('combobox', { name: /Stalled/ }));
+    await actor.click(await screen.findByRole('option', { name: /A day/ }));
 
     expect(onChange).toHaveBeenLastCalledWith(1440);
 
-    await actor.click(screen.getByRole('button', { name: /Stalled/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Never/ }));
+    await actor.click(screen.getByRole('combobox', { name: /Stalled/ }));
+    await actor.click(await screen.findByRole('option', { name: /Never/ }));
 
     expect(onChange).toHaveBeenLastCalledWith(null);
   });

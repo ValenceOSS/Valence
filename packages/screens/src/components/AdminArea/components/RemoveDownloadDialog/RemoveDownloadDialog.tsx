@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import type { RemoveDownloadDialogProps } from './RemoveDownloadDialog.types';
 import { t } from '@ValenceI18n/t';
 
@@ -46,42 +47,50 @@ const RemoveDownloadDialog = ({
   return (
     <Dialog
       label={title}
-      isOpen={downloads.length > 0}
-      onClose={onClose}
+      open={downloads.length > 0}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
       className="sm:w-[min(28rem,92vw)]"
     >
-      <DialogTitle title={title} />
+      <DialogHeader close closeLabel={t('common.close')}>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
 
-      <DialogContent className="flex flex-col gap-3">
-        <p className="font-body text-sm text-text-muted">
-          {!isOne
-            ? downloads.length > 1
-              ? t('screens.adminArea.removeDownloadDialog.theyAreTakenOutOfTheirClients')
-              : t('screens.adminArea.removeDownloadDialog.itIsTakenOutOfItsClient')
-            : t('screens.adminArea.removeDownloadDialog.itIsTakenOutOfName', {
-                name: download.clientName,
-              })}
-        </p>
-
-        {keepsFinishedFiles ? (
-          <p className="font-body text-sm text-text-muted">
+      <DialogContent>
+        <div className="flex flex-col gap-3">
+          <p className="font-body text-sm text-muted">
             {!isOne
-              ? t('screens.adminArea.removeDownloadDialog.theClientKeepsWhatItHasFinished')
-              : t('screens.adminArea.removeDownloadDialog.nameKeepsWhatItHasFinished', {
+              ? downloads.length > 1
+                ? t('screens.adminArea.removeDownloadDialog.theyAreTakenOutOfTheirClients')
+                : t('screens.adminArea.removeDownloadDialog.itIsTakenOutOfItsClient')
+              : t('screens.adminArea.removeDownloadDialog.itIsTakenOutOfName', {
                   name: download.clientName,
                 })}
           </p>
-        ) : (
-          <Checkbox
-            label={t('screens.adminArea.removeDownloadDialog.deleteWhatItDownloadedAsWell')}
-            checked={deleteData}
-            onCheckedChange={setDeleteData}
-          />
-        )}
+
+          {keepsFinishedFiles ? (
+            <p className="font-body text-sm text-muted">
+              {!isOne
+                ? t('screens.adminArea.removeDownloadDialog.theClientKeepsWhatItHasFinished')
+                : t('screens.adminArea.removeDownloadDialog.nameKeepsWhatItHasFinished', {
+                    name: download.clientName,
+                  })}
+            </p>
+          ) : (
+            <Checkbox
+              label={t('screens.adminArea.removeDownloadDialog.deleteWhatItDownloadedAsWell')}
+              checked={deleteData}
+              onCheckedChange={setDeleteData}
+            />
+          )}
+        </div>
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ onChoose: onClose }}
+        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
         confirm={{
           label: t('common.forget'),
           onChoose: () => {

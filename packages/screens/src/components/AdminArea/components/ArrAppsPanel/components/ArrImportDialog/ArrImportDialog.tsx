@@ -1,6 +1,8 @@
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { ArrImportStep } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep';
 import type { ArrImportDialogProps } from './ArrImportDialog.types';
 import { t } from '@ValenceI18n/t';
@@ -17,14 +19,22 @@ const ArrImportDialog = ({ isOpen, onClose }: ArrImportDialogProps) => {
   const title = t('screens.adminArea.arrAppsPanel.bringInASetup');
 
   return (
-    <DialogCompanion label={title} isOpen={isOpen} onClose={onClose} size="stage">
-      <DialogTitle
-        size="compact"
-        title={title}
-        detail={t('screens.adminArea.arrAppsPanel.bringInASetupDetail')}
-      />
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+      size="stage"
+    >
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{title}</DialogTitle>
+        <DialogSubtitle>{t('screens.adminArea.arrAppsPanel.bringInASetupDetail')}</DialogSubtitle>
+      </DialogHeader>
       <DialogContent>{isOpen ? <ArrImportStep onDone={onClose} /> : null}</DialogContent>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

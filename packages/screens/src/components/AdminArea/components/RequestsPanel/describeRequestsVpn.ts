@@ -32,7 +32,7 @@ const describeRequestsVpn = (overview: RequestsOverview): RequestsHealth => {
   if (vpn.isUp !== true) {
     return {
       label: t('screens.requestsPanel.describeRequestsVpn.down'),
-      tone: 'danger',
+      tone: 'error',
       detail:
         translateMessageIfAny(vpn.problem) ??
         t('screens.requestsPanel.describeRequestsVpn.theTunnelIsDown'),

@@ -121,7 +121,7 @@ const chooseKind = async (user: ReturnType<typeof userEvent.setup>, name: string
 const fillIn = async (user: ReturnType<typeof userEvent.setup>) => {
   await user.type(screen.getByRole('textbox', { name: /Name/ }), 'UsenetSite');
   await user.type(screen.getByRole('textbox', { name: /Address/ }), 'https://api.usenet.example');
-  await user.type(screen.getByLabelText(/API key/), 'a-key');
+  await user.type(screen.getByLabelText(/API key/, { selector: 'input' }), 'a-key');
 };
 
 const SITE: IndexerDefinitionDetail = {
@@ -401,7 +401,7 @@ describe('IndexerDialog', () => {
 
     open(KEPT);
 
-    await user.type(screen.getByLabelText(/API key/), 'new-key');
+    await user.type(screen.getByLabelText(/API key/, { selector: 'input' }), 'new-key');
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
@@ -561,7 +561,7 @@ describe('IndexerDialog', () => {
       const { onSaved } = openSite();
 
       await user.type(await screen.findByRole('textbox', { name: /Username/ }), 'ada');
-      await user.type(screen.getByLabelText(/Password/), 'hunter2');
+      await user.type(screen.getByLabelText(/Password/, { selector: 'input' }), 'hunter2');
       await user.click(screen.getByRole('combobox', { name: 'Address' }));
       await user.click(
         await screen.findByRole('option', { name: 'https://russian-mirror.example/' }),
@@ -587,7 +587,7 @@ describe('IndexerDialog', () => {
       const { onSaved } = openSite();
 
       await user.type(await screen.findByRole('textbox', { name: /Username/ }), 'ada');
-      await user.type(screen.getByLabelText(/Password/), 'hunter2');
+      await user.type(screen.getByLabelText(/Password/, { selector: 'input' }), 'hunter2');
       expect(screen.queryByRole('textbox', { name: 'Custom address' })).not.toBeInTheDocument();
       await user.click(screen.getByRole('combobox', { name: 'Address' }));
       await user.click(await screen.findByRole('option', { name: 'Custom address' }));
@@ -631,7 +631,7 @@ describe('IndexerDialog', () => {
       const username = await screen.findByRole('textbox', { name: /Username/ });
 
       await user.type(username, 'ad');
-      await user.type(screen.getByLabelText(/Password/), 'hunter2');
+      await user.type(screen.getByLabelText(/Password/, { selector: 'input' }), 'hunter2');
       await user.click(screen.getByRole('button', { name: 'Test' }));
       await user.type(username, 'a');
       answer({ value: WORKING, refusal: null });
@@ -650,7 +650,10 @@ describe('IndexerDialog', () => {
 
       openSite(KEPT_SITE);
 
-      expect(await screen.findByLabelText('Password')).toHaveAttribute('placeholder', 'Saved');
+      expect(await screen.findByLabelText('Password', { selector: 'input' })).toHaveAttribute(
+        'placeholder',
+        'Saved',
+      );
       expect(screen.getByRole('combobox', { name: 'Address' })).toHaveTextContent(
         'https://russian-mirror.example/',
       );

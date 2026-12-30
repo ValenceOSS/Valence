@@ -1,5 +1,5 @@
 import { StateWithReason } from '@ValenceScreens/components/AdminArea/components/StateWithReason/StateWithReason';
-import { rowActionsColumn } from '@ValenceUI/DataTable/rowActionsColumn';
+import { groupedMenuColumn } from '@ValenceScreens/components/GroupedMenu/groupedMenuColumn';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
@@ -17,12 +17,11 @@ import {
   ToggleOff as ToggleOffIcon,
   ToggleOn as ToggleOnIcon,
 } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { DataTable } from '@ValenceUI/DataTable';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import {
   changeArrApp,
@@ -30,13 +29,13 @@ import {
   removeArrApp,
   testArrApp,
 } from '@ValenceClient/requests/fetchArrApps';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { ARR_APP_NAMES } from '@ValenceScreens/components/AdminArea/ARR_APP_NAMES';
 import { ArrAppDialog } from '@ValenceScreens/components/AdminArea/components/ArrAppDialog/ArrAppDialog';
 import { describeArrAppState } from './describeArrAppState';
 import { ArrImportDialog } from './components/ArrImportDialog/ArrImportDialog';
 import { ConnectedAppsControl } from './components/ConnectedAppsControl/ConnectedAppsControl';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { ArrApp } from '@ValenceContracts/schemas/ArrApp';
 import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
 
@@ -151,7 +150,7 @@ const ArrAppsPanel = () => {
               <Badge size="sm">{ARR_APP_NAMES[row.original.kind]}</Badge>
             </span>
 
-            <span className="truncate text-xs text-text-muted">{row.original.url}</span>
+            <span className="truncate text-xs text-muted">{row.original.url}</span>
           </span>
         ),
       },
@@ -169,7 +168,7 @@ const ArrAppsPanel = () => {
           );
         },
       },
-      rowActionsColumn(
+      groupedMenuColumn(
         (item) => item.name,
         (item) => [
           {
@@ -177,7 +176,7 @@ const ArrAppsPanel = () => {
               {
                 id: 'change',
                 label: t('common.change'),
-                icon: <Icon of={PenFilledIcon} size={15} />,
+                icon: PenFilledIcon,
                 onChoose: () => {
                   setEditing(item);
                 },
@@ -185,7 +184,7 @@ const ArrAppsPanel = () => {
               {
                 id: 'test',
                 label: t('common.test'),
-                icon: <Icon of={PlugFilledIcon} size={15} />,
+                icon: PlugFilledIcon,
                 isDisabled: busyId !== null,
                 onChoose: () => {
                   test(item);
@@ -196,7 +195,7 @@ const ArrAppsPanel = () => {
                     {
                       id: 'import',
                       label: t('screens.adminArea.indexersPanel.importFromProwlarr'),
-                      icon: <Icon of={DownloadFilledIcon} size={15} />,
+                      icon: DownloadFilledIcon,
                       isDisabled: busyId !== null,
                       onChoose: () => {
                         importIndexers(item);
@@ -207,7 +206,7 @@ const ArrAppsPanel = () => {
               {
                 id: 'switch',
                 label: item.isEnabled ? t('common.switchOff') : t('common.switchOn'),
-                icon: <Icon of={item.isEnabled ? ToggleOffIcon : ToggleOnIcon} size={15} />,
+                icon: item.isEnabled ? ToggleOffIcon : ToggleOnIcon,
                 onChoose: () => {
                   switchOnOrOff(item);
                 },
@@ -219,7 +218,7 @@ const ArrAppsPanel = () => {
               {
                 id: 'remove',
                 label: t('screens.adminArea.arrAppsPanel.disconnect'),
-                icon: <Icon of={BinFilledIcon} size={15} />,
+                icon: BinFilledIcon,
                 isDestructive: true,
                 onChoose: () => {
                   setRemoving(item);
@@ -233,9 +232,9 @@ const ArrAppsPanel = () => {
   }, [busyId, reread]);
 
   return (
-    <PanelCard
+    <Card
       title={t('screens.adminArea.arrAppsPanel.connectedApps')}
-      isFlush
+      padding="none"
       actions={
         <>
           <PanelCardAction
@@ -283,7 +282,7 @@ const ArrAppsPanel = () => {
         }}
       />
 
-      <ConfirmDialog
+      <AlertDialog
         title={
           removing === null
             ? t('screens.adminArea.arrAppsPanel.disconnect')
@@ -295,10 +294,12 @@ const ArrAppsPanel = () => {
             : t('screens.adminArea.arrAppsPanel.nothingIsRemovedFromTheApp')
         }
         confirmLabel={t('screens.adminArea.arrAppsPanel.disconnect')}
-        isDestructive
-        isOpen={removing !== null}
-        onClose={() => {
-          setRemoving(null);
+        destructive
+        open={removing !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setRemoving(null);
+          }
         }}
         onConfirm={() => {
           const gone = removing;
@@ -320,22 +321,24 @@ const ArrAppsPanel = () => {
       />
 
       {problem === null ? null : (
-        <p role="alert" className="px-4 pt-3 text-sm text-danger">
+        <p role="alert" className="px-4 pt-3 text-sm text-error">
           {problem}
         </p>
       )}
 
       {asked.isError ? (
-        <CouldNotRead
-          said={t('screens.adminArea.arrAppsPanel.theConnectedAppsCouldNotBe')}
-          isTryingAgain={asked.isFetching}
+        <ErrorState
+          tryAgainLabel={t('common.tryAgain')}
+          size="compact"
+          title={t('screens.adminArea.arrAppsPanel.theConnectedAppsCouldNotBe')}
+          tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
           }}
         />
       ) : asked.isPending ? (
         <Spinner
-          isCentered
+          center="area"
           label={t('screens.adminArea.arrAppsPanel.readingTheConnectedApps')}
           size="sm"
         />
@@ -345,12 +348,12 @@ const ArrAppsPanel = () => {
           columns={columns}
           rows={asked.data}
           getRowId={(app) => app.id}
-          emptyMessage={t('screens.adminArea.arrAppsPanel.noneYetConnectARadarrSonarr')}
+          empty={t('screens.adminArea.arrAppsPanel.noneYetConnectARadarrSonarr')}
         />
       )}
 
       {(asked.data?.length ?? 0) === 0 ? null : <ConnectedAppsControl />}
-    </PanelCard>
+    </Card>
   );
 };
 

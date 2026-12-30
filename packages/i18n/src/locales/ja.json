@@ -6734,6 +6734,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "すべてのダウンロードを選択",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{size} 中 {done}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "{name} に取り込む",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "完了予定",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

@@ -534,7 +534,7 @@ describe('DownloadsPanel', () => {
 
     await user.click(screen.getByRole('tab', { name: 'Rules' }));
 
-    expect(await screen.findByRole('button', { name: /Stalled/ })).toHaveTextContent('Six hours');
+    expect(await screen.findByRole('combobox', { name: /Stalled/ })).toHaveTextContent('Six hours');
   });
 
   it('sets a display name so devtools can identify it', () => {

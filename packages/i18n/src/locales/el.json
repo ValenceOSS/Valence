@@ -6734,6 +6734,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "Επίλεξε όλες τις λήψεις",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{done} από {size}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "Εισαγωγή στο {name}",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "Ολοκληρώνεται",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

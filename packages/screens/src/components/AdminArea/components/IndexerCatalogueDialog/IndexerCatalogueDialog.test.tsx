@@ -99,13 +99,13 @@ describe('IndexerCatalogueDialog', () => {
 
     expect(screen.queryByText('PrivateHD')).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Filter by language' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'ru-RU' }));
+    await user.click(screen.getByRole('combobox', { name: 'Filter by language' }));
+    await user.click(await screen.findByRole('option', { name: 'ru-RU' }));
 
     expect(screen.queryByText('GeneralTracker')).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Filter by category' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Movies' }));
+    await user.click(screen.getByRole('combobox', { name: 'Filter by category' }));
+    await user.click(await screen.findByRole('option', { name: 'Movies' }));
 
     expect(
       await screen.findByText('No indexers match. Try fewer words or another category.'),
@@ -202,6 +202,6 @@ describe('IndexerCatalogueDialog', () => {
 
     const table = await screen.findByRole('table', { name: 'Sites' });
 
-    expect(table.closest('.valence-surface')).not.toBeNull();
+    expect(table.closest('.v-card')).not.toBeNull();
   });
 });

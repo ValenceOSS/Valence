@@ -25,7 +25,7 @@ const drawn = (value: number | null, hasFocus = false) => {
   return {
     onCommit,
     field: screen.getByRole('textbox', { name: 'Too slow' }),
-    unit: () => screen.getByRole('button', { name: /Unit/ }),
+    unit: () => screen.getByRole('combobox'),
   };
 };
 
@@ -51,12 +51,12 @@ describe('CustomWait', () => {
 
     await actor.type(field, '30');
     await actor.click(unit());
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'Minutes' }));
+    await actor.click(await screen.findByRole('option', { name: 'minutes' }));
 
     expect(onCommit).toHaveBeenLastCalledWith(30);
 
     await actor.click(unit());
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'Days' }));
+    await actor.click(await screen.findByRole('option', { name: 'days' }));
 
     expect(onCommit).toHaveBeenLastCalledWith(43_200);
   });

@@ -6734,6 +6734,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "选择所有下载",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{done}/{size}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "导入到 {name}",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "完成时间",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

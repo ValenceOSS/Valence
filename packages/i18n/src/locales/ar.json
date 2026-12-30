@@ -7462,6 +7462,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "حدّد كل التنزيلات",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{done} من {size}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "استورد إلى {name}",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "ينتهي",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

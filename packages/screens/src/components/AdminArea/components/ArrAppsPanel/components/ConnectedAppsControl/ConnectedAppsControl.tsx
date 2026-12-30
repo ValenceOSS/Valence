@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { saveControlsConnectedApps } from '@ValenceClient/admin/fetchAdmin';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { failureOfAnswer } from '@ValenceScreens/admin/failureOf';
@@ -21,8 +21,8 @@ const ConnectedAppsControl = () => {
   const isOn = shown ?? admin.data?.settings.controlsConnectedApps ?? false;
 
   return (
-    <SettingList isInset>
-      <SettingRow
+    <List inset>
+      <ListRow
         title={t(
           'screens.adminArea.arrAppsPanel.connectedAppsControl.controlConnectedAppsFromValence',
         )}
@@ -34,10 +34,10 @@ const ConnectedAppsControl = () => {
           label={t(
             'screens.adminArea.arrAppsPanel.connectedAppsControl.controlConnectedAppsFromValence',
           )}
-          isLabelHidden
-          isOn={isOn}
+          hideLabel
+          checked={isOn}
           disabled={admin.data === undefined || isSaving}
-          onToggle={() => {
+          onCheckedChange={() => {
             const next = !isOn;
 
             setShown(next);
@@ -67,8 +67,8 @@ const ConnectedAppsControl = () => {
               });
           }}
         />
-      </SettingRow>
-    </SettingList>
+      </ListRow>
+    </List>
   );
 };
 

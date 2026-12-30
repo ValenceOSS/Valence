@@ -28,7 +28,10 @@ describe('RequestPageCard', () => {
   it('holds them off and says why while trailers are off', () => {
     renderWithAnswers(<RequestPageCard overview={anAdminOverview()} />);
 
-    expect(screen.getByRole('switch', { name: 'Background trailers' })).toBeDisabled();
+    expect(screen.getByRole('switch', { name: 'Background trailers' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
     expect(
       screen.getByText('Needs Trailers turned on in Settings › Online services.'),
     ).toBeInTheDocument();

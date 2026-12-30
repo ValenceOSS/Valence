@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Key as KeyFilledIcon } from '@keyline-icons/react/fill';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Switch } from '@ValenceUI/Switch';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { changeSeerrLink } from '@ValenceClient/requests/changeSeerrLink';
@@ -14,7 +14,7 @@ import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
 import { Choice } from '@ValenceScreens/components/Choice/Choice';
 import { CopyableAddress } from '@ValenceScreens/components/CopyableAddress/CopyableAddress';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
 import { seerrServerOf } from './seerrServerOf';
@@ -61,23 +61,25 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
 
   if (asked.isError) {
     return (
-      <PanelCard title={title}>
-        <CouldNotRead
-          said={t('screens.adminArea.seerrCard.theLinkCouldNotBeRead')}
-          isTryingAgain={asked.isFetching}
+      <Card title={title}>
+        <ErrorState
+          tryAgainLabel={t('common.tryAgain')}
+          size="compact"
+          title={t('screens.adminArea.seerrCard.theLinkCouldNotBeRead')}
+          tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
           }}
         />
-      </PanelCard>
+      </Card>
     );
   }
 
   if (link === undefined) {
     return (
-      <PanelCard title={title}>
-        <Spinner isCentered label={t('screens.adminArea.seerrCard.readingTheLink')} size="sm" />
-      </PanelCard>
+      <Card title={title}>
+        <Spinner center="area" label={t('screens.adminArea.seerrCard.readingTheLink')} size="sm" />
+      </Card>
     );
   }
 
@@ -99,7 +101,7 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
   ] as const;
 
   return (
-    <PanelCard
+    <Card
       title={title}
       actions={
         <>
@@ -117,10 +119,10 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
           {link.isRequestingOn ? (
             <Switch
               label={t('screens.adminArea.seerrCard.answerOverseerrAndJellyseerr')}
-              isLabelHidden
-              isOn={link.isEnabled}
+              hideLabel
+              checked={link.isEnabled}
               disabled={isSaving}
-              onToggle={() => {
+              onCheckedChange={() => {
                 change(
                   link,
                   { isEnabled: !link.isEnabled },
@@ -142,14 +144,14 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
         {link.isRequestingOn ? (
           <>
             {link.isEnabled ? null : (
-              <p className="font-body text-sm text-text-muted">
+              <p className="font-body text-sm text-muted">
                 {t('screens.adminArea.seerrCard.letsOverseerrSendRequests')}
               </p>
             )}
 
             {!link.isEnabled ? null : (
-              <SettingList>
-                <SettingRow
+              <List>
+                <ListRow
                   title={t('screens.adminArea.seerrCard.askAs')}
                   description={t('screens.adminArea.seerrCard.everythingTheySendIsAsked')}
                 >
@@ -166,12 +168,12 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
                       );
                     }}
                   />
-                </SettingRow>
-              </SettingList>
+                </ListRow>
+              </List>
             )}
 
             {link.isEnabled && link.accountId === '' ? (
-              <p className="text-sm text-text-muted">
+              <p className="text-sm text-muted">
                 {t('screens.adminArea.seerrCard.chooseAnAccountBeforeTheySend')}
               </p>
             ) : null}
@@ -201,12 +203,12 @@ const SeerrCard = ({ origin }: SeerrCardProps) => {
             ) : null}
           </>
         ) : (
-          <p className="text-sm text-text-muted">
+          <p className="text-sm text-muted">
             {t('screens.adminArea.seerrCard.requestingIsOffSoThere')}
           </p>
         )}
       </div>
-    </PanelCard>
+    </Card>
   );
 };
 

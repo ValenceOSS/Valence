@@ -3,8 +3,8 @@ import {
   Pause as PauseFilledIcon,
   Play as PlayFilledIcon,
 } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { PAUSABLE_STATES } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/PAUSABLE_STATES';
 import type { ChosenDownloadsBarProps } from './ChosenDownloadsBar.types';
 import { t } from '@ValenceI18n/t';
@@ -38,7 +38,7 @@ const ChosenDownloadsBar = ({
 
   return (
     <div className="me-auto flex flex-wrap items-center gap-3">
-      <span className="text-sm text-text-muted">
+      <span className="text-sm text-muted">
         {chosen.length === 0
           ? t('common.count.downloads', { count: total })
           : t('common.count.selected', { count: chosen.length })}

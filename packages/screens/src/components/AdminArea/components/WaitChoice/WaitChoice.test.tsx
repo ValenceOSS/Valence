@@ -28,7 +28,7 @@ const drawn = (value: number | null | undefined, withLead = false, leadWait?: nu
 
   return {
     onChange,
-    menu: () => screen.getByRole('button', { name: /Too slow/ }),
+    menu: () => screen.getAllByRole('combobox').at(-1) ?? screen.getByRole('combobox'),
     showing: (next: number | null) => {
       rerender(
         <WaitChoice
@@ -57,7 +57,7 @@ describe('WaitChoice', () => {
     drawn(2160);
 
     expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('36');
-    expect(screen.getByRole('button', { name: /Too slow/ })).toBeInTheDocument();
+    expect(screen.getAllByRole('combobox')).toHaveLength(2);
   });
 
   it('tells the wait chosen, and null for never', async () => {
@@ -65,12 +65,12 @@ describe('WaitChoice', () => {
     const { onChange, menu } = drawn(360);
 
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /A day/ }));
+    await actor.click(await screen.findByRole('option', { name: /A day/ }));
 
     expect(onChange).toHaveBeenLastCalledWith(1440);
 
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Never/ }));
+    await actor.click(await screen.findByRole('option', { name: /Never/ }));
 
     expect(onChange).toHaveBeenLastCalledWith(null);
   });
@@ -80,7 +80,7 @@ describe('WaitChoice', () => {
     const { onChange, menu } = drawn(360);
 
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Custom/ }));
+    await actor.click(await screen.findByRole('option', { name: /Custom/ }));
 
     expect(onChange).not.toHaveBeenCalled();
 
@@ -100,7 +100,7 @@ describe('WaitChoice', () => {
     const { onChange, menu, showing } = drawn(2160);
 
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Six hours/ }));
+    await actor.click(await screen.findByRole('option', { name: /Six hours/ }));
 
     expect(onChange).toHaveBeenLastCalledWith(360);
 
@@ -126,14 +126,14 @@ describe('WaitChoice', () => {
     const { onChange, menu } = drawn(360);
 
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Custom/ }));
+    await actor.click(await screen.findByRole('option', { name: /Custom/ }));
 
     const field = screen.getByRole('textbox', { name: 'Too slow' });
 
     await actor.clear(field);
     await actor.type(field, '3');
-    await actor.click(screen.getByRole('button', { name: /Unit/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: 'Days' }));
+    await actor.click(screen.getAllByRole('combobox')[0] ?? field);
+    await actor.click(await screen.findByRole('option', { name: 'days' }));
 
     expect(onChange).toHaveBeenLastCalledWith(4320);
     expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('3');
@@ -144,10 +144,10 @@ describe('WaitChoice', () => {
     const { menu } = drawn(undefined, true, 720);
 
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Custom/ }));
+    await actor.click(await screen.findByRole('option', { name: /Custom/ }));
 
     expect(screen.getByRole('textbox', { name: 'Too slow' })).toHaveValue('12');
-    expect(screen.getByRole('button', { name: /Unit/ })).toHaveTextContent('hours');
+    expect(screen.getAllByRole('combobox')[0]).toHaveTextContent('hours');
   });
 
   it('puts a lead choice first, standing for no wait of its own', async () => {
@@ -157,9 +157,9 @@ describe('WaitChoice', () => {
     expect(menu()).toHaveTextContent('Default (a week)');
 
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Six hours/ }));
+    await actor.click(await screen.findByRole('option', { name: /Six hours/ }));
     await actor.click(menu());
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Default/ }));
+    await actor.click(await screen.findByRole('option', { name: /Default/ }));
 
     expect(onChange.mock.calls).toEqual([[360], [undefined]]);
   });

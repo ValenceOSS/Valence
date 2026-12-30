@@ -1,11 +1,11 @@
-import type { MenuOption } from '@ValenceUI/OptionMenu.types';
+import type { WaitOption } from '@ValenceScreens/admin/WaitOption';
 
 type WaitChoiceProps = {
   label: string;
-  choices: readonly MenuOption[];
+  choices: readonly WaitOption[];
   value: number | null | undefined;
   most: number;
-  lead?: MenuOption;
+  lead?: WaitOption;
   leadWait?: number | null;
   onChange: (next: number | null | undefined) => void;
 };

@@ -17,14 +17,17 @@ describe('DownloadProgress', () => {
   it('leaves out the line beneath where there is nothing to say', () => {
     const { container } = render(<DownloadProgress title="Dune" progress={0.5} />);
 
-    expect(container.querySelectorAll('.text-text-muted')).toHaveLength(0);
+    expect(container.querySelectorAll('.text-muted')).toHaveLength(0);
   });
 
   it('colours its bar the way the download is doing', () => {
-    render(<DownloadProgress title="Dune" progress={0.2} tone="danger" />);
+    render(<DownloadProgress title="Dune" progress={0.2} tone="error" />);
 
-    expect(screen.getByRole('progressbar').firstElementChild).toHaveClass('bg-danger');
-    expect(screen.getByText('20%')).toHaveClass('text-text-muted');
+    expect(screen.getByRole('progressbar').closest('[data-tone]')).toHaveAttribute(
+      'data-tone',
+      'error',
+    );
+    expect(screen.getByText('20%')).toHaveClass('text-muted');
   });
 
   it('slides its bar and gives no share while it does not know how large it is', () => {

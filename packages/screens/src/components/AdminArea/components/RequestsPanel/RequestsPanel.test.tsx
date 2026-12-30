@@ -67,7 +67,8 @@ describe('RequestsPanel', () => {
   it('says the service is answering, and which release it is', async () => {
     renderInAnAddress(<RequestsPanel />);
 
-    expect(await screen.findByText('Online · 0.4.0')).toBeInTheDocument();
+    expect((await screen.findAllByText('Online')).length).toBeGreaterThan(0);
+    expect(screen.getByText('0.4.0')).toBeInTheDocument();
   });
 
   it('says the VPN is up, and where traffic leaves from', async () => {
@@ -219,9 +220,7 @@ describe('RequestsPanel', () => {
 
     renderInAnAddress(<RequestsPanel />);
 
-    const indexers = (await screen.findByText('Indexers')).closest<HTMLElement>(
-      '[data-slot="setting-row"]',
-    );
+    const indexers = (await screen.findByText('Indexers')).closest<HTMLElement>('.v-list-row');
 
     expect(indexers).not.toBeNull();
     expect(within(indexers ?? document.body).getByText('Working')).toBeInTheDocument();

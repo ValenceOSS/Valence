@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { saveRequestReleaseTypes } from '@ValenceClient/admin/fetchAdmin';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
@@ -33,9 +33,9 @@ const ArtistRequestsCard = ({ overview }: ArtistRequestsCardProps) => {
   );
 
   return (
-    <PanelCard title={t('screens.adminArea.artistRequestsCard.artistRequests')} isFlush>
-      <SettingList isInset>
-        <SettingRow
+    <Card title={t('screens.adminArea.artistRequestsCard.artistRequests')} padding="none">
+      <List inset>
+        <ListRow
           title={t('screens.adminArea.artistRequestsCard.artistReleases')}
           description={t('screens.adminArea.artistRequestsCard.artistReleasesDetail')}
         >
@@ -47,9 +47,9 @@ const ArtistRequestsCard = ({ overview }: ArtistRequestsCardProps) => {
               }}
             />
           </div>
-        </SettingRow>
-      </SettingList>
-    </PanelCard>
+        </ListRow>
+      </List>
+    </Card>
   );
 };
 

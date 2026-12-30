@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { ChevronsUpDown as ChevronsUpDownIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { nameOfWait } from '@ValenceScreens/admin/nameOfWait';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { CustomWait } from './components/CustomWait/CustomWait';
 import type { WaitChoiceProps } from './WaitChoice.types';
 import { t } from '@ValenceI18n/t';
@@ -56,64 +54,49 @@ const WaitChoice = ({
       : value === null
         ? NEVER
         : String(value);
-  const groups = [
-    {
-      name: t('screens.giveUpRulesList.waitRow.giveUpAfter'),
-      selectedId,
-      onSelect: (id: string) => {
-        setIsTyping(id === CUSTOM);
-        setStaysCustom(id === CUSTOM);
+  const choose = (id: string | null) => {
+    if (id === null) {
+      return;
+    }
 
-        if (id !== CUSTOM) {
-          onChange(id === NEVER ? null : id === lead?.id ? undefined : Number(id));
-        }
-      },
-      options,
-    },
-  ];
+    setIsTyping(id === CUSTOM);
+    setStaysCustom(id === CUSTOM);
+
+    if (id !== CUSTOM) {
+      onChange(id === NEVER ? null : id === lead?.id ? undefined : Number(id));
+    }
+  };
+  const menu = (
+    <Select
+      aria-label={label}
+      value={selectedId}
+      onValueChange={choose}
+      className={isCustom ? 'shrink-0' : 'w-full'}
+    >
+      {options.map((option) => (
+        <SelectItem key={option.id} value={option.id}>
+          {option.label}
+        </SelectItem>
+      ))}
+    </Select>
+  );
 
   if (isCustom) {
     return (
-      <div className="flex w-56 max-w-full items-start">
+      <div className="flex w-72 max-w-full items-start">
         <CustomWait
           label={label}
           value={typeof inForce === 'number' ? inForce : null}
           most={most}
           hasFocusOnMount={isTyping}
           onCommit={onChange}
-        />
-        <OptionMenu
-          label={label}
-          groups={groups}
-          trigger={<Icon of={ChevronsUpDownIcon} size={15} tone="muted" />}
-          triggerShape="fieldJoined"
-          align="end"
-          matchTriggerWidth={false}
-          className="shrink-0 px-2"
+          menu={menu}
         />
       </div>
     );
   }
 
-  return (
-    <div className="w-56 max-w-full">
-      <OptionMenu
-        label={label}
-        groups={groups}
-        trigger={
-          <>
-            <span className="truncate">
-              {value === undefined ? (lead?.label ?? '') : nameOfWait(value, choices)}
-            </span>
-            <Icon of={ChevronsUpDownIcon} size={15} tone="muted" className="shrink-0" />
-          </>
-        }
-        triggerShape="field"
-        align="end"
-        matchTriggerWidth
-      />
-    </div>
-  );
+  return <div className="w-56 max-w-full">{menu}</div>;
 };
 
 WaitChoice.displayName = 'WaitChoice';

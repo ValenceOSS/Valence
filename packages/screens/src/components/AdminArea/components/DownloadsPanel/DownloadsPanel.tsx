@@ -6,13 +6,13 @@ import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/Pane
 import { Plus as PlusFilledIcon } from '@keyline-icons/react/fill';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TabPanel } from '@ValenceUI/TabPanel';
-import { TabRow } from '@ValenceUI/TabRow';
-import { Tabs } from '@ValenceUI/Tabs';
-import { useTravelDirection } from '@ValenceUI/useTravelDirection';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
+import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
+import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
+import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import {
@@ -27,7 +27,7 @@ import {
   resumeQueuedDownload,
   watchDownloadQueue,
 } from '@ValenceClient/requests/fetchDownloadQueue';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { DownloadClientDialog } from '@ValenceScreens/components/AdminArea/components/DownloadClientDialog/DownloadClientDialog';
 import { RemoveDownloadDialog } from '@ValenceScreens/components/AdminArea/components/RemoveDownloadDialog/RemoveDownloadDialog';
 import { DownloadClientsTable } from './components/DownloadClientsTable/DownloadClientsTable';
@@ -78,7 +78,6 @@ const DownloadsPanel = () => {
   const queue = useQuery(requestsQueries.downloadQueue());
   const clients = useQuery(requestsQueries.downloadClients());
   const [tab, setTab] = useState<DownloadsTab>('queue');
-  const travel = useTravelDirection([...DOWNLOADS_TABS], tab);
   const [editing, setEditing] = useState<DownloadClient | null>(null);
   const [isAdding, setIsAdding] = useState(false);
 
@@ -293,13 +292,13 @@ const DownloadsPanel = () => {
         }
       }}
     >
-      <PanelCard
+      <Card
         title={t('common.downloads')}
-        isFlush
+        padding="none"
         actions={
           <>
             {total === null ? null : (
-              <span className="text-xs tabular-nums text-text-muted last:pe-3">{total}</span>
+              <span className="text-xs tabular-nums text-muted last:pe-3">{total}</span>
             )}
 
             {tab !== 'clients' ? null : (
@@ -314,25 +313,19 @@ const DownloadsPanel = () => {
             )}
           </>
         }
-        below={
-          <TabRow
+        tabs={
+          <TabList
             label={t('screens.adminArea.downloadsPanel.whatToShowAboutDownloads')}
-            tone="underlined"
+            look="underline"
             size="sm"
-            value={tab}
-            groups={[
-              {
-                items: [
-                  { id: 'queue', label: t('common.queue') },
-                  ...(hasFulfillingApps
-                    ? [{ id: 'apps', label: t('screens.adminArea.arrAppsPanel.connectedApps') }]
-                    : []),
-                  { id: 'clients', label: t('screens.adminArea.downloadsPanel.clients') },
-                  { id: 'rules', label: t('screens.adminArea.downloadsPanel.rules') },
-                ],
-              },
-            ]}
-          />
+          >
+            <Tab value="queue">{t('common.queue')}</Tab>
+            {hasFulfillingApps ? (
+              <Tab value="apps">{t('screens.adminArea.arrAppsPanel.connectedApps')}</Tab>
+            ) : null}
+            <Tab value="clients">{t('screens.adminArea.downloadsPanel.clients')}</Tab>
+            <Tab value="rules">{t('screens.adminArea.downloadsPanel.rules')}</Tab>
+          </TabList>
         }
       >
         <DownloadClientDialog
@@ -347,7 +340,7 @@ const DownloadsPanel = () => {
           }}
         />
 
-        <ConfirmDialog
+        <AlertDialog
           title={
             removingClient === null
               ? t('screens.adminArea.downloadsPanel.removeThisClient')
@@ -355,10 +348,12 @@ const DownloadsPanel = () => {
           }
           detail={t('screens.adminArea.downloadsPanel.nothingWillBeSentToIt')}
           confirmLabel={t('common.forget')}
-          isDestructive
-          isOpen={removingClient !== null}
-          onClose={() => {
-            setRemovingClient(null);
+          destructive
+          open={removingClient !== null}
+          onOpenChange={(open) => {
+            if (!open) {
+              setRemovingClient(null);
+            }
           }}
           onConfirm={() => {
             const gone = removingClient;
@@ -411,22 +406,24 @@ const DownloadsPanel = () => {
         />
 
         {problem === null ? null : (
-          <p role="alert" className="px-4 pt-3 text-sm text-danger">
+          <p role="alert" className="px-4 pt-3 text-sm text-error">
             {problem}
           </p>
         )}
 
-        <TabPanel value="queue" travel={travel}>
+        <TabPanel value="queue">
           {queue.isError ? (
-            <CouldNotRead
-              said={t('screens.adminArea.downloadsPanel.theDownloadsCouldNotBeRead')}
-              isTryingAgain={queue.isFetching}
+            <ErrorState
+              tryAgainLabel={t('common.tryAgain')}
+              size="compact"
+              title={t('screens.adminArea.downloadsPanel.theDownloadsCouldNotBeRead')}
+              tryingAgain={queue.isFetching}
               onTryAgain={() => {
                 void queue.refetch();
               }}
             />
           ) : queue.isPending ? (
-            <Spinner isCentered label={t('common.readingTheDownloads')} size="sm" />
+            <Spinner center="area" label={t('common.readingTheDownloads')} size="sm" />
           ) : (
             <DownloadQueueTable
               fillsScreen
@@ -489,18 +486,20 @@ const DownloadsPanel = () => {
           )}
         </TabPanel>
 
-        <TabPanel value="apps" travel={travel}>
+        <TabPanel value="apps">
           {arrQueue.isError ? (
-            <CouldNotRead
-              said={t('screens.adminArea.downloadsPanel.theConnectedAppsQueuesCouldNot')}
-              isTryingAgain={arrQueue.isFetching}
+            <ErrorState
+              tryAgainLabel={t('common.tryAgain')}
+              size="compact"
+              title={t('screens.adminArea.downloadsPanel.theConnectedAppsQueuesCouldNot')}
+              tryingAgain={arrQueue.isFetching}
               onTryAgain={() => {
                 void arrQueue.refetch();
               }}
             />
           ) : arrQueue.isPending ? (
             <Spinner
-              isCentered
+              center="area"
               label={t('screens.adminArea.downloadsPanel.readingTheConnectedAppsQueues')}
               size="sm"
             />
@@ -509,18 +508,20 @@ const DownloadsPanel = () => {
           )}
         </TabPanel>
 
-        <TabPanel value="clients" travel={travel}>
+        <TabPanel value="clients">
           {clients.isError ? (
-            <CouldNotRead
-              said={t('screens.adminArea.downloadsPanel.theDownloadClientsCouldNotBeRead')}
-              isTryingAgain={clients.isFetching}
+            <ErrorState
+              tryAgainLabel={t('common.tryAgain')}
+              size="compact"
+              title={t('screens.adminArea.downloadsPanel.theDownloadClientsCouldNotBeRead')}
+              tryingAgain={clients.isFetching}
               onTryAgain={() => {
                 void clients.refetch();
               }}
             />
           ) : clients.isPending ? (
             <Spinner
-              isCentered
+              center="area"
               label={t('screens.adminArea.downloadsPanel.readingTheDownloadClients')}
               size="sm"
             />
@@ -537,11 +538,11 @@ const DownloadsPanel = () => {
           )}
         </TabPanel>
 
-        <TabPanel value="rules" travel={travel}>
+        <TabPanel value="rules">
           <GiveUpRulesList />
           <MusicSourcesList />
         </TabPanel>
-      </PanelCard>
+      </Card>
     </Tabs>
   );
 };

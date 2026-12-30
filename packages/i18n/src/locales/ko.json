@@ -6734,6 +6734,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "모든 다운로드 선택",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{size} 중 {done}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "{name}에 가져오기",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "완료 예정",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

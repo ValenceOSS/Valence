@@ -34,7 +34,7 @@ const describeRequestsSolver = (overview: RequestsOverview): RequestsHealth => {
   if (solver.startProblem !== null) {
     return {
       label: t('screens.requestsPanel.describeRequestsSolver.cantStart'),
-      tone: 'danger',
+      tone: 'error',
       detail: t('screens.requestsPanel.describeRequestsSolver.itWouldNotStartStartProblem', {
         startProblem: translateMessage(solver.startProblem),
       }),

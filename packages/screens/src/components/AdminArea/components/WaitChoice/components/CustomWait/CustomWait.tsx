@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { TextField } from '@ValenceUI/TextField';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
 import { countOfWait } from '@ValenceScreens/admin/countOfWait';
 import { MINUTES_IN } from '@ValenceScreens/admin/MINUTES_IN';
 import { unitOfWait } from '@ValenceScreens/admin/unitOfWait';
@@ -23,19 +24,6 @@ const UNITS = ['minutes', 'hours', 'days'] as const;
 const isUnit = (id: string): id is WaitUnit => UNITS.some((unit) => unit === id);
 
 /**
- * What a unit is called in the unit menu, in the language spoken now.
- *
- * @param unit - The unit.
- * @returns Its name.
- */
-const nameOfUnit = (unit: WaitUnit): string =>
-  unit === 'minutes'
-    ? t('screens.adminArea.addTriggerDialog.minutes')
-    : unit === 'hours'
-      ? t('screens.adminArea.addTriggerDialog.hours')
-      : t('screens.smartRules.days');
-
-/**
  * A wait of somebody's own: a whole number in minutes, hours or days, the unit picked from a menu
  * joined on to the field, kept in minutes once Enter is pressed, the field is left or the unit is
  * changed, so long as it comes to between a minute and the most the rule allows. It starts in the
@@ -47,8 +35,9 @@ const nameOfUnit = (unit: WaitUnit): string =>
  * @param most - The longest wait the rule allows, in minutes.
  * @param hasFocusOnMount - Whether to take the focus as it appears, as it does once Custom is chosen.
  * @param onCommit - Told the wait typed, in minutes, once it is kept.
+ * @param menu - A menu joined on after the unit, if there is one.
  */
-const CustomWait = ({ label, value, most, hasFocusOnMount, onCommit }: CustomWaitProps) => {
+const CustomWait = ({ label, value, most, hasFocusOnMount, onCommit, menu }: CustomWaitProps) => {
   const startsIn: WaitUnit = value === null ? 'hours' : unitOfWait(value);
   const [unit, setUnit] = useState(startsIn);
   const [typed, setTyped] = useState(value === null ? '' : String(value / MINUTES_IN[startsIn]));
@@ -76,61 +65,51 @@ const CustomWait = ({ label, value, most, hasFocusOnMount, onCommit }: CustomWai
     }
   };
 
+  const problem =
+    trimmed === '' || isKeepable(minutesIn(unit))
+      ? undefined
+      : t('screens.adminArea.addTriggerDialog.aWholeNumberFrom1To', {
+          most: Math.floor(most / MINUTES_IN[unit]).toString(),
+        });
+
   return (
-    <>
-      <TextField
-        label={label}
-        isLabelHidden
-        value={typed}
-        onValueChange={setTyped}
-        inputMode="numeric"
-        hasFocusOnMount={hasFocusOnMount}
-        joins="next"
-        {...(trimmed === '' || isKeepable(minutesIn(unit))
-          ? {}
-          : {
-              error: t('screens.adminArea.addTriggerDialog.aWholeNumberFrom1To', {
-                most: Math.floor(most / MINUTES_IN[unit]).toString(),
-              }),
-            })}
-        onBlur={() => {
-          commit(minutesIn(unit));
-        }}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
-            event.preventDefault();
+    <Field label={label} hideLabel error={problem} className="min-w-0 flex-1">
+      <InputGroup>
+        <Input
+          value={typed}
+          onValueChange={setTyped}
+          inputMode="numeric"
+          autoFocus={hasFocusOnMount}
+          onBlur={() => {
             commit(minutesIn(unit));
-          }
-        }}
-        className="min-w-0 flex-1"
-      />
-      <OptionMenu
-        label={t('screens.adminArea.addTriggerDialog.unit')}
-        groups={[
-          {
-            name: t('screens.adminArea.addTriggerDialog.unit'),
-            selectedId: unit,
-            onSelect: (id) => {
-              if (isUnit(id)) {
-                setUnit(id);
-                commit(minutesIn(id));
-              }
-            },
-            options: UNITS.map((each) => ({ id: each, label: nameOfUnit(each) })),
-          },
-        ]}
-        trigger={
-          <>
-            <span className="whitespace-nowrap">{countOfWait(unit, count ?? 0)}</span>
-            <Icon of={ChevronDownIcon} size={13} tone="muted" className="shrink-0" />
-          </>
-        }
-        triggerShape="fieldJoined"
-        align="end"
-        matchTriggerWidth={false}
-        className="shrink-0 rounded-e-none px-2.5"
-      />
-    </>
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+              event.preventDefault();
+              commit(minutesIn(unit));
+            }
+          }}
+        />
+        <Select
+          aria-label={t('screens.adminArea.addTriggerDialog.unit')}
+          value={unit}
+          onValueChange={(id) => {
+            if (id !== null && isUnit(id)) {
+              setUnit(id);
+              commit(minutesIn(id));
+            }
+          }}
+          className="shrink-0"
+        >
+          {UNITS.map((each) => (
+            <SelectItem key={each} value={each}>
+              {countOfWait(each, count ?? 0)}
+            </SelectItem>
+          ))}
+        </Select>
+        {menu}
+      </InputGroup>
+    </Field>
   );
 };
 

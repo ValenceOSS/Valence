@@ -106,8 +106,14 @@ describe('DefinitionSettingsFields', () => {
     draw({ username: 'ada' });
 
     expect(screen.getByRole('textbox', { name: /Username/ })).toHaveValue('ada');
-    expect(screen.getByLabelText(/Password/)).toHaveAttribute('type', 'password');
-    expect(screen.getByLabelText(/API key/)).toHaveAttribute('type', 'password');
+    expect(screen.getByLabelText(/Password/, { selector: 'input' })).toHaveAttribute(
+      'type',
+      'password',
+    );
+    expect(screen.getByLabelText(/API key/, { selector: 'input' })).toHaveAttribute(
+      'type',
+      'password',
+    );
     expect(screen.getByRole('switch', { name: 'Freeleech only' })).toBeChecked();
     expect(screen.getByRole('combobox', { name: 'Sort by' })).toHaveTextContent('Created');
   });
@@ -135,7 +141,10 @@ describe('DefinitionSettingsFields', () => {
 
     draw({}, ['password']);
 
-    expect(screen.getByLabelText('Password')).toHaveAttribute('placeholder', 'Saved');
+    expect(screen.getByLabelText('Password', { selector: 'input' })).toHaveAttribute(
+      'placeholder',
+      'Saved',
+    );
 
     await user.hover(screen.getByRole('button', { name: 'About Password' }));
 
@@ -199,7 +208,7 @@ describe('DefinitionSettingsFields', () => {
     );
 
     expect(screen.getByText('Leading row').parentElement).toBe(
-      screen.getByRole('textbox', { name: /Username/ }).closest('.divide-y'),
+      screen.getByRole('textbox', { name: /Username/ }).closest('.v-list'),
     );
   });
 
