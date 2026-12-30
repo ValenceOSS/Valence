@@ -1,4 +1,4 @@
-import type { BookFormat } from '@ValenceContracts/schemas/MediaRequest';
+import type { BookFormat } from "@ValenceContracts/schemas/MediaRequest";
 
 type BookFormatChooserProps = {
   value: readonly BookFormat[];

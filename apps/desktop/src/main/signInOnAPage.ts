@@ -1,11 +1,11 @@
-import { app, shell } from 'electron';
-import { listenForTheHandBack } from '@ValenceDesktop/main/listenForTheHandBack';
-import { theServerAddress } from '@ValenceDesktop/main/theServerAddress';
-import type { BrowserWindow } from 'electron';
-import type { HandBackReply } from '@ValenceDesktop/main/HandBackReply';
-import { t } from '@ValenceI18n/t';
+import { app, shell } from "electron";
+import { listenForTheHandBack } from "@ValenceDesktop/main/listenForTheHandBack";
+import { theServerAddress } from "@ValenceDesktop/main/theServerAddress";
+import type { BrowserWindow } from "electron";
+import type { HandBackReply } from "@ValenceDesktop/main/HandBackReply";
+import { t } from "@ValenceI18n/t";
 
-type SigningInFrom = Pick<BrowserWindow, 'isDestroyed' | 'show' | 'focus'>;
+type SigningInFrom = Pick<BrowserWindow, "isDestroyed" | "show" | "focus">;
 
 /**
  * Signs somebody in with a passkey on the server's own sign-in page, in their own browser, and hands
@@ -30,26 +30,26 @@ const signInOnAPage = async (
 ): Promise<HandBackReply> => {
   const server = theServerAddress();
 
-  if (server === '') {
-    return { kind: 'failed', reason: t('common.noValenceHasBeenChosenYet') };
+  if (server === "") {
+    return { kind: "failed", reason: t("common.noValenceHasBeenChosenYet") };
   }
 
   const { port, handedBack } = await listenForTheHandBack();
-  const page = new URL('/phone-sign-in', server);
+  const page = new URL("/phone-sign-in", server);
 
-  page.searchParams.set('challenge', challenge);
+  page.searchParams.set("challenge", challenge);
 
   if (profileId !== null) {
-    page.searchParams.set('profile', profileId);
+    page.searchParams.set("profile", profileId);
   }
 
-  page.searchParams.set('port', port.toString());
+  page.searchParams.set("port", port.toString());
   await shell.openExternal(page.toString());
 
   const code = await handedBack;
 
   if (code === null) {
-    return { kind: 'cancelled' };
+    return { kind: "cancelled" };
   }
 
   if (!window.isDestroyed()) {
@@ -58,7 +58,7 @@ const signInOnAPage = async (
     app.focus({ steal: true });
   }
 
-  return { kind: 'done', done: code };
+  return { kind: "done", done: code };
 };
 
 export { signInOnAPage };

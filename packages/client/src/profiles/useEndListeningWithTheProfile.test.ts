@@ -1,6 +1,6 @@
-import { renderHook } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { useEndListeningWithTheProfile } from './useEndListeningWithTheProfile';
+import { renderHook } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { useEndListeningWithTheProfile } from "./useEndListeningWithTheProfile";
 
 const leave = vi.hoisted(() => vi.fn<() => void>());
 const close = vi.hoisted(() => vi.fn<(keepsThePlace?: boolean) => void>());
@@ -10,10 +10,10 @@ const playing = vi.hoisted((): { queue: string | null; remote: string | null } =
   remote: null,
 }));
 
-vi.mock('@ValenceClient/music/theMusicPlayer', () => ({
+vi.mock("@ValenceClient/music/theMusicPlayer", () => ({
   theMusicPlayer: () => ({ leave, read: () => playing }),
 }));
-vi.mock('@ValenceClient/books/theAudiobookPlayer', () => ({
+vi.mock("@ValenceClient/books/theAudiobookPlayer", () => ({
   theAudiobookPlayer: () => ({ close }),
   listenAs,
 }));
@@ -21,55 +21,55 @@ vi.mock('@ValenceClient/books/theAudiobookPlayer', () => ({
 beforeEach(() => {
   leave.mockReset();
   close.mockReset();
-  playing.queue = 'a queue';
+  playing.queue = "a queue";
   playing.remote = null;
 });
 
-describe('useEndListeningWithTheProfile', () => {
-  it('lets the music and the audiobook play on while the same profile is watching', () => {
+describe("useEndListeningWithTheProfile", () => {
+  it("lets the music and the audiobook play on while the same profile is watching", () => {
     const { rerender } = renderHook(
       ({ profileId }) => {
-        useEndListeningWithTheProfile('acc-1', profileId);
+        useEndListeningWithTheProfile("acc-1", profileId);
       },
-      { initialProps: { profileId: 'dan' } },
+      { initialProps: { profileId: "dan" } },
     );
 
-    rerender({ profileId: 'dan' });
+    rerender({ profileId: "dan" });
 
     expect(leave).not.toHaveBeenCalled();
     expect(close).not.toHaveBeenCalled();
   });
 
-  it('stops them once another profile is watching', () => {
+  it("stops them once another profile is watching", () => {
     const { rerender } = renderHook(
       ({ profileId }) => {
-        useEndListeningWithTheProfile('acc-1', profileId);
+        useEndListeningWithTheProfile("acc-1", profileId);
       },
-      { initialProps: { profileId: 'dan' } },
+      { initialProps: { profileId: "dan" } },
     );
 
-    rerender({ profileId: 'kid' });
+    rerender({ profileId: "kid" });
 
     expect(leave).toHaveBeenCalledTimes(1);
     expect(close).toHaveBeenCalledExactlyOnceWith(false);
   });
 
-  it('keeps the places in a book for whoever is watching now', () => {
+  it("keeps the places in a book for whoever is watching now", () => {
     const { rerender } = renderHook(
       ({ profileId }) => {
-        useEndListeningWithTheProfile('acc-1', profileId);
+        useEndListeningWithTheProfile("acc-1", profileId);
       },
-      { initialProps: { profileId: 'dan' } },
+      { initialProps: { profileId: "dan" } },
     );
 
-    rerender({ profileId: 'kid' });
+    rerender({ profileId: "kid" });
 
-    expect(listenAs).toHaveBeenLastCalledWith('kid');
+    expect(listenAs).toHaveBeenLastCalledWith("kid");
   });
 
-  it('stops them once nobody is signed in any more', () => {
+  it("stops them once nobody is signed in any more", () => {
     const { unmount } = renderHook(() => {
-      useEndListeningWithTheProfile('acc-1', 'dan');
+      useEndListeningWithTheProfile("acc-1", "dan");
     });
 
     leave.mockClear();
@@ -78,28 +78,28 @@ describe('useEndListeningWithTheProfile', () => {
     expect(leave).toHaveBeenCalledTimes(1);
   });
 
-  it('tells the server nothing where no music was playing', () => {
+  it("tells the server nothing where no music was playing", () => {
     playing.queue = null;
 
     const { rerender } = renderHook(
       ({ profileId }) => {
-        useEndListeningWithTheProfile('acc-1', profileId);
+        useEndListeningWithTheProfile("acc-1", profileId);
       },
-      { initialProps: { profileId: 'dan' } },
+      { initialProps: { profileId: "dan" } },
     );
 
-    rerender({ profileId: 'kid' });
+    rerender({ profileId: "kid" });
 
     expect(leave).not.toHaveBeenCalled();
     expect(close).toHaveBeenCalledTimes(1);
   });
 
-  it('lets go of music playing on another device', () => {
+  it("lets go of music playing on another device", () => {
     playing.queue = null;
-    playing.remote = 'the kitchen';
+    playing.remote = "the kitchen";
 
     const { unmount } = renderHook(() => {
-      useEndListeningWithTheProfile('acc-1', 'dan');
+      useEndListeningWithTheProfile("acc-1", "dan");
     });
 
     unmount();

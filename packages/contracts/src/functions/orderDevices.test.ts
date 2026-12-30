@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
-import type { TranscodeDevice } from '@ValenceContracts/schemas/TranscodeDevice';
-import { orderDevices } from './orderDevices';
+import { describe, expect, it } from "vitest";
+import type { TranscodeDevice } from "@ValenceContracts/schemas/TranscodeDevice";
+import { orderDevices } from "./orderDevices";
 
 const device = (id: string): TranscodeDevice => ({
   id,
   name: id,
-  vendor: 'other',
+  vendor: "other",
   accels: [],
   probed: false,
   encoders: [],
@@ -14,38 +14,38 @@ const device = (id: string): TranscodeDevice => ({
   busyPercent: null,
 });
 
-describe('orderDevices', () => {
-  it('keeps the order an administrator chose', () => {
+describe("orderDevices", () => {
+  it("keeps the order an administrator chose", () => {
     expect(
       orderDevices(
-        [device('a'), device('b')],
+        [device("a"), device("b")],
         [
-          { id: 'b', isOn: true, maxStreams: 3 },
-          { id: 'a', isOn: false, maxStreams: null },
+          { id: "b", isOn: true, maxStreams: 3 },
+          { id: "a", isOn: false, maxStreams: null },
         ],
       ).map(({ id, isOn, maxStreams, position }) => ({ id, isOn, maxStreams, position })),
     ).toEqual([
-      { id: 'b', isOn: true, maxStreams: 3, position: 0 },
-      { id: 'a', isOn: false, maxStreams: null, position: 1 },
+      { id: "b", isOn: true, maxStreams: 3, position: 0 },
+      { id: "a", isOn: false, maxStreams: null, position: 1 },
     ]);
   });
 
-  it('puts a device nobody has chosen yet last, switched on and uncapped', () => {
+  it("puts a device nobody has chosen yet last, switched on and uncapped", () => {
     expect(
-      orderDevices([device('new'), device('a')], [{ id: 'a', isOn: true, maxStreams: 2 }]).map(
+      orderDevices([device("new"), device("a")], [{ id: "a", isOn: true, maxStreams: 2 }]).map(
         ({ id, isOn, maxStreams }) => ({ id, isOn, maxStreams }),
       ),
     ).toEqual([
-      { id: 'a', isOn: true, maxStreams: 2 },
-      { id: 'new', isOn: true, maxStreams: null },
+      { id: "a", isOn: true, maxStreams: 2 },
+      { id: "new", isOn: true, maxStreams: null },
     ]);
   });
 
-  it('leaves out a device that was chosen but is no longer there', () => {
+  it("leaves out a device that was chosen but is no longer there", () => {
     expect(
-      orderDevices([device('a')], [{ id: 'gone', isOn: true, maxStreams: null }]).map(
+      orderDevices([device("a")], [{ id: "gone", isOn: true, maxStreams: null }]).map(
         (one) => one.id,
       ),
-    ).toEqual(['a']);
+    ).toEqual(["a"]);
   });
 });

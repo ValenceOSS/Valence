@@ -1,11 +1,11 @@
-import { count, eq, inArray } from 'drizzle-orm';
-import { incoming } from '@ValenceDatabase/incoming';
-import { upsert } from '@ValenceDatabase/upsert';
-import { annasBook } from '#dialect/Schema';
-import { annasBookMatches } from '#dialect/annasBookMatches';
-import { searchWordsOf } from '@ValenceRequests/annas/searchWordsOf';
-import type { RequestsDatabase } from '#dialect/RequestsDatabase';
-import type { AnnasBookRecord } from '@ValenceRequests/annas/AnnasBookRecord';
+import { count, eq, inArray } from "drizzle-orm";
+import { incoming } from "@ValenceDatabase/incoming";
+import { upsert } from "@ValenceDatabase/upsert";
+import { annasBook } from "#dialect/Schema";
+import { annasBookMatches } from "#dialect/annasBookMatches";
+import { searchWordsOf } from "@ValenceRequests/annas/searchWordsOf";
+import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import type { AnnasBookRecord } from "@ValenceRequests/annas/AnnasBookRecord";
 
 const MOST_WORDS = 12;
 
@@ -63,7 +63,7 @@ const createDatabaseAnnasBookStore = (db: RequestsDatabase) => ({
   },
 
   search: async (query: string, limit: number): Promise<AnnasBookRecord[]> => {
-    const words = searchWordsOf(query).split(' ').filter(Boolean).slice(0, MOST_WORDS);
+    const words = searchWordsOf(query).split(" ").filter(Boolean).slice(0, MOST_WORDS);
 
     if (words.length === 0) {
       return [];

@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-type ProgressTone = 'primary' | 'quiet' | 'success' | 'warning' | 'error' | 'info' | 'pending';
+type ProgressTone = "primary" | "quiet" | "success" | "warning" | "error" | "info" | "pending";
 
-type ProgressShape = 'bar' | 'wave';
+type ProgressShape = "bar" | "wave";
 
 type ProgressProps = {
   shape?: ProgressShape | undefined;

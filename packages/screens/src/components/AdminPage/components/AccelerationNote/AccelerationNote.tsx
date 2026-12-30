@@ -1,5 +1,5 @@
-import { PreviewCard } from '@ValenceLabs/core/components/PreviewCard/PreviewCard';
-import type { AccelerationNoteProps } from './AccelerationNote.types';
+import { PreviewCard } from "@ValenceLabs/core/components/PreviewCard/PreviewCard";
+import type { AccelerationNoteProps } from "./AccelerationNote.types";
 
 /**
  * How the server converts video, in a word, with the longer explanation and the FFmpeg it runs on
@@ -14,8 +14,8 @@ import type { AccelerationNoteProps } from './AccelerationNote.types';
 const AccelerationNote = ({
   acceleration,
   ffmpeg,
-  side = 'bottom',
-  align = 'end',
+  side = "bottom",
+  align = "end",
   isBlock = false,
 }: AccelerationNoteProps) => (
   <PreviewCard
@@ -30,10 +30,10 @@ const AccelerationNote = ({
       </div>
     }
   >
-    <span className={isBlock ? 'block truncate' : undefined}>{acceleration.label}</span>
+    <span className={isBlock ? "block truncate" : undefined}>{acceleration.label}</span>
   </PreviewCard>
 );
 
-AccelerationNote.displayName = 'AccelerationNote';
+AccelerationNote.displayName = "AccelerationNote";
 
 export { AccelerationNote };

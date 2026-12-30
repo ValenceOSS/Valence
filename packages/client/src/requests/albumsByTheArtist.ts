@@ -1,5 +1,5 @@
-import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
+import { reduceTitle } from "@ValenceCore/releases/reduceTitle";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 
 /**
  * The albums a catalogue search found that are credited to the artist asked about, alone or beside

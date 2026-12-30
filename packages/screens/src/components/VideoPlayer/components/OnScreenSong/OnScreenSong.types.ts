@@ -1,4 +1,4 @@
-import type { SongOnScreen } from '@ValenceContracts/schemas/OnScreen';
+import type { SongOnScreen } from "@ValenceContracts/schemas/OnScreen";
 
 type OnScreenSongProps = {
   song: SongOnScreen;

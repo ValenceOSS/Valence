@@ -4,11 +4,11 @@ import type {
   PodcastEpisode,
   PodcastProgress,
   PodcastShow,
-} from '@ValenceContracts/schemas/Podcast';
-import { PODCAST_GENRE_IDS } from '@ValenceContracts/schemas/PodcastGenre';
-import type { PodcastGenre } from '@ValenceContracts/schemas/PodcastGenre';
-import type { PodcastFeed } from '@ValenceServer/podcasts/readPodcastFeed';
-import type { KeptProgress, PodcastStore } from '@ValenceServer/podcasts/PodcastStore';
+} from "@ValenceContracts/schemas/Podcast";
+import { PODCAST_GENRE_IDS } from "@ValenceContracts/schemas/PodcastGenre";
+import type { PodcastGenre } from "@ValenceContracts/schemas/PodcastGenre";
+import type { PodcastFeed } from "@ValenceServer/podcasts/readPodcastFeed";
+import type { KeptProgress, PodcastStore } from "@ValenceServer/podcasts/PodcastStore";
 
 type Podcasts = {
   search: (profileId: string, term: string) => Promise<PodcastShow[]>;
@@ -33,7 +33,7 @@ type PodcastsOptions = {
   feed: (feedUrl: string) => Promise<PodcastFeed | null>;
 };
 
-const APPLE = 'itunes:';
+const APPLE = "itunes:";
 
 const NEWEST_EACH = 3;
 
@@ -169,7 +169,7 @@ const createPodcasts = ({ store, search, chart, lookup, feed }: PodcastsOptions)
           .slice(0, CONTINUING),
         newest: read
           .flatMap((episodes) => episodes.filter((one) => !one.isFinished).slice(0, NEWEST_EACH))
-          .toSorted((one, other) => (other.publishedAt ?? '').localeCompare(one.publishedAt ?? ''))
+          .toSorted((one, other) => (other.publishedAt ?? "").localeCompare(one.publishedAt ?? ""))
           .slice(0, NEWEST),
       };
     },
@@ -193,7 +193,7 @@ const createPodcasts = ({ store, search, chart, lookup, feed }: PodcastsOptions)
 
       const full = {
         ...show,
-        title: show.title === '' ? read.title : show.title,
+        title: show.title === "" ? read.title : show.title,
         author: show.author ?? read.author,
         artworkUrl: show.artworkUrl ?? read.artworkUrl,
         isFollowed: followed.has(key),

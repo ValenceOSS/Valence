@@ -1,4 +1,4 @@
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Whether any of what was asked for may be in the library already: it has been matched to something
@@ -10,7 +10,7 @@ import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 const mayBeInTheLibrary = (request: MediaRequest): boolean =>
   request.mediaId !== null ||
   [request.state, ...request.items.map((item) => item.state)].some(
-    (state) => state === 'filed' || state === 'available',
+    (state) => state === "filed" || state === "available",
   );
 
 export { mayBeInTheLibrary };

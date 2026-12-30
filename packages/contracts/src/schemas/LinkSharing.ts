@@ -1,18 +1,18 @@
-import { z } from 'zod';
-import { LibraryKindSchema } from './Library';
-import { QualityStepIdSchema } from './QualityStep';
+import { z } from "zod";
+import { LibraryKindSchema } from "./Library";
+import { QualityStepIdSchema } from "./QualityStep";
 
 const FEDERATION_ACTIONS = [
-  'libraries',
-  'activity',
-  'catalogue',
-  'media',
-  'parties',
-  'requests',
-  'subtitles',
+  "libraries",
+  "activity",
+  "catalogue",
+  "media",
+  "parties",
+  "requests",
+  "subtitles",
 ] as const;
 
-const FEDERATION_OUTCOMES = ['allowed', 'notShared', 'aboveTheAge', 'blocked', 'tooMany'] as const;
+const FEDERATION_OUTCOMES = ["allowed", "notShared", "aboveTheAge", "blocked", "tooMany"] as const;
 
 const FederationActionSchema = z.enum(FEDERATION_ACTIONS);
 
@@ -97,7 +97,7 @@ const TheirLibrariesSchema = z.object({
 const TheirLibraryChoiceSchema = z.object({ isTaken: z.boolean() });
 
 const TheirActivitySchema = z.object({
-  standing: z.enum(['shown', 'notShown', 'unreachable']),
+  standing: z.enum(["shown", "notShown", "unreachable"]),
   entries: z.array(FederationActivitySchema),
 });
 

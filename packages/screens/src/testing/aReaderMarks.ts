@@ -1,11 +1,11 @@
-import { vi } from 'vitest';
-import type { Mock } from 'vitest';
-import type { Bookmark } from '@ValenceContracts/schemas/Book';
-import type { ReaderMarks } from '@ValenceScreens/reading/ReaderMarks';
+import { vi } from "vitest";
+import type { Mock } from "vitest";
+import type { Bookmark } from "@ValenceContracts/schemas/Book";
+import type { ReaderMarks } from "@ValenceScreens/reading/ReaderMarks";
 
 type WatchedMarks = ReaderMarks & {
-  onMark: Mock<ReaderMarks['onMark']>;
-  onUnmark: Mock<ReaderMarks['onUnmark']>;
+  onMark: Mock<ReaderMarks["onMark"]>;
+  onUnmark: Mock<ReaderMarks["onUnmark"]>;
 };
 
 /**
@@ -16,9 +16,9 @@ type WatchedMarks = ReaderMarks & {
  */
 const aReaderMarks = (here: readonly Bookmark[] = []): WatchedMarks => ({
   here,
-  list: 'The bookmarks',
-  onMark: vi.fn<ReaderMarks['onMark']>(),
-  onUnmark: vi.fn<ReaderMarks['onUnmark']>(),
+  list: "The bookmarks",
+  onMark: vi.fn<ReaderMarks["onMark"]>(),
+  onUnmark: vi.fn<ReaderMarks["onUnmark"]>(),
 });
 
 export { aReaderMarks };

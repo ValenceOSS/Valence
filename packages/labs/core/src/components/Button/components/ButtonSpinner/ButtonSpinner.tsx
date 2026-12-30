@@ -1,4 +1,4 @@
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 
 type ButtonSpinnerProps = {
   label: string;
@@ -14,6 +14,6 @@ const ButtonSpinner = ({ label }: ButtonSpinnerProps) => (
     <Spinner label={label} />
   </span>
 );
-ButtonSpinner.displayName = 'ButtonSpinner';
+ButtonSpinner.displayName = "ButtonSpinner";
 
 export { ButtonSpinner };

@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { colourName } from '@ValenceClient/profiles/colourName';
-import { SWATCH } from '@ValenceMobile/components/AColourSwatches/SWATCH';
-import { SWATCH_CELL } from '@ValenceMobile/components/AColourSwatches/SWATCH_CELL';
-import { ACustomSwatch } from '@ValenceMobile/components/AColourSwatches/components/ACustomSwatch/ACustomSwatch';
-import { ASwatchRing } from '@ValenceMobile/components/AColourSwatches/components/ASwatchRing/ASwatchRing';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { paintStyleOf } from '@ValenceNative/pictures/paintStyleOf';
-import type { AColourSwatchesProps } from './AColourSwatches.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { colourName } from "@ValenceClient/profiles/colourName";
+import { SWATCH } from "@ValenceMobile/components/AColourSwatches/SWATCH";
+import { SWATCH_CELL } from "@ValenceMobile/components/AColourSwatches/SWATCH_CELL";
+import { ACustomSwatch } from "@ValenceMobile/components/AColourSwatches/components/ACustomSwatch/ACustomSwatch";
+import { ASwatchRing } from "@ValenceMobile/components/AColourSwatches/components/ASwatchRing/ASwatchRing";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { paintStyleOf } from "@ValenceNative/pictures/paintStyleOf";
+import type { AColourSwatchesProps } from "./AColourSwatches.types";
+import { t } from "@ValenceI18n/t";
 
 const CHECKS = 4;
 
@@ -18,11 +18,11 @@ const LEAST_GAP = 10;
 
 const styles = StyleSheet.create({
   check: { height: SWATCH / CHECKS, width: SWATCH / CHECKS },
-  checks: { flexDirection: 'row', flexWrap: 'wrap' },
-  divider: { alignSelf: 'center', borderRadius: 1, height: 28, marginHorizontal: 4, width: 2 },
-  row: { alignItems: 'center', gap: 10, paddingHorizontal: 2, paddingVertical: 4 },
-  wrapped: { flexDirection: 'row', flexWrap: 'wrap', paddingVertical: 4 },
-  swatch: { borderRadius: SWATCH / 2, height: SWATCH, overflow: 'hidden', width: SWATCH },
+  checks: { flexDirection: "row", flexWrap: "wrap" },
+  divider: { alignSelf: "center", borderRadius: 1, height: 28, marginHorizontal: 4, width: 2 },
+  row: { alignItems: "center", gap: 10, paddingHorizontal: 2, paddingVertical: 4 },
+  wrapped: { flexDirection: "row", flexWrap: "wrap", paddingVertical: 4 },
+  swatch: { borderRadius: SWATCH / 2, height: SWATCH, overflow: "hidden", width: SWATCH },
 });
 
 /**
@@ -68,7 +68,7 @@ const AColourSwatches = ({
       {clear === undefined ? null : (
         <Button
           tone="bare"
-          label={t('common.transparent')}
+          label={t("common.transparent")}
           isChosen={clear.isChosen}
           onPress={clear.onChoose}
         >
@@ -109,8 +109,8 @@ const AColourSwatches = ({
       ))}
       {hasCustom ? (
         <ACustomSwatch
-          label={t('screens.colourChoice.customColour')}
-          value={chosen !== '' && gradient === null && !isReady(chosen) ? value : ''}
+          label={t("screens.colourChoice.customColour")}
+          value={chosen !== "" && gradient === null && !isReady(chosen) ? value : ""}
           onChoose={onChoose}
         />
       ) : null}
@@ -137,8 +137,8 @@ const AColourSwatches = ({
             );
           })}
           <ACustomSwatch
-            label={t('screens.faceEditor.letterStudio.whereTheGradientEnds')}
-            value={gradient !== null && !isReadyGradient ? gradient.to : ''}
+            label={t("screens.faceEditor.letterStudio.whereTheGradientEnds")}
+            value={gradient !== null && !isReadyGradient ? gradient.to : ""}
             onChoose={(to) => {
               gradients.onChoose(gradient?.from ?? value, to);
             }}
@@ -169,6 +169,6 @@ const AColourSwatches = ({
   );
 };
 
-AColourSwatches.displayName = 'AColourSwatches';
+AColourSwatches.displayName = "AColourSwatches";
 
 export { AColourSwatches };

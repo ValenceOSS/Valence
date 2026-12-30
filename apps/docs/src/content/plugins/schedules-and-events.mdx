@@ -51,7 +51,7 @@ List the topics you want in the manifest's `events`, and give one `events` handl
 ```ts
 definePlugin({
   events: async (event, { valence }) => {
-    if (event.topic === 'playback.finished' && event.profileId !== null && event.mediaId !== null) {
+    if (event.topic === "playback.finished" && event.profileId !== null && event.mediaId !== null) {
       await sendProgress(valence, event.profileId, event.mediaId);
     }
   },
@@ -140,21 +140,21 @@ A job is a piece of work queued with Valence, which runs it in the background, o
 definePlugin({
   pages: {
     import: {
-      render: () => ({ kind: 'page', blocks: [] }),
+      render: () => ({ kind: "page", blocks: [] }),
       act: async ({ valence }) => {
-        await valence.jobs.enqueue('import-page', 1, { key: 'import' });
+        await valence.jobs.enqueue("import-page", 1, { key: "import" });
       },
     },
   },
   jobs: {
-    'import-page': async ({ valence, job }, payload) => {
+    "import-page": async ({ valence, job }, payload) => {
       const page = Number(payload);
       const more = await importPage(valence, job.profileId, page);
 
       await valence.jobs.progress(page, more ? page + 1 : page);
 
       if (more) {
-        await valence.jobs.enqueue('import-page', page + 1);
+        await valence.jobs.enqueue("import-page", page + 1);
       }
     },
   },

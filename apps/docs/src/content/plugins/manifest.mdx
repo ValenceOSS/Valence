@@ -174,13 +174,13 @@ Some rules involve more than one field. Valence refuses a manifest that breaks a
 The schema is the contract, so you can check a manifest the same way Valence does.
 
 ```ts
-import { PluginManifestSchema } from '@ValenceSDK/manifest/PluginManifestSchema';
+import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
 
 const checked = PluginManifestSchema.safeParse(JSON.parse(text));
 
 if (!checked.success) {
   for (const issue of checked.error.issues) {
-    console.log(issue.path.join('.'), issue.message);
+    console.log(issue.path.join("."), issue.message);
   }
 }
 ```

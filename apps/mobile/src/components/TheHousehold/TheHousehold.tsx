@@ -1,26 +1,26 @@
-import { startTransition, useEffect, useRef, useState } from 'react';
-import { useQueryClient, useQuery } from '@tanstack/react-query';
-import { StyleSheet, View } from 'react-native';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { AskForThePassword } from '@ValenceMobile/components/AskForThePassword/AskForThePassword';
-import { SignedIn } from '@ValenceMobile/components/SignedIn/SignedIn';
-import { TheWayIn } from '@ValenceMobile/components/TheWayIn/TheWayIn';
-import { TheDownloads } from '@ValenceMobile/components/TheDownloads/TheDownloads';
-import { TheListeningPlayer } from '@ValenceMobile/components/TheListeningPlayer/TheListeningPlayer';
-import { TheMusicPlayer } from '@ValenceMobile/components/TheMusicPlayer/TheMusicPlayer';
-import { Watching } from '@ValenceMobile/components/Watching/Watching';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { TheServerIsAway } from '@ValenceMobile/components/TheServerIsAway/TheServerIsAway';
-import { useTheServer } from '@ValenceMobile/hooks/useTheServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheHouseholdProps } from './TheHousehold.types';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import { THE_CARRIED } from '@ValenceMobile/carrying/THE_CARRIED';
-import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
-import { faceTag } from '@ValenceMobile/carrying/faceTag';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { AWayInLights } from '@ValenceMobile/components/AWayInLights/AWayInLights';
+import { startTransition, useEffect, useRef, useState } from "react";
+import { useQueryClient, useQuery } from "@tanstack/react-query";
+import { StyleSheet, View } from "react-native";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { AskForThePassword } from "@ValenceMobile/components/AskForThePassword/AskForThePassword";
+import { SignedIn } from "@ValenceMobile/components/SignedIn/SignedIn";
+import { TheWayIn } from "@ValenceMobile/components/TheWayIn/TheWayIn";
+import { TheDownloads } from "@ValenceMobile/components/TheDownloads/TheDownloads";
+import { TheListeningPlayer } from "@ValenceMobile/components/TheListeningPlayer/TheListeningPlayer";
+import { TheMusicPlayer } from "@ValenceMobile/components/TheMusicPlayer/TheMusicPlayer";
+import { Watching } from "@ValenceMobile/components/Watching/Watching";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { TheServerIsAway } from "@ValenceMobile/components/TheServerIsAway/TheServerIsAway";
+import { useTheServer } from "@ValenceMobile/hooks/useTheServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheHouseholdProps } from "./TheHousehold.types";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
+import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
+import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
+import { faceTag } from "@ValenceMobile/carrying/faceTag";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { AWayInLights } from "@ValenceMobile/components/AWayInLights/AWayInLights";
 
 const styles = StyleSheet.create({
   whole: { flex: 1 },
@@ -64,15 +64,15 @@ const TheHousehold = ({ onElsewhere }: TheHouseholdProps) => {
   const [wallAt, setWallAt] = useState(0);
   const [isOffline, setIsOffline] = useState(false);
   const [watchingHeld, setWatchingHeld] = useState<HeldFile | null>(null);
-  const [hearingHeld, setHearingHeld] = useState<'music' | 'book' | null>(null);
+  const [hearingHeld, setHearingHeld] = useState<"music" | "book" | null>(null);
   const isSignedIn = session.data !== null && session.data !== undefined;
   const wasSignedIn = useRef(isSignedIn);
 
-  const { isAway } = useTheServer(isSignedIn ? 'besideTheSocket' : 'here');
+  const { isAway } = useTheServer(isSignedIn ? "besideTheSocket" : "here");
 
   useEffect(() => {
     if (wasSignedIn.current && !isSignedIn) {
-      answers.removeQueries({ type: 'inactive' });
+      answers.removeQueries({ type: "inactive" });
       setCameInAs(null);
     }
 
@@ -122,7 +122,7 @@ const TheHousehold = ({ onElsewhere }: TheHouseholdProps) => {
     );
   }
 
-  if (isOffline && hearingHeld === 'book') {
+  if (isOffline && hearingHeld === "book") {
     return (
       <TheListeningPlayer
         onBack={() => {
@@ -132,7 +132,7 @@ const TheHousehold = ({ onElsewhere }: TheHouseholdProps) => {
     );
   }
 
-  if (isOffline && hearingHeld === 'music') {
+  if (isOffline && hearingHeld === "music") {
     return (
       <TheMusicPlayer
         onArtist={() => {}}
@@ -203,6 +203,6 @@ const TheHousehold = ({ onElsewhere }: TheHouseholdProps) => {
   );
 };
 
-TheHousehold.displayName = 'TheHousehold';
+TheHousehold.displayName = "TheHousehold";
 
 export { TheHousehold };

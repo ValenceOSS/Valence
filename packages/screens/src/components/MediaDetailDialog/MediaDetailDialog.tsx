@@ -1,12 +1,12 @@
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { showIdOf } from '@ValenceClient/library/showIdOf';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
-import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { titleLogoUrl } from '@ValenceClient/library/titleLogoUrl';
-import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { showIdOf } from "@ValenceClient/library/showIdOf";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { useHrefOf } from "@ValenceScreens/navigation/useHrefOf";
+import { NOTHING_OPEN } from "@ValenceScreens/navigation/NOTHING_OPEN";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { titleLogoUrl } from "@ValenceClient/library/titleLogoUrl";
+import { TitleLogo } from "@ValenceScreens/components/TitleLogo/TitleLogo";
 import {
   CircleCheck as CircleCheckIcon,
   Download as DownloadIcon,
@@ -20,83 +20,83 @@ import {
   UserCheck as UserCheckIcon,
   Users as UsersIcon,
   X as XIcon,
-} from '@keyline-icons/react';
+} from "@keyline-icons/react";
 import {
   CircleCheck as CircleCheckFilledIcon,
   Heart as HeartFilledIcon,
   Play as PlayFilledIcon,
-} from '@keyline-icons/react/fill';
-import { useEffect, useRef, useState } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { AvatarGroup } from '@ValenceLabs/core/components/AvatarGroup/AvatarGroup';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonContainer } from '@ValenceLabs/core/components/ButtonContainer/ButtonContainer';
-import { ButtonSplit } from '@ValenceLabs/core/components/ButtonSplit/ButtonSplit';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { EmbeddedVideo } from '@ValenceLabs/core/components/EmbeddedVideo/EmbeddedVideo';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { MediaTile } from '@ValenceLabs/core/components/MediaTile/MediaTile';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
-import { describePicture } from '@ValenceClient/library/describePicture';
-import { useFilmCopies } from '@ValenceScreens/library/useFilmCopies';
-import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
-import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
-import { downloadQueries } from '@ValenceClient/query/downloadQueries';
-import { DownloadDialog } from '@ValenceScreens/components/DownloadDialog/DownloadDialog';
-import { useHasScrolledPast } from '@ValenceLabs/core/functions/useHasScrolledPast';
-import { ScrolledTitle } from '@ValenceScreens/components/ScrolledTitle/ScrolledTitle';
-import { PlayWithRestart } from '@ValenceScreens/components/PlayWithRestart/PlayWithRestart';
-import { ArtworkCloseButton } from '@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton';
-import { TintedGround } from '@ValenceScreens/components/TintedGround/TintedGround';
-import { useArtworkTint } from '@ValenceScreens/library/useArtworkTint';
-import { ArtworkBackButton } from '@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton';
-import { TitleHero } from '@ValenceScreens/components/TitleHero/TitleHero';
-import { RoundActions } from '@ValenceScreens/components/RoundActions/RoundActions';
-import type { RoundAction } from '@ValenceScreens/components/RoundActions/RoundActions.types';
-import { DialogArrival } from '@ValenceScreens/components/DialogArrival/DialogArrival';
-import { DialogSections } from '@ValenceScreens/components/DialogSections/DialogSections';
-import { DialogHeadline } from '@ValenceScreens/components/DialogHeadline/DialogHeadline';
-import { DialogHeadlinePart } from '@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart';
-import { editionOptionsOf } from '@ValenceClient/library/editionOptionsOf';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { useQuery } from '@tanstack/react-query';
-import { useHeldWhileLeaving } from '@ValenceClient/shell/useHeldWhileLeaving';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { MediaPreview } from '@ValenceScreens/components/MediaPreview/MediaPreview';
-import { MediaFacts } from '@ValenceScreens/components/MediaFacts/MediaFacts';
-import { TitleBadges } from '@ValenceScreens/components/TitleBadges/TitleBadges';
-import { PluginPanels } from '@ValenceScreens/components/PluginPanels/PluginPanels';
-import { scrollToTopOf } from '@ValenceScreens/navigation/scrollToTopOf';
-import { TitleDetails } from '@ValenceScreens/components/TitleDetails/TitleDetails';
-import { RatingPanel } from '@ValenceScreens/components/RatingPanel/RatingPanel';
-import { catalogueTrailerUrl } from '@ValenceScreens/library/catalogueTrailerUrl';
-import { CastGrid } from '@ValenceScreens/components/CastGrid/CastGrid';
-import { EXTRA_KIND_LABELS } from '@ValenceContracts/schemas/Library';
-import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
-import { SeasonMate } from '@ValenceScreens/components/SeasonMate/SeasonMate';
-import { PartOfCollections } from '@ValenceScreens/components/PartOfCollections/PartOfCollections';
-import { AddToCollectionDialog } from '@ValenceScreens/components/AddToCollectionDialog/AddToCollectionDialog';
-import { subjectOfMedia } from '@ValenceClient/collections/subjectOfMedia';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { usePreferredCopy } from '@ValenceClient/linking/usePreferredCopy';
-import { whichCopyToPlay } from '@ValenceClient/linking/whichCopyToPlay';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { MediaDetailDialogProps } from './MediaDetailDialog.types';
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { toListMessage } from '@ValenceI18n/toListMessage';
-import { LikeThisShelf } from '@ValenceScreens/components/LikeThisShelf/LikeThisShelf';
+} from "@keyline-icons/react/fill";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { AvatarGroup } from "@ValenceLabs/core/components/AvatarGroup/AvatarGroup";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonContainer } from "@ValenceLabs/core/components/ButtonContainer/ButtonContainer";
+import { ButtonSplit } from "@ValenceLabs/core/components/ButtonSplit/ButtonSplit";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { EmbeddedVideo } from "@ValenceLabs/core/components/EmbeddedVideo/EmbeddedVideo";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { MediaTile } from "@ValenceLabs/core/components/MediaTile/MediaTile";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { describePicture } from "@ValenceClient/library/describePicture";
+import { useFilmCopies } from "@ValenceScreens/library/useFilmCopies";
+import { useCardOrigin } from "@ValenceScreens/linking/useCardOrigin";
+import { canKeepFiles } from "@ValenceClient/downloads/canKeepFiles";
+import { downloadQueries } from "@ValenceClient/query/downloadQueries";
+import { DownloadDialog } from "@ValenceScreens/components/DownloadDialog/DownloadDialog";
+import { useHasScrolledPast } from "@ValenceLabs/core/functions/useHasScrolledPast";
+import { ScrolledTitle } from "@ValenceScreens/components/ScrolledTitle/ScrolledTitle";
+import { PlayWithRestart } from "@ValenceScreens/components/PlayWithRestart/PlayWithRestart";
+import { ArtworkCloseButton } from "@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton";
+import { TintedGround } from "@ValenceScreens/components/TintedGround/TintedGround";
+import { useArtworkTint } from "@ValenceScreens/library/useArtworkTint";
+import { ArtworkBackButton } from "@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton";
+import { TitleHero } from "@ValenceScreens/components/TitleHero/TitleHero";
+import { RoundActions } from "@ValenceScreens/components/RoundActions/RoundActions";
+import type { RoundAction } from "@ValenceScreens/components/RoundActions/RoundActions.types";
+import { DialogArrival } from "@ValenceScreens/components/DialogArrival/DialogArrival";
+import { DialogSections } from "@ValenceScreens/components/DialogSections/DialogSections";
+import { DialogHeadline } from "@ValenceScreens/components/DialogHeadline/DialogHeadline";
+import { DialogHeadlinePart } from "@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart";
+import { editionOptionsOf } from "@ValenceClient/library/editionOptionsOf";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { useQuery } from "@tanstack/react-query";
+import { useHeldWhileLeaving } from "@ValenceClient/shell/useHeldWhileLeaving";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { MediaPreview } from "@ValenceScreens/components/MediaPreview/MediaPreview";
+import { MediaFacts } from "@ValenceScreens/components/MediaFacts/MediaFacts";
+import { TitleBadges } from "@ValenceScreens/components/TitleBadges/TitleBadges";
+import { PluginPanels } from "@ValenceScreens/components/PluginPanels/PluginPanels";
+import { scrollToTopOf } from "@ValenceScreens/navigation/scrollToTopOf";
+import { TitleDetails } from "@ValenceScreens/components/TitleDetails/TitleDetails";
+import { RatingPanel } from "@ValenceScreens/components/RatingPanel/RatingPanel";
+import { catalogueTrailerUrl } from "@ValenceScreens/library/catalogueTrailerUrl";
+import { CastGrid } from "@ValenceScreens/components/CastGrid/CastGrid";
+import { EXTRA_KIND_LABELS } from "@ValenceContracts/schemas/Library";
+import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
+import { SeasonMate } from "@ValenceScreens/components/SeasonMate/SeasonMate";
+import { PartOfCollections } from "@ValenceScreens/components/PartOfCollections/PartOfCollections";
+import { AddToCollectionDialog } from "@ValenceScreens/components/AddToCollectionDialog/AddToCollectionDialog";
+import { subjectOfMedia } from "@ValenceClient/collections/subjectOfMedia";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { usePreferredCopy } from "@ValenceClient/linking/usePreferredCopy";
+import { whichCopyToPlay } from "@ValenceClient/linking/whichCopyToPlay";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { MediaDetailDialogProps } from "./MediaDetailDialog.types";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { toListMessage } from "@ValenceI18n/toListMessage";
+import { LikeThisShelf } from "@ValenceScreens/components/LikeThisShelf/LikeThisShelf";
 
 const CAST_PLACEHOLDERS = 5;
 
-const LOGO_BOX = 'max-h-[20svh] w-auto max-w-[min(70vw,30rem)] object-contain object-left';
+const LOGO_BOX = "max-h-[20svh] w-auto max-w-[min(70vw,30rem)] object-contain object-left";
 
 /**
  * Everything known about one item, for deciding whether to watch it: what it is about, who is in it,
@@ -171,7 +171,7 @@ const MediaDetailDialog = ({
 
   const tint = useArtworkTint(
     media !== null && media.hasBackdrop
-      ? artworkUrl(media.id, 'backdrop', { size: 'small' })
+      ? artworkUrl(media.id, "backdrop", { size: "small" })
       : null,
   );
 
@@ -199,7 +199,7 @@ const MediaDetailDialog = ({
     };
   }, [media, prefersReducedMotion]);
 
-  const siblingKey = siblings.map((sibling) => sibling.id).join(',');
+  const siblingKey = siblings.map((sibling) => sibling.id).join(",");
   const shown = media ?? lastShown;
   const isAFilm =
     shown !== null &&
@@ -209,22 +209,22 @@ const MediaDetailDialog = ({
   const isLettered = shown?.hasLogo === true && unlettered !== shown.id;
 
   const preparing = (prepared.data ?? []).find(
-    (one) => one.mediaId === shown?.id && one.state !== 'ready' && one.state !== 'failed',
+    (one) => one.mediaId === shown?.id && one.state !== "ready" && one.state !== "failed",
   );
 
   const percent = `${Math.round((preparing?.progress ?? 0) * 100).toString()}%`;
   const shownResume = useHeldWhileLeaving(resumeSeconds, media !== null);
   const shownSiblings = useHeldWhileLeaving(siblings, media !== null, siblingKey);
   const originOf = useOriginOf();
-  const extras = (detail?.extras ?? []).filter((one) => !isKids || one.extraKind !== 'trailer');
-  const trailer = extras.find((one) => one.extraKind === 'trailer') ?? null;
+  const extras = (detail?.extras ?? []).filter((one) => !isKids || one.extraKind !== "trailer");
+  const trailer = extras.find((one) => one.extraKind === "trailer") ?? null;
   const trailerKey = trailer === null ? (detail?.trailerKey ?? null) : null;
   const hasTrailer = !isKids && (trailer !== null || trailerKey !== null);
   const versions = detail?.versions ?? [];
   const filmCopies = useFilmCopies(media === null ? null : shown);
   const cardOrigin = useCardOrigin();
-  const [firstServer = '', ...otherServers] = filmCopies.map(
-    (copy) => copy.server ?? t('common.thisServer'),
+  const [firstServer = "", ...otherServers] = filmCopies.map(
+    (copy) => copy.server ?? t("common.thisServer"),
   );
   const preferred = usePreferredCopy(shown, versions);
 
@@ -250,10 +250,10 @@ const MediaDetailDialog = ({
     ...editionOptionsOf(shown, detail?.versionLabel ?? null, versions),
     ...otherCopies.map((copy) => ({
       id: copy.media.id,
-      label: copy.server ?? t('common.thisServer'),
+      label: copy.server ?? t("common.thisServer"),
       detail: [describePicture(copy.media), formatDuration(copy.media.durationSeconds)]
         .filter((part) => part !== null)
-        .join(' · '),
+        .join(" · "),
     })),
   ];
 
@@ -283,31 +283,31 @@ const MediaDetailDialog = ({
   const genres = metadata?.genres ?? [];
   const cast = isKids ? [] : (metadata?.cast ?? []);
   const overview =
-    typeof metadata?.overview === 'string' && metadata.overview !== '' ? metadata.overview : null;
+    typeof metadata?.overview === "string" && metadata.overview !== "" ? metadata.overview : null;
 
   const fromSays =
     filmCopies.length > 1
-      ? t('common.fromName', {
+      ? t("common.fromName", {
           name: translateMessage(toListMessage([firstServer, ...otherServers])),
         })
       : origin === null
-        ? t('common.alsoOnNames', { names: alsoOn.join(', ') })
-        : t('common.fromName', { name: origin.name });
+        ? t("common.alsoOnNames", { names: alsoOn.join(", ") })
+        : t("common.fromName", { name: origin.name });
   const resumes =
     chosenCopy === null && (chosenVersion === null || isTheSameTitle) ? shownResume : undefined;
   const startsFrom = resumes ?? 0;
   const playSays =
     resumes !== undefined
-      ? t('screens.mediaDetailDialog.resumeFromShownResume', {
+      ? t("screens.mediaDetailDialog.resumeFromShownResume", {
           shownResume: formatDuration(resumes),
         })
       : chosenCopy !== null && chosenCopy.server !== null
-        ? t('common.playName', { name: chosenCopy.server })
+        ? t("common.playName", { name: chosenCopy.server })
         : chosenVersion === null
-          ? t('common.play')
+          ? t("common.play")
           : chosenVersion.versionLabel === null || chosenVersion.versionLabel === undefined
-            ? t('screens.mediaDetailDialog.playThisEdition')
-            : t('common.playName', { name: chosenVersion.versionLabel });
+            ? t("screens.mediaDetailDialog.playThisEdition")
+            : t("common.playName", { name: chosenVersion.versionLabel });
 
   const watchedShare =
     resumes === undefined || shown.durationSeconds <= 0 ? null : resumes / shown.durationSeconds;
@@ -338,8 +338,8 @@ const MediaDetailDialog = ({
             <ButtonSplit
               label={
                 otherCopies.length > 0
-                  ? t('common.playFrom')
-                  : t('screens.mediaDetailDialog.whichEditionToPlay')
+                  ? t("common.playFrom")
+                  : t("screens.mediaDetailDialog.whichEditionToPlay")
               }
             >
               <DropdownRadioGroup
@@ -350,7 +350,7 @@ const MediaDetailDialog = ({
               >
                 {choices.map((choice) => (
                   <DropdownRadioItem key={choice.id} value={choice.id} closeOnClick>
-                    {choice.detail === '' ? choice.label : `${choice.label} · ${choice.detail}`}
+                    {choice.detail === "" ? choice.label : `${choice.label} · ${choice.detail}`}
                   </DropdownRadioItem>
                 ))}
               </DropdownRadioGroup>
@@ -379,8 +379,8 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'favourite',
-            label: isKept ? t('screens.bookDialog.stopKeeping') : t('screens.bookDialog.keep'),
+            id: "favourite",
+            label: isKept ? t("screens.bookDialog.stopKeeping") : t("screens.bookDialog.keep"),
             isChosen: isKept,
             icon: isKept ? HeartFilledIcon : HeartIcon,
             onChoose: () => {
@@ -392,8 +392,8 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'watched',
-            label: isWatched ? t('common.markAsUnwatched') : t('common.markAsWatched'),
+            id: "watched",
+            label: isWatched ? t("common.markAsUnwatched") : t("common.markAsWatched"),
             isChosen: isWatched,
             icon: isWatched ? CircleCheckFilledIcon : CircleCheckIcon,
             onChoose: () => {
@@ -404,11 +404,11 @@ const MediaDetailDialog = ({
     ...(mayKeepFiles
       ? [
           {
-            id: 'download',
+            id: "download",
             label:
               preparing === undefined
-                ? t('common.download')
-                : t('screens.mediaDetailDialog.preparingPercent', { percent }),
+                ? t("common.download")
+                : t("screens.mediaDetailDialog.preparingPercent", { percent }),
             icon: DownloadIcon,
             isBusy: preparing !== undefined,
             onChoose: () => {
@@ -421,8 +421,8 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'share',
-            label: t('common.share'),
+            id: "share",
+            label: t("common.share"),
             icon: ShareIcon,
             onChoose: () => {
               onShare(shown);
@@ -433,8 +433,8 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'play-on',
-            label: t('common.playOnTV'),
+            id: "play-on",
+            label: t("common.playOnTV"),
             icon: TvIcon,
             onChoose: () => {
               onPlayOn(chosen, startsFrom);
@@ -445,8 +445,8 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'trailer',
-            label: t('common.watchTheTrailer'),
+            id: "trailer",
+            label: t("common.watchTheTrailer"),
             icon: SquarePlayIcon,
             onChoose: () => {
               if (trailer === null) {
@@ -463,19 +463,19 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'party',
-            label: t('screens.mediaDetailDialog.watchTogether'),
+            id: "party",
+            label: t("screens.mediaDetailDialog.watchTogether"),
             icon: UsersIcon,
             onChoose: () => {
               onStartParty(shown);
             },
           },
         ]),
-    ...(may('library.edit')
+    ...(may("library.edit")
       ? [
           {
-            id: 'collection',
-            label: t('common.addToACollection'),
+            id: "collection",
+            label: t("common.addToACollection"),
             icon: LayersIcon,
             onChoose: () => {
               setIsCollecting(true);
@@ -487,8 +487,8 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'decide',
-            label: t('common.whoMayWatchThis'),
+            id: "decide",
+            label: t("common.whoMayWatchThis"),
             icon: UserCheckIcon,
             onChoose: () => {
               onDecideForSomebody(shown);
@@ -499,8 +499,8 @@ const MediaDetailDialog = ({
       ? []
       : [
           {
-            id: 'hide',
-            label: t('screens.mediaDetailDialog.hideThis'),
+            id: "hide",
+            label: t("screens.mediaDetailDialog.hideThis"),
             icon: EyeOffIcon,
             onChoose: () => {
               onHide(shown);
@@ -525,7 +525,7 @@ const MediaDetailDialog = ({
       <DialogContent>
         <ScrolledTitle
           title={shown.title}
-          artwork={shown.hasPoster ? artworkUrl(shown.id, 'poster', { size: 'small' }) : null}
+          artwork={shown.hasPoster ? artworkUrl(shown.id, "poster", { size: "small" }) : null}
           detail={
             <>
               <MediaFacts media={shown} hasRuntime size="xs" tone="muted" />
@@ -539,7 +539,7 @@ const MediaDetailDialog = ({
             variant="primary"
             size="sm"
             icon={XIcon}
-            label={t('common.close')}
+            label={t("common.close")}
             onClick={onClose}
           />
         </ScrolledTitle>
@@ -551,7 +551,7 @@ const MediaDetailDialog = ({
               preview={
                 <MediaPreview
                   mediaId={shown.id}
-                  backdropUrl={shown.hasBackdrop ? artworkUrl(shown.id, 'backdrop') : null}
+                  backdropUrl={shown.hasBackdrop ? artworkUrl(shown.id, "backdrop") : null}
                   durationSeconds={shown.durationSeconds}
                   hasSound
                   controlsAtTop
@@ -562,8 +562,8 @@ const MediaDetailDialog = ({
                       <ArtworkBackButton
                         label={
                           backLabel === undefined
-                            ? t('common.back')
-                            : t('common.backToName', { name: backLabel })
+                            ? t("common.back")
+                            : t("common.backToName", { name: backLabel })
                         }
                         onBack={onBack}
                       />
@@ -581,8 +581,8 @@ const MediaDetailDialog = ({
                   isTitle
                   className={
                     isLettered
-                      ? 'flex'
-                      : 'max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim'
+                      ? "flex"
+                      : "max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim"
                   }
                 >
                   {isLettered ? (
@@ -603,7 +603,7 @@ const MediaDetailDialog = ({
                   <div className="w-full md:w-[24rem]">{play}</div>
 
                   <RoundActions
-                    label={t('screens.mediaDetailDialog.moreToDoWithThis')}
+                    label={t("screens.mediaDetailDialog.moreToDoWithThis")}
                     actions={actions}
                     className="md:ms-auto"
                   />
@@ -615,7 +615,7 @@ const MediaDetailDialog = ({
 
             <DialogHeadline className="grid gap-x-12 gap-y-5 px-1 pt-2 sm:px-2 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
               <div className="flex min-w-0 flex-col gap-4">
-                {(shown.seriesTitle ?? '').trim() === '' ||
+                {(shown.seriesTitle ?? "").trim() === "" ||
                 showIdOf(shown) === null ||
                 onOpenShow === undefined ? null : (
                   <DialogHeadlinePart as="span" className="-mb-3">
@@ -631,7 +631,7 @@ const MediaDetailDialog = ({
                       </Button>
                     ) : (
                       <Link
-                        href={hrefOf({ ...NOTHING_OPEN, show: showIdOf(shown) ?? '' })}
+                        href={hrefOf({ ...NOTHING_OPEN, show: showIdOf(shown) ?? "" })}
                         look="bare"
                         onNavigate={() => {
                           onOpenShow(shown);
@@ -667,7 +667,7 @@ const MediaDetailDialog = ({
                   ) : overview === null ? (
                     <p className="flex items-center gap-2 text-sm text-text-muted">
                       <Icon of={InfoIcon} size={16} />
-                      {t('screens.mediaDetailDialog.noSynopsisYetConfigureAMetadata')}
+                      {t("screens.mediaDetailDialog.noSynopsisYetConfigureAMetadata")}
                     </p>
                   ) : (
                     <p className="max-w-[65ch] text-base leading-relaxed text-text">{overview}</p>
@@ -678,20 +678,20 @@ const MediaDetailDialog = ({
               <DialogHeadlinePart className="flex flex-col gap-3 text-sm leading-relaxed">
                 {cast.length === 0 ? null : (
                   <p>
-                    <span className="text-text-muted">{t('common.cast')}: </span>
+                    <span className="text-text-muted">{t("common.cast")}: </span>
                     <span className="text-text">
                       {cast
                         .slice(0, 3)
                         .map((member) => member.name)
-                        .join(', ')}
+                        .join(", ")}
                     </span>
                   </p>
                 )}
 
                 {genres.length === 0 ? null : (
                   <p>
-                    <span className="text-text-muted">{t('common.genres')}: </span>
-                    <span className="text-text">{genres.join(', ')}</span>
+                    <span className="text-text-muted">{t("common.genres")}: </span>
+                    <span className="text-text">{genres.join(", ")}</span>
                   </p>
                 )}
 
@@ -732,13 +732,13 @@ const MediaDetailDialog = ({
               {origin === null || origin.isReachable ? null : (
                 <Alert
                   tone="warning"
-                  title={t('common.nameCannotBeReachedRightNow', { name: origin.name })}
+                  title={t("common.nameCannotBeReachedRightNow", { name: origin.name })}
                 />
               )}
 
               {media !== null && asked.isError ? (
                 <ErrorState
-                  title={t('screens.mediaDetailDialog.theRestOfThisCouldNotBeRead')}
+                  title={t("screens.mediaDetailDialog.theRestOfThisCouldNotBeRead")}
                   size="compact"
                   tryingAgain={asked.isFetching}
                   onTryAgain={() => {
@@ -764,7 +764,7 @@ const MediaDetailDialog = ({
 
               {isKids ? null : (
                 <DialogSection
-                  {...(isLoading || cast.length === 0 ? { heading: t('common.cast') } : {})}
+                  {...(isLoading || cast.length === 0 ? { heading: t("common.cast") } : {})}
                 >
                   {isLoading ? (
                     <>
@@ -780,7 +780,7 @@ const MediaDetailDialog = ({
                     <>
                       <p className="flex items-center gap-2 text-sm text-text-muted">
                         <Icon of={InfoIcon} size={16} />
-                        {t('screens.mediaDetailDialog.nobodyIsCreditedYetAMetadata')}
+                        {t("screens.mediaDetailDialog.nobodyIsCreditedYetAMetadata")}
                       </p>
                     </>
                   ) : (
@@ -793,7 +793,7 @@ const MediaDetailDialog = ({
               )}
 
               {extras.length === 0 ? null : (
-                <Rail title={t('common.extras')} cards="wide">
+                <Rail title={t("common.extras")} cards="wide">
                   {extras.map((extra) => (
                     <MediaTile
                       key={extra.id}
@@ -804,11 +804,11 @@ const MediaDetailDialog = ({
                       {...(extra.extraKind === null || extra.extraKind === undefined
                         ? {}
                         : {
-                            badges: [{ label: EXTRA_KIND_LABELS[extra.extraKind], tone: 'quiet' }],
+                            badges: [{ label: EXTRA_KIND_LABELS[extra.extraKind], tone: "quiet" }],
                           })}
                       picture={
                         extra.hasBackdrop
-                          ? artworkUrl(extra.id, 'backdrop', { size: 'medium' })
+                          ? artworkUrl(extra.id, "backdrop", { size: "medium" })
                           : null
                       }
                       onPress={() => {
@@ -824,8 +824,8 @@ const MediaDetailDialog = ({
                   <Rail
                     title={
                       season === null
-                        ? t('screens.mediaDetailDialog.moreFromThisSeries')
-                        : t('screens.mediaDetailDialog.moreFromSeasonSeason', {
+                        ? t("screens.mediaDetailDialog.moreFromThisSeries")
+                        : t("screens.mediaDetailDialog.moreFromSeasonSeason", {
                             season: season.toString(),
                           })
                     }
@@ -851,7 +851,7 @@ const MediaDetailDialog = ({
               (shown.extraKind ?? null) !== null ? null : (
                 <LikeThisShelf
                   mediaId={shown.id}
-                  kind={isAFilm ? 'film' : 'series'}
+                  kind={isAFilm ? "film" : "series"}
                   externalId={shown.externalId}
                   {...(onAsk === undefined ? {} : { onAsk })}
                   onPlay={onPlay}
@@ -872,7 +872,7 @@ const MediaDetailDialog = ({
       />
 
       <Dialog
-        label={t('common.titleTheTrailer', { title: shown.title })}
+        label={t("common.titleTheTrailer", { title: shown.title })}
         open={isWatchingTrailer && trailerKey !== null}
         className="sm:w-[min(64rem,94vw)]"
         onOpenChange={(open) => {
@@ -884,7 +884,7 @@ const MediaDetailDialog = ({
         <DialogContent>
           {trailerKey === null ? null : (
             <EmbeddedVideo
-              label={t('common.titleTheTrailer', { title: shown.title })}
+              label={t("common.titleTheTrailer", { title: shown.title })}
               src={catalogueTrailerUrl(trailerKey)}
             />
           )}
@@ -902,6 +902,6 @@ const MediaDetailDialog = ({
   );
 };
 
-MediaDetailDialog.displayName = 'MediaDetailDialog';
+MediaDetailDialog.displayName = "MediaDetailDialog";
 
 export { MediaDetailDialog };

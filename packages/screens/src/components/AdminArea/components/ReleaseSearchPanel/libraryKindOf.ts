@@ -1,18 +1,18 @@
-import type { IndexerSearchMode, Release } from '@ValenceContracts/schemas/Indexer';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import type { IndexerSearchMode, Release } from "@ValenceContracts/schemas/Indexer";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 const BY_MODE: Readonly<Partial<Record<IndexerSearchMode, LibraryKind>>> = {
-  movie: 'movies',
-  tv: 'shows',
-  music: 'music',
-  book: 'books',
+  movie: "movies",
+  tv: "shows",
+  music: "music",
+  book: "books",
 };
 
 const BY_CATEGORY: Readonly<Record<number, LibraryKind>> = {
-  2: 'movies',
-  3: 'music',
-  5: 'shows',
-  7: 'books',
+  2: "movies",
+  3: "music",
+  5: "shows",
+  7: "books",
 };
 
 /**

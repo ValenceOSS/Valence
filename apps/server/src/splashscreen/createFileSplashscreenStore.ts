@@ -1,8 +1,8 @@
-import { createFilePictureStore } from '@ValenceServer/pictures/createFilePictureStore';
-import { SPLASHSCREEN_LIMITS } from './SplashscreenStore';
-import { splashscreenAddress } from './splashscreenAddress';
-import type { SettingsStore } from '@ValenceServer/settings/ServerSettings';
-import type { SplashscreenStore } from './SplashscreenStore';
+import { createFilePictureStore } from "@ValenceServer/pictures/createFilePictureStore";
+import { SPLASHSCREEN_LIMITS } from "./SplashscreenStore";
+import { splashscreenAddress } from "./splashscreenAddress";
+import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
+import type { SplashscreenStore } from "./SplashscreenStore";
 
 /**
  * The picture behind the way in, kept as a file beside the profile pictures and named in the
@@ -22,7 +22,7 @@ const createFileSplashscreenStore = (
     keep: async (file) => {
       await settings.write({ splashscreenFile: file });
     },
-    prefix: 'splashscreen',
+    prefix: "splashscreen",
     address: splashscreenAddress,
     limits: SPLASHSCREEN_LIMITS,
   });

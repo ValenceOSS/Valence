@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Outlet,
   RouterProvider,
@@ -6,8 +6,8 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
-} from '@tanstack/react-router';
-import type { RoutedAtProps } from './RoutedAt.types';
+} from "@tanstack/react-router";
+import type { RoutedAtProps } from "./RoutedAt.types";
 
 /**
  * One of the app's own pages at one of its addresses, whatever the landing's own address is, so a
@@ -33,6 +33,6 @@ const RoutedAt = ({ path, at, Page }: RoutedAtProps) => {
   return <RouterProvider router={router} />;
 };
 
-RoutedAt.displayName = 'RoutedAt';
+RoutedAt.displayName = "RoutedAt";
 
 export { RoutedAt };

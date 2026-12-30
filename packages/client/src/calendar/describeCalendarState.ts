@@ -1,8 +1,8 @@
-import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
-import { t } from '@ValenceI18n/t';
-import type { CalendarState } from '@ValenceContracts/schemas/ReleaseCalendar';
-import type { StateBadge } from '@ValenceClient/status/StateBadge';
-import { REQUEST_STATE_NAMES } from '@ValenceContracts/constants/REQUEST_STATE_NAMES';
+import { STATUS_LOOK } from "@ValenceClient/status/STATUS_LOOK";
+import { t } from "@ValenceI18n/t";
+import type { CalendarState } from "@ValenceContracts/schemas/ReleaseCalendar";
+import type { StateBadge } from "@ValenceClient/status/StateBadge";
+import { REQUEST_STATE_NAMES } from "@ValenceContracts/constants/REQUEST_STATE_NAMES";
 
 /**
  * Says where something on the release calendar has got to, in the looks the rest of the app uses
@@ -13,19 +13,19 @@ import { REQUEST_STATE_NAMES } from '@ValenceContracts/constants/REQUEST_STATE_N
  */
 const describeCalendarState = (state: CalendarState): StateBadge => {
   switch (state) {
-    case 'available':
+    case "available":
       return { ...STATUS_LOOK.done, label: REQUEST_STATE_NAMES.available, detail: null };
-    case 'downloading':
-      return { ...STATUS_LOOK.working, label: t('common.downloading'), detail: null };
-    case 'wanted':
+    case "downloading":
+      return { ...STATUS_LOOK.working, label: t("common.downloading"), detail: null };
+    case "wanted":
       return { ...STATUS_LOOK.attention, label: REQUEST_STATE_NAMES.wanted, detail: null };
-    case 'notOutYet':
-      return { ...STATUS_LOOK.queued, tone: 'quiet', label: t('common.notOutYet'), detail: null };
-    case 'notHeld':
+    case "notOutYet":
+      return { ...STATUS_LOOK.queued, tone: "quiet", label: t("common.notOutYet"), detail: null };
+    case "notHeld":
       return {
         ...STATUS_LOOK.stopped,
-        tone: 'quiet',
-        label: t('common.notInTheLibrary'),
+        tone: "quiet",
+        label: t("common.notInTheLibrary"),
         detail: null,
       };
   }

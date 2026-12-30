@@ -1,18 +1,18 @@
-import { lookup as resolve } from 'node:dns';
-import { request as httpRequest } from 'node:http';
-import { request as httpsRequest } from 'node:https';
-import type { LookupAddress } from 'node:dns';
-import { isIP } from 'node:net';
-import type { ClientRequest, IncomingMessage } from 'node:http';
-import type { RequestOptions } from 'node:https';
-import { isHostAllowed } from './isHostAllowed';
-import { isPrivateNetworkAddress } from './isPrivateNetworkAddress';
-import { isPublicAddress } from './isPublicAddress';
-import { PinnedRequestRefusal } from './PinnedRequestRefusal';
-import type { DevHost } from './readDevHosts';
+import { lookup as resolve } from "node:dns";
+import { request as httpRequest } from "node:http";
+import { request as httpsRequest } from "node:https";
+import type { LookupAddress } from "node:dns";
+import { isIP } from "node:net";
+import type { ClientRequest, IncomingMessage } from "node:http";
+import type { RequestOptions } from "node:https";
+import { isHostAllowed } from "./isHostAllowed";
+import { isPrivateNetworkAddress } from "./isPrivateNetworkAddress";
+import { isPublicAddress } from "./isPublicAddress";
+import { PinnedRequestRefusal } from "./PinnedRequestRefusal";
+import type { DevHost } from "./readDevHosts";
 
 type PinnedRequestInit = {
-  method?: 'GET' | 'HEAD' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | undefined;
+  method?: "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "DELETE" | undefined;
   headers?: Record<string, string> | undefined;
   body?: string | Buffer | undefined;
 };
@@ -35,7 +35,7 @@ type Transport = (
 ) => ClientRequest;
 
 type OpenPinnedRequestOptions = {
-  hosts: readonly string[] | 'any';
+  hosts: readonly string[] | "any";
   userAgent: string;
   transport?: Transport;
   resolver?: Resolver;
@@ -54,21 +54,21 @@ type OpenPinnedRequestOptions = {
 };
 
 const REFUSED_HEADERS = new Set([
-  'host',
-  'cookie',
-  'connection',
-  'content-length',
-  'transfer-encoding',
-  'upgrade',
-  'keep-alive',
-  'te',
-  'trailer',
-  'proxy-authorization',
-  'proxy-connection',
-  'forwarded',
-  'x-forwarded-for',
-  'x-forwarded-host',
-  'x-real-ip',
+  "host",
+  "cookie",
+  "connection",
+  "content-length",
+  "transfer-encoding",
+  "upgrade",
+  "keep-alive",
+  "te",
+  "trailer",
+  "proxy-authorization",
+  "proxy-connection",
+  "forwarded",
+  "x-forwarded-for",
+  "x-forwarded-host",
+  "x-real-ip",
 ]);
 
 const REDIRECTS = new Set([301, 302, 303, 307, 308]);
@@ -125,30 +125,30 @@ const openPinnedRequest = async (
   const check = (candidate: string): URL => {
     const url = URL.parse(candidate);
 
-    const isAllowedScheme = url?.protocol === 'https:' || (allowsHttp && url?.protocol === 'http:');
+    const isAllowedScheme = url?.protocol === "https:" || (allowsHttp && url?.protocol === "http:");
 
     if (url === null || !isAllowedScheme) {
-      throw new PinnedRequestRefusal('notHttps', url?.hostname ?? '');
+      throw new PinnedRequestRefusal("notHttps", url?.hostname ?? "");
     }
 
-    if (url.username !== '' || url.password !== '') {
-      throw new PinnedRequestRefusal('credentials', url.hostname);
+    if (url.username !== "" || url.password !== "") {
+      throw new PinnedRequestRefusal("credentials", url.hostname);
     }
 
-    const standardPort = url.protocol === 'http:' ? '80' : '443';
+    const standardPort = url.protocol === "http:" ? "80" : "443";
 
-    if (!allowsAnyPort && url.port !== '' && url.port !== standardPort) {
-      throw new PinnedRequestRefusal('port', url.hostname);
+    if (!allowsAnyPort && url.port !== "" && url.port !== standardPort) {
+      throw new PinnedRequestRefusal("port", url.hostname);
     }
 
-    if (hosts !== 'any' && !isHostAllowed(url.hostname, hosts)) {
-      throw new PinnedRequestRefusal('host', url.hostname);
+    if (hosts !== "any" && !isHostAllowed(url.hostname, hosts)) {
+      throw new PinnedRequestRefusal("host", url.hostname);
     }
 
-    const literal = url.hostname.replace(/^\[(.*)\]$/, '$1');
+    const literal = url.hostname.replace(/^\[(.*)\]$/, "$1");
 
     if (isIP(literal) !== 0 && !isAllowedAddress(literal)) {
-      throw new PinnedRequestRefusal('resolvesPrivately', url.hostname);
+      throw new PinnedRequestRefusal("resolvesPrivately", url.hostname);
     }
 
     return url;
@@ -156,38 +156,38 @@ const openPinnedRequest = async (
 
   const once = (url: URL, asked: PinnedRequestInit): Promise<IncomingMessage> =>
     new Promise((settle, fail) => {
-      const headers: Record<string, string> = { 'user-agent': userAgent };
+      const headers: Record<string, string> = { "user-agent": userAgent };
       const dev = devHosts.get(url.hostname.toLowerCase());
 
       for (const [name, value] of Object.entries(asked.headers ?? {})) {
         const lower = name.toLowerCase();
 
-        if (!REFUSED_HEADERS.has(lower) && !lower.startsWith('proxy-') && !/[\r\n]/.test(value)) {
+        if (!REFUSED_HEADERS.has(lower) && !lower.startsWith("proxy-") && !/[\r\n]/.test(value)) {
           headers[lower] = value;
         }
       }
 
       if (asked.body !== undefined) {
-        headers['content-length'] = Buffer.byteLength(asked.body).toString();
+        headers["content-length"] = Buffer.byteLength(asked.body).toString();
       }
 
       let answered: IncomingMessage | null = null;
 
-      const isPlain = url.protocol === 'http:';
+      const isPlain = url.protocol === "http:";
       const outgoing = (dev !== undefined ? devTransport : isPlain ? httpTransport : transport)(
         {
           hostname: url.hostname,
           port:
             dev?.port ??
-            (allowsAnyPort && url.port !== '' ? Number(url.port) : isPlain ? 80 : port),
+            (allowsAnyPort && url.port !== "" ? Number(url.port) : isPlain ? 80 : port),
           path: `${url.pathname}${url.search}`,
-          method: asked.method ?? 'GET',
+          method: asked.method ?? "GET",
           headers,
           ...(dev === undefined && !isPlain ? { servername: url.hostname } : {}),
           ...(signal === undefined ? {} : { signal }),
           lookup: (hostname, lookupOptions, answer) => {
             if (dev !== undefined) {
-              const family = dev.address.includes(':') ? 6 : 4;
+              const family = dev.address.includes(":") ? 6 : 4;
 
               if (lookupOptions.all === true) {
                 answer(null, [{ address: dev.address, family }]);
@@ -200,7 +200,7 @@ const openPinnedRequest = async (
 
             resolver(hostname, (error, addresses) => {
               if (error !== null) {
-                answer(error, '', 4);
+                answer(error, "", 4);
 
                 return;
               }
@@ -208,7 +208,7 @@ const openPinnedRequest = async (
               const safe = addresses.filter((each) => isAllowedAddress(each.address));
 
               if (safe.length === 0 || safe.length !== addresses.length) {
-                answer(new PinnedRequestRefusal('resolvesPrivately', hostname), '', 4);
+                answer(new PinnedRequestRefusal("resolvesPrivately", hostname), "", 4);
 
                 return;
               }
@@ -221,7 +221,7 @@ const openPinnedRequest = async (
 
               const first = safe[0];
 
-              answer(null, first?.address ?? '', first?.family ?? 4);
+              answer(null, first?.address ?? "", first?.family ?? 4);
             });
           },
         },
@@ -232,12 +232,12 @@ const openPinnedRequest = async (
       );
 
       outgoing.setTimeout(idleMilliseconds, () => {
-        const slow = new PinnedRequestRefusal('slow', url.hostname);
+        const slow = new PinnedRequestRefusal("slow", url.hostname);
 
         answered?.destroy(slow);
         outgoing.destroy(slow);
       });
-      outgoing.on('error', fail);
+      outgoing.on("error", fail);
       outgoing.end(asked.body);
     });
 
@@ -253,8 +253,8 @@ const openPinnedRequest = async (
       const headers: Record<string, string> = {};
 
       for (const [name, value] of Object.entries(response.headers)) {
-        if (name !== 'set-cookie' && value !== undefined) {
-          headers[name] = Array.isArray(value) ? value.join(', ') : value;
+        if (name !== "set-cookie" && value !== undefined) {
+          headers[name] = Array.isArray(value) ? value.join(", ") : value;
         }
       }
 
@@ -264,12 +264,12 @@ const openPinnedRequest = async (
     response.resume();
     url = check(new URL(location, url).toString());
 
-    if (status === 303 || ((status === 301 || status === 302) && asked.method === 'POST')) {
-      asked = { method: 'GET', ...(asked.headers === undefined ? {} : { headers: asked.headers }) };
+    if (status === 303 || ((status === 301 || status === 302) && asked.method === "POST")) {
+      asked = { method: "GET", ...(asked.headers === undefined ? {} : { headers: asked.headers }) };
     }
   }
 
-  throw new PinnedRequestRefusal('redirects', url.hostname);
+  throw new PinnedRequestRefusal("redirects", url.hostname);
 };
 
 export type { OpenPinnedRequestOptions, PinnedAnswer, PinnedRequestInit, Resolver, Transport };

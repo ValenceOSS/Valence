@@ -1,4 +1,4 @@
-import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
 
 const FRESH_FOR_MS = 60_000;
 

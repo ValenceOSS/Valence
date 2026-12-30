@@ -1,15 +1,15 @@
-import type { Notice, ToastData, ToastTone } from './Toast.types';
-import { toastManager } from './toastManager';
-import { SHOWN_FOR_MS } from './SHOWN_FOR_MS';
-import { live } from './live';
+import type { Notice, ToastData, ToastTone } from "./Toast.types";
+import { toastManager } from "./toastManager";
+import { SHOWN_FOR_MS } from "./SHOWN_FOR_MS";
+import { live } from "./live";
 
 /** Puts a toast up in the tone given, or changes the one with the same id while it is still up. */
 const show = (tone: ToastTone, message: string, notice: Notice = {}) => {
-  const stays = notice.staysUntilDismissed === true || tone === 'working';
+  const stays = notice.staysUntilDismissed === true || tone === "working";
   const counts = notice.countdown !== undefined && notice.countdown !== false && !stays;
   const data: ToastData = {
     tone,
-    dismissLabel: notice.dismissLabel ?? 'Dismiss',
+    dismissLabel: notice.dismissLabel ?? "Dismiss",
     ...(notice.tags === undefined ? {} : { tags: notice.tags }),
     ...(notice.action === undefined ? {} : { action: notice.action }),
     ...(notice.compact === true ? { compact: true } : {}),
@@ -18,7 +18,7 @@ const show = (tone: ToastTone, message: string, notice: Notice = {}) => {
           countdown: {
             seconds: SHOWN_FOR_MS / 1000,
             lead:
-              typeof notice.countdown === 'object' ? notice.countdown.lead : 'This will close in',
+              typeof notice.countdown === "object" ? notice.countdown.lead : "This will close in",
           },
         }
       : {}),
@@ -29,10 +29,10 @@ const show = (tone: ToastTone, message: string, notice: Notice = {}) => {
     description: notice.description,
     type: tone,
     timeout: stays ? 0 : SHOWN_FOR_MS,
-    priority: tone === 'failed' ? ('high' as const) : ('low' as const),
+    priority: tone === "failed" ? ("high" as const) : ("low" as const),
     data,
   };
-  const where = notice.where ?? 'page';
+  const where = notice.where ?? "page";
   if (notice.id !== undefined && live.get(notice.id) === where) {
     manager.update(notice.id, options);
     return notice.id;

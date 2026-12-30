@@ -1,41 +1,41 @@
-import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
-import { User } from '@keyline-icons/react-native';
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
-import { albumArtworkUrl, artistImageUrl } from '@ValenceClient/music/fetchMusic';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { AFilterChips } from '@ValenceMobile/components/AFilterChips/AFilterChips';
-import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
-import { APlaylistDetails } from '@ValenceMobile/components/APlaylistDetails/APlaylistDetails';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { TheAudioHome } from '@ValenceMobile/components/TheLibrary/components/TheMusic/components/TheAudioHome/TheAudioHome';
-import { TheSongs } from '@ValenceMobile/components/TheLibrary/components/TheMusic/components/TheSongs/TheSongs';
-import { useAudiobooksPart } from '@ValenceMobile/components/TheLibrary/components/TheMusic/useAudiobooksPart';
-import { usePodcastsPart } from '@ValenceMobile/components/TheLibrary/components/TheMusic/usePodcastsPart';
-import { useRadioPart } from '@ValenceMobile/components/TheLibrary/components/TheMusic/useRadioPart';
-import { usePlaylistsPart } from '@ValenceMobile/components/TheLibrary/components/TheMusic/usePlaylistsPart';
-import { useAskAboutAnAlbum } from '@ValenceMobile/music/useAskAboutAnAlbum';
-import { tileRowsOf } from '@ValenceMobile/music/tileRowsOf';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { PartOfAudio } from '@ValenceMobile/music/PartOfAudio';
-import type { TheMusicProps } from './TheMusic.types';
-import { t } from '@ValenceI18n/t';
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
+import { useStockedKinds } from "@ValenceClient/library/useStockedKinds";
+import { User } from "@keyline-icons/react-native";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { StyleSheet, View, useWindowDimensions } from "react-native";
+import { albumArtworkUrl, artistImageUrl } from "@ValenceClient/music/fetchMusic";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { AFilterChips } from "@ValenceMobile/components/AFilterChips/AFilterChips";
+import { AMusicTile } from "@ValenceMobile/components/AMusicTile/AMusicTile";
+import { APlaylistDetails } from "@ValenceMobile/components/APlaylistDetails/APlaylistDetails";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { TheAudioHome } from "@ValenceMobile/components/TheLibrary/components/TheMusic/components/TheAudioHome/TheAudioHome";
+import { TheSongs } from "@ValenceMobile/components/TheLibrary/components/TheMusic/components/TheSongs/TheSongs";
+import { useAudiobooksPart } from "@ValenceMobile/components/TheLibrary/components/TheMusic/useAudiobooksPart";
+import { usePodcastsPart } from "@ValenceMobile/components/TheLibrary/components/TheMusic/usePodcastsPart";
+import { useRadioPart } from "@ValenceMobile/components/TheLibrary/components/TheMusic/useRadioPart";
+import { usePlaylistsPart } from "@ValenceMobile/components/TheLibrary/components/TheMusic/usePlaylistsPart";
+import { useAskAboutAnAlbum } from "@ValenceMobile/music/useAskAboutAnAlbum";
+import { tileRowsOf } from "@ValenceMobile/music/tileRowsOf";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { PartOfAudio } from "@ValenceMobile/music/PartOfAudio";
+import type { TheMusicProps } from "./TheMusic.types";
+import { t } from "@ValenceI18n/t";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
 
 const SECTIONS = [
-  'home',
-  'songs',
-  'albums',
-  'artists',
-  'playlists',
-  'podcasts',
-  'radio',
-  'audiobooks',
+  "home",
+  "songs",
+  "albums",
+  "artists",
+  "playlists",
+  "podcasts",
+  "radio",
+  "audiobooks",
 ] as const;
 
 type Section = (typeof SECTIONS)[number];
@@ -91,26 +91,26 @@ const TheMusic = ({
   const stock = useStockedKinds();
   const sections: readonly Section[] = SECTIONS.filter(
     (one) =>
-      (one !== 'podcasts' || !isKids) &&
-      (one !== 'radio' || (!isKids && (stock === null || stock.music))) &&
-      (one !== 'audiobooks' || stock?.audiobooks === true),
+      (one !== "podcasts" || !isKids) &&
+      (one !== "radio" || (!isKids && (stock === null || stock.music))) &&
+      (one !== "audiobooks" || stock?.audiobooks === true),
   );
-  const [chosenSection, setSection] = useState<Section>('home');
-  const section = sections.includes(chosenSection) ? chosenSection : 'home';
-  const albums = useQuery({ ...musicQueries.albums('title'), enabled: section === 'albums' });
-  const artists = useQuery({ ...musicQueries.artists(), enabled: section === 'artists' });
-  const podcasts = usePodcastsPart(onPodcast, section === 'podcasts');
-  const radio = useRadioPart(section === 'radio');
-  const audiobooks = useAudiobooksPart(onBook, onAsk, section === 'audiobooks');
+  const [chosenSection, setSection] = useState<Section>("home");
+  const section = sections.includes(chosenSection) ? chosenSection : "home";
+  const albums = useQuery({ ...musicQueries.albums("title"), enabled: section === "albums" });
+  const artists = useQuery({ ...musicQueries.artists(), enabled: section === "artists" });
+  const podcasts = usePodcastsPart(onPodcast, section === "podcasts");
+  const radio = useRadioPart(section === "radio");
+  const audiobooks = useAudiobooksPart(onBook, onAsk, section === "audiobooks");
   const names: Record<Section, string> = {
-    home: t('common.home'),
-    songs: t('common.songs2'),
-    albums: t('common.albums'),
-    artists: t('common.artists'),
-    playlists: t('common.playlists'),
-    podcasts: t('common.podcasts'),
-    radio: t('screens.mixArtwork.station'),
-    audiobooks: t('screens.adminArea.cataloguePanel.audiobooks'),
+    home: t("common.home"),
+    songs: t("common.songs2"),
+    albums: t("common.albums"),
+    artists: t("common.artists"),
+    playlists: t("common.playlists"),
+    podcasts: t("common.podcasts"),
+    radio: t("screens.mixArtwork.station"),
+    audiobooks: t("screens.adminArea.cataloguePanel.audiobooks"),
   };
   const makePlaylist = () => {
     setIsMaking(true);
@@ -119,7 +119,7 @@ const TheMusic = ({
     onPlaylist,
     onLiked,
     onNew: makePlaylist,
-    isWanted: section === 'playlists',
+    isWanted: section === "playlists",
   });
 
   const top = (
@@ -127,18 +127,18 @@ const TheMusic = ({
       {header}
       <View style={styles.chips}>
         <AFilterChips
-          label={t('phone.audio.partsOfTheAudioTab')}
+          label={t("phone.audio.partsOfTheAudioTab")}
           chips={sections.map((one) => ({ id: one, label: names[one] }))}
           value={section}
           onSelect={(chosen) => {
-            setSection(sections.find((one) => one === chosen) ?? 'home');
+            setSection(sections.find((one) => one === chosen) ?? "home");
           }}
         />
       </View>
     </>
   );
 
-  if (section === 'songs') {
+  if (section === "songs") {
     return (
       <TheSongs
         header={top}
@@ -154,13 +154,13 @@ const TheMusic = ({
     isPending ? <ASpinner colour={colours.textMuted} /> : null;
 
   const part: PartOfAudio =
-    section === 'podcasts'
+    section === "podcasts"
       ? podcasts
-      : section === 'radio'
+      : section === "radio"
         ? radio
-        : section === 'audiobooks'
+        : section === "audiobooks"
           ? audiobooks
-          : section === 'albums'
+          : section === "albums"
             ? {
                 above: waiting(albums.isPending),
                 tiles: (albums.data ?? []).map((album) => ({
@@ -181,7 +181,7 @@ const TheMusic = ({
                   ),
                 })),
               }
-            : section === 'artists'
+            : section === "artists"
               ? {
                   above: waiting(artists.isPending),
                   tiles: (artists.data ?? []).map((artist) => ({
@@ -200,7 +200,7 @@ const TheMusic = ({
                     ),
                   })),
                 }
-              : section === 'playlists'
+              : section === "playlists"
                 ? playlistsPart
                 : {
                     above: (
@@ -253,6 +253,6 @@ const TheMusic = ({
   );
 };
 
-TheMusic.displayName = 'TheMusic';
+TheMusic.displayName = "TheMusic";
 
 export { TheMusic };

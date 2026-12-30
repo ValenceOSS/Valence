@@ -1,4 +1,4 @@
-import type { Requester } from '@ValenceContracts/schemas/MediaRequest';
+import type { Requester } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Which account and which profile on it asked, as a webhook says so beside the household's name.

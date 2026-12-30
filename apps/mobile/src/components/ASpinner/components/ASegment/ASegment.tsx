@@ -1,10 +1,10 @@
-import { Animated, StyleSheet } from 'react-native';
-import type { ASegmentProps } from './ASegment.types';
+import { Animated, StyleSheet } from "react-native";
+import type { ASegmentProps } from "./ASegment.types";
 
 const CORNER_SHARE = 0.35;
 
 const styles = StyleSheet.create({
-  segment: { left: '50%', position: 'absolute', top: '50%' },
+  segment: { left: "50%", position: "absolute", top: "50%" },
 });
 
 /**
@@ -36,6 +36,6 @@ const ASegment = ({ glow, colour, at, count, length, stroke, radius }: ASegmentP
   />
 );
 
-ASegment.displayName = 'ASegment';
+ASegment.displayName = "ASegment";
 
 export { ASegment };

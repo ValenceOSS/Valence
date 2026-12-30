@@ -19,11 +19,11 @@
   line-height: 1;
   color: var(--color-text);
 }
-.ty-face[data-face='display'] .ty-face-glyphs,
-.ty-sample[data-face='display'] {
+.ty-face[data-face="display"] .ty-face-glyphs,
+.ty-sample[data-face="display"] {
   font-family: var(--font-display);
 }
-.ty-face[data-face='mono'] .ty-face-glyphs {
+.ty-face[data-face="mono"] .ty-face-glyphs {
   font-family: var(--font-mono);
   font-size: 40px;
 }

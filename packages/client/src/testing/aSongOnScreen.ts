@@ -1,5 +1,5 @@
-import { aTrack } from '@ValenceClient/testing/aTrack';
-import type { SongOnScreen } from '@ValenceContracts/schemas/OnScreen';
+import { aTrack } from "@ValenceClient/testing/aTrack";
+import type { SongOnScreen } from "@ValenceContracts/schemas/OnScreen";
 
 /**
  * A song playing in a scene, in the music library unless said otherwise.
@@ -8,8 +8,8 @@ import type { SongOnScreen } from '@ValenceContracts/schemas/OnScreen';
  * @returns The song.
  */
 const aSongOnScreen = (overrides: Partial<SongOnScreen> = {}): SongOnScreen => ({
-  title: 'First Light',
-  artist: 'Mara Quill',
+  title: "First Light",
+  artist: "Mara Quill",
   coverUrl: null,
   startSeconds: 0,
   endSeconds: 60,

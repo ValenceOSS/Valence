@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { plainly } from '@ValenceServer/text/plainly';
+import { z } from "zod";
+import { plainly } from "@ValenceServer/text/plainly";
 
-const MANGADEX = 'https://api.mangadex.org';
+const MANGADEX = "https://api.mangadex.org";
 
 const PAGE = 500;
 
@@ -73,11 +73,11 @@ const findChapterNames = async (
   const names = new Map<number, string>();
   const wanted = plainly(series);
 
-  if (wanted === '') {
+  if (wanted === "") {
     return names;
   }
 
-  const query = new URLSearchParams({ title: series, limit: '10' });
+  const query = new URLSearchParams({ title: series, limit: "10" });
   const found = await readFrom(ask, `${MANGADEX}/manga?${query.toString()}`, SeriesAnswerSchema);
   const match = found?.data.find((one) =>
     [one.attributes.title, ...one.attributes.altTitles]
@@ -91,8 +91,8 @@ const findChapterNames = async (
 
   for (let page = 0; page < MOST_PAGES; page += 1) {
     const feed = new URLSearchParams({
-      'translatedLanguage[]': 'en',
-      'order[chapter]': 'asc',
+      "translatedLanguage[]": "en",
+      "order[chapter]": "asc",
       limit: PAGE.toString(),
       offset: (page * PAGE).toString(),
     });
@@ -109,9 +109,9 @@ const findChapterNames = async (
 
     for (const { attributes } of read.data) {
       const number = Number(attributes.chapter);
-      const title = attributes.title?.trim() ?? '';
+      const title = attributes.title?.trim() ?? "";
 
-      if (attributes.chapter !== null && Number.isFinite(number) && title !== '') {
+      if (attributes.chapter !== null && Number.isFinite(number) && title !== "") {
         names.set(number, names.get(number) ?? title);
       }
     }

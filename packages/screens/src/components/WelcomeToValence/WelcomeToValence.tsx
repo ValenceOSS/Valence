@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
-import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
-import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
-import { easeOut } from '@ValenceLabs/core/animations/easeOut';
-import type { WelcomeToValenceProps } from './WelcomeToValence.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
+import { liquidSpring } from "@ValenceLabs/core/animations/liquidSpring";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
+import { easeOut } from "@ValenceLabs/core/animations/easeOut";
+import type { WelcomeToValenceProps } from "./WelcomeToValence.types";
+import { t } from "@ValenceI18n/t";
 
-const MARKS_PLACE = 'valence-mark';
+const MARKS_PLACE = "valence-mark";
 
 const WORDS_CLEAR_MS = 260;
 
@@ -65,7 +65,7 @@ const WelcomeToValence = ({ name, onFinished, children }: WelcomeToValenceProps)
         layoutId={MARKS_PLACE}
         initial={{ opacity: 0, scale: prefersReducedMotion === true ? 1 : 0.86 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.7, ease: 'easeOut', layout: move }}
+        transition={{ duration: 0.7, ease: "easeOut", layout: move }}
         className="flex items-center self-start"
       >
         <Logo size={72} isSolid label={name} />
@@ -73,11 +73,11 @@ const WelcomeToValence = ({ name, onFinished, children }: WelcomeToValenceProps)
 
       <motion.div {...rises(0.35)} className="flex max-w-3xl flex-col items-start gap-4">
         <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
-          {t('common.welcomeToName', { name })}
+          {t("common.welcomeToName", { name })}
         </h1>
 
         <p className="max-w-md text-base text-muted">
-          {t('screens.welcomeToValence.youAreAllSetYouCanChange')}
+          {t("screens.welcomeToValence.youAreAllSetYouCanChange")}
         </p>
       </motion.div>
 
@@ -103,13 +103,13 @@ const WelcomeToValence = ({ name, onFinished, children }: WelcomeToValenceProps)
             );
           }}
         >
-          {t('screens.welcomeToValence.startWatching')}
+          {t("screens.welcomeToValence.startWatching")}
         </Button>
       </motion.div>
     </div>
   );
 };
 
-WelcomeToValence.displayName = 'WelcomeToValence';
+WelcomeToValence.displayName = "WelcomeToValence";
 
 export { WelcomeToValence };

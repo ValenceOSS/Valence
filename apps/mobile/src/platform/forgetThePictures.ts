@@ -1,6 +1,6 @@
-import { Image } from 'expo-image';
-import { heldCookies } from '@ValenceMobile/platform/heldCookies';
-import { PICTURES_SEEN } from '@ValenceMobile/platform/PICTURES_SEEN';
+import { Image } from "expo-image";
+import { heldCookies } from "@ValenceMobile/platform/heldCookies";
+import { PICTURES_SEEN } from "@ValenceMobile/platform/PICTURES_SEEN";
 
 /**
  * Empties the pictures this phone has kept, from memory and from disk.

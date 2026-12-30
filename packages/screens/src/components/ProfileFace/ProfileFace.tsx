@@ -2,17 +2,17 @@ import {
   Lock as LockFilledIcon,
   LockOff as LockOffFilledIcon,
   Stroller as StrollerFilledIcon,
-} from '@keyline-icons/react/fill';
-import { profileAvatarUrl } from '@ValenceContracts/schemas/ViewerProfile';
-import { t } from '@ValenceI18n/t';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { TILE_CORNERS } from '@ValenceScreens/components/FaceCircle/TILE_CORNERS';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
-import type { ProfileFaceProps } from './ProfileFace.types';
+} from "@keyline-icons/react/fill";
+import { profileAvatarUrl } from "@ValenceContracts/schemas/ViewerProfile";
+import { t } from "@ValenceI18n/t";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { TILE_CORNERS } from "@ValenceScreens/components/FaceCircle/TILE_CORNERS";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
+import type { ProfileFaceProps } from "./ProfileFace.types";
 
 const MARK =
-  'absolute -bottom-[4%] z-10 flex size-[36%] max-h-10 min-h-[1.125rem] max-w-10 min-w-[1.125rem] items-center justify-center rounded-full bg-raised shadow';
+  "absolute -bottom-[4%] z-10 flex size-[36%] max-h-10 min-h-[1.125rem] max-w-10 min-w-[1.125rem] items-center justify-center rounded-full bg-raised shadow";
 
 /**
  * Draws what a profile looks like — their photograph, their drawn avatar, or their initial — with
@@ -30,7 +30,7 @@ const MARK =
 const ProfileFace = ({
   profile,
   pending = null,
-  shape = 'circle',
+  shape = "circle",
   isLifted = false,
   showsPin = false,
   isUnmarked = false,
@@ -55,11 +55,11 @@ const ProfileFace = ({
     ...(profile.isKids
       ? [
           {
-            id: 'kids',
-            side: hasPinMark ? 'end-[26%]' : '-end-[4%]',
+            id: "kids",
+            side: hasPinMark ? "end-[26%]" : "-end-[4%]",
             of: StrollerFilledIcon,
-            tone: 'text-muted',
-            label: t('screens.profileFace.kidsProfile'),
+            tone: "text-muted",
+            label: t("screens.profileFace.kidsProfile"),
           },
         ]
       : []),
@@ -68,21 +68,21 @@ const ProfileFace = ({
       : profile.needsAPin === true
         ? [
             {
-              id: 'pin',
-              side: '-end-[4%]',
+              id: "pin",
+              side: "-end-[4%]",
               of: LockOffFilledIcon,
-              tone: 'text-warning',
-              label: t('screens.profileFace.pinSetupRequired'),
+              tone: "text-warning",
+              label: t("screens.profileFace.pinSetupRequired"),
             },
           ]
         : profile.hasPin
           ? [
               {
-                id: 'pin',
-                side: '-end-[4%]',
+                id: "pin",
+                side: "-end-[4%]",
                 of: LockFilledIcon,
-                tone: 'text-muted',
-                label: t('screens.whoIsWatching.hasAPin'),
+                tone: "text-muted",
+                label: t("screens.whoIsWatching.hasAPin"),
               },
             ]
           : []),
@@ -96,12 +96,12 @@ const ProfileFace = ({
     <span
       data-slot="marked-face"
       className={cn(
-        'relative isolate inline-flex shrink-0',
-        shape === 'circle' ? 'rounded-full' : TILE_CORNERS,
+        "relative isolate inline-flex shrink-0",
+        shape === "circle" ? "rounded-full" : TILE_CORNERS,
         className,
       )}
     >
-      {face(isWaiting ? 'size-full opacity-40 grayscale' : 'size-full')}
+      {face(isWaiting ? "size-full opacity-40 grayscale" : "size-full")}
 
       {marks.map((mark) => (
         <span key={mark.id} className={cn(MARK, mark.side, mark.tone)}>
@@ -112,6 +112,6 @@ const ProfileFace = ({
   );
 };
 
-ProfileFace.displayName = 'ProfileFace';
+ProfileFace.displayName = "ProfileFace";
 
 export { ProfileFace };

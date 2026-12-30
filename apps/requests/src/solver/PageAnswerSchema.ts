@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const PageAnswerSchema = z.object({
   url: z.string(),

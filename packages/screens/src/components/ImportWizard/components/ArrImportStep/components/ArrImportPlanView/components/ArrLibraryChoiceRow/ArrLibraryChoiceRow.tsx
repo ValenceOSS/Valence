@@ -1,8 +1,8 @@
-import { Badge } from '@ValenceUI/Badge';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import type { ArrLibraryChoice } from '@ValenceContracts/schemas/ArrImport';
-import type { ArrLibraryChoiceRowProps } from './ArrLibraryChoiceRow.types';
-import { t } from '@ValenceI18n/t';
+import { Badge } from "@ValenceUI/Badge";
+import { SegmentedRow } from "@ValenceUI/SegmentedRow";
+import type { ArrLibraryChoice } from "@ValenceContracts/schemas/ArrImport";
+import type { ArrLibraryChoiceRowProps } from "./ArrLibraryChoiceRow.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One library an app fills, and who fulfils its requests from now on: the app, which keeps doing
@@ -23,9 +23,9 @@ const ArrLibraryChoiceRow = ({
 }: ArrLibraryChoiceRowProps) => {
   const app = library.appName;
   const items: { id: ArrLibraryChoice; label: string }[] = [
-    { id: 'handOff', label: t('screens.importWizard.arrImportStep.handToApp', { app }) },
-    { id: 'takeOver', label: t('screens.importWizard.arrImportStep.valenceDownloads') },
-    { id: 'leave', label: t('screens.importWizard.arrImportStep.leaveAsItIs') },
+    { id: "handOff", label: t("screens.importWizard.arrImportStep.handToApp", { app }) },
+    { id: "takeOver", label: t("screens.importWizard.arrImportStep.valenceDownloads") },
+    { id: "leave", label: t("screens.importWizard.arrImportStep.leaveAsItIs") },
   ];
 
   return (
@@ -33,20 +33,20 @@ const ArrLibraryChoiceRow = ({
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium text-text">{library.libraryName}</span>
         <span className="text-xs text-text-muted">
-          {t('screens.importWizard.arrImportStep.filledByAppFrom', {
+          {t("screens.importWizard.arrImportStep.filledByAppFrom", {
             app,
-            folders: library.rootFolders.join(', '),
+            folders: library.rootFolders.join(", "),
           })}
         </span>
         {library.isGuessed ? (
           <Badge size="sm" tone="warning">
-            {t('screens.importWizard.arrImportStep.matchedByNameOnly')}
+            {t("screens.importWizard.arrImportStep.matchedByNameOnly")}
           </Badge>
         ) : null}
       </div>
 
       <SegmentedRow
-        label={t('screens.importWizard.arrImportStep.whoFulfilsLibrary', {
+        label={t("screens.importWizard.arrImportStep.whoFulfilsLibrary", {
           library: library.libraryName,
         })}
         size="xs"
@@ -54,27 +54,27 @@ const ArrLibraryChoiceRow = ({
         value={choice}
         onSelect={(id) => {
           if (!isDisabled) {
-            onChoose(id === 'takeOver' || id === 'leave' ? id : 'handOff');
+            onChoose(id === "takeOver" || id === "leave" ? id : "handOff");
           }
         }}
       />
 
       <p className="text-xs text-text-muted">
-        {choice === 'handOff'
-          ? t('screens.importWizard.arrImportStep.handOffExplained', { app })
-          : choice === 'takeOver'
+        {choice === "handOff"
+          ? t("screens.importWizard.arrImportStep.handOffExplained", { app })
+          : choice === "takeOver"
             ? library.profileName === null
-              ? t('screens.importWizard.arrImportStep.takeOverExplained', { app })
-              : t('screens.importWizard.arrImportStep.takeOverWithProfileExplained', {
+              ? t("screens.importWizard.arrImportStep.takeOverExplained", { app })
+              : t("screens.importWizard.arrImportStep.takeOverWithProfileExplained", {
                   app,
                   profile: library.profileName,
                 })
-            : t('screens.importWizard.arrImportStep.leaveExplained')}
+            : t("screens.importWizard.arrImportStep.leaveExplained")}
       </p>
     </div>
   );
 };
 
-ArrLibraryChoiceRow.displayName = 'ArrLibraryChoiceRow';
+ArrLibraryChoiceRow.displayName = "ArrLibraryChoiceRow";
 
 export { ArrLibraryChoiceRow };

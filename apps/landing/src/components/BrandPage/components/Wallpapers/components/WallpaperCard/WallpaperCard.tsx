@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { Download as DownloadIcon } from '@keyline-icons/react/fill';
-import { buttonStyles } from '@ValenceUI/Button/buttonStyles';
-import { Icon } from '@ValenceUI/Icon';
-import { Link } from '@ValenceUI/Link';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { cn } from '@ValenceUI/cn';
-import { WALLPAPER_SIZES } from '@ValenceLanding/components/BrandPage/components/Wallpapers/WALLPAPER_SET';
-import type { WallpaperCardProps } from './WallpaperCard.types';
+import { useState } from "react";
+import { Download as DownloadIcon } from "@keyline-icons/react/fill";
+import { buttonStyles } from "@ValenceUI/Button/buttonStyles";
+import { Icon } from "@ValenceUI/Icon";
+import { Link } from "@ValenceUI/Link";
+import { SegmentedRow } from "@ValenceUI/SegmentedRow";
+import { cn } from "@ValenceUI/cn";
+import { WALLPAPER_SIZES } from "@ValenceLanding/components/BrandPage/components/Wallpapers/WALLPAPER_SET";
+import type { WallpaperCardProps } from "./WallpaperCard.types";
 
 const LOGOS = [
-  { id: 'mark', label: 'Mark' },
-  { id: 'lockup', label: 'Mark and name' },
+  { id: "mark", label: "Mark" },
+  { id: "lockup", label: "Mark and name" },
 ] as const;
 
 /**
@@ -20,7 +20,7 @@ const LOGOS = [
  * @param wallpaper - Which wallpaper.
  */
 const WallpaperCard = ({ wallpaper }: WallpaperCardProps) => {
-  const [logo, setLogo] = useState<string>('mark');
+  const [logo, setLogo] = useState<string>("mark");
   const base = `/brand/wallpapers/valence-${wallpaper.file}-${logo}`;
 
   return (
@@ -62,8 +62,8 @@ const WallpaperCard = ({ wallpaper }: WallpaperCardProps) => {
             downloadAs={`Valence ${wallpaper.name} ${wallpaper.look} ${size.label}.jpg`}
             look="bare"
             className={cn(
-              buttonStyles({ variant: 'secondary', size: 'sm' }),
-              'gap-1.5 no-underline',
+              buttonStyles({ variant: "secondary", size: "sm" }),
+              "gap-1.5 no-underline",
             )}
           >
             <Icon of={DownloadIcon} size={14} />
@@ -75,6 +75,6 @@ const WallpaperCard = ({ wallpaper }: WallpaperCardProps) => {
   );
 };
 
-WallpaperCard.displayName = 'WallpaperCard';
+WallpaperCard.displayName = "WallpaperCard";
 
 export { WallpaperCard };

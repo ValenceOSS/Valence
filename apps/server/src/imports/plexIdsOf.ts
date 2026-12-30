@@ -1,16 +1,16 @@
-import { NO_IDS } from './NO_IDS';
-import type { SourceIds } from './SourceReader';
+import { NO_IDS } from "./NO_IDS";
+import type { SourceIds } from "./SourceReader";
 
 const MODERN = /^(imdb|tmdb|tvdb|mbid):\/\/(.+)$/i;
 
 const LEGACY = /^com\.plexapp\.agents\.(imdb|themoviedb|thetvdb|musicbrainz):\/\/([^/?]+)/i;
 
 const FIELDS: Readonly<Record<string, keyof SourceIds>> = {
-  imdb: 'imdb',
-  tmdb: 'tmdb',
-  themoviedb: 'tmdb',
-  tvdb: 'tvdb',
-  thetvdb: 'tvdb',
+  imdb: "imdb",
+  tmdb: "tmdb",
+  themoviedb: "tmdb",
+  tvdb: "tvdb",
+  thetvdb: "tvdb",
 };
 
 /**
@@ -29,20 +29,20 @@ const plexIdsOf = (
   const place = (scheme: string, value: string) => {
     const lower = scheme.toLowerCase();
     const field =
-      lower === 'mbid' || lower === 'musicbrainz' ? musicField : (FIELDS[lower] ?? null);
+      lower === "mbid" || lower === "musicbrainz" ? musicField : (FIELDS[lower] ?? null);
 
-    if (field !== null && ids[field] === null && value.trim() !== '') {
+    if (field !== null && ids[field] === null && value.trim() !== "") {
       ids[field] = value.trim();
     }
   };
 
   for (const entry of item.Guid ?? []) {
-    const [, scheme = '', value = ''] = MODERN.exec(entry.id) ?? [];
+    const [, scheme = "", value = ""] = MODERN.exec(entry.id) ?? [];
 
     place(scheme, value);
   }
 
-  const [, scheme = '', value = ''] = LEGACY.exec(item.guid ?? '') ?? [];
+  const [, scheme = "", value = ""] = LEGACY.exec(item.guid ?? "") ?? [];
 
   place(scheme, value);
 

@@ -1,7 +1,7 @@
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { TranscoderError } from '@ValenceServer/transcoder/TranscoderClient';
-import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
+import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
 
 const COULD_NOT_PROBE = 400;
 
@@ -17,8 +17,8 @@ const reasonOfProbeFailure = (error: Error): Message =>
   !(error instanceof TranscoderError) || error.status !== COULD_NOT_PROBE
     ? reasonOfMediaServiceFailure(error)
     : error.answer === null
-      ? toMessage('server.library.reasonOfProbeFailure.thisFileCouldNotBeRead')
-      : toMessage('server.library.reasonOfProbeFailure.thisFileCouldNotBeReadBecause', {
+      ? toMessage("server.library.reasonOfProbeFailure.thisFileCouldNotBeRead")
+      : toMessage("server.library.reasonOfProbeFailure.thisFileCouldNotBeReadBecause", {
           detail: error.answer,
         });
 

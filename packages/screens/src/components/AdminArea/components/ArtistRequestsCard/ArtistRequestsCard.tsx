@@ -1,15 +1,15 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { saveRequestReleaseTypes } from '@ValenceClient/admin/fetchAdmin';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
-import { useSavedSetting } from '@ValenceScreens/admin/useSavedSetting';
-import { ReleaseTypeChooser } from '@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser';
-import { t } from '@ValenceI18n/t';
-import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
-import type { ArtistRequestsCardProps } from './ArtistRequestsCard.types';
+import { useQueryClient } from "@tanstack/react-query";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { saveRequestReleaseTypes } from "@ValenceClient/admin/fetchAdmin";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { DEFAULT_RELEASE_TYPES } from "@ValenceContracts/schemas/MediaRequest";
+import { useSavedSetting } from "@ValenceScreens/admin/useSavedSetting";
+import { ReleaseTypeChooser } from "@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser";
+import { t } from "@ValenceI18n/t";
+import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
+import type { ArtistRequestsCardProps } from "./ArtistRequestsCard.types";
 
 /**
  * Which of an artist's releases a request for them downloads, unless the person asking chooses
@@ -24,8 +24,8 @@ const ArtistRequestsCard = ({ overview }: ArtistRequestsCardProps) => {
     overview?.settings.requestReleaseTypes ?? DEFAULT_RELEASE_TYPES,
     saveRequestReleaseTypes,
     {
-      done: t('screens.adminArea.settingsPanel.releaseTypesSaved'),
-      failed: t('screens.adminArea.settingsPanel.theReleaseTypesCouldNotBe'),
+      done: t("screens.adminArea.settingsPanel.releaseTypesSaved"),
+      failed: t("screens.adminArea.settingsPanel.theReleaseTypesCouldNotBe"),
       onSaved: () => {
         void cache.invalidateQueries({ queryKey: adminQueries.overview().queryKey });
       },
@@ -33,11 +33,11 @@ const ArtistRequestsCard = ({ overview }: ArtistRequestsCardProps) => {
   );
 
   return (
-    <Card title={t('screens.adminArea.artistRequestsCard.artistRequests')} padding="none">
+    <Card title={t("screens.adminArea.artistRequestsCard.artistRequests")} padding="none">
       <List inset>
         <ListRow
-          title={t('screens.adminArea.artistRequestsCard.artistReleases')}
-          description={t('screens.adminArea.artistRequestsCard.artistReleasesDetail')}
+          title={t("screens.adminArea.artistRequestsCard.artistReleases")}
+          description={t("screens.adminArea.artistRequestsCard.artistReleasesDetail")}
         >
           <div className="w-72 max-w-full">
             <ReleaseTypeChooser
@@ -53,6 +53,6 @@ const ArtistRequestsCard = ({ overview }: ArtistRequestsCardProps) => {
   );
 };
 
-ArtistRequestsCard.displayName = 'ArtistRequestsCard';
+ArtistRequestsCard.displayName = "ArtistRequestsCard";
 
 export { ArtistRequestsCard };

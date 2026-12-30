@@ -1,6 +1,6 @@
-import { downloadClientFormSchema } from './downloadClientFormSchema';
-import type { DownloadClientForm } from './readDownloadClientForm';
-import type { DownloadClientTab } from './DOWNLOAD_CLIENT_TABS';
+import { downloadClientFormSchema } from "./downloadClientFormSchema";
+import type { DownloadClientForm } from "./readDownloadClientForm";
+import type { DownloadClientTab } from "./DOWNLOAD_CLIENT_TABS";
 
 /**
  * The tab holding the first thing wrong with the form, so trying a client that cannot be tried
@@ -18,21 +18,21 @@ const tabWithProblem = (form: DownloadClientForm): DownloadClientTab | null => {
   }
 
   const field = parsed.error.issues[0]?.path[0];
-  const keepsFilesHere = form.kind === 'plugin' || form.kind === 'direct';
+  const keepsFilesHere = form.kind === "plugin" || form.kind === "direct";
 
-  if (field === 'categories') {
-    return 'categories';
+  if (field === "categories") {
+    return "categories";
   }
 
-  if (field === 'remotePath' || field === 'priority') {
-    return 'downloads';
+  if (field === "remotePath" || field === "priority") {
+    return "downloads";
   }
 
-  if (field === 'localPath') {
-    return keepsFilesHere ? 'connection' : 'downloads';
+  if (field === "localPath") {
+    return keepsFilesHere ? "connection" : "downloads";
   }
 
-  return 'connection';
+  return "connection";
 };
 
 export { tabWithProblem };

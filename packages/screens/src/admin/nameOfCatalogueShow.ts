@@ -1,4 +1,4 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 /**
  * Names a catalogue show with its year where it has one, which tells apart a revival from the show
@@ -10,7 +10,7 @@ import { t } from '@ValenceI18n/t';
 const nameOfCatalogueShow = (show: { title: string; year: number | null }): string =>
   show.year === null
     ? show.title
-    : t('common.titleYear', {
+    : t("common.titleYear", {
         title: show.title,
         year: show.year.toString(),
       });

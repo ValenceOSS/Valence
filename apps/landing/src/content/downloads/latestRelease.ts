@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import type { GithubReleaseJson } from 'virtual:changelog';
+import { z } from "zod";
+import type { GithubReleaseJson } from "virtual:changelog";
 
 const releaseSchema = z.object({
   tag_name: z.string(),

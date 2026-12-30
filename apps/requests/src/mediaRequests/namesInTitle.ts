@@ -15,10 +15,10 @@ const namesInTitle = (title: string): string[] => {
       ...title
         .split(/\s+[/|]\s+/)
         .map((part) => part.trim())
-        .filter((part) => part !== ''),
-      ...(bracketed?.['before'] === undefined || bracketed['inside'] === undefined
+        .filter((part) => part !== ""),
+      ...(bracketed?.["before"] === undefined || bracketed["inside"] === undefined
         ? []
-        : [bracketed['before'].trim(), bracketed['inside'].trim()]),
+        : [bracketed["before"].trim(), bracketed["inside"].trim()]),
     ]),
   ];
 };

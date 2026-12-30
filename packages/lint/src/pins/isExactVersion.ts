@@ -14,16 +14,16 @@ const FIXED_GIT_REF = /#(?:[0-9a-f]{40}|v?\d+\.\d+\.\d+[^\s&]*)(?:&|$)/u;
  * @returns Whether it names exactly one version.
  */
 const isExactVersion = (specifier: string): boolean => {
-  if (specifier.startsWith('workspace:')) {
+  if (specifier.startsWith("workspace:")) {
     return true;
   }
 
-  if (specifier.startsWith('github:') || specifier.startsWith('git+')) {
+  if (specifier.startsWith("github:") || specifier.startsWith("git+")) {
     return FIXED_GIT_REF.test(specifier);
   }
 
-  if (specifier.startsWith('npm:')) {
-    return EXACT.test(specifier.slice(specifier.lastIndexOf('@') + 1));
+  if (specifier.startsWith("npm:")) {
+    return EXACT.test(specifier.slice(specifier.lastIndexOf("@") + 1));
   }
 
   return EXACT.test(specifier);

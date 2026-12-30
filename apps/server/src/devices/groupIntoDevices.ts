@@ -1,9 +1,9 @@
-import type { SignedInDevice } from '@ValenceContracts/schemas/SignedInDevice';
-import { identifyDevice } from '@ValenceCore/functions/identifyDevice';
-import { nameTheClient } from '@ValenceCore/functions/nameTheClient';
-import { nameTheDevice } from '@ValenceCore/functions/nameTheDevice';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { HeldSession } from '@ValenceServer/devices/DeviceNotes';
+import type { SignedInDevice } from "@ValenceContracts/schemas/SignedInDevice";
+import { identifyDevice } from "@ValenceCore/functions/identifyDevice";
+import { nameTheClient } from "@ValenceCore/functions/nameTheClient";
+import { nameTheDevice } from "@ValenceCore/functions/nameTheDevice";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { HeldSession } from "@ValenceServer/devices/DeviceNotes";
 
 type HeldDevice = SignedInDevice & { key: string; sessionIds: string[] };
 
@@ -15,7 +15,7 @@ type Grouping = {
   now: Date;
 };
 
-const THIS_SIGN_IN = 'thisSignIn';
+const THIS_SIGN_IN = "thisSignIn";
 
 /**
  * Which device a sign-in belongs to: the one its client said it is, or the sign-in itself where it
@@ -69,7 +69,7 @@ const groupIntoDevices = ({
     const shown = current ?? newestFirst[0];
 
     if (shown === undefined) {
-      throw new RangeError('a device was gathered from no sign-ins');
+      throw new RangeError("a device was gathered from no sign-ins");
     }
 
     const key = deviceKeyOf(shown);
@@ -87,7 +87,7 @@ const groupIntoDevices = ({
       key,
       sessionIds: sessions.map((one) => one.id),
       id: shown.id,
-      name: toMessage('common.deviceThroughClient', { device, client }),
+      name: toMessage("common.deviceThroughClient", { device, client }),
       device,
       client,
       identity,

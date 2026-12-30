@@ -1,14 +1,14 @@
-import { z } from 'zod';
-import { MusicAlbumSchema, MusicArtistSchema } from './Music';
-import { MusicMixSummarySchema } from './MusicMix';
-import { PlaylistSummarySchema } from './Playlist';
+import { z } from "zod";
+import { MusicAlbumSchema, MusicArtistSchema } from "./Music";
+import { MusicMixSummarySchema } from "./MusicMix";
+import { PlaylistSummarySchema } from "./Playlist";
 
-const MusicRecentlyPlayedItemSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('album'), album: MusicAlbumSchema }),
-  z.object({ kind: z.literal('artist'), artist: MusicArtistSchema }),
-  z.object({ kind: z.literal('playlist'), playlist: PlaylistSummarySchema }),
-  z.object({ kind: z.literal('liked') }),
-  z.object({ kind: z.literal('mix'), mix: MusicMixSummarySchema }),
+const MusicRecentlyPlayedItemSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("album"), album: MusicAlbumSchema }),
+  z.object({ kind: z.literal("artist"), artist: MusicArtistSchema }),
+  z.object({ kind: z.literal("playlist"), playlist: PlaylistSummarySchema }),
+  z.object({ kind: z.literal("liked") }),
+  z.object({ kind: z.literal("mix"), mix: MusicMixSummarySchema }),
 ]);
 
 const MusicRecentlyPlayedSchema = z.object({

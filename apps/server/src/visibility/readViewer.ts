@@ -1,8 +1,8 @@
-import { ADMINISTRATOR } from '@ValenceContracts/schemas/Permission';
-import type { GrantedPermission } from '@ValenceContracts/schemas/Permission';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { Acting } from '@ValenceServer/profiles/acting/Acting';
-import { unlockHolderOf } from '@ValenceServer/locks/unlockHolderOf';
+import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
+import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { Acting } from "@ValenceServer/profiles/acting/Acting";
+import { unlockHolderOf } from "@ValenceServer/locks/unlockHolderOf";
 
 type ReadsViewers = {
   acting: (headers: Headers) => Promise<Acting | null>;
@@ -54,7 +54,7 @@ const readViewer = (reads: ReadsViewers, headers: Headers): Promise<Viewer | nul
       )) ?? [];
 
     return {
-      kind: 'account',
+      kind: "account",
       accountId: acting.account.id,
       profileId: acting.profile?.id ?? null,
       isAdministrator: held.has(ADMINISTRATOR),

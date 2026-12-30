@@ -1,28 +1,28 @@
-import { randomUUID } from 'node:crypto';
-import { and, desc, eq, inArray } from 'drizzle-orm';
-import { upsert } from '@ValenceDatabase/upsert';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
+import { randomUUID } from "node:crypto";
+import { and, desc, eq, inArray } from "drizzle-orm";
+import { upsert } from "@ValenceDatabase/upsert";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
 import {
   MEDIA_IMPORT_KINDS,
   MediaImportKindSchema,
   MediaImportReportSchema,
   MediaImportRunStateSchema,
-} from '@ValenceContracts/schemas/MediaImport';
-import type { MediaImportKind } from '@ValenceContracts/schemas/MediaImport';
-import { importLink, importRun, importSource } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+} from "@ValenceContracts/schemas/MediaImport";
+import type { MediaImportKind } from "@ValenceContracts/schemas/MediaImport";
+import { importLink, importRun, importSource } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import {
   ImportCursorSchema,
   ImportRunOptionsSchema,
   ImportSourceDetailsSchema,
-} from './ImportRecords';
+} from "./ImportRecords";
 import type {
   ImportRunChange,
   ImportRunOptions,
   ImportSourceDetails,
   StoredImportRun,
   StoredImportSource,
-} from './ImportRecords';
+} from "./ImportRecords";
 
 type SourceRow = typeof importSource.$inferSelect;
 
@@ -61,7 +61,7 @@ const sourceOf = (row: SourceRow): StoredImportSource | null => {
 const runOf = (row: RunRow): StoredImportRun => ({
   id: row.id,
   sourceId: row.sourceId,
-  state: MediaImportRunStateSchema.catch('failed').parse(row.state),
+  state: MediaImportRunStateSchema.catch("failed").parse(row.state),
   options: ImportRunOptionsSchema.catch(ImportRunOptionsSchema.parse({})).parse(row.options),
   cursor: ImportCursorSchema.nullable().catch(null).parse(row.cursor),
   report: MediaImportReportSchema.nullable().catch(null).parse(row.report),
@@ -141,12 +141,12 @@ const createDatabaseImportStore = (db: AnyValenceDatabase) => {
     addRun: async (sourceId: string, options: ImportRunOptions): Promise<StoredImportRun> => {
       const id = randomUUID();
 
-      await db.insert(importRun).values({ id, sourceId, state: 'planning', options });
+      await db.insert(importRun).values({ id, sourceId, state: "planning", options });
 
       const stored = await findRun(id);
 
       if (stored === null) {
-        throw new Error('the import run that was just written could not be read back');
+        throw new Error("the import run that was just written could not be read back");
       }
 
       return stored;

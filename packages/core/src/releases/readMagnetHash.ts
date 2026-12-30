@@ -1,4 +1,4 @@
-const BASE32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+const BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
 /**
  * Turns a base32 info hash, as older magnet links carry it, into hex.
@@ -7,7 +7,7 @@ const BASE32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
  * @returns The 40 hex characters, or null where it is not base32.
  */
 const base32ToHex = (text: string): string | null => {
-  let bits = '';
+  let bits = "";
 
   for (const letter of text.toUpperCase()) {
     const value = BASE32.indexOf(letter);
@@ -16,10 +16,10 @@ const base32ToHex = (text: string): string | null => {
       return null;
     }
 
-    bits += value.toString(2).padStart(5, '0');
+    bits += value.toString(2).padStart(5, "0");
   }
 
-  return (bits.match(/.{4}/g) ?? []).map((nibble) => parseInt(nibble, 2).toString(16)).join('');
+  return (bits.match(/.{4}/g) ?? []).map((nibble) => parseInt(nibble, 2).toString(16)).join("");
 };
 
 /**

@@ -1,8 +1,8 @@
-import type { ReaderFit } from '@ValenceClient/books/readerPreferences';
+import type { ReaderFit } from "@ValenceClient/books/readerPreferences";
 
 type AReaderSideProps = {
   breadth: number;
-  side: 'left' | 'right';
+  side: "left" | "right";
   top: number;
   below: number;
   ink: string;

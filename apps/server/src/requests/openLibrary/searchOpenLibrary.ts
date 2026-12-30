@@ -1,12 +1,12 @@
-import { z } from 'zod';
-import { openLibraryCover } from '@ValenceServer/requests/openLibrary/openLibraryCover';
-import { openLibraryIdOf } from '@ValenceServer/requests/openLibrary/openLibraryIdOf';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
+import { z } from "zod";
+import { openLibraryCover } from "@ValenceServer/requests/openLibrary/openLibraryCover";
+import { openLibraryIdOf } from "@ValenceServer/requests/openLibrary/openLibraryIdOf";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { OpenLibraryBook } from "@ValenceServer/requests/openLibrary/OpenLibraryBook";
 
 const MOST_FOUND = 20;
 
-const FIELDS = 'key,title,author_name,first_publish_year,cover_i';
+const FIELDS = "key,title,author_name,first_publish_year,cover_i";
 
 const A_DUPLICATE = /\(Duplicate of OL\d+W\)\s*$/;
 

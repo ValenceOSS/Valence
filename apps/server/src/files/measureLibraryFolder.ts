@@ -1,17 +1,17 @@
-import { lstat, readdir } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
-import { diskRefusalOf } from '@ValenceServer/files/diskRefusalOf';
-import { libraryOf } from '@ValenceServer/files/libraryOf';
-import { staysInsideLibrary } from '@ValenceServer/files/staysInsideLibrary';
-import type { DiskRefusal } from '@ValenceServer/files/diskRefusalOf';
-import type { FolderMeasure } from '@ValenceContracts/schemas/LibraryFiles';
-import type { Library } from '@ValenceContracts/schemas/Library';
+import { lstat, readdir } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { diskRefusalOf } from "@ValenceServer/files/diskRefusalOf";
+import { libraryOf } from "@ValenceServer/files/libraryOf";
+import { staysInsideLibrary } from "@ValenceServer/files/staysInsideLibrary";
+import type { DiskRefusal } from "@ValenceServer/files/diskRefusalOf";
+import type { FolderMeasure } from "@ValenceContracts/schemas/LibraryFiles";
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 const MOST_COUNTED = 200_000;
 
 type FolderMeasureAnswer =
-  | { kind: 'measured'; measure: FolderMeasure }
-  | { kind: 'outside' }
+  | { kind: "measured"; measure: FolderMeasure }
+  | { kind: "outside" }
   | DiskRefusal;
 
 /**
@@ -33,7 +33,7 @@ const measureLibraryFolder = async (
   const library = libraryOf(libraries, at);
 
   if (library === null || !(await staysInsideLibrary(library, at))) {
-    return { kind: 'outside' };
+    return { kind: "outside" };
   }
 
   const measure = { sizeBytes: 0, files: 0, folders: 0, isPartial: false };
@@ -49,9 +49,9 @@ const measureLibraryFolder = async (
     const folder = waiting.pop() ?? at;
     const names = await readdir(folder).catch(() => []);
 
-    for (const name of names.filter((one) => !one.startsWith('.'))) {
+    for (const name of names.filter((one) => !one.startsWith("."))) {
       if (measure.files + measure.folders >= MOST_COUNTED) {
-        return { kind: 'measured', measure: { ...measure, isPartial: true } };
+        return { kind: "measured", measure: { ...measure, isPartial: true } };
       }
 
       const full = join(folder, name);
@@ -67,7 +67,7 @@ const measureLibraryFolder = async (
     }
   }
 
-  return { kind: 'measured', measure };
+  return { kind: "measured", measure };
 };
 
 export type { FolderMeasureAnswer };

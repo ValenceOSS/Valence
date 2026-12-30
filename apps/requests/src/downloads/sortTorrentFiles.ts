@@ -1,10 +1,10 @@
-import { AUDIO_FILE_EXTENSIONS } from '@ValenceContracts/constants/AUDIO_FILE_EXTENSIONS';
-import { AUDIOBOOK_FILE_EXTENSIONS } from '@ValenceContracts/constants/AUDIOBOOK_FILE_EXTENSIONS';
-import { TEXT_SUBTITLE_EXTENSIONS } from '@ValenceContracts/constants/TEXT_SUBTITLE_EXTENSIONS';
-import { VIDEO_FILE_EXTENSIONS } from '@ValenceContracts/constants/VIDEO_FILE_EXTENSIONS';
-import { BOOK_FORMATS } from '@ValenceContracts/schemas/Book';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { TorrentFile } from '@ValenceRequests/downloads/TorrentFile';
+import { AUDIO_FILE_EXTENSIONS } from "@ValenceContracts/constants/AUDIO_FILE_EXTENSIONS";
+import { AUDIOBOOK_FILE_EXTENSIONS } from "@ValenceContracts/constants/AUDIOBOOK_FILE_EXTENSIONS";
+import { TEXT_SUBTITLE_EXTENSIONS } from "@ValenceContracts/constants/TEXT_SUBTITLE_EXTENSIONS";
+import { VIDEO_FILE_EXTENSIONS } from "@ValenceContracts/constants/VIDEO_FILE_EXTENSIONS";
+import { BOOK_FORMATS } from "@ValenceContracts/schemas/Book";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { TorrentFile } from "@ValenceRequests/downloads/TorrentFile";
 
 type SortedFiles = {
   unwanted: number[];
@@ -18,49 +18,49 @@ const WANTED: Readonly<Record<LibraryKind, ReadonlySet<string>>> = {
   movies: new Set([...VIDEO_FILE_EXTENSIONS, ...TEXT_SUBTITLE_EXTENSIONS]),
   shows: new Set([...VIDEO_FILE_EXTENSIONS, ...TEXT_SUBTITLE_EXTENSIONS]),
   anime: new Set([...VIDEO_FILE_EXTENSIONS, ...TEXT_SUBTITLE_EXTENSIONS]),
-  music: new Set([...AUDIO_FILE_EXTENSIONS, 'jpg', 'jpeg', 'png']),
+  music: new Set([...AUDIO_FILE_EXTENSIONS, "jpg", "jpeg", "png"]),
   books: new Set([
     ...BOOK_FORMATS,
     ...AUDIOBOOK_FILE_EXTENSIONS,
-    'zip',
-    'cue',
-    'jpg',
-    'jpeg',
-    'png',
+    "zip",
+    "cue",
+    "jpg",
+    "jpeg",
+    "png",
   ]),
-  audiobooks: new Set([...AUDIOBOOK_FILE_EXTENSIONS, 'cue', 'jpg', 'jpeg', 'png']),
+  audiobooks: new Set([...AUDIOBOOK_FILE_EXTENSIONS, "cue", "jpg", "jpeg", "png"]),
 };
 
 const ALONGSIDE: ReadonlySet<string> = new Set([
   ...TEXT_SUBTITLE_EXTENSIONS,
-  'cue',
-  'jpg',
-  'jpeg',
-  'png',
+  "cue",
+  "jpg",
+  "jpeg",
+  "png",
 ]);
 
 const PROGRAMS: ReadonlySet<string> = new Set([
-  'exe',
-  'com',
-  'scr',
-  'pif',
-  'msi',
-  'bat',
-  'cmd',
-  'lnk',
-  'vbs',
-  'vbe',
-  'js',
-  'jse',
-  'wsf',
-  'hta',
-  'ps1',
-  'jar',
-  'apk',
-  'dmg',
-  'app',
-  'reg',
-  'cpl',
+  "exe",
+  "com",
+  "scr",
+  "pif",
+  "msi",
+  "bat",
+  "cmd",
+  "lnk",
+  "vbs",
+  "vbe",
+  "js",
+  "jse",
+  "wsf",
+  "hta",
+  "ps1",
+  "jar",
+  "apk",
+  "dmg",
+  "app",
+  "reg",
+  "cpl",
 ]);
 
 const SAMPLE = /(^|[\\/._ -])samples?([\\/._ -]|$)/i;
@@ -72,10 +72,10 @@ const SAMPLE = /(^|[\\/._ -])samples?([\\/._ -]|$)/i;
  * @returns Its extension, or nothing where it has none.
  */
 const extensionOf = (name: string): string => {
-  const base = name.slice(Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\')) + 1);
-  const at = base.lastIndexOf('.');
+  const base = name.slice(Math.max(name.lastIndexOf("/"), name.lastIndexOf("\\")) + 1);
+  const at = base.lastIndexOf(".");
 
-  return at <= 0 ? '' : base.slice(at + 1).toLowerCase();
+  return at <= 0 ? "" : base.slice(at + 1).toLowerCase();
 };
 
 /**
@@ -106,7 +106,7 @@ const sortTorrentFiles = (files: readonly TorrentFile[], kind: LibraryKind): Sor
       .filter((file) => isWanted(file) && VIDEO_FILE_EXTENSIONS.has(extensionOf(file.name)))
       .map((file) => file.name),
     tracks:
-      kind === 'music'
+      kind === "music"
         ? files
             .filter((file) => isWanted(file) && AUDIO_FILE_EXTENSIONS.has(extensionOf(file.name)))
             .map((file) => file.name)

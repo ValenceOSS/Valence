@@ -1,5 +1,5 @@
-import type { BulkRecordStore } from '@ValenceRequests/stores/BulkRecordStore';
-import type { RecordStore } from '@ValenceRequests/stores/RecordStore';
+import type { BulkRecordStore } from "@ValenceRequests/stores/BulkRecordStore";
+import type { RecordStore } from "@ValenceRequests/stores/RecordStore";
 
 /**
  * Records held in memory, for tests of everything that keeps them without a database.

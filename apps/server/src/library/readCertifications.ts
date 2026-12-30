@@ -41,17 +41,17 @@ const readCertifications = (detail: {
   const found: Record<string, string> = {};
 
   for (const country of detail.content_ratings?.results ?? []) {
-    const said = country.rating?.trim() ?? '';
+    const said = country.rating?.trim() ?? "";
 
-    if (said !== '') {
+    if (said !== "") {
       found[country.iso_3166_1.toUpperCase()] = said;
     }
   }
 
   for (const country of detail.release_dates?.results ?? []) {
     const said = (country.release_dates ?? [])
-      .map((release) => release.certification?.trim() ?? '')
-      .find((certification) => certification !== '');
+      .map((release) => release.certification?.trim() ?? "")
+      .find((certification) => certification !== "");
 
     if (said !== undefined) {
       found[country.iso_3166_1.toUpperCase()] = said;

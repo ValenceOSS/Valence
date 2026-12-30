@@ -1,9 +1,9 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { z } from 'zod';
-import { readBuiltOn } from './readBuiltOn';
-import { readComponentDocs } from './readComponentDocs';
-import type { UiComponentDoc } from './uiCatalogue.types';
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { z } from "zod";
+import { readBuiltOn } from "./readBuiltOn";
+import { readComponentDocs } from "./readComponentDocs";
+import type { UiComponentDoc } from "./uiCatalogue.types";
 
 const PathsSchema = z.object({
   compilerOptions: z.object({ paths: z.record(z.string(), z.array(z.string())) }),
@@ -23,7 +23,7 @@ const COMPONENT_PATH =
  */
 const buildUiCatalogue = (root: string): UiComponentDoc[] => {
   const { paths } = PathsSchema.parse(
-    JSON.parse(readFileSync(join(root, 'tsconfig.paths.json'), 'utf8')),
+    JSON.parse(readFileSync(join(root, "tsconfig.paths.json"), "utf8")),
   ).compilerOptions;
 
   return Object.entries(paths)
@@ -35,7 +35,7 @@ const buildUiCatalogue = (root: string): UiComponentDoc[] => {
         return [];
       }
 
-      const folder = join(root, 'packages/ui/src/components', place.folder ?? name);
+      const folder = join(root, "packages/ui/src/components", place.folder ?? name);
       const typesPath = join(folder, `${name}.types.ts`);
 
       const ownFiles = readdirSync(folder)
@@ -43,14 +43,14 @@ const buildUiCatalogue = (root: string): UiComponentDoc[] => {
         .sort((one, other) =>
           one === `${name}.tsx` ? -1 : other === `${name}.tsx` ? 1 : one.localeCompare(other),
         )
-        .map((file) => readFileSync(join(folder, file), 'utf8'));
+        .map((file) => readFileSync(join(folder, file), "utf8"));
 
       return [
         {
           ...readComponentDocs(
             name,
-            readFileSync(join(folder, `${name}.tsx`), 'utf8'),
-            existsSync(typesPath) ? readFileSync(typesPath, 'utf8') : null,
+            readFileSync(join(folder, `${name}.tsx`), "utf8"),
+            existsSync(typesPath) ? readFileSync(typesPath, "utf8") : null,
           ),
           builtOn: readBuiltOn(ownFiles),
         },

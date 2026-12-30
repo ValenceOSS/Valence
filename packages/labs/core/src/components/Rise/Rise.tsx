@@ -1,6 +1,6 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { RiseProps } from './Rise.types';
-import './rise.css';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { RiseProps } from "./Rise.types";
+import "./rise.css";
 
 const STEP_MS = 70;
 
@@ -9,7 +9,7 @@ const Rise = ({ children, step = 0, className, ...rest }: RiseProps) => (
   <div
     {...rest}
     className={cn(
-      'animate-[v-rise_480ms_cubic-bezier(0.32,0.72,0,1)_both] motion-reduce:[animation-name:v-rise-fade]',
+      "animate-[v-rise_480ms_cubic-bezier(0.32,0.72,0,1)_both] motion-reduce:[animation-name:v-rise-fade]",
       className,
     )}
     style={{ animationDelay: `${String(step * STEP_MS)}ms` }}
@@ -17,6 +17,6 @@ const Rise = ({ children, step = 0, className, ...rest }: RiseProps) => (
     {children}
   </div>
 );
-Rise.displayName = 'Rise';
+Rise.displayName = "Rise";
 
 export { Rise };

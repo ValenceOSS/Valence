@@ -1,6 +1,6 @@
-import { sideToggleStyles } from './sideToggleStyles';
-import { PanelLeft, PanelLeftClose, PanelLeftOpen } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { sideToggleStyles } from "./sideToggleStyles";
+import { PanelLeft, PanelLeftClose, PanelLeftOpen } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
 
 /** The button that tucks the sidebar into a rail and brings it back, its icon showing which way it will go on hover. */
 const SidebarToggle = ({ open, onToggle }: { open: boolean; onToggle: () => void }) => {
@@ -11,7 +11,7 @@ const SidebarToggle = ({ open, onToggle }: { open: boolean; onToggle: () => void
       morph={false}
       tooltip={false}
       className={sideToggleStyles()}
-      aria-label={open ? 'Close the sidebar' : 'Open the sidebar'}
+      aria-label={open ? "Close the sidebar" : "Open the sidebar"}
       aria-expanded={open}
       onClick={onToggle}
     >
@@ -26,6 +26,6 @@ const SidebarToggle = ({ open, onToggle }: { open: boolean; onToggle: () => void
     </Button>
   );
 };
-SidebarToggle.displayName = 'SidebarToggle';
+SidebarToggle.displayName = "SidebarToggle";
 
 export { SidebarToggle };

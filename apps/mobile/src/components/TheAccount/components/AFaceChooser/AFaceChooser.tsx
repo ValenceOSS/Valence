@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import type { ComponentRef } from 'react';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useEffect, useRef, useState } from "react";
+import type { ComponentRef } from "react";
+import { StyleSheet, View, useWindowDimensions } from "react-native";
 import Animated, {
   Easing,
   interpolate,
@@ -8,26 +8,26 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withTiming,
-} from 'react-native-reanimated';
-import { scheduleOnRN } from 'react-native-worklets';
-import * as Haptics from 'expo-haptics';
-import { useQueryClient } from '@tanstack/react-query';
-import { ImagePlus, Shuffle } from '@keyline-icons/react-native';
-import { AVATAR_STYLES } from '@ValenceContracts/schemas/ViewerProfile';
-import type { Avatar, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { AVATAR_STYLE_NAMES } from '@ValenceClient/profiles/AVATAR_STYLE_NAMES';
-import { saveProfile } from '@ValenceClient/profiles/fetchProfiles';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { AFace } from '@ValenceMobile/components/AFace/AFace';
-import { AFloatingCard } from '@ValenceMobile/components/AFloatingCard/AFloatingCard';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { AFaceSlot } from '@ValenceMobile/components/TheAccount/components/AFaceChooser/components/AFaceSlot/AFaceSlot';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { t } from '@ValenceI18n/t';
-import type { ARectOnScreen } from '@ValenceMobile/carrying/makeTheCarried.types';
-import type { AFaceChooserProps } from './AFaceChooser.types';
+} from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
+import * as Haptics from "expo-haptics";
+import { useQueryClient } from "@tanstack/react-query";
+import { ImagePlus, Shuffle } from "@keyline-icons/react-native";
+import { AVATAR_STYLES } from "@ValenceContracts/schemas/ViewerProfile";
+import type { Avatar, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { AVATAR_STYLE_NAMES } from "@ValenceClient/profiles/AVATAR_STYLE_NAMES";
+import { saveProfile } from "@ValenceClient/profiles/fetchProfiles";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { AFace } from "@ValenceMobile/components/AFace/AFace";
+import { AFloatingCard } from "@ValenceMobile/components/AFloatingCard/AFloatingCard";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { AFaceSlot } from "@ValenceMobile/components/TheAccount/components/AFaceChooser/components/AFaceSlot/AFaceSlot";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { t } from "@ValenceI18n/t";
+import type { ARectOnScreen } from "@ValenceMobile/carrying/makeTheCarried.types";
+import type { AFaceChooserProps } from "./AFaceChooser.types";
 
 const SIDE = 104;
 
@@ -40,9 +40,9 @@ const FLIES_OVER = 520;
 const FLIGHT = Easing.bezier(0.32, 0.72, 0, 1);
 
 const styles = StyleSheet.create({
-  actions: { flexDirection: 'row', gap: 10, justifyContent: 'center' },
-  ghost: { overflow: 'hidden', position: 'absolute' },
-  named: { alignItems: 'center', gap: 4 },
+  actions: { flexDirection: "row", gap: 10, justifyContent: "center" },
+  ghost: { overflow: "hidden", position: "absolute" },
+  named: { alignItems: "center", gap: 4 },
   row: { marginHorizontal: -20 },
 });
 
@@ -72,9 +72,9 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
   const { width } = useWindowDimensions();
   const cache = useQueryClient();
   const start = profile.avatar;
-  const [seed, setSeed] = useState(start.kind === 'drawn' ? start.seed : profile.id);
+  const [seed, setSeed] = useState(start.kind === "drawn" ? start.seed : profile.id);
   const [chosen, setChosen] = useState(
-    start.kind === 'drawn' ? Math.max(AVATAR_STYLES.indexOf(start.style), 0) : 0,
+    start.kind === "drawn" ? Math.max(AVATAR_STYLES.indexOf(start.style), 0) : 0,
   );
   const [target, setTarget] = useState<ARectOnScreen | null>(null);
   const [ghostFace, setGhostFace] = useState<Avatar>(start);
@@ -87,10 +87,10 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
   const lastTicked = useSharedValue(chosen);
   const rowWide = width - CARD_MARGIN * 2;
   const style = AVATAR_STYLES[chosen] ?? AVATAR_STYLES[0];
-  const isOnColour = start.kind === 'drawn' && start.isOnColour === true;
+  const isOnColour = start.kind === "drawn" && start.isOnColour === true;
   const isShowingFlight = isFlying && !isStill;
   const drawnAs = (one: (typeof AVATAR_STYLES)[number]): Avatar => ({
-    kind: 'drawn',
+    kind: "drawn",
     style: one,
     seed,
     ...(isOnColour ? { isOnColour: true } : {}),
@@ -104,7 +104,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
     flight.set(0);
     flight.set(
       withTiming(1, { duration: FLIES_OVER, easing: FLIGHT }, (isDone) => {
-        'worklet';
+        "worklet";
 
         if (isDone === true) {
           scheduleOnRN(setIsFlying, false);
@@ -199,7 +199,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
   return (
     <AFloatingCard
       isOpen={isOpen}
-      title={t('phone.faceChooser.pickYourFace')}
+      title={t("phone.faceChooser.pickYourFace")}
       onClose={() => {
         leave(onClose);
       }}
@@ -209,7 +209,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
       footer={
         <>
           <Button tone="bright" isWide onPress={save}>
-            {t('common.save')}
+            {t("common.save")}
           </Button>
 
           <View style={styles.actions}>
@@ -221,7 +221,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
                 setSeed(aNewSeed());
               }}
             >
-              {t('common.shuffle')}
+              {t("common.shuffle")}
             </Button>
             <Button
               tone="quiet"
@@ -233,7 +233,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
                 });
               }}
             >
-              {t('phone.faceChooser.photoOrInitials')}
+              {t("phone.faceChooser.photoOrInitials")}
             </Button>
           </View>
         </>
@@ -277,7 +277,7 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
           style={{
             height: SIDE,
             left: (rowWide - SIDE) / 2,
-            position: 'absolute',
+            position: "absolute",
             top: 0,
             width: SIDE,
           }}
@@ -294,13 +294,13 @@ const AFaceChooser = ({ profile, from, onLand, onClose, onMore }: AFaceChooserPr
           {AVATAR_STYLE_NAMES[style]}
         </Words>
         <Words size="small" tone="muted" isCentred>
-          {t('phone.faceChooser.swipeForAnother')}
+          {t("phone.faceChooser.swipeForAnother")}
         </Words>
       </View>
     </AFloatingCard>
   );
 };
 
-AFaceChooser.displayName = 'AFaceChooser';
+AFaceChooser.displayName = "AFaceChooser";
 
 export { AFaceChooser };

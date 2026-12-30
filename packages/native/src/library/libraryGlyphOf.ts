@@ -1,5 +1,5 @@
-import { BookOpen, Film, Headphones, MusicNote, Sparkles, Tv } from '@keyline-icons/react-native';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import { BookOpen, Film, Headphones, MusicNote, Sparkles, Tv } from "@keyline-icons/react-native";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 const GLYPHS: Readonly<Record<LibraryKind, typeof Film>> = {
   movies: Film,

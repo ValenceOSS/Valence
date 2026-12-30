@@ -1,8 +1,8 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { TooltipAt } from '@ValenceLabs/core/components/TooltipAt/TooltipAt';
-import type { TickRailProps } from './TickRail.types';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { TooltipAt } from "@ValenceLabs/core/components/TooltipAt/TooltipAt";
+import type { TickRailProps } from "./TickRail.types";
 
 const ROW = 24;
 const REACH = 3;
@@ -30,13 +30,13 @@ const TickRail = ({ label, sections, current, onSelect, className }: TickRailPro
   const walk = (event: KeyboardEvent<HTMLDivElement>) => {
     const at = focused ?? sections.findIndex((s) => s.id === current);
     const to =
-      event.key === 'ArrowDown'
+      event.key === "ArrowDown"
         ? at + 1
-        : event.key === 'ArrowUp'
+        : event.key === "ArrowUp"
           ? at - 1
-          : event.key === 'Home'
+          : event.key === "Home"
             ? 0
-            : event.key === 'End'
+            : event.key === "End"
               ? sections.length - 1
               : null;
     if (to === null) return;
@@ -48,7 +48,7 @@ const TickRail = ({ label, sections, current, onSelect, className }: TickRailPro
     sections.findIndex((s) => s.id === current),
   );
   return (
-    <nav className={cn('v-tickrail relative flex-none', className)} aria-label={label}>
+    <nav className={cn("v-tickrail relative flex-none", className)} aria-label={label}>
       <div
         ref={rail}
         className="v-tickrail-ticks flex w-9 flex-col [&>.v-tickrail-tick.v-btn]:m-0 [&>.v-tickrail-tick.v-btn]:flex [&>.v-tickrail-tick.v-btn]:h-6 [&>.v-tickrail-tick.v-btn]:w-full [&>.v-tickrail-tick.v-btn]:items-center [&>.v-tickrail-tick.v-btn]:justify-start [&>.v-tickrail-tick.v-btn]:[padding:0_0_0_4px] [&>.v-tickrail-tick.v-btn]:[border:0] [&>.v-tickrail-tick.v-btn]:[background:none] [&>.v-tickrail-tick.v-btn]:cursor-pointer [&>.v-tickrail-tick.v-btn]:[-webkit-tap-highlight-color:transparent] [&>.v-tickrail-tick.v-btn:dir(rtl)]:[padding:0_4px_0_0] [&>.v-tickrail-tick.v-btn:focus-visible]:[outline:0] [&>.v-tickrail-tick.v-btn:focus-visible]:[box-shadow:none]"
@@ -72,7 +72,7 @@ const TickRail = ({ label, sections, current, onSelect, className }: TickRailPro
               }}
               className="v-tickrail-tick"
               data-current={section.id === current || undefined}
-              aria-current={section.id === current ? 'location' : undefined}
+              aria-current={section.id === current ? "location" : undefined}
               aria-label={section.title}
               tabIndex={at === tabStop ? 0 : -1}
               onClick={() => onSelect(section.id)}
@@ -107,6 +107,6 @@ const TickRail = ({ label, sections, current, onSelect, className }: TickRailPro
     </nav>
   );
 };
-TickRail.displayName = 'TickRail';
+TickRail.displayName = "TickRail";
 
 export { TickRail };

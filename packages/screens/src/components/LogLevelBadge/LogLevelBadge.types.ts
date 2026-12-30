@@ -1,4 +1,4 @@
-import type { LogLevel } from '@ValenceContracts/schemas/Log';
+import type { LogLevel } from "@ValenceContracts/schemas/Log";
 
 type LogLevelBadgeProps = {
   level: LogLevel;

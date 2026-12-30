@@ -3,10 +3,10 @@ import {
   SequencedCommandSchema,
   PartyNoticeSchema,
   PartyChatLineSchema,
-} from '@ValenceContracts/schemas/WatchParty';
-import { estimateClockOffset, measurementJitter } from '@ValenceCore/functions/estimateClockOffset';
-import { z } from 'zod';
-import type { Reading } from '@ValenceCore/functions/estimateClockOffset';
+} from "@ValenceContracts/schemas/WatchParty";
+import { estimateClockOffset, measurementJitter } from "@ValenceCore/functions/estimateClockOffset";
+import { z } from "zod";
+import type { Reading } from "@ValenceCore/functions/estimateClockOffset";
 import type {
   PartyChatLine,
   PartyCommand,
@@ -14,8 +14,8 @@ import type {
   PartyNotice,
   SequencedCommand,
   WatchParty,
-} from '@ValenceContracts/schemas/WatchParty';
-import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClient';
+} from "@ValenceContracts/schemas/WatchParty";
+import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
 
 const PartyEventSchema = z.object({
   party: WatchPartySchema,
@@ -42,7 +42,7 @@ type PartyClient = {
     isWatching: boolean;
     isReady: boolean;
   }) => void;
-  setRole: (connectionId: string, role: 'host' | 'coHost' | 'guest') => void;
+  setRole: (connectionId: string, role: "host" | "coHost" | "guest") => void;
   remove: (connectionId: string) => void;
   ask: (profileId: string) => void;
   setPassword: (password: string | null) => void;
@@ -94,7 +94,7 @@ const createPartyClient = ({
   let asked: number | null = null;
   let cancel: (() => void) | null = null;
 
-  const release = client.subscribe('party', (event) => {
+  const release = client.subscribe("party", (event) => {
     const read = PartyEventSchema.safeParse(event.payload);
 
     if (!read.success) {
@@ -132,7 +132,7 @@ const createPartyClient = ({
   return {
     open: (mediaId, kind, isPlaying) => {
       client.sendParty({
-        kind: 'partyOpen',
+        kind: "partyOpen",
         mediaId,
         ...(kind === undefined ? {} : { partyKind: kind }),
         ...(isPlaying === undefined ? {} : { isPlaying }),
@@ -141,46 +141,46 @@ const createPartyClient = ({
 
     join: (partyId, password) => {
       client.sendParty({
-        kind: 'partyJoin',
+        kind: "partyJoin",
         partyId,
         ...(password === undefined ? {} : { password }),
       });
     },
 
     leave: () => {
-      client.sendParty({ kind: 'partyLeave' });
+      client.sendParty({ kind: "partyLeave" });
     },
 
     send: (command) => {
-      client.sendParty({ kind: 'partyCommand', command });
+      client.sendParty({ kind: "partyCommand", command });
     },
 
     report: (where) => {
-      client.sendParty({ kind: 'partyReport', ...where });
+      client.sendParty({ kind: "partyReport", ...where });
     },
 
     setRole: (connectionId, role) => {
-      client.sendParty({ kind: 'partySetRole', connectionId, role });
+      client.sendParty({ kind: "partySetRole", connectionId, role });
     },
 
     remove: (connectionId) => {
-      client.sendParty({ kind: 'partyRemove', connectionId });
+      client.sendParty({ kind: "partyRemove", connectionId });
     },
 
     ask: (profileId) => {
-      client.sendParty({ kind: 'partyInvite', profileId });
+      client.sendParty({ kind: "partyInvite", profileId });
     },
 
     setPassword: (password) => {
-      client.sendParty({ kind: 'partySetPassword', password });
+      client.sendParty({ kind: "partySetPassword", password });
     },
 
     loosen: (how) => {
-      client.sendParty({ kind: 'partyLoosen', ...how });
+      client.sendParty({ kind: "partyLoosen", ...how });
     },
 
     chat: (text) => {
-      client.sendParty({ kind: 'partyChat', text });
+      client.sendParty({ kind: "partyChat", text });
     },
 
     watchClock: () => {

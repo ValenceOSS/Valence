@@ -1,11 +1,11 @@
-import { StyleSheet, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import type { AReaderControlProps } from './AReaderControl.types';
+import { StyleSheet, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import type { AReaderControlProps } from "./AReaderControl.types";
 
 const REACH = 44;
 
 const styles = StyleSheet.create({
-  reach: { alignItems: 'center', height: REACH, justifyContent: 'center', width: REACH },
+  reach: { alignItems: "center", height: REACH, justifyContent: "center", width: REACH },
 });
 
 /**
@@ -22,6 +22,6 @@ const AReaderControl = ({ label, onPress, children }: AReaderControlProps) => (
   </Button>
 );
 
-AReaderControl.displayName = 'AReaderControl';
+AReaderControl.displayName = "AReaderControl";
 
 export { AReaderControl };

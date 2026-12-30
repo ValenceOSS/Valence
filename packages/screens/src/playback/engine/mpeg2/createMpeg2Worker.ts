@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import type { DecodedPictures } from '@ValenceScreens/playback/engine/loadBrowserDecoders';
+import { z } from "zod";
+import type { DecodedPictures } from "@ValenceScreens/playback/engine/loadBrowserDecoders";
 
 const AnswerSchema = z.union([
   z.object({
@@ -27,14 +27,14 @@ type Mpeg2Worker = {
  * @returns The worker's decoder, and how to start it afresh or stop it.
  */
 const createMpeg2Worker = (): Mpeg2Worker => {
-  const worker = new Worker(new URL('./mpeg2Worker.ts', import.meta.url), { type: 'module' });
+  const worker = new Worker(new URL("./mpeg2Worker.ts", import.meta.url), { type: "module" });
   const waiting = new Map<
     number,
     { resolve: (decoded: DecodedPictures) => void; reject: (error: Error) => void }
   >();
   const state = { next: 0 };
 
-  worker.addEventListener('message', (event) => {
+  worker.addEventListener("message", (event) => {
     const answer = AnswerSchema.safeParse(event.data);
 
     if (!answer.success) {
@@ -45,8 +45,8 @@ const createMpeg2Worker = (): Mpeg2Worker => {
 
     waiting.delete(answer.data.id);
 
-    if ('failed' in answer.data) {
-      asked?.reject(new Error('The MPEG-2 decoder could not decode this.'));
+    if ("failed" in answer.data) {
+      asked?.reject(new Error("The MPEG-2 decoder could not decode this."));
     } else {
       asked?.resolve({
         frames: new Uint8Array(answer.data.frames),
@@ -57,9 +57,9 @@ const createMpeg2Worker = (): Mpeg2Worker => {
     }
   });
 
-  worker.addEventListener('error', () => {
+  worker.addEventListener("error", () => {
     for (const asked of waiting.values()) {
-      asked.reject(new Error('The MPEG-2 decoder stopped.'));
+      asked.reject(new Error("The MPEG-2 decoder stopped."));
     }
 
     waiting.clear();
@@ -73,11 +73,11 @@ const createMpeg2Worker = (): Mpeg2Worker => {
 
         state.next += 1;
         waiting.set(id, { resolve, reject });
-        worker.postMessage({ kind: 'decode', id, stream: copy }, [copy]);
+        worker.postMessage({ kind: "decode", id, stream: copy }, [copy]);
       }),
 
     reset: () => {
-      worker.postMessage({ kind: 'reset' });
+      worker.postMessage({ kind: "reset" });
     },
 
     stop: () => {

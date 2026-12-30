@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { AFadedEdge } from '@ValenceMobile/components/AFadedEdge/AFadedEdge';
-import { ACapsuleRow } from '@ValenceMobile/components/SegmentedRow/components/ACapsuleRow/ACapsuleRow';
-import type { SegmentedRowProps } from './SegmentedRow.types';
+import { useState } from "react";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { AFadedEdge } from "@ValenceMobile/components/AFadedEdge/AFadedEdge";
+import { ACapsuleRow } from "@ValenceMobile/components/SegmentedRow/components/ACapsuleRow/ACapsuleRow";
+import type { SegmentedRowProps } from "./SegmentedRow.types";
 
 const FADE = 24;
 
 const styles = StyleSheet.create({
-  clipped: { borderRadius: 999, overflow: 'hidden' },
+  clipped: { borderRadius: 999, overflow: "hidden" },
   filling: { flexGrow: 1 },
   sideways: { paddingRight: FADE },
 });
@@ -86,6 +86,6 @@ const SegmentedRow = ({
   );
 };
 
-SegmentedRow.displayName = 'SegmentedRow';
+SegmentedRow.displayName = "SegmentedRow";
 
 export { SegmentedRow };

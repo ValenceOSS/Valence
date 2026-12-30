@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
-import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
+import type { ReactNode } from "react";
+import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
 
-type TimelineScale = 'weeks' | 'months';
+type TimelineScale = "weeks" | "months";
 
 type TimelineState = { label: string; tone: BadgeTone };
 

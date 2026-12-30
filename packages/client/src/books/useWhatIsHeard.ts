@@ -1,12 +1,12 @@
-import { useSyncExternalStore } from 'react';
-import { heardLast } from '@ValenceClient/books/heardLast';
-import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
-import { useAudiobookPlayer } from '@ValenceClient/books/useAudiobookPlayer';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import type { Heard } from '@ValenceClient/books/heardLast';
-import type { AudiobookPlayer } from '@ValenceClient/books/createAudiobookPlayer';
-import type { MusicPlayer } from '@ValenceClient/music/createMusicPlayer';
+import { useSyncExternalStore } from "react";
+import { heardLast } from "@ValenceClient/books/heardLast";
+import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
+import { useAudiobookPlayer } from "@ValenceClient/books/useAudiobookPlayer";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import type { Heard } from "@ValenceClient/books/heardLast";
+import type { AudiobookPlayer } from "@ValenceClient/books/createAudiobookPlayer";
+import type { MusicPlayer } from "@ValenceClient/music/createMusicPlayer";
 
 /**
  * Which of the book and the music is the one to show and to answer the remote's play button: the
@@ -32,18 +32,18 @@ const useWhatIsHeard = (
     listening.live !== null;
 
   if (reading.isPlaying) {
-    return 'book';
+    return "book";
   }
 
   if (listening.isPlaying) {
-    return 'music';
+    return "music";
   }
 
   if (hasBook && hasMusic) {
-    return last ?? 'music';
+    return last ?? "music";
   }
 
-  return hasBook ? 'book' : hasMusic ? 'music' : null;
+  return hasBook ? "book" : hasMusic ? "music" : null;
 };
 
 export { useWhatIsHeard };

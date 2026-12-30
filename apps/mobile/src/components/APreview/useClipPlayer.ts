@@ -1,7 +1,7 @@
-import { useCallback, useMemo, useState } from 'react';
-import { useVideoPlayer } from 'expo-video';
-import type { VideoSource } from 'expo-video';
-import type { AClipPlayer } from '@ValenceMobile/components/APreview/APreview.types';
+import { useCallback, useMemo, useState } from "react";
+import { useVideoPlayer } from "expo-video";
+import type { VideoSource } from "expo-video";
+import type { AClipPlayer } from "@ValenceMobile/components/APreview/APreview.types";
 
 /**
  * One player for clips, shared by every preview that may play in it so only one is ever made: each

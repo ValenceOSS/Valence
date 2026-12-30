@@ -1,4 +1,4 @@
-import type { StatisticsRange } from '@ValenceContracts/schemas/Statistics';
+import type { StatisticsRange } from "@ValenceContracts/schemas/Statistics";
 
 const RANGE_DAYS: Readonly<Record<StatisticsRange, number>> = {
   week: 7,

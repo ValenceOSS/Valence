@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const NowListeningSchema = z.object({
   bookId: z.string().uuid(),
@@ -46,7 +46,7 @@ const ReadingSessionSchema = BookOnShowSchema.extend({
   reportedAtMs: z.number().int().nonnegative(),
 });
 
-const BookCommandSchema = z.enum(['pause', 'resume', 'stop']);
+const BookCommandSchema = z.enum(["pause", "resume", "stop"]);
 
 type NowListening = z.infer<typeof NowListeningSchema>;
 type NowReading = z.infer<typeof NowReadingSchema>;

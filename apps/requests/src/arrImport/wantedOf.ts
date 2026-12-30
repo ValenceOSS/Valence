@@ -1,13 +1,13 @@
-import { dirname } from 'node:path';
-import { MusicBrainzIdSchema } from '@ValenceContracts/schemas/MediaRequest';
-import type { ArrRequester, ArrWanted } from '@ValenceContracts/schemas/ArrImport';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { ArrImportRead, ArrSetup, SeerrSetup } from '@ValenceRequests/arrImport/ArrSetup';
-import { SEERR_SETTLED_MEDIA } from '@ValenceRequests/arrImport/SEERR_SETTLED_MEDIA';
+import { dirname } from "node:path";
+import { MusicBrainzIdSchema } from "@ValenceContracts/schemas/MediaRequest";
+import type { ArrRequester, ArrWanted } from "@ValenceContracts/schemas/ArrImport";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { ArrImportRead, ArrSetup, SeerrSetup } from "@ValenceRequests/arrImport/ArrSetup";
+import { SEERR_SETTLED_MEDIA } from "@ValenceRequests/arrImport/SEERR_SETTLED_MEDIA";
 import type {
   SeerrRequest,
   SeerrUser,
-} from '@ValenceRequests/arrImport/schemas/SeerrRequestPageSchema';
+} from "@ValenceRequests/arrImport/schemas/SeerrRequestPageSchema";
 
 type WantedPlacing = {
   libraryOf: (path: string | null, kind: LibraryKind) => string | null;
@@ -46,7 +46,7 @@ const requesterOf = (user: SeerrUser): ArrRequester => ({
     user.jellyfinUsername ??
     user.email ??
     user.id.toString(),
-  email: user.email === null || user.email === undefined || user.email === '' ? null : user.email,
+  email: user.email === null || user.email === undefined || user.email === "" ? null : user.email,
   plexId: user.plexId ?? null,
   jellyfinUserId: user.jellyfinUserId ?? null,
 });
@@ -81,11 +81,11 @@ const together = (kept: ArrWanted, more: ArrWanted): ArrWanted => ({
  * @param kind - Whether it is for a film or a series.
  * @returns The folder, or none.
  */
-const seerrFolderOf = (seerr: SeerrSetup, request: SeerrRequest, kind: 'radarr' | 'sonarr') => {
+const seerrFolderOf = (seerr: SeerrSetup, request: SeerrRequest, kind: "radarr" | "sonarr") => {
   if (
     request.rootFolder !== null &&
     request.rootFolder !== undefined &&
-    request.rootFolder !== ''
+    request.rootFolder !== ""
   ) {
     return request.rootFolder;
   }
@@ -111,7 +111,7 @@ const seerrFolderOf = (seerr: SeerrSetup, request: SeerrRequest, kind: 'radarr' 
  * @returns What to ask for, and how much could not be.
  */
 const wantedOf = (
-  read: Pick<ArrImportRead, 'arrs' | 'seerrs'>,
+  read: Pick<ArrImportRead, "arrs" | "seerrs">,
   placing: WantedPlacing,
 ): { wanted: ArrWanted[]; unaskable: number } => {
   const held = new Map<string, ArrWanted>();
@@ -132,13 +132,13 @@ const wantedOf = (
 
       add({
         key: `film:${movie.tmdbId.toString()}`,
-        kind: 'film',
+        kind: "film",
         tmdbId: movie.tmdbId,
         tvdbId: null,
         musicBrainzId: null,
         title: movie.title,
         seasons: null,
-        libraryId: placing.libraryOf(folderOf(movie), 'movies'),
+        libraryId: placing.libraryOf(folderOf(movie), "movies"),
         profileId: placing.profileOf(setup, movie.qualityProfileId),
         isApproved: true,
         requester: null,
@@ -170,13 +170,13 @@ const wantedOf = (
           series.tmdbId > 0
             ? `series:${series.tmdbId.toString()}`
             : `series:tvdb:${series.tvdbId.toString()}`,
-        kind: 'series',
+        kind: "series",
         tmdbId: series.tmdbId > 0 ? series.tmdbId : null,
         tvdbId: series.tvdbId > 0 ? series.tvdbId : null,
         musicBrainzId: null,
         title: series.title,
         seasons,
-        libraryId: placing.libraryOf(folderOf(series), 'shows'),
+        libraryId: placing.libraryOf(folderOf(series), "shows"),
         profileId: placing.profileOf(setup, series.qualityProfileId),
         isApproved: true,
         requester: null,
@@ -199,13 +199,13 @@ const wantedOf = (
 
       add({
         key: `artist:${musicBrainzId.data}`,
-        kind: 'artist',
+        kind: "artist",
         tmdbId: null,
         tvdbId: null,
         musicBrainzId: musicBrainzId.data,
         title: artist.artistName,
         seasons: null,
-        libraryId: placing.libraryOf(folderOf(artist), 'music'),
+        libraryId: placing.libraryOf(folderOf(artist), "music"),
         profileId: placing.profileOf(setup, artist.qualityProfileId),
         isApproved: true,
         requester: null,
@@ -215,14 +215,14 @@ const wantedOf = (
 
   for (const seerr of read.seerrs) {
     const settled =
-      SEERR_SETTLED_MEDIA[seerr.source.kind === 'jellyseerr' ? 'jellyseerr' : 'overseerr'];
+      SEERR_SETTLED_MEDIA[seerr.source.kind === "jellyseerr" ? "jellyseerr" : "overseerr"];
 
     for (const request of seerr.requests.filter(
       (one) =>
         (one.status === PENDING || one.status === APPROVED) &&
         !settled.includes(one.media.status ?? 0),
     )) {
-      const isSeries = (request.type ?? request.media.mediaType) === 'tv';
+      const isSeries = (request.type ?? request.media.mediaType) === "tv";
       const tmdbId = request.media.tmdbId ?? 0;
 
       if (tmdbId <= 0) {
@@ -235,16 +235,16 @@ const wantedOf = (
         .map((season) => season.seasonNumber);
 
       add({
-        key: `${isSeries ? 'series' : 'film'}:${tmdbId.toString()}`,
-        kind: isSeries ? 'series' : 'film',
+        key: `${isSeries ? "series" : "film"}:${tmdbId.toString()}`,
+        kind: isSeries ? "series" : "film",
         tmdbId,
         tvdbId: isSeries && (request.media.tvdbId ?? 0) > 0 ? (request.media.tvdbId ?? null) : null,
         musicBrainzId: null,
-        title: '',
+        title: "",
         seasons: isSeries && seasons.length > 0 ? seasons : null,
         libraryId: placing.libraryOf(
-          seerrFolderOf(seerr, request, isSeries ? 'sonarr' : 'radarr'),
-          isSeries ? 'shows' : 'movies',
+          seerrFolderOf(seerr, request, isSeries ? "sonarr" : "radarr"),
+          isSeries ? "shows" : "movies",
         ),
         profileId: null,
         isApproved: request.status === APPROVED,

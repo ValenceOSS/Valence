@@ -14,30 +14,30 @@ import {
   Captions,
   Gauge,
   Eye,
-} from '@keyline-icons/react';
-import { useState } from 'react';
-import { ContextMenuRoot } from '@ValenceLabs/core/components/ContextMenuRoot/ContextMenuRoot';
-import { ContextMenuTrigger } from '@ValenceLabs/core/components/ContextMenuTrigger/ContextMenuTrigger';
-import { DropdownCheckboxItem } from '@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { DropdownPopup } from '@ValenceLabs/core/components/DropdownPopup/DropdownPopup';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { DropdownSubmenu } from '@ValenceLabs/core/components/DropdownSubmenu/DropdownSubmenu';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
+} from "@keyline-icons/react";
+import { useState } from "react";
+import { ContextMenuRoot } from "@ValenceLabs/core/components/ContextMenuRoot/ContextMenuRoot";
+import { ContextMenuTrigger } from "@ValenceLabs/core/components/ContextMenuTrigger/ContextMenuTrigger";
+import { DropdownCheckboxItem } from "@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/DropdownPopup";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { DropdownSubmenu } from "@ValenceLabs/core/components/DropdownSubmenu/DropdownSubmenu";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
 
 const FILES = [
-  { name: 'Arrival (2016).mkv', size: '18.2 GB' },
-  { name: 'Severance S02E01.mkv', size: '3.1 GB' },
-  { name: 'Dune Part Two (2024).mkv', size: '24.6 GB' },
+  { name: "Arrival (2016).mkv", size: "18.2 GB" },
+  { name: "Severance S02E01.mkv", size: "3.1 GB" },
+  { name: "Dune Part Two (2024).mkv", size: "24.6 GB" },
 ];
 
 const ContextMenuPage = () => {
   const [watched, setWatched] = useState(false);
-  const [view, setView] = useState('grid');
+  const [view, setView] = useState("grid");
   const [hidden, setHidden] = useState(false);
   return (
     <>
@@ -149,6 +149,6 @@ const ContextMenuPage = () => {
     </>
   );
 };
-ContextMenuPage.displayName = 'ContextMenuPage';
+ContextMenuPage.displayName = "ContextMenuPage";
 
 export { ContextMenuPage };

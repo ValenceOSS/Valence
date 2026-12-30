@@ -1,32 +1,32 @@
-import type { TabNavChoices } from '@ValenceLabs/core/components/Tabs/Tabs.types';
-import type { ReactNode } from 'react';
-import type { ShellHistoryProps } from './components/ShellHistory/ShellHistory.types';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import type { TabNavChoices } from "@ValenceLabs/core/components/Tabs/Tabs.types";
+import type { ReactNode } from "react";
+import type { ShellHistoryProps } from "./components/ShellHistory/ShellHistory.types";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 const BROWSE_SECTIONS = [
-  'home',
-  'shows',
-  'films',
-  'live',
-  'music',
-  'read',
-  'requests',
-  'calendar',
+  "home",
+  "shows",
+  "films",
+  "live",
+  "music",
+  "read",
+  "requests",
+  "calendar",
 ] as const;
 
 type ShellSection =
-  | 'home'
-  | 'shows'
-  | 'films'
-  | 'live'
-  | 'new'
-  | 'favourites'
-  | 'read'
-  | 'music'
-  | 'requests'
-  | 'calendar'
-  | 'search'
-  | 'account';
+  | "home"
+  | "shows"
+  | "films"
+  | "live"
+  | "new"
+  | "favourites"
+  | "read"
+  | "music"
+  | "requests"
+  | "calendar"
+  | "search"
+  | "account";
 
 type AccountMenuProfile = {
   id: string;
@@ -62,7 +62,7 @@ type AppShellProps = {
   isWallOpen?: boolean;
   onOpenWall?: () => void;
   libraryKinds?: LibraryKind[];
-  libraryChoices?: Partial<Record<'films' | 'shows' | 'read', TabNavChoices>>;
+  libraryChoices?: Partial<Record<"films" | "shows" | "read", TabNavChoices>>;
   requestsChoices?: TabNavChoices;
   stocked?: ShellSection[];
   mayRequest?: boolean;
@@ -70,7 +70,7 @@ type AppShellProps = {
   onOpenMyRequests?: () => void;
   notifications?: ReactNode;
   hasMark?: boolean;
-  history?: ShellHistoryProps['history'];
+  history?: ShellHistoryProps["history"];
 };
 
 export type { AccountMenuProfile, AppShellProps, ShellSection };

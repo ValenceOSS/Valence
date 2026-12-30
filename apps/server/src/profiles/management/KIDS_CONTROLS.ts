@@ -1,4 +1,4 @@
-import type { ProfileControls } from '@ValenceContracts/schemas/ProfileControls';
+import type { ProfileControls } from "@ValenceContracts/schemas/ProfileControls";
 
 const KIDS_CONTROLS = {
   isKids: true,

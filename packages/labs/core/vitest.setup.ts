@@ -1,3 +1,3 @@
-import { prepareTests } from '@ValenceLabs/core/testing/prepareTests';
+import { prepareTests } from "@ValenceLabs/core/testing/prepareTests";
 
 prepareTests();

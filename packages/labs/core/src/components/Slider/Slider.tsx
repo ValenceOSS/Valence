@@ -1,23 +1,23 @@
-import { Slider as BaseSlider } from '@base-ui/react/slider';
-import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
-import { liquidOutline } from './liquidOutline';
-import { useSwell } from './useSwell';
-import type { SliderProps } from './Slider.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import './slider.css';
-import { sliderFillStyles } from './sliderFillStyles';
-import { sliderKnobStyles } from './sliderKnobStyles';
-import { sliderStretchStyles } from './sliderStretchStyles';
-import { sliderStyles } from './sliderStyles';
-import { sliderTrackStyles } from './sliderTrackStyles';
-import { reduced } from '@ValenceLabs/core/animations/reduced';
+import { Slider as BaseSlider } from "@base-ui/react/slider";
+import { useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import { liquidOutline } from "./liquidOutline";
+import { useSwell } from "./useSwell";
+import type { SliderProps } from "./Slider.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import "./slider.css";
+import { sliderFillStyles } from "./sliderFillStyles";
+import { sliderKnobStyles } from "./sliderKnobStyles";
+import { sliderStretchStyles } from "./sliderStretchStyles";
+import { sliderStyles } from "./sliderStyles";
+import { sliderTrackStyles } from "./sliderTrackStyles";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
 
 const GAP = 2;
 const BULGE = 3;
 const LIFT_FADES = 24;
 
 const pair = (v: number | readonly number[]): [number, number] =>
-  typeof v === 'number' ? [v, v] : [v[0] ?? 0, v[1] ?? v[0] ?? 0];
+  typeof v === "number" ? [v, v] : [v[0] ?? 0, v[1] ?? v[0] ?? 0];
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 const percent = (n: number) => `${n * 100}%`;
 
@@ -27,7 +27,7 @@ const Slider = (props: SliderProps) => {
     min = 0,
     max,
     step = 1,
-    tone = 'page',
+    tone = "page",
     slim = false,
     revealHandle = false,
     valueLabel,
@@ -37,20 +37,20 @@ const Slider = (props: SliderProps) => {
     disabled = false,
     name,
     className,
-    'aria-label': ariaLabel,
+    "aria-label": ariaLabel,
   } = props;
   const start = props.range ? [...(props.defaultValue ?? [min, max])] : (props.defaultValue ?? min);
   const [inner, setInner] = useState<number | number[]>(start);
   const value =
     props.value === undefined
       ? inner
-      : typeof props.value === 'number'
+      : typeof props.value === "number"
         ? props.value
         : [...props.value];
   const [pointed, setPointed] = useState<{ value: number; ratio: number; left: number } | null>(
     null,
   );
-  const [stretch, setStretch] = useState({ by: 1, from: 'center', index: 0 });
+  const [stretch, setStretch] = useState({ by: 1, from: "center", index: 0 });
   const [active, setActive] = useState<number | null>(null);
   const last = useRef<{ at: number; v: number } | null>(null);
   const settle = useRef<number | undefined>(undefined);
@@ -61,9 +61,9 @@ const Slider = (props: SliderProps) => {
   const rtl = useRef(false);
   const span = max - min || 1;
   const ratio = (v: number) => (v - min) / span;
-  const handles = typeof value === 'number' ? [value] : value;
+  const handles = typeof value === "number" ? [value] : value;
   const [low, high] =
-    typeof value === 'number'
+    typeof value === "number"
       ? [0, ratio(value)]
       : [ratio(handles[0] ?? min), ratio(handles[handles.length - 1] ?? min)];
   const cuts = [...new Set(notches.map(ratio).filter((n) => n > 0 && n < 1))].sort((a, b) => a - b);
@@ -87,7 +87,7 @@ const Slider = (props: SliderProps) => {
       const away = Math.max(left - p, p - (left + width), 0);
       const lift = swell * Math.max(1 - away / LIFT_FADES, 0);
       el.style.setProperty(
-        'clip-path',
+        "clip-path",
         width === 0 || swell < 0.01 || away > LIFT_FADES * 2
           ? rest
           : liquidOutline(width, box, bar + (swollen - bar) * lift, BULGE * swell, p - left),
@@ -102,7 +102,7 @@ const Slider = (props: SliderProps) => {
     if (track === null || disabled) return;
     const r = track.getBoundingClientRect();
     if (r.width === 0) return;
-    rtl.current = getComputedStyle(track).direction === 'rtl';
+    rtl.current = getComputedStyle(track).direction === "rtl";
     const x = clamp01((e.clientX - r.left) / r.width);
     const at = rtl.current ? 1 - x : x;
     const half = (previewRef.current?.offsetWidth ?? 0) / 2;
@@ -120,7 +120,7 @@ const Slider = (props: SliderProps) => {
   };
   const change = (next: number | readonly number[]) => {
     const now = performance.now();
-    const nextHandles = typeof next === 'number' ? [next] : next;
+    const nextHandles = typeof next === "number" ? [next] : next;
     const moved = Math.max(
       nextHandles.findIndex((n, i) => n !== handles[i]),
       0,
@@ -133,17 +133,17 @@ const Slider = (props: SliderProps) => {
       const forward = v > was.v !== rtl.current;
       setStretch({
         by: 1 + Math.min((across / Math.max(now - was.at, 1)) * 1.1, 1),
-        from: forward ? 'right' : 'left',
+        from: forward ? "right" : "left",
         index: moved,
       });
     }
     last.current = { at: now, v };
     window.clearTimeout(settle.current);
     settle.current = window.setTimeout(() => setStretch((s) => ({ ...s, by: 1 })), 120);
-    const out = typeof next === 'number' ? next : [...next];
+    const out = typeof next === "number" ? next : [...next];
     setInner(out);
     if (props.range) props.onValueChange?.(pair(out));
-    else props.onValueChange?.(typeof out === 'number' ? out : (out[0] ?? 0));
+    else props.onValueChange?.(typeof out === "number" ? out : (out[0] ?? 0));
   };
 
   return (
@@ -167,7 +167,7 @@ const Slider = (props: SliderProps) => {
         setStretch((s) => ({ ...s, by: 1 }));
         last.current = null;
         if (props.range) props.onValueCommit?.(pair(v));
-        else props.onValueCommit?.(typeof v === 'number' ? v : (v[0] ?? 0));
+        else props.onValueCommit?.(typeof v === "number" ? v : (v[0] ?? 0));
       }}
     >
       <BaseSlider.Control
@@ -291,6 +291,6 @@ const Slider = (props: SliderProps) => {
     </BaseSlider.Root>
   );
 };
-Slider.displayName = 'Slider';
+Slider.displayName = "Slider";
 
 export { Slider };

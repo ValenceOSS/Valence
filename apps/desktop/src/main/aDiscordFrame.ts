@@ -20,7 +20,7 @@ type DiscordFrame = { opcode: number; payload: string };
  * @returns The bytes to write.
  */
 const aDiscordFrame = (opcode: number, payload: string): Buffer => {
-  const body = Buffer.from(payload, 'utf8');
+  const body = Buffer.from(payload, "utf8");
   const framed = Buffer.alloc(HEADER + body.length);
 
   framed.writeInt32LE(opcode, 0);
@@ -61,7 +61,7 @@ const readDiscordFrames = (
 
     frames.push({
       opcode: arrived.readInt32LE(at),
-      payload: arrived.toString('utf8', at + HEADER, at + HEADER + length),
+      payload: arrived.toString("utf8", at + HEADER, at + HEADER + length),
     });
 
     at += HEADER + length;

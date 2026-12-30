@@ -1,5 +1,5 @@
-import { Platform } from 'react-native';
-import { z } from 'zod';
+import { Platform } from "react-native";
+import { z } from "zod";
 
 const AndroidSaysSchema = z.object({ Fingerprint: z.string(), Model: z.string() });
 
@@ -11,15 +11,15 @@ const AndroidSaysSchema = z.object({ Fingerprint: z.string(), Model: z.string() 
  * @returns Whether it is an emulator.
  */
 const isAnEmulator = (
-  says: object = Platform.OS === 'android' ? Platform.constants : {},
+  says: object = Platform.OS === "android" ? Platform.constants : {},
 ): boolean => {
   const read = AndroidSaysSchema.safeParse(says);
 
   return (
     read.success &&
-    (read.data.Fingerprint.startsWith('generic') ||
-      read.data.Fingerprint.includes('emulator') ||
-      read.data.Model.startsWith('sdk_'))
+    (read.data.Fingerprint.startsWith("generic") ||
+      read.data.Fingerprint.includes("emulator") ||
+      read.data.Model.startsWith("sdk_"))
   );
 };
 

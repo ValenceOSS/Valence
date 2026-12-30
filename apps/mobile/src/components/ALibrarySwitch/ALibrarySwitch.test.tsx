@@ -1,8 +1,8 @@
-import { fireEvent, render } from '@testing-library/react-native';
-import { ALibrarySwitch } from './ALibrarySwitch';
+import { fireEvent, render } from "@testing-library/react-native";
+import { ALibrarySwitch } from "./ALibrarySwitch";
 
-describe('ALibrarySwitch', () => {
-  it('names the library beside a switch that says what it does', async () => {
+describe("ALibrarySwitch", () => {
+  it("names the library beside a switch that says what it does", async () => {
     const drawn = await render(
       <ALibrarySwitch
         kind="movies"
@@ -13,13 +13,13 @@ describe('ALibrarySwitch', () => {
       />,
     );
 
-    expect(drawn.getByText('Films')).toBeTruthy();
+    expect(drawn.getByText("Films")).toBeTruthy();
     expect(
-      drawn.getByRole('switch', { name: 'Show Films on the home page', checked: true }),
+      drawn.getByRole("switch", { name: "Show Films on the home page", checked: true }),
     ).toBeTruthy();
   });
 
-  it('says what it was turned to', async () => {
+  it("says what it was turned to", async () => {
     const onToggle = jest.fn();
     const drawn = await render(
       <ALibrarySwitch
@@ -32,15 +32,15 @@ describe('ALibrarySwitch', () => {
     );
 
     await fireEvent(
-      drawn.getByRole('switch', { name: 'Show Films on the home page' }),
-      'valueChange',
+      drawn.getByRole("switch", { name: "Show Films on the home page" }),
+      "valueChange",
       true,
     );
 
     expect(onToggle).toHaveBeenCalledWith(true);
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(ALibrarySwitch.displayName).toBe('ALibrarySwitch');
+  it("sets a display name so devtools can identify it", () => {
+    expect(ALibrarySwitch.displayName).toBe("ALibrarySwitch");
   });
 });

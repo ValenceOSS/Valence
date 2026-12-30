@@ -1,35 +1,35 @@
-import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
-import { requestAdminCommand } from './pendingAdminCommand';
-import { useAdminCommand } from './useAdminCommand';
+import { act, renderHook } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { requestAdminCommand } from "./pendingAdminCommand";
+import { useAdminCommand } from "./useAdminCommand";
 
-describe('useAdminCommand', () => {
-  it('carries out an action asked for before its page opened, as the page opens', () => {
+describe("useAdminCommand", () => {
+  it("carries out an action asked for before its page opened, as the page opens", () => {
     const run = vi.fn();
 
-    requestAdminCommand('createRole');
+    requestAdminCommand("createRole");
     renderHook(() => {
-      useAdminCommand('createRole', run);
+      useAdminCommand("createRole", run);
     });
 
     expect(run).toHaveBeenCalledOnce();
   });
 
-  it('carries out an action asked for while its page is showing, and no other', () => {
+  it("carries out an action asked for while its page is showing, and no other", () => {
     const run = vi.fn();
 
     renderHook(() => {
-      useAdminCommand('createWebhook', run);
+      useAdminCommand("createWebhook", run);
     });
 
     act(() => {
-      requestAdminCommand('addLibrary');
+      requestAdminCommand("addLibrary");
     });
 
     expect(run).not.toHaveBeenCalled();
 
     act(() => {
-      requestAdminCommand('createWebhook');
+      requestAdminCommand("createWebhook");
     });
 
     expect(run).toHaveBeenCalledOnce();

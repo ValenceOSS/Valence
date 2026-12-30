@@ -1,10 +1,10 @@
-import { useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { Animated, Easing } from 'react-native';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { grownCards } from '@ValenceTv/focus/grownCards';
-import { HoldersAround } from '@ValenceTv/focus/HoldersAround';
-import { HearsTheRemote } from '@ValenceTv/components/MediaCard/components/GrowsWhenLeftAlone/components/HearsTheRemote/HearsTheRemote';
-import type { GrowsWhenLeftAloneProps } from './GrowsWhenLeftAlone.types';
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { Animated, Easing } from "react-native";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { grownCards } from "@ValenceTv/focus/grownCards";
+import { HoldersAround } from "@ValenceTv/focus/HoldersAround";
+import { HearsTheRemote } from "@ValenceTv/components/MediaCard/components/GrowsWhenLeftAlone/components/HearsTheRemote/HearsTheRemote";
+import type { GrowsWhenLeftAloneProps } from "./GrowsWhenLeftAlone.types";
 
 const LEFT_ALONE_MS = 5000;
 
@@ -86,6 +86,6 @@ const GrowsWhenLeftAlone = ({ isFocused, children }: GrowsWhenLeftAloneProps) =>
   );
 };
 
-GrowsWhenLeftAlone.displayName = 'GrowsWhenLeftAlone';
+GrowsWhenLeftAlone.displayName = "GrowsWhenLeftAlone";
 
 export { GrowsWhenLeftAlone };

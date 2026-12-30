@@ -1,6 +1,6 @@
-import { strictestStreamLimit } from '@ValenceContracts/functions/strictestStreamLimit';
-import { NO_STREAM_LIMIT } from '@ValenceContracts/schemas/StreamLimit';
-import type { StreamLimit, StreamLimits } from '@ValenceContracts/schemas/StreamLimit';
+import { strictestStreamLimit } from "@ValenceContracts/functions/strictestStreamLimit";
+import { NO_STREAM_LIMIT } from "@ValenceContracts/schemas/StreamLimit";
+import type { StreamLimit, StreamLimits } from "@ValenceContracts/schemas/StreamLimit";
 
 /**
  * Works out the limit an account streams under: that of its highest-ranked role, as the role that

@@ -1,30 +1,30 @@
-import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { useHomePageChoices } from '@ValenceClient/home/useHomePageChoices';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { useStockedKinds } from '@ValenceClient/library/useStockedKinds';
-import { leavingOff } from '@ValenceClient/home/leavingOff';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { useLibrariesByOrigin } from '@ValenceScreens/linking/useLibrariesByOrigin';
-import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
+import { ListHeading } from "@ValenceLabs/core/components/ListHeading/ListHeading";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { useHomePageChoices } from "@ValenceClient/home/useHomePageChoices";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { useStockedKinds } from "@ValenceClient/library/useStockedKinds";
+import { leavingOff } from "@ValenceClient/home/leavingOff";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { useLibrariesByOrigin } from "@ValenceScreens/linking/useLibrariesByOrigin";
+import { libraryLookOf } from "@ValenceScreens/components/AdminArea/libraryLookOf";
+import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
 import type {
   HomePreferences,
   HomePreferencesChange,
-} from '@ValenceContracts/schemas/HomePreferences';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/HomePreferences";
+import { t } from "@ValenceI18n/t";
 
-const SECTIONS = ['music', 'audiobooks'] as const;
+const SECTIONS = ["music", "audiobooks"] as const;
 
-const HERE = 'here';
+const HERE = "here";
 
 /**
  * What this profile keeps off its home page: a card of libraries, with a switch for each library of
@@ -36,7 +36,7 @@ const HomePanel = () => {
   const { isOffered, preferences, isUnreadable, readAgain, libraries, genres, change } =
     useHomePageChoices();
   const librariesByOrigin = useLibrariesByOrigin();
-  const canLeaveSectionsOut = useServerHas('home.leavesOutSections') === true;
+  const canLeaveSectionsOut = useServerHas("home.leavesOutSections") === true;
   const stock = useStockedKinds();
   const sections = canLeaveSectionsOut ? SECTIONS.filter((kind) => stock?.[kind] === true) : [];
 
@@ -49,18 +49,18 @@ const HomePanel = () => {
   const save = (asked: (was: HomePreferences) => HomePreferencesChange) => {
     void change(asked).then((isKept) => {
       if (!isKept) {
-        failed(t('common.couldNotSaveYourHomePage'));
+        failed(t("common.couldNotSaveYourHomePage"));
       }
     });
   };
 
   if (isUnreadable || preferences === null) {
     return (
-      <Card title={t('common.libraries')}>
+      <Card title={t("common.libraries")}>
         {isUnreadable ? (
-          <ErrorState title={t('common.thatCouldNotBeRead')} onTryAgain={readAgain} />
+          <ErrorState title={t("common.thatCouldNotBeRead")} onTryAgain={readAgain} />
         ) : (
-          <Spinner center="area" label={t('common.homePage')} size="sm" />
+          <Spinner center="area" label={t("common.homePage")} size="sm" />
         )}
       </Card>
     );
@@ -76,11 +76,11 @@ const HomePanel = () => {
         media={<IconTile of={look.icon} colour={look.colour} />}
       >
         <Switch
-          label={t('common.showNameOnHome', { name: look.label })}
+          label={t("common.showNameOnHome", { name: look.label })}
           hideLabel
           checked={!preferences.leftOutSections.includes(kind)}
           onCheckedChange={() => {
-            save(leavingOff('section', kind));
+            save(leavingOff("section", kind));
           }}
         />
       </ListRow>
@@ -89,12 +89,12 @@ const HomePanel = () => {
   const shown =
     sections.length === 0 || places.some((place) => place.key === HERE)
       ? places
-      : [{ key: HERE, name: t('common.thisServer'), mark: undefined, libraries: [] }, ...places];
+      : [{ key: HERE, name: t("common.thisServer"), mark: undefined, libraries: [] }, ...places];
 
   return (
     <>
       {shown.length === 0 ? null : (
-        <Card title={t('common.libraries')} padding="none">
+        <Card title={t("common.libraries")} padding="none">
           {shown.map((place) => (
             <List key={place.key} inset>
               {shown.length === 1 ? null : (
@@ -126,11 +126,11 @@ const HomePanel = () => {
                     media={<IconTile of={look.icon} colour={look.colour} />}
                   >
                     <Switch
-                      label={t('common.showNameOnHome', { name: shelf.name })}
+                      label={t("common.showNameOnHome", { name: shelf.name })}
                       hideLabel
                       checked={isShown}
                       onCheckedChange={() => {
-                        save(leavingOff('library', shelf.id));
+                        save(leavingOff("library", shelf.id));
                       }}
                     />
                   </ListRow>
@@ -143,18 +143,18 @@ const HomePanel = () => {
         </Card>
       )}
 
-      <Card title={t('common.genres')} padding="none">
+      <Card title={t("common.genres")} padding="none">
         <List inset>
           <ListRow
-            title={t('common.genresToLeaveOff')}
-            description={t('common.titlesWithTheseGenresStayOffYourHomePage')}
+            title={t("common.genresToLeaveOff")}
+            description={t("common.titlesWithTheseGenresStayOffYourHomePage")}
           >
             <Select
               multiple
-              aria-label={t('common.genresToLeaveOff')}
+              aria-label={t("common.genresToLeaveOff")}
               size="sm"
               value={[...preferences.leftOutGenres]}
-              placeholder={t('common.none')}
+              placeholder={t("common.none")}
               onValueChange={(next) => {
                 save(() => ({ leftOutGenres: next }));
               }}
@@ -173,6 +173,6 @@ const HomePanel = () => {
   );
 };
 
-HomePanel.displayName = 'HomePanel';
+HomePanel.displayName = "HomePanel";
 
 export { HomePanel };

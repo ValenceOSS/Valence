@@ -1,9 +1,9 @@
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
 
-type RepeatMode = 'off' | 'all' | 'one';
+type RepeatMode = "off" | "all" | "one";
 
 type QueueSource = {
-  kind: 'album' | 'artist' | 'playlist' | 'liked' | 'search' | 'tracks' | 'radio';
+  kind: "album" | "artist" | "playlist" | "liked" | "search" | "tracks" | "radio";
   id: string | null;
   name: string;
   isMix?: boolean;
@@ -86,7 +86,7 @@ const startQueue = (
     isShuffled,
     isSmart: false,
     picks: [],
-    repeat: isOrdered ? 'off' : (options.repeat ?? 'off'),
+    repeat: isOrdered ? "off" : (options.repeat ?? "off"),
     isOrdered,
     source: options.source ?? null,
   };
@@ -116,7 +116,7 @@ const nextIn = (queue: PlayQueue, isSkip: boolean): PlayQueue | null => {
     return null;
   }
 
-  if (queue.repeat === 'one' && !isSkip) {
+  if (queue.repeat === "one" && !isSkip) {
     return queue;
   }
 
@@ -124,7 +124,7 @@ const nextIn = (queue: PlayQueue, isSkip: boolean): PlayQueue | null => {
     return { ...queue, at: queue.at + 1 };
   }
 
-  return queue.repeat === 'off' ? null : { ...queue, at: 0 };
+  return queue.repeat === "off" ? null : { ...queue, at: 0 };
 };
 
 /**
@@ -138,7 +138,7 @@ const previousIn = (queue: PlayQueue): PlayQueue => {
     return { ...queue, at: queue.at - 1 };
   }
 
-  return queue.repeat === 'all' ? { ...queue, at: Math.max(queue.order.length - 1, 0) } : queue;
+  return queue.repeat === "all" ? { ...queue, at: Math.max(queue.order.length - 1, 0) } : queue;
 };
 
 /**
@@ -289,7 +289,7 @@ const cycleRepeat = (queue: PlayQueue): PlayQueue => {
     return queue;
   }
 
-  const next: Record<RepeatMode, RepeatMode> = { off: 'all', all: 'one', one: 'off' };
+  const next: Record<RepeatMode, RepeatMode> = { off: "all", all: "one", one: "off" };
 
   return { ...queue, repeat: next[queue.repeat] };
 };

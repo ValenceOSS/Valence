@@ -13,12 +13,12 @@ const readEachLibrary = async <T>(
 ): Promise<T[]> => {
   const answers = await Promise.allSettled(libraryIds.map(read));
   const answered = answers.flatMap((answer) =>
-    answer.status === 'fulfilled' ? [answer.value] : [],
+    answer.status === "fulfilled" ? [answer.value] : [],
   );
-  const failed = answers.find((answer) => answer.status === 'rejected');
+  const failed = answers.find((answer) => answer.status === "rejected");
 
   if (failed !== undefined && answered.length === 0) {
-    throw failed.reason instanceof Error ? failed.reason : new Error('No library could be read.');
+    throw failed.reason instanceof Error ? failed.reason : new Error("No library could be read.");
   }
 
   return answered.flat();

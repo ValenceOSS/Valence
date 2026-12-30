@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import type { ToneMappingCheck } from '@ValenceClient/playback/ToneMappingCheck';
-import { readEngineSupport } from '@ValenceScreens/playback/readEngineSupport';
+import { useEffect, useState } from "react";
+import type { ToneMappingCheck } from "@ValenceClient/playback/ToneMappingCheck";
+import { readEngineSupport } from "@ValenceScreens/playback/readEngineSupport";
 
 /**
  * Says how Valence's own tone mapping check went in this browser for a codec, from what the player

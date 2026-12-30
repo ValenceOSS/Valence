@@ -1,5 +1,5 @@
-import { readJson } from '@ValenceCore/functions/readJson';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { readJson } from "@ValenceCore/functions/readJson";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const MARKUP = /<[^>]+>/g;
 
@@ -24,7 +24,7 @@ const notesIn = (value: JsonValue): string | null => {
     return null;
   }
 
-  if (value === null || typeof value !== 'object') {
+  if (value === null || typeof value !== "object") {
     return null;
   }
 
@@ -33,12 +33,12 @@ const notesIn = (value: JsonValue): string | null => {
   if (
     sheet !== undefined &&
     sheet !== null &&
-    typeof sheet === 'object' &&
+    typeof sheet === "object" &&
     !Array.isArray(sheet) &&
-    typeof sheet.paragraphText === 'string' &&
-    sheet.paragraphText.replace(MARKUP, '').trim() !== ''
+    typeof sheet.paragraphText === "string" &&
+    sheet.paragraphText.replace(MARKUP, "").trim() !== ""
   ) {
-    return sheet.paragraphText.replace(MARKUP, '').trim();
+    return sheet.paragraphText.replace(MARKUP, "").trim();
   }
 
   return notesIn(Object.values(value));

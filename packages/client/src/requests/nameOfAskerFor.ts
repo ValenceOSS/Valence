@@ -1,6 +1,6 @@
-import { nameOfAsker } from '@ValenceContracts/functions/nameOfAsker';
-import type { Me } from '@ValenceContracts/functions/isMyAsk';
-import type { Requester } from '@ValenceContracts/schemas/MediaRequest';
+import { nameOfAsker } from "@ValenceContracts/functions/nameOfAsker";
+import type { Me } from "@ValenceContracts/functions/isMyAsk";
+import type { Requester } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * What to call somebody who asked, to the person looking: a profile on their own account by its

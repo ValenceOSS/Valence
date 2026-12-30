@@ -1,4 +1,4 @@
-import type { WatchPartyState } from '@ValenceClient/party/useWatchParty';
+import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
 
 /**
  * What a client holds of a party — or of none — that records what it was told, for a screen to be
@@ -17,7 +17,7 @@ const aWatchPartyStateWith = (
   refusal: null,
   notice: null,
   passwordWanted: null,
-  meConnectionId: 'me',
+  meConnectionId: "me",
   startedHere: null,
   referenceSeconds: null,
   waitingFor: [],

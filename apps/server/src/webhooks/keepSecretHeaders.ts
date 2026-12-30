@@ -1,4 +1,4 @@
-import type { CustomWebhook } from '@ValenceContracts/schemas/Webhook';
+import type { CustomWebhook } from "@ValenceContracts/schemas/Webhook";
 
 /**
  * Keeps the stored value of every hidden header that comes back empty, since it was emptied to be
@@ -12,7 +12,7 @@ import type { CustomWebhook } from '@ValenceContracts/schemas/Webhook';
 const keepSecretHeaders = (next: CustomWebhook, stored: CustomWebhook | null): CustomWebhook => ({
   ...next,
   headers: next.headers.map((header, at) => {
-    if (header.value !== '') {
+    if (header.value !== "") {
       return header;
     }
 

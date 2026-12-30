@@ -11,7 +11,7 @@ const saidWhen = (when: string): string | null => {
 
   return Number.isNaN(at.getTime())
     ? null
-    : at.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+    : at.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 };
 
 export { saidWhen };

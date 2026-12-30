@@ -1,5 +1,5 @@
-import { PLURAL_FORM } from './PLURAL_FORM';
-import type { Words } from './Words';
+import { PLURAL_FORM } from "./PLURAL_FORM";
+import type { Words } from "./Words";
 
 /**
  * Brings a translation into step with the English: the English keys in the English order, each
@@ -16,14 +16,14 @@ const alignTranslation = (english: Words, translation: Words): Record<string, st
     Object.entries(translation).filter(([key]) => {
       const plural = PLURAL_FORM.exec(key);
 
-      return plural !== null && `${plural[1] ?? ''}.other` === other && !(key in english);
+      return plural !== null && `${plural[1] ?? ""}.other` === other && !(key in english);
     });
 
   return Object.fromEntries(
     Object.entries(english).flatMap(([key, text]): [string, string][] => {
       const aligned: [string, string] = [key, translation[key] ?? text];
 
-      return key.endsWith('.other') ? [...extraFormsOf(key), aligned] : [aligned];
+      return key.endsWith(".other") ? [...extraFormsOf(key), aligned] : [aligned];
     }),
   );
 };

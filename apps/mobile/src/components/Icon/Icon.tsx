@@ -1,6 +1,6 @@
-import { View } from 'react-native';
-import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
-import type { IconProps } from './Icon.types';
+import { View } from "react-native";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import type { IconProps } from "./Icon.types";
 
 /**
  * Every glyph on a phone, drawn through one component.
@@ -30,6 +30,6 @@ const Icon = ({ of: Glyph, size = 24, colour, label }: IconProps) =>
     </View>
   );
 
-Icon.displayName = 'Icon';
+Icon.displayName = "Icon";
 
 export { Icon };

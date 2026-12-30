@@ -1,128 +1,128 @@
-import { SpacedTime } from '@ValenceLabs/core/components/SpacedTime/SpacedTime';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import '@ValenceLabsSite/styles/typography.css';
+import { SpacedTime } from "@ValenceLabs/core/components/SpacedTime/SpacedTime";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import "@ValenceLabsSite/styles/typography.css";
 
 const SCALE = [
   {
-    name: 'text-5xl',
+    name: "text-5xl",
     size: 64,
-    lead: 'tight',
-    track: 'display',
-    face: 'display',
+    lead: "tight",
+    track: "display",
+    face: "display",
     weight: 600,
-    sample: 'Arrival',
+    sample: "Arrival",
   },
   {
-    name: 'text-4xl',
+    name: "text-4xl",
     size: 48,
-    lead: 'tight',
-    track: 'display',
-    face: 'display',
+    lead: "tight",
+    track: "display",
+    face: "display",
     weight: 600,
-    sample: 'What Valence is built on',
+    sample: "What Valence is built on",
   },
   {
-    name: 'text-3xl',
+    name: "text-3xl",
     size: 36,
-    lead: 'tight',
-    track: 'display',
-    face: 'display',
+    lead: "tight",
+    track: "display",
+    face: "display",
     weight: 600,
-    sample: 'Continue watching',
+    sample: "Continue watching",
   },
   {
-    name: 'text-2xl',
+    name: "text-2xl",
     size: 28,
-    lead: 'snug',
-    track: 'heading',
-    face: 'sans',
+    lead: "snug",
+    track: "heading",
+    face: "sans",
     weight: 600,
-    sample: 'Directed by Denis Villeneuve',
+    sample: "Directed by Denis Villeneuve",
   },
   {
-    name: 'text-xl',
+    name: "text-xl",
     size: 22,
-    lead: 'snug',
-    track: 'heading',
-    face: 'sans',
+    lead: "snug",
+    track: "heading",
+    face: "sans",
     weight: 600,
-    sample: 'Libraries and storage',
+    sample: "Libraries and storage",
   },
   {
-    name: 'text-lg',
+    name: "text-lg",
     size: 18,
-    lead: 'snug',
-    track: 'heading',
-    face: 'sans',
+    lead: "snug",
+    track: "heading",
+    face: "sans",
     weight: 600,
-    sample: 'Season 2 · 8 episodes',
+    sample: "Season 2 · 8 episodes",
   },
   {
-    name: 'text-md',
+    name: "text-md",
     size: 16,
-    lead: 'normal',
-    track: 'body',
-    face: 'sans',
+    lead: "normal",
+    track: "body",
+    face: "sans",
     weight: 400,
-    sample: 'A linguist works with the military to talk with visitors from elsewhere.',
+    sample: "A linguist works with the military to talk with visitors from elsewhere.",
   },
   {
-    name: 'text-base',
+    name: "text-base",
     size: 14,
-    lead: 'normal',
-    track: 'body',
-    face: 'sans',
+    lead: "normal",
+    track: "body",
+    face: "sans",
     weight: 400,
-    sample: 'Transcoding uses the graphics card on Home when it can.',
+    sample: "Transcoding uses the graphics card on Home when it can.",
   },
   {
-    name: 'text-sm',
+    name: "text-sm",
     size: 13,
-    lead: 'normal',
-    track: 'body',
-    face: 'sans',
+    lead: "normal",
+    track: "body",
+    face: "sans",
     weight: 400,
-    sample: 'Last scanned 4 minutes ago',
+    sample: "Last scanned 4 minutes ago",
   },
   {
-    name: 'text-xs',
+    name: "text-xs",
     size: 12,
-    lead: 'normal',
-    track: 'body',
-    face: 'sans',
+    lead: "normal",
+    track: "body",
+    face: "sans",
     weight: 500,
-    sample: '2h 3m · 4K · Dolby Vision',
+    sample: "2h 3m · 4K · Dolby Vision",
   },
   {
-    name: 'text-2xs',
+    name: "text-2xs",
     size: 11,
-    lead: 'normal',
-    track: 'caps',
-    face: 'sans',
+    lead: "normal",
+    track: "caps",
+    face: "sans",
     weight: 600,
-    sample: 'Recently added',
+    sample: "Recently added",
   },
 ] as const;
 
 const FACES = [
   {
-    name: 'Clash Grotesk',
-    token: '--font-display',
-    use: 'Titles, heroes and the biggest numbers. Never below 28px.',
-    face: 'display',
+    name: "Clash Grotesk",
+    token: "--font-display",
+    use: "Titles, heroes and the biggest numbers. Never below 28px.",
+    face: "display",
   },
   {
-    name: 'Outfit',
-    token: '--font-sans',
-    use: 'Everything else: controls, body, labels and figures.',
-    face: 'sans',
+    name: "Outfit",
+    token: "--font-sans",
+    use: "Everything else: controls, body, labels and figures.",
+    face: "sans",
   },
   {
-    name: 'System mono',
-    token: '--font-mono',
-    use: 'Code, paths, keys and anything copied exactly.',
-    face: 'mono',
+    name: "System mono",
+    token: "--font-mono",
+    use: "Code, paths, keys and anything copied exactly.",
+    face: "mono",
   },
 ] as const;
 
@@ -159,7 +159,7 @@ const TypographyPage = () => (
               <span
                 className="ty-sample"
                 data-face={s.face}
-                data-caps={s.track === 'caps' || undefined}
+                data-caps={s.track === "caps" || undefined}
                 style={{
                   fontSize: `var(--${s.name})`,
                   lineHeight: `var(--leading-${s.lead})`,
@@ -191,7 +191,7 @@ const TypographyPage = () => (
         <div className="ty-figures">
           <div>
             <span className="ty-caption">Tabular</span>
-            <span style={{ fontVariantNumeric: 'tabular-nums' }}>
+            <span style={{ fontVariantNumeric: "tabular-nums" }}>
               1:11:11
               <br />
               2:48:09
@@ -240,6 +240,6 @@ const TypographyPage = () => (
     </Section>
   </>
 );
-TypographyPage.displayName = 'TypographyPage';
+TypographyPage.displayName = "TypographyPage";
 
 export { TypographyPage };

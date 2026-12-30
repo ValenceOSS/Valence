@@ -1,13 +1,13 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
-import { describeNarration } from '@ValenceClient/requests/describeNarration';
-import { partOfItem } from '@ValenceClient/requests/partOfItem';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { TITLE_PART_LOOKS } from '@ValenceScreens/requests/TITLE_PART_LOOKS';
-import { QUALITY_NAMES } from '@ValenceScreens/components/AdminArea/QUALITY_NAMES';
-import type { ItemListProps } from './ItemList.types';
-import { t } from '@ValenceI18n/t';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import { describeNarration } from "@ValenceClient/requests/describeNarration";
+import { partOfItem } from "@ValenceClient/requests/partOfItem";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { TITLE_PART_LOOKS } from "@ValenceScreens/requests/TITLE_PART_LOOKS";
+import { QUALITY_NAMES } from "@ValenceScreens/components/AdminArea/QUALITY_NAMES";
+import type { ItemListProps } from "./ItemList.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What a request waits for, one row each, where there is more than one and no seasons to group it
@@ -23,7 +23,7 @@ import { t } from '@ValenceI18n/t';
  * @param onFollow - Told something to follow or stop following.
  */
 const ItemList = ({ title, request, items, isFollowing, onFollow }: ItemListProps) => {
-  const narrationOf = (item: ItemListProps['items'][number]) =>
+  const narrationOf = (item: ItemListProps["items"][number]) =>
     item.narration === null || item.narration === undefined
       ? undefined
       : (request.narrations ?? []).find((narration) => narration.asin === item.narration);
@@ -46,7 +46,7 @@ const ItemList = ({ title, request, items, isFollowing, onFollow }: ItemListProp
                 (item.filedTrackCount ?? null) === null ||
                 (item.filedTrackCount ?? 0) >= (item.trackCount ?? 0) ? null : (
                   <span className="text-xs text-muted">
-                    {t('screens.adminArea.titlePage.itemList.filedOfTotalTracks', {
+                    {t("screens.adminArea.titlePage.itemList.filedOfTotalTracks", {
                       filed: (item.filedTrackCount ?? 0).toString(),
                       total: (item.trackCount ?? 0).toString(),
                     })}
@@ -54,14 +54,14 @@ const ItemList = ({ title, request, items, isFollowing, onFollow }: ItemListProp
                 )}
                 {item.heldQuality === null || item.heldQuality === undefined ? null : (
                   <span className="text-xs text-muted">
-                    {t('screens.adminArea.titlePage.itemList.youHaveItAsQuality', {
+                    {t("screens.adminArea.titlePage.itemList.youHaveItAsQuality", {
                       quality: QUALITY_NAMES[item.heldQuality],
                     })}
                   </span>
                 )}
                 {item.format === null || item.format === undefined ? null : (
                   <span className="text-xs text-muted">
-                    {item.format === 'audiobook' ? t('common.audiobook') : t('common.ebook')}
+                    {item.format === "audiobook" ? t("common.audiobook") : t("common.ebook")}
                   </span>
                 )}
                 {narrationOf(item) === undefined ? null : (
@@ -73,7 +73,7 @@ const ItemList = ({ title, request, items, isFollowing, onFollow }: ItemListProp
                 )}
               </span>
 
-              <Tooltip label={problem ?? ''} disabled={problem === null}>
+              <Tooltip label={problem ?? ""} disabled={problem === null}>
                 <span
                   tabIndex={problem === null ? undefined : 0}
                   className="w-32 shrink-0 rounded-full outline-none focus-visible:focus-ring"
@@ -85,7 +85,7 @@ const ItemList = ({ title, request, items, isFollowing, onFollow }: ItemListProp
               </Tooltip>
 
               <Switch
-                label={t('screens.adminArea.titlePage.seasonList.followName', {
+                label={t("screens.adminArea.titlePage.seasonList.followName", {
                   name: item.title,
                 })}
                 hideLabel
@@ -103,6 +103,6 @@ const ItemList = ({ title, request, items, isFollowing, onFollow }: ItemListProp
   );
 };
 
-ItemList.displayName = 'ItemList';
+ItemList.displayName = "ItemList";
 
 export { ItemList };

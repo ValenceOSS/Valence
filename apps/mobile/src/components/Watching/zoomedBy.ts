@@ -1,5 +1,5 @@
-import type { ABox } from '@ValenceMobile/components/Watching/howBigToDrawIt';
-import type { AFrame } from '@ValenceMobile/components/Watching/fittedTo';
+import type { ABox } from "@ValenceMobile/components/Watching/howBigToDrawIt";
+import type { AFrame } from "@ValenceMobile/components/Watching/fittedTo";
 
 /**
  * Where a film's frame ends up on the screen once it is pinched larger, which grows it about the

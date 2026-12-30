@@ -1,39 +1,39 @@
-import { CodeBlock } from '@ValenceLabs/core/components/CodeBlock/CodeBlock';
-import { Clock, Film, Folder, Heart, Home, MusicNote, Tv } from '@keyline-icons/react';
-import { useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
-import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
-import { Resizable } from '@ValenceLabs/core/components/Resizable/Resizable';
-import { Sidebar } from '@ValenceLabs/core/components/Sidebar/Sidebar';
-import type { SidebarGroupData } from '@ValenceLabs/core/components/Sidebar/Sidebar.types';
+import { CodeBlock } from "@ValenceLabs/core/components/CodeBlock/CodeBlock";
+import { Clock, Film, Folder, Heart, Home, MusicNote, Tv } from "@keyline-icons/react";
+import { useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
+import { ListHeading } from "@ValenceLabs/core/components/ListHeading/ListHeading";
+import { Resizable } from "@ValenceLabs/core/components/Resizable/Resizable";
+import { Sidebar } from "@ValenceLabs/core/components/Sidebar/Sidebar";
+import type { SidebarGroupData } from "@ValenceLabs/core/components/Sidebar/Sidebar.types";
 
 const GROUPS: readonly SidebarGroupData[] = [
   {
-    id: 'library',
+    id: "library",
     items: [
-      { value: 'home', label: 'Home', icon: Home },
-      { value: 'films', label: 'Films', icon: Film, count: 4 },
-      { value: 'shows', label: 'Shows', icon: Tv, count: 12 },
-      { value: 'music', label: 'Music', icon: MusicNote },
+      { value: "home", label: "Home", icon: Home },
+      { value: "films", label: "Films", icon: Film, count: 4 },
+      { value: "shows", label: "Shows", icon: Tv, count: 12 },
+      { value: "music", label: "Music", icon: MusicNote },
     ],
   },
   {
-    id: 'yours',
-    label: 'Yours',
+    id: "yours",
+    label: "Yours",
     items: [
-      { value: 'favourites', label: 'Favourites', icon: Heart },
-      { value: 'continue', label: 'Continue watching', icon: Clock },
-      { value: 'folders', label: 'Folders', icon: Folder, count: 2, urgent: true },
+      { value: "favourites", label: "Favourites", icon: Heart },
+      { value: "continue", label: "Continue watching", icon: Clock },
+      { value: "folders", label: "Folders", icon: Folder, count: 2, urgent: true },
     ],
   },
 ];
 
 const ResizablePage = () => {
   const [sidebar, setSidebar] = useState(220);
-  const [place, setPlace] = useState('films');
+  const [place, setPlace] = useState("films");
   return (
     <Section
       title="Resizable"
@@ -99,12 +99,12 @@ const ResizablePage = () => {
             <Resizable label="Log list width" defaultWidth={240} minWidth={160} maxWidth={360}>
               <ol className="rz-logs">
                 {[
-                  'Scan started',
-                  'Found 14 new files',
-                  'Matched 12',
-                  'Two need a look',
-                  'Thumbnails made',
-                  'Scan finished',
+                  "Scan started",
+                  "Found 14 new files",
+                  "Matched 12",
+                  "Two need a look",
+                  "Thumbnails made",
+                  "Scan finished",
                 ].map((entry) => (
                   <li key={entry}>{entry}</li>
                 ))}
@@ -117,7 +117,7 @@ const ResizablePage = () => {
               label="Scan log"
               marked={[[4, 5]]}
               code={
-                '21:04:11 scan: /media/films\n21:04:12 found 14 new files\n21:04:19 matched 12 of 14\n21:04:19 unmatched: home-video-2019.mkv\n21:04:19 unmatched: clip.mp4\n21:04:31 thumbnails: 12 made\n21:04:31 done in 20s'
+                "21:04:11 scan: /media/films\n21:04:12 found 14 new files\n21:04:19 matched 12 of 14\n21:04:19 unmatched: home-video-2019.mkv\n21:04:19 unmatched: clip.mp4\n21:04:31 thumbnails: 12 made\n21:04:31 done in 20s"
               }
             />
           </div>
@@ -126,6 +126,6 @@ const ResizablePage = () => {
     </Section>
   );
 };
-ResizablePage.displayName = 'ResizablePage';
+ResizablePage.displayName = "ResizablePage";
 
 export { ResizablePage };

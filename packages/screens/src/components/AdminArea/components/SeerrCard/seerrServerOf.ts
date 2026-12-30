@@ -16,12 +16,12 @@ type SeerrServer = {
  */
 const seerrServerOf = (origin: string, base: string): SeerrServer => {
   const url = new URL(origin);
-  const isSsl = url.protocol === 'https:';
+  const isSsl = url.protocol === "https:";
 
   return {
     address: `${url.origin}${base}`,
     hostname: url.hostname,
-    port: url.port === '' ? (isSsl ? '443' : '80') : url.port,
+    port: url.port === "" ? (isSsl ? "443" : "80") : url.port,
     isSsl,
     urlBase: base,
   };

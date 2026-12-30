@@ -1,5 +1,5 @@
-import { CLIENT_KINDS } from '@ValenceContracts/schemas/ClientKind';
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
+import { CLIENT_KINDS } from "@ValenceContracts/schemas/ClientKind";
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
 
 type PlaybackTally = {
   note: (kind: ClientKind, player: string) => void;
@@ -21,10 +21,10 @@ const createPlaybackTally = (): PlaybackTally => {
       seen.get(kind)?.add(player);
     },
     read: () => ({
-      browser: seen.get('browser')?.size ?? 0,
-      desktop: seen.get('desktop')?.size ?? 0,
-      tv: seen.get('tv')?.size ?? 0,
-      phone: seen.get('phone')?.size ?? 0,
+      browser: seen.get("browser")?.size ?? 0,
+      desktop: seen.get("desktop")?.size ?? 0,
+      tv: seen.get("tv")?.size ?? 0,
+      phone: seen.get("phone")?.size ?? 0,
     }),
     clear: () => {
       for (const players of seen.values()) {

@@ -1,25 +1,25 @@
-import { ChevronRight, Download, RefreshCw } from '@keyline-icons/react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section as LabSection } from '@ValenceLabsSite/lab/Section';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
-import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
-import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
-import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
+import { ChevronRight, Download, RefreshCw } from "@keyline-icons/react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section as LabSection } from "@ValenceLabsSite/lab/Section";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { TabPanel } from "@ValenceLabs/core/components/TabPanel/TabPanel";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
 
 const FILMS = [
-  { title: 'Dune: Part Two', tint: 'linear-gradient(160deg,#c98a4b,#3b2414)' },
-  { title: 'Arrival', tint: 'linear-gradient(160deg,#8fa3b5,#1d2733)' },
-  { title: 'Blade Runner 2049', tint: 'linear-gradient(160deg,#e07b39,#2a1430)' },
-  { title: 'The Prestige', tint: 'linear-gradient(160deg,#9b8c6f,#1f1b14)' },
-  { title: 'Sicario', tint: 'linear-gradient(160deg,#c2a36b,#2b2418)' },
+  { title: "Dune: Part Two", tint: "linear-gradient(160deg,#c98a4b,#3b2414)" },
+  { title: "Arrival", tint: "linear-gradient(160deg,#8fa3b5,#1d2733)" },
+  { title: "Blade Runner 2049", tint: "linear-gradient(160deg,#e07b39,#2a1430)" },
+  { title: "The Prestige", tint: "linear-gradient(160deg,#9b8c6f,#1f1b14)" },
+  { title: "Sicario", tint: "linear-gradient(160deg,#c2a36b,#2b2418)" },
 ];
 
 const BARS = [32, 48, 41, 66, 58, 80, 72];
@@ -131,6 +131,6 @@ const SectionPage = () => (
     </Demo>
   </LabSection>
 );
-SectionPage.displayName = 'SectionPage';
+SectionPage.displayName = "SectionPage";
 
 export { SectionPage };

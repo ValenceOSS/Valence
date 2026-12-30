@@ -1,20 +1,20 @@
-import { useCallback, useMemo, useState } from 'react';
-import { keepPreviousData, useQueries, useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { collectionQueries } from '@ValenceClient/query/collectionQueries';
-import { streamQueries } from '@ValenceClient/query/streamQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { rowsFromPlugins } from '@ValenceClient/library/rowsFromPlugins';
-import { kidsHomeRows } from '@ValenceClient/library/kidsHomeRows';
-import { favouriteShowsOf } from '@ValenceClient/library/favouriteShowsOf';
-import { carryingOn } from '@ValenceClient/library/carryingOn';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { HOME_ROW_SIZE } from '@ValenceContracts/constants/HOME_ROW_SIZE';
-import { isOnContinueWatching } from '@ValenceContracts/schemas/WatchProgress';
-import type { Rail } from '@ValenceClient/library/groupIntoRails';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import { useCallback, useMemo, useState } from "react";
+import { keepPreviousData, useQueries, useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { collectionQueries } from "@ValenceClient/query/collectionQueries";
+import { streamQueries } from "@ValenceClient/query/streamQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { rowsFromPlugins } from "@ValenceClient/library/rowsFromPlugins";
+import { kidsHomeRows } from "@ValenceClient/library/kidsHomeRows";
+import { favouriteShowsOf } from "@ValenceClient/library/favouriteShowsOf";
+import { carryingOn } from "@ValenceClient/library/carryingOn";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { HOME_ROW_SIZE } from "@ValenceContracts/constants/HOME_ROW_SIZE";
+import { isOnContinueWatching } from "@ValenceContracts/schemas/WatchProgress";
+import type { Rail } from "@ValenceClient/library/groupIntoRails";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 const RESUMING_READ = HOME_ROW_SIZE.most * 2;
 
@@ -87,7 +87,7 @@ const useKidsHomeRows = (
     [watchable],
   );
 
-  const hasStreams = useServerHas('streams.fromSources');
+  const hasStreams = useServerHas("streams.fromSources");
   const streamed = useQuery(streamQueries.library(canAsk && hasStreams === true));
   const viewable = useMemo(
     () => (streamed.data === undefined ? watchable : [...watchable, streamed.data]),
@@ -110,7 +110,7 @@ const useKidsHomeRows = (
     placeholderData: keepPreviousData,
   });
 
-  const hasUpNext = useServerHas('library.upNext');
+  const hasUpNext = useServerHas("library.upNext");
   const upNext = useQuery({ ...viewingQueries.upNext(), enabled: canAsk && hasUpNext === true });
 
   const watchedIds = useMemo(
@@ -162,8 +162,8 @@ const useKidsHomeRows = (
 
   const bestShows = useQuery({
     ...libraryQueries.across(watchable, {
-      kind: 'shows',
-      order: 'rated',
+      kind: "shows",
+      order: "rated",
       limit: HOME_ROW_SIZE.most,
       showsOnce: true,
       forHome: true,
@@ -173,15 +173,15 @@ const useKidsHomeRows = (
 
   const bestFilms = useQuery({
     ...libraryQueries.across(watchable, {
-      kind: 'films',
-      order: 'rated',
+      kind: "films",
+      order: "rated",
       limit: HOME_ROW_SIZE.most,
       forHome: true,
     }),
     enabled: canAsk,
   });
 
-  const hasPluginRows = useServerHas('profiles.childPlugins');
+  const hasPluginRows = useServerHas("profiles.childPlugins");
   const fromPlugins = useQuery({
     ...pluginQueries.homeRows(),
     enabled: canAsk && hasPluginRows === true,

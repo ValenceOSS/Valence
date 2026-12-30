@@ -1,10 +1,10 @@
-import { FIELD_TEXT } from '@ValenceUI/tokens/FIELD_TEXT';
-import { ChevronsUpDown as ChevronsUpDownIcon } from '@keyline-icons/react/fill';
-import { useId } from 'react';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { cn } from '@ValenceUI/cn';
-import type { MultiSelectFieldProps } from './MultiSelectField.types';
+import { FIELD_TEXT } from "@ValenceUI/tokens/FIELD_TEXT";
+import { ChevronsUpDown as ChevronsUpDownIcon } from "@keyline-icons/react/fill";
+import { useId } from "react";
+import { Icon } from "@ValenceUI/Icon";
+import { OptionMenu } from "@ValenceUI/OptionMenu";
+import { cn } from "@ValenceUI/cn";
+import type { MultiSelectFieldProps } from "./MultiSelectField.types";
 
 /**
  * A field where any number of choices can be made, drawn and opened exactly as a select field is:
@@ -27,9 +27,9 @@ const MultiSelectField = ({
   options,
   value,
   onChange,
-  placeholder = '',
+  placeholder = "",
   description,
-  size = 'md',
+  size = "md",
   isLabelHidden = false,
   className,
 }: MultiSelectFieldProps) => {
@@ -39,11 +39,11 @@ const MultiSelectField = ({
   const summary = options
     .filter((option) => chosen.has(option.id))
     .map((option) => option.label)
-    .join(', ');
+    .join(", ");
 
   return (
-    <div data-slot="field" className={cn('flex min-w-0 flex-col gap-1.5', className)}>
-      <span id={labelId} className={cn(FIELD_TEXT.label, isLabelHidden ? 'sr-only' : '')}>
+    <div data-slot="field" className={cn("flex min-w-0 flex-col gap-1.5", className)}>
+      <span id={labelId} className={cn(FIELD_TEXT.label, isLabelHidden ? "sr-only" : "")}>
         {label}
       </span>
 
@@ -73,8 +73,8 @@ const MultiSelectField = ({
         ]}
         trigger={
           <>
-            <span className={cn('truncate', summary === '' ? 'text-text-muted' : '')}>
-              {summary === '' ? placeholder : summary}
+            <span className={cn("truncate", summary === "" ? "text-text-muted" : "")}>
+              {summary === "" ? placeholder : summary}
             </span>
             <Icon of={ChevronsUpDownIcon} size={15} tone="muted" className="shrink-0" />
           </>
@@ -86,6 +86,6 @@ const MultiSelectField = ({
   );
 };
 
-MultiSelectField.displayName = 'MultiSelectField';
+MultiSelectField.displayName = "MultiSelectField";
 
 export { MultiSelectField };

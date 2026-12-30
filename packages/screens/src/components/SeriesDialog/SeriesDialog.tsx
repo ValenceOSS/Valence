@@ -1,12 +1,12 @@
-import { seriesAuthors } from '@ValenceClient/books/seriesAuthors';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { BookRow } from '@ValenceScreens/components/BookRow/BookRow';
-import type { SeriesDialogProps } from './SeriesDialog.types';
-import { t } from '@ValenceI18n/t';
+import { seriesAuthors } from "@ValenceClient/books/seriesAuthors";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { BookRow } from "@ValenceScreens/components/BookRow/BookRow";
+import type { SeriesDialogProps } from "./SeriesDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A series of books opened from its card on the shelf: every book in it, in the order they are
@@ -30,7 +30,7 @@ const SeriesDialog = ({
 
   return (
     <Dialog
-      label={series?.name ?? t('common.aSeries2')}
+      label={series?.name ?? t("common.aSeries2")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -38,17 +38,17 @@ const SeriesDialog = ({
         }
       }}
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
-        <DialogTitle>{series?.name ?? ''}</DialogTitle>
+      <DialogHeader compact close closeLabel={t("common.close")}>
+        <DialogTitle>{series?.name ?? ""}</DialogTitle>
         <DialogSubtitle>
-          {[t('common.count.books', { count: series?.books.length ?? 0 }), ...authors].join(' · ')}
+          {[t("common.count.books", { count: series?.books.length ?? 0 }), ...authors].join(" · ")}
         </DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         {series === null ? null : (
           <BookRow
-            title={t('screens.seriesDialog.inOrder')}
+            title={t("screens.seriesDialog.inOrder")}
             books={series.books}
             isHeard={isHeard}
             onOpen={onOpen}
@@ -59,6 +59,6 @@ const SeriesDialog = ({
   );
 };
 
-SeriesDialog.displayName = 'SeriesDialog';
+SeriesDialog.displayName = "SeriesDialog";
 
 export { SeriesDialog };

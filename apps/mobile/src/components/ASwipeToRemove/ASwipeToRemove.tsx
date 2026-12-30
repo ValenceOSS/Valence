@@ -1,18 +1,18 @@
-import { StyleSheet, View } from 'react-native';
-import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
+import { StyleSheet, View } from "react-native";
+import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, {
   useAnimatedStyle,
   withDelay,
   useSharedValue,
   withSpring,
   withTiming,
-} from 'react-native-reanimated';
-import { scheduleOnRN } from 'react-native-worklets';
-import * as Haptics from 'expo-haptics';
-import { Bin } from '@keyline-icons/react-native';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ASwipeToRemoveProps } from './ASwipeToRemove.types';
+} from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
+import * as Haptics from "expo-haptics";
+import { Bin } from "@keyline-icons/react-native";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ASwipeToRemoveProps } from "./ASwipeToRemove.types";
 
 const STARTS_AFTER = 12;
 
@@ -24,19 +24,19 @@ const STRETCH = 0.55;
 
 const COMES_BACK_AFTER_MS = 1500;
 
-const WHITE = '#ffffff';
+const WHITE = "#ffffff";
 
 const styles = StyleSheet.create({
   behind: {
-    alignItems: 'center',
+    alignItems: "center",
     bottom: 0,
-    justifyContent: 'center',
-    overflow: 'hidden',
-    position: 'absolute',
+    justifyContent: "center",
+    overflow: "hidden",
+    position: "absolute",
     right: 0,
     top: 0,
   },
-  whole: { overflow: 'hidden' },
+  whole: { overflow: "hidden" },
 });
 
 /**
@@ -70,7 +70,7 @@ const ASwipeToRemove = ({ children, label, onRemove }: ASwipeToRemoveProps) => {
     activeOffsetX: [-STARTS_AFTER, STARTS_AFTER],
     failOffsetY: [-STARTS_AFTER, STARTS_AFTER],
     onUpdate: (event) => {
-      'worklet';
+      "worklet";
 
       const pulled = Math.max(0, -event.translationX);
       const point = wide.get() * REMOVES_PAST;
@@ -87,7 +87,7 @@ const ASwipeToRemove = ({ children, label, onRemove }: ASwipeToRemoveProps) => {
       moved.set(-shown);
     },
     onDeactivate: () => {
-      'worklet';
+      "worklet";
 
       const across = wide.get();
       const isGoing = isPast.get();
@@ -114,9 +114,9 @@ const ASwipeToRemove = ({ children, label, onRemove }: ASwipeToRemoveProps) => {
       onLayout={(event) => {
         wide.set(event.nativeEvent.layout.width);
       }}
-      accessibilityActions={[{ name: 'remove', label }]}
+      accessibilityActions={[{ name: "remove", label }]}
       onAccessibilityAction={(event) => {
-        if (event.nativeEvent.actionName === 'remove') {
+        if (event.nativeEvent.actionName === "remove") {
           onRemove();
         }
       }}
@@ -131,6 +131,6 @@ const ASwipeToRemove = ({ children, label, onRemove }: ASwipeToRemoveProps) => {
   );
 };
 
-ASwipeToRemove.displayName = 'ASwipeToRemove';
+ASwipeToRemove.displayName = "ASwipeToRemove";
 
 export { ASwipeToRemove };

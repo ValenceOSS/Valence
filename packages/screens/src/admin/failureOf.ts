@@ -1,6 +1,6 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
-const COULD_NOT = t('error.common.thatCouldNotBeDone');
+const COULD_NOT = t("error.common.thatCouldNotBeDone");
 
 /**
  * Reads the answer of an action that says only whether it worked.
@@ -58,7 +58,7 @@ const failureOfThrown = async <Made>(
 
     return null;
   } catch (error) {
-    return error instanceof Error && error.message !== '' ? error.message : said;
+    return error instanceof Error && error.message !== "" ? error.message : said;
   }
 };
 

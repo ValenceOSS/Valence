@@ -1,6 +1,6 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { useLoadsMoreNearTheEnd } from './useLoadsMoreNearTheEnd';
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { useLoadsMoreNearTheEnd } from "./useLoadsMoreNearTheEnd";
 
 type Seen = (entries: { isIntersecting: boolean }[]) => void;
 
@@ -24,9 +24,9 @@ afterEach(() => {
   watched.seen = null;
 });
 
-describe('useLoadsMoreNearTheEnd', () => {
-  it('loads more as the end of the list comes near, and stops watching when there is no more', () => {
-    vi.stubGlobal('IntersectionObserver', FakeObserver);
+describe("useLoadsMoreNearTheEnd", () => {
+  it("loads more as the end of the list comes near, and stops watching when there is no more", () => {
+    vi.stubGlobal("IntersectionObserver", FakeObserver);
 
     const loadMore = vi.fn();
     const { result, rerender } = renderHook(
@@ -35,7 +35,7 @@ describe('useLoadsMoreNearTheEnd', () => {
     );
 
     act(() => {
-      result.current(document.createElement('div'));
+      result.current(document.createElement("div"));
     });
 
     watched.seen?.([{ isIntersecting: false }]);
@@ -48,8 +48,8 @@ describe('useLoadsMoreNearTheEnd', () => {
     expect(watched.disconnect).toHaveBeenCalled();
   });
 
-  it('watches nothing until there is an end to watch', () => {
-    vi.stubGlobal('IntersectionObserver', FakeObserver);
+  it("watches nothing until there is an end to watch", () => {
+    vi.stubGlobal("IntersectionObserver", FakeObserver);
 
     renderHook(() => useLoadsMoreNearTheEnd(true, false, vi.fn()));
 

@@ -1,25 +1,25 @@
-import { Bin as BinIcon, MoreHorizontal as EllipsisIcon } from '@keyline-icons/react';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
-import { describeKeeping, keptFraction } from '@ValenceCore/functions/describeKeeping';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { posterForAFile } from '@ValenceClient/downloads/keepingFiles';
-import type { KeptTileProps } from './KeptTile.types';
-import { t } from '@ValenceI18n/t';
+import { Bin as BinIcon, MoreHorizontal as EllipsisIcon } from "@keyline-icons/react";
+import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/FramedPicture";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
+import { describeKeeping, keptFraction } from "@ValenceCore/functions/describeKeeping";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { posterForAFile } from "@ValenceClient/downloads/keepingFiles";
+import type { KeptTileProps } from "./KeptTile.types";
+import { t } from "@ValenceI18n/t";
 
 const POSTER_ASPECT = 2 / 3;
 
 const LIFTS = [
-  'transition-[translate,scale] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-  'hover-hover:group-hover/tile:-translate-y-1 group-active/tile:scale-[0.98]',
-  'motion-reduce:transition-none motion-reduce:hover-hover:group-hover/tile:translate-y-0',
-].join(' ');
+  "transition-[translate,scale] duration-[var(--duration-fast)] ease-[var(--ease-out)]",
+  "hover-hover:group-hover/tile:-translate-y-1 group-active/tile:scale-[0.98]",
+  "motion-reduce:transition-none motion-reduce:hover-hover:group-hover/tile:translate-y-0",
+].join(" ");
 
 /**
  * A film or episode on this device, standing on the offline shelf as a poster: how far somebody got
@@ -34,7 +34,7 @@ const LIFTS = [
  */
 const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTileProps) => {
   const [isMissing, setIsMissing] = useState(!file.hasPoster);
-  const isArriving = file.state === 'fetching' || file.state === 'paused';
+  const isArriving = file.state === "fetching" || file.state === "paused";
 
   return (
     <div className="group/tile relative min-w-0">
@@ -42,7 +42,7 @@ const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTil
         variant="plain"
         morph={false}
         tooltip={false}
-        disabled={file.state !== 'here'}
+        disabled={file.state !== "here"}
         className="group/press flex h-auto w-full min-w-0 flex-col items-stretch justify-start gap-3 rounded-[calc(28px*var(--round))] p-0 text-start whitespace-normal focus-visible:[outline:none] [&>.v-btn-text]:contents"
         onClick={onWatch}
       >
@@ -67,7 +67,7 @@ const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTil
               thin
               value={watchedFraction}
               max={1}
-              label={t('screens.offlineShelf.howMuchOfTitleIsWatched', { title: file.title })}
+              label={t("screens.offlineShelf.howMuchOfTitleIsWatched", { title: file.title })}
               full
               className="absolute inset-x-2 bottom-2"
             />
@@ -79,19 +79,19 @@ const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTil
             {file.title}
           </span>
           <span className="truncate text-[0.8125rem] text-muted">
-            {file.state === 'here'
-              ? `${file.quality === 'original' ? t('common.original') : file.quality} · ${formatBytes(file.bytes)}`
+            {file.state === "here"
+              ? `${file.quality === "original" ? t("common.original") : file.quality} · ${formatBytes(file.bytes)}`
               : describeKeeping(file)}
           </span>
         </span>
       </Button>
 
-      {file.state !== 'fetching' ? null : (
+      {file.state !== "fetching" ? null : (
         <Progress
           thin
           value={keptFraction(file) ?? 0}
           max={1}
-          label={t('screens.offlineShelf.fetchingTitle', { title: file.title })}
+          label={t("screens.offlineShelf.fetchingTitle", { title: file.title })}
           full
           className="mt-2"
         />
@@ -102,27 +102,27 @@ const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTil
         size="xs"
         shape="pill"
         icon={EllipsisIcon}
-        label={t('common.moreForTitle', { title: file.title })}
+        label={t("common.moreForTitle", { title: file.title })}
         className="absolute end-2 top-2 opacity-0 transition-opacity group-focus-within/tile:opacity-100 hover-hover:group-hover/tile:opacity-100 data-popup-open:opacity-100"
       >
         <ButtonMenu align="end">
           {isArriving ? (
             <>
               <DropdownItem
-                icon={file.state === 'paused' ? PlayFilledIcon : PauseFilledIcon}
+                icon={file.state === "paused" ? PlayFilledIcon : PauseFilledIcon}
                 onClick={() => {
-                  onPause(file.state !== 'paused');
+                  onPause(file.state !== "paused");
                 }}
               >
-                {file.state === 'paused'
-                  ? t('screens.offlineShelf.carryOnFetching')
-                  : t('screens.offlineShelf.stopFetchingForNow')}
+                {file.state === "paused"
+                  ? t("screens.offlineShelf.carryOnFetching")
+                  : t("screens.offlineShelf.stopFetchingForNow")}
               </DropdownItem>
               <Separator inset="menu" />
             </>
           ) : null}
           <DropdownItem icon={BinIcon} tone="error" onClick={onDelete}>
-            {t('screens.offlineShelf.deleteFromThisDevice')}
+            {t("screens.offlineShelf.deleteFromThisDevice")}
           </DropdownItem>
         </ButtonMenu>
       </Button>
@@ -130,6 +130,6 @@ const KeptTile = ({ file, watchedFraction, onWatch, onPause, onDelete }: KeptTil
   );
 };
 
-KeptTile.displayName = 'KeptTile';
+KeptTile.displayName = "KeptTile";
 
 export { KeptTile };

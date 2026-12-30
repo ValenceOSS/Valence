@@ -1,20 +1,20 @@
 /* oxlint-disable valence/no-hard-coded-strings -- written to the server's log, which stays English */
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import type { PlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
-import type { PlaybackStartReason } from '@ValenceContracts/schemas/PlaybackStartReason';
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import type { PlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
+import type { PlaybackStartReason } from "@ValenceContracts/schemas/PlaybackStartReason";
 
 const BECAUSE: Readonly<Record<PlaybackStartReason, string>> = {
-  opened: 'opened',
-  next: 'made ready as the next episode',
-  quality: 'the quality changed',
-  audio: 'the sound track changed',
-  subtitles: 'the subtitles changed',
-  cast: 'casting started or stopped',
+  opened: "opened",
+  next: "made ready as the next episode",
+  quality: "the quality changed",
+  audio: "the sound track changed",
+  subtitles: "the subtitles changed",
+  cast: "casting started or stopped",
   engine: "the player's engine handed over",
-  converting: 'converting what would not play as it was',
-  recovering: 'recovering from a failure',
-  reconnected: 'the server came back',
-  retried: 'the viewer tried again',
+  converting: "converting what would not play as it was",
+  recovering: "recovering from a failure",
+  reconnected: "the server came back",
+  retried: "the viewer tried again",
 };
 
 /**
@@ -30,7 +30,7 @@ const describeTheStart = (start: {
   client: string;
   startedBecause: PlaybackStartReason | undefined;
 }): string => {
-  const why = start.startedBecause === undefined ? '' : `: ${BECAUSE[start.startedBecause]}`;
+  const why = start.startedBecause === undefined ? "" : `: ${BECAUSE[start.startedBecause]}`;
 
   return `Playback started at ${formatDuration(start.startSeconds)} (${start.mode}) for ${start.client}${why}`;
 };

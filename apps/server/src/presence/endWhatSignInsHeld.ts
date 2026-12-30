@@ -1,6 +1,6 @@
-import type { EndedSignIns } from '@ValenceServer/realtime/createSignedInSockets';
-import type { PresenceService } from '@ValenceServer/presence/PresenceService';
-import { stopPlayingOn } from '@ValenceServer/presence/stopPlayingOn';
+import type { EndedSignIns } from "@ValenceServer/realtime/createSignedInSockets";
+import type { PresenceService } from "@ValenceServer/presence/PresenceService";
+import { stopPlayingOn } from "@ValenceServer/presence/stopPlayingOn";
 
 type Holders = Parameters<typeof stopPlayingOn>[0] & {
   presence: PresenceService;
@@ -21,12 +21,12 @@ const endWhatSignInsHeld = async (
   ended: EndedSignIns,
   reason: string,
 ): Promise<void> => {
-  const sessionIds = 'sessionIds' in ended ? new Set(ended.sessionIds) : null;
+  const sessionIds = "sessionIds" in ended ? new Set(ended.sessionIds) : null;
   const open = holders.presence
     .list()
     .filter((entry) =>
       sessionIds === null
-        ? 'accountId' in ended && entry.accountId === ended.accountId
+        ? "accountId" in ended && entry.accountId === ended.accountId
         : entry.sessionId !== null && sessionIds.has(entry.sessionId),
     );
 

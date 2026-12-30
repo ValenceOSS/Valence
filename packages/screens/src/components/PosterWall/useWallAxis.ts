@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
-import type { RefObject } from 'react';
-import { useVirtualizer } from '@tanstack/react-virtual';
-import type { MotionValue } from 'motion/react';
+import { useEffect, useRef } from "react";
+import type { RefObject } from "react";
+import { useVirtualizer } from "@tanstack/react-virtual";
+import type { MotionValue } from "motion/react";
 
 const ORIGIN = 4096;
 
@@ -52,7 +52,7 @@ const useWallAxis = (
       tellOffset.current = tell;
       tell(offsetAt(pan.get()), false);
 
-      return pan.on('change', (at) => {
+      return pan.on("change", (at) => {
         tell(offsetAt(at), false);
       });
     },

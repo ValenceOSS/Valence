@@ -1,19 +1,19 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
-import type { PlanAxisProps } from './PlanAxis.types';
-import { t } from '@ValenceI18n/t';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
+import type { PlanAxisProps } from "./PlanAxis.types";
+import { t } from "@ValenceI18n/t";
 
 const TONES: Record<string, BadgeTone> = {
-  passthrough: 'success',
-  remux: 'accent',
-  sidecar: 'accent',
-  transcode: 'warning',
-  burnIn: 'warning',
-  none: 'outline',
+  passthrough: "success",
+  remux: "accent",
+  sidecar: "accent",
+  transcode: "warning",
+  burnIn: "warning",
+  none: "outline",
 };
 
 const WORDS: Record<string, string> = {
-  burnIn: t('screens.streamStats.planAxis.burnIn'),
+  burnIn: t("screens.streamStats.planAxis.burnIn"),
 };
 
 /**
@@ -30,13 +30,13 @@ const PlanAxis = ({ name, kind, reason, ceiling = null }: PlanAxisProps) => (
     <dt className="text-[0.6875rem] leading-5 text-muted">{name}</dt>
     <dd className="flex min-w-0 items-center justify-end gap-1.5">
       {kind === null ? (
-        <span className="text-[0.75rem] leading-5 text-muted">{t('common.deciding')}</span>
+        <span className="text-[0.75rem] leading-5 text-muted">{t("common.deciding")}</span>
       ) : (
         <>
           {ceiling === null ? null : (
             <span className="text-[0.6875rem] tabular-nums text-muted">{ceiling}</span>
           )}
-          <Badge tone={TONES[kind] ?? 'quiet'} size="sm">
+          <Badge tone={TONES[kind] ?? "quiet"} size="sm">
             {WORDS[kind] ?? kind}
           </Badge>
         </>
@@ -48,6 +48,6 @@ const PlanAxis = ({ name, kind, reason, ceiling = null }: PlanAxisProps) => (
   </>
 );
 
-PlanAxis.displayName = 'PlanAxis';
+PlanAxis.displayName = "PlanAxis";
 
 export { PlanAxis };

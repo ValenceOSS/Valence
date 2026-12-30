@@ -1,13 +1,13 @@
-import { join } from 'node:path';
-import { keysNamedIn } from './keysNamedIn';
-import { LOCALES } from './LOCALES';
-import { readWords } from './readWords';
+import { join } from "node:path";
+import { keysNamedIn } from "./keysNamedIn";
+import { LOCALES } from "./LOCALES";
+import { readWords } from "./readWords";
 
-const PLACEHOLDER = '__VALENCE_STRINGS_USED__';
+const PLACEHOLDER = "__VALENCE_STRINGS_USED__";
 
-const LEFT_IN = new RegExp(`(["'\`])${PLACEHOLDER}\\1`, 'gu');
+const LEFT_IN = new RegExp(`(["'\`])${PLACEHOLDER}\\1`, "gu");
 
-const ENGLISH_FILE = '/packages/i18n/src/locales/en.json';
+const ENGLISH_FILE = "/packages/i18n/src/locales/en.json";
 
 /**
  * Makes a Vite build carry only the English strings its code names, rather than every string in
@@ -17,24 +17,24 @@ const ENGLISH_FILE = '/packages/i18n/src/locales/en.json';
  * @returns The Vite plugin.
  */
 const onlyUsedStrings = () => {
-  const english = readWords(join(LOCALES, 'en.json'));
+  const english = readWords(join(LOCALES, "en.json"));
   const keys = Object.keys(english);
   const used = new Set<string>();
   let isTrimming = false;
   let filled = 0;
 
   return {
-    name: 'valence-only-used-strings',
-    apply: 'build' as const,
-    enforce: 'pre' as const,
+    name: "valence-only-used-strings",
+    apply: "build" as const,
+    enforce: "pre" as const,
     transform: (code: string, id: string): { code: string; map: null } | null => {
-      if (id.split('?')[0]?.endsWith(ENGLISH_FILE) === true) {
+      if (id.split("?")[0]?.endsWith(ENGLISH_FILE) === true) {
         isTrimming = true;
 
         return { code: JSON.stringify(PLACEHOLDER), map: null };
       }
 
-      if (!id.includes('/node_modules/')) {
+      if (!id.includes("/node_modules/")) {
         for (const key of keysNamedIn(code, keys)) {
           used.add(key);
         }
@@ -61,7 +61,7 @@ const onlyUsedStrings = () => {
     generateBundle: (): void => {
       if (isTrimming && filled === 0) {
         throw new Error(
-          'The English strings were trimmed, but the bundle holds no placeholder to fill.',
+          "The English strings were trimmed, but the bundle holds no placeholder to fill.",
         );
       }
     },

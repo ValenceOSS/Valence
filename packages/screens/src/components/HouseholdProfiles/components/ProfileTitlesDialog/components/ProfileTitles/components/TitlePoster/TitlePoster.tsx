@@ -1,5 +1,5 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import type { TitlePosterProps } from './TitlePoster.types';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import type { TitlePosterProps } from "./TitlePoster.types";
 
 /**
  * A film's or show's poster, small, beside its name in a list, or an empty card of the same shape
@@ -12,7 +12,7 @@ const TitlePoster = ({ mediaId, isOfTitle }: TitlePosterProps) => (
   <span className="block aspect-[2/3] w-10 shrink-0 overflow-hidden rounded-md bg-wash">
     {mediaId === null ? null : (
       <img
-        src={artworkUrl(mediaId, 'poster', { isOfTitle, size: 'small' })}
+        src={artworkUrl(mediaId, "poster", { isOfTitle, size: "small" })}
         alt=""
         loading="lazy"
         className="size-full object-cover"
@@ -21,6 +21,6 @@ const TitlePoster = ({ mediaId, isOfTitle }: TitlePosterProps) => (
   </span>
 );
 
-TitlePoster.displayName = 'TitlePoster';
+TitlePoster.displayName = "TitlePoster";
 
 export { TitlePoster };

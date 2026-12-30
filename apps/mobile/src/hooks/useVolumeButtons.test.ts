@@ -1,10 +1,10 @@
-import { act, renderHook } from '@testing-library/react-native';
-import { thePhonesVolume } from '@ValenceMobile/platform/thePhonesVolume';
-import { useVolumeButtons } from '@ValenceMobile/hooks/useVolumeButtons';
+import { act, renderHook } from "@testing-library/react-native";
+import { thePhonesVolume } from "@ValenceMobile/platform/thePhonesVolume";
+import { useVolumeButtons } from "@ValenceMobile/hooks/useVolumeButtons";
 
 const mockListeners = new Set<(change: object) => void>();
 
-jest.mock('@ValenceMobile/platform/thePhonesVolume', () => ({
+jest.mock("@ValenceMobile/platform/thePhonesVolume", () => ({
   thePhonesVolume: {
     now: jest.fn(() => 0.75),
     set: jest.fn(() => Promise.resolve()),
@@ -39,8 +39,8 @@ beforeEach(() => {
   jest.mocked(phone?.hearTheButtons)?.mockClear();
 });
 
-describe('useVolumeButtons', () => {
-  it('tells how far each press of the buttons turned it', async () => {
+describe("useVolumeButtons", () => {
+  it("tells how far each press of the buttons turned it", async () => {
     const onTurn = jest.fn();
 
     await renderHook(() => {
@@ -56,7 +56,7 @@ describe('useVolumeButtons', () => {
     expect(phone?.hearTheButtons).toHaveBeenCalledWith(true);
   });
 
-  it('puts the phone back in the middle at an end, so a press there is still heard', async () => {
+  it("puts the phone back in the middle at an end, so a press there is still heard", async () => {
     jest.mocked(phone?.now)?.mockReturnValue(1);
     const onTurn = jest.fn();
 
@@ -75,7 +75,7 @@ describe('useVolumeButtons', () => {
     expect(onTurn).toHaveBeenCalledTimes(1);
   });
 
-  it('puts the phone back where it was once it stops listening', async () => {
+  it("puts the phone back where it was once it stops listening", async () => {
     const { unmount } = await renderHook(() => {
       useVolumeButtons(true, jest.fn());
     });
@@ -87,7 +87,7 @@ describe('useVolumeButtons', () => {
     expect(mockListeners.size).toBe(0);
   });
 
-  it('leaves the buttons to the phone while it is not asked to listen', async () => {
+  it("leaves the buttons to the phone while it is not asked to listen", async () => {
     const onTurn = jest.fn();
 
     await renderHook(() => {

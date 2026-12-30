@@ -1,20 +1,20 @@
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { StyleSheet, View } from 'react-native';
-import { ACoverGrid } from '@ValenceMobile/components/ACoverGrid/ACoverGrid';
-import { ATintedGround } from '@ValenceMobile/components/ATintedGround/ATintedGround';
-import { ATitleHead } from '@ValenceMobile/components/ATitleHead/ATitleHead';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { usePictureTint } from '@ValenceMobile/hooks/usePictureTint';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { GROUND } from '@ValenceMobile/theme/GROUND';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AMusicScreenProps } from './AMusicScreen.types';
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { StyleSheet, View } from "react-native";
+import { ACoverGrid } from "@ValenceMobile/components/ACoverGrid/ACoverGrid";
+import { ATintedGround } from "@ValenceMobile/components/ATintedGround/ATintedGround";
+import { ATitleHead } from "@ValenceMobile/components/ATitleHead/ATitleHead";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { usePictureTint } from "@ValenceMobile/hooks/usePictureTint";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { GROUND } from "@ValenceMobile/theme/GROUND";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AMusicScreenProps } from "./AMusicScreen.types";
 
 const STAND_IN_SIZE = 96;
 
 const styles = StyleSheet.create({
-  standIn: { alignItems: 'center', flex: 1, justifyContent: 'center' },
+  standIn: { alignItems: "center", flex: 1, justifyContent: "center" },
 });
 
 /**
@@ -48,7 +48,7 @@ const AMusicScreen = ({
   const [firstAlbum] = albumIds ?? [];
   const tint = usePictureTint(
     artwork ??
-      (firstAlbum === undefined ? null : onThisServer(albumArtworkUrl(firstAlbum, 'small'))),
+      (firstAlbum === undefined ? null : onThisServer(albumArtworkUrl(firstAlbum, "small"))),
   );
   const drawn =
     albumIds !== undefined ? (
@@ -84,6 +84,6 @@ const AMusicScreen = ({
   );
 };
 
-AMusicScreen.displayName = 'AMusicScreen';
+AMusicScreen.displayName = "AMusicScreen";
 
 export { AMusicScreen };

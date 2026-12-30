@@ -1,6 +1,6 @@
-import type { UiComponentDoc } from 'virtual:ui-catalogue';
-import type { UiExampleGroup } from './examples/UiExample.types';
-import type { UiComponentGroup } from './UiLibraryPage.types';
+import type { UiComponentDoc } from "virtual:ui-catalogue";
+import type { UiExampleGroup } from "./examples/UiExample.types";
+import type { UiComponentGroup } from "./UiLibraryPage.types";
 
 /**
  * Sorts the documented components into the groups their examples are kept in, in the order those
@@ -15,7 +15,7 @@ import type { UiComponentGroup } from './UiLibraryPage.types';
 const groupComponents = (
   components: readonly UiComponentDoc[],
   groups: readonly UiExampleGroup[],
-  query = '',
+  query = "",
 ): UiComponentGroup[] => {
   const needle = query.trim().toLowerCase();
   const shown = components.filter((doc) => doc.name.toLowerCase().includes(needle));

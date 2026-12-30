@@ -1,7 +1,7 @@
-import { and, desc, eq, lt } from 'drizzle-orm';
-import { requestLog } from '#dialect/Schema';
-import type { RequestsDatabase } from '#dialect/RequestsDatabase';
-import type { RequestLogStore } from '@ValenceRequests/mediaRequests/RequestLogStore';
+import { and, desc, eq, lt } from "drizzle-orm";
+import { requestLog } from "#dialect/Schema";
+import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import type { RequestLogStore } from "@ValenceRequests/mediaRequests/RequestLogStore";
 
 const KEPT = 200;
 

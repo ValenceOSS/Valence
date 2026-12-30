@@ -1,15 +1,15 @@
-import { StyleSheet, View } from 'react-native';
-import { AFadedEdge } from '@ValenceMobile/components/AFadedEdge/AFadedEdge';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ADotFieldProps } from './ADotField.types';
+import { StyleSheet, View } from "react-native";
+import { AFadedEdge } from "@ValenceMobile/components/AFadedEdge/AFadedEdge";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ADotFieldProps } from "./ADotField.types";
 
 const styles = StyleSheet.create({
   dots: {
-    experimental_backgroundRepeat: 'repeat',
-    experimental_backgroundSize: '6px 6px',
+    experimental_backgroundRepeat: "repeat",
+    experimental_backgroundSize: "6px 6px",
   },
-  holder: { left: 0, position: 'absolute', right: 0, top: 0 },
+  holder: { left: 0, position: "absolute", right: 0, top: 0 },
 });
 
 /**
@@ -23,10 +23,10 @@ const styles = StyleSheet.create({
 const ADotField = ({ high, fadesOver }: ADotFieldProps) => {
   const colours = useTheColours();
   const isDark = colours.surface === theColours.dark.surface;
-  const dot = isDark ? 'rgba(255, 255, 255, 0.22)' : 'rgba(0, 0, 0, 0.12)';
+  const dot = isDark ? "rgba(255, 255, 255, 0.22)" : "rgba(0, 0, 0, 0.12)";
 
   return (
-    <View key={isDark ? 'dark' : 'light'} pointerEvents="none" style={styles.holder}>
+    <View key={isDark ? "dark" : "light"} pointerEvents="none" style={styles.holder}>
       <AFadedEdge leading={0} trailing={fadesOver} isUpright>
         <View
           style={[
@@ -42,6 +42,6 @@ const ADotField = ({ high, fadesOver }: ADotFieldProps) => {
   );
 };
 
-ADotField.displayName = 'ADotField';
+ADotField.displayName = "ADotField";
 
 export { ADotField };

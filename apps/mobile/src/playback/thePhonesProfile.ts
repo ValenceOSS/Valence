@@ -1,7 +1,7 @@
-import { Dimensions, PixelRatio, Platform } from 'react-native';
-import { DeviceProfileSchema } from '@ValenceContracts/schemas/DeviceProfile';
-import { describeThisPhone } from '@ValenceMobile/platform/describeThisPhone';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
+import { Dimensions, PixelRatio, Platform } from "react-native";
+import { DeviceProfileSchema } from "@ValenceContracts/schemas/DeviceProfile";
+import { describeThisPhone } from "@ValenceMobile/platform/describeThisPhone";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 
 const EVERY_CHANNEL_IT_DECODES = 8;
 
@@ -46,9 +46,9 @@ const H264_LEVEL = 52;
  * @returns What to negotiate with.
  */
 const thePhonesProfile = (): DeviceProfile => {
-  const screen = Dimensions.get('screen');
+  const screen = Dimensions.get("screen");
   const density = PixelRatio.get();
-  const isAndroid = Platform.OS === 'android';
+  const isAndroid = Platform.OS === "android";
 
   return DeviceProfileSchema.parse({
     schemaVersion: 1,
@@ -56,27 +56,27 @@ const thePhonesProfile = (): DeviceProfile => {
     maxWidth: Math.round(Math.max(screen.width, screen.height) * density),
     maxHeight: Math.round(Math.min(screen.width, screen.height) * density),
     maxAudioChannels: EVERY_CHANNEL_IT_DECODES,
-    ...(isAndroid ? {} : { surroundAudioCodec: 'eac3' }),
+    ...(isAndroid ? {} : { surroundAudioCodec: "eac3" }),
     prefersUntouchedSound: true,
-    supportedVideoRanges: isAndroid ? ['SDR'] : ['SDR', 'HDR10', 'HLG'],
-    tenBitVideoCodecs: isAndroid ? [] : ['hevc'],
+    supportedVideoRanges: isAndroid ? ["SDR"] : ["SDR", "HDR10", "HLG"],
+    tenBitVideoCodecs: isAndroid ? [] : ["hevc"],
     maxVideoLevels: { h264: H264_LEVEL, hevc: HEVC_LEVEL },
     canPlayInterlaced: false,
     unsupportedAudioProfiles: [],
-    supportedSubtitleFormats: ['webvtt'],
+    supportedSubtitleFormats: ["webvtt"],
     directPlayProfiles: [
       {
-        container: 'mp4',
-        videoCodecs: ['h264', 'hevc'],
-        audioCodecs: isAndroid ? ['aac'] : ['aac', 'ac3', 'eac3'],
+        container: "mp4",
+        videoCodecs: ["h264", "hevc"],
+        audioCodecs: isAndroid ? ["aac"] : ["aac", "ac3", "eac3"],
       },
     ],
     transcodingProfiles: [
       {
-        container: isAndroid ? 'ts' : 'mp4',
-        videoCodec: 'h264',
-        audioCodec: 'aac',
-        protocol: 'hls',
+        container: isAndroid ? "ts" : "mp4",
+        videoCodec: "h264",
+        audioCodec: "aac",
+        protocol: "hls",
       },
     ],
   });

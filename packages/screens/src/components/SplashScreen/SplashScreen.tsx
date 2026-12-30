@@ -1,28 +1,28 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   AnimatePresence,
   animate,
   motion,
   useMotionValue,
   useReducedMotionConfig,
-} from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
-import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { layoutBoxOf } from '@ValenceLabs/core/functions/layoutBoxOf';
-import { openSpring } from '@ValenceScreens/motion/openSpring';
-import { splashHandover } from './splashHandover';
-import { splashIntro } from './splashIntro';
-import type { SplashScreenProps } from './SplashScreen.types';
-import { t } from '@ValenceI18n/t';
+} from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { liquidSpring } from "@ValenceLabs/core/animations/liquidSpring";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { layoutBoxOf } from "@ValenceLabs/core/functions/layoutBoxOf";
+import { openSpring } from "@ValenceScreens/motion/openSpring";
+import { splashHandover } from "./splashHandover";
+import { splashIntro } from "./splashIntro";
+import type { SplashScreenProps } from "./SplashScreen.types";
+import { t } from "@ValenceI18n/t";
 
-const OURS = 'valence';
+const OURS = "valence";
 
-const HELD_BY_A_SPLASH = 'splash';
+const HELD_BY_A_SPLASH = "splash";
 
 const MARK_RISES_MILLISECONDS = 220;
 
@@ -32,7 +32,7 @@ const CARD_RADIUS = 20;
 
 const INSET = `inset(12px 12px 12px 12px round ${CARD_RADIUS.toString()}px)`;
 
-const EDGE_TO_EDGE = 'inset(0px 0px 0px 0px round 0px)';
+const EDGE_TO_EDGE = "inset(0px 0px 0px 0px round 0px)";
 
 const CARD_OPENS_SECONDS = 1.2;
 
@@ -81,7 +81,7 @@ const isAFailureUp = () => splashHandover.failing > 0;
  * @param kind - Whether it is waiting or saying a failure.
  * @param change - One in, or one out.
  */
-const countSplash = (kind: 'failing' | 'waiting', change: 1 | -1) => {
+const countSplash = (kind: "failing" | "waiting", change: 1 | -1) => {
   splashHandover[kind] += change;
   splashHandover.listeners.forEach((listener) => {
     listener();
@@ -146,8 +146,8 @@ const countSplash = (kind: 'failing' | 'waiting', change: 1 | -1) => {
  * @param onLeft - Told once it has finished leaving, so it can be taken away.
  */
 const SplashScreen = ({
-  name = t('common.valence'),
-  label = t('common.loading'),
+  name = t("common.valence"),
+  label = t("common.loading"),
   mark,
   isReady = false,
   failure = null,
@@ -173,7 +173,7 @@ const SplashScreen = ({
   const isFailureSplash = failureView !== undefined;
   const [tookOver] = useState(() => splashHandover.waiting > 0);
   const [nameWidthAtHandover] = useState(() => {
-    const open = tookOver ? document.querySelector('[data-splash-name]') : null;
+    const open = tookOver ? document.querySelector("[data-splash-name]") : null;
 
     return open instanceof HTMLElement ? open.getBoundingClientRect().width : 0;
   });
@@ -189,7 +189,7 @@ const SplashScreen = ({
       return undefined;
     }
 
-    const kind = isFailureSplash ? 'failing' : 'waiting';
+    const kind = isFailureSplash ? "failing" : "waiting";
 
     countSplash(kind, 1);
 
@@ -204,7 +204,7 @@ const SplashScreen = ({
     setIsRingFull(true);
   }, []);
   const hasFailed = failure !== null && !isTryingAgain;
-  const ringStatus = hasFailed ? 'failed' : isReady ? 'done' : 'running';
+  const ringStatus = hasFailed ? "failed" : isReady ? "done" : "running";
   const isNameShown = isReady && !hasFailed;
 
   const [hasMarkHeld, setHasMarkHeld] = useState(false);
@@ -267,7 +267,7 @@ const SplashScreen = ({
     let second = 0;
 
     const land = () => {
-      const found = document.querySelector('[data-splash-lands]');
+      const found = document.querySelector("[data-splash-lands]");
       const target = found instanceof HTMLElement ? layoutBoxOf(found) : null;
       const within = ground.current?.getBoundingClientRect() ?? new DOMRect();
       const isOnScreen = target !== null && target.top < within.bottom && target.height > 0;
@@ -335,14 +335,14 @@ const SplashScreen = ({
       role="status"
       aria-label={label}
       aria-busy={!hasFailed}
-      className={`valence-below-the-bar ${isLeaving ? 'pointer-events-none z-20' : 'z-50'}`}
+      className={`valence-below-the-bar ${isLeaving ? "pointer-events-none z-20" : "z-50"}`}
     >
       <motion.div
         aria-hidden
         className="absolute inset-0 bg-[var(--frame-back)]"
         initial={fadesIn ? { opacity: 0 } : false}
         animate={{ opacity: isLeaving ? 0 : 1 }}
-        transition={{ duration: FADES_MILLISECONDS / 1000, ease: 'easeOut' }}
+        transition={{ duration: FADES_MILLISECONDS / 1000, ease: "easeOut" }}
       />
 
       <motion.div
@@ -354,7 +354,7 @@ const SplashScreen = ({
             : {
                 delay: isLanding ? LANDS_MILLISECONDS / 1000 : 0,
                 duration: FADES_MILLISECONDS / 1000,
-                ease: 'easeOut',
+                ease: "easeOut",
               }
         }
         style={{ clipPath }}
@@ -374,8 +374,8 @@ const SplashScreen = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: prefersReducedMotion === true ? 0 : -10 }}
               transition={{
-                opacity: { duration: 0.22, ease: 'easeOut' },
-                y: { duration: 0.22, ease: 'easeOut' },
+                opacity: { duration: 0.22, ease: "easeOut" },
+                y: { duration: 0.22, ease: "easeOut" },
                 layout: prefersReducedMotion === true ? stillTransition : liquidSpring,
               }}
               className="flex items-center justify-center"
@@ -406,19 +406,19 @@ const SplashScreen = ({
               key="name"
               aria-hidden
               className={cn(
-                'max-w-[calc(100vw-7.5rem)] overflow-hidden whitespace-nowrap font-wordmark font-[800] tracking-[-0.045em]',
-                hasNameOpened ? 'text-ellipsis' : '',
-                name.length > SHORT_NAME_LENGTH ? 'text-4xl sm:text-6xl' : 'text-6xl',
+                "max-w-[calc(100vw-7.5rem)] overflow-hidden whitespace-nowrap font-wordmark font-[800] tracking-[-0.045em]",
+                hasNameOpened ? "text-ellipsis" : "",
+                name.length > SHORT_NAME_LENGTH ? "text-4xl sm:text-6xl" : "text-6xl",
               )}
               data-splash-name=""
               initial={{ width: nameWidthAtHandover }}
-              animate={{ width: isNameShown ? 'auto' : 0 }}
+              animate={{ width: isNameShown ? "auto" : 0 }}
               exit={{
                 opacity: 0,
                 transition:
                   prefersReducedMotion === true
                     ? stillTransition
-                    : { duration: NAME_FADES_MILLISECONDS / 1000, ease: 'easeOut' },
+                    : { duration: NAME_FADES_MILLISECONDS / 1000, ease: "easeOut" },
               }}
               transition={prefersReducedMotion === true ? { duration: 0 } : openSpring}
               onAnimationComplete={() => {
@@ -439,7 +439,7 @@ const SplashScreen = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.4 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.3, ease: 'easeOut', delay: 0.2 }}
+              transition={{ duration: 0.3, ease: "easeOut", delay: 0.2 }}
               className="absolute bottom-16 w-40"
             >
               <Progress label={label} value={null} full thin />
@@ -454,7 +454,7 @@ const SplashScreen = ({
               exit={{ opacity: 0 }}
               transition={{
                 duration: prefersReducedMotion === true ? 0 : RING_FADES_MILLISECONDS / 1000,
-                ease: 'easeOut',
+                ease: "easeOut",
               }}
               className="absolute bottom-16 flex w-[min(24rem,calc(100vw-3rem))] flex-col items-center gap-4 text-center text-text/40"
             >
@@ -480,7 +480,7 @@ const SplashScreen = ({
                     onClick={onTryAgain}
                     className="mt-2"
                   >
-                    {t('common.tryAgain')}
+                    {t("common.tryAgain")}
                   </Button>
                 )}
               </motion.span>
@@ -492,6 +492,6 @@ const SplashScreen = ({
   );
 };
 
-SplashScreen.displayName = 'SplashScreen';
+SplashScreen.displayName = "SplashScreen";
 
 export { SplashScreen };

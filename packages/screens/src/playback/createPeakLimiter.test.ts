@@ -1,4 +1,4 @@
-import { CEILING, createPeakLimiter } from '@ValenceScreens/playback/createPeakLimiter';
+import { CEILING, createPeakLimiter } from "@ValenceScreens/playback/createPeakLimiter";
 
 const RATE = 48_000;
 
@@ -29,8 +29,8 @@ const gainsOver = (signal: Float32Array, out: Float32Array, from: number, to: nu
     .filter((frame) => Math.abs(signal[frame - LOOKAHEAD] ?? 0) > 0.1)
     .map((frame) => (out[frame] ?? 0) / (signal[frame - LOOKAHEAD] ?? 1));
 
-describe('createPeakLimiter', () => {
-  it('passes quiet sound through untouched, five milliseconds late', () => {
+describe("createPeakLimiter", () => {
+  it("passes quiet sound through untouched, five milliseconds late", () => {
     const signal = sine(440, 0.5, 0.05);
     const out = limited(signal, 1);
 
@@ -38,13 +38,13 @@ describe('createPeakLimiter', () => {
     expect(out[LOOKAHEAD + 100]).toBeCloseTo(signal[100] ?? 0, 6);
   });
 
-  it('drives the sound louder by as much as it is told', () => {
+  it("drives the sound louder by as much as it is told", () => {
     const out = limited(steady(0.2, 1024), 2);
 
     expect(out[1000]).toBeCloseTo(0.4, 6);
   });
 
-  it('leaves full-scale sound untouched where nothing is boosted', () => {
+  it("leaves full-scale sound untouched where nothing is boosted", () => {
     const signal = sine(1000, 1, 0.1);
     const out = limited(signal, 1);
 
@@ -52,19 +52,19 @@ describe('createPeakLimiter', () => {
     expect(Math.max(...out.map(Math.abs))).toBeCloseTo(1, 6);
   });
 
-  it('keeps sound folded past full scale from clipping where nothing is boosted', () => {
+  it("keeps sound folded past full scale from clipping where nothing is boosted", () => {
     const out = limited(sine(1000, 1.5, 0.1), 1);
 
     expect(Math.max(...out.map(Math.abs))).toBeLessThanOrEqual(1 + 1e-6);
   });
 
-  it('never lets a boosted peak past the ceiling', () => {
+  it("never lets a boosted peak past the ceiling", () => {
     const out = limited(sine(1000, 0.99, 0.2), 4);
 
     expect(Math.max(...out.map(Math.abs))).toBeLessThanOrEqual(CEILING + 1e-6);
   });
 
-  it('starts turning down before a sudden peak arrives, rather than clipping its front', () => {
+  it("starts turning down before a sudden peak arrives, rather than clipping its front", () => {
     const signal = new Float32Array(2048).fill(0.1);
 
     signal.fill(0.9, 1024);
@@ -76,7 +76,7 @@ describe('createPeakLimiter', () => {
     expect(out[1024 + LOOKAHEAD]).toBeGreaterThan(CEILING - 0.01);
   });
 
-  it('holds one gain through loud bass, rather than pumping with every wave', () => {
+  it("holds one gain through loud bass, rather than pumping with every wave", () => {
     const signal = sine(40, 0.9, 0.5);
     const out = limited(signal, 3);
     const gains = gainsOver(signal, out, RATE * 0.1, RATE * 0.5);
@@ -84,7 +84,7 @@ describe('createPeakLimiter', () => {
     expect(Math.max(...gains) - Math.min(...gains)).toBeLessThan(0.001);
   });
 
-  it('eases back up over a quarter of a second once a loud moment has passed', () => {
+  it("eases back up over a quarter of a second once a loud moment has passed", () => {
     const signal = new Float32Array(RATE * 2).fill(0.1);
 
     signal.fill(0.9, 0, RATE / 10);

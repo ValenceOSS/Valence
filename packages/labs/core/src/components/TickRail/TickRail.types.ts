@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type TickRailSection = { id: string; title: string; detail?: ReactNode | undefined };
 

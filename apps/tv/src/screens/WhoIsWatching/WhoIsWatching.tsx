@@ -1,27 +1,27 @@
-import { RotateCcw, Server } from '@keyline-icons/react-native';
-import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
-import { useRef } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { RequestFailed } from '@ValenceClient/query/RequestFailed';
-import { Face } from '@ValenceTv/components/Face/Face';
-import { Rising } from '@ValenceTv/components/Rising/Rising';
-import { theServersOrigin } from '@ValenceTv/platform/theServersOrigin';
-import { whereOnScreen } from '@ValenceTv/layout/whereOnScreen';
-import { useReportSpot } from '@ValenceTv/layout/useReportSpot';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
-import { PhoneSignIn } from '@ValenceTv/components/PhoneSignIn/PhoneSignIn';
-import type { WhoIsWatchingProps } from './WhoIsWatching.types';
-import { useIsDemoServer } from '@ValenceClient/about/useIsDemoServer';
-import { t } from '@ValenceI18n/t';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { canChangeServer } from '@ValenceTv/platform/canChangeServer';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { RotateCcw, Server } from "@keyline-icons/react-native";
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
+import { useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
+import { Face } from "@ValenceTv/components/Face/Face";
+import { Rising } from "@ValenceTv/components/Rising/Rising";
+import { theServersOrigin } from "@ValenceTv/platform/theServersOrigin";
+import { whereOnScreen } from "@ValenceTv/layout/whereOnScreen";
+import { useReportSpot } from "@ValenceTv/layout/useReportSpot";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
+import { PhoneSignIn } from "@ValenceTv/components/PhoneSignIn/PhoneSignIn";
+import type { WhoIsWatchingProps } from "./WhoIsWatching.types";
+import { useIsDemoServer } from "@ValenceClient/about/useIsDemoServer";
+import { t } from "@ValenceI18n/t";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { canChangeServer } from "@ValenceTv/platform/canChangeServer";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const FACE_SIZE = 200;
 
@@ -70,7 +70,7 @@ const WhoIsWatching = ({ onChoose, onLitBy, onSignedIn, onChangeServer }: WhoIsW
             <LayersMark width={MARK.width} height={MARK.height} />
           </View>
           <Text style={styles.title}>
-            {isHidden ? t('common.signInWithYourPhone') : t('common.whoIsWatching')}
+            {isHidden ? t("common.signInWithYourPhone") : t("common.whoIsWatching")}
           </Text>
           {message === null ? null : (
             <Text
@@ -79,7 +79,7 @@ const WhoIsWatching = ({ onChoose, onLitBy, onSignedIn, onChangeServer }: WhoIsW
               {message.text}
             </Text>
           )}
-          {isDemoServer ? <Text style={styles.demo}>{t('common.demoMode')}</Text> : null}
+          {isDemoServer ? <Text style={styles.demo}>{t("common.demoMode")}</Text> : null}
         </View>
       </Rising>
 
@@ -88,7 +88,7 @@ const WhoIsWatching = ({ onChoose, onLitBy, onSignedIn, onChangeServer }: WhoIsW
       ) : isHidden ? (
         <PhoneSignIn onSignedIn={onSignedIn} />
       ) : isAway ? (
-        <Text style={styles.problem}>{t('tv.whoIsWatching.thisValenceCouldNotBeReached')}</Text>
+        <Text style={styles.problem}>{t("tv.whoIsWatching.thisValenceCouldNotBeReached")}</Text>
       ) : (
         <FlatList
           horizontal
@@ -144,7 +144,7 @@ const WhoIsWatching = ({ onChoose, onLitBy, onSignedIn, onChangeServer }: WhoIsW
           <FocusGuide isRemembering style={styles.actions}>
             {isAway ? (
               <Button
-                label={t('common.tryAgain')}
+                label={t("common.tryAgain")}
                 icon={RotateCcw}
                 isIconAfter
                 variant="secondary"
@@ -156,7 +156,7 @@ const WhoIsWatching = ({ onChoose, onLitBy, onSignedIn, onChangeServer }: WhoIsW
             ) : null}
             {mayChangeServer ? (
               <Button
-                label={t('common.changeServerButton')}
+                label={t("common.changeServerButton")}
                 icon={Server}
                 isIconAfter
                 isPill
@@ -170,39 +170,39 @@ const WhoIsWatching = ({ onChoose, onLitBy, onSignedIn, onChangeServer }: WhoIsW
 
       <Text style={styles.footer}>
         {origin === null
-          ? t('tv.whoIsWatching.copyrightThisValence')
-          : t('tv.whoIsWatching.copyrightAddress', {
-              address: origin.replace(/^https?:\/\//u, ''),
+          ? t("tv.whoIsWatching.copyrightThisValence")
+          : t("tv.whoIsWatching.copyrightAddress", {
+              address: origin.replace(/^https?:\/\//u, ""),
             })}
       </Text>
     </View>
   );
 };
 
-WhoIsWatching.displayName = 'WhoIsWatching';
+WhoIsWatching.displayName = "WhoIsWatching";
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
     paddingVertical: tokens.space.xl,
-    justifyContent: 'center',
+    justifyContent: "center",
     gap: tokens.space.xl,
   },
-  top: { alignItems: 'center', gap: tokens.space.lg },
+  top: { alignItems: "center", gap: tokens.space.lg },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
     lineHeight: lineFor(tokens.type.hero),
-    fontWeight: '700',
-    textAlign: 'center',
+    fontWeight: "700",
+    textAlign: "center",
   },
   message: {
     fontFamily: FONT_FAMILIES.sans,
     ...OVER_THE_LIGHTS,
     fontSize: tokens.type.body,
     lineHeight: lineFor(tokens.type.body),
-    textAlign: 'center',
+    textAlign: "center",
     maxWidth: 1200,
   },
   demo: {
@@ -210,41 +210,41 @@ const styles = StyleSheet.create({
     ...OVER_THE_LIGHTS,
     fontSize: tokens.type.small,
     lineHeight: lineFor(tokens.type.small),
-    fontWeight: '600',
+    fontWeight: "600",
     letterSpacing: 1,
     marginTop: tokens.space.sm,
-    textAlign: 'center',
-    textTransform: 'uppercase',
+    textAlign: "center",
+    textTransform: "uppercase",
   },
   problem: {
     fontFamily: FONT_FAMILIES.sans,
     ...OVER_THE_LIGHTS,
     fontSize: tokens.type.body,
     lineHeight: lineFor(tokens.type.body),
-    textAlign: 'center',
+    textAlign: "center",
   },
   faces: { flexGrow: 0 },
   facesInside: {
     flexGrow: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
     paddingHorizontal: tokens.space.edge,
     gap: tokens.space.lg,
     paddingVertical: 30,
   },
-  person: { alignItems: 'center', gap: tokens.space.sm, width: FACE_SIZE + 20 },
+  person: { alignItems: "center", gap: tokens.space.sm, width: FACE_SIZE + 20 },
   name: {
     fontFamily: FONT_FAMILIES.sans,
     ...OVER_THE_LIGHTS,
     fontSize: tokens.type.body,
     lineHeight: lineFor(tokens.type.body),
   },
-  nameFocused: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.text, fontWeight: '600' },
-  actions: { flexDirection: 'row', justifyContent: 'center', gap: tokens.space.md },
+  nameFocused: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.text, fontWeight: "600" },
+  actions: { flexDirection: "row", justifyContent: "center", gap: tokens.space.md },
   footer: {
     fontFamily: FONT_FAMILIES.sans,
-    position: 'absolute',
+    position: "absolute",
     bottom: tokens.space.lg,
-    alignSelf: 'center',
+    alignSelf: "center",
     ...OVER_THE_LIGHTS,
     fontSize: tokens.type.small - 4,
     lineHeight: lineFor(tokens.type.small - 4),

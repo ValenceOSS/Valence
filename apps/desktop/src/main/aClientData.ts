@@ -11,7 +11,7 @@
  * @returns The client data, as the JSON the authenticator hashes.
  */
 const aClientData = (
-  type: 'webauthn.get' | 'webauthn.create',
+  type: "webauthn.get" | "webauthn.create",
   challenge: string,
   server: string,
 ): string =>

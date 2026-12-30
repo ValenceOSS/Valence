@@ -1,4 +1,4 @@
-import type { JellyfinClient } from '@ValenceServer/jellyfin/JellyfinClient';
+import type { JellyfinClient } from "@ValenceServer/jellyfin/JellyfinClient";
 
 const FIELD = /(\w+)="([^"]*)"/gu;
 
@@ -27,8 +27,8 @@ const decoded = (field: string): string => {
 const fieldsOf = (header: string): ReadonlyMap<string, string> =>
   new Map(
     [...header.matchAll(FIELD)]
-      .filter((match) => (match[2] ?? '').length <= LONGEST_FIELD)
-      .map((match) => [(match[1] ?? '').toLowerCase(), decoded(match[2] ?? '')]),
+      .filter((match) => (match[2] ?? "").length <= LONGEST_FIELD)
+      .map((match) => [(match[1] ?? "").toLowerCase(), decoded(match[2] ?? "")]),
   );
 
 /**
@@ -44,24 +44,24 @@ const readJellyfinClient = (
   headers: Headers,
   query: Readonly<Record<string, string>>,
 ): JellyfinClient => {
-  const header = [headers.get('authorization'), headers.get('x-emby-authorization')].find(
+  const header = [headers.get("authorization"), headers.get("x-emby-authorization")].find(
     (one) => one !== null && /^\s*(MediaBrowser|Emby)\s/iu.test(one),
   );
-  const fields = fieldsOf(header ?? '');
+  const fields = fieldsOf(header ?? "");
   const tokens = [
-    fields.get('token'),
-    headers.get('x-emby-token'),
-    headers.get('x-mediabrowser-token'),
-    query['api_key'],
-    query['apikey'],
+    fields.get("token"),
+    headers.get("x-emby-token"),
+    headers.get("x-mediabrowser-token"),
+    query["api_key"],
+    query["apikey"],
   ];
-  const token = tokens.find((one) => one !== undefined && one !== null && one !== '') ?? null;
+  const token = tokens.find((one) => one !== undefined && one !== null && one !== "") ?? null;
 
   return {
-    client: fields.get('client') ?? null,
-    device: fields.get('device') ?? null,
-    deviceId: fields.get('deviceid') ?? null,
-    version: fields.get('version') ?? null,
+    client: fields.get("client") ?? null,
+    device: fields.get("device") ?? null,
+    deviceId: fields.get("deviceid") ?? null,
+    version: fields.get("version") ?? null,
     token,
   };
 };

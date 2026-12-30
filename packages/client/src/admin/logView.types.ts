@@ -1,6 +1,6 @@
-import type { LogRangeId } from './logRanges';
-import type { ParsedLogSearch } from './parseLogSearch';
-import type { LogLevel, LogSort, LogSource } from '@ValenceContracts/schemas/Log';
+import type { LogRangeId } from "./logRanges";
+import type { ParsedLogSearch } from "./parseLogSearch";
+import type { LogLevel, LogSort, LogSource } from "@ValenceContracts/schemas/Log";
 
 type LogView = {
   range: LogRangeId;
@@ -8,7 +8,7 @@ type LogView = {
   levels: LogLevel[];
   sources: LogSource[];
   jobKinds: string[];
-  ids: ParsedLogSearch['ids'];
+  ids: ParsedLogSearch["ids"];
   search: string;
   sort: LogSort;
   limit: number;

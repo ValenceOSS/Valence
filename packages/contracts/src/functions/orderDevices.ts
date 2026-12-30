@@ -1,5 +1,5 @@
-import type { HardwareDeviceSetting } from '@ValenceContracts/schemas/DevicePlacement';
-import type { PlacedDevice, TranscodeDevice } from '@ValenceContracts/schemas/TranscodeDevice';
+import type { HardwareDeviceSetting } from "@ValenceContracts/schemas/DevicePlacement";
+import type { PlacedDevice, TranscodeDevice } from "@ValenceContracts/schemas/TranscodeDevice";
 
 /**
  * Puts the devices the media service found in the order an administrator prefers them, with

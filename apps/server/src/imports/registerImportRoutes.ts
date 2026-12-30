@@ -1,7 +1,7 @@
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
-import { refuse } from '@ValenceI18n/refuse';
-import { refuseWith } from '@ValenceI18n/refuseWith';
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
+import { refuse } from "@ValenceI18n/refuse";
+import { refuseWith } from "@ValenceI18n/refuseWith";
 import {
   cancelImportRoute,
   connectImportRoute,
@@ -17,8 +17,8 @@ import {
   planImportRoute,
   readImportRoute,
   startImportRoute,
-} from '@ValenceServer/routes/ImportRoute';
-import type { ImportService } from './createImportService';
+} from "@ValenceServer/routes/ImportRoute";
+import type { ImportService } from "./createImportService";
 
 type ImportRouteOptions = {
   imports: ImportService | undefined;
@@ -27,13 +27,13 @@ type ImportRouteOptions = {
   originOf: (headers: Headers) => Promise<string | undefined>;
 };
 
-const MAY_NOT = refuse('common.thatIsForAdministrators');
+const MAY_NOT = refuse("common.thatIsForAdministrators");
 
-const NO_SOURCE = refuse('error.imports.noSuchSource');
+const NO_SOURCE = refuse("error.imports.noSuchSource");
 
-const NO_RUN = refuse('error.imports.noSuchImport');
+const NO_RUN = refuse("error.imports.noSuchImport");
 
-const UNAVAILABLE = refuse('error.imports.thisServerCannotImport');
+const UNAVAILABLE = refuse("error.imports.thisServerCannotImport");
 
 /**
  * Puts bringing everything across from Jellyfin, Emby or Plex on the API, every route behind full
@@ -47,22 +47,22 @@ const registerImportRoutes = (
   app: OpenAPIHono,
   { imports, requires, accountOf, originOf }: ImportRouteOptions,
 ): void => {
-  const gate = async (headers: Headers): Promise<ImportService | 'mayNot' | 'unavailable'> => {
-    if (!(await requires(headers, 'administrator'))) {
-      return 'mayNot';
+  const gate = async (headers: Headers): Promise<ImportService | "mayNot" | "unavailable"> => {
+    if (!(await requires(headers, "administrator"))) {
+      return "mayNot";
     }
 
-    return imports ?? 'unavailable';
+    return imports ?? "unavailable";
   };
 
   app.openapi(importStatusRoute, async (context) => {
     const importer = await gate(context.req.raw.headers);
 
-    if (importer === 'mayNot') {
+    if (importer === "mayNot") {
       return context.json(MAY_NOT, 403);
     }
 
-    if (importer === 'unavailable') {
+    if (importer === "unavailable") {
       return context.json(UNAVAILABLE, 503);
     }
 
@@ -72,17 +72,17 @@ const registerImportRoutes = (
   app.openapi(connectImportRoute, async (context) => {
     const importer = await gate(context.req.raw.headers);
 
-    if (importer === 'mayNot') {
+    if (importer === "mayNot") {
       return context.json(MAY_NOT, 403);
     }
 
-    if (importer === 'unavailable') {
+    if (importer === "unavailable") {
       return context.json(UNAVAILABLE, 503);
     }
 
-    const connected = await importer.connect(context.req.valid('json'));
+    const connected = await importer.connect(context.req.valid("json"));
 
-    return connected.kind === 'connected'
+    return connected.kind === "connected"
       ? context.json(connected.source, 201)
       : context.json(refuseWith(connected.reason), 400);
   });
@@ -90,15 +90,15 @@ const registerImportRoutes = (
   app.openapi(forgetImportRoute, async (context) => {
     const importer = await gate(context.req.raw.headers);
 
-    if (importer === 'mayNot') {
+    if (importer === "mayNot") {
       return context.json(MAY_NOT, 403);
     }
 
-    if (importer === 'unavailable') {
+    if (importer === "unavailable") {
       return context.json(UNAVAILABLE, 503);
     }
 
-    return (await importer.forget(context.req.valid('param').sourceId))
+    return (await importer.forget(context.req.valid("param").sourceId))
       ? context.json({ done: true }, 200)
       : context.json(NO_SOURCE, 404);
   });
@@ -106,15 +106,15 @@ const registerImportRoutes = (
   app.openapi(importPeopleRoute, async (context) => {
     const importer = await gate(context.req.raw.headers);
 
-    if (importer === 'mayNot') {
+    if (importer === "mayNot") {
       return context.json(MAY_NOT, 403);
     }
 
-    if (importer === 'unavailable') {
+    if (importer === "unavailable") {
       return context.json(UNAVAILABLE, 503);
     }
 
-    const people = await importer.people(context.req.valid('param').sourceId);
+    const people = await importer.people(context.req.valid("param").sourceId);
 
     if (people === null) {
       return context.json(NO_SOURCE, 404);
@@ -128,24 +128,24 @@ const registerImportRoutes = (
   app.openapi(importPinRoute, async (context) => {
     const importer = await gate(context.req.raw.headers);
 
-    if (importer === 'mayNot') {
+    if (importer === "mayNot") {
       return context.json(MAY_NOT, 403);
     }
 
-    if (importer === 'unavailable') {
+    if (importer === "unavailable") {
       return context.json(UNAVAILABLE, 503);
     }
 
     const given = await importer.givePin(
-      context.req.valid('param').sourceId,
-      context.req.valid('json'),
+      context.req.valid("param").sourceId,
+      context.req.valid("json"),
     );
 
     if (given === null) {
       return context.json(NO_SOURCE, 404);
     }
 
-    return given === 'given'
+    return given === "given"
       ? context.json({ done: true }, 200)
       : context.json(refuseWith(given.reason), 400);
   });
@@ -153,21 +153,21 @@ const registerImportRoutes = (
   app.openapi(importLibrariesRoute, async (context) => {
     const importer = await gate(context.req.raw.headers);
 
-    if (importer === 'mayNot') {
+    if (importer === "mayNot") {
       return context.json(MAY_NOT, 403);
     }
 
-    if (importer === 'unavailable') {
+    if (importer === "unavailable") {
       return context.json(UNAVAILABLE, 503);
     }
 
-    const libraries = await importer.libraries(context.req.valid('param').sourceId);
+    const libraries = await importer.libraries(context.req.valid("param").sourceId);
 
     if (libraries === null) {
       return context.json(NO_SOURCE, 404);
     }
 
-    return 'reason' in libraries
+    return "reason" in libraries
       ? context.json(refuseWith(libraries.reason), 400)
       : context.json(libraries, 200);
   });
@@ -175,24 +175,24 @@ const registerImportRoutes = (
   app.openapi(importMappingsRoute, async (context) => {
     const importer = await gate(context.req.raw.headers);
 
-    if (importer === 'mayNot') {
+    if (importer === "mayNot") {
       return context.json(MAY_NOT, 403);
     }
 
-    if (importer === 'unavailable') {
+    if (importer === "unavailable") {
       return context.json(UNAVAILABLE, 503);
     }
 
     const libraries = await importer.saveMappings(
-      context.req.valid('param').sourceId,
-      context.req.valid('json').mappings,
+      context.req.valid("param").sourceId,
+      context.req.valid("json").mappings,
     );
 
     if (libraries === null) {
       return context.json(NO_SOURCE, 404);
     }
 
-    return 'reason' in libraries
+    return "reason" in libraries
       ? context.json(refuseWith(libraries.reason), 400)
       : context.json(libraries, 200);
   });
@@ -200,24 +200,24 @@ const registerImportRoutes = (
   app.openapi(linkImportLibraryRoute, async (context) => {
     const importer = await gate(context.req.raw.headers);
 
-    if (importer === 'mayNot') {
+    if (importer === "mayNot") {
       return context.json(MAY_NOT, 403);
     }
 
-    if (importer === 'unavailable') {
+    if (importer === "unavailable") {
       return context.json(UNAVAILABLE, 503);
     }
 
     const libraries = await importer.linkLibrary(
-      context.req.valid('param').sourceId,
-      context.req.valid('json'),
+      context.req.valid("param").sourceId,
+      context.req.valid("json"),
     );
 
     if (libraries === null) {
       return context.json(NO_SOURCE, 404);
     }
 
-    return 'reason' in libraries
+    return "reason" in libraries
       ? context.json(refuseWith(libraries.reason), 400)
       : context.json(libraries, 200);
   });
@@ -225,17 +225,17 @@ const registerImportRoutes = (
   app.openapi(createImportLibrariesRoute, async (context) => {
     const importer = await gate(context.req.raw.headers);
 
-    if (importer === 'mayNot') {
+    if (importer === "mayNot") {
       return context.json(MAY_NOT, 403);
     }
 
-    if (importer === 'unavailable') {
+    if (importer === "unavailable") {
       return context.json(UNAVAILABLE, 503);
     }
 
     const made = await importer.createLibraries(
-      context.req.valid('param').sourceId,
-      context.req.valid('json'),
+      context.req.valid("param").sourceId,
+      context.req.valid("json"),
     );
 
     return made === null ? context.json(NO_SOURCE, 404) : context.json({ libraries: made }, 200);
@@ -244,17 +244,17 @@ const registerImportRoutes = (
   app.openapi(planImportRoute, async (context) => {
     const importer = await gate(context.req.raw.headers);
 
-    if (importer === 'mayNot') {
+    if (importer === "mayNot") {
       return context.json(MAY_NOT, 403);
     }
 
-    if (importer === 'unavailable') {
+    if (importer === "unavailable") {
       return context.json(UNAVAILABLE, 503);
     }
 
     const run = await importer.plan(
-      context.req.valid('param').sourceId,
-      context.req.valid('json'),
+      context.req.valid("param").sourceId,
+      context.req.valid("json"),
       await accountOf(context.req.raw.headers),
     );
 
@@ -264,15 +264,15 @@ const registerImportRoutes = (
   app.openapi(readImportRoute, async (context) => {
     const importer = await gate(context.req.raw.headers);
 
-    if (importer === 'mayNot') {
+    if (importer === "mayNot") {
       return context.json(MAY_NOT, 403);
     }
 
-    if (importer === 'unavailable') {
+    if (importer === "unavailable") {
       return context.json(UNAVAILABLE, 503);
     }
 
-    const run = await importer.readRun(context.req.valid('param').runId);
+    const run = await importer.readRun(context.req.valid("param").runId);
 
     return run === null ? context.json(NO_RUN, 404) : context.json(run, 200);
   });
@@ -280,37 +280,37 @@ const registerImportRoutes = (
   app.openapi(startImportRoute, async (context) => {
     const importer = await gate(context.req.raw.headers);
 
-    if (importer === 'mayNot') {
+    if (importer === "mayNot") {
       return context.json(MAY_NOT, 403);
     }
 
-    if (importer === 'unavailable') {
+    if (importer === "unavailable") {
       return context.json(UNAVAILABLE, 503);
     }
 
-    const run = await importer.start(context.req.valid('param').runId);
+    const run = await importer.start(context.req.valid("param").runId);
 
     if (run === null) {
       return context.json(NO_RUN, 404);
     }
 
-    return run === 'notPlanned'
-      ? context.json(refuse('error.imports.thatImportIsNotReadyToRun'), 409)
+    return run === "notPlanned"
+      ? context.json(refuse("error.imports.thatImportIsNotReadyToRun"), 409)
       : context.json(run, 202);
   });
 
   app.openapi(cancelImportRoute, async (context) => {
     const importer = await gate(context.req.raw.headers);
 
-    if (importer === 'mayNot') {
+    if (importer === "mayNot") {
       return context.json(MAY_NOT, 403);
     }
 
-    if (importer === 'unavailable') {
+    if (importer === "unavailable") {
       return context.json(UNAVAILABLE, 503);
     }
 
-    const run = await importer.cancel(context.req.valid('param').runId);
+    const run = await importer.cancel(context.req.valid("param").runId);
 
     return run === null ? context.json(NO_RUN, 404) : context.json(run, 200);
   });
@@ -318,18 +318,18 @@ const registerImportRoutes = (
   app.openapi(importSetupLinksRoute, async (context) => {
     const importer = await gate(context.req.raw.headers);
 
-    if (importer === 'mayNot') {
+    if (importer === "mayNot") {
       return context.json(MAY_NOT, 403);
     }
 
-    if (importer === 'unavailable') {
+    if (importer === "unavailable") {
       return context.json(UNAVAILABLE, 503);
     }
 
     const headers = context.req.raw.headers;
     const links = await importer.setupLinks(
-      context.req.valid('param').runId,
-      context.req.valid('json').lifetimeDays,
+      context.req.valid("param").runId,
+      context.req.valid("json").lifetimeDays,
       await accountOf(headers),
       await originOf(headers),
     );

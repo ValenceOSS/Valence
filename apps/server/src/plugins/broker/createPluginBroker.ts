@@ -1,35 +1,35 @@
-import { createHash, createHmac, randomBytes, timingSafeEqual, webcrypto } from 'node:crypto';
-import { PluginRefusalError } from '@ValenceServer/plugins/broker/PluginRefusalError';
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { Permission } from '@ValenceSDK/manifest/PermissionSchema';
-import type { PluginFetch } from '@ValenceServer/plugins/network/createPluginFetch';
-import type { InstalledRecord, PluginStore } from '@ValenceServer/plugins/store/PluginStore';
-import type { BrokerScope } from './BrokerScope';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
-import type { PluginHost } from './PluginHost';
-import { personForPlugin } from '@ValenceServer/plugins/children/personForPlugin';
-import { asPersonLooking } from './asPersonLooking';
-import { multipartOf } from './multipartOf';
-import { verifiesSignature } from './verifiesSignature';
-import { fitsInWindow } from '@ValenceServer/plugins/routes/fitsInWindow';
-import type { MediaRef } from '@ValenceSDK/host/ValenceHost';
-import { LocalIdSchema } from '@ValenceSDK/manifest/LocalIdSchema';
-import { JOB_LIMITS } from '@ValenceSDK/jobs/JOB_LIMITS';
+import { createHash, createHmac, randomBytes, timingSafeEqual, webcrypto } from "node:crypto";
+import { PluginRefusalError } from "@ValenceServer/plugins/broker/PluginRefusalError";
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { Permission } from "@ValenceSDK/manifest/PermissionSchema";
+import type { PluginFetch } from "@ValenceServer/plugins/network/createPluginFetch";
+import type { InstalledRecord, PluginStore } from "@ValenceServer/plugins/store/PluginStore";
+import type { BrokerScope } from "./BrokerScope";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
+import type { PluginHost } from "./PluginHost";
+import { personForPlugin } from "@ValenceServer/plugins/children/personForPlugin";
+import { asPersonLooking } from "./asPersonLooking";
+import { multipartOf } from "./multipartOf";
+import { verifiesSignature } from "./verifiesSignature";
+import { fitsInWindow } from "@ValenceServer/plugins/routes/fitsInWindow";
+import type { MediaRef } from "@ValenceSDK/host/ValenceHost";
+import { LocalIdSchema } from "@ValenceSDK/manifest/LocalIdSchema";
+import { JOB_LIMITS } from "@ValenceSDK/jobs/JOB_LIMITS";
 
 type AccountTokens = { accessToken: string; expiresAt: string | null; account: string | null };
 
 type CreatePluginBrokerOptions = {
-  installation: Pick<InstalledRecord, 'id' | 'manifest' | 'settings'>;
+  installation: Pick<InstalledRecord, "id" | "manifest" | "settings">;
   store: PluginStore;
   host: PluginHost;
   fetch: PluginFetch;
   tokensFor: (profileId: string, provider: string) => Promise<AccountTokens | null>;
   seal: (secret: string) => string;
   open: (sealed: string) => string | null;
-  log: (level: 'info' | 'warn' | 'error', message: string) => void;
+  log: (level: "info" | "warn" | "error", message: string) => void;
   emitted?: number[];
   lookedUp?: Map<string, number[]>;
 };
@@ -44,7 +44,7 @@ const MOST_SECRETS_PER_PROFILE = 32;
 
 const Key = z.string().min(1).max(200);
 
-const MediaKind = z.enum(['film', 'series', 'episode', 'artist', 'album', 'track', 'book']);
+const MediaKind = z.enum(["film", "series", "episode", "artist", "album", "track", "book"]);
 
 const MOST_LISTED = 200;
 
@@ -60,11 +60,11 @@ const MOST_WAIT_MILLISECONDS = 5000;
 
 const MOST_MD5_BYTES = 1_000_000;
 
-const SUBTLE_NAMES = { sha1: 'SHA-1', sha256: 'SHA-256', sha512: 'SHA-512' } as const;
+const SUBTLE_NAMES = { sha1: "SHA-1", sha256: "SHA-256", sha512: "SHA-512" } as const;
 
-const CatalogueKind = z.enum(['film', 'series', 'album', 'track']);
+const CatalogueKind = z.enum(["film", "series", "album", "track"]);
 
-const ExternalSource = z.enum(['tmdb', 'tvdb', 'imdb', 'anilist', 'mal', 'musicbrainz', 'isrc']);
+const ExternalSource = z.enum(["tmdb", "tvdb", "imdb", "anilist", "mal", "musicbrainz", "isrc"]);
 
 const Moment = z.iso.datetime({ offset: true });
 
@@ -93,7 +93,7 @@ const Detail = z.record(
 
 const FetchInit = z
   .object({
-    method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']).optional(),
+    method: z.enum(["GET", "POST", "PUT", "PATCH", "DELETE"]).optional(),
     headers: z.record(z.string().max(100), z.string().max(8000)).optional(),
     body: z.string().max(1_000_000).optional(),
     form: z
@@ -114,20 +114,20 @@ const FetchInit = z
   .optional();
 
 const ARGS = {
-  'settings.read': z.tuple([]),
-  'log.info': z.tuple([z.string().max(2000)]).rest(Detail),
-  'log.warn': z.tuple([z.string().max(2000)]).rest(Detail),
-  'log.error': z.tuple([z.string().max(2000)]).rest(Detail),
-  'storage.get': z.tuple([Key]),
-  'storage.set': z.tuple([Key, JsonValueSchema]),
-  'storage.delete': z.tuple([Key]),
-  'storage.keys': z.tuple([z.string().max(200).optional()]),
-  'secrets.get': z.tuple([Id, Key]),
-  'secrets.set': z.tuple([Id, Key, z.string().min(1).max(SECRET_MOST_CHARACTERS)]),
-  'secrets.delete': z.tuple([Id, Key]),
-  'secrets.keys': z.tuple([Id]),
-  'events.emit': z.tuple([z.string().regex(/^[a-z][a-z0-9-]{0,39}$/), Detail.optional()]),
-  'jobs.enqueue': z.tuple([
+  "settings.read": z.tuple([]),
+  "log.info": z.tuple([z.string().max(2000)]).rest(Detail),
+  "log.warn": z.tuple([z.string().max(2000)]).rest(Detail),
+  "log.error": z.tuple([z.string().max(2000)]).rest(Detail),
+  "storage.get": z.tuple([Key]),
+  "storage.set": z.tuple([Key, JsonValueSchema]),
+  "storage.delete": z.tuple([Key]),
+  "storage.keys": z.tuple([z.string().max(200).optional()]),
+  "secrets.get": z.tuple([Id, Key]),
+  "secrets.set": z.tuple([Id, Key, z.string().min(1).max(SECRET_MOST_CHARACTERS)]),
+  "secrets.delete": z.tuple([Id, Key]),
+  "secrets.keys": z.tuple([Id]),
+  "events.emit": z.tuple([z.string().regex(/^[a-z][a-z0-9-]{0,39}$/), Detail.optional()]),
+  "jobs.enqueue": z.tuple([
     LocalIdSchema,
     JsonValueSchema.optional(),
     z
@@ -139,53 +139,53 @@ const ARGS = {
       .strict()
       .optional(),
   ]),
-  'jobs.progress': z.tuple([
+  "jobs.progress": z.tuple([
     z.number().int().min(0).max(MOST_PROGRESS),
     z.number().int().min(0).max(MOST_PROGRESS),
   ]),
-  'crypto.hmac': z.tuple([
-    z.enum(['sha1', 'sha256', 'sha512']),
+  "crypto.hmac": z.tuple([
+    z.enum(["sha1", "sha256", "sha512"]),
     z.string().max(4096),
     z.string().max(1_000_000),
-    z.enum(['hex', 'base64']).optional(),
+    z.enum(["hex", "base64"]).optional(),
   ]),
-  'crypto.equal': z.tuple([z.string().max(4096), z.string().max(4096)]),
-  'crypto.digest': z.tuple([
-    z.enum(['md5', 'sha1', 'sha256', 'sha512']),
+  "crypto.equal": z.tuple([z.string().max(4096), z.string().max(4096)]),
+  "crypto.digest": z.tuple([
+    z.enum(["md5", "sha1", "sha256", "sha512"]),
     z.string().max(MOST_HASHED),
-    z.enum(['hex', 'base64']).optional(),
-    z.enum(['utf8', 'base64']).optional(),
+    z.enum(["hex", "base64"]).optional(),
+    z.enum(["utf8", "base64"]).optional(),
   ]),
-  'crypto.random': z.tuple([
+  "crypto.random": z.tuple([
     z.number().int().min(1).max(MOST_RANDOM_BYTES),
-    z.enum(['hex', 'base64']).optional(),
+    z.enum(["hex", "base64"]).optional(),
   ]),
-  'time.wait': z.tuple([z.number().int().min(0).max(MOST_WAIT_MILLISECONDS)]),
-  'crypto.verify': z.tuple([
-    z.enum(['ed25519', 'rsa-sha256', 'ecdsa-sha256']),
+  "time.wait": z.tuple([z.number().int().min(0).max(MOST_WAIT_MILLISECONDS)]),
+  "crypto.verify": z.tuple([
+    z.enum(["ed25519", "rsa-sha256", "ecdsa-sha256"]),
     z.string().min(1).max(8192),
     z.string().max(MOST_HASHED),
     z.string().min(1).max(8192),
-    z.enum(['hex', 'base64']).optional(),
+    z.enum(["hex", "base64"]).optional(),
   ]),
-  'http.fetch': z.tuple([z.string().max(2000), FetchInit]),
-  'http.fetchBytes': z.tuple([z.string().max(2000), FetchInit]),
-  'accounts.connection': z.tuple([Id, Id]),
-  'accounts.disconnect': z.tuple([Id, Id]),
-  'profiles.list': z.tuple([]),
-  'library.get': z.tuple([Id, Reading.optional()]),
-  'library.search': z.tuple([
+  "http.fetch": z.tuple([z.string().max(2000), FetchInit]),
+  "http.fetchBytes": z.tuple([z.string().max(2000), FetchInit]),
+  "accounts.connection": z.tuple([Id, Id]),
+  "accounts.disconnect": z.tuple([Id, Id]),
+  "profiles.list": z.tuple([]),
+  "library.get": z.tuple([Id, Reading.optional()]),
+  "library.search": z.tuple([
     z.string().min(1).max(200),
     z.array(MediaKind).max(MediaKind.options.length).nullish(),
     Reading.optional(),
   ]),
-  'library.findByExternalId': z.tuple([
+  "library.findByExternalId": z.tuple([
     ExternalSource,
     z.string().min(1).max(100),
     Reading.optional(),
   ]),
-  'library.episodes': z.tuple([Id, Reading.optional()]),
-  'library.list': z.tuple([
+  "library.episodes": z.tuple([Id, Reading.optional()]),
+  "library.list": z.tuple([
     z
       .object({
         kind: MediaKind,
@@ -195,24 +195,24 @@ const ARGS = {
       .strict(),
     Reading.optional(),
   ]),
-  'library.children': z.tuple([Id, Reading.optional()]),
-  'library.details': z.tuple([z.array(Id).max(MOST_AT_ONCE), Reading.optional()]),
-  'viewing.progress': z.tuple([Id, Moment.optional()]),
-  'viewing.markWatched': z.tuple([Id, Id, Moment.optional()]),
-  'viewing.markUnwatched': z.tuple([Id, Id]),
-  'viewing.state': z.tuple([Id, z.array(Id).max(MOST_AT_ONCE)]),
-  'viewing.favourite': z.tuple([Id, Id, z.boolean()]),
-  'viewing.rate': z.tuple([Id, Id, z.number().int().min(1).max(5).nullable()]),
-  'viewing.favourites': z.tuple([Id, z.enum(['track', 'artist'])]),
-  'requests.searchCatalogue': z.tuple([z.string().min(1).max(200), CatalogueKind]),
-  'requests.create': z.tuple([Id, z.object({ catalogueId: Id, kind: CatalogueKind })]),
-  'requests.missingAlbums': z.tuple([Id, Id]),
-  'playlists.list': z.tuple([Id]),
-  'playlists.create': z.tuple([
+  "library.children": z.tuple([Id, Reading.optional()]),
+  "library.details": z.tuple([z.array(Id).max(MOST_AT_ONCE), Reading.optional()]),
+  "viewing.progress": z.tuple([Id, Moment.optional()]),
+  "viewing.markWatched": z.tuple([Id, Id, Moment.optional()]),
+  "viewing.markUnwatched": z.tuple([Id, Id]),
+  "viewing.state": z.tuple([Id, z.array(Id).max(MOST_AT_ONCE)]),
+  "viewing.favourite": z.tuple([Id, Id, z.boolean()]),
+  "viewing.rate": z.tuple([Id, Id, z.number().int().min(1).max(5).nullable()]),
+  "viewing.favourites": z.tuple([Id, z.enum(["track", "artist"])]),
+  "requests.searchCatalogue": z.tuple([z.string().min(1).max(200), CatalogueKind]),
+  "requests.create": z.tuple([Id, z.object({ catalogueId: Id, kind: CatalogueKind })]),
+  "requests.missingAlbums": z.tuple([Id, Id]),
+  "playlists.list": z.tuple([Id]),
+  "playlists.create": z.tuple([
     Id,
     z.object({ name: z.string().min(1).max(100), description: z.string().max(500).optional() }),
   ]),
-  'playlists.add': z.tuple([
+  "playlists.add": z.tuple([
     Id,
     Id,
     z
@@ -229,10 +229,10 @@ const ARGS = {
       )
       .max(500),
   ]),
-  'playlists.read': z.tuple([Id, Id]),
-  'playlists.drop': z.tuple([Id, Id, Id]),
-  'playlists.dropMany': z.tuple([Id, Id, z.array(Id).max(MOST_DROPPED)]),
-  'playlists.rename': z.tuple([
+  "playlists.read": z.tuple([Id, Id]),
+  "playlists.drop": z.tuple([Id, Id, Id]),
+  "playlists.dropMany": z.tuple([Id, Id, z.array(Id).max(MOST_DROPPED)]),
+  "playlists.rename": z.tuple([
     Id,
     Id,
     z
@@ -242,8 +242,8 @@ const ARGS = {
       })
       .strict(),
   ]),
-  'playlists.remove': z.tuple([Id, Id]),
-  'music.findTrack': z.tuple([
+  "playlists.remove": z.tuple([Id, Id]),
+  "music.findTrack": z.tuple([
     z.object({
       title: z.string().min(1).max(300),
       artist: z.string().min(1).max(300),
@@ -252,17 +252,17 @@ const ARGS = {
     }),
     Reading.optional(),
   ]),
-  'music.albums': z.tuple([
+  "music.albums": z.tuple([
     z
       .object({
         order: z.enum([
-          'added',
-          'title',
-          'artist',
-          'year',
-          'recentlyPlayed',
-          'mostPlayed',
-          'rated',
+          "added",
+          "title",
+          "artist",
+          "year",
+          "recentlyPlayed",
+          "mostPlayed",
+          "rated",
         ]),
         genre: z.string().min(1).max(200).nullish(),
         years: z.object({ from: Year, to: Year }).strict().nullish(),
@@ -272,8 +272,8 @@ const ARGS = {
       .strict(),
     Reading.optional(),
   ]),
-  'music.genres': z.tuple([Reading.optional()]),
-  'music.inGenre': z.tuple([
+  "music.genres": z.tuple([Reading.optional()]),
+  "music.inGenre": z.tuple([
     z.string().min(1).max(200),
     z
       .object({
@@ -284,23 +284,23 @@ const ARGS = {
       .nullish(),
     Reading.optional(),
   ]),
-  'music.lyrics': z.tuple([Id, Reading.optional()]),
-  'music.similar': z.tuple([
+  "music.lyrics": z.tuple([Id, Reading.optional()]),
+  "music.similar": z.tuple([
     z.array(Id).min(1).max(MOST_SEEDS),
     z.number().int().min(1).max(MOST_LISTED).nullish(),
     Reading.optional(),
   ]),
-  'music.topSongs': z.tuple([Id, Reading.optional()]),
-  'music.aboutArtist': z.tuple([Id, Reading.optional()]),
-  'music.recordPlay': z.tuple([Id, Id, Moment.nullish()]),
-  'music.nowPlaying': z.tuple([
+  "music.topSongs": z.tuple([Id, Reading.optional()]),
+  "music.aboutArtist": z.tuple([Id, Reading.optional()]),
+  "music.recordPlay": z.tuple([Id, Id, Moment.nullish()]),
+  "music.nowPlaying": z.tuple([
     Id,
     z
       .object({ trackId: Id, client: z.string().max(200) })
       .strict()
       .nullable(),
   ]),
-  'notifications.send': z.tuple([
+  "notifications.send": z.tuple([
     Id,
     z.object({ title: z.string().min(1).max(100), body: z.string().min(1).max(500) }),
   ]),
@@ -332,7 +332,7 @@ const asRefusal = (error: Error | string): never => {
     throw error;
   }
 
-  const message = typeof error === 'string' ? error : error.message;
+  const message = typeof error === "string" ? error : error.message;
 
   throw new PluginRefusalError(message, { cause: error });
 };
@@ -372,19 +372,19 @@ const createPluginBroker = ({
   let jobWrites: Promise<void> = Promise.resolve();
   let storageWrites: Promise<void> = Promise.resolve();
 
-  const find = <K extends Permission['kind']>(kind: K): Extract<Permission, { kind: K }> | null =>
+  const find = <K extends Permission["kind"]>(kind: K): Extract<Permission, { kind: K }> | null =>
     granted.find(
       (permission): permission is Extract<Permission, { kind: K }> => permission.kind === kind,
     ) ?? null;
 
-  const needs = (kind: Permission['kind'], access?: string): void => {
+  const needs = (kind: Permission["kind"], access?: string): void => {
     const permission = find(kind);
 
     if (permission === null) {
       throw new PluginRefusalError(`${name} was not given the ${kind} permission.`);
     }
 
-    if (access !== undefined && 'access' in permission && permission.access !== access) {
+    if (access !== undefined && "access" in permission && permission.access !== access) {
       throw new PluginRefusalError(
         `${name} was given ${kind} ${permission.access}, not ${access}.`,
       );
@@ -393,7 +393,7 @@ const createPluginBroker = ({
 
   const stillRunning = (scope: BrokerScope | null): BrokerScope => {
     if (scope === null) {
-      throw new PluginRefusalError('That was asked after the work it belonged to had finished.');
+      throw new PluginRefusalError("That was asked after the work it belonged to had finished.");
     }
 
     return scope;
@@ -410,7 +410,7 @@ const createPluginBroker = ({
   ): Promise<BrokerScope> => {
     const running = stillRunning(scope);
 
-    if (running.kind === 'viewer') {
+    if (running.kind === "viewer") {
       if (running.profileId !== profileId) {
         throw new PluginRefusalError(`${name} may only act for the person using it.`);
       }
@@ -418,13 +418,13 @@ const createPluginBroker = ({
       return running;
     }
 
-    if (running.kind === 'nobody') {
+    if (running.kind === "nobody") {
       throw new PluginRefusalError(
         `${name} may not act for anybody for a request nobody signed in to.`,
       );
     }
 
-    const hearsEverybody = find('viewing')?.household === true;
+    const hearsEverybody = find("viewing")?.household === true;
 
     if (
       isAboutViewing &&
@@ -451,16 +451,16 @@ const createPluginBroker = ({
   };
 
   const isForAChild = async (scope: BrokerScope): Promise<boolean> =>
-    scope.kind === 'viewer'
+    scope.kind === "viewer"
       ? scope.isChild
-      : scope.kind === 'background' &&
+      : scope.kind === "background" &&
         scope.profileId !== null &&
         (await host.profiles.read(scope.profileId))?.isChild === true;
 
   const asThePerson = async (profileId: string, scope: BrokerScope | null): Promise<Viewer> => {
     const checked = await actsFor(profileId, scope);
 
-    if (checked.kind !== 'viewer') {
+    if (checked.kind !== "viewer") {
       return host.viewerOf(profileId);
     }
 
@@ -470,7 +470,7 @@ const createPluginBroker = ({
   const viewingAs = async (profileId: string, scope: BrokerScope | null): Promise<Viewer> => {
     const checked = await actsFor(profileId, scope, true);
 
-    return checked.kind === 'viewer'
+    return checked.kind === "viewer"
       ? asPersonLooking({ accountId: checked.accountId, profileId }, checked.reads)
       : host.viewerOf(profileId);
   };
@@ -479,7 +479,7 @@ const createPluginBroker = ({
     const found = await host.library.get(mediaId, viewer);
 
     if (found === null) {
-      throw new PluginRefusalError('There is no such thing in their library.');
+      throw new PluginRefusalError("There is no such thing in their library.");
     }
 
     return found;
@@ -492,13 +492,13 @@ const createPluginBroker = ({
     const running = stillRunning(scope);
     const named = reading?.profileId ?? null;
 
-    if (running.kind === 'nobody') {
+    if (running.kind === "nobody") {
       throw new PluginRefusalError(
         `${name} may not read the library for a request nobody signed in to.`,
       );
     }
 
-    if (running.kind === 'viewer') {
+    if (running.kind === "viewer") {
       if (named !== null) {
         await actsFor(named, running);
       }
@@ -518,7 +518,7 @@ const createPluginBroker = ({
       return host.viewerOf(profileId);
     }
 
-    if (find('library')?.access !== 'everything') {
+    if (find("library")?.access !== "everything") {
       throw new PluginRefusalError(`${name} must say which person it is reading the library for.`);
     }
 
@@ -526,7 +526,7 @@ const createPluginBroker = ({
   };
 
   const hasProvider = (provider: string): void => {
-    const accounts = find('accounts');
+    const accounts = find("accounts");
 
     if (accounts === null || !accounts.providers.some((each) => each.id === provider)) {
       throw new PluginRefusalError(`${name} has no account provider called ${provider}.`);
@@ -535,26 +535,26 @@ const createPluginBroker = ({
 
   const answer = async (method: Method, args: readonly JsonValue[], scope: BrokerScope | null) => {
     switch (method) {
-      case 'settings.read':
+      case "settings.read":
         return installation.settings;
-      case 'log.info':
-      case 'log.warn':
-      case 'log.error': {
+      case "log.info":
+      case "log.warn":
+      case "log.error": {
         const [message, ...details] = ARGS[method].parse(args);
         const about = details
           .flatMap((detail) => Object.entries(detail))
           .map(([name, value]) => `${name}=${String(value)}`)
-          .join(' ');
+          .join(" ");
 
         log(
-          method === 'log.info' ? 'info' : method === 'log.warn' ? 'warn' : 'error',
-          about === '' ? message : `${message} (${about})`,
+          method === "log.info" ? "info" : method === "log.warn" ? "warn" : "error",
+          about === "" ? message : `${message} (${about})`,
         );
 
         return null;
       }
-      case 'events.emit': {
-        needs('emits');
+      case "events.emit": {
+        needs("emits");
 
         const [id, detail] = ARGS[method].parse(args);
         const declared = installation.manifest.contributes.emits.find((emit) => emit.id === id);
@@ -568,7 +568,7 @@ const createPluginBroker = ({
         emitted.splice(0, emitted.length, ...emitted.filter((at) => at > since));
 
         if (emitted.length >= MOST_EMITS_PER_WINDOW) {
-          throw new PluginRefusalError('This plugin has sent too many events this minute.');
+          throw new PluginRefusalError("This plugin has sent too many events this minute.");
         }
 
         emitted.push(Date.now());
@@ -583,11 +583,11 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'jobs.enqueue': {
+      case "jobs.enqueue": {
         const [kind, payload = null, options = {}] = ARGS[method].parse(args);
         const running = stillRunning(scope);
 
-        if (running.kind === 'nobody') {
+        if (running.kind === "nobody") {
           throw new PluginRefusalError(
             `${name} may not queue work for a request nobody signed in to.`,
           );
@@ -636,51 +636,51 @@ const createPluginBroker = ({
 
         return id === null ? null : { id };
       }
-      case 'jobs.progress': {
+      case "jobs.progress": {
         const [processed, total] = ARGS[method].parse(args);
         const running = stillRunning(scope);
 
-        if (running.kind !== 'background' || running.jobId === undefined) {
-          throw new PluginRefusalError('Only a job can say how far it has got.');
+        if (running.kind !== "background" || running.jobId === undefined) {
+          throw new PluginRefusalError("Only a job can say how far it has got.");
         }
 
         host.jobs.progress(running.jobId, name, Math.min(processed, total), total);
 
         return null;
       }
-      case 'crypto.hmac': {
+      case "crypto.hmac": {
         const [algorithm, key, message, encoding] = ARGS[method].parse(args);
 
         return createHmac(algorithm, key)
           .update(message)
-          .digest(encoding ?? 'hex');
+          .digest(encoding ?? "hex");
       }
-      case 'crypto.equal': {
+      case "crypto.equal": {
         const [left, right] = ARGS[method].parse(args).map((text) => Buffer.from(text));
 
         return left !== undefined && right !== undefined && left.length === right.length
           ? timingSafeEqual(left, right)
           : false;
       }
-      case 'crypto.digest': {
+      case "crypto.digest": {
         const [algorithm, message, encoding, messageEncoding] = ARGS[method].parse(args);
-        const bytes = Buffer.from(message, messageEncoding ?? 'utf8');
+        const bytes = Buffer.from(message, messageEncoding ?? "utf8");
 
-        if (algorithm === 'md5') {
+        if (algorithm === "md5") {
           if (bytes.byteLength > MOST_MD5_BYTES) {
-            throw new PluginRefusalError('An md5 digest takes at most 1 MB.');
+            throw new PluginRefusalError("An md5 digest takes at most 1 MB.");
           }
 
-          return createHash('md5')
+          return createHash("md5")
             .update(bytes)
-            .digest(encoding ?? 'hex');
+            .digest(encoding ?? "hex");
         }
 
         return Buffer.from(await webcrypto.subtle.digest(SUBTLE_NAMES[algorithm], bytes)).toString(
-          encoding ?? 'hex',
+          encoding ?? "hex",
         );
       }
-      case 'time.wait': {
+      case "time.wait": {
         const [milliseconds] = ARGS[method].parse(args);
 
         await new Promise((done) => {
@@ -689,30 +689,30 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'crypto.random': {
+      case "crypto.random": {
         const [bytes, encoding] = ARGS[method].parse(args);
 
-        return randomBytes(bytes).toString(encoding ?? 'hex');
+        return randomBytes(bytes).toString(encoding ?? "hex");
       }
-      case 'crypto.verify': {
+      case "crypto.verify": {
         const [algorithm, publicKey, message, signature, encoding] = ARGS[method].parse(args);
 
         return await verifiesSignature(
           algorithm,
           publicKey,
           message,
-          Buffer.from(signature, encoding ?? 'hex'),
+          Buffer.from(signature, encoding ?? "hex"),
         );
       }
-      case 'storage.get': {
-        needs('storage');
+      case "storage.get": {
+        needs("storage");
 
         const [key] = ARGS[method].parse(args);
 
         return store.readValue(installation.id, key);
       }
-      case 'storage.set': {
-        const quota = find('storage');
+      case "storage.set": {
+        const quota = find("storage");
 
         if (quota === null) {
           throw new PluginRefusalError(`${name} was not given the storage permission.`);
@@ -737,8 +737,8 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'storage.delete': {
-        needs('storage');
+      case "storage.delete": {
+        needs("storage");
 
         const [key] = ARGS[method].parse(args);
 
@@ -746,15 +746,15 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'storage.keys': {
-        needs('storage');
+      case "storage.keys": {
+        needs("storage");
 
         const [prefix] = ARGS[method].parse(args);
 
-        return store.listKeys(installation.id, prefix ?? '');
+        return store.listKeys(installation.id, prefix ?? "");
       }
-      case 'secrets.get': {
-        needs('storage');
+      case "secrets.get": {
+        needs("storage");
 
         const [profileId, key] = ARGS[method].parse(args);
 
@@ -764,8 +764,8 @@ const createPluginBroker = ({
 
         return sealed === null ? null : open(sealed);
       }
-      case 'secrets.set': {
-        needs('storage');
+      case "secrets.set": {
+        needs("storage");
 
         const [profileId, key, value] = ARGS[method].parse(args);
 
@@ -788,8 +788,8 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'secrets.keys': {
-        needs('storage');
+      case "secrets.keys": {
+        needs("storage");
 
         const [profileId] = ARGS[method].parse(args);
 
@@ -797,8 +797,8 @@ const createPluginBroker = ({
 
         return store.secretKeysOf(installation.id, profileId);
       }
-      case 'secrets.delete': {
-        needs('storage');
+      case "secrets.delete": {
+        needs("storage");
 
         const [profileId, key] = ARGS[method].parse(args);
 
@@ -807,14 +807,14 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'http.fetch':
-      case 'http.fetchBytes': {
-        if (find('local') === null) {
-          needs('network');
+      case "http.fetch":
+      case "http.fetchBytes": {
+        if (find("local") === null) {
+          needs("network");
         }
 
         const [url, init] = ARGS[method].parse(args);
-        const as: 'base64' | 'text' = method === 'http.fetchBytes' ? 'base64' : 'text';
+        const as: "base64" | "text" = method === "http.fetchBytes" ? "base64" : "text";
         const { form, ...rest } = { ...init, as };
         const sent =
           form === undefined
@@ -822,16 +822,16 @@ const createPluginBroker = ({
             : (() => {
                 const { body, contentType } = multipartOf(form);
 
-                return { ...rest, headers: { ...rest.headers, 'content-type': contentType }, body };
+                return { ...rest, headers: { ...rest.headers, "content-type": contentType }, body };
               })();
         const answer = await fetch(url, sent).catch(asRefusal);
 
-        return as === 'base64'
+        return as === "base64"
           ? { status: answer.status, headers: answer.headers, base64: answer.text }
           : answer;
       }
-      case 'accounts.connection': {
-        needs('accounts');
+      case "accounts.connection": {
+        needs("accounts");
 
         const [profileId, provider] = ARGS[method].parse(args);
 
@@ -844,8 +844,8 @@ const createPluginBroker = ({
 
         return tokensFor(profileId, provider);
       }
-      case 'accounts.disconnect': {
-        needs('accounts');
+      case "accounts.disconnect": {
+        needs("accounts");
 
         const [profileId, provider] = ARGS[method].parse(args);
 
@@ -855,8 +855,8 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'profiles.list': {
-        if (stillRunning(scope).kind === 'nobody') {
+      case "profiles.list": {
+        if (stillRunning(scope).kind === "nobody") {
           throw new PluginRefusalError(
             `${name} may not list people for a request nobody signed in to.`,
           );
@@ -873,42 +873,42 @@ const createPluginBroker = ({
             : [
                 {
                   id: profile.id,
-                  name: profile.isChild ? '' : profile.name,
+                  name: profile.isChild ? "" : profile.name,
                   isChild: profile.isChild,
                 },
               ],
         );
       }
-      case 'library.get': {
-        needs('library');
+      case "library.get": {
+        needs("library");
 
         const [mediaId, reading] = ARGS[method].parse(args);
 
         return host.library.get(mediaId, await readingAs(scope, reading));
       }
-      case 'library.search': {
-        needs('library');
+      case "library.search": {
+        needs("library");
 
         const [query, kinds, reading] = ARGS[method].parse(args);
 
         return host.library.search(query, kinds ?? [], await readingAs(scope, reading));
       }
-      case 'library.findByExternalId': {
-        needs('library');
+      case "library.findByExternalId": {
+        needs("library");
 
         const [source, id, reading] = ARGS[method].parse(args);
 
         return host.library.findByExternalId(source, id, await readingAs(scope, reading));
       }
-      case 'library.episodes': {
-        needs('library');
+      case "library.episodes": {
+        needs("library");
 
         const [seriesId, reading] = ARGS[method].parse(args);
 
         return host.library.episodes(seriesId, await readingAs(scope, reading));
       }
-      case 'library.list': {
-        needs('library');
+      case "library.list": {
+        needs("library");
 
         const [ask, reading] = ARGS[method].parse(args);
 
@@ -917,22 +917,22 @@ const createPluginBroker = ({
           await readingAs(scope, reading),
         );
       }
-      case 'library.children': {
-        needs('library');
+      case "library.children": {
+        needs("library");
 
         const [id, reading] = ARGS[method].parse(args);
 
         return host.library.children(id, await readingAs(scope, reading));
       }
-      case 'library.details': {
-        needs('library');
+      case "library.details": {
+        needs("library");
 
         const [ids, reading] = ARGS[method].parse(args);
 
         return host.library.details(ids, await readingAs(scope, reading));
       }
-      case 'viewing.progress': {
-        needs('viewing');
+      case "viewing.progress": {
+        needs("viewing");
 
         const [profileId, since] = ARGS[method].parse(args);
 
@@ -940,8 +940,8 @@ const createPluginBroker = ({
 
         return host.viewing.progress(profileId, since ?? null);
       }
-      case 'viewing.markWatched': {
-        needs('viewing', 'write');
+      case "viewing.markWatched": {
+        needs("viewing", "write");
 
         const [profileId, mediaId, watchedAt] = ARGS[method].parse(args);
 
@@ -950,8 +950,8 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'viewing.markUnwatched': {
-        needs('viewing', 'write');
+      case "viewing.markUnwatched": {
+        needs("viewing", "write");
 
         const [profileId, mediaId] = ARGS[method].parse(args);
 
@@ -960,8 +960,8 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'viewing.state': {
-        needs('viewing');
+      case "viewing.state": {
+        needs("viewing");
 
         const [profileId, mediaIds] = ARGS[method].parse(args);
 
@@ -969,33 +969,33 @@ const createPluginBroker = ({
 
         return host.viewing.state(profileId, mediaIds);
       }
-      case 'viewing.favourite': {
-        needs('viewing', 'write');
+      case "viewing.favourite": {
+        needs("viewing", "write");
 
         const [profileId, mediaId, isFavourite] = ARGS[method].parse(args);
         const viewer = await viewingAs(profileId, scope);
 
         return host.viewing.favourite(viewer, await seenBy(mediaId, viewer), isFavourite);
       }
-      case 'viewing.rate': {
-        needs('viewing', 'write');
+      case "viewing.rate": {
+        needs("viewing", "write");
 
         const [profileId, mediaId, stars] = ARGS[method].parse(args);
         const viewer = await viewingAs(profileId, scope);
 
         return host.viewing.rate(viewer, await seenBy(mediaId, viewer), stars);
       }
-      case 'viewing.favourites': {
-        needs('viewing');
+      case "viewing.favourites": {
+        needs("viewing");
 
         const [profileId, kind] = ARGS[method].parse(args);
 
         return host.viewing.favourites(await viewingAs(profileId, scope), kind);
       }
-      case 'requests.searchCatalogue': {
-        needs('requests');
+      case "requests.searchCatalogue": {
+        needs("requests");
 
-        if (stillRunning(scope).kind === 'nobody') {
+        if (stillRunning(scope).kind === "nobody") {
           throw new PluginRefusalError(
             `${name} may not search the catalogue for a request nobody signed in to.`,
           );
@@ -1009,8 +1009,8 @@ const createPluginBroker = ({
 
         return host.requests.searchCatalogue(query, kind);
       }
-      case 'requests.create': {
-        needs('requests');
+      case "requests.create": {
+        needs("requests");
 
         const [profileId, hit] = ARGS[method].parse(args);
 
@@ -1018,9 +1018,9 @@ const createPluginBroker = ({
 
         return host.requests.create(profileId, hit);
       }
-      case 'requests.missingAlbums': {
-        needs('requests');
-        needs('playlists');
+      case "requests.missingAlbums": {
+        needs("requests");
+        needs("playlists");
 
         const [profileId, playlistId] = ARGS[method].parse(args);
 
@@ -1028,15 +1028,15 @@ const createPluginBroker = ({
 
         return host.requests.missingAlbums(profileId, playlistId);
       }
-      case 'playlists.list': {
-        needs('playlists');
+      case "playlists.list": {
+        needs("playlists");
 
         const [profileId] = ARGS[method].parse(args);
 
         return host.playlists.list(await asThePerson(profileId, scope));
       }
-      case 'playlists.create': {
-        needs('playlists', 'write');
+      case "playlists.create": {
+        needs("playlists", "write");
 
         const [profileId, playlist] = ARGS[method].parse(args);
 
@@ -1045,8 +1045,8 @@ const createPluginBroker = ({
           description: playlist.description ?? null,
         });
       }
-      case 'playlists.add': {
-        needs('playlists', 'write');
+      case "playlists.add": {
+        needs("playlists", "write");
 
         const [profileId, playlistId, items] = ARGS[method].parse(args);
 
@@ -1054,7 +1054,7 @@ const createPluginBroker = ({
           await asThePerson(profileId, scope),
           playlistId,
           items.map((item) =>
-            typeof item === 'string'
+            typeof item === "string"
               ? item
               : {
                   title: item.title,
@@ -1067,15 +1067,15 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'playlists.read': {
-        needs('playlists');
+      case "playlists.read": {
+        needs("playlists");
 
         const [profileId, playlistId] = ARGS[method].parse(args);
 
         return host.playlists.read(await asThePerson(profileId, scope), playlistId);
       }
-      case 'playlists.drop': {
-        needs('playlists', 'write');
+      case "playlists.drop": {
+        needs("playlists", "write");
 
         const [profileId, playlistId, entryId] = ARGS[method].parse(args);
 
@@ -1083,8 +1083,8 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'playlists.dropMany': {
-        needs('playlists', 'write');
+      case "playlists.dropMany": {
+        needs("playlists", "write");
 
         const [profileId, playlistId, entryIds] = ARGS[method].parse(args);
 
@@ -1092,8 +1092,8 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'playlists.rename': {
-        needs('playlists', 'write');
+      case "playlists.rename": {
+        needs("playlists", "write");
 
         const [profileId, playlistId, playlist] = ARGS[method].parse(args);
 
@@ -1104,8 +1104,8 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'playlists.remove': {
-        needs('playlists', 'write');
+      case "playlists.remove": {
+        needs("playlists", "write");
 
         const [profileId, playlistId] = ARGS[method].parse(args);
 
@@ -1113,8 +1113,8 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'music.findTrack': {
-        needs('library');
+      case "music.findTrack": {
+        needs("library");
 
         const [track, reading] = ARGS[method].parse(args);
 
@@ -1128,8 +1128,8 @@ const createPluginBroker = ({
           await readingAs(scope, reading),
         );
       }
-      case 'music.albums': {
-        needs('library');
+      case "music.albums": {
+        needs("library");
 
         const [ask, reading] = ARGS[method].parse(args);
 
@@ -1144,15 +1144,15 @@ const createPluginBroker = ({
           await readingAs(scope, reading),
         );
       }
-      case 'music.genres': {
-        needs('library');
+      case "music.genres": {
+        needs("library");
 
         const [reading] = ARGS[method].parse(args);
 
         return host.music.genres(await readingAs(scope, reading));
       }
-      case 'music.inGenre': {
-        needs('library');
+      case "music.inGenre": {
+        needs("library");
 
         const [genre, page, reading] = ARGS[method].parse(args);
 
@@ -1162,44 +1162,44 @@ const createPluginBroker = ({
           await readingAs(scope, reading),
         );
       }
-      case 'music.lyrics': {
-        needs('library');
+      case "music.lyrics": {
+        needs("library");
 
         const [trackId, reading] = ARGS[method].parse(args);
 
         return host.music.lyrics(trackId, await readingAs(scope, reading));
       }
-      case 'music.similar': {
-        needs('library');
+      case "music.similar": {
+        needs("library");
 
         const [seedIds, limit, reading] = ARGS[method].parse(args);
 
         return host.music.similar(seedIds, limit ?? SIMILAR_SONGS, await readingAs(scope, reading));
       }
-      case 'music.topSongs': {
-        needs('library');
+      case "music.topSongs": {
+        needs("library");
 
         const [artistId, reading] = ARGS[method].parse(args);
 
         return host.music.topSongs(artistId, await readingAs(scope, reading));
       }
-      case 'music.aboutArtist': {
-        needs('library');
+      case "music.aboutArtist": {
+        needs("library");
 
         const [artistId, reading] = ARGS[method].parse(args);
 
         return host.music.aboutArtist(artistId, await readingAs(scope, reading), () =>
           fitsInWindow(
             lookedUp,
-            'artists',
+            "artists",
             LOOKUPS_PER_WINDOW,
             LOOKUP_WINDOW_MILLISECONDS,
             Date.now(),
           ),
         );
       }
-      case 'music.recordPlay': {
-        needs('viewing', 'write');
+      case "music.recordPlay": {
+        needs("viewing", "write");
 
         const [profileId, trackId, playedAt] = ARGS[method].parse(args);
         const viewer = await viewingAs(profileId, scope);
@@ -1210,12 +1210,12 @@ const createPluginBroker = ({
           nowMs,
         );
 
-        if (track.kind !== 'track') {
-          throw new PluginRefusalError('Only a song can be played.');
+        if (track.kind !== "track") {
+          throw new PluginRefusalError("Only a song can be played.");
         }
 
         if (nowMs - atMs > OLDEST_PLAY_MILLISECONDS) {
-          throw new PluginRefusalError('A play more than 30 days old is not counted.');
+          throw new PluginRefusalError("A play more than 30 days old is not counted.");
         }
 
         await host.music.recordPlay(
@@ -1226,20 +1226,20 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'music.nowPlaying': {
-        needs('viewing', 'write');
+      case "music.nowPlaying": {
+        needs("viewing", "write");
 
         const [profileId, playing] = ARGS[method].parse(args);
         const running = stillRunning(scope);
 
-        if (running.kind !== 'viewer' || running.app === undefined) {
+        if (running.kind !== "viewer" || running.app === undefined) {
           throw new PluginRefusalError(
             `${name} may only say what is playing while answering an app signed in with an app password.`,
           );
         }
 
         const viewer = await viewingAs(profileId, running);
-        const client = playing?.client.trim() ?? '';
+        const client = playing?.client.trim() ?? "";
 
         await host.music.nowPlaying(
           {
@@ -1247,7 +1247,7 @@ const createPluginBroker = ({
             accountId: running.accountId,
             profileId,
             profileName: running.app.profileName,
-            label: client === '' ? running.app.label : client,
+            label: client === "" ? running.app.label : client,
           },
           playing === null ? null : playing.trackId,
           viewer,
@@ -1255,8 +1255,8 @@ const createPluginBroker = ({
 
         return null;
       }
-      case 'notifications.send': {
-        needs('notifications');
+      case "notifications.send": {
+        needs("notifications");
 
         const [profileId, note] = ARGS[method].parse(args);
 

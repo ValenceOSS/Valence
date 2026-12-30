@@ -1,7 +1,7 @@
-import { Info as InfoIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { PreviewCard } from '@ValenceLabs/core/components/PreviewCard/PreviewCard';
-import type { PanelCardInfoProps } from './PanelCardInfo.types';
+import { Info as InfoIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { PreviewCard } from "@ValenceLabs/core/components/PreviewCard/PreviewCard";
+import type { PanelCardInfoProps } from "./PanelCardInfo.types";
 
 /**
  * The small "i" that says what something is when pointed at or focused — in a card's corner, beside a
@@ -19,8 +19,8 @@ const PanelCardInfo = ({
   label,
   detail,
   isList = false,
-  side = 'bottom',
-  align = 'end',
+  side = "bottom",
+  align = "end",
 }: PanelCardInfoProps) => (
   <PreviewCard
     side={side}
@@ -51,6 +51,6 @@ const PanelCardInfo = ({
   </PreviewCard>
 );
 
-PanelCardInfo.displayName = 'PanelCardInfo';
+PanelCardInfo.displayName = "PanelCardInfo";
 
 export { PanelCardInfo };

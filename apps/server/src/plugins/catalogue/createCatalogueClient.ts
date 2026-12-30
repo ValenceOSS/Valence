@@ -1,11 +1,11 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { sha256Of } from '@ValenceSDK/package/sha256Of';
-import { PACKAGE_LIMITS } from '@ValenceSDK/package/PACKAGE_LIMITS';
-import type { Catalogue, CatalogueEntry } from '@ValenceSDK/package/CatalogueSchema';
-import { isSignedBy } from '@ValenceSDK/package/isSignedBy';
-import { readSignedCatalogue } from '@ValenceSDK/package/readSignedCatalogue';
-import { catalogueSignedBy } from '@ValenceSDK/package/catalogueSignedBy';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { sha256Of } from "@ValenceSDK/package/sha256Of";
+import { PACKAGE_LIMITS } from "@ValenceSDK/package/PACKAGE_LIMITS";
+import type { Catalogue, CatalogueEntry } from "@ValenceSDK/package/CatalogueSchema";
+import { isSignedBy } from "@ValenceSDK/package/isSignedBy";
+import { readSignedCatalogue } from "@ValenceSDK/package/readSignedCatalogue";
+import { catalogueSignedBy } from "@ValenceSDK/package/catalogueSignedBy";
 
 type Download = (url: string, mostBytes: number) => Promise<Uint8Array | null>;
 
@@ -19,7 +19,7 @@ type CreateCatalogueClientOptions = {
   now?: () => number;
 };
 
-type SignedBy = 'official' | 'trusted';
+type SignedBy = "official" | "trusted";
 
 type CatalogueRead = {
   catalogue: Catalogue | null;
@@ -60,7 +60,7 @@ const createCatalogueClient = ({
     return { all, fingerprint: JSON.stringify(Object.entries(theirs).toSorted()) };
   };
 
-  const kindOf = (keyId: string): SignedBy => (Object.hasOwn(keys, keyId) ? 'official' : 'trusted');
+  const kindOf = (keyId: string): SignedBy => (Object.hasOwn(keys, keyId) ? "official" : "trusted");
 
   const read = async (): Promise<CatalogueRead> => {
     const { all, fingerprint } = await everyKey();
@@ -77,23 +77,23 @@ const createCatalogueClient = ({
     if (bytes === null || signatureBytes === null) {
       return {
         catalogue: null,
-        problem: toMessage('common.thePluginCatalogueCouldNotBe'),
+        problem: toMessage("common.thePluginCatalogueCouldNotBe"),
         signedBy: null,
       };
     }
 
-    const signatureText = Buffer.from(signatureBytes).toString('utf8');
+    const signatureText = Buffer.from(signatureBytes).toString("utf8");
     const opened = readSignedCatalogue(bytes, signatureText, all);
     const signer = catalogueSignedBy(bytes, signatureText, all);
 
-    if ('problem' in opened || signer === null) {
+    if ("problem" in opened || signer === null) {
       return {
         catalogue: null,
         signedBy: null,
         problem:
-          'problem' in opened && opened.problem === 'unreadable'
-            ? toMessage('server.catalogue.catalogueClient.thePluginCatalogueCouldNotBe')
-            : toMessage('server.catalogue.catalogueClient.thePluginCatalogueIsNotSigned'),
+          "problem" in opened && opened.problem === "unreadable"
+            ? toMessage("server.catalogue.catalogueClient.thePluginCatalogueCouldNotBe")
+            : toMessage("server.catalogue.catalogueClient.thePluginCatalogueIsNotSigned"),
       };
     }
 
@@ -111,7 +111,7 @@ const createCatalogueClient = ({
 
     if (bytes === null) {
       return {
-        problem: toMessage('server.catalogue.catalogueClient.nameCouldNotBeDownloaded', {
+        problem: toMessage("server.catalogue.catalogueClient.nameCouldNotBeDownloaded", {
           name: entry.name,
         }),
       };
@@ -119,7 +119,7 @@ const createCatalogueClient = ({
 
     if (sha256Of(bytes) !== entry.sha256) {
       return {
-        problem: toMessage('server.catalogue.catalogueClient.nameIsNotThePackageThe', {
+        problem: toMessage("server.catalogue.catalogueClient.nameIsNotThePackageThe", {
           name: entry.name,
         }),
       };
@@ -133,7 +133,7 @@ const createCatalogueClient = ({
 
     if (signer === null) {
       return {
-        problem: toMessage('server.catalogue.catalogueClient.nameIsNotSignedByThe', {
+        problem: toMessage("server.catalogue.catalogueClient.nameIsNotSignedByThe", {
           name: entry.name,
         }),
       };

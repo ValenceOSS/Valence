@@ -1,55 +1,55 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Gauge, Layers, MessageSquareLines, Smartphone, Tv } from '@keyline-icons/react-native';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Gauge, Layers, MessageSquareLines, Smartphone, Tv } from "@keyline-icons/react-native";
 import {
   Pause,
   Play,
   SkipBack,
   SkipForward,
   Stop as StopFilled,
-} from '@keyline-icons/react-native/fill';
-import { useQuery } from '@tanstack/react-query';
-import { Animated, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { describePlaybackRate } from '@ValenceClient/playback/describePlaybackRate';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { useVideoRemote } from '@ValenceClient/video/useVideoRemote';
-import { AGlass } from '@ValenceMobile/components/AGlass/AGlass';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { ATitleLogo } from '@ValenceMobile/components/ATitleLogo/ATitleLogo';
-import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { Slider } from '@ValenceMobile/components/Slider/Slider';
-import { AGlassCircle } from '@ValenceMobile/components/AGlassCircle/AGlassCircle';
-import { AFadingInPicture } from '@ValenceMobile/components/TheVideoRemote/components/AFadingInPicture/AFadingInPicture';
-import { ARemoteChoice } from '@ValenceMobile/components/TheVideoRemote/components/ARemoteChoice/ARemoteChoice';
-import { TheTelevisionsChoices } from '@ValenceMobile/components/TheVideoRemote/components/TheTelevisionsChoices/TheTelevisionsChoices';
-import { TheTelevisionsVolume } from '@ValenceMobile/components/TheVideoRemote/components/TheTelevisionsVolume/TheTelevisionsVolume';
-import { asAClock } from '@ValenceMobile/components/Watching/asAClock';
-import { ASkipStep } from '@ValenceMobile/components/Watching/components/ASkipStep/ASkipStep';
-import { TheSkip } from '@ValenceMobile/components/Watching/components/TheSkip/TheSkip';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { cardTintOf } from '@ValenceCore/functions/cardTintOf';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { ATintedGround } from '@ValenceMobile/components/ATintedGround/ATintedGround';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { useLogoGrows } from '@ValenceMobile/components/ATitleLogo/useLogoGrows';
-import type { ASetOfChoices } from '@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types';
-import type { VideoSetting } from '@ValenceContracts/schemas/VideoRemote';
-import type { VideoRemote } from '@ValenceClient/video/useVideoRemote';
-import type { TheVideoRemoteProps } from './TheVideoRemote.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react-native/fill";
+import { useQuery } from "@tanstack/react-query";
+import { Animated, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { describePlaybackRate } from "@ValenceClient/playback/describePlaybackRate";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { useVideoRemote } from "@ValenceClient/video/useVideoRemote";
+import { AGlass } from "@ValenceMobile/components/AGlass/AGlass";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { ATitleLogo } from "@ValenceMobile/components/ATitleLogo/ATitleLogo";
+import { howLongItRuns } from "@ValenceClient/library/howLongItRuns";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { Slider } from "@ValenceMobile/components/Slider/Slider";
+import { AGlassCircle } from "@ValenceMobile/components/AGlassCircle/AGlassCircle";
+import { AFadingInPicture } from "@ValenceMobile/components/TheVideoRemote/components/AFadingInPicture/AFadingInPicture";
+import { ARemoteChoice } from "@ValenceMobile/components/TheVideoRemote/components/ARemoteChoice/ARemoteChoice";
+import { TheTelevisionsChoices } from "@ValenceMobile/components/TheVideoRemote/components/TheTelevisionsChoices/TheTelevisionsChoices";
+import { TheTelevisionsVolume } from "@ValenceMobile/components/TheVideoRemote/components/TheTelevisionsVolume/TheTelevisionsVolume";
+import { asAClock } from "@ValenceMobile/components/Watching/asAClock";
+import { ASkipStep } from "@ValenceMobile/components/Watching/components/ASkipStep/ASkipStep";
+import { TheSkip } from "@ValenceMobile/components/Watching/components/TheSkip/TheSkip";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { cardTintOf } from "@ValenceCore/functions/cardTintOf";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { ATintedGround } from "@ValenceMobile/components/ATintedGround/ATintedGround";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { useLogoGrows } from "@ValenceMobile/components/ATitleLogo/useLogoGrows";
+import type { ASetOfChoices } from "@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types";
+import type { VideoSetting } from "@ValenceContracts/schemas/VideoRemote";
+import type { VideoRemote } from "@ValenceClient/video/useVideoRemote";
+import type { TheVideoRemoteProps } from "./TheVideoRemote.types";
+import { t } from "@ValenceI18n/t";
 
 const A_STEP = 10;
 
@@ -67,7 +67,7 @@ const LOGO_HIGH = 96;
 
 const STEP_SIZE = 28;
 
-const UNLIT = 'rgb(20, 20, 22)';
+const UNLIT = "rgb(20, 20, 22)";
 
 const EASES_OUT: readonly (readonly [number, number])[] = [
   [40, 0],
@@ -92,54 +92,54 @@ const EASES_OUT: readonly (readonly [number, number])[] = [
 const fadingInto = (ground: string): string =>
   `linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 16%, ${EASES_OUT.map(
     ([at, alpha]) => `${withAlpha(ground, alpha)} ${at.toString()}%`,
-  ).join(', ')})`;
+  ).join(", ")})`;
 
 const { colours } = PLAYER_LOOK;
 
-type Panel = 'audioAndSubtitles' | 'quality' | 'speed';
+type Panel = "audioAndSubtitles" | "quality" | "speed";
 
-type Shown = Pick<VideoRemote, 'device' | 'watching' | 'positionSeconds'> & {
-  device: NonNullable<VideoRemote['device']>;
+type Shown = Pick<VideoRemote, "device" | "watching" | "positionSeconds"> & {
+  device: NonNullable<VideoRemote["device"]>;
 };
 
 const styles = StyleSheet.create({
-  action: { flex: 1, maxWidth: '25%' },
-  actions: { flexDirection: 'row', justifyContent: 'space-around' },
+  action: { flex: 1, maxWidth: "25%" },
+  actions: { flexDirection: "row", justifyContent: "space-around" },
   clock: {
     color: colours.quiet,
     fontFamily: FONTS.sans.semibold,
     fontSize: 13,
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
   },
-  fills: { height: '100%', width: '100%' },
+  fills: { height: "100%", width: "100%" },
   ground: {
     bottom: 0,
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
-  hero: { left: 0, overflow: 'hidden', position: 'absolute', right: 0, top: 0 },
+  hero: { left: 0, overflow: "hidden", position: "absolute", right: 0, top: 0 },
   cannot: { opacity: 0.35 },
-  middle: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
-  over: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
-  said: { alignItems: 'center', gap: 10 },
-  skip: { alignItems: 'center' },
+  middle: { alignItems: "center", flexDirection: "row", justifyContent: "space-between" },
+  over: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
+  said: { alignItems: "center", gap: 10 },
+  skip: { alignItems: "center" },
   step: { padding: 8 },
   where: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 999,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 8,
     height: 40,
-    overflow: 'hidden',
+    overflow: "hidden",
     paddingHorizontal: 14,
   },
-  whereRow: { alignItems: 'center', left: 0, position: 'absolute', right: 0 },
+  whereRow: { alignItems: "center", left: 0, position: "absolute", right: 0 },
   whereSaid: { color: colours.text, fontFamily: FONTS.sans.semibold, fontSize: 14 },
   whole: { flex: 1 },
-  foot: { flex: 1, gap: 22, justifyContent: 'flex-end', marginBottom: 6 - SCREEN_EDGE },
-  times: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 2 },
+  foot: { flex: 1, gap: 22, justifyContent: "flex-end", marginBottom: 6 - SCREEN_EDGE },
+  times: { flexDirection: "row", justifyContent: "space-between", marginTop: 2 },
 });
 
 /**
@@ -254,23 +254,23 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
   const watching = shown?.watching ?? null;
   const positionSeconds = shown?.positionSeconds ?? 0;
   const [panel, setPanel] = useState<Panel | null>(null);
-  const [shownPanel, setShownPanel] = useState<Panel>('speed');
+  const [shownPanel, setShownPanel] = useState<Panel>("speed");
 
   if (panel !== null && panel !== shownPanel) {
     setShownPanel(panel);
   }
   const detail = useQuery(libraryQueries.detail(watching?.mediaId ?? null));
   const [hasNoBarePoster, setHasNoBarePoster] = useState<string | null>(null);
-  const hasBarePosters = useServerHas('library.barePosters') === true;
-  const hasRemoteVolume = useServerHas('playback.remoteVolume') === true;
+  const hasBarePosters = useServerHas("library.barePosters") === true;
+  const hasRemoteVolume = useServerHas("playback.remoteVolume") === true;
   const isPoster = watching !== null && hasBarePosters && hasNoBarePoster !== watching.mediaId;
   const picture =
     watching === null
       ? null
       : onThisServer(
           isPoster
-            ? artworkUrl(watching.mediaId, 'poster', { isBare: true })
-            : artworkUrl(watching.mediaId, 'backdrop', { size: 'medium' }),
+            ? artworkUrl(watching.mediaId, "poster", { isBare: true })
+            : artworkUrl(watching.mediaId, "backdrop", { size: "medium" }),
         );
   const heroHeight = Math.round(
     isPoster ? POSTER_LOWERED + width * POSTER_TALL : width * HERO_TALL,
@@ -285,8 +285,8 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
           ? null
           : onThisServer(
               isPoster
-                ? artworkUrl(watching.mediaId, 'poster', { isBare: true, size: 'small' })
-                : artworkUrl(watching.mediaId, 'backdrop', { size: 'small' }),
+                ? artworkUrl(watching.mediaId, "poster", { isBare: true, size: "small" })
+                : artworkUrl(watching.mediaId, "backdrop", { size: "small" }),
             ),
       ),
     ) ?? UNLIT;
@@ -304,7 +304,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
   const isPlaying = watching?.isPlaying ?? false;
   const volume = hasRemoteVolume ? (watching?.volume ?? null) : null;
   const duration = watching?.durationSeconds ?? 0;
-  const title = watching?.title ?? t('common.starting');
+  const title = watching?.title ?? t("common.starting");
   const film = detail.data ?? null;
   const skip = watching?.skip ?? null;
   const facts =
@@ -317,7 +317,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
             howLongItRuns(film.durationSeconds),
             (film.metadata.genres ?? []).length === 0
               ? null
-              : (film.metadata.genres ?? []).slice(0, 2).join(', '),
+              : (film.metadata.genres ?? []).slice(0, 2).join(", "),
           ].filter((fact) => fact !== null);
 
   /**
@@ -343,26 +343,26 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
             ...(isDisabled === undefined ? {} : { isDisabled }),
           })),
           onChoose: (choiceId) => {
-            send({ kind: 'choose', setting, choiceId });
+            send({ kind: "choose", setting, choiceId });
           },
         };
   };
 
-  const audio = setOf('audio', t('common.audio'));
-  const subtitles = setOf('subtitles', t('common.subtitles'));
-  const quality = setOf('quality', t('common.quality'));
-  const speed = setOf('speed', t('common.speed'));
+  const audio = setOf("audio", t("common.audio"));
+  const subtitles = setOf("subtitles", t("common.subtitles"));
+  const quality = setOf("quality", t("common.quality"));
+  const speed = setOf("speed", t("common.speed"));
   const canStepOn = watching !== null && (watching.canStepOn || watching.hasNext);
   const canStepBack = watching !== null && (watching.stepsBy === null || watching.canStepBack);
   const stepBackSaid =
-    watching?.stepsBy === 'episode'
-      ? t('common.previousEpisode')
-      : watching?.stepsBy === 'chapter'
-        ? t('common.chapterBefore')
-        : t('common.startOver');
+    watching?.stepsBy === "episode"
+      ? t("common.previousEpisode")
+      : watching?.stepsBy === "chapter"
+        ? t("common.chapterBefore")
+        : t("common.startOver");
   const stepOnSaid =
-    watching?.stepsBy === 'chapter' ? t('common.nextChapter') : t('common.nextEpisode');
-  const qualityOffered = watching?.settings.find((one) => one.setting === 'quality');
+    watching?.stepsBy === "chapter" ? t("common.nextChapter") : t("common.nextEpisode");
+  const qualityOffered = watching?.settings.find((one) => one.setting === "quality");
   const qualityChosen = qualityOffered?.choices.find(
     (choice) => choice.id === qualityOffered.chosen,
   );
@@ -383,9 +383,9 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
               corner: (
                 <AGlassCircle
                   of={StopFilled}
-                  label={t('common.stop')}
+                  label={t("common.stop")}
                   onPress={() => {
-                    send({ kind: 'stop' });
+                    send({ kind: "stop" });
                     leave();
                   }}
                 />
@@ -470,7 +470,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
             />
             {facts.length === 0 ? null : (
               <Words size="small" tone="onArtwork" isCentred>
-                {facts.join(' · ')}
+                {facts.join(" · ")}
               </Words>
             )}
           </Animated.View>
@@ -478,7 +478,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
           <View>
             <View>
               <Slider
-                label={t('common.moveThroughTitle', { title })}
+                label={t("common.moveThroughTitle", { title })}
                 value={positionSeconds}
                 furthest={Math.max(duration, 1)}
                 colour={colours.text}
@@ -486,7 +486,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
                 aheadColour={colours.ahead}
                 isDisabled={watching === null}
                 onScrubbed={(seconds) => {
-                  send({ kind: 'seek', positionSeconds: Math.round(seconds) });
+                  send({ kind: "seek", positionSeconds: Math.round(seconds) });
                 }}
               />
             </View>
@@ -504,7 +504,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
                 says={skip.label}
                 isInline
                 onSkip={() => {
-                  send({ kind: 'seek', positionSeconds: skip.toSeconds });
+                  send({ kind: "seek", positionSeconds: skip.toSeconds });
                 }}
               />
             </View>
@@ -519,8 +519,8 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
                 towards.current = -1;
                 send(
                   watching?.stepsBy === null
-                    ? { kind: 'seek', positionSeconds: 0 }
-                    : { kind: 'step', toward: 'back' },
+                    ? { kind: "seek", positionSeconds: 0 }
+                    : { kind: "step", toward: "back" },
                 );
               }}
             >
@@ -531,15 +531,15 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
             <ASkipStep
               by={-A_STEP}
               onSkip={(by) => {
-                send({ kind: 'skip', seconds: by });
+                send({ kind: "skip", seconds: by });
               }}
             />
             <Button
               tone="bare"
-              label={isPlaying ? t('common.pause') : t('common.play')}
+              label={isPlaying ? t("common.pause") : t("common.play")}
               isDisabled={watching === null}
               onPress={() => {
-                send({ kind: isPlaying ? 'pause' : 'resume' });
+                send({ kind: isPlaying ? "pause" : "resume" });
               }}
             >
               <Icon
@@ -551,7 +551,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
             <ASkipStep
               by={A_STEP}
               onSkip={(by) => {
-                send({ kind: 'skip', seconds: by });
+                send({ kind: "skip", seconds: by });
               }}
             />
             <Button
@@ -561,7 +561,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
               onPress={() => {
                 towards.current = 1;
                 send(
-                  watching?.stepsBy === null ? { kind: 'next' } : { kind: 'step', toward: 'on' },
+                  watching?.stepsBy === null ? { kind: "next" } : { kind: "step", toward: "on" },
                 );
               }}
             >
@@ -575,7 +575,7 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
             <TheTelevisionsVolume
               level={volume}
               onTurn={(level) => {
-                send({ kind: 'volume', level });
+                send({ kind: "volume", level });
               }}
             />
           )}
@@ -585,10 +585,10 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
               <View style={styles.action}>
                 <ARemoteChoice
                   icon={Gauge}
-                  label={t('common.speed')}
+                  label={t("common.speed")}
                   value={describePlaybackRate(Number(speed.chosen))}
                   onPress={() => {
-                    setPanel('speed');
+                    setPanel("speed");
                   }}
                 />
               </View>
@@ -597,14 +597,14 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
               <View style={styles.action}>
                 <ARemoteChoice
                   icon={MessageSquareLines}
-                  label={subtitles === null ? t('common.audio') : t('common.subtitles')}
+                  label={subtitles === null ? t("common.audio") : t("common.subtitles")}
                   value={
                     (subtitles ?? audio)?.choices.find(
                       (choice) => choice.id === (subtitles ?? audio)?.chosen,
                     )?.label
                   }
                   onPress={() => {
-                    setPanel('audioAndSubtitles');
+                    setPanel("audioAndSubtitles");
                   }}
                 />
               </View>
@@ -613,10 +613,10 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
               <View style={styles.action}>
                 <ARemoteChoice
                   icon={Layers}
-                  label={t('common.quality')}
+                  label={t("common.quality")}
                   value={qualityNow}
                   onPress={() => {
-                    setPanel('quality');
+                    setPanel("quality");
                   }}
                 />
               </View>
@@ -625,9 +625,9 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
               <View style={styles.action}>
                 <ARemoteChoice
                   icon={Smartphone}
-                  label={t('common.playHere')}
+                  label={t("common.playHere")}
                   onPress={() => {
-                    send({ kind: 'stop' });
+                    send({ kind: "stop" });
                     release();
                     leave();
                     onPlayHere(watching.mediaId, positionSeconds);
@@ -651,15 +651,15 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
 
       <TheTelevisionsChoices
         title={
-          shownPanel === 'audioAndSubtitles'
-            ? t('phone.watching.audioAndSubtitles')
-            : shownPanel === 'quality'
-              ? t('common.quality')
-              : t('common.speed')
+          shownPanel === "audioAndSubtitles"
+            ? t("phone.watching.audioAndSubtitles")
+            : shownPanel === "quality"
+              ? t("common.quality")
+              : t("common.speed")
         }
-        sets={(shownPanel === 'audioAndSubtitles'
+        sets={(shownPanel === "audioAndSubtitles"
           ? [audio, subtitles]
-          : shownPanel === 'quality'
+          : shownPanel === "quality"
             ? [quality]
             : [speed]
         ).filter((set) => set !== null)}
@@ -670,6 +670,6 @@ const TheVideoRemote = ({ onBack, onPlayHere }: TheVideoRemoteProps) => {
   );
 };
 
-TheVideoRemote.displayName = 'TheVideoRemote';
+TheVideoRemote.displayName = "TheVideoRemote";
 
 export { TheVideoRemote };

@@ -1,9 +1,9 @@
-import { availableParallelism } from 'node:os';
-import { Worker } from 'node:worker_threads';
-import { z } from 'zod';
-import { ReleaseSchema } from '@ValenceContracts/schemas/Indexer';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
-import type { SearchResultsReader } from '@ValenceRequests/cardigann/SearchResultsReader';
+import { availableParallelism } from "node:os";
+import { Worker } from "node:worker_threads";
+import { z } from "zod";
+import { ReleaseSchema } from "@ValenceContracts/schemas/Indexer";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
+import type { SearchResultsReader } from "@ValenceRequests/cardigann/SearchResultsReader";
 
 const AnsweredSchema = z.union([
   z.object({ id: z.number(), releases: z.array(ReleaseSchema) }),
@@ -32,13 +32,13 @@ type Lane = {
  * @returns The file, and what the thread is started with.
  */
 const threadFile = (): { file: URL; execArgv: string[] } => {
-  const isBuilt = import.meta.url.endsWith('.js');
+  const isBuilt = import.meta.url.endsWith(".js");
 
   return isBuilt
-    ? { file: new URL('./searchResultsThread.js', import.meta.url), execArgv: [] }
+    ? { file: new URL("./searchResultsThread.js", import.meta.url), execArgv: [] }
     : {
-        file: new URL('./searchResultsThread.ts', import.meta.url),
-        execArgv: ['--import', import.meta.resolve('tsx')],
+        file: new URL("./searchResultsThread.ts", import.meta.url),
+        execArgv: ["--import", import.meta.resolve("tsx")],
       };
 };
 
@@ -89,7 +89,7 @@ const createThreadedSearchReader = (
     const started = new Worker(file, { execArgv });
 
     started.unref();
-    started.on('message', (message: Parameters<typeof AnsweredSchema.safeParse>[0]) => {
+    started.on("message", (message: Parameters<typeof AnsweredSchema.safeParse>[0]) => {
       const answered = AnsweredSchema.safeParse(message);
 
       if (!answered.success) {
@@ -98,7 +98,7 @@ const createThreadedSearchReader = (
 
       const one = lane.waiting.get(answered.data.id);
 
-      if ('started' in answered.data) {
+      if ("started" in answered.data) {
         if (one !== undefined && one.timer === null) {
           one.timer = setTimeout(() => {
             if (lane.thread === started) {
@@ -120,15 +120,15 @@ const createThreadedSearchReader = (
         clearTimeout(one.timer);
       }
 
-      one?.resolve('failure' in answered.data ? null : answered.data.releases);
+      one?.resolve("failure" in answered.data ? null : answered.data.releases);
     });
-    started.on('error', () => {
+    started.on("error", () => {
       if (lane.thread === started) {
         lane.thread = null;
         settleAll(lane);
       }
     });
-    started.on('exit', () => {
+    started.on("exit", () => {
       if (lane.thread === started) {
         lane.thread = null;
         settleAll(lane);

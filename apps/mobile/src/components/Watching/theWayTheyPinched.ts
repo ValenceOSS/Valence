@@ -14,16 +14,16 @@ const ENOUGH = 1.15;
 const theWayTheyPinched = (
   startedApart: number,
   nowApart: number,
-): 'apart' | 'together' | 'neither' => {
+): "apart" | "together" | "neither" => {
   if (startedApart <= 0 || nowApart <= 0) {
-    return 'neither';
+    return "neither";
   }
 
   if (nowApart / startedApart >= ENOUGH) {
-    return 'apart';
+    return "apart";
   }
 
-  return startedApart / nowApart >= ENOUGH ? 'together' : 'neither';
+  return startedApart / nowApart >= ENOUGH ? "together" : "neither";
 };
 
 export { theWayTheyPinched };

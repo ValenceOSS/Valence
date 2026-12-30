@@ -1,5 +1,5 @@
-import { ROUNDNESS_SCALES } from '@ValenceContracts/schemas/Roundness';
-import { palette } from '@ValenceTv/theme/palette';
+import { ROUNDNESS_SCALES } from "@ValenceContracts/schemas/Roundness";
+import { palette } from "@ValenceTv/theme/palette";
 
 const ACROSS_THE_ROOM = 2;
 
@@ -18,7 +18,7 @@ const colours = {
   accent: palette.text,
   accentHover: palette.text,
   onAccent: palette.surface,
-  onWhite: '#000000',
+  onWhite: "#000000",
   danger: palette.danger,
   onDanger: palette.onDanger,
   success: palette.success,

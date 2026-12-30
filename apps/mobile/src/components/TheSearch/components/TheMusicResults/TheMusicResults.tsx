@@ -1,21 +1,21 @@
-import { SearchX } from '@keyline-icons/react-native';
-import { memo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { StyleSheet, View } from 'react-native';
-import { albumArtworkUrl, artistImageUrl } from '@ValenceClient/music/fetchMusic';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
-import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { ATrackList } from '@ValenceMobile/components/ATrackList/ATrackList';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { useAskAboutAnAlbum } from '@ValenceMobile/music/useAskAboutAnAlbum';
-import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
-import type { TheMusicResultsProps } from './TheMusicResults.types';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { SearchX } from "@keyline-icons/react-native";
+import { memo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { StyleSheet, View } from "react-native";
+import { albumArtworkUrl, artistImageUrl } from "@ValenceClient/music/fetchMusic";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { AMusicTile } from "@ValenceMobile/components/AMusicTile/AMusicTile";
+import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
+import { ATrackList } from "@ValenceMobile/components/ATrackList/ATrackList";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { useAskAboutAnAlbum } from "@ValenceMobile/music/useAskAboutAnAlbum";
+import { playlistArtworkUrl } from "@ValenceClient/music/fetchPlaylists";
+import type { TheMusicResultsProps } from "./TheMusicResults.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const SONGS_BESIDE_FILMS = 5;
 
@@ -59,8 +59,8 @@ const TheMusicResultsSection = ({
     return isOnItsOwn ? (
       <ANothingHere
         of={SearchX}
-        title={t('common.nothingMatchesAsked', { asked })}
-        detail={t('common.tryFewerWords')}
+        title={t("common.nothingMatchesAsked", { asked })}
+        detail={t("common.tryFewerWords")}
       />
     ) : null;
   }
@@ -69,10 +69,10 @@ const TheMusicResultsSection = ({
     <View style={styles.whole}>
       {tracks.length === 0 ? null : (
         <View style={styles.songs}>
-          <Words size="heading">{t('common.songs2')}</Words>
+          <Words size="heading">{t("common.songs2")}</Words>
           <ATrackList
             tracks={isOnItsOwn ? tracks : tracks.slice(0, SONGS_BESIDE_FILMS)}
-            source={{ kind: 'search', id: null, name: `“${asked}”` }}
+            source={{ kind: "search", id: null, name: `“${asked}”` }}
             onAlbum={onAlbum}
             onArtist={onArtist}
             onPlaylist={onPlaylist}
@@ -81,7 +81,7 @@ const TheMusicResultsSection = ({
       )}
 
       {artists.length === 0 ? null : (
-        <AShelf title={t('common.artists')}>
+        <AShelf title={t("common.artists")}>
           {artists.map((artist) => (
             <AMusicTile
               key={artist.id}
@@ -97,7 +97,7 @@ const TheMusicResultsSection = ({
       )}
 
       {albums.length === 0 ? null : (
-        <AShelf title={t('common.albums')}>
+        <AShelf title={t("common.albums")}>
           {albums.map((album) => (
             <AMusicTile
               key={album.id}
@@ -116,7 +116,7 @@ const TheMusicResultsSection = ({
       )}
 
       {playlists.length === 0 ? null : (
-        <AShelf title={t('common.playlists')}>
+        <AShelf title={t("common.playlists")}>
           {playlists.map((playlist) => {
             const ownCover = playlistArtworkUrl(playlist);
 
@@ -124,7 +124,7 @@ const TheMusicResultsSection = ({
               <AMusicTile
                 key={playlist.id}
                 title={playlist.name}
-                detail={t('common.count.songs', { count: playlist.entryCount })}
+                detail={t("common.count.songs", { count: playlist.entryCount })}
                 artwork={ownCover === null ? null : onThisServer(ownCover)}
                 {...(ownCover === null ? { albumIds: playlist.artworkAlbumIds } : {})}
                 onPress={() => {
@@ -141,6 +141,6 @@ const TheMusicResultsSection = ({
 
 const TheMusicResults = memo(TheMusicResultsSection);
 
-TheMusicResults.displayName = 'TheMusicResults';
+TheMusicResults.displayName = "TheMusicResults";
 
 export { TheMusicResults };

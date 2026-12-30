@@ -1,7 +1,7 @@
-import { BOOKMARK_EXCERPT_MOST, BOOKMARK_PICTURE_MOST } from '@ValenceContracts/schemas/Book';
-import { readBookDocument } from '@ValenceCore/books/readBookDocument';
-import { typesetBlocksOf } from '@ValenceCore/books/typesetBlocksOf';
-import type { TypesetBlock } from '@ValenceContracts/schemas/BookText';
+import { BOOKMARK_EXCERPT_MOST, BOOKMARK_PICTURE_MOST } from "@ValenceContracts/schemas/Book";
+import { readBookDocument } from "@ValenceCore/books/readBookDocument";
+import { typesetBlocksOf } from "@ValenceCore/books/typesetBlocksOf";
+import type { TypesetBlock } from "@ValenceContracts/schemas/BookText";
 
 const PICTURE_WEIGHT = 600;
 
@@ -9,7 +9,7 @@ const EXCERPT_LENGTH = 120;
 
 const HREF = /[?&]href=([^&#]*)/;
 
-const HEADINGS: ReadonlySet<TypesetBlock['kind']> = new Set(['title', 'heading', 'subheading']);
+const HEADINGS: ReadonlySet<TypesetBlock["kind"]> = new Set(["title", "heading", "subheading"]);
 
 type BookmarkPreview = { excerpt: string | null; picture: string | null };
 
@@ -22,8 +22,8 @@ type BookmarkPreview = { excerpt: string | null; picture: string | null };
 const wordsOf = (block: TypesetBlock): string =>
   block.runs
     .map((run) => run.text)
-    .join('')
-    .replace(/\s+/g, ' ')
+    .join("")
+    .replace(/\s+/g, " ")
     .trim();
 
 /**
@@ -61,7 +61,7 @@ const shortened = (words: string): string => {
   }
 
   const cut = words.slice(0, EXCERPT_LENGTH);
-  const space = cut.lastIndexOf(' ');
+  const space = cut.lastIndexOf(" ");
 
   return `${(space > EXCERPT_LENGTH / 2 ? cut.slice(0, space) : cut).trimEnd()}…`.slice(
     0,
@@ -83,14 +83,14 @@ const bookmarkPreviewOf = (
   part: string | readonly TypesetBlock[],
   within: number,
 ): BookmarkPreview => {
-  const blocks = typeof part === 'string' ? typesetBlocksOf(readBookDocument(part)) : part;
+  const blocks = typeof part === "string" ? typesetBlocksOf(readBookDocument(part)) : part;
   const weighed = blocks.map((block) => {
     const words = wordsOf(block);
 
     return {
       block,
       words,
-      weight: block.kind === 'picture' ? PICTURE_WEIGHT : words.length,
+      weight: block.kind === "picture" ? PICTURE_WEIGHT : words.length,
     };
   });
   const total = weighed.reduce((sum, one) => sum + one.weight, 0);
@@ -124,7 +124,7 @@ const bookmarkPreviewOf = (
     return { excerpt: null, picture: null };
   }
 
-  if (found.block.kind === 'picture') {
+  if (found.block.kind === "picture") {
     return {
       excerpt: null,
       picture: found.block.picture === undefined ? null : hrefOf(found.block.picture.address),
@@ -132,17 +132,17 @@ const bookmarkPreviewOf = (
   }
 
   const offset = Math.floor(wanted - before);
-  const start = offset <= 0 ? 0 : found.words.lastIndexOf(' ', offset) + 1;
+  const start = offset <= 0 ? 0 : found.words.lastIndexOf(" ", offset) + 1;
   const following = weighed
     .slice(at + 1)
-    .filter((one) => one.block.kind !== 'picture' && one.words.length > 0);
+    .filter((one) => one.block.kind !== "picture" && one.words.length > 0);
   const prose = following.filter((one) => !HEADINGS.has(one.block.kind));
   const isHeading = HEADINGS.has(found.block.kind) && prose.length > 0;
   const words = [
     ...(isHeading ? [] : [found.words.slice(start)]),
     ...(prose.length > 0 ? prose : following).map((one) => one.words),
   ]
-    .join(' ')
+    .join(" ")
     .slice(0, EXCERPT_LENGTH * 2)
     .trim();
 

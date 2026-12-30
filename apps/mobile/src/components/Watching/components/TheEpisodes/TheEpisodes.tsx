@@ -1,20 +1,20 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { Play } from '@keyline-icons/react-native/fill';
-import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { AChoiceMenu } from '@ValenceMobile/components/AChoiceMenu/AChoiceMenu';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { APlayerPanel } from '@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { numberedEpisodeTitle } from '@ValenceCore/functions/numberedEpisodeTitle';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import type { TheEpisodesProps } from './TheEpisodes.types';
-import { t } from '@ValenceI18n/t';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { Play } from "@keyline-icons/react-native/fill";
+import { useState } from "react";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { AChoiceMenu } from "@ValenceMobile/components/AChoiceMenu/AChoiceMenu";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { APlayerPanel } from "@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { howLongItRuns } from "@ValenceClient/library/howLongItRuns";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { nameSeason } from "@ValenceClient/library/nameSeason";
+import { numberedEpisodeTitle } from "@ValenceCore/functions/numberedEpisodeTitle";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import type { TheEpisodesProps } from "./TheEpisodes.types";
+import { t } from "@ValenceI18n/t";
 
 const STILL_WIDE = 260;
 
@@ -22,14 +22,14 @@ const styles = StyleSheet.create({
   card: { gap: 8, width: STILL_WIDE },
   cardTitle: { color: PLAYER_LOOK.colours.text, fontFamily: FONTS.sans.bold, fontSize: 15 },
   heading: { marginBottom: 14 },
-  seasons: { alignSelf: 'flex-start', marginBottom: 10 },
+  seasons: { alignSelf: "flex-start", marginBottom: 10 },
   now: {
-    alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+    alignItems: "center",
+    backgroundColor: "rgba(0, 0, 0, 0.45)",
     bottom: 0,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
@@ -39,17 +39,17 @@ const styles = StyleSheet.create({
     fontSize: 13,
     marginTop: 6,
   },
-  picture: { height: '100%', width: '100%' },
+  picture: { height: "100%", width: "100%" },
   row: { gap: 16, paddingRight: 24, paddingTop: 22 },
   still: {
     aspectRatio: 16 / 9,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: "rgba(255, 255, 255, 0.08)",
     borderRadius: 8,
-    overflow: 'hidden',
+    overflow: "hidden",
     width: STILL_WIDE,
   },
   stillChosen: { borderColor: PLAYER_LOOK.colours.text, borderWidth: 2 },
-  whole: { flex: 1, justifyContent: 'center' },
+  whole: { flex: 1, justifyContent: "center" },
 });
 
 /**
@@ -71,12 +71,12 @@ const TheEpisodes = ({ seasons, playing, onChoose, onClose }: TheEpisodesProps) 
   const season = seasons[shown] ?? seasons[0];
 
   return (
-    <APlayerPanel label={t('phone.watching.closeTheEpisodes')} onClose={onClose}>
+    <APlayerPanel label={t("phone.watching.closeTheEpisodes")} onClose={onClose}>
       <View style={styles.whole}>
         {seasons.length > 1 ? (
           <View style={styles.seasons}>
             <AChoiceMenu
-              label={t('common.season')}
+              label={t("common.season")}
               isDark
               items={seasons.map((one, at) => ({
                 id: at.toString(),
@@ -89,7 +89,7 @@ const TheEpisodes = ({ seasons, playing, onChoose, onClose }: TheEpisodesProps) 
             />
           </View>
         ) : (
-          <Text style={[PLAYER_LOOK.styles.heading, styles.heading]}>{t('common.episodes')}</Text>
+          <Text style={[PLAYER_LOOK.styles.heading, styles.heading]}>{t("common.episodes")}</Text>
         )}
 
         <ScrollView
@@ -114,14 +114,14 @@ const TheEpisodes = ({ seasons, playing, onChoose, onClose }: TheEpisodesProps) 
                     {episode.hasBackdrop ? (
                       <ARemotePicture
                         style={styles.picture}
-                        uri={onThisServer(artworkUrl(episode.id, 'backdrop', { size: 'medium' }))}
+                        uri={onThisServer(artworkUrl(episode.id, "backdrop", { size: "medium" }))}
                       />
                     ) : null}
 
                     {isPlaying ? (
                       <View style={styles.now}>
                         <Icon of={Play} size={26} colour={PLAYER_LOOK.colours.text} />
-                        <Text style={styles.nowLabel}>{t('phone.watching.playingNow')}</Text>
+                        <Text style={styles.nowLabel}>{t("phone.watching.playingNow")}</Text>
                       </View>
                     ) : null}
                   </View>
@@ -147,6 +147,6 @@ const TheEpisodes = ({ seasons, playing, onChoose, onClose }: TheEpisodesProps) 
   );
 };
 
-TheEpisodes.displayName = 'TheEpisodes';
+TheEpisodes.displayName = "TheEpisodes";
 
 export { TheEpisodes };

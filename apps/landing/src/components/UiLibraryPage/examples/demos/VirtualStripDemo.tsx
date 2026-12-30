@@ -1,4 +1,4 @@
-import { VirtualStrip } from '@ValenceUI/VirtualStrip';
+import { VirtualStrip } from "@ValenceUI/VirtualStrip";
 
 /**
  * A long list drawn only as far as it is scrolled, the way lyrics and long queues are: a thousand
@@ -16,6 +16,6 @@ const VirtualStripDemo = () => (
   </div>
 );
 
-VirtualStripDemo.displayName = 'VirtualStripDemo';
+VirtualStripDemo.displayName = "VirtualStripDemo";
 
 export { VirtualStripDemo };

@@ -1,16 +1,16 @@
-import type { StrokeShape } from './StrokeShape';
+import type { StrokeShape } from "./StrokeShape";
 
 type StrokePen = Pick<
   CanvasRenderingContext2D,
-  | 'clearRect'
-  | 'beginPath'
-  | 'moveTo'
-  | 'quadraticCurveTo'
-  | 'stroke'
-  | 'globalAlpha'
-  | 'strokeStyle'
-  | 'lineWidth'
-  | 'lineCap'
+  | "clearRect"
+  | "beginPath"
+  | "moveTo"
+  | "quadraticCurveTo"
+  | "stroke"
+  | "globalAlpha"
+  | "strokeStyle"
+  | "lineWidth"
+  | "lineCap"
 >;
 
 /**
@@ -41,7 +41,7 @@ const drawStroke = (
   pen.globalAlpha = shape.opacity;
   pen.strokeStyle = colour;
   pen.lineWidth = shape.thickness;
-  pen.lineCap = 'round';
+  pen.lineCap = "round";
   pen.beginPath();
   pen.moveTo(middle, height / 2 - reach);
   pen.quadraticCurveTo(middle + shape.bend * 2, height / 2, middle, height / 2 + reach);

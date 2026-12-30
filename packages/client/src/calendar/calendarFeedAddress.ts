@@ -8,9 +8,9 @@
  * @returns The address.
  */
 const calendarFeedAddress = (token: string, origin: string, asSubscription = false): string => {
-  const address = `${origin.replace(/\/+$/, '')}/api/calendar/feed/${encodeURIComponent(token)}.ics`;
+  const address = `${origin.replace(/\/+$/, "")}/api/calendar/feed/${encodeURIComponent(token)}.ics`;
 
-  return asSubscription ? address.replace(/^https?:/, 'webcal:') : address;
+  return asSubscription ? address.replace(/^https?:/, "webcal:") : address;
 };
 
 export { calendarFeedAddress };

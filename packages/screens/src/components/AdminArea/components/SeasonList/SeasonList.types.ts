@@ -1,6 +1,6 @@
-import type { TitleEpisode, TitleSeason } from '@ValenceClient/requests/seasonsOfTitle';
-import type { SearchScope } from '@ValenceContracts/schemas/MediaRequest';
-import type { MenuChoice } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
+import type { TitleEpisode, TitleSeason } from "@ValenceClient/requests/seasonsOfTitle";
+import type { SearchScope } from "@ValenceContracts/schemas/MediaRequest";
+import type { MenuChoice } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
 
 type SeasonListProps = {
   seasons: readonly TitleSeason[];

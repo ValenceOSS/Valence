@@ -1,31 +1,31 @@
-import { useMemo } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { RotateCcw } from '@keyline-icons/react-native';
-import { Headphones } from '@keyline-icons/react-native/fill';
-import { chaptersOf } from '@ValenceClient/books/createAudiobookPlayer';
-import { describeLength } from '@ValenceClient/books/describeLength';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { listenLabel } from '@ValenceClient/books/listenLabel';
-import { startAtChapter } from '@ValenceClient/books/startAtChapter';
-import { startListening } from '@ValenceClient/books/startListening';
-import { stillListening } from '@ValenceClient/books/stillListening';
-import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
-import { tracksOf } from '@ValenceClient/books/tracksOf';
-import { useAudiobookPlayer } from '@ValenceClient/books/useAudiobookPlayer';
-import { useChapterPlaying } from '@ValenceClient/books/useChapterPlaying';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
-import { NumberedRow } from '@ValenceTv/components/NumberedRow/NumberedRow';
-import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
-import { joinFacts } from '@ValenceTv/library/joinFacts';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { BookPageProps } from './BookPage.types';
-import { t } from '@ValenceI18n/t';
-import { PluginPanels } from '@ValenceTv/components/PluginPanels/PluginPanels';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useMemo } from "react";
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
+import { RotateCcw } from "@keyline-icons/react-native";
+import { Headphones } from "@keyline-icons/react-native/fill";
+import { chaptersOf } from "@ValenceClient/books/createAudiobookPlayer";
+import { describeLength } from "@ValenceClient/books/describeLength";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { listenLabel } from "@ValenceClient/books/listenLabel";
+import { startAtChapter } from "@ValenceClient/books/startAtChapter";
+import { startListening } from "@ValenceClient/books/startListening";
+import { stillListening } from "@ValenceClient/books/stillListening";
+import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
+import { tracksOf } from "@ValenceClient/books/tracksOf";
+import { useAudiobookPlayer } from "@ValenceClient/books/useAudiobookPlayer";
+import { useChapterPlaying } from "@ValenceClient/books/useChapterPlaying";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
+import { NumberedRow } from "@ValenceTv/components/NumberedRow/NumberedRow";
+import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
+import { joinFacts } from "@ValenceTv/library/joinFacts";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { BookPageProps } from "./BookPage.types";
+import { t } from "@ValenceI18n/t";
+import { PluginPanels } from "@ValenceTv/components/PluginPanels/PluginPanels";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const COVER = { width: 240, height: 360 };
 
@@ -61,7 +61,7 @@ const BookPage = ({ bookId, onListen }: BookPageProps) => {
         {detail.isPending ? (
           <ActivityIndicator size="large" color={tokens.colours.text} />
         ) : (
-          <Text style={styles.problem}>{t('tv.bookPage.thisBookHasNothingToListen')}</Text>
+          <Text style={styles.problem}>{t("tv.bookPage.thisBookHasNothingToListen")}</Text>
         )}
       </View>
     );
@@ -87,24 +87,24 @@ const BookPage = ({ bookId, onListen }: BookPageProps) => {
       </View>
 
       <View style={styles.about}>
-        <Text style={styles.kind}>{t('common.audiobook')}</Text>
+        <Text style={styles.kind}>{t("common.audiobook")}</Text>
         <Text numberOfLines={2} style={styles.title}>
           {book.title}
         </Text>
         {book.authors === null || book.authors.length === 0 ? null : (
           <Text numberOfLines={1} style={styles.by}>
-            {book.authors.join(', ')}
+            {book.authors.join(", ")}
           </Text>
         )}
         <Text style={styles.facts}>
           {joinFacts([
             book.year?.toString(),
             describeLength(length),
-            t('common.count.chapters', { count: chapters.length }),
+            t("common.count.chapters", { count: chapters.length }),
             partway?.detail,
           ])}
         </Text>
-        {book.overview === null || book.overview === '' ? null : (
+        {book.overview === null || book.overview === "" ? null : (
           <Text numberOfLines={3} style={styles.overview}>
             {book.overview}
           </Text>
@@ -122,7 +122,7 @@ const BookPage = ({ bookId, onListen }: BookPageProps) => {
           />
           {isPartway ? (
             <Button
-              label={t('common.startAgain')}
+              label={t("common.startAgain")}
               icon={RotateCcw}
               variant="secondary"
               onPress={() => {
@@ -171,11 +171,11 @@ const BookPage = ({ bookId, onListen }: BookPageProps) => {
   );
 };
 
-BookPage.displayName = 'BookPage';
+BookPage.displayName = "BookPage";
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  waiting: { flex: 1, alignItems: "center", justifyContent: "center" },
   problem: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
@@ -183,14 +183,14 @@ const styles = StyleSheet.create({
   },
   inside: { paddingTop: tokens.space.xl, paddingBottom: tokens.space.xl },
   header: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
+    flexDirection: "row",
+    alignItems: "flex-end",
     gap: tokens.space.xl,
     paddingHorizontal: tokens.space.edge,
     paddingBottom: tokens.space.lg,
   },
   lifted: {
-    shadowColor: '#000000',
+    shadowColor: "#000000",
     shadowOpacity: 0.45,
     shadowRadius: 30,
     shadowOffset: { width: 0, height: 16 },
@@ -198,37 +198,37 @@ const styles = StyleSheet.create({
   cover: {
     flex: 1,
     borderRadius: tokens.radii.lg,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.raised,
-    justifyContent: 'flex-end',
+    justifyContent: "flex-end",
     padding: tokens.space.sm,
   },
   titled: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '800',
+    fontWeight: "800",
   },
   about: { flex: 1, gap: tokens.space.xs },
   kind: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
-    fontWeight: '600',
-    textTransform: 'uppercase',
+    fontWeight: "600",
+    textTransform: "uppercase",
     letterSpacing: 2,
   },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
-    fontWeight: '800',
+    fontWeight: "800",
   },
   by: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   facts: {
     fontFamily: FONT_FAMILIES.sans,
@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
     lineHeight: 32,
     maxWidth: 1100,
   },
-  actions: { flexDirection: 'row', gap: tokens.space.md, marginTop: tokens.space.md },
+  actions: { flexDirection: "row", gap: tokens.space.md, marginTop: tokens.space.md },
   chapter: {
     paddingHorizontal: tokens.space.edge - tokens.space.md,
     paddingVertical: tokens.space.xs,

@@ -1,7 +1,7 @@
-import { StyleSheet, View } from 'react-native';
-import { SvgXml } from 'react-native-svg';
-import { useDrawing } from '@ValenceClient/profiles/useDrawing';
-import type { FaceDrawingProps } from './FaceDrawing.types';
+import { StyleSheet, View } from "react-native";
+import { SvgXml } from "react-native-svg";
+import { useDrawing } from "@ValenceClient/profiles/useDrawing";
+import type { FaceDrawingProps } from "./FaceDrawing.types";
 
 /**
  * A face the server draws as a vector, which the image loader cannot read, drawn by the same library
@@ -21,6 +21,6 @@ const FaceDrawing = ({ uri, onMissing, onLoad }: FaceDrawingProps) => {
   );
 };
 
-FaceDrawing.displayName = 'FaceDrawing';
+FaceDrawing.displayName = "FaceDrawing";
 
 export { FaceDrawing };

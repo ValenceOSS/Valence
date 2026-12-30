@@ -1,7 +1,7 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { RailCardPressProps } from './RailCardPress.types';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { RailCardPressProps } from "./RailCardPress.types";
 
 /**
  * What a resting card is pressed through: a link where it has an address, so it can be opened in a
@@ -19,10 +19,10 @@ const RailCardPress = ({ children, onSelect, href, label, className }: RailCardP
       variant="plain"
       morph={false}
       tooltip={false}
-      {...(label === undefined ? {} : { 'aria-label': label })}
+      {...(label === undefined ? {} : { "aria-label": label })}
       onClick={onSelect}
       className={cn(
-        'group/card flex h-auto w-full min-w-0 flex-col items-stretch justify-start gap-0 p-0 text-start whitespace-normal [&>.v-btn-text]:contents',
+        "group/card flex h-auto w-full min-w-0 flex-col items-stretch justify-start gap-0 p-0 text-start whitespace-normal [&>.v-btn-text]:contents",
         className,
       )}
     >
@@ -34,12 +34,12 @@ const RailCardPress = ({ children, onSelect, href, label, className }: RailCardP
       look="bare"
       onNavigate={onSelect}
       {...(label === undefined ? {} : { label })}
-      className={cn('group/card flex w-full min-w-0 flex-col', className)}
+      className={cn("group/card flex w-full min-w-0 flex-col", className)}
     >
       {children}
     </Link>
   );
 
-RailCardPress.displayName = 'RailCardPress';
+RailCardPress.displayName = "RailCardPress";
 
 export { RailCardPress };

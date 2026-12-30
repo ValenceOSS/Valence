@@ -1,6 +1,6 @@
-import { act, render } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DitherGradient } from '@ValenceUI/DitherGradient';
+import { act, render } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { DitherGradient } from "@ValenceUI/DitherGradient";
 
 const putImageData = vi.fn();
 
@@ -31,13 +31,13 @@ const drawnOver = (ms: number): number => {
   return putImageData.mock.calls.length;
 };
 
-describe('DitherGradient', () => {
-  const drawing = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'getContext');
+describe("DitherGradient", () => {
+  const drawing = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, "getContext");
 
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.stubGlobal('IntersectionObserver', Sight);
-    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+    vi.stubGlobal("IntersectionObserver", Sight);
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
       configurable: true,
       value: () => ({
         createImageData: (width: number, height: number) => ({
@@ -55,17 +55,17 @@ describe('DitherGradient', () => {
     vi.unstubAllGlobals();
 
     if (drawing !== undefined) {
-      Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', drawing);
+      Object.defineProperty(HTMLCanvasElement.prototype, "getContext", drawing);
     }
   });
 
-  it('draws on a canvas hidden from assistive technology', () => {
+  it("draws on a canvas hidden from assistive technology", () => {
     const { container } = render(<DitherGradient isShown isFrozen />);
 
-    expect(container.querySelector('canvas')).toHaveAttribute('aria-hidden');
+    expect(container.querySelector("canvas")).toHaveAttribute("aria-hidden");
   });
 
-  it('draws about a dozen times a second while it is in sight', () => {
+  it("draws about a dozen times a second while it is in sight", () => {
     render(<DitherGradient isShown />);
 
     const drawn = drawnOver(1000);
@@ -74,7 +74,7 @@ describe('DitherGradient', () => {
     expect(drawn).toBeLessThanOrEqual(12);
   });
 
-  it('stops drawing out of sight and goes on once back in it', () => {
+  it("stops drawing out of sight and goes on once back in it", () => {
     render(<DitherGradient isShown />);
     see(false);
 
@@ -85,13 +85,13 @@ describe('DitherGradient', () => {
     expect(drawnOver(1000)).toBeGreaterThan(0);
   });
 
-  it('holds still when frozen', () => {
+  it("holds still when frozen", () => {
     render(<DitherGradient isShown isFrozen />);
 
     expect(drawnOver(1000)).toBe(0);
   });
 
-  it('stops drawing once taken away', () => {
+  it("stops drawing once taken away", () => {
     const { unmount } = render(<DitherGradient isShown />);
 
     unmount();
@@ -100,7 +100,7 @@ describe('DitherGradient', () => {
     expect(drawnOver(1000)).toBe(0);
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(DitherGradient.displayName).toBe('DitherGradient');
+  it("sets a display name so devtools can identify it", () => {
+    expect(DitherGradient.displayName).toBe("DitherGradient");
   });
 });

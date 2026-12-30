@@ -1,5 +1,5 @@
-import type { EmptyStateAction } from '@ValenceLabs/core/components/EmptyState/EmptyState.types';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { EmptyStateAction } from "@ValenceLabs/core/components/EmptyState/EmptyState.types";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type SplashProblemProps = {
   title: string;

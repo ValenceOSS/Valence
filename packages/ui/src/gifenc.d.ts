@@ -1,8 +1,8 @@
-declare module 'gifenc' {
+declare module "gifenc" {
   type Palette = number[][];
 
   type QuantizeOptions = {
-    format?: 'rgb565' | 'rgb444' | 'rgba4444';
+    format?: "rgb565" | "rgb444" | "rgba4444";
     oneBitAlpha?: boolean | number;
     clearAlpha?: boolean;
     clearAlphaThreshold?: number;
@@ -34,6 +34,6 @@ declare module 'gifenc' {
   export function applyPalette(
     rgba: Uint8Array | Uint8ClampedArray,
     palette: Palette,
-    format?: 'rgb565' | 'rgb444' | 'rgba4444',
+    format?: "rgb565" | "rgb444" | "rgba4444",
   ): Uint8Array;
 }

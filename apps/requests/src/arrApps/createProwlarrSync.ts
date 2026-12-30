@@ -1,22 +1,22 @@
-import { randomUUID } from 'node:crypto';
-import { z } from 'zod';
-import type { ProwlarrImport } from '@ValenceContracts/schemas/ArrApp';
-import type { ArrAppRecord } from '@ValenceRequests/arrApps/ArrAppRecord';
-import type { ArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
-import { ProwlarrIndexerSchema } from '@ValenceRequests/arrApps/schemas/ProwlarrIndexerSchema';
-import type { ProwlarrIndexer } from '@ValenceRequests/arrApps/schemas/ProwlarrIndexerSchema';
-import type { IndexerRecord, IndexerStore } from '@ValenceRequests/indexers/IndexerRecord';
-import { createTurns } from '@ValenceRequests/timing/createTurns';
+import { randomUUID } from "node:crypto";
+import { z } from "zod";
+import type { ProwlarrImport } from "@ValenceContracts/schemas/ArrApp";
+import type { ArrAppRecord } from "@ValenceRequests/arrApps/ArrAppRecord";
+import type { ArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import { ProwlarrIndexerSchema } from "@ValenceRequests/arrApps/schemas/ProwlarrIndexerSchema";
+import type { ProwlarrIndexer } from "@ValenceRequests/arrApps/schemas/ProwlarrIndexerSchema";
+import type { IndexerRecord, IndexerStore } from "@ValenceRequests/indexers/IndexerRecord";
+import { createTurns } from "@ValenceRequests/timing/createTurns";
 
 type CreateProwlarrSyncOptions = {
   indexers: IndexerStore;
-  connect: (app: ArrAppRecord) => Pick<ArrCaller, 'read'>;
+  connect: (app: ArrAppRecord) => Pick<ArrCaller, "read">;
   now?: () => Date;
 };
 
 type Synced = Pick<
   IndexerRecord,
-  'name' | 'kind' | 'url' | 'apiKey' | 'priority' | 'privacy' | 'categories'
+  "name" | "kind" | "url" | "apiKey" | "priority" | "privacy" | "categories"
 >;
 
 const ProwlarrIndexersSchema = z.array(ProwlarrIndexerSchema);
@@ -34,11 +34,11 @@ const OWN_CATEGORIES_FROM = 100_000;
  */
 const syncedOf = (app: ArrAppRecord, listed: ProwlarrIndexer): Synced => ({
   name: listed.name.slice(0, 80),
-  kind: listed.protocol === 'usenet' ? 'newznab' : 'torznab',
-  url: `${app.url.replace(/\/+$/, '')}/${listed.id.toString()}/api`,
+  kind: listed.protocol === "usenet" ? "newznab" : "torznab",
+  url: `${app.url.replace(/\/+$/, "")}/${listed.id.toString()}/api`,
   apiKey: app.apiKey,
   priority: Math.min(50, Math.max(1, listed.priority)),
-  privacy: listed.privacy === 'semiPrivate' ? 'semi-private' : (listed.privacy ?? null),
+  privacy: listed.privacy === "semiPrivate" ? "semi-private" : (listed.privacy ?? null),
   categories: (listed.capabilities?.categories ?? [])
     .map((category) => category.id)
     .filter((id) => id < OWN_CATEGORIES_FROM)
@@ -66,8 +66,8 @@ const createProwlarrSync = ({
   const inTurn = createTurns();
 
   const sync = async (app: ArrAppRecord): Promise<ProwlarrImport> => {
-    const listed = (await connect(app).read('/indexer', ProwlarrIndexersSchema)).filter(
-      (one) => one.protocol === 'torrent' || one.protocol === 'usenet',
+    const listed = (await connect(app).read("/indexer", ProwlarrIndexersSchema)).filter(
+      (one) => one.protocol === "torrent" || one.protocol === "usenet",
     );
     const kept = (await indexers.list()).filter((record) => record.sourceAppId === app.id);
     const at = now().toISOString();
@@ -134,7 +134,7 @@ const createProwlarrSync = ({
     return done;
   };
 
-  const forget = async (app: Pick<ArrAppRecord, 'id'>): Promise<number> => {
+  const forget = async (app: Pick<ArrAppRecord, "id">): Promise<number> => {
     const kept = (await indexers.list()).filter((record) => record.sourceAppId === app.id);
 
     for (const record of kept) {
@@ -146,7 +146,7 @@ const createProwlarrSync = ({
 
   return {
     sync: (app: ArrAppRecord): Promise<ProwlarrImport> => inTurn(app.id, () => sync(app)),
-    forget: (app: Pick<ArrAppRecord, 'id'>): Promise<number> => inTurn(app.id, () => forget(app)),
+    forget: (app: Pick<ArrAppRecord, "id">): Promise<number> => inTurn(app.id, () => forget(app)),
   };
 };
 

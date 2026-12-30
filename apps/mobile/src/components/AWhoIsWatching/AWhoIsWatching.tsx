@@ -1,47 +1,47 @@
-import { ChevronLeft, ChevronRight, LogOut } from '@keyline-icons/react-native';
-import type { ChoosingStep } from '@ValenceClient/profiles/ChoosingStep';
-import * as Haptics from 'expo-haptics';
-import { useRef, useState } from 'react';
-import Animated from 'react-native-reanimated';
-import type { ReactNode } from 'react';
-import { MARK_AT_THE_TOP_HIGH } from '@ValenceMobile/components/AMarkAtTheTop/MARK_AT_THE_TOP_HIGH';
-import { Keyboard, StyleSheet, View } from 'react-native';
-import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
-import { checkThePassword } from '@ValenceClient/profiles/checkThePassword';
-import type { ProfileChoice } from '@ValenceClient/profiles/chooseProfile';
-import { AFace } from '@ValenceMobile/components/AFace/AFace';
-import { ARising } from '@ValenceMobile/components/ARising/ARising';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { APinEntry } from '@ValenceMobile/components/APinEntry/APinEntry';
-import { useChoosingAPin } from '@ValenceClient/profiles/useChoosingAPin';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { AWhoIsWatchingProps } from './AWhoIsWatching.types';
-import { t } from '@ValenceI18n/t';
-import { arrangeAroundTheOwner } from '@ValenceMobile/components/AWhoIsWatching/arrangeAroundTheOwner';
-import { sayWhoseProfiles } from '@ValenceClient/profiles/sayWhoseProfiles';
-import { AWayInLights } from '@ValenceMobile/components/AWayInLights/AWayInLights';
-import { AFaceRow } from '@ValenceMobile/components/AWhoIsWatching/components/AFaceRow/AFaceRow';
-import { THE_CARRIED } from '@ValenceMobile/carrying/THE_CARRIED';
-import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
-import { faceTag } from '@ValenceMobile/carrying/faceTag';
-import { STEP_GOES } from '@ValenceMobile/carrying/STEP_GOES';
-import { STEP_GOES_FOR } from '@ValenceMobile/carrying/STEP_GOES_FOR';
-import { STEP_MOVES } from '@ValenceMobile/carrying/STEP_MOVES';
-import { useIsShortScreen } from '@ValenceMobile/hooks/useIsShortScreen';
+import { ChevronLeft, ChevronRight, LogOut } from "@keyline-icons/react-native";
+import type { ChoosingStep } from "@ValenceClient/profiles/ChoosingStep";
+import * as Haptics from "expo-haptics";
+import { useRef, useState } from "react";
+import Animated from "react-native-reanimated";
+import type { ReactNode } from "react";
+import { MARK_AT_THE_TOP_HIGH } from "@ValenceMobile/components/AMarkAtTheTop/MARK_AT_THE_TOP_HIGH";
+import { Keyboard, StyleSheet, View } from "react-native";
+import { chooseProfile } from "@ValenceClient/profiles/chooseProfile";
+import { checkThePassword } from "@ValenceClient/profiles/checkThePassword";
+import type { ProfileChoice } from "@ValenceClient/profiles/chooseProfile";
+import { AFace } from "@ValenceMobile/components/AFace/AFace";
+import { ARising } from "@ValenceMobile/components/ARising/ARising";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { APinEntry } from "@ValenceMobile/components/APinEntry/APinEntry";
+import { useChoosingAPin } from "@ValenceClient/profiles/useChoosingAPin";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { AWhoIsWatchingProps } from "./AWhoIsWatching.types";
+import { t } from "@ValenceI18n/t";
+import { arrangeAroundTheOwner } from "@ValenceMobile/components/AWhoIsWatching/arrangeAroundTheOwner";
+import { sayWhoseProfiles } from "@ValenceClient/profiles/sayWhoseProfiles";
+import { AWayInLights } from "@ValenceMobile/components/AWayInLights/AWayInLights";
+import { AFaceRow } from "@ValenceMobile/components/AWhoIsWatching/components/AFaceRow/AFaceRow";
+import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
+import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
+import { faceTag } from "@ValenceMobile/carrying/faceTag";
+import { STEP_GOES } from "@ValenceMobile/carrying/STEP_GOES";
+import { STEP_GOES_FOR } from "@ValenceMobile/carrying/STEP_GOES_FOR";
+import { STEP_MOVES } from "@ValenceMobile/carrying/STEP_MOVES";
+import { useIsShortScreen } from "@ValenceMobile/hooks/useIsShortScreen";
 
 const SHORT_FACE_SIDE = 96;
 
 const styles = StyleSheet.create({
-  asked: { alignItems: 'center', gap: 22 },
+  asked: { alignItems: "center", gap: 22 },
   shortAsked: { gap: 12 },
-  asking: { alignSelf: 'stretch', gap: 14 },
+  asking: { alignSelf: "stretch", gap: 14 },
   page: { flex: 1 },
-  stretched: { alignSelf: 'stretch' },
+  stretched: { alignSelf: "stretch" },
   underTheMark: { height: MARK_AT_THE_TOP_HIGH },
-  whole: { alignItems: 'center', gap: 28 },
+  whole: { alignItems: "center", gap: 28 },
 });
 
 /**
@@ -65,10 +65,10 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
     arranged.some((one) => THE_CARRIED.now().flights.has(faceTag(one.id))),
   );
 
-  const [step, setStep] = useState<ChoosingStep>({ kind: 'faces' });
-  const [pin, setPin] = useState('');
+  const [step, setStep] = useState<ChoosingStep>({ kind: "faces" });
+  const [pin, setPin] = useState("");
   const choosing = useChoosingAPin();
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [hasThePassword, setHasThePassword] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [isAsking, setIsAsking] = useState(false);
@@ -77,9 +77,9 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
   const isShort = useIsShortScreen();
 
   const clear = () => {
-    setPin('');
+    setPin("");
     choosing.reset();
-    setPassword('');
+    setPassword("");
     setHasThePassword(false);
     setProblem(null);
   };
@@ -91,7 +91,7 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
    * @param profile - The profile whose PIN is asked for.
    */
   const carryFromTheFaces = (profile: ViewerProfile) => {
-    if (step.kind === 'faces') {
+    if (step.kind === "faces") {
       THE_CARRIED.carry([faceTag(profile.id)]);
     }
   };
@@ -99,13 +99,13 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
   const settle = (profile: ViewerProfile, choice: ProfileChoice, hadAPin: boolean) => {
     setIsAsking(false);
 
-    if (choice.kind !== 'chosen' && hadAPin) {
+    if (choice.kind !== "chosen" && hadAPin) {
       setWrongs((was) => was + 1);
       choosing.reset();
     }
 
     switch (choice.kind) {
-      case 'chosen':
+      case "chosen":
         if (hadAPin) {
           void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
         }
@@ -113,29 +113,29 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
         THE_CARRIED.carry([MARK_TAG, faceTag(profile.id)]);
         onChosen();
         break;
-      case 'needsPin':
+      case "needsPin":
         carryFromTheFaces(profile);
-        setStep({ kind: 'pin', profile });
-        setPin('');
+        setStep({ kind: "pin", profile });
+        setPin("");
         setProblem(choice.reason);
         break;
-      case 'needsNewPin':
+      case "needsNewPin":
         clear();
         carryFromTheFaces(profile);
-        setStep({ kind: 'newPin', profile, why: choice.reason });
+        setStep({ kind: "newPin", profile, why: choice.reason });
         break;
-      case 'needsPassword':
+      case "needsPassword":
         clear();
         carryFromTheFaces(profile);
-        setStep({ kind: 'forgot', profile, why: choice.reason });
+        setStep({ kind: "forgot", profile, why: choice.reason });
         break;
-      case 'waiting':
-      case 'refused':
-        setPin('');
+      case "waiting":
+      case "refused":
+        setPin("");
         setProblem(choice.reason);
 
-        if (step.kind === 'forgot') {
-          setPassword('');
+        if (step.kind === "forgot") {
+          setPassword("");
           setHasThePassword(false);
         }
         break;
@@ -214,7 +214,7 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
    */
   const lit = (screen: ReactNode) => (
     <View style={styles.page}>
-      <AWayInLights profile={step.kind === 'faces' ? middle : step.profile} />
+      <AWayInLights profile={step.kind === "faces" ? middle : step.profile} />
 
       {screen}
     </View>
@@ -236,10 +236,10 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
     }
 
     THE_CARRIED.carry([faceTag(profile.id)]);
-    setStep({ kind: 'pin', profile });
+    setStep({ kind: "pin", profile });
   };
 
-  if (step.kind === 'faces') {
+  if (step.kind === "faces") {
     return lit(
       <Screen
         scrolls
@@ -250,7 +250,7 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
         foot={
           <ARising turn={2}>
             <Button tone="ghost" icon={LogOut} isDisabled={isAsking} onPress={onSignOut}>
-              {t('common.signOut')}
+              {t("common.signOut")}
             </Button>
           </ARising>
         }
@@ -275,7 +275,7 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
                   dims
                   label={
                     profile.isKids
-                      ? t('screens.profileFace.nameKidsProfile', { name: profile.name })
+                      ? t("screens.profileFace.nameKidsProfile", { name: profile.name })
                       : profile.name
                   }
                   isDisabled={isAsking}
@@ -309,7 +309,7 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
                 }
               }}
             >
-              {t('common.continue')}
+              {t("common.continue")}
             </Button>
           </ARising>
         </View>
@@ -318,15 +318,15 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
   }
 
   const { profile } = step;
-  const isSettingAPin = step.kind === 'newPin' || step.kind === 'forgot';
-  const asksThePassword = step.kind === 'forgot' && !hasThePassword;
-  const page = asksThePassword ? 'password' : step.kind;
-  const title = step.kind === 'newPin' ? t('screens.whoIsWatching.choosePin') : profile.name;
+  const isSettingAPin = step.kind === "newPin" || step.kind === "forgot";
+  const asksThePassword = step.kind === "forgot" && !hasThePassword;
+  const page = asksThePassword ? "password" : step.kind;
+  const title = step.kind === "newPin" ? t("screens.whoIsWatching.choosePin") : profile.name;
   const description =
-    step.kind === 'newPin'
+    step.kind === "newPin"
       ? step.why
       : asksThePassword
-        ? (step.why ?? t('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name }))
+        ? (step.why ?? t("screens.whoIsWatching.enterThePasswordToChoose", { name: profile.name }))
         : null;
 
   /**
@@ -335,7 +335,7 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
   const forgetThePin = () => {
     stopAsking();
     clear();
-    setStep({ kind: 'forgot', profile });
+    setStep({ kind: "forgot", profile });
   };
 
   /**
@@ -357,7 +357,7 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
       return;
     }
 
-    void ask(profile, step.kind === 'forgot' ? { password, newPin } : { newPin });
+    void ask(profile, step.kind === "forgot" ? { password, newPin } : { newPin });
   };
 
   return lit(
@@ -404,17 +404,17 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
               {asksThePassword ? (
                 <>
                   <TextField
-                    label={t('common.password')}
+                    label={t("common.password")}
                     value={password}
                     onValueChange={(typed) => {
                       setProblem(null);
                       setPassword(typed);
                     }}
-                    placeholder={t('common.password')}
+                    placeholder={t("common.password")}
                     isSecret
                     fills="password"
                     onSubmit={() => {
-                      if (password !== '' && !isAsking) {
+                      if (password !== "" && !isAsking) {
                         void takeThePassword(profile);
                       }
                     }}
@@ -429,23 +429,23 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
                   <Button
                     tone="bold"
                     icon={ChevronRight}
-                    isDisabled={password === ''}
+                    isDisabled={password === ""}
                     isBusy={isAsking}
                     onPress={() => {
                       void takeThePassword(profile);
                     }}
                   >
-                    {t('common.continue')}
+                    {t("common.continue")}
                   </Button>
                 </>
               ) : (
                 <APinEntry
                   label={
                     !isSettingAPin
-                      ? t('screens.whoIsWatching.pin')
+                      ? t("screens.whoIsWatching.pin")
                       : choosing.isAgain
-                        ? t('screens.whoIsWatching.typeThePinAgain')
-                        : t('screens.whoIsWatching.newPin')
+                        ? t("screens.whoIsWatching.typeThePinAgain")
+                        : t("screens.whoIsWatching.newPin")
                   }
                   value={isSettingAPin ? choosing.typed : pin}
                   onValueChange={(typed) => {
@@ -460,22 +460,22 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
                   onFull={sendThe}
                   error={
                     problem ??
-                    (choosing.isMismatched ? t('screens.whoIsWatching.thosePinsDoNotMatch') : null)
+                    (choosing.isMismatched ? t("screens.whoIsWatching.thosePinsDoNotMatch") : null)
                   }
                   wrongs={wrongs + choosing.misses}
                   isAccepted={false}
                   isBusy={isAsking}
                   corner={
-                    isShort && step.kind === 'pin'
-                      ? { label: t('screens.whoIsWatching.forgotThePin'), onPress: forgetThePin }
+                    isShort && step.kind === "pin"
+                      ? { label: t("screens.whoIsWatching.forgotThePin"), onPress: forgetThePin }
                       : undefined
                   }
                 />
               )}
 
-              {step.kind === 'pin' && !isShort ? (
+              {step.kind === "pin" && !isShort ? (
                 <Button tone="ghost" onPress={forgetThePin}>
-                  {t('screens.whoIsWatching.forgotThePin')}
+                  {t("screens.whoIsWatching.forgotThePin")}
                 </Button>
               ) : null}
 
@@ -487,10 +487,10 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
                   THE_CARRIED.carry([faceTag(profile.id)]);
                   setIsLanding(true);
                   clear();
-                  setStep({ kind: 'faces' });
+                  setStep({ kind: "faces" });
                 }}
               >
-                {t('common.somebodyElse')}
+                {t("common.somebodyElse")}
               </Button>
             </View>
           </ARising>
@@ -500,6 +500,6 @@ const AWhoIsWatching = ({ profiles, onChosen, onSignOut }: AWhoIsWatchingProps) 
   );
 };
 
-AWhoIsWatching.displayName = 'AWhoIsWatching';
+AWhoIsWatching.displayName = "AWhoIsWatching";
 
 export { AWhoIsWatching };

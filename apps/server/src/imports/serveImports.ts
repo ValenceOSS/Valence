@@ -1,8 +1,8 @@
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { CreateAppOptions } from '@ValenceServer/api/CreateAppOptions';
-import { linkOriginOf } from '@ValenceServer/accounts/setupLinks/linkOriginOf';
-import { registerImportRoutes } from './registerImportRoutes';
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { CreateAppOptions } from "@ValenceServer/api/CreateAppOptions";
+import { linkOriginOf } from "@ValenceServer/accounts/setupLinks/linkOriginOf";
+import { registerImportRoutes } from "./registerImportRoutes";
 
 /**
  * Registers the endpoints that bring everything across from Jellyfin, Emby or Plex, which refuse
@@ -14,8 +14,8 @@ import { registerImportRoutes } from './registerImportRoutes';
  */
 const serveImports = (
   app: OpenAPIHono,
-  context: Pick<AppContext, 'requires' | 'readAccount' | 'trustedOrigins'>,
-  options: Pick<CreateAppOptions, 'imports'>,
+  context: Pick<AppContext, "requires" | "readAccount" | "trustedOrigins">,
+  options: Pick<CreateAppOptions, "imports">,
 ): void => {
   registerImportRoutes(app, {
     imports: options.imports,

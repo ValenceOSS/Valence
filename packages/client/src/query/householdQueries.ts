@@ -1,7 +1,7 @@
-import { queryOptions } from '@tanstack/react-query';
-import { fetchOnboarding } from '@ValenceClient/household/fetchHousehold';
+import { queryOptions } from "@tanstack/react-query";
+import { fetchOnboarding } from "@ValenceClient/household/fetchHousehold";
 
-const HOUSEHOLD = ['household'] as const;
+const HOUSEHOLD = ["household"] as const;
 
 /**
  * The household, and whether anybody has finished setting it up.
@@ -14,7 +14,7 @@ const HOUSEHOLD = ['household'] as const;
  */
 const onboarding = () =>
   queryOptions({
-    queryKey: [...HOUSEHOLD, 'onboarding'],
+    queryKey: [...HOUSEHOLD, "onboarding"],
     queryFn: () => fetchOnboarding(),
   });
 

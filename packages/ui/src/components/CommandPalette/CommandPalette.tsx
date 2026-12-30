@@ -1,11 +1,11 @@
-import { Command } from 'cmdk';
-import { Search as SearchIcon } from '@keyline-icons/react';
-import { Dialog } from '@ValenceUI/Dialog';
-import { Icon } from '@ValenceUI/Icon';
-import { Kbd } from '@ValenceUI/Kbd';
-import { cn } from '@ValenceUI/cn';
-import type { CommandPaletteProps } from './CommandPalette.types';
-import { t } from '@ValenceI18n/t';
+import { Command } from "cmdk";
+import { Search as SearchIcon } from "@keyline-icons/react";
+import { Dialog } from "@ValenceUI/Dialog";
+import { Icon } from "@ValenceUI/Icon";
+import { Kbd } from "@ValenceUI/Kbd";
+import { cn } from "@ValenceUI/cn";
+import type { CommandPaletteProps } from "./CommandPalette.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A search box over a list of places to go, opened over the page as one borderless surface and driven from the keyboard, each result its name over a line of detail.
@@ -35,8 +35,8 @@ const CommandPalette = ({
   onQueryChange,
   groups,
   onSelect,
-  placeholder = t('common.search'),
-  emptyLabel = t('common.nothingMatchesThat'),
+  placeholder = t("common.search"),
+  emptyLabel = t("common.nothingMatchesThat"),
 }: CommandPaletteProps) => (
   <Dialog
     label={label}
@@ -58,7 +58,7 @@ const CommandPalette = ({
           className="h-14 min-w-0 flex-1 bg-transparent text-[0.9375rem] text-text outline-none placeholder:text-text-muted"
         />
 
-        <Kbd keys={[t('ui.commandPalette.escape')]} size="sm" className="shrink-0" />
+        <Kbd keys={[t("ui.commandPalette.escape")]} size="sm" className="shrink-0" />
       </div>
 
       <Command.List className="max-h-[min(26rem,60vh)] overflow-y-auto overflow-x-hidden p-2">
@@ -71,8 +71,8 @@ const CommandPalette = ({
             key={group.heading}
             heading={group.heading}
             className={cn(
-              '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1.5',
-              '[&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-text-muted',
+              "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1.5",
+              "[&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-text-muted",
             )}
           >
             {group.items.map((item) => (
@@ -83,8 +83,8 @@ const CommandPalette = ({
                   onSelect(item.id);
                 }}
                 className={cn(
-                  'flex min-w-0 cursor-pointer flex-col gap-0.5 rounded-xl px-3 py-2.5 text-text',
-                  'data-[selected=true]:bg-[var(--surface-hover)]',
+                  "flex min-w-0 cursor-pointer flex-col gap-0.5 rounded-xl px-3 py-2.5 text-text",
+                  "data-[selected=true]:bg-[var(--surface-hover)]",
                 )}
               >
                 <span className="truncate text-sm font-medium">{item.label}</span>
@@ -100,18 +100,18 @@ const CommandPalette = ({
 
       <div className="flex items-center gap-4 border-t border-border/50 px-5 py-2.5 text-xs text-text-muted">
         <span className="flex items-center gap-1.5">
-          <Kbd keys={['↑', '↓']} size="sm" />
-          {t('common.move')}
+          <Kbd keys={["↑", "↓"]} size="sm" />
+          {t("common.move")}
         </span>
         <span className="flex items-center gap-1.5">
-          <Kbd keys={['↵']} size="sm" />
-          {t('common.open')}
+          <Kbd keys={["↵"]} size="sm" />
+          {t("common.open")}
         </span>
       </div>
     </Command>
   </Dialog>
 );
 
-CommandPalette.displayName = 'CommandPalette';
+CommandPalette.displayName = "CommandPalette";
 
 export { CommandPalette };

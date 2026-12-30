@@ -1,10 +1,10 @@
-import { Link } from '@tanstack/react-router';
-import { ArrowRight as ArrowRightIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
-import { RevealItem } from '@ValenceUI/RevealItem';
-import { ChangelogDate } from '@ValenceLanding/components/ChangelogPage/components/ChangelogDate/ChangelogDate';
-import { ChangelogPicture } from '@ValenceLanding/components/ChangelogPage/components/ChangelogPicture/ChangelogPicture';
-import type { ChangelogSummaryProps } from './ChangelogSummary.types';
+import { Link } from "@tanstack/react-router";
+import { ArrowRight as ArrowRightIcon } from "@keyline-icons/react";
+import { Icon } from "@ValenceUI/Icon";
+import { RevealItem } from "@ValenceUI/RevealItem";
+import { ChangelogDate } from "@ValenceLanding/components/ChangelogPage/components/ChangelogDate/ChangelogDate";
+import { ChangelogPicture } from "@ValenceLanding/components/ChangelogPage/components/ChangelogPicture/ChangelogPicture";
+import type { ChangelogSummaryProps } from "./ChangelogSummary.types";
 
 /**
  * One release on the changelog's front page: a borderless row under a hairline with when it shipped
@@ -59,6 +59,6 @@ const ChangelogSummary = ({ entry, index }: ChangelogSummaryProps) => (
   </RevealItem>
 );
 
-ChangelogSummary.displayName = 'ChangelogSummary';
+ChangelogSummary.displayName = "ChangelogSummary";
 
 export { ChangelogSummary };

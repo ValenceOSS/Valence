@@ -1,6 +1,6 @@
-import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
-import type { ServerFaceProps } from './ServerFace.types';
-import { serverAvatarOf } from '@ValenceClient/linking/serverAvatarOf';
+import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
+import type { ServerFaceProps } from "./ServerFace.types";
+import { serverAvatarOf } from "@ValenceClient/linking/serverAvatarOf";
 
 /**
  * What a server is shown by: the picture its admin gave it, or else its initial in its colour.
@@ -16,12 +16,12 @@ const ServerFace = ({ name, colour, picture, pending = null, className }: Server
     name={name}
     colour={colour}
     avatar={serverAvatarOf(picture !== null || pending !== null)}
-    source={picture ?? ''}
+    source={picture ?? ""}
     pending={pending}
     {...(className === undefined ? {} : { className })}
   />
 );
 
-ServerFace.displayName = 'ServerFace';
+ServerFace.displayName = "ServerFace";
 
 export { ServerFace };

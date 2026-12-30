@@ -1,4 +1,4 @@
-import type { StepperStep } from '@ValenceLabs/core/components/Stepper/Stepper.types';
+import type { StepperStep } from "@ValenceLabs/core/components/Stepper/Stepper.types";
 
 /** The compact stepper: which step of how many, its name, and a segment for each step that fills as you go. */
 const StepperBar = ({
@@ -38,6 +38,6 @@ const StepperBar = ({
     </div>
   </div>
 );
-StepperBar.displayName = 'StepperBar';
+StepperBar.displayName = "StepperBar";
 
 export { StepperBar };

@@ -1,10 +1,10 @@
-import { Search } from '@keyline-icons/react-native';
-import { StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { DiscoverPointerProps } from './DiscoverPointer.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { Search } from "@keyline-icons/react-native";
+import { StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { DiscoverPointerProps } from "./DiscoverPointer.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * Where a library search points to Discover for the films and shows of the same name that are not
@@ -29,16 +29,16 @@ const DiscoverPointer = ({
     <View style={styles.said}>
       <Text style={styles.heading}>
         {isAlone
-          ? t('screens.searchArea.discoverPointer.nothingOnThisServerMatches', { query: asked })
-          : t('screens.searchArea.discoverPointer.cantFindIt')}
+          ? t("screens.searchArea.discoverPointer.nothingOnThisServerMatches", { query: asked })
+          : t("screens.searchArea.discoverPointer.cantFindIt")}
       </Text>
       <Text style={styles.detail}>
-        {t('screens.searchArea.discoverPointer.discoverHasCount', { query: asked, count })}
+        {t("screens.searchArea.discoverPointer.discoverHasCount", { query: asked, count })}
       </Text>
     </View>
 
     <Button
-      label={t('screens.searchArea.discoverPointer.seeCountInDiscover', { count })}
+      label={t("screens.searchArea.discoverPointer.seeCountInDiscover", { count })}
       icon={Search}
       variant="secondary"
       hasPreferredFocus={hasPreferredFocus}
@@ -47,14 +47,14 @@ const DiscoverPointer = ({
   </View>
 );
 
-DiscoverPointer.displayName = 'DiscoverPointer';
+DiscoverPointer.displayName = "DiscoverPointer";
 
 const styles = StyleSheet.create({
   card: {
     marginHorizontal: tokens.space.edge,
     padding: tokens.space.lg,
     gap: tokens.space.md,
-    alignItems: 'flex-start',
+    alignItems: "flex-start",
     borderRadius: tokens.radii.xl,
     backgroundColor: tokens.colours.raised,
   },
@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   detail: {
     fontFamily: FONT_FAMILIES.sans,

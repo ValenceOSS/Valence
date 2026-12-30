@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { keepAnswers } from '@ValenceClient/query/keepAnswers';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
+import { useEffect } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { keepAnswers } from "@ValenceClient/query/keepAnswers";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 
 /**
  * Keeps the slow admin answers on this device for whoever is signed in, for as long as the caller is

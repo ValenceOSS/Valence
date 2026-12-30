@@ -1,15 +1,15 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { TimelineBar } from './TimelineBar';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { TimelineBar } from "./TimelineBar";
 
 const DOTS = [
-  { id: 'e3', left: 22, isOut: true },
-  { id: 'e4', left: 330, isOut: false },
+  { id: "e3", left: 22, isOut: true },
+  { id: "e4", left: 330, isOut: false },
 ];
 
-describe('TimelineBar', () => {
-  it('opens the show when pressed', async () => {
+describe("TimelineBar", () => {
+  it("opens the show when pressed", async () => {
     const onPress = vi.fn();
     render(
       <TimelineBar
@@ -22,11 +22,11 @@ describe('TimelineBar', () => {
         onPress={onPress}
       />,
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Severance' }));
+    await userEvent.click(screen.getByRole("button", { name: "Severance" }));
     expect(onPress).toHaveBeenCalledOnce();
   });
 
-  it('fills the dots of what is out and leaves the rest hollow', () => {
+  it("fills the dots of what is out and leaves the rest hollow", () => {
     const { container } = render(
       <TimelineBar
         tone="success"
@@ -38,10 +38,10 @@ describe('TimelineBar', () => {
         onPress={() => {}}
       />,
     );
-    expect(container.querySelectorAll('[data-out]')).toHaveLength(1);
+    expect(container.querySelectorAll("[data-out]")).toHaveLength(1);
   });
 
-  it('marks a run that is over so it can be dimmed, whatever its tone', () => {
+  it("marks a run that is over so it can be dimmed, whatever its tone", () => {
     const { container } = render(
       <TimelineBar
         tone="contrast"
@@ -53,10 +53,10 @@ describe('TimelineBar', () => {
         onPress={() => {}}
       />,
     );
-    expect(container.querySelector('[data-over]')).not.toBeNull();
+    expect(container.querySelector("[data-over]")).not.toBeNull();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(TimelineBar.displayName).toBe('TimelineBar');
+  it("sets a display name so devtools can identify it", () => {
+    expect(TimelineBar.displayName).toBe("TimelineBar");
   });
 });

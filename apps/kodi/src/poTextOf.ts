@@ -5,6 +5,6 @@
  * @returns It quoted, with what gettext escapes escaped.
  */
 const poTextOf = (text: string): string =>
-  `"${text.replaceAll('\\', '\\\\').replaceAll('"', '\\"').replaceAll('\n', '\\n')}"`;
+  `"${text.replaceAll("\\", "\\\\").replaceAll('"', '\\"').replaceAll("\n", "\\n")}"`;
 
 export { poTextOf };

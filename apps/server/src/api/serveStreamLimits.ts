@@ -4,19 +4,19 @@ import {
   readRoleStreamLimitRoute,
   setAccountStreamLimitRoute,
   setRoleStreamLimitRoute,
-} from '@ValenceServer/routes/StreamLimitRoute';
-import { checkRoleChange } from '@ValenceServer/auth/checkRoleChange';
-import { readStreamLimit } from '@ValenceServer/streams/readStreamLimit';
-import { streamsOf } from '@ValenceServer/streams/streamsOf';
+} from "@ValenceServer/routes/StreamLimitRoute";
+import { checkRoleChange } from "@ValenceServer/auth/checkRoleChange";
+import { readStreamLimit } from "@ValenceServer/streams/readStreamLimit";
+import { streamsOf } from "@ValenceServer/streams/streamsOf";
 import {
   NO_STREAM_LIMIT,
   StreamLimitSchema,
   StreamLimitsSchema,
-} from '@ValenceContracts/schemas/StreamLimit';
-import type { StreamLimit, StreamLimits } from '@ValenceContracts/schemas/StreamLimit';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceContracts/schemas/StreamLimit";
+import type { StreamLimit, StreamLimits } from "@ValenceContracts/schemas/StreamLimit";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
 
 const NOBODY_LIMITED: StreamLimits = { accounts: {}, roles: {} };
 
@@ -53,7 +53,7 @@ const serveStreamLimits = (app: OpenAPIHono, context: AppContext): void => {
     const limit = await streamLimitOf(context.req.raw.headers);
 
     if (limit === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     return context.json(StreamLimitSchema.parse(limit), 200);
@@ -74,28 +74,28 @@ const serveStreamLimits = (app: OpenAPIHono, context: AppContext): void => {
   };
 
   app.openapi(readAccountStreamLimitRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'account.manage'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (!(await requires(context.req.raw.headers, "account.manage"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    return context.json(await answerFor(context.req.valid('param').userId), 200);
+    return context.json(await answerFor(context.req.valid("param").userId), 200);
   });
 
   app.openapi(setAccountStreamLimitRoute, async (context) => {
     const actor = await readActor(context.req.raw.headers);
 
-    if (actor === null || !actor.permissions.has('account.manage')) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (actor === null || !actor.permissions.has("account.manage")) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const { userId } = context.req.valid('param');
+    const { userId } = context.req.valid("param");
 
     const refusal = await refusalOver(actor, userId);
 
     if (refusal !== null) {
       return context.json(refusal, 403);
     }
-    const limit = context.req.valid('json');
+    const limit = context.req.valid("json");
     const limits = await limitsNow();
     const { [userId]: _was, ...others } = limits.accounts;
 
@@ -110,14 +110,14 @@ const serveStreamLimits = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(readRoleStreamLimitRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'account.roles'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (!(await requires(context.req.raw.headers, "account.roles"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const { roleId } = context.req.valid('param');
+    const { roleId } = context.req.valid("param");
 
     if (!(await permissions.listRoles()).some((role) => role.id === roleId)) {
-      return context.json(refuse('error.role.noSuchRole'), 404);
+      return context.json(refuse("error.role.noSuchRole"), 404);
     }
 
     const limits = await limitsNow();
@@ -128,15 +128,15 @@ const serveStreamLimits = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(setRoleStreamLimitRoute, async (context) => {
     const actor = await readActor(context.req.raw.headers);
 
-    if (actor === null || !actor.permissions.has('account.roles')) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (actor === null || !actor.permissions.has("account.roles")) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const { roleId } = context.req.valid('param');
+    const { roleId } = context.req.valid("param");
     const role = (await permissions.listRoles()).find((one) => one.id === roleId);
 
     if (role === undefined) {
-      return context.json(refuse('error.role.noSuchRole'), 404);
+      return context.json(refuse("error.role.noSuchRole"), 404);
     }
 
     const refusal = checkRoleChange({
@@ -151,7 +151,7 @@ const serveStreamLimits = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(describeRefusal(refusal), 403);
     }
 
-    const limit = context.req.valid('json');
+    const limit = context.req.valid("json");
     const limits = await limitsNow();
     const { [roleId]: _was, ...others } = limits.roles;
 

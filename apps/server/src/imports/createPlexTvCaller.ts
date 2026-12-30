@@ -1,8 +1,8 @@
-import { createSourceCaller } from './createSourceCaller';
-import type { SourceFetch } from './createSourceCaller';
-import { plexHeadersOf } from './plexHeadersOf';
+import { createSourceCaller } from "./createSourceCaller";
+import type { SourceFetch } from "./createSourceCaller";
+import { plexHeadersOf } from "./plexHeadersOf";
 
-const PLEX_TV = 'https://plex.tv';
+const PLEX_TV = "https://plex.tv";
 
 /**
  * Builds the caller that reads plex.tv as the server's owner, for the people the server is shared
@@ -17,7 +17,7 @@ const createPlexTvCaller = (fetch: SourceFetch, token: string, clientId: string)
   createSourceCaller({
     fetch,
     base: PLEX_TV,
-    name: 'plex.tv',
+    name: "plex.tv",
     headers: plexHeadersOf(token, clientId),
   });
 

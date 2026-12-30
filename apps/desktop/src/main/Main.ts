@@ -1,4 +1,4 @@
-import { join } from 'node:path';
+import { join } from "node:path";
 import {
   app,
   autoUpdater as systemUpdater,
@@ -7,39 +7,39 @@ import {
   nativeTheme,
   net,
   powerSaveBlocker,
-} from 'electron';
-import type { Tray } from 'electron';
-import { autoUpdater } from 'electron-updater';
-import { answerAboutThisLaunch } from '@ValenceDesktop/main/answerAboutThisLaunch';
-import { answerAboutPreferences } from '@ValenceDesktop/main/answerAboutPreferences';
+} from "electron";
+import type { Tray } from "electron";
+import { autoUpdater } from "electron-updater";
+import { answerAboutThisLaunch } from "@ValenceDesktop/main/answerAboutThisLaunch";
+import { answerAboutPreferences } from "@ValenceDesktop/main/answerAboutPreferences";
 import {
   CHANGE_SERVER,
   GO_TO_THE_SERVER,
   NOW_WATCHING,
-} from '@ValenceDesktop/main/preferenceChannels';
-import { openTheWindow } from '@ValenceDesktop/main/openTheWindow';
-import { showTheAppIcon } from '@ValenceDesktop/main/showTheAppIcon';
-import { APP_ICON_KEY } from '@ValenceClient/shell/APP_ICON_KEY';
-import { theInstallMark } from '@ValenceDesktop/main/theInstallMark';
-import { openTheDebuggingPort } from '@ValenceDesktop/main/openTheDebuggingPort';
-import { recordMemoryUse } from '@ValenceDesktop/main/recordMemoryUse';
-import { theApplicationMenu } from '@ValenceDesktop/main/theApplicationMenu';
-import { theDockIcon } from '@ValenceDesktop/main/theDockIcon';
-import { askToNotify } from '@ValenceDesktop/main/askToNotify';
-import { showTheUnreadCount } from '@ValenceDesktop/main/showTheUnreadCount';
-import { tellDiscord } from '@ValenceDesktop/main/tellDiscord';
-import { isADevBuild } from '@ValenceDesktop/main/isADevBuild';
-import { takeTheStatusDownWithTheWindow } from '@ValenceDesktop/main/takeTheStatusDownWithTheWindow';
-import { whatIsPlaying } from '@ValenceDesktop/main/whatIsPlaying';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { theWindowsOwnMenu } from '@ValenceDesktop/main/theWindowsOwnMenu';
-import { theTray } from '@ValenceDesktop/main/theTray';
+} from "@ValenceDesktop/main/preferenceChannels";
+import { openTheWindow } from "@ValenceDesktop/main/openTheWindow";
+import { showTheAppIcon } from "@ValenceDesktop/main/showTheAppIcon";
+import { APP_ICON_KEY } from "@ValenceClient/shell/APP_ICON_KEY";
+import { theInstallMark } from "@ValenceDesktop/main/theInstallMark";
+import { openTheDebuggingPort } from "@ValenceDesktop/main/openTheDebuggingPort";
+import { recordMemoryUse } from "@ValenceDesktop/main/recordMemoryUse";
+import { theApplicationMenu } from "@ValenceDesktop/main/theApplicationMenu";
+import { theDockIcon } from "@ValenceDesktop/main/theDockIcon";
+import { askToNotify } from "@ValenceDesktop/main/askToNotify";
+import { showTheUnreadCount } from "@ValenceDesktop/main/showTheUnreadCount";
+import { tellDiscord } from "@ValenceDesktop/main/tellDiscord";
+import { isADevBuild } from "@ValenceDesktop/main/isADevBuild";
+import { takeTheStatusDownWithTheWindow } from "@ValenceDesktop/main/takeTheStatusDownWithTheWindow";
+import { whatIsPlaying } from "@ValenceDesktop/main/whatIsPlaying";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import { theWindowsOwnMenu } from "@ValenceDesktop/main/theWindowsOwnMenu";
+import { theTray } from "@ValenceDesktop/main/theTray";
 import {
   forgetTheServerAddress,
   THE_SERVER_ADDRESS,
   theServerAddress,
-} from '@ValenceDesktop/main/theServerAddress';
+} from "@ValenceDesktop/main/theServerAddress";
 import {
   FOUND_A_VALENCE,
   IS_THIS_A_VALENCE,
@@ -48,55 +48,55 @@ import {
   WHAT_IS_IT_CALLED,
   WHAT_IS_NEARBY,
   WHAT_WAS_FOUND,
-} from '@ValenceDesktop/main/discoveryChannels';
-import { listenForValences } from '@ValenceDesktop/main/listenForValences';
-import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
+} from "@ValenceDesktop/main/discoveryChannels";
+import { listenForValences } from "@ValenceDesktop/main/listenForValences";
+import type { NearbyValence } from "@ValenceContracts/schemas/NearbyValence";
 import {
   GIVE_ONE_NAMED_MILLISECONDS,
   isAValence,
   keepLookingForAValence,
   lookForAValence,
-} from '@ValenceDesktop/main/lookForAValence';
-import { carryOldKeysOver } from '@ValenceClient/platform/carryOldKeysOver';
-import { thePreferenceFile } from '@ValenceDesktop/main/thePreferenceFile';
-import { showTheApplication } from '@ValenceDesktop/main/showTheApplication';
-import { claimTheScheme, serveTheApplication } from '@ValenceDesktop/main/serveTheApplication';
-import { carryTheSessionToTheSocket } from '@ValenceDesktop/main/carryTheSessionToTheSocket';
-import { answerAboutHeldFiles } from '@ValenceDesktop/main/answerAboutHeldFiles';
-import { answerAboutListeningFiles } from '@ValenceDesktop/main/answerAboutListeningFiles';
-import { answerAboutPasskeys } from '@ValenceDesktop/main/answerAboutPasskeys';
-import { theHeldFolder } from '@ValenceDesktop/main/theHeldFolder';
-import { theHeldIndex } from '@ValenceDesktop/main/theHeldIndex';
-import { theHeldLibrary } from '@ValenceDesktop/main/theHeldLibrary';
-import { theServerReach } from '@ValenceDesktop/main/theServerReach';
-import { forgetTheLastInstall } from '@ValenceDesktop/main/forgetTheLastInstall';
-import { followTheUpdates } from '@ValenceDesktop/main/followTheUpdates';
-import type { FollowedUpdates } from '@ValenceDesktop/main/followTheUpdates';
-import { theUpdateLog } from '@ValenceDesktop/main/theUpdateLog';
+} from "@ValenceDesktop/main/lookForAValence";
+import { carryOldKeysOver } from "@ValenceClient/platform/carryOldKeysOver";
+import { thePreferenceFile } from "@ValenceDesktop/main/thePreferenceFile";
+import { showTheApplication } from "@ValenceDesktop/main/showTheApplication";
+import { claimTheScheme, serveTheApplication } from "@ValenceDesktop/main/serveTheApplication";
+import { carryTheSessionToTheSocket } from "@ValenceDesktop/main/carryTheSessionToTheSocket";
+import { answerAboutHeldFiles } from "@ValenceDesktop/main/answerAboutHeldFiles";
+import { answerAboutListeningFiles } from "@ValenceDesktop/main/answerAboutListeningFiles";
+import { answerAboutPasskeys } from "@ValenceDesktop/main/answerAboutPasskeys";
+import { theHeldFolder } from "@ValenceDesktop/main/theHeldFolder";
+import { theHeldIndex } from "@ValenceDesktop/main/theHeldIndex";
+import { theHeldLibrary } from "@ValenceDesktop/main/theHeldLibrary";
+import { theServerReach } from "@ValenceDesktop/main/theServerReach";
+import { forgetTheLastInstall } from "@ValenceDesktop/main/forgetTheLastInstall";
+import { followTheUpdates } from "@ValenceDesktop/main/followTheUpdates";
+import type { FollowedUpdates } from "@ValenceDesktop/main/followTheUpdates";
+import { theUpdateLog } from "@ValenceDesktop/main/theUpdateLog";
 import {
   DOWNLOAD_THE_UPDATE,
   UPDATE_CHANGED,
   WHAT_UPDATE_IS_KNOWN,
-} from '@ValenceDesktop/main/updateChannels';
-import type { AskingTheServer } from '@ValenceDesktop/main/keepADownload';
+} from "@ValenceDesktop/main/updateChannels";
+import type { AskingTheServer } from "@ValenceDesktop/main/keepADownload";
 import {
   WHAT_THIS_COMPUTER_IS_CALLED,
   WHAT_VERSION_THIS_IS,
   IS_IT_A_DEV_BUILD,
-} from '@ValenceDesktop/main/aboutChannels';
-import { theComputersName } from '@ValenceDesktop/main/theComputersName';
-import { SET_UNREAD_BADGE } from '@ValenceDesktop/main/notificationChannels';
-import { SHOW_THE_WINDOW_CONTROLS } from '@ValenceDesktop/main/windowChannels';
-import { showTheWindowControls } from '@ValenceDesktop/main/showTheWindowControls';
-import { answerAboutTheScreen } from '@ValenceDesktop/main/answerAboutTheScreen';
-import { z } from 'zod';
-import { t } from '@ValenceI18n/t';
-import { readServerBrand } from '@ValenceClient/session/readServerBrand';
-import { pictureAsADataAddress } from '@ValenceDesktop/main/pictureAsADataAddress';
-import { backdropAddressOf } from '@ValenceClient/session/backdropAddressOf';
-import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
+} from "@ValenceDesktop/main/aboutChannels";
+import { theComputersName } from "@ValenceDesktop/main/theComputersName";
+import { SET_UNREAD_BADGE } from "@ValenceDesktop/main/notificationChannels";
+import { SHOW_THE_WINDOW_CONTROLS } from "@ValenceDesktop/main/windowChannels";
+import { showTheWindowControls } from "@ValenceDesktop/main/showTheWindowControls";
+import { answerAboutTheScreen } from "@ValenceDesktop/main/answerAboutTheScreen";
+import { z } from "zod";
+import { t } from "@ValenceI18n/t";
+import { readServerBrand } from "@ValenceClient/session/readServerBrand";
+import { pictureAsADataAddress } from "@ValenceDesktop/main/pictureAsADataAddress";
+import { backdropAddressOf } from "@ValenceClient/session/backdropAddressOf";
+import { PICTURE_LIMITS } from "@ValenceContracts/constants/PICTURE_LIMITS";
 
-const WHERE_IT_HAS_ALWAYS_BEEN = t('common.valence');
+const WHERE_IT_HAS_ALWAYS_BEEN = t("common.valence");
 
 const ASK_AGAIN_EVERY = 15_000;
 
@@ -113,7 +113,7 @@ const ASK_AGAIN_EVERY = 15_000;
  */
 const askValence: AskingTheServer = (where, how) => net.fetch(where, how);
 
-app.setName(t('common.valence'));
+app.setName(t("common.valence"));
 
 /**
  * Keeps this client's own files where they already are, under the application's first name.
@@ -126,7 +126,7 @@ app.setName(t('common.valence'));
  * that carries the old directory across, and is not this.
  */
 const keepThisClientsFilesWhereTheyAre = (): void => {
-  app.setPath('userData', join(app.getPath('appData'), WHERE_IT_HAS_ALWAYS_BEEN));
+  app.setPath("userData", join(app.getPath("appData"), WHERE_IT_HAS_ALWAYS_BEEN));
 };
 
 keepThisClientsFilesWhereTheyAre();
@@ -189,7 +189,7 @@ const offerFromTheNetwork = (nearby: NearbyValence[]): void => {
  * client is ready to ask. One that turns up late appears on the screen the moment it does.
  */
 const findAValence = async (): Promise<void> => {
-  if (theServerAddress() !== '') {
+  if (theServerAddress() !== "") {
     return;
   }
 
@@ -244,7 +244,7 @@ const start = async (): Promise<void> => {
   recordMemoryUse();
   carryWhatThisMachineRemembers();
 
-  const held = theHeldFolder(app.getPath('userData'));
+  const held = theHeldFolder(app.getPath("userData"));
 
   const reach = theServerReach({
     where: theServerAddress,
@@ -262,8 +262,8 @@ const start = async (): Promise<void> => {
 
   serveTheApplication(reach, held);
 
-  const log = theUpdateLog(app.getPath('userData'));
-  const installMark = theInstallMark(app.getPath('userData'));
+  const log = theUpdateLog(app.getPath("userData"));
+  const installMark = theInstallMark(app.getPath("userData"));
   const installed = installMark.take();
 
   if (installed !== null) {
@@ -277,7 +277,7 @@ const start = async (): Promise<void> => {
   carryTheSessionToTheSocket();
 
   answerAboutPreferences((key) => {
-    if (key === THE_SERVER_ADDRESS && theServerAddress() !== '') {
+    if (key === THE_SERVER_ADDRESS && theServerAddress() !== "") {
       reach.noteReached();
     }
 
@@ -286,7 +286,7 @@ const start = async (): Promise<void> => {
     }
   });
 
-  nativeTheme.on('updated', () => {
+  nativeTheme.on("updated", () => {
     showTheAppIcon(theWindow, thePreferenceFile().read(APP_ICON_KEY));
   });
 
@@ -317,7 +317,7 @@ const start = async (): Promise<void> => {
     }
   });
 
-  app.on('will-quit', () => {
+  app.on("will-quit", () => {
     reach.stop();
   });
 
@@ -334,14 +334,14 @@ const start = async (): Promise<void> => {
     onThisMachine: offerFromThisMachine,
   });
 
-  app.on('will-quit', stopListening);
+  app.on("will-quit", stopListening);
 
   ipcMain.handle(IS_THIS_A_VALENCE, async (_event, address: JsonValue) =>
-    typeof address === 'string' ? isAValence(address, GIVE_ONE_NAMED_MILLISECONDS) : false,
+    typeof address === "string" ? isAValence(address, GIVE_ONE_NAMED_MILLISECONDS) : false,
   );
 
   ipcMain.handle(WHAT_IS_IT_CALLED, async (_event, address: JsonValue) => {
-    if (typeof address !== 'string') {
+    if (typeof address !== "string") {
       return null;
     }
 
@@ -362,7 +362,7 @@ const start = async (): Promise<void> => {
   });
 
   ipcMain.handle(WHAT_IS_BEHIND_IT, async (_event, address: JsonValue) =>
-    typeof address === 'string'
+    typeof address === "string"
       ? pictureAsADataAddress(
           backdropAddressOf(address),
           PICTURE_LIMITS.splashscreen.mostBytes,
@@ -376,7 +376,7 @@ const start = async (): Promise<void> => {
 
     if (leaving !== null && theWindow !== null) {
       void theWindow.webContents.session
-        .clearStorageData({ origin: leaving.origin, storages: ['cookies'] })
+        .clearStorageData({ origin: leaving.origin, storages: ["cookies"] })
         .catch(() => undefined);
     }
 
@@ -404,7 +404,7 @@ const start = async (): Promise<void> => {
 
   if (app.isPackaged) {
     const write = (message?: string | Error): void => {
-      log(message instanceof Error ? message.message : (message ?? ''));
+      log(message instanceof Error ? message.message : (message ?? ""));
     };
 
     autoUpdater.autoDownload = false;
@@ -414,7 +414,7 @@ const start = async (): Promise<void> => {
     const testFeed = process.env.VALENCE_UPDATE_FEED_URL;
 
     if (testFeed !== undefined) {
-      autoUpdater.setFeedURL({ provider: 'generic', url: testFeed });
+      autoUpdater.setFeedURL({ provider: "generic", url: testFeed });
     }
 
     const forgetTheInstall = forgetTheLastInstall(systemUpdater);
@@ -435,13 +435,13 @@ const start = async (): Promise<void> => {
 
     updates = followed;
 
-    app.on('will-quit', () => {
+    app.on("will-quit", () => {
       followed.stop();
     });
   }
 
   ipcMain.on(WHAT_UPDATE_IS_KNOWN, (event) => {
-    event.returnValue = updates?.now() ?? { kind: 'none' };
+    event.returnValue = updates?.now() ?? { kind: "none" };
   });
 
   ipcMain.on(WHAT_VERSION_THIS_IS, (event) => {
@@ -468,7 +468,7 @@ const start = async (): Promise<void> => {
       z.number().int().nonnegative().catch(0).parse(count),
       z
         .string()
-        .startsWith('data:image/png;base64,')
+        .startsWith("data:image/png;base64,")
         .max(200_000)
         .nullable()
         .catch(null)
@@ -486,7 +486,7 @@ const start = async (): Promise<void> => {
     }
   });
 
-  const discord = tellDiscord(app.getPath('temp'), Date.now(), {
+  const discord = tellDiscord(app.getPath("temp"), Date.now(), {
     version: app.getVersion(),
     isADevBuild: isADevBuild(app.isPackaged, app.getVersion()),
   });
@@ -508,8 +508,8 @@ const start = async (): Promise<void> => {
       showTheWindowControls(window, areControlsShown, process.platform);
     };
 
-    window.on('leave-full-screen', showWhatWasAskedFor);
-    window.on('leave-html-full-screen', showWhatWasAskedFor);
+    window.on("leave-full-screen", showWhatWasAskedFor);
+    window.on("leave-html-full-screen", showWhatWasAskedFor);
 
     return window;
   };
@@ -518,7 +518,7 @@ const start = async (): Promise<void> => {
     discord.about(whatIsPlaying(JsonValueSchema.catch(null).parse(said)));
   });
 
-  app.on('will-quit', () => {
+  app.on("will-quit", () => {
     discord.close();
   });
 
@@ -532,7 +532,7 @@ const start = async (): Promise<void> => {
 
   tray = checkForUpdates === undefined ? null : theTray(checkForUpdates);
 
-  app.on('will-quit', () => {
+  app.on("will-quit", () => {
     tray?.destroy();
   });
 
@@ -543,7 +543,7 @@ const start = async (): Promise<void> => {
 
   await library.carryOnWhereItLeftOff();
 
-  app.on('activate', () => {
+  app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) {
       beginTheLaunchAgain();
       theWindow = openAWindow();
@@ -552,7 +552,7 @@ const start = async (): Promise<void> => {
     }
   });
 
-  app.on('second-instance', () => {
+  app.on("second-instance", () => {
     if (BrowserWindow.getAllWindows().length === 0) {
       beginTheLaunchAgain();
       theWindow = openAWindow();
@@ -566,8 +566,8 @@ const start = async (): Promise<void> => {
   });
 };
 
-app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') {
+app.on("window-all-closed", () => {
+  if (process.platform !== "darwin") {
     app.quit();
   }
 });

@@ -1,6 +1,6 @@
-import type { PluginEvent } from '@ValenceSDK/host/PluginDefinition';
+import type { PluginEvent } from "@ValenceSDK/host/PluginDefinition";
 
-type PlaybackMoment = 'playback.paused' | 'playback.resumed' | 'playback.progress';
+type PlaybackMoment = "playback.paused" | "playback.resumed" | "playback.progress";
 
 type Playing = {
   accountId: string | null;

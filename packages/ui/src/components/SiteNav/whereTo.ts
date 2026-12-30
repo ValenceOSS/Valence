@@ -1,6 +1,6 @@
-import { SITE_ADDRESSES } from '@ValenceCore/project/SITE_ADDRESSES';
-import type { ValenceSite } from '@ValenceCore/project/ValenceSite';
-import type { NavTarget } from '@ValenceUI/SiteNav.types';
+import { SITE_ADDRESSES } from "@ValenceCore/project/SITE_ADDRESSES";
+import type { ValenceSite } from "@ValenceCore/project/ValenceSite";
+import type { NavTarget } from "@ValenceUI/SiteNav.types";
 
 type Destination = { isOnSite: true; to: string } | { isOnSite: false; href: string };
 
@@ -13,7 +13,7 @@ type Destination = { isOnSite: true; to: string } | { isOnSite: false; href: str
  * @returns The path on this site, or the address to leave it for.
  */
 const whereTo = (target: NavTarget, here: ValenceSite): Destination => {
-  if ('href' in target) {
+  if ("href" in target) {
     return { isOnSite: false, href: target.href };
   }
 
@@ -23,7 +23,7 @@ const whereTo = (target: NavTarget, here: ValenceSite): Destination => {
 
   return {
     isOnSite: false,
-    href: `${SITE_ADDRESSES[target.site]}${target.path === '/' ? '' : target.path}`,
+    href: `${SITE_ADDRESSES[target.site]}${target.path === "/" ? "" : target.path}`,
   };
 };
 

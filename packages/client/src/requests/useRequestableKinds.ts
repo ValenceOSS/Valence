@@ -1,7 +1,7 @@
-import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * The kinds of title that can be asked for on this server: those a library of their kind takes

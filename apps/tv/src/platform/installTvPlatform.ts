@@ -1,19 +1,19 @@
-import { hintsAboutThisTv } from '@ValenceTv/platform/hintsAboutThisTv';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { noFilesAreKept } from '@ValenceClient/platform/noFilesAreKept';
-import { noListeningFilesAreKept } from '@ValenceClient/platform/noListeningFilesAreKept';
-import { describeThisTv } from '@ValenceTv/platform/describeThisTv';
-import { theTvsOwnName } from '@ValenceTv/platform/theTvsOwnName';
-import { pointFetchAtTheServer } from '@ValenceTv/platform/pointFetchAtTheServer';
-import { theTvsReach } from '@ValenceTv/platform/theTvsReach';
-import { theTvsSocket } from '@ValenceTv/platform/theTvsSocket';
-import { theTvsStore } from '@ValenceTv/platform/theTvsStore';
-import { thisTvsId } from '@ValenceTv/platform/thisTvsId';
-import { theServersOrigin } from '@ValenceTv/platform/theServersOrigin';
-import { theTvsMusicAudio } from '@ValenceTv/music/theTvsMusicAudio';
-import { theTvsPreviewAudio } from '@ValenceTv/music/theTvsPreviewAudio';
-import { theTvsListeningAudio } from '@ValenceTv/books/theTvsListeningAudio';
-import { t } from '@ValenceI18n/t';
+import { hintsAboutThisTv } from "@ValenceTv/platform/hintsAboutThisTv";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { noFilesAreKept } from "@ValenceClient/platform/noFilesAreKept";
+import { noListeningFilesAreKept } from "@ValenceClient/platform/noListeningFilesAreKept";
+import { describeThisTv } from "@ValenceTv/platform/describeThisTv";
+import { theTvsOwnName } from "@ValenceTv/platform/theTvsOwnName";
+import { pointFetchAtTheServer } from "@ValenceTv/platform/pointFetchAtTheServer";
+import { theTvsReach } from "@ValenceTv/platform/theTvsReach";
+import { theTvsSocket } from "@ValenceTv/platform/theTvsSocket";
+import { theTvsStore } from "@ValenceTv/platform/theTvsStore";
+import { thisTvsId } from "@ValenceTv/platform/thisTvsId";
+import { theServersOrigin } from "@ValenceTv/platform/theServersOrigin";
+import { theTvsMusicAudio } from "@ValenceTv/music/theTvsMusicAudio";
+import { theTvsPreviewAudio } from "@ValenceTv/music/theTvsPreviewAudio";
+import { theTvsListeningAudio } from "@ValenceTv/books/theTvsListeningAudio";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Tells the application it is running on a television, which is the first thing that has to happen.
@@ -33,7 +33,7 @@ const installTvPlatform = (): void => {
     describeThisClient: () => describeThisTv(theTvsOwnName()),
     describeThisDevice: () => hintsAboutThisTv(),
     thisClientId: thisTvsId,
-    thisClientKind: () => 'tv',
+    thisClientKind: () => "tv",
     canKeepFiles: () => false,
     held: noFilesAreKept(),
     listeningFiles: noListeningFilesAreKept(),
@@ -46,8 +46,8 @@ const installTvPlatform = (): void => {
     previewAudio: theTvsPreviewAudio,
     listeningAudio: theTvsListeningAudio,
     passkeys: () => ({
-      kind: 'none',
-      why: t('tv.platform.installTvPlatform.aTelevisionIsSignedInFrom'),
+      kind: "none",
+      why: t("tv.platform.installTvPlatform.aTelevisionIsSignedInFrom"),
     }),
   });
 };

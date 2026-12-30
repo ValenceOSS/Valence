@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
-import type { ArrImportApplied, ArrImportPlan } from '@ValenceContracts/schemas/ArrImport';
-import { createArrImportRoutes } from './createArrImportRoutes';
+import { describe, expect, it, vi } from "vitest";
+import type { ArrImportApplied, ArrImportPlan } from "@ValenceContracts/schemas/ArrImport";
+import { createArrImportRoutes } from "./createArrImportRoutes";
 
 const A_PLAN: ArrImportPlan = {
   sources: [],
@@ -25,7 +25,7 @@ const APPLIED: ArrImportApplied = {
   problems: [],
 };
 
-const ORDER = { sources: [{ kind: 'radarr', url: 'http://radarr:7878', apiKey: 'key' }] };
+const ORDER = { sources: [{ kind: "radarr", url: "http://radarr:7878", apiKey: "key" }] };
 
 /**
  * The routes over an import that answers with the plan and outcome above.
@@ -42,19 +42,19 @@ const aRouter = () => {
 /**
  * Posts a body to one of the routes.
  */
-const post = (routes: ReturnType<typeof aRouter>['routes'], path: string, body: object) =>
+const post = (routes: ReturnType<typeof aRouter>["routes"], path: string, body: object) =>
   routes.request(path, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
   });
 
-describe('createArrImportRoutes', () => {
-  it('plans and applies what it is asked to, with the defaults filled in', async () => {
+describe("createArrImportRoutes", () => {
+  it("plans and applies what it is asked to, with the defaults filled in", async () => {
     const { routes, imports } = aRouter();
 
-    expect(await (await post(routes, '/imports/arr/plan', ORDER)).json()).toEqual(A_PLAN);
-    expect(await (await post(routes, '/imports/arr/apply', ORDER)).json()).toEqual(APPLIED);
+    expect(await (await post(routes, "/imports/arr/plan", ORDER)).json()).toEqual(A_PLAN);
+    expect(await (await post(routes, "/imports/arr/apply", ORDER)).json()).toEqual(APPLIED);
     expect(imports.apply).toHaveBeenCalledWith({
       ...ORDER,
       pathMappings: [],
@@ -64,15 +64,15 @@ describe('createArrImportRoutes', () => {
     });
   });
 
-  it('refuses something that is not a setup to bring in', async () => {
+  it("refuses something that is not a setup to bring in", async () => {
     const { routes, imports } = aRouter();
-    const response = await post(routes, '/imports/arr/plan', { sources: [] });
+    const response = await post(routes, "/imports/arr/plan", { sources: [] });
 
     expect(response.status).toBe(400);
     expect(await response.json()).toMatchObject({
-      code: 'error.arrImport.thatIsNotASetupToBringIn',
+      code: "error.arrImport.thatIsNotASetupToBringIn",
     });
     expect(imports.plan).not.toHaveBeenCalled();
-    expect((await post(routes, '/imports/arr/apply', {})).status).toBe(400);
+    expect((await post(routes, "/imports/arr/apply", {})).status).toBe(400);
   });
 });

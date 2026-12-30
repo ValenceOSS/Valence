@@ -1,5 +1,5 @@
-import type { JobDefinition, JobTrigger } from '@ValenceClient/admin/fetchAdmin';
-import type { ProgressSummary } from '@ValenceScreens/components/AdminArea/components/JobRunner/summariseProgress';
+import type { JobDefinition, JobTrigger } from "@ValenceClient/admin/fetchAdmin";
+import type { ProgressSummary } from "@ValenceScreens/components/AdminArea/components/JobRunner/summariseProgress";
 
 type JobRunnerRowProps = {
   definition: JobDefinition;

@@ -1,11 +1,11 @@
-import type { BookDevices } from '@ValenceServer/books/createBookDevices';
-import type { MusicServices } from '@ValenceServer/music/MusicServices';
-import type { PlaybackService } from '@ValenceServer/playback/PlaybackService';
+import type { BookDevices } from "@ValenceServer/books/createBookDevices";
+import type { MusicServices } from "@ValenceServer/music/MusicServices";
+import type { PlaybackService } from "@ValenceServer/playback/PlaybackService";
 
 type Players = {
-  playback: Pick<PlaybackService, 'stop'>;
-  music?: { devices: Pick<MusicServices['devices'], 'order'> } | undefined;
-  bookDevices?: Pick<BookDevices, 'order'> | undefined;
+  playback: Pick<PlaybackService, "stop">;
+  music?: { devices: Pick<MusicServices["devices"], "order"> } | undefined;
+  bookDevices?: Pick<BookDevices, "order"> | undefined;
 };
 
 /**
@@ -23,8 +23,8 @@ const stopPlayingOn = async (
   transcoderSessionId: string | null,
 ): Promise<boolean> => {
   if (
-    music?.devices.order(clientId, { kind: 'stop' }) === true ||
-    bookDevices?.order(clientId, 'stop') === true
+    music?.devices.order(clientId, { kind: "stop" }) === true ||
+    bookDevices?.order(clientId, "stop") === true
   ) {
     return true;
   }

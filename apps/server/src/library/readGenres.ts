@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { z } from "zod";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const GenresSchema = z.array(z.string());
 

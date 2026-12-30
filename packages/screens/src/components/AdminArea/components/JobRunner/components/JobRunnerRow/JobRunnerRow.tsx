@@ -1,18 +1,18 @@
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { t } from '@ValenceI18n/t';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
 import {
   Calendar as CalendarIcon,
   Info as InfoIcon,
   Play as PlayFilledIcon,
   Stop as StopFilledIcon,
-} from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { describeTrigger } from '@ValenceClient/admin/describeTrigger';
-import { describeCountdown } from '@ValenceScreens/components/AdminArea/components/JobRunner/describeCountdown';
-import { ScanProgressBar } from '@ValenceScreens/components/AdminArea/components/ScanProgressBar/ScanProgressBar';
-import type { JobTrigger } from '@ValenceClient/admin/fetchAdmin';
-import type { JobRunnerRowProps } from './JobRunnerRow.types';
+} from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { describeTrigger } from "@ValenceClient/admin/describeTrigger";
+import { describeCountdown } from "@ValenceScreens/components/AdminArea/components/JobRunner/describeCountdown";
+import { ScanProgressBar } from "@ValenceScreens/components/AdminArea/components/ScanProgressBar/ScanProgressBar";
+import type { JobTrigger } from "@ValenceClient/admin/fetchAdmin";
+import type { JobRunnerRowProps } from "./JobRunnerRow.types";
 
 /**
  * Says when a job runs on its own in a few words: its first trigger, and how many more it has.
@@ -24,7 +24,7 @@ const describeSchedule = (triggers: JobTrigger[]): string => {
   const [first, ...rest] = triggers;
 
   if (first === undefined) {
-    return t('screens.jobRunner.jobRunnerRow.notScheduled');
+    return t("screens.jobRunner.jobRunnerRow.notScheduled");
   }
 
   const said = describeTrigger(first.trigger);
@@ -83,13 +83,13 @@ const JobRunnerRow = ({
 
       {summary === null ? (
         <span
-          className={cn('truncate text-xs text-muted', isCompact ? 'leading-5' : '')}
+          className={cn("truncate text-xs text-muted", isCompact ? "leading-5" : "")}
           title={translateMessage(definition.description)}
         >
           {translateMessage(definition.description)}
         </span>
       ) : (
-        <span className={cn('flex min-w-0 items-center gap-1', isCompact ? 'h-5' : '')}>
+        <span className={cn("flex min-w-0 items-center gap-1", isCompact ? "h-5" : "")}>
           <ScanProgressBar
             label={translateMessage(definition.label)}
             phase={summary.phase}
@@ -103,7 +103,7 @@ const JobRunnerRow = ({
             variant="ghost"
             size="xs"
             icon={InfoIcon}
-            label={t('screens.jobRunner.jobRunnerRow.whatLabelIsDoing', {
+            label={t("screens.jobRunner.jobRunnerRow.whatLabelIsDoing", {
               label: translateMessage(definition.label),
             })}
             onClick={() => {
@@ -121,8 +121,8 @@ const JobRunnerRow = ({
     <Button
       variant="secondary"
       size="xs"
-      className={isCompact ? 'min-w-0 justify-start' : 'w-full justify-start'}
-      aria-label={t('screens.jobRunner.jobRunnerRow.editTheScheduleForLabel', {
+      className={isCompact ? "min-w-0 justify-start" : "w-full justify-start"}
+      aria-label={t("screens.jobRunner.jobRunnerRow.editTheScheduleForLabel", {
         label: translateMessage(definition.label),
       })}
       onClick={() => {
@@ -131,14 +131,14 @@ const JobRunnerRow = ({
       icon={CalendarIcon}
     >
       <span
-        className={cn('truncate tabular-nums', triggers.length === 0 ? 'text-muted' : 'text-text')}
+        className={cn("truncate tabular-nums", triggers.length === 0 ? "text-muted" : "text-text")}
       >
         {describeSchedule(triggers)}
       </span>
     </Button>
   ) : (
     <span className="truncate px-2 text-xs text-muted">
-      {t('screens.jobRunner.jobRunnerRow.runByHandOnly')}
+      {t("screens.jobRunner.jobRunnerRow.runByHandOnly")}
     </span>
   );
 
@@ -146,7 +146,7 @@ const JobRunnerRow = ({
     <Button
       variant="secondary"
       size="xs"
-      aria-label={t('screens.jobRunner.jobRunnerRow.stopLabel', {
+      aria-label={t("screens.jobRunner.jobRunnerRow.stopLabel", {
         label: translateMessage(definition.label),
       })}
       disabled={summary.isStopping}
@@ -155,20 +155,20 @@ const JobRunnerRow = ({
       }}
       icon={StopFilledIcon}
     >
-      {summary.isStopping ? t('common.stopping2') : t('common.stop')}
+      {summary.isStopping ? t("common.stopping2") : t("common.stop")}
     </Button>
   ) : (
     <Button
       variant="secondary"
       size="xs"
-      aria-label={t('common.runLabel', { label: translateMessage(definition.label) })}
+      aria-label={t("common.runLabel", { label: translateMessage(definition.label) })}
       disabled={isRunBlocked}
       onClick={() => {
         onRun(definition);
       }}
       icon={PlayFilledIcon}
     >
-      {t('common.run')}
+      {t("common.run")}
     </Button>
   );
 
@@ -204,6 +204,6 @@ const JobRunnerRow = ({
   );
 };
 
-JobRunnerRow.displayName = 'JobRunnerRow';
+JobRunnerRow.displayName = "JobRunnerRow";
 
 export { JobRunnerRow };

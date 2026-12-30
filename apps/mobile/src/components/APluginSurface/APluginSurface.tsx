@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { ABlock } from '@ValenceMobile/components/APluginSurface/components/ABlock/ABlock';
-import { ACardedBlock } from '@ValenceMobile/components/APluginSurface/components/ACardedBlock/ACardedBlock';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { surfaceCardsOf } from '@ValenceMobile/plugins/surfaceCardsOf';
-import { usePluginFields } from '@ValenceClient/plugins/usePluginFields';
-import type { SurfaceAction } from '@ValenceSDK/surface/SurfaceActionSchema';
-import type { APluginSurfaceProps } from './APluginSurface.types';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { ABlock } from "@ValenceMobile/components/APluginSurface/components/ABlock/ABlock";
+import { ACardedBlock } from "@ValenceMobile/components/APluginSurface/components/ACardedBlock/ACardedBlock";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { surfaceCardsOf } from "@ValenceMobile/plugins/surfaceCardsOf";
+import { usePluginFields } from "@ValenceClient/plugins/usePluginFields";
+import type { SurfaceAction } from "@ValenceSDK/surface/SurfaceActionSchema";
+import type { APluginSurfaceProps } from "./APluginSurface.types";
 
 const styles = StyleSheet.create({
   surface: { gap: 14 },
@@ -56,10 +56,10 @@ const APluginSurface = ({
         {surfaceCardsOf(
           surface.title === undefined
             ? surface.blocks
-            : [{ type: 'heading', text: surface.title }, ...surface.blocks],
+            : [{ type: "heading", text: surface.title }, ...surface.blocks],
         ).map((part, at) =>
-          part.kind === 'loose' ? (
-            part.block.type === 'text' ? (
+          part.kind === "loose" ? (
+            part.block.type === "text" ? (
               <Words key={at} tone="muted">
                 {part.block.text}
               </Words>
@@ -99,6 +99,6 @@ const APluginSurface = ({
   );
 };
 
-APluginSurface.displayName = 'APluginSurface';
+APluginSurface.displayName = "APluginSurface";
 
 export { APluginSurface };

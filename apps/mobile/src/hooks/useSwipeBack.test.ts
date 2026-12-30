@@ -1,5 +1,5 @@
-import { renderHook, waitFor } from '@testing-library/react-native';
-import { useSwipeBack } from './useSwipeBack';
+import { renderHook, waitFor } from "@testing-library/react-native";
+import { useSwipeBack } from "./useSwipeBack";
 
 type ATouch = { x: number; y: number };
 
@@ -23,7 +23,7 @@ const mockActivate = jest.fn();
 
 const mockFail = jest.fn();
 
-jest.mock('react-native-gesture-handler', () => ({
+jest.mock("react-native-gesture-handler", () => ({
   GestureStateManager: {
     activate: (handlerTag: number) => {
       mockActivate(handlerTag);
@@ -50,7 +50,7 @@ const LET_GO: AGestureEvent = { translationX: 0, velocityX: 0, canceled: false }
  */
 const theSwipe = (): ARecordedSwipe => {
   if (mockSwipe === null) {
-    throw new Error('No swipe was set up.');
+    throw new Error("No swipe was set up.");
   }
 
   return mockSwipe;
@@ -73,8 +73,8 @@ beforeEach(() => {
   mockFail.mockClear();
 });
 
-describe('useSwipeBack', () => {
-  it('takes a swipe to the right that starts at the left edge', async () => {
+describe("useSwipeBack", () => {
+  it("takes a swipe to the right that starts at the left edge", async () => {
     await renderHook(() => useSwipeBack(true, WIDE, jest.fn()));
 
     drag({ x: 10, y: 300 }, { x: 30, y: 302 });
@@ -82,7 +82,7 @@ describe('useSwipeBack', () => {
     expect(mockActivate).toHaveBeenCalledWith(1);
   });
 
-  it('leaves a swipe that starts away from the left edge to what is under it', async () => {
+  it("leaves a swipe that starts away from the left edge to what is under it", async () => {
     await renderHook(() => useSwipeBack(true, WIDE, jest.fn()));
 
     drag({ x: 120, y: 300 }, { x: 200, y: 302 });
@@ -91,7 +91,7 @@ describe('useSwipeBack', () => {
     expect(mockActivate).not.toHaveBeenCalled();
   });
 
-  it('leaves a swipe that goes more up or down than across', async () => {
+  it("leaves a swipe that goes more up or down than across", async () => {
     await renderHook(() => useSwipeBack(true, WIDE, jest.fn()));
 
     drag({ x: 10, y: 300 }, { x: 22, y: 340 });
@@ -99,7 +99,7 @@ describe('useSwipeBack', () => {
     expect(mockActivate).not.toHaveBeenCalled();
   });
 
-  it('goes from where the first finger went down, whatever lands after it', async () => {
+  it("goes from where the first finger went down, whatever lands after it", async () => {
     await renderHook(() => useSwipeBack(true, WIDE, jest.fn()));
 
     const first = { x: 10, y: 300 };
@@ -117,7 +117,7 @@ describe('useSwipeBack', () => {
     expect(mockActivate).toHaveBeenCalledWith(1);
   });
 
-  it('takes no swipe where there is nowhere to go back to', async () => {
+  it("takes no swipe where there is nowhere to go back to", async () => {
     await renderHook(() => useSwipeBack(false, WIDE, jest.fn()));
 
     drag({ x: 10, y: 300 }, { x: 30, y: 302 });
@@ -125,7 +125,7 @@ describe('useSwipeBack', () => {
     expect(mockFail).toHaveBeenCalledWith(1);
   });
 
-  it('follows the finger, never to the left of where it started', async () => {
+  it("follows the finger, never to the left of where it started", async () => {
     const { result } = await renderHook(() => useSwipeBack(true, WIDE, jest.fn()));
 
     theSwipe().onUpdate({ ...LET_GO, translationX: 120 });
@@ -137,7 +137,7 @@ describe('useSwipeBack', () => {
     expect(result.current.pulled.get()).toBe(0);
   });
 
-  it('goes back once pulled far enough, carrying on off as it does', async () => {
+  it("goes back once pulled far enough, carrying on off as it does", async () => {
     const onBack = jest.fn();
     const { result } = await renderHook(() => useSwipeBack(true, WIDE, onBack));
 
@@ -152,7 +152,7 @@ describe('useSwipeBack', () => {
     });
   });
 
-  it('goes back when flicked, however short the way', async () => {
+  it("goes back when flicked, however short the way", async () => {
     const onBack = jest.fn();
 
     await renderHook(() => useSwipeBack(true, WIDE, onBack));
@@ -165,7 +165,7 @@ describe('useSwipeBack', () => {
     });
   });
 
-  it('springs home when let go before it has gone far enough', async () => {
+  it("springs home when let go before it has gone far enough", async () => {
     const onBack = jest.fn();
     const { result } = await renderHook(() => useSwipeBack(true, WIDE, onBack));
 
@@ -178,7 +178,7 @@ describe('useSwipeBack', () => {
     expect(onBack).not.toHaveBeenCalled();
   });
 
-  it('springs home when the swipe is taken over by something else', async () => {
+  it("springs home when the swipe is taken over by something else", async () => {
     const onBack = jest.fn();
 
     await renderHook(() => useSwipeBack(true, WIDE, onBack));
@@ -189,7 +189,7 @@ describe('useSwipeBack', () => {
     expect(onBack).not.toHaveBeenCalled();
   });
 
-  it('does not go back once something else has gone back first', async () => {
+  it("does not go back once something else has gone back first", async () => {
     const onBack = jest.fn();
     const { result, rerender } = await renderHook(
       ({ isOn }: { isOn: boolean }) => useSwipeBack(isOn, WIDE, onBack),

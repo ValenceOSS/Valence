@@ -1,14 +1,14 @@
-import { useNavigate } from '@tanstack/react-router';
-import { LibraryBrowser } from '@ValenceScreens/components/LibraryBrowser/LibraryBrowser';
-import { showIdOf } from '@ValenceClient/library/showIdOf';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { useShell } from '@ValenceClient/shell/useShell';
-import { setHomeLights } from '@ValenceScreens/library/homeLights';
-import { useFavourites } from '@ValenceClient/library/useFavourites';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { useHidden } from '@ValenceClient/library/useHidden';
-import { ConfirmHiding } from '@ValenceScreens/components/ConfirmHiding/ConfirmHiding';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { useNavigate } from "@tanstack/react-router";
+import { LibraryBrowser } from "@ValenceScreens/components/LibraryBrowser/LibraryBrowser";
+import { showIdOf } from "@ValenceClient/library/showIdOf";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { useShell } from "@ValenceClient/shell/useShell";
+import { setHomeLights } from "@ValenceScreens/library/homeLights";
+import { useFavourites } from "@ValenceClient/library/useFavourites";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { useHidden } from "@ValenceClient/library/useHidden";
+import { ConfirmHiding } from "@ValenceScreens/components/ConfirmHiding/ConfirmHiding";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
 
 /**
  * The front of the server: a hero drawn from every library, and the rows of everything to watch.
@@ -31,7 +31,7 @@ const HomePage = () => {
         {...(mayAdminister
           ? {
               onAddLibrary: () => {
-                void navigate({ to: '/admin/$panel', params: { panel: 'libraries' } });
+                void navigate({ to: "/admin/$panel", params: { panel: "libraries" } });
               },
             }
           : {})}
@@ -68,6 +68,6 @@ const HomePage = () => {
   );
 };
 
-HomePage.displayName = 'HomePage';
+HomePage.displayName = "HomePage";
 
 export { HomePage };

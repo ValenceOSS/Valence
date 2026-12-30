@@ -1,18 +1,18 @@
-import { Check, ChevronLeft, ChevronRight } from '@keyline-icons/react-native/fill';
-import { memo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { SIDE_PANEL } from '@ValenceMobile/components/ASidePanel/SIDE_PANEL';
-import { ASidePanel } from '@ValenceMobile/components/ASidePanel/ASidePanel';
-import { APlayerPanel } from '@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import type { ASetOfChoices, TheChoicesProps } from './TheChoices.types';
-import { t } from '@ValenceI18n/t';
+import { Check, ChevronLeft, ChevronRight } from "@keyline-icons/react-native/fill";
+import { memo, useState } from "react";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { SIDE_PANEL } from "@ValenceMobile/components/ASidePanel/SIDE_PANEL";
+import { ASidePanel } from "@ValenceMobile/components/ASidePanel/ASidePanel";
+import { APlayerPanel } from "@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import type { ASetOfChoices, TheChoicesProps } from "./TheChoices.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   ...SIDE_PANEL.styles,
-  back: { alignItems: 'center', flexDirection: 'row', gap: 4, paddingBottom: 8 },
+  back: { alignItems: "center", flexDirection: "row", gap: 4, paddingBottom: 8 },
   cardList: { paddingTop: 10 },
   menu: { gap: 2 },
   menuLabel: { flex: 1, gap: 2 },
@@ -80,14 +80,14 @@ const TheChoicesPanel = ({ sets, onClose, isACard = false }: TheChoicesProps) =>
         {only !== undefined ? null : (
           <Button
             tone="bare"
-            label={t('common.back')}
+            label={t("common.back")}
             onPress={() => {
               setOpen(null);
             }}
           >
             <View style={styles.back}>
               <Icon of={ChevronLeft} size={18} colour={SIDE_PANEL.colours.quiet} />
-              <Text style={styles.detail}>{t('common.settings')}</Text>
+              <Text style={styles.detail}>{t("common.settings")}</Text>
             </View>
           </Button>
         )}
@@ -111,7 +111,7 @@ const TheChoicesPanel = ({ sets, onClose, isACard = false }: TheChoicesProps) =>
                   {set.heading}
                 </Text>
                 <Text style={styles.now} numberOfLines={1}>
-                  {set.choices.find((choice) => choice.id === set.chosen)?.label ?? ''}
+                  {set.choices.find((choice) => choice.id === set.chosen)?.label ?? ""}
                 </Text>
               </View>
               <Icon of={ChevronRight} size={18} colour={SIDE_PANEL.colours.quiet} />
@@ -124,11 +124,11 @@ const TheChoicesPanel = ({ sets, onClose, isACard = false }: TheChoicesProps) =>
   if (isACard) {
     return (
       <APlayerPanel
-        label={t('phone.watching.theChoices.closeTheSettings')}
+        label={t("phone.watching.theChoices.closeTheSettings")}
         onClose={onClose}
         isACard
       >
-        <Text style={PLAYER_LOOK.styles.heading}>{shown?.heading ?? t('common.settings')}</Text>
+        <Text style={PLAYER_LOOK.styles.heading}>{shown?.heading ?? t("common.settings")}</Text>
         <ScrollView contentContainerStyle={styles.cardList} showsVerticalScrollIndicator={false}>
           {body}
         </ScrollView>
@@ -138,8 +138,8 @@ const TheChoicesPanel = ({ sets, onClose, isACard = false }: TheChoicesProps) =>
 
   return (
     <ASidePanel
-      title={shown?.heading ?? t('common.settings')}
-      closeLabel={t('phone.watching.theChoices.closeTheSettings')}
+      title={shown?.heading ?? t("common.settings")}
+      closeLabel={t("phone.watching.theChoices.closeTheSettings")}
       onClose={onClose}
     >
       {body}
@@ -149,6 +149,6 @@ const TheChoicesPanel = ({ sets, onClose, isACard = false }: TheChoicesProps) =>
 
 const TheChoices = memo(TheChoicesPanel);
 
-TheChoices.displayName = 'TheChoices';
+TheChoices.displayName = "TheChoices";
 
 export { TheChoices };

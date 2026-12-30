@@ -1,4 +1,4 @@
-import type { TroubleReason } from './SourceTrouble';
+import type { TroubleReason } from "./SourceTrouble";
 
 /**
  * Says what went wrong when a site answered with something other than what was asked for, or
@@ -9,18 +9,18 @@ import type { TroubleReason } from './SourceTrouble';
  */
 const troubleFromStatus = (status: number): TroubleReason | null => {
   if (status === 429) {
-    return 'rateLimited';
+    return "rateLimited";
   }
 
   if (status === 401) {
-    return 'keyRefused';
+    return "keyRefused";
   }
 
   if (status === 403) {
-    return 'refused';
+    return "refused";
   }
 
-  return status >= 500 ? 'faulty' : null;
+  return status >= 500 ? "faulty" : null;
 };
 
 export { troubleFromStatus };

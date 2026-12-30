@@ -1,4 +1,4 @@
-import { STREAMED_PREFIX } from './STREAMED_PREFIX';
+import { STREAMED_PREFIX } from "./STREAMED_PREFIX";
 
 /**
  * The path a streamed film is kept under in place of a file: the same for a film whichever source

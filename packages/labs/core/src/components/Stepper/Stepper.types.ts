@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type StepperStep = {
   value: string;
@@ -10,7 +10,7 @@ type StepperProps = {
   label: string;
   steps: readonly StepperStep[];
   current: string;
-  shape?: 'fits' | 'list' | 'bar' | undefined;
+  shape?: "fits" | "list" | "bar" | undefined;
   stepText?: ((number: number, total: number) => string) | undefined;
   doneText?: string | undefined;
   className?: string | undefined;

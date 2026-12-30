@@ -1,11 +1,11 @@
-import type { ComponentProps, ReactNode } from 'react';
-import type { Input as BaseInput } from '@base-ui/react/input';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { ComponentProps, ReactNode } from "react";
+import type { Input as BaseInput } from "@base-ui/react/input";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type InputLook = {
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | undefined;
-  shape?: 'rounded' | 'pill' | undefined;
-  look?: 'box' | 'bare' | 'inset' | undefined;
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  shape?: "rounded" | "pill" | undefined;
+  look?: "box" | "bare" | "inset" | undefined;
   shadow?: boolean | undefined;
   allow?: RegExp | undefined;
   fit?: boolean | undefined;
@@ -17,6 +17,6 @@ type InputLook = {
 };
 
 type InputProps = InputLook &
-  Omit<ComponentProps<typeof BaseInput>, 'size' | 'className' | 'render'>;
+  Omit<ComponentProps<typeof BaseInput>, "size" | "className" | "render">;
 
 export type { InputLook, InputProps };

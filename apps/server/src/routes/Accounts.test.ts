@@ -1,28 +1,28 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from "vitest";
 import type {
   AccountWithoutPasswordOutcome,
   AccountWithoutPasswordRequest,
-} from '@ValenceServer/accounts/createAccountWithoutPassword';
-import type { SetupLinkService } from '@ValenceServer/accounts/setupLinks/SetupLinkService';
-import { z } from 'zod';
-import { createApp } from '@ValenceServer/App';
-import type { CreateAppOptions } from '@ValenceServer/api/CreateAppOptions';
-import { createMemoryAuth } from '@ValenceServer/auth/createMemoryAuth';
-import { signUpForTest, makeAdministrator, TEST_ORIGIN } from '@ValenceServer/auth/signUpForTest';
-import { createMemoryPermissionService } from '@ValenceServer/auth/createMemoryPermissionService';
-import { createMemoryProfileService } from '@ValenceServer/profiles/createMemoryProfileService';
-import { createMemoryLibraryService } from '@ValenceServer/library/createMemoryLibraryService';
-import { createMemoryPlaybackService } from '@ValenceServer/playback/createMemoryPlaybackService';
-import { createMemoryWatchProgressService } from '@ValenceServer/progress/createMemoryWatchProgressService';
-import { createMemoryFavouriteService } from '@ValenceServer/favourites/createMemoryFavouriteService';
-import { createMemoryRatingService } from '@ValenceServer/ratings/createMemoryRatingService';
-import { createMemorySegmentService } from '@ValenceServer/segments/createMemorySegmentService';
-import { createMemorySubtitleService } from '@ValenceServer/subtitles/createMemorySubtitleService';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
+} from "@ValenceServer/accounts/createAccountWithoutPassword";
+import type { SetupLinkService } from "@ValenceServer/accounts/setupLinks/SetupLinkService";
+import { z } from "zod";
+import { createApp } from "@ValenceServer/App";
+import type { CreateAppOptions } from "@ValenceServer/api/CreateAppOptions";
+import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
+import { signUpForTest, makeAdministrator, TEST_ORIGIN } from "@ValenceServer/auth/signUpForTest";
+import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryPermissionService";
+import { createMemoryProfileService } from "@ValenceServer/profiles/createMemoryProfileService";
+import { createMemoryLibraryService } from "@ValenceServer/library/createMemoryLibraryService";
+import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
+import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
+import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
+import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
+import { createMemorySegmentService } from "@ValenceServer/segments/createMemorySegmentService";
+import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
 
-const OTHER = 'usr_other';
+const OTHER = "usr_other";
 
-const NEW = 'usr_new';
+const NEW = "usr_new";
 
 const AccountsSchema = z.object({
   accounts: z.array(
@@ -38,7 +38,7 @@ const AccountsSchema = z.object({
   ),
 });
 
-type ListedAccount = Awaited<ReturnType<NonNullable<CreateAppOptions['listUsers']>>>[number];
+type ListedAccount = Awaited<ReturnType<NonNullable<CreateAppOptions["listUsers"]>>>[number];
 
 const OutOfReachSchema = z.object({ outOfReach: z.array(z.string()) });
 
@@ -50,37 +50,37 @@ const build = () => {
     vi.fn<(request: AccountWithoutPasswordRequest) => Promise<AccountWithoutPasswordOutcome>>();
   const resetAccountPassword = vi.fn<(userId: string, password: string) => Promise<boolean>>();
   const setupLinks = {
-    issue: vi.fn<SetupLinkService['issue']>(),
-    linkFor: vi.fn<SetupLinkService['linkFor']>(),
-    stateOf: vi.fn<SetupLinkService['stateOf']>(),
-    isAwaitingFirstUse: vi.fn<SetupLinkService['isAwaitingFirstUse']>(),
-    statesOf: vi.fn<SetupLinkService['statesOf']>(),
-    revoke: vi.fn<SetupLinkService['revoke']>(),
-    inspect: vi.fn<SetupLinkService['inspect']>(),
-    redeem: vi.fn<SetupLinkService['redeem']>(),
+    issue: vi.fn<SetupLinkService["issue"]>(),
+    linkFor: vi.fn<SetupLinkService["linkFor"]>(),
+    stateOf: vi.fn<SetupLinkService["stateOf"]>(),
+    isAwaitingFirstUse: vi.fn<SetupLinkService["isAwaitingFirstUse"]>(),
+    statesOf: vi.fn<SetupLinkService["statesOf"]>(),
+    revoke: vi.fn<SetupLinkService["revoke"]>(),
+    inspect: vi.fn<SetupLinkService["inspect"]>(),
+    redeem: vi.fn<SetupLinkService["redeem"]>(),
   } satisfies SetupLinkService;
   const editAccount =
     vi.fn<
       (
         userId: string,
         changes: { name?: string; email?: string | null; username?: string },
-      ) => Promise<'changed' | 'missing' | 'taken' | 'usernameTaken'>
+      ) => Promise<"changed" | "missing" | "taken" | "usernameTaken">
     >();
   const unbanAccount = vi.fn<(userId: string) => Promise<boolean>>();
   const removeAccount = vi.fn<(userId: string) => Promise<boolean>>();
 
   banAccount.mockResolvedValue(true);
-  createAccountWithoutPassword.mockResolvedValue({ kind: 'created', userId: NEW });
+  createAccountWithoutPassword.mockResolvedValue({ kind: "created", userId: NEW });
   resetAccountPassword.mockResolvedValue(true);
   setupLinks.issue.mockResolvedValue({
-    url: 'http://localhost:8420/welcome/a-token',
-    token: 'a-token',
+    url: "http://localhost:8420/welcome/a-token",
+    token: "a-token",
     expiresAt: new Date(Date.UTC(2026, 9, 9)),
   });
   setupLinks.statesOf.mockResolvedValue(
-    new Map([[NEW, { state: 'waiting', expiresAt: new Date(Date.UTC(2026, 9, 9)) }]]),
+    new Map([[NEW, { state: "waiting", expiresAt: new Date(Date.UTC(2026, 9, 9)) }]]),
   );
-  editAccount.mockResolvedValue('changed');
+  editAccount.mockResolvedValue("changed");
   unbanAccount.mockResolvedValue(true);
   removeAccount.mockResolvedValue(true);
 
@@ -88,26 +88,26 @@ const build = () => {
 
   listUsers.mockResolvedValue([
     {
-      id: 'usr_1',
-      name: 'Dan',
-      email: 'dan@valence.local',
-      role: 'admin',
-      createdAt: '2026-01-01T00:00:00.000Z',
+      id: "usr_1",
+      name: "Dan",
+      email: "dan@valence.local",
+      role: "admin",
+      createdAt: "2026-01-01T00:00:00.000Z",
     },
     {
       id: OTHER,
-      name: 'Sam',
-      email: 'sam@valence.local',
+      name: "Sam",
+      email: "sam@valence.local",
       role: null,
-      createdAt: '2026-01-01T00:00:00.000Z',
+      createdAt: "2026-01-01T00:00:00.000Z",
     },
     {
       id: NEW,
-      name: 'Alex',
+      name: "Alex",
       email: `${NEW}@no-email.invalid`,
-      username: 'alex',
+      username: "alex",
       role: null,
-      createdAt: '2026-01-01T00:00:00.000Z',
+      createdAt: "2026-01-01T00:00:00.000Z",
       canSignIn: false,
     },
   ]);
@@ -164,46 +164,46 @@ const signedInWith = async (granted: readonly Permission[], position = 200) => {
   const cookie = await signUpForTest(context.app, context.auth);
   const account = context.store.user[0];
 
-  if (granted.includes('administrator')) {
-    await makeAdministrator(context.permissions, account?.id ?? '');
+  if (granted.includes("administrator")) {
+    await makeAdministrator(context.permissions, account?.id ?? "");
   } else {
     const role = await context.permissions.createRole({
-      name: 'Purpose-made',
+      name: "Purpose-made",
       position,
       color: null,
       permissions: [...granted],
     });
 
-    await context.permissions.assignRole(account?.id ?? '', role.id);
+    await context.permissions.assignRole(account?.id ?? "", role.id);
   }
 
-  const request = (path: string, method = 'GET', body?: object) =>
+  const request = (path: string, method = "GET", body?: object) =>
     context.app.request(`${TEST_ORIGIN}${path}`, {
       method,
       headers: {
         cookie,
         origin: TEST_ORIGIN,
-        ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+        ...(body === undefined ? {} : { "content-type": "application/json" }),
       },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
 
-  return { ...context, request, actorId: account?.id ?? '' };
+  return { ...context, request, actorId: account?.id ?? "" };
 };
 
-describe('account administration', () => {
-  describe('better-auth’s own admin endpoints', () => {
-    it('are closed, so there is one answer to what an account may do', async () => {
+describe("account administration", () => {
+  describe("better-auth’s own admin endpoints", () => {
+    it("are closed, so there is one answer to what an account may do", async () => {
       const { app } = build();
 
       for (const path of [
-        '/api/auth/admin/list-users',
-        '/api/auth/admin/set-role',
-        '/api/auth/admin/ban-user',
-        '/api/auth/admin/remove-user',
+        "/api/auth/admin/list-users",
+        "/api/auth/admin/set-role",
+        "/api/auth/admin/ban-user",
+        "/api/auth/admin/remove-user",
       ]) {
         const response = await app.request(`${TEST_ORIGIN}${path}`, {
-          method: 'POST',
+          method: "POST",
           headers: { origin: TEST_ORIGIN },
         });
 
@@ -211,23 +211,23 @@ describe('account administration', () => {
       }
     });
 
-    it('are closed even to an administrator, since Valence serves them itself', async () => {
-      const context = await signedInWith(['administrator']);
+    it("are closed even to an administrator, since Valence serves them itself", async () => {
+      const context = await signedInWith(["administrator"]);
 
-      expect((await context.request('/api/auth/admin/list-users', 'POST')).status).toBe(404);
+      expect((await context.request("/api/auth/admin/list-users", "POST")).status).toBe(404);
     });
 
-    it('says where the operations moved to', async () => {
+    it("says where the operations moved to", async () => {
       const { app } = build();
       const response = await app.request(`${TEST_ORIGIN}/api/auth/admin/list-users`, {
-        method: 'POST',
+        method: "POST",
         headers: { origin: TEST_ORIGIN },
       });
 
-      expect(await response.text()).toContain('/api/admin/accounts');
+      expect(await response.text()).toContain("/api/admin/accounts");
     });
 
-    it('leaves the rest of better-auth alone', async () => {
+    it("leaves the rest of better-auth alone", async () => {
       const { app } = build();
       const response = await app.request(`${TEST_ORIGIN}/api/auth/get-session`, {
         headers: { origin: TEST_ORIGIN },
@@ -237,105 +237,105 @@ describe('account administration', () => {
     });
   });
 
-  describe('listing', () => {
-    it('refuses somebody without account.manage', async () => {
-      const context = await signedInWith(['account.invite']);
+  describe("listing", () => {
+    it("refuses somebody without account.manage", async () => {
+      const context = await signedInWith(["account.invite"]);
 
-      expect((await context.request('/api/admin/accounts')).status).toBe(403);
+      expect((await context.request("/api/admin/accounts")).status).toBe(403);
     });
 
-    it('reports each account with what it holds', async () => {
-      const context = await signedInWith(['administrator']);
-      const response = await context.request('/api/admin/accounts');
+    it("reports each account with what it holds", async () => {
+      const context = await signedInWith(["administrator"]);
+      const response = await context.request("/api/admin/accounts");
       const body = AccountsSchema.parse(await response.json());
 
       expect(response.status).toBe(200);
-      expect(body.accounts.map((account) => account.email)).toContain('sam@valence.local');
+      expect(body.accounts.map((account) => account.email)).toContain("sam@valence.local");
       expect(body.accounts.every((account) => account.isBanned === false)).toBe(true);
     });
 
-    it('carries the profile each account made, so the list can show its photo', async () => {
-      const context = await signedInWith(['administrator']);
+    it("carries the profile each account made, so the list can show its photo", async () => {
+      const context = await signedInWith(["administrator"]);
 
-      await context.profiles.create(OTHER, { name: 'Sam', colour: '#e8503a' });
+      await context.profiles.create(OTHER, { name: "Sam", colour: "#e8503a" });
 
       const body = AccountsSchema.parse(
-        await (await context.request('/api/admin/accounts')).json(),
+        await (await context.request("/api/admin/accounts")).json(),
       );
 
-      expect(body.accounts.find((account) => account.id === OTHER)?.profile?.name).toBe('Sam');
+      expect(body.accounts.find((account) => account.id === OTHER)?.profile?.name).toBe("Sam");
     });
 
-    it('says who is an administrator by what they resolve to, not by a column', async () => {
-      const context = await signedInWith(['administrator']);
+    it("says who is an administrator by what they resolve to, not by a column", async () => {
+      const context = await signedInWith(["administrator"]);
 
       await context.permissions.assignRole(
         OTHER,
-        (await context.permissions.listRoles()).find((role) => role.name === 'Administrator')?.id ??
-          '',
+        (await context.permissions.listRoles()).find((role) => role.name === "Administrator")?.id ??
+          "",
       );
 
       const body = AccountsSchema.parse(
-        await (await context.request('/api/admin/accounts')).json(),
+        await (await context.request("/api/admin/accounts")).json(),
       );
 
       expect(body.accounts.find((account) => account.id === OTHER)?.isAdministrator).toBe(true);
     });
 
-    it('names the roles each account holds, so a list can show a change', async () => {
-      const context = await signedInWith(['administrator']);
+    it("names the roles each account holds, so a list can show a change", async () => {
+      const context = await signedInWith(["administrator"]);
       const manager = (await context.permissions.listRoles()).find(
-        (role) => role.name === 'Manager',
+        (role) => role.name === "Manager",
       );
 
-      await context.permissions.assignRole(OTHER, manager?.id ?? '');
+      await context.permissions.assignRole(OTHER, manager?.id ?? "");
 
       const body = AccountsSchema.parse(
-        await (await context.request('/api/admin/accounts')).json(),
+        await (await context.request("/api/admin/accounts")).json(),
       );
 
-      expect(body.accounts.find((account) => account.id === OTHER)?.roles).toEqual(['Manager']);
+      expect(body.accounts.find((account) => account.id === OTHER)?.roles).toEqual(["Manager"]);
     });
 
-    it('answers an empty list for somebody holding none', async () => {
-      const context = await signedInWith(['administrator']);
+    it("answers an empty list for somebody holding none", async () => {
+      const context = await signedInWith(["administrator"]);
       const body = AccountsSchema.parse(
-        await (await context.request('/api/admin/accounts')).json(),
+        await (await context.request("/api/admin/accounts")).json(),
       );
 
       expect(body.accounts.find((account) => account.id === OTHER)?.roles).toEqual([]);
     });
 
-    it('answers a null rank for somebody holding no role', async () => {
-      const context = await signedInWith(['administrator']);
+    it("answers a null rank for somebody holding no role", async () => {
+      const context = await signedInWith(["administrator"]);
       const body = AccountsSchema.parse(
-        await (await context.request('/api/admin/accounts')).json(),
+        await (await context.request("/api/admin/accounts")).json(),
       );
 
       expect(body.accounts.find((account) => account.id === OTHER)?.position).toBeNull();
     });
   });
 
-  describe('saying which accounts are out of reach', () => {
-    it('names the owner and anybody at or above the actor, and nobody below', async () => {
-      const context = await signedInWith(['account.manage'], 100);
+  describe("saying which accounts are out of reach", () => {
+    it("names the owner and anybody at or above the actor, and nobody below", async () => {
+      const context = await signedInWith(["account.manage"], 100);
       const level = await context.permissions.createRole({
-        name: 'Level',
+        name: "Level",
         position: 100,
         color: null,
         permissions: [],
       });
 
       await context.permissions.assignRole(OTHER, level.id);
-      await context.settings.write({ ownerAccountId: 'usr_1' });
+      await context.settings.write({ ownerAccountId: "usr_1" });
 
-      const response = await context.request('/api/admin/accounts');
+      const response = await context.request("/api/admin/accounts");
 
-      expect(OutOfReachSchema.parse(await response.json()).outOfReach).toEqual(['usr_1', OTHER]);
+      expect(OutOfReachSchema.parse(await response.json()).outOfReach).toEqual(["usr_1", OTHER]);
     });
 
-    it('names only their own account to the owner, however senior the rest are', async () => {
-      const context = await signedInWith(['administrator']);
+    it("names only their own account to the owner, however senior the rest are", async () => {
+      const context = await signedInWith(["administrator"]);
 
       await makeAdministrator(context.permissions, OTHER);
       await context.settings.write({ ownerAccountId: context.actorId });
@@ -345,41 +345,41 @@ describe('account administration', () => {
           name: id,
           email: `${id}@valence.local`,
           role: null,
-          createdAt: '2026-01-01T00:00:00.000Z',
+          createdAt: "2026-01-01T00:00:00.000Z",
         })),
       );
 
-      const response = await context.request('/api/admin/accounts');
+      const response = await context.request("/api/admin/accounts");
 
       expect(OutOfReachSchema.parse(await response.json()).outOfReach).toEqual([context.actorId]);
     });
   });
 
-  describe('banning', () => {
-    it('refuses somebody without account.manage', async () => {
-      const context = await signedInWith(['account.invite']);
-      const response = await context.request(`/api/admin/accounts/${OTHER}/ban`, 'POST', {
-        reason: 'because',
+  describe("banning", () => {
+    it("refuses somebody without account.manage", async () => {
+      const context = await signedInWith(["account.invite"]);
+      const response = await context.request(`/api/admin/accounts/${OTHER}/ban`, "POST", {
+        reason: "because",
       });
 
       expect(response.status).toBe(403);
       expect(context.banAccount).not.toHaveBeenCalled();
     });
 
-    it('bans somebody below the actor', async () => {
-      const context = await signedInWith(['account.manage']);
-      const response = await context.request(`/api/admin/accounts/${OTHER}/ban`, 'POST', {
-        reason: 'because',
+    it("bans somebody below the actor", async () => {
+      const context = await signedInWith(["account.manage"]);
+      const response = await context.request(`/api/admin/accounts/${OTHER}/ban`, "POST", {
+        reason: "because",
       });
 
       expect(response.status).toBe(204);
-      expect(context.banAccount).toHaveBeenCalledWith(OTHER, 'because');
+      expect(context.banAccount).toHaveBeenCalledWith(OTHER, "because");
     });
 
-    it('refuses to ban somebody who outranks the actor', async () => {
-      const context = await signedInWith(['account.manage'], 100);
+    it("refuses to ban somebody who outranks the actor", async () => {
+      const context = await signedInWith(["account.manage"], 100);
       const senior = await context.permissions.createRole({
-        name: 'Senior',
+        name: "Senior",
         position: 500,
         color: null,
         permissions: [],
@@ -387,65 +387,65 @@ describe('account administration', () => {
 
       await context.permissions.assignRole(OTHER, senior.id);
 
-      const response = await context.request(`/api/admin/accounts/${OTHER}/ban`, 'POST', {
-        reason: 'because',
+      const response = await context.request(`/api/admin/accounts/${OTHER}/ban`, "POST", {
+        reason: "because",
       });
 
       expect(response.status).toBe(403);
-      expect(await response.text()).toContain('equal to or higher than yours');
+      expect(await response.text()).toContain("equal to or higher than yours");
     });
 
-    it('refuses to ban yourself', async () => {
-      const context = await signedInWith(['administrator']);
-      const response = await context.request(`/api/admin/accounts/${context.actorId}/ban`, 'POST', {
-        reason: 'because',
+    it("refuses to ban yourself", async () => {
+      const context = await signedInWith(["administrator"]);
+      const response = await context.request(`/api/admin/accounts/${context.actorId}/ban`, "POST", {
+        reason: "because",
       });
 
       expect(response.status).toBe(403);
-      expect(await response.text()).toContain('your own account');
+      expect(await response.text()).toContain("your own account");
     });
 
-    it('refuses to ban the last administrator', async () => {
-      const context = await signedInWith(['account.manage'], 900);
+    it("refuses to ban the last administrator", async () => {
+      const context = await signedInWith(["account.manage"], 900);
       const administrator = (await context.permissions.listRoles()).find(
-        (role) => role.name === 'Administrator',
+        (role) => role.name === "Administrator",
       );
 
-      await context.permissions.assignRole(OTHER, administrator?.id ?? '');
+      await context.permissions.assignRole(OTHER, administrator?.id ?? "");
 
-      const response = await context.request(`/api/admin/accounts/${OTHER}/ban`, 'POST', {
-        reason: 'because',
+      const response = await context.request(`/api/admin/accounts/${OTHER}/ban`, "POST", {
+        reason: "because",
       });
 
       expect(response.status).toBe(400);
-      expect(await response.text()).toContain('no administrators on this server');
+      expect(await response.text()).toContain("no administrators on this server");
       expect(context.banAccount).not.toHaveBeenCalled();
     });
 
-    it('reports an account that is not there', async () => {
-      const context = await signedInWith(['account.manage']);
+    it("reports an account that is not there", async () => {
+      const context = await signedInWith(["account.manage"]);
 
       context.banAccount.mockResolvedValue(false);
 
-      const response = await context.request(`/api/admin/accounts/${OTHER}/ban`, 'POST', {
-        reason: 'because',
+      const response = await context.request(`/api/admin/accounts/${OTHER}/ban`, "POST", {
+        reason: "because",
       });
 
       expect(response.status).toBe(404);
     });
 
-    it('lets a ban be lifted', async () => {
-      const context = await signedInWith(['account.manage']);
-      const response = await context.request(`/api/admin/accounts/${OTHER}/ban`, 'DELETE');
+    it("lets a ban be lifted", async () => {
+      const context = await signedInWith(["account.manage"]);
+      const response = await context.request(`/api/admin/accounts/${OTHER}/ban`, "DELETE");
 
       expect(response.status).toBe(204);
       expect(context.unbanAccount).toHaveBeenCalledWith(OTHER);
     });
 
-    it('refuses to lift a ban on somebody who outranks the actor', async () => {
-      const context = await signedInWith(['account.manage'], 100);
+    it("refuses to lift a ban on somebody who outranks the actor", async () => {
+      const context = await signedInWith(["account.manage"], 100);
       const senior = await context.permissions.createRole({
-        name: 'Senior',
+        name: "Senior",
         position: 500,
         color: null,
         permissions: [],
@@ -453,49 +453,49 @@ describe('account administration', () => {
 
       await context.permissions.assignRole(OTHER, senior.id);
 
-      const response = await context.request(`/api/admin/accounts/${OTHER}/ban`, 'DELETE');
+      const response = await context.request(`/api/admin/accounts/${OTHER}/ban`, "DELETE");
 
       expect(response.status).toBe(403);
-      expect(await response.text()).toContain('equal to or higher than yours');
+      expect(await response.text()).toContain("equal to or higher than yours");
       expect(context.unbanAccount).not.toHaveBeenCalled();
     });
 
-    it('refuses to lift a ban on yourself, as banning yourself is refused', async () => {
-      const context = await signedInWith(['administrator']);
+    it("refuses to lift a ban on yourself, as banning yourself is refused", async () => {
+      const context = await signedInWith(["administrator"]);
       const response = await context.request(
         `/api/admin/accounts/${context.actorId}/ban`,
-        'DELETE',
+        "DELETE",
       );
 
       expect(response.status).toBe(403);
-      expect(await response.text()).toContain('your own account');
+      expect(await response.text()).toContain("your own account");
       expect(context.unbanAccount).not.toHaveBeenCalled();
     });
   });
 
-  describe('inviting', () => {
-    it('refuses somebody without account.invite', async () => {
-      const context = await signedInWith(['account.manage']);
-      const response = await context.request('/api/admin/accounts', 'POST', { name: 'Alex' });
+  describe("inviting", () => {
+    it("refuses somebody without account.invite", async () => {
+      const context = await signedInWith(["account.manage"]);
+      const response = await context.request("/api/admin/accounts", "POST", { name: "Alex" });
 
       expect(response.status).toBe(403);
       expect(context.createAccountWithoutPassword).not.toHaveBeenCalled();
     });
 
-    it('adds an account with only a name, and hands back its setup link', async () => {
-      const context = await signedInWith(['account.invite']);
-      const response = await context.request('/api/admin/accounts', 'POST', {
-        name: 'Alex',
+    it("adds an account with only a name, and hands back its setup link", async () => {
+      const context = await signedInWith(["account.invite"]);
+      const response = await context.request("/api/admin/accounts", "POST", {
+        name: "Alex",
         lifetimeDays: 30,
       });
 
       expect(response.status).toBe(201);
       expect(await response.json()).toMatchObject({
-        account: { id: NEW, username: 'alex', email: null, setup: { state: 'waiting' } },
-        setupLink: { url: 'http://localhost:8420/welcome/a-token' },
+        account: { id: NEW, username: "alex", email: null, setup: { state: "waiting" } },
+        setupLink: { url: "http://localhost:8420/welcome/a-token" },
       });
       expect(context.createAccountWithoutPassword).toHaveBeenCalledWith({
-        name: 'Alex',
+        name: "Alex",
         by: context.actorId,
       });
       expect(context.setupLinks.issue).toHaveBeenCalledWith(
@@ -504,10 +504,10 @@ describe('account administration', () => {
       );
     });
 
-    it('gives a link a week to be used unless told otherwise', async () => {
-      const context = await signedInWith(['account.invite']);
+    it("gives a link a week to be used unless told otherwise", async () => {
+      const context = await signedInWith(["account.invite"]);
 
-      await context.request('/api/admin/accounts', 'POST', { name: 'Alex' });
+      await context.request("/api/admin/accounts", "POST", { name: "Alex" });
 
       expect(context.setupLinks.issue).toHaveBeenCalledWith(
         NEW,
@@ -515,115 +515,115 @@ describe('account administration', () => {
       );
     });
 
-    it('uses a username and address given, and a password instead of a link', async () => {
-      const context = await signedInWith(['account.invite']);
-      const response = await context.request('/api/admin/accounts', 'POST', {
-        name: 'Alex',
-        username: 'Alex.R',
-        email: 'alex@valence.local',
-        password: 'a-long-enough-password',
+    it("uses a username and address given, and a password instead of a link", async () => {
+      const context = await signedInWith(["account.invite"]);
+      const response = await context.request("/api/admin/accounts", "POST", {
+        name: "Alex",
+        username: "Alex.R",
+        email: "alex@valence.local",
+        password: "a-long-enough-password",
       });
 
       expect(response.status).toBe(201);
       expect(await response.json()).toMatchObject({ setupLink: null });
       expect(context.createAccountWithoutPassword).toHaveBeenCalledWith({
-        name: 'Alex',
-        username: 'Alex.R',
-        email: 'alex@valence.local',
+        name: "Alex",
+        username: "Alex.R",
+        email: "alex@valence.local",
         by: context.actorId,
       });
-      expect(context.resetAccountPassword).toHaveBeenCalledWith(NEW, 'a-long-enough-password');
+      expect(context.resetAccountPassword).toHaveBeenCalledWith(NEW, "a-long-enough-password");
       expect(context.setupLinks.issue).not.toHaveBeenCalled();
     });
 
-    it('refuses a password one character shorter than signing in needs', async () => {
-      const context = await signedInWith(['account.invite']);
-      const response = await context.request('/api/admin/accounts', 'POST', {
-        name: 'Alex',
-        password: '123456789',
+    it("refuses a password one character shorter than signing in needs", async () => {
+      const context = await signedInWith(["account.invite"]);
+      const response = await context.request("/api/admin/accounts", "POST", {
+        name: "Alex",
+        password: "123456789",
       });
 
       expect(response.status).toBe(400);
       expect(context.createAccountWithoutPassword).not.toHaveBeenCalled();
     });
 
-    it('refuses something that is not an address', async () => {
-      const context = await signedInWith(['account.invite']);
-      const response = await context.request('/api/admin/accounts', 'POST', {
-        name: 'Alex',
-        email: 'not-an-address',
+    it("refuses something that is not an address", async () => {
+      const context = await signedInWith(["account.invite"]);
+      const response = await context.request("/api/admin/accounts", "POST", {
+        name: "Alex",
+        email: "not-an-address",
       });
 
       expect(response.status).toBe(400);
     });
 
-    it('refuses the placeholder an account without an address holds', async () => {
-      const context = await signedInWith(['account.invite']);
-      const response = await context.request('/api/admin/accounts', 'POST', {
-        name: 'Alex',
-        email: 'someone@no-email.invalid',
+    it("refuses the placeholder an account without an address holds", async () => {
+      const context = await signedInWith(["account.invite"]);
+      const response = await context.request("/api/admin/accounts", "POST", {
+        name: "Alex",
+        email: "someone@no-email.invalid",
       });
 
       expect(response.status).toBe(400);
       expect(context.createAccountWithoutPassword).not.toHaveBeenCalled();
     });
 
-    it('refuses a username that is not one', async () => {
-      const context = await signedInWith(['account.invite']);
-      const response = await context.request('/api/admin/accounts', 'POST', {
-        name: 'Alex',
-        username: 'has spaces',
+    it("refuses a username that is not one", async () => {
+      const context = await signedInWith(["account.invite"]);
+      const response = await context.request("/api/admin/accounts", "POST", {
+        name: "Alex",
+        username: "has spaces",
       });
 
       expect(response.status).toBe(400);
     });
 
-    it('reports an address already in use', async () => {
-      const context = await signedInWith(['account.invite']);
+    it("reports an address already in use", async () => {
+      const context = await signedInWith(["account.invite"]);
 
-      context.createAccountWithoutPassword.mockResolvedValue({ kind: 'taken', field: 'email' });
+      context.createAccountWithoutPassword.mockResolvedValue({ kind: "taken", field: "email" });
 
-      const response = await context.request('/api/admin/accounts', 'POST', {
-        name: 'Alex',
-        email: 'dan@valence.local',
+      const response = await context.request("/api/admin/accounts", "POST", {
+        name: "Alex",
+        email: "dan@valence.local",
       });
 
       expect(response.status).toBe(400);
-      expect(await response.text()).toContain('address is already in use');
+      expect(await response.text()).toContain("address is already in use");
     });
 
-    it('reports a username already in use', async () => {
-      const context = await signedInWith(['account.invite']);
+    it("reports a username already in use", async () => {
+      const context = await signedInWith(["account.invite"]);
 
-      context.createAccountWithoutPassword.mockResolvedValue({ kind: 'taken', field: 'username' });
+      context.createAccountWithoutPassword.mockResolvedValue({ kind: "taken", field: "username" });
 
-      const response = await context.request('/api/admin/accounts', 'POST', {
-        name: 'Alex',
-        username: 'dan',
+      const response = await context.request("/api/admin/accounts", "POST", {
+        name: "Alex",
+        username: "dan",
       });
 
       expect(response.status).toBe(400);
-      expect(await response.text()).toContain('username is already in use');
+      expect(await response.text()).toContain("username is already in use");
     });
 
-    it('does not blame the address for anything else that goes wrong', async () => {
-      const context = await signedInWith(['account.invite']);
+    it("does not blame the address for anything else that goes wrong", async () => {
+      const context = await signedInWith(["account.invite"]);
 
-      context.createAccountWithoutPassword.mockResolvedValue({ kind: 'failed' });
+      context.createAccountWithoutPassword.mockResolvedValue({ kind: "failed" });
 
-      const response = await context.request('/api/admin/accounts', 'POST', { name: 'Alex' });
+      const response = await context.request("/api/admin/accounts", "POST", { name: "Alex" });
       const said = await response.text();
 
       expect(response.status).toBe(500);
-      expect(said).toContain('Couldn’t create the account');
-      expect(said).not.toContain('already in use');
+      expect(said).toContain("Couldn’t create the account");
+      expect(said).not.toContain("already in use");
     });
   });
 
-  describe('listing what an account stands at', () => {
-    it('hides the placeholder address and says the account is waiting for setup', async () => {
-      const context = await signedInWith(['account.manage']);
-      const response = await context.request('/api/admin/accounts');
+  describe("listing what an account stands at", () => {
+    it("hides the placeholder address and says the account is waiting for setup", async () => {
+      const context = await signedInWith(["account.manage"]);
+      const response = await context.request("/api/admin/accounts");
       const body = z
         .object({
           accounts: z.array(
@@ -642,58 +642,58 @@ describe('account administration', () => {
 
       expect(waiting).toMatchObject({
         email: null,
-        username: 'alex',
+        username: "alex",
         canSignIn: false,
-        setup: { state: 'waiting', expiresAt: '2026-10-09T00:00:00.000Z' },
+        setup: { state: "waiting", expiresAt: "2026-10-09T00:00:00.000Z" },
       });
       expect(body.canEmailSetupLinks).toBe(false);
-      expect(JSON.stringify(body)).not.toContain('no-email.invalid');
+      expect(JSON.stringify(body)).not.toContain("no-email.invalid");
     });
   });
 
-  describe('editing', () => {
-    it('refuses somebody without account.manage', async () => {
-      const context = await signedInWith(['account.invite']);
-      const response = await context.request(`/api/admin/accounts/${OTHER}`, 'PATCH', {
-        name: 'Samantha',
+  describe("editing", () => {
+    it("refuses somebody without account.manage", async () => {
+      const context = await signedInWith(["account.invite"]);
+      const response = await context.request(`/api/admin/accounts/${OTHER}`, "PATCH", {
+        name: "Samantha",
       });
 
       expect(response.status).toBe(403);
     });
 
-    it('changes a name', async () => {
-      const context = await signedInWith(['account.manage']);
-      const response = await context.request(`/api/admin/accounts/${OTHER}`, 'PATCH', {
-        name: 'Samantha',
+    it("changes a name", async () => {
+      const context = await signedInWith(["account.manage"]);
+      const response = await context.request(`/api/admin/accounts/${OTHER}`, "PATCH", {
+        name: "Samantha",
       });
 
       expect(response.status).toBe(204);
-      expect(context.editAccount).toHaveBeenCalledWith(OTHER, { name: 'Samantha' });
+      expect(context.editAccount).toHaveBeenCalledWith(OTHER, { name: "Samantha" });
     });
 
-    it('sends only what was asked for, rather than undefined over the rest', async () => {
-      const context = await signedInWith(['account.manage']);
+    it("sends only what was asked for, rather than undefined over the rest", async () => {
+      const context = await signedInWith(["account.manage"]);
 
-      await context.request(`/api/admin/accounts/${OTHER}`, 'PATCH', {
-        email: 'sam@elsewhere.local',
+      await context.request(`/api/admin/accounts/${OTHER}`, "PATCH", {
+        email: "sam@elsewhere.local",
       });
 
-      expect(context.editAccount).toHaveBeenCalledWith(OTHER, { email: 'sam@elsewhere.local' });
+      expect(context.editAccount).toHaveBeenCalledWith(OTHER, { email: "sam@elsewhere.local" });
     });
 
-    it('lets somebody change their own name, unlike banning themselves', async () => {
-      const context = await signedInWith(['account.manage']);
-      const response = await context.request(`/api/admin/accounts/${context.actorId}`, 'PATCH', {
-        name: 'Daniel',
+    it("lets somebody change their own name, unlike banning themselves", async () => {
+      const context = await signedInWith(["account.manage"]);
+      const response = await context.request(`/api/admin/accounts/${context.actorId}`, "PATCH", {
+        name: "Daniel",
       });
 
       expect(response.status).toBe(204);
     });
 
-    it('refuses to edit somebody who outranks the actor', async () => {
-      const context = await signedInWith(['account.manage'], 100);
+    it("refuses to edit somebody who outranks the actor", async () => {
+      const context = await signedInWith(["account.manage"], 100);
       const senior = await context.permissions.createRole({
-        name: 'Senior',
+        name: "Senior",
         position: 500,
         color: null,
         permissions: [],
@@ -701,53 +701,53 @@ describe('account administration', () => {
 
       await context.permissions.assignRole(OTHER, senior.id);
 
-      const response = await context.request(`/api/admin/accounts/${OTHER}`, 'PATCH', {
-        name: 'Samantha',
+      const response = await context.request(`/api/admin/accounts/${OTHER}`, "PATCH", {
+        name: "Samantha",
       });
 
       expect(response.status).toBe(403);
     });
 
-    it('reports an address already in use', async () => {
-      const context = await signedInWith(['account.manage']);
+    it("reports an address already in use", async () => {
+      const context = await signedInWith(["account.manage"]);
 
-      context.editAccount.mockResolvedValue('taken');
+      context.editAccount.mockResolvedValue("taken");
 
-      const response = await context.request(`/api/admin/accounts/${OTHER}`, 'PATCH', {
-        email: 'dan@valence.local',
+      const response = await context.request(`/api/admin/accounts/${OTHER}`, "PATCH", {
+        email: "dan@valence.local",
       });
 
       expect(response.status).toBe(400);
     });
 
-    it('changes a username', async () => {
-      const context = await signedInWith(['account.manage']);
+    it("changes a username", async () => {
+      const context = await signedInWith(["account.manage"]);
 
-      const response = await context.request(`/api/admin/accounts/${OTHER}`, 'PATCH', {
-        username: 'Sam.J',
+      const response = await context.request(`/api/admin/accounts/${OTHER}`, "PATCH", {
+        username: "Sam.J",
       });
 
       expect(response.status).toBe(204);
-      expect(context.editAccount).toHaveBeenCalledWith(OTHER, { username: 'Sam.J' });
+      expect(context.editAccount).toHaveBeenCalledWith(OTHER, { username: "Sam.J" });
     });
 
-    it('reports a username already in use', async () => {
-      const context = await signedInWith(['account.manage']);
+    it("reports a username already in use", async () => {
+      const context = await signedInWith(["account.manage"]);
 
-      context.editAccount.mockResolvedValue('usernameTaken');
+      context.editAccount.mockResolvedValue("usernameTaken");
 
-      const response = await context.request(`/api/admin/accounts/${OTHER}`, 'PATCH', {
-        username: 'dan',
+      const response = await context.request(`/api/admin/accounts/${OTHER}`, "PATCH", {
+        username: "dan",
       });
 
       expect(response.status).toBe(400);
-      expect(await response.text()).toContain('username is already in use');
+      expect(await response.text()).toContain("username is already in use");
     });
 
-    it('takes an address away, leaving the account without one', async () => {
-      const context = await signedInWith(['account.manage']);
+    it("takes an address away, leaving the account without one", async () => {
+      const context = await signedInWith(["account.manage"]);
 
-      const response = await context.request(`/api/admin/accounts/${OTHER}`, 'PATCH', {
+      const response = await context.request(`/api/admin/accounts/${OTHER}`, "PATCH", {
         email: null,
       });
 
@@ -755,62 +755,62 @@ describe('account administration', () => {
       expect(context.editAccount).toHaveBeenCalledWith(OTHER, { email: null });
     });
 
-    it('will not change an address to the placeholder', async () => {
-      const context = await signedInWith(['account.manage']);
+    it("will not change an address to the placeholder", async () => {
+      const context = await signedInWith(["account.manage"]);
 
-      const response = await context.request(`/api/admin/accounts/${OTHER}`, 'PATCH', {
-        email: 'x@no-email.invalid',
+      const response = await context.request(`/api/admin/accounts/${OTHER}`, "PATCH", {
+        email: "x@no-email.invalid",
       });
 
       expect(response.status).toBe(400);
       expect(context.editAccount).not.toHaveBeenCalled();
     });
 
-    it('reports an account that is not there', async () => {
-      const context = await signedInWith(['account.manage']);
+    it("reports an account that is not there", async () => {
+      const context = await signedInWith(["account.manage"]);
 
-      context.editAccount.mockResolvedValue('missing');
+      context.editAccount.mockResolvedValue("missing");
 
-      const response = await context.request(`/api/admin/accounts/${OTHER}`, 'PATCH', {
-        name: 'Samantha',
+      const response = await context.request(`/api/admin/accounts/${OTHER}`, "PATCH", {
+        name: "Samantha",
       });
 
       expect(response.status).toBe(404);
     });
   });
 
-  describe('removing', () => {
-    it('refuses somebody without account.manage', async () => {
-      const context = await signedInWith(['account.invite']);
+  describe("removing", () => {
+    it("refuses somebody without account.manage", async () => {
+      const context = await signedInWith(["account.invite"]);
 
-      expect((await context.request(`/api/admin/accounts/${OTHER}`, 'DELETE')).status).toBe(403);
+      expect((await context.request(`/api/admin/accounts/${OTHER}`, "DELETE")).status).toBe(403);
     });
 
-    it('removes somebody below the actor', async () => {
-      const context = await signedInWith(['account.manage']);
-      const response = await context.request(`/api/admin/accounts/${OTHER}`, 'DELETE');
+    it("removes somebody below the actor", async () => {
+      const context = await signedInWith(["account.manage"]);
+      const response = await context.request(`/api/admin/accounts/${OTHER}`, "DELETE");
 
       expect(response.status).toBe(204);
       expect(context.removeAccount).toHaveBeenCalledWith(OTHER);
     });
 
-    it('refuses to remove yourself, which no admin count would catch', async () => {
-      const context = await signedInWith(['administrator']);
-      const response = await context.request(`/api/admin/accounts/${context.actorId}`, 'DELETE');
+    it("refuses to remove yourself, which no admin count would catch", async () => {
+      const context = await signedInWith(["administrator"]);
+      const response = await context.request(`/api/admin/accounts/${context.actorId}`, "DELETE");
 
       expect(response.status).toBe(403);
       expect(context.removeAccount).not.toHaveBeenCalled();
     });
 
-    it('refuses to remove the last administrator', async () => {
-      const context = await signedInWith(['account.manage'], 900);
+    it("refuses to remove the last administrator", async () => {
+      const context = await signedInWith(["account.manage"], 900);
       const administrator = (await context.permissions.listRoles()).find(
-        (role) => role.name === 'Administrator',
+        (role) => role.name === "Administrator",
       );
 
-      await context.permissions.assignRole(OTHER, administrator?.id ?? '');
+      await context.permissions.assignRole(OTHER, administrator?.id ?? "");
 
-      const response = await context.request(`/api/admin/accounts/${OTHER}`, 'DELETE');
+      const response = await context.request(`/api/admin/accounts/${OTHER}`, "DELETE");
 
       expect(response.status).toBe(400);
       expect(context.removeAccount).not.toHaveBeenCalled();
@@ -818,7 +818,7 @@ describe('account administration', () => {
   });
 });
 
-describe('a server with no way to act on accounts', () => {
+describe("a server with no way to act on accounts", () => {
   /**
    * The application without the account operations wired in.
    */
@@ -843,7 +843,7 @@ describe('a server with no way to act on accounts', () => {
 
     const cookie = await signUpForTest(app, auth);
 
-    await makeAdministrator(permissions, store.user[0]?.id ?? '');
+    await makeAdministrator(permissions, store.user[0]?.id ?? "");
 
     return (path: string, method: string, body?: object) =>
       app.request(`${TEST_ORIGIN}${path}`, {
@@ -851,51 +851,51 @@ describe('a server with no way to act on accounts', () => {
         headers: {
           cookie,
           origin: TEST_ORIGIN,
-          ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+          ...(body === undefined ? {} : { "content-type": "application/json" }),
         },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       });
   };
 
-  it('has no account to lift a ban from', async () => {
+  it("has no account to lift a ban from", async () => {
     const request = await withoutAccountActions();
 
-    expect((await request('/api/admin/accounts/usr_other/ban', 'DELETE')).status).toBe(404);
+    expect((await request("/api/admin/accounts/usr_other/ban", "DELETE")).status).toBe(404);
   });
 
-  it('has no account to remove', async () => {
+  it("has no account to remove", async () => {
     const request = await withoutAccountActions();
 
-    expect((await request('/api/admin/accounts/usr_other', 'DELETE')).status).toBe(404);
+    expect((await request("/api/admin/accounts/usr_other", "DELETE")).status).toBe(404);
   });
 
-  it('has no account to ban', async () => {
+  it("has no account to ban", async () => {
     const request = await withoutAccountActions();
 
-    const response = await request('/api/admin/accounts/usr_other/ban', 'POST', {
-      reason: 'Sharing the password around.',
+    const response = await request("/api/admin/accounts/usr_other/ban", "POST", {
+      reason: "Sharing the password around.",
     });
 
     expect(response.status).toBe(404);
   });
 
-  it('refuses an invitation it has no way to accept', async () => {
+  it("refuses an invitation it has no way to accept", async () => {
     const request = await withoutAccountActions();
 
-    const response = await request('/api/admin/accounts', 'POST', {
-      name: 'Alex',
-      email: 'alex@valence.local',
-      password: 'a-long-enough-password',
+    const response = await request("/api/admin/accounts", "POST", {
+      name: "Alex",
+      email: "alex@valence.local",
+      password: "a-long-enough-password",
     });
 
     expect(response.status).toBe(500);
-    expect(await response.text()).not.toContain('already in use');
+    expect(await response.text()).not.toContain("already in use");
   });
 
-  it('reports no accounts at all rather than failing', async () => {
+  it("reports no accounts at all rather than failing", async () => {
     const request = await withoutAccountActions();
 
-    const response = await request('/api/admin/accounts', 'GET');
+    const response = await request("/api/admin/accounts", "GET");
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({

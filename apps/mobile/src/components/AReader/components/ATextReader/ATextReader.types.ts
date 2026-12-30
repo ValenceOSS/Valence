@@ -1,5 +1,5 @@
-import type { Book, BookChapter } from '@ValenceContracts/schemas/Book';
-import type { AReaderMarks } from '@ValenceMobile/components/AReader/AReaderMarks';
+import type { Book, BookChapter } from "@ValenceContracts/schemas/Book";
+import type { AReaderMarks } from "@ValenceMobile/components/AReader/AReaderMarks";
 
 type ATextReaderProps = {
   book: Book;

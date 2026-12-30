@@ -1,5 +1,5 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type { BuildInfo } from '@ValenceClient/platform/Platform.types';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import type { BuildInfo } from "@ValenceClient/platform/Platform.types";
 
 /**
  * What this client is actually running, for whoever needs to say so before filing a bug.

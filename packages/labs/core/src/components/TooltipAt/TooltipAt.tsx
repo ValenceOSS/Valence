@@ -1,10 +1,10 @@
-import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
-import type { TooltipAtProps } from '@ValenceLabs/core/components/Tooltip/Tooltip.types';
-import { TooltipFace } from '@ValenceLabs/core/components/Tooltip/components/TooltipFace/TooltipFace';
-import { tooltipPanelStyles } from '@ValenceLabs/core/components/Tooltip/tooltipPanelStyles';
-import { tooltipPositionerStyles } from '@ValenceLabs/core/components/Tooltip/tooltipPositionerStyles';
-import { tooltipStyles } from '@ValenceLabs/core/components/Tooltip/tooltipStyles';
-import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
+import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
+import type { TooltipAtProps } from "@ValenceLabs/core/components/Tooltip/Tooltip.types";
+import { TooltipFace } from "@ValenceLabs/core/components/Tooltip/components/TooltipFace/TooltipFace";
+import { tooltipPanelStyles } from "@ValenceLabs/core/components/Tooltip/tooltipPanelStyles";
+import { tooltipPositionerStyles } from "@ValenceLabs/core/components/Tooltip/tooltipPositionerStyles";
+import { tooltipStyles } from "@ValenceLabs/core/components/Tooltip/tooltipStyles";
+import { usePortalContainer } from "@ValenceLabs/core/functions/usePortalContainer";
 
 /** A tooltip pinned to a point inside an element rather than to a control, such as the reading under the pointer on a chart: our tooltip's chip for a word or two, or the popover's panel for several rows. */
 const TooltipAt = ({
@@ -12,8 +12,8 @@ const TooltipAt = ({
   label,
   detail,
   children,
-  look = 'tooltip',
-  side = 'top',
+  look = "tooltip",
+  side = "top",
   offset = 12,
 }: TooltipAtProps) => {
   const home = usePortalContainer();
@@ -37,15 +37,15 @@ const TooltipAt = ({
           collisionPadding={8}
         >
           <BaseTooltip.Popup
-            className={look === 'panel' ? tooltipPanelStyles() : tooltipStyles({ grouped: false })}
+            className={look === "panel" ? tooltipPanelStyles() : tooltipStyles({ grouped: false })}
           >
-            {children ?? <TooltipFace label={label ?? ''} detail={detail} />}
+            {children ?? <TooltipFace label={label ?? ""} detail={detail} />}
           </BaseTooltip.Popup>
         </BaseTooltip.Positioner>
       </BaseTooltip.Portal>
     </BaseTooltip.Root>
   );
 };
-TooltipAt.displayName = 'TooltipAt';
+TooltipAt.displayName = "TooltipAt";
 
 export { TooltipAt };

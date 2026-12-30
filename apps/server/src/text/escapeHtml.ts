@@ -1,9 +1,9 @@
 const ESCAPES: Record<string, string> = {
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;',
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
 };
 
 /**
@@ -13,6 +13,6 @@ const ESCAPES: Record<string, string> = {
  * @returns The text with every character HTML treats specially escaped.
  */
 const escapeHtml = (text: string): string =>
-  text.replace(/[&<>"']/g, (found) => ESCAPES[found] ?? '');
+  text.replace(/[&<>"']/g, (found) => ESCAPES[found] ?? "");
 
 export { escapeHtml };

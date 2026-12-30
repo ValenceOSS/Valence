@@ -1,15 +1,15 @@
-import { useMemo } from 'react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { TITLE_PART_LOOKS } from '@ValenceScreens/requests/TITLE_PART_LOOKS';
-import { FolderLink } from '@ValenceScreens/components/FolderLink/FolderLink';
-import { folderOf } from '@ValenceCore/functions/folderOf';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import type { TitleFile } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { TitlePart } from '@ValenceClient/requests/TitlePart.types';
-import type { TrackTableProps } from './TrackTable.types';
-import { t } from '@ValenceI18n/t';
+import { useMemo } from "react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { TITLE_PART_LOOKS } from "@ValenceScreens/requests/TITLE_PART_LOOKS";
+import { FolderLink } from "@ValenceScreens/components/FolderLink/FolderLink";
+import { folderOf } from "@ValenceCore/functions/folderOf";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { TitleFile } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { TitlePart } from "@ValenceClient/requests/TitlePart.types";
+import type { TrackTableProps } from "./TrackTable.types";
+import { t } from "@ValenceI18n/t";
 
 const TRACKS_A_DISC = 1000;
 
@@ -67,7 +67,7 @@ const TrackTable = ({ tracks, files, missing, onOpenFolder }: TrackTableProps) =
         number: track.number,
         title: track.title,
         seconds: track.seconds,
-        part: file === undefined ? missing : 'library',
+        part: file === undefined ? missing : "library",
         path: file?.path ?? null,
       };
     });
@@ -78,8 +78,8 @@ const TrackTable = ({ tracks, files, missing, onOpenFolder }: TrackTableProps) =
   const columns = useMemo<DataTableColumn<TrackRow>[]>(
     () => [
       {
-        id: 'number',
-        header: '#',
+        id: "number",
+        header: "#",
         accessorFn: (row) => row.disc * TRACKS_A_DISC + row.number,
         cell: ({ row }) => (
           <span className="tabular-nums text-muted">
@@ -90,8 +90,8 @@ const TrackTable = ({ tracks, files, missing, onOpenFolder }: TrackTableProps) =
         ),
       },
       {
-        id: 'title',
-        header: t('screens.adminArea.titlePage.trackTable.track'),
+        id: "title",
+        header: t("screens.adminArea.titlePage.trackTable.track"),
         accessorFn: (row) => row.title,
         cell: ({ row }) => (
           <span className="block max-w-72 truncate text-sm font-medium text-text">
@@ -100,18 +100,18 @@ const TrackTable = ({ tracks, files, missing, onOpenFolder }: TrackTableProps) =
         ),
       },
       {
-        id: 'length',
-        header: t('screens.adminArea.titlePage.trackTable.length'),
+        id: "length",
+        header: t("screens.adminArea.titlePage.trackTable.length"),
         accessorFn: (row) => row.seconds ?? 0,
         cell: ({ row }) => (
           <span className="tabular-nums text-sm text-muted">
-            {row.original.seconds === null ? '—' : formatDuration(row.original.seconds)}
+            {row.original.seconds === null ? "—" : formatDuration(row.original.seconds)}
           </span>
         ),
       },
       {
-        id: 'status',
-        header: t('common.status'),
+        id: "status",
+        header: t("common.status"),
         enableSorting: false,
         cell: ({ row }) => (
           <Badge size="sm" tone={TITLE_PART_LOOKS[row.original.part].tone}>
@@ -120,8 +120,8 @@ const TrackTable = ({ tracks, files, missing, onOpenFolder }: TrackTableProps) =
         ),
       },
       {
-        id: 'file',
-        header: t('screens.adminArea.titlePage.episodeTable.fileName'),
+        id: "file",
+        header: t("screens.adminArea.titlePage.episodeTable.fileName"),
         enableSorting: false,
         cell: ({ row }) => {
           const { path } = row.original;
@@ -131,10 +131,10 @@ const TrackTable = ({ tracks, files, missing, onOpenFolder }: TrackTableProps) =
           ) : (
             <span className="block max-w-52 text-xs text-muted">
               {onOpenFolder === undefined ? (
-                <span className="block truncate">{path.split('/').at(-1) ?? path}</span>
+                <span className="block truncate">{path.split("/").at(-1) ?? path}</span>
               ) : (
                 <FolderLink
-                  shown={path.split('/').at(-1) ?? path}
+                  shown={path.split("/").at(-1) ?? path}
                   folder={folderOf(path)}
                   onOpen={onOpenFolder}
                 />
@@ -149,7 +149,7 @@ const TrackTable = ({ tracks, files, missing, onOpenFolder }: TrackTableProps) =
 
   return (
     <DataTable
-      label={t('screens.adminArea.titlePage.trackTable.tracks')}
+      label={t("screens.adminArea.titlePage.trackTable.tracks")}
       columns={columns}
       rows={rows}
       getRowId={(row) => row.id}
@@ -158,6 +158,6 @@ const TrackTable = ({ tracks, files, missing, onOpenFolder }: TrackTableProps) =
   );
 };
 
-TrackTable.displayName = 'TrackTable';
+TrackTable.displayName = "TrackTable";
 
 export { TrackTable };

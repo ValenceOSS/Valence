@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { RequestProgressSchema } from './CatalogueTitle';
+import { z } from "zod";
+import { RequestProgressSchema } from "./CatalogueTitle";
 
-const INDEXER_ASKING_STATES = ['asking', 'answered', 'failed'] as const;
+const INDEXER_ASKING_STATES = ["asking", "answered", "failed"] as const;
 
 const IndexerAskingSchema = z.object({
   name: z.string(),
@@ -15,14 +15,14 @@ const RequestSearchingSchema = z.object({
 });
 
 const RequestNowSchema = z
-  .discriminatedUnion('stage', [
-    RequestSearchingSchema.extend({ stage: z.literal('search') }),
+  .discriminatedUnion("stage", [
+    RequestSearchingSchema.extend({ stage: z.literal("search") }),
     RequestProgressSchema.extend({
-      stage: z.literal('download'),
+      stage: z.literal("download"),
       title: z.string(),
       clientName: z.string(),
     }),
-    z.object({ stage: z.literal('import'), title: z.string() }),
+    z.object({ stage: z.literal("import"), title: z.string() }),
   ])
   .nullable();
 

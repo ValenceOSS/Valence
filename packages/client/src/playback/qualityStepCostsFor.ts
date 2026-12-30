@@ -1,10 +1,10 @@
-import { listAvailableQualitySteps } from '@ValenceCore/functions/listAvailableQualitySteps';
-import { negotiatePlayback } from '@ValenceCore/functions/negotiatePlayback';
-import { resolveQualityStep } from '@ValenceCore/functions/resolveQualityStep';
-import { describeRungCost } from '@ValenceClient/playback/describeRungCost';
-import type { QualityPreference } from '@ValenceClient/playback/qualityPreference';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
+import { listAvailableQualitySteps } from "@ValenceCore/functions/listAvailableQualitySteps";
+import { negotiatePlayback } from "@ValenceCore/functions/negotiatePlayback";
+import { resolveQualityStep } from "@ValenceCore/functions/resolveQualityStep";
+import { describeRungCost } from "@ValenceClient/playback/describeRungCost";
+import type { QualityPreference } from "@ValenceClient/playback/qualityPreference";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 
 type QualityStepCostsForOptions = {
   media: MediaItem;
@@ -48,16 +48,16 @@ const qualityStepCostsFor = ({
 
     const costs: Partial<Record<QualityPreference, string>> = {
       original: describeRungCost({
-        maxBitrateKbps: asIs.kind === 'transcode' ? asIs.maxBitrateKbps : media.bitrateKbps,
+        maxBitrateKbps: asIs.kind === "transcode" ? asIs.maxBitrateKbps : media.bitrateKbps,
         durationSeconds: media.durationSeconds,
-        isCeiling: asIs.kind === 'transcode',
+        isCeiling: asIs.kind === "transcode",
       }),
     };
 
     for (const id of listAvailableQualitySteps(media)) {
       const plan = negotiatePlayback(media, profile, resolveQualityStep(media, id));
 
-      if (plan.video.kind === 'transcode') {
+      if (plan.video.kind === "transcode") {
         costs[id] = describeRungCost({
           maxBitrateKbps: plan.video.maxBitrateKbps,
           durationSeconds: media.durationSeconds,

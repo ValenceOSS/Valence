@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import type { DrawnWhenNearProps } from './DrawnWhenNear.types';
+import { useEffect, useState } from "react";
+import type { DrawnWhenNearProps } from "./DrawnWhenNear.types";
 
-const NEAR = '300% 0px';
+const NEAR = "300% 0px";
 
 /**
  * Draws a block of a long page only while it is within a few screens of being seen, and in its place
@@ -16,7 +16,7 @@ const DrawnWhenNear = ({ children, className }: DrawnWhenNearProps) => {
   const [farHeight, setFarHeight] = useState<number | null>(null);
 
   useEffect(() => {
-    if (box === null || typeof IntersectionObserver === 'undefined') {
+    if (box === null || typeof IntersectionObserver === "undefined") {
       return;
     }
 
@@ -51,6 +51,6 @@ const DrawnWhenNear = ({ children, className }: DrawnWhenNearProps) => {
   );
 };
 
-DrawnWhenNear.displayName = 'DrawnWhenNear';
+DrawnWhenNear.displayName = "DrawnWhenNear";
 
 export { DrawnWhenNear };

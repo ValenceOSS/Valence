@@ -1,21 +1,21 @@
-import { describeCastChange } from './describeCastChange';
-import { useQuery } from '@tanstack/react-query';
-import { History as HistoryIcon } from '@keyline-icons/react/fill';
-import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { describeTitleValue } from '@ValenceScreens/components/AdminArea/components/SourcedField/describeTitleValue';
-import { labelOfField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField';
-import { useTitleChange } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/useTitleChange';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import type { TitleChange } from '@ValenceContracts/schemas/TitleEdit';
-import type { TitleHistoryProps } from './TitleHistory.types';
-import { t } from '@ValenceI18n/t';
+import { describeCastChange } from "./describeCastChange";
+import { useQuery } from "@tanstack/react-query";
+import { History as HistoryIcon } from "@keyline-icons/react/fill";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import { describeTitleValue } from "@ValenceScreens/components/AdminArea/components/SourcedField/describeTitleValue";
+import { labelOfField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField";
+import { useTitleChange } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/useTitleChange";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { TitleChange } from "@ValenceContracts/schemas/TitleEdit";
+import type { TitleHistoryProps } from "./TitleHistory.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Names what kind of change a change set was.
@@ -23,18 +23,18 @@ import { t } from '@ValenceI18n/t';
  * @param action - The kind of change.
  * @returns Its name.
  */
-const nameOfAction = (action: TitleChange['action']): string => {
+const nameOfAction = (action: TitleChange["action"]): string => {
   switch (action) {
-    case 'set':
-      return t('screens.adminArea.sourcedField.edited');
-    case 'reset':
-      return t('screens.jobRunner.describeJobGroup.reset');
-    case 'lock':
-      return t('screens.adminArea.sourcedField.locked');
-    case 'undo':
-      return t('screens.adminArea.titleDetails.undone');
-    case 'rematch':
-      return t('screens.admin.auditActionNames.mediaMatchFixed');
+    case "set":
+      return t("screens.adminArea.sourcedField.edited");
+    case "reset":
+      return t("screens.jobRunner.describeJobGroup.reset");
+    case "lock":
+      return t("screens.adminArea.sourcedField.locked");
+    case "undo":
+      return t("screens.adminArea.titleDetails.undone");
+    case "rematch":
+      return t("screens.admin.auditActionNames.mediaMatchFixed");
   }
 };
 
@@ -52,8 +52,8 @@ const TitleHistory = ({ mediaId, scope, kind }: TitleHistoryProps) => {
 
   const columns: DataTableColumn<TitleChange>[] = [
     {
-      id: 'when',
-      header: t('screens.observabilityPage.jobHistory.when'),
+      id: "when",
+      header: t("screens.observabilityPage.jobHistory.when"),
       meta: { end: true },
       cell: ({ row }) => (
         <span className="whitespace-nowrap text-muted">
@@ -62,38 +62,38 @@ const TitleHistory = ({ mediaId, scope, kind }: TitleHistoryProps) => {
       ),
     },
     {
-      id: 'who',
-      header: t('screens.webhookFields.webhookPanes.who'),
+      id: "who",
+      header: t("screens.webhookFields.webhookPanes.who"),
       meta: { end: true, hidesOnPhones: true },
-      cell: ({ row }) => <span className="whitespace-nowrap">{row.original.by ?? '—'}</span>,
+      cell: ({ row }) => <span className="whitespace-nowrap">{row.original.by ?? "—"}</span>,
     },
     {
-      id: 'change',
-      header: t('common.change'),
+      id: "change",
+      header: t("common.change"),
       meta: { end: true, hidesOnPhones: true },
       cell: ({ row }) => nameOfAction(row.original.action),
     },
     {
-      id: 'fields',
-      header: t('screens.adminArea.titleHistory.fields'),
+      id: "fields",
+      header: t("screens.adminArea.titleHistory.fields"),
       meta: { fills: true },
       cell: ({ row }) => (
         <ul className="flex flex-col gap-1">
           {row.original.fields.map((one) => {
             const change =
-              one.field === 'cast' || one.field === 'guestStars'
+              one.field === "cast" || one.field === "guestStars"
                 ? describeCastChange(one.before, one.after)
                 : null;
 
             return (
               <li key={one.field} className="text-sm">
                 {change === null
-                  ? t('screens.adminArea.titleHistory.fieldWentFromTo', {
+                  ? t("screens.adminArea.titleHistory.fieldWentFromTo", {
                       field: labelOfField(one.field, kind),
                       before: describeTitleValue(one.before),
                       after: describeTitleValue(one.after),
                     })
-                  : t('screens.adminArea.titleHistory.fieldChanged', {
+                  : t("screens.adminArea.titleHistory.fieldChanged", {
                       field: labelOfField(one.field, kind),
                       change,
                     })}
@@ -104,19 +104,19 @@ const TitleHistory = ({ mediaId, scope, kind }: TitleHistoryProps) => {
       ),
     },
     {
-      id: 'act',
-      header: '',
+      id: "act",
+      header: "",
       enableSorting: false,
       meta: { end: true },
       cell: ({ row }) => (
         <GroupedMenu
-          label={t('common.actionsForName', { name: nameOfAction(row.original.action) })}
+          label={t("common.actionsForName", { name: nameOfAction(row.original.action) })}
           groups={[
             {
               items: [
                 {
-                  id: 'undo',
-                  label: t('common.undo'),
+                  id: "undo",
+                  label: t("common.undo"),
                   onChoose: () => {
                     void undo(row.original.changeSetId);
                   },
@@ -130,14 +130,14 @@ const TitleHistory = ({ mediaId, scope, kind }: TitleHistoryProps) => {
   ];
 
   return (
-    <Card title={t('common.history')} padding="none">
+    <Card title={t("common.history")} padding="none">
       {history.isPending ? (
-        <Spinner center="area" size="sm" label={t('common.loading')} />
+        <Spinner center="area" size="sm" label={t("common.loading")} />
       ) : history.isError ? (
         <ErrorState
-          tryAgainLabel={t('common.tryAgain')}
+          tryAgainLabel={t("common.tryAgain")}
           size="compact"
-          title={t('screens.adminArea.titleHistory.theHistoryCouldNotBeRead')}
+          title={t("screens.adminArea.titleHistory.theHistoryCouldNotBeRead")}
           {...(history.error.message ? { detail: history.error.message } : {})}
           onTryAgain={() => {
             void history.refetch();
@@ -148,11 +148,11 @@ const TitleHistory = ({ mediaId, scope, kind }: TitleHistoryProps) => {
         <EmptyState
           icon={HistoryIcon}
           size="compact"
-          title={t('screens.adminArea.titleHistory.nothingChangedYet')}
+          title={t("screens.adminArea.titleHistory.nothingChangedYet")}
         />
       ) : (
         <DataTable
-          label={t('common.history')}
+          label={t("common.history")}
           columns={columns}
           rows={history.data.changes}
           getRowId={(change) => change.changeSetId}
@@ -163,6 +163,6 @@ const TitleHistory = ({ mediaId, scope, kind }: TitleHistoryProps) => {
   );
 };
 
-TitleHistory.displayName = 'TitleHistory';
+TitleHistory.displayName = "TitleHistory";
 
 export { TitleHistory };

@@ -1,4 +1,4 @@
-import type { PictureTone } from '@ValenceCore/pictures/PictureTone';
+import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
 
 const RED = 0.213;
 

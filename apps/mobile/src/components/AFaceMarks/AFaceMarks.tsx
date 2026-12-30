@@ -1,8 +1,8 @@
-import { Lock, LockOff, Stroller } from '@keyline-icons/react-native/fill';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { t } from '@ValenceI18n/t';
-import { AFaceMark } from './components/AFaceMark/AFaceMark';
-import type { AFaceMarksProps } from './AFaceMarks.types';
+import { Lock, LockOff, Stroller } from "@keyline-icons/react-native/fill";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { t } from "@ValenceI18n/t";
+import { AFaceMark } from "./components/AFaceMark/AFaceMark";
+import type { AFaceMarksProps } from "./AFaceMarks.types";
 
 /**
  * The marks over the bottom corners of a face, on the edge of its picture where the ring turns the
@@ -22,23 +22,23 @@ const AFaceMarks = ({ profile, side, showsPin = false }: AFaceMarksProps) => {
       ? {
           of: LockOff,
           colour: colours.highlight,
-          label: t('screens.profileFace.pinSetupRequired'),
+          label: t("screens.profileFace.pinSetupRequired"),
         }
       : profile.hasPin === true
-        ? { of: Lock, colour: colours.textMuted, label: t('screens.whoIsWatching.hasAPin') }
+        ? { of: Lock, colour: colours.textMuted, label: t("screens.whoIsWatching.hasAPin") }
         : null;
   const marks = [
     ...(profile.isKids === true
       ? [
           {
-            corner: 'start' as const,
+            corner: "start" as const,
             of: Stroller,
             colour: colours.textMuted,
-            label: t('screens.profileFace.kidsProfile'),
+            label: t("screens.profileFace.kidsProfile"),
           },
         ]
       : []),
-    ...(pin === null ? [] : [{ corner: 'end' as const, ...pin }]),
+    ...(pin === null ? [] : [{ corner: "end" as const, ...pin }]),
   ];
 
   if (marks.length === 0) {
@@ -61,6 +61,6 @@ const AFaceMarks = ({ profile, side, showsPin = false }: AFaceMarksProps) => {
   );
 };
 
-AFaceMarks.displayName = 'AFaceMarks';
+AFaceMarks.displayName = "AFaceMarks";
 
 export { AFaceMarks };

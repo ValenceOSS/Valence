@@ -1,6 +1,6 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
-const STORAGE_KEY = 'valence.deviceNotices';
+const STORAGE_KEY = "valence.deviceNotices";
 
 /**
  * Whether this device puts notices up on its own screen, which it does only once somebody has
@@ -8,7 +8,7 @@ const STORAGE_KEY = 'valence.deviceNotices';
  *
  * @returns Whether notices are on here.
  */
-const areDeviceNoticesOn = (): boolean => platformInUse().store.read(STORAGE_KEY) === 'on';
+const areDeviceNoticesOn = (): boolean => platformInUse().store.read(STORAGE_KEY) === "on";
 
 /**
  * Turns this device's own notices on or off.
@@ -19,7 +19,7 @@ const chooseDeviceNotices = (isOn: boolean): void => {
   const { store } = platformInUse();
 
   if (isOn) {
-    store.write(STORAGE_KEY, 'on');
+    store.write(STORAGE_KEY, "on");
   } else {
     store.forget(STORAGE_KEY);
   }

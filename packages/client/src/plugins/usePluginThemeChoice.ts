@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from "react";
 import {
   choosePluginTheme,
   chosenPluginTheme,
   whenPluginThemeChanges,
-} from '@ValenceClient/plugins/pluginThemeChoice';
+} from "@ValenceClient/plugins/pluginThemeChoice";
 
 /**
  * Which plugin theme is chosen on this device, and how to choose another.

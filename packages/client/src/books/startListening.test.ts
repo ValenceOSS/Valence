@@ -1,19 +1,19 @@
-import { describe, expect, it, vi } from 'vitest';
-import { startListening } from '@ValenceClient/books/startListening';
-import { rememberListenedOffline } from '@ValenceClient/offline/listenedOffline';
-import { aFakeAudiobookPlayer } from '@ValenceClient/testing/aFakeAudiobookPlayer';
-import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
+import { describe, expect, it, vi } from "vitest";
+import { startListening } from "@ValenceClient/books/startListening";
+import { rememberListenedOffline } from "@ValenceClient/offline/listenedOffline";
+import { aFakeAudiobookPlayer } from "@ValenceClient/testing/aFakeAudiobookPlayer";
+import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 
 const PLACE = {
   bookId: anAudiobook().book.id,
-  chapterId: anAudiobook().chapters[0]?.id ?? '',
+  chapterId: anAudiobook().chapters[0]?.id ?? "",
   positionSeconds: 120,
   isFinished: false,
-  updatedAt: '2026-09-23T00:00:00.000Z',
+  updatedAt: "2026-09-23T00:00:00.000Z",
 };
 
-describe('startListening', () => {
-  it('starts a book where somebody left off', async () => {
+describe("startListening", () => {
+  it("starts a book where somebody left off", async () => {
     const { player, audio } = aFakeAudiobookPlayer();
     const detail = anAudiobook();
 
@@ -23,7 +23,7 @@ describe('startListening', () => {
     expect(player.read().bookPositionSeconds).toBe(720);
   });
 
-  it('starts a finished book, or one nobody started, from the beginning', async () => {
+  it("starts a finished book, or one nobody started, from the beginning", async () => {
     const { player } = aFakeAudiobookPlayer();
 
     await startListening(anAudiobook(), player, () =>
@@ -33,7 +33,7 @@ describe('startListening', () => {
     expect(player.read().bookPositionSeconds).toBe(0);
   });
 
-  it('carries on with the book already playing, rather than going back', async () => {
+  it("carries on with the book already playing, rather than going back", async () => {
     const { player } = aFakeAudiobookPlayer();
     const readPlace = vi.fn(() => Promise.resolve(PLACE));
 
@@ -45,7 +45,7 @@ describe('startListening', () => {
     expect(player.read().isPlaying).toBe(true);
   });
 
-  it('does nothing with a book there is nothing to hear in', async () => {
+  it("does nothing with a book there is nothing to hear in", async () => {
     const { player } = aFakeAudiobookPlayer();
 
     await startListening({ ...anAudiobook(), chapters: [] }, player, () => Promise.resolve(null));
@@ -53,7 +53,7 @@ describe('startListening', () => {
     expect(player.read().book).toBeNull();
   });
 
-  it('starts where somebody got to on this device while the server could not be told', async () => {
+  it("starts where somebody got to on this device while the server could not be told", async () => {
     const { player } = aFakeAudiobookPlayer();
     const readPlace = vi.fn(() => Promise.resolve(PLACE));
 

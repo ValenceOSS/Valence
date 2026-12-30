@@ -1,4 +1,4 @@
-import type { Photo } from '@ValenceLabs/core/components/PhotoTile/PhotoTile.types';
+import type { Photo } from "@ValenceLabs/core/components/PhotoTile/PhotoTile.types";
 
 type LibraryPhoto = Photo & {
   taken: string;

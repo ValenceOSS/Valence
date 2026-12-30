@@ -1,4 +1,4 @@
-import type { LiveProgramme } from '@ValenceContracts/schemas/LiveTv';
+import type { LiveProgramme } from "@ValenceContracts/schemas/LiveTv";
 
 /**
  * What a channel is showing now and what follows it, from the guide.

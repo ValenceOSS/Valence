@@ -1,121 +1,121 @@
-import { AWayInLights } from '@ValenceMobile/components/AWayInLights/AWayInLights';
-import { AMarkAtTheTop } from '@ValenceMobile/components/AMarkAtTheTop/AMarkAtTheTop';
-import { AWhoIsWatching } from '@ValenceMobile/components/AWhoIsWatching/AWhoIsWatching';
-import { useProfileChoice } from '@ValenceClient/profiles/useProfileChoice';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { AnAnnouncement } from '@ValenceMobile/components/AnAnnouncement/AnAnnouncement';
-import { householdQueries } from '@ValenceClient/query/householdQueries';
-import { ASetUpTheHousehold } from '@ValenceMobile/components/ASetUpTheHousehold/ASetUpTheHousehold';
-import { AVideoRemoteBar } from '@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar';
-import { Calendar, CircleUser, Home, Search } from '@keyline-icons/react-native';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { THE_CARRIED } from '@ValenceMobile/carrying/THE_CARRIED';
-import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
-import { THE_SPLASH_HOLDS_THE_MARK } from '@ValenceMobile/components/ASplash/THE_SPLASH_HOLDS_THE_MARK';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert, BackHandler, StyleSheet, View } from 'react-native';
+import { AWayInLights } from "@ValenceMobile/components/AWayInLights/AWayInLights";
+import { AMarkAtTheTop } from "@ValenceMobile/components/AMarkAtTheTop/AMarkAtTheTop";
+import { AWhoIsWatching } from "@ValenceMobile/components/AWhoIsWatching/AWhoIsWatching";
+import { useProfileChoice } from "@ValenceClient/profiles/useProfileChoice";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { AnAnnouncement } from "@ValenceMobile/components/AnAnnouncement/AnAnnouncement";
+import { householdQueries } from "@ValenceClient/query/householdQueries";
+import { ASetUpTheHousehold } from "@ValenceMobile/components/ASetUpTheHousehold/ASetUpTheHousehold";
+import { AVideoRemoteBar } from "@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar";
+import { Calendar, CircleUser, Home, Search } from "@keyline-icons/react-native";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
+import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
+import { THE_SPLASH_HOLDS_THE_MARK } from "@ValenceMobile/components/ASplash/THE_SPLASH_HOLDS_THE_MARK";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Alert, BackHandler, StyleSheet, View } from "react-native";
 import Reanimated, {
   Easing,
   FadeIn,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
-} from 'react-native-reanimated';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { profileInitial } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { thePictureFor } from '@ValenceMobile/components/AFace/thePictureFor';
-import { decideWhatFollows } from '@ValenceClient/playback/decideWhatFollows';
-import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
-import { useShuffledNext } from '@ValenceClient/playback/useShuffledNext';
+} from "react-native-reanimated";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { profileInitial } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { thePictureFor } from "@ValenceMobile/components/AFace/thePictureFor";
+import { decideWhatFollows } from "@ValenceClient/playback/decideWhatFollows";
+import { nextEpisode } from "@ValenceCore/functions/nextEpisode";
+import { useShuffledNext } from "@ValenceClient/playback/useShuffledNext";
 import {
   STILL_WATCHING_ANSWER_SECONDS,
   STILL_WATCHING_OFF,
-} from '@ValenceContracts/schemas/StillWatching';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { notificationQueries } from '@ValenceClient/query/notificationQueries';
-import { byMediaId } from '@ValenceClient/playback/watchProgress';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { signOut } from '@ValenceClient/session/auth';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { stopWakingThisPhone } from '@ValenceMobile/push/stopWakingThisPhone';
-import { useWakingThisPhone } from '@ValenceMobile/push/useWakingThisPhone';
-import { forgetThePictures } from '@ValenceMobile/platform/forgetThePictures';
-import { heldCookies } from '@ValenceMobile/platform/heldCookies';
-import { watchPresence } from '@ValenceClient/presence/watchPresence';
+} from "@ValenceContracts/schemas/StillWatching";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { notificationQueries } from "@ValenceClient/query/notificationQueries";
+import { byMediaId } from "@ValenceClient/playback/watchProgress";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { signOut } from "@ValenceClient/session/auth";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { stopWakingThisPhone } from "@ValenceMobile/push/stopWakingThisPhone";
+import { useWakingThisPhone } from "@ValenceMobile/push/useWakingThisPhone";
+import { forgetThePictures } from "@ValenceMobile/platform/forgetThePictures";
+import { heldCookies } from "@ValenceMobile/platform/heldCookies";
+import { watchPresence } from "@ValenceClient/presence/watchPresence";
 import {
   allowRealtimeClientToStart,
   getRealtimeClient,
-} from '@ValenceClient/realtime/getRealtimeClient';
-import { useWatchParty } from '@ValenceClient/party/useWatchParty';
-import { mayMoveTheParty } from '@ValenceClient/party/mayMoveTheParty';
-import { useListenAlong } from '@ValenceClient/party/useListenAlong';
-import { PARTY_NOTICE_LINGERS_MS } from '@ValenceClient/party/PARTY_NOTICE_LINGERS_MS';
-import type { PartyInvitation } from '@ValenceClient/party/readPartyInvitation';
-import { useFreshFromTheSocket } from '@ValenceClient/query/useFreshFromTheSocket';
-import { StillWatching } from '@ValenceMobile/components/StillWatching/StillWatching';
-import { TheMusicRemote } from '@ValenceMobile/components/TheMusicRemote/TheMusicRemote';
-import { TheVideoFollower } from '@ValenceMobile/components/TheVideoFollower/TheVideoFollower';
-import { TheAudiobookRemote } from '@ValenceMobile/components/TheAudiobookRemote/TheAudiobookRemote';
-import { TheNowPlayingBar } from '@ValenceMobile/components/TheNowPlayingBar/TheNowPlayingBar';
-import { forgetTheMusicPlayer, theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
+} from "@ValenceClient/realtime/getRealtimeClient";
+import { useWatchParty } from "@ValenceClient/party/useWatchParty";
+import { mayMoveTheParty } from "@ValenceClient/party/mayMoveTheParty";
+import { useListenAlong } from "@ValenceClient/party/useListenAlong";
+import { PARTY_NOTICE_LINGERS_MS } from "@ValenceClient/party/PARTY_NOTICE_LINGERS_MS";
+import type { PartyInvitation } from "@ValenceClient/party/readPartyInvitation";
+import { useFreshFromTheSocket } from "@ValenceClient/query/useFreshFromTheSocket";
+import { StillWatching } from "@ValenceMobile/components/StillWatching/StillWatching";
+import { TheMusicRemote } from "@ValenceMobile/components/TheMusicRemote/TheMusicRemote";
+import { TheVideoFollower } from "@ValenceMobile/components/TheVideoFollower/TheVideoFollower";
+import { TheAudiobookRemote } from "@ValenceMobile/components/TheAudiobookRemote/TheAudiobookRemote";
+import { TheNowPlayingBar } from "@ValenceMobile/components/TheNowPlayingBar/TheNowPlayingBar";
+import { forgetTheMusicPlayer, theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
 import {
   forgetTheAudiobookPlayer,
   listenAs,
   theAudiobookPlayer,
-} from '@ValenceClient/books/theAudiobookPlayer';
-import { startListening } from '@ValenceClient/books/startListening';
-import { useListeningKeptFresh } from '@ValenceClient/books/useListeningKeptFresh';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { thePhonesAudiobookPlayer } from '@ValenceMobile/books/thePhonesAudiobookPlayer';
-import { ATabPage } from '@ValenceMobile/components/SignedIn/components/ATabPage/ATabPage';
-import { AGlassCircle } from '@ValenceMobile/components/AGlassCircle/AGlassCircle';
-import { Inbox, InboxDot, ScanQrCode } from '@keyline-icons/react-native/fill';
-import { theCodeInAScan } from '@ValenceClient/session/theCodeInAScan';
-import { scanACode } from '@ValenceMobile/platform/scanACode';
-import { TheLibrary } from '@ValenceMobile/components/TheLibrary/TheLibrary';
-import { TheCalendar } from '@ValenceMobile/components/TheCalendar/TheCalendar';
-import { TheSearch } from '@ValenceMobile/components/TheSearch/TheSearch';
-import { TheTabs } from '@ValenceMobile/components/TheTabs/TheTabs';
-import { TheVideoRemoteBeside } from '@ValenceMobile/components/SignedIn/components/TheVideoRemoteBeside/TheVideoRemoteBeside';
-import { useBesideTheTabs } from '@ValenceMobile/hooks/useBesideTheTabs';
-import { UnderThePlayer } from '@ValenceMobile/components/SignedIn/components/UnderThePlayer/UnderThePlayer';
-import { CARDS_ARE_SHEETS } from '@ValenceMobile/components/APageStack/CARDS_ARE_SHEETS';
-import { APageStack } from '@ValenceMobile/components/APageStack/APageStack';
-import { pageToAskAbout } from '@ValenceMobile/components/SignedIn/pageToAskAbout';
-import { useTheProgrammeOfEpisode } from '@ValenceClient/library/useTheProgrammeOfEpisode';
-import { Watching } from '@ValenceMobile/components/Watching/Watching';
-import { WatchingTogether } from '@ValenceMobile/components/SignedIn/components/WatchingTogether/WatchingTogether';
-import { useTellTheServerWhatIsHeld } from '@ValenceClient/downloads/useTellTheServerWhatIsHeld';
-import { useFetchWhatThisDeviceAsked } from '@ValenceClient/downloads/useFetchWhatThisDeviceAsked';
-import { sendWatchedOffline } from '@ValenceClient/offline/watchedOffline';
-import { sendListenedOffline } from '@ValenceClient/offline/listenedOffline';
-import { TheFloatingPlayer } from '@ValenceMobile/components/TheFloatingPlayer/TheFloatingPlayer';
-import { useLinksIntoTheApp } from '@ValenceMobile/hooks/useLinksIntoTheApp';
-import { useNotificationTaps } from '@ValenceMobile/push/useNotificationTaps';
-import { readPartyInvitation } from '@ValenceClient/party/readPartyInvitation';
-import { whereANotificationLeads } from '@ValenceClient/notifications/whereANotificationLeads';
-import { APageInTheStack } from '@ValenceMobile/components/SignedIn/components/APageInTheStack/APageInTheStack';
-import { MUSIC_PAGES } from '@ValenceMobile/components/SignedIn/MUSIC_PAGES';
-import type { TheWaysOut } from '@ValenceMobile/components/SignedIn/components/APageInTheStack/APageInTheStack.types';
-import { useMayRequest } from '@ValenceClient/requests/useMayRequest';
-import { useCarPlay } from '@ValenceMobile/carPlay/useCarPlay';
-import type { ReactNode } from 'react';
-import type { Heard } from '@ValenceClient/books/heardLast';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import type { APage, SignedInProps } from './SignedIn.types';
-import type { AStackedPage } from '@ValenceMobile/components/APageStack/APageStack.types';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { t } from '@ValenceI18n/t';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { switchProfile } from '@ValenceClient/profiles/switchProfile';
-import { useScreenTime } from '@ValenceClient/screenTime/useScreenTime';
-import { ScreenTimeIsUp } from '@ValenceMobile/components/ScreenTimeIsUp/ScreenTimeIsUp';
-import { ScreenTimeRunningLow } from '@ValenceMobile/components/ScreenTimeRunningLow/ScreenTimeRunningLow';
-import { IS_SHUT_AWAY } from '@ValenceMobile/components/SignedIn/IS_SHUT_AWAY';
+} from "@ValenceClient/books/theAudiobookPlayer";
+import { startListening } from "@ValenceClient/books/startListening";
+import { useListeningKeptFresh } from "@ValenceClient/books/useListeningKeptFresh";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { thePhonesAudiobookPlayer } from "@ValenceMobile/books/thePhonesAudiobookPlayer";
+import { ATabPage } from "@ValenceMobile/components/SignedIn/components/ATabPage/ATabPage";
+import { AGlassCircle } from "@ValenceMobile/components/AGlassCircle/AGlassCircle";
+import { Inbox, InboxDot, ScanQrCode } from "@keyline-icons/react-native/fill";
+import { theCodeInAScan } from "@ValenceClient/session/theCodeInAScan";
+import { scanACode } from "@ValenceMobile/platform/scanACode";
+import { TheLibrary } from "@ValenceMobile/components/TheLibrary/TheLibrary";
+import { TheCalendar } from "@ValenceMobile/components/TheCalendar/TheCalendar";
+import { TheSearch } from "@ValenceMobile/components/TheSearch/TheSearch";
+import { TheTabs } from "@ValenceMobile/components/TheTabs/TheTabs";
+import { TheVideoRemoteBeside } from "@ValenceMobile/components/SignedIn/components/TheVideoRemoteBeside/TheVideoRemoteBeside";
+import { useBesideTheTabs } from "@ValenceMobile/hooks/useBesideTheTabs";
+import { UnderThePlayer } from "@ValenceMobile/components/SignedIn/components/UnderThePlayer/UnderThePlayer";
+import { CARDS_ARE_SHEETS } from "@ValenceMobile/components/APageStack/CARDS_ARE_SHEETS";
+import { APageStack } from "@ValenceMobile/components/APageStack/APageStack";
+import { pageToAskAbout } from "@ValenceMobile/components/SignedIn/pageToAskAbout";
+import { useTheProgrammeOfEpisode } from "@ValenceClient/library/useTheProgrammeOfEpisode";
+import { Watching } from "@ValenceMobile/components/Watching/Watching";
+import { WatchingTogether } from "@ValenceMobile/components/SignedIn/components/WatchingTogether/WatchingTogether";
+import { useTellTheServerWhatIsHeld } from "@ValenceClient/downloads/useTellTheServerWhatIsHeld";
+import { useFetchWhatThisDeviceAsked } from "@ValenceClient/downloads/useFetchWhatThisDeviceAsked";
+import { sendWatchedOffline } from "@ValenceClient/offline/watchedOffline";
+import { sendListenedOffline } from "@ValenceClient/offline/listenedOffline";
+import { TheFloatingPlayer } from "@ValenceMobile/components/TheFloatingPlayer/TheFloatingPlayer";
+import { useLinksIntoTheApp } from "@ValenceMobile/hooks/useLinksIntoTheApp";
+import { useNotificationTaps } from "@ValenceMobile/push/useNotificationTaps";
+import { readPartyInvitation } from "@ValenceClient/party/readPartyInvitation";
+import { whereANotificationLeads } from "@ValenceClient/notifications/whereANotificationLeads";
+import { APageInTheStack } from "@ValenceMobile/components/SignedIn/components/APageInTheStack/APageInTheStack";
+import { MUSIC_PAGES } from "@ValenceMobile/components/SignedIn/MUSIC_PAGES";
+import type { TheWaysOut } from "@ValenceMobile/components/SignedIn/components/APageInTheStack/APageInTheStack.types";
+import { useMayRequest } from "@ValenceClient/requests/useMayRequest";
+import { useCarPlay } from "@ValenceMobile/carPlay/useCarPlay";
+import type { ReactNode } from "react";
+import type { Heard } from "@ValenceClient/books/heardLast";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
+import type { APage, SignedInProps } from "./SignedIn.types";
+import type { AStackedPage } from "@ValenceMobile/components/APageStack/APageStack.types";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { t } from "@ValenceI18n/t";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { switchProfile } from "@ValenceClient/profiles/switchProfile";
+import { useScreenTime } from "@ValenceClient/screenTime/useScreenTime";
+import { ScreenTimeIsUp } from "@ValenceMobile/components/ScreenTimeIsUp/ScreenTimeIsUp";
+import { ScreenTimeRunningLow } from "@ValenceMobile/components/ScreenTimeRunningLow/ScreenTimeRunningLow";
+import { IS_SHUT_AWAY } from "@ValenceMobile/components/SignedIn/IS_SHUT_AWAY";
 
 const LEAVES_WITHIN_MS = 4000;
 
@@ -129,7 +129,7 @@ const A_SERVER = /^[a-z][a-z0-9+.-]*:\/\/[^/?#\s]+/iu;
 
 const styles = StyleSheet.create({
   over: { ...StyleSheet.absoluteFill },
-  aside: { alignItems: 'center', flexDirection: 'row', gap: 10 },
+  aside: { alignItems: "center", flexDirection: "row", gap: 10 },
   above: { gap: 8 },
   whole: { flex: 1 },
 });
@@ -145,16 +145,16 @@ const styles = StyleSheet.create({
  * @returns Whether it is a card.
  */
 const isACard = (page: APage): boolean =>
-  page.kind === 'title' ||
-  page.kind === 'show' ||
-  page.kind === 'series' ||
-  page.kind === 'asking' ||
-  page.kind === 'person' ||
-  page.kind === 'me' ||
-  page.kind === 'inbox' ||
-  page.kind === 'account' ||
-  page.kind === 'downloads' ||
-  page.kind === 'requests';
+  page.kind === "title" ||
+  page.kind === "show" ||
+  page.kind === "series" ||
+  page.kind === "asking" ||
+  page.kind === "person" ||
+  page.kind === "me" ||
+  page.kind === "inbox" ||
+  page.kind === "account" ||
+  page.kind === "downloads" ||
+  page.kind === "requests";
 
 /**
  * How many cards a card has taken the place of, one after another.
@@ -312,7 +312,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
   const [tabsHigh, setTabsHigh] = useState(0);
   const beside = useBesideTheTabs();
   const settingUp = useQuery(householdQueries.onboarding());
-  const asksWhoIsWatching = useServerHas('profiles.chosenPerSession') !== false;
+  const asksWhoIsWatching = useServerHas("profiles.chosenPerSession") !== false;
   const choice = useProfileChoice(asksWhoIsWatching ? (session.data?.id ?? null) : null);
   const [isRunningLow, setIsRunningLow] = useState(false);
 
@@ -321,20 +321,20 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
   }, []);
 
   const screenTime = useScreenTime(
-    session.data !== undefined && session.data !== null && choice.state.kind === 'chosen',
+    session.data !== undefined && session.data !== null && choice.state.kind === "chosen",
     warnRunningLow,
   );
   const lockedOut =
     screenTime.isLockedOut && screenTime.standing !== null ? screenTime.standing : null;
   const isLockedOut = lockedOut !== null;
   const isAppHidden =
-    choice.state.kind !== 'chosen' || screenTime.isSettling || screenTime.isLockedOut;
+    choice.state.kind !== "chosen" || screenTime.isSettling || screenTime.isLockedOut;
   const isShutAway = isLockedOut || screenTime.isSettling;
   const isShut = useRef(isShutAway);
   const seen = useSharedValue(isAppHidden ? 0 : 1);
   const hiding = useAnimatedStyle(() => ({ opacity: 1 - seen.get() }));
   const [leftFrom, setLeftFrom] = useState<readonly ViewerProfile[] | null>(null);
-  const isWaitingToBeIn = session.isPending || choice.state.kind !== 'chosen';
+  const isWaitingToBeIn = session.isPending || choice.state.kind !== "chosen";
   const [wasWaitingToBeIn, setWasWaitingToBeIn] = useState(isWaitingToBeIn);
   const [isMarkLeaving, setIsMarkLeaving] = useState(false);
 
@@ -395,11 +395,11 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
 
   useEffect(() => {
     if (partyNotice !== null && !isPlayerUp.current) {
-      Alert.alert(t('common.partyMenu.watchParty'), partyNotice);
+      Alert.alert(t("common.partyMenu.watchParty"), partyNotice);
     }
   }, [partyNotice]);
 
-  const isChoosing = choice.state.kind === 'choosing';
+  const isChoosing = choice.state.kind === "choosing";
 
   useEffect(() => {
     if (isChoosing) {
@@ -407,8 +407,8 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
     }
   }, [isChoosing]);
 
-  const [part, setPart] = useState('home');
-  const [searchSide, setSearchSide] = useState('discover');
+  const [part, setPart] = useState("home");
+  const [searchSide, setSearchSide] = useState("discover");
   const holding = useTheProgrammeOfEpisode(watching?.mediaId ?? null);
   const series = useQuery(libraryQueries.show(holding?.libraryId ?? null, holding?.id ?? null));
   const watcher = useQuery(profileQueries.watching());
@@ -426,25 +426,25 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
   });
   const mayRequest = useMayRequest();
   const isKids = watcher.data?.isKids === true;
-  const side = part === 'search' || (part === 'calendar' && !isKids) ? part : 'home';
+  const side = part === "search" || (part === "calendar" && !isKids) ? part : "home";
 
   useEffect(() => {
-    if (isKids && part === 'calendar') {
-      setPart('home');
+    if (isKids && part === "calendar") {
+      setPart("home");
     }
   }, [isKids, part]);
   const mayJoinParties = watcher.data?.mayJoinParties !== false;
   const tabs = [
-    { id: 'home', label: t('common.home'), icon: Home, symbol: 'house' },
-    { id: 'search', label: t('common.search'), icon: Search, symbol: 'magnifyingglass' },
+    { id: "home", label: t("common.home"), icon: Home, symbol: "house" },
+    { id: "search", label: t("common.search"), icon: Search, symbol: "magnifyingglass" },
     ...(isKids
       ? []
-      : [{ id: 'calendar', label: t('common.calendar'), icon: Calendar, symbol: 'calendar' }]),
+      : [{ id: "calendar", label: t("common.calendar"), icon: Calendar, symbol: "calendar" }]),
     {
-      id: 'account',
-      label: t('common.account'),
+      id: "account",
+      label: t("common.account"),
       icon: CircleUser,
-      symbol: 'person.crop.circle',
+      symbol: "person.crop.circle",
       ...(watcher.data === null || watcher.data === undefined
         ? {}
         : {
@@ -477,29 +477,29 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
   };
 
   const toAlbum = (albumId: string) => {
-    open({ kind: 'album', albumId });
+    open({ kind: "album", albumId });
   };
 
   const toArtist = (artistId: string) => {
-    open({ kind: 'artist', artistId });
+    open({ kind: "artist", artistId });
   };
 
   const toPlaylist = (playlistId: string) => {
-    open({ kind: 'playlist', playlistId });
+    open({ kind: "playlist", playlistId });
   };
 
   const scanATelevision = async () => {
     const scanned = await scanACode();
 
-    if (scanned.kind === 'closed') {
+    if (scanned.kind === "closed") {
       return;
     }
 
-    const said = scanned.kind === 'read' ? scanned.text.trim() : '';
+    const said = scanned.kind === "read" ? scanned.text.trim() : "";
 
     open({
-      kind: 'television',
-      code: theCodeInAScan(said) ?? '',
+      kind: "television",
+      code: theCodeInAScan(said) ?? "",
       askedFrom: A_SERVER.exec(said)?.[0] ?? null,
     });
   };
@@ -529,7 +529,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
       return;
     }
 
-    setPages((was) => (was.at(-1)?.kind === 'listening' ? was : [...was, { kind: 'listening' }]));
+    setPages((was) => (was.at(-1)?.kind === "listening" ? was : [...was, { kind: "listening" }]));
   }, []);
 
   const toTheVideoRemote = useCallback(() => {
@@ -537,15 +537,15 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
       return;
     }
 
-    setPages((was) => (was.at(-1)?.kind === 'remote' ? was : [...was, { kind: 'remote' }]));
+    setPages((was) => (was.at(-1)?.kind === "remote" ? was : [...was, { kind: "remote" }]));
   }, []);
 
   const openWhatIsHeard = useCallback(
     (heard: Heard) => {
-      if (heard === 'book') {
+      if (heard === "book") {
         toTheListeningPlayer();
       } else {
-        open({ kind: 'playing' });
+        open({ kind: "playing" });
       }
     },
     [open, toTheListeningPlayer],
@@ -561,17 +561,17 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
   };
 
   const lookAt = (mediaId: string) => {
-    open({ kind: 'title', mediaId });
+    open({ kind: "title", mediaId });
   };
 
   const lookAtShow = (libraryId: string, showId: string) => {
-    open({ kind: 'show', libraryId, showId });
+    open({ kind: "show", libraryId, showId });
   };
 
   const requestMore = (tmdbId: number, season?: number) => {
     open({
-      kind: 'asking',
-      about: 'series',
+      kind: "asking",
+      about: "series",
       id: tmdbId.toString(),
       isMore: true,
       ...(season === undefined ? {} : { season }),
@@ -592,9 +592,9 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
       return;
     }
 
-    if (invitation.kind === 'listen') {
+    if (invitation.kind === "listen") {
       setListenInvitation(invitation.partyId);
-      open({ kind: 'playing' });
+      open({ kind: "playing" });
 
       return;
     }
@@ -659,7 +659,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
   });
 
   useEffect(() => {
-    const answering = BackHandler.addEventListener('hardwareBackPress', () => goBack.current());
+    const answering = BackHandler.addEventListener("hardwareBackPress", () => goBack.current());
 
     return () => {
       answering.remove();
@@ -678,7 +678,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
     });
   };
 
-  const filmParty = watchParty.party?.kind === 'watch' ? watchParty.party : null;
+  const filmParty = watchParty.party?.kind === "watch" ? watchParty.party : null;
   const mayMove = mayMoveTheParty(filmParty, watchParty.meConnectionId);
   const mayChooseWhatPlays = filmParty === null || mayMove;
 
@@ -686,23 +686,23 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
     const decided = whatFollows();
 
     if (filmParty !== null) {
-      if (decided.kind === 'play' && mayMove) {
+      if (decided.kind === "play" && mayMove) {
         setCarriedOn((was) => was + 1);
-        watchParty.send({ kind: 'changeWhatIsPlaying', mediaId: decided.episode.id });
-      } else if (decided.kind === 'ask' && mayMove) {
+        watchParty.send({ kind: "changeWhatIsPlaying", mediaId: decided.episode.id });
+      } else if (decided.kind === "ask" && mayMove) {
         setAskingAbout(decided.episode);
       }
 
       return;
     }
 
-    if (decided.kind === 'nothing') {
+    if (decided.kind === "nothing") {
       stopWatchingIt();
 
       return;
     }
 
-    if (decided.kind === 'ask') {
+    if (decided.kind === "ask") {
       stopWatchingIt({ isStillShuffling: isShuffling });
       setAskingAbout(decided.episode);
 
@@ -832,8 +832,8 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
   );
 
   useLinksIntoTheApp((link) => {
-    if (link.kind === 'device') {
-      ways.open({ kind: 'television', code: link.code, askedFrom: link.server });
+    if (link.kind === "device") {
+      ways.open({ kind: "television", code: link.code, askedFrom: link.server });
     }
   });
 
@@ -862,7 +862,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
         searchingFor={searchingFor}
         onScrolled={onScrolled}
         onSeeAll={(browsing, title) => {
-          ways.open({ kind: 'browsing', browsing, title });
+          ways.open({ kind: "browsing", browsing, title });
         }}
         side={searchSide}
         onSide={setSearchSide}
@@ -872,7 +872,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
         onArtist={ways.toArtist}
         onPlaylist={ways.toPlaylist}
         onBook={(bookId) => {
-          ways.open({ kind: 'book', bookId });
+          ways.open({ kind: "book", bookId });
         }}
         onAsk={mayRequest ? ways.askAbout : null}
       />
@@ -894,7 +894,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
     <Reanimated.View
       key="picker"
       style={[styles.over, pickerFading]}
-      pointerEvents={isLeaving ? 'none' : 'auto'}
+      pointerEvents={isLeaving ? "none" : "auto"}
     >
       <AWhoIsWatching
         profiles={profiles}
@@ -909,10 +909,10 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
     </Reanimated.View>
   );
 
-  if (session.isPending || choice.state.kind === 'reading' || choice.state.kind === 'choosing') {
+  if (session.isPending || choice.state.kind === "reading" || choice.state.kind === "choosing") {
     return (
       <View style={styles.whole}>
-        {!session.isPending && choice.state.kind === 'choosing' ? (
+        {!session.isPending && choice.state.kind === "choosing" ? (
           picker(choice.state.profiles, false)
         ) : litBy === null ? null : (
           <AWayInLights profile={litBy} />
@@ -953,14 +953,14 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
           isCovered={isCovered}
           mayRequest={mayRequest}
           mayJoinParties={mayJoinParties}
-          watchParty={page.kind === 'playing' ? watchParty : null}
+          watchParty={page.kind === "playing" ? watchParty : null}
         />
       ),
-      rises: page.kind === 'playing' || page.kind === 'listening' || page.kind === 'remote',
+      rises: page.kind === "playing" || page.kind === "listening" || page.kind === "remote",
       isCard: isACard(page),
       goesBack: page.from !== undefined,
       depth: depthOf(page),
-      holdsTheEdge: page.kind === 'reading',
+      holdsTheEdge: page.kind === "reading",
       trail: earlier === null ? [] : [...(earlier.trail ?? []), { ...earlier, trail: [] }],
     };
   };
@@ -979,16 +979,16 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
                   <View style={styles.aside}>
                     <AGlassCircle
                       of={ScanQrCode}
-                      label={t('common.signInATelevision')}
+                      label={t("common.signInATelevision")}
                       onPress={() => {
                         void scanATelevision();
                       }}
                     />
                     <AGlassCircle
                       of={(inbox.data?.unread ?? 0) > 0 ? InboxDot : Inbox}
-                      label={t('common.notifications')}
+                      label={t("common.notifications")}
                       onPress={() => {
-                        open({ kind: 'inbox' });
+                        open({ kind: "inbox" });
                       }}
                     />
                   </View>
@@ -1001,37 +1001,37 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
           onAlbum={toAlbum}
           onArtist={toArtist}
           onPlaylist={(playlistId) => {
-            open({ kind: 'playlist', playlistId });
+            open({ kind: "playlist", playlistId });
           }}
           onCollection={(collectionId) => {
-            open({ kind: 'collection', collectionId });
+            open({ kind: "collection", collectionId });
           }}
           onLiked={() => {
-            open({ kind: 'liked' });
+            open({ kind: "liked" });
           }}
           onMix={(mixId) => {
-            open({ kind: 'mix', mixId });
+            open({ kind: "mix", mixId });
           }}
           onAllAlbums={() => {
-            open({ kind: 'albums' });
+            open({ kind: "albums" });
           }}
           onAllArtists={() => {
-            open({ kind: 'artists' });
+            open({ kind: "artists" });
           }}
           onPodcast={(showKey) => {
-            open({ kind: 'podcast', showKey });
+            open({ kind: "podcast", showKey });
           }}
           onAsk={(about, id) => {
-            open({ kind: 'asking', about, id });
+            open({ kind: "asking", about, id });
           }}
           onAllCompilations={() => {
-            open({ kind: 'compilations' });
+            open({ kind: "compilations" });
           }}
           onBook={(bookId) => {
-            open({ kind: 'book', bookId });
+            open({ kind: "book", bookId });
           }}
           onRead={(bookId) => {
-            open({ kind: 'reading', bookId, chapterId: null, isFromTheStart: false });
+            open({ kind: "reading", bookId, chapterId: null, isFromTheStart: false });
           }}
           onListen={carryOnListening}
         />
@@ -1053,7 +1053,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
             choose(next.id, 0);
           } else if (filmParty.mediaId === watching?.mediaId) {
             setCarriedOn(0);
-            watchParty.send({ kind: 'changeWhatIsPlaying', mediaId: next.id });
+            watchParty.send({ kind: "changeWhatIsPlaying", mediaId: next.id });
           } else {
             setWatching({ mediaId: filmParty.mediaId, startSeconds: 0 });
           }
@@ -1089,7 +1089,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
         onEnded={whenItEnds}
         onLookAtPerson={(personId) => {
           stopWatchingIt();
-          open({ kind: 'person', personId });
+          open({ kind: "person", personId });
         }}
         onAlbum={(albumId) => {
           stopWatchingIt();
@@ -1098,7 +1098,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
         onPartyMovesTo={(mediaId) => {
           setWatching({ mediaId, startSeconds: 0 });
         }}
-        willCarryOn={whatFollows().kind === 'play' && mayChooseWhatPlays}
+        willCarryOn={whatFollows().kind === "play" && mayChooseWhatPlays}
         seasons={series.data?.seasons ?? []}
         {...(isShuffling ? { following: shuffled.next } : {})}
         {...(mayChooseWhatPlays && episodes.length > 1
@@ -1117,7 +1117,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
                 if (filmParty === null) {
                   choose(chosen, resumeFor(byMediaId(watched.data ?? []), chosen) ?? 0);
                 } else {
-                  watchParty.send({ kind: 'changeWhatIsPlaying', mediaId: chosen });
+                  watchParty.send({ kind: "changeWhatIsPlaying", mediaId: chosen });
                 }
               },
             }
@@ -1132,10 +1132,10 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
     <>
       <TheTabs
         tabs={tabs}
-        value={pages.some((page) => page.kind === 'me') ? 'account' : part}
+        value={pages.some((page) => page.kind === "me") ? "account" : part}
         onSelect={(id) => {
-          if (id === 'account') {
-            open({ kind: 'me' });
+          if (id === "account") {
+            open({ kind: "me" });
 
             return;
           }
@@ -1161,15 +1161,15 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
       <View
         style={styles.whole}
         collapsable={false}
-        pointerEvents={isOutOfReach ? 'none' : 'auto'}
+        pointerEvents={isOutOfReach ? "none" : "auto"}
         accessibilityElementsHidden={isOutOfReach}
-        importantForAccessibility={isOutOfReach ? 'no-hide-descendants' : 'auto'}
+        importantForAccessibility={isOutOfReach ? "no-hide-descendants" : "auto"}
       >
         <IS_SHUT_AWAY.Provider value={isShutAway}>
           <APageStack
             pages={[
               {
-                key: 'tabs',
+                key: "tabs",
                 page: <UnderThePlayer isCovered={isCovered}>{tabbed}</UnderThePlayer>,
               },
               ...pages.map((page, index) => stacked(page, index)),
@@ -1182,7 +1182,7 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
           <TheVideoFollower isBusy={isCovered} />
           <TheAudiobookRemote />
           <TheFloatingPlayer
-            isShown={pages.length === 0 || MUSIC_PAGES.has(pages.at(-1)?.kind ?? 'playing')}
+            isShown={pages.length === 0 || MUSIC_PAGES.has(pages.at(-1)?.kind ?? "playing")}
             liftedBy={pages.length === 0 ? tabsHigh : 0}
             beside={beside}
             onOpen={openWhatIsHeard}
@@ -1226,6 +1226,6 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
   );
 };
 
-SignedIn.displayName = 'SignedIn';
+SignedIn.displayName = "SignedIn";
 
 export { SignedIn };

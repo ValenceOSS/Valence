@@ -1,5 +1,5 @@
-import type { UnstoodTitle } from '@ValenceServer/requests/catalogue/UnstoodTitle';
-import type { MusicCharts } from '@ValenceServer/requests/catalogue/MusicCharts';
+import type { UnstoodTitle } from "@ValenceServer/requests/catalogue/UnstoodTitle";
+import type { MusicCharts } from "@ValenceServer/requests/catalogue/MusicCharts";
 
 /**
  * A chart's albums or artists as titles that can be asked for, under the ids the chart gave them,
@@ -9,10 +9,10 @@ import type { MusicCharts } from '@ValenceServer/requests/catalogue/MusicCharts'
  * @param kind - Whether the albums or the artists.
  * @returns The titles, in the chart's order.
  */
-const chartedTitles = (charts: MusicCharts, kind: 'album' | 'artist'): UnstoodTitle[] =>
-  kind === 'album'
+const chartedTitles = (charts: MusicCharts, kind: "album" | "artist"): UnstoodTitle[] =>
+  kind === "album"
     ? charts.albums.map((album) => ({
-        kind: 'album' as const,
+        kind: "album" as const,
         id: album.id,
         title: album.title,
         subtitle: album.artist,
@@ -21,7 +21,7 @@ const chartedTitles = (charts: MusicCharts, kind: 'album' | 'artist'): UnstoodTi
         posterUrl: album.coverUrl,
       }))
     : charts.artists.map((artist) => ({
-        kind: 'artist' as const,
+        kind: "artist" as const,
         id: artist.id,
         title: artist.name,
         subtitle: null,

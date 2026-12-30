@@ -1,8 +1,8 @@
-import { elementsOf } from './elementsOf';
-import { xmlTextOf } from './xmlTextOf';
-import { xmltvTimeOf } from './xmltvTimeOf';
-import { takeTurns } from '@ValenceServer/monitor/takeTurns';
-import type { ParsedProgramme } from './ParsedProgramme';
+import { elementsOf } from "./elementsOf";
+import { xmlTextOf } from "./xmlTextOf";
+import { xmltvTimeOf } from "./xmltvTimeOf";
+import { takeTurns } from "@ValenceServer/monitor/takeTurns";
+import type { ParsedProgramme } from "./ParsedProgramme";
 
 /**
  * The value of one attribute in an element's opening tag.
@@ -12,7 +12,7 @@ import type { ParsedProgramme } from './ParsedProgramme';
  * @returns Its value, or nothing.
  */
 const attributeOf = (attributes: string, name: string): string | null =>
-  new RegExp(`\\b${name}="([^"]*)"`, 'u').exec(attributes)?.[1] ?? null;
+  new RegExp(`\\b${name}="([^"]*)"`, "u").exec(attributes)?.[1] ?? null;
 
 /**
  * What the first of a child element says, such as a programme's `<title>`.
@@ -22,10 +22,10 @@ const attributeOf = (attributes: string, name: string): string | null =>
  * @returns What it says, or nothing where it is missing or empty.
  */
 const childOf = (body: string, name: string): string | null => {
-  const found = new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)</${name}>`, 'u').exec(body)?.[1];
-  const text = found === undefined ? '' : xmlTextOf(found);
+  const found = new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)</${name}>`, "u").exec(body)?.[1];
+  const text = found === undefined ? "" : xmlTextOf(found);
 
-  return text === '' ? null : text;
+  return text === "" ? null : text;
 };
 
 /**
@@ -46,10 +46,10 @@ const parseXmltv = async (
   const names = new Map<string, string[]>();
   const turn = takeTurns();
 
-  for (const { attributes, body } of elementsOf(text, 'channel')) {
+  for (const { attributes, body } of elementsOf(text, "channel")) {
     await turn();
 
-    const id = attributeOf(attributes, 'id');
+    const id = attributeOf(attributes, "id");
 
     if (id !== null) {
       names.set(
@@ -63,13 +63,13 @@ const parseXmltv = async (
 
   const programmes: ParsedProgramme[] = [];
 
-  for (const { attributes, body } of elementsOf(text, 'programme')) {
+  for (const { attributes, body } of elementsOf(text, "programme")) {
     await turn();
 
-    const channel = attributeOf(attributes, 'channel');
-    const startsAt = xmltvTimeOf(attributeOf(attributes, 'start') ?? '');
-    const endsAt = xmltvTimeOf(attributeOf(attributes, 'stop') ?? '');
-    const title = childOf(body, 'title');
+    const channel = attributeOf(attributes, "channel");
+    const startsAt = xmltvTimeOf(attributeOf(attributes, "start") ?? "");
+    const endsAt = xmltvTimeOf(attributeOf(attributes, "stop") ?? "");
+    const title = childOf(body, "title");
 
     if (
       channel !== null &&
@@ -84,9 +84,9 @@ const parseXmltv = async (
         startsAt,
         endsAt,
         title,
-        subtitle: childOf(body, 'sub-title'),
-        description: childOf(body, 'desc'),
-        category: childOf(body, 'category'),
+        subtitle: childOf(body, "sub-title"),
+        description: childOf(body, "desc"),
+        category: childOf(body, "category"),
       });
     }
   }

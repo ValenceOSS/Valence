@@ -1,4 +1,4 @@
-import type { Size } from './PhotoViewer.types';
+import type { Size } from "./PhotoViewer.types";
 
 /** The largest size a photo can be drawn at inside a space while keeping its shape. */
 const fitInside = (photo: Size, room: Size): Size => {

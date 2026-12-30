@@ -1,13 +1,13 @@
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 import type {
   Collection,
   CollectionDetail,
   CollectionSubject,
   UpdateCollection,
-} from '@ValenceContracts/schemas/Collection';
-import type { TitleRules } from '@ValenceContracts/schemas/SmartRules';
-import type { PictureFault } from '@ValenceServer/profiles/whatIsWrongWithThePicture';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+} from "@ValenceContracts/schemas/Collection";
+import type { TitleRules } from "@ValenceContracts/schemas/SmartRules";
+import type { PictureFault } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type CollectionArtwork = {
   body: Uint8Array;
@@ -62,7 +62,7 @@ type CollectionService = {
     collectionId: string,
     artwork: CollectionArtwork,
     frame?: PhotoFrame | null,
-  ) => Promise<PictureFault | 'missing' | null>;
+  ) => Promise<PictureFault | "missing" | null>;
   dropArtwork: (collectionId: string) => Promise<boolean>;
 };
 

@@ -1,5 +1,5 @@
-import { PLURAL_FORM } from './PLURAL_FORM';
-import type { Words } from './Words';
+import { PLURAL_FORM } from "./PLURAL_FORM";
+import type { Words } from "./Words";
 
 /**
  * Finds what is wrong with the English strings and their notes for translators: keys out of order,
@@ -17,10 +17,10 @@ const problemsWithEnglish = (english: Words, notes: Words): string[] => {
   const problems: string[] = [];
 
   keys.forEach((key, at) => {
-    const text = english[key] ?? '';
+    const text = english[key] ?? "";
     const before = keys[at - 1];
 
-    if (before !== undefined && before.localeCompare(key, 'en') > 0) {
+    if (before !== undefined && before.localeCompare(key, "en") > 0) {
       problems.push(`${key} comes before ${before} in key order`);
     }
 
@@ -35,9 +35,9 @@ const problemsWithEnglish = (english: Words, notes: Words): string[] => {
     const plural = PLURAL_FORM.exec(key);
 
     if (plural !== null) {
-      const partner = plural[2] === 'one' ? 'other' : 'one';
+      const partner = plural[2] === "one" ? "other" : "one";
 
-      if (!(`${plural[1] ?? ''}.${partner}` in english)) {
+      if (!(`${plural[1] ?? ""}.${partner}` in english)) {
         problems.push(`${key} has no .${partner} beside it`);
       }
     }

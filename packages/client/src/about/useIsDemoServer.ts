@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { aboutQueries } from '@ValenceClient/query/aboutQueries';
+import { useQuery } from "@tanstack/react-query";
+import { aboutQueries } from "@ValenceClient/query/aboutQueries";
 
 /**
  * Whether the server is a public demo, which the way in says before anybody signs in, so a visitor

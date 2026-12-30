@@ -1,6 +1,6 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { collectionArtworkUrl } from '@ValenceClient/collections/fetchCollections';
-import type { Collection } from '@ValenceContracts/schemas/Collection';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { collectionArtworkUrl } from "@ValenceClient/collections/fetchCollections";
+import type { Collection } from "@ValenceContracts/schemas/Collection";
 
 /**
  * The one picture that stands for a collection where there is room for only one: the artwork it
@@ -10,13 +10,13 @@ import type { Collection } from '@ValenceContracts/schemas/Collection';
  * @returns Where the picture is on the server, or nothing where it has none.
  */
 const collectionCoverPath = (
-  collection: Pick<Collection, 'id' | 'hasOwnArtwork' | 'updatedAt' | 'coverMediaIds'>,
+  collection: Pick<Collection, "id" | "hasOwnArtwork" | "updatedAt" | "coverMediaIds">,
 ): string | null => {
   const [first] = collection.coverMediaIds;
 
   return (
     collectionArtworkUrl(collection) ??
-    (first === undefined ? null : artworkUrl(first, 'poster', { size: 'small' }))
+    (first === undefined ? null : artworkUrl(first, "poster", { size: "small" }))
   );
 };
 

@@ -1,16 +1,16 @@
-import { SETTINGS_FOLD_WITHIN_MS } from '@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS';
-import type { RecordAudit } from '@ValenceServer/audit/RecordAudit';
+import { SETTINGS_FOLD_WITHIN_MS } from "@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS";
+import type { RecordAudit } from "@ValenceServer/audit/RecordAudit";
 import {
   readPreTranscodingRoute,
   runPreTranscodingRoute,
   savePreTranscodingRoute,
-} from '@ValenceServer/routes/PreTranscodingRoute';
-import { refuse } from '@ValenceI18n/refuse';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
-import type { PreTranscodingService } from './PreTranscodingService';
+} from "@ValenceServer/routes/PreTranscodingRoute";
+import { refuse } from "@ValenceI18n/refuse";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
+import type { PreTranscodingService } from "./PreTranscodingService";
 
-const MAY_NOT = refuse('common.thatIsForAdministrators');
+const MAY_NOT = refuse("common.thatIsForAdministrators");
 
 type PreTranscodingRouteOptions = {
   recordAudit?: RecordAudit;
@@ -31,7 +31,7 @@ const registerPreTranscodingRoutes = (
   { preTranscoding, requires, accountOf, recordAudit }: PreTranscodingRouteOptions,
 ): void => {
   app.openapi(readPreTranscodingRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'media.reencode'))) {
+    if (!(await requires(context.req.raw.headers, "media.reencode"))) {
       return context.json(MAY_NOT, 403);
     }
 
@@ -39,17 +39,17 @@ const registerPreTranscodingRoutes = (
   });
 
   app.openapi(savePreTranscodingRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'media.reencode'))) {
+    if (!(await requires(context.req.raw.headers, "media.reencode"))) {
       return context.json(MAY_NOT, 403);
     }
 
-    const saved = await preTranscoding.save(context.req.valid('json'));
+    const saved = await preTranscoding.save(context.req.valid("json"));
 
     await recordAudit?.(
       context,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'preTranscoding' },
+      { settings: "preTranscoding" },
       {
         foldWithinMs: SETTINGS_FOLD_WITHIN_MS,
       },
@@ -59,7 +59,7 @@ const registerPreTranscodingRoutes = (
   });
 
   app.openapi(runPreTranscodingRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'media.reencode'))) {
+    if (!(await requires(context.req.raw.headers, "media.reencode"))) {
       return context.json(MAY_NOT, 403);
     }
 

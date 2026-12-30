@@ -1,14 +1,14 @@
-import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
-import { monotoneArea } from '@ValenceLabs/graphs/components/Chart/monotoneArea';
-import type { ChosenSpan } from '@ValenceLabs/graphs/components/Chart/Chart.types';
-import type { SpanPickerProps } from './SpanPicker.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
+import { useRef, type KeyboardEvent, type PointerEvent } from "react";
+import { monotoneArea } from "@ValenceLabs/graphs/components/Chart/monotoneArea";
+import type { ChosenSpan } from "@ValenceLabs/graphs/components/Chart/Chart.types";
+import type { SpanPickerProps } from "./SpanPicker.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
 
 const TICKS = 6;
 const WIDE = 1000;
 const TALL = 100;
 
-type Hold = { part: 'move' | 'start' | 'end'; x: number; from: ChosenSpan; width: number };
+type Hold = { part: "move" | "start" | "end"; x: number; from: ChosenSpan; width: number };
 
 /** Picks which stretch of a long series a chart shows: the whole series drawn faintly in a strip, with a window over it that's dragged along, stretched by either edge, or nudged with the arrow keys, and the times spread beneath. */
 const SpanPicker = ({
@@ -25,13 +25,13 @@ const SpanPicker = ({
   const hold = useRef<Hold | null>(null);
   const last = Math.max(values.length - 1, 1);
   const length = span.end - span.start;
-  const rtl = () => strip.current !== null && getComputedStyle(strip.current).direction === 'rtl';
+  const rtl = () => strip.current !== null && getComputedStyle(strip.current).direction === "rtl";
 
   const change = (next: ChosenSpan) => {
     if (next.start !== span.start || next.end !== span.end) onSpanChange(next);
   };
 
-  const begin = (part: Hold['part']) => (event: PointerEvent<HTMLElement>) => {
+  const begin = (part: Hold["part"]) => (event: PointerEvent<HTMLElement>) => {
     event.stopPropagation();
     event.currentTarget.setPointerCapture(event.pointerId);
     hold.current = {
@@ -47,10 +47,10 @@ const SpanPicker = ({
     if (held === null) return;
     const moved = Math.round(((event.clientX - held.x) / Math.max(held.width, 1)) * last);
     const { start, end } = held.from;
-    if (held.part === 'move') {
+    if (held.part === "move") {
       const shift = Math.min(Math.max(moved, -start), last - end);
       change({ start: start + shift, end: end + shift });
-    } else if (held.part === 'start')
+    } else if (held.part === "start")
       change({ start: Math.min(Math.max(start + moved, 0), end - leastSpan), end });
     else change({ start, end: Math.max(Math.min(end + moved, last), start + leastSpan) });
   };
@@ -71,13 +71,13 @@ const SpanPicker = ({
     const step = Math.max(1, Math.round(length / 10));
     const sign = rtl() ? -1 : 1;
     const by =
-      event.key === 'ArrowLeft'
+      event.key === "ArrowLeft"
         ? -step * sign
-        : event.key === 'ArrowRight'
+        : event.key === "ArrowRight"
           ? step * sign
-          : event.key === 'Home'
+          : event.key === "Home"
             ? -span.start
-            : event.key === 'End'
+            : event.key === "End"
               ? last - span.end
               : 0;
     if (by === 0) return;
@@ -96,7 +96,7 @@ const SpanPicker = ({
   );
 
   return (
-    <div className={cn('flex flex-col gap-1.5', className)}>
+    <div className={cn("flex flex-col gap-1.5", className)}>
       <div
         ref={strip}
         className="relative h-12 touch-none overflow-hidden rounded-[12px] bg-[color-mix(in_oklab,var(--color-border)_40%,transparent)] select-none"
@@ -123,7 +123,7 @@ const SpanPicker = ({
           }
           className="absolute inset-y-0.5 cursor-grab rounded-[10px] border-2 border-[color-mix(in_oklab,var(--color-muted)_70%,transparent)] bg-[color-mix(in_oklab,var(--color-text)_7%,transparent)] [outline:0] focus-visible:border-text active:cursor-grabbing"
           style={{ left: `${(span.start / last) * 100}%`, width: `${(length / last) * 100}%` }}
-          onPointerDown={begin('move')}
+          onPointerDown={begin("move")}
           onPointerMove={follow}
           onPointerUp={letGo}
           onPointerCancel={letGo}
@@ -133,7 +133,7 @@ const SpanPicker = ({
             aria-hidden="true"
             className="absolute top-1/2 h-6 w-1.5 cursor-ew-resize rounded-[999px] bg-muted [translate:0_-50%] transition-[background-color] duration-150 ease-(--ease-out) data-[edge=end]:[right:-4px] data-[edge=start]:[left:-4px] pointer-fine:hover:bg-text"
             data-edge="start"
-            onPointerDown={begin('start')}
+            onPointerDown={begin("start")}
             onPointerMove={follow}
             onPointerUp={letGo}
             onPointerCancel={letGo}
@@ -142,7 +142,7 @@ const SpanPicker = ({
             aria-hidden="true"
             className="absolute top-1/2 h-6 w-1.5 cursor-ew-resize rounded-[999px] bg-muted [translate:0_-50%] transition-[background-color] duration-150 ease-(--ease-out) data-[edge=end]:[right:-4px] data-[edge=start]:[left:-4px] pointer-fine:hover:bg-text"
             data-edge="end"
-            onPointerDown={begin('end')}
+            onPointerDown={begin("end")}
             onPointerMove={follow}
             onPointerUp={letGo}
             onPointerCancel={letGo}
@@ -163,6 +163,6 @@ const SpanPicker = ({
     </div>
   );
 };
-SpanPicker.displayName = 'SpanPicker';
+SpanPicker.displayName = "SpanPicker";
 
 export { SpanPicker };

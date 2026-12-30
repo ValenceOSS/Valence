@@ -1,12 +1,12 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type { ReadingDirection } from '@ValenceContracts/schemas/Book';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import type { ReadingDirection } from "@ValenceContracts/schemas/Book";
 
-const STORAGE_KEY = 'valence.reader';
+const STORAGE_KEY = "valence.reader";
 
-const FITS = ['width', 'height', 'both'] as const;
+const FITS = ["width", "height", "both"] as const;
 
-const SURROUNDS = ['edge', 'black', 'grey', 'white'] as const;
+const SURROUNDS = ["edge", "black", "grey", "white"] as const;
 
 const MOST_GAP = 64;
 
@@ -16,12 +16,12 @@ const PreferencesSchema = z.object({
   isDouble: z.boolean(),
   isOffset: z.boolean(),
   fit: FitSchema,
-  direction: z.enum(['rightToLeft', 'leftToRight']),
+  direction: z.enum(["rightToLeft", "leftToRight"]),
   isScrolling: z.boolean().default(false),
   isAnimated: z.boolean().default(true),
   gap: z.number().int().min(0).max(MOST_GAP).default(0),
   isTapToTurn: z.boolean().default(false),
-  surround: z.enum(SURROUNDS).default('edge'),
+  surround: z.enum(SURROUNDS).default("edge"),
 });
 
 type ReaderFit = z.infer<typeof FitSchema>;
@@ -62,13 +62,13 @@ const readReaderPreferences = (direction: ReadingDirection, bookId?: string): Re
     return {
       isDouble: false,
       isOffset: true,
-      fit: 'both',
+      fit: "both",
       direction,
       isScrolling: false,
       isAnimated: true,
       gap: 0,
       isTapToTurn: false,
-      surround: 'edge',
+      surround: "edge",
     };
   }
 

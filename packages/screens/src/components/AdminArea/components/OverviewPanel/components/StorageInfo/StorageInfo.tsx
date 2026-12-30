@@ -1,14 +1,14 @@
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { valenceOwnBytes } from '@ValenceScreens/components/AdminArea/valenceOwnBytes';
-import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
-import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
-import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
-import { useTicking } from '@ValenceScreens/clock/useTicking';
-import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY';
-import type { StorageInfoProps } from './StorageInfo.types';
-import { t } from '@ValenceI18n/t';
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import { valenceOwnBytes } from "@ValenceScreens/components/AdminArea/valenceOwnBytes";
+import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
+import { ListHeading } from "@ValenceLabs/core/components/ListHeading/ListHeading";
+import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
+import { useTicking } from "@ValenceScreens/clock/useTicking";
+import { A_CAPTION_AGES_EVERY } from "@ValenceScreens/clock/A_CAPTION_AGES_EVERY";
+import type { StorageInfoProps } from "./StorageInfo.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What the storage card's figures come to, behind the mark in its corner: when the disk was last
@@ -28,45 +28,45 @@ const StorageInfo = ({ cache, artwork, bookPages, libraryBytes }: StorageInfoPro
   const share =
     libraryBytes === null || libraryBytes === 0
       ? null
-      : new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 1 }).format(
+      : new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 }).format(
           own / libraryBytes,
         );
 
   return (
     <PanelCardInfo
-      label={t('screens.adminArea.overviewPanel.storageInfo.aboutTheStorage')}
+      label={t("screens.adminArea.overviewPanel.storageInfo.aboutTheStorage")}
       isList
       detail={
         <>
           <ListHeading>
             {countedAt === null
-              ? t('screens.adminArea.cacheBreakdown.countingWhatIsOnTheDisk')
-              : t('screens.adminArea.overviewPanel.storageInfo.countedWhen', {
+              ? t("screens.adminArea.cacheBreakdown.countingWhatIsOnTheDisk")
+              : t("screens.adminArea.overviewPanel.storageInfo.countedWhen", {
                   value: describeSince(new Date(countedAt).toISOString(), now),
                 })}
           </ListHeading>
 
-          <ListFact label={t('screens.adminArea.overviewPanel.storageInfo.valencesOwnFiles')}>
+          <ListFact label={t("screens.adminArea.overviewPanel.storageInfo.valencesOwnFiles")}>
             {formatBytes(own)}
           </ListFact>
 
           {libraryBytes === null ? null : (
-            <ListFact label={t('common.theLibrary')}>{formatBytes(libraryBytes)}</ListFact>
+            <ListFact label={t("common.theLibrary")}>{formatBytes(libraryBytes)}</ListFact>
           )}
 
           {share === null ? null : (
-            <ListFact label={t('screens.adminArea.overviewPanel.storageInfo.addedOnTop')}>
-              {t('screens.adminArea.overviewPanel.storageInfo.shareOfTheLibrary', { share })}
+            <ListFact label={t("screens.adminArea.overviewPanel.storageInfo.addedOnTop")}>
+              {t("screens.adminArea.overviewPanel.storageInfo.shareOfTheLibrary", { share })}
             </ListFact>
           )}
 
-          <ListNote>{t('screens.adminArea.overviewPanel.storageInfo.countsItself')}</ListNote>
+          <ListNote>{t("screens.adminArea.overviewPanel.storageInfo.countsItself")}</ListNote>
         </>
       }
     />
   );
 };
 
-StorageInfo.displayName = 'StorageInfo';
+StorageInfo.displayName = "StorageInfo";
 
 export { StorageInfo };

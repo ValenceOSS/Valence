@@ -1,10 +1,10 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const OrphanedEditsSchema = z.object({
   orphans: z.array(
     z.object({
       key: z.string(),
-      kind: z.enum(['film', 'show']),
+      kind: z.enum(["film", "show"]),
       fields: z.number().int().nonnegative(),
       setAt: z.string(),
       name: z.string().nullable(),

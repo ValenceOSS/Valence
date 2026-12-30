@@ -1,8 +1,8 @@
-import { QrCode } from '@ValenceLabs/core/components/QrCode/QrCode';
-import { whereToTypeTheCode } from '@ValenceClient/session/whereToTypeTheCode';
-import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
-import type { FinishOnAnotherDeviceProps } from './FinishOnAnotherDevice.types';
-import { t } from '@ValenceI18n/t';
+import { QrCode } from "@ValenceLabs/core/components/QrCode/QrCode";
+import { whereToTypeTheCode } from "@ValenceClient/session/whereToTypeTheCode";
+import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
+import type { FinishOnAnotherDeviceProps } from "./FinishOnAnotherDevice.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What a television shows instead of the setting-up form, which asks for a name and a picture and
@@ -23,25 +23,25 @@ const FinishOnAnotherDevice = ({ name, address }: FinishOnAnotherDeviceProps) =>
     <div className="flex w-full flex-wrap items-end justify-between gap-x-16 gap-y-10">
       <div className="flex max-w-2xl flex-col items-start gap-6">
         <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
-          {t('screens.finishOnAnotherDevice.finishSettingUpOnYourPhone')}
+          {t("screens.finishOnAnotherDevice.finishSettingUpOnYourPhone")}
         </h1>
 
         <p className="max-w-lg text-lg text-muted">
-          {t('screens.finishOnAnotherDevice.nameNeedsANameAndA', { name })}
+          {t("screens.finishOnAnotherDevice.nameNeedsANameAndA", { name })}
         </p>
 
         <p className="text-lg text-muted">{whereToTypeTheCode(address)}</p>
 
         <p role="status" className="text-base text-muted">
-          {t('screens.finishOnAnotherDevice.waitingForYouToFinish')}
+          {t("screens.finishOnAnotherDevice.waitingForYouToFinish")}
         </p>
       </div>
 
-      <QrCode value={address} label={t('common.openThisOnYourPhone')} size={220} />
+      <QrCode value={address} label={t("common.openThisOnYourPhone")} size={220} />
     </div>
   </main>
 );
 
-FinishOnAnotherDevice.displayName = 'FinishOnAnotherDevice';
+FinishOnAnotherDevice.displayName = "FinishOnAnotherDevice";
 
 export { FinishOnAnotherDevice };

@@ -10,10 +10,10 @@ const LONGEST = 80;
  */
 const showSlug = (seriesTitle: string): string =>
   seriesTitle
-    .normalize('NFKD')
+    .normalize("NFKD")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
     .slice(0, LONGEST);
 
 export { showSlug, LONGEST };

@@ -1,8 +1,8 @@
-import { createAudioPlayer } from 'expo-audio';
-import { dressTheSystemsPlayer } from '@ValenceTv/audio/dressTheSystemsPlayer';
-import { playInTheBackground } from '@ValenceTv/audio/playInTheBackground';
-import type { AudioPlayer } from 'expo-audio';
-import type { ListeningAudio } from '@ValenceClient/books/createAudiobookPlayer';
+import { createAudioPlayer } from "expo-audio";
+import { dressTheSystemsPlayer } from "@ValenceTv/audio/dressTheSystemsPlayer";
+import { playInTheBackground } from "@ValenceTv/audio/playInTheBackground";
+import type { AudioPlayer } from "expo-audio";
+import type { ListeningAudio } from "@ValenceClient/books/createAudiobookPlayer";
 
 const STATUS_EVERY_MS = 500;
 

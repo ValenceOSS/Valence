@@ -8,10 +8,10 @@ const ratingOf = (metadata: {
   certification?: string | null | undefined;
   certificationRegion?: string | null | undefined;
 }): { certification: string; region: string } | null =>
-  typeof metadata.certification === 'string' &&
-  metadata.certification !== '' &&
-  typeof metadata.certificationRegion === 'string' &&
-  metadata.certificationRegion !== ''
+  typeof metadata.certification === "string" &&
+  metadata.certification !== "" &&
+  typeof metadata.certificationRegion === "string" &&
+  metadata.certificationRegion !== ""
     ? { certification: metadata.certification, region: metadata.certificationRegion }
     : null;
 

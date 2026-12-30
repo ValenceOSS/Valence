@@ -1,4 +1,4 @@
-import type { StreamOffers } from '@ValenceContracts/schemas/StreamOffer';
+import type { StreamOffers } from "@ValenceContracts/schemas/StreamOffer";
 
 type AChooseSourceSheetProps = {
   title: string;

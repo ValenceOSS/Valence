@@ -1,4 +1,4 @@
-import type { PlaylistMissingEntry } from '@ValenceContracts/schemas/Playlist';
+import type { PlaylistMissingEntry } from "@ValenceContracts/schemas/Playlist";
 
 type GroupedAlbum = { key: string; song: PlaylistMissingEntry; songCount: number };
 

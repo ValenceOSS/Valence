@@ -1,8 +1,8 @@
-import type { Message, MessageValues } from './MessageSchema';
-import type { StringKey } from './StringKey';
-import type { CountedKey } from './CountedKey';
-import { t } from './t';
-import { wordsFor } from './wordsFor';
+import type { Message, MessageValues } from "./MessageSchema";
+import type { StringKey } from "./StringKey";
+import type { CountedKey } from "./CountedKey";
+import { t } from "./t";
+import { wordsFor } from "./wordsFor";
 
 /**
  * Holds something a server tells a person, to store or to send: its key, its English with the gaps

@@ -1,6 +1,6 @@
 type Look = {
-  textSize: 'default' | 'small' | 'large';
-  transparency: 'system' | 'full' | 'reduced';
+  textSize: "default" | "small" | "large";
+  transparency: "system" | "full" | "reduced";
   accent: string | null;
 };
 

@@ -1,6 +1,6 @@
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { LiveGuideOffsetAnswerSchema } from '@ValenceContracts/schemas/LiveGuideOffset';
-import type { LiveGuideOffsetScope } from '@ValenceContracts/schemas/LiveGuideOffset';
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { LiveGuideOffsetAnswerSchema } from "@ValenceContracts/schemas/LiveGuideOffset";
+import type { LiveGuideOffsetScope } from "@ValenceContracts/schemas/LiveGuideOffset";
 
 /**
  * Moves a channel's guide earlier or later, for that channel alone, every channel of its source, or
@@ -17,9 +17,9 @@ const saveGuideOffset = async (
   minutes: number,
 ): Promise<number | null> => {
   const response = await fetch(`/api/live/channels/${encodeURIComponent(channelId)}/guide-offset`, {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ scope, minutes }),
   }).catch(() => null);
 

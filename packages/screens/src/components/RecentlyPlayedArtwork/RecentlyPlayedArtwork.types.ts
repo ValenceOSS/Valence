@@ -1,4 +1,4 @@
-import type { MusicRecentlyPlayedItem } from '@ValenceContracts/schemas/MusicRecentlyPlayed';
+import type { MusicRecentlyPlayedItem } from "@ValenceContracts/schemas/MusicRecentlyPlayed";
 
 type RecentlyPlayedArtworkProps = {
   item: MusicRecentlyPlayedItem;

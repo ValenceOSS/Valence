@@ -1,4 +1,4 @@
-import { serveStats } from '@ValenceMetrics/stats/serveStats';
+import { serveStats } from "@ValenceMetrics/stats/serveStats";
 
 const GET = serveStats;
 

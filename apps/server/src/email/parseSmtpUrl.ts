@@ -1,4 +1,4 @@
-import type { SmtpServer } from './EmailConnection';
+import type { SmtpServer } from "./EmailConnection";
 
 const SMTPS_PORT = 465;
 
@@ -17,18 +17,18 @@ const parseSmtpUrl = (address: string): SmtpServer | null => {
   }
 
   const url = new URL(address.trim());
-  const isSmtps = url.protocol === 'smtps:';
+  const isSmtps = url.protocol === "smtps:";
 
-  if ((!isSmtps && url.protocol !== 'smtp:') || url.hostname === '') {
+  if ((!isSmtps && url.protocol !== "smtp:") || url.hostname === "") {
     return null;
   }
 
-  const isPlain = url.searchParams.get('security') === 'none';
+  const isPlain = url.searchParams.get("security") === "none";
 
   return {
     host: url.hostname,
-    port: url.port === '' ? (isSmtps ? SMTPS_PORT : SMTP_PORT) : Number(url.port),
-    security: isSmtps ? 'tls' : isPlain ? 'none' : 'starttls',
+    port: url.port === "" ? (isSmtps ? SMTPS_PORT : SMTP_PORT) : Number(url.port),
+    security: isSmtps ? "tls" : isPlain ? "none" : "starttls",
     username: decodeURIComponent(url.username),
     password: decodeURIComponent(url.password),
   };

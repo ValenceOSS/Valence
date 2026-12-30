@@ -1,8 +1,8 @@
-import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import type { DownloadOffer } from '@ValenceClient/downloads/fetchDownloads';
-import type { DownloadQuality } from '@ValenceContracts/schemas/Download';
-import { t } from '@ValenceI18n/t';
+import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import type { DownloadOffer } from "@ValenceClient/downloads/fetchDownloads";
+import type { DownloadQuality } from "@ValenceContracts/schemas/Download";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Offers the qualities something can be downloaded at, each with what it costs, in the system's
@@ -30,15 +30,15 @@ const chooseADownloadQuality = async (
               option.label,
               option.bytes === null ? null : formatBytes(option.bytes),
               option.isAboveLimit
-                ? t('common.aboveYourLimit')
+                ? t("common.aboveYourLimit")
                 : option.savesSpace
                   ? null
                   : option.comparison,
             ]
               .filter((part) => part !== null)
-              .join(' · '),
+              .join(" · "),
           ),
-          t('common.cancel'),
+          t("common.cancel"),
         ],
         cancelButtonIndex: offer.options.length,
         disabledButtonIndices: offer.options.flatMap((option, at) =>

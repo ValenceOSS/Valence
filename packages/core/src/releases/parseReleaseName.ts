@@ -1,19 +1,19 @@
-import { MOST_RELEASE_NAME_CHARACTERS } from '@ValenceCore/releases/MOST_RELEASE_NAME_CHARACTERS';
-import { readAudio } from '@ValenceCore/releases/readAudio';
-import { readCodec } from '@ValenceCore/releases/readCodec';
-import { readEdition } from '@ValenceCore/releases/readEdition';
-import { readEpisodes } from '@ValenceCore/releases/readEpisodes';
-import { readHdr } from '@ValenceCore/releases/readHdr';
-import { readLanguages } from '@ValenceCore/releases/readLanguages';
-import { readMusicQuality } from '@ValenceCore/releases/readMusicQuality';
-import { readReleaseGroup } from '@ValenceCore/releases/readReleaseGroup';
-import { readResolution } from '@ValenceCore/releases/readResolution';
-import { readRevision } from '@ValenceCore/releases/readRevision';
-import { readSource } from '@ValenceCore/releases/readSource';
-import { readSpokenAudio } from '@ValenceCore/releases/readSpokenAudio';
-import { readTitle } from '@ValenceCore/releases/readTitle';
-import { spacedName } from '@ValenceCore/releases/spacedName';
-import type { ParsedRelease } from '@ValenceContracts/schemas/ParsedRelease';
+import { MOST_RELEASE_NAME_CHARACTERS } from "@ValenceCore/releases/MOST_RELEASE_NAME_CHARACTERS";
+import { readAudio } from "@ValenceCore/releases/readAudio";
+import { readCodec } from "@ValenceCore/releases/readCodec";
+import { readEdition } from "@ValenceCore/releases/readEdition";
+import { readEpisodes } from "@ValenceCore/releases/readEpisodes";
+import { readHdr } from "@ValenceCore/releases/readHdr";
+import { readLanguages } from "@ValenceCore/releases/readLanguages";
+import { readMusicQuality } from "@ValenceCore/releases/readMusicQuality";
+import { readReleaseGroup } from "@ValenceCore/releases/readReleaseGroup";
+import { readResolution } from "@ValenceCore/releases/readResolution";
+import { readRevision } from "@ValenceCore/releases/readRevision";
+import { readSource } from "@ValenceCore/releases/readSource";
+import { readSpokenAudio } from "@ValenceCore/releases/readSpokenAudio";
+import { readTitle } from "@ValenceCore/releases/readTitle";
+import { spacedName } from "@ValenceCore/releases/spacedName";
+import type { ParsedRelease } from "@ValenceContracts/schemas/ParsedRelease";
 
 /**
  * What a name says after its title, where its title can be found in it, and otherwise all of it.
@@ -23,7 +23,7 @@ import type { ParsedRelease } from '@ValenceContracts/schemas/ParsedRelease';
  * @returns The rest of the name.
  */
 const afterTheTitle = (spaced: string, title: string): string => {
-  const at = title === '' ? -1 : spaced.toLowerCase().indexOf(title.toLowerCase());
+  const at = title === "" ? -1 : spaced.toLowerCase().indexOf(title.toLowerCase());
 
   return at === -1 ? spaced : spaced.slice(at + title.length);
 };

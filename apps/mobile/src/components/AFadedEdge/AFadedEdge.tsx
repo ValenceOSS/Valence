@@ -1,11 +1,11 @@
-import { requireNativeView } from 'expo';
-import type { AFadedEdgeProps, NativeFadedEdgesProps } from './AFadedEdge.types';
+import { requireNativeView } from "expo";
+import type { AFadedEdgeProps, NativeFadedEdgesProps } from "./AFadedEdge.types";
 
-const TheFade = requireNativeView<NativeFadedEdgesProps>('ValenceFadedEdges');
+const TheFade = requireNativeView<NativeFadedEdgesProps>("ValenceFadedEdges");
 
-const ACROSS = { alignSelf: 'stretch' } as const satisfies NativeFadedEdgesProps['style'];
+const ACROSS = { alignSelf: "stretch" } as const satisfies NativeFadedEdgesProps["style"];
 
-const FILLS = { flex: 1 } as const satisfies NativeFadedEdgesProps['style'];
+const FILLS = { flex: 1 } as const satisfies NativeFadedEdgesProps["style"];
 
 /**
  * Whatever is inside, faded out over its leading and trailing edges rather than cut off square — or,
@@ -27,6 +27,6 @@ const AFadedEdge = ({ leading, trailing, isUpright = false, children }: AFadedEd
   </TheFade>
 );
 
-AFadedEdge.displayName = 'AFadedEdge';
+AFadedEdge.displayName = "AFadedEdge";
 
 export { AFadedEdge };

@@ -1,11 +1,11 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Jellyfin's own field values and kinds, which its apps match on and no person reads */
-import { artworkNameIn } from '@ValenceServer/jellyfin/artworkNameIn';
-import { JELLYFIN_ITEM_DEFAULTS } from '@ValenceServer/jellyfin/JELLYFIN_ITEM_DEFAULTS';
-import { jellyfinIdOf } from '@ValenceServer/jellyfin/jellyfinIdOf';
-import { showJellyfinId } from '@ValenceServer/jellyfin/showJellyfinId';
-import type { ShowDetail, ShowSummary } from '@ValenceContracts/schemas/Show';
-import type { JellyfinItem } from '@ValenceServer/jellyfin/JellyfinDtos';
-import type { JellyfinViewing } from '@ValenceServer/jellyfin/JellyfinViewing';
+import { artworkNameIn } from "@ValenceServer/jellyfin/artworkNameIn";
+import { JELLYFIN_ITEM_DEFAULTS } from "@ValenceServer/jellyfin/JELLYFIN_ITEM_DEFAULTS";
+import { jellyfinIdOf } from "@ValenceServer/jellyfin/jellyfinIdOf";
+import { showJellyfinId } from "@ValenceServer/jellyfin/showJellyfinId";
+import type { ShowDetail, ShowSummary } from "@ValenceContracts/schemas/Show";
+import type { JellyfinItem } from "@ValenceServer/jellyfin/JellyfinDtos";
+import type { JellyfinViewing } from "@ValenceServer/jellyfin/JellyfinViewing";
 
 const POSTER_SHAPE = 2 / 3;
 
@@ -50,12 +50,12 @@ const jellyfinItemOfShow = (
       : { OfficialRating: detail.certification }),
     ...(detail?.status === null || detail?.status === undefined ? {} : { Status: detail.status }),
     IsFolder: true,
-    Type: 'Series',
+    Type: "Series",
     ParentId: jellyfinIdOf(show.libraryId),
     ChildCount: show.seasonCount,
     RecursiveItemCount: show.episodeCount,
-    LocationType: 'FileSystem',
-    MediaType: 'Unknown',
+    LocationType: "FileSystem",
+    MediaType: "Unknown",
     ImageTags: {
       ...(poster === undefined ? {} : { Primary: poster }),
       ...(logo === undefined ? {} : { Logo: logo }),

@@ -1,24 +1,24 @@
-import { Bin, Pause, Play, RotateCcw } from '@keyline-icons/react-native';
-import { Play as PlayFilled } from '@keyline-icons/react-native/fill';
-import { Alert, StyleSheet, View } from 'react-native';
-import { startListening } from '@ValenceClient/books/startListening';
-import { describeKeptListening } from '@ValenceClient/downloads/describeKeptListening';
-import { sourceOfKeptMusic } from '@ValenceClient/downloads/sourceOfKeptMusic';
-import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { HowFar } from '@ValenceMobile/components/HowFar/HowFar';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { thePhonesAudiobookPlayer } from '@ValenceMobile/books/thePhonesAudiobookPlayer';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AKeptListeningRowProps } from './AKeptListeningRow.types';
-import { t } from '@ValenceI18n/t';
+import { Bin, Pause, Play, RotateCcw } from "@keyline-icons/react-native";
+import { Play as PlayFilled } from "@keyline-icons/react-native/fill";
+import { Alert, StyleSheet, View } from "react-native";
+import { startListening } from "@ValenceClient/books/startListening";
+import { describeKeptListening } from "@ValenceClient/downloads/describeKeptListening";
+import { sourceOfKeptMusic } from "@ValenceClient/downloads/sourceOfKeptMusic";
+import { theKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { HowFar } from "@ValenceMobile/components/HowFar/HowFar";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { thePhonesAudiobookPlayer } from "@ValenceMobile/books/thePhonesAudiobookPlayer";
+import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AKeptListeningRowProps } from "./AKeptListeningRow.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   act: { padding: 10 },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 6 },
+  row: { alignItems: "center", flexDirection: "row", gap: 6 },
   whole: { gap: 6, paddingLeft: 16, paddingRight: 6, paddingVertical: 8 },
   words: { flex: 1, gap: 3 },
 });
@@ -41,33 +41,33 @@ const AKeptListeningRow = ({ kept, standing, onPlaying }: AKeptListeningRowProps
     standing.bytes > 0 ? formatBytes(standing.bytes) : null,
   ]
     .filter((part) => part !== null)
-    .join(' · ');
+    .join(" · ");
 
   const play = () => {
-    if (kept.kind === 'audiobook' && kept.book !== null) {
+    if (kept.kind === "audiobook" && kept.book !== null) {
       void startListening(
         { book: kept.book, chapters: kept.chapters },
         thePhonesAudiobookPlayer(),
       ).then(() => {
-        onPlaying('book');
+        onPlaying("book");
       });
 
       return;
     }
 
     thePhonesMusicPlayer().play(kept.tracks, 0, { source: sourceOfKeptMusic(kept) });
-    onPlaying('music');
+    onPlaying("music");
   };
 
   const remove = () => {
     Alert.alert(
-      t('common.removeTheDownloadOfTitle', { title: kept.title }),
-      t('common.itComesOffThisDevice'),
+      t("common.removeTheDownloadOfTitle", { title: kept.title }),
+      t("common.itComesOffThisDevice"),
       [
-        { text: t('common.keepIt'), style: 'cancel' },
+        { text: t("common.keepIt"), style: "cancel" },
         {
-          text: t('common.removeTheDownload'),
-          style: 'destructive',
+          text: t("common.removeTheDownload"),
+          style: "destructive",
           onPress: () => {
             void theKeptListening().drop(kept.kind, kept.id);
           },
@@ -81,37 +81,37 @@ const AKeptListeningRow = ({ kept, standing, onPlaying }: AKeptListeningRowProps
       <View style={styles.row}>
         <View style={styles.words}>
           <Words lines={2}>{kept.title}</Words>
-          <Words size="small" tone={standing.state === 'failed' ? 'danger' : 'muted'}>
+          <Words size="small" tone={standing.state === "failed" ? "danger" : "muted"}>
             {says}
           </Words>
         </View>
 
         {standing.filesHere > 0 ? (
-          <Button tone="bare" label={t('common.playTitle', { title: kept.title })} onPress={play}>
+          <Button tone="bare" label={t("common.playTitle", { title: kept.title })} onPress={play}>
             <View style={styles.act}>
               <Icon of={PlayFilled} size={20} colour={colours.accent} />
             </View>
           </Button>
         ) : null}
 
-        {description.next === 'remove' ? null : (
+        {description.next === "remove" ? null : (
           <Button
             tone="bare"
             label={
-              description.next === 'pause'
-                ? t('common.pauseTitle', { title: kept.title })
-                : t('common.carryOnFetchingTitle', { title: kept.title })
+              description.next === "pause"
+                ? t("common.pauseTitle", { title: kept.title })
+                : t("common.carryOnFetchingTitle", { title: kept.title })
             }
             onPress={() => {
-              void theKeptListening().pause(kept.kind, kept.id, description.next === 'pause');
+              void theKeptListening().pause(kept.kind, kept.id, description.next === "pause");
             }}
           >
             <View style={styles.act}>
               <Icon
                 of={
-                  description.next === 'pause'
+                  description.next === "pause"
                     ? Pause
-                    : standing.state === 'failed'
+                    : standing.state === "failed"
                       ? RotateCcw
                       : Play
                 }
@@ -124,7 +124,7 @@ const AKeptListeningRow = ({ kept, standing, onPlaying }: AKeptListeningRowProps
 
         <Button
           tone="bare"
-          label={t('common.removeTitleFromThisDevice', { title: kept.title })}
+          label={t("common.removeTitleFromThisDevice", { title: kept.title })}
           onPress={remove}
         >
           <View style={styles.act}>
@@ -133,16 +133,16 @@ const AKeptListeningRow = ({ kept, standing, onPlaying }: AKeptListeningRowProps
         </Button>
       </View>
 
-      {standing.state === 'here' ? null : (
+      {standing.state === "here" ? null : (
         <HowFar
           fraction={standing.filesInAll === 0 ? 0 : standing.filesHere / standing.filesInAll}
-          label={t('common.howFarTitleHasDownloaded', { title: kept.title })}
+          label={t("common.howFarTitleHasDownloaded", { title: kept.title })}
         />
       )}
     </View>
   );
 };
 
-AKeptListeningRow.displayName = 'AKeptListeningRow';
+AKeptListeningRow.displayName = "AKeptListeningRow";
 
 export { AKeptListeningRow };

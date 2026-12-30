@@ -1,83 +1,83 @@
-import { requestSongAlone } from '@ValenceNative/requests/requestSongAlone';
-import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
-import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfterSongRequest';
-import { CircleSlash, Download, Hourglass, X } from '@keyline-icons/react-native';
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { askableReadAgainIn } from '@ValenceClient/requests/askableReadAgainIn';
-import { Plus } from '@keyline-icons/react-native/fill';
-import { useMe } from '@ValenceClient/requests/useMe';
-import { useEffect, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert, StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { requestSongAlone } from "@ValenceNative/requests/requestSongAlone";
+import { useMayRequestSongs } from "@ValenceClient/requests/useMayRequestSongs";
+import { useRereadAfterSongRequest } from "@ValenceClient/requests/useRereadAfterSongRequest";
+import { CircleSlash, Download, Hourglass, X } from "@keyline-icons/react-native";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { askableReadAgainIn } from "@ValenceClient/requests/askableReadAgainIn";
+import { Plus } from "@keyline-icons/react-native/fill";
+import { useMe } from "@ValenceClient/requests/useMe";
+import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Alert, StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import {
   askForMedia,
   joinMediaRequest,
   removeMediaRequest,
-} from '@ValenceClient/requests/fetchMediaRequests';
-import { describeOthersStillWanting } from '@ValenceClient/requests/describeOthersStillWanting';
-import { describeWhoElseAsked } from '@ValenceClient/requests/describeWhoElseAsked';
-import { describeMyProfileAsk } from '@ValenceClient/requests/describeMyProfileAsk';
-import { mayJoinRequest } from '@ValenceClient/requests/mayJoinRequest';
-import { askersOf } from '@ValenceContracts/functions/askersOf';
-import { isAskedByMe } from '@ValenceContracts/functions/isAskedByMe';
-import { seasonsWithItemsOf } from '@ValenceClient/requests/seasonsWithItemsOf';
-import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
-import { useRequestableBookFormats } from '@ValenceClient/requests/useRequestableBookFormats';
-import { firstBookFormatsOf } from '@ValenceClient/requests/firstBookFormatsOf';
-import { describeAskableFacts } from '@ValenceClient/requests/describeAskableFacts';
-import { describeStanding } from '@ValenceClient/requests/describeStanding';
-import { progressOfRequest } from '@ValenceClient/requests/progressOfRequest';
-import { describeDownloadLine } from '@ValenceClient/requests/describeDownloadLine';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { AMenu } from '@ValenceMobile/components/AMenu/AMenu';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { TheSeasons } from '@ValenceMobile/components/AnAskable/components/TheSeasons/TheSeasons';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { askLinkedServer } from '@ValenceClient/linking/askLinkedServer';
-import { askingFor } from '@ValenceClient/requests/askingFor';
-import { ALabelledToggle } from '@ValenceMobile/components/ALabelledToggle/ALabelledToggle';
-import { ABookHead } from '@ValenceMobile/components/ABookHead/ABookHead';
-import { ABookAbout } from '@ValenceMobile/components/ABookAbout/ABookAbout';
-import { groupReleases } from '@ValenceClient/requests/groupReleases';
-import { RELEASE_TYPE_NAMES } from '@ValenceClient/requests/RELEASE_TYPE_NAMES';
-import { DEFAULT_RELEASE_TYPES, RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
-import { AManyChoices } from '@ValenceMobile/components/AManyChoices/AManyChoices';
-import { pictureOnThisServer } from '@ValenceMobile/platform/pictureOnThisServer';
-import { TheTracks } from '@ValenceMobile/components/AnAskable/components/TheTracks/TheTracks';
-import type { ASymbol } from '@ValenceMobile/components/AMenu/AMenu.types';
-import type { BookFormat, ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
-import { linkingQueries } from '@ValenceClient/query/linkingQueries';
-import type { AnAskableProps } from './AnAskable.types';
-import { symbolOfQuality } from './symbolOfQuality';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { ABadgeRow } from '@ValenceMobile/components/ABadgeRow/ABadgeRow';
-import { ACardPart } from '@ValenceMobile/components/ACardPart/ACardPart';
-import { AHairline } from '@ValenceMobile/components/AHairline/AHairline';
-import { AnOverview } from '@ValenceMobile/components/AnOverview/AnOverview';
-import { APlayButton } from '@ValenceMobile/components/APlayButton/APlayButton';
-import { ARising } from '@ValenceMobile/components/ARising/ARising';
-import { AGlassCircle } from '@ValenceMobile/components/AGlassCircle/AGlassCircle';
-import { ATintedGround } from '@ValenceMobile/components/ATintedGround/ATintedGround';
-import { ATitleHead } from '@ValenceMobile/components/ATitleHead/ATitleHead';
-import { askableWhileReading } from '@ValenceClient/requests/askableWhileReading';
-import { saidByTheServer } from '@ValenceClient/query/saidByTheServer';
-import { catalogueTrailerStreamUrl } from '@ValenceClient/requests/catalogueTrailerStreamUrl';
-import { TheCast } from '@ValenceMobile/components/TheCast/TheCast';
-import { usePictureTint } from '@ValenceMobile/hooks/usePictureTint';
-import { GROUND } from '@ValenceMobile/theme/GROUND';
-import { AChooseSourceSheet } from '@ValenceMobile/components/AChooseSourceSheet/AChooseSourceSheet';
-import { screenOfProfile } from '@ValenceClient/streams/screenOfProfile';
-import { useMayStream } from '@ValenceClient/streams/useMayStream';
-import { usePlayFromSource } from '@ValenceClient/streams/usePlayFromSource';
-import { thePhonesProfile } from '@ValenceMobile/playback/thePhonesProfile';
+} from "@ValenceClient/requests/fetchMediaRequests";
+import { describeOthersStillWanting } from "@ValenceClient/requests/describeOthersStillWanting";
+import { describeWhoElseAsked } from "@ValenceClient/requests/describeWhoElseAsked";
+import { describeMyProfileAsk } from "@ValenceClient/requests/describeMyProfileAsk";
+import { mayJoinRequest } from "@ValenceClient/requests/mayJoinRequest";
+import { askersOf } from "@ValenceContracts/functions/askersOf";
+import { isAskedByMe } from "@ValenceContracts/functions/isAskedByMe";
+import { seasonsWithItemsOf } from "@ValenceClient/requests/seasonsWithItemsOf";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
+import { useRequestableBookFormats } from "@ValenceClient/requests/useRequestableBookFormats";
+import { firstBookFormatsOf } from "@ValenceClient/requests/firstBookFormatsOf";
+import { describeAskableFacts } from "@ValenceClient/requests/describeAskableFacts";
+import { describeStanding } from "@ValenceClient/requests/describeStanding";
+import { progressOfRequest } from "@ValenceClient/requests/progressOfRequest";
+import { describeDownloadLine } from "@ValenceClient/requests/describeDownloadLine";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { AMenu } from "@ValenceMobile/components/AMenu/AMenu";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { TheSeasons } from "@ValenceMobile/components/AnAskable/components/TheSeasons/TheSeasons";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { askLinkedServer } from "@ValenceClient/linking/askLinkedServer";
+import { askingFor } from "@ValenceClient/requests/askingFor";
+import { ALabelledToggle } from "@ValenceMobile/components/ALabelledToggle/ALabelledToggle";
+import { ABookHead } from "@ValenceMobile/components/ABookHead/ABookHead";
+import { ABookAbout } from "@ValenceMobile/components/ABookAbout/ABookAbout";
+import { groupReleases } from "@ValenceClient/requests/groupReleases";
+import { RELEASE_TYPE_NAMES } from "@ValenceClient/requests/RELEASE_TYPE_NAMES";
+import { DEFAULT_RELEASE_TYPES, RELEASE_TYPES } from "@ValenceContracts/schemas/MediaRequest";
+import { AManyChoices } from "@ValenceMobile/components/AManyChoices/AManyChoices";
+import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
+import { TheTracks } from "@ValenceMobile/components/AnAskable/components/TheTracks/TheTracks";
+import type { ASymbol } from "@ValenceMobile/components/AMenu/AMenu.types";
+import type { BookFormat, ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
+import { linkingQueries } from "@ValenceClient/query/linkingQueries";
+import type { AnAskableProps } from "./AnAskable.types";
+import { symbolOfQuality } from "./symbolOfQuality";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { ABadgeRow } from "@ValenceMobile/components/ABadgeRow/ABadgeRow";
+import { ACardPart } from "@ValenceMobile/components/ACardPart/ACardPart";
+import { AHairline } from "@ValenceMobile/components/AHairline/AHairline";
+import { AnOverview } from "@ValenceMobile/components/AnOverview/AnOverview";
+import { APlayButton } from "@ValenceMobile/components/APlayButton/APlayButton";
+import { ARising } from "@ValenceMobile/components/ARising/ARising";
+import { AGlassCircle } from "@ValenceMobile/components/AGlassCircle/AGlassCircle";
+import { ATintedGround } from "@ValenceMobile/components/ATintedGround/ATintedGround";
+import { ATitleHead } from "@ValenceMobile/components/ATitleHead/ATitleHead";
+import { askableWhileReading } from "@ValenceClient/requests/askableWhileReading";
+import { saidByTheServer } from "@ValenceClient/query/saidByTheServer";
+import { catalogueTrailerStreamUrl } from "@ValenceClient/requests/catalogueTrailerStreamUrl";
+import { TheCast } from "@ValenceMobile/components/TheCast/TheCast";
+import { usePictureTint } from "@ValenceMobile/hooks/usePictureTint";
+import { GROUND } from "@ValenceMobile/theme/GROUND";
+import { AChooseSourceSheet } from "@ValenceMobile/components/AChooseSourceSheet/AChooseSourceSheet";
+import { screenOfProfile } from "@ValenceClient/streams/screenOfProfile";
+import { useMayStream } from "@ValenceClient/streams/useMayStream";
+import { usePlayFromSource } from "@ValenceClient/streams/usePlayFromSource";
+import { thePhonesProfile } from "@ValenceMobile/playback/thePhonesProfile";
 
 const WHILE_IT_MOVES = 5000;
 
-const HAS_ARRIVED: ReadonlySet<string> = new Set(['filed', 'available']);
+const HAS_ARRIVED: ReadonlySet<string> = new Set(["filed", "available"]);
 
 const BOOK_FORMAT_CHOICES: readonly {
   id: string;
@@ -85,26 +85,26 @@ const BOOK_FORMAT_CHOICES: readonly {
   label: () => string;
   symbol: ASymbol;
 }[] = [
-  { id: 'ebook', formats: ['ebook'], label: () => t('common.ebook'), symbol: 'book.closed' },
+  { id: "ebook", formats: ["ebook"], label: () => t("common.ebook"), symbol: "book.closed" },
   {
-    id: 'audiobook',
-    formats: ['audiobook'],
-    label: () => t('common.audiobook'),
-    symbol: 'headphones',
+    id: "audiobook",
+    formats: ["audiobook"],
+    label: () => t("common.audiobook"),
+    symbol: "headphones",
   },
   {
-    id: 'both',
-    formats: ['ebook', 'audiobook'],
-    label: () => t('screens.bookDialog.ebookAndAudiobook'),
-    symbol: 'books.vertical',
+    id: "both",
+    formats: ["ebook", "audiobook"],
+    label: () => t("screens.bookDialog.ebookAndAudiobook"),
+    symbol: "books.vertical",
   },
 ];
 
 const styles = StyleSheet.create({
   about: { gap: 12 },
-  cover: { alignSelf: 'center', aspectRatio: 1, borderRadius: 14, width: '62%' },
+  cover: { alignSelf: "center", aspectRatio: 1, borderRadius: 14, width: "62%" },
   doing: { gap: 10 },
-  headline: { alignItems: 'center', gap: 8 },
+  headline: { alignItems: "center", gap: 8 },
   release: { gap: 2, paddingVertical: 8 },
   releases: { gap: 4 },
   round: { borderRadius: 999 },
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
  * @param kind - The kind.
  * @returns Whether it is a film or a programme.
  */
-const isWatched = (kind: string): kind is 'film' | 'series' => kind === 'film' || kind === 'series';
+const isWatched = (kind: string): kind is "film" | "series" => kind === "film" || kind === "series";
 
 /**
  * Something from the catalogue — a film, a programme, an artist, an album or a book: what it is,
@@ -190,10 +190,10 @@ const AnAskable = ({
   const [isWholeSeries, setIsWholeSeries] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
   const [isSending, setIsSending] = useState(false);
-  const [finding, setFinding] = useState<'finding' | 'found' | 'none'>('finding');
+  const [finding, setFinding] = useState<"finding" | "found" | "none">("finding");
   const faces = useQuery(linkingQueries.faces());
   const title = asking.data;
-  const isBook = kind === 'book';
+  const isBook = kind === "book";
   const tint = usePictureTint(
     title === undefined
       ? null
@@ -206,19 +206,19 @@ const AnAskable = ({
           : pictureOnThisServer(title.backdropUrl),
   );
   const heldAs =
-    !isMore && title !== undefined && title.standing.status === 'library'
+    !isMore && title !== undefined && title.standing.status === "library"
       ? title.standing.mediaId
       : null;
   const mayStream = useMayStream();
   const isStreamable =
     mayStream &&
     onPlay !== undefined &&
-    kind === 'film' &&
+    kind === "film" &&
     !isMore &&
     title !== undefined &&
-    (title.standing.status === 'askable' ||
-      title.standing.status === 'requested' ||
-      title.standing.status === 'linked');
+    (title.standing.status === "askable" ||
+      title.standing.status === "requested" ||
+      title.standing.status === "linked");
   const [device] = useState(thePhonesProfile);
   const streaming = usePlayFromSource(
     isStreamable ? Number(id) : null,
@@ -234,22 +234,22 @@ const AnAskable = ({
     }
   }, [heldAs, kind, onOpen]);
   const request = (requests.data ?? []).find((one) => one.id === title?.standing.requestId) ?? null;
-  const progress = useQuery(requestsQueries.requestProgress(request?.state === 'downloading'));
+  const progress = useQuery(requestsQueries.requestProgress(request?.state === "downloading"));
   const going = request === null ? null : progressOfRequest(request, progress.data ?? []);
   const saidOfGoing = going === null ? null : describeDownloadLine(going);
   const choices =
     offered.data?.forcedId === null && !isMusicRequest(kind) ? offered.data.choices : [];
   const needsMore =
-    (kind === 'artist' && releaseTypes.length === 0) ||
-    (kind === 'book' && bookFormats.length === 0);
+    (kind === "artist" && releaseTypes.length === 0) ||
+    (kind === "book" && bookFormats.length === 0);
 
   const isUnrequestable = !kinds.has(kind);
   const isAddingSeasons =
     !isUnrequestable &&
-    kind === 'series' &&
-    title?.standing.status === 'requested' &&
+    kind === "series" &&
+    title?.standing.status === "requested" &&
     request !== null &&
-    request.approval !== 'refused';
+    request.approval !== "refused";
   const askedSeasons =
     request === null ? [] : (request.seasons ?? seasonsWithItemsOf(request.items));
   const isFollowedAlready =
@@ -282,7 +282,7 @@ const AnAskable = ({
     setRefusal(null);
 
     const sent = await askForMedia({
-      kind: 'series',
+      kind: "series",
       tmdbId: Number(id),
       seasons: adding,
       followsNewSeasons: addsFollowing,
@@ -313,7 +313,7 @@ const AnAskable = ({
       setRefusal(sent.refusal?.message ?? null);
       await cache.invalidateQueries({ queryKey: requestsQueries.key });
     } catch {
-      setRefusal(t('common.thatCouldNotBeRequested'));
+      setRefusal(t("common.thatCouldNotBeRequested"));
     } finally {
       setIsSending(false);
     }
@@ -321,14 +321,14 @@ const AnAskable = ({
 
   const takeBack = (requestId: string) => {
     Alert.alert(
-      t('common.cancelThisRequest'),
+      t("common.cancelThisRequest"),
       (request === null ? null : describeOthersStillWanting(askersOf(request), me)) ??
-        t('phone.anAskable.anythingAlreadyDownloadedForItIs'),
+        t("phone.anAskable.anythingAlreadyDownloadedForItIs"),
       [
-        { text: t('common.keepIt'), style: 'cancel' },
+        { text: t("common.keepIt"), style: "cancel" },
         {
-          text: t('common.cancelRequest'),
-          style: 'destructive',
+          text: t("common.cancelRequest"),
+          style: "destructive",
           onPress: () => {
             void removeMediaRequest(requestId, true).then(async (refused) => {
               setRefusal(refused?.message ?? null);
@@ -342,7 +342,7 @@ const AnAskable = ({
 
   if (asking.isPending) {
     const glimpse =
-      kind === 'album' || kind === 'artist' ? askableWhileReading(cache, kind, id) : null;
+      kind === "album" || kind === "artist" ? askableWhileReading(cache, kind, id) : null;
 
     return glimpse === null ? (
       <Screen centres onBack={onBack}>
@@ -354,7 +354,7 @@ const AnAskable = ({
           <ARemotePicture
             style={[
               styles.cover,
-              glimpse.kind === 'artist' ? styles.round : null,
+              glimpse.kind === "artist" ? styles.round : null,
               { backgroundColor: colours.surfaceRaised },
             ]}
             uri={pictureOnThisServer(glimpse.posterUrl)}
@@ -380,7 +380,7 @@ const AnAskable = ({
 
     return (
       <Screen centres onBack={onBack}>
-        <Words tone="danger">{t('common.thatTitleCouldNotBeRead')}</Words>
+        <Words tone="danger">{t("common.thatTitleCouldNotBeRead")}</Words>
         {why === null ? null : <Words tone="muted">{why}</Words>}
         <Button
           tone="quiet"
@@ -389,7 +389,7 @@ const AnAskable = ({
             void asking.refetch();
           }}
         >
-          {t('common.tryAgain')}
+          {t("common.tryAgain")}
         </Button>
       </Screen>
     );
@@ -402,7 +402,7 @@ const AnAskable = ({
   const myProfileAsk = request === null ? null : describeMyProfileAsk(request, me);
   const isJoinable = !isUnrequestable && mayJoinRequest(title.standing, me);
   const isUnderway =
-    standing !== null && standing.tone !== 'danger' && (going !== null || mayTakeBack);
+    standing !== null && standing.tone !== "danger" && (going !== null || mayTakeBack);
 
   const backdrop =
     isBook || title.backdropUrl === null ? null : pictureOnThisServer(title.backdropUrl);
@@ -413,34 +413,34 @@ const AnAskable = ({
   const facts = describeAskableFacts({ ...title, genres: [] });
   const genres = title.genres
     .slice(0, 3)
-    .map((genre) => ({ label: genre, tone: 'solid' as const }));
+    .map((genre) => ({ label: genre, tone: "solid" as const }));
   const isRequestable =
     !isUnrequestable &&
-    (title.standing.status === 'askable' ||
-      (isMore && title.standing.status === 'library') ||
-      (title.standing.status === 'linked' && title.standing.requestId === null));
-  const isRequestMain = !isStreamable && title.standing.status !== 'linked';
+    (title.standing.status === "askable" ||
+      (isMore && title.standing.status === "library") ||
+      (title.standing.status === "linked" && title.standing.requestId === null));
+  const isRequestMain = !isStreamable && title.standing.status !== "linked";
   const linkedCopy =
-    title.standing.status === 'linked' && title.standing.mediaId !== null && isWatched(kind)
+    title.standing.status === "linked" && title.standing.mediaId !== null && isWatched(kind)
       ? { kind, mediaId: title.standing.mediaId }
       : null;
   const cast = title.cast.map((member) => ({
     personId: onLookAtPerson === undefined ? null : member.personId,
     name: member.name,
-    role: member.role ?? '',
+    role: member.role ?? "",
     imageUrl: member.photoUrl === null ? null : pictureOnThisServer(member.photoUrl),
   }));
   const isRequestDisabled = needsMore || (seasons !== null && seasons.length === 0);
   const hasQualities = choices.length > 1;
   const formatChoices =
-    kind === 'book'
+    kind === "book"
       ? BOOK_FORMAT_CHOICES.filter((choice) =>
           choice.formats.every((format) => offeredFormats.includes(format)),
         )
       : [];
   const hasFormats = formatChoices.length > 1;
   const requestSays =
-    title.standing.status === 'linked' ? t('common.requestHere') : t('common.request');
+    title.standing.status === "linked" ? t("common.requestHere") : t("common.request");
   const sendIt = () => {
     void send(null);
   };
@@ -496,18 +496,18 @@ const AnAskable = ({
                 ),
               })}
         {...(tint === null ? {} : { behind: <ATintedGround tint={tint} /> })}
-        {...(trailer === null || finding === 'found'
+        {...(trailer === null || finding === "found"
           ? {}
           : {
               corner: (
                 <AGlassCircle
                   of={CircleSlash}
                   label={
-                    finding === 'none'
-                      ? t('phone.aTitleHead.noTrailer')
-                      : t('phone.aTitleHead.findingTheTrailer')
+                    finding === "none"
+                      ? t("phone.aTitleHead.noTrailer")
+                      : t("phone.aTitleHead.findingTheTrailer")
                   }
-                  isBusy={finding !== 'none'}
+                  isBusy={finding !== "none"}
                 />
               ),
             })}
@@ -527,14 +527,14 @@ const AnAskable = ({
               </Words>
             ) : null}
 
-            {facts === '' ? null : (
+            {facts === "" ? null : (
               <Words size="lead" tone="muted" isCentred>
                 {facts}
               </Words>
             )}
 
             {standing === null || isUnderway ? null : (
-              <Words tone={standing.tone === 'danger' ? 'danger' : 'accent'} isCentred>
+              <Words tone={standing.tone === "danger" ? "danger" : "accent"} isCentred>
                 {standing.label}
               </Words>
             )}
@@ -564,7 +564,7 @@ const AnAskable = ({
                   ? {
                       aside: {
                         icon: X,
-                        label: t('common.cancelRequest'),
+                        label: t("common.cancelRequest"),
                         onPress: () => {
                           takeBack(request.id);
                         },
@@ -577,13 +577,13 @@ const AnAskable = ({
             {isStreamable ? (
               <>
                 <APlayButton
-                  says={t('common.play')}
+                  says={t("common.play")}
                   isBusy={streaming.isFinding || streaming.isStarting}
                   onPress={streaming.start}
                 />
 
                 <Button tone="quiet" onPress={streaming.openPicker}>
-                  {t('common.sources')}
+                  {t("common.sources")}
                 </Button>
 
                 {streaming.problem === null ? null : (
@@ -599,14 +599,14 @@ const AnAskable = ({
                   onOpen(linkedCopy.kind, linkedCopy.mediaId);
                 }}
               >
-                {t('common.watchOnName', {
-                  name: title.standing.fromServer ?? t('common.linkedServers'),
+                {t("common.watchOnName", {
+                  name: title.standing.fromServer ?? t("common.linkedServers"),
                 })}
               </Button>
             ) : (
               <APlayButton
-                says={t('common.watchOnName', {
-                  name: title.standing.fromServer ?? t('common.linkedServers'),
+                says={t("common.watchOnName", {
+                  name: title.standing.fromServer ?? t("common.linkedServers"),
                 })}
                 onPress={() => {
                   onOpen(linkedCopy.kind, linkedCopy.mediaId);
@@ -617,7 +617,7 @@ const AnAskable = ({
             {isJoinable ? (
               <APlayButton
                 icon={Plus}
-                says={t('common.iWantThisToo')}
+                says={t("common.iWantThisToo")}
                 isBusy={isSending}
                 onPress={() => {
                   void join();
@@ -631,15 +631,15 @@ const AnAskable = ({
               </Words>
             )}
 
-            {isUnrequestable && title.standing.status === 'askable' ? (
+            {isUnrequestable && title.standing.status === "askable" ? (
               <Words tone="muted" isCentred>
-                {t('common.noLibraryTakesRequestsForThis')}
+                {t("common.noLibraryTakesRequestsForThis")}
               </Words>
             ) : null}
 
             {isRequestable ? (
               <>
-                {kind === 'series' ? (
+                {kind === "series" ? (
                   <TheSeasons
                     tmdbId={Number(id)}
                     seasons={seasons}
@@ -647,9 +647,9 @@ const AnAskable = ({
                     followsNew={followsNew}
                     onFollowsNew={setFollowsNew}
                   />
-                ) : kind === 'artist' ? (
+                ) : kind === "artist" ? (
                   <AManyChoices
-                    label={t('screens.releaseTypeChooser.whichReleases')}
+                    label={t("screens.releaseTypeChooser.whichReleases")}
                     choices={RELEASE_TYPES.map((type) => ({
                       id: type,
                       label: RELEASE_TYPE_NAMES[type].label,
@@ -661,9 +661,9 @@ const AnAskable = ({
                   />
                 ) : null}
 
-                {kind === 'book' && title.series !== null && title.series !== undefined ? (
+                {kind === "book" && title.series !== null && title.series !== undefined ? (
                   <ALabelledToggle
-                    label={t('screens.askableDialog.everyBookInSeries', {
+                    label={t("screens.askableDialog.everyBookInSeries", {
                       series: title.series.name,
                     })}
                     isOn={isWholeSeries}
@@ -674,7 +674,7 @@ const AnAskable = ({
                 {hasFormats && !isRequestDisabled && !isSending ? (
                   <AMenu
                     label={requestSays}
-                    title={t('screens.adminArea.profileEditor.formats')}
+                    title={t("screens.adminArea.profileEditor.formats")}
                     items={formatChoices.map((choice) => ({
                       id: choice.id,
                       label: choice.label(),
@@ -689,7 +689,7 @@ const AnAskable = ({
                 ) : hasQualities && !isRequestDisabled && !isSending ? (
                   <AMenu
                     label={requestSays}
-                    title={t('common.quality')}
+                    title={t("common.quality")}
                     items={choices.map((choice) => ({
                       id: choice.id,
                       label: choice.name,
@@ -705,7 +705,7 @@ const AnAskable = ({
                   requestButton
                 )}
 
-                {(kind === 'film' || kind === 'series' ? (faces.data ?? []) : [])
+                {(kind === "film" || kind === "series" ? (faces.data ?? []) : [])
                   .filter((server) => server.takesRequests && server.isReachable)
                   .map((server) => (
                     <Button
@@ -733,7 +733,7 @@ const AnAskable = ({
                           });
                       }}
                     >
-                      {t('common.askName', { name: server.name })}
+                      {t("common.askName", { name: server.name })}
                     </Button>
                   ))}
               </>
@@ -753,7 +753,7 @@ const AnAskable = ({
 
                 <APlayButton
                   icon={Plus}
-                  says={t('common.addSeasons')}
+                  says={t("common.addSeasons")}
                   isBusy={isSending}
                   isDisabled={!hasMoreToAdd}
                   onPress={() => {
@@ -809,12 +809,12 @@ const AnAskable = ({
             tracks={title.tracks}
             label={title.label}
             onRequest={
-              maySongs && isRequestable && title.kind === 'album'
+              maySongs && isRequestable && title.kind === "album"
                 ? (track) => {
                     void requestSongAlone(
                       {
                         title: track.title,
-                        artist: title.subtitle ?? '',
+                        artist: title.subtitle ?? "",
                         album: title.title,
                         releaseId: null,
                       },
@@ -837,7 +837,7 @@ const AnAskable = ({
                 tone="bare"
                 label={album.title}
                 onPress={() => {
-                  onAskAbout?.('album', album.id);
+                  onAskAbout?.("album", album.id);
                 }}
               >
                 <View style={styles.release}>
@@ -873,6 +873,6 @@ const AnAskable = ({
   );
 };
 
-AnAskable.displayName = 'AnAskable';
+AnAskable.displayName = "AnAskable";
 
 export { AnAskable };

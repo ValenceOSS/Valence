@@ -1,7 +1,7 @@
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
-import type { FaceSizesProps } from './FaceSizes.types';
-import { t } from '@ValenceI18n/t';
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
+import type { FaceSizesProps } from "./FaceSizes.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A preview of the face being made at each size Valence draws faces — a tile on the screen that asks
@@ -18,7 +18,7 @@ const FaceSizes = ({ name, colour, avatar, source, pending }: FaceSizesProps) =>
   const face = { name, colour, avatar, source, pending };
 
   return (
-    <Section title={t('screens.adminArea.mediaTitlePage.showInTheApp')}>
+    <Section title={t("screens.adminArea.mediaTitlePage.showInTheApp")}>
       <div className="flex items-center justify-center gap-8">
         <FaceCircle {...face} shape="tile" className="size-12 text-lg" />
 
@@ -33,6 +33,6 @@ const FaceSizes = ({ name, colour, avatar, source, pending }: FaceSizesProps) =>
   );
 };
 
-FaceSizes.displayName = 'FaceSizes';
+FaceSizes.displayName = "FaceSizes";
 
 export { FaceSizes };

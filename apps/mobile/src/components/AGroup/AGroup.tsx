@@ -1,13 +1,13 @@
-import { Children, Fragment, isValidElement, useContext } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import Reanimated, { Easing, FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { GROUND } from '@ValenceMobile/theme/GROUND';
-import { fillOn } from '@ValenceMobile/theme/fillOn';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { GROUPS_SEE_THROUGH } from '@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH';
-import type { AGroupProps } from './AGroup.types';
+import { Children, Fragment, isValidElement, useContext } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import Reanimated, { Easing, FadeIn, FadeOut, LinearTransition } from "react-native-reanimated";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { GROUND } from "@ValenceMobile/theme/GROUND";
+import { fillOn } from "@ValenceMobile/theme/fillOn";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { GROUPS_SEE_THROUGH } from "@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH";
+import type { AGroupProps } from "./AGroup.types";
 
 const SETTLES = LinearTransition.duration(200).easing(Easing.out(Easing.cubic));
 
@@ -16,7 +16,7 @@ const COMES = FadeIn.duration(160);
 const GOES = FadeOut.duration(120);
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 16, overflow: 'hidden' },
+  card: { borderRadius: 16, overflow: "hidden" },
   seeThrough: { borderRadius: 24, borderWidth: StyleSheet.hairlineWidth },
   group: { gap: 8 },
   line: { height: StyleSheet.hairlineWidth },
@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     letterSpacing: 0.8,
     paddingHorizontal: 16,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
   },
 });
 
@@ -73,14 +73,14 @@ const AGroup = ({
                 styles.seeThrough,
                 {
                   backgroundColor: isDark
-                    ? 'rgba(255, 255, 255, 0.07)'
-                    : 'rgba(255, 255, 255, 0.72)',
-                  borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.9)',
+                    ? "rgba(255, 255, 255, 0.07)"
+                    : "rgba(255, 255, 255, 0.72)",
+                  borderColor: isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(255, 255, 255, 0.9)",
                 },
               ]
             : {
                 backgroundColor:
-                  ground === null ? (isDark ? '#1c1c1e' : '#ffffff') : fillOn(ground),
+                  ground === null ? (isDark ? "#1c1c1e" : "#ffffff") : fillOn(ground),
               },
         ]}
       >
@@ -91,7 +91,7 @@ const AGroup = ({
                 style={[
                   styles.line,
                   { marginLeft: lineFrom },
-                  { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : colours.border },
+                  { backgroundColor: isDark ? "rgba(255, 255, 255, 0.1)" : colours.border },
                 ]}
               />
             );
@@ -114,6 +114,6 @@ const AGroup = ({
   );
 };
 
-AGroup.displayName = 'AGroup';
+AGroup.displayName = "AGroup";
 
 export { AGroup };

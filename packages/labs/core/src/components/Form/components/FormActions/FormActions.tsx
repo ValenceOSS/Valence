@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type FormActionsProps = {
   children: ReactNode;
@@ -8,6 +8,6 @@ type FormActionsProps = {
 const FormActions = ({ children }: FormActionsProps) => (
   <div className="mt-1 flex justify-end gap-2">{children}</div>
 );
-FormActions.displayName = 'FormActions';
+FormActions.displayName = "FormActions";
 
 export { FormActions };

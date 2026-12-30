@@ -1,10 +1,10 @@
-import { drizzle } from 'drizzle-orm/node-postgres';
-import { DEFAULT_CONNECTION } from '@ValenceDatabase/DEFAULT_CONNECTION';
-import type { DatabaseConnection } from '@ValenceDatabase/DatabaseConnection';
-import { tlsOptions } from '@ValenceDatabase/tlsOptions';
-import { IN_UTC } from '@ValenceDatabase/IN_UTC';
-import { Pool } from 'pg';
-import { REQUESTS_SCHEMA } from '@ValenceRequests/db/postgres/REQUESTS_SCHEMA';
+import { drizzle } from "drizzle-orm/node-postgres";
+import { DEFAULT_CONNECTION } from "@ValenceDatabase/DEFAULT_CONNECTION";
+import type { DatabaseConnection } from "@ValenceDatabase/DatabaseConnection";
+import { tlsOptions } from "@ValenceDatabase/tlsOptions";
+import { IN_UTC } from "@ValenceDatabase/IN_UTC";
+import { Pool } from "pg";
+import { REQUESTS_SCHEMA } from "@ValenceRequests/db/postgres/REQUESTS_SCHEMA";
 
 /**
  * Opens the connection pool and binds the service's own schema to it.

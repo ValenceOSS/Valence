@@ -1,8 +1,8 @@
-import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
+import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
 
 type MediaGridSkeletonProps = {
   size: MediaGridSize;
-  shape: 'poster' | 'wide';
+  shape: "poster" | "wide";
   label: string;
 };
 

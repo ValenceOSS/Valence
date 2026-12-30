@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
-import { cn } from '@ValenceUI/cn';
-import type { DialogFootBlurProps } from './DialogFootBlur.types';
+import { useEffect, useRef } from "react";
+import { cn } from "@ValenceUI/cn";
+import type { DialogFootBlurProps } from "./DialogFootBlur.types";
 
 const FADE_DISTANCE = 96;
 
@@ -49,12 +49,12 @@ const DialogFootBlur = ({ colour }: DialogFootBlurProps) => {
 
     watch();
     changes.observe(scroller, { childList: true });
-    scroller.addEventListener('scroll', measure, { passive: true });
+    scroller.addEventListener("scroll", measure, { passive: true });
 
     return () => {
       resizes.disconnect();
       changes.disconnect();
-      scroller.removeEventListener('scroll', measure);
+      scroller.removeEventListener("scroll", measure);
     };
   }, []);
 
@@ -63,14 +63,14 @@ const DialogFootBlur = ({ colour }: DialogFootBlurProps) => {
       ref={blurRef}
       aria-hidden
       className={cn(
-        'pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 backdrop-blur-md [mask-image:linear-gradient(to_top,black,transparent)]',
-        'opacity-0 transition-opacity duration-[var(--duration-base)] ease-[var(--ease-out)] motion-reduce:transition-none',
+        "pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 backdrop-blur-md [mask-image:linear-gradient(to_top,black,transparent)]",
+        "opacity-0 transition-opacity duration-[var(--duration-base)] ease-[var(--ease-out)] motion-reduce:transition-none",
       )}
       {...(colour === null ? {} : { style: { backgroundColor: colour } })}
     />
   );
 };
 
-DialogFootBlur.displayName = 'DialogFootBlur';
+DialogFootBlur.displayName = "DialogFootBlur";
 
 export { DialogFootBlur };

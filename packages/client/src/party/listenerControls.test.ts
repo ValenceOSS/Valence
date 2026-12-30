@@ -1,7 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
-import { listenerControls } from './listenerControls';
-import { aWatchParty } from '@ValenceClient/testing/aWatchParty';
-import type { ListeningParty } from './listeningParty';
+import { describe, expect, it, vi } from "vitest";
+import { listenerControls } from "./listenerControls";
+import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
+import type { ListeningParty } from "./listeningParty";
 
 const player = () => ({ pause: vi.fn(), resume: vi.fn(), seek: vi.fn() });
 
@@ -12,8 +12,8 @@ const player = () => ({ pause: vi.fn(), resume: vi.fn(), seek: vi.fn() });
  * @returns The party.
  */
 const listening = (change: Partial<ListeningParty> = {}): ListeningParty => ({
-  party: aWatchParty({ kind: 'listen' }),
-  hostName: 'Dan',
+  party: aWatchParty({ kind: "listen" }),
+  hostName: "Dan",
   mayChoose: false,
   mayPlayPause: false,
   maySeek: false,
@@ -21,8 +21,8 @@ const listening = (change: Partial<ListeningParty> = {}): ListeningParty => ({
   ...change,
 });
 
-describe('listenerControls', () => {
-  it('simply drives the player outside a party', () => {
+describe("listenerControls", () => {
+  it("simply drives the player outside a party", () => {
     const driven = player();
     const controls = listenerControls(null, { isPlaying: true, positionSeconds: 5 }, driven);
 
@@ -34,7 +34,7 @@ describe('listenerControls', () => {
     expect(driven.seek).toHaveBeenCalledWith(30);
   });
 
-  it('hands pausing and moving to the host, where they let everybody', () => {
+  it("hands pausing and moving to the host, where they let everybody", () => {
     const driven = player();
     const party = listening({ mayPlayPause: true, maySeek: true });
     const controls = listenerControls(party, { isPlaying: true, positionSeconds: 5 }, driven);
@@ -42,12 +42,12 @@ describe('listenerControls', () => {
     controls.playPause();
     controls.seek(30);
 
-    expect(party.send).toHaveBeenCalledWith({ kind: 'pause', atSeconds: 5 });
-    expect(party.send).toHaveBeenCalledWith({ kind: 'seek', atSeconds: 30 });
+    expect(party.send).toHaveBeenCalledWith({ kind: "pause", atSeconds: 5 });
+    expect(party.send).toHaveBeenCalledWith({ kind: "seek", atSeconds: 30 });
     expect(driven.pause).not.toHaveBeenCalled();
   });
 
-  it('lets a follower do neither where the host has not let them', () => {
+  it("lets a follower do neither where the host has not let them", () => {
     const controls = listenerControls(
       listening(),
       { isPlaying: true, positionSeconds: 5 },
@@ -57,7 +57,7 @@ describe('listenerControls', () => {
     expect(controls).toMatchObject({ isFollowing: true, mayPlayPause: false, maySeek: false });
   });
 
-  it('lets a follower whose music did not start press play to join in', () => {
+  it("lets a follower whose music did not start press play to join in", () => {
     const driven = player();
     const controls = listenerControls(
       listening(),

@@ -1,18 +1,18 @@
-import { useEffect, useState } from 'react';
-import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
-import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
-import { useFileAddress } from '@ValenceScreens/pictures/useFileAddress';
-import { reduced } from '@ValenceLabs/core/animations/reduced';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { TILE_CORNERS } from '@ValenceScreens/components/FaceCircle/TILE_CORNERS';
-import { profileInitial } from '@ValenceContracts/schemas/ViewerProfile';
-import { framedPictureUrl } from '@ValenceContracts/functions/framedPictureUrl';
-import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
-import { LETTER_FONT_LOOKS } from '@ValenceScreens/library/LETTER_FONT_LOOKS';
-import { FaceLetter } from '@ValenceScreens/components/FaceLetter/FaceLetter';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
-import { facePaint } from '@ValenceClient/profiles/facePaint';
-import type { FaceCircleProps } from './FaceCircle.types';
+import { useEffect, useState } from "react";
+import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/FramedPicture";
+import { PICTURE_ASPECTS } from "@ValenceContracts/constants/PICTURE_ASPECTS";
+import { useFileAddress } from "@ValenceScreens/pictures/useFileAddress";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { TILE_CORNERS } from "@ValenceScreens/components/FaceCircle/TILE_CORNERS";
+import { profileInitial } from "@ValenceContracts/schemas/ViewerProfile";
+import { framedPictureUrl } from "@ValenceContracts/functions/framedPictureUrl";
+import { toneOfFilter } from "@ValenceContracts/functions/toneOfFilter";
+import { LETTER_FONT_LOOKS } from "@ValenceScreens/library/LETTER_FONT_LOOKS";
+import { FaceLetter } from "@ValenceScreens/components/FaceLetter/FaceLetter";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
+import { facePaint } from "@ValenceClient/profiles/facePaint";
+import type { FaceCircleProps } from "./FaceCircle.types";
 
 const RETRIES = 2;
 
@@ -49,7 +49,7 @@ const FaceCircle = ({
   avatar,
   source,
   pending = null,
-  shape = 'circle',
+  shape = "circle",
   isLifted = false,
   className,
 }: FaceCircleProps) => {
@@ -80,19 +80,19 @@ const FaceCircle = ({
 
   const isMoving =
     chosen === null
-      ? avatar.kind === 'photo' && avatar.isVideo
-      : pending?.type.startsWith('video/') === true;
-  const isServerFramed = chosen === null && avatar.kind === 'photo' && avatar.hasFramedPicture;
+      ? avatar.kind === "photo" && avatar.isVideo
+      : pending?.type.startsWith("video/") === true;
+  const isServerFramed = chosen === null && avatar.kind === "photo" && avatar.hasFramedPicture;
   const asked = isServerFramed ? framedPictureUrl(source) : source;
   const address =
     chosen ??
-    (tries === 0 ? asked : `${asked}${asked.includes('?') ? '&' : '?'}try=${tries.toString()}`);
-  const showsPicture = chosen !== null || (avatar.kind !== 'initial' && !isMissing);
-  const frame = avatar.kind === 'photo' && !isServerFramed ? avatar.frame : null;
-  const tone = avatar.kind === 'photo' && !isServerFramed ? toneOfFilter(avatar.filter) : null;
-  const letter = avatar.kind === 'initial' ? LETTER_FONT_LOOKS[avatar.font] : null;
-  const paint = facePaint(colour, avatar.kind === 'initial' ? avatar.colourTo : null);
-  const isOnColour = avatar.kind === 'drawn' && avatar.isOnColour === true;
+    (tries === 0 ? asked : `${asked}${asked.includes("?") ? "&" : "?"}try=${tries.toString()}`);
+  const showsPicture = chosen !== null || (avatar.kind !== "initial" && !isMissing);
+  const frame = avatar.kind === "photo" && !isServerFramed ? avatar.frame : null;
+  const tone = avatar.kind === "photo" && !isServerFramed ? toneOfFilter(avatar.filter) : null;
+  const letter = avatar.kind === "initial" ? LETTER_FONT_LOOKS[avatar.font] : null;
+  const paint = facePaint(colour, avatar.kind === "initial" ? avatar.colourTo : null);
+  const isOnColour = avatar.kind === "drawn" && avatar.isOnColour === true;
 
   return (
     <span
@@ -101,10 +101,10 @@ const FaceCircle = ({
         ...(letter === null ? {} : { fontFamily: letter.family, fontWeight: letter.weight }),
       }}
       className={cn(
-        'relative isolate flex items-center justify-center overflow-hidden bg-wash font-semibold',
-        !showsPicture && paint.ink === 'dark' ? 'text-ink' : 'text-mist',
-        shape === 'circle' ? 'rounded-full [corner-shape:round]' : TILE_CORNERS,
-        isLifted && 'shadow-lg',
+        "relative isolate flex items-center justify-center overflow-hidden bg-wash font-semibold",
+        !showsPicture && paint.ink === "dark" ? "text-ink" : "text-mist",
+        shape === "circle" ? "rounded-full [corner-shape:round]" : TILE_CORNERS,
+        isLifted && "shadow-lg",
         className,
       )}
     >
@@ -120,7 +120,7 @@ const FaceCircle = ({
           autoPlay={!isStill}
           muted
           loop={!isStill}
-          preload={isStill ? 'auto' : undefined}
+          preload={isStill ? "auto" : undefined}
           playsInline
           aria-hidden
           className="h-full w-full object-cover"
@@ -139,6 +139,6 @@ const FaceCircle = ({
   );
 };
 
-FaceCircle.displayName = 'FaceCircle';
+FaceCircle.displayName = "FaceCircle";
 
 export { FaceCircle };

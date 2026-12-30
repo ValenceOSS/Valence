@@ -1,9 +1,9 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
 import {
   BookListeningListSchema,
   ListeningProgressAnswerSchema,
-} from '@ValenceContracts/schemas/Book';
-import type { BookListening, ListeningProgress } from '@ValenceContracts/schemas/Book';
+} from "@ValenceContracts/schemas/Book";
+import type { BookListening, ListeningProgress } from "@ValenceContracts/schemas/Book";
 
 /**
  * Where one of an audiobook's tracks is listened to from, a range at a time.
@@ -21,7 +21,7 @@ const bookAudioUrl = (bookId: string, chapterId: string): string =>
  * @returns What they are listening to.
  */
 const fetchListening = async (): Promise<BookListening[]> =>
-  (await readFromServer('/api/listening', BookListeningListSchema)).listenings;
+  (await readFromServer("/api/listening", BookListeningListSchema)).listenings;
 
 /**
  * Where the watching profile has got to in an audiobook.
@@ -44,8 +44,8 @@ const saveListeningProgress = async (
   place: { chapterId: string; positionSeconds: number; isFinished: boolean },
 ): Promise<boolean> => {
   const response = await fetch(`/api/books/${bookId}/listening`, {
-    method: 'PUT',
-    headers: { 'content-type': 'application/json' },
+    method: "PUT",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(place),
   }).catch(() => null);
 
@@ -60,7 +60,7 @@ const saveListeningProgress = async (
  */
 const forgetListening = async (bookId: string): Promise<boolean> => {
   const response = await fetch(`/api/books/${bookId}/listening`, {
-    method: 'DELETE',
+    method: "DELETE",
   }).catch(() => null);
 
   return response !== null && response.ok;

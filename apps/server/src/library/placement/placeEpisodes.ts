@@ -1,22 +1,22 @@
-import { EXTRA_FOLDERS } from '@ValenceServer/library/naming/EXTRA_FOLDERS';
-import { parseEpisodePath } from '@ValenceServer/library/naming/parseEpisodePath';
-import { parseName } from '@ValenceServer/library/naming/parseName';
-import { spaceOutName } from '@ValenceServer/library/naming/spaceOutName';
-import { parseSeasonFolder } from '@ValenceServer/library/naming/parseSeasonFolder';
-import { readAttribute } from '@ValenceServer/library/naming/readAttribute';
-import { readExtraKind } from '@ValenceServer/library/naming/readExtraKind';
-import { resolveEpisode } from '@ValenceServer/library/naming/resolveEpisode';
-import { resolveSeriesName } from '@ValenceServer/library/naming/resolveSeriesName';
-import { airDateOf } from '@ValenceServer/library/naming/airDateOf';
-import { NOT_AN_EPISODE } from './NOT_AN_EPISODE';
-import { NO_IDS } from './NO_IDS';
-import { inVersionOrder } from './inVersionOrder';
-import { isOrdinaryPath } from './isOrdinaryPath';
-import { labelOfVersion } from './labelOfVersion';
-import { pathParts } from './pathParts';
-import { sharedStart } from './sharedStart';
-import { readEpisodeTitle } from './readEpisodeTitle';
-import type { Placement } from './Placement.types';
+import { EXTRA_FOLDERS } from "@ValenceServer/library/naming/EXTRA_FOLDERS";
+import { parseEpisodePath } from "@ValenceServer/library/naming/parseEpisodePath";
+import { parseName } from "@ValenceServer/library/naming/parseName";
+import { spaceOutName } from "@ValenceServer/library/naming/spaceOutName";
+import { parseSeasonFolder } from "@ValenceServer/library/naming/parseSeasonFolder";
+import { readAttribute } from "@ValenceServer/library/naming/readAttribute";
+import { readExtraKind } from "@ValenceServer/library/naming/readExtraKind";
+import { resolveEpisode } from "@ValenceServer/library/naming/resolveEpisode";
+import { resolveSeriesName } from "@ValenceServer/library/naming/resolveSeriesName";
+import { airDateOf } from "@ValenceServer/library/naming/airDateOf";
+import { NOT_AN_EPISODE } from "./NOT_AN_EPISODE";
+import { NO_IDS } from "./NO_IDS";
+import { inVersionOrder } from "./inVersionOrder";
+import { isOrdinaryPath } from "./isOrdinaryPath";
+import { labelOfVersion } from "./labelOfVersion";
+import { pathParts } from "./pathParts";
+import { sharedStart } from "./sharedStart";
+import { readEpisodeTitle } from "./readEpisodeTitle";
+import type { Placement } from "./Placement.types";
 
 const ID_TAG = /\s*[[({](?:tmdb|tvdb|imdb)(?:id)?[=-][^\])}]*[\])}]/giu;
 
@@ -42,7 +42,7 @@ const readSeason = (
     return { isSeason: true, seasonNumber: read.seasonNumber };
   }
 
-  const likeAnEpisode = resolveEpisode(`/test/${folder.slice(folder.lastIndexOf('/') + 1)}`, {
+  const likeAnEpisode = resolveEpisode(`/test/${folder.slice(folder.lastIndexOf("/") + 1)}`, {
     isDirectory: true,
   });
 
@@ -91,7 +91,7 @@ const episodeKeyOf = (path: string): string | null => {
  * @returns Where each file belongs.
  */
 const placeEpisodes = (paths: readonly string[], root: string): Map<string, Placement> => {
-  const base = root.replace(/\/+$/, '');
+  const base = root.replace(/\/+$/, "");
   const placed = new Map<string, Placement>();
   const kept = paths.filter((path) => isOrdinaryPath(path, base));
   const keptPaths = new Set(kept);
@@ -113,9 +113,9 @@ const placeEpisodes = (paths: readonly string[], root: string): Map<string, Plac
   }
 
   const seriesFolderOf = (path: string): string | null => {
-    const below = path.startsWith(`${base}/`) ? path.slice(base.length + 1).split('/') : [];
+    const below = path.startsWith(`${base}/`) ? path.slice(base.length + 1).split("/") : [];
 
-    return below.length >= 2 ? `${base}/${below[0] ?? ''}` : null;
+    return below.length >= 2 ? `${base}/${below[0] ?? ""}` : null;
   };
 
   for (const path of kept) {
@@ -129,9 +129,9 @@ const placeEpisodes = (paths: readonly string[], root: string): Map<string, Plac
   for (const path of episodes) {
     const { folder, stem } = pathParts(path);
     const seriesFolder = seriesFolderOf(path);
-    const below = seriesFolder === null ? [] : folder.slice(seriesFolder.length + 1).split('/');
+    const below = seriesFolder === null ? [] : folder.slice(seriesFolder.length + 1).split("/");
     const seasonFolder =
-      seriesFolder === null || folder === seriesFolder ? null : `${seriesFolder}/${below[0] ?? ''}`;
+      seriesFolder === null || folder === seriesFolder ? null : `${seriesFolder}/${below[0] ?? ""}`;
     const season =
       seriesFolder === null || seasonFolder === null
         ? { isSeason: false, seasonNumber: null }
@@ -152,17 +152,17 @@ const placeEpisodes = (paths: readonly string[], root: string): Map<string, Plac
         ? { name: read?.seriesName ?? null, year: null }
         : resolveSeriesName(seriesFolder);
     const seriesName =
-      series.name === null || series.name === ''
+      series.name === null || series.name === ""
         ? null
         : seriesFolder === null
           ? spaceOutName(parseName(series.name).name)
-          : series.name.replace(ID_TAG, '').trim();
-    const seriesFolderName = seriesFolder?.slice(seriesFolder.lastIndexOf('/') + 1) ?? '';
+          : series.name.replace(ID_TAG, "").trim();
+    const seriesFolderName = seriesFolder?.slice(seriesFolder.lastIndexOf("/") + 1) ?? "";
     const fromName = parseName(stem);
 
     placed.set(path, {
       isIgnored: false,
-      title: spaceOutName(fromName.name === '' ? stem : fromName.name),
+      title: spaceOutName(fromName.name === "" ? stem : fromName.name),
       year: series.year,
       episode: {
         seriesTitle: seriesName,
@@ -172,16 +172,16 @@ const placeEpisodes = (paths: readonly string[], root: string): Map<string, Plac
         episodeNumber,
         episodeNumberEnd: episodeNumber === null ? null : (read?.endingEpisodeNumber ?? null),
         episodeTitle:
-          readEpisodeTitle(stem) ?? (fromName.name === '' ? null : spaceOutName(fromName.name)),
+          readEpisodeTitle(stem) ?? (fromName.name === "" ? null : spaceOutName(fromName.name)),
         airDate: read === null ? null : airDateOf(read),
       },
       ids:
         seriesFolder === null
           ? NO_IDS
           : {
-              tmdb: readAttribute(seriesFolderName, 'tmdbid'),
-              tvdb: readAttribute(seriesFolderName, 'tvdbid'),
-              imdb: readAttribute(seriesFolderName, 'imdbid'),
+              tmdb: readAttribute(seriesFolderName, "tmdbid"),
+              tvdb: readAttribute(seriesFolderName, "tvdbid"),
+              imdb: readAttribute(seriesFolderName, "imdbid"),
             },
       nfoPaths: seriesFolder === null ? [] : [`${seriesFolder}/tvshow.nfo`],
       extra: null,
@@ -226,7 +226,7 @@ const placeEpisodes = (paths: readonly string[], root: string): Map<string, Plac
       }
 
       const [primary, ...others] = inVersionOrder(same);
-      const shared = pathParts(primary ?? '').stem;
+      const shared = pathParts(primary ?? "").stem;
 
       for (const other of others) {
         const known = placed.get(other);
@@ -252,11 +252,11 @@ const placeEpisodes = (paths: readonly string[], root: string): Map<string, Plac
     }
 
     const { folder, stem } = pathParts(path);
-    const folderName = folder.slice(folder.lastIndexOf('/') + 1).toLowerCase();
+    const folderName = folder.slice(folder.lastIndexOf("/") + 1).toLowerCase();
     const seriesFolder = seriesFolderOf(path);
     const named = stem
-      .replace(/[0-9]+$/, '')
-      .replace(EXTRA_SUFFIX, '')
+      .replace(/[0-9]+$/, "")
+      .replace(EXTRA_SUFFIX, "")
       .toLowerCase();
     const sibling = EXTRA_FOLDERS.has(folderName)
       ? null
@@ -269,14 +269,14 @@ const placeEpisodes = (paths: readonly string[], root: string): Map<string, Plac
 
     placed.set(path, {
       isIgnored: false,
-      title: spaceOutName(fromName.name === '' ? stem : fromName.name),
+      title: spaceOutName(fromName.name === "" ? stem : fromName.name),
       year: fromName.year,
       episode:
         ownerName === null
           ? NOT_AN_EPISODE
           : {
               ...NOT_AN_EPISODE,
-              seriesTitle: ownerName.name.replace(ID_TAG, '').trim(),
+              seriesTitle: ownerName.name.replace(ID_TAG, "").trim(),
               seriesYear: ownerName.year,
               seriesFolder: owner,
             },

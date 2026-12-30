@@ -1,11 +1,11 @@
-import { MoreHorizontal as MoreHorizontalIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { RoundAction, RoundActionsProps } from './RoundActions.types';
+import { MoreHorizontal as MoreHorizontalIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { RoundAction, RoundActionsProps } from "./RoundActions.types";
 
 const MOST_SHOWN = 5;
 
@@ -48,7 +48,7 @@ const RoundActions = ({ label, actions, className }: RoundActionsProps) => {
   );
 
   return (
-    <div className={cn('flex items-center', className)}>
+    <div className={cn("flex items-center", className)}>
       <ButtonGroup label={label} variant="glass">
         {shown.map(buttonFor)}
 
@@ -84,6 +84,6 @@ const RoundActions = ({ label, actions, className }: RoundActionsProps) => {
   );
 };
 
-RoundActions.displayName = 'RoundActions';
+RoundActions.displayName = "RoundActions";
 
 export { RoundActions };

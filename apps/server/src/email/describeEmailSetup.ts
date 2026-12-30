@@ -1,8 +1,8 @@
-import { readEmailConnection } from './readEmailConnection';
-import type { EmailSettings } from '@ValenceContracts/schemas/EmailSettings';
-import type { EmailSend } from '@ValenceContracts/schemas/EmailSend';
-import type { EmailSetup } from '@ValenceContracts/schemas/EmailSetup';
-import type { EmailEnvironment } from './EmailConnection';
+import { readEmailConnection } from "./readEmailConnection";
+import type { EmailSettings } from "@ValenceContracts/schemas/EmailSettings";
+import type { EmailSend } from "@ValenceContracts/schemas/EmailSend";
+import type { EmailSetup } from "@ValenceContracts/schemas/EmailSetup";
+import type { EmailEnvironment } from "./EmailConnection";
 
 /**
  * What a browser is told about email: the mail server and sender in use, whether a password is set
@@ -18,7 +18,7 @@ const describeEmailSetup = (
   environment: EmailEnvironment,
   recent: EmailSend[],
 ): EmailSetup => {
-  const isFromEnvironment = environment.smtpUrl.trim() !== '';
+  const isFromEnvironment = environment.smtpUrl.trim() !== "";
   const fromEnvironment = isFromEnvironment ? readEmailConnection(settings, environment) : null;
   const shown = fromEnvironment ?? settings;
 
@@ -28,7 +28,7 @@ const describeEmailSetup = (
     port: shown.port,
     security: shown.security,
     username: shown.username,
-    hasPassword: shown.password !== '',
+    hasPassword: shown.password !== "",
     fromName: shown.fromName,
     fromAddress: shown.fromAddress,
     sendsPasswordResets: settings.sendsPasswordResets,

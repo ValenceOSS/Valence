@@ -1,15 +1,15 @@
-import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { PGlite } from '@electric-sql/pglite';
-import { describe, expect, it } from 'vitest';
-import { z } from 'zod';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { PGlite } from "@electric-sql/pglite";
+import { describe, expect, it } from "vitest";
+import { z } from "zod";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
-const MIGRATIONS = fileURLToPath(new URL('../../../drizzle/postgres/', import.meta.url));
+const MIGRATIONS = fileURLToPath(new URL("../../../drizzle/postgres/", import.meta.url));
 
 const STARTING_POSTGRES_MS = 60_000;
 
-const MERGING = '0129_one_person_accounts';
+const MERGING = "0129_one_person_accounts";
 
 const JournalSchema = z.object({ entries: z.array(z.object({ tag: z.string() })) });
 
@@ -40,12 +40,12 @@ const HouseholdRowSchema = z.array(
 const aDatabaseMerged = async (): Promise<PGlite> => {
   const client = new PGlite();
   const journal = JournalSchema.parse(
-    JSON.parse(await readFile(`${MIGRATIONS}meta/_journal.json`, 'utf8')),
+    JSON.parse(await readFile(`${MIGRATIONS}meta/_journal.json`, "utf8")),
   );
   const tags = journal.entries.map((entry) => entry.tag);
 
   for (const tag of tags.slice(0, tags.indexOf(MERGING))) {
-    await client.exec(await readFile(`${MIGRATIONS}${tag}.sql`, 'utf8'));
+    await client.exec(await readFile(`${MIGRATIONS}${tag}.sql`, "utf8"));
   }
 
   await client.exec(`
@@ -67,7 +67,7 @@ const aDatabaseMerged = async (): Promise<PGlite> => {
       ('p-kid', 'family', 'Kid', '#e8503a', NULL, NULL, false);
   `);
 
-  await client.exec(await readFile(`${MIGRATIONS}${MERGING}.sql`, 'utf8'));
+  await client.exec(await readFile(`${MIGRATIONS}${MERGING}.sql`, "utf8"));
 
   return client;
 };
@@ -100,47 +100,47 @@ const readBoth = async (client: PGlite) => {
   };
 };
 
-describe('accounts one person watches on, as an update finds them', () => {
+describe("accounts one person watches on, as an update finds them", () => {
   it(
-    'moves a picture the account was given onto its one profile, where that had none',
+    "moves a picture the account was given onto its one profile, where that had none",
     async () => {
       const { profileOf, householdOf } = await readBoth(await aDatabaseMerged());
 
-      expect(profileOf('katie')).toMatchObject({
-        photoPath: 'household-katie.webp',
+      expect(profileOf("katie")).toMatchObject({
+        photoPath: "household-katie.webp",
         avatarLook: null,
       });
-      expect(profileOf('jai')).toMatchObject({ photoPath: null, avatarStyle: 'bottts' });
-      expect(householdOf('katie')).toMatchObject({ displayName: null, photoPath: null });
-      expect(householdOf('jai')).toMatchObject({ avatarStyle: null });
+      expect(profileOf("jai")).toMatchObject({ photoPath: null, avatarStyle: "bottts" });
+      expect(householdOf("katie")).toMatchObject({ displayName: null, photoPath: null });
+      expect(householdOf("jai")).toMatchObject({ avatarStyle: null });
     },
     STARTING_POSTGRES_MS,
   );
 
   it(
-    'keeps the profile’s own picture, and drops what the account chose beside it',
+    "keeps the profile’s own picture, and drops what the account chose beside it",
     async () => {
       const { profileOf, householdOf } = await readBoth(await aDatabaseMerged());
 
-      expect(profileOf('dan')).toMatchObject({
-        photoPath: 'p-dan.webp',
-        avatarLook: { kind: 'photo' },
+      expect(profileOf("dan")).toMatchObject({
+        photoPath: "p-dan.webp",
+        avatarLook: { kind: "photo" },
       });
-      expect(householdOf('dan')).toMatchObject({ displayName: null });
+      expect(householdOf("dan")).toMatchObject({ displayName: null });
     },
     STARTING_POSTGRES_MS,
   );
 
   it(
-    'leaves an account several people watch on exactly as it was',
+    "leaves an account several people watch on exactly as it was",
     async () => {
       const { profileOf, householdOf } = await readBoth(await aDatabaseMerged());
 
-      expect(householdOf('family')).toMatchObject({
-        displayName: 'The Morgans',
-        photoPath: 'household-family.webp',
+      expect(householdOf("family")).toMatchObject({
+        displayName: "The Morgans",
+        photoPath: "household-family.webp",
       });
-      expect(profileOf('family')).toMatchObject({ photoPath: null });
+      expect(profileOf("family")).toMatchObject({ photoPath: null });
     },
     STARTING_POSTGRES_MS,
   );

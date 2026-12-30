@@ -1,21 +1,21 @@
-import { render, userEvent } from '@testing-library/react-native';
-import * as Haptics from 'expo-haptics';
-import { Text } from 'react-native';
-import { APinKey } from './APinKey';
+import { render, userEvent } from "@testing-library/react-native";
+import * as Haptics from "expo-haptics";
+import { Text } from "react-native";
+import { APinKey } from "./APinKey";
 
-describe('APinKey', () => {
-  it('is a button named for what it does, showing what it is given', async () => {
+describe("APinKey", () => {
+  it("is a button named for what it does, showing what it is given", async () => {
     const drawn = await render(
       <APinKey label="7" tone="digit" side={72} onPress={jest.fn()}>
         <Text>7</Text>
       </APinKey>,
     );
 
-    expect(drawn.getByRole('button', { name: '7' })).toBeTruthy();
-    expect(drawn.getByText('7')).toBeTruthy();
+    expect(drawn.getByRole("button", { name: "7" })).toBeTruthy();
+    expect(drawn.getByText("7")).toBeTruthy();
   });
 
-  it('gives the lightest tap as it is pressed', async () => {
+  it("gives the lightest tap as it is pressed", async () => {
     const onPress = jest.fn();
     const drawn = await render(
       <APinKey label="7" tone="digit" side={72} onPress={onPress}>
@@ -23,13 +23,13 @@ describe('APinKey', () => {
       </APinKey>,
     );
 
-    await userEvent.press(drawn.getByRole('button', { name: '7' }));
+    await userEvent.press(drawn.getByRole("button", { name: "7" }));
 
     expect(onPress).toHaveBeenCalledTimes(1);
     expect(Haptics.selectionAsync).toHaveBeenCalled();
   });
 
-  it('does more when held, where holding does more', async () => {
+  it("does more when held, where holding does more", async () => {
     const onPress = jest.fn();
     const onLongPress = jest.fn();
     const drawn = await render(
@@ -45,12 +45,12 @@ describe('APinKey', () => {
       </APinKey>,
     );
 
-    await userEvent.longPress(drawn.getByRole('button', { name: 'Delete' }));
+    await userEvent.longPress(drawn.getByRole("button", { name: "Delete" }));
 
     expect(onLongPress).toHaveBeenCalledTimes(1);
   });
 
-  it('cannot be pressed while it is disabled', async () => {
+  it("cannot be pressed while it is disabled", async () => {
     const onPress = jest.fn();
     const drawn = await render(
       <APinKey label="7" tone="digit" side={72} isDisabled onPress={onPress}>
@@ -58,24 +58,24 @@ describe('APinKey', () => {
       </APinKey>,
     );
 
-    expect(drawn.getByRole('button', { name: '7' })).toBeDisabled();
+    expect(drawn.getByRole("button", { name: "7" })).toBeDisabled();
 
-    await userEvent.press(drawn.getByRole('button', { name: '7' }));
+    await userEvent.press(drawn.getByRole("button", { name: "7" }));
 
     expect(onPress).not.toHaveBeenCalled();
   });
 
-  it('draws a round key as wide as it is told', async () => {
+  it("draws a round key as wide as it is told", async () => {
     const drawn = await render(
       <APinKey label="7" tone="digit" side={60} onPress={jest.fn()}>
         <Text>7</Text>
       </APinKey>,
     );
 
-    expect(drawn.getByText('7').parent).toHaveStyle({ width: 60, height: 60, borderRadius: 30 });
+    expect(drawn.getByText("7").parent).toHaveStyle({ width: 60, height: 60, borderRadius: 30 });
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(APinKey.displayName).toBe('APinKey');
+  it("sets a display name so devtools can identify it", () => {
+    expect(APinKey.displayName).toBe("APinKey");
   });
 });

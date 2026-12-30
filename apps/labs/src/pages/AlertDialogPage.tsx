@@ -1,11 +1,11 @@
-import { Bin, LogOut } from '@keyline-icons/react';
-import { useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { Bin, LogOut } from "@keyline-icons/react";
+import { useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
 
 const DeleteConfirm = () => {
   const [open, setOpen] = useState(false);
@@ -35,7 +35,7 @@ const DeleteConfirm = () => {
     </>
   );
 };
-DeleteConfirm.displayName = 'DeleteConfirm';
+DeleteConfirm.displayName = "DeleteConfirm";
 
 const SignOut = () => {
   const [open, setOpen] = useState(false);
@@ -58,7 +58,7 @@ const SignOut = () => {
     </>
   );
 };
-SignOut.displayName = 'SignOut';
+SignOut.displayName = "SignOut";
 
 const AlertDialogPage = () => (
   <>
@@ -79,6 +79,6 @@ const AlertDialogPage = () => (
     </Section>
   </>
 );
-AlertDialogPage.displayName = 'AlertDialogPage';
+AlertDialogPage.displayName = "AlertDialogPage";
 
 export { AlertDialogPage };

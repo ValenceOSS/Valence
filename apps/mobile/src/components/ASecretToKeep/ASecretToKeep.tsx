@@ -1,14 +1,14 @@
-import { Check, Copy } from '@keyline-icons/react-native';
-import { setStringAsync } from 'expo-clipboard';
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { MONOSPACE } from '@ValenceMobile/theme/MONOSPACE';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { t } from '@ValenceI18n/t';
-import type { ASecretToKeepProps } from './ASecretToKeep.types';
+import { Check, Copy } from "@keyline-icons/react-native";
+import { setStringAsync } from "expo-clipboard";
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { MONOSPACE } from "@ValenceMobile/theme/MONOSPACE";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { t } from "@ValenceI18n/t";
+import type { ASecretToKeepProps } from "./ASecretToKeep.types";
 
 const styles = StyleSheet.create({
   one: { gap: 6 },
@@ -55,8 +55,8 @@ const ASecretToKeep = ({ says, secrets, onDone }: ASecretToKeepProps) => {
         <AnAccountRow
           key={secret.name}
           icon={Copy}
-          says={isOne ? t('common.copyToClipboard') : secret.name}
-          value={copied === secret.name ? t('common.copied') : t('common.copy')}
+          says={isOne ? t("common.copyToClipboard") : secret.name}
+          value={copied === secret.name ? t("common.copied") : t("common.copy")}
           onPress={() => {
             void setStringAsync(secret.value).then(() => {
               setCopied(secret.name);
@@ -64,11 +64,11 @@ const ASecretToKeep = ({ says, secrets, onDone }: ASecretToKeepProps) => {
           }}
         />
       ))}
-      <AnAccountRow icon={Check} says={t('common.done')} onPress={onDone} />
+      <AnAccountRow icon={Check} says={t("common.done")} onPress={onDone} />
     </AGroup>
   );
 };
 
-ASecretToKeep.displayName = 'ASecretToKeep';
+ASecretToKeep.displayName = "ASecretToKeep";
 
 export { ASecretToKeep };

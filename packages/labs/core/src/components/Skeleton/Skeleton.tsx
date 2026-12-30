@@ -1,28 +1,28 @@
-import type { SkeletonProps } from './Skeleton.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import './skeleton.css';
-import { skeletonStyles } from './skeletonStyles';
+import type { SkeletonProps } from "./Skeleton.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import "./skeleton.css";
+import { skeletonStyles } from "./skeletonStyles";
 
 /** Holds the space something will take while it's still being fetched, so the page settles into place instead of jumping as each part lands. */
 const Skeleton = ({
   label,
-  shape = 'card',
+  shape = "card",
   width,
   height,
   lines = 1,
   className,
 }: SkeletonProps) => {
   const named =
-    label === undefined ? { 'aria-hidden': true } : { role: 'status', 'aria-label': label };
-  if (shape === 'text') {
+    label === undefined ? { "aria-hidden": true } : { role: "status", "aria-label": label };
+  if (shape === "text") {
     return (
-      <span {...named} className={cn('grid w-full', className)} style={{ width }}>
+      <span {...named} className={cn("grid w-full", className)} style={{ width }}>
         {Array.from({ length: Math.max(1, lines) }, (_, at) => (
           <span key={at} className="flex h-lh items-center">
             <span
               className={cn(
-                skeletonStyles({ shape: 'text' }),
-                at > 0 && at === lines - 1 && 'w-[62%]',
+                skeletonStyles({ shape: "text" }),
+                at > 0 && at === lines - 1 && "w-[62%]",
               )}
               data-shape="text"
             />
@@ -40,6 +40,6 @@ const Skeleton = ({
     />
   );
 };
-Skeleton.displayName = 'Skeleton';
+Skeleton.displayName = "Skeleton";
 
 export { Skeleton };

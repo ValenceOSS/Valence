@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { RoundArtCardProps } from './RoundArtCard.types';
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { RoundArtCardProps } from "./RoundArtCard.types";
 
 /**
  * A title as a large round picture with its own logo across the lower part, the way a children's
@@ -35,7 +35,7 @@ const RoundArtCard = ({
         <img
           src={imageUrl}
           alt=""
-          {...(isLazy ? { loading: 'lazy' } : {})}
+          {...(isLazy ? { loading: "lazy" } : {})}
           decoding="async"
           draggable={false}
           className="absolute inset-0 size-full object-cover transition-transform duration-200 ease-(--ease-out) motion-reduce:transition-none pointer-fine:group-hover:scale-[1.05]"
@@ -48,7 +48,7 @@ const RoundArtCard = ({
         <img
           src={logoUrl}
           alt=""
-          {...(isLazy ? { loading: 'lazy' } : {})}
+          {...(isLazy ? { loading: "lazy" } : {})}
           decoding="async"
           draggable={false}
           className="absolute inset-x-[18%] bottom-[14%] mx-auto max-h-[28%] max-w-[64%] object-contain object-bottom drop-shadow-lg"
@@ -65,7 +65,7 @@ const RoundArtCard = ({
   );
 
   return (
-    <div className={cn('flex flex-col p-1', className)}>
+    <div className={cn("flex flex-col p-1", className)}>
       {href === undefined ? (
         <Button
           variant="plain"
@@ -91,6 +91,6 @@ const RoundArtCard = ({
   );
 };
 
-RoundArtCard.displayName = 'RoundArtCard';
+RoundArtCard.displayName = "RoundArtCard";
 
 export { RoundArtCard };

@@ -1,36 +1,36 @@
-import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { TagsField } from '@ValenceScreens/components/TagsField/TagsField';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { TextArea } from '@ValenceLabs/core/components/TextArea/TextArea';
-import { CERTIFICATE_AGES } from '@ValenceCore/constants/CERTIFICATE_AGES';
-import { labelOfField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField';
-import { textOfValue } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/textOfValue';
-import { valueOfTyped } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/valueOfTyped';
-import { describeRatingAge } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/ContentRatingField/describeRatingAge';
-import { regionName } from '@ValenceScreens/live/regionName';
-import { z } from 'zod';
-import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
-import type { BulkFieldProps } from './BulkField.types';
-import { t } from '@ValenceI18n/t';
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { TagsField } from "@ValenceScreens/components/TagsField/TagsField";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { TextArea } from "@ValenceLabs/core/components/TextArea/TextArea";
+import { CERTIFICATE_AGES } from "@ValenceCore/constants/CERTIFICATE_AGES";
+import { labelOfField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField";
+import { textOfValue } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/textOfValue";
+import { valueOfTyped } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/valueOfTyped";
+import { describeRatingAge } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/ContentRatingField/describeRatingAge";
+import { regionName } from "@ValenceScreens/live/regionName";
+import { z } from "zod";
+import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
+import type { BulkFieldProps } from "./BulkField.types";
+import { t } from "@ValenceI18n/t";
 
-const WORDS: readonly TitleField[] = ['genres', 'tags', 'studios', 'networks'];
+const WORDS: readonly TitleField[] = ["genres", "tags", "studios", "networks"];
 
-const LONG: readonly TitleField[] = ['overview', 'note'];
+const LONG: readonly TitleField[] = ["overview", "note"];
 
-const NUMBERS: readonly TitleField[] = ['rating', 'rottenTomatoes'];
+const NUMBERS: readonly TitleField[] = ["rating", "rottenTomatoes"];
 
 const CertificationsSchema = z.record(z.string(), z.string()).catch({});
 
 const WordsSchema = z.array(z.string()).catch([]);
 
-const UNCHOSEN = '~';
+const UNCHOSEN = "~";
 
 /**
  * One field of the bulk editor: what every chosen title holds in it, or that they differ, and what
@@ -60,41 +60,41 @@ const BulkField = ({
   const label = labelOfField(field, kind);
   const isMixed = state?.isMixed === true;
   const shared = isMixed ? null : (state?.value ?? null);
-  const mixedWord = t('screens.adminArea.mediaPanel.mixed');
+  const mixedWord = t("screens.adminArea.mediaPanel.mixed");
   const said =
-    touch?.kind === 'clear'
-      ? t('screens.adminArea.bulkField.clearedOnEveryTitle')
-      : touch?.kind === 'reset'
-        ? t('screens.adminArea.bulkField.putBackOnEveryTitle')
-        : touch?.kind === 'fromTitle'
-          ? t('screens.adminArea.bulkField.filledFromEachTitle')
+    touch?.kind === "clear"
+      ? t("screens.adminArea.bulkField.clearedOnEveryTitle")
+      : touch?.kind === "reset"
+        ? t("screens.adminArea.bulkField.putBackOnEveryTitle")
+        : touch?.kind === "fromTitle"
+          ? t("screens.adminArea.bulkField.filledFromEachTitle")
           : null;
   const known = CERTIFICATE_AGES[region];
-  const sharedRating = CertificationsSchema.parse(shared ?? {})[region] ?? '';
+  const sharedRating = CertificationsSchema.parse(shared ?? {})[region] ?? "";
 
   const control =
     said !== null ? (
       <p className="flex h-8 items-center text-[0.8125rem] text-muted">{said}</p>
-    ) : field === 'sortTitle' ? (
+    ) : field === "sortTitle" ? (
       <p className="flex h-8 items-center text-[0.8125rem] text-muted">
         {isMixed ? mixedWord : textOfValue(shared) || mixedWord}
       </p>
     ) : WORDS.includes(field) ? (
       <div className="flex flex-col gap-2">
         <ToggleGroup
-          label={t('screens.adminArea.bulkField.whatToDoWithTheWords')}
+          label={t("screens.adminArea.bulkField.whatToDoWithTheWords")}
           size="xs"
-          value={touch?.kind === 'words' ? touch.how : 'add'}
+          value={touch?.kind === "words" ? touch.how : "add"}
           onValueChange={(next) => {
-            if (next !== '') {
+            if (next !== "") {
               ((how) => {
-                const words = touch?.kind === 'words' ? touch.words : [];
+                const words = touch?.kind === "words" ? touch.words : [];
 
                 onTouch({
-                  kind: 'words',
-                  how: how === 'remove' ? 'remove' : how === 'replace' ? 'replace' : 'add',
+                  kind: "words",
+                  how: how === "remove" ? "remove" : how === "replace" ? "replace" : "add",
                   words:
-                    how === 'replace' && words.length === 0
+                    how === "replace" && words.length === 0
                       ? WordsSchema.parse(shared ?? [])
                       : words,
                 });
@@ -103,9 +103,9 @@ const BulkField = ({
           }}
         >
           {[
-            { id: 'add', label: t('common.add') },
-            { id: 'remove', label: t('common.forget') },
-            { id: 'replace', label: t('common.replace') },
+            { id: "add", label: t("common.add") },
+            { id: "remove", label: t("common.forget") },
+            { id: "replace", label: t("common.replace") },
           ].map((item) => (
             <Toggle key={item.id} value={item.id}>
               {item.label}
@@ -115,27 +115,27 @@ const BulkField = ({
         <TagsField
           label={label}
           hideLabel
-          values={touch?.kind === 'words' ? touch.words : []}
+          values={touch?.kind === "words" ? touch.words : []}
           placeholder={
             isMixed
               ? mixedWord
-              : WordsSchema.parse(shared ?? []).join(', ') ||
-                t('screens.adminArea.bulkField.noneYet')
+              : WordsSchema.parse(shared ?? []).join(", ") ||
+                t("screens.adminArea.bulkField.noneYet")
           }
           onValuesChange={(words) => {
-            onTouch({ kind: 'words', how: touch?.kind === 'words' ? touch.how : 'add', words });
+            onTouch({ kind: "words", how: touch?.kind === "words" ? touch.how : "add", words });
           }}
           {...(suggestions === undefined ? {} : { suggestions })}
         />
       </div>
-    ) : field === 'certifications' ? (
+    ) : field === "certifications" ? (
       known === undefined ? (
         <Field label={regionName(region)} hideLabel>
           <Input
-            value={touch?.kind === 'rating' ? (touch.rating ?? '') : sharedRating}
-            placeholder={isMixed ? mixedWord : ''}
+            value={touch?.kind === "rating" ? (touch.rating ?? "") : sharedRating}
+            placeholder={isMixed ? mixedWord : ""}
             onValueChange={(typed) => {
-              onTouch({ kind: 'rating', rating: typed.trim() === '' ? null : typed.trim() });
+              onTouch({ kind: "rating", rating: typed.trim() === "" ? null : typed.trim() });
             }}
           />
         </Field>
@@ -143,19 +143,19 @@ const BulkField = ({
         <Field label={regionName(region)} hideLabel>
           <Select
             value={
-              touch?.kind === 'rating' ? (touch.rating ?? '') : isMixed ? UNCHOSEN : sharedRating
+              touch?.kind === "rating" ? (touch.rating ?? "") : isMixed ? UNCHOSEN : sharedRating
             }
             placeholder={mixedWord}
             onValueChange={(id) => {
               if (id !== null) {
                 ((rating) => {
-                  onTouch({ kind: 'rating', rating: rating === '' ? null : rating });
+                  onTouch({ kind: "rating", rating: rating === "" ? null : rating });
                 })(id);
               }
             }}
           >
             {[
-              { id: '', label: t('screens.adminArea.contentRatingField.noRating') },
+              { id: "", label: t("screens.adminArea.contentRatingField.noRating") },
               ...Object.keys(known).flatMap((rating) => {
                 const age = describeRatingAge(region, rating);
 
@@ -165,7 +165,7 @@ const BulkField = ({
               <SelectItem
                 key={option.id}
                 value={option.id}
-                detail={'detail' in option ? option.detail : undefined}
+                detail={"detail" in option ? option.detail : undefined}
               >
                 {option.label}
               </SelectItem>
@@ -177,29 +177,29 @@ const BulkField = ({
       <Field label={label} hideLabel>
         {LONG.includes(field) ? (
           <TextArea
-            value={touch?.kind === 'set' ? textOfValue(touch.value) : textOfValue(shared)}
-            placeholder={isMixed ? mixedWord : ''}
+            value={touch?.kind === "set" ? textOfValue(touch.value) : textOfValue(shared)}
+            placeholder={isMixed ? mixedWord : ""}
             rows={1}
             grow
             onChange={(event) => {
-              onTouch({ kind: 'set', value: valueOfTyped(field, event.currentTarget.value) });
+              onTouch({ kind: "set", value: valueOfTyped(field, event.currentTarget.value) });
             }}
           />
         ) : (
           <Input
-            value={touch?.kind === 'set' ? textOfValue(touch.value) : textOfValue(shared)}
-            placeholder={isMixed ? mixedWord : ''}
+            value={touch?.kind === "set" ? textOfValue(touch.value) : textOfValue(shared)}
+            placeholder={isMixed ? mixedWord : ""}
             type={
-              field === 'releaseDate' || field === 'addedAt'
-                ? 'date'
+              field === "releaseDate" || field === "addedAt"
+                ? "date"
                 : NUMBERS.includes(field)
-                  ? 'number'
-                  : 'text'
+                  ? "number"
+                  : "text"
             }
-            {...(field === 'rating' ? { unit: '/ 10', min: 0, max: 10 } : {})}
-            {...(field === 'rottenTomatoes' ? { unit: '%', min: 0, max: 100 } : {})}
+            {...(field === "rating" ? { unit: "/ 10", min: 0, max: 10 } : {})}
+            {...(field === "rottenTomatoes" ? { unit: "%", min: 0, max: 100 } : {})}
             onValueChange={(typed) => {
-              onTouch({ kind: 'set', value: valueOfTyped(field, typed) });
+              onTouch({ kind: "set", value: valueOfTyped(field, typed) });
             }}
           />
         )}
@@ -209,8 +209,8 @@ const BulkField = ({
   return (
     <Field
       label={
-        field === 'certifications'
-          ? t('screens.adminArea.titleDetails.contentRatingIn', { country: regionName(region) })
+        field === "certifications"
+          ? t("screens.adminArea.titleDetails.contentRatingIn", { country: regionName(region) })
           : label
       }
       {...(className === undefined ? {} : { className })}
@@ -225,39 +225,39 @@ const BulkField = ({
                 onTouch(undefined);
               }}
             >
-              {t('screens.adminArea.bulkField.doNotChange')}
+              {t("screens.adminArea.bulkField.doNotChange")}
             </Button>
           )}
           <GroupedMenu
-            label={t('common.moreForName', { name: label })}
+            label={t("common.moreForName", { name: label })}
             size="sm"
             align="end"
             groups={[
               {
                 items: [
-                  ...(field === 'sortTitle'
+                  ...(field === "sortTitle"
                     ? [
                         {
-                          id: 'from-title',
-                          label: t('screens.adminArea.bulkField.fromTitle'),
+                          id: "from-title",
+                          label: t("screens.adminArea.bulkField.fromTitle"),
                           onChoose: () => {
-                            onTouch({ kind: 'fromTitle' });
+                            onTouch({ kind: "fromTitle" });
                           },
                         },
                       ]
                     : []),
                   {
-                    id: 'clear',
-                    label: t('common.clear'),
+                    id: "clear",
+                    label: t("common.clear"),
                     onChoose: () => {
-                      onTouch({ kind: 'clear' });
+                      onTouch({ kind: "clear" });
                     },
                   },
                   {
-                    id: 'reset',
-                    label: t('screens.jobRunner.describeJobGroup.reset'),
+                    id: "reset",
+                    label: t("screens.jobRunner.describeJobGroup.reset"),
                     onChoose: () => {
-                      onTouch({ kind: 'reset' });
+                      onTouch({ kind: "reset" });
                     },
                   },
                 ],
@@ -272,6 +272,6 @@ const BulkField = ({
   );
 };
 
-BulkField.displayName = 'BulkField';
+BulkField.displayName = "BulkField";
 
 export { BulkField };

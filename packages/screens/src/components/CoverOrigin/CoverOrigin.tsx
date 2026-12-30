@@ -1,5 +1,5 @@
-import { keepCoverOrigin } from '@ValenceScreens/music/coverFlight';
-import type { CoverOriginProps } from './CoverOrigin.types';
+import { keepCoverOrigin } from "@ValenceScreens/music/coverFlight";
+import type { CoverOriginProps } from "./CoverOrigin.types";
 
 /**
  * A cover on a card, kept track of so that opening the card can lift it off and fly it to the page
@@ -23,6 +23,6 @@ const CoverOrigin = ({ name, children }: CoverOriginProps) => (
   </span>
 );
 
-CoverOrigin.displayName = 'CoverOrigin';
+CoverOrigin.displayName = "CoverOrigin";
 
 export { CoverOrigin };

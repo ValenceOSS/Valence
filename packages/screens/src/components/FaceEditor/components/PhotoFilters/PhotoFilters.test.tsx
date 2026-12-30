@@ -1,10 +1,10 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { PhotoFilters } from './PhotoFilters';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { PhotoFilters } from "./PhotoFilters";
 
-describe('PhotoFilters', () => {
-  it('shows the picture in every filter, marks the chosen one, and tells which is pressed', async () => {
+describe("PhotoFilters", () => {
+  it("shows the picture in every filter, marks the chosen one, and tells which is pressed", async () => {
     const onChoose = vi.fn();
     const { container } = render(
       <PhotoFilters
@@ -15,15 +15,15 @@ describe('PhotoFilters', () => {
       />,
     );
 
-    expect(container.querySelectorAll('img')).toHaveLength(13);
-    expect(screen.getByRole('radio', { name: 'Greyscale' })).toBeChecked();
+    expect(container.querySelectorAll("img")).toHaveLength(13);
+    expect(screen.getByRole("radio", { name: "Greyscale" })).toBeChecked();
 
-    await userEvent.click(screen.getByRole('radio', { name: 'Inverted' }));
+    await userEvent.click(screen.getByRole("radio", { name: "Inverted" }));
 
-    expect(onChoose).toHaveBeenCalledWith('inverted');
+    expect(onChoose).toHaveBeenCalledWith("inverted");
   });
 
-  it('draws each filter on the picture itself, its colour laid over where it has one', () => {
+  it("draws each filter on the picture itself, its colour laid over where it has one", () => {
     const { container } = render(
       <PhotoFilters
         picture="blob:chosen"
@@ -34,18 +34,18 @@ describe('PhotoFilters', () => {
     );
 
     expect(
-      [...container.querySelectorAll('img')].some((one) =>
-        one.style.filter.includes('hue-rotate(180deg)'),
+      [...container.querySelectorAll("img")].some((one) =>
+        one.style.filter.includes("hue-rotate(180deg)"),
       ),
     ).toBe(true);
     expect(
-      [...container.querySelectorAll('span')].some(
-        (layer) => layer.style.mixBlendMode === 'screen',
+      [...container.querySelectorAll("span")].some(
+        (layer) => layer.style.mixBlendMode === "screen",
       ),
     ).toBe(true);
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(PhotoFilters.displayName).toBe('PhotoFilters');
+  it("sets a display name so devtools can identify it", () => {
+    expect(PhotoFilters.displayName).toBe("PhotoFilters");
   });
 });

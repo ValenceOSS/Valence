@@ -1,8 +1,8 @@
-import { useInfiniteQuery } from '@tanstack/react-query';
-import { podcastQueries } from '@ValenceClient/query/podcastQueries';
-import { PodcastShowShelf } from '@ValenceScreens/components/PodcastShowShelf/PodcastShowShelf';
-import { SeeAllButton } from '@ValenceScreens/components/SeeAllButton/SeeAllButton';
-import type { PodcastGenreShelfProps } from './PodcastGenreShelf.types';
+import { useInfiniteQuery } from "@tanstack/react-query";
+import { podcastQueries } from "@ValenceClient/query/podcastQueries";
+import { PodcastShowShelf } from "@ValenceScreens/components/PodcastShowShelf/PodcastShowShelf";
+import { SeeAllButton } from "@ValenceScreens/components/SeeAllButton/SeeAllButton";
+import type { PodcastGenreShelfProps } from "./PodcastGenreShelf.types";
 
 /**
  * A row of the podcasts listened to most of one category in this server's country, with a way to
@@ -19,11 +19,11 @@ const PodcastGenreShelf = ({ genre, label }: PodcastGenreShelfProps) => {
     <PodcastShowShelf
       heading={label}
       shows={top.data?.pages[0]?.shows ?? []}
-      action={<SeeAllButton what={label} view={{ kind: 'podcasts', chart: genre }} />}
+      action={<SeeAllButton what={label} view={{ kind: "podcasts", chart: genre }} />}
     />
   );
 };
 
-PodcastGenreShelf.displayName = 'PodcastGenreShelf';
+PodcastGenreShelf.displayName = "PodcastGenreShelf";
 
 export { PodcastGenreShelf };

@@ -1,5 +1,5 @@
 const heavySpring = {
-  type: 'spring',
+  type: "spring",
   stiffness: 180,
   damping: 30,
   mass: 1.1,

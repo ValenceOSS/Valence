@@ -1,4 +1,4 @@
-import type { Viewing } from './Viewing';
+import type { Viewing } from "./Viewing";
 
 type TitleHistory = {
   isSeries: boolean;

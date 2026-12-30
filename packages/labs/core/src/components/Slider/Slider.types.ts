@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type SliderLook = {
   min?: number | undefined;
   max: number;
   step?: number | undefined;
-  tone?: 'page' | 'overlay' | undefined;
+  tone?: "page" | "overlay" | undefined;
   slim?: boolean | undefined;
   revealHandle?: boolean | undefined;
   valueLabel?: ((value: number) => string) | undefined;
@@ -14,7 +14,7 @@ type SliderLook = {
   disabled?: boolean | undefined;
   name?: string | undefined;
   className?: string | undefined;
-  'aria-label': string;
+  "aria-label": string;
 };
 
 type SingleSliderProps = SliderLook & {

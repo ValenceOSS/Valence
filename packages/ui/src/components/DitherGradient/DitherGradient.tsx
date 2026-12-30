@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react';
-import { readRootScale } from '@ValenceUI/readRootScale';
-import { useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { DITHER_STOPS } from '@ValenceUI/DitherGradient/DITHER_STOPS';
-import { paintDither } from '@ValenceUI/DitherGradient/paintDither';
-import type { DitherGradientProps } from './DitherGradient.types';
+import { useEffect, useRef } from "react";
+import { readRootScale } from "@ValenceUI/readRootScale";
+import { useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
+import { paintDither } from "@ValenceUI/DitherGradient/paintDither";
+import type { DitherGradientProps } from "./DitherGradient.types";
 
 const SQUARE_PX = 4;
 
@@ -47,15 +47,15 @@ const DitherGradient = ({
 
   useEffect(() => {
     const canvas = surface.current;
-    const context = canvas?.getContext('2d');
+    const context = canvas?.getContext("2d");
 
     if (canvas === null || context === null || context === undefined) {
       return undefined;
     }
 
-    const squares = word === undefined ? null : document.createElement('canvas');
-    const squaresContext = squares?.getContext('2d') ?? null;
-    const text = word?.toLocaleUpperCase() ?? '';
+    const squares = word === undefined ? null : document.createElement("canvas");
+    const squaresContext = squares?.getContext("2d") ?? null;
+    const text = word?.toLocaleUpperCase() ?? "";
     let image: ImageData | null = null;
     let lettering: Lettering | null = null;
     let frame = 0;
@@ -82,13 +82,13 @@ const DitherGradient = ({
       }
 
       squaresContext.putImageData(image, 0, 0);
-      context.globalCompositeOperation = 'copy';
+      context.globalCompositeOperation = "copy";
       context.imageSmoothingEnabled = false;
       context.drawImage(squares, 0, 0, canvas.width, canvas.height);
-      context.globalCompositeOperation = 'destination-in';
+      context.globalCompositeOperation = "destination-in";
       context.font = lettering.font;
       context.fillText(text, lettering.x, lettering.y);
-      context.globalCompositeOperation = 'source-over';
+      context.globalCompositeOperation = "source-over";
     };
 
     const letter = () => {
@@ -187,18 +187,18 @@ const DitherGradient = ({
       ref={surface}
       aria-hidden
       className={cn(
-        'block size-full',
-        word === undefined ? '[image-rendering:pixelated]' : '',
+        "block size-full",
+        word === undefined ? "[image-rendering:pixelated]" : "",
         isStill
-          ? ''
-          : 'transition-opacity delay-[450ms] duration-[900ms] ease-[cubic-bezier(0.23,1,0.32,1)]',
-        isShown || isStill ? 'opacity-100' : 'opacity-0',
+          ? ""
+          : "transition-opacity delay-[450ms] duration-[900ms] ease-[cubic-bezier(0.23,1,0.32,1)]",
+        isShown || isStill ? "opacity-100" : "opacity-0",
         className,
       )}
     />
   );
 };
 
-DitherGradient.displayName = 'DitherGradient';
+DitherGradient.displayName = "DitherGradient";
 
 export { DitherGradient };

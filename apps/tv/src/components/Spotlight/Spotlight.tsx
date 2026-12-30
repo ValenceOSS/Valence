@@ -1,10 +1,10 @@
-import { StyleSheet, View } from 'react-native';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { EdgeFade } from '@ValenceTv/components/EdgeFade/EdgeFade';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { SpotlightProps } from './Spotlight.types';
+import { StyleSheet, View } from "react-native";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { EdgeFade } from "@ValenceTv/components/EdgeFade/EdgeFade";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { SpotlightProps } from "./Spotlight.types";
 
 const HEIGHT_SHARE = 0.48;
 
@@ -50,13 +50,13 @@ const Spotlight = ({ picture, children }: SpotlightProps) => {
   );
 };
 
-Spotlight.displayName = 'Spotlight';
+Spotlight.displayName = "Spotlight";
 
 const styles = StyleSheet.create({
-  picture: { position: 'absolute', top: 0, right: 0 },
+  picture: { position: "absolute", top: 0, right: 0 },
   column: {
     flex: 1,
-    justifyContent: 'flex-end',
+    justifyContent: "flex-end",
     gap: tokens.space.sm,
     maxWidth: 960,
     paddingLeft: tokens.space.edge,

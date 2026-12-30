@@ -19,9 +19,9 @@ const householdNameOf = (account: {
     return owner.name;
   }
 
-  const chosen = account.household?.trim() ?? '';
+  const chosen = account.household?.trim() ?? "";
 
-  return chosen === '' ? account.name : chosen;
+  return chosen === "" ? account.name : chosen;
 };
 
 export { householdNameOf };

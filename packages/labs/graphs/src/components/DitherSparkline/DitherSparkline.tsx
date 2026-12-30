@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { chartStyles } from '@ValenceLabs/graphs/components/Chart/chartStyles';
-import { heightAlong } from './heightAlong';
-import { paintDitherArea } from './paintDitherArea';
-import { rgbOf } from './rgbOf';
-import { TONE_COLOURS } from './TONE_COLOURS';
-import type { DitherSparklineProps } from './DitherSparkline.types';
+import { useEffect, useRef, useState } from "react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { chartStyles } from "@ValenceLabs/graphs/components/Chart/chartStyles";
+import { heightAlong } from "./heightAlong";
+import { paintDitherArea } from "./paintDitherArea";
+import { rgbOf } from "./rgbOf";
+import { TONE_COLOURS } from "./TONE_COLOURS";
+import type { DitherSparklineProps } from "./DitherSparkline.types";
 
 const SQUARE_PX = 3;
 
@@ -14,9 +14,9 @@ const pathOf = (points: readonly number[], max: number): string =>
     .map((_, at) => {
       const across = points.length <= 1 ? 0 : at / (points.length - 1);
 
-      return `${at === 0 ? 'M' : 'L'}${(across * 100).toFixed(2)} ${(heightAlong(points, max, across) * 100).toFixed(2)}`;
+      return `${at === 0 ? "M" : "L"}${(across * 100).toFixed(2)} ${(heightAlong(points, max, across) * 100).toFixed(2)}`;
     })
-    .join(' ');
+    .join(" ");
 
 /**
  * A line of how a reading has moved lately, filling the width it is given, with the space beneath
@@ -37,9 +37,9 @@ const DitherSparkline = ({
   label,
   points,
   max,
-  tone = 'accent',
+  tone = "accent",
   secondPoints,
-  secondTone = 'success',
+  secondTone = "success",
   className,
 }: DitherSparklineProps) => {
   const surface = useRef<HTMLCanvasElement>(null);
@@ -48,7 +48,7 @@ const DitherSparkline = ({
 
   useEffect(() => {
     const canvas = surface.current;
-    const context = canvas?.getContext('2d');
+    const context = canvas?.getContext("2d");
 
     if (canvas === null || context === null || context === undefined) {
       return undefined;
@@ -87,7 +87,7 @@ const DitherSparkline = ({
 
   return (
     <div
-      className={cn(chartStyles({ tone }), 'h-12 overflow-hidden', className)}
+      className={cn(chartStyles({ tone }), "h-12 overflow-hidden", className)}
       data-tone={tone}
       onPointerMove={(event) => {
         const box = event.currentTarget.getBoundingClientRect();
@@ -156,6 +156,6 @@ const DitherSparkline = ({
   );
 };
 
-DitherSparkline.displayName = 'DitherSparkline';
+DitherSparkline.displayName = "DitherSparkline";
 
 export { DitherSparkline };

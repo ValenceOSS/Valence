@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const FavouriteSchema = z.object({
   mediaId: z.string().uuid(),

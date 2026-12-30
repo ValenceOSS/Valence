@@ -1,6 +1,6 @@
-import { readRefusal } from '@ValenceClient/admin/readRefusal';
-import type { MoreTime } from '@ValenceContracts/schemas/ScreenTime';
-import { t } from '@ValenceI18n/t';
+import { readRefusal } from "@ValenceClient/admin/readRefusal";
+import type { MoreTime } from "@ValenceContracts/schemas/ScreenTime";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks for more screen time for the profile watching on this device, with the account owner's PIN
@@ -11,17 +11,17 @@ import { t } from '@ValenceI18n/t';
  * @returns Why it was refused, in the server's words, or nothing where the time was given.
  */
 const askForMoreTime = async (
-  minutes: MoreTime['minutes'],
+  minutes: MoreTime["minutes"],
   pin: string,
 ): Promise<string | null> => {
-  const response = await fetch('/api/profiles/screen-time/more', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/profiles/screen-time/more", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ minutes, pin }),
   }).catch(() => null);
 
   if (response === null) {
-    return t('common.valenceCouldNotBeReached');
+    return t("common.valenceCouldNotBeReached");
   }
 
   return (await readRefusal(response))?.message ?? null;

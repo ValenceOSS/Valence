@@ -1,4 +1,4 @@
-const IMAGE_SUBTITLE_FORMATS = ['pgs', 'vobsub', 'dvbsub'] as const;
+const IMAGE_SUBTITLE_FORMATS = ["pgs", "vobsub", "dvbsub"] as const;
 
 const PICTURES: ReadonlySet<string> = new Set(IMAGE_SUBTITLE_FORMATS);
 

@@ -1,26 +1,26 @@
-import { useMe } from '@ValenceClient/requests/useMe';
-import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
-import { useQuery } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { AvatarGroup } from '@ValenceLabs/core/components/AvatarGroup/AvatarGroup';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import { pictureOfProfile } from '@ValenceScreens/profiles/pictureOfProfile';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { progressOfRequest } from '@ValenceClient/requests/progressOfRequest';
-import { askersOf } from '@ValenceContracts/functions/askersOf';
-import { OnItsWayCard } from './components/OnItsWayCard/OnItsWayCard';
-import { SeeAllButton } from '@ValenceScreens/components/RequestsPage/components/SeeAllButton/SeeAllButton';
-import type { OnItsWayShelfProps } from './OnItsWayShelf.types';
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { toListMessage } from '@ValenceI18n/toListMessage';
-import { toMessage } from '@ValenceI18n/toMessage';
+import { useMe } from "@ValenceClient/requests/useMe";
+import { nameOfAskerFor } from "@ValenceClient/requests/nameOfAskerFor";
+import { useQuery } from "@tanstack/react-query";
+import type { ReactNode } from "react";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { AvatarGroup } from "@ValenceLabs/core/components/AvatarGroup/AvatarGroup";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
+import { pictureOfProfile } from "@ValenceScreens/profiles/pictureOfProfile";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { progressOfRequest } from "@ValenceClient/requests/progressOfRequest";
+import { askersOf } from "@ValenceContracts/functions/askersOf";
+import { OnItsWayCard } from "./components/OnItsWayCard/OnItsWayCard";
+import { SeeAllButton } from "@ValenceScreens/components/RequestsPage/components/SeeAllButton/SeeAllButton";
+import type { OnItsWayShelfProps } from "./OnItsWayShelf.types";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { toListMessage } from "@ValenceI18n/toListMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
 
-const ARRIVED = new Set(['filed', 'available', 'refused']);
+const ARRIVED = new Set(["filed", "available", "refused"]);
 
 const FACES = 3;
 
@@ -45,7 +45,7 @@ const OnItsWayShelf = ({ onAsk, onOpenAll }: OnItsWayShelfProps) => {
   const faces = useQuery(profileQueries.everyone());
   const me = useMe();
   const progress = useQuery(
-    requestsQueries.requestProgress(coming.some((request) => request.state === 'downloading')),
+    requestsQueries.requestProgress(coming.some((request) => request.state === "downloading")),
   );
 
   const overlayOf = (request: MediaRequest): ReactNode => {
@@ -55,14 +55,14 @@ const OnItsWayShelf = ({ onAsk, onOpenAll }: OnItsWayShelfProps) => {
 
     return askers.length === 0 ? null : (
       <span className="flex min-w-0 items-center gap-1.5 rounded-full bg-void/60 py-0.5 ps-0.5 pe-2.5 text-xs font-medium text-cloud backdrop-blur-md">
-        <AvatarGroup label={names.join(', ')} size="xs" className="shrink-0">
+        <AvatarGroup label={names.join(", ")} size="xs" className="shrink-0">
           {askers.slice(0, FACES).map((asker) => {
             const face = faces.data?.find((profile) => profile.id === asker.faceProfileId);
             const name = asker.askingProfile?.name ?? asker.name;
 
             return (
               <Avatar
-                key={`${asker.id}/${asker.askingProfile?.profileId ?? ''}`}
+                key={`${asker.id}/${asker.askingProfile?.profileId ?? ""}`}
                 name={face?.name ?? name}
                 colour={face?.colour ?? PROFILE_COLOURS[0]}
                 src={pictureOfProfile(face)}
@@ -73,12 +73,12 @@ const OnItsWayShelf = ({ onAsk, onOpenAll }: OnItsWayShelfProps) => {
           })}
         </AvatarGroup>
         <span className="truncate">
-          {t('common.askedByName', {
+          {t("common.askedByName", {
             name: translateMessage(
               toListMessage(
                 rest.length === 0
-                  ? [first ?? '']
-                  : [first ?? '', toMessage('common.count.others', { count: rest.length })],
+                  ? [first ?? ""]
+                  : [first ?? "", toMessage("common.count.others", { count: rest.length })],
               ),
             ),
           })}
@@ -92,7 +92,7 @@ const OnItsWayShelf = ({ onAsk, onOpenAll }: OnItsWayShelfProps) => {
   }
 
   return (
-    <Rail title={t('common.requested')} cards="wide" action={<SeeAllButton onOpen={onOpenAll} />}>
+    <Rail title={t("common.requested")} cards="wide" action={<SeeAllButton onOpen={onOpenAll} />}>
       {coming.map((request) => (
         <OnItsWayCard
           key={request.id}
@@ -106,6 +106,6 @@ const OnItsWayShelf = ({ onAsk, onOpenAll }: OnItsWayShelfProps) => {
   );
 };
 
-OnItsWayShelf.displayName = 'OnItsWayShelf';
+OnItsWayShelf.displayName = "OnItsWayShelf";
 
 export { OnItsWayShelf };

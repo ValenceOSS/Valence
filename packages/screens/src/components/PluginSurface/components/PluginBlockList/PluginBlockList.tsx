@@ -1,7 +1,7 @@
-import { List } from '@ValenceLabs/core/components/List/List';
-import { PluginBlock } from '@ValenceScreens/components/PluginSurface/components/PluginBlock/PluginBlock';
-import type { SurfaceBlock } from '@ValenceSDK/surface/SurfaceBlockSchema';
-import type { PluginBlockListProps } from './PluginBlockList.types';
+import { List } from "@ValenceLabs/core/components/List/List";
+import { PluginBlock } from "@ValenceScreens/components/PluginSurface/components/PluginBlock/PluginBlock";
+import type { SurfaceBlock } from "@ValenceSDK/surface/SurfaceBlockSchema";
+import type { PluginBlockListProps } from "./PluginBlockList.types";
 
 type Run = { isLines: boolean; blocks: SurfaceBlock[] };
 
@@ -12,7 +12,7 @@ type Run = { isLines: boolean; blocks: SurfaceBlock[] };
  * @param block - The block.
  * @returns Whether it is a line.
  */
-const isLine = (block: SurfaceBlock): boolean => block.type === 'row' || block.type === 'toggle';
+const isLine = (block: SurfaceBlock): boolean => block.type === "row" || block.type === "toggle";
 
 /**
  * Draws a plugin's blocks one after another, gathering each run of rows and switches into one labs
@@ -46,6 +46,6 @@ const PluginBlockList = ({ blocks, ...shared }: PluginBlockListProps) => {
   );
 };
 
-PluginBlockList.displayName = 'PluginBlockList';
+PluginBlockList.displayName = "PluginBlockList";
 
 export { PluginBlockList };

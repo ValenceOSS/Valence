@@ -1,12 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import {
   fetchVideoDevices,
   reportNowWatching,
   sendVideoCommand,
-} from '@ValenceClient/video/videoDevices';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+} from "@ValenceClient/video/videoDevices";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type Answer = { ok: boolean; status: number; json: () => Promise<JsonValue> };
 
@@ -17,8 +17,8 @@ const answerWith = (body: JsonValue, ok = true) => {
 };
 
 const NOW_WATCHING = {
-  mediaId: '00000000-0000-4000-8000-000000000001',
-  title: 'Arrival',
+  mediaId: "00000000-0000-4000-8000-000000000001",
+  title: "Arrival",
   subtitle: null,
   hasBackdrop: true,
   positionSeconds: 60,
@@ -35,87 +35,87 @@ const NOW_WATCHING = {
 };
 
 beforeEach(() => {
-  installPlatform(aFakePlatform({ thisClientId: () => 'this-tab' }));
+  installPlatform(aFakePlatform({ thisClientId: () => "this-tab" }));
   fetchMock.mockReset();
-  vi.stubGlobal('fetch', fetchMock);
+  vi.stubGlobal("fetch", fetchMock);
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('videoDevices', () => {
-  it('reads the devices this profile has open, and what each is watching', async () => {
+describe("videoDevices", () => {
+  it("reads the devices this profile has open, and what each is watching", async () => {
     answerWith({
-      devices: [{ clientId: 'tv', label: 'Living room', kind: 'tv', nowWatching: NOW_WATCHING }],
+      devices: [{ clientId: "tv", label: "Living room", kind: "tv", nowWatching: NOW_WATCHING }],
     });
 
     await expect(fetchVideoDevices()).resolves.toEqual([
-      { clientId: 'tv', label: 'Living room', kind: 'tv', nowWatching: NOW_WATCHING },
+      { clientId: "tv", label: "Living room", kind: "tv", nowWatching: NOW_WATCHING },
     ]);
-    expect(fetchMock).toHaveBeenCalledWith('/api/video/devices', expect.anything());
+    expect(fetchMock).toHaveBeenCalledWith("/api/video/devices", expect.anything());
   });
 
-  it('refuses an answer shaped in a way it does not understand', async () => {
-    answerWith({ devices: [{ clientId: '' }] });
+  it("refuses an answer shaped in a way it does not understand", async () => {
+    answerWith({ devices: [{ clientId: "" }] });
 
     await expect(fetchVideoDevices()).rejects.toThrow();
   });
 
-  it('reports what this device is watching, as this device', async () => {
+  it("reports what this device is watching, as this device", async () => {
     answerWith({ ok: true });
 
     await expect(reportNowWatching(NOW_WATCHING)).resolves.toBe(true);
     expect(fetchMock).toHaveBeenCalledWith(
-      '/api/video/devices/now-watching',
+      "/api/video/devices/now-watching",
       expect.objectContaining({
-        method: 'POST',
-        body: JSON.stringify({ clientId: 'this-tab', nowWatching: NOW_WATCHING }),
+        method: "POST",
+        body: JSON.stringify({ clientId: "this-tab", nowWatching: NOW_WATCHING }),
       }),
     );
   });
 
-  it('reports that it has stopped watching', async () => {
+  it("reports that it has stopped watching", async () => {
     answerWith({ ok: true });
 
     await reportNowWatching(null);
 
     expect(fetchMock).toHaveBeenCalledWith(
-      '/api/video/devices/now-watching',
+      "/api/video/devices/now-watching",
       expect.objectContaining({
-        body: JSON.stringify({ clientId: 'this-tab', nowWatching: null }),
+        body: JSON.stringify({ clientId: "this-tab", nowWatching: null }),
       }),
     );
   });
 
-  it('says a report was not heard where the server cannot be reached', async () => {
-    fetchMock.mockRejectedValue(new Error('offline'));
+  it("says a report was not heard where the server cannot be reached", async () => {
+    fetchMock.mockRejectedValue(new Error("offline"));
 
     await expect(reportNowWatching(null)).resolves.toBe(false);
   });
 
-  it('sends a command to another device, saying where it came from', async () => {
+  it("sends a command to another device, saying where it came from", async () => {
     answerWith({ ok: true });
 
-    await expect(sendVideoCommand('living room', { kind: 'pause' })).resolves.toBe(true);
+    await expect(sendVideoCommand("living room", { kind: "pause" })).resolves.toBe(true);
     expect(fetchMock).toHaveBeenCalledWith(
-      '/api/video/devices/living%20room/command',
+      "/api/video/devices/living%20room/command",
       expect.objectContaining({
-        method: 'POST',
-        body: JSON.stringify({ fromClientId: 'this-tab', command: { kind: 'pause' } }),
+        method: "POST",
+        body: JSON.stringify({ fromClientId: "this-tab", command: { kind: "pause" } }),
       }),
     );
   });
 
-  it('says a command did not go where the server refused it', async () => {
-    answerWith({ error: 'That device is not one of yours.' }, false);
+  it("says a command did not go where the server refused it", async () => {
+    answerWith({ error: "That device is not one of yours." }, false);
 
-    await expect(sendVideoCommand('theirs', { kind: 'stop' })).resolves.toBe(false);
+    await expect(sendVideoCommand("theirs", { kind: "stop" })).resolves.toBe(false);
   });
 
-  it('says a command did not go where the server cannot be reached', async () => {
-    fetchMock.mockRejectedValue(new Error('offline'));
+  it("says a command did not go where the server cannot be reached", async () => {
+    fetchMock.mockRejectedValue(new Error("offline"));
 
-    await expect(sendVideoCommand('tv', { kind: 'resume' })).resolves.toBe(false);
+    await expect(sendVideoCommand("tv", { kind: "resume" })).resolves.toBe(false);
   });
 });

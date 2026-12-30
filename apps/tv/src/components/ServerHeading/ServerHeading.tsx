@@ -1,11 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { serverAvatarOf } from '@ValenceClient/linking/serverAvatarOf';
-import { serverPictureUrl } from '@ValenceClient/linking/serverPictureUrl';
-import { Face } from '@ValenceTv/components/Face/Face';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { ServerHeadingProps } from './ServerHeading.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { serverAvatarOf } from "@ValenceClient/linking/serverAvatarOf";
+import { serverPictureUrl } from "@ValenceClient/linking/serverPictureUrl";
+import { Face } from "@ValenceTv/components/Face/Face";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { ServerHeadingProps } from "./ServerHeading.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const FACE = 40;
 
@@ -25,8 +25,8 @@ const ServerHeading = ({ serverId, name, colour, pictureAt }: ServerHeadingProps
     <View style={styles.heading} accessibilityRole="header">
       <Face
         profile={{
-          id: serverId ?? 'identity',
-          updatedAt: pictureAt ?? '',
+          id: serverId ?? "identity",
+          updatedAt: pictureAt ?? "",
           avatar: serverAvatarOf(picture !== null),
           name,
           colour,
@@ -41,12 +41,12 @@ const ServerHeading = ({ serverId, name, colour, pictureAt }: ServerHeadingProps
   );
 };
 
-ServerHeading.displayName = 'ServerHeading';
+ServerHeading.displayName = "ServerHeading";
 
 const styles = StyleSheet.create({
   heading: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.sm,
     paddingHorizontal: tokens.space.md,
     paddingTop: tokens.space.md,
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
     lineHeight: lineFor(tokens.type.small),
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });
 

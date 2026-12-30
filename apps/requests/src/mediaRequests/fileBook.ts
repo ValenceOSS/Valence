@@ -1,31 +1,31 @@
 /* oxlint-disable valence/no-hard-coded-strings -- file and folder names on disk, which media servers read in English */
-import { basename, dirname, extname, join } from 'node:path';
-import { access, writeFile } from 'node:fs/promises';
-import { bookMetadataOf } from '@ValenceRequests/mediaRequests/bookMetadataOf';
-import { fetchPicture } from '@ValenceRequests/mediaRequests/fetchPicture';
-import { findBookFolder } from '@ValenceRequests/mediaRequests/findBookFolder';
-import { isSameBook } from '@ValenceRequests/mediaRequests/isSameBook';
-import { partsOfAudiobook } from '@ValenceRequests/mediaRequests/partsOfAudiobook';
-import { formatsHeldIn } from '@ValenceRequests/mediaRequests/formatsHeldIn';
-import { findDownloadedFiles } from '@ValenceRequests/mediaRequests/findDownloadedFiles';
-import { placeFile } from '@ValenceRequests/mediaRequests/placeFile';
-import { unpackBookZips } from '@ValenceRequests/mediaRequests/unpackBookZips';
-import { forgetUnpacked } from '@ValenceRequests/mediaRequests/forgetUnpacked';
-import { safeFileName } from '@ValenceCore/functions/safeFileName';
-import { placesInSeries, seriesNameOf } from '@ValenceRequests/mediaRequests/seriesOfPack';
-import { bookFolderInDownload } from '@ValenceRequests/mediaRequests/bookFolderInDownload';
-import { booksInDownload } from '@ValenceRequests/mediaRequests/booksInDownload';
-import { extensionOf } from '@ValenceRequests/mediaRequests/extensionOf';
-import { readSoundTags } from '@ValenceRequests/mediaRequests/readSoundTags';
-import type { BookInDownload } from '@ValenceRequests/mediaRequests/booksInDownload';
-import type { SoundTags } from '@ValenceRequests/mediaRequests/readSoundTags';
-import type { DownloadedFile } from '@ValenceRequests/mediaRequests/findDownloadedFiles';
-import type { BookFormat } from '@ValenceContracts/schemas/MediaRequest';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { basename, dirname, extname, join } from "node:path";
+import { access, writeFile } from "node:fs/promises";
+import { bookMetadataOf } from "@ValenceRequests/mediaRequests/bookMetadataOf";
+import { fetchPicture } from "@ValenceRequests/mediaRequests/fetchPicture";
+import { findBookFolder } from "@ValenceRequests/mediaRequests/findBookFolder";
+import { isSameBook } from "@ValenceRequests/mediaRequests/isSameBook";
+import { partsOfAudiobook } from "@ValenceRequests/mediaRequests/partsOfAudiobook";
+import { formatsHeldIn } from "@ValenceRequests/mediaRequests/formatsHeldIn";
+import { findDownloadedFiles } from "@ValenceRequests/mediaRequests/findDownloadedFiles";
+import { placeFile } from "@ValenceRequests/mediaRequests/placeFile";
+import { unpackBookZips } from "@ValenceRequests/mediaRequests/unpackBookZips";
+import { forgetUnpacked } from "@ValenceRequests/mediaRequests/forgetUnpacked";
+import { safeFileName } from "@ValenceCore/functions/safeFileName";
+import { placesInSeries, seriesNameOf } from "@ValenceRequests/mediaRequests/seriesOfPack";
+import { bookFolderInDownload } from "@ValenceRequests/mediaRequests/bookFolderInDownload";
+import { booksInDownload } from "@ValenceRequests/mediaRequests/booksInDownload";
+import { extensionOf } from "@ValenceRequests/mediaRequests/extensionOf";
+import { readSoundTags } from "@ValenceRequests/mediaRequests/readSoundTags";
+import type { BookInDownload } from "@ValenceRequests/mediaRequests/booksInDownload";
+import type { SoundTags } from "@ValenceRequests/mediaRequests/readSoundTags";
+import type { DownloadedFile } from "@ValenceRequests/mediaRequests/findDownloadedFiles";
+import type { BookFormat } from "@ValenceContracts/schemas/MediaRequest";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
-type Fileable = Pick<RequestItemRecord, 'id' | 'title'> &
-  Partial<Pick<RequestItemRecord, 'format' | 'narration'>>;
+type Fileable = Pick<RequestItemRecord, "id" | "title"> &
+  Partial<Pick<RequestItemRecord, "format" | "narration">>;
 
 type ShelvedBook = {
   title: string;
@@ -89,7 +89,7 @@ const LEADING_NUMBER = /^\s*\d{1,3}[\s.\-_]+/;
  * @returns The folder.
  */
 const bookFolderOf = (libraryPath: string, author: string | null, title: string): string =>
-  author === null || safeFileName(author) === ''
+  author === null || safeFileName(author) === ""
     ? join(libraryPath, safeFileName(title))
     : join(libraryPath, safeFileName(author), safeFileName(title));
 
@@ -103,10 +103,10 @@ const bookFolderOf = (libraryPath: string, author: string | null, title: string)
  * @returns The name.
  */
 const trackNameOf = (file: DownloadedFile, place: number, count: number): string => {
-  const stem = basename(file.name, extname(file.name)).replace(LEADING_NUMBER, '');
-  const number = place.toString().padStart(Math.max(count.toString().length, 2), '0');
+  const stem = basename(file.name, extname(file.name)).replace(LEADING_NUMBER, "");
+  const number = place.toString().padStart(Math.max(count.toString().length, 2), "0");
 
-  return `${number} - ${safeFileName(stem) || 'Part'}.${extensionOf(file.name)}`;
+  return `${number} - ${safeFileName(stem) || "Part"}.${extensionOf(file.name)}`;
 };
 
 /**
@@ -175,9 +175,9 @@ const sharedFolderOf = (folders: readonly string[], libraryPath: string): string
  */
 const fileFoundBooks = async (
   files: readonly DownloadedFile[],
-  request: Pick<MediaRequestRecord, 'libraryPath' | 'title' | 'artistName'> &
+  request: Pick<MediaRequestRecord, "libraryPath" | "title" | "artistName"> &
     Partial<
-      Pick<MediaRequestRecord, 'year' | 'overview' | 'openLibraryId' | 'narrations' | 'posterUrl'>
+      Pick<MediaRequestRecord, "year" | "overview" | "openLibraryId" | "narrations" | "posterUrl">
     >,
   items: readonly Fileable[],
   contentPath: string,
@@ -211,7 +211,7 @@ const fileFoundBooks = async (
   for (const item of items) {
     const isItsFormat = (book: BookInDownload) =>
       item.format === undefined ||
-      (item.format === 'audiobook' ? book.tracks : book.texts).length > 0;
+      (item.format === "audiobook" ? book.tracks : book.texts).length > 0;
 
     if (!books.some(isItsFormat)) {
       missing.push(item.id);
@@ -223,10 +223,10 @@ const fileFoundBooks = async (
     for (const [at, book] of books.entries()) {
       const byItsFiles = isPack || isNamedByItsFiles;
       const title =
-        safeFileName((byItsFiles ? book.title : null) ?? '') ||
+        safeFileName((byItsFiles ? book.title : null) ?? "") ||
         safeFileName(item.title) ||
         safeFileName(request.title) ||
-        'Book';
+        "Book";
       const author = (byItsFiles ? book.author : null) ?? request.artistName;
       const placed =
         series === null
@@ -244,8 +244,8 @@ const fileFoundBooks = async (
         title,
         folder,
         formats: [
-          ...(book.texts.length > 0 ? (['ebook'] as const) : []),
-          ...(book.tracks.length > 0 ? (['audiobook'] as const) : []),
+          ...(book.texts.length > 0 ? (["ebook"] as const) : []),
+          ...(book.tracks.length > 0 ? (["audiobook"] as const) : []),
         ],
         parts:
           book.tracks.length === 0
@@ -290,10 +290,10 @@ const fileFoundBooks = async (
 
       if (!isPack) {
         const narration = (request.narrations ?? []).find(
-          (one) => item.format === 'audiobook' && one.asin === item.narration,
+          (one) => item.format === "audiobook" && one.asin === item.narration,
         );
 
-        await keepNew(join(folder, 'metadata.opf'), () =>
+        await keepNew(join(folder, "metadata.opf"), () =>
           bookMetadataOf({
             title: request.title,
             artistName: author,
@@ -307,9 +307,9 @@ const fileFoundBooks = async (
 
         const posterUrl = request.posterUrl ?? null;
 
-        if (cover === undefined && posterUrl !== null && posterUrl.startsWith('https://')) {
-          await keepNew(join(folder, 'cover.jpg'), () =>
-            fetchCover(posterUrl.replace(/-M\.jpg$/, '-L.jpg')),
+        if (cover === undefined && posterUrl !== null && posterUrl.startsWith("https://")) {
+          await keepNew(join(folder, "cover.jpg"), () =>
+            fetchCover(posterUrl.replace(/-M\.jpg$/, "-L.jpg")),
           );
         }
       }
@@ -370,9 +370,9 @@ const fileFoundBooks = async (
  * @returns Where each book was filed, and the ones nothing in the download could be filed as.
  */
 const fileBook = async (
-  request: Pick<MediaRequestRecord, 'libraryPath' | 'title' | 'artistName'> &
+  request: Pick<MediaRequestRecord, "libraryPath" | "title" | "artistName"> &
     Partial<
-      Pick<MediaRequestRecord, 'year' | 'overview' | 'openLibraryId' | 'narrations' | 'posterUrl'>
+      Pick<MediaRequestRecord, "year" | "overview" | "openLibraryId" | "narrations" | "posterUrl">
     >,
   items: readonly Fileable[],
   contentPath: string,

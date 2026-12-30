@@ -1,18 +1,18 @@
-import { z } from 'zod';
-import type { FulfillingArrAppKind } from '@ValenceContracts/schemas/ArrApp';
-import type { ArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
-import { ArrNamedListSchema } from '@ValenceRequests/arrApps/schemas/ArrNamedListSchema';
-import type { ArrSetup } from '@ValenceRequests/arrImport/ArrSetup';
-import { readOptional } from '@ValenceRequests/arrImport/readOptional';
-import { ArrCustomFormatSchema } from '@ValenceRequests/arrImport/schemas/ArrCustomFormatSchema';
-import { ArrImportArtistSchema } from '@ValenceRequests/arrImport/schemas/ArrImportArtistSchema';
-import { ArrImportMovieSchema } from '@ValenceRequests/arrImport/schemas/ArrImportMovieSchema';
-import { ArrImportRootFolderSchema } from '@ValenceRequests/arrImport/schemas/ArrImportRootFolderSchema';
-import { ArrImportSeriesSchema } from '@ValenceRequests/arrImport/schemas/ArrImportSeriesSchema';
-import { ArrProviderSchema } from '@ValenceRequests/arrImport/schemas/ArrProviderSchema';
-import { ArrQualityProfileSchema } from '@ValenceRequests/arrImport/schemas/ArrQualityProfileSchema';
-import { ArrReleaseProfileSchema } from '@ValenceRequests/arrImport/schemas/ArrReleaseProfileSchema';
-import { ArrRemotePathMappingSchema } from '@ValenceRequests/arrImport/schemas/ArrRemotePathMappingSchema';
+import { z } from "zod";
+import type { FulfillingArrAppKind } from "@ValenceContracts/schemas/ArrApp";
+import type { ArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import { ArrNamedListSchema } from "@ValenceRequests/arrApps/schemas/ArrNamedListSchema";
+import type { ArrSetup } from "@ValenceRequests/arrImport/ArrSetup";
+import { readOptional } from "@ValenceRequests/arrImport/readOptional";
+import { ArrCustomFormatSchema } from "@ValenceRequests/arrImport/schemas/ArrCustomFormatSchema";
+import { ArrImportArtistSchema } from "@ValenceRequests/arrImport/schemas/ArrImportArtistSchema";
+import { ArrImportMovieSchema } from "@ValenceRequests/arrImport/schemas/ArrImportMovieSchema";
+import { ArrImportRootFolderSchema } from "@ValenceRequests/arrImport/schemas/ArrImportRootFolderSchema";
+import { ArrImportSeriesSchema } from "@ValenceRequests/arrImport/schemas/ArrImportSeriesSchema";
+import { ArrProviderSchema } from "@ValenceRequests/arrImport/schemas/ArrProviderSchema";
+import { ArrQualityProfileSchema } from "@ValenceRequests/arrImport/schemas/ArrQualityProfileSchema";
+import { ArrReleaseProfileSchema } from "@ValenceRequests/arrImport/schemas/ArrReleaseProfileSchema";
+import { ArrRemotePathMappingSchema } from "@ValenceRequests/arrImport/schemas/ArrRemotePathMappingSchema";
 
 /**
  * Reads everything of a Radarr, Sonarr or Lidarr's setup that Valence has an equivalent for — its
@@ -25,9 +25,9 @@ import { ArrRemotePathMappingSchema } from '@ValenceRequests/arrImport/schemas/A
  * @returns Its setup.
  */
 const readArrSetup = async (
-  caller: Pick<ArrCaller, 'read'>,
+  caller: Pick<ArrCaller, "read">,
   kind: FulfillingArrAppKind,
-  source: ArrSetup['source'],
+  source: ArrSetup["source"],
 ): Promise<ArrSetup> => {
   const [
     clients,
@@ -39,15 +39,15 @@ const readArrSetup = async (
     rootFolders,
     metadataProfiles,
   ] = await Promise.all([
-    caller.read('/downloadclient', z.array(ArrProviderSchema)),
-    readOptional(caller, '/remotepathmapping', z.array(ArrRemotePathMappingSchema), []),
-    caller.read('/indexer', z.array(ArrProviderSchema)),
-    caller.read('/qualityprofile', z.array(ArrQualityProfileSchema)),
-    readOptional(caller, '/customformat', z.array(ArrCustomFormatSchema), []),
-    readOptional(caller, '/releaseprofile', z.array(ArrReleaseProfileSchema), []),
-    caller.read('/rootfolder', z.array(ArrImportRootFolderSchema)),
-    kind === 'lidarr'
-      ? readOptional(caller, '/metadataprofile', ArrNamedListSchema, [])
+    caller.read("/downloadclient", z.array(ArrProviderSchema)),
+    readOptional(caller, "/remotepathmapping", z.array(ArrRemotePathMappingSchema), []),
+    caller.read("/indexer", z.array(ArrProviderSchema)),
+    caller.read("/qualityprofile", z.array(ArrQualityProfileSchema)),
+    readOptional(caller, "/customformat", z.array(ArrCustomFormatSchema), []),
+    readOptional(caller, "/releaseprofile", z.array(ArrReleaseProfileSchema), []),
+    caller.read("/rootfolder", z.array(ArrImportRootFolderSchema)),
+    kind === "lidarr"
+      ? readOptional(caller, "/metadataprofile", ArrNamedListSchema, [])
       : Promise.resolve([]),
   ]);
 
@@ -62,9 +62,9 @@ const readArrSetup = async (
     releaseProfiles,
     rootFolders,
     metadataProfiles,
-    movies: kind === 'radarr' ? await caller.read('/movie', z.array(ArrImportMovieSchema)) : [],
-    series: kind === 'sonarr' ? await caller.read('/series', z.array(ArrImportSeriesSchema)) : [],
-    artists: kind === 'lidarr' ? await caller.read('/artist', z.array(ArrImportArtistSchema)) : [],
+    movies: kind === "radarr" ? await caller.read("/movie", z.array(ArrImportMovieSchema)) : [],
+    series: kind === "sonarr" ? await caller.read("/series", z.array(ArrImportSeriesSchema)) : [],
+    artists: kind === "lidarr" ? await caller.read("/artist", z.array(ArrImportArtistSchema)) : [],
   };
 };
 

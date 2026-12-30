@@ -1,6 +1,6 @@
-import { randomUUID } from 'node:crypto';
-import type { LinkInvite } from '@ValenceContracts/schemas/LinkedServer';
-import type { LinkStore, StoredLinkedServer } from './LinkStore';
+import { randomUUID } from "node:crypto";
+import type { LinkInvite } from "@ValenceContracts/schemas/LinkedServer";
+import type { LinkStore, StoredLinkedServer } from "./LinkStore";
 
 type HeldInvite = LinkInvite & { codeHash: string; usedAt: string | null };
 
@@ -67,7 +67,7 @@ const createMemoryLinkStore = (): LinkStore => {
         ...server,
         id: randomUUID(),
         createdAt: new Date().toISOString(),
-        linkedAt: server.state === 'linked' ? new Date().toISOString() : null,
+        linkedAt: server.state === "linked" ? new Date().toISOString() : null,
         lastSeenAt: null,
         pictureAt: null,
       };

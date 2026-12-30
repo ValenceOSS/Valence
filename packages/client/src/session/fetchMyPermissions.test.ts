@@ -1,6 +1,6 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fetchMyPermissions } from './fetchMyPermissions';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { fetchMyPermissions } from "./fetchMyPermissions";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type Answer = { ok: boolean; json: () => Promise<JsonValue> };
 
@@ -15,57 +15,57 @@ const answerWith = (body: JsonValue, ok = true) => {
 beforeEach(() => {
   fetchMock.mockReset();
   answerWith({ permissions: [], isAdministrator: false });
-  vi.stubGlobal('fetch', fetchMock);
+  vi.stubGlobal("fetch", fetchMock);
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('fetchMyPermissions', () => {
-  it('asks the server what this account may do', async () => {
+describe("fetchMyPermissions", () => {
+  it("asks the server what this account may do", async () => {
     await fetchMyPermissions();
 
-    expect(fetchMock).toHaveBeenCalledWith('/api/account/permissions', expect.anything());
+    expect(fetchMock).toHaveBeenCalledWith("/api/account/permissions", expect.anything());
   });
 
-  it('reads what is held, and whether it amounts to administering the server', async () => {
-    answerWith({ permissions: ['administrator', 'library.edit'], isAdministrator: true });
+  it("reads what is held, and whether it amounts to administering the server", async () => {
+    answerWith({ permissions: ["administrator", "library.edit"], isAdministrator: true });
 
     await expect(fetchMyPermissions()).resolves.toStrictEqual({
-      permissions: ['administrator', 'library.edit'],
+      permissions: ["administrator", "library.edit"],
       isAdministrator: true,
     });
   });
 
-  it('reads an account that holds nothing', async () => {
+  it("reads an account that holds nothing", async () => {
     await expect(fetchMyPermissions()).resolves.toStrictEqual({
       permissions: [],
       isAdministrator: false,
     });
   });
 
-  it('says so when nobody is signed in, rather than answering with nothing held', async () => {
-    answerWith({ error: 'You’re not signed in.' }, false);
+  it("says so when nobody is signed in, rather than answering with nothing held", async () => {
+    answerWith({ error: "You’re not signed in." }, false);
 
     await expect(fetchMyPermissions()).rejects.toThrow();
   });
 
-  it('leaves out a permission it doesn’t know, keeping everything else held', async () => {
+  it("leaves out a permission it doesn’t know, keeping everything else held", async () => {
     answerWith({
-      permissions: ['requests.ask', 'everything', 'plugin.trakt.sync'],
-      newerPermissions: ['sources.play', 'something.fromLater'],
+      permissions: ["requests.ask", "everything", "plugin.trakt.sync"],
+      newerPermissions: ["sources.play", "something.fromLater"],
       isAdministrator: false,
     });
 
     await expect(fetchMyPermissions()).resolves.toStrictEqual({
-      permissions: ['requests.ask', 'plugin.trakt.sync', 'sources.play'],
+      permissions: ["requests.ask", "plugin.trakt.sync", "sources.play"],
       isAdministrator: false,
     });
   });
 
-  it('says so when the server cannot be reached', async () => {
-    fetchMock.mockRejectedValue(new Error('offline'));
+  it("says so when the server cannot be reached", async () => {
+    fetchMock.mockRejectedValue(new Error("offline"));
 
     await expect(fetchMyPermissions()).rejects.toThrow();
   });

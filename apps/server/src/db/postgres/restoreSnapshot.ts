@@ -1,8 +1,8 @@
-import { join } from 'node:path';
-import { NO_TLS } from '@ValenceDatabase/NO_TLS';
-import type { DatabaseTls } from '@ValenceDatabase/DatabaseTls';
-import { postgresTlsEnvironment } from '@ValenceServer/db/postgresTlsEnvironment';
-import { runTool } from '@ValenceServer/db/runTool';
+import { join } from "node:path";
+import { NO_TLS } from "@ValenceDatabase/NO_TLS";
+import type { DatabaseTls } from "@ValenceDatabase/DatabaseTls";
+import { postgresTlsEnvironment } from "@ValenceServer/db/postgresTlsEnvironment";
+import { runTool } from "@ValenceServer/db/runTool";
 
 type RestoreSnapshotOptions = {
   databaseUrl: string;
@@ -35,23 +35,23 @@ const restoreSnapshot = async ({
 }: RestoreSnapshotOptions): Promise<void> => {
   const maintenance = new URL(databaseUrl);
 
-  maintenance.pathname = '/postgres';
+  maintenance.pathname = "/postgres";
 
   const outcome = await run(
-    'pg_restore',
+    "pg_restore",
     [
-      '--clean',
-      '--create',
-      '--if-exists',
-      '--no-owner',
+      "--clean",
+      "--create",
+      "--if-exists",
+      "--no-owner",
       `--dbname=${maintenance.toString()}`,
       join(folder, name),
     ],
     postgresTlsEnvironment(tls),
   );
 
-  if (outcome === 'missing') {
-    throw new Error('pg_restore is not installed here, so nothing could be restored.');
+  if (outcome === "missing") {
+    throw new Error("pg_restore is not installed here, so nothing could be restored.");
   }
 };
 

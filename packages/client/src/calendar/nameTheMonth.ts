@@ -6,7 +6,7 @@
  * @returns Its name and year.
  */
 const nameTheMonth = (day: string, locale?: string): string =>
-  new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+  new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(
     new Date(`${day.slice(0, 7)}-01T00:00:00Z`),
   );
 

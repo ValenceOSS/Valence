@@ -1,7 +1,7 @@
-import { selectAudioStream } from '@ValenceCore/functions/describeTrack';
-import type { PreviewMoment } from '@ValenceContracts/schemas/Library';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
-import type { PreviewQuality } from '@ValenceContracts/schemas/PreviewQuality';
+import { selectAudioStream } from "@ValenceCore/functions/describeTrack";
+import type { PreviewMoment } from "@ValenceContracts/schemas/Library";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
+import type { PreviewQuality } from "@ValenceContracts/schemas/PreviewQuality";
 
 type PreviewSubject = {
   path: string;

@@ -1,5 +1,5 @@
-import { ProbedMediaSchema } from '@ValenceRequests/media/ProbedMedia';
-import type { ProbedMedia } from '@ValenceRequests/media/ProbedMedia';
+import { ProbedMediaSchema } from "@ValenceRequests/media/ProbedMedia";
+import type { ProbedMedia } from "@ValenceRequests/media/ProbedMedia";
 
 type ProbeClient = (path: string) => Promise<ProbedMedia | null>;
 
@@ -25,19 +25,19 @@ const PROBE_TIMEOUT_MS = 30_000;
 const createProbeClient = (
   address: string,
   fetcher: typeof fetch = fetch,
-  secret = '',
+  secret = "",
 ): ProbeClient => {
-  if (address === '') {
+  if (address === "") {
     return () => Promise.resolve(null);
   }
 
   return async (path) => {
     try {
       const answer = await fetcher(`${address}/probe`, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'content-type': 'application/json',
-          ...(secret === '' ? {} : { authorization: `Bearer ${secret}` }),
+          "content-type": "application/json",
+          ...(secret === "" ? {} : { authorization: `Bearer ${secret}` }),
         },
         body: JSON.stringify({ path }),
         signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),

@@ -1,4 +1,4 @@
-import { pageOrigin } from '@ValenceTv/platform/pageOrigin';
+import { pageOrigin } from "@ValenceTv/platform/pageOrigin";
 
 /**
  * Whether this television can be pointed at a different Valence: a television app can, while a

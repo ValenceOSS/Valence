@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import { MAXIMUM_USERNAME_LENGTH } from '@ValenceContracts/constants/MAXIMUM_USERNAME_LENGTH';
-import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
-import { MINIMUM_USERNAME_LENGTH } from '@ValenceContracts/constants/MINIMUM_USERNAME_LENGTH';
+import { z } from "zod";
+import { MAXIMUM_USERNAME_LENGTH } from "@ValenceContracts/constants/MAXIMUM_USERNAME_LENGTH";
+import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH";
+import { MINIMUM_USERNAME_LENGTH } from "@ValenceContracts/constants/MINIMUM_USERNAME_LENGTH";
 
 const SETUP_LINK_LIFETIMES = [1, 7, 30] as const;
 
-const SETUP_STATES = ['none', 'waiting', 'expired', 'used'] as const;
+const SETUP_STATES = ["none", "waiting", "expired", "used"] as const;
 
 const DEFAULT_SETUP_LINK_LIFETIME = 7;
 

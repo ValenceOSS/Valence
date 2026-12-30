@@ -1,8 +1,8 @@
-import { Slider as BaseSlider } from '@base-ui/react/slider';
-import { useState } from 'react';
-import type { StepSliderProps } from './StepSlider.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import './step-slider.css';
+import { Slider as BaseSlider } from "@base-ui/react/slider";
+import { useState } from "react";
+import type { StepSliderProps } from "./StepSlider.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import "./step-slider.css";
 
 /** A choice between a few ordered steps, such as how hard to try, made by sliding along a rail of dots: the fill runs to the chosen step with a bar at its end, the step's name is told above and what it means below. */
 const StepSlider = ({
@@ -13,7 +13,7 @@ const StepSlider = ({
   onValueChange,
   className,
 }: StepSliderProps) => {
-  const [inner, setInner] = useState(defaultValue ?? steps[0]?.value ?? '');
+  const [inner, setInner] = useState(defaultValue ?? steps[0]?.value ?? "");
   const chosen = value ?? inner;
   const at = Math.max(
     0,
@@ -24,7 +24,7 @@ const StepSlider = ({
   return (
     <div
       className={cn(
-        'flex w-full flex-col items-stretch gap-3.5 font-sans [--ss-h:44px] [--ss-pad:22px]',
+        "flex w-full flex-col items-stretch gap-3.5 font-sans [--ss-h:44px] [--ss-pad:22px]",
         className,
       )}
     >
@@ -60,7 +60,7 @@ const StepSlider = ({
                 className="pointer-events-none absolute start-[calc(var(--at)*100%)] top-1/2 z-1 size-1 -translate-1/2 rounded-[50%] bg-[color-mix(in_oklab,var(--color-text)_40%,transparent)] transition-[background-color] duration-200 ease-(--ease-out) [corner-shape:round] data-chosen:opacity-0 data-filled:size-1.5 data-filled:bg-transparent data-filled:[box-shadow:inset_0_0_0_1.5px_color-mix(in_oklab,var(--color-surface)_70%,transparent)] rtl:translate-x-1/2"
                 data-filled={i < at || undefined}
                 data-chosen={i === at || undefined}
-                ref={(el) => el?.style.setProperty('--at', String(i / last))}
+                ref={(el) => el?.style.setProperty("--at", String(i / last))}
                 aria-hidden="true"
               />
             ))}
@@ -68,7 +68,7 @@ const StepSlider = ({
             <BaseSlider.Thumb
               className="z-2 h-5 w-1 rounded-[2px] bg-surface outline-0 transition-[left,right] duration-[0.28s] ease-(--ease-bounce) group-data-dragging/ss:transition-none motion-reduce:transition-none motion-reduce:duration-0 motion-reduce:ease-[ease] has-focus-visible:[box-shadow:0_0_0_2px_var(--color-text),0_0_0_4px_var(--color-ring)]"
               aria-label={label}
-              getAriaValueText={(_, i) => steps[i]?.label ?? ''}
+              getAriaValueText={(_, i) => steps[i]?.label ?? ""}
             />
           </BaseSlider.Track>
         </BaseSlider.Control>
@@ -84,6 +84,6 @@ const StepSlider = ({
     </div>
   );
 };
-StepSlider.displayName = 'StepSlider';
+StepSlider.displayName = "StepSlider";
 
 export { StepSlider };

@@ -1,4 +1,4 @@
-import type { Moment } from '@ValenceClient/playback/onScreenAt';
+import type { Moment } from "@ValenceClient/playback/onScreenAt";
 
 type OnScreenPanelProps = {
   now: Moment;

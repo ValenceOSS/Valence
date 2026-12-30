@@ -1,5 +1,5 @@
-import { LOG_LEVELS, LOG_SOURCES } from '@ValenceContracts/schemas/Log';
-import type { LogLevel, LogSource } from '@ValenceContracts/schemas/Log';
+import { LOG_LEVELS, LOG_SOURCES } from "@ValenceContracts/schemas/Log";
+import type { LogLevel, LogSource } from "@ValenceContracts/schemas/Log";
 
 type ParsedLogSearch = {
   levels: LogLevel[];
@@ -15,12 +15,12 @@ type ParsedLogSearch = {
   text: string;
 };
 
-const ID_KEYS = new Map<string, keyof ParsedLogSearch['ids']>([
-  ['job', 'jobId'],
-  ['library', 'libraryId'],
-  ['media', 'mediaId'],
-  ['session', 'sessionId'],
-  ['request', 'requestId'],
+const ID_KEYS = new Map<string, keyof ParsedLogSearch["ids"]>([
+  ["job", "jobId"],
+  ["library", "libraryId"],
+  ["media", "mediaId"],
+  ["session", "sessionId"],
+  ["request", "requestId"],
 ]);
 
 const TOKEN = /(?:[^\s"]+:)?"[^"]*"|\S+/g;
@@ -43,23 +43,23 @@ const isSource = (value: string): value is LogSource =>
  * @returns The fields it named, and the text that remains.
  */
 const parseLogSearch = (typed: string): ParsedLogSearch => {
-  const parsed: ParsedLogSearch = { levels: [], sources: [], jobKinds: [], ids: {}, text: '' };
+  const parsed: ParsedLogSearch = { levels: [], sources: [], jobKinds: [], ids: {}, text: "" };
   const text: string[] = [];
 
   for (const token of typed.match(TOKEN) ?? []) {
-    const colon = token.indexOf(':');
-    const key = colon < 1 ? '' : token.slice(0, colon).toLowerCase();
-    const value = token.slice(colon + 1).replace(/^"|"$/g, '');
+    const colon = token.indexOf(":");
+    const key = colon < 1 ? "" : token.slice(0, colon).toLowerCase();
+    const value = token.slice(colon + 1).replace(/^"|"$/g, "");
     const idField = ID_KEYS.get(key);
     const lowered = value.toLowerCase();
 
-    if (colon < 1 || value === '') {
+    if (colon < 1 || value === "") {
       text.push(token);
-    } else if (key === 'level' && isLevel(lowered)) {
+    } else if (key === "level" && isLevel(lowered)) {
       parsed.levels.push(lowered);
-    } else if (key === 'source' && isSource(lowered)) {
+    } else if (key === "source" && isSource(lowered)) {
       parsed.sources.push(lowered);
-    } else if (key === 'kind') {
+    } else if (key === "kind") {
       parsed.jobKinds.push(value);
     } else if (idField !== undefined) {
       parsed.ids[idField] = value;
@@ -68,7 +68,7 @@ const parseLogSearch = (typed: string): ParsedLogSearch => {
     }
   }
 
-  parsed.text = text.join(' ');
+  parsed.text = text.join(" ");
 
   return parsed;
 };

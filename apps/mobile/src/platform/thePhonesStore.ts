@@ -1,5 +1,5 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 /**
  * Where a phone keeps what belongs to the device rather than to the account — which server it

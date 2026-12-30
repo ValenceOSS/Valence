@@ -1,13 +1,13 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const TOKEN = 'https://ghcr.io/token?scope=repository:valenceoss/valence:pull';
+const TOKEN = "https://ghcr.io/token?scope=repository:valenceoss/valence:pull";
 
-const DEV_TAG = 'https://ghcr.io/v2/valenceoss/valence/manifests/dev';
+const DEV_TAG = "https://ghcr.io/v2/valenceoss/valence/manifests/dev";
 
 const IMAGE_INDEX = [
-  'application/vnd.oci.image.index.v1+json',
-  'application/vnd.docker.distribution.manifest.list.v2+json',
-].join(', ');
+  "application/vnd.oci.image.index.v1+json",
+  "application/vnd.docker.distribution.manifest.list.v2+json",
+].join(", ");
 
 const TokenSchema = z.object({ token: z.string() });
 

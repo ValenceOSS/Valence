@@ -1,9 +1,9 @@
-import type { DragEvent, MouseEvent, ReactNode } from 'react';
-import type { FileEntry, FileManagerLabels } from './FileManager.types';
+import type { DragEvent, MouseEvent, ReactNode } from "react";
+import type { FileEntry, FileManagerLabels } from "./FileManager.types";
 
 type FileEntryProps = {
-  'data-entry': string;
-  'data-drop'?: '' | undefined;
+  "data-entry": string;
+  "data-drop"?: "" | undefined;
   tabIndex: number;
   pressed: boolean | undefined;
   disabled: boolean | undefined;

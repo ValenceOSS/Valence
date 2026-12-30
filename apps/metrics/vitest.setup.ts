@@ -1,7 +1,7 @@
-import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
-import { afterEach } from 'vitest';
-import { MotionGlobalConfig } from 'motion/react';
+import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { afterEach } from "vitest";
+import { MotionGlobalConfig } from "motion/react";
 
 class LayoutlessResizeObserver implements ResizeObserver {
   observe(): void {
@@ -17,7 +17,7 @@ class LayoutlessResizeObserver implements ResizeObserver {
   }
 }
 
-if (!('ResizeObserver' in globalThis)) {
+if (!("ResizeObserver" in globalThis)) {
   globalThis.ResizeObserver = LayoutlessResizeObserver;
 }
 

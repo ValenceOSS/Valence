@@ -1,8 +1,8 @@
-import sharp from 'sharp';
-import { readBookDocument } from '@ValenceCore/books/readBookDocument';
-import { typesetBlocksOf } from '@ValenceCore/books/typesetBlocksOf';
-import type { ReflowBook } from './BookFile';
-import type { BookTextPart } from './BookTextPart';
+import sharp from "sharp";
+import { readBookDocument } from "@ValenceCore/books/readBookDocument";
+import { typesetBlocksOf } from "@ValenceCore/books/typesetBlocksOf";
+import type { ReflowBook } from "./BookFile";
+import type { BookTextPart } from "./BookTextPart";
 
 /**
  * Reads the parts of a book that reflows as the phone sets them, one at a time and in the order
@@ -20,7 +20,7 @@ async function* readBookText(
   insideOf: (address: string) => string | null,
 ): AsyncGenerator<{ part: number } & BookTextPart> {
   for (const part of order) {
-    const html = (await opened.readDocument(part).catch(() => null)) ?? '';
+    const html = (await opened.readDocument(part).catch(() => null)) ?? "";
     const blocks = typesetBlocksOf(readBookDocument(html));
 
     for (const block of blocks) {

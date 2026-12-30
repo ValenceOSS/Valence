@@ -1,35 +1,35 @@
-import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
-import { t } from '@ValenceI18n/t';
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Download as DownloadIcon, Inbox as InboxIcon } from '@keyline-icons/react';
+import { translateMessageIfAny } from "@ValenceI18n/translateMessageIfAny";
+import { t } from "@ValenceI18n/t";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Download as DownloadIcon, Inbox as InboxIcon } from "@keyline-icons/react";
 import {
   Bin as BinIcon,
   Pause as PauseFilledIcon,
   Play as PlayFilledIcon,
-} from '@keyline-icons/react/fill';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { describeTimeToGo } from '@ValenceCore/functions/describeTimeToGo';
-import { forgetDownload, setDownloadPaused } from '@ValenceClient/downloads/fetchDownloads';
-import { downloadQueries } from '@ValenceClient/query/downloadQueries';
-import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
-import { dropAFile } from '@ValenceClient/downloads/keepingFiles';
-import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
-import { describeKeeping } from '@ValenceCore/functions/describeKeeping';
-import { factsOfADownload } from '@ValenceClient/downloads/factsOfADownload';
-import { DownloadPoster } from '@ValenceScreens/components/DownloadList/components/DownloadPoster/DownloadPoster';
-import { KeepingControls } from '@ValenceScreens/components/DownloadList/components/KeepingControls/KeepingControls';
-import type { Download } from '@ValenceContracts/schemas/Download';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
+} from "@keyline-icons/react/fill";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { describeTimeToGo } from "@ValenceCore/functions/describeTimeToGo";
+import { forgetDownload, setDownloadPaused } from "@ValenceClient/downloads/fetchDownloads";
+import { downloadQueries } from "@ValenceClient/query/downloadQueries";
+import { canKeepFiles } from "@ValenceClient/downloads/canKeepFiles";
+import { dropAFile } from "@ValenceClient/downloads/keepingFiles";
+import { useHeldFiles } from "@ValenceClient/downloads/useHeldFiles";
+import { describeKeeping } from "@ValenceCore/functions/describeKeeping";
+import { factsOfADownload } from "@ValenceClient/downloads/factsOfADownload";
+import { DownloadPoster } from "@ValenceScreens/components/DownloadList/components/DownloadPoster/DownloadPoster";
+import { KeepingControls } from "@ValenceScreens/components/DownloadList/components/KeepingControls/KeepingControls";
+import type { Download } from "@ValenceContracts/schemas/Download";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
 
 /**
  * Says where a prepared file has got to, in the words somebody would use about it.
@@ -41,35 +41,35 @@ import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
 const describeState = (download: Download, isKeepable: boolean): string => {
   const done = `${Math.round(download.progress * 100).toString()}%`;
 
-  if (download.state === 'failed') {
+  if (download.state === "failed") {
     return (
-      translateMessageIfAny(download.failure) ?? t('screens.downloadList.thatCouldNotBePrepared')
+      translateMessageIfAny(download.failure) ?? t("screens.downloadList.thatCouldNotBePrepared")
     );
   }
 
-  if (download.state === 'queued') {
+  if (download.state === "queued") {
     return download.progress > 0
-      ? t('screens.downloadList.waitingToCarryOnFromDone', { done })
-      : t('screens.downloadList.waitingItsTurn');
+      ? t("screens.downloadList.waitingToCarryOnFromDone", { done })
+      : t("screens.downloadList.waitingItsTurn");
   }
 
-  if (download.state === 'paused') {
-    return t('screens.downloadList.pausedAtDoneWhatIsDone', { done });
+  if (download.state === "paused") {
+    return t("screens.downloadList.pausedAtDoneWhatIsDone", { done });
   }
 
-  if (download.state === 'preparing') {
+  if (download.state === "preparing") {
     const said = [
-      t('common.percentDone', { percent: done }),
+      t("common.percentDone", { percent: done }),
       ...(download.bytesPerSecond === null ? [] : [`${formatBytes(download.bytesPerSecond)}/s`]),
       ...(download.secondsLeft === null ? [] : [describeTimeToGo(download.secondsLeft)]),
     ];
 
-    return t('screens.downloadList.preparingValue', { value: said.join(' · ') });
+    return t("screens.downloadList.preparingValue", { value: said.join(" · ") });
   }
 
   const ready = isKeepable
-    ? t('screens.downloadList.readyToKeepOnThisDevice')
-    : t('screens.downloadList.readyOnTheDeviceThatAsked');
+    ? t("screens.downloadList.readyToKeepOnThisDevice")
+    : t("screens.downloadList.readyOnTheDeviceThatAsked");
 
   return ready;
 };
@@ -82,7 +82,7 @@ const describeState = (download: Download, isKeepable: boolean): string => {
  * @returns What to write.
  */
 const describeHeld = (held: HeldFile): string =>
-  held.state === 'here' ? t('common.onThisDevice') : describeKeeping(held);
+  held.state === "here" ? t("common.onThisDevice") : describeKeeping(held);
 
 /**
  * What to say beneath a title, given that two different things may be happening to it.
@@ -156,8 +156,8 @@ const DownloadList = () => {
         <ErrorState
           size="compact"
           className="flex-1"
-          title={t('screens.downloadList.yourDownloadsCouldNotBeRead')}
-          tryAgainLabel={t('common.tryAgain')}
+          title={t("screens.downloadList.yourDownloadsCouldNotBeRead")}
+          tryAgainLabel={t("common.tryAgain")}
           tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -175,7 +175,7 @@ const DownloadList = () => {
           size="compact"
           className="flex-1"
           icon={DownloadIcon}
-          title={t('screens.downloadList.nothingPreparedYetAskForSomething')}
+          title={t("screens.downloadList.nothingPreparedYetAskForSomething")}
         />
       </Card>
     );
@@ -196,13 +196,13 @@ const DownloadList = () => {
   };
 
   const isAnyPreparing = downloads.some(
-    (download) => download.state === 'queued' || download.state === 'preparing',
+    (download) => download.state === "queued" || download.state === "preparing",
   );
 
   const deleteLabelOf = (download: Download) =>
     onThisDevice.has(download.id)
-      ? t('screens.downloadList.deleteTitleFromThisDeviceAnd', { title: download.title })
-      : t('screens.downloadList.stopKeepingTitleOnTheServer', { title: download.title });
+      ? t("screens.downloadList.deleteTitleFromThisDeviceAnd", { title: download.title })
+      : t("screens.downloadList.stopKeepingTitleOnTheServer", { title: download.title });
 
   const rowsOf = (items: Download[]) => (
     <List inset>
@@ -222,36 +222,36 @@ const DownloadList = () => {
           description={[
             ...factsOfADownload(download, onThisDevice.get(download.id) ?? null),
             describeRow(download, onThisDevice.get(download.id) ?? null, isKeepable),
-          ].join(' · ')}
+          ].join(" · ")}
         >
-          {download.state !== 'preparing' ? null : (
+          {download.state !== "preparing" ? null : (
             <Progress
               thin
               value={download.progress}
               max={1}
-              label={t('screens.downloadList.preparingTitle', { title: download.title })}
+              label={t("screens.downloadList.preparingTitle", { title: download.title })}
               className="w-28"
             />
           )}
 
-          {download.state !== 'ready' || !isKeepable ? null : (
+          {download.state !== "ready" || !isKeepable ? null : (
             <KeepingControls download={download} held={onThisDevice.get(download.id) ?? null} />
           )}
 
           <ButtonGroup label={download.title}>
-            {download.state === 'ready' || download.state === 'failed' ? null : (
+            {download.state === "ready" || download.state === "failed" ? null : (
               <Button
                 size="sm"
-                icon={download.state === 'paused' ? PlayFilledIcon : PauseFilledIcon}
+                icon={download.state === "paused" ? PlayFilledIcon : PauseFilledIcon}
                 label={
-                  download.state === 'paused'
-                    ? t('screens.downloadList.carryOnPreparingTitle', { title: download.title })
-                    : t('screens.downloadList.stopPreparingTitleForNow', {
+                  download.state === "paused"
+                    ? t("screens.downloadList.carryOnPreparingTitle", { title: download.title })
+                    : t("screens.downloadList.stopPreparingTitleForNow", {
                         title: download.title,
                       })
                 }
                 onClick={() => {
-                  void setDownloadPaused(download.id, download.state !== 'paused').then(async () =>
+                  void setDownloadPaused(download.id, download.state !== "paused").then(async () =>
                     cache.invalidateQueries({ queryKey: downloadQueries.key }),
                   );
                 }}
@@ -280,8 +280,8 @@ const DownloadList = () => {
           icon={InboxIcon}
           title={
             isKeepable
-              ? t('screens.downloadList.theServerPreparesTheseByItself2')
-              : t('screens.downloadList.theServerPreparesTheseByItself')
+              ? t("screens.downloadList.theServerPreparesTheseByItself2")
+              : t("screens.downloadList.theServerPreparesTheseByItself")
           }
         />
       ) : null}
@@ -298,8 +298,8 @@ const DownloadList = () => {
             padding="sm"
             actions={
               <span className="pe-2 text-xs text-muted tabular-nums">
-                {t('screens.downloadList.readyOfTotal', {
-                  ready: group.items.filter((one) => one.state === 'ready').length.toString(),
+                {t("screens.downloadList.readyOfTotal", {
+                  ready: group.items.filter((one) => one.state === "ready").length.toString(),
                   total: group.items.length.toString(),
                 })}
               </span>
@@ -330,13 +330,13 @@ const DownloadList = () => {
                   ...(file.seriesTitle === null ? [] : [file.seriesTitle]),
                   ...factsOfADownload(null, file),
                   describeHeld(file),
-                ].join(' · ')}
+                ].join(" · ")}
               >
                 <Button
                   variant="error"
                   size="sm"
                   icon={BinIcon}
-                  label={t('common.removeTitleFromThisDevice', { title: file.title })}
+                  label={t("common.removeTitleFromThisDevice", { title: file.title })}
                   onClick={() => {
                     setDeleting({ id: file.downloadId, title: file.title });
                   }}
@@ -350,18 +350,18 @@ const DownloadList = () => {
       <AlertDialog
         title={
           deleting === null
-            ? t('common.deleteIt')
-            : t('common.deleteTitle', { title: deleting.title })
+            ? t("common.deleteIt")
+            : t("common.deleteTitle", { title: deleting.title })
         }
         detail={
           deleting !== null && !listed.has(deleting.id)
-            ? t('screens.downloadList.itIsRemovedFromThisDeviceOnly')
+            ? t("screens.downloadList.itIsRemovedFromThisDeviceOnly")
             : deletingHere
-              ? t('screens.downloadList.itIsRemovedFromThisDevice')
-              : t('screens.downloadList.theServerStopsKeepingItsCopy')
+              ? t("screens.downloadList.itIsRemovedFromThisDevice")
+              : t("screens.downloadList.theServerStopsKeepingItsCopy")
         }
-        confirmLabel={t('common.delete')}
-        dismissLabel={t('common.cancel')}
+        confirmLabel={t("common.delete")}
+        dismissLabel={t("common.cancel")}
         destructive
         busy={isDeleting}
         open={deleting !== null}
@@ -380,6 +380,6 @@ const DownloadList = () => {
   );
 };
 
-DownloadList.displayName = 'DownloadList';
+DownloadList.displayName = "DownloadList";
 
 export { DownloadList };

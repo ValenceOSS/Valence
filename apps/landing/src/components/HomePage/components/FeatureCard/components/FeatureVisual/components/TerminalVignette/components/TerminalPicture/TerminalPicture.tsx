@@ -1,15 +1,15 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { ACTING } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/ACTING';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import { ACTING } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/ACTING";
+import { PanelCard } from "@ValenceUI/PanelCard";
 
 const LOG = [
-  { tone: 'text-success', mark: '✓', line: 'migrations applied (87)', later: false },
-  { tone: 'text-success', mark: '✓', line: 'transcoder ready · VAAPI', later: false },
-  { tone: 'text-success', mark: '✓', line: 'library mounted read only at /media', later: false },
-  { tone: 'text-text-muted', mark: '…', line: 'scanning 1,204 titles', later: false },
-  { tone: 'text-success', mark: '✓', line: 'scan finished in 38 s', later: true },
-  { tone: 'text-accent', mark: '→', line: 'Ready on http://localhost:8420', later: true },
+  { tone: "text-success", mark: "✓", line: "migrations applied (87)", later: false },
+  { tone: "text-success", mark: "✓", line: "transcoder ready · VAAPI", later: false },
+  { tone: "text-success", mark: "✓", line: "library mounted read only at /media", later: false },
+  { tone: "text-text-muted", mark: "…", line: "scanning 1,204 titles", later: false },
+  { tone: "text-success", mark: "✓", line: "scan finished in 38 s", later: true },
+  { tone: "text-accent", mark: "→", line: "Ready on http://localhost:8420", later: true },
 ] as const;
 
 const FIRST_LATER = LOG.findIndex((entry) => entry.later);
@@ -33,14 +33,14 @@ const TerminalPicture = () => {
             <span
               key={entry.line}
               className={cn(
-                'grid',
+                "grid",
                 entry.later
                   ? cn(
-                      'grid-rows-[0fr] opacity-0',
+                      "grid-rows-[0fr] opacity-0",
                       ACTING,
-                      'acted:grid-rows-[1fr] acted:opacity-100',
+                      "acted:grid-rows-[1fr] acted:opacity-100",
                     )
-                  : 'grid-rows-[1fr]',
+                  : "grid-rows-[1fr]",
               )}
               style={{
                 transitionDelay: `${(entry.later ? (at - FIRST_LATER + 1) * 350 : 0).toString()}ms`,
@@ -54,7 +54,7 @@ const TerminalPicture = () => {
         </span>
 
         <span className="text-text-muted">
-          ${' '}
+          ${" "}
           <motion.span
             className="inline-block h-4 w-2 translate-y-0.5 bg-text"
             {...(prefersReducedMotion === true
@@ -70,6 +70,6 @@ const TerminalPicture = () => {
   );
 };
 
-TerminalPicture.displayName = 'TerminalPicture';
+TerminalPicture.displayName = "TerminalPicture";
 
 export { TerminalPicture };

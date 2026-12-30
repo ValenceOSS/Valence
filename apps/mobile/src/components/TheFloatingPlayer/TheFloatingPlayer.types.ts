@@ -1,5 +1,5 @@
-import type { Heard } from '@ValenceClient/books/heardLast';
-import type { ABesideTheTabs } from '@ValenceMobile/components/TheTabs/besideTheTabs.types';
+import type { Heard } from "@ValenceClient/books/heardLast";
+import type { ABesideTheTabs } from "@ValenceMobile/components/TheTabs/besideTheTabs.types";
 
 type TheFloatingPlayerProps = {
   isShown: boolean;

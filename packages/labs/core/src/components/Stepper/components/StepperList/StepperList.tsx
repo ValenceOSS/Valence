@@ -1,7 +1,7 @@
-import { Check } from '@keyline-icons/react';
-import { useRef } from 'react';
-import { useGlide } from '@ValenceLabs/core/components/Sidebar/useGlide';
-import type { StepperStep } from '@ValenceLabs/core/components/Stepper/Stepper.types';
+import { Check } from "@keyline-icons/react";
+import { useRef } from "react";
+import { useGlide } from "@ValenceLabs/core/components/Sidebar/useGlide";
+import type { StepperStep } from "@ValenceLabs/core/components/Stepper/Stepper.types";
 
 /** The full stepper: every step in order, numbered until it's done and ticked after, with a wash that glides to the current one. */
 const StepperList = ({
@@ -30,7 +30,7 @@ const StepperList = ({
             style={{ animationDelay: `${i * 40}ms` }}
             data-done={done || undefined}
             data-current={current || undefined}
-            aria-current={current ? 'step' : undefined}
+            aria-current={current ? "step" : undefined}
           >
             {current ? (
               <span
@@ -74,6 +74,6 @@ const StepperList = ({
     </ol>
   );
 };
-StepperList.displayName = 'StepperList';
+StepperList.displayName = "StepperList";
 
 export { StepperList };

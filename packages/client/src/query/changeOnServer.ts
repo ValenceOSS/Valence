@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const ErrorBodySchema = z.object({ error: z.string() });
 
@@ -18,19 +18,19 @@ const ErrorBodySchema = z.object({ error: z.string() });
 const changeOnServer = async (
   path: string,
   init: {
-    method: 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+    method: "POST" | "PUT" | "PATCH" | "DELETE";
     json?: JsonValue;
     headers?: Record<string, string>;
   },
   fallback: string,
 ): Promise<JsonValue> => {
   const headers = {
-    ...(init.json === undefined ? {} : { 'content-type': 'application/json' }),
+    ...(init.json === undefined ? {} : { "content-type": "application/json" }),
     ...init.headers,
   };
   const response = await fetch(path, {
     method: init.method,
-    credentials: 'same-origin',
+    credentials: "same-origin",
     ...(Object.keys(headers).length === 0 ? {} : { headers }),
     ...(init.json === undefined ? {} : { body: JSON.stringify(init.json) }),
   });

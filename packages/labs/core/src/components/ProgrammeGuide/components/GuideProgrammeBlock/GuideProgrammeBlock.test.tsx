@@ -1,11 +1,11 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
-import { GuideProgrammeBlock } from './GuideProgrammeBlock';
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { GuideProgrammeBlock } from "./GuideProgrammeBlock";
 
-const PROGRAMME = { id: 'a', channelId: 'one', title: 'Gotham Nights', startsAt: 0, endsAt: 1000 };
+const PROGRAMME = { id: "a", channelId: "one", title: "Gotham Nights", startsAt: 0, endsAt: 1000 };
 
-describe('GuideProgrammeBlock', () => {
-  it('shows its line above the title, and is pressed to watch', () => {
+describe("GuideProgrammeBlock", () => {
+  it("shows its line above the title, and is pressed to watch", () => {
     const onPress = vi.fn();
 
     render(
@@ -21,13 +21,13 @@ describe('GuideProgrammeBlock', () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Gotham Nights, 19:30 – 20:30' }));
+    fireEvent.click(screen.getByRole("button", { name: "Gotham Nights, 19:30 – 20:30" }));
 
     expect(onPress).toHaveBeenCalled();
-    expect(screen.getByText('19:30 – 20:30')).toBeInTheDocument();
+    expect(screen.getByText("19:30 – 20:30")).toBeInTheDocument();
   });
 
-  it('fills the one playing', () => {
+  it("fills the one playing", () => {
     const { container } = render(
       <GuideProgrammeBlock
         programme={PROGRAMME}
@@ -41,10 +41,10 @@ describe('GuideProgrammeBlock', () => {
       />,
     );
 
-    expect(container.firstElementChild).toHaveAttribute('data-playing', '');
+    expect(container.firstElementChild).toHaveAttribute("data-playing", "");
   });
 
-  it('leaves out the line above when there is nothing to say', () => {
+  it("leaves out the line above when there is nothing to say", () => {
     render(
       <GuideProgrammeBlock
         programme={null}
@@ -58,10 +58,10 @@ describe('GuideProgrammeBlock', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: 'Live · no guide' })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Live · no guide" })).toBeInTheDocument();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(GuideProgrammeBlock.displayName).toBe('GuideProgrammeBlock');
+  it("sets a display name so devtools can identify it", () => {
+    expect(GuideProgrammeBlock.displayName).toBe("GuideProgrammeBlock");
   });
 });

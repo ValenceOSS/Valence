@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 /** A small line at the foot of a chart's tip, for what a reading is drawn against. */
 const ChartTipNote = ({ children }: { children: ReactNode }) => (
@@ -6,6 +6,6 @@ const ChartTipNote = ({ children }: { children: ReactNode }) => (
     {children}
   </div>
 );
-ChartTipNote.displayName = 'ChartTipNote';
+ChartTipNote.displayName = "ChartTipNote";
 
 export { ChartTipNote };

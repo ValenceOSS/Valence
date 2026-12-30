@@ -1,7 +1,7 @@
-import { memo } from 'react';
-import { PixelRatio, StyleSheet, View } from 'react-native';
-import { encode } from 'uqr';
-import type { QrCodeProps } from './QrCode.types';
+import { memo } from "react";
+import { PixelRatio, StyleSheet, View } from "react-native";
+import { encode } from "uqr";
+import type { QrCodeProps } from "./QrCode.types";
 
 const QUIET_MODULES = 2;
 
@@ -20,7 +20,7 @@ const QUIET_MODULES = 2;
  * @param label - What it is, for VoiceOver.
  */
 const QrCodeSquares = ({ value, size, label }: QrCodeProps) => {
-  const { data } = encode(value, { ecc: 'M', border: QUIET_MODULES });
+  const { data } = encode(value, { ecc: "M", border: QUIET_MODULES });
   const across = data.length || 1;
   const module = Math.floor(PixelRatio.getPixelSizeForLayoutSize(size) / across) / PixelRatio.get();
 
@@ -35,7 +35,7 @@ const QrCodeSquares = ({ value, size, label }: QrCodeProps) => {
           {row.map((isDark, x) => (
             <View
               key={x}
-              style={{ width: module, height: module, backgroundColor: isDark ? '#000' : '#fff' }}
+              style={{ width: module, height: module, backgroundColor: isDark ? "#000" : "#fff" }}
             />
           ))}
         </View>
@@ -46,11 +46,11 @@ const QrCodeSquares = ({ value, size, label }: QrCodeProps) => {
 
 const QrCode = memo(QrCodeSquares);
 
-QrCode.displayName = 'QrCode';
+QrCode.displayName = "QrCode";
 
 const styles = StyleSheet.create({
-  field: { backgroundColor: '#fff', borderRadius: 16, overflow: 'hidden' },
-  row: { flexDirection: 'row' },
+  field: { backgroundColor: "#fff", borderRadius: 16, overflow: "hidden" },
+  row: { flexDirection: "row" },
 });
 
 export { QrCode };

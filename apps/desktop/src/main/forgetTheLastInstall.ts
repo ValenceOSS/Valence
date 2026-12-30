@@ -1,10 +1,10 @@
-import type { EventEmitter } from 'node:events';
+import type { EventEmitter } from "node:events";
 
-type Listener = ReturnType<EventEmitter['listeners']>[number];
+type Listener = ReturnType<EventEmitter["listeners"]>[number];
 
 type SystemUpdater = {
-  listeners(event: 'update-downloaded'): Listener[];
-  removeListener(event: 'update-downloaded', listener: Listener): void;
+  listeners(event: "update-downloaded"): Listener[];
+  removeListener(event: "update-downloaded", listener: Listener): void;
 };
 
 /**
@@ -18,12 +18,12 @@ type SystemUpdater = {
  * @returns The way to clear what the last attempt added.
  */
 const forgetTheLastInstall = (updater: SystemUpdater): (() => void) => {
-  const kept = new Set(updater.listeners('update-downloaded'));
+  const kept = new Set(updater.listeners("update-downloaded"));
 
   return () => {
-    for (const listener of updater.listeners('update-downloaded')) {
+    for (const listener of updater.listeners("update-downloaded")) {
       if (!kept.has(listener)) {
-        updater.removeListener('update-downloaded', listener);
+        updater.removeListener("update-downloaded", listener);
       }
     }
   };

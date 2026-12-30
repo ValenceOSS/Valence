@@ -1,15 +1,15 @@
-import { describe, expect, it } from 'vitest';
-import { createMemoryRecordStore } from '@ValenceRequests/stores/createMemoryRecordStore';
-import { aMediaRequest } from '@ValenceRequests/testing/aMediaRequest';
-import { aSentDownload } from '@ValenceRequests/testing/aSentDownload';
-import { createRequestNow } from './createRequestNow';
-import type { QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { SentDownloadRecord } from '@ValenceRequests/downloads/SentDownloadRecord';
+import { describe, expect, it } from "vitest";
+import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRecordStore";
+import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
+import { aSentDownload } from "@ValenceRequests/testing/aSentDownload";
+import { createRequestNow } from "./createRequestNow";
+import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { SentDownloadRecord } from "@ValenceRequests/downloads/SentDownloadRecord";
 
 const SEARCHING = {
-  startedAt: '2026-09-19T00:00:00.000Z',
-  indexers: [{ name: 'TorrentGalaxy', state: 'asking' as const, found: 0 }],
+  startedAt: "2026-09-19T00:00:00.000Z",
+  indexers: [{ name: "TorrentGalaxy", state: "asking" as const, found: 0 }],
 };
 
 /**
@@ -31,7 +31,7 @@ const theNow = async (
 
   const shown = sent.map((download): QueuedDownload => ({
     ...download,
-    clientName: 'qBittorrent',
+    clientName: "qBittorrent",
     phase: null,
     sharerQueue: null,
     canPause: true,
@@ -52,32 +52,32 @@ const theNow = async (
   });
 };
 
-describe('createRequestNow', () => {
-  it('says which indexers a request is searching while it searches', async () => {
+describe("createRequestNow", () => {
+  it("says which indexers a request is searching while it searches", async () => {
     const request = aMediaRequest({ searching: SEARCHING });
     const now = await theNow(request, [aSentDownload({ requestId: request.id })]);
 
-    expect(await now(request.id)).toStrictEqual({ stage: 'search', ...SEARCHING });
+    expect(await now(request.id)).toStrictEqual({ stage: "search", ...SEARCHING });
   });
 
-  it('says how its newest download is going, speed and time left included', async () => {
+  it("says how its newest download is going, speed and time left included", async () => {
     const request = aMediaRequest();
     const now = await theNow(request, [
-      aSentDownload({ requestId: request.id, state: 'done' }),
+      aSentDownload({ requestId: request.id, state: "done" }),
       aSentDownload({
-        id: '3f2504e0-4f89-41d3-9a0c-0305e82c3302',
+        id: "3f2504e0-4f89-41d3-9a0c-0305e82c3302",
         requestId: request.id,
-        sentAt: '2026-09-20T00:00:00.000Z',
-        title: 'Dune.2021.2160p',
+        sentAt: "2026-09-20T00:00:00.000Z",
+        title: "Dune.2021.2160p",
       }),
     ]);
 
     expect(await now(request.id)).toStrictEqual({
-      stage: 'download',
-      title: 'Dune.2021.2160p',
-      clientName: 'qBittorrent',
-      downloadId: '3f2504e0-4f89-41d3-9a0c-0305e82c3302',
-      state: 'downloading',
+      stage: "download",
+      title: "Dune.2021.2160p",
+      clientName: "qBittorrent",
+      downloadId: "3f2504e0-4f89-41d3-9a0c-0305e82c3302",
+      state: "downloading",
       progress: 0.5,
       sizeBytes: 1000,
       doneBytes: 500,
@@ -86,26 +86,26 @@ describe('createRequestNow', () => {
     });
   });
 
-  it('says it is filing a download that is being processed', async () => {
+  it("says it is filing a download that is being processed", async () => {
     const request = aMediaRequest();
     const now = await theNow(request, [
-      aSentDownload({ requestId: request.id, state: 'processing' }),
+      aSentDownload({ requestId: request.id, state: "processing" }),
     ]);
 
-    expect(await now(request.id)).toStrictEqual({ stage: 'import', title: 'Dune' });
+    expect(await now(request.id)).toStrictEqual({ stage: "import", title: "Dune" });
   });
 
-  it('says nothing when the request is doing nothing, or is not there', async () => {
+  it("says nothing when the request is doing nothing, or is not there", async () => {
     const request = aMediaRequest();
     const now = await theNow(request, [
-      aSentDownload({ requestId: request.id, state: 'done' }),
+      aSentDownload({ requestId: request.id, state: "done" }),
       aSentDownload({
-        id: '3f2504e0-4f89-41d3-9a0c-0305e82c3303',
-        sentAt: '2026-09-21T00:00:00.000Z',
+        id: "3f2504e0-4f89-41d3-9a0c-0305e82c3303",
+        sentAt: "2026-09-21T00:00:00.000Z",
       }),
     ]);
 
     expect(await now(request.id)).toBeNull();
-    expect(await now('missing')).toBeNull();
+    expect(await now("missing")).toBeNull();
   });
 });

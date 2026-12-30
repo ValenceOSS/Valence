@@ -6,7 +6,7 @@ type TextFieldProps = {
   isSecret?: boolean;
   placeholder?: string;
   hasPreferredFocus?: boolean;
-  keyboardType?: 'default' | 'number-pad' | 'url';
+  keyboardType?: "default" | "number-pad" | "url";
 };
 
 export type { TextFieldProps };

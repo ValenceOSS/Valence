@@ -1,4 +1,4 @@
-import type { ListeningFiles } from '@ValenceClient/platform/Platform.types';
+import type { ListeningFiles } from "@ValenceClient/platform/Platform.types";
 
 /**
  * What a client that cannot keep a file answers when asked to keep music or an audiobook.
@@ -10,7 +10,7 @@ const noListeningFilesAreKept = (): ListeningFiles => ({
   stop: () => Promise.resolve(),
   drop: () => Promise.resolve(),
   has: () => Promise.resolve(false),
-  addressOf: () => '',
+  addressOf: () => "",
   canPlay: () => false,
 });
 

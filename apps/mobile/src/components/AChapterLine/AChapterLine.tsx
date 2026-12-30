@@ -1,22 +1,22 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { asAClock } from '@ValenceMobile/components/Watching/asAClock';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AChapterLineProps } from './AChapterLine.types';
+import { StyleSheet, Text, View } from "react-native";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { asAClock } from "@ValenceMobile/components/Watching/asAClock";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AChapterLineProps } from "./AChapterLine.types";
 
 const HEARD_DIMS_TO = 0.45;
 
 const styles = StyleSheet.create({
-  bar: { borderRadius: 2, height: 3, overflow: 'hidden' },
-  filled: { height: '100%' },
-  number: { fontFamily: FONTS.sans.medium, fontSize: 15, fontVariant: ['tabular-nums'], width: 28 },
+  bar: { borderRadius: 2, height: 3, overflow: "hidden" },
+  filled: { height: "100%" },
+  number: { fontFamily: FONTS.sans.medium, fontSize: 15, fontVariant: ["tabular-nums"], width: 28 },
   row: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 14,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 12,
     paddingHorizontal: 14,
     paddingVertical: 14,
@@ -85,6 +85,6 @@ const AChapterLine = ({
   );
 };
 
-AChapterLine.displayName = 'AChapterLine';
+AChapterLine.displayName = "AChapterLine";
 
 export { AChapterLine };

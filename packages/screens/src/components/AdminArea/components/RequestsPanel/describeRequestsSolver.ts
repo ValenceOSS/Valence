@@ -1,10 +1,10 @@
-import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { t } from '@ValenceI18n/t';
-import { docsFor } from '@ValenceCore/functions/docsFor';
-import { saidWhen } from '@ValenceClient/format/saidWhen';
-import type { RequestsOverview } from '@ValenceContracts/schemas/Requests';
-import type { RequestsHealth } from './RequestsHealth.types';
+import { translateMessageIfAny } from "@ValenceI18n/translateMessageIfAny";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { docsFor } from "@ValenceCore/functions/docsFor";
+import { saidWhen } from "@ValenceClient/format/saidWhen";
+import type { RequestsOverview } from "@ValenceContracts/schemas/Requests";
+import type { RequestsHealth } from "./RequestsHealth.types";
 
 const LATELY_MS = 60 * 60 * 1000;
 
@@ -25,20 +25,20 @@ const describeRequestsSolver = (overview: RequestsOverview): RequestsHealth => {
 
   if (solver === null) {
     return {
-      label: t('common.notChecked'),
-      tone: 'quiet',
-      detail: '',
+      label: t("common.notChecked"),
+      tone: "quiet",
+      detail: "",
     };
   }
 
   if (solver.startProblem !== null) {
     return {
-      label: t('screens.requestsPanel.describeRequestsSolver.cantStart'),
-      tone: 'error',
-      detail: t('screens.requestsPanel.describeRequestsSolver.itWouldNotStartStartProblem', {
+      label: t("screens.requestsPanel.describeRequestsSolver.cantStart"),
+      tone: "error",
+      detail: t("screens.requestsPanel.describeRequestsSolver.itWouldNotStartStartProblem", {
         startProblem: translateMessage(solver.startProblem),
       }),
-      help: docsFor('CloudflareCheckFailed'),
+      help: docsFor("CloudflareCheckFailed"),
     };
   }
 
@@ -47,37 +47,37 @@ const describeRequestsSolver = (overview: RequestsOverview): RequestsHealth => {
       solver.lastPassedAt !== null &&
       Date.parse(solver.lastFailedAt) - Date.parse(solver.lastPassedAt) <= LATELY_MS;
     const failedWhen = saidWhen(solver.lastFailedAt);
-    const problem = translateMessageIfAny(solver.problem) ?? t('common.noReasonGiven');
+    const problem = translateMessageIfAny(solver.problem) ?? t("common.noReasonGiven");
     const site = solver.lastFailedSite ?? null;
 
     return {
       ...(isAnyThrough
-        ? { label: t('common.online'), tone: 'success' }
+        ? { label: t("common.online"), tone: "success" }
         : {
-            label: t('screens.requestsPanel.describeRequestsSolver.noSitesGettingThrough'),
-            tone: 'warning',
+            label: t("screens.requestsPanel.describeRequestsSolver.noSitesGettingThrough"),
+            tone: "warning",
           }),
       detail:
         failedWhen === null
-          ? t('screens.requestsPanel.describeRequestsSolver.failedProblem', { problem })
+          ? t("screens.requestsPanel.describeRequestsSolver.failedProblem", { problem })
           : site === null
-            ? t('screens.requestsPanel.describeRequestsSolver.lastFailedWhenProblem', {
+            ? t("screens.requestsPanel.describeRequestsSolver.lastFailedWhenProblem", {
                 when: failedWhen,
                 problem,
               })
-            : t('screens.requestsPanel.describeRequestsSolver.siteLastFailedWhenProblem', {
+            : t("screens.requestsPanel.describeRequestsSolver.siteLastFailedWhenProblem", {
                 site,
                 when: failedWhen,
                 problem,
               }),
-      help: docsFor('CloudflareCheckFailed'),
+      help: docsFor("CloudflareCheckFailed"),
     };
   }
 
   return {
-    label: t('common.online'),
-    tone: 'success',
-    detail: '',
+    label: t("common.online"),
+    tone: "success",
+    detail: "",
   };
 };
 

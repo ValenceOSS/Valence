@@ -1,4 +1,4 @@
-type StyledNameEffect = 'none' | 'glow' | 'shadow' | 'outline';
+type StyledNameEffect = "none" | "glow" | "shadow" | "outline";
 
 type StyledNameProps = {
   children: string;

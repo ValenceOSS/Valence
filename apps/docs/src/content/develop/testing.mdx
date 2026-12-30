@@ -73,18 +73,18 @@ The server excludes `src/db/postgres/Schema.ts` and `src/jobs/createInertJobQueu
 Component tests render with Testing Library and query the way a person would.
 
 ```tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { Button } from './Button';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { Button } from "./Button";
 
-describe('Button', () => {
-  it('calls onClick when pressed', async () => {
+describe("Button", () => {
+  it("calls onClick when pressed", async () => {
     const onClick = vi.fn();
     const user = userEvent.setup();
     render(<Button onClick={onClick}>Play</Button>);
 
-    await user.click(screen.getByRole('button', { name: 'Play' }));
+    await user.click(screen.getByRole("button", { name: "Play" }));
 
     expect(onClick).toHaveBeenCalledOnce();
   });
@@ -118,19 +118,19 @@ Test the client without a socket. `createRealtimeClient` takes its `connect`, `s
 The server is built for tests. `createApp` takes every service as an argument, and each service has an in-memory twin named `createMemory...` beside its real, database backed one. A test builds an application over memory services and drives it with `app.request`, so it runs the real routes, validation, session gate and permission checks with no Postgres.
 
 ```ts
-import { describe, expect, it } from 'vitest';
-import { createApp } from './App';
-import { createMemoryAuth } from './auth/createMemoryAuth';
-import { createMemoryLibraryService } from '@ValenceServer/library/createMemoryLibraryService';
-import { createMemoryWatchProgressService } from '@ValenceServer/progress/createMemoryWatchProgressService';
-import { createMemoryFavouriteService } from '@ValenceServer/favourites/createMemoryFavouriteService';
-import { createMemoryRatingService } from '@ValenceServer/ratings/createMemoryRatingService';
-import { createMemorySegmentService } from '@ValenceServer/segments/createMemorySegmentService';
-import { createMemorySubtitleService } from '@ValenceServer/subtitles/createMemorySubtitleService';
-import { createMemoryPlaybackService } from '@ValenceServer/playback/createMemoryPlaybackService';
+import { describe, expect, it } from "vitest";
+import { createApp } from "./App";
+import { createMemoryAuth } from "./auth/createMemoryAuth";
+import { createMemoryLibraryService } from "@ValenceServer/library/createMemoryLibraryService";
+import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
+import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
+import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
+import { createMemorySegmentService } from "@ValenceServer/segments/createMemorySegmentService";
+import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
+import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
 
-describe('createApp', () => {
-  it('reports ok when the media service answers', async () => {
+describe("createApp", () => {
+  it("reports ok when the media service answers", async () => {
     const { auth, settings } = createMemoryAuth();
     const app = createApp({
       auth,
@@ -147,9 +147,9 @@ describe('createApp', () => {
       isTranscoderReachable: () => Promise.resolve(true),
     });
 
-    const response = await app.request('/api/health');
+    const response = await app.request("/api/health");
 
-    expect(await response.json()).toMatchObject({ status: 'ok', transcoderReachable: true });
+    expect(await response.json()).toMatchObject({ status: "ok", transcoderReachable: true });
   });
 });
 ```
@@ -165,18 +165,18 @@ The same construction writes the API document. `writeOpenApiDocument.ts` builds 
 Some faults are in the text of a query rather than in anything the database does with it. For those, build the query and read its SQL with Drizzle's `toSQL()`, which never touches the connection. A `pg` pool only connects at its first query, so pointing one at an unreachable address is safe.
 
 ```ts
-import { eq } from 'drizzle-orm';
-import { describe, expect, it } from 'vitest';
-import { createDatabase } from '#dialect/createDatabase';
-import { share } from '#dialect/Schema';
+import { eq } from "drizzle-orm";
+import { describe, expect, it } from "vitest";
+import { createDatabase } from "#dialect/createDatabase";
+import { share } from "#dialect/Schema";
 
-const NOWHERE = 'postgres://nobody@localhost:1/none';
+const NOWHERE = "postgres://nobody@localhost:1/none";
 
-describe('the share listing', () => {
-  it('asks for the share by id', () => {
+describe("the share listing", () => {
+  it("asks for the share by id", () => {
     const { db } = createDatabase(NOWHERE);
 
-    const asked = db.select().from(share).where(eq(share.createdBy, 'ada')).toSQL().sql;
+    const asked = db.select().from(share).where(eq(share.createdBy, "ada")).toSQL().sql;
 
     expect(asked).toContain('"share"."createdBy"');
   });

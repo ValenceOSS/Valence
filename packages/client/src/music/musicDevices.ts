@@ -1,11 +1,11 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { MusicDeviceListSchema } from '@ValenceContracts/schemas/MusicRemote';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { MusicDeviceListSchema } from "@ValenceContracts/schemas/MusicRemote";
 import type {
   MusicCommand,
   MusicDevice,
   MusicNowPlaying,
-} from '@ValenceContracts/schemas/MusicRemote';
+} from "@ValenceContracts/schemas/MusicRemote";
 
 /**
  * Reads every open copy of Valence this profile has, and what each is playing.
@@ -18,7 +18,7 @@ import type {
  * @returns The devices.
  */
 const fetchMusicDevices = async (now: () => number = Date.now): Promise<MusicDevice[]> => {
-  const { devices } = await readFromServer('/api/music/devices', MusicDeviceListSchema);
+  const { devices } = await readFromServer("/api/music/devices", MusicDeviceListSchema);
   const heard = now();
 
   return devices.map((device) =>
@@ -35,10 +35,10 @@ const fetchMusicDevices = async (now: () => number = Date.now): Promise<MusicDev
  * @returns Whether it was heard.
  */
 const reportNowPlaying = async (nowPlaying: MusicNowPlaying | null): Promise<boolean> => {
-  const response = await fetch('/api/music/devices/now-playing', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/music/devices/now-playing", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ clientId: platformInUse().thisClientId(), nowPlaying }),
   }).catch(() => null);
 
@@ -54,9 +54,9 @@ const reportNowPlaying = async (nowPlaying: MusicNowPlaying | null): Promise<boo
  */
 const sendMusicCommand = async (clientId: string, command: MusicCommand): Promise<boolean> => {
   const response = await fetch(`/api/music/devices/${encodeURIComponent(clientId)}/command`, {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ fromClientId: platformInUse().thisClientId(), command }),
   }).catch(() => null);
 

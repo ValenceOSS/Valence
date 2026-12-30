@@ -1,45 +1,45 @@
-import { RESOLUTIONS } from '@ValenceContracts/schemas/ParsedRelease';
+import { RESOLUTIONS } from "@ValenceContracts/schemas/ParsedRelease";
 import type {
   AudioCodec,
   ParsedRelease,
   Resolution,
   VideoCodec,
-} from '@ValenceContracts/schemas/ParsedRelease';
-import type { ProbedMedia } from '@ValenceRequests/media/ProbedMedia';
+} from "@ValenceContracts/schemas/ParsedRelease";
+import type { ProbedMedia } from "@ValenceRequests/media/ProbedMedia";
 
 const VIDEO_CODECS: Readonly<Record<string, VideoCodec>> = {
-  h264: 'h264',
-  avc: 'h264',
-  hevc: 'h265',
-  h265: 'h265',
-  vvc: 'h266',
-  h266: 'h266',
-  av1: 'av1',
-  mpeg4: 'xvid',
-  msmpeg4v3: 'xvid',
-  mpeg2video: 'mpeg2',
+  h264: "h264",
+  avc: "h264",
+  hevc: "h265",
+  h265: "h265",
+  vvc: "h266",
+  h266: "h266",
+  av1: "av1",
+  mpeg4: "xvid",
+  msmpeg4v3: "xvid",
+  mpeg2video: "mpeg2",
 };
 
 const LAYOUTS: Readonly<Record<number, string>> = {
-  1: '1.0',
-  2: '2.0',
-  3: '2.1',
-  6: '5.1',
-  7: '6.1',
-  8: '7.1',
+  1: "1.0",
+  2: "2.0",
+  3: "2.1",
+  6: "5.1",
+  7: "6.1",
+  8: "7.1",
 };
 
 const AUDIO_CODECS: Readonly<Record<string, AudioCodec>> = {
-  truehd: 'truehd',
-  dts: 'dts',
-  eac3: 'eac3',
-  ac3: 'ac3',
-  flac: 'flac',
-  aac: 'aac',
-  opus: 'opus',
-  mp3: 'mp3',
-  pcm_s16le: 'pcm',
-  pcm_s24le: 'pcm',
+  truehd: "truehd",
+  dts: "dts",
+  eac3: "eac3",
+  ac3: "ac3",
+  flac: "flac",
+  aac: "aac",
+  opus: "opus",
+  mp3: "mp3",
+  pcm_s16le: "pcm",
+  pcm_s24le: "pcm",
 };
 
 /**
@@ -81,14 +81,14 @@ const resolutionOf = (width: number, height: number): Resolution | null => {
  */
 const dtsOf = (profile: string | null | undefined): AudioCodec => {
   if (profile === null || profile === undefined) {
-    return 'dts';
+    return "dts";
   }
 
   if (/\bX\b/i.test(profile)) {
-    return 'dtsx';
+    return "dtsx";
   }
 
-  return /\bMA\b/i.test(profile) ? 'dtsHdMa' : 'dts';
+  return /\bMA\b/i.test(profile) ? "dtsHdMa" : "dts";
 };
 
 /**
@@ -104,7 +104,7 @@ const dtsOf = (profile: string | null | undefined): AudioCodec => {
  */
 const qualityFromProbe = (
   probed: ProbedMedia,
-): Partial<Pick<ParsedRelease, 'resolution' | 'codec' | 'audio' | 'audioChannels'>> => {
+): Partial<Pick<ParsedRelease, "resolution" | "codec" | "audio" | "audioChannels">> => {
   const video = probed.video ?? null;
   const track = probed.audioStreams[0] ?? null;
   const codec = video === null ? undefined : VIDEO_CODECS[video.codec.toLowerCase()];
@@ -114,8 +114,8 @@ const qualityFromProbe = (
     track === null || named === undefined
       ? []
       : [
-          ...(named === 'dts' ? [dtsOf(track.profile)] : [named]),
-          ...(/atmos/i.test(track.profile ?? '') ? (['atmos'] as const) : []),
+          ...(named === "dts" ? [dtsOf(track.profile)] : [named]),
+          ...(/atmos/i.test(track.profile ?? "") ? (["atmos"] as const) : []),
         ];
 
   return {

@@ -1,19 +1,19 @@
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
-import { FromClientSchema } from '@ValenceContracts/schemas/Realtime';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { FromClient, FromServer } from '@ValenceContracts/schemas/Realtime';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { handlePartyMessage, tellEveryone } from '@ValenceServer/parties/handlePartyMessage';
-import type { RealtimeRegistry } from './createRealtimeRegistry';
-import type { PartyBinding } from '@ValenceServer/parties/handlePartyMessage';
-import type { PresenceControlEvent } from '@ValenceServer/presence/PresenceService';
-import type { LinkPerson } from '@ValenceServer/linking/LinkPerson';
-import { t } from '@ValenceI18n/t';
-import type { DeviceIdentity } from '@ValenceContracts/schemas/DeviceIdentity';
-import { identifyDevice } from '@ValenceCore/functions/identifyDevice';
-import { nameTheClient } from '@ValenceCore/functions/nameTheClient';
-import { nameTheDevice } from '@ValenceCore/functions/nameTheDevice';
-import type { SeenDevice } from '@ValenceServer/devices/DeviceNotes';
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
+import { FromClientSchema } from "@ValenceContracts/schemas/Realtime";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { FromClient, FromServer } from "@ValenceContracts/schemas/Realtime";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import { handlePartyMessage, tellEveryone } from "@ValenceServer/parties/handlePartyMessage";
+import type { RealtimeRegistry } from "./createRealtimeRegistry";
+import type { PartyBinding } from "@ValenceServer/parties/handlePartyMessage";
+import type { PresenceControlEvent } from "@ValenceServer/presence/PresenceService";
+import type { LinkPerson } from "@ValenceServer/linking/LinkPerson";
+import { t } from "@ValenceI18n/t";
+import type { DeviceIdentity } from "@ValenceContracts/schemas/DeviceIdentity";
+import { identifyDevice } from "@ValenceCore/functions/identifyDevice";
+import { nameTheClient } from "@ValenceCore/functions/nameTheClient";
+import { nameTheDevice } from "@ValenceCore/functions/nameTheDevice";
+import type { SeenDevice } from "@ValenceServer/devices/DeviceNotes";
 
 type RealtimeSocket = {
   send: (raw: string) => void;
@@ -91,19 +91,19 @@ type RealtimeHandler = {
 };
 
 const asPayload = (event: PresenceControl): JsonValue => {
-  if (event.kind === 'resumed') {
-    return { kind: 'resumed' };
+  if (event.kind === "resumed") {
+    return { kind: "resumed" };
   }
 
-  if (event.kind === 'message') {
-    return { kind: 'message', text: event.text };
+  if (event.kind === "message") {
+    return { kind: "message", text: event.text };
   }
 
-  if (event.kind === 'book') {
-    return { kind: 'book', command: event.command };
+  if (event.kind === "book") {
+    return { kind: "book", command: event.command };
   }
 
-  if (event.kind === 'music' || event.kind === 'video') {
+  if (event.kind === "music" || event.kind === "video") {
     return {
       kind: event.kind,
       command: event.command,
@@ -115,7 +115,7 @@ const asPayload = (event: PresenceControl): JsonValue => {
   return { kind: event.kind, reason: event.reason };
 };
 
-const UNNAMED = t('common.somebody');
+const UNNAMED = t("common.somebody");
 
 const readMessage = (raw: string) => {
   try {
@@ -189,7 +189,7 @@ const createRealtimeHandler = ({
       deliver: write,
     });
 
-    write({ kind: 'welcome', connectionId: id, topics: [] });
+    write({ kind: "welcome", connectionId: id, topics: [] });
 
     let lastHeardAtMs = now();
 
@@ -205,26 +205,26 @@ const createRealtimeHandler = ({
           return;
         }
 
-        if (read.data.kind === 'subscribe') {
+        if (read.data.kind === "subscribe") {
           await registry.subscribe(id, read.data.topics);
 
           return;
         }
 
-        if (read.data.kind === 'unsubscribe') {
+        if (read.data.kind === "unsubscribe") {
           registry.unsubscribe(id, read.data.topics);
 
           return;
         }
 
-        if (read.data.kind === 'clockAsk') {
-          write({ kind: 'clockTell', sentAtMs: read.data.sentAtMs, serverAtMs: now() });
+        if (read.data.kind === "clockAsk") {
+          write({ kind: "clockTell", sentAtMs: read.data.sentAtMs, serverAtMs: now() });
 
           return;
         }
 
-        if (read.data.kind.startsWith('party')) {
-          if (read.data.kind !== 'partyLeave' && !(await registry.holds(id, 'sharing.party'))) {
+        if (read.data.kind.startsWith("party")) {
+          if (read.data.kind !== "partyLeave" && !(await registry.holds(id, "sharing.party"))) {
             return;
           }
 
@@ -259,7 +259,7 @@ const createRealtimeHandler = ({
           return;
         }
 
-        if (read.data.kind !== 'identify') {
+        if (read.data.kind !== "identify") {
           return;
         }
 
@@ -290,7 +290,7 @@ const createRealtimeHandler = ({
         };
         const saidNothing = Object.keys(hints).length === 0;
         const described = identifyDevice({ ...asked, hints });
-        const isAnOlderApp = clientKind === 'phone' || clientKind === 'tv';
+        const isAnOlderApp = clientKind === "phone" || clientKind === "tv";
         const isOlderAndUnnamed =
           saidNothing &&
           deviceLabel !== undefined &&
@@ -336,8 +336,8 @@ const createRealtimeHandler = ({
           userAgent: who.userAgent ?? null,
           send: (event) => {
             write({
-              kind: 'event',
-              topic: 'presence',
+              kind: "event",
+              topic: "presence",
               atMs: now(),
               folded: 0,
               payload: asPayload(event),
@@ -353,7 +353,7 @@ const createRealtimeHandler = ({
           return false;
         }
 
-        write({ kind: 'ping' });
+        write({ kind: "ping" });
 
         return true;
       },

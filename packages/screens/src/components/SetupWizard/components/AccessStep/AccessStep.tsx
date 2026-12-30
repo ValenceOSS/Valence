@@ -1,16 +1,16 @@
-import { useId } from 'react';
-import { Alert as AlertIcon, Lock as LockIcon, Unlock as UnlockIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { Icon } from '@ValenceUI/Icon';
-import { Switch } from '@ValenceUI/Switch';
-import { Link } from '@ValenceUI/Link';
-import { t } from '@ValenceI18n/t';
-import { SetupStepFrame } from '@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
-import { TELEMETRY_DOCS } from '@ValenceScreens/admin/TELEMETRY_DOCS';
-import { OriginList } from '@ValenceScreens/components/OriginList/OriginList';
-import type { AccessStepProps } from './AccessStep.types';
+import { useId } from "react";
+import { Alert as AlertIcon, Lock as LockIcon, Unlock as UnlockIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceUI/Button";
+import { Callout } from "@ValenceUI/Callout";
+import { Icon } from "@ValenceUI/Icon";
+import { Switch } from "@ValenceUI/Switch";
+import { Link } from "@ValenceUI/Link";
+import { t } from "@ValenceI18n/t";
+import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
+import { TELEMETRY_DOCS } from "@ValenceScreens/admin/TELEMETRY_DOCS";
+import { OriginList } from "@ValenceScreens/components/OriginList/OriginList";
+import type { AccessStepProps } from "./AccessStep.types";
 
 /**
  * How the server is reached: each address people open Valence on, offered from what this browser
@@ -48,15 +48,15 @@ const AccessStep = ({
 }: AccessStepProps) => {
   const explanationId = useId();
   const statisticsId = useId();
-  const isPlainHere = detectedOrigin.startsWith('http://');
+  const isPlainHere = detectedOrigin.startsWith("http://");
 
   return (
     <SetupStepFrame
-      title={t('common.access')}
-      lead={t('screens.setupWizard.accessStep.valenceOnlyAcceptsSignInsFrom')}
+      title={t("common.access")}
+      lead={t("screens.setupWizard.accessStep.valenceOnlyAcceptsSignInsFrom")}
       back={
         <Button variant="ghost" disabled={isCreating} onClick={onBack}>
-          {t('common.back')}
+          {t("common.back")}
         </Button>
       }
       actions={
@@ -67,13 +67,13 @@ const AccessStep = ({
           disabled={origins.length === 0}
           onClick={onCreate}
         >
-          {t('screens.setupWizard.accessStep.createMyAccount')}
+          {t("screens.setupWizard.accessStep.createMyAccount")}
         </Button>
       }
     >
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-semibold text-text">
-          {t('screens.setupWizard.trustedOrigins')}
+          {t("screens.setupWizard.trustedOrigins")}
         </h2>
 
         <OriginList
@@ -86,7 +86,7 @@ const AccessStep = ({
 
       <section className="flex flex-col gap-2">
         <Switch
-          label={t('screens.setupWizard.thisServerIsReachedOverHTTPS')}
+          label={t("screens.setupWizard.thisServerIsReachedOverHTTPS")}
           isOn={cookieSecure}
           onToggle={() => {
             onCookieSecureChange(!cookieSecure);
@@ -100,14 +100,14 @@ const AccessStep = ({
         >
           <Icon of={cookieSecure ? LockIcon : UnlockIcon} size={16} className="mt-0.5 shrink-0" />
           {cookieSecure
-            ? t('screens.setupWizard.secureCookiesWillBeUsedLogin')
-            : t('screens.setupWizard.cookiesWillNotBeMarkedSecure')}
+            ? t("screens.setupWizard.secureCookiesWillBeUsedLogin")
+            : t("screens.setupWizard.cookiesWillNotBeMarkedSecure")}
         </p>
       </section>
 
       <section className="flex flex-col gap-2">
         <Switch
-          label={t('common.shareAnonymousUsageStatistics')}
+          label={t("common.shareAnonymousUsageStatistics")}
           isOn={sharesUsageStatistics && !isTelemetryOffByEnvironment}
           disabled={isTelemetryOffByEnvironment}
           onToggle={() => {
@@ -118,12 +118,12 @@ const AccessStep = ({
 
         <p id={statisticsId} className="text-sm leading-relaxed text-text-muted">
           {isTelemetryOffByEnvironment ? (
-            t('common.anonymousStatisticsAreTurnedOffByTheEnvironment')
+            t("common.anonymousStatisticsAreTurnedOffByTheEnvironment")
           ) : (
             <Sentence
               words="screens.setupWizard.accessStep.onceADayValenceSendsAFewAnonymousCountsLink"
               fillings={{
-                link: <Link href={TELEMETRY_DOCS}>{t('common.whatIsSentAndWhy')}</Link>,
+                link: <Link href={TELEMETRY_DOCS}>{t("common.whatIsSentAndWhy")}</Link>,
               }}
             />
           )}
@@ -134,9 +134,9 @@ const AccessStep = ({
         <Callout
           tone="warning"
           icon={AlertIcon}
-          title={t('screens.setupWizard.accessStep.thisBrowserReachedItOverPlainHttp')}
+          title={t("screens.setupWizard.accessStep.thisBrowserReachedItOverPlainHttp")}
         >
-          {t('screens.setupWizard.accessStep.signingInHereStopsWorking')}
+          {t("screens.setupWizard.accessStep.signingInHereStopsWorking")}
         </Callout>
       ) : null}
 
@@ -149,6 +149,6 @@ const AccessStep = ({
   );
 };
 
-AccessStep.displayName = 'AccessStep';
+AccessStep.displayName = "AccessStep";
 
 export { AccessStep };

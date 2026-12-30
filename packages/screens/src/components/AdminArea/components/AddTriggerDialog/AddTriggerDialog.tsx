@@ -1,20 +1,20 @@
-import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { DAY_NAMES } from '@ValenceClient/admin/describeTrigger';
-import { AddTriggerFormSchema } from './AddTriggerFormSchema';
-import { INTERVAL_UNITS } from './INTERVAL_UNITS';
-import { TRIGGER_TYPES } from './TRIGGER_TYPES';
-import type { AddTriggerDialogProps } from './AddTriggerDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useZodForm } from "@ValenceClient/forms/useZodForm";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { DAY_NAMES } from "@ValenceClient/admin/describeTrigger";
+import { AddTriggerFormSchema } from "./AddTriggerFormSchema";
+import { INTERVAL_UNITS } from "./INTERVAL_UNITS";
+import { TRIGGER_TYPES } from "./TRIGGER_TYPES";
+import type { AddTriggerDialogProps } from "./AddTriggerDialog.types";
+import { t } from "@ValenceI18n/t";
 
 const DAYS = DAY_NAMES.map((name, index) => ({ id: index.toString(), label: name }));
 
@@ -40,7 +40,7 @@ const errorOf = (error: string | undefined): { error?: string } =>
 const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTriggerDialogProps) => {
   const form = useZodForm(
     AddTriggerFormSchema,
-    { type: 'daily', time: '03:00', dayOfWeek: '0', every: '6', unit: 'hours' },
+    { type: "daily", time: "03:00", dayOfWeek: "0", every: "6", unit: "hours" },
     (trigger) => {
       onAdd(trigger);
 
@@ -49,14 +49,14 @@ const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTrigg
   );
   const { type, unit } = form.values;
 
-  const { error: timeError, ...timeInput } = form.text('time');
-  const { error: everyError, ...everyInput } = form.text('every');
+  const { error: timeError, ...timeInput } = form.text("time");
+  const { error: everyError, ...everyInput } = form.text("every");
   const time = { error: timeError, input: timeInput };
   const every = { error: everyError, input: everyInput };
 
   return (
     <Dialog
-      label={t('common.addTrigger')}
+      label={t("common.addTrigger")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -64,23 +64,23 @@ const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTrigg
         }
       }}
     >
-      <DialogHeader close closeLabel={t('common.close')}>
-        <DialogTitle>{t('common.addTrigger')}</DialogTitle>
+      <DialogHeader close closeLabel={t("common.close")}>
+        <DialogTitle>{t("common.addTrigger")}</DialogTitle>
       </DialogHeader>
 
       <Form
-        aria-label={t('common.addTrigger')}
+        aria-label={t("common.addTrigger")}
         noValidate
         className="contents"
         onSubmit={form.submit}
       >
         <DialogContent>
           <div className="flex flex-col gap-5">
-            <Field label={t('screens.adminArea.addTriggerDialog.triggerType')}>
+            <Field label={t("screens.adminArea.addTriggerDialog.triggerType")}>
               <Select
                 value={type}
                 onValueChange={(id) => {
-                  form.set('type', TRIGGER_TYPES.find((one) => one.id === id)?.id ?? 'daily');
+                  form.set("type", TRIGGER_TYPES.find((one) => one.id === id)?.id ?? "daily");
                 }}
               >
                 {TRIGGER_TYPES.map((one) => (
@@ -91,13 +91,13 @@ const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTrigg
               </Select>
             </Field>
 
-            {type === 'weekly' ? (
-              <Field label={t('screens.adminArea.addTriggerDialog.day')}>
+            {type === "weekly" ? (
+              <Field label={t("screens.adminArea.addTriggerDialog.day")}>
                 <Select
                   value={form.values.dayOfWeek}
                   onValueChange={(id) => {
                     if (id !== null) {
-                      form.set('dayOfWeek', id);
+                      form.set("dayOfWeek", id);
                     }
                   }}
                 >
@@ -110,31 +110,31 @@ const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTrigg
               </Field>
             ) : null}
 
-            {type === 'daily' || type === 'weekly' ? (
-              <Field label={t('common.time')} {...errorOf(time.error)}>
+            {type === "daily" || type === "weekly" ? (
+              <Field label={t("common.time")} {...errorOf(time.error)}>
                 <Input type="time" {...time.input} />
               </Field>
             ) : null}
 
-            {type === 'interval' ? (
+            {type === "interval" ? (
               <div className="grid grid-cols-2 items-start gap-3">
                 <Field
-                  label={t('screens.adminArea.addTriggerDialog.every')}
+                  label={t("screens.adminArea.addTriggerDialog.every")}
                   {...errorOf(every.error)}
                 >
                   <Input
                     type="number"
                     min={1}
-                    max={unit === 'minutes' ? 59 : 23}
+                    max={unit === "minutes" ? 59 : 23}
                     {...every.input}
                   />
                 </Field>
 
-                <Field label={t('screens.adminArea.addTriggerDialog.unit')}>
+                <Field label={t("screens.adminArea.addTriggerDialog.unit")}>
                   <Select
                     value={unit}
                     onValueChange={(id) => {
-                      form.set('unit', INTERVAL_UNITS.find((one) => one.id === id)?.id ?? 'hours');
+                      form.set("unit", INTERVAL_UNITS.find((one) => one.id === id)?.id ?? "hours");
                     }}
                   >
                     {INTERVAL_UNITS.map((one) => (
@@ -147,18 +147,18 @@ const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTrigg
               </div>
             ) : null}
 
-            {type === 'startup' ? (
+            {type === "startup" ? (
               <p className="font-body text-sm text-muted">
-                {t('screens.adminArea.addTriggerDialog.runsOnceEveryTimeTheServer')}
+                {t("screens.adminArea.addTriggerDialog.runsOnceEveryTimeTheServer")}
               </p>
             ) : null}
           </div>
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ label: t('common.cancel'), onChoose: onClose, disabled: isSaving }}
+          dismiss={{ label: t("common.cancel"), onChoose: onClose, disabled: isSaving }}
           confirm={{
-            label: t('common.add'),
+            label: t("common.add"),
             submit: true,
             disabled: isSaving,
             loading: isSaving,
@@ -169,6 +169,6 @@ const AddTriggerDialog = ({ isOpen, onAdd, onClose, isSaving = false }: AddTrigg
   );
 };
 
-AddTriggerDialog.displayName = 'AddTriggerDialog';
+AddTriggerDialog.displayName = "AddTriggerDialog";
 
 export { AddTriggerDialog };

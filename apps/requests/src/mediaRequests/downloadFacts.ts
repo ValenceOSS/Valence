@@ -1,4 +1,4 @@
-import type { SentDownloadRecord } from '@ValenceRequests/downloads/SentDownloadRecord';
+import type { SentDownloadRecord } from "@ValenceRequests/downloads/SentDownloadRecord";
 
 type DownloadFacts = {
   downloadedBytes: number | null;
@@ -20,7 +20,7 @@ type DownloadFacts = {
  * @returns How large it was and how long it took, each null where that cannot be said.
  */
 const downloadFacts = (
-  download: Pick<SentDownloadRecord, 'sizeBytes' | 'doneBytes' | 'sentAt' | 'finishedAt'>,
+  download: Pick<SentDownloadRecord, "sizeBytes" | "doneBytes" | "sentAt" | "finishedAt">,
 ): DownloadFacts => {
   const took =
     download.finishedAt === null

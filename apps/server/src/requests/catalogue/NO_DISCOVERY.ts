@@ -1,4 +1,4 @@
-import type { Discovery } from '@ValenceServer/requests/catalogue/Discovery';
+import type { Discovery } from "@ValenceServer/requests/catalogue/Discovery";
 
 const NOTHING_FOUND = () => Promise.resolve(new Map<string, string>());
 

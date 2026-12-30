@@ -1,7 +1,7 @@
 type BookNode =
-  | { kind: 'text'; text: string }
+  | { kind: "text"; text: string }
   | {
-      kind: 'element';
+      kind: "element";
       tag: string;
       attributes: Readonly<Record<string, string>>;
       children: readonly BookNode[];

@@ -1,4 +1,4 @@
-import type { BrandMarkName } from '@ValenceUI/BrandGlyph.types';
+import type { BrandMarkName } from "@ValenceUI/BrandGlyph.types";
 
 const BRAND_OPTICS: Readonly<
   Partial<Record<BrandMarkName, { side: number; middle: number; scale?: number }>>

@@ -1,4 +1,4 @@
-import type { LiveStation } from '@ValenceClient/music/LiveStation';
+import type { LiveStation } from "@ValenceClient/music/LiveStation";
 
 type StationHeartProps = {
   station: LiveStation;

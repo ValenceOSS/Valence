@@ -1,5 +1,5 @@
-import type { MusicLevelling } from '@ValenceClient/music/musicPreferences';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
+import type { MusicLevelling } from "@ValenceClient/music/musicPreferences";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
 
 /**
  * How loud to play a song so songs sit at one loudness: the volume chosen, turned down by the
@@ -13,16 +13,16 @@ import type { MusicTrack } from '@ValenceContracts/schemas/Music';
  */
 const levelledVolume = (
   volume: number,
-  track: Pick<MusicTrack, 'loudness'> | null,
+  track: Pick<MusicTrack, "loudness"> | null,
   levelling: MusicLevelling,
 ): number => {
   const loudness = track?.loudness ?? null;
 
-  if (levelling === 'off' || loudness === null) {
+  if (levelling === "off" || loudness === null) {
     return volume;
   }
 
-  const isAlbum = levelling === 'album' && loudness.albumGainDb !== null;
+  const isAlbum = levelling === "album" && loudness.albumGainDb !== null;
   const gainDb = isAlbum ? (loudness.albumGainDb ?? loudness.trackGainDb) : loudness.trackGainDb;
   const peak = isAlbum ? (loudness.albumPeak ?? loudness.trackPeak) : loudness.trackPeak;
   const gain = 10 ** (gainDb / 20);

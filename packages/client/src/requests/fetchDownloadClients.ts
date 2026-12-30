@@ -1,20 +1,20 @@
-import { z } from 'zod';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { sendToRequests } from '@ValenceClient/requests/sendToRequests';
+import { z } from "zod";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { sendToRequests } from "@ValenceClient/requests/sendToRequests";
 import {
   DownloadClientSchema,
   DownloadClientTestSchema,
-} from '@ValenceContracts/schemas/DownloadClient';
-import type { Refusal } from '@ValenceClient/admin/readRefusal';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
+} from "@ValenceContracts/schemas/DownloadClient";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
 import type {
   DownloadClient,
   DownloadClientChange,
   DownloadClientDraft,
   DownloadClientTest,
-} from '@ValenceContracts/schemas/DownloadClient';
+} from "@ValenceContracts/schemas/DownloadClient";
 
-const CLIENTS = '/api/admin/requests/clients';
+const CLIENTS = "/api/admin/requests/clients";
 
 /**
  * Reads the download clients, without their passwords or keys.
@@ -31,7 +31,7 @@ const fetchDownloadClients = (): Promise<DownloadClient[]> =>
  * @returns It as kept, or why not.
  */
 const addDownloadClient = (draft: DownloadClientDraft): Promise<Sent<DownloadClient>> =>
-  sendToRequests(CLIENTS, 'POST', draft, async (response) =>
+  sendToRequests(CLIENTS, "POST", draft, async (response) =>
     DownloadClientSchema.parse(await response.json()),
   );
 
@@ -46,7 +46,7 @@ const changeDownloadClient = (
   id: string,
   change: DownloadClientChange,
 ): Promise<Sent<DownloadClient>> =>
-  sendToRequests(`${CLIENTS}/${id}`, 'PATCH', change, async (response) =>
+  sendToRequests(`${CLIENTS}/${id}`, "PATCH", change, async (response) =>
     DownloadClientSchema.parse(await response.json()),
   );
 
@@ -57,7 +57,7 @@ const changeDownloadClient = (
  * @returns Why not, where it was refused.
  */
 const removeDownloadClient = async (id: string): Promise<Refusal> =>
-  (await sendToRequests(`${CLIENTS}/${id}`, 'DELETE', undefined, () => Promise.resolve(null)))
+  (await sendToRequests(`${CLIENTS}/${id}`, "DELETE", undefined, () => Promise.resolve(null)))
     .refusal;
 
 /**
@@ -67,7 +67,7 @@ const removeDownloadClient = async (id: string): Promise<Refusal> =>
  * @returns Whether it answered, or why the question was refused.
  */
 const testDownloadClient = (id: string): Promise<Sent<DownloadClientTest>> =>
-  sendToRequests(`${CLIENTS}/${id}/test`, 'POST', undefined, async (response) =>
+  sendToRequests(`${CLIENTS}/${id}/test`, "POST", undefined, async (response) =>
     DownloadClientTestSchema.parse(await response.json()),
   );
 
@@ -84,7 +84,7 @@ const tryDownloadClient = (
 ): Promise<Sent<DownloadClientTest>> =>
   sendToRequests(
     id === undefined ? `${CLIENTS}/try` : `${CLIENTS}/${id}/try`,
-    'POST',
+    "POST",
     draft,
     async (response) => DownloadClientTestSchema.parse(await response.json()),
   );

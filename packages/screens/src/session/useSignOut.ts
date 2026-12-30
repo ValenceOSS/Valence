@@ -1,10 +1,10 @@
-import { useCallback } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { signOut } from '@ValenceClient/session/auth';
-import { forgetWhatWasRead } from '@ValenceClient/session/forgetWhatWasRead';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { t } from '@ValenceI18n/t';
+import { useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { signOut } from "@ValenceClient/session/auth";
+import { forgetWhatWasRead } from "@ValenceClient/session/forgetWhatWasRead";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Ends the session and puts the app back at the way in, from anywhere that offers to — the account
@@ -23,14 +23,14 @@ const useSignOut = (): (() => Promise<void>) => {
     const ended = await signOut();
 
     if (!ended) {
-      failed(t('screens.session.useSignOut.youAreStillSignedInThe'));
+      failed(t("screens.session.useSignOut.youAreStillSignedInThe"));
 
       return;
     }
 
     go({
-      section: 'home',
-      search: '',
+      section: "home",
+      search: "",
       inspecting: null,
       playing: null,
       party: null,

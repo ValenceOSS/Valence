@@ -1,22 +1,22 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
-import type { PlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import type { TranscodeReuse } from '@ValenceContracts/schemas/TranscodeReuse';
-import type { KeptCopy } from '@ValenceContracts/schemas/KeptCopy';
-import type { Converted } from '@ValenceContracts/schemas/Converted';
-import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
-import type { PlaybackHardware } from '@ValenceContracts/schemas/PlaybackHardware';
-import type { PresencePlaybackHealth } from '@ValenceServer/presence/PresenceService';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
+import type { PlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import type { TranscodeReuse } from "@ValenceContracts/schemas/TranscodeReuse";
+import type { KeptCopy } from "@ValenceContracts/schemas/KeptCopy";
+import type { Converted } from "@ValenceContracts/schemas/Converted";
+import type { PlaybackProblem } from "@ValenceContracts/schemas/PlaybackProblem";
+import type { PlaybackHardware } from "@ValenceContracts/schemas/PlaybackHardware";
+import type { PresencePlaybackHealth } from "@ValenceServer/presence/PresenceService";
 type Explanation = {
   mode: PlaybackMode;
   plan: PlaybackPlan;
 };
 
 type Delivery =
-  | { kind: 'hls'; manifestUrl: string; dashUrl: string | null }
-  | { kind: 'direct'; url: string };
+  | { kind: "hls"; manifestUrl: string; dashUrl: string | null }
+  | { kind: "direct"; url: string };
 
 type StartedSession = Explanation & {
   sessionId: string;
@@ -28,10 +28,10 @@ type StartedSession = Explanation & {
 };
 
 type StartOutcome =
-  | { kind: 'started'; session: StartedSession }
-  | { kind: 'notFound' }
-  | { kind: 'unsupported'; reason: Message }
-  | { kind: 'failed'; reason: Message; problem: PlaybackProblem };
+  | { kind: "started"; session: StartedSession }
+  | { kind: "notFound" }
+  | { kind: "unsupported"; reason: Message }
+  | { kind: "failed"; reason: Message; problem: PlaybackProblem };
 
 type SessionFile = {
   body: ReadableStream<Uint8Array>;
@@ -53,7 +53,7 @@ type RangedFile = {
   contentLength: string | null;
 };
 
-type PreviewRead = { kind: 'ready'; file: RangedFile } | { kind: 'pending' } | { kind: 'absent' };
+type PreviewRead = { kind: "ready"; file: RangedFile } | { kind: "pending" } | { kind: "absent" };
 
 type PlaybackService = {
   explain: (

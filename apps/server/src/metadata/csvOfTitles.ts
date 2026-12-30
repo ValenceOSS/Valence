@@ -1,22 +1,22 @@
-import type { TitleRow } from '@ValenceContracts/schemas/TitleList';
+import type { TitleRow } from "@ValenceContracts/schemas/TitleList";
 
 const COLUMNS: readonly (readonly [string, (row: TitleRow) => string | number | null])[] = [
-  ['kind', (row) => row.kind],
-  ['title', (row) => row.name],
-  ['sort_title', (row) => row.lead.seriesSortTitle ?? row.lead.sortTitle ?? null],
-  ['year', (row) => row.year],
-  ['release_date', (row) => row.lead.releaseDate ?? null],
-  ['genres', (row) => (row.lead.genres ?? []).join('; ')],
-  ['rating', (row) => row.lead.rating ?? null],
-  ['tmdb_id', (row) => row.lead.externalId ?? null],
-  ['matched', (row) => (row.isMatched ? 'yes' : 'no')],
-  ['edited', (row) => (row.isEdited ? 'yes' : 'no')],
-  ['seasons', (row) => (row.kind === 'show' ? row.seasons : null)],
-  ['episodes', (row) => (row.kind === 'show' ? row.episodes : null)],
-  ['files', (row) => row.files],
-  ['size_bytes', (row) => row.sizeBytes],
-  ['added', (row) => row.latestAddedAt.slice(0, 10)],
-  ['folder', (row) => row.folder],
+  ["kind", (row) => row.kind],
+  ["title", (row) => row.name],
+  ["sort_title", (row) => row.lead.seriesSortTitle ?? row.lead.sortTitle ?? null],
+  ["year", (row) => row.year],
+  ["release_date", (row) => row.lead.releaseDate ?? null],
+  ["genres", (row) => (row.lead.genres ?? []).join("; ")],
+  ["rating", (row) => row.lead.rating ?? null],
+  ["tmdb_id", (row) => row.lead.externalId ?? null],
+  ["matched", (row) => (row.isMatched ? "yes" : "no")],
+  ["edited", (row) => (row.isEdited ? "yes" : "no")],
+  ["seasons", (row) => (row.kind === "show" ? row.seasons : null)],
+  ["episodes", (row) => (row.kind === "show" ? row.episodes : null)],
+  ["files", (row) => row.files],
+  ["size_bytes", (row) => row.sizeBytes],
+  ["added", (row) => row.latestAddedAt.slice(0, 10)],
+  ["folder", (row) => row.folder],
 ];
 
 const FORMULA = /^[=+\-@\t\r]/u;
@@ -30,10 +30,10 @@ const FORMULA = /^[=+\-@\t\r]/u;
  */
 const cellOf = (value: string | number | null): string => {
   if (value === null) {
-    return '';
+    return "";
   }
 
-  if (typeof value === 'number') {
+  if (typeof value === "number") {
     return value.toString();
   }
 
@@ -51,8 +51,8 @@ const cellOf = (value: string | number | null): string => {
  */
 const csvOfTitles = (rows: readonly TitleRow[]): string =>
   [
-    COLUMNS.map(([name]) => name).join(','),
-    ...rows.map((row) => COLUMNS.map(([, read]) => cellOf(read(row))).join(',')),
-  ].join('\r\n') + '\r\n';
+    COLUMNS.map(([name]) => name).join(","),
+    ...rows.map((row) => COLUMNS.map(([, read]) => cellOf(read(row))).join(",")),
+  ].join("\r\n") + "\r\n";
 
 export { csvOfTitles };

@@ -1,8 +1,8 @@
-import { boundedAnswer } from '@ValenceServer/linking/boundedAnswer';
-import { SubtitleCuesSchema, SubtitleListSchema } from '@ValenceServer/routes/SubtitleRoute';
-import type { SubtitleService } from '@ValenceServer/subtitles/SubtitleService';
-import type { LinkedAsker } from './createLinkedAsker';
-import type { LinkedTitle } from './createLinkedPlayback';
+import { boundedAnswer } from "@ValenceServer/linking/boundedAnswer";
+import { SubtitleCuesSchema, SubtitleListSchema } from "@ValenceServer/routes/SubtitleRoute";
+import type { SubtitleService } from "@ValenceServer/subtitles/SubtitleService";
+import type { LinkedAsker } from "./createLinkedAsker";
+import type { LinkedTitle } from "./createLinkedPlayback";
 
 const OUT_OF_REACH_FROM = 500;
 

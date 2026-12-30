@@ -1,10 +1,10 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { DropdownPage } from './DropdownPage';
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { DropdownPage } from "./DropdownPage";
 
-describe('DropdownPage', () => {
-  it('draws its sections', () => {
+describe("DropdownPage", () => {
+  it("draws its sections", () => {
     render(<DropdownPage />);
-    expect(screen.getAllByRole('heading', { level: 2 }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("heading", { level: 2 }).length).toBeGreaterThan(0);
   });
 });

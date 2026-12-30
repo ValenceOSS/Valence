@@ -50,7 +50,7 @@ db:
   volumes:
     - db-data:/var/lib/postgresql
   healthcheck:
-    test: ['CMD-SHELL', 'pg_isready -U valence']
+    test: ["CMD-SHELL", "pg_isready -U valence"]
     interval: 10s
     timeout: 5s
     retries: 5
@@ -103,7 +103,7 @@ Whatever you set `VALENCE_ARTEFACT_DIR` or `PROFILE_IMAGE_DIR` to, **map a volum
 
 ```yaml
 ports:
-  - '${VALENCE_PORT:-8420}:8420'
+  - "${VALENCE_PORT:-8420}:8420"
 ```
 
 The left side of the colon is the port on the host, which your proxy points at. Change `VALENCE_PORT` if something else already answers on 8420. The container always listens on 8420 internally.

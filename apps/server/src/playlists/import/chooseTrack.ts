@@ -1,6 +1,6 @@
-import { leadArtist } from './leadArtist';
-import { normaliseSongName } from './normaliseSongName';
-import type { ImportedSong } from './ImportedSong';
+import { leadArtist } from "./leadArtist";
+import { normaliseSongName } from "./normaliseSongName";
+import type { ImportedSong } from "./ImportedSong";
 
 type TrackFound = {
   id: string;
@@ -29,7 +29,7 @@ const chooseTrack = (song: ImportedSong, found: readonly TrackFound[]): string |
   );
 
   return (
-    candidates.find((track) => album !== null && normaliseSongName(track.album ?? '') === album)
+    candidates.find((track) => album !== null && normaliseSongName(track.album ?? "") === album)
       ?.id ??
     candidates[0]?.id ??
     null

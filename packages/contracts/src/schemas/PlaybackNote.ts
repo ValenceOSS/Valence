@@ -1,35 +1,35 @@
-import { z } from 'zod';
-import { EngineFaultSchema } from './EngineFault';
+import { z } from "zod";
+import { EngineFaultSchema } from "./EngineFault";
 
-const PlaybackNoteSchema = z.discriminatedUnion('kind', [
+const PlaybackNoteSchema = z.discriminatedUnion("kind", [
   z.object({
-    kind: z.literal('recovered'),
+    kind: z.literal("recovered"),
     mediaId: z.string().min(1).max(200),
     sessionId: z.string().min(1).max(200).nullable(),
     atSeconds: z.number().nonnegative(),
   }),
   z.object({
-    kind: z.literal('caughtUp'),
+    kind: z.literal("caughtUp"),
     partyId: z.string().min(1).max(200),
     fromSeconds: z.number().nonnegative(),
     toSeconds: z.number().nonnegative(),
-    because: z.enum(['joined', 'drifted']),
+    because: z.enum(["joined", "drifted"]),
   }),
   z
     .object({
-      kind: z.literal('engineHandedOver'),
+      kind: z.literal("engineHandedOver"),
       mediaId: z.string().min(1).max(200),
       sessionId: z.string().min(1).max(200).nullable(),
       atSeconds: z.number().nonnegative(),
     })
     .extend(EngineFaultSchema.shape),
   z.object({
-    kind: z.literal('directRefused'),
+    kind: z.literal("directRefused"),
     mediaId: z.string().min(1).max(200),
     sessionId: z.string().min(1).max(200).nullable(),
     server: z.string().min(1).max(100),
     origin: z.string().url().max(200),
-    why: z.enum(['policy', 'network']),
+    why: z.enum(["policy", "network"]),
   }),
 ]);
 

@@ -1,17 +1,17 @@
-import { CircleCheck, CircleX, Info, TriangleAlert } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import type { ButtonVariant } from '@ValenceLabs/core/components/Button/Button.types';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
-import type { AlertProps, AlertTone } from './Alert.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { alertStyles } from './alertStyles';
+import { CircleCheck, CircleX, Info, TriangleAlert } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import type { ButtonVariant } from "@ValenceLabs/core/components/Button/Button.types";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
+import type { AlertProps, AlertTone } from "./Alert.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { alertStyles } from "./alertStyles";
 
 const BUTTONS: Record<AlertTone, ButtonVariant> = {
-  quiet: 'secondary',
-  info: 'info',
-  success: 'success',
-  warning: 'warning',
-  error: 'error',
+  quiet: "secondary",
+  info: "info",
+  success: "success",
+  warning: "warning",
+  error: "error",
 };
 
 const MARKS: Record<AlertTone, Glyph> = {
@@ -23,13 +23,13 @@ const MARKS: Record<AlertTone, Glyph> = {
 };
 
 /** Says one thing a reader has to know before they act, in the place they'd act, announced at once when it's a warning or an error. */
-const Alert = ({ title, children, tone = 'quiet', icon, action, className }: AlertProps) => {
+const Alert = ({ title, children, tone = "quiet", icon, action, className }: AlertProps) => {
   const Mark = icon ?? MARKS[tone];
   return (
     <div
       className={cn(alertStyles({ tone, detailed: children !== undefined }), className)}
       data-tone={tone}
-      role={tone === 'warning' || tone === 'error' ? 'alert' : undefined}
+      role={tone === "warning" || tone === "error" ? "alert" : undefined}
     >
       <Mark className="size-5 flex-none text-(--ink)" aria-hidden="true" />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -50,6 +50,6 @@ const Alert = ({ title, children, tone = 'quiet', icon, action, className }: Ale
     </div>
   );
 };
-Alert.displayName = 'Alert';
+Alert.displayName = "Alert";
 
 export { Alert };

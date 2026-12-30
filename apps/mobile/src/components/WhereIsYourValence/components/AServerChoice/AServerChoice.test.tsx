@@ -1,8 +1,8 @@
-import { render, userEvent } from '@testing-library/react-native';
-import { AServerChoice } from './AServerChoice';
+import { render, userEvent } from "@testing-library/react-native";
+import { AServerChoice } from "./AServerChoice";
 
-describe('AServerChoice', () => {
-  it('names a server found nearby, and picks its address when pressed', async () => {
+describe("AServerChoice", () => {
+  it("names a server found nearby, and picks its address when pressed", async () => {
     const onChoose = jest.fn();
     const drawn = await render(
       <AServerChoice
@@ -13,14 +13,14 @@ describe('AServerChoice', () => {
       />,
     );
 
-    expect(drawn.getByText('Home')).toBeTruthy();
+    expect(drawn.getByText("Home")).toBeTruthy();
 
-    await userEvent.press(drawn.getByText('Home'));
+    await userEvent.press(drawn.getByText("Home"));
 
-    expect(onChoose).toHaveBeenCalledWith('http://192.168.1.2:8420');
+    expect(onChoose).toHaveBeenCalledWith("http://192.168.1.2:8420");
   });
 
-  it('shows Valence’s layers for a server with no logo', async () => {
+  it("shows Valence’s layers for a server with no logo", async () => {
     const drawn = await render(
       <AServerChoice
         name="Valence"
@@ -30,10 +30,10 @@ describe('AServerChoice', () => {
       />,
     );
 
-    expect(drawn.getByLabelText('Valence')).toBeTruthy();
+    expect(drawn.getByLabelText("Valence")).toBeTruthy();
   });
 
-  it('shows the logo a server was given in place of Valence’s', async () => {
+  it("shows the logo a server was given in place of Valence’s", async () => {
     const drawn = await render(
       <AServerChoice
         name="Home Cinema"
@@ -43,11 +43,11 @@ describe('AServerChoice', () => {
       />,
     );
 
-    expect(drawn.getByLabelText('Home Cinema’s logo')).toBeTruthy();
-    expect(drawn.queryByLabelText('Valence')).toBeNull();
+    expect(drawn.getByLabelText("Home Cinema’s logo")).toBeTruthy();
+    expect(drawn.queryByLabelText("Valence")).toBeNull();
   });
 
-  it('draws the picture behind the server’s sign-in screen, with its words light over it', async () => {
+  it("draws the picture behind the server’s sign-in screen, with its words light over it", async () => {
     const drawn = await render(
       <AServerChoice
         name="Xtream Test"
@@ -58,6 +58,6 @@ describe('AServerChoice', () => {
       />,
     );
 
-    expect(drawn.getByText('Xtream Test')).toHaveStyle({ color: '#ffffff' });
+    expect(drawn.getByText("Xtream Test")).toHaveStyle({ color: "#ffffff" });
   });
 });

@@ -1,4 +1,4 @@
-import { tidyTheCode } from '@ValenceCore/functions/tidyTheCode';
+import { tidyTheCode } from "@ValenceCore/functions/tidyTheCode";
 
 /**
  * The link that opens the Valence app on a phone at the same place somebody is on the web: signing
@@ -15,9 +15,9 @@ import { tidyTheCode } from '@ValenceCore/functions/tidyTheCode';
  */
 const linkIntoTheApp = (place: { televisionCode: string | null }, server: string): string => {
   const from = `server=${encodeURIComponent(server)}`;
-  const code = place.televisionCode === null ? '' : tidyTheCode(place.televisionCode);
+  const code = place.televisionCode === null ? "" : tidyTheCode(place.televisionCode);
 
-  return code === ''
+  return code === ""
     ? `valence://open?${from}`
     : `valence://device?user_code=${encodeURIComponent(code)}&${from}`;
 };

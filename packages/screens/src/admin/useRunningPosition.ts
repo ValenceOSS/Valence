@@ -1,6 +1,6 @@
-import { useTicking } from '@ValenceScreens/clock/useTicking';
-import { whereItHasGot } from '@ValenceClient/video/whereItHasGot';
-import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
+import { useTicking } from "@ValenceScreens/clock/useTicking";
+import { whereItHasGot } from "@ValenceClient/video/whereItHasGot";
+import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
 
 const TICK_MS = 1000;
 
@@ -14,7 +14,7 @@ const MOVES_ON_FOR_AT_MOST_MS = 60_000;
  * @param playback - What the session is watching.
  * @returns How far through it is, in seconds, or nothing before its player has said.
  */
-const useRunningPosition = (playback: ActiveSession['playback']): number | null => {
+const useRunningPosition = (playback: ActiveSession["playback"]): number | null => {
   const health = playback?.health ?? null;
   const reportedAtMs = health?.reportedAtMs;
   const isMoving = playback?.isPlaying === true && reportedAtMs !== undefined;

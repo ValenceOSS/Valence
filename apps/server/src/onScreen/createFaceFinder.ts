@@ -1,17 +1,17 @@
-import { appearancesOf } from './appearancesOf';
-import { facesWorthLookingFor } from './facesWorthLookingFor';
-import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
-import type { HeldAppearances } from './HeldOnScreen';
-import type { TitleToLookThrough } from './createOnScreenStore';
+import { appearancesOf } from "./appearancesOf";
+import { facesWorthLookingFor } from "./facesWorthLookingFor";
+import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
+import type { HeldAppearances } from "./HeldOnScreen";
+import type { TitleToLookThrough } from "./createOnScreenStore";
 
 const EVERY_SECONDS = 4;
 
 const ENOUGH_OF_THEM = 0.5;
 
-const LARGER_PHOTO = '/h632/';
+const LARGER_PHOTO = "/h632/";
 
 type FaceFinderOptions = {
-  transcoder: Pick<Transcoder, 'findFaces'>;
+  transcoder: Pick<Transcoder, "findFaces">;
   readPhoto: (url: string) => Promise<{ body: ArrayBuffer } | null>;
 };
 
@@ -29,12 +29,12 @@ const createFaceFinder =
     const wanted = facesWorthLookingFor(title.cast);
 
     for (const { personId, photoUrl } of wanted) {
-      const photo = await readPhoto(photoUrl.replace('/w185/', LARGER_PHOTO)).catch(() => null);
+      const photo = await readPhoto(photoUrl.replace("/w185/", LARGER_PHOTO)).catch(() => null);
 
       if (photo !== null) {
         people.push({
           id: personId.toString(),
-          photo: Buffer.from(photo.body).toString('base64'),
+          photo: Buffer.from(photo.body).toString("base64"),
         });
       }
     }

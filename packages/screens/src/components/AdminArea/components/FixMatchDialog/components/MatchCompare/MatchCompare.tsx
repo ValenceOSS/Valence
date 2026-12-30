@@ -1,21 +1,21 @@
-import { useMemo, useState } from 'react';
-import { ArrowRight as ArrowRightIcon } from '@keyline-icons/react';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { MediaPoster } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaPoster/MediaPoster';
-import { describeTitleValue } from '@ValenceScreens/components/AdminArea/components/SourcedField/describeTitleValue';
-import { labelOfField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField';
-import { isSameTitleValue } from '@ValenceCore/functions/isSameTitleValue';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import type { MatchPreview } from '@ValenceContracts/schemas/TitleEdit';
-import type { MatchCompareProps } from './MatchCompare.types';
-import { t } from '@ValenceI18n/t';
+import { useMemo, useState } from "react";
+import { ArrowRight as ArrowRightIcon } from "@keyline-icons/react";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { MediaPoster } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaPoster/MediaPoster";
+import { describeTitleValue } from "@ValenceScreens/components/AdminArea/components/SourcedField/describeTitleValue";
+import { labelOfField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField";
+import { isSameTitleValue } from "@ValenceCore/functions/isSameTitleValue";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { MatchPreview } from "@ValenceContracts/schemas/TitleEdit";
+import type { MatchCompareProps } from "./MatchCompare.types";
+import { t } from "@ValenceI18n/t";
 
-type Row = MatchPreview['rows'][number];
+type Row = MatchPreview["rows"][number];
 
 /**
  * A title beside the catalogue entry it is about to be matched to: the poster as it is and as it
@@ -35,8 +35,8 @@ const MatchCompare = ({ mediaId, preview, taken, onTake }: MatchCompareProps) =>
   const columns = useMemo<DataTableColumn<Row>[]>(
     () => [
       {
-        id: 'take',
-        header: '',
+        id: "take",
+        header: "",
         enableSorting: false,
         size: 44,
         cell: ({ row }) => {
@@ -44,7 +44,7 @@ const MatchCompare = ({ mediaId, preview, taken, onTake }: MatchCompareProps) =>
 
           return (
             <Checkbox
-              label={t('screens.adminArea.fixMatchDialog.takeTheNewField', { field: label })}
+              label={t("screens.adminArea.fixMatchDialog.takeTheNewField", { field: label })}
               hideLabel
               checked={taken.has(row.original.field)}
               disabled={isSameTitleValue(row.original.current.value, row.original.next)}
@@ -56,27 +56,27 @@ const MatchCompare = ({ mediaId, preview, taken, onTake }: MatchCompareProps) =>
         },
       },
       {
-        id: 'field',
-        header: t('screens.adminArea.fixMatchDialog.field'),
+        id: "field",
+        header: t("screens.adminArea.fixMatchDialog.field"),
         enableSorting: false,
         cell: ({ row }) => (
           <span className="flex items-center gap-2 whitespace-nowrap text-sm text-text">
             {labelOfField(row.original.field, preview.kind)}
-            {row.original.current.source === 'edited' ? (
+            {row.original.current.source === "edited" ? (
               <Badge size="sm" tone="accent">
-                {t('screens.adminArea.sourcedField.edited')}
+                {t("screens.adminArea.sourcedField.edited")}
               </Badge>
-            ) : row.original.current.source === 'locked' ? (
+            ) : row.original.current.source === "locked" ? (
               <Badge size="sm" tone="accent">
-                {t('screens.adminArea.sourcedField.locked')}
+                {t("screens.adminArea.sourcedField.locked")}
               </Badge>
             ) : null}
           </span>
         ),
       },
       {
-        id: 'current',
-        header: t('screens.adminArea.fixMatchDialog.current'),
+        id: "current",
+        header: t("screens.adminArea.fixMatchDialog.current"),
         enableSorting: false,
         cell: ({ row }) => (
           <span className="line-clamp-2 max-w-72 text-sm text-muted">
@@ -85,8 +85,8 @@ const MatchCompare = ({ mediaId, preview, taken, onTake }: MatchCompareProps) =>
         ),
       },
       {
-        id: 'next',
-        header: t('screens.profileEditor.readProfileForm.new'),
+        id: "next",
+        header: t("screens.profileEditor.readProfileForm.new"),
         enableSorting: false,
         cell: ({ row }) => (
           <span className="line-clamp-2 max-w-72 text-sm text-text">
@@ -101,14 +101,14 @@ const MatchCompare = ({ mediaId, preview, taken, onTake }: MatchCompareProps) =>
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-3">
-        <MediaPoster className="w-20" src={artworkUrl(mediaId, 'poster', { size: 'small' })} />
+        <MediaPoster className="w-20" src={artworkUrl(mediaId, "poster", { size: "small" })} />
         <Icon of={ArrowRightIcon} size={16} tone="muted" />
         <MediaPoster className="w-20" src={preview.posterUrl} />
 
         <Switch
           className="ms-auto"
           size="sm"
-          label={t('screens.adminArea.fixMatchDialog.showUnchanged')}
+          label={t("screens.adminArea.fixMatchDialog.showUnchanged")}
           checked={showsUnchanged}
           onCheckedChange={setShowsUnchanged}
         />
@@ -116,11 +116,11 @@ const MatchCompare = ({ mediaId, preview, taken, onTake }: MatchCompareProps) =>
 
       {shown.length === 0 ? (
         <p className="font-body text-sm text-muted">
-          {t('screens.adminArea.fixMatchDialog.nothingWouldChange')}
+          {t("screens.adminArea.fixMatchDialog.nothingWouldChange")}
         </p>
       ) : (
         <DataTable
-          label={t('screens.adminArea.fixMatchDialog.stepCompare')}
+          label={t("screens.adminArea.fixMatchDialog.stepCompare")}
           columns={columns}
           rows={shown}
           getRowId={(row) => row.field}
@@ -131,6 +131,6 @@ const MatchCompare = ({ mediaId, preview, taken, onTake }: MatchCompareProps) =>
   );
 };
 
-MatchCompare.displayName = 'MatchCompare';
+MatchCompare.displayName = "MatchCompare";
 
 export { MatchCompare };

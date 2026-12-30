@@ -1,5 +1,5 @@
-import { ArrowDown, ArrowUp, ChevronsUpDown, Columns2, Filter, Search } from '@keyline-icons/react';
-import { filterFn_equalsString, filterFn_includesString, useTable } from '@tanstack/react-table';
+import { ArrowDown, ArrowUp, ChevronsUpDown, Columns2, Filter, Search } from "@keyline-icons/react";
+import { filterFn_equalsString, filterFn_includesString, useTable } from "@tanstack/react-table";
 import type {
   Updater,
   Column,
@@ -8,8 +8,8 @@ import type {
   RowData,
   RowSelectionState,
   SortingState,
-} from '@tanstack/react-table';
-import { useVirtualizer } from '@tanstack/react-virtual';
+} from "@tanstack/react-table";
+import { useVirtualizer } from "@tanstack/react-virtual";
 import {
   useEffect,
   useLayoutEffect,
@@ -18,42 +18,42 @@ import {
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
-} from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonContainer } from '@ValenceLabs/core/components/ButtonContainer/ButtonContainer';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { ButtonSplit } from '@ValenceLabs/core/components/ButtonSplit/ButtonSplit';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { DropdownCheckboxItem } from '@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import type { DataTableColumn, DataTableProps } from './DataTable.types';
-import { dataTableFeatures } from './dataTableFeatures';
-import { drawnCell } from './drawnCell';
-import { ReorderGrip } from '@ValenceLabs/core/components/DataTable/components/ReorderGrip/ReorderGrip';
-import { RowOpener } from '@ValenceLabs/core/components/DataTable/components/RowOpener/RowOpener';
-import { SelectionBar } from '@ValenceLabs/core/components/DataTable/components/SelectionBar/SelectionBar';
-import './data-table.css';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { reduced } from '@ValenceLabs/core/animations/reduced';
+} from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonContainer } from "@ValenceLabs/core/components/ButtonContainer/ButtonContainer";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { ButtonSplit } from "@ValenceLabs/core/components/ButtonSplit/ButtonSplit";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { DropdownCheckboxItem } from "@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Pagination } from "@ValenceLabs/core/components/Pagination/Pagination";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import type { DataTableColumn, DataTableProps } from "./DataTable.types";
+import { dataTableFeatures } from "./dataTableFeatures";
+import { drawnCell } from "./drawnCell";
+import { ReorderGrip } from "@ValenceLabs/core/components/DataTable/components/ReorderGrip/ReorderGrip";
+import { RowOpener } from "@ValenceLabs/core/components/DataTable/components/RowOpener/RowOpener";
+import { SelectionBar } from "@ValenceLabs/core/components/DataTable/components/SelectionBar/SelectionBar";
+import "./data-table.css";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
 
 const ROWS_A_PAGE = 25;
 const NEAR_THE_END = 240;
 const EDGE_FADE = 32;
 const ROW_GUESS = 48;
 const DRAWN_BEYOND = 10;
-const FLIP = { duration: 280, easing: 'cubic-bezier(.23,1,.32,1)' };
+const FLIP = { duration: 280, easing: "cubic-bezier(.23,1,.32,1)" };
 const PRESSABLE =
-  'button,a,input,textarea,select,label,[role=menuitem],[role=checkbox],[role=switch],.v-table-resize';
+  "button,a,input,textarea,select,label,[role=menuitem],[role=checkbox],[role=switch],.v-table-resize";
 
 const nameOf = <Row extends RowData>(column: Column<typeof dataTableFeatures, Row>) => {
   const meta = column.columnDef.meta;
   if (meta?.name !== undefined) return meta.name;
-  return typeof column.columnDef.header === 'string' ? column.columnDef.header : column.id;
+  return typeof column.columnDef.header === "string" ? column.columnDef.header : column.id;
 };
 
 /** A table that sorts by any column, filters, searches, pages or scrolls without end, opens rows onto rows beneath, pins and resizes columns, ticks rows for acting on together, and reorders by dragging, with one highlight that slides down the rows. */
@@ -67,7 +67,7 @@ const DataTable = <Row extends RowData>({
   hasMoreRows = false,
   onReachEnd,
   loadingMore = false,
-  empty = 'Nothing here yet.',
+  empty = "Nothing here yet.",
   onChooseRow,
   rowProps,
   expandsOnChoose = false,
@@ -77,7 +77,7 @@ const DataTable = <Row extends RowData>({
   onReorder,
   toolbar,
   search = false,
-  searchLabel = 'Search',
+  searchLabel = "Search",
   columnsMenu = false,
   resizable = false,
   pinned,
@@ -88,16 +88,16 @@ const DataTable = <Row extends RowData>({
   onPageChange,
   growsOnScroll = false,
   virtual = false,
-  height = 'compact',
+  height = "compact",
   sorting: givenSorting,
   onSortingChange,
   sortsHeldRows = false,
-  look = 'framed',
-  widths = 'set',
+  look = "framed",
+  widths = "set",
   className,
 }: DataTableProps<Row>) => {
   const idOf = (row: Row, at: number) => getRowId?.(row) ?? String(at);
-  const givenOrder = rows.map(idOf).join('\n');
+  const givenOrder = rows.map(idOf).join("\n");
   const [dragged, setDragged] = useState<{ from: string; ids: string[] } | null>(null);
   const dragOrder = dragged !== null && dragged.from === givenOrder ? dragged.ids : null;
   const byId = new Map(rows.map((row, at) => [idOf(row, at), row]));
@@ -109,13 +109,13 @@ const DataTable = <Row extends RowData>({
           return row === undefined ? [] : [row];
         });
   const reordering = onReorder !== undefined && getRowId !== undefined && !virtual;
-  const [announced, setAnnounced] = useState('');
+  const [announced, setAnnounced] = useState("");
   const [grabbed, setGrabbed] = useState<string | null>(null);
   const grabbing = useRef(grabbed);
   grabbing.current = grabbed;
   const [ownSorting, setOwnSorting] = useState<SortingState>([]);
   const [filters, setFilters] = useState<ColumnFiltersState>([]);
-  const [searched, setSearched] = useState('');
+  const [searched, setSearched] = useState("");
   const [expanded, setExpanded] = useState<ExpandedState>(openAtFirst ? true : {});
   const [ticked, setTicked] = useState<RowSelectionState>({});
   const [ownPage, setOwnPage] = useState(0);
@@ -164,9 +164,9 @@ const DataTable = <Row extends RowData>({
         const edge = row.getBoundingClientRect();
         return edge.top + edge.height / 2 < event.clientY;
       }).length;
-      const next = others.map((row) => row.dataset.id ?? '');
+      const next = others.map((row) => row.dataset.id ?? "");
       next.splice(before, 0, grabbed);
-      if (next.join('\n') === order.join('\n')) return;
+      if (next.join("\n") === order.join("\n")) return;
       order = next;
       setDragged({ from: givenOrder, ids: next });
     };
@@ -175,13 +175,13 @@ const DataTable = <Row extends RowData>({
       setAnnounced(`Moved to ${order.indexOf(grabbed) + 1} of ${order.length}`);
       onReorder?.(order);
     };
-    window.addEventListener('pointermove', follow);
-    window.addEventListener('pointerup', drop, { once: true });
-    window.addEventListener('pointercancel', drop, { once: true });
+    window.addEventListener("pointermove", follow);
+    window.addEventListener("pointerup", drop, { once: true });
+    window.addEventListener("pointercancel", drop, { once: true });
     return () => {
-      window.removeEventListener('pointermove', follow);
-      window.removeEventListener('pointerup', drop);
-      window.removeEventListener('pointercancel', drop);
+      window.removeEventListener("pointermove", follow);
+      window.removeEventListener("pointerup", drop);
+      window.removeEventListener("pointercancel", drop);
     };
   }, [grabbed]);
 
@@ -189,15 +189,15 @@ const DataTable = <Row extends RowData>({
     ...(reordering
       ? [
           {
-            id: 'reorder',
-            header: '',
+            id: "reorder",
+            header: "",
             size: 44,
             enableSorting: false,
             enableHiding: false,
             enableResizing: false,
             cell: ({ row }) => (
               <ReorderGrip
-                label={`Move ${getRowName?.(row.original) ?? 'row'}`}
+                label={`Move ${getRowName?.(row.original) ?? "row"}`}
                 onMove={(by) => move(row.id, by)}
                 onGrab={grab(row.id)}
               />
@@ -208,7 +208,7 @@ const DataTable = <Row extends RowData>({
     ...(selectable
       ? [
           {
-            id: 'select',
+            id: "select",
             size: 44,
             enableSorting: false,
             enableHiding: false,
@@ -225,7 +225,7 @@ const DataTable = <Row extends RowData>({
             ),
             cell: ({ row }) => (
               <Checkbox
-                label={`Select ${getRowName?.(row.original) ?? 'row'}`}
+                label={`Select ${getRowName?.(row.original) ?? "row"}`}
                 hideLabel
                 size="sm"
                 checked={row.getIsSelected()}
@@ -239,8 +239,8 @@ const DataTable = <Row extends RowData>({
       ? []
       : [
           {
-            id: 'open',
-            header: '',
+            id: "open",
+            header: "",
             size: 44,
             enableSorting: false,
             enableHiding: false,
@@ -249,14 +249,14 @@ const DataTable = <Row extends RowData>({
               row.getCanExpand() ? (
                 <RowOpener
                   open={row.getIsExpanded()}
-                  label={`${row.getIsExpanded() ? 'Close' : 'Open'} ${getRowName?.(row.original) ?? 'row'}`}
+                  label={`${row.getIsExpanded() ? "Close" : "Open"} ${getRowName?.(row.original) ?? "row"}`}
                   onToggle={() => row.toggleExpanded()}
                 />
               ) : null,
           } satisfies DataTableColumn<Row>,
         ]),
   ];
-  const addedIds = added.map((column) => column.id ?? '');
+  const addedIds = added.map((column) => column.id ?? "");
 
   const sorting: SortingState =
     onSortingChange === undefined
@@ -292,7 +292,7 @@ const DataTable = <Row extends RowData>({
     enableSorting: !reordering,
     defaultColumn: { enableHiding: false },
     enableColumnResizing: resizable,
-    columnResizeMode: 'onChange',
+    columnResizeMode: "onChange",
     globalFilterFn: filterFn_includesString,
     manualPagination: totalRows !== undefined || onReachEnd !== undefined,
     manualSorting: onSortingChange !== undefined && !sortsHeldRows,
@@ -322,32 +322,32 @@ const DataTable = <Row extends RowData>({
             : { pageIndex: page, pageSize },
     },
     onSortingChange: (next) => {
-      const resolved = typeof next === 'function' ? next(sorting) : next;
+      const resolved = typeof next === "function" ? next(sorting) : next;
       const [first] = resolved;
       setOwnSorting(resolved);
       onSortingChange?.(first === undefined ? null : { id: first.id, descending: first.desc });
       setPage(0);
     },
     onColumnFiltersChange: (next) => {
-      setFilters(typeof next === 'function' ? next(filters) : next);
+      setFilters(typeof next === "function" ? next(filters) : next);
       setPage(0);
     },
     onGlobalFilterChange: (next: Updater<string>) => {
-      setSearched(typeof next === 'function' ? next(searched) : next);
+      setSearched(typeof next === "function" ? next(searched) : next);
       setPage(0);
     },
-    onExpandedChange: (next) => setExpanded(typeof next === 'function' ? next(expanded) : next),
-    onRowSelectionChange: (next) => setTicked(typeof next === 'function' ? next(ticked) : next),
+    onExpandedChange: (next) => setExpanded(typeof next === "function" ? next(expanded) : next),
+    onRowSelectionChange: (next) => setTicked(typeof next === "function" ? next(ticked) : next),
     onPaginationChange: (next) =>
       setPage(
-        typeof next === 'function' ? next({ pageIndex: page, pageSize }).pageIndex : next.pageIndex,
+        typeof next === "function" ? next({ pageIndex: page, pageSize }).pageIndex : next.pageIndex,
       ),
   });
 
   const drawnRows = table.getRowModel().rows;
   const leafHeaders = table.getHeaderGroups().at(-1)?.headers ?? [];
-  const startPinned = leafHeaders.filter((header) => header.column.getIsPinned() === 'start');
-  const endPinned = leafHeaders.filter((header) => header.column.getIsPinned() === 'end');
+  const startPinned = leafHeaders.filter((header) => header.column.getIsPinned() === "start");
+  const endPinned = leafHeaders.filter((header) => header.column.getIsPinned() === "end");
   const lastStart = startPinned.at(-1)?.column.id;
   const firstEnd = endPinned[0]?.column.id;
   const firstData = leafHeaders.find((header) => !addedIds.includes(header.column.id))?.column.id;
@@ -381,18 +381,18 @@ const DataTable = <Row extends RowData>({
     if (scroller === null) return;
     const across = Math.abs(scroller.scrollLeft);
     const set = (name: string, on: boolean) =>
-      scroller.style.setProperty(name, on ? `${EDGE_FADE}px` : '0px');
-    set('--fade-l', across > 1 && startPinned.length === 0);
+      scroller.style.setProperty(name, on ? `${EDGE_FADE}px` : "0px");
+    set("--fade-l", across > 1 && startPinned.length === 0);
     set(
-      '--fade-r',
+      "--fade-r",
       across + scroller.clientWidth < scroller.scrollWidth - 1 && endPinned.length === 0,
     );
-    set('--fade-t', scroller.scrollTop > 1);
-    set('--fade-b', scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1);
-    scroller.style.setProperty('--head', `${head.current?.offsetHeight ?? 0}px`);
-    scroller.toggleAttribute('data-scrolled-across', across > 1);
+    set("--fade-t", scroller.scrollTop > 1);
+    set("--fade-b", scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1);
+    scroller.style.setProperty("--head", `${head.current?.offsetHeight ?? 0}px`);
+    scroller.toggleAttribute("data-scrolled-across", across > 1);
     scroller.toggleAttribute(
-      'data-more-across',
+      "data-more-across",
       across + scroller.clientWidth < scroller.scrollWidth - 1,
     );
   };
@@ -413,7 +413,7 @@ const DataTable = <Row extends RowData>({
     edges();
     const watch = new ResizeObserver(edges);
     watch.observe(scroller);
-    const grid = scroller.querySelector(':scope > .v-table-grid');
+    const grid = scroller.querySelector(":scope > .v-table-grid");
     if (grid !== null) watch.observe(grid);
     return () => watch.disconnect();
   });
@@ -430,14 +430,14 @@ const DataTable = <Row extends RowData>({
     const still = reduced();
     const next = new Map<string, number>();
     let moved = false;
-    for (const row of list.querySelectorAll<HTMLTableRowElement>('tr[data-id]')) {
-      const id = row.dataset.id ?? '';
+    for (const row of list.querySelectorAll<HTMLTableRowElement>("tr[data-id]")) {
+      const id = row.dataset.id ?? "";
       const top = row.offsetTop;
       const was = tops.current.get(id);
       next.set(id, top);
       if (was !== top) moved = true;
       if (!still && was !== undefined && was !== top && id !== grabbed)
-        row.animate([{ transform: `translateY(${was - top}px)` }, { transform: 'none' }], FLIP);
+        row.animate([{ transform: `translateY(${was - top}px)` }, { transform: "none" }], FLIP);
     }
     const before = tops.current;
     tops.current = next;
@@ -445,16 +445,16 @@ const DataTable = <Row extends RowData>({
     const lit =
       grabbed === null
         ? list.querySelector<HTMLTableRowElement>(
-            `tr[data-id="${CSS.escape(underPointer()?.dataset.id ?? '')}"]`,
+            `tr[data-id="${CSS.escape(underPointer()?.dataset.id ?? "")}"]`,
           )
         : list.querySelector<HTMLTableRowElement>(`tr[data-id="${CSS.escape(grabbed)}"]`);
     if (lit === null) return;
-    const was = before.get(lit.dataset.id ?? '');
+    const was = before.get(lit.dataset.id ?? "");
     light(
       lit,
       !still && was !== undefined && was !== lit.offsetTop && lit.dataset.id !== grabbed
         ? { from: was }
-        : 'instant',
+        : "instant",
     );
   });
 
@@ -466,7 +466,7 @@ const DataTable = <Row extends RowData>({
       if (list.offsetHeight === tall) return;
       tall = list.offsetHeight;
       if (pointer.current !== null && grabbing.current === null)
-        relight.current(underPointer(), 'instant');
+        relight.current(underPointer(), "instant");
     };
     const watch = new ResizeObserver(follow);
     watch.observe(list);
@@ -477,36 +477,36 @@ const DataTable = <Row extends RowData>({
 
   const light = (
     row: HTMLTableRowElement | null,
-    motion: 'ease' | 'instant' | { from: number } = 'ease',
+    motion: "ease" | "instant" | { from: number } = "ease",
   ) => {
     const mark = glide.current;
     const scroller = box.current;
-    for (const lit of body.current?.querySelectorAll('tr[data-lit]') ?? [])
-      if (lit !== row) lit.removeAttribute('data-lit');
+    for (const lit of body.current?.querySelectorAll("tr[data-lit]") ?? [])
+      if (lit !== row) lit.removeAttribute("data-lit");
     if (mark === null || scroller === null) return;
     if (row === null) {
-      mark.removeAttribute('data-on');
+      mark.removeAttribute("data-on");
       return;
     }
-    row.setAttribute('data-lit', '');
-    const jump = !mark.hasAttribute('data-on') || motion !== 'ease';
-    if (jump) mark.style.setProperty('transition', 'none');
-    mark.style.setProperty('transform', `translateY(${row.offsetTop}px)`);
-    mark.style.setProperty('height', `${row.offsetHeight}px`);
-    mark.style.setProperty('width', `${scroller.scrollWidth}px`);
-    const rows = body.current?.querySelectorAll('tr[data-id]');
-    mark.toggleAttribute('data-first', rows?.[0] === row);
+    row.setAttribute("data-lit", "");
+    const jump = !mark.hasAttribute("data-on") || motion !== "ease";
+    if (jump) mark.style.setProperty("transition", "none");
+    mark.style.setProperty("transform", `translateY(${row.offsetTop}px)`);
+    mark.style.setProperty("height", `${row.offsetHeight}px`);
+    mark.style.setProperty("width", `${scroller.scrollWidth}px`);
+    const rows = body.current?.querySelectorAll("tr[data-id]");
+    mark.toggleAttribute("data-first", rows?.[0] === row);
     mark.toggleAttribute(
-      'data-last',
+      "data-last",
       rows?.[rows.length - 1] === row &&
         row.getBoundingClientRect().bottom >=
-          (scroller.closest('.v-table') ?? scroller).getBoundingClientRect().bottom - 2,
+          (scroller.closest(".v-table") ?? scroller).getBoundingClientRect().bottom - 2,
     );
     if (jump) {
       void mark.offsetWidth;
-      mark.style.removeProperty('transition');
+      mark.style.removeProperty("transition");
     }
-    if (typeof motion === 'object')
+    if (typeof motion === "object")
       mark.animate(
         [
           { transform: `translateY(${motion.from}px)` },
@@ -514,7 +514,7 @@ const DataTable = <Row extends RowData>({
         ],
         FLIP,
       );
-    mark.setAttribute('data-on', '');
+    mark.setAttribute("data-on", "");
   };
 
   const relight = useRef(light);
@@ -524,13 +524,13 @@ const DataTable = <Row extends RowData>({
     const at = pointer.current;
     const list = body.current;
     if (at === null || list === null) return null;
-    const grid = list.closest('table');
+    const grid = list.closest("table");
     if (grid === null) return null;
     const edge = grid.getBoundingClientRect();
     if (at.x < edge.left || at.x > edge.right) return null;
     const y = at.y - edge.top;
     return (
-      [...list.querySelectorAll<HTMLTableRowElement>('tr[data-id]')].find(
+      [...list.querySelectorAll<HTMLTableRowElement>("tr[data-id]")].find(
         (row) => y >= row.offsetTop && y < row.offsetTop + row.offsetHeight,
       ) ?? null
     );
@@ -552,8 +552,8 @@ const DataTable = <Row extends RowData>({
 
   const pinStyle = (column: Column<typeof dataTableFeatures, Row>) => {
     const side = column.getIsPinned();
-    if (side === 'start') return { insetInlineStart: column.getStart('start') };
-    if (side === 'end') return { insetInlineEnd: column.getAfter('end') };
+    if (side === "start") return { insetInlineStart: column.getStart("start") };
+    if (side === "end") return { insetInlineEnd: column.getAfter("end") };
     return undefined;
   };
 
@@ -561,14 +561,14 @@ const DataTable = <Row extends RowData>({
     const meta = column.columnDef.meta;
     const side = column.getIsPinned();
     return {
-      'data-pin': side === false ? undefined : side,
-      'data-pin-edge': column.id === lastStart || column.id === firstEnd ? '' : undefined,
-      'data-end': meta?.end === true ? '' : undefined,
-      'data-center': meta?.center === true ? '' : undefined,
-      'data-line': meta?.lineBefore === true ? '' : undefined,
-      'data-phones': meta?.hidesOnPhones === true ? 'hide' : undefined,
-      'data-added': addedIds.includes(column.id) ? '' : undefined,
-      'data-first': column.id === firstData ? '' : undefined,
+      "data-pin": side === false ? undefined : side,
+      "data-pin-edge": column.id === lastStart || column.id === firstEnd ? "" : undefined,
+      "data-end": meta?.end === true ? "" : undefined,
+      "data-center": meta?.center === true ? "" : undefined,
+      "data-line": meta?.lineBefore === true ? "" : undefined,
+      "data-phones": meta?.hidesOnPhones === true ? "hide" : undefined,
+      "data-added": addedIds.includes(column.id) ? "" : undefined,
+      "data-first": column.id === firstData ? "" : undefined,
     };
   };
 
@@ -577,8 +577,8 @@ const DataTable = <Row extends RowData>({
     return (
       <DropdownGroup label={name}>
         <DropdownRadioGroup
-          value={typeof value === 'string' ? value : 'all'}
-          onValueChange={(next: string) => column.setFilterValue(next === 'all' ? undefined : next)}
+          value={typeof value === "string" ? value : "all"}
+          onValueChange={(next: string) => column.setFilterValue(next === "all" ? undefined : next)}
         >
           <DropdownRadioItem value="all" closeOnClick>
             All
@@ -593,15 +593,15 @@ const DataTable = <Row extends RowData>({
     );
   };
 
-  const sortMark = (direction: false | 'asc' | 'desc') => {
-    if (direction === 'asc')
+  const sortMark = (direction: false | "asc" | "desc") => {
+    if (direction === "asc")
       return (
         <ArrowUp
           className="v-table-sort size-3 flex-none data-idle:opacity-0 data-idle:[transition:opacity_0.15s_ease] pointer-fine:[th:hover_&[data-idle]]:opacity-45 [th:focus-within_&[data-idle]]:opacity-45"
           aria-hidden="true"
         />
       );
-    if (direction === 'desc')
+    if (direction === "desc")
       return (
         <ArrowDown
           className="v-table-sort size-3 flex-none data-idle:opacity-0 data-idle:[transition:opacity_0.15s_ease] pointer-fine:[th:hover_&[data-idle]]:opacity-45 [th:focus-within_&[data-idle]]:opacity-45"
@@ -633,12 +633,12 @@ const DataTable = <Row extends RowData>({
   return (
     <div
       className={cn(
-        'v-table flex min-w-0 flex-col font-sans text-text [--surface:var(--color-raised)] [--line:var(--color-border)] [--pad:16px] [&:dir(rtl)]:[--ahead:left] [&:dir(rtl)]:[--behind:right] data-[look=framed]:overflow-hidden data-[look=framed]:[border:1px_solid_var(--line)] [--frame-r:calc(64px*var(--round))] [.v-card-body_&]:[--frame-r:var(--inner-r)] data-[look=framed]:rounded-(--frame-r) data-[look=framed]:bg-(--surface) data-[look=flush]:p-px data-[look=flush]:[--surface:var(--color-raised)] data-grabbing:cursor-grabbing! data-grabbing:select-none [&[data-grabbing]_*]:cursor-grabbing! [&[data-grabbing]_*]:select-none [&[data-look=flush]_.v-table-grid_th]:text-muted',
+        "v-table flex min-w-0 flex-col font-sans text-text [--surface:var(--color-raised)] [--line:var(--color-border)] [--pad:16px] [&:dir(rtl)]:[--ahead:left] [&:dir(rtl)]:[--behind:right] data-[look=framed]:overflow-hidden data-[look=framed]:[border:1px_solid_var(--line)] [--frame-r:calc(64px*var(--round))] [.v-card-body_&]:[--frame-r:var(--inner-r)] data-[look=framed]:rounded-(--frame-r) data-[look=framed]:bg-(--surface) data-[look=flush]:p-px data-[look=flush]:[--surface:var(--color-raised)] data-grabbing:cursor-grabbing! data-grabbing:select-none [&[data-grabbing]_*]:cursor-grabbing! [&[data-grabbing]_*]:select-none [&[data-look=flush]_.v-table-grid_th]:text-muted",
         className,
       )}
       data-look={look}
-      data-pinned={startPinned.length + endPinned.length > 0 ? '' : undefined}
-      data-grabbing={grabbed === null ? undefined : ''}
+      data-pinned={startPinned.length + endPinned.length > 0 ? "" : undefined}
+      data-grabbing={grabbed === null ? undefined : ""}
     >
       {hasBar ? (
         <div className="flex min-h-14 flex-wrap items-center gap-2 [padding:10px_12px] [border-block-end:1px_solid_var(--line)] [.v-table[data-look=flush]_&]:px-0">
@@ -713,14 +713,14 @@ const DataTable = <Row extends RowData>({
           data-widths={widths}
           aria-label={label}
           aria-rowcount={virtual || onReachEnd !== undefined ? (totalRows ?? -1) : undefined}
-          style={widths === 'fit' ? undefined : { width: `max(100%, ${table.getTotalSize()}px)` }}
+          style={widths === "fit" ? undefined : { width: `max(100%, ${table.getTotalSize()}px)` }}
         >
           <colgroup>
             {leafHeaders.map((header) => (
               <col
                 key={header.id}
                 style={
-                  widths === 'fit' || header.column.columnDef.meta?.fills === true
+                  widths === "fit" || header.column.columnDef.meta?.fills === true
                     ? undefined
                     : { width: header.getSize() }
                 }
@@ -741,10 +741,10 @@ const DataTable = <Row extends RowData>({
                       colSpan={header.colSpan}
                       style={pinStyle(header.column)}
                       aria-sort={
-                        header.column.getIsSorted() === 'asc'
-                          ? 'ascending'
-                          : header.column.getIsSorted() === 'desc'
-                            ? 'descending'
+                        header.column.getIsSorted() === "asc"
+                          ? "ascending"
+                          : header.column.getIsSorted() === "desc"
+                            ? "descending"
                             : undefined
                       }
                       {...cellAttributes(header.column)}
@@ -756,7 +756,7 @@ const DataTable = <Row extends RowData>({
                             size="xs"
                             tooltip={false}
                             className="v-table-sorter justify-start font-medium data-sorted:text-text [&_.v-table-sort]:ms-auto [&>.v-btn-text]:min-w-0 [&>.v-btn-text]:flex-1"
-                            data-sorted={header.column.getIsSorted() === false ? undefined : ''}
+                            data-sorted={header.column.getIsSorted() === false ? undefined : ""}
                             onClick={header.column.getToggleSortingHandler()}
                           >
                             {meta?.filterOptions === undefined ? (
@@ -789,7 +789,7 @@ const DataTable = <Row extends RowData>({
                                 icon={Filter}
                                 label={meta.filterLabel ?? `Filter ${name}`}
                                 className="text-inherit opacity-55 data-filtered:text-primary data-filtered:opacity-100"
-                                data-filtered={filterValue === undefined ? undefined : ''}
+                                data-filtered={filterValue === undefined ? undefined : ""}
                               >
                                 <ButtonMenu>{filterMenu(header.column, name)}</ButtonMenu>
                               </Button>
@@ -803,7 +803,7 @@ const DataTable = <Row extends RowData>({
                           role="separator"
                           aria-orientation="vertical"
                           aria-label={`Resize ${name}`}
-                          data-resizing={header.column.getIsResizing() ? '' : undefined}
+                          data-resizing={header.column.getIsResizing() ? "" : undefined}
                           onPointerDown={header.getResizeHandler()}
                           onDoubleClick={() => header.column.resetSize()}
                         />
@@ -817,12 +817,12 @@ const DataTable = <Row extends RowData>({
           <tbody
             ref={body}
             onPointerMove={(event) => {
-              if (event.pointerType !== 'mouse') return;
+              if (event.pointerType !== "mouse") return;
               pointer.current = { x: event.clientX, y: event.clientY };
               if (grabbed === null)
                 light(
                   event.target instanceof Element
-                    ? event.target.closest<HTMLTableRowElement>('tr[data-id]')
+                    ? event.target.closest<HTMLTableRowElement>("tr[data-id]")
                     : null,
                 );
             }}
@@ -866,9 +866,9 @@ const DataTable = <Row extends RowData>({
                       data-index={virtual ? row.index : undefined}
                       data-id={row.id}
                       data-depth={row.depth}
-                      data-pressable={opens || extra.onClick !== undefined ? '' : undefined}
-                      data-selected={row.getIsSelected() || isPicked === true ? '' : undefined}
-                      data-grabbed={row.id === grabbed ? '' : undefined}
+                      data-pressable={opens || extra.onClick !== undefined ? "" : undefined}
+                      data-selected={row.getIsSelected() || isPicked === true ? "" : undefined}
+                      data-grabbed={row.id === grabbed ? "" : undefined}
                       tabIndex={opens ? 0 : undefined}
                       aria-expanded={row.getCanExpand() ? row.getIsExpanded() : undefined}
                       onClick={
@@ -883,7 +883,7 @@ const DataTable = <Row extends RowData>({
                           ? (event) => {
                               if (
                                 event.target === event.currentTarget &&
-                                (event.key === 'Enter' || event.key === ' ')
+                                (event.key === "Enter" || event.key === " ")
                               ) {
                                 event.preventDefault();
                                 choose(row);
@@ -948,7 +948,7 @@ const DataTable = <Row extends RowData>({
       {onReachEnd !== undefined || virtual ? (
         <p className="m-0 flex min-h-12 items-center justify-start [padding:6px_8px_6px_16px] [border-block-start:1px_solid_var(--line)] text-[12px] text-muted tabular-nums [&_.v-pagination]:flex-1">
           {drawnRows.length.toLocaleString()}
-          {totalRows === undefined ? '' : ` of ${totalRows.toLocaleString()}`} rows
+          {totalRows === undefined ? "" : ` of ${totalRows.toLocaleString()}`} rows
         </p>
       ) : growsOnScroll ? (
         holding >= rows.length ? null : (
@@ -975,6 +975,6 @@ const DataTable = <Row extends RowData>({
     </div>
   );
 };
-DataTable.displayName = 'DataTable';
+DataTable.displayName = "DataTable";
 
 export { DataTable };

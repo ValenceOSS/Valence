@@ -6,13 +6,13 @@
  */
 const matchSourceOf = (
   externalId: string | null,
-): 'audible' | 'hardcover' | 'openlibrary' | null =>
-  externalId?.startsWith('audible:') === true
-    ? 'audible'
-    : externalId?.startsWith('hardcover:') === true
-      ? 'hardcover'
-      : externalId?.startsWith('openlibrary:') === true
-        ? 'openlibrary'
+): "audible" | "hardcover" | "openlibrary" | null =>
+  externalId?.startsWith("audible:") === true
+    ? "audible"
+    : externalId?.startsWith("hardcover:") === true
+      ? "hardcover"
+      : externalId?.startsWith("openlibrary:") === true
+        ? "openlibrary"
         : null;
 
 export { matchSourceOf };

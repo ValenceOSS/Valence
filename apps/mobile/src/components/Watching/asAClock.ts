@@ -2,7 +2,7 @@ const AN_HOUR = 3600;
 
 const A_MINUTE = 60;
 
-const twoDigits = (value: number): string => value.toString().padStart(2, '0');
+const twoDigits = (value: number): string => value.toString().padStart(2, "0");
 
 /**
  * A position in a film, the way a clock says it.

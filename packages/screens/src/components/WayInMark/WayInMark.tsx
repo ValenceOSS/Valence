@@ -1,13 +1,13 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
-import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
-import type { WayInMarkProps } from './WayInMark.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { liquidSpring } from "@ValenceLabs/core/animations/liquidSpring";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
+import type { WayInMarkProps } from "./WayInMark.types";
 
-const OURS = 'valence';
+const OURS = "valence";
 
-const MARKS_PLACE = 'valence-mark';
+const MARKS_PLACE = "valence-mark";
 
 /**
  * Valence's mark on the way in, or the server's own name where it goes by another, carried from
@@ -27,20 +27,20 @@ const WayInMark = ({ name, isSmall, className }: WayInMarkProps) => {
       initial={{ opacity: 0, scale: prefersReducedMotion === true ? 1 : 0.94 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{
-        opacity: { duration: 0.7, ease: 'easeOut' },
-        scale: { duration: 0.7, ease: 'easeOut' },
+        opacity: { duration: 0.7, ease: "easeOut" },
+        scale: { duration: 0.7, ease: "easeOut" },
         layout: prefersReducedMotion === true ? stillTransition : liquidSpring,
       }}
-      className={cn('flex items-center gap-1', className)}
+      className={cn("flex items-center gap-1", className)}
     >
       {name.toLowerCase() === OURS ? (
         <Logo size={isSmall ? 44 : 128} isSolid label={name} />
       ) : (
         <span
           className={cn(
-            'bg-gradient-to-br from-text via-text to-accent bg-clip-text font-semibold',
-            'tracking-[-0.05em] text-transparent',
-            isSmall ? 'text-[clamp(1.75rem,4vw,2.5rem)]' : 'text-[clamp(3rem,12vw,7rem)]',
+            "bg-gradient-to-br from-text via-text to-accent bg-clip-text font-semibold",
+            "tracking-[-0.05em] text-transparent",
+            isSmall ? "text-[clamp(1.75rem,4vw,2.5rem)]" : "text-[clamp(3rem,12vw,7rem)]",
           )}
         >
           {name}
@@ -50,6 +50,6 @@ const WayInMark = ({ name, isSmall, className }: WayInMarkProps) => {
   );
 };
 
-WayInMark.displayName = 'WayInMark';
+WayInMark.displayName = "WayInMark";
 
 export { WayInMark };

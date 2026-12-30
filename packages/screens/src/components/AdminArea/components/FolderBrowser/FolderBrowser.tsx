@@ -1,28 +1,28 @@
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { useDeferredValue, useEffect, useRef, useState } from 'react';
-import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { useDeferredValue, useEffect, useRef, useState } from "react";
+import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Folder as FolderIcon,
   FolderPlus as FolderPlusIcon,
   HardDrive as HardDriveIcon,
-} from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { FileManager } from '@ValenceLabs/core/components/FileManager/FileManager';
+} from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { FileManager } from "@ValenceLabs/core/components/FileManager/FileManager";
 import type {
   FileEntry,
   FileManagerLabels,
-} from '@ValenceLabs/core/components/FileManager/FileManager.types';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { createFolder } from '@ValenceClient/admin/createFolder';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { RequestFailed } from '@ValenceClient/query/RequestFailed';
-import { pathSegments } from '@ValenceScreens/components/AdminArea/components/FolderBrowser/pathSegments';
-import type { FolderBrowserProps } from './FolderBrowser.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceLabs/core/components/FileManager/FileManager.types";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { createFolder } from "@ValenceClient/admin/createFolder";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
+import { pathSegments } from "@ValenceScreens/components/AdminArea/components/FolderBrowser/pathSegments";
+import type { FolderBrowserProps } from "./FolderBrowser.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A folder as the file manager draws it.
@@ -31,7 +31,7 @@ import { t } from '@ValenceI18n/t';
  * @param name - What it is called.
  * @returns The entry.
  */
-const folderEntry = (path: string, name: string): FileEntry => ({ id: path, name, kind: 'folder' });
+const folderEntry = (path: string, name: string): FileEntry => ({ id: path, name, kind: "folder" });
 
 /**
  * What the folder picker calls each of its parts, in the words of whoever is reading.
@@ -39,20 +39,20 @@ const folderEntry = (path: string, name: string): FileEntry => ({ id: path, name
  * @returns Its labels.
  */
 const folderLabelsOf = (): Partial<FileManagerLabels> => ({
-  back: t('common.back'),
-  forward: t('screens.adminArea.fileManager.goForward'),
-  search: t('screens.adminArea.folderBrowser.findAFolder'),
-  searchHint: t('screens.adminArea.folderBrowser.findAFolderInHereOr'),
-  views: t('screens.adminArea.fileManager.viewAs'),
-  list: t('screens.adminArea.fileManager.asList'),
-  grid: t('screens.adminArea.fileManager.asGrid'),
-  columns: t('screens.adminArea.mediaPanel.columns'),
-  name: t('common.name'),
-  size: t('common.size'),
-  changed: t('screens.adminArea.filesPanel.changed'),
-  loading: t('screens.adminArea.folderBrowser.readingTheFolders'),
-  actionsFor: (name) => t('common.actionsForName', { name }),
-  selected: (count) => t('common.count.selected', { count }),
+  back: t("common.back"),
+  forward: t("screens.adminArea.fileManager.goForward"),
+  search: t("screens.adminArea.folderBrowser.findAFolder"),
+  searchHint: t("screens.adminArea.folderBrowser.findAFolderInHereOr"),
+  views: t("screens.adminArea.fileManager.viewAs"),
+  list: t("screens.adminArea.fileManager.asList"),
+  grid: t("screens.adminArea.fileManager.asGrid"),
+  columns: t("screens.adminArea.mediaPanel.columns"),
+  name: t("common.name"),
+  size: t("common.size"),
+  changed: t("screens.adminArea.filesPanel.changed"),
+  loading: t("screens.adminArea.folderBrowser.readingTheFolders"),
+  actionsFor: (name) => t("common.actionsForName", { name }),
+  selected: (count) => t("common.count.selected", { count }),
 });
 
 /**
@@ -84,20 +84,20 @@ const FolderBrowser = ({
   onChoose,
   onCancel,
   onBrowse,
-  chooseLabel = t('screens.adminArea.folderBrowser.useThisFolder'),
+  chooseLabel = t("screens.adminArea.folderBrowser.useThisFolder"),
 }: FolderBrowserProps) => {
-  const first = start.trim() === '' ? null : start.trim();
+  const first = start.trim() === "" ? null : start.trim();
   const [at, setAt] = useState<string | null>(first);
 
   const asked = useQuery(adminQueries.folders(at));
   const cache = useQueryClient();
   const [isNaming, setIsNaming] = useState(false);
-  const [newName, setNewName] = useState('');
+  const [newName, setNewName] = useState("");
   const [isMaking, setIsMaking] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
-  const [typed, setTyped] = useState('');
+  const [typed, setTyped] = useState("");
   const words = useDeferredValue(typed.trim());
-  const isPath = words.startsWith('/');
+  const isPath = words.startsWith("/");
   const isSearching = words.length >= 2 && !isPath;
   const searched = useQuery({ ...adminQueries.folderSearch(words, at), enabled: isSearching });
 
@@ -127,13 +127,13 @@ const FolderBrowser = ({
 
   const stopNaming = () => {
     setIsNaming(false);
-    setNewName('');
+    setNewName("");
     setProblem(null);
   };
 
   const open = (path: string | null) => {
     stopNaming();
-    setTyped('');
+    setTyped("");
     setPicked(null);
     setAt(path);
   };
@@ -150,7 +150,7 @@ const FolderBrowser = ({
       const made = await createFolder(chosen, newName);
 
       await cache.invalidateQueries({ queryKey: adminQueries.folders(chosen).queryKey });
-      tellOutcome(t('screens.adminArea.folderBrowser.madeTheFolderNewName', { newName }), null);
+      tellOutcome(t("screens.adminArea.folderBrowser.madeTheFolderNewName", { newName }), null);
       stopNaming();
       setPicked(null);
       setAt(made.path);
@@ -158,17 +158,17 @@ const FolderBrowser = ({
       const said =
         error instanceof Error
           ? error.message
-          : t('screens.adminArea.folderBrowser.theFolderCouldNotBeMade');
+          : t("screens.adminArea.folderBrowser.theFolderCouldNotBeMade");
 
       setProblem(said);
-      tellOutcome('', said);
+      tellOutcome("", said);
     } finally {
       setIsMaking(false);
     }
   };
 
   const trail = [
-    { value: '', label: t('common.places'), icon: HardDriveIcon },
+    { value: "", label: t("common.places"), icon: HardDriveIcon },
     ...(at === null
       ? []
       : pathSegments(at).map((segment) => ({ value: segment.path, label: segment.label }))),
@@ -176,7 +176,7 @@ const FolderBrowser = ({
   const above = useQueries({
     queries: trail
       .slice(0, -1)
-      .map((crumb) => adminQueries.folders(crumb.value === '' ? null : crumb.value)),
+      .map((crumb) => adminQueries.folders(crumb.value === "" ? null : crumb.value)),
   });
   const levels = trail.slice(0, -1).map((crumb, index) => ({
     id: crumb.value,
@@ -186,7 +186,7 @@ const FolderBrowser = ({
     ),
   }));
   const entries = isPath
-    ? [folderEntry(words, t('screens.adminArea.folderBrowser.goToWords', { words }))]
+    ? [folderEntry(words, t("screens.adminArea.folderBrowser.goToWords", { words }))]
     : isSearching
       ? (searched.data?.folders ?? []).map((folder) => ({
           ...folderEntry(folder.path, folder.name),
@@ -201,13 +201,13 @@ const FolderBrowser = ({
         <div className="flex items-end gap-2">
           <div className="min-w-0 flex-1">
             <Field
-              label={t('screens.adminArea.folderBrowser.folderName')}
+              label={t("screens.adminArea.folderBrowser.folderName")}
               {...(problem === null ? {} : { error: problem })}
             >
               <Input
                 value={newName}
                 onValueChange={setNewName}
-                placeholder={t('screens.adminArea.folderBrowser.anime')}
+                placeholder={t("screens.adminArea.folderBrowser.anime")}
                 size="sm"
               />
             </Field>
@@ -217,34 +217,34 @@ const FolderBrowser = ({
             variant="primary"
             size="sm"
             loading={isMaking}
-            disabled={newName.trim() === ''}
+            disabled={newName.trim() === ""}
             onClick={() => {
               void make();
             }}
           >
-            {t('common.create')}
+            {t("common.create")}
           </Button>
 
           <Button
             variant="ghost"
             size="sm"
-            aria-label={t('screens.adminArea.folderBrowser.cancelTheNewFolder')}
+            aria-label={t("screens.adminArea.folderBrowser.cancelTheNewFolder")}
             onClick={stopNaming}
           >
-            {t('common.cancel')}
+            {t("common.cancel")}
           </Button>
         </div>
       ) : null}
 
       <FileManager
-        label={t('screens.adminArea.folderBrowser.folders')}
+        label={t("screens.adminArea.folderBrowser.folders")}
         trail={trail}
         onNavigate={(id) => {
-          open(id === '' ? null : id);
+          open(id === "" ? null : id);
         }}
         entries={entries}
         levels={levels}
-        views={['list', 'columns']}
+        views={["list", "columns"]}
         defaultView="columns"
         multiple={false}
         hasInspector={false}
@@ -259,16 +259,16 @@ const FolderBrowser = ({
         onSearchChange={setTyped}
         error={
           isPath || read.isPending ? undefined : !isSearching && status === 403 ? (
-            <p className="text-sm text-muted">{t('error.common.valenceIsNotAllowedToRead')}</p>
+            <p className="text-sm text-muted">{t("error.common.valenceIsNotAllowedToRead")}</p>
           ) : !isSearching && isGone ? (
             <p className="text-sm text-muted">
-              {t('screens.adminArea.folderBrowser.thatFolderIsNotThere')}
+              {t("screens.adminArea.folderBrowser.thatFolderIsNotThere")}
             </p>
           ) : read.isError ? (
             <ErrorState
-              tryAgainLabel={t('common.tryAgain')}
+              tryAgainLabel={t("common.tryAgain")}
               size="compact"
-              title={t('screens.adminArea.folderBrowser.theFoldersCouldNotBeRead')}
+              title={t("screens.adminArea.folderBrowser.theFoldersCouldNotBeRead")}
               tryingAgain={read.isFetching}
               onTryAgain={() => {
                 void read.refetch();
@@ -283,8 +283,8 @@ const FolderBrowser = ({
             className="m-auto"
             title={
               isSearching
-                ? t('screens.adminArea.folderBrowser.noFolderHereIsCalledThat')
-                : t('screens.adminArea.folderBrowser.noFoldersInHere')
+                ? t("screens.adminArea.folderBrowser.noFolderHereIsCalledThat")
+                : t("screens.adminArea.folderBrowser.noFoldersInHere")
             }
           />
         }
@@ -293,7 +293,7 @@ const FolderBrowser = ({
             variant="secondary"
             size="sm"
             icon={FolderPlusIcon}
-            label={t('common.newFolder')}
+            label={t("common.newFolder")}
             disabled={chosen === null}
             pressed={isNaming || undefined}
             onClick={() => {
@@ -309,19 +309,19 @@ const FolderBrowser = ({
           <>
             {isSearching && searched.data?.isTruncated === true ? (
               <span className="text-xs text-muted">
-                {t('screens.adminArea.folderBrowser.showingTheNearestLengthGoInto', {
+                {t("screens.adminArea.folderBrowser.showingTheNearestLengthGoInto", {
                   length: searched.data.folders.length.toString(),
                 })}
               </span>
             ) : !isSearching && listing?.isTruncated === true ? (
               <span className="text-xs text-muted">
-                {t('screens.adminArea.folderBrowser.showingTheFirstFolders', {
+                {t("screens.adminArea.folderBrowser.showingTheFirstFolders", {
                   count: folders.length,
                 })}
               </span>
             ) : useIt === null ? (
               <span className="min-w-0 text-sm text-muted">
-                {t('screens.adminArea.folderBrowser.openAFolderToUseIt')}
+                {t("screens.adminArea.folderBrowser.openAFolderToUseIt")}
               </span>
             ) : (
               <span className="flex min-w-0 flex-1 items-center gap-2 text-sm text-text">
@@ -334,7 +334,7 @@ const FolderBrowser = ({
 
             <span className="ms-auto flex shrink-0 gap-2">
               <Button variant="ghost" size="sm" onClick={onCancel}>
-                {t('common.cancel')}
+                {t("common.cancel")}
               </Button>
 
               <Button
@@ -358,6 +358,6 @@ const FolderBrowser = ({
   );
 };
 
-FolderBrowser.displayName = 'FolderBrowser';
+FolderBrowser.displayName = "FolderBrowser";
 
 export { FolderBrowser };

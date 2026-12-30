@@ -1,7 +1,7 @@
-import { useSyncExternalStore } from 'react';
-import { saveMusicPanelCollapsed } from './musicPanelCollapsed';
+import { useSyncExternalStore } from "react";
+import { saveMusicPanelCollapsed } from "./musicPanelCollapsed";
 
-type MusicPanel = 'queue' | 'lyrics' | 'devices' | 'party' | null;
+type MusicPanel = "queue" | "lyrics" | "devices" | "party" | null;
 
 let open: MusicPanel = null;
 

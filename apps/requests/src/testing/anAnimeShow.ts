@@ -1,6 +1,6 @@
-import { aRequestItem } from '@ValenceRequests/testing/aRequestItem';
-import type { AnimeFacts } from '@ValenceContracts/schemas/Anime';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { aRequestItem } from "@ValenceRequests/testing/aRequestItem";
+import type { AnimeFacts } from "@ValenceContracts/schemas/Anime";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
 const WEEK_MS = 7 * 86_400_000;
 
@@ -28,14 +28,14 @@ const anAnimeShow = (): { anime: AnimeFacts; items: RequestItemRecord[] } => {
       episode: at + 1,
       absolute: at + 1,
       cour: at < 12 ? 1 : 2,
-      airDate: weeksAfter('2020-01-05', at),
+      airDate: weeksAfter("2020-01-05", at),
     })),
     ...Array.from({ length: 12 }, (_unused, at) => ({
       season: 2,
       episode: at + 1,
       absolute: at + 25,
       cour: 3,
-      airDate: weeksAfter('2021-01-03', at),
+      airDate: weeksAfter("2021-01-03", at),
     })),
   ];
   const cour = (number: number, name: string, season: number | null, firstAired: string) => ({
@@ -53,11 +53,11 @@ const anAnimeShow = (): { anime: AnimeFacts; items: RequestItemRecord[] } => {
     anime: {
       anilistId: 1,
       malId: null,
-      names: { english: 'Show', romaji: 'Shou', native: null, others: [] },
+      names: { english: "Show", romaji: "Shou", native: null, others: [] },
       cours: [
-        cour(1, 'Show', null, '2020-01-05'),
-        cour(2, 'Show Second Arc', null, weeksAfter('2020-01-05', 12)),
-        cour(3, 'Show Final Season', 2, '2021-01-03'),
+        cour(1, "Show", null, "2020-01-05"),
+        cour(2, "Show Second Arc", null, weeksAfter("2020-01-05", 12)),
+        cour(3, "Show Final Season", 2, "2021-01-03"),
       ],
       episodes: places.map(({ season, episode, absolute, cour: number }) => ({
         season,
@@ -65,14 +65,14 @@ const anAnimeShow = (): { anime: AnimeFacts; items: RequestItemRecord[] } => {
         absolute,
         cour: number,
       })),
-      courSource: 'anilist',
+      courSource: "anilist",
       groupId: null,
       groups: [],
       films: [],
     },
     items: places.map((place, at) =>
       aRequestItem({
-        id: `00000000-0000-4000-8000-${at.toString().padStart(12, '0')}`,
+        id: `00000000-0000-4000-8000-${at.toString().padStart(12, "0")}`,
         season: place.season,
         episode: place.episode,
         cour: place.cour,

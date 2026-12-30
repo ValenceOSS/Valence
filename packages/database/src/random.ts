@@ -1,1 +1,1 @@
-export { random } from '#dialect/random';
+export { random } from "#dialect/random";

@@ -1,4 +1,4 @@
-import { escapeHtml } from '@ValenceServer/text/escapeHtml';
+import { escapeHtml } from "@ValenceServer/text/escapeHtml";
 
 /**
  * Makes the plain page a browser is left on after connecting an account where there is no Valence
@@ -11,20 +11,20 @@ import { escapeHtml } from '@ValenceServer/text/escapeHtml';
  */
 const connectionPage = (heading: string, detail: string): string => {
   return [
-    '<!doctype html>',
+    "<!doctype html>",
     '<html lang="en">',
-    '<head>',
+    "<head>",
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<meta name="color-scheme" content="light dark">',
     `<title>${escapeHtml(heading)}</title>`,
-    '</head>',
+    "</head>",
     '<body style="font-family: system-ui, sans-serif; max-width: 32rem; margin: 20vh auto; padding: 0 16px; text-align: center">',
     `<h1 style="font-size: 1.25rem">${escapeHtml(heading)}</h1>`,
     `<p>${escapeHtml(detail)}</p>`,
-    '</body>',
-    '</html>',
-  ].join('\n');
+    "</body>",
+    "</html>",
+  ].join("\n");
 };
 
 export { connectionPage };

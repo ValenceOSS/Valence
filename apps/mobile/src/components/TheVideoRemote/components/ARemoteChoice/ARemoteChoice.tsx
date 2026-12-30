@@ -1,14 +1,14 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { t } from '@ValenceI18n/t';
-import type { ARemoteChoiceProps } from './ARemoteChoice.types';
+import { StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { t } from "@ValenceI18n/t";
+import type { ARemoteChoiceProps } from "./ARemoteChoice.types";
 
 const styles = StyleSheet.create({
   label: { ...PLAYER_LOOK.styles.action, fontSize: 13 },
   value: { ...PLAYER_LOOK.styles.small, fontSize: 12 },
-  whole: { alignItems: 'center', gap: 6, paddingVertical: 8 },
+  whole: { alignItems: "center", gap: 6, paddingVertical: 8 },
 });
 
 /**
@@ -26,7 +26,7 @@ const ARemoteChoice = ({ icon, label, value, onPress }: ARemoteChoiceProps) => (
     label={
       value === undefined
         ? label
-        : t('phone.theVideoRemote.aRemoteChoice.labelValue', { label, value })
+        : t("phone.theVideoRemote.aRemoteChoice.labelValue", { label, value })
     }
     onPress={onPress}
   >
@@ -44,6 +44,6 @@ const ARemoteChoice = ({ icon, label, value, onPress }: ARemoteChoiceProps) => (
   </Button>
 );
 
-ARemoteChoice.displayName = 'ARemoteChoice';
+ARemoteChoice.displayName = "ARemoteChoice";
 
 export { ARemoteChoice };

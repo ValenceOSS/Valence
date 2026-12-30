@@ -1,4 +1,4 @@
-import type { PresenceSession } from '@ValenceServer/presence/PresenceService';
+import type { PresenceSession } from "@ValenceServer/presence/PresenceService";
 
 /**
  * What to call a connection in a list of places to play something, or in a note saying where a
@@ -10,9 +10,9 @@ import type { PresenceSession } from '@ValenceServer/presence/PresenceService';
  * @returns Its name in the list.
  */
 const pickerLabelOf = (
-  entry: Pick<PresenceSession, 'deviceLabel' | 'clientLabel' | 'clientKind' | 'renamed'>,
+  entry: Pick<PresenceSession, "deviceLabel" | "clientLabel" | "clientKind" | "renamed">,
 ): string =>
-  entry.clientKind === 'browser' && entry.renamed === null && entry.clientLabel !== null
+  entry.clientKind === "browser" && entry.renamed === null && entry.clientLabel !== null
     ? entry.clientLabel
     : entry.deviceLabel;
 

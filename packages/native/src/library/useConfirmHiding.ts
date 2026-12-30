@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Alert } from 'react-native';
-import { describeHiding } from '@ValenceClient/library/describeHiding';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import type { Hiding } from '@ValenceClient/library/useHidden';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Alert } from "react-native";
+import { describeHiding } from "@ValenceClient/library/describeHiding";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import type { Hiding } from "@ValenceClient/library/useHidden";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks, in the system's own alert on a phone or a television, before something is hidden, whenever
@@ -36,15 +36,15 @@ const useConfirmHiding = (hiding: Hiding, onHidden?: () => void): void => {
 
     Alert.alert(title, detail, [
       {
-        text: t('common.keepIt'),
-        style: 'cancel',
+        text: t("common.keepIt"),
+        style: "cancel",
         onPress: () => {
           answers.current.hiding.dismiss();
         },
       },
       {
-        text: t('common.hideIt'),
-        style: 'destructive',
+        text: t("common.hideIt"),
+        style: "destructive",
         onPress: () => {
           answers.current.hiding.confirm();
           answers.current.onHidden?.();

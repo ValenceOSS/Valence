@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { HouseholdRatingSchema, RatingListSchema } from '@ValenceContracts/schemas/Rating';
-import type { HouseholdRating, Rating } from '@ValenceContracts/schemas/Rating';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { HouseholdRatingSchema, RatingListSchema } from "@ValenceContracts/schemas/Rating";
+import type { HouseholdRating, Rating } from "@ValenceContracts/schemas/Rating";
 
 type RatingSubject = { mediaId: string } | { seriesId: string } | { bookId: string };
 
@@ -12,9 +12,9 @@ type RatingSubject = { mediaId: string } | { seriesId: string } | { bookId: stri
  * @returns Where its rating lives.
  */
 const addressOf = (subject: RatingSubject): string =>
-  'mediaId' in subject
+  "mediaId" in subject
     ? `/api/media/${subject.mediaId}`
-    : 'seriesId' in subject
+    : "seriesId" in subject
       ? `/api/series/${subject.seriesId}`
       : `/api/books/${subject.bookId}`;
 
@@ -25,7 +25,7 @@ const addressOf = (subject: RatingSubject): string =>
  * @returns What they have rated, or none where the request failed.
  */
 const fetchRatings = async (): Promise<Rating[]> => {
-  return (await readFromServer('/api/ratings', RatingListSchema)).ratings;
+  return (await readFromServer("/api/ratings", RatingListSchema)).ratings;
 };
 
 /**
@@ -38,11 +38,11 @@ const fetchRatings = async (): Promise<Rating[]> => {
  */
 const setRating = async (subject: RatingSubject, stars: number | null): Promise<boolean> => {
   const response = await fetch(`${addressOf(subject)}/rating`, {
-    method: stars === null ? 'DELETE' : 'PUT',
-    credentials: 'same-origin',
+    method: stars === null ? "DELETE" : "PUT",
+    credentials: "same-origin",
     ...(stars === null
       ? {}
-      : { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ stars }) }),
+      : { headers: { "content-type": "application/json" }, body: JSON.stringify({ stars }) }),
   }).catch(() => null);
 
   return response !== null && response.ok;

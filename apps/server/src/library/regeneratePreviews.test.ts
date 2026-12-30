@@ -1,52 +1,52 @@
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { describe, expect, it, vi } from 'vitest';
-import { regeneratePreviews } from './regeneratePreviews';
-import type { PreviewStore } from './regeneratePreviews';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
-import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { describe, expect, it, vi } from "vitest";
+import { regeneratePreviews } from "./regeneratePreviews";
+import type { PreviewStore } from "./regeneratePreviews";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
+import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
 
-const LIBRARY_ID = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
+const LIBRARY_ID = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";
 
 const multilingual: AudioStream[] = [
-  { index: 1, codec: 'eac3', channels: 6, language: 'deu', isDefault: true, isAtmos: false },
-  { index: 2, codec: 'aac', channels: 2, language: 'eng', isDefault: false, isAtmos: false },
+  { index: 1, codec: "eac3", channels: 6, language: "deu", isDefault: true, isAtmos: false },
+  { index: 2, codec: "aac", channels: 2, language: "eng", isDefault: false, isAtmos: false },
 ];
 
-const stubTranscoder = (requestPreview: Transcoder['requestPreview']): Transcoder => ({
+const stubTranscoder = (requestPreview: Transcoder["requestPreview"]): Transcoder => ({
   isReachable: () => Promise.resolve(true),
   measureCache: () => Promise.resolve(null),
-  sweepPreviews: () => Promise.reject(new Error('not used')),
-  forgetPreview: () => Promise.reject(new Error('not used')),
-  requestDownload: () => Promise.reject(new Error('not used')),
-  requestRendition: () => Promise.reject(new Error('not used')),
+  sweepPreviews: () => Promise.reject(new Error("not used")),
+  forgetPreview: () => Promise.reject(new Error("not used")),
+  requestDownload: () => Promise.reject(new Error("not used")),
+  requestRendition: () => Promise.reject(new Error("not used")),
   stopRendition: () => Promise.resolve(false),
   forgetRendition: () => Promise.resolve(false),
-  readDownloadFile: () => Promise.reject(new Error('not used')),
-  stopDownload: () => Promise.reject(new Error('not used')),
-  forgetDownload: () => Promise.reject(new Error('not used')),
-  forgetTrickplay: () => Promise.reject(new Error('not used')),
-  sweepTrickplay: () => Promise.reject(new Error('not used')),
-  probe: () => Promise.reject(new Error('not used')),
-  startSession: () => Promise.reject(new Error('not used')),
+  readDownloadFile: () => Promise.reject(new Error("not used")),
+  stopDownload: () => Promise.reject(new Error("not used")),
+  forgetDownload: () => Promise.reject(new Error("not used")),
+  forgetTrickplay: () => Promise.reject(new Error("not used")),
+  sweepTrickplay: () => Promise.reject(new Error("not used")),
+  probe: () => Promise.reject(new Error("not used")),
+  startSession: () => Promise.reject(new Error("not used")),
   readSessionFile: () => Promise.resolve(null),
   readFile: () => Promise.resolve(null),
   readAudioRendition: () => Promise.resolve(null),
-  fingerprint: () => Promise.reject(new Error('not used')),
-  requestTrickplay: () => Promise.reject(new Error('not used')),
+  fingerprint: () => Promise.reject(new Error("not used")),
+  requestTrickplay: () => Promise.reject(new Error("not used")),
   readTrickplayFile: () => Promise.resolve(null),
   stopSession: () => Promise.resolve(true),
   heartbeatSession: () => Promise.resolve(true),
   listFonts: () => Promise.resolve([]),
   readFont: () => Promise.resolve(new ArrayBuffer(0)),
-  readSubtitle: () => Promise.reject(new Error('not used')),
-  readFrame: () => Promise.reject(new Error('not used')),
+  readSubtitle: () => Promise.reject(new Error("not used")),
+  readFrame: () => Promise.reject(new Error("not used")),
   requestPreview,
   readPreviewFile: () => Promise.resolve(null),
   readMonitor: () => Promise.resolve({}),
   openMonitorSocket: () => Promise.resolve(null),
   capabilities: () =>
     Promise.resolve({
-      ffmpegVersion: 'test',
+      ffmpegVersion: "test",
       probeVersion: 1,
       ffmpegSupported: true,
       encoders: [],
@@ -55,7 +55,7 @@ const stubTranscoder = (requestPreview: Transcoder['requestPreview']): Transcode
       hardwareOverlays: [],
       hardwareToneMaps: [],
       rejected: [],
-      toneMapping: 'unavailable' as const,
+      toneMapping: "unavailable" as const,
       canBurnTextSubtitles: true,
       canBurnImageSubtitles: true,
       canWriteSubtitles: false,
@@ -65,7 +65,7 @@ const stubTranscoder = (requestPreview: Transcoder['requestPreview']): Transcode
 });
 
 const harness = (items: { path: string; audioStreams: AudioStream[] }[]) => {
-  const previewRequests: Parameters<Transcoder['requestPreview']>[0][] = [];
+  const previewRequests: Parameters<Transcoder["requestPreview"]>[0][] = [];
   const completed: string[] = [];
   const withIds = items.map((item, index) => ({ id: `item-${index.toString()}`, ...item }));
 
@@ -81,17 +81,17 @@ const harness = (items: { path: string; audioStreams: AudioStream[] }[]) => {
   const transcoder = stubTranscoder((request) => {
     previewRequests.push(request);
 
-    return Promise.resolve({ id: 'p', url: '/p', isReady: true });
+    return Promise.resolve({ id: "p", url: "/p", isReady: true });
   });
 
   return { store, transcoder, previewRequests, completed };
 };
 
-describe('regeneratePreviews', () => {
-  it('marks an item done once its preview has been rendered', async () => {
+describe("regeneratePreviews", () => {
+  it("marks an item done once its preview has been rendered", async () => {
     const { store, transcoder, completed } = harness([
-      { path: '/media/a.mkv', audioStreams: multilingual },
-      { path: '/media/b.mkv', audioStreams: multilingual },
+      { path: "/media/a.mkv", audioStreams: multilingual },
+      { path: "/media/b.mkv", audioStreams: multilingual },
     ]);
 
     await regeneratePreviews({
@@ -100,19 +100,19 @@ describe('regeneratePreviews', () => {
       store,
       transcoder,
       defaultAudioLanguage: null,
-      quality: 'high',
+      quality: "high",
     });
 
-    expect(completed).toEqual(['item-0', 'item-1']);
+    expect(completed).toEqual(["item-0", "item-1"]);
   });
 
-  it('does not mark an item whose render failed, so the next run tries again', async () => {
+  it("does not mark an item whose render failed, so the next run tries again", async () => {
     const completed: string[] = [];
     const store: PreviewStore = {
       listOutstanding: () =>
         Promise.resolve([
-          { id: 'a', path: '/media/a.mkv', audioStreams: multilingual },
-          { id: 'b', path: '/media/b.mkv', audioStreams: multilingual },
+          { id: "a", path: "/media/a.mkv", audioStreams: multilingual },
+          { id: "b", path: "/media/b.mkv", audioStreams: multilingual },
         ]),
       markComplete: (mediaItemId) => {
         completed.push(mediaItemId);
@@ -121,9 +121,9 @@ describe('regeneratePreviews', () => {
       },
     };
     const transcoder = stubTranscoder((request) =>
-      request.inputPath === '/media/a.mkv'
-        ? Promise.reject(new Error('ffmpeg failed'))
-        : Promise.resolve({ id: 'p', url: '/p', isReady: true }),
+      request.inputPath === "/media/a.mkv"
+        ? Promise.reject(new Error("ffmpeg failed"))
+        : Promise.resolve({ id: "p", url: "/p", isReady: true }),
     );
 
     await regeneratePreviews({
@@ -132,14 +132,14 @@ describe('regeneratePreviews', () => {
       store,
       transcoder,
       defaultAudioLanguage: null,
-      quality: 'high',
+      quality: "high",
       onProblem: () => {},
     });
 
-    expect(completed).toEqual(['b']);
+    expect(completed).toEqual(["b"]);
   });
 
-  it('does nothing at all when a library has nothing outstanding', async () => {
+  it("does nothing at all when a library has nothing outstanding", async () => {
     const { store, transcoder, previewRequests } = harness([]);
 
     await regeneratePreviews({
@@ -148,16 +148,16 @@ describe('regeneratePreviews', () => {
       store,
       transcoder,
       defaultAudioLanguage: null,
-      quality: 'high',
+      quality: "high",
     });
 
     expect(previewRequests).toEqual([]);
   });
 
-  it('re-requests a preview for every stored item', async () => {
+  it("re-requests a preview for every stored item", async () => {
     const { store, transcoder, previewRequests } = harness([
-      { path: '/media/a.mkv', audioStreams: multilingual },
-      { path: '/media/b.mkv', audioStreams: multilingual },
+      { path: "/media/a.mkv", audioStreams: multilingual },
+      { path: "/media/b.mkv", audioStreams: multilingual },
     ]);
 
     await regeneratePreviews({
@@ -165,19 +165,19 @@ describe('regeneratePreviews', () => {
       generation: 0,
       store,
       transcoder,
-      defaultAudioLanguage: 'en',
-      quality: 'high',
+      defaultAudioLanguage: "en",
+      quality: "high",
     });
 
     expect(previewRequests).toMatchObject([
-      { inputPath: '/media/a.mkv', audioStreamIndex: 2 },
-      { inputPath: '/media/b.mkv', audioStreamIndex: 2 },
+      { inputPath: "/media/a.mkv", audioStreamIndex: 2 },
+      { inputPath: "/media/b.mkv", audioStreamIndex: 2 },
     ]);
   });
 
-  it('leaves the request untouched when no language is forced', async () => {
+  it("leaves the request untouched when no language is forced", async () => {
     const { store, transcoder, previewRequests } = harness([
-      { path: '/media/a.mkv', audioStreams: multilingual },
+      { path: "/media/a.mkv", audioStreams: multilingual },
     ]);
 
     await regeneratePreviews({
@@ -186,15 +186,15 @@ describe('regeneratePreviews', () => {
       store,
       transcoder,
       defaultAudioLanguage: null,
-      quality: 'high',
+      quality: "high",
     });
 
-    expect(previewRequests[0]).not.toHaveProperty('audioStreamIndex');
+    expect(previewRequests[0]).not.toHaveProperty("audioStreamIndex");
   });
 
-  it('falls back to the default stream for a file with no matching language', async () => {
+  it("falls back to the default stream for a file with no matching language", async () => {
     const { store, transcoder, previewRequests } = harness([
-      { path: '/media/a.mkv', audioStreams: multilingual },
+      { path: "/media/a.mkv", audioStreams: multilingual },
     ]);
 
     await regeneratePreviews({
@@ -202,17 +202,17 @@ describe('regeneratePreviews', () => {
       generation: 0,
       store,
       transcoder,
-      defaultAudioLanguage: 'fr',
-      quality: 'high',
+      defaultAudioLanguage: "fr",
+      quality: "high",
     });
 
     expect(previewRequests).toMatchObject([{ audioStreamIndex: 1 }]);
   });
 
-  it('reports progress across the whole library', async () => {
+  it("reports progress across the whole library", async () => {
     const { store, transcoder } = harness([
-      { path: '/media/a.mkv', audioStreams: multilingual },
-      { path: '/media/b.mkv', audioStreams: multilingual },
+      { path: "/media/a.mkv", audioStreams: multilingual },
+      { path: "/media/b.mkv", audioStreams: multilingual },
     ]);
     const progress: [number, number][] = [];
 
@@ -221,8 +221,8 @@ describe('regeneratePreviews', () => {
       generation: 0,
       store,
       transcoder,
-      defaultAudioLanguage: 'en',
-      quality: 'high',
+      defaultAudioLanguage: "en",
+      quality: "high",
       onProgress: (processed, total) => progress.push([processed, total]),
     });
 
@@ -233,13 +233,13 @@ describe('regeneratePreviews', () => {
     ]);
   });
 
-  it('reports a problem for a file that failed rather than stopping the rest', async () => {
+  it("reports a problem for a file that failed rather than stopping the rest", async () => {
     const completed: string[] = [];
     const store: PreviewStore = {
       listOutstanding: () =>
         Promise.resolve([
-          { id: 'a', path: '/media/a.mkv', audioStreams: multilingual },
-          { id: 'b', path: '/media/b.mkv', audioStreams: multilingual },
+          { id: "a", path: "/media/a.mkv", audioStreams: multilingual },
+          { id: "b", path: "/media/b.mkv", audioStreams: multilingual },
         ]),
       markComplete: (mediaItemId) => {
         completed.push(mediaItemId);
@@ -248,9 +248,9 @@ describe('regeneratePreviews', () => {
       },
     };
     const transcoder = stubTranscoder((request) =>
-      request.inputPath === '/media/a.mkv'
-        ? Promise.reject(new Error('ffmpeg failed'))
-        : Promise.resolve({ id: 'p', url: '/p', isReady: true }),
+      request.inputPath === "/media/a.mkv"
+        ? Promise.reject(new Error("ffmpeg failed"))
+        : Promise.resolve({ id: "p", url: "/p", isReady: true }),
     );
     const problems: string[] = [];
 
@@ -259,18 +259,18 @@ describe('regeneratePreviews', () => {
       generation: 0,
       store,
       transcoder,
-      defaultAudioLanguage: 'en',
-      quality: 'high',
+      defaultAudioLanguage: "en",
+      quality: "high",
       onProblem: (path, reason) => problems.push(`${path}: ${reason.message}`),
     });
 
-    expect(problems).toEqual(['/media/a.mkv: ffmpeg failed']);
+    expect(problems).toEqual(["/media/a.mkv: ffmpeg failed"]);
   });
 
-  it('renders several at once when told it may', async () => {
+  it("renders several at once when told it may", async () => {
     let running = 0;
     let most = 0;
-    const items = Array.from({ length: 6 }, () => ({ path: '/a.mkv', audioStreams: [] }));
+    const items = Array.from({ length: 6 }, () => ({ path: "/a.mkv", audioStreams: [] }));
     const { store } = harness(items);
 
     const transcoder = stubTranscoder(async () => {
@@ -281,7 +281,7 @@ describe('regeneratePreviews', () => {
 
       running -= 1;
 
-      return { id: 'p', url: '/p', isReady: true };
+      return { id: "p", url: "/p", isReady: true };
     });
 
     await regeneratePreviews({
@@ -290,17 +290,17 @@ describe('regeneratePreviews', () => {
       store,
       transcoder,
       defaultAudioLanguage: null,
-      quality: 'high',
+      quality: "high",
       atOnce: 3,
     });
 
     expect(most).toBe(3);
   });
 
-  it('renders one at a time when not told otherwise', async () => {
+  it("renders one at a time when not told otherwise", async () => {
     let running = 0;
     let most = 0;
-    const items = Array.from({ length: 4 }, () => ({ path: '/a.mkv', audioStreams: [] }));
+    const items = Array.from({ length: 4 }, () => ({ path: "/a.mkv", audioStreams: [] }));
     const { store } = harness(items);
 
     const transcoder = stubTranscoder(async () => {
@@ -311,7 +311,7 @@ describe('regeneratePreviews', () => {
 
       running -= 1;
 
-      return { id: 'p', url: '/p', isReady: true };
+      return { id: "p", url: "/p", isReady: true };
     });
 
     await regeneratePreviews({
@@ -320,15 +320,15 @@ describe('regeneratePreviews', () => {
       store,
       transcoder,
       defaultAudioLanguage: null,
-      quality: 'high',
+      quality: "high",
     });
 
     expect(most).toBe(1);
   });
 
-  it('renders at the preset the server is set to', async () => {
+  it("renders at the preset the server is set to", async () => {
     const { store, transcoder, previewRequests } = harness([
-      { path: '/media/a.mkv', audioStreams: multilingual },
+      { path: "/media/a.mkv", audioStreams: multilingual },
     ]);
 
     await regeneratePreviews({
@@ -337,18 +337,18 @@ describe('regeneratePreviews', () => {
       store,
       transcoder,
       defaultAudioLanguage: null,
-      quality: 'low',
+      quality: "low",
     });
 
-    expect(previewRequests[0]).toMatchObject({ quality: 'low' });
+    expect(previewRequests[0]).toMatchObject({ quality: "low" });
   });
 
-  it('draws on the backend the operator chose, which previews used to ignore', async () => {
+  it("draws on the backend the operator chose, which previews used to ignore", async () => {
     const asked: { hardwareAccel?: string }[] = [];
     const transcoder = stubTranscoder((request) => {
       asked.push(request);
 
-      return Promise.resolve({ id: 'clip', url: '/previews/clip', isReady: true });
+      return Promise.resolve({ id: "clip", url: "/previews/clip", isReady: true });
     });
 
     await regeneratePreviews({
@@ -356,24 +356,24 @@ describe('regeneratePreviews', () => {
       generation: 0,
       store: {
         listOutstanding: () =>
-          Promise.resolve([{ id: 'item-0', path: '/media/a.mkv', audioStreams: multilingual }]),
+          Promise.resolve([{ id: "item-0", path: "/media/a.mkv", audioStreams: multilingual }]),
         markComplete: () => Promise.resolve(),
       },
       transcoder,
       defaultAudioLanguage: null,
-      quality: 'high',
-      hardwareAccel: 'vaapi',
+      quality: "high",
+      hardwareAccel: "vaapi",
     });
 
-    expect(asked[0]?.hardwareAccel).toBe('vaapi');
+    expect(asked[0]?.hardwareAccel).toBe("vaapi");
   });
 
-  it('says nothing about a backend where none was chosen', async () => {
+  it("says nothing about a backend where none was chosen", async () => {
     const asked: { hardwareAccel?: string }[] = [];
     const transcoder = stubTranscoder((request) => {
       asked.push(request);
 
-      return Promise.resolve({ id: 'clip', url: '/previews/clip', isReady: true });
+      return Promise.resolve({ id: "clip", url: "/previews/clip", isReady: true });
     });
 
     await regeneratePreviews({
@@ -381,24 +381,24 @@ describe('regeneratePreviews', () => {
       generation: 0,
       store: {
         listOutstanding: () =>
-          Promise.resolve([{ id: 'item-0', path: '/media/a.mkv', audioStreams: multilingual }]),
+          Promise.resolve([{ id: "item-0", path: "/media/a.mkv", audioStreams: multilingual }]),
         markComplete: () => Promise.resolve(),
       },
       transcoder,
       defaultAudioLanguage: null,
-      quality: 'high',
-      hardwareAccel: '',
+      quality: "high",
+      hardwareAccel: "",
     });
 
-    expect(asked[0]).not.toHaveProperty('hardwareAccel');
+    expect(asked[0]).not.toHaveProperty("hardwareAccel");
   });
-  it('says nothing is wrong with a file whose render was refused because the job was stopped', async () => {
+  it("says nothing is wrong with a file whose render was refused because the job was stopped", async () => {
     let stopped = false;
     const problems: string[] = [];
     const transcoder = stubTranscoder(() => {
       stopped = true;
 
-      return Promise.reject(new Error('The job that asked for this was stopped.'));
+      return Promise.reject(new Error("The job that asked for this was stopped."));
     });
 
     await regeneratePreviews({
@@ -406,12 +406,12 @@ describe('regeneratePreviews', () => {
       generation: 0,
       store: {
         listOutstanding: () =>
-          Promise.resolve([{ id: 'item-0', path: '/media/a.mkv', audioStreams: multilingual }]),
+          Promise.resolve([{ id: "item-0", path: "/media/a.mkv", audioStreams: multilingual }]),
         markComplete: () => Promise.resolve(),
       },
       transcoder,
       defaultAudioLanguage: null,
-      quality: 'high',
+      quality: "high",
       isCancelled: () => stopped,
       onProblem: (path) => {
         problems.push(path);
@@ -421,7 +421,7 @@ describe('regeneratePreviews', () => {
     expect(problems).toEqual([]);
   });
 
-  it('stops within one ask when the scan is cancelled mid-render', async () => {
+  it("stops within one ask when the scan is cancelled mid-render", async () => {
     vi.useFakeTimers();
 
     let asked = 0;
@@ -430,7 +430,7 @@ describe('regeneratePreviews', () => {
     const transcoder = stubTranscoder(() => {
       asked += 1;
 
-      return Promise.resolve({ id: 'p', url: '/p', isReady: false });
+      return Promise.resolve({ id: "p", url: "/p", isReady: false });
     });
 
     const running = regeneratePreviews({
@@ -438,7 +438,7 @@ describe('regeneratePreviews', () => {
       generation: 0,
       store: {
         listOutstanding: () =>
-          Promise.resolve([{ id: 'item-0', path: '/media/a.mkv', audioStreams: multilingual }]),
+          Promise.resolve([{ id: "item-0", path: "/media/a.mkv", audioStreams: multilingual }]),
         markComplete: (id) => {
           completed.push(id);
 
@@ -447,7 +447,7 @@ describe('regeneratePreviews', () => {
       },
       transcoder,
       defaultAudioLanguage: null,
-      quality: 'high',
+      quality: "high",
       isCancelled: () => stopped,
     });
 
@@ -464,14 +464,14 @@ describe('regeneratePreviews', () => {
     vi.useRealTimers();
   });
 
-  it('asks again for a film that is taking a long time rather than giving up', async () => {
+  it("asks again for a film that is taking a long time rather than giving up", async () => {
     vi.useFakeTimers();
 
     let asked = 0;
     const transcoder = stubTranscoder(() => {
       asked += 1;
 
-      return Promise.resolve({ id: 'p', url: '/p', isReady: asked > 4 });
+      return Promise.resolve({ id: "p", url: "/p", isReady: asked > 4 });
     });
 
     await Promise.all([
@@ -480,12 +480,12 @@ describe('regeneratePreviews', () => {
         generation: 0,
         store: {
           listOutstanding: () =>
-            Promise.resolve([{ id: 'item-0', path: '/media/a.mkv', audioStreams: multilingual }]),
+            Promise.resolve([{ id: "item-0", path: "/media/a.mkv", audioStreams: multilingual }]),
           markComplete: () => Promise.resolve(),
         },
         transcoder,
         defaultAudioLanguage: null,
-        quality: 'high',
+        quality: "high",
       }),
       vi.advanceTimersByTimeAsync(60_000),
     ]);
@@ -495,12 +495,12 @@ describe('regeneratePreviews', () => {
     vi.useRealTimers();
   });
 
-  it('does not hold the request open for the whole encode', async () => {
+  it("does not hold the request open for the whole encode", async () => {
     const asked: { wait?: boolean }[] = [];
     const transcoder = stubTranscoder((request) => {
       asked.push(request);
 
-      return Promise.resolve({ id: 'p', url: '/p', isReady: true });
+      return Promise.resolve({ id: "p", url: "/p", isReady: true });
     });
 
     await regeneratePreviews({
@@ -508,23 +508,23 @@ describe('regeneratePreviews', () => {
       generation: 0,
       store: {
         listOutstanding: () =>
-          Promise.resolve([{ id: 'item-0', path: '/media/a.mkv', audioStreams: multilingual }]),
+          Promise.resolve([{ id: "item-0", path: "/media/a.mkv", audioStreams: multilingual }]),
         markComplete: () => Promise.resolve(),
       },
       transcoder,
       defaultAudioLanguage: null,
-      quality: 'high',
+      quality: "high",
     });
 
     expect(asked[0]?.wait).toBe(false);
   });
-  it('picks up a film that arrives while it is already cutting clips', async () => {
+  it("picks up a film that arrives while it is already cutting clips", async () => {
     const cut: string[] = [];
     let rounds = 0;
     const transcoder = stubTranscoder((request) => {
-      cut.push(typeof request.inputPath === 'string' ? request.inputPath : '');
+      cut.push(typeof request.inputPath === "string" ? request.inputPath : "");
 
-      return Promise.resolve({ id: 'p', url: '/p', isReady: true });
+      return Promise.resolve({ id: "p", url: "/p", isReady: true });
     });
 
     await regeneratePreviews({
@@ -536,27 +536,27 @@ describe('regeneratePreviews', () => {
 
           return Promise.resolve(
             rounds === 1
-              ? [{ id: 'item-0', path: '/media/a.mkv', audioStreams: multilingual }]
-              : [{ id: 'item-1', path: '/media/late.mkv', audioStreams: multilingual }],
+              ? [{ id: "item-0", path: "/media/a.mkv", audioStreams: multilingual }]
+              : [{ id: "item-1", path: "/media/late.mkv", audioStreams: multilingual }],
           );
         },
         markComplete: () => Promise.resolve(),
       },
       transcoder,
       defaultAudioLanguage: null,
-      quality: 'high',
+      quality: "high",
     });
 
-    expect(cut).toEqual(['/media/a.mkv', '/media/late.mkv']);
+    expect(cut).toEqual(["/media/a.mkv", "/media/late.mkv"]);
   });
 
-  it('does not hand back a film whose clip already failed', async () => {
+  it("does not hand back a film whose clip already failed", async () => {
     const cut: string[] = [];
     const problems: string[] = [];
     const transcoder = stubTranscoder((request) => {
-      cut.push(typeof request.inputPath === 'string' ? request.inputPath : '');
+      cut.push(typeof request.inputPath === "string" ? request.inputPath : "");
 
-      return Promise.reject(new Error('that file has no video stream'));
+      return Promise.reject(new Error("that file has no video stream"));
     });
 
     await regeneratePreviews({
@@ -565,17 +565,17 @@ describe('regeneratePreviews', () => {
       store: {
         listOutstanding: () =>
           Promise.resolve([
-            { id: 'item-0', path: '/media/broken.mkv', audioStreams: multilingual },
+            { id: "item-0", path: "/media/broken.mkv", audioStreams: multilingual },
           ]),
         markComplete: () => Promise.resolve(),
       },
       transcoder,
       defaultAudioLanguage: null,
-      quality: 'high',
+      quality: "high",
       onProblem: (_path, reason) => problems.push(translateMessage(reason)),
     });
 
-    expect(cut).toEqual(['/media/broken.mkv']);
+    expect(cut).toEqual(["/media/broken.mkv"]);
     expect(problems).toHaveLength(1);
   });
 });

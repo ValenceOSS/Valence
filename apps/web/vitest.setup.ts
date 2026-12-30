@@ -1,6 +1,6 @@
-import '@testing-library/jest-dom/vitest';
-import { JSDOM } from 'jsdom';
-import { installBrowserPlatform } from './src/platform/installBrowserPlatform';
+import "@testing-library/jest-dom/vitest";
+import { JSDOM } from "jsdom";
+import { installBrowserPlatform } from "./src/platform/installBrowserPlatform";
 
 /**
  * Gives the tests web storage back, on a Node that has taken it away.
@@ -22,13 +22,13 @@ import { installBrowserPlatform } from './src/platform/installBrowserPlatform';
  * non-string values a browser does.
  */
 const restoreWebStorage = (): void => {
-  if (typeof globalThis.localStorage !== 'undefined') {
+  if (typeof globalThis.localStorage !== "undefined") {
     return;
   }
 
-  const { window: storage } = new JSDOM('', { url: 'http://localhost:3000/' });
+  const { window: storage } = new JSDOM("", { url: "http://localhost:3000/" });
 
-  for (const name of ['localStorage', 'sessionStorage'] as const) {
+  for (const name of ["localStorage", "sessionStorage"] as const) {
     Object.defineProperty(globalThis, name, {
       value: storage[name],
       configurable: true,

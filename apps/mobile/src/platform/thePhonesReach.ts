@@ -1,5 +1,5 @@
-import { addNetworkStateListener, getNetworkStateAsync } from 'expo-network';
-import type { Reachability } from '@ValenceClient/platform/Platform.types';
+import { addNetworkStateListener, getNetworkStateAsync } from "expo-network";
+import type { Reachability } from "@ValenceClient/platform/Platform.types";
 
 /**
  * Whether this phone is on a network it could reach its Valence over.

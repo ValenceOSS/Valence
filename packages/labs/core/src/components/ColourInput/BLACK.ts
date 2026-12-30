@@ -1,3 +1,3 @@
-const BLACK = '#000000';
+const BLACK = "#000000";
 
 export { BLACK };

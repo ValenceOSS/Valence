@@ -1,4 +1,4 @@
-import { PAGE_TURN } from '@ValenceCore/tokens/PAGE_TURN';
+import { PAGE_TURN } from "@ValenceCore/tokens/PAGE_TURN";
 
 /**
  * Whether a pointer moving over a page that turns with a curl has taken hold of a corner: gone a

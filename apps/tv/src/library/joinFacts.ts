@@ -5,6 +5,6 @@
  * @returns The line.
  */
 const joinFacts = (facts: readonly (string | null | undefined)[]): string =>
-  facts.filter((fact) => fact !== undefined && fact !== null && fact !== '').join('   ·   ');
+  facts.filter((fact) => fact !== undefined && fact !== null && fact !== "").join("   ·   ");
 
 export { joinFacts };

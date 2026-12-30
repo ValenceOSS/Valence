@@ -1,4 +1,4 @@
-import { wait } from '@ValenceCore/functions/wait';
+import { wait } from "@ValenceCore/functions/wait";
 
 type AskUntilReadyOptions<T> = {
   ask: () => Promise<T>;

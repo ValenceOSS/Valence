@@ -1,25 +1,25 @@
-import type { FakeXtream } from './fakeXtreamArguments';
-import type { FakeXtreamLineup, FakeXtreamStream } from './fakeXtreamLineup';
-import { fakeXtreamDataTable } from './fakeXtreamDataTable';
-import { fakeXtreamPlaylist } from './fakeXtreamPlaylist';
+import type { FakeXtream } from "./fakeXtreamArguments";
+import type { FakeXtreamLineup, FakeXtreamStream } from "./fakeXtreamLineup";
+import { fakeXtreamDataTable } from "./fakeXtreamDataTable";
+import { fakeXtreamPlaylist } from "./fakeXtreamPlaylist";
 
 type FakeXtreamAnswer =
-  | { kind: 'json'; body: string }
-  | { kind: 'guide' }
-  | { kind: 'playlist'; body: string }
+  | { kind: "json"; body: string }
+  | { kind: "guide" }
+  | { kind: "playlist"; body: string }
   | {
-      kind: 'stream';
+      kind: "stream";
       stream: FakeXtreamStream;
       token: string | null;
       catchUp: { from: string; minutes: number } | null;
     }
-  | { kind: 'redirect'; location: string; token: string }
-  | { kind: 'logo'; stream: FakeXtreamStream }
-  | { kind: 'refused'; status: number };
+  | { kind: "redirect"; location: string; token: string }
+  | { kind: "logo"; stream: FakeXtreamStream }
+  | { kind: "refused"; status: number };
 
 type FakeXtreamAsking = {
   url: URL;
-  serving: Extract<FakeXtream, { kind: 'serve' }>;
+  serving: Extract<FakeXtream, { kind: "serve" }>;
   lineup: FakeXtreamLineup;
   open: number;
   tokens: ReadonlySet<string>;
@@ -29,7 +29,7 @@ type FakeXtreamAsking = {
 
 const DAY_S = 24 * 60 * 60;
 
-const STATUSES = { active: 'Active', expired: 'Expired', disabled: 'Disabled' } as const;
+const STATUSES = { active: "Active", expired: "Expired", disabled: "Disabled" } as const;
 
 const STREAM_PATH = /^\/(?:live\/)?([^/]+)\/([^/]+)\/(\d+)(\.ts|\.m3u8)?$/u;
 
@@ -38,7 +38,7 @@ const TIMESHIFT_PATH =
 
 const LOGO_PATH = /^\/images\/(\d+)\.png$/u;
 
-const TIMEZONE = 'Europe/London';
+const TIMEZONE = "Europe/London";
 
 /**
  * Writes a moment the way panels write their clock, to the second in UTC.
@@ -46,7 +46,7 @@ const TIMEZONE = 'Europe/London';
  * @param at - The moment.
  * @returns It, as `YYYY-MM-DD hh:mm:ss`.
  */
-const panelTimeOf = (at: Date): string => at.toISOString().slice(0, 19).replace('T', ' ');
+const panelTimeOf = (at: Date): string => at.toISOString().slice(0, 19).replace("T", " ");
 
 /**
  * What player_api.php says of the account and the server when asked with no action, with numbers
@@ -57,28 +57,28 @@ const panelTimeOf = (at: Date): string => at.toISOString().slice(0, 19).replace(
  */
 const accountOf = ({ url, serving, open, now }: FakeXtreamAsking): string => {
   const seconds = Math.floor(now.getTime() / 1000);
-  const expiresAt = serving.account === 'expired' ? seconds - 3 * DAY_S : seconds + 30 * DAY_S;
+  const expiresAt = serving.account === "expired" ? seconds - 3 * DAY_S : seconds + 30 * DAY_S;
 
   return JSON.stringify({
     user_info: {
       username: serving.username,
       password: serving.password,
-      message: '',
+      message: "",
       auth: 1,
       status: STATUSES[serving.account],
       exp_date: expiresAt.toString(),
-      is_trial: '0',
+      is_trial: "0",
       active_cons: open.toString(),
       created_at: (seconds - 200 * DAY_S).toString(),
       max_connections: serving.connections.toString(),
-      allowed_output_formats: ['ts'],
+      allowed_output_formats: ["ts"],
     },
     server_info: {
       url: url.hostname,
       port: url.port,
-      https_port: '',
-      server_protocol: 'http',
-      rtmp_port: '',
+      https_port: "",
+      server_protocol: "http",
+      rtmp_port: "",
       timezone: TIMEZONE,
       timestamp_now: seconds,
       time_now: panelTimeOf(now),
@@ -100,31 +100,31 @@ const apiAnswerOf = (asking: FakeXtreamAsking): FakeXtreamAnswer => {
   const { url, serving, lineup } = asking;
 
   if (
-    url.searchParams.get('username') !== serving.username ||
-    url.searchParams.get('password') !== serving.password
+    url.searchParams.get("username") !== serving.username ||
+    url.searchParams.get("password") !== serving.password
   ) {
-    return { kind: 'json', body: JSON.stringify({ user_info: { auth: 0 } }) };
+    return { kind: "json", body: JSON.stringify({ user_info: { auth: 0 } }) };
   }
 
-  const action = url.searchParams.get('action');
+  const action = url.searchParams.get("action");
 
   if (action === null) {
-    return { kind: 'json', body: accountOf(asking) };
+    return { kind: "json", body: accountOf(asking) };
   }
 
-  if (serving.account !== 'active') {
-    return { kind: 'json', body: '[]' };
+  if (serving.account !== "active") {
+    return { kind: "json", body: "[]" };
   }
 
-  if (action === 'get_live_categories') {
-    return { kind: 'json', body: JSON.stringify(lineup.categories) };
+  if (action === "get_live_categories") {
+    return { kind: "json", body: JSON.stringify(lineup.categories) };
   }
 
-  if (action === 'get_simple_data_table') {
-    const id = url.searchParams.get('stream_id');
+  if (action === "get_simple_data_table") {
+    const id = url.searchParams.get("stream_id");
 
     return {
-      kind: 'json',
+      kind: "json",
       body: fakeXtreamDataTable(
         lineup.streams.find((stream) => stream.stream_id.toString() === id),
         asking.now,
@@ -133,11 +133,11 @@ const apiAnswerOf = (asking: FakeXtreamAsking): FakeXtreamAnswer => {
     };
   }
 
-  if (action === 'get_live_streams') {
-    const category = url.searchParams.get('category_id');
+  if (action === "get_live_streams") {
+    const category = url.searchParams.get("category_id");
 
     return {
-      kind: 'json',
+      kind: "json",
       body: JSON.stringify(
         category === null
           ? lineup.streams
@@ -146,7 +146,7 @@ const apiAnswerOf = (asking: FakeXtreamAsking): FakeXtreamAnswer => {
     };
   }
 
-  return { kind: 'json', body: '[]' };
+  return { kind: "json", body: "[]" };
 };
 
 /**
@@ -174,36 +174,36 @@ const streamAnswerOf = (
   const { username, password, id, format } = asked;
 
   if (username !== serving.username || password !== serving.password) {
-    return { kind: 'refused', status: 403 };
+    return { kind: "refused", status: 403 };
   }
 
   const stream = lineup.streams.find((one) => one.stream_id.toString() === id);
 
-  if (stream === undefined || format === '.m3u8' || (catchUp !== null && stream.tv_archive !== 1)) {
-    return { kind: 'refused', status: 404 };
+  if (stream === undefined || format === ".m3u8" || (catchUp !== null && stream.tv_archive !== 1)) {
+    return { kind: "refused", status: 404 };
   }
 
-  if (serving.account !== 'active') {
-    return { kind: 'refused', status: 403 };
+  if (serving.account !== "active") {
+    return { kind: "refused", status: 403 };
   }
 
-  const token = url.searchParams.get('token');
+  const token = url.searchParams.get("token");
 
   if (serving.redirects && token === null) {
     const onward = new URL(url);
 
-    onward.searchParams.set('token', newToken);
+    onward.searchParams.set("token", newToken);
 
-    return { kind: 'redirect', location: onward.toString(), token: newToken };
+    return { kind: "redirect", location: onward.toString(), token: newToken };
   }
 
   if (token !== null && !tokens.has(token)) {
-    return { kind: 'refused', status: 403 };
+    return { kind: "refused", status: 403 };
   }
 
   return open >= serving.connections
-    ? { kind: 'refused', status: 403 }
-    : { kind: 'stream', stream, token, catchUp };
+    ? { kind: "refused", status: 403 }
+    : { kind: "stream", stream, token, catchUp };
 };
 
 /**
@@ -217,26 +217,26 @@ const streamAnswerOf = (
 const fakeXtreamAnswer = (asking: FakeXtreamAsking): FakeXtreamAnswer => {
   const { url, serving, lineup } = asking;
 
-  if (url.pathname === '/player_api.php') {
+  if (url.pathname === "/player_api.php") {
     return apiAnswerOf(asking);
   }
 
-  if (url.pathname === '/xmltv.php' || url.pathname === '/get.php') {
+  if (url.pathname === "/xmltv.php" || url.pathname === "/get.php") {
     if (
-      url.searchParams.get('username') !== serving.username ||
-      url.searchParams.get('password') !== serving.password
+      url.searchParams.get("username") !== serving.username ||
+      url.searchParams.get("password") !== serving.password
     ) {
-      return { kind: 'refused', status: 401 };
+      return { kind: "refused", status: 401 };
     }
 
-    if (serving.account !== 'active') {
-      return { kind: 'refused', status: 403 };
+    if (serving.account !== "active") {
+      return { kind: "refused", status: 403 };
     }
 
-    return url.pathname === '/xmltv.php'
-      ? { kind: 'guide' }
+    return url.pathname === "/xmltv.php"
+      ? { kind: "guide" }
       : {
-          kind: 'playlist',
+          kind: "playlist",
           body: fakeXtreamPlaylist(lineup, url.origin, serving.username, serving.password),
         };
   }
@@ -248,7 +248,7 @@ const fakeXtreamAnswer = (asking: FakeXtreamAsking): FakeXtreamAnswer => {
       (one) => one.stream_id.toString() === logo[1] && one.stream_icon.endsWith(url.pathname),
     );
 
-    return stream === undefined ? { kind: 'refused', status: 404 } : { kind: 'logo', stream };
+    return stream === undefined ? { kind: "refused", status: 404 } : { kind: "logo", stream };
   }
 
   const shifted = TIMESHIFT_PATH.exec(url.pathname);
@@ -258,15 +258,15 @@ const fakeXtreamAnswer = (asking: FakeXtreamAsking): FakeXtreamAnswer => {
 
     return streamAnswerOf(
       asking,
-      { username, password, id, format: '.ts' },
-      { from: from ?? '', minutes: Number(minutes) },
+      { username, password, id, format: ".ts" },
+      { from: from ?? "", minutes: Number(minutes) },
     );
   }
 
   const streamed = STREAM_PATH.exec(url.pathname);
 
   if (streamed === null) {
-    return { kind: 'refused', status: 404 };
+    return { kind: "refused", status: 404 };
   }
 
   const [, username, password, id, format] = streamed;

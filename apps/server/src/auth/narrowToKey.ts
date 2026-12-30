@@ -1,4 +1,4 @@
-import type { GrantedPermission, Permission } from '@ValenceContracts/schemas/Permission';
+import type { GrantedPermission, Permission } from "@ValenceContracts/schemas/Permission";
 
 /**
  * Works out what an API key may actually do, which is never more than the account that issued it —

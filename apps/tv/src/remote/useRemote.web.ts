@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
-import { buttonOfKey } from '@ValenceTv/remote/buttonOfKey';
-import type { useRemote as onTheTelevision } from '@ValenceTv/remote/useRemote';
+import { useEffect } from "react";
+import { buttonOfKey } from "@ValenceTv/remote/buttonOfKey";
+import type { useRemote as onTheTelevision } from "@ValenceTv/remote/useRemote";
 
-const HOLDABLE = new Set(['left', 'right', 'select', 'playPause']);
+const HOLDABLE = new Set(["left", "right", "select", "playPause"]);
 
 /**
  * The name the Siri Remote gives a button held down, as `longLeft` for left.
@@ -26,7 +26,7 @@ const useRemote: typeof onTheTelevision = (hear) => {
     const down = (event: KeyboardEvent) => {
       const button = buttonOfKey(event.key, event.keyCode);
       const isTyping =
-        event.key === 'Backspace' &&
+        event.key === "Backspace" &&
         (document.activeElement instanceof HTMLInputElement ||
           document.activeElement instanceof HTMLTextAreaElement);
 
@@ -53,12 +53,12 @@ const useRemote: typeof onTheTelevision = (hear) => {
       }
     };
 
-    document.addEventListener('keydown', down);
-    document.addEventListener('keyup', up);
+    document.addEventListener("keydown", down);
+    document.addEventListener("keyup", up);
 
     return () => {
-      document.removeEventListener('keydown', down);
-      document.removeEventListener('keyup', up);
+      document.removeEventListener("keydown", down);
+      document.removeEventListener("keyup", up);
     };
   }, [hear]);
 };

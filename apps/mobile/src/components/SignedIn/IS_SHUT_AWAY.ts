@@ -1,4 +1,4 @@
-import { createContext } from 'react';
+import { createContext } from "react";
 
 const IS_SHUT_AWAY = createContext(false);
 

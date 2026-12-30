@@ -1,12 +1,12 @@
-import { Volume as VolumeIcon, VolumeOff as VolumeOffIcon } from '@keyline-icons/react';
-import { useReducedMotionConfig } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { VideoSurface } from '@ValenceLabs/core/components/VideoSurface/VideoSurface';
-import { readSoundPreference, saveSoundPreference } from '@ValenceClient/playback/soundPreference';
-import { attachShaka } from '@ValenceScreens/playback/attachShaka';
-import { t } from '@ValenceI18n/t';
-import type { TrailerBackdropProps } from './TrailerBackdrop.types';
+import { Volume as VolumeIcon, VolumeOff as VolumeOffIcon } from "@keyline-icons/react";
+import { useReducedMotionConfig } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { VideoSurface } from "@ValenceLabs/core/components/VideoSurface/VideoSurface";
+import { readSoundPreference, saveSoundPreference } from "@ValenceClient/playback/soundPreference";
+import { attachShaka } from "@ValenceScreens/playback/attachShaka";
+import { t } from "@ValenceI18n/t";
+import type { TrailerBackdropProps } from "./TrailerBackdrop.types";
 
 const SETTLE_MILLISECONDS = 1200;
 
@@ -52,7 +52,7 @@ const TrailerBackdrop = ({ backdrop, trailerUrl, label, closing }: TrailerBackdr
     const start = async () => {
       await element.play();
 
-      if (isStillCurrent() && readSoundPreference() !== 'muted') {
+      if (isStillCurrent() && readSoundPreference() !== "muted") {
         element.muted = false;
         setIsMuted(false);
       }
@@ -95,7 +95,7 @@ const TrailerBackdrop = ({ backdrop, trailerUrl, label, closing }: TrailerBackdr
         label={label}
         videoRef={videoRef}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-          hasStarted && !hasEnded ? 'opacity-100' : 'opacity-0'
+          hasStarted && !hasEnded ? "opacity-100" : "opacity-0"
         }`}
         onPlayingChange={(playing) => {
           setIsPlaying(playing);
@@ -123,8 +123,8 @@ const TrailerBackdrop = ({ backdrop, trailerUrl, label, closing }: TrailerBackdr
             icon={isMuted ? VolumeOffIcon : VolumeIcon}
             label={
               isMuted
-                ? t('screens.mediaPreview.turnSoundOn')
-                : t('screens.mediaPreview.turnSoundOff')
+                ? t("screens.mediaPreview.turnSoundOn")
+                : t("screens.mediaPreview.turnSoundOff")
             }
             onClick={() => {
               const element = videoRef.current;
@@ -137,7 +137,7 @@ const TrailerBackdrop = ({ backdrop, trailerUrl, label, closing }: TrailerBackdr
 
               element.muted = isSilenced;
               setIsMuted(isSilenced);
-              saveSoundPreference(isSilenced ? 'muted' : 'audible');
+              saveSoundPreference(isSilenced ? "muted" : "audible");
             }}
           />
         )}
@@ -148,6 +148,6 @@ const TrailerBackdrop = ({ backdrop, trailerUrl, label, closing }: TrailerBackdr
   );
 };
 
-TrailerBackdrop.displayName = 'TrailerBackdrop';
+TrailerBackdrop.displayName = "TrailerBackdrop";
 
 export { TrailerBackdrop };

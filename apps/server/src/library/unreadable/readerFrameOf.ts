@@ -11,12 +11,12 @@ const READER = /[\\/]music-metadata[\\/]lib[\\/](.+?):(\d+):\d+/u;
  * @returns Where it was thrown, or nothing where the reader is not in its stack.
  */
 const readerFrameOf = (error: Error): string | null => {
-  for (const line of (error.stack ?? '').split('\n')) {
+  for (const line of (error.stack ?? "").split("\n")) {
     const found = READER.exec(line);
 
     if (found !== null) {
       const fn = /^\s*at\s+(?:async\s+)?([^\s(]+)\s+\(/u.exec(line)?.[1];
-      const place = `${(found[1] ?? '').replaceAll('\\', '/')}:${found[2] ?? ''}`;
+      const place = `${(found[1] ?? "").replaceAll("\\", "/")}:${found[2] ?? ""}`;
 
       return fn === undefined ? place : `${fn} (${place})`;
     }

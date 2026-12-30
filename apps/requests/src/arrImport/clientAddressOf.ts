@@ -1,6 +1,6 @@
-import type { DownloadClientKind } from '@ValenceContracts/schemas/DownloadClient';
-import { fieldsOf } from '@ValenceRequests/arrImport/fieldsOf';
-import type { ArrFields } from '@ValenceRequests/arrImport/schemas/ArrFieldsSchema';
+import type { DownloadClientKind } from "@ValenceContracts/schemas/DownloadClient";
+import { fieldsOf } from "@ValenceRequests/arrImport/fieldsOf";
+import type { ArrFields } from "@ValenceRequests/arrImport/schemas/ArrFieldsSchema";
 
 /**
  * Where Valence reaches a download client an app is set up with, from the host, port, encryption
@@ -14,24 +14,24 @@ import type { ArrFields } from '@ValenceRequests/arrImport/schemas/ArrFieldsSche
 const clientAddressOf = (kind: DownloadClientKind, fields: ArrFields): string | null => {
   const read = fieldsOf(fields);
   const host = read
-    .text('host')
-    .replace(/^https?:\/\//i, '')
-    .replace(/\/+$/, '');
+    .text("host")
+    .replace(/^https?:\/\//i, "")
+    .replace(/\/+$/, "");
 
-  if (host === '') {
+  if (host === "") {
     return null;
   }
 
-  const port = read.number('port');
-  const base = read.text('urlBase').replace(/^\/+|\/+$/g, '');
-  const scheme = read.flag('useSsl') ? 'https' : 'http';
-  const root = `${scheme}://${host}${port === null ? '' : `:${port.toString()}`}`;
+  const port = read.number("port");
+  const base = read.text("urlBase").replace(/^\/+|\/+$/g, "");
+  const scheme = read.flag("useSsl") ? "https" : "http";
+  const root = `${scheme}://${host}${port === null ? "" : `:${port.toString()}`}`;
 
-  if (kind === 'transmission') {
-    return `${root}/${base === '' ? 'transmission' : base}/rpc`;
+  if (kind === "transmission") {
+    return `${root}/${base === "" ? "transmission" : base}/rpc`;
   }
 
-  return base === '' ? root : `${root}/${base}`;
+  return base === "" ? root : `${root}/${base}`;
 };
 
 export { clientAddressOf };

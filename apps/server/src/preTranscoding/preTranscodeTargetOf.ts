@@ -1,5 +1,5 @@
-import type { PreTranscodeTarget } from '@ValenceContracts/schemas/PreTranscoding';
-import type { ReencodeSettings } from '@ValenceContracts/schemas/Reencode';
+import type { PreTranscodeTarget } from "@ValenceContracts/schemas/PreTranscoding";
+import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
 
 type PreTranscodeRequest = {
   settings: ReencodeSettings;
@@ -17,7 +17,7 @@ type PreTranscodeRequest = {
  */
 const preTranscodeTargetOf = (
   target: PreTranscodeTarget,
-  mode: 'keep' | 'replace' = 'keep',
+  mode: "keep" | "replace" = "keep",
 ): PreTranscodeRequest => ({
   settings: {
     mode,
@@ -25,17 +25,17 @@ const preTranscodeTargetOf = (
     videoCodec: target.videoCodec,
     audio: target.audio,
     container: target.container,
-    ...(mode === 'keep' ? { placement: 'beside' as const } : {}),
+    ...(mode === "keep" ? { placement: "beside" as const } : {}),
     ...(target.maxBitrateKbps === null ? {} : { maxBitrateKbps: target.maxBitrateKbps }),
   },
   key: [
     target.quality,
     target.videoCodec,
     target.container,
-    target.maxBitrateKbps?.toString() ?? 'any',
+    target.maxBitrateKbps?.toString() ?? "any",
     target.audio,
-    ...(mode === 'replace' ? ['replace'] : []),
-  ].join('/'),
+    ...(mode === "replace" ? ["replace"] : []),
+  ].join("/"),
 });
 
 export type { PreTranscodeRequest };

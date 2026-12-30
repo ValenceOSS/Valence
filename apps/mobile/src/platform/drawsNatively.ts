@@ -1,4 +1,4 @@
-import { Platform } from 'react-native';
+import { Platform } from "react-native";
 
 /**
  * Whether this phone has the Swift views the app draws glass, blur, fades and AirPlay with, which
@@ -6,6 +6,6 @@ import { Platform } from 'react-native';
  *
  * @returns Whether it does.
  */
-const drawsNatively = (): boolean => Platform.OS === 'ios';
+const drawsNatively = (): boolean => Platform.OS === "ios";
 
 export { drawsNatively };

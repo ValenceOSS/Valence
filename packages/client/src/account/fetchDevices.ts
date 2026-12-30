@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { ReadDeviceListSchema } from '@ValenceContracts/schemas/SignedInDevice';
-import type { ReadDevice } from '@ValenceContracts/schemas/SignedInDevice';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { ReadDeviceListSchema } from "@ValenceContracts/schemas/SignedInDevice";
+import type { ReadDevice } from "@ValenceContracts/schemas/SignedInDevice";
 
 type Device = ReadDevice;
 
@@ -10,7 +10,7 @@ type Device = ReadDevice;
  * to anybody counting.
  */
 const fetchDevices = async (): Promise<Device[]> => {
-  return (await readFromServer('/api/account/devices', ReadDeviceListSchema)).devices;
+  return (await readFromServer("/api/account/devices", ReadDeviceListSchema)).devices;
 };
 
 /**
@@ -21,8 +21,8 @@ const fetchDevices = async (): Promise<Device[]> => {
  */
 const endDevice = async (deviceId: string): Promise<boolean> => {
   const response = await fetch(`/api/account/devices/${deviceId}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -34,9 +34,9 @@ const endDevice = async (deviceId: string): Promise<boolean> => {
  * of the page they are securing their account on.
  */
 const endOtherDevices = async (): Promise<boolean> => {
-  const response = await fetch('/api/account/devices/end-others', {
-    method: 'POST',
-    credentials: 'same-origin',
+  const response = await fetch("/api/account/devices/end-others", {
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -52,9 +52,9 @@ const endOtherDevices = async (): Promise<boolean> => {
  */
 const renameDevice = async (deviceId: string, name: string | null): Promise<boolean> => {
   const response = await fetch(`/api/account/devices/${deviceId}/name`, {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ name }),
   }).catch(() => null);
 

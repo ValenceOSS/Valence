@@ -1,43 +1,43 @@
-import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { t } from '@ValenceI18n/t';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
-import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
-import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
-import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
-import { OBSERVABILITY_VIEWS } from '@ValenceClient/admin/ObservabilitySearchSchema';
-import { setQueueConcurrency, setQueuePaused } from '@ValenceClient/admin/fetchAdmin';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { useObservabilitySearch } from '@ValenceScreens/admin/useObservabilitySearch';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { JobRunner } from '@ValenceScreens/components/AdminArea/components/JobRunner/JobRunner';
-import { JobSchedulePage } from '@ValenceScreens/components/AdminArea/components/JobSchedulePage/JobSchedulePage';
-import { JobHealth } from './components/JobHealth/JobHealth';
-import { JobHistory } from './components/JobHistory/JobHistory';
-import { JobTraceDialog } from './components/JobTraceDialog/JobTraceDialog';
-import { LogExplorer } from './components/LogExplorer/LogExplorer';
-import { QUEUE_CONCURRENCY_CHOICES } from './QUEUE_CONCURRENCY_CHOICES';
-import { ButtonContainer } from '@ValenceLabs/core/components/ButtonContainer/ButtonContainer';
-import { ButtonSplit } from '@ValenceLabs/core/components/ButtonSplit/ButtonSplit';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
+import { translateMessageIfAny } from "@ValenceI18n/translateMessageIfAny";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { TabPanel } from "@ValenceLabs/core/components/TabPanel/TabPanel";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { OBSERVABILITY_VIEWS } from "@ValenceClient/admin/ObservabilitySearchSchema";
+import { setQueueConcurrency, setQueuePaused } from "@ValenceClient/admin/fetchAdmin";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { useObservabilitySearch } from "@ValenceScreens/admin/useObservabilitySearch";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { JobRunner } from "@ValenceScreens/components/AdminArea/components/JobRunner/JobRunner";
+import { JobSchedulePage } from "@ValenceScreens/components/AdminArea/components/JobSchedulePage/JobSchedulePage";
+import { JobHealth } from "./components/JobHealth/JobHealth";
+import { JobHistory } from "./components/JobHistory/JobHistory";
+import { JobTraceDialog } from "./components/JobTraceDialog/JobTraceDialog";
+import { LogExplorer } from "./components/LogExplorer/LogExplorer";
+import { QUEUE_CONCURRENCY_CHOICES } from "./QUEUE_CONCURRENCY_CHOICES";
+import { ButtonContainer } from "@ValenceLabs/core/components/ButtonContainer/ButtonContainer";
+import { ButtonSplit } from "@ValenceLabs/core/components/ButtonSplit/ButtonSplit";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
 import type {
   ObservabilitySearch,
   ObservabilityView,
-} from '@ValenceClient/admin/ObservabilitySearchSchema';
-import type { ObservabilityPageProps } from './ObservabilityPage.types';
+} from "@ValenceClient/admin/ObservabilitySearchSchema";
+import type { ObservabilityPageProps } from "./ObservabilityPage.types";
 
 /**
  * Whether a string the tab row handed back actually names one of this page's views.
@@ -100,14 +100,14 @@ const ObservabilityPage = ({
   const update = useCallback(
     (change: ObservabilitySearch) => {
       const isOnlyMovingAbout = Object.keys(change).every((key) =>
-        ['view', 'rpage', 'hpage'].includes(key),
+        ["view", "rpage", "hpage"].includes(key),
       );
 
       hold(isOnlyMovingAbout ? change : { ...change, rpage: undefined, hpage: undefined });
     },
     [hold],
   );
-  const view = search.view ?? 'jobs';
+  const view = search.view ?? "jobs";
   const [tracing, setTracing] = useState<string | null>(null);
   const working = useMemo(() => monitor?.queue.jobs ?? [], [monitor]);
   const libraries = useMemo(
@@ -130,9 +130,9 @@ const ObservabilityPage = ({
     (jobId: string) => {
       setTracing(null);
       update({
-        view: 'logs',
+        view: "logs",
         q: `job:${jobId}`,
-        range: 'all',
+        range: "all",
         from: undefined,
         until: undefined,
         sort: undefined,
@@ -144,7 +144,7 @@ const ObservabilityPage = ({
   return (
     <div className="flex flex-col gap-4">
       <Dialog
-        label={translateMessageIfAny(viewing?.label) ?? t('screens.observabilityPage.schedule')}
+        label={translateMessageIfAny(viewing?.label) ?? t("screens.observabilityPage.schedule")}
         open={viewing !== null}
         onOpenChange={(open) => {
           if (!open) {
@@ -154,7 +154,7 @@ const ObservabilityPage = ({
       >
         {viewing === null ? null : (
           <>
-            <DialogHeader close closeLabel={t('common.close')}>
+            <DialogHeader close closeLabel={t("common.close")}>
               <DialogTitle>{translateMessage(viewing.label)}</DialogTitle>
               <DialogSubtitle>{translateMessage(viewing.description)}</DialogSubtitle>
             </DialogHeader>
@@ -172,7 +172,7 @@ const ObservabilityPage = ({
               />
             </DialogContent>
 
-            <DialogFooter dismiss={{ label: t('common.cancel'), onChoose: onCloseSchedule }} />
+            <DialogFooter dismiss={{ label: t("common.cancel"), onChoose: onCloseSchedule }} />
           </>
         )}
       </Dialog>
@@ -190,34 +190,34 @@ const ObservabilityPage = ({
         value={view}
         onValueChange={(next) => {
           if (isView(next)) {
-            update({ view: next === 'jobs' ? undefined : next });
+            update({ view: next === "jobs" ? undefined : next });
           }
         }}
       >
         <Card
-          title={t('common.jobsLogs')}
+          title={t("common.jobsLogs")}
           actions={
             <>
               <span className="text-xs text-muted">
                 {monitor === null ? (
-                  '—'
+                  "—"
                 ) : (
                   <>
-                    <FormattedNumber value={monitor.queue.running} suffix=" running" /> ·{' '}
+                    <FormattedNumber value={monitor.queue.running} suffix=" running" /> ·{" "}
                     <FormattedNumber value={monitor.queue.queued} suffix=" waiting" />
                     {failures === 0 ? null : (
                       <>
-                        {' '}
-                        ·{' '}
+                        {" "}
+                        ·{" "}
                         <Button
                           variant="link"
                           size="xs"
-                          aria-label={t('screens.observabilityPage.showTheJobsThatFailedIn')}
+                          aria-label={t("screens.observabilityPage.showTheJobsThatFailedIn")}
                           onClick={() => {
                             update({
-                              view: 'jobs',
-                              rstatus: 'failed',
-                              range: '24h',
+                              view: "jobs",
+                              rstatus: "failed",
+                              range: "24h",
                               rq: undefined,
                               from: undefined,
                               until: undefined,
@@ -238,7 +238,7 @@ const ObservabilityPage = ({
                 <>
                   {monitor.queue.paused ? (
                     <Badge size="sm" tone="warning">
-                      {t('common.paused')}
+                      {t("common.paused")}
                     </Badge>
                   ) : null}
 
@@ -251,12 +251,12 @@ const ObservabilityPage = ({
                     }}
                   >
                     <ButtonContainer>
-                      {monitor.queue.paused ? t('common.resume') : t('common.pause')}
+                      {monitor.queue.paused ? t("common.resume") : t("common.pause")}
                       <span className="text-muted">
-                        {`· ${monitor.queue.concurrency.toString()}${t('screens.observabilityPage.queueConcurrency.atATime')}`}
+                        {`· ${monitor.queue.concurrency.toString()}${t("screens.observabilityPage.queueConcurrency.atATime")}`}
                       </span>
                       <ButtonSplit
-                        label={t('screens.observabilityPage.queueConcurrency.jobsAtOnce')}
+                        label={t("screens.observabilityPage.queueConcurrency.jobsAtOnce")}
                       >
                         <DropdownRadioGroup
                           value={monitor.queue.concurrency.toString()}
@@ -272,7 +272,7 @@ const ObservabilityPage = ({
                         </DropdownRadioGroup>
                         <p className="max-w-56 px-2.5 py-1.5 text-xs leading-relaxed text-muted">
                           {t(
-                            'screens.observabilityPage.queueConcurrency.moreJobsAtOnceFinishesBackground',
+                            "screens.observabilityPage.queueConcurrency.moreJobsAtOnceFinishesBackground",
                           )}
                         </p>
                       </ButtonSplit>
@@ -283,11 +283,11 @@ const ObservabilityPage = ({
             </>
           }
           tabs={
-            <TabList label={t('common.sections')} look="underline" size="sm">
-              <Tab value="jobs">{t('common.jobs')}</Tab>
-              <Tab value="logs">{t('screens.observabilityPage.logs')}</Tab>
-              <Tab value="health">{t('screens.observabilityPage.health')}</Tab>
-              <Tab value="run">{t('screens.observabilityPage.runSchedule')}</Tab>
+            <TabList label={t("common.sections")} look="underline" size="sm">
+              <Tab value="jobs">{t("common.jobs")}</Tab>
+              <Tab value="logs">{t("screens.observabilityPage.logs")}</Tab>
+              <Tab value="health">{t("screens.observabilityPage.health")}</Tab>
+              <Tab value="run">{t("screens.observabilityPage.runSchedule")}</Tab>
             </TabList>
           }
         >
@@ -335,6 +335,6 @@ const ObservabilityPage = ({
   );
 };
 
-ObservabilityPage.displayName = 'ObservabilityPage';
+ObservabilityPage.displayName = "ObservabilityPage";
 
 export { ObservabilityPage };

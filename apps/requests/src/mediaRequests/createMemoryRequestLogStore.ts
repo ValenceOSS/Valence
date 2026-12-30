@@ -1,5 +1,5 @@
-import type { RequestLogEntry } from '@ValenceContracts/schemas/MediaRequest';
-import type { RequestLogStore } from '@ValenceRequests/mediaRequests/RequestLogStore';
+import type { RequestLogEntry } from "@ValenceContracts/schemas/MediaRequest";
+import type { RequestLogStore } from "@ValenceRequests/mediaRequests/RequestLogStore";
 
 /**
  * What each request has done, held in memory, for tests of everything that says so without a

@@ -1,8 +1,8 @@
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { inVersionOrder } from './inVersionOrder';
-import { labelOfVersion } from './labelOfVersion';
-import { pathParts } from './pathParts';
-import { sharedStart } from './sharedStart';
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import { inVersionOrder } from "./inVersionOrder";
+import { labelOfVersion } from "./labelOfVersion";
+import { pathParts } from "./pathParts";
+import { sharedStart } from "./sharedStart";
 
 type FilmOnDisk = {
   id: string;

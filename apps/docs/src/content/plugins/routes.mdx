@@ -67,20 +67,20 @@ A `public` route needs the permission to say so, `{ "kind": "routes", "public": 
 Add a handler under `routes` with the route's id:
 
 ```ts
-import { definePlugin } from '@ValenceSDK/host/definePlugin';
+import { definePlugin } from "@ValenceSDK/host/definePlugin";
 
 definePlugin({
   routes: {
     rest: async ({ valence, person }, request) => {
-      if (request.path === 'ping.view') {
-        return { status: 200, contentType: 'application/json', body: '{"status":"ok"}' };
+      if (request.path === "ping.view") {
+        return { status: 200, contentType: "application/json", body: '{"status":"ok"}' };
       }
 
-      const album = await valence.library.get(request.query.id?.[0] ?? '');
+      const album = await valence.library.get(request.query.id?.[0] ?? "");
 
       return {
         status: album === null ? 404 : 200,
-        contentType: 'application/json',
+        contentType: "application/json",
         body: JSON.stringify({ album, for: person?.name ?? null }),
       };
     },
@@ -92,7 +92,7 @@ definePlugin({
 
 ```ts
 type RouteRequest = {
-  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   path: string;
   query: Record<string, string[]>;
   headers: Record<string, string>;
@@ -127,7 +127,7 @@ Media and pictures are never sent through your plugin. Answer with `serve` inste
 | `{ kind: 'artistImage', artistId }`    | An artist's picture                                            |
 
 ```ts
-return { serve: { kind: 'track', mediaId: request.query.id?.[0] ?? '', quality: 'high' } };
+return { serve: { kind: "track", mediaId: request.query.id?.[0] ?? "", quality: "high" } };
 ```
 
 Something the person may not see, or that isn't there, is answered `404`. A public route can't serve anything, since there is nobody to serve it as.

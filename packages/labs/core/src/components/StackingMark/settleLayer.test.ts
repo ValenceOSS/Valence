@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
-import type { LayerAnimation } from './LayerAnimation';
-import { settleLayer } from './settleLayer';
+import { describe, expect, it, vi } from "vitest";
+import type { LayerAnimation } from "./LayerAnimation";
+import { settleLayer } from "./settleLayer";
 
 const TURN = 3200;
 
@@ -12,7 +12,7 @@ const aLayer = (progress: number, currentIteration = 0) => {
       updateTiming,
     },
     playbackRate: 1,
-    playState: 'running',
+    playState: "running",
     currentTime: progress * TURN,
     play: vi.fn(),
   };
@@ -20,8 +20,8 @@ const aLayer = (progress: number, currentIteration = 0) => {
   return { layer, updateTiming };
 };
 
-describe('settleLayer', () => {
-  it('lets a layer still dropping land, and ends it there', () => {
+describe("settleLayer", () => {
+  it("lets a layer still dropping land, and ends it there", () => {
     const { layer, updateTiming } = aLayer(0.05);
 
     settleLayer(layer);
@@ -30,7 +30,7 @@ describe('settleLayer', () => {
     expect(layer.playbackRate).toBe(1);
   });
 
-  it('ends one already standing where it stands, in whichever turn it is on', () => {
+  it("ends one already standing where it stands, in whichever turn it is on", () => {
     const { layer, updateTiming } = aLayer(0.4, 2);
 
     settleLayer(layer);
@@ -38,7 +38,7 @@ describe('settleLayer', () => {
     expect(updateTiming).toHaveBeenCalledExactlyOnceWith({ iterations: 2.4 });
   });
 
-  it('brings one lifting away back down the way it left', () => {
+  it("brings one lifting away back down the way it left", () => {
     const { layer } = aLayer(0.7);
 
     settleLayer(layer);
@@ -47,7 +47,7 @@ describe('settleLayer', () => {
     expect(layer.currentTime).toBeCloseTo(0.4 * TURN);
   });
 
-  it('does not make one already gone wait out the rest of the turn first', () => {
+  it("does not make one already gone wait out the rest of the turn first", () => {
     const { layer } = aLayer(0.99);
 
     settleLayer(layer);

@@ -1,8 +1,8 @@
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { and, eq, isNotNull } from 'drizzle-orm';
-import { mediaItem, series } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { HeldEpisode } from '@ValenceContracts/schemas/MediaRequest';
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { and, eq, isNotNull } from "drizzle-orm";
+import { mediaItem, series } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { HeldEpisode } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Every episode the libraries hold of a series, by its catalogue id, a double episode counting as

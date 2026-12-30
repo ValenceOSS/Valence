@@ -1,12 +1,12 @@
-import { ExtraKindSchema } from '@ValenceContracts/schemas/Library';
-import { applyWordRules } from './applyWordRules';
-import { createVersionChoices } from './createVersionChoices';
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { randomUUID } from 'node:crypto';
-import { z } from 'zod';
-import { and, asc, eq, inArray, isNotNull, isNull, lt, notInArray, or, sql } from 'drizzle-orm';
-import type { Column, Name, SQL } from 'drizzle-orm';
+import { ExtraKindSchema } from "@ValenceContracts/schemas/Library";
+import { applyWordRules } from "./applyWordRules";
+import { createVersionChoices } from "./createVersionChoices";
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { randomUUID } from "node:crypto";
+import { z } from "zod";
+import { and, asc, eq, inArray, isNotNull, isNull, lt, notInArray, or, sql } from "drizzle-orm";
+import type { Column, Name, SQL } from "drizzle-orm";
 import {
   episodePin,
   seasonSource,
@@ -25,34 +25,34 @@ import {
   ageException,
   share,
   collectionEntry,
-} from '#dialect/Schema';
-import { AudioStreamSchema } from '@ValenceContracts/schemas/MediaItem';
-import { isNotATrack } from '@ValenceServer/music/isNotATrack';
-import { describeQuality } from './describeQuality';
-import { groupSameFilms } from './placement/groupSameFilms';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { PreviewMoment } from '@ValenceContracts/schemas/Library';
-import type { LeftOut } from '@ValenceContracts/schemas/LeftOut';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
-import { resolveSeriesKey } from './resolveSeriesKey';
-import { folderOfSeriesKey } from './folderOfSeriesKey';
-import { keptCopiesOf } from './keptCopiesOf';
-import { carryOverViewing } from './carryOverViewing';
-import { successorsOf } from './successorsOf';
-import { carryOverAddedAt } from './carryOverAddedAt';
-import type { MediaStore, StoredPart } from './scanLibrary';
-import { certificationAgeOf } from '@ValenceServer/library/certificationAgeOf';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { incoming } from '@ValenceDatabase/incoming';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { isNotDistinctFrom } from '@ValenceDatabase/isNotDistinctFrom';
-import { upsert } from '@ValenceDatabase/upsert';
-import { createTitleEditStore } from '@ValenceServer/metadata/createTitleEditStore';
-import { layTitleEdits } from '@ValenceServer/metadata/layTitleEdits';
-import { addedAtOfDay } from '@ValenceServer/metadata/addedAtOfDay';
-import { movesBetween } from '@ValenceServer/metadata/movesBetween';
-import { MediaProbeSchema } from '@ValenceServer/transcoder/TranscoderClient';
-import { subjectKeysOf } from '@ValenceServer/metadata/subjectKeysOf';
+} from "#dialect/Schema";
+import { AudioStreamSchema } from "@ValenceContracts/schemas/MediaItem";
+import { isNotATrack } from "@ValenceServer/music/isNotATrack";
+import { describeQuality } from "./describeQuality";
+import { groupSameFilms } from "./placement/groupSameFilms";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { PreviewMoment } from "@ValenceContracts/schemas/Library";
+import type { LeftOut } from "@ValenceContracts/schemas/LeftOut";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
+import { resolveSeriesKey } from "./resolveSeriesKey";
+import { folderOfSeriesKey } from "./folderOfSeriesKey";
+import { keptCopiesOf } from "./keptCopiesOf";
+import { carryOverViewing } from "./carryOverViewing";
+import { successorsOf } from "./successorsOf";
+import { carryOverAddedAt } from "./carryOverAddedAt";
+import type { MediaStore, StoredPart } from "./scanLibrary";
+import { certificationAgeOf } from "@ValenceServer/library/certificationAgeOf";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { incoming } from "@ValenceDatabase/incoming";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { isNotDistinctFrom } from "@ValenceDatabase/isNotDistinctFrom";
+import { upsert } from "@ValenceDatabase/upsert";
+import { createTitleEditStore } from "@ValenceServer/metadata/createTitleEditStore";
+import { layTitleEdits } from "@ValenceServer/metadata/layTitleEdits";
+import { addedAtOfDay } from "@ValenceServer/metadata/addedAtOfDay";
+import { movesBetween } from "@ValenceServer/metadata/movesBetween";
+import { MediaProbeSchema } from "@ValenceServer/transcoder/TranscoderClient";
+import { subjectKeysOf } from "@ValenceServer/metadata/subjectKeysOf";
 
 const LEFT_OUT_COLUMNS = {
   id: mediaLeftOut.id,
@@ -249,18 +249,18 @@ const successionsOf = async (db: AnyValenceDatabase, libraryId: string, paths: s
  */
 const createMediaStore = (
   db: AnyValenceDatabase,
-  certificationRegion: () => Promise<string> = () => Promise.resolve('GB'),
+  certificationRegion: () => Promise<string> = () => Promise.resolve("GB"),
   forgetKeptCopies: (paths: string[]) => Promise<void> = () => Promise.resolve(),
 ): MediaStore & {
-  setAside: NonNullable<MediaStore['setAside']>;
-  markFound: NonNullable<MediaStore['markFound']>;
-  listMissingSince: NonNullable<MediaStore['listMissingSince']>;
+  setAside: NonNullable<MediaStore["setAside"]>;
+  markFound: NonNullable<MediaStore["markFound"]>;
+  listMissingSince: NonNullable<MediaStore["listMissingSince"]>;
   clear: (libraryId: string) => Promise<number>;
   saveOverride: (row: {
     libraryId: string;
     path: string;
     externalId: string;
-    externalKind: 'tv' | 'movie' | 'none';
+    externalKind: "tv" | "movie" | "none";
     updatedBy: string | null;
   }) => Promise<void>;
   removeOverrides: (libraryId: string, paths: string[]) => Promise<number>;
@@ -302,7 +302,7 @@ const createMediaStore = (
     const rules = await db
       .select({ find: wordRule.find, replace: wordRule.replace })
       .from(wordRule)
-      .where(and(eq(wordRule.libraryId, libraryId), eq(wordRule.field, 'genres')));
+      .where(and(eq(wordRule.libraryId, libraryId), eq(wordRule.field, "genres")));
 
     rulesHeld.set(libraryId, { at: Date.now(), rules });
 
@@ -523,7 +523,7 @@ const createMediaStore = (
         ...(row.metadata.logoUrl === undefined ? {} : { logoUrl: row.metadata.logoUrl }),
         externalId: row.metadata.externalId ?? null,
         externalKind:
-          row.metadata.externalId === undefined ? null : seriesTitle === null ? 'movie' : 'tv',
+          row.metadata.externalId === undefined ? null : seriesTitle === null ? "movie" : "tv",
         catalogueEpisodeId: row.metadata.catalogueEpisodeId ?? null,
         tvdbId: edited.tvdbId,
         trailerKey: edited.trailerKey,
@@ -736,7 +736,7 @@ const createMediaStore = (
         if (losers.length > 0) {
           await db.transaction(async (tx) => {
             const kept = survivor.id;
-            const other = sql.identifier('kept');
+            const other = sql.identifier("kept");
 
             const doubledRatings = await tx
               .select({ id: rating.id })
@@ -909,7 +909,7 @@ const createMediaStore = (
     },
 
     forgetStaleVersions: async (libraryId, stillVersions) => {
-      const parent = sql.identifier('parent');
+      const parent = sql.identifier("parent");
       const stale = await db
         .select({ id: mediaItem.id })
         .from(mediaItem)
@@ -1129,9 +1129,9 @@ const createMediaStore = (
         path: row.path,
         externalId: row.externalId,
         externalKind:
-          row.externalKind === 'movie' || row.externalKind === 'none'
+          row.externalKind === "movie" || row.externalKind === "none"
             ? row.externalKind
-            : ('tv' as const),
+            : ("tv" as const),
       }));
     },
 

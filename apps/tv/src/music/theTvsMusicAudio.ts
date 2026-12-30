@@ -1,8 +1,8 @@
-import { createAudioPlayer } from 'expo-audio';
-import { pairTheSystemsPlayers } from '@ValenceTv/audio/pairTheSystemsPlayers';
-import { playInTheBackground } from '@ValenceTv/audio/playInTheBackground';
-import type { AudioPlayer } from 'expo-audio';
-import type { MusicAudio } from '@ValenceClient/platform/Platform.types';
+import { createAudioPlayer } from "expo-audio";
+import { pairTheSystemsPlayers } from "@ValenceTv/audio/pairTheSystemsPlayers";
+import { playInTheBackground } from "@ValenceTv/audio/playInTheBackground";
+import type { AudioPlayer } from "expo-audio";
+import type { MusicAudio } from "@ValenceClient/platform/Platform.types";
 
 const STATUS_EVERY_MS = 250;
 

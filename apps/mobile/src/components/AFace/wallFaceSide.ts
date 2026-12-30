@@ -1,4 +1,4 @@
-import { FACE_SIDE } from '@ValenceMobile/components/AFace/FACE_SIDE';
+import { FACE_SIDE } from "@ValenceMobile/components/AFace/FACE_SIDE";
 
 const ON_A_TABLET = 150;
 

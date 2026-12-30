@@ -1,4 +1,4 @@
-const DIALOG_KINDS = ['show', 'film', 'asking', 'person', 'collection'] as const;
+const DIALOG_KINDS = ["show", "film", "asking", "person", "collection"] as const;
 
 type DialogKind = (typeof DIALOG_KINDS)[number];
 

@@ -1,4 +1,4 @@
-import { getRandomValues, randomUUID } from 'expo-crypto';
+import { getRandomValues, randomUUID } from "expo-crypto";
 
 /**
  * Gives this phone the Web Crypto the rest of Valence expects to find.
@@ -9,11 +9,11 @@ import { getRandomValues, randomUUID } from 'expo-crypto';
  * caller learning which client it is on.
  */
 const giveThisPhoneCrypto = (): void => {
-  if ('crypto' in globalThis) {
+  if ("crypto" in globalThis) {
     return;
   }
 
-  Object.defineProperty(globalThis, 'crypto', {
+  Object.defineProperty(globalThis, "crypto", {
     configurable: true,
     value: { getRandomValues, randomUUID },
   });

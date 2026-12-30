@@ -1,24 +1,24 @@
-import { and, asc, eq, gt, inArray, isNotNull, isNull } from 'drizzle-orm';
-import { z } from 'zod';
-import { AUDIOBOOK_FORMATS, ChapterMarkSchema } from '@ValenceContracts/schemas/Book';
-import { VideoChapterListSchema } from '@ValenceContracts/schemas/VideoChapter';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { book, bookChapter, mediaItem } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { ChapterSettings } from '@ValenceContracts/schemas/ChapterSettings';
-import type { ChapterTitles, SaveChapterTitles } from '@ValenceContracts/schemas/ChapterTitles';
-import { areChaptersNamed } from './areChaptersNamed';
-import { chaptersAcross } from './chaptersAcross';
-import { chooseBookChapters } from './chooseBookChapters';
-import { chooseVideoChapters } from './chooseVideoChapters';
-import { editsWith } from './editsWith';
-import { KeptEditsSchema } from './KeptEditsSchema';
-import { KeptFoundSchema } from './KeptFoundSchema';
-import type { ChapterEdits } from './KeptEditsSchema';
-import { secondsOfFiles } from './secondsOfFiles';
-import { stillFits } from './stillFits';
-import type { ChapterFindingStore, VideoToSplit } from './ChapterFindingStore';
-import type { ChapterTitlesService } from './ChapterTitlesService';
+import { and, asc, eq, gt, inArray, isNotNull, isNull } from "drizzle-orm";
+import { z } from "zod";
+import { AUDIOBOOK_FORMATS, ChapterMarkSchema } from "@ValenceContracts/schemas/Book";
+import { VideoChapterListSchema } from "@ValenceContracts/schemas/VideoChapter";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { book, bookChapter, mediaItem } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { ChapterSettings } from "@ValenceContracts/schemas/ChapterSettings";
+import type { ChapterTitles, SaveChapterTitles } from "@ValenceContracts/schemas/ChapterTitles";
+import { areChaptersNamed } from "./areChaptersNamed";
+import { chaptersAcross } from "./chaptersAcross";
+import { chooseBookChapters } from "./chooseBookChapters";
+import { chooseVideoChapters } from "./chooseVideoChapters";
+import { editsWith } from "./editsWith";
+import { KeptEditsSchema } from "./KeptEditsSchema";
+import { KeptFoundSchema } from "./KeptFoundSchema";
+import type { ChapterEdits } from "./KeptEditsSchema";
+import { secondsOfFiles } from "./secondsOfFiles";
+import { stillFits } from "./stillFits";
+import type { ChapterFindingStore, VideoToSplit } from "./ChapterFindingStore";
+import type { ChapterTitlesService } from "./ChapterTitlesService";
 
 const MarksSchema = z.array(ChapterMarkSchema).catch([]);
 
@@ -26,7 +26,7 @@ const NamesSchema = z.array(z.string()).catch([]);
 
 const VIDEOS_READ_AT_ONCE = 500;
 
-const NOTHING_CHOSEN: ChapterEdits = { use: 'automatic', edited: null };
+const NOTHING_CHOSEN: ChapterEdits = { use: "automatic", edited: null };
 
 /**
  * What an administrator chose and typed, without edited chapters its files no longer last as long as.
@@ -36,7 +36,7 @@ const NOTHING_CHOSEN: ChapterEdits = { use: 'automatic', edited: null };
  * @returns What still stands.
  */
 const standingEdits = (
-  kept: (typeof book.$inferSelect)['chapterEdits'],
+  kept: (typeof book.$inferSelect)["chapterEdits"],
   lastsSeconds: number,
 ): ChapterEdits => {
   const edits = KeptEditsSchema.parse(kept);
@@ -123,7 +123,7 @@ const createDatabaseChapterTitles = (
       isNamedByMatch,
       lastsSeconds,
       edits: standingEdits(row.chapterEdits, lastsSeconds),
-      foundBy: isNamedByMatch ? 'catalogue' : (found?.foundBy ?? null),
+      foundBy: isNamedByMatch ? "catalogue" : (found?.foundBy ?? null),
       choose: (edits: ChapterEdits) =>
         chaptersAcross(chooseBookChapters(files, { ...sources, edits })),
     };
@@ -218,36 +218,36 @@ const createDatabaseChapterTitles = (
       const held = await readBook(bookId);
 
       if (held === null) {
-        return 'unknown';
+        return "unknown";
       }
 
       const edits = editsFor(held, change);
 
       if (edits === null) {
-        return 'outOfOrder';
+        return "outOfOrder";
       }
 
       await db.update(book).set({ chapterEdits: edits }).where(eq(book.id, bookId));
 
-      return (await ofBook(bookId)) ?? 'unknown';
+      return (await ofBook(bookId)) ?? "unknown";
     },
 
     saveMedia: async (mediaId, change) => {
       const held = await readMedia(mediaId);
 
       if (held === null) {
-        return 'unknown';
+        return "unknown";
       }
 
       const edits = editsFor(held, change);
 
       if (edits === null) {
-        return 'outOfOrder';
+        return "outOfOrder";
       }
 
       await db.update(mediaItem).set({ chapterEdits: edits }).where(eq(mediaItem.id, mediaId));
 
-      return (await ofMedia(mediaId)) ?? 'unknown';
+      return (await ofMedia(mediaId)) ?? "unknown";
     },
 
     audiobookIds: async () =>
@@ -269,10 +269,10 @@ const createDatabaseChapterTitles = (
 
       return held === null ||
         held.edits.edited !== null ||
-        held.edits.use === 'files' ||
+        held.edits.use === "files" ||
         held.isNamedByMatch
         ? null
-        : { ...held.toName, wantsFound: held.edits.use === 'found' };
+        : { ...held.toName, wantsFound: held.edits.use === "found" };
     },
 
     ebooks: async () =>
@@ -287,7 +287,7 @@ const createDatabaseChapterTitles = (
           })
           .from(bookChapter)
           .innerJoin(book, eq(book.id, bookChapter.bookId))
-          .where(and(eq(bookChapter.format, 'epub'), isNull(bookChapter.missingSince)))
+          .where(and(eq(bookChapter.format, "epub"), isNull(bookChapter.missingSince)))
           .orderBy(asc(book.id), asc(bookChapter.number))
       ).map((row) => ({
         ...row,
@@ -297,7 +297,7 @@ const createDatabaseChapterTitles = (
 
     videos: async (splitsAll) => {
       const wanted: VideoToSplit[] = [];
-      let after = '';
+      let after = "";
 
       for (;;) {
         const page = await db
@@ -325,7 +325,7 @@ const createDatabaseChapterTitles = (
           const { use } = KeptEditsSchema.parse(row.chapterEdits);
           const hasOwn = VideoChapterListSchema.catch([]).parse(row.chapters).length > 0;
 
-          if (use === 'found' || (splitsAll && use === 'automatic' && !hasOwn)) {
+          if (use === "found" || (splitsAll && use === "automatic" && !hasOwn)) {
             wanted.push({
               id,
               path,

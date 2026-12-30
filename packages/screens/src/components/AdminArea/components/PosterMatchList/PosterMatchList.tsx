@@ -1,7 +1,7 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { t } from '@ValenceI18n/t';
-import type { PosterMatchListProps } from './PosterMatchList.types';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { t } from "@ValenceI18n/t";
+import type { PosterMatchListProps } from "./PosterMatchList.types";
 
 const GOOD_FIT = 85;
 
@@ -42,11 +42,11 @@ const PosterMatchList = ({ matches, busyId = null, onChoose }: PosterMatchListPr
             <span className="flex items-center gap-2">
               <span className="text-sm font-medium text-text">
                 {match.title}
-                {match.year === null ? '' : ` (${match.year.toString()})`}
+                {match.year === null ? "" : ` (${match.year.toString()})`}
               </span>
               {match.score === undefined ? null : (
-                <Badge size="sm" tone={match.score >= GOOD_FIT ? 'success' : 'quiet'}>
-                  {t('common.percent', { value: match.score.toString() })}
+                <Badge size="sm" tone={match.score >= GOOD_FIT ? "success" : "quiet"}>
+                  {t("common.percent", { value: match.score.toString() })}
                 </Badge>
               )}
             </span>
@@ -58,6 +58,6 @@ const PosterMatchList = ({ matches, busyId = null, onChoose }: PosterMatchListPr
   </ul>
 );
 
-PosterMatchList.displayName = 'PosterMatchList';
+PosterMatchList.displayName = "PosterMatchList";
 
 export { PosterMatchList };

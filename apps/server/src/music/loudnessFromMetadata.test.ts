@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
-import type { IAudioMetadata } from 'music-metadata';
-import { loudnessFromMetadata } from './loudnessFromMetadata';
+import { describe, expect, it } from "vitest";
+import type { IAudioMetadata } from "music-metadata";
+import { loudnessFromMetadata } from "./loudnessFromMetadata";
 
 const metadata = (
-  common: Partial<IAudioMetadata['common']> = {},
-  native: IAudioMetadata['native'] = {},
-): Pick<IAudioMetadata, 'common' | 'native'> => ({
+  common: Partial<IAudioMetadata["common"]> = {},
+  native: IAudioMetadata["native"] = {},
+): Pick<IAudioMetadata, "common" | "native"> => ({
   common: {
     trackNumber: 1,
     trackTotal: 10,
@@ -16,8 +16,8 @@ const metadata = (
   native,
 });
 
-describe('loudnessFromMetadata', () => {
-  it('reads the ReplayGain tags of a track and its album', () => {
+describe("loudnessFromMetadata", () => {
+  it("reads the ReplayGain tags of a track and its album", () => {
     expect(
       loudnessFromMetadata(
         metadata({
@@ -30,21 +30,21 @@ describe('loudnessFromMetadata', () => {
     ).toEqual({ trackGainDb: -7.2, trackPeak: 0.988, albumGainDb: -6.4, albumPeak: 1 });
   });
 
-  it('reads a track measured on its own, without an album gain', () => {
+  it("reads a track measured on its own, without an album gain", () => {
     expect(
       loudnessFromMetadata(metadata({ replayGainTrackGain: { dB: -3, ratio: 0.708 } })),
     ).toEqual({ trackGainDb: -3, trackPeak: null, albumGainDb: null, albumPeak: null });
   });
 
-  it('turns an Opus file’s R128 tags into ReplayGain’s terms', () => {
+  it("turns an Opus file’s R128 tags into ReplayGain’s terms", () => {
     expect(
       loudnessFromMetadata(
         metadata(
           {},
           {
             vorbis: [
-              { id: 'R128_TRACK_GAIN', value: '-2560' },
-              { id: 'R128_ALBUM_GAIN', value: '-1280' },
+              { id: "R128_TRACK_GAIN", value: "-2560" },
+              { id: "R128_ALBUM_GAIN", value: "-1280" },
             ],
           },
         ),
@@ -52,17 +52,17 @@ describe('loudnessFromMetadata', () => {
     ).toEqual({ trackGainDb: -5, trackPeak: null, albumGainDb: 0, albumPeak: null });
   });
 
-  it('says nothing for a file that was never measured', () => {
+  it("says nothing for a file that was never measured", () => {
     expect(loudnessFromMetadata(metadata())).toBeNull();
   });
 
-  it('does not believe a gain no recording could need', () => {
+  it("does not believe a gain no recording could need", () => {
     expect(
       loudnessFromMetadata(metadata({ replayGainTrackGain: { dB: 200, ratio: 1 } })),
     ).toBeNull();
   });
 
-  it('does not believe a peak of nothing', () => {
+  it("does not believe a peak of nothing", () => {
     expect(
       loudnessFromMetadata(
         metadata({

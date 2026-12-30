@@ -1,7 +1,7 @@
-import { MoveLeft, MoveRight } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { HistoryArrowsProps } from './HistoryArrows.types';
+import { MoveLeft, MoveRight } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { HistoryArrowsProps } from "./HistoryArrows.types";
 
 /**
  * A pair of arrows for going back and forward through the pages already seen, drawn as the two
@@ -28,7 +28,7 @@ const HistoryArrows = ({
   forwardKeys,
   className,
 }: HistoryArrowsProps) => (
-  <div className={cn('inline-flex', className)}>
+  <div className={cn("inline-flex", className)}>
     <Button
       variant="ghost"
       size="xs"
@@ -53,6 +53,6 @@ const HistoryArrows = ({
   </div>
 );
 
-HistoryArrows.displayName = 'HistoryArrows';
+HistoryArrows.displayName = "HistoryArrows";
 
 export { HistoryArrows };

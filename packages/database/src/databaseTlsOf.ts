@@ -1,4 +1,4 @@
-import type { DatabaseTls } from './DatabaseTls';
+import type { DatabaseTls } from "./DatabaseTls";
 
 /**
  * Reads how the connection to the database is to be encrypted from the settings it was started
@@ -13,7 +13,7 @@ const databaseTlsOf = ({
   DATABASE_SSL,
   DATABASE_SSL_CA,
 }: {
-  DATABASE_SSL: DatabaseTls['mode'];
+  DATABASE_SSL: DatabaseTls["mode"];
   DATABASE_SSL_CA?: string | undefined;
 }): DatabaseTls => ({ mode: DATABASE_SSL, ca: DATABASE_SSL_CA ?? null });
 

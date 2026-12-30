@@ -1,40 +1,40 @@
-import { ArrowDown, ArrowUp, MoreHorizontal, Pause, Plus, RefreshCw } from '@keyline-icons/react';
-import { useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { ButtonContainer } from '@ValenceLabs/core/components/ButtonContainer/ButtonContainer';
-import { ButtonSplit } from '@ValenceLabs/core/components/ButtonSplit/ButtonSplit';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { CardSparkline } from '@ValenceLabs/graphs/components/CardSparkline/CardSparkline';
-import { CardStat } from '@ValenceLabs/graphs/components/CardStat/CardStat';
-import { ShareBar } from '@ValenceLabs/core/components/ShareBar/ShareBar';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import '@ValenceLabs/screens/admin/admin.css';
-import './admin-lab.css';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
-import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
-import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
-import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
-import { AboutButton } from '@ValenceLabsSite/lab/AboutButton';
-import { storageText } from '@ValenceLabsSite/lab/storageText';
-import { wave } from '@ValenceLabsSite/lab/wave';
+import { ArrowDown, ArrowUp, MoreHorizontal, Pause, Plus, RefreshCw } from "@keyline-icons/react";
+import { useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { ButtonContainer } from "@ValenceLabs/core/components/ButtonContainer/ButtonContainer";
+import { ButtonSplit } from "@ValenceLabs/core/components/ButtonSplit/ButtonSplit";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { CardSparkline } from "@ValenceLabs/graphs/components/CardSparkline/CardSparkline";
+import { CardStat } from "@ValenceLabs/graphs/components/CardStat/CardStat";
+import { ShareBar } from "@ValenceLabs/core/components/ShareBar/ShareBar";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import "@ValenceLabs/screens/admin/admin.css";
+import "./admin-lab.css";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { TabPanel } from "@ValenceLabs/core/components/TabPanel/TabPanel";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { AboutButton } from "@ValenceLabsSite/lab/AboutButton";
+import { storageText } from "@ValenceLabsSite/lab/storageText";
+import { wave } from "@ValenceLabsSite/lab/wave";
 
 const FILMS = [
-  { title: 'Dune: Part Two', year: '2024', tint: 'linear-gradient(160deg,#c98a4b,#3b2414)' },
-  { title: 'Arrival', year: '2016', tint: 'linear-gradient(160deg,#8fa3b5,#1d2733)' },
-  { title: 'Blade Runner 2049', year: '2017', tint: 'linear-gradient(160deg,#e07b39,#2a1430)' },
+  { title: "Dune: Part Two", year: "2024", tint: "linear-gradient(160deg,#c98a4b,#3b2414)" },
+  { title: "Arrival", year: "2016", tint: "linear-gradient(160deg,#8fa3b5,#1d2733)" },
+  { title: "Blade Runner 2049", year: "2017", tint: "linear-gradient(160deg,#e07b39,#2a1430)" },
 ];
 
 const CardPage = () => {
-  const [range, setRange] = useState<string | null>('week');
-  const [chosen, setChosen] = useState('');
-  const [atOnce, setAtOnce] = useState('4');
+  const [range, setRange] = useState<string | null>("week");
+  const [chosen, setChosen] = useState("");
+  const [atOnce, setAtOnce] = useState("4");
   return (
     <>
       <Section
@@ -87,7 +87,7 @@ const CardPage = () => {
                           value={atOnce}
                           onValueChange={(v: string) => setAtOnce(v)}
                         >
-                          {['1', '2', '4', '8'].map((n) => (
+                          {["1", "2", "4", "8"].map((n) => (
                             <DropdownRadioItem key={n} value={n} closeOnClick>
                               {n} at a time
                             </DropdownRadioItem>
@@ -345,7 +345,7 @@ const CardPage = () => {
               </Card>
             ))}
           </div>
-          <p className="cd-copy">{chosen === '' ? 'Press a film.' : `Chose ${chosen}.`}</p>
+          <p className="cd-copy">{chosen === "" ? "Press a film." : `Chose ${chosen}.`}</p>
         </Demo>
       </Section>
       <Section
@@ -459,12 +459,12 @@ const CardPage = () => {
               label="/media, 8 storageText"
               total={8000}
               format={storageText}
-              headline={{ value: '1.9 storageText', caption: 'free of 8 storageText on /media' }}
+              headline={{ value: "1.9 storageText", caption: "free of 8 storageText on /media" }}
               parts={[
-                { label: 'Films', amount: 3420 },
-                { label: 'Shows', amount: 2150 },
-                { label: 'Music', amount: 412 },
-                { label: 'Valence', amount: 96 },
+                { label: "Films", amount: 3420 },
+                { label: "Shows", amount: 2150 },
+                { label: "Music", amount: 412 },
+                { label: "Valence", amount: 96 },
               ]}
             />
           </Card>
@@ -473,6 +473,6 @@ const CardPage = () => {
     </>
   );
 };
-CardPage.displayName = 'CardPage';
+CardPage.displayName = "CardPage";
 
 export { CardPage };

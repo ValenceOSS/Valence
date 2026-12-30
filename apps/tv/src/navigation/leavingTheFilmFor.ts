@@ -1,4 +1,4 @@
-import type { Place } from './Place';
+import type { Place } from "./Place";
 
 /**
  * Opens a page from the film playing, over it, so going back returns to the film where it was left
@@ -17,7 +17,7 @@ const leavingTheFilmFor = (
 ): readonly Place[] => {
   const film = opened.at(-1);
 
-  if (film?.kind !== 'play') {
+  if (film?.kind !== "play") {
     return [...opened, place];
   }
 

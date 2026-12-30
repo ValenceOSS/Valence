@@ -1,13 +1,13 @@
-import { queryOptions } from '@tanstack/react-query';
+import { queryOptions } from "@tanstack/react-query";
 import {
   fetchMyRadio,
   fetchRadioBrowse,
   fetchRadioNowPlaying,
   searchRadio,
-} from '@ValenceClient/radio/fetchRadio';
-import type { RadioSearch } from '@ValenceClient/radio/fetchRadio';
+} from "@ValenceClient/radio/fetchRadio";
+import type { RadioSearch } from "@ValenceClient/radio/fetchRadio";
 
-const RADIO = ['radio'] as const;
+const RADIO = ["radio"] as const;
 
 const NOW_PLAYING_EVERY_MS = 15_000;
 
@@ -18,7 +18,7 @@ const DIRECTORY_KEPT_MS = 30 * 60_000;
  *
  * @returns The query.
  */
-const mine = () => queryOptions({ queryKey: [...RADIO, 'mine'], queryFn: fetchMyRadio });
+const mine = () => queryOptions({ queryKey: [...RADIO, "mine"], queryFn: fetchMyRadio });
 
 /**
  * Stations from the open directory, kept a while since the directory changes slowly.
@@ -28,7 +28,7 @@ const mine = () => queryOptions({ queryKey: [...RADIO, 'mine'], queryFn: fetchMy
  */
 const search = (search: RadioSearch) =>
   queryOptions({
-    queryKey: [...RADIO, 'search', search],
+    queryKey: [...RADIO, "search", search],
     queryFn: () => searchRadio(search),
     staleTime: DIRECTORY_KEPT_MS,
   });
@@ -40,7 +40,7 @@ const search = (search: RadioSearch) =>
  */
 const browse = () =>
   queryOptions({
-    queryKey: [...RADIO, 'browse'],
+    queryKey: [...RADIO, "browse"],
     queryFn: fetchRadioBrowse,
     staleTime: Infinity,
   });
@@ -53,7 +53,7 @@ const browse = () =>
  */
 const nowPlaying = (streamUrl: string | null) =>
   queryOptions({
-    queryKey: [...RADIO, 'now', streamUrl],
+    queryKey: [...RADIO, "now", streamUrl],
     queryFn: () => (streamUrl === null ? Promise.resolve(null) : fetchRadioNowPlaying(streamUrl)),
     enabled: streamUrl !== null,
     refetchInterval: NOW_PLAYING_EVERY_MS,

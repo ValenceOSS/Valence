@@ -1,5 +1,5 @@
-import { REENCODES_STILL_TO_BE_WRITTEN } from '@ValenceContracts/schemas/Reencode';
-import type { Reencode } from '@ValenceContracts/schemas/Reencode';
+import { REENCODES_STILL_TO_BE_WRITTEN } from "@ValenceContracts/schemas/Reencode";
+import type { Reencode } from "@ValenceContracts/schemas/Reencode";
 
 const ENCODING_EVERY_MS = 2000;
 

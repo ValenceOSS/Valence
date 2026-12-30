@@ -1,6 +1,6 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { useTrackpadPages } from './useTrackpadPages';
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useTrackpadPages } from "./useTrackpadPages";
 
 const INSTANT = { duration: 0 };
 
@@ -9,12 +9,12 @@ const INSTANT = { duration: 0 };
  * can be read back.
  */
 const stripOf = () => {
-  const element = document.createElement('div');
+  const element = document.createElement("div");
   let left = 0;
 
-  Object.defineProperty(element, 'clientWidth', { configurable: true, value: 800 });
-  Object.defineProperty(element, 'scrollWidth', { configurable: true, value: 2400 });
-  Object.defineProperty(element, 'scrollLeft', {
+  Object.defineProperty(element, "clientWidth", { configurable: true, value: 800 });
+  Object.defineProperty(element, "scrollWidth", { configurable: true, value: 2400 });
+  Object.defineProperty(element, "scrollLeft", {
     configurable: true,
     get: () => left,
     set: (value: number) => {
@@ -32,7 +32,7 @@ const stripOf = () => {
 const swipe = (element: HTMLElement, deltas: readonly number[]) => {
   for (const deltaX of deltas) {
     act(() => {
-      element.dispatchEvent(new WheelEvent('wheel', { deltaX, deltaY: 0, cancelable: true }));
+      element.dispatchEvent(new WheelEvent("wheel", { deltaX, deltaY: 0, cancelable: true }));
       vi.advanceTimersByTime(8);
     });
   }
@@ -53,8 +53,8 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-describe('useTrackpadPages', () => {
-  it('follows the fingers while they are down', () => {
+describe("useTrackpadPages", () => {
+  it("follows the fingers while they are down", () => {
     const strip = stripOf();
 
     renderHook(() => {
@@ -65,7 +65,7 @@ describe('useTrackpadPages', () => {
     expect(strip.scrollLeft).toBe(50);
   });
 
-  it('lands on the next page once a swipe goes far enough, and no further however hard', () => {
+  it("lands on the next page once a swipe goes far enough, and no further however hard", () => {
     const strip = stripOf();
 
     renderHook(() => {
@@ -77,7 +77,7 @@ describe('useTrackpadPages', () => {
     expect(strip.scrollLeft).toBe(800);
   });
 
-  it('goes back to the page it was on after a swipe too small to mean anything', () => {
+  it("goes back to the page it was on after a swipe too small to mean anything", () => {
     const strip = stripOf();
 
     renderHook(() => {
@@ -89,7 +89,7 @@ describe('useTrackpadPages', () => {
     expect(strip.scrollLeft).toBe(0);
   });
 
-  it('lets go as soon as the swipe coasts, and turns nothing further with the rest of it', () => {
+  it("lets go as soon as the swipe coasts, and turns nothing further with the rest of it", () => {
     const strip = stripOf();
 
     renderHook(() => {
@@ -106,7 +106,7 @@ describe('useTrackpadPages', () => {
     expect(strip.scrollLeft).toBe(800);
   });
 
-  it('follows a swipe straight back while the last one is still coasting', () => {
+  it("follows a swipe straight back while the last one is still coasting", () => {
     const strip = stripOf();
 
     renderHook(() => {
@@ -119,21 +119,21 @@ describe('useTrackpadPages', () => {
     expect(strip.scrollLeft).toBe(0);
   });
 
-  it('leaves an up-and-down scroll to the page', () => {
+  it("leaves an up-and-down scroll to the page", () => {
     const strip = stripOf();
 
     renderHook(() => {
       useTrackpadPages({ current: strip }, true, INSTANT);
     });
 
-    const scroll = new WheelEvent('wheel', { deltaX: 2, deltaY: 40, cancelable: true });
+    const scroll = new WheelEvent("wheel", { deltaX: 2, deltaY: 40, cancelable: true });
 
     strip.dispatchEvent(scroll);
 
     expect(scroll.defaultPrevented).toBe(false);
   });
 
-  it('does nothing where there is only the one page', () => {
+  it("does nothing where there is only the one page", () => {
     const strip = stripOf();
 
     renderHook(() => {

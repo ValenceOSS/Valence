@@ -1,41 +1,41 @@
-import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
-import { t } from '@ValenceI18n/t';
-import { useState } from 'react';
-import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { Puzzle as EmptyPuzzleIcon, Upload as UploadIcon } from '@keyline-icons/react/fill';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
-import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
-import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
-import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { changePlugin } from '@ValenceClient/plugins/changePlugin';
-import { previewCataloguePlugin } from '@ValenceClient/plugins/previewCataloguePlugin';
-import { removePlugin } from '@ValenceClient/plugins/removePlugin';
-import { uploadPluginPackage } from '@ValenceClient/plugins/uploadPluginPackage';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { CatalogueEntryRow } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/CatalogueEntryRow/CatalogueEntryRow';
-import { InstallReviewDialog } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/InstallReviewDialog';
-import { InstalledPluginCard } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstalledPluginCard/InstalledPluginCard';
-import { rollbackPlugin } from '@ValenceClient/plugins/rollbackPlugin';
-import { usePluginWithdrawn } from '@ValenceClient/plugins/usePluginWithdrawn';
-import { PluginPageDialog } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginPageDialog/PluginPageDialog';
-import { RemovePluginDialog } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/RemovePluginDialog/RemovePluginDialog';
-import { TrustedKeysCard } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/TrustedKeysCard/TrustedKeysCard';
-import { PluginSettingsDialog } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginSettingsDialog/PluginSettingsDialog';
-import type { InstallPreview, InstalledPlugin } from '@ValenceContracts/schemas/Plugin';
-import type { PluginsPanelProps } from './PluginsPanel.types';
+import { translateMessageIfAny } from "@ValenceI18n/translateMessageIfAny";
+import { t } from "@ValenceI18n/t";
+import { useState } from "react";
+import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { Puzzle as EmptyPuzzleIcon, Upload as UploadIcon } from "@keyline-icons/react/fill";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { FileInput } from "@ValenceLabs/core/components/FileInput/FileInput";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { TabPanel } from "@ValenceLabs/core/components/TabPanel/TabPanel";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { changePlugin } from "@ValenceClient/plugins/changePlugin";
+import { previewCataloguePlugin } from "@ValenceClient/plugins/previewCataloguePlugin";
+import { removePlugin } from "@ValenceClient/plugins/removePlugin";
+import { uploadPluginPackage } from "@ValenceClient/plugins/uploadPluginPackage";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { CatalogueEntryRow } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/CatalogueEntryRow/CatalogueEntryRow";
+import { InstallReviewDialog } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/InstallReviewDialog";
+import { InstalledPluginCard } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstalledPluginCard/InstalledPluginCard";
+import { rollbackPlugin } from "@ValenceClient/plugins/rollbackPlugin";
+import { usePluginWithdrawn } from "@ValenceClient/plugins/usePluginWithdrawn";
+import { PluginPageDialog } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginPageDialog/PluginPageDialog";
+import { RemovePluginDialog } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/RemovePluginDialog/RemovePluginDialog";
+import { TrustedKeysCard } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/TrustedKeysCard/TrustedKeysCard";
+import { PluginSettingsDialog } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginSettingsDialog/PluginSettingsDialog";
+import type { InstallPreview, InstalledPlugin } from "@ValenceContracts/schemas/Plugin";
+import type { PluginsPanelProps } from "./PluginsPanel.types";
 
-const PANEL = 'flex flex-col justify-center [grid-area:1/1]';
+const PANEL = "flex flex-col justify-center [grid-area:1/1]";
 
 const MINUTE_MS = 60_000;
 
@@ -58,11 +58,11 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
   const troubles = useQueries({
     queries: (installed.data?.plugins ?? []).map((plugin) => ({
       ...adminQueries.logs({
-        levels: ['warn', 'error'],
-        sources: ['plugins'],
+        levels: ["warn", "error"],
+        sources: ["plugins"],
         search: `plugin ${plugin.id}:`,
         sinceMs: hourAgo,
-        sort: 'newest',
+        sort: "newest",
         limit: 1,
       }),
       refetchInterval: MINUTE_MS,
@@ -71,7 +71,7 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
   const troubleOf = (index: number): string | null => {
     const latest = troubles[index]?.data?.records[0];
 
-    return latest === undefined ? null : latest.message.replace(/^plugin [^:]+: /u, '');
+    return latest === undefined ? null : latest.message.replace(/^plugin [^:]+: /u, "");
   };
   const [preview, setPreview] = useState<InstallPreview | null>(null);
   const [fetching, setFetching] = useState<string | null>(null);
@@ -83,7 +83,7 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
     null,
   );
   const [isUploading, setIsUploading] = useState(false);
-  const [tab, setTab] = useState<'installed' | 'available'>('installed');
+  const [tab, setTab] = useState<"installed" | "available">("installed");
   const available = (catalogue.data?.plugins ?? []).filter(
     (entry) => entry.installedVersion === null,
   );
@@ -103,8 +103,8 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
       .then(() => {
         worked(
           plugin.isEnabled
-            ? t('screens.adminArea.pluginsPanel.turnedNameOff', { name: plugin.name })
-            : t('screens.adminArea.pluginsPanel.turnedNameOn', { name: plugin.name }),
+            ? t("screens.adminArea.pluginsPanel.turnedNameOff", { name: plugin.name })
+            : t("screens.adminArea.pluginsPanel.turnedNameOn", { name: plugin.name }),
         );
       })
       .catch((problem: Error) => {
@@ -135,26 +135,26 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
       {installed.isError ? (
         <ErrorState
           size="compact"
-          title={t('screens.adminArea.pluginsPanel.thePluginsCouldNotBeRead')}
-          tryAgainLabel={t('common.tryAgain')}
+          title={t("screens.adminArea.pluginsPanel.thePluginsCouldNotBeRead")}
+          tryAgainLabel={t("common.tryAgain")}
           tryingAgain={installed.isFetching}
           onTryAgain={() => {
             void installed.refetch();
           }}
         />
       ) : installed.isPending ? (
-        <Spinner center="area" label={t('screens.adminArea.pluginsPanel.readingThePlugins')} />
+        <Spinner center="area" label={t("screens.adminArea.pluginsPanel.readingThePlugins")} />
       ) : installed.data.plugins.length === 0 ? (
         <ErrorState
           quiet
           size="compact"
           icon={EmptyPuzzleIcon}
-          title={t('screens.adminArea.pluginsPanel.noPluginsYet')}
-          detail={t('screens.adminArea.pluginsPanel.pluginsRunInASandboxOnThis')}
-          tryAgainLabel={t('screens.adminArea.pluginsPanel.browseAvailablePlugins')}
+          title={t("screens.adminArea.pluginsPanel.noPluginsYet")}
+          detail={t("screens.adminArea.pluginsPanel.pluginsRunInASandboxOnThis")}
+          tryAgainLabel={t("screens.adminArea.pluginsPanel.browseAvailablePlugins")}
           tryAgainIcon={EmptyPuzzleIcon}
           onTryAgain={() => {
-            setTab('available');
+            setTab("available");
           }}
         />
       ) : (
@@ -169,9 +169,9 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
                 : {
                     onOpenLogs: () => {
                       onOpenLogs({
-                        view: 'logs',
+                        view: "logs",
                         q: `source:plugins ${plugin.id}`,
-                        range: '24h',
+                        range: "24h",
                       });
                     },
                   })}
@@ -203,33 +203,33 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
 
   const availableBody = (
     <>
-      {catalogue.data?.signedBy === 'trusted' ? (
+      {catalogue.data?.signedBy === "trusted" ? (
         <p className="px-4 pt-3 text-xs text-muted">
-          {t('screens.adminArea.pluginsPanel.pluginsFromAKeyYouTrust')}
+          {t("screens.adminArea.pluginsPanel.pluginsFromAKeyYouTrust")}
         </p>
       ) : null}
       {catalogue.isError ? (
         <ErrorState
           size="compact"
-          title={t('common.theCatalogueCouldNotBeRead')}
-          tryAgainLabel={t('common.tryAgain')}
+          title={t("common.theCatalogueCouldNotBeRead")}
+          tryAgainLabel={t("common.tryAgain")}
           tryingAgain={catalogue.isFetching}
           onTryAgain={() => {
             void catalogue.refetch();
           }}
         />
       ) : catalogue.isPending ? (
-        <Spinner center="area" label={t('common.readingTheCatalogue')} />
+        <Spinner center="area" label={t("common.readingTheCatalogue")} />
       ) : !catalogue.data.isReachable ? (
         <Alert
-          title={t('screens.adminArea.pluginsPanel.officialPluginsAreUnavailable')}
+          title={t("screens.adminArea.pluginsPanel.officialPluginsAreUnavailable")}
           tone="warning"
           className="m-2"
         >
-          {t('screens.adminArea.pluginsPanel.problemPluginsAlreadyInstalledKeepWorking', {
+          {t("screens.adminArea.pluginsPanel.problemPluginsAlreadyInstalledKeepWorking", {
             problem:
               translateMessageIfAny(catalogue.data.problem) ??
-              t('common.thePluginCatalogueCouldNotBe'),
+              t("common.thePluginCatalogueCouldNotBe"),
           })}
         </Alert>
       ) : available.length === 0 ? (
@@ -238,8 +238,8 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
           icon={EmptyPuzzleIcon}
           title={
             catalogue.data.plugins.length === 0
-              ? t('screens.adminArea.pluginsPanel.theCatalogueHasNoPluginsYet')
-              : t('screens.adminArea.pluginsPanel.everyPluginInTheCatalogueIsInstalled')
+              ? t("screens.adminArea.pluginsPanel.theCatalogueHasNoPluginsYet")
+              : t("screens.adminArea.pluginsPanel.everyPluginInTheCatalogueIsInstalled")
           }
         />
       ) : (
@@ -264,12 +264,12 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
       <Tabs
         value={tab}
         onValueChange={(next) => {
-          setTab(next === 'available' ? 'available' : 'installed');
+          setTab(next === "available" ? "available" : "installed");
         }}
       >
         <Section
           inset
-          title={t('common.plugins')}
+          title={t("common.plugins")}
           actions={
             <FileInput
               accept=".vplugin,.sig"
@@ -279,13 +279,13 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
               shape="pill"
               icon={UploadIcon}
               loading={isUploading}
-              aria-label={t('screens.adminArea.pluginsPanel.installFromAFile')}
+              aria-label={t("screens.adminArea.pluginsPanel.installFromAFile")}
               onFilesChange={(files) => {
-                const plugin = files.find((file) => file.name.endsWith('.vplugin')) ?? null;
-                const signature = files.find((file) => file.name.endsWith('.sig')) ?? null;
+                const plugin = files.find((file) => file.name.endsWith(".vplugin")) ?? null;
+                const signature = files.find((file) => file.name.endsWith(".sig")) ?? null;
 
                 if (plugin === null) {
-                  failed(t('screens.adminArea.pluginsPanel.chooseAVpluginFileAndIts'));
+                  failed(t("screens.adminArea.pluginsPanel.chooseAVpluginFileAndIts"));
 
                   return;
                 }
@@ -302,22 +302,22 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
                   });
               }}
             >
-              {t('screens.adminArea.pluginsPanel.installFromAFile')}
+              {t("screens.adminArea.pluginsPanel.installFromAFile")}
             </FileInput>
           }
           tabs={
             <TabList
-              label={t('screens.adminArea.pluginsPanel.whichPlugins')}
+              label={t("screens.adminArea.pluginsPanel.whichPlugins")}
               look="underline"
               size="sm"
             >
               <Tab value="installed">
-                {t('screens.adminArea.pluginsPanel.installedCount', {
+                {t("screens.adminArea.pluginsPanel.installedCount", {
                   count: installed.data?.plugins.length ?? 0,
                 })}
               </Tab>
               <Tab value="available">
-                {t('screens.adminArea.pluginsPanel.availableCount', {
+                {t("screens.adminArea.pluginsPanel.availableCount", {
                   count: available.length,
                 })}
               </Tab>
@@ -331,8 +331,8 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
             <TabPanel value="available" className={PANEL}>
               {availableBody}
             </TabPanel>
-            <div aria-hidden inert className={PANEL} style={{ visibility: 'hidden' }}>
-              {tab === 'installed' ? availableBody : installedBody}
+            <div aria-hidden inert className={PANEL} style={{ visibility: "hidden" }}>
+              {tab === "installed" ? availableBody : installedBody}
             </div>
           </div>
         </Section>
@@ -380,18 +380,18 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
       <AlertDialog
         title={
           rollingBack === null
-            ? t('screens.adminArea.pluginsPanel.rollBackThisPlugin')
-            : t('screens.adminArea.pluginsPanel.rollBackName', { name: rollingBack.name })
+            ? t("screens.adminArea.pluginsPanel.rollBackThisPlugin")
+            : t("screens.adminArea.pluginsPanel.rollBackName", { name: rollingBack.name })
         }
         detail={
           rollingBack === null || rollingBack.previousVersion === null
-            ? t('screens.adminArea.pluginsPanel.theEarlierVersionComesBackWithWhat')
-            : t('screens.adminArea.pluginsPanel.versionComesBackWithWhat', {
+            ? t("screens.adminArea.pluginsPanel.theEarlierVersionComesBackWithWhat")
+            : t("screens.adminArea.pluginsPanel.versionComesBackWithWhat", {
                 version: rollingBack.previousVersion,
               })
         }
-        confirmLabel={t('screens.adminArea.pluginsPanel.rollBack')}
-        dismissLabel={t('common.cancel')}
+        confirmLabel={t("screens.adminArea.pluginsPanel.rollBack")}
+        dismissLabel={t("common.cancel")}
         busy={rollingBack !== null && busy === rollingBack.id}
         open={rollingBack !== null}
         onOpenChange={(open) => {
@@ -411,7 +411,7 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
           void rollbackPlugin(plugin.id)
             .then((back) => {
               worked(
-                t('screens.adminArea.pluginsPanel.rolledNameBackToVersion', {
+                t("screens.adminArea.pluginsPanel.rolledNameBackToVersion", {
                   name: plugin.name,
                   version: back.version,
                 }),
@@ -452,7 +452,7 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
 
           void removePlugin(plugin.id)
             .then(() => {
-              worked(t('common.removedName', { name: plugin.name }));
+              worked(t("common.removedName", { name: plugin.name }));
             })
             .catch((problem: Error) => {
               failed(problem.message);
@@ -468,6 +468,6 @@ const PluginsPanel = ({ onOpenLogs }: PluginsPanelProps) => {
   );
 };
 
-PluginsPanel.displayName = 'PluginsPanel';
+PluginsPanel.displayName = "PluginsPanel";
 
 export { PluginsPanel };

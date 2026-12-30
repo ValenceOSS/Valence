@@ -1,30 +1,30 @@
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ColourInput } from '@ValenceLabs/core/components/ColourInput/ColourInput';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
-import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ColourInput } from "@ValenceLabs/core/components/ColourInput/ColourInput";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { FormActions } from "@ValenceLabs/core/components/Form/components/FormActions/FormActions";
+import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const PROFILE = [
-  '#456af6',
-  '#69ff91',
-  '#fcff69',
-  '#ffac69',
-  '#ff6969',
-  '#c069ff',
-  '#69e1ff',
-  '#ff69c8',
-  '#f2f2f4',
-  '#272727',
+  "#456af6",
+  "#69ff91",
+  "#fcff69",
+  "#ffac69",
+  "#ff6969",
+  "#c069ff",
+  "#69e1ff",
+  "#ff69c8",
+  "#f2f2f4",
+  "#272727",
 ];
 
 const ColourInputPage = () => {
-  const [accent, setAccent] = useState('#456af6');
+  const [accent, setAccent] = useState("#456af6");
   const [sent, setSent] = useState<string | null>(null);
   return (
     <>
@@ -52,7 +52,7 @@ const ColourInputPage = () => {
       >
         <Demo title="Sizes" wide>
           <div className="in-stack">
-            {(['sm', 'md', 'lg'] as const).map((s) => (
+            {(["sm", "md", "lg"] as const).map((s) => (
               <ColourInput
                 key={s}
                 size={s}
@@ -108,6 +108,6 @@ const ColourInputPage = () => {
     </>
   );
 };
-ColourInputPage.displayName = 'ColourInputPage';
+ColourInputPage.displayName = "ColourInputPage";
 
 export { ColourInputPage };

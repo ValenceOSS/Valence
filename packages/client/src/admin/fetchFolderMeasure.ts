@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { FolderMeasureSchema } from '@ValenceContracts/schemas/LibraryFiles';
-import type { FolderMeasure } from '@ValenceContracts/schemas/LibraryFiles';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { FolderMeasureSchema } from "@ValenceContracts/schemas/LibraryFiles";
+import type { FolderMeasure } from "@ValenceContracts/schemas/LibraryFiles";
 
 /**
  * Reads how much a folder inside a library takes on the disk, and how many files and folders it

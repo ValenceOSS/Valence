@@ -1,9 +1,9 @@
-import { queryOptions } from '@tanstack/react-query';
-import { fetchAppearance } from '@ValenceClient/appearance/fetchAppearance';
-import { readRememberedAppearance } from '@ValenceClient/appearance/readRememberedAppearance';
-import { rememberAppearance } from '@ValenceClient/appearance/rememberAppearance';
+import { queryOptions } from "@tanstack/react-query";
+import { fetchAppearance } from "@ValenceClient/appearance/fetchAppearance";
+import { readRememberedAppearance } from "@ValenceClient/appearance/readRememberedAppearance";
+import { rememberAppearance } from "@ValenceClient/appearance/rememberAppearance";
 
-const APPEARANCE = ['appearance'] as const;
+const APPEARANCE = ["appearance"] as const;
 
 /**
  * How this Valence should look, which a server chooses for everybody who uses it.

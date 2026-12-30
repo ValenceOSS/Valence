@@ -1,6 +1,6 @@
-import type { AnimeNumbering, AnimeQuestion } from '@ValenceContracts/schemas/Anime';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
-import type { Reading } from '@ValenceRequests/mediaRequests/matchAnimeRelease';
+import type { AnimeNumbering, AnimeQuestion } from "@ValenceContracts/schemas/Anime";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
+import type { Reading } from "@ValenceRequests/mediaRequests/matchAnimeRelease";
 
 const MOST_ASKED = 20;
 

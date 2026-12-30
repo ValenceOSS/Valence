@@ -1,4 +1,4 @@
-const PREVIEW_HOSTS = '.dzcdn.net';
+const PREVIEW_HOSTS = ".dzcdn.net";
 
 /**
  * Whether an address is one of Deezer's short song previews, the only thing the server will fetch to
@@ -12,11 +12,11 @@ const isDeezerPreview = (address: string): boolean => {
 
   return (
     read !== null &&
-    read.protocol === 'https:' &&
+    read.protocol === "https:" &&
     read.hostname.endsWith(PREVIEW_HOSTS) &&
-    read.port === '' &&
-    read.username === '' &&
-    read.password === ''
+    read.port === "" &&
+    read.username === "" &&
+    read.password === ""
   );
 };
 

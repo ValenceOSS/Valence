@@ -1,5 +1,5 @@
-import type { ArrApp, FulfillingArrAppKind } from '@ValenceContracts/schemas/ArrApp';
-import type { FulfilmentForm } from '@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/readFulfilmentForm';
+import type { ArrApp, FulfillingArrAppKind } from "@ValenceContracts/schemas/ArrApp";
+import type { FulfilmentForm } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/readFulfilmentForm";
 
 type FulfilmentFieldsProps = {
   kind: FulfillingArrAppKind;

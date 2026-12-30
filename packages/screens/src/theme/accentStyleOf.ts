@@ -20,6 +20,6 @@ const isLight = (hex: string): boolean => {
  */
 const accentStyleOf = (hex: string): string =>
   // oxlint-disable-next-line valence/no-hard-coded-strings -- a stylesheet, not words anybody reads
-  `--color-accent:${hex};--color-accent-hover:color-mix(in oklab, ${hex} 85%, black);--color-accent-contrast:${isLight(hex) ? '#0e0e0e' : '#ffffff'}`;
+  `--color-accent:${hex};--color-accent-hover:color-mix(in oklab, ${hex} 85%, black);--color-accent-contrast:${isLight(hex) ? "#0e0e0e" : "#ffffff"}`;
 
 export { accentStyleOf };

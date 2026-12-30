@@ -13,7 +13,7 @@ const secondsOfClock = (typed: string): number | null => {
     return null;
   }
 
-  const [, hours = '0', minutes = '0', seconds = '0'] = read;
+  const [, hours = "0", minutes = "0", seconds = "0"] = read;
 
   return Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds);
 };

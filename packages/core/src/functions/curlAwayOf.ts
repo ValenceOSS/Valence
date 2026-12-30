@@ -1,4 +1,4 @@
-import type { CurlLeaf, CurlPoint } from '@ValenceCore/functions/pageCurl.types';
+import type { CurlLeaf, CurlPoint } from "@ValenceCore/functions/pageCurl.types";
 
 /**
  * Where a lifted corner comes to rest once its page has turned all the way over: its reflection
@@ -9,7 +9,7 @@ import type { CurlLeaf, CurlPoint } from '@ValenceCore/functions/pageCurl.types'
  * @returns Where that corner lies once the page is over.
  */
 const curlAwayOf = (leaf: CurlLeaf, corner: CurlPoint): CurlPoint => {
-  const spineX = leaf.spine === 'left' ? leaf.x : leaf.x + leaf.width;
+  const spineX = leaf.spine === "left" ? leaf.x : leaf.x + leaf.width;
 
   return { x: 2 * spineX - corner.x, y: corner.y };
 };

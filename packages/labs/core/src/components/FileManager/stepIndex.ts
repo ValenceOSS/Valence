@@ -12,21 +12,21 @@ const stepIndex = (key: string, at: number, count: number, perRow: number): numb
 
   const from = at < 0 ? -1 : at;
   const to =
-    key === 'ArrowDown'
+    key === "ArrowDown"
       ? from < 0
         ? 0
         : from + perRow
-      : key === 'ArrowUp'
+      : key === "ArrowUp"
         ? from < 0
           ? count - 1
           : from - perRow
-        : key === 'ArrowRight' && perRow > 1
+        : key === "ArrowRight" && perRow > 1
           ? from + 1
-          : key === 'ArrowLeft' && perRow > 1
+          : key === "ArrowLeft" && perRow > 1
             ? from - 1
-            : key === 'Home'
+            : key === "Home"
               ? 0
-              : key === 'End'
+              : key === "End"
                 ? count - 1
                 : null;
 

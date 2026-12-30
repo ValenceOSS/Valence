@@ -1,5 +1,5 @@
-import { and, eq, inArray } from 'drizzle-orm';
-import { z } from 'zod';
+import { and, eq, inArray } from "drizzle-orm";
+import { z } from "zod";
 import {
   library,
   mediaItem,
@@ -8,18 +8,18 @@ import {
   musicAlbum,
   musicArtist,
   musicTrack,
-} from '#dialect/Schema';
-import { AudioStreamSchema } from '@ValenceContracts/schemas/MediaItem';
+} from "#dialect/Schema";
+import { AudioStreamSchema } from "@ValenceContracts/schemas/MediaItem";
 import {
   DETECT_SEGMENTS_JOB,
   DETECTED_CREDITS_MARK,
   READ_CHAPTERS_MARK,
   REGENERATE_PREVIEWS_JOB,
   REGENERATE_TRICKPLAY_JOB,
-} from '@ValenceServer/jobs/JobQueue';
-import { clearJobCompletions } from './createMediaStore';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { ClearableLibrary } from './clearLibraryParts';
+} from "@ValenceServer/jobs/JobQueue";
+import { clearJobCompletions } from "./createMediaStore";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { ClearableLibrary } from "./clearLibraryParts";
 
 /**
  * The addresses a part pointed at, each once, leaving out the items that pointed at nothing.
@@ -52,7 +52,7 @@ const createClearableLibrary = (db: AnyValenceDatabase): ClearableLibrary => {
   return {
     empty: async (libraryId, part) => {
       switch (part) {
-        case 'descriptions':
+        case "descriptions":
           await db
             .update(mediaItem)
             .set({ overview: null, tagline: null, genres: null, rating: null })
@@ -60,12 +60,12 @@ const createClearableLibrary = (db: AnyValenceDatabase): ClearableLibrary => {
 
           return [];
 
-        case 'cast':
+        case "cast":
           await db.update(mediaItem).set({ castMembers: null }).where(inLibrary(libraryId));
 
           return [];
 
-        case 'ageRatings':
+        case "ageRatings":
           await db
             .update(mediaItem)
             .set({ certifications: null, certificationAge: null, contentAdvice: null })
@@ -73,12 +73,12 @@ const createClearableLibrary = (db: AnyValenceDatabase): ClearableLibrary => {
 
           return [];
 
-        case 'trailers':
+        case "trailers":
           await db.update(mediaItem).set({ trailerKey: null }).where(inLibrary(libraryId));
 
           return [];
 
-        case 'artwork': {
+        case "artwork": {
           const held = await db
             .select({ poster: mediaItem.posterUrl, backdrop: mediaItem.backdropUrl })
             .from(mediaItem)
@@ -92,7 +92,7 @@ const createClearableLibrary = (db: AnyValenceDatabase): ClearableLibrary => {
           return distinct(held.flatMap((row) => [row.poster, row.backdrop]));
         }
 
-        case 'logos': {
+        case "logos": {
           const held = await db
             .select({ logo: mediaItem.logoUrl })
             .from(mediaItem)
@@ -103,13 +103,13 @@ const createClearableLibrary = (db: AnyValenceDatabase): ClearableLibrary => {
           return distinct(held.map((row) => row.logo));
         }
 
-        case 'intros':
+        case "intros":
           await db
             .delete(mediaSegment)
             .where(
               and(
                 inArray(mediaSegment.mediaItemId, itemsIn(libraryId)),
-                inArray(mediaSegment.source, ['chapter', 'fingerprint']),
+                inArray(mediaSegment.source, ["chapter", "fingerprint"]),
               ),
             );
           await clearJobCompletions(db, libraryId, DETECT_SEGMENTS_JOB);
@@ -118,7 +118,7 @@ const createClearableLibrary = (db: AnyValenceDatabase): ClearableLibrary => {
 
           return [];
 
-        case 'albumCovers': {
+        case "albumCovers": {
           const held = await db
             .select({ path: musicAlbum.artworkPath })
             .from(musicAlbum)
@@ -132,7 +132,7 @@ const createClearableLibrary = (db: AnyValenceDatabase): ClearableLibrary => {
           return distinct(held.map((row) => row.path));
         }
 
-        case 'artistPictures': {
+        case "artistPictures": {
           const held = await db
             .select({ path: musicArtist.imagePath })
             .from(musicArtist)
@@ -146,7 +146,7 @@ const createClearableLibrary = (db: AnyValenceDatabase): ClearableLibrary => {
           return distinct(held.map((row) => row.path));
         }
 
-        case 'lyrics':
+        case "lyrics":
           await db
             .update(musicTrack)
             .set({
@@ -159,7 +159,7 @@ const createClearableLibrary = (db: AnyValenceDatabase): ClearableLibrary => {
 
           return [];
 
-        case 'musicVideos':
+        case "musicVideos":
           await db
             .update(musicTrack)
             .set({ videoKey: null })
@@ -210,7 +210,7 @@ const createClearableLibrary = (db: AnyValenceDatabase): ClearableLibrary => {
       clearJobCompletions(
         db,
         libraryId,
-        part === 'previews' ? REGENERATE_PREVIEWS_JOB : REGENERATE_TRICKPLAY_JOB,
+        part === "previews" ? REGENERATE_PREVIEWS_JOB : REGENERATE_TRICKPLAY_JOB,
       ),
   };
 };

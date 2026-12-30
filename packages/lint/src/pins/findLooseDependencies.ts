@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { isExactVersion } from './isExactVersion';
+import { z } from "zod";
+import { isExactVersion } from "./isExactVersion";
 
 const DependenciesSchema = z.record(z.string(), z.string()).optional();
 

@@ -1,5 +1,5 @@
-import sanitizeHtml from 'sanitize-html';
-import { BOOK_DOCUMENT_TAGS } from '@ValenceContracts/schemas/Book';
+import sanitizeHtml from "sanitize-html";
+import { BOOK_DOCUMENT_TAGS } from "@ValenceContracts/schemas/Book";
 
 /**
  * A picture a book draws as an SVG image, as many draw their cover, as an ordinary picture: its
@@ -13,17 +13,17 @@ const pictureOfAnSvgImage = (
   attribs: Record<string, string>,
   addressFor: (href: string) => string | null,
 ): { tagName: string; attribs: Record<string, string> } => {
-  const src = attribs['xlink:href'] ?? attribs['href'];
+  const src = attribs["xlink:href"] ?? attribs["href"];
   const address = src === undefined ? null : addressFor(src);
 
   return address === null
-    ? { tagName: 'span', attribs: {} }
+    ? { tagName: "span", attribs: {} }
     : {
-        tagName: 'img',
+        tagName: "img",
         attribs: {
           src: address,
-          ...(attribs['width'] === undefined ? {} : { width: attribs['width'] }),
-          ...(attribs['height'] === undefined ? {} : { height: attribs['height'] }),
+          ...(attribs["width"] === undefined ? {} : { width: attribs["width"] }),
+          ...(attribs["height"] === undefined ? {} : { height: attribs["height"] }),
         },
       };
 };
@@ -62,39 +62,39 @@ const cleanBookDocument = (
   sanitizeHtml(html, {
     allowedTags: [...BOOK_DOCUMENT_TAGS],
     allowedAttributes: {
-      a: ['href', 'title'],
-      img: ['src', 'alt', 'title', 'width', 'height'],
-      '*': ['id', 'lang', 'dir'],
+      a: ["href", "title"],
+      img: ["src", "alt", "title", "width", "height"],
+      "*": ["id", "lang", "dir"],
     },
-    allowedSchemes: ['http', 'https', 'mailto'],
-    allowedSchemesAppliedToAttributes: ['href'],
+    allowedSchemes: ["http", "https", "mailto"],
+    allowedSchemesAppliedToAttributes: ["href"],
     transformTags: {
       a: (_name, attribs) => {
-        const href = attribs['href'];
+        const href = attribs["href"];
 
         if (href === undefined || /^(https?|mailto):/i.test(href)) {
-          return { tagName: 'a', attribs };
+          return { tagName: "a", attribs };
         }
 
         const link = linkFor(href);
         const rest = Object.fromEntries(
-          Object.entries(attribs).filter(([name]) => name !== 'href'),
+          Object.entries(attribs).filter(([name]) => name !== "href"),
         );
 
-        return { tagName: 'a', attribs: link === null ? rest : { ...rest, href: link } };
+        return { tagName: "a", attribs: link === null ? rest : { ...rest, href: link } };
       },
       image: (_name, attribs) => pictureOfAnSvgImage(attribs, addressFor),
-      'svg:image': (_name, attribs) => pictureOfAnSvgImage(attribs, addressFor),
+      "svg:image": (_name, attribs) => pictureOfAnSvgImage(attribs, addressFor),
       img: (_name, attribs) => {
-        const src = attribs['src'];
+        const src = attribs["src"];
         const address = src === undefined ? null : addressFor(src);
 
         return address === null
-          ? { tagName: 'span', attribs: {} }
-          : { tagName: 'img', attribs: { ...attribs, src: address } };
+          ? { tagName: "span", attribs: {} }
+          : { tagName: "img", attribs: { ...attribs, src: address } };
       },
     },
-    nonTextTags: ['script', 'style', 'textarea', 'noscript', 'title'],
+    nonTextTags: ["script", "style", "textarea", "noscript", "title"],
   });
 
 export { cleanBookDocument };

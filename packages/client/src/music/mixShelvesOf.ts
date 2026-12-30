@@ -1,19 +1,19 @@
-import type { MixKind } from '@ValenceContracts/schemas/MusicMix';
+import type { MixKind } from "@ValenceContracts/schemas/MusicMix";
 
 const MADE_FOR_THEM: readonly MixKind[] = [
-  'daily',
-  'blend',
-  'newToYou',
-  'genreDiscovery',
-  'deepCuts',
-  'newReleases',
-  'throwback',
-  'mood',
-  'onRepeat',
-  'rediscover',
+  "daily",
+  "blend",
+  "newToYou",
+  "genreDiscovery",
+  "deepCuts",
+  "newReleases",
+  "throwback",
+  "mood",
+  "onRepeat",
+  "rediscover",
 ];
 
-const TOP_KINDS: readonly MixKind[] = ['bestOf', 'genre', 'decade', 'unplayed'];
+const TOP_KINDS: readonly MixKind[] = ["bestOf", "genre", "decade", "unplayed"];
 
 /**
  * Today's mixes sorted onto the shelves every client draws them on: those made for this profile, in
@@ -31,7 +31,7 @@ const mixShelvesOf = <Mix extends { kind: MixKind }>(
     .filter((mix) => MADE_FOR_THEM.includes(mix.kind))
     .sort((one, other) => MADE_FOR_THEM.indexOf(one.kind) - MADE_FOR_THEM.indexOf(other.kind)),
   top: mixes.filter((mix) => TOP_KINDS.includes(mix.kind)),
-  stations: mixes.filter((mix) => mix.kind === 'radio' || mix.kind === 'station'),
+  stations: mixes.filter((mix) => mix.kind === "radio" || mix.kind === "station"),
 });
 
 export { mixShelvesOf };

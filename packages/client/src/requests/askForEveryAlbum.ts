@@ -1,4 +1,4 @@
-import { askForMedia } from '@ValenceClient/requests/fetchMediaRequests';
+import { askForMedia } from "@ValenceClient/requests/fetchMediaRequests";
 
 /**
  * Asks for each of a set of albums, one after another as a person asking for each would, at one
@@ -18,7 +18,7 @@ const askForEveryAlbum = async (
 
   for (const musicBrainzId of new Set(musicBrainzIds)) {
     const sent = await askForMedia({
-      kind: 'album',
+      kind: "album",
       musicBrainzId,
       ...(profileId === null ? {} : { profileId }),
     }).catch(() => null);

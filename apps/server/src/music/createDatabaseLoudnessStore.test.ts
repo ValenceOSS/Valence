@@ -1,14 +1,14 @@
-import { eq } from 'drizzle-orm';
-import { describe, expect, it } from 'vitest';
-import { library, mediaItem, musicTrack } from '#dialect/Schema';
-import { aHousehold } from '@ValenceServer/testing/aHousehold';
-import { aTrackRow } from '@ValenceServer/testing/aTrackRow';
-import { createDatabaseLoudnessStore } from './createDatabaseLoudnessStore';
-import { createDatabaseMusicStore } from './createDatabaseMusicStore';
+import { eq } from "drizzle-orm";
+import { describe, expect, it } from "vitest";
+import { library, mediaItem, musicTrack } from "#dialect/Schema";
+import { aHousehold } from "@ValenceServer/testing/aHousehold";
+import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
+import { createDatabaseLoudnessStore } from "./createDatabaseLoudnessStore";
+import { createDatabaseMusicStore } from "./createDatabaseMusicStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 
-const NOW = new Date('2026-10-27T12:00:00Z');
+const NOW = new Date("2026-10-27T12:00:00Z");
 
 /**
  * A loudness store over a fresh household holding one album of two songs and a song from a linked
@@ -19,11 +19,11 @@ const NOW = new Date('2026-10-27T12:00:00Z');
 const anAlbumOfTwo = async () => {
   const { db } = await aHousehold();
   const music = createDatabaseMusicStore(db);
-  const artist = await music.keepArtist('music', 'Low', null);
+  const artist = await music.keepArtist("music", "Low", null);
   const album = await music.keepAlbum({
-    libraryId: 'music',
+    libraryId: "music",
     artistId: artist.id,
-    title: 'Hey What',
+    title: "Hey What",
     year: 2021,
     genres: [],
     isCompilation: false,
@@ -32,45 +32,45 @@ const anAlbumOfTwo = async () => {
   });
 
   for (const path of [
-    '/music/one.flac',
-    '/music/two.flac',
-    'linked://00000000-0000-4000-8000-000000000001/api/music/tracks/x/stream',
+    "/music/one.flac",
+    "/music/two.flac",
+    "linked://00000000-0000-4000-8000-000000000001/api/music/tracks/x/stream",
   ]) {
     await music.keepTrack(aTrackRow({ albumId: album.id, artistIds: [artist.id], path }));
   }
 
   const idOf = async (path: string) =>
     (await db.select({ id: mediaItem.id }).from(mediaItem).where(eq(mediaItem.path, path)))[0]
-      ?.id ?? '';
+      ?.id ?? "";
 
   return {
     db,
     store: createDatabaseLoudnessStore(db),
     album,
-    one: await idOf('/music/one.flac'),
-    two: await idOf('/music/two.flac'),
+    one: await idOf("/music/one.flac"),
+    two: await idOf("/music/two.flac"),
   };
 };
 
-describe('createDatabaseLoudnessStore', { timeout: STARTING_POSTGRES_MS }, () => {
-  it('lists the songs here still waiting to be measured, leaving linked ones alone', async () => {
+describe("createDatabaseLoudnessStore", { timeout: STARTING_POSTGRES_MS }, () => {
+  it("lists the songs here still waiting to be measured, leaving linked ones alone", async () => {
     const { store } = await anAlbumOfTwo();
 
     expect((await store.waiting()).map((track) => track.path).sort()).toEqual([
-      '/music/one.flac',
-      '/music/two.flac',
+      "/music/one.flac",
+      "/music/two.flac",
     ]);
   });
 
-  it('lists nothing from a library told not to measure its songs', async () => {
+  it("lists nothing from a library told not to measure its songs", async () => {
     const { db, store } = await anAlbumOfTwo();
 
-    await db.update(library).set({ measuresLoudness: false }).where(eq(library.id, 'music'));
+    await db.update(library).set({ measuresLoudness: false }).where(eq(library.id, "music"));
 
     expect(await store.waiting()).toEqual([]);
   });
 
-  it('keeps a measurement and stops listing the song', async () => {
+  it("keeps a measurement and stops listing the song", async () => {
     const { db, store, one } = await anAlbumOfTwo();
 
     await store.keepMeasured(one, { trackGainDb: -6, trackPeak: 0.9 }, NOW);
@@ -81,7 +81,7 @@ describe('createDatabaseLoudnessStore', { timeout: STARTING_POSTGRES_MS }, () =>
     expect((await store.waiting()).map((track) => track.id)).not.toContain(one);
   });
 
-  it('does not list a song again that had nothing to hear', async () => {
+  it("does not list a song again that had nothing to hear", async () => {
     const { store, one } = await anAlbumOfTwo();
 
     await store.keepMeasured(one, null, NOW);
@@ -89,7 +89,7 @@ describe('createDatabaseLoudnessStore', { timeout: STARTING_POSTGRES_MS }, () =>
     expect((await store.waiting()).map((track) => track.id)).not.toContain(one);
   });
 
-  it('offers an album to level only once every song in it is measured', async () => {
+  it("offers an album to level only once every song in it is measured", async () => {
     const { store, album, one, two } = await anAlbumOfTwo();
 
     await store.keepMeasured(one, { trackGainDb: -6, trackPeak: 0.9 }, NOW);
@@ -101,7 +101,7 @@ describe('createDatabaseLoudnessStore', { timeout: STARTING_POSTGRES_MS }, () =>
     expect(await store.albumsToLevel()).toEqual([expect.objectContaining({ albumId: album.id })]);
   });
 
-  it('keeps an album’s gain on every song in it, and offers it no more', async () => {
+  it("keeps an album’s gain on every song in it, and offers it no more", async () => {
     const { db, store, album, one, two } = await anAlbumOfTwo();
 
     await store.keepMeasured(one, { trackGainDb: -6, trackPeak: 0.9 }, NOW);

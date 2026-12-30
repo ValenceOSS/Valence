@@ -1,8 +1,8 @@
-import { fireEvent, render } from '@testing-library/react-native';
-import { AControlRow } from './AControlRow';
+import { fireEvent, render } from "@testing-library/react-native";
+import { AControlRow } from "./AControlRow";
 
-describe('AControlRow', () => {
-  it('says what the control is and what it does', async () => {
+describe("AControlRow", () => {
+  it("says what the control is and what it does", async () => {
     const drawn = await render(
       <AControlRow
         title="Requests"
@@ -13,11 +13,11 @@ describe('AControlRow', () => {
       />,
     );
 
-    expect(drawn.getByText('Requests')).toBeTruthy();
-    expect(drawn.getByText('Ask for things to be added')).toBeTruthy();
+    expect(drawn.getByText("Requests")).toBeTruthy();
+    expect(drawn.getByText("Ask for things to be added")).toBeTruthy();
   });
 
-  it('names its switch for anybody who cannot see the row, and shows whether it is on', async () => {
+  it("names its switch for anybody who cannot see the row, and shows whether it is on", async () => {
     const drawn = await render(
       <AControlRow
         title="Requests"
@@ -29,11 +29,11 @@ describe('AControlRow', () => {
     );
 
     expect(
-      drawn.getByRole('switch', { name: 'Let Sam ask for things', checked: false }),
+      drawn.getByRole("switch", { name: "Let Sam ask for things", checked: false }),
     ).toBeTruthy();
   });
 
-  it('says what it was switched to', async () => {
+  it("says what it was switched to", async () => {
     const onToggle = jest.fn();
     const drawn = await render(
       <AControlRow
@@ -46,15 +46,15 @@ describe('AControlRow', () => {
     );
 
     await fireEvent(
-      drawn.getByRole('switch', { name: 'Let Sam ask for things' }),
-      'valueChange',
+      drawn.getByRole("switch", { name: "Let Sam ask for things" }),
+      "valueChange",
       true,
     );
 
     expect(onToggle).toHaveBeenCalledWith(true);
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(AControlRow.displayName).toBe('AControlRow');
+  it("sets a display name so devtools can identify it", () => {
+    expect(AControlRow.displayName).toBe("AControlRow");
   });
 });

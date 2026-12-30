@@ -1,8 +1,8 @@
-const LIST = ', ';
+const LIST = ", ";
 
-const LISTED = new Set(['settings', 'fields']);
+const LISTED = new Set(["settings", "fields"]);
 
-const COUNTED = new Set(['attempts']);
+const COUNTED = new Set(["attempts"]);
 
 /**
  * Joins one thing two changes said into what one entry says of both.

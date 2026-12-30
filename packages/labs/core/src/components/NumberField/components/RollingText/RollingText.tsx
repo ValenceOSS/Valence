@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { rollStyles } from '@ValenceLabs/core/components/NumberField/rollStyles';
+import { useState } from "react";
+import { rollStyles } from "@ValenceLabs/core/components/NumberField/rollStyles";
 
 /** Text whose changed characters roll in, up when the number grew and down when it shrank, with any letters set quieter than the digits. */
 const RollingText = ({ text, value }: { text: string; value: number }) => {
   const [seen, setSeen] = useState(value);
-  const [way, setWay] = useState<'none' | 'up' | 'down'>('none');
+  const [way, setWay] = useState<"none" | "up" | "down">("none");
   if (value !== seen) {
     setSeen(value);
-    setWay(value > seen ? 'up' : 'down');
+    setWay(value > seen ? "up" : "down");
   }
   const chars = [...text];
   return (
@@ -18,12 +18,12 @@ const RollingText = ({ text, value }: { text: string; value: number }) => {
           className="inline-block data-unit:ms-px data-unit:font-medium data-unit:text-muted [.v-roll[data-way=down]_&]:animate-[v-roll-down_0.22s_var(--ease-out)] [.v-roll[data-way=up]_&]:animate-[v-roll-up_0.22s_var(--ease-out)] motion-reduce:[.v-roll_&]:animate-none"
           data-unit={/[^\d\s.,:]/.test(ch) || undefined}
         >
-          {ch === ' ' ? ' ' : ch}
+          {ch === " " ? " " : ch}
         </span>
       ))}
     </span>
   );
 };
-RollingText.displayName = 'RollingText';
+RollingText.displayName = "RollingText";
 
 export { RollingText };

@@ -1,13 +1,13 @@
-import { Badge } from '@ValenceUI/Badge';
-import { StatStrip } from '@ValenceUI/StatStrip';
+import { Badge } from "@ValenceUI/Badge";
+import { StatStrip } from "@ValenceUI/StatStrip";
 import type {
   MediaImportCounts,
   MediaImportReportPerson,
-} from '@ValenceContracts/schemas/MediaImport';
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import type { ImportReportViewProps } from './ImportReportView.types';
+} from "@ValenceContracts/schemas/MediaImport";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import type { ImportReportViewProps } from "./ImportReportView.types";
 
 /**
  * The numbers of an import, each as a tile.
@@ -16,26 +16,26 @@ import type { ImportReportViewProps } from './ImportReportView.types';
  * @returns The tiles.
  */
 const tilesOf = (counts: MediaImportCounts) => [
-  { id: 'people', label: t('common.people'), value: counts.people },
-  { id: 'libraries', label: t('common.libraries'), value: counts.libraries },
+  { id: "people", label: t("common.people"), value: counts.people },
+  { id: "libraries", label: t("common.libraries"), value: counts.libraries },
   {
-    id: 'matched',
-    label: t('screens.importWizard.importReportView.matched'),
-    value: t('screens.importWizard.importReportView.matchedOfItems', {
+    id: "matched",
+    label: t("screens.importWizard.importReportView.matched"),
+    value: t("screens.importWizard.importReportView.matchedOfItems", {
       matched: counts.matched.toString(),
       items: counts.items.toString(),
     }),
   },
-  { id: 'watched', label: t('common.watched'), value: counts.watched },
-  { id: 'resumes', label: t('common.inProgress'), value: counts.resumes },
-  { id: 'plays', label: t('screens.importWizard.importReportView.plays'), value: counts.plays },
-  { id: 'favourites', label: t('common.favourites'), value: counts.favourites },
-  { id: 'ratings', label: t('screens.ratingPanel.ratings'), value: counts.ratings },
-  { id: 'playlists', label: t('common.playlists'), value: counts.playlists },
-  { id: 'collections', label: t('common.collections'), value: counts.collections },
+  { id: "watched", label: t("common.watched"), value: counts.watched },
+  { id: "resumes", label: t("common.inProgress"), value: counts.resumes },
+  { id: "plays", label: t("screens.importWizard.importReportView.plays"), value: counts.plays },
+  { id: "favourites", label: t("common.favourites"), value: counts.favourites },
+  { id: "ratings", label: t("screens.ratingPanel.ratings"), value: counts.ratings },
+  { id: "playlists", label: t("common.playlists"), value: counts.playlists },
+  { id: "collections", label: t("common.collections"), value: counts.collections },
   {
-    id: 'markers',
-    label: t('screens.importWizard.importReportView.markers'),
+    id: "markers",
+    label: t("screens.importWizard.importReportView.markers"),
     value: counts.markers,
   },
 ];
@@ -47,7 +47,7 @@ const tilesOf = (counts: MediaImportCounts) => [
  * @returns What they get.
  */
 const whatTheyGet = (person: MediaImportReportPerson): string =>
-  t('screens.importWizard.importReportView.watchedResumesPlaysFavouritesRatingsPlaylists', {
+  t("screens.importWizard.importReportView.watchedResumesPlaysFavouritesRatingsPlaylists", {
     watched: person.watched.toString(),
     resumes: person.resumes.toString(),
     plays: person.plays.toString(),
@@ -65,12 +65,12 @@ const whatTheyGet = (person: MediaImportReportPerson): string =>
 const whatTheyMaySee = (person: MediaImportReportPerson): string => {
   const libraries =
     person.libraries === null
-      ? t('common.everyLibrary2')
-      : t('common.count.libraries', { count: person.libraries });
+      ? t("common.everyLibrary2")
+      : t("common.count.libraries", { count: person.libraries });
 
   return person.maximumAge === null
     ? libraries
-    : t('screens.importWizard.importReportView.librariesUpToAge', {
+    : t("screens.importWizard.importReportView.librariesUpToAge", {
         libraries,
         age: person.maximumAge.toString(),
       });
@@ -86,18 +86,18 @@ const whatTheyMaySee = (person: MediaImportReportPerson): string => {
 const ImportReportView = ({ report }: ImportReportViewProps) => (
   <div className="flex flex-col gap-6">
     <StatStrip
-      label={t('screens.importWizard.importReportView.whatComesAcross')}
+      label={t("screens.importWizard.importReportView.whatComesAcross")}
       items={tilesOf(report.counts)}
     />
 
     {report.written === null ? null : (
       <StatStrip
-        label={t('screens.importWizard.importReportView.whatWasWritten')}
+        label={t("screens.importWizard.importReportView.whatWasWritten")}
         items={tilesOf(report.written)}
       />
     )}
 
-    <PanelCard title={t('common.people')}>
+    <PanelCard title={t("common.people")}>
       <ul className="flex flex-col gap-3">
         {report.people.map((person) => (
           <li key={person.sourceUserId} className="flex flex-col gap-1">
@@ -106,19 +106,19 @@ const ImportReportView = ({ report }: ImportReportViewProps) => (
 
               {person.isYou ? (
                 <Badge size="sm" tone="accent">
-                  {t('screens.ratingPanel.you')}
+                  {t("screens.ratingPanel.you")}
                 </Badge>
               ) : null}
 
               {person.isAdministrator ? (
                 <Badge size="sm" tone="quiet">
-                  {t('common.administrator')}
+                  {t("common.administrator")}
                 </Badge>
               ) : null}
 
-              {person.outcome === 'failed' ? (
+              {person.outcome === "failed" ? (
                 <Badge size="sm" tone="danger">
-                  {t('screens.importWizard.importReportView.couldNotBeBroughtAcross')}
+                  {t("screens.importWizard.importReportView.couldNotBeBroughtAcross")}
                 </Badge>
               ) : null}
             </span>
@@ -137,14 +137,14 @@ const ImportReportView = ({ report }: ImportReportViewProps) => (
     </PanelCard>
 
     {report.unmatchedTotal === 0 ? null : (
-      <PanelCard title={t('screens.importWizard.importReportView.notMatched')}>
+      <PanelCard title={t("screens.importWizard.importReportView.notMatched")}>
         <ul className="flex flex-col gap-2">
           {report.unmatched.map((item, index) => (
             <li key={`${item.title}-${index.toString()}`} className="flex flex-col">
               <span className="text-sm text-text">
                 {item.year === null
                   ? item.title
-                  : t('common.titleYear', {
+                  : t("common.titleYear", {
                       title: item.title,
                       year: item.year.toString(),
                     })}
@@ -156,7 +156,7 @@ const ImportReportView = ({ report }: ImportReportViewProps) => (
 
         {report.unmatchedTotal > report.unmatched.length ? (
           <p className="mt-3 text-sm text-text-muted">
-            {t('screens.importWizard.importReportView.andCountMore', {
+            {t("screens.importWizard.importReportView.andCountMore", {
               count: report.unmatchedTotal - report.unmatched.length,
             })}
           </p>
@@ -164,7 +164,7 @@ const ImportReportView = ({ report }: ImportReportViewProps) => (
       </PanelCard>
     )}
 
-    <PanelCard title={t('screens.importWizard.arrImportStep.notBroughtAcross')}>
+    <PanelCard title={t("screens.importWizard.arrImportStep.notBroughtAcross")}>
       <ul className="flex list-disc flex-col gap-1 ps-5 text-sm text-text-muted">
         {report.notBroughtAcross.map((said) => (
           <li key={said.message}>{translateMessage(said)}</li>
@@ -174,6 +174,6 @@ const ImportReportView = ({ report }: ImportReportViewProps) => (
   </div>
 );
 
-ImportReportView.displayName = 'ImportReportView';
+ImportReportView.displayName = "ImportReportView";
 
 export { ImportReportView };

@@ -1,14 +1,14 @@
-import { screen, waitFor, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { aCatalogueEntry } from '@ValenceClient/testing/aCatalogueEntry';
-import { aMediaRequest } from '@ValenceClient/testing/aMediaRequest';
-import { aRequestItem } from '@ValenceClient/testing/aRequestItem';
-import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { TitlePage } from './TitlePage';
-import type { CatalogueEntry } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type * as Requests from '@ValenceClient/requests/fetchMediaRequests';
+import { screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { aCatalogueEntry } from "@ValenceClient/testing/aCatalogueEntry";
+import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
+import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
+import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
+import { TitlePage } from "./TitlePage";
+import type { CatalogueEntry } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type * as Requests from "@ValenceClient/requests/fetchMediaRequests";
 
 const catalogue = vi.hoisted((): { entries: CatalogueEntry[] } => ({ entries: [] }));
 const requested = vi.hoisted((): { requests: MediaRequest[] } => ({ requests: [] }));
@@ -20,35 +20,35 @@ const followRequestItems = vi.fn<typeof Requests.followRequestItems>();
 const removeMediaRequest = vi.fn<typeof Requests.removeMediaRequest>();
 const stopRequestDownload = vi.fn<typeof Requests.stopRequestDownload>();
 
-vi.mock('@ValenceClient/requests/fetchTitleCatalogue', () => ({
+vi.mock("@ValenceClient/requests/fetchTitleCatalogue", () => ({
   fetchTitleCatalogue: () => Promise.resolve(catalogue.entries),
-  fetchTitleFiles: () => Promise.resolve({ folder: '/media/Shows/Show', files: [] }),
+  fetchTitleFiles: () => Promise.resolve({ folder: "/media/Shows/Show", files: [] }),
 }));
 
-vi.mock('@ValenceClient/requests/fetchMediaRequests', () => ({
+vi.mock("@ValenceClient/requests/fetchMediaRequests", () => ({
   fetchMediaRequests: () => Promise.resolve(requested.requests),
   fetchSeriesSeasons: () =>
     Promise.resolve([
-      { season: 1, episodeCount: 2, firstAired: null, standing: 'askable' },
-      { season: 2, episodeCount: 1, firstAired: null, standing: 'askable' },
+      { season: 1, episodeCount: 2, firstAired: null, standing: "askable" },
+      { season: 2, episodeCount: 1, firstAired: null, standing: "askable" },
     ]),
   fetchMediaRequestLog: () => Promise.resolve([]),
   fetchRequestBlocklist: () => Promise.resolve([]),
   fetchMediaRequestReleases: () => new Promise(() => undefined),
   fetchHandedTo: () =>
     Promise.resolve({
-      appId: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
-      appName: 'Radarr',
-      appKind: 'radarr',
+      appId: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      appName: "Radarr",
+      appKind: "radarr",
       link: null,
     }),
   fetchHandOffDownloads: () =>
     Promise.resolve([
       {
-        id: '5',
-        releaseTitle: 'Dune.2021.1080p.BluRay',
-        itemIds: ['0b1d2c3e-4f56-4a78-9b01-23456789abcd'],
-        clientName: 'qBittorrent',
+        id: "5",
+        releaseTitle: "Dune.2021.1080p.BluRay",
+        itemIds: ["0b1d2c3e-4f56-4a78-9b01-23456789abcd"],
+        clientName: "qBittorrent",
         progress: 0.5,
         sizeBytes: 1000,
         secondsLeft: null,
@@ -71,29 +71,29 @@ vi.mock('@ValenceClient/requests/fetchMediaRequests', () => ({
   pickMediaRelease: vi.fn(),
 }));
 
-vi.mock('@ValenceClient/admin/fetchAccounts', () => ({
+vi.mock("@ValenceClient/admin/fetchAccounts", () => ({
   fetchAccounts: () => Promise.resolve([]),
 }));
 
-vi.mock('@ValenceClient/admin/fetchAdmin', () => ({
+vi.mock("@ValenceClient/admin/fetchAdmin", () => ({
   fetchAdminOverview: () =>
     Promise.resolve({ settings: { controlsConnectedApps: admin.controlsConnectedApps } }),
 }));
 
-vi.mock('@ValenceClient/requests/fetchAskable', () => ({
+vi.mock("@ValenceClient/requests/fetchAskable", () => ({
   fetchAskable: () =>
     Promise.resolve({
-      kind: 'series',
-      id: '42',
-      title: 'Show',
+      kind: "series",
+      id: "42",
+      title: "Show",
       subtitle: null,
       year: 2019,
-      overview: 'What it is about.',
+      overview: "What it is about.",
       posterUrl: null,
-      standing: { status: 'askable', mediaId: null, requestId: null, requestState: null },
+      standing: { status: "askable", mediaId: null, requestId: null, requestState: null },
       musicBrainzId: null,
       backdropUrl: null,
-      genres: ['Drama'],
+      genres: ["Drama"],
       runtimeMinutes: null,
       cast: [],
       albums: [],
@@ -102,12 +102,12 @@ vi.mock('@ValenceClient/requests/fetchAskable', () => ({
     }),
 }));
 
-vi.mock('@ValenceClient/requests/fetchDownloadQueue', () => ({
+vi.mock("@ValenceClient/requests/fetchDownloadQueue", () => ({
   fetchDownloadQueue: () => Promise.resolve({ clients: [], downloads: [], checkedAt: null }),
   watchDownloadQueue: () => () => undefined,
 }));
 
-vi.mock('@ValenceClient/library/fetchLibrary', () => ({
+vi.mock("@ValenceClient/library/fetchLibrary", () => ({
   fetchLibraries: () => Promise.resolve([]),
 }));
 
@@ -125,82 +125,82 @@ beforeEach(() => {
   stopRequestDownload.mockReset().mockResolvedValue(ANSWERED);
 });
 
-describe('TitlePage', () => {
-  it('approves a title waiting on approval', async () => {
-    const request = aMediaRequest({ approval: 'awaiting', state: 'awaitingApproval' });
+describe("TitlePage", () => {
+  it("approves a title waiting on approval", async () => {
+    const request = aMediaRequest({ approval: "awaiting", state: "awaitingApproval" });
 
     requested.requests = [request];
     catalogue.entries = [
-      aCatalogueEntry({ key: 'film:1', status: 'toApprove', requestId: request.id, title: 'Dune' }),
+      aCatalogueEntry({ key: "film:1", status: "toApprove", requestId: request.id, title: "Dune" }),
     ];
 
     renderInAnAddress(<TitlePage titleKey="film:1" onBack={vi.fn()} />);
 
-    await userEvent.setup().click(await screen.findByRole('button', { name: 'Approve' }));
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Approve" }));
 
     await waitFor(() => {
       expect(approveMediaRequest).toHaveBeenCalledWith(request.id);
     });
-    expect(screen.getByRole('button', { name: 'Decline…' })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Decline…" })).toBeInTheDocument();
   });
 
-  it('follows a title nobody asked for', async () => {
-    catalogue.entries = [aCatalogueEntry({ key: 'film:27', catalogueId: '27' })];
+  it("follows a title nobody asked for", async () => {
+    catalogue.entries = [aCatalogueEntry({ key: "film:27", catalogueId: "27" })];
 
     renderInAnAddress(<TitlePage titleKey="film:27" onBack={vi.fn()} />);
 
-    await userEvent.setup().click(await screen.findByRole('button', { name: 'Follow' }));
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Follow" }));
 
     await waitFor(() => {
       expect(askForMedia).toHaveBeenCalledWith({
-        kind: 'film',
+        kind: "film",
         tmdbId: 27,
-        origin: 'monitored',
-        libraryId: 'films',
+        origin: "monitored",
+        libraryId: "films",
       });
     });
   });
 
   it.each([
-    ['names who asked for a title', 'asked', true],
-    ['names nobody for a title only followed', 'monitored', false],
-  ] as const)('%s', async (_, origin, isNamed) => {
+    ["names who asked for a title", "asked", true],
+    ["names nobody for a title only followed", "monitored", false],
+  ] as const)("%s", async (_, origin, isNamed) => {
     const request = aMediaRequest({
-      kind: 'series',
+      kind: "series",
       tmdbId: 42,
       seasons: [1],
       origin,
-      requestedBy: { id: 'u1', name: 'Dan' },
-      items: [aRequestItem({ id: 'a', season: 1, episode: 1, state: 'wanted' })],
+      requestedBy: { id: "u1", name: "Dan" },
+      items: [aRequestItem({ id: "a", season: 1, episode: 1, state: "wanted" })],
     });
 
     requested.requests = [request];
     catalogue.entries = [
       aCatalogueEntry({
-        key: 'series:42',
-        tab: 'shows',
-        kind: 'series',
-        catalogueId: '42',
-        status: 'missing',
+        key: "series:42",
+        tab: "shows",
+        kind: "series",
+        catalogueId: "42",
+        status: "missing",
         requestId: request.id,
       }),
     ];
 
     renderInAnAddress(<TitlePage titleKey="series:42" onBack={vi.fn()} />);
 
-    await screen.findByRole('switch', { name: 'Follow Season 1' });
+    await screen.findByRole("switch", { name: "Follow Season 1" });
 
     expect(screen.queryByText(/Asked for by Dan/) !== null).toBe(isNamed);
   });
 
-  it('follows a season the request did not ask for, and stops following one it did', async () => {
+  it("follows a season the request did not ask for, and stops following one it did", async () => {
     const request = aMediaRequest({
-      kind: 'series',
+      kind: "series",
       tmdbId: 42,
       seasons: [1],
       items: [
-        aRequestItem({ id: 'a', season: 1, episode: 1, state: 'wanted' }),
-        aRequestItem({ id: 'b', season: 1, episode: 2, state: 'wanted' }),
+        aRequestItem({ id: "a", season: 1, episode: 1, state: "wanted" }),
+        aRequestItem({ id: "b", season: 1, episode: 2, state: "wanted" }),
       ],
     });
     const user = userEvent.setup();
@@ -208,47 +208,47 @@ describe('TitlePage', () => {
     requested.requests = [request];
     catalogue.entries = [
       aCatalogueEntry({
-        key: 'series:42',
-        tab: 'shows',
-        kind: 'series',
-        catalogueId: '42',
-        status: 'missing',
+        key: "series:42",
+        tab: "shows",
+        kind: "series",
+        catalogueId: "42",
+        status: "missing",
         requestId: request.id,
       }),
     ];
 
     renderInAnAddress(<TitlePage titleKey="series:42" onBack={vi.fn()} />);
 
-    await user.click(await screen.findByRole('switch', { name: 'Follow Season 2' }));
+    await user.click(await screen.findByRole("switch", { name: "Follow Season 2" }));
 
     await waitFor(() => {
       expect(changeMediaRequest).toHaveBeenCalledWith(request.id, { seasons: [1, 2] });
     });
 
-    await user.click(screen.getByRole('switch', { name: 'Follow Season 1' }));
+    await user.click(screen.getByRole("switch", { name: "Follow Season 1" }));
 
     await waitFor(() => {
-      expect(followRequestItems).toHaveBeenCalledWith(request.id, ['a', 'b'], false);
+      expect(followRequestItems).toHaveBeenCalledWith(request.id, ["a", "b"], false);
     });
   });
 
-  it('stops getting new seasons of a show', async () => {
+  it("stops getting new seasons of a show", async () => {
     const request = aMediaRequest({
-      kind: 'series',
+      kind: "series",
       tmdbId: 42,
       seasons: [1],
       followsNewSeasons: true,
-      items: [aRequestItem({ id: 'a', season: 1, episode: 1, state: 'wanted' })],
+      items: [aRequestItem({ id: "a", season: 1, episode: 1, state: "wanted" })],
     });
 
     requested.requests = [request];
     catalogue.entries = [
       aCatalogueEntry({
-        key: 'series:42',
-        tab: 'shows',
-        kind: 'series',
-        catalogueId: '42',
-        status: 'missing',
+        key: "series:42",
+        tab: "shows",
+        kind: "series",
+        catalogueId: "42",
+        status: "missing",
         requestId: request.id,
       }),
     ];
@@ -257,151 +257,151 @@ describe('TitlePage', () => {
 
     await userEvent
       .setup()
-      .click(await screen.findByRole('switch', { name: 'Get new seasons as they come' }));
+      .click(await screen.findByRole("switch", { name: "Get new seasons as they come" }));
 
     await waitFor(() => {
       expect(changeMediaRequest).toHaveBeenCalledWith(request.id, { followsNewSeasons: false });
     });
   });
 
-  it('stops a download, then lets a release be picked by hand', async () => {
+  it("stops a download, then lets a release be picked by hand", async () => {
     const request = aMediaRequest({
       items: [
-        aRequestItem({ state: 'downloading', downloadId: 'd1', releaseTitle: 'Dune.2021.720p' }),
+        aRequestItem({ state: "downloading", downloadId: "d1", releaseTitle: "Dune.2021.720p" }),
       ],
     });
     const user = userEvent.setup();
 
     requested.requests = [request];
     catalogue.entries = [
-      aCatalogueEntry({ key: 'film:1', status: 'downloading', requestId: request.id }),
+      aCatalogueEntry({ key: "film:1", status: "downloading", requestId: request.id }),
     ];
 
     renderInAnAddress(<TitlePage titleKey="film:1" onBack={vi.fn()} />);
 
-    await user.click(await screen.findByRole('button', { name: 'Stop download…' }));
-    await user.click(screen.getByRole('radio', { name: /Pick one myself/ }));
-    await user.click(screen.getByRole('button', { name: 'Stop it' }));
+    await user.click(await screen.findByRole("button", { name: "Stop download…" }));
+    await user.click(screen.getByRole("radio", { name: /Pick one myself/ }));
+    await user.click(screen.getByRole("button", { name: "Stop it" }));
 
     await waitFor(() => {
-      expect(stopRequestDownload).toHaveBeenCalledWith(request.id, 'd1', {
-        next: 'byHand',
+      expect(stopRequestDownload).toHaveBeenCalledWith(request.id, "d1", {
+        next: "byHand",
         isDeletingFiles: true,
       });
     });
     expect(
-      await screen.findByRole('dialog', { name: /Interactive search for Dune/ }),
+      await screen.findByRole("dialog", { name: /Interactive search for Dune/ }),
     ).toBeInTheDocument();
   });
 
-  it('offers an interactive search for a title an app fetches only when Valence controls the app', async () => {
+  it("offers an interactive search for a title an app fetches only when Valence controls the app", async () => {
     const request = aMediaRequest({ isHandedOff: true });
 
     requested.requests = [request];
     catalogue.entries = [
-      aCatalogueEntry({ key: 'film:1', status: 'missing', requestId: request.id }),
+      aCatalogueEntry({ key: "film:1", status: "missing", requestId: request.id }),
     ];
 
     const { unmount } = renderInAnAddress(<TitlePage titleKey="film:1" onBack={vi.fn()} />);
 
-    expect(await screen.findByRole('button', { name: /Actions for/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Interactive search' })).not.toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /Actions for/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Interactive search" })).not.toBeInTheDocument();
 
     unmount();
     admin.controlsConnectedApps = true;
 
     renderInAnAddress(<TitlePage titleKey="film:1" onBack={vi.fn()} />);
 
-    expect(await screen.findByRole('button', { name: 'Interactive search' })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Interactive search" })).toBeInTheDocument();
   });
 
-  it('shows what the app is downloading for a title it fetches, and stops it there', async () => {
+  it("shows what the app is downloading for a title it fetches, and stops it there", async () => {
     const request = aMediaRequest({
       isHandedOff: true,
-      items: [aRequestItem({ id: '0b1d2c3e-4f56-4a78-9b01-23456789abcd', state: 'downloading' })],
+      items: [aRequestItem({ id: "0b1d2c3e-4f56-4a78-9b01-23456789abcd", state: "downloading" })],
     });
     const user = userEvent.setup();
 
     admin.controlsConnectedApps = true;
     requested.requests = [request];
     catalogue.entries = [
-      aCatalogueEntry({ key: 'film:1', status: 'downloading', requestId: request.id }),
+      aCatalogueEntry({ key: "film:1", status: "downloading", requestId: request.id }),
     ];
 
     renderInAnAddress(<TitlePage titleKey="film:1" onBack={vi.fn()} />);
 
-    expect(await screen.findByText('Dune.2021.1080p.BluRay')).toBeInTheDocument();
+    expect(await screen.findByText("Dune.2021.1080p.BluRay")).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Stop download…' }));
+    await user.click(screen.getByRole("button", { name: "Stop download…" }));
 
     expect(
-      await screen.findByText('Radarr deletes what it downloaded so far.'),
+      await screen.findByText("Radarr deletes what it downloaded so far."),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Stop it' }));
+    await user.click(screen.getByRole("button", { name: "Stop it" }));
 
     await waitFor(() => {
-      expect(stopRequestDownload).toHaveBeenCalledWith(request.id, '5', {
-        next: 'another',
+      expect(stopRequestDownload).toHaveBeenCalledWith(request.id, "5", {
+        next: "another",
         isDeletingFiles: true,
       });
     });
   });
 
-  it('lays the menu’s actions along the row for wide screens', async () => {
+  it("lays the menu’s actions along the row for wide screens", async () => {
     const request = aMediaRequest();
     const user = userEvent.setup();
 
     requested.requests = [request];
     catalogue.entries = [
-      aCatalogueEntry({ key: 'film:1', status: 'library', requestId: request.id }),
+      aCatalogueEntry({ key: "film:1", status: "library", requestId: request.id }),
     ];
 
     renderInAnAddress(<TitlePage titleKey="film:1" onBack={vi.fn()} />);
 
-    await user.click(await screen.findByRole('button', { name: 'Remove' }));
+    await user.click(await screen.findByRole("button", { name: "Remove" }));
 
-    expect(await screen.findByRole('dialog', { name: /Remove/ })).toBeInTheDocument();
+    expect(await screen.findByRole("dialog", { name: /Remove/ })).toBeInTheDocument();
   });
 
-  it('removes a request, deleting its files where asked', async () => {
+  it("removes a request, deleting its files where asked", async () => {
     const request = aMediaRequest();
     const user = userEvent.setup();
 
     requested.requests = [request];
     catalogue.entries = [
-      aCatalogueEntry({ key: 'film:1', status: 'library', requestId: request.id }),
+      aCatalogueEntry({ key: "film:1", status: "library", requestId: request.id }),
     ];
 
     renderInAnAddress(<TitlePage titleKey="film:1" onBack={vi.fn()} />);
 
-    await user.click(await screen.findByRole('button', { name: /Actions for/ }));
-    await user.click(await screen.findByRole('menuitem', { name: /Remove/ }));
+    await user.click(await screen.findByRole("button", { name: /Actions for/ }));
+    await user.click(await screen.findByRole("menuitem", { name: /Remove/ }));
 
-    const dialog = await screen.findByRole('dialog', { name: /Remove/ });
+    const dialog = await screen.findByRole("dialog", { name: /Remove/ });
 
-    await user.click(within(dialog).getByRole('checkbox', { name: /Delete the files/ }));
-    await user.click(within(dialog).getByRole('button', { name: 'Remove' }));
+    await user.click(within(dialog).getByRole("checkbox", { name: /Delete the files/ }));
+    await user.click(within(dialog).getByRole("button", { name: "Remove" }));
 
     await waitFor(() => {
       expect(removeMediaRequest).toHaveBeenCalledWith(request.id, true, true);
     });
   });
 
-  it('says so of a title no longer in the Catalogue, and goes back', async () => {
+  it("says so of a title no longer in the Catalogue, and goes back", async () => {
     const onBack = vi.fn();
 
     renderInAnAddress(<TitlePage titleKey="film:gone" onBack={onBack} />);
 
     await userEvent
       .setup()
-      .click(await screen.findByRole('button', { name: 'Back to the Catalogue' }));
+      .click(await screen.findByRole("button", { name: "Back to the Catalogue" }));
 
     expect(onBack).toHaveBeenCalled();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(TitlePage.displayName).toBe('TitlePage');
+  it("sets a display name so devtools can identify it", () => {
+    expect(TitlePage.displayName).toBe("TitlePage");
   });
 });

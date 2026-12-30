@@ -1,5 +1,5 @@
-import { BrandGlyph } from '@ValenceUI/BrandGlyph';
-import { STACK } from '@ValenceLanding/components/HomePage/components/HomeStack/STACK';
+import { BrandGlyph } from "@ValenceUI/BrandGlyph";
+import { STACK } from "@ValenceLanding/components/HomePage/components/HomeStack/STACK";
 
 /**
  * A strip beneath the hero naming what Valence is built with, each tool's mark and name in a row
@@ -11,7 +11,7 @@ const HomeStack = () => (
     <div className="flex [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
       {[false, true].map((isCopy) => (
         <ul
-          key={isCopy ? 'copy' : 'stack'}
+          key={isCopy ? "copy" : "stack"}
           aria-hidden={isCopy}
           className="flex min-w-full shrink-0 animate-[stack-drift_60s_linear_infinite] justify-around motion-reduce:animate-none"
         >
@@ -30,6 +30,6 @@ const HomeStack = () => (
   </section>
 );
 
-HomeStack.displayName = 'HomeStack';
+HomeStack.displayName = "HomeStack";
 
 export { HomeStack };

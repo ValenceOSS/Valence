@@ -1,12 +1,12 @@
-import { artworkRoute } from '@ValenceServer/routes/ArtworkRoute';
-import { ARTWORK_WIDTHS } from '@ValenceContracts/constants/ARTWORK_WIDTHS';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
+import { artworkRoute } from "@ValenceServer/routes/ArtworkRoute";
+import { ARTWORK_WIDTHS } from "@ValenceContracts/constants/ARTWORK_WIDTHS";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
 
-const KEPT_FOR_GOOD = 'public, max-age=31536000, immutable';
+const KEPT_FOR_GOOD = "public, max-age=31536000, immutable";
 
-const KEPT_FOR_NOW = 'public, max-age=3600';
+const KEPT_FOR_NOW = "public, max-age=3600";
 
 const WIDTHS: ReadonlySet<number> = new Set(Object.values(ARTWORK_WIDTHS));
 
@@ -23,20 +23,20 @@ const serveArtwork = (app: OpenAPIHono, context: AppContext): void => {
   const { artworkNames, readImage } = context;
 
   app.openapi(artworkRoute, async (context) => {
-    const { file } = context.req.valid('param');
-    const [name = '', widthPart = ''] = file.replace(/\.webp$/u, '').split('-w');
+    const { file } = context.req.valid("param");
+    const [name = "", widthPart = ""] = file.replace(/\.webp$/u, "").split("-w");
     const width = Number(widthPart);
     const url =
       artworkNames === undefined || !WIDTHS.has(width) ? null : await artworkNames.urlOf(name);
     const image = url === null || readImage === undefined ? null : await readImage(url, width);
 
     if (image === null) {
-      return context.json(refuse('error.image.noArtworkForThatItem'), 404);
+      return context.json(refuse("error.image.noArtworkForThatItem"), 404);
     }
 
     return context.body(image.body, 200, {
-      'content-type': image.contentType,
-      'cache-control': image.contentType === 'image/webp' ? KEPT_FOR_GOOD : KEPT_FOR_NOW,
+      "content-type": image.contentType,
+      "cache-control": image.contentType === "image/webp" ? KEPT_FOR_GOOD : KEPT_FOR_NOW,
     });
   });
 };

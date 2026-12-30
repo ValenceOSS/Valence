@@ -1,15 +1,15 @@
-import { and, eq, notExists, sql } from 'drizzle-orm';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { AGE_RATED_LIBRARY_KINDS } from '@ValenceContracts/constants/AGE_RATED_LIBRARY_KINDS';
-import { KIDS_HIGHEST_AGE } from '@ValenceContracts/constants/KIDS_HIGHEST_AGE';
+import { and, eq, notExists, sql } from "drizzle-orm";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { AGE_RATED_LIBRARY_KINDS } from "@ValenceContracts/constants/AGE_RATED_LIBRARY_KINDS";
+import { KIDS_HIGHEST_AGE } from "@ValenceContracts/constants/KIDS_HIGHEST_AGE";
 import {
   library,
   libraryBlock,
   profileAgeCeiling,
   profileLibraryBlock,
   viewerProfile,
-} from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+} from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 /**
  * Holds every child profile that can reach a library, just made, just opened to its account or just
@@ -36,7 +36,7 @@ const keepKidsFromLibrary = async (
     return;
   }
 
-  const isBooks = shelf.kind === 'books' || shelf.kind === 'audiobooks';
+  const isBooks = shelf.kind === "books" || shelf.kind === "audiobooks";
 
   if (!isBooks && !AGE_RATED_LIBRARY_KINDS.some((kind) => kind === shelf.kind)) {
     return;

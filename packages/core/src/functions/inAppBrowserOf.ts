@@ -1,16 +1,16 @@
-import type { InAppBrowser } from '@ValenceContracts/schemas/DeviceIdentity';
+import type { InAppBrowser } from "@ValenceContracts/schemas/DeviceIdentity";
 
 /* oxlint-disable valence/no-hard-coded-strings -- the marks apps' own browsers add to their user agents, matched rather than shown */
 const MARKED: readonly { app: InAppBrowser; pattern: RegExp }[] = [
-  { app: 'messenger', pattern: /FBAN\/Messenger|FB_IAB\/MESSENGER|\bMessengerFor/u },
-  { app: 'facebook', pattern: /FBAN\/|FBAV\/|FB_IAB\//u },
-  { app: 'instagram', pattern: /\bInstagram\b/u },
-  { app: 'whatsapp', pattern: /\bWAiOS\/|\bWA4A\/|\bWhatsApp\b/u },
-  { app: 'tiktok', pattern: /\bmusical_ly|\bBytedanceWebview\b|\bTikTok\b/u },
-  { app: 'snapchat', pattern: /\bSnapchat\b/u },
-  { app: 'linkedin', pattern: /\bLinkedInApp\b/u },
-  { app: 'line', pattern: /\bLine\/\d/u },
-  { app: 'pinterest', pattern: /\bPinterest\b/u },
+  { app: "messenger", pattern: /FBAN\/Messenger|FB_IAB\/MESSENGER|\bMessengerFor/u },
+  { app: "facebook", pattern: /FBAN\/|FBAV\/|FB_IAB\//u },
+  { app: "instagram", pattern: /\bInstagram\b/u },
+  { app: "whatsapp", pattern: /\bWAiOS\/|\bWA4A\/|\bWhatsApp\b/u },
+  { app: "tiktok", pattern: /\bmusical_ly|\bBytedanceWebview\b|\bTikTok\b/u },
+  { app: "snapchat", pattern: /\bSnapchat\b/u },
+  { app: "linkedin", pattern: /\bLinkedInApp\b/u },
+  { app: "line", pattern: /\bLine\/\d/u },
+  { app: "pinterest", pattern: /\bPinterest\b/u },
 ];
 /* oxlint-enable valence/no-hard-coded-strings */
 
@@ -41,7 +41,7 @@ const inAppBrowserOf = (userAgent: string): InAppBrowser | null => {
   const isAppleViewWithoutSafari =
     APPLE_MOBILE.test(userAgent) && WEBKIT.test(userAgent) && !SAFARI.test(userAgent);
 
-  return isAppleViewWithoutSafari || ANDROID_WEB_VIEW.test(userAgent) ? 'unnamed' : null;
+  return isAppleViewWithoutSafari || ANDROID_WEB_VIEW.test(userAgent) ? "unnamed" : null;
 };
 
 export { inAppBrowserOf };

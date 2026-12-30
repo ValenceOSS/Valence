@@ -1,57 +1,57 @@
-import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
-import { t } from '@ValenceI18n/t';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { useMemo, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { RefreshCw as RefreshCwIcon, Search as SearchIcon } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { refreshCatalogue } from '@ValenceClient/requests/fetchDefinitions';
-import { filterCatalogue } from './filterCatalogue';
-import { INDEXER_PRIVACY_LOOKS } from '@ValenceScreens/admin/INDEXER_PRIVACY_LOOKS';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
+import { translateMessageIfAny } from "@ValenceI18n/translateMessageIfAny";
+import { t } from "@ValenceI18n/t";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { RefreshCw as RefreshCwIcon, Search as SearchIcon } from "@keyline-icons/react/fill";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { refreshCatalogue } from "@ValenceClient/requests/fetchDefinitions";
+import { filterCatalogue } from "./filterCatalogue";
+import { INDEXER_PRIVACY_LOOKS } from "@ValenceScreens/admin/INDEXER_PRIVACY_LOOKS";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type {
   IndexerDefinitionSummary,
   IndexerPrivacy,
-} from '@ValenceContracts/schemas/IndexerDefinition';
-import type { IndexerCatalogueDialogProps } from './IndexerCatalogueDialog.types';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
+} from "@ValenceContracts/schemas/IndexerDefinition";
+import type { IndexerCatalogueDialogProps } from "./IndexerCatalogueDialog.types";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
 
 const PRIVACIES = [
-  { id: 'any', label: t('common.any') },
-  { id: 'public', label: t('screens.adminArea.indexerCatalogueDialog.public') },
-  { id: 'semi-private', label: t('screens.admin.indexerPrivacy.semiPrivate') },
-  { id: 'private', label: t('screens.adminArea.indexerCatalogueDialog.private') },
+  { id: "any", label: t("common.any") },
+  { id: "public", label: t("screens.adminArea.indexerCatalogueDialog.public") },
+  { id: "semi-private", label: t("screens.admin.indexerPrivacy.semiPrivate") },
+  { id: "private", label: t("screens.adminArea.indexerCatalogueDialog.private") },
 ] as const;
 
-const ANY = 'any';
+const ANY = "any";
 
-const GENERIC: readonly { id: 'torznab' | 'newznab'; name: string; description: string }[] = [
+const GENERIC: readonly { id: "torznab" | "newznab"; name: string; description: string }[] = [
   {
-    id: 'torznab',
-    name: t('screens.adminArea.indexerCatalogueDialog.genericTorznab'),
-    description: t('screens.adminArea.indexerCatalogueDialog.anyTorrentIndexerWithATorznab'),
+    id: "torznab",
+    name: t("screens.adminArea.indexerCatalogueDialog.genericTorznab"),
+    description: t("screens.adminArea.indexerCatalogueDialog.anyTorrentIndexerWithATorznab"),
   },
   {
-    id: 'newznab',
-    name: t('screens.adminArea.indexerCatalogueDialog.genericNewznab'),
-    description: t('screens.adminArea.indexerCatalogueDialog.anyUsenetIndexerWithANewznab'),
+    id: "newznab",
+    name: t("screens.adminArea.indexerCatalogueDialog.genericNewznab"),
+    description: t("screens.adminArea.indexerCatalogueDialog.anyUsenetIndexerWithANewznab"),
   },
 ];
 
@@ -67,10 +67,10 @@ const GENERIC: readonly { id: 'torznab' | 'newznab'; name: string; description: 
 const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueDialogProps) => {
   const cache = useQueryClient();
   const asked = useQuery({ ...requestsQueries.catalogue(), enabled: isOpen });
-  const [words, setWords] = useState('');
-  const [privacy, setPrivacy] = useState<IndexerPrivacy | 'any'>('any');
-  const [category, setCategory] = useState('');
-  const [language, setLanguage] = useState('');
+  const [words, setWords] = useState("");
+  const [privacy, setPrivacy] = useState<IndexerPrivacy | "any">("any");
+  const [category, setCategory] = useState("");
+  const [language, setLanguage] = useState("");
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
 
@@ -91,8 +91,8 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
   const columns = useMemo<DataTableColumn<IndexerDefinitionSummary>[]>(
     () => [
       {
-        id: 'name',
-        header: t('common.site'),
+        id: "name",
+        header: t("common.site"),
         accessorFn: (definition) => definition.name,
         cell: ({ row }) => (
           <span className="flex min-w-0 flex-col gap-0.5">
@@ -102,14 +102,14 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
         ),
       },
       {
-        id: 'language',
-        header: t('common.language'),
+        id: "language",
+        header: t("common.language"),
         accessorFn: (definition) => definition.language,
         cell: ({ row }) => <span className="text-xs text-muted">{row.original.language}</span>,
       },
       {
-        id: 'privacy',
-        header: t('screens.adminArea.indexerCatalogueDialog.privacy'),
+        id: "privacy",
+        header: t("screens.adminArea.indexerCatalogueDialog.privacy"),
         accessorFn: (definition) => definition.privacy,
         cell: ({ row }) => (
           <Badge size="sm" tone={INDEXER_PRIVACY_LOOKS[row.original.privacy].tone}>
@@ -118,8 +118,8 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
         ),
       },
       {
-        id: 'categories',
-        header: t('screens.adminArea.indexerCatalogueDialog.has'),
+        id: "categories",
+        header: t("screens.adminArea.indexerCatalogueDialog.has"),
         enableSorting: false,
         cell: ({ row }) => (
           <span className="flex flex-wrap gap-1">
@@ -142,11 +142,11 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
     void refreshCatalogue()
       .then((fresh) => {
         cache.setQueryData(requestsQueries.catalogue().queryKey, fresh);
-        worked(t('screens.adminArea.indexerCatalogueDialog.broughtTheCatalogueUpToDate'));
+        worked(t("screens.adminArea.indexerCatalogueDialog.broughtTheCatalogueUpToDate"));
       })
       .catch(() => {
-        failed(t('screens.adminArea.indexerCatalogueDialog.theCatalogueCouldNotBeBrought'));
-        setProblem(t('screens.adminArea.indexerCatalogueDialog.theCatalogueCouldNotBeBrought'));
+        failed(t("screens.adminArea.indexerCatalogueDialog.theCatalogueCouldNotBeBrought"));
+        setProblem(t("screens.adminArea.indexerCatalogueDialog.theCatalogueCouldNotBeBrought"));
       })
       .finally(() => {
         setIsRefreshing(false);
@@ -161,19 +161,19 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
   ) => (
     <Select
       size="sm"
-      aria-label={t('screens.adminArea.indexerCatalogueDialog.filterByLabel', {
+      aria-label={t("screens.adminArea.indexerCatalogueDialog.filterByLabel", {
         label: label.toLowerCase(),
       })}
       className="w-44 flex-none"
-      value={value === '' ? ANY : value}
+      value={value === "" ? ANY : value}
       onValueChange={(next) => {
         if (next !== null) {
-          onChange(next === ANY ? '' : next);
+          onChange(next === ANY ? "" : next);
         }
       }}
     >
       <SelectItem value={ANY}>
-        {t('screens.adminArea.indexerCatalogueDialog.anyLabel', { label: label.toLowerCase() })}
+        {t("screens.adminArea.indexerCatalogueDialog.anyLabel", { label: label.toLowerCase() })}
       </SelectItem>
       {options.map((option) => (
         <SelectItem key={option} value={option}>
@@ -185,7 +185,7 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
 
   return (
     <Dialog
-      label={t('common.addAnIndexer')}
+      label={t("common.addAnIndexer")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -194,10 +194,10 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
       }}
       size="stage"
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
-        <DialogTitle>{t('common.addAnIndexer')}</DialogTitle>
+      <DialogHeader compact close closeLabel={t("common.close")}>
+        <DialogTitle>{t("common.addAnIndexer")}</DialogTitle>
         <DialogSubtitle>
-          {t('screens.adminArea.indexerCatalogueDialog.chooseTheSiteToSearchOr')}
+          {t("screens.adminArea.indexerCatalogueDialog.chooseTheSiteToSearchOr")}
         </DialogSubtitle>
       </DialogHeader>
 
@@ -224,21 +224,21 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
               size="sm"
               icon={SearchIcon}
               type="search"
-              aria-label={t('screens.adminArea.indexerCatalogueDialog.findASite')}
+              aria-label={t("screens.adminArea.indexerCatalogueDialog.findASite")}
               value={words}
               onValueChange={setWords}
-              placeholder={t('screens.adminArea.indexerCatalogueDialog.searchByNameOrDescription')}
+              placeholder={t("screens.adminArea.indexerCatalogueDialog.searchByNameOrDescription")}
               className="min-w-56 flex-1"
             />
             {choiceOf(
-              t('screens.adminArea.indexerCatalogueDialog.category'),
+              t("screens.adminArea.indexerCatalogueDialog.category"),
               category,
               categories,
               setCategory,
             )}
-            {choiceOf(t('common.language'), language, languages, setLanguage)}
+            {choiceOf(t("common.language"), language, languages, setLanguage)}
             <ToggleGroup
-              label={t('screens.adminArea.indexerCatalogueDialog.privacy')}
+              label={t("screens.adminArea.indexerCatalogueDialog.privacy")}
               size="sm"
               value={privacy}
               onValueChange={(next) => {
@@ -259,20 +259,20 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
 
           {asked.isError ? (
             <ErrorState
-              tryAgainLabel={t('common.tryAgain')}
+              tryAgainLabel={t("common.tryAgain")}
               size="compact"
-              title={t('common.theCatalogueCouldNotBeRead')}
+              title={t("common.theCatalogueCouldNotBeRead")}
               tryingAgain={asked.isFetching}
               onTryAgain={() => {
                 void asked.refetch();
               }}
             />
           ) : asked.isPending ? (
-            <Spinner center="area" label={t('common.readingTheCatalogue')} size="sm" />
+            <Spinner center="area" label={t("common.readingTheCatalogue")} size="sm" />
           ) : (
             <Card padding="none" className="flex min-h-0 flex-1 flex-col overflow-hidden">
               <DataTable
-                label={t('screens.adminArea.indexerCatalogueDialog.sites')}
+                label={t("screens.adminArea.indexerCatalogueDialog.sites")}
                 columns={columns}
                 rows={shown}
                 height="fill"
@@ -281,15 +281,15 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
                 getRowId={(definition) => definition.id}
                 onChooseRow={(definition) => {
                   onChoose({
-                    kind: 'cardigann',
+                    kind: "cardigann",
                     definitionId: definition.id,
                     name: definition.name,
                   });
                 }}
                 empty={
                   asked.data.definitions.length === 0
-                    ? t('screens.adminArea.indexerCatalogueDialog.theCatalogueIsEmptyBringIt')
-                    : t('screens.adminArea.indexerCatalogueDialog.noSiteMatchesTryFewerWords')
+                    ? t("screens.adminArea.indexerCatalogueDialog.theCatalogueIsEmptyBringIt")
+                    : t("screens.adminArea.indexerCatalogueDialog.noSiteMatchesTryFewerWords")
                 }
               />
             </Card>
@@ -299,16 +299,16 @@ const IndexerCatalogueDialog = ({ isOpen, onClose, onChoose }: IndexerCatalogueD
 
       <DialogFooter
         note={problem ?? translateMessageIfAny(asked.data?.problem) ?? undefined}
-        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
       >
         <Button variant="secondary" icon={RefreshCwIcon} loading={isRefreshing} onClick={refresh}>
-          {t('screens.adminArea.indexerCatalogueDialog.bringUpToDate')}
+          {t("screens.adminArea.indexerCatalogueDialog.bringUpToDate")}
         </Button>
       </DialogFooter>
     </Dialog>
   );
 };
 
-IndexerCatalogueDialog.displayName = 'IndexerCatalogueDialog';
+IndexerCatalogueDialog.displayName = "IndexerCatalogueDialog";
 
 export { IndexerCatalogueDialog };

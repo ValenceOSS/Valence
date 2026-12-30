@@ -1,5 +1,5 @@
-import { fittedTo } from '@ValenceTv/platform/fittedTo';
-import type { fitTheScreen as onTheTelevision } from '@ValenceTv/platform/fitTheScreen';
+import { fittedTo } from "@ValenceTv/platform/fittedTo";
+import type { fitTheScreen as onTheTelevision } from "@ValenceTv/platform/fitTheScreen";
 
 /**
  * Fits the TV layout to a television's browser, as an Android TV's screen is made 1920 points
@@ -11,7 +11,7 @@ import type { fitTheScreen as onTheTelevision } from '@ValenceTv/platform/fitThe
  * @param page - The page, the document's own unless a test says otherwise.
  */
 const fitTheScreen: typeof onTheTelevision = (page: Document = document): void => {
-  const root = page.getElementById('root');
+  const root = page.getElementById("root");
   const view = page.defaultView;
 
   if (root === null || view === null) {
@@ -24,13 +24,13 @@ const fitTheScreen: typeof onTheTelevision = (page: Document = document): void =
     root.style.width = `${screen.width}px`;
     root.style.height = `${screen.height}px`;
     root.style.transform = `scale(${screen.scale})`;
-    root.style.transformOrigin = '0 0';
+    root.style.transformOrigin = "0 0";
   };
 
-  page.documentElement.style.overflow = 'hidden';
-  page.body.style.overflow = 'hidden';
+  page.documentElement.style.overflow = "hidden";
+  page.body.style.overflow = "hidden";
   fit();
-  view.addEventListener('resize', fit);
+  view.addEventListener("resize", fit);
 };
 
 export { fitTheScreen };

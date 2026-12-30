@@ -1,7 +1,7 @@
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { NumberField } from '@ValenceLabs/core/components/NumberField/NumberField';
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { NumberField } from "@ValenceLabs/core/components/NumberField/NumberField";
 
 const MINUTES = (m: number) => {
   const h = Math.floor(m / 60);
@@ -10,11 +10,11 @@ const MINUTES = (m: number) => {
 };
 
 const SLEEP = [
-  { label: '15m', value: 15 },
-  { label: '30m', value: 30 },
-  { label: '45m', value: 45 },
-  { label: '1h', value: 60 },
-  { label: '2h', value: 120 },
+  { label: "15m", value: 15 },
+  { label: "30m", value: 30 },
+  { label: "45m", value: 45 },
+  { label: "1h", value: 60 },
+  { label: "2h", value: 120 },
 ];
 
 const NumberFieldPage = () => (
@@ -43,6 +43,6 @@ const NumberFieldPage = () => (
     </Demo>
   </Section>
 );
-NumberFieldPage.displayName = 'NumberFieldPage';
+NumberFieldPage.displayName = "NumberFieldPage";
 
 export { NumberFieldPage };

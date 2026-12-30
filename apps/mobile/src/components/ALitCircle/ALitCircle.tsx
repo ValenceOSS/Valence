@@ -1,12 +1,12 @@
-import { StyleSheet, View } from 'react-native';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ALitCircleProps } from './ALitCircle.types';
+import { StyleSheet, View } from "react-native";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ALitCircleProps } from "./ALitCircle.types";
 
 const ROOM = 18;
 
 const styles = StyleSheet.create({
-  round: { alignItems: 'center', justifyContent: 'center' },
+  round: { alignItems: "center", justifyContent: "center" },
 });
 
 /**
@@ -39,6 +39,6 @@ const ALitCircle = ({ of, size, isLit }: ALitCircleProps) => {
   );
 };
 
-ALitCircle.displayName = 'ALitCircle';
+ALitCircle.displayName = "ALitCircle";
 
 export { ALitCircle };

@@ -1,4 +1,4 @@
-import type { Collection } from '@ValenceContracts/schemas/Collection';
+import type { Collection } from "@ValenceContracts/schemas/Collection";
 
 type ACollectionShelfProps = {
   collections: readonly Collection[];

@@ -1,9 +1,9 @@
-import { EPISODE_EXPRESSIONS } from './EPISODE_EXPRESSIONS';
-import { MULTIPLE_EPISODE_EXPRESSIONS } from './MULTIPLE_EPISODE_EXPRESSIONS';
-import { readAirDate } from './readAirDate';
-import { readWholeNumber } from './readWholeNumber';
-import type { EpisodeExpression } from './EpisodeExpression.types';
-import type { EpisodePath, EpisodePathOptions } from './EpisodePath.types';
+import { EPISODE_EXPRESSIONS } from "./EPISODE_EXPRESSIONS";
+import { MULTIPLE_EPISODE_EXPRESSIONS } from "./MULTIPLE_EPISODE_EXPRESSIONS";
+import { readAirDate } from "./readAirDate";
+import { readWholeNumber } from "./readWholeNumber";
+import type { EpisodeExpression } from "./EpisodeExpression.types";
+import type { EpisodePath, EpisodePathOptions } from "./EpisodePath.types";
 
 const NOTHING: EpisodePath = {
   isSuccess: false,
@@ -37,7 +37,7 @@ const isImpossibleSeason = (season: number | null): boolean =>
  * @returns What the rule read, successful or not.
  */
 const readWith = (path: string, expression: EpisodeExpression): EpisodePath => {
-  const name = expression.isByDate ? path.replaceAll('_', '-') : path;
+  const name = expression.isByDate ? path.replaceAll("_", "-") : path;
   const match = expression.pattern.exec(name);
 
   if (match === null) {
@@ -70,7 +70,7 @@ const readWith = (path: string, expression: EpisodeExpression): EpisodePath => {
   return {
     ...NOTHING,
     isSuccess: episodeNumber !== null && !isImpossibleSeason(seasonNumber),
-    seriesName: expression.isNamed ? (found.seriesname ?? '') : null,
+    seriesName: expression.isNamed ? (found.seriesname ?? "") : null,
     seasonNumber,
     episodeNumber,
     endingEpisodeNumber:
@@ -90,7 +90,7 @@ const readWith = (path: string, expression: EpisodeExpression): EpisodePath => {
  */
 const fillAdditional = (path: string, read: EpisodePath): EpisodePath => {
   const expressions = [
-    ...(read.seriesName === null || read.seriesName === ''
+    ...(read.seriesName === null || read.seriesName === ""
       ? EPISODE_EXPRESSIONS.filter((expression) => expression.isNamed)
       : []),
     ...MULTIPLE_EPISODE_EXPRESSIONS,
@@ -104,7 +104,7 @@ const fillAdditional = (path: string, read: EpisodePath): EpisodePath => {
       continue;
     }
 
-    if (filled.seriesName === null || filled.seriesName === '') {
+    if (filled.seriesName === null || filled.seriesName === "") {
       filled = { ...filled, seriesName: more.seriesName };
     }
 
@@ -119,7 +119,7 @@ const fillAdditional = (path: string, read: EpisodePath): EpisodePath => {
 
     if (
       filled.seriesName !== null &&
-      filled.seriesName !== '' &&
+      filled.seriesName !== "" &&
       (filled.episodeNumber === null || filled.endingEpisodeNumber !== null)
     ) {
       break;
@@ -189,7 +189,7 @@ const parseEpisodePath = (path: string, options: EpisodePathOptions = {}): Episo
         ...filled,
         seriesName: filled.seriesName
           .trim()
-          .replace(/^[_.-]+|[_.-]+$/g, '')
+          .replace(/^[_.-]+|[_.-]+$/g, "")
           .trim(),
       };
 };

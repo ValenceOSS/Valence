@@ -2,7 +2,7 @@ import type {
   ScreenTimeDay,
   ScreenTimeKind,
   ScreenTimeRules,
-} from '@ValenceContracts/schemas/ScreenTime';
+} from "@ValenceContracts/schemas/ScreenTime";
 
 type HeldRules = { rules: ScreenTimeRules; lateUntil: Date | null };
 

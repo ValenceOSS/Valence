@@ -1,8 +1,8 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
-import { motionValue } from 'motion/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { usePageDrag } from './usePageDrag';
-import type { MotionValue } from 'motion/react';
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { motionValue } from "motion/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { usePageDrag } from "./usePageDrag";
+import type { MotionValue } from "motion/react";
 
 type Options = {
   travel?: MotionValue<number>;
@@ -29,14 +29,14 @@ const Page = ({ travel, isMouseAllowed = false, mayMove, onRelease, onClick }: O
   );
 };
 
-const pointer = (pointerType = 'touch') => ({
+const pointer = (pointerType = "touch") => ({
   pointerId: 1,
   isPrimary: true,
   pointerType,
   button: 0,
 });
 
-const swipe = (page: HTMLElement, to: { x: number; y: number }, pointerType = 'touch') => {
+const swipe = (page: HTMLElement, to: { x: number; y: number }, pointerType = "touch") => {
   fireEvent.pointerDown(page, { ...pointer(pointerType), clientX: 200, clientY: 100 });
   fireEvent.pointerMove(page, {
     ...pointer(pointerType),
@@ -52,34 +52,34 @@ const swipe = (page: HTMLElement, to: { x: number; y: number }, pointerType = 't
 };
 
 beforeEach(() => {
-  Object.defineProperty(HTMLElement.prototype, 'setPointerCapture', {
+  Object.defineProperty(HTMLElement.prototype, "setPointerCapture", {
     value: vi.fn(),
     configurable: true,
   });
 });
 
 afterEach(() => {
-  Reflect.deleteProperty(HTMLElement.prototype, 'setPointerCapture');
+  Reflect.deleteProperty(HTMLElement.prototype, "setPointerCapture");
   vi.useRealTimers();
 });
 
-describe('usePageDrag', () => {
-  it('says how far a page was swiped once it is let go', () => {
+describe("usePageDrag", () => {
+  it("says how far a page was swiped once it is let go", () => {
     const onRelease = vi.fn();
 
     render(<Page onRelease={onRelease} />);
-    swipe(screen.getByTestId('page'), { x: -80, y: 0 });
+    swipe(screen.getByTestId("page"), { x: -80, y: 0 });
 
     expect(onRelease).toHaveBeenCalledTimes(1);
     expect(onRelease.mock.calls[0]?.[0]).toBe(-40);
   });
 
-  it('carries the page along with the swipe where it is given somewhere to go', () => {
+  it("carries the page along with the swipe where it is given somewhere to go", () => {
     const travel = motionValue(0);
 
     render(<Page travel={travel} onRelease={vi.fn()} />);
 
-    const page = screen.getByTestId('page');
+    const page = screen.getByTestId("page");
 
     fireEvent.pointerDown(page, { ...pointer(), clientX: 200, clientY: 100 });
     fireEvent.pointerMove(page, { ...pointer(), clientX: 180, clientY: 100 });
@@ -88,39 +88,39 @@ describe('usePageDrag', () => {
     expect(travel.get()).toBe(-30);
   });
 
-  it('leaves a tap as a tap', () => {
+  it("leaves a tap as a tap", () => {
     const onRelease = vi.fn();
 
     render(<Page onRelease={onRelease} />);
-    swipe(screen.getByTestId('page'), { x: 5, y: 0 });
+    swipe(screen.getByTestId("page"), { x: 5, y: 0 });
 
     expect(onRelease).not.toHaveBeenCalled();
   });
 
-  it('lets a movement mostly up or down go on scrolling', () => {
+  it("lets a movement mostly up or down go on scrolling", () => {
     const onRelease = vi.fn();
 
     render(<Page onRelease={onRelease} />);
-    swipe(screen.getByTestId('page'), { x: 20, y: 60 });
+    swipe(screen.getByTestId("page"), { x: 20, y: 60 });
 
     expect(onRelease).not.toHaveBeenCalled();
   });
 
-  it('leaves a mouse drag to select text where a mouse may not turn the page', () => {
+  it("leaves a mouse drag to select text where a mouse may not turn the page", () => {
     const onRelease = vi.fn();
 
     render(<Page onRelease={onRelease} />);
-    swipe(screen.getByTestId('page'), { x: -80, y: 0 }, 'mouse');
+    swipe(screen.getByTestId("page"), { x: -80, y: 0 }, "mouse");
 
     expect(onRelease).not.toHaveBeenCalled();
   });
 
-  it('holds the page still where there is nothing further that way', () => {
+  it("holds the page still where there is nothing further that way", () => {
     const travel = motionValue(0);
 
     render(<Page travel={travel} mayMove={() => false} onRelease={vi.fn()} />);
 
-    const page = screen.getByTestId('page');
+    const page = screen.getByTestId("page");
 
     fireEvent.pointerDown(page, { ...pointer(), clientX: 200, clientY: 100 });
     fireEvent.pointerMove(page, { ...pointer(), clientX: 180, clientY: 100 });
@@ -129,24 +129,24 @@ describe('usePageDrag', () => {
     expect(travel.get()).toBe(0);
   });
 
-  it('swallows the click a swipe ends with', () => {
+  it("swallows the click a swipe ends with", () => {
     const onClick = vi.fn();
 
     render(<Page onRelease={vi.fn()} onClick={onClick} />);
-    swipe(screen.getByTestId('page'), { x: -80, y: 0 });
-    fireEvent.click(screen.getByText('Page'));
+    swipe(screen.getByTestId("page"), { x: -80, y: 0 });
+    fireEvent.click(screen.getByText("Page"));
 
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it('turns on a two-finger trackpad swipe once it settles', () => {
+  it("turns on a two-finger trackpad swipe once it settles", () => {
     vi.useFakeTimers();
 
     const onRelease = vi.fn();
 
     render(<Page onRelease={onRelease} />);
 
-    const page = screen.getByTestId('page');
+    const page = screen.getByTestId("page");
 
     fireEvent.wheel(page, { deltaX: 30, deltaY: 0 });
     fireEvent.wheel(page, { deltaX: 30, deltaY: 0 });

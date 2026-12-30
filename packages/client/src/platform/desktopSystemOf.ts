@@ -1,7 +1,7 @@
-import { isAndroidAsAComputer } from '@ValenceCore/functions/isAndroidAsAComputer';
-import { tvBrowserOf } from '@ValenceCore/functions/tvBrowserOf';
+import { isAndroidAsAComputer } from "@ValenceCore/functions/isAndroidAsAComputer";
+import { tvBrowserOf } from "@ValenceCore/functions/tvBrowserOf";
 
-type DesktopSystem = 'mac' | 'windows' | 'linux';
+type DesktopSystem = "mac" | "windows" | "linux";
 
 /**
  * Which computer a browser is on, where it is one the desktop app is made for: a Mac, a Windows PC
@@ -16,7 +16,7 @@ type DesktopSystem = 'mac' | 'windows' | 'linux';
 const desktopSystemOf = (
   userAgent: string,
   touchPoints = 0,
-  platform = '',
+  platform = "",
 ): DesktopSystem | null => {
   if (
     tvBrowserOf(userAgent) !== null ||
@@ -27,14 +27,14 @@ const desktopSystemOf = (
   }
 
   if (/Macintosh|Mac OS X/u.test(userAgent)) {
-    return touchPoints > 1 ? null : 'mac';
+    return touchPoints > 1 ? null : "mac";
   }
 
   if (/Windows/u.test(userAgent)) {
-    return 'windows';
+    return "windows";
   }
 
-  return /Linux|X11/u.test(userAgent) ? 'linux' : null;
+  return /Linux|X11/u.test(userAgent) ? "linux" : null;
 };
 
 export type { DesktopSystem };

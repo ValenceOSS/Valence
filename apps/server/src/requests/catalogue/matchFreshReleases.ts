@@ -1,15 +1,15 @@
 /* oxlint-disable valence/no-hard-coded-strings -- ListenBrainz's own names for kinds of release, matched against what it sends */
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { releaseGroupCoverUrl } from '@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl';
-import { yearOfDate } from '@ValenceServer/requests/musicBrainz/yearOfDate';
-import type { FoundRelease } from '@ValenceServer/requests/catalogue/FoundRelease';
-import type { FreshRelease } from '@ValenceServer/requests/listenBrainz/FreshRelease';
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { releaseGroupCoverUrl } from "@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl";
+import { yearOfDate } from "@ValenceServer/requests/musicBrainz/yearOfDate";
+import type { FoundRelease } from "@ValenceServer/requests/catalogue/FoundRelease";
+import type { FreshRelease } from "@ValenceServer/requests/listenBrainz/FreshRelease";
 
 const MOST_FOUND = 40;
 
 const FULL_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-const NEW_MUSIC: ReadonlySet<string> = new Set(['Album', 'EP']);
+const NEW_MUSIC: ReadonlySet<string> = new Set(["Album", "EP"]);
 
 const CREDIT_SPLITS = /\s*(?:,|&|\band\b|\bfeat\.?|\bft\.?|\bfeaturing\b|\bx\b|\bwith\b)\s*/iu;
 
@@ -42,7 +42,7 @@ const matchFreshReleases = (
     )
     .map((release) => ({
       title: {
-        kind: 'album' as const,
+        kind: "album" as const,
         id: release.releaseGroupId,
         title: release.title,
         subtitle: release.artist,

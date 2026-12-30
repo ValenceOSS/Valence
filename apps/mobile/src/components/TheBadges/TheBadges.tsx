@@ -1,20 +1,20 @@
-import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { AFadedEdge } from '@ValenceMobile/components/AFadedEdge/AFadedEdge';
-import { shortenedForAPhone } from '@ValenceMobile/components/TheBadges/shortenedForAPhone';
-import { AnAgeRating } from '@ValenceMobile/components/TheBadges/components/AnAgeRating/AnAgeRating';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheBadgesProps } from './TheBadges.types';
+import { useState } from "react";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { AFadedEdge } from "@ValenceMobile/components/AFadedEdge/AFadedEdge";
+import { shortenedForAPhone } from "@ValenceMobile/components/TheBadges/shortenedForAPhone";
+import { AnAgeRating } from "@ValenceMobile/components/TheBadges/components/AnAgeRating/AnAgeRating";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheBadgesProps } from "./TheBadges.types";
 
-const ON_ARTWORK = 'rgba(255,255,255,0.7)';
+const ON_ARTWORK = "rgba(255,255,255,0.7)";
 
 const FADE = 24;
 
 const styles = StyleSheet.create({
   badge: { borderRadius: 4, borderWidth: 1, paddingHorizontal: 5, paddingVertical: 1 },
   large: { borderRadius: 6, borderWidth: 1.5, paddingHorizontal: 8, paddingVertical: 2 },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 6 },
+  row: { alignItems: "center", flexDirection: "row", gap: 6 },
   sideways: { paddingRight: FADE },
   rowLarge: { gap: 8 },
 });
@@ -89,8 +89,8 @@ const TheBadges = ({
               ]}
             >
               <Words
-                size={isLarge ? 'body' : 'small'}
-                tone={isOnArtwork ? 'onArtwork' : 'muted'}
+                size={isLarge ? "body" : "small"}
+                tone={isOnArtwork ? "onArtwork" : "muted"}
                 isStrong
                 {...(isSolid ? { colour: colours.surface } : {})}
               >
@@ -104,6 +104,6 @@ const TheBadges = ({
   );
 };
 
-TheBadges.displayName = 'TheBadges';
+TheBadges.displayName = "TheBadges";
 
 export { TheBadges };

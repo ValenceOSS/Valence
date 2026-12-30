@@ -1,14 +1,14 @@
-import type { LibraryPart } from '@ValenceContracts/schemas/LibraryPart';
+import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
 
 const READ_WITH_EACH_FILE: ReadonlySet<LibraryPart> = new Set([
-  'descriptions',
-  'cast',
-  'ageRatings',
-  'trailers',
-  'artwork',
-  'albumCovers',
-  'artistPictures',
-  'lyrics',
+  "descriptions",
+  "cast",
+  "ageRatings",
+  "trailers",
+  "artwork",
+  "albumCovers",
+  "artistPictures",
+  "lyrics",
 ]);
 
 /**

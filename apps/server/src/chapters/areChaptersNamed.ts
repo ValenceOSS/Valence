@@ -1,4 +1,4 @@
-import { isUnnamedChapter } from './isUnnamedChapter';
+import { isUnnamedChapter } from "./isUnnamedChapter";
 
 /**
  * Whether a title's chapters are worth keeping as they are: at least half of them have a name of

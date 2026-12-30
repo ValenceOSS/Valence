@@ -1,28 +1,28 @@
-import { useEffect, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { judgeFreeSpace } from '@ValenceCore/functions/judgeFreeSpace';
+import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { judgeFreeSpace } from "@ValenceCore/functions/judgeFreeSpace";
 import {
   askForDownload,
   askForSeries,
   fetchDownloadOffer,
   fetchSeriesDownloadOffer,
-} from '@ValenceClient/downloads/fetchDownloads';
-import { downloadQueries } from '@ValenceClient/query/downloadQueries';
-import { detectFromBrowser } from '@ValenceClient/playback/detectFromBrowser';
-import { DownloadOptions } from '@ValenceScreens/components/DownloadDialog/components/DownloadOptions/DownloadOptions';
-import { readFreeSpace } from '@ValenceScreens/downloads/readFreeSpace';
-import type { DownloadQuality } from '@ValenceContracts/schemas/Download';
-import type { DownloadDialogProps } from './DownloadDialog.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceClient/downloads/fetchDownloads";
+import { downloadQueries } from "@ValenceClient/query/downloadQueries";
+import { detectFromBrowser } from "@ValenceClient/playback/detectFromBrowser";
+import { DownloadOptions } from "@ValenceScreens/components/DownloadDialog/components/DownloadOptions/DownloadOptions";
+import { readFreeSpace } from "@ValenceScreens/downloads/readFreeSpace";
+import type { DownloadQuality } from "@ValenceContracts/schemas/Download";
+import type { DownloadDialogProps } from "./DownloadDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Chooses what to download, and says what each choice costs before anybody commits to it.
@@ -77,16 +77,16 @@ const DownloadDialog = ({ media, series = null, onClose }: DownloadDialogProps) 
   const isOpen = media !== null || series !== null;
 
   const asked = useQuery({
-    queryKey: ['downloads', 'offer', series?.id ?? media?.id ?? '', series?.mediaIds ?? null],
+    queryKey: ["downloads", "offer", series?.id ?? media?.id ?? "", series?.mediaIds ?? null],
     queryFn: () =>
       series === null
         ? fetchDownloadOffer(
-            media?.id ?? '',
-            detectFromBrowser(window, document.createElement('video')),
+            media?.id ?? "",
+            detectFromBrowser(window, document.createElement("video")),
           )
         : fetchSeriesDownloadOffer(
             series.id,
-            detectFromBrowser(window, document.createElement('video')),
+            detectFromBrowser(window, document.createElement("video")),
             series.mediaIds,
           ),
     enabled: isOpen,
@@ -103,7 +103,7 @@ const DownloadDialog = ({ media, series = null, onClose }: DownloadDialogProps) 
 
   return (
     <Dialog
-      label={t('common.downloadTitle', { title: series?.title ?? media?.title ?? '' })}
+      label={t("common.downloadTitle", { title: series?.title ?? media?.title ?? "" })}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -111,21 +111,21 @@ const DownloadDialog = ({ media, series = null, onClose }: DownloadDialogProps) 
         }
       }}
     >
-      <DialogHeader closeLabel={t('common.close')}>
-        <DialogTitle>{t('common.download')}</DialogTitle>
+      <DialogHeader closeLabel={t("common.close")}>
+        <DialogTitle>{t("common.download")}</DialogTitle>
         <DialogSubtitle>
           {series === null
-            ? (media?.title ?? '')
-            : t('common.titleCountEpisodes', { title: series.title, count: episodes })}
+            ? (media?.title ?? "")
+            : t("common.titleCountEpisodes", { title: series.title, count: episodes })}
         </DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         {asked.isPending ? (
-          <Spinner center="area" label={t('screens.downloadDialog.workingOutWhatThisWouldCost')} />
+          <Spinner center="area" label={t("screens.downloadDialog.workingOutWhatThisWouldCost")} />
         ) : options.length === 0 ? (
           <p className="py-8 text-sm text-muted">
-            {t('screens.downloadDialog.nothingCanBePreparedForThis')}
+            {t("screens.downloadDialog.nothingCanBePreparedForThis")}
           </p>
         ) : (
           <DownloadOptions
@@ -139,14 +139,14 @@ const DownloadDialog = ({ media, series = null, onClose }: DownloadDialogProps) 
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
           label:
             series === null
-              ? t('screens.downloadDialog.prepareIt')
-              : t('screens.downloadDialog.queueCountEpisodes', { count: episodes }),
+              ? t("screens.downloadDialog.prepareIt")
+              : t("screens.downloadDialog.queueCountEpisodes", { count: episodes }),
           loading: isAsking,
-          disabled: picked === null || verdict === 'willNotFit',
+          disabled: picked === null || verdict === "willNotFit",
           onChoose: () => {
             if (picked === null || (media === null && series === null)) {
               return;
@@ -156,7 +156,7 @@ const DownloadDialog = ({ media, series = null, onClose }: DownloadDialogProps) 
 
             void (
               series === null
-                ? askForDownload(media?.id ?? '', picked.quality).then(
+                ? askForDownload(media?.id ?? "", picked.quality).then(
                     (started) => started !== null,
                   )
                 : askForSeries(series.id, picked.quality, [], series.mediaIds).then(
@@ -165,19 +165,19 @@ const DownloadDialog = ({ media, series = null, onClose }: DownloadDialogProps) 
             )
               .then(async (started) => {
                 if (!started) {
-                  failed(t('screens.downloadDialog.thatCouldNotBeStarted'));
+                  failed(t("screens.downloadDialog.thatCouldNotBeStarted"));
 
                   return;
                 }
 
                 await cache.invalidateQueries({ queryKey: downloadQueries.key });
-                worked(t('common.theServerIsPreparingIt'), {
-                  description: t('screens.downloadDialog.valenceCanBeClosedInThe'),
+                worked(t("common.theServerIsPreparingIt"), {
+                  description: t("screens.downloadDialog.valenceCanBeClosedInThe"),
                 });
                 onClose();
               })
               .catch(() => {
-                failed(t('screens.downloadDialog.thatCouldNotBeStarted'));
+                failed(t("screens.downloadDialog.thatCouldNotBeStarted"));
               })
               .finally(() => {
                 setIsAsking(false);
@@ -189,6 +189,6 @@ const DownloadDialog = ({ media, series = null, onClose }: DownloadDialogProps) 
   );
 };
 
-DownloadDialog.displayName = 'DownloadDialog';
+DownloadDialog.displayName = "DownloadDialog";
 
 export { DownloadDialog };

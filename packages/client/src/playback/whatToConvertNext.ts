@@ -1,5 +1,5 @@
-import type { Converted } from '@ValenceContracts/schemas/Converted';
-import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
+import type { Converted } from "@ValenceContracts/schemas/Converted";
+import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
 
 const MEDIA = 3;
 
@@ -25,8 +25,8 @@ const whatToConvertNext = ({
   fault,
 }: {
   plan: {
-    video: Pick<PlaybackPlan['video'], 'kind'>;
-    audio: Pick<PlaybackPlan['audio'], 'kind'>;
+    video: Pick<PlaybackPlan["video"], "kind">;
+    audio: Pick<PlaybackPlan["audio"], "kind">;
   };
   converted: Converted | undefined;
   fault: { category: number; code?: number } | null;
@@ -39,12 +39,12 @@ const whatToConvertNext = ({
     return null;
   }
 
-  if (converted === undefined && plan.video.kind === 'passthrough') {
-    return 'picture';
+  if (converted === undefined && plan.video.kind === "passthrough") {
+    return "picture";
   }
 
-  if (converted !== 'pictureAndSound' && plan.audio.kind === 'passthrough') {
-    return 'pictureAndSound';
+  if (converted !== "pictureAndSound" && plan.audio.kind === "passthrough") {
+    return "pictureAndSound";
   }
 
   return null;

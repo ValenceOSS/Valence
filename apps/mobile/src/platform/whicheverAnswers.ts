@@ -1,6 +1,6 @@
-import { recogniseJellyfinAt } from '@ValenceClient/jellyfin/recogniseJellyfinAt';
+import { recogniseJellyfinAt } from "@ValenceClient/jellyfin/recogniseJellyfinAt";
 
-const HEALTH = '/api/health';
+const HEALTH = "/api/health";
 
 const LONG_ENOUGH = 6000;
 

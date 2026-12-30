@@ -1,4 +1,4 @@
-import type { AudiobookMatch } from '@ValenceContracts/schemas/AudiobookMatch';
+import type { AudiobookMatch } from "@ValenceContracts/schemas/AudiobookMatch";
 
 type AudiobookFound = AudiobookMatch & {
   overview: string | null;

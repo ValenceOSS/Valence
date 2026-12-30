@@ -1,12 +1,12 @@
-import { Platform, StyleSheet, View } from 'react-native';
-import { DatePicker, Host } from '@expo/ui/swift-ui';
-import { datePickerStyle, labelsHidden } from '@expo/ui/swift-ui/modifiers';
-import { Minus, Plus } from '@keyline-icons/react-native';
-import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import type { ATimeRowProps } from './ATimeRow.types';
-import { t } from '@ValenceI18n/t';
+import { Platform, StyleSheet, View } from "react-native";
+import { DatePicker, Host } from "@expo/ui/swift-ui";
+import { datePickerStyle, labelsHidden } from "@expo/ui/swift-ui/modifiers";
+import { Minus, Plus } from "@keyline-icons/react-native";
+import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import type { ATimeRowProps } from "./ATimeRow.types";
+import { t } from "@ValenceI18n/t";
 
 const STEP = 15;
 
@@ -14,15 +14,15 @@ const DAY = 24 * 60;
 
 const styles = StyleSheet.create({
   row: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 12,
     minHeight: 52,
     paddingHorizontal: 16,
     paddingVertical: 8,
   },
   said: { flex: 1, gap: 4 },
-  stepper: { alignItems: 'center', flexDirection: 'row', gap: 8 },
+  stepper: { alignItems: "center", flexDirection: "row", gap: 8 },
 });
 
 /**
@@ -54,16 +54,16 @@ const ATimeRow = ({ title, minute, problem, onChange }: ATimeRowProps) => (
       )}
     </View>
 
-    {Platform.OS === 'ios' ? (
+    {Platform.OS === "ios" ? (
       <Host matchContents>
         <DatePicker
           title={title}
           selection={dateOf(minute)}
-          displayedComponents={['hourAndMinute']}
+          displayedComponents={["hourAndMinute"]}
           onDateChange={(date) => {
             onChange(date.getHours() * 60 + date.getMinutes());
           }}
-          modifiers={[datePickerStyle('compact'), labelsHidden()]}
+          modifiers={[datePickerStyle("compact"), labelsHidden()]}
         />
       </Host>
     ) : (
@@ -71,7 +71,7 @@ const ATimeRow = ({ title, minute, problem, onChange }: ATimeRowProps) => (
         <Button
           tone="quiet"
           icon={Minus}
-          label={t('phone.theScreenTime.fieldEarlier', { field: title })}
+          label={t("phone.theScreenTime.fieldEarlier", { field: title })}
           onPress={() => {
             onChange((minute - STEP + DAY) % DAY);
           }}
@@ -80,7 +80,7 @@ const ATimeRow = ({ title, minute, problem, onChange }: ATimeRowProps) => (
         <Button
           tone="quiet"
           icon={Plus}
-          label={t('phone.theScreenTime.fieldLater', { field: title })}
+          label={t("phone.theScreenTime.fieldLater", { field: title })}
           onPress={() => {
             onChange((minute + STEP) % DAY);
           }}
@@ -90,6 +90,6 @@ const ATimeRow = ({ title, minute, problem, onChange }: ATimeRowProps) => (
   </View>
 );
 
-ATimeRow.displayName = 'ATimeRow';
+ATimeRow.displayName = "ATimeRow";
 
 export { ATimeRow };

@@ -1,7 +1,7 @@
-import { LIST_FIELDS } from '@ValenceContracts/schemas/BulkTitleEdit';
-import type { BulkTitleChange, ListField } from '@ValenceContracts/schemas/BulkTitleEdit';
-import type { TitleField, TitleValue } from '@ValenceContracts/schemas/TitleEdit';
-import type { BulkTouch } from './BulkTouch.types';
+import { LIST_FIELDS } from "@ValenceContracts/schemas/BulkTitleEdit";
+import type { BulkTitleChange, ListField } from "@ValenceContracts/schemas/BulkTitleEdit";
+import type { TitleField, TitleValue } from "@ValenceContracts/schemas/TitleEdit";
+import type { BulkTouch } from "./BulkTouch.types";
 
 /**
  * Whether a field is one of the lists of words, which are added to and taken from.
@@ -35,29 +35,29 @@ const changeOfTouches = (
 
   for (const [field, touch] of touches) {
     switch (touch.kind) {
-      case 'set':
+      case "set":
         set[field] = touch.value;
         break;
-      case 'clear':
+      case "clear":
         clear.push(field);
         break;
-      case 'reset':
+      case "reset":
         reset.push(field);
         break;
-      case 'fromTitle':
+      case "fromTitle":
         isFromTitle = true;
         break;
-      case 'rating':
+      case "rating":
         rating = touch.rating;
         break;
-      case 'words':
+      case "words":
         if (!isListField(field)) {
           break;
         }
 
-        if (touch.how === 'replace') {
+        if (touch.how === "replace") {
           set[field] = [...touch.words];
-        } else if (touch.how === 'add') {
+        } else if (touch.how === "add") {
           add[field] = [...touch.words];
         } else {
           remove[field] = [...touch.words];

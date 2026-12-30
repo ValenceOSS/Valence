@@ -1,15 +1,15 @@
-import { Check as CheckIcon } from '@keyline-icons/react';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { MediaTile } from '@ValenceLabs/core/components/MediaTile/MediaTile';
-import { describeStanding } from '@ValenceClient/requests/describeStanding';
-import { askingOf } from '@ValenceScreens/requests/askingOf';
-import { useIsTitleWatched } from '@ValenceScreens/requests/useIsTitleWatched';
-import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
-import { useStandingOrigin } from '@ValenceScreens/linking/useStandingOrigin';
-import { IN_LIBRARY_BADGE } from '@ValenceScreens/library/IN_LIBRARY_BADGE';
-import { t } from '@ValenceI18n/t';
-import type { CatalogueTileProps } from './CatalogueTile.types';
+import { Check as CheckIcon } from "@keyline-icons/react";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { MediaTile } from "@ValenceLabs/core/components/MediaTile/MediaTile";
+import { describeStanding } from "@ValenceClient/requests/describeStanding";
+import { askingOf } from "@ValenceScreens/requests/askingOf";
+import { useIsTitleWatched } from "@ValenceScreens/requests/useIsTitleWatched";
+import { STATUS_BADGE_TONES } from "@ValenceScreens/requests/STATUS_BADGE_TONES";
+import { useStandingOrigin } from "@ValenceScreens/linking/useStandingOrigin";
+import { IN_LIBRARY_BADGE } from "@ValenceScreens/library/IN_LIBRARY_BADGE";
+import { t } from "@ValenceI18n/t";
+import type { CatalogueTileProps } from "./CatalogueTile.types";
 
 /**
  * A film or series from the catalogue as a poster to ask for: where it stands, ticked where it is
@@ -24,9 +24,9 @@ const CatalogueTile = ({ title, subtitle, onAsk }: CatalogueTileProps) => {
   const originOf = useStandingOrigin();
   const isWatched = useIsTitleWatched();
   const { origin } = originOf(title.standing);
-  const isInLibrary = title.standing.status === 'library';
+  const isInLibrary = title.standing.status === "library";
   const standing =
-    isInLibrary || title.standing.status === 'linked' ? null : describeStanding(title.standing);
+    isInLibrary || title.standing.status === "linked" ? null : describeStanding(title.standing);
   const badges = isInLibrary
     ? [{ label: IN_LIBRARY_BADGE.label, tone: IN_LIBRARY_BADGE.tone }]
     : standing === null
@@ -36,12 +36,12 @@ const CatalogueTile = ({ title, subtitle, onAsk }: CatalogueTileProps) => {
   return (
     <MediaTile
       title={title.title}
-      subtitle={subtitle ?? title.year?.toString() ?? ''}
+      subtitle={subtitle ?? title.year?.toString() ?? ""}
       picture={title.posterUrl}
       badges={badges}
       corner={
         isInLibrary && isWatched(title) ? (
-          <Badge size="xs" tone="success" icon={CheckIcon} label={t('common.watched')} />
+          <Badge size="xs" tone="success" icon={CheckIcon} label={t("common.watched")} />
         ) : undefined
       }
       foot={
@@ -61,6 +61,6 @@ const CatalogueTile = ({ title, subtitle, onAsk }: CatalogueTileProps) => {
     />
   );
 };
-CatalogueTile.displayName = 'CatalogueTile';
+CatalogueTile.displayName = "CatalogueTile";
 
 export { CatalogueTile };

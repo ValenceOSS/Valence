@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const LidarrArtistSchema = z.object({
   id: z.number().int().default(0),

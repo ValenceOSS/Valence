@@ -1,9 +1,9 @@
-import { queryOptions } from '@tanstack/react-query';
-import { fetchLinkedServerFaces } from '@ValenceClient/linking/fetchLinkedServerFaces';
-import { fetchAskableElsewhere } from '@ValenceClient/linking/fetchAskableElsewhere';
-import { fetchThisServerFace } from '@ValenceClient/linking/fetchThisServerFace';
+import { queryOptions } from "@tanstack/react-query";
+import { fetchLinkedServerFaces } from "@ValenceClient/linking/fetchLinkedServerFaces";
+import { fetchAskableElsewhere } from "@ValenceClient/linking/fetchAskableElsewhere";
+import { fetchThisServerFace } from "@ValenceClient/linking/fetchThisServerFace";
 
-const LINKING = ['linking'] as const;
+const LINKING = ["linking"] as const;
 
 /**
  * The servers this one is linked with, as anybody here sees them.
@@ -12,7 +12,7 @@ const LINKING = ['linking'] as const;
  */
 const faces = () =>
   queryOptions({
-    queryKey: [...LINKING, 'faces'],
+    queryKey: [...LINKING, "faces"],
     queryFn: () => fetchLinkedServerFaces(),
     staleTime: 60_000,
   });
@@ -24,7 +24,7 @@ const faces = () =>
  */
 const here = () =>
   queryOptions({
-    queryKey: [...LINKING, 'here'],
+    queryKey: [...LINKING, "here"],
     queryFn: () => fetchThisServerFace(),
     staleTime: 60_000,
   });
@@ -36,7 +36,7 @@ const here = () =>
  */
 const askableElsewhere = () =>
   queryOptions({
-    queryKey: [...LINKING, 'askableElsewhere'],
+    queryKey: [...LINKING, "askableElsewhere"],
     queryFn: () => fetchAskableElsewhere(),
     staleTime: 60_000,
   });

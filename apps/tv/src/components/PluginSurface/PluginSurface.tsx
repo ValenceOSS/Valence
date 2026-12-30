@@ -1,9 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { usePluginFields } from '@ValenceClient/plugins/usePluginFields';
-import { PluginBlock } from '@ValenceTv/components/PluginSurface/components/PluginBlock/PluginBlock';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { PluginSurfaceProps } from './PluginSurface.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { usePluginFields } from "@ValenceClient/plugins/usePluginFields";
+import { PluginBlock } from "@ValenceTv/components/PluginSurface/components/PluginBlock/PluginBlock";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { PluginSurfaceProps } from "./PluginSurface.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const styles = StyleSheet.create({
   surface: { gap: tokens.space.sm },
@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });
 
@@ -49,6 +49,6 @@ const PluginSurface = ({ pluginId, surface, onAct, isActing = false }: PluginSur
   );
 };
 
-PluginSurface.displayName = 'PluginSurface';
+PluginSurface.displayName = "PluginSurface";
 
 export { PluginSurface };

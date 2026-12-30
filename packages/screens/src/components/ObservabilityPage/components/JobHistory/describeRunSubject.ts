@@ -1,5 +1,5 @@
-import type { Library } from '@ValenceContracts/schemas/Library';
-import { t } from '@ValenceI18n/t';
+import type { Library } from "@ValenceContracts/schemas/Library";
+import { t } from "@ValenceI18n/t";
 
 type RunSubject = { name: string; library: Library | null };
 
@@ -13,19 +13,19 @@ const IDENTIFIER = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
  * @returns What it worked on.
  */
 const describeScope = (kind: string): string => {
-  if (kind.startsWith('library.')) {
-    return t('common.everyLibrary2');
+  if (kind.startsWith("library.")) {
+    return t("common.everyLibrary2");
   }
 
-  if (kind.startsWith('server.')) {
-    return t('common.thisServer');
+  if (kind.startsWith("server.")) {
+    return t("common.thisServer");
   }
 
-  if (kind.startsWith('requests.')) {
-    return t('common.requests');
+  if (kind.startsWith("requests.")) {
+    return t("common.requests");
   }
 
-  return kind.startsWith('catalogue.') ? t('common.theCatalogue') : t('common.everything');
+  return kind.startsWith("catalogue.") ? t("common.theCatalogue") : t("common.everything");
 };
 
 /**
@@ -52,7 +52,7 @@ const describeRunSubject = (
 
   if (library === null && IDENTIFIER.test(subject)) {
     return {
-      name: t('common.aLibraryThatHasGone'),
+      name: t("common.aLibraryThatHasGone"),
       library: null,
     };
   }

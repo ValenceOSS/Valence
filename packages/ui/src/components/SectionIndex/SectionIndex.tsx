@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { useSectionInView } from '@ValenceUI/useSectionInView';
-import type { SectionIndexProps } from './SectionIndex.types';
+import { useEffect, useState } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceUI/Button";
+import { cn } from "@ValenceUI/cn";
+import { useSectionInView } from "@ValenceUI/useSectionInView";
+import type { SectionIndexProps } from "./SectionIndex.types";
 
 /**
  * The sections of a long page listed down its side, the one being read marked as the page scrolls,
@@ -31,19 +31,19 @@ const SectionIndex = ({ label, sections, className }: SectionIndexProps) => {
       setChosen(null);
     };
 
-    window.addEventListener('wheel', letGo, { once: true, passive: true });
-    window.addEventListener('touchmove', letGo, { once: true, passive: true });
-    window.addEventListener('keydown', letGo, { once: true });
+    window.addEventListener("wheel", letGo, { once: true, passive: true });
+    window.addEventListener("touchmove", letGo, { once: true, passive: true });
+    window.addEventListener("keydown", letGo, { once: true });
 
     return () => {
-      window.removeEventListener('wheel', letGo);
-      window.removeEventListener('touchmove', letGo);
-      window.removeEventListener('keydown', letGo);
+      window.removeEventListener("wheel", letGo);
+      window.removeEventListener("touchmove", letGo);
+      window.removeEventListener("keydown", letGo);
     };
   }, [chosen]);
 
   return (
-    <nav aria-label={label} className={cn('flex flex-col gap-0.5', className)}>
+    <nav aria-label={label} className={cn("flex flex-col gap-0.5", className)}>
       {sections.map((section) => {
         const isReading = section.id === reading;
 
@@ -52,20 +52,20 @@ const SectionIndex = ({ label, sections, className }: SectionIndexProps) => {
             key={section.id}
             variant="bare"
             size="none"
-            {...(isReading ? { 'aria-current': 'location' as const } : {})}
+            {...(isReading ? { "aria-current": "location" as const } : {})}
             onClick={() => {
               setChosen(section.id);
               document
                 .getElementById(section.id)
-                ?.scrollIntoView({ behavior: isStill ? 'auto' : 'smooth', block: 'start' });
+                ?.scrollIntoView({ behavior: isStill ? "auto" : "smooth", block: "start" });
             }}
             className={cn(
-              'relative flex w-full items-center justify-between gap-2 rounded-md py-1.5 pe-2 ps-3 text-start text-[0.8125rem]',
-              'transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none',
-              'before:absolute before:inset-y-1.5 before:start-0 before:w-0.5 before:rounded-full before:transition-colors',
+              "relative flex w-full items-center justify-between gap-2 rounded-md py-1.5 pe-2 ps-3 text-start text-[0.8125rem]",
+              "transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none",
+              "before:absolute before:inset-y-1.5 before:start-0 before:w-0.5 before:rounded-full before:transition-colors",
               isReading
-                ? 'font-medium text-text before:bg-text'
-                : 'text-text-muted before:bg-transparent hover:text-text',
+                ? "font-medium text-text before:bg-text"
+                : "text-text-muted before:bg-transparent hover:text-text",
             )}
           >
             <span className="truncate">{section.label}</span>
@@ -79,6 +79,6 @@ const SectionIndex = ({ label, sections, className }: SectionIndexProps) => {
   );
 };
 
-SectionIndex.displayName = 'SectionIndex';
+SectionIndex.displayName = "SectionIndex";
 
 export { SectionIndex };

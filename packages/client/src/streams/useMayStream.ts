@@ -1,7 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { useQuery } from "@tanstack/react-query";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
 
 /**
  * Whether whoever is looking may play a film straight from a source: the server plays films from
@@ -13,8 +13,8 @@ import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
  */
 const useMayStream = (): boolean => {
   const { may } = useWhatIMayDo();
-  const isServed = useServerHas('streams.fromSources') === true;
-  const isAllowed = may('sources.play') && may('requests.ask');
+  const isServed = useServerHas("streams.fromSources") === true;
+  const isAllowed = may("sources.play") && may("requests.ask");
   const sources = useQuery({
     ...pluginQueries.contributions(),
     enabled: isServed && isAllowed,

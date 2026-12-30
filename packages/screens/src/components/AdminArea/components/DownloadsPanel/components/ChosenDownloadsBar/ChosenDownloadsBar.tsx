@@ -2,12 +2,12 @@ import {
   Bin as BinFilledIcon,
   Pause as PauseFilledIcon,
   Play as PlayFilledIcon,
-} from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { PAUSABLE_STATES } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/PAUSABLE_STATES';
-import type { ChosenDownloadsBarProps } from './ChosenDownloadsBar.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { PAUSABLE_STATES } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/PAUSABLE_STATES";
+import type { ChosenDownloadsBarProps } from "./ChosenDownloadsBar.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What can be done to the downloads ticked in the queue, all at once: pausing those that can be
@@ -34,14 +34,14 @@ const ChosenDownloadsBar = ({
   const canPause = chosen.some(
     (download) => download.canPause && PAUSABLE_STATES.has(download.state),
   );
-  const canResume = chosen.some((download) => download.canPause && download.state === 'paused');
+  const canResume = chosen.some((download) => download.canPause && download.state === "paused");
 
   return (
     <div className="me-auto flex flex-wrap items-center gap-3">
       <span className="text-sm text-muted">
         {chosen.length === 0
-          ? t('common.count.downloads', { count: total })
-          : t('common.count.selected', { count: chosen.length })}
+          ? t("common.count.downloads", { count: total })
+          : t("common.count.selected", { count: chosen.length })}
       </span>
 
       {chosen.length === 0 ? null : (
@@ -49,24 +49,24 @@ const ChosenDownloadsBar = ({
           {canPause ? (
             <Button variant="secondary" size="xs" disabled={isBusy} onClick={onPause}>
               <Icon of={PauseFilledIcon} size={14} />
-              {t('common.pause')}
+              {t("common.pause")}
             </Button>
           ) : null}
 
           {canResume ? (
             <Button variant="secondary" size="xs" disabled={isBusy} onClick={onResume}>
               <Icon of={PlayFilledIcon} size={14} />
-              {t('common.resume')}
+              {t("common.resume")}
             </Button>
           ) : null}
 
           <Button variant="secondary" size="xs" disabled={isBusy} onClick={onRemove}>
             <Icon of={BinFilledIcon} size={14} />
-            {t('common.forget')}
+            {t("common.forget")}
           </Button>
 
           <Button variant="ghost" size="xs" disabled={isBusy} onClick={onClear}>
-            {t('screens.adminArea.downloadsPanel.untickThem')}
+            {t("screens.adminArea.downloadsPanel.untickThem")}
           </Button>
         </>
       )}
@@ -74,6 +74,6 @@ const ChosenDownloadsBar = ({
   );
 };
 
-ChosenDownloadsBar.displayName = 'ChosenDownloadsBar';
+ChosenDownloadsBar.displayName = "ChosenDownloadsBar";
 
 export { ChosenDownloadsBar };

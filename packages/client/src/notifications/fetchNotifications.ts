@@ -1,10 +1,10 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { z } from 'zod';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { z } from "zod";
 import {
   NotificationPreferenceSchema,
   NotificationSchema,
-} from '@ValenceContracts/schemas/Notification';
-import type { Notification } from '@ValenceContracts/schemas/Notification';
+} from "@ValenceContracts/schemas/Notification";
+import type { Notification } from "@ValenceContracts/schemas/Notification";
 
 const InboxSchema = z.object({
   notifications: z.array(NotificationSchema),
@@ -26,7 +26,7 @@ type NotificationSettings = z.infer<typeof PreferencesSchema>;
  * not read.
  */
 const fetchNotifications = async (): Promise<Inbox> => {
-  return readFromServer('/api/notifications', InboxSchema);
+  return readFromServer("/api/notifications", InboxSchema);
 };
 
 /**
@@ -36,10 +36,10 @@ const fetchNotifications = async (): Promise<Inbox> => {
  * @param id - The one to mark, or nothing to mark them all.
  */
 const markNotificationsRead = async (id?: string): Promise<number> => {
-  const response = await fetch('/api/notifications/read', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/notifications/read", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(id === undefined ? {} : { id }),
   }).catch(() => null);
 
@@ -62,10 +62,10 @@ const markNotificationsRead = async (id?: string): Promise<number> => {
  * @returns How many are left unread.
  */
 const clearNotifications = async (id?: string): Promise<number> => {
-  const response = await fetch('/api/notifications/clear', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/notifications/clear", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(id === undefined ? {} : { id }),
   }).catch(() => null);
 
@@ -85,7 +85,7 @@ const clearNotifications = async (id?: string): Promise<number> => {
  * @returns The preferences and the push key, or empty ones where the request failed.
  */
 const fetchNotificationSettings = async (): Promise<NotificationSettings> => {
-  return readFromServer('/api/notifications/preferences', PreferencesSchema);
+  return readFromServer("/api/notifications/preferences", PreferencesSchema);
 };
 
 export { clearNotifications, fetchNotificationSettings, fetchNotifications, markNotificationsRead };

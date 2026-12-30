@@ -1,11 +1,11 @@
-import type { FulfillingArrAppKind } from '@ValenceContracts/schemas/ArrApp';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import type { FulfillingArrAppKind } from "@ValenceContracts/schemas/ArrApp";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 const ARR_KINDS: Readonly<Record<LibraryKind, FulfillingArrAppKind | null>> = {
-  movies: 'radarr',
-  shows: 'sonarr',
+  movies: "radarr",
+  shows: "sonarr",
   anime: null,
-  music: 'lidarr',
+  music: "lidarr",
   books: null,
   audiobooks: null,
 };

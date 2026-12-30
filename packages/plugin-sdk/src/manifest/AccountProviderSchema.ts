@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { HttpsUrlSchema } from './HttpsUrlSchema';
+import { z } from "zod";
+import { HttpsUrlSchema } from "./HttpsUrlSchema";
 
 const AccountProviderSchema = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]{1,31}$/),
@@ -13,7 +13,7 @@ const AccountProviderSchema = z.object({
     .string()
     .regex(/^[a-z][a-zA-Z0-9]{0,39}$/)
     .optional(),
-  pkce: z.enum(['S256', 'plain']).optional(),
+  pkce: z.enum(["S256", "plain"]).optional(),
 });
 
 type AccountProvider = z.infer<typeof AccountProviderSchema>;

@@ -1,14 +1,14 @@
-import { FlatList, StyleSheet, View } from 'react-native';
-import { HistoryCard } from '@ValenceTv/components/HistoryCard/HistoryCard';
-import { HISTORY_CARD_WIDTH } from '@ValenceTv/components/HistoryCard/HISTORY_CARD_WIDTH';
-import { ShelfSkeleton } from '@ValenceTv/screens/Account/components/ShelfSkeleton/ShelfSkeleton';
-import { groupHistory } from '@ValenceClient/history/groupHistory';
-import { useInfiniteQuery } from '@tanstack/react-query';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { ACCOUNT_LAYOUT } from '@ValenceTv/screens/Account/ACCOUNT_LAYOUT';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { YourHistoryProps } from './YourHistory.types';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
+import { FlatList, StyleSheet, View } from "react-native";
+import { HistoryCard } from "@ValenceTv/components/HistoryCard/HistoryCard";
+import { HISTORY_CARD_WIDTH } from "@ValenceTv/components/HistoryCard/HISTORY_CARD_WIDTH";
+import { ShelfSkeleton } from "@ValenceTv/screens/Account/components/ShelfSkeleton/ShelfSkeleton";
+import { groupHistory } from "@ValenceClient/history/groupHistory";
+import { useInfiniteQuery } from "@tanstack/react-query";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { ACCOUNT_LAYOUT } from "@ValenceTv/screens/Account/ACCOUNT_LAYOUT";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { YourHistoryProps } from "./YourHistory.types";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 
 const AT_MOST = 10;
 
@@ -57,7 +57,7 @@ const YourHistory = ({ onOpen, onFocus, isReady }: YourHistoryProps) => {
               onFocus={onFocus}
               onPress={({ latest }) => {
                 onOpen({
-                  kind: latest.seriesTitle === null ? 'film' : 'show',
+                  kind: latest.seriesTitle === null ? "film" : "show",
                   mediaId: latest.mediaItemId,
                   seriesId: latest.seriesId,
                 });
@@ -70,11 +70,11 @@ const YourHistory = ({ onOpen, onFocus, isReady }: YourHistoryProps) => {
   );
 };
 
-YourHistory.displayName = 'YourHistory';
+YourHistory.displayName = "YourHistory";
 
 const styles = StyleSheet.create({
-  section: { alignSelf: 'stretch', marginHorizontal: -ACCOUNT_LAYOUT.room },
-  row: { overflow: 'hidden' },
+  section: { alignSelf: "stretch", marginHorizontal: -ACCOUNT_LAYOUT.room },
+  row: { overflow: "hidden" },
   inside: {
     gap: tokens.space.md,
     paddingHorizontal: ACCOUNT_LAYOUT.room,

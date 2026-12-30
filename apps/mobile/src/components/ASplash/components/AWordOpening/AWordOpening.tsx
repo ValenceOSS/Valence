@@ -1,13 +1,13 @@
-import { StyleSheet, View } from 'react-native';
-import { ALetter } from './components/ALetter/ALetter';
-import type { AWordOpeningProps } from './AWordOpening.types';
+import { StyleSheet, View } from "react-native";
+import { ALetter } from "./components/ALetter/ALetter";
+import type { AWordOpeningProps } from "./AWordOpening.types";
 
 const FIRST_WAITS = 80;
 
 const LETTER_STEP = 35;
 
 const styles = StyleSheet.create({
-  letters: { flexDirection: 'row' },
+  letters: { flexDirection: "row" },
 });
 
 /**
@@ -45,6 +45,6 @@ const AWordOpening = ({ word, isShown, isStill, style, before, onWide }: AWordOp
   </View>
 );
 
-AWordOpening.displayName = 'AWordOpening';
+AWordOpening.displayName = "AWordOpening";
 
 export { AWordOpening };

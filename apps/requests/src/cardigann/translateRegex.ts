@@ -1,16 +1,16 @@
 const SCRIPT_RANGES: Readonly<Record<string, string>> = {
-  IsCyrillic: '\\u0400-\\u04FF',
-  IsCyrillicSupplement: '\\u0500-\\u052F',
-  IsGreek: '\\u0370-\\u03FF',
-  IsArabic: '\\u0600-\\u06FF',
-  IsHebrew: '\\u0590-\\u05FF',
-  IsThai: '\\u0E00-\\u0E7F',
-  IsBasicLatin: '\\u0000-\\u007F',
-  IsLatin1Supplement: '\\u0080-\\u00FF',
-  IsCJKUnifiedIdeographs: '\\u4E00-\\u9FFF',
-  IsHiragana: '\\u3040-\\u309F',
-  IsKatakana: '\\u30A0-\\u30FF',
-  IsHangulSyllables: '\\uAC00-\\uD7AF',
+  IsCyrillic: "\\u0400-\\u04FF",
+  IsCyrillicSupplement: "\\u0500-\\u052F",
+  IsGreek: "\\u0370-\\u03FF",
+  IsArabic: "\\u0600-\\u06FF",
+  IsHebrew: "\\u0590-\\u05FF",
+  IsThai: "\\u0E00-\\u0E7F",
+  IsBasicLatin: "\\u0000-\\u007F",
+  IsLatin1Supplement: "\\u0080-\\u00FF",
+  IsCJKUnifiedIdeographs: "\\u4E00-\\u9FFF",
+  IsHiragana: "\\u3040-\\u309F",
+  IsKatakana: "\\u30A0-\\u30FF",
+  IsHangulSyllables: "\\uAC00-\\uD7AF",
 };
 
 /**
@@ -30,12 +30,12 @@ const SCRIPT_RANGES: Readonly<Record<string, string>> = {
 const translateRegex = (pattern: string, isGlobal = false): RegExp => {
   const isCaseless = /\(\?i\)/.test(pattern);
   let inClass = false;
-  let source = '';
+  let source = "";
 
   for (let at = 0; at < pattern.length; at += 1) {
-    const character = pattern[at] ?? '';
+    const character = pattern[at] ?? "";
 
-    if (character === '\\') {
+    if (character === "\\") {
       const block = /^\\[pP]\{(Is\w+)\}/.exec(pattern.slice(at))?.[1];
       const range = block === undefined ? undefined : SCRIPT_RANGES[block];
 
@@ -50,9 +50,9 @@ const translateRegex = (pattern: string, isGlobal = false): RegExp => {
       continue;
     }
 
-    if (character === '[' && !inClass) {
+    if (character === "[" && !inClass) {
       inClass = true;
-    } else if (character === ']' && inClass) {
+    } else if (character === "]" && inClass) {
       inClass = false;
     }
 
@@ -60,8 +60,8 @@ const translateRegex = (pattern: string, isGlobal = false): RegExp => {
   }
 
   return new RegExp(
-    source.replaceAll('(?i)', ''),
-    `${isCaseless ? 'i' : ''}${isGlobal ? 'g' : ''}`,
+    source.replaceAll("(?i)", ""),
+    `${isCaseless ? "i" : ""}${isGlobal ? "g" : ""}`,
   );
 };
 

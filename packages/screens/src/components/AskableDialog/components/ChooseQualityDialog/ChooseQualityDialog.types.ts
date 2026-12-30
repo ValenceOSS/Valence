@@ -1,4 +1,4 @@
-import type { ProfileChoice } from '@ValenceContracts/schemas/QualityProfile';
+import type { ProfileChoice } from "@ValenceContracts/schemas/QualityProfile";
 
 type ChooseQualityDialogProps = {
   title: string;

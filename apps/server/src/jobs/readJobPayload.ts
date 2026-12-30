@@ -1,4 +1,4 @@
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 /**
  * Reads what a job was enqueued with as something a handler can look fields up on. A scheduled job
@@ -9,6 +9,6 @@ import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
  * @returns The payload, empty where the job carried none.
  */
 const readJobPayload = (data: JsonValue): { [key: string]: JsonValue } =>
-  data === null || typeof data !== 'object' || Array.isArray(data) ? {} : data;
+  data === null || typeof data !== "object" || Array.isArray(data) ? {} : data;
 
 export { readJobPayload };

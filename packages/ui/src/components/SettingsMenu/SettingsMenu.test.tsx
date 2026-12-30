@@ -1,28 +1,28 @@
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SettingsMenu } from './SettingsMenu';
-import type { SettingsRow } from './SettingsMenu.types';
-import type * as MotionReact from 'motion/react';
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { SettingsMenu } from "./SettingsMenu";
+import type { SettingsRow } from "./SettingsMenu.types";
+import type * as MotionReact from "motion/react";
 
 const motion = vi.hoisted(() => ({ isReduced: false }));
 
-vi.mock('motion/react', async () => ({
-  ...(await vi.importActual<typeof MotionReact>('motion/react')),
+vi.mock("motion/react", async () => ({
+  ...(await vi.importActual<typeof MotionReact>("motion/react")),
   useReducedMotion: () => motion.isReduced,
   useReducedMotionConfig: () => motion.isReduced,
 }));
 
 const SPEED: SettingsRow = {
-  kind: 'choice',
-  id: 'speed',
-  label: 'Playback speed',
+  kind: "choice",
+  id: "speed",
+  label: "Playback speed",
   icon: <span aria-hidden>·</span>,
-  selectedId: '1',
+  selectedId: "1",
   onSelect: vi.fn(),
   choices: [
-    { id: '0.5', label: '0.5x' },
-    { id: '1', label: 'Normal' },
+    { id: "0.5", label: "0.5x" },
+    { id: "1", label: "Normal" },
   ],
 };
 
@@ -30,15 +30,15 @@ const draw = (rows: SettingsRow[] = [SPEED], props: { onOpenChange?: () => void 
   render(<SettingsMenu label="Settings" trigger={<span>gear</span>} rows={rows} {...props} />);
 
 const open = async (actor: ReturnType<typeof userEvent.setup>) => {
-  await actor.click(screen.getByRole('button', { name: 'Settings' }));
+  await actor.click(screen.getByRole("button", { name: "Settings" }));
 };
 
 afterEach(() => {
   motion.isReduced = false;
 });
 
-describe('SettingsMenu', () => {
-  it('takes film glass over video, so neither theme decides how it reads', async () => {
+describe("SettingsMenu", () => {
+  it("takes film glass over video, so neither theme decides how it reads", async () => {
     const actor = userEvent.setup();
 
     render(
@@ -46,9 +46,9 @@ describe('SettingsMenu', () => {
     );
     await open(actor);
 
-    const menu = await screen.findByRole('dialog', { name: 'Settings' });
+    const menu = await screen.findByRole("dialog", { name: "Settings" });
 
-    expect(menu.className).toContain('valence-glass--film');
+    expect(menu.className).toContain("valence-glass--film");
   });
 
   it("takes the page's glass when it is not over anything", async () => {
@@ -57,79 +57,79 @@ describe('SettingsMenu', () => {
     draw();
     await open(actor);
 
-    const menu = await screen.findByRole('dialog', { name: 'Settings' });
+    const menu = await screen.findByRole("dialog", { name: "Settings" });
 
-    expect(menu.className).not.toContain('valence-glass--film');
+    expect(menu.className).not.toContain("valence-glass--film");
   });
 
-  it('keeps everything behind one control', () => {
+  it("keeps everything behind one control", () => {
     draw();
 
-    expect(screen.getByRole('button', { name: 'Settings' })).toBeInTheDocument();
-    expect(screen.queryByText('Playback speed')).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Settings" })).toBeInTheDocument();
+    expect(screen.queryByText("Playback speed")).not.toBeInTheDocument();
   });
 
-  it('says what each thing is set to without being opened item by item', async () => {
+  it("says what each thing is set to without being opened item by item", async () => {
     const actor = userEvent.setup();
 
     draw();
     await open(actor);
 
     expect(
-      await screen.findByRole('button', { name: /Playback speed.*Normal/ }),
+      await screen.findByRole("button", { name: /Playback speed.*Normal/ }),
     ).toBeInTheDocument();
   });
 
-  it('opens a list in place rather than beside itself', async () => {
+  it("opens a list in place rather than beside itself", async () => {
     const actor = userEvent.setup();
 
     draw();
     await open(actor);
-    await actor.click(await screen.findByRole('button', { name: /Playback speed/ }));
+    await actor.click(await screen.findByRole("button", { name: /Playback speed/ }));
 
-    expect(await screen.findByRole('menuitemradio', { name: '0.5x' })).toBeInTheDocument();
+    expect(await screen.findByRole("menuitemradio", { name: "0.5x" })).toBeInTheDocument();
     expect(
-      screen.queryByRole('button', { name: /Playback speed.*Normal/ }),
+      screen.queryByRole("button", { name: /Playback speed.*Normal/ }),
     ).not.toBeInTheDocument();
   });
 
-  it('moves the keyboard into the list it opens', async () => {
+  it("moves the keyboard into the list it opens", async () => {
     const actor = userEvent.setup();
 
     draw();
     await open(actor);
-    await actor.click(await screen.findByRole('button', { name: /Playback speed/ }));
+    await actor.click(await screen.findByRole("button", { name: /Playback speed/ }));
 
     await waitFor(() => {
-      expect(document.activeElement?.closest('[data-menu-page]')).not.toBeNull();
+      expect(document.activeElement?.closest("[data-menu-page]")).not.toBeNull();
     });
     expect(document.activeElement).not.toBe(document.body);
   });
 
-  it('marks what is already chosen', async () => {
+  it("marks what is already chosen", async () => {
     const actor = userEvent.setup();
 
     draw();
     await open(actor);
-    await actor.click(await screen.findByRole('button', { name: /Playback speed/ }));
+    await actor.click(await screen.findByRole("button", { name: /Playback speed/ }));
 
-    expect(await screen.findByRole('menuitemradio', { name: 'Normal' })).toBeChecked();
+    expect(await screen.findByRole("menuitemradio", { name: "Normal" })).toBeChecked();
   });
 
-  it('reports a choice and comes back to the panel', async () => {
+  it("reports a choice and comes back to the panel", async () => {
     const onSelect = vi.fn();
     const actor = userEvent.setup();
 
     draw([{ ...SPEED, onSelect }]);
     await open(actor);
-    await actor.click(await screen.findByRole('button', { name: /Playback speed/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: '0.5x' }));
+    await actor.click(await screen.findByRole("button", { name: /Playback speed/ }));
+    await actor.click(await screen.findByRole("menuitemradio", { name: "0.5x" }));
 
-    expect(onSelect).toHaveBeenCalledWith('0.5');
-    expect(await screen.findByRole('button', { name: /Playback speed/ })).toBeInTheDocument();
+    expect(onSelect).toHaveBeenCalledWith("0.5");
+    expect(await screen.findByRole("button", { name: /Playback speed/ })).toBeInTheDocument();
   });
 
-  it('shows a choice that cannot be taken, and does not report it when pressed', async () => {
+  it("shows a choice that cannot be taken, and does not report it when pressed", async () => {
     const onSelect = vi.fn();
     const actor = userEvent.setup();
 
@@ -137,13 +137,13 @@ describe('SettingsMenu', () => {
       {
         ...SPEED,
         onSelect,
-        choices: [...SPEED.choices, { id: '4', label: '4x', isDisabled: true }],
+        choices: [...SPEED.choices, { id: "4", label: "4x", isDisabled: true }],
       },
     ]);
     await open(actor);
-    await actor.click(await screen.findByRole('button', { name: /Playback speed/ }));
+    await actor.click(await screen.findByRole("button", { name: /Playback speed/ }));
 
-    const disabled = await screen.findByRole('menuitemradio', { name: '4x' });
+    const disabled = await screen.findByRole("menuitemradio", { name: "4x" });
 
     expect(disabled).toBeDisabled();
 
@@ -152,7 +152,7 @@ describe('SettingsMenu', () => {
     expect(onSelect).not.toHaveBeenCalled();
   });
 
-  it('shows a locked choice with a lock, and does not report it when pressed', async () => {
+  it("shows a locked choice with a lock, and does not report it when pressed", async () => {
     const onSelect = vi.fn();
     const actor = userEvent.setup();
 
@@ -160,64 +160,64 @@ describe('SettingsMenu', () => {
       {
         ...SPEED,
         onSelect,
-        choices: [...SPEED.choices, { id: '4', label: '4x', isLocked: true }],
+        choices: [...SPEED.choices, { id: "4", label: "4x", isLocked: true }],
       },
     ]);
     await open(actor);
-    await actor.click(await screen.findByRole('button', { name: /Playback speed/ }));
+    await actor.click(await screen.findByRole("button", { name: /Playback speed/ }));
 
-    const locked = await screen.findByRole('menuitemradio', { name: '4x' });
+    const locked = await screen.findByRole("menuitemradio", { name: "4x" });
 
     expect(locked).toBeDisabled();
-    expect(locked.querySelector('svg')).not.toBeNull();
-    expect(screen.getByRole('menuitemradio', { name: 'Normal' }).querySelector('svg')).toBeNull();
+    expect(locked.querySelector("svg")).not.toBeNull();
+    expect(screen.getByRole("menuitemradio", { name: "Normal" }).querySelector("svg")).toBeNull();
 
     await actor.click(locked);
 
     expect(onSelect).not.toHaveBeenCalled();
   });
 
-  it('offers the way back as the heading, rather than as a second thing to find', async () => {
+  it("offers the way back as the heading, rather than as a second thing to find", async () => {
     const actor = userEvent.setup();
 
     draw();
     await open(actor);
-    await actor.click(await screen.findByRole('button', { name: /Playback speed/ }));
-    await actor.click(await screen.findByRole('button', { name: 'Playback speed' }));
+    await actor.click(await screen.findByRole("button", { name: /Playback speed/ }));
+    await actor.click(await screen.findByRole("button", { name: "Playback speed" }));
 
     expect(
-      await screen.findByRole('button', { name: /Playback speed.*Normal/ }),
+      await screen.findByRole("button", { name: /Playback speed.*Normal/ }),
     ).toBeInTheDocument();
   });
 
-  it('draws a switch for something that is on or off', async () => {
+  it("draws a switch for something that is on or off", async () => {
     const onToggle = vi.fn();
     const actor = userEvent.setup();
 
     draw([
       {
-        kind: 'toggle',
-        id: 'stats',
-        label: 'Stats for nerds',
+        kind: "toggle",
+        id: "stats",
+        label: "Stats for nerds",
         icon: <span aria-hidden>·</span>,
         isOn: true,
         onToggle,
       },
     ]);
     await open(actor);
-    await actor.click(await screen.findByRole('switch', { name: /Stats for nerds/ }));
+    await actor.click(await screen.findByRole("switch", { name: /Stats for nerds/ }));
 
     expect(onToggle).toHaveBeenCalledOnce();
   });
 
-  it('says which way a switch is set', async () => {
+  it("says which way a switch is set", async () => {
     const actor = userEvent.setup();
 
     draw([
       {
-        kind: 'toggle',
-        id: 'stats',
-        label: 'Stats for nerds',
+        kind: "toggle",
+        id: "stats",
+        label: "Stats for nerds",
         icon: <span aria-hidden>·</span>,
         isOn: true,
         onToggle: vi.fn(),
@@ -225,66 +225,66 @@ describe('SettingsMenu', () => {
     ]);
     await open(actor);
 
-    expect(await screen.findByRole('switch', { name: /Stats for nerds/ })).toBeChecked();
+    expect(await screen.findByRole("switch", { name: /Stats for nerds/ })).toBeChecked();
   });
 
-  it('does something at once for a row that does something', async () => {
+  it("does something at once for a row that does something", async () => {
     const onSelect = vi.fn();
     const actor = userEvent.setup();
 
     draw([
       {
-        kind: 'action',
-        id: 'reset',
-        label: 'Reset',
+        kind: "action",
+        id: "reset",
+        label: "Reset",
         icon: <span aria-hidden>·</span>,
         onSelect,
       },
     ]);
     await open(actor);
-    await actor.click(await screen.findByRole('button', { name: /Reset/ }));
+    await actor.click(await screen.findByRole("button", { name: /Reset/ }));
 
     expect(onSelect).toHaveBeenCalledOnce();
   });
 
-  it('holds a control of its own for what is adjusted by feel', async () => {
+  it("holds a control of its own for what is adjusted by feel", async () => {
     const actor = userEvent.setup();
 
     draw([
       {
-        kind: 'custom',
-        id: 'timing',
-        label: 'Subtitle timing',
+        kind: "custom",
+        id: "timing",
+        label: "Subtitle timing",
         icon: <span aria-hidden>·</span>,
-        detail: 'In sync',
+        detail: "In sync",
         control: <button type="button">Later</button>,
       },
     ]);
     await open(actor);
 
-    expect(await screen.findByRole('button', { name: 'Later' })).toBeInTheDocument();
-    expect(screen.getByText('In sync')).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Later" })).toBeInTheDocument();
+    expect(screen.getByText("In sync")).toBeInTheDocument();
   });
 
-  it('gives a page of its own to something too big for a list', async () => {
+  it("gives a page of its own to something too big for a list", async () => {
     const actor = userEvent.setup();
 
     draw([
       {
-        kind: 'panel',
-        id: 'captions',
-        label: 'Caption settings',
+        kind: "panel",
+        id: "captions",
+        label: "Caption settings",
         icon: <span aria-hidden>·</span>,
         content: <p>A dozen controls</p>,
       },
     ]);
     await open(actor);
-    await actor.click(await screen.findByRole('button', { name: /Caption settings/ }));
+    await actor.click(await screen.findByRole("button", { name: /Caption settings/ }));
 
-    expect(await screen.findByText('A dozen controls')).toBeInTheDocument();
+    expect(await screen.findByText("A dozen controls")).toBeInTheDocument();
   });
 
-  it('says when it opens, so a bar underneath can stay up', async () => {
+  it("says when it opens, so a bar underneath can stay up", async () => {
     const onOpenChange = vi.fn();
     const actor = userEvent.setup();
 
@@ -294,20 +294,20 @@ describe('SettingsMenu', () => {
     expect(onOpenChange.mock.calls.at(-1)?.[0]).toBe(true);
   });
 
-  it('opens nothing while it is disabled', async () => {
+  it("opens nothing while it is disabled", async () => {
     const actor = userEvent.setup();
 
     render(<SettingsMenu label="Settings" trigger={<span>gear</span>} rows={[SPEED]} isDisabled />);
     await open(actor);
 
-    expect(screen.queryByText('Playback speed')).not.toBeInTheDocument();
+    expect(screen.queryByText("Playback speed")).not.toBeInTheDocument();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(SettingsMenu.displayName).toBe('SettingsMenu');
+  it("sets a display name so devtools can identify it", () => {
+    expect(SettingsMenu.displayName).toBe("SettingsMenu");
   });
 
-  it('opens without motion for somebody who asked for less', async () => {
+  it("opens without motion for somebody who asked for less", async () => {
     motion.isReduced = true;
 
     const user = userEvent.setup();
@@ -316,6 +316,6 @@ describe('SettingsMenu', () => {
 
     await open(user);
 
-    expect(await screen.findByRole('button', { name: /Playback speed/ })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /Playback speed/ })).toBeInTheDocument();
   });
 });

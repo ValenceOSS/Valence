@@ -1,6 +1,6 @@
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { useRunningPosition } from '@ValenceScreens/admin/useRunningPosition';
-import type { SessionProgressProps } from './SessionProgress.types';
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { useRunningPosition } from "@ValenceScreens/admin/useRunningPosition";
+import type { SessionProgressProps } from "./SessionProgress.types";
 
 /**
  * How far through what it plays a session is, against how long that runs, moving on while it plays.
@@ -21,6 +21,6 @@ const SessionProgress = ({ session }: SessionProgressProps) => {
   );
 };
 
-SessionProgress.displayName = 'SessionProgress';
+SessionProgress.displayName = "SessionProgress";
 
 export { SessionProgress };

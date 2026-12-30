@@ -1,4 +1,4 @@
-import type { CurlLeaf, CurlPoint } from '@ValenceCore/functions/pageCurl.types';
+import type { CurlLeaf, CurlPoint } from "@ValenceCore/functions/pageCurl.types";
 
 /**
  * Which corner of a page lifts when it is taken hold of: the one on its free edge, away from the
@@ -10,7 +10,7 @@ import type { CurlLeaf, CurlPoint } from '@ValenceCore/functions/pageCurl.types'
  * @returns The corner that lifts.
  */
 const curlCornerOf = (leaf: CurlLeaf, heldAt: number): CurlPoint => ({
-  x: leaf.spine === 'left' ? leaf.x + leaf.width : leaf.x,
+  x: leaf.spine === "left" ? leaf.x + leaf.width : leaf.x,
   y: heldAt < leaf.y + leaf.height / 2 ? leaf.y : leaf.y + leaf.height,
 });
 

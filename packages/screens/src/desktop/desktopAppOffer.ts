@@ -1,13 +1,13 @@
-import { desktopSystemOf } from '@ValenceClient/platform/desktopSystemOf';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { isTheDesktopClient } from '@ValenceScreens/desktop/theDesktopShell';
-import { t } from '@ValenceI18n/t';
-import type { DesktopSystem } from '@ValenceClient/platform/desktopSystemOf';
+import { desktopSystemOf } from "@ValenceClient/platform/desktopSystemOf";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { isTheDesktopClient } from "@ValenceScreens/desktop/theDesktopShell";
+import { t } from "@ValenceI18n/t";
+import type { DesktopSystem } from "@ValenceClient/platform/desktopSystemOf";
 
 const SYSTEM_NAMES: Record<DesktopSystem, () => string> = {
-  mac: () => t('common.mac'),
-  windows: () => t('common.windows'),
-  linux: () => t('common.linux'),
+  mac: () => t("common.mac"),
+  windows: () => t("common.windows"),
+  linux: () => t("common.linux"),
 };
 
 /**
@@ -18,7 +18,7 @@ const SYSTEM_NAMES: Record<DesktopSystem, () => string> = {
  * @returns The computer's name as the offer says it, or nothing where there is nothing to offer.
  */
 const desktopAppOffer = (): string | null => {
-  if (platformInUse().thisClientKind() !== 'browser' || isTheDesktopClient()) {
+  if (platformInUse().thisClientKind() !== "browser" || isTheDesktopClient()) {
     return null;
   }
 

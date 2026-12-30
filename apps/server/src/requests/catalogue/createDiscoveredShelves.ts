@@ -1,9 +1,9 @@
-import { createAnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
-import { keepLastGood } from '@ValenceServer/sources/keepLastGood';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
-import { discoverShelves } from '@ValenceServer/requests/catalogue/discoverShelves';
-import type { ShelfSources } from '@ValenceServer/requests/catalogue/discoverShelves';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import { createAnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
+import { keepLastGood } from "@ValenceServer/sources/keepLastGood";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
+import { discoverShelves } from "@ValenceServer/requests/catalogue/discoverShelves";
+import type { ShelfSources } from "@ValenceServer/requests/catalogue/discoverShelves";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 type ShelvesAsked = { video: boolean; music: boolean; books: boolean };
 
@@ -13,11 +13,11 @@ type AnswerOf<Source extends keyof ShelfSources> = Awaited<ReturnType<ShelfSourc
 
 const KEPT_FOR_MS = 30 * 60 * 1000;
 
-const VIDEO: readonly MediaRequestKind[] = ['film', 'series'];
+const VIDEO: readonly MediaRequestKind[] = ["film", "series"];
 
-const MUSIC: readonly MediaRequestKind[] = ['album', 'artist'];
+const MUSIC: readonly MediaRequestKind[] = ["album", "artist"];
 
-const BOOKS: readonly MediaRequestKind[] = ['book', 'bookSeries'];
+const BOOKS: readonly MediaRequestKind[] = ["book", "bookSeries"];
 
 /**
  * The shelves the Discover page opens on, kept for half an hour and refreshed before they run out,
@@ -39,17 +39,17 @@ const BOOKS: readonly MediaRequestKind[] = ['book', 'bookSeries'];
  */
 const createDiscoveredShelves = (sources: ShelfSources) => {
   const kept = createAnswerKeeper<Discovered>(KEPT_FOR_MS);
-  const browsed = new Map<string, AnswerOf<'browse'>>();
-  const studios = new Map<string, AnswerOf<'studios'>>();
-  const charted = new Map<string, AnswerOf<'charts'>>();
-  const books = new Map<string, AnswerOf<'bookShelves'>>();
+  const browsed = new Map<string, AnswerOf<"browse">>();
+  const studios = new Map<string, AnswerOf<"studios">>();
+  const charted = new Map<string, AnswerOf<"charts">>();
+  const books = new Map<string, AnswerOf<"bookShelves">>();
 
   const steady: ShelfSources = {
     browse: (browsing) =>
       keepLastGood(browsed, JSON.stringify(browsing), () => sources.browse(browsing)),
-    studios: () => keepLastGood(studios, 'studios', () => sources.studios()),
+    studios: () => keepLastGood(studios, "studios", () => sources.studios()),
     charts: (genre) => keepLastGood(charted, String(genre ?? 0), () => sources.charts(genre)),
-    bookShelves: () => keepLastGood(books, 'books', () => sources.bookShelves()),
+    bookShelves: () => keepLastGood(books, "books", () => sources.bookShelves()),
   };
 
   const narrowed = (
@@ -62,7 +62,7 @@ const createDiscoveredShelves = (sources: ShelfSources) => {
   });
 
   const keyOf = (asked: ShelvesAsked) =>
-    [asked.video, asked.music, asked.books].map((one) => (one ? '1' : '0')).join('');
+    [asked.video, asked.music, asked.books].map((one) => (one ? "1" : "0")).join("");
 
   return {
     read: (may: { video: boolean; music: boolean }, kinds: ReadonlySet<MediaRequestKind>) => {

@@ -1,12 +1,12 @@
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import { t } from '@ValenceI18n/t';
-import { z } from 'zod';
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
+import { t } from "@ValenceI18n/t";
+import { z } from "zod";
 
 const ReachedSchema = z.object({ corrected: z.number(), jobId: z.string().nullable() });
 
 type TitleWorkAnswer =
-  | { kind: 'reached'; count: number; jobId: string | null }
-  | { kind: 'refused'; reason: string };
+  | { kind: "reached"; count: number; jobId: string | null }
+  | { kind: "refused"; reason: string };
 
 /**
  * Asks the server to do something to a whole title, such as refresh or unmatch it.
@@ -19,34 +19,34 @@ type TitleWorkAnswer =
 const sendTitleWork = async (
   path: string,
   body?: object,
-  method: 'POST' | 'PUT' = 'POST',
+  method: "POST" | "PUT" = "POST",
 ): Promise<TitleWorkAnswer> => {
   const response = await fetch(path, {
     method,
-    credentials: 'same-origin',
+    credentials: "same-origin",
     ...(body === undefined
       ? {}
-      : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
+      : { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
   }).catch(() => null);
 
   if (response === null) {
-    return { kind: 'refused', reason: t('common.theServerCouldNotBeReached') };
+    return { kind: "refused", reason: t("common.theServerCouldNotBeReached") };
   }
 
   const answer = await response.json().catch(() => null);
   const reached = ReachedSchema.safeParse(answer);
 
   if (response.ok && reached.success) {
-    return { kind: 'reached', count: reached.data.corrected, jobId: reached.data.jobId };
+    return { kind: "reached", count: reached.data.corrected, jobId: reached.data.jobId };
   }
 
   const refused = RefusalSchema.safeParse(answer);
 
   return {
-    kind: 'refused',
+    kind: "refused",
     reason: refused.success
       ? refused.data.error
-      : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
+      : t("common.theServerAnsweredStatus", { status: response.status.toString() }),
   };
 };
 

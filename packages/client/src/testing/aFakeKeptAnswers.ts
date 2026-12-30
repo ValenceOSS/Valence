@@ -1,4 +1,4 @@
-import type { KeptAnswers } from '@ValenceClient/platform/Platform.types';
+import type { KeptAnswers } from "@ValenceClient/platform/Platform.types";
 
 type FakeKeptAnswers = {
   kept: KeptAnswers;

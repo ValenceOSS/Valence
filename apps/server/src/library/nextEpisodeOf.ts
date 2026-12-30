@@ -1,4 +1,4 @@
-import type { SeriesShape } from '@ValenceServer/library/MetadataProvider';
+import type { SeriesShape } from "@ValenceServer/library/MetadataProvider";
 
 type NextEpisode = {
   seasonNumber: number;
@@ -18,7 +18,7 @@ type NextEpisode = {
  * @param today - Today, as a calendar date.
  * @returns The next episode to air, or nothing where none is dated from today on.
  */
-const nextEpisodeOf = (seasons: SeriesShape['seasons'], today: string): NextEpisode | null => {
+const nextEpisodeOf = (seasons: SeriesShape["seasons"], today: string): NextEpisode | null => {
   const coming = seasons
     .filter((season) => season.seasonNumber > 0)
     .flatMap((season) =>

@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { BrowseOrderSchema } from '@ValenceClient/library/BrowseOrder';
-import type { BrowseOrder } from '@ValenceClient/library/BrowseOrder';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { BrowseOrderSchema } from "@ValenceClient/library/BrowseOrder";
+import type { BrowseOrder } from "@ValenceClient/library/BrowseOrder";
 
 const ArrangementSchema = z.object({
-  order: BrowseOrderSchema.catch('added'),
+  order: BrowseOrderSchema.catch("added"),
   isHidingWatched: z.boolean().catch(false),
 });
 
@@ -12,9 +12,9 @@ type Arrangement = { order: BrowseOrder; isHidingWatched: boolean };
 
 const StoredSchema = z.record(z.string(), ArrangementSchema).catch({});
 
-const STORAGE_KEY = 'valence.browseArrangement';
+const STORAGE_KEY = "valence.browseArrangement";
 
-const DEFAULT_ARRANGEMENT: Arrangement = { order: 'added', isHidingWatched: false };
+const DEFAULT_ARRANGEMENT: Arrangement = { order: "added", isHidingWatched: false };
 
 /**
  * Reads every page's arrangement this device remembers, or none where what it holds cannot be read.
@@ -23,7 +23,7 @@ const DEFAULT_ARRANGEMENT: Arrangement = { order: 'added', isHidingWatched: fals
  */
 const readEveryArrangement = (): Record<string, Arrangement> => {
   try {
-    return StoredSchema.parse(JSON.parse(platformInUse().store.read(STORAGE_KEY) ?? '{}'));
+    return StoredSchema.parse(JSON.parse(platformInUse().store.read(STORAGE_KEY) ?? "{}"));
   } catch {
     return {};
   }

@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import { fetchListeningProgress, saveListeningProgress } from '@ValenceClient/books/fetchListening';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type { ListeningPlace } from '@ValenceClient/books/createAudiobookPlayer';
+import { z } from "zod";
+import { fetchListeningProgress, saveListeningProgress } from "@ValenceClient/books/fetchListening";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import type { ListeningPlace } from "@ValenceClient/books/createAudiobookPlayer";
 
-const STORAGE_KEY = 'valence.offline.listened';
+const STORAGE_KEY = "valence.offline.listened";
 
 const ListenedOfflineSchema = z.object({
   bookId: z.string(),
@@ -27,7 +27,7 @@ type ListenedOffline = z.infer<typeof ListenedOfflineSchema>;
 const everythingListenedOffline = (): ListenedOffline[] => {
   try {
     return ListenedOfflineListSchema.parse(
-      JSON.parse(platformInUse().store.read(STORAGE_KEY) ?? '[]'),
+      JSON.parse(platformInUse().store.read(STORAGE_KEY) ?? "[]"),
     );
   } catch {
     return [];
@@ -145,11 +145,11 @@ const sendListenedOffline = async (profileId: string | null): Promise<number> =>
       const known = await fetchListeningProgress(entry.bookId).catch(() => undefined);
 
       if (known === undefined) {
-        return 'unsettled';
+        return "unsettled";
       }
 
       if (known !== null && Date.parse(known.updatedAt) >= entry.atMs) {
-        return 'stale';
+        return "stale";
       }
 
       const isHeard = await saveListeningProgress(entry.bookId, {
@@ -158,10 +158,10 @@ const sendListenedOffline = async (profileId: string | null): Promise<number> =>
         isFinished: entry.isFinished,
       });
 
-      return isHeard ? 'told' : 'unsettled';
+      return isHeard ? "told" : "unsettled";
     }),
   );
-  const settled = here.filter((_, at) => outcomes[at] !== 'unsettled');
+  const settled = here.filter((_, at) => outcomes[at] !== "unsettled");
 
   keep(
     everythingListenedOffline().filter(
@@ -176,7 +176,7 @@ const sendListenedOffline = async (profileId: string | null): Promise<number> =>
     ),
   );
 
-  return outcomes.filter((outcome) => outcome === 'told').length;
+  return outcomes.filter((outcome) => outcome === "told").length;
 };
 
 export { forgetListenedOffline, listenedOffline, rememberListenedOffline, sendListenedOffline };

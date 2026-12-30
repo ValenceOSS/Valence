@@ -1,5 +1,5 @@
-import type { DeviceOwner } from '@ValenceServer/devices/createDeviceRegistry';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import type { DeviceOwner } from "@ValenceServer/devices/createDeviceRegistry";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**
  * Whose devices somebody may see and control: their account, and the profile where one has been
@@ -9,6 +9,6 @@ import type { Viewer } from '@ValenceServer/visibility/Viewer';
  * @returns The owner, or nothing where nobody is signed in.
  */
 const deviceOwnerOf = (viewer: Viewer | null): DeviceOwner | null =>
-  viewer?.kind === 'account' ? { accountId: viewer.accountId, profileId: viewer.profileId } : null;
+  viewer?.kind === "account" ? { accountId: viewer.accountId, profileId: viewer.profileId } : null;
 
 export { deviceOwnerOf };

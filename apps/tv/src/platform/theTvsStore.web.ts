@@ -1,5 +1,5 @@
-import { theBrowsersStore } from '@ValenceClient/platform/theBrowsersStore';
-import type { theTvsStore as onTheTelevision } from '@ValenceTv/platform/theTvsStore';
+import { theBrowsersStore } from "@ValenceClient/platform/theBrowsersStore";
+import type { theTvsStore as onTheTelevision } from "@ValenceTv/platform/theTvsStore";
 
 /**
  * Where a television's browser keeps what belongs to it rather than to an account: the browser's

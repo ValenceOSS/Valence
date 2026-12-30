@@ -7,6 +7,6 @@ const NODE_IMAGE = /^FROM\s+(?:--platform=\S+\s+)?node:(?<version>[^\s-]+)/gmu;
  * @returns The version each `FROM node:` line names, in order.
  */
 const nodeImageVersions = (dockerfile: string): string[] =>
-  [...dockerfile.matchAll(NODE_IMAGE)].flatMap((found) => found.groups?.['version'] ?? []);
+  [...dockerfile.matchAll(NODE_IMAGE)].flatMap((found) => found.groups?.["version"] ?? []);
 
 export { nodeImageVersions };

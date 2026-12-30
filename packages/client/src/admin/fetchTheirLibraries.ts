@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { TheirLibrariesSchema } from '@ValenceContracts/schemas/LinkSharing';
-import type { TheirLibraries } from '@ValenceContracts/schemas/LinkSharing';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { TheirLibrariesSchema } from "@ValenceContracts/schemas/LinkSharing";
+import type { TheirLibraries } from "@ValenceContracts/schemas/LinkSharing";
 
 /**
  * Asks a linked server, through this one, what it shares with this server.

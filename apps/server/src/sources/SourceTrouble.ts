@@ -1,10 +1,10 @@
 type TroubleReason =
-  | 'rateLimited'
-  | 'keyMissing'
-  | 'keyRefused'
-  | 'refused'
-  | 'faulty'
-  | 'unreachable';
+  | "rateLimited"
+  | "keyMissing"
+  | "keyRefused"
+  | "refused"
+  | "faulty"
+  | "unreachable";
 
 type SourceTrouble = { source: string; reason: TroubleReason };
 

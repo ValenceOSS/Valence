@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { announcementQueries } from '@ValenceClient/query/announcementQueries';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { announcementQueries } from "@ValenceClient/query/announcementQueries";
 import {
   dismissAnnouncement,
   readDismissedAnnouncement,
-} from '@ValenceClient/announcements/dismissedAnnouncement';
-import type { Announcement } from '@ValenceContracts/schemas/Announcement';
+} from "@ValenceClient/announcements/dismissedAnnouncement";
+import type { Announcement } from "@ValenceContracts/schemas/Announcement";
 
 /**
  * The announcement to show over whatever is on screen, and a way to put it away: once put away it

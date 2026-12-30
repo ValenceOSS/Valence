@@ -1,7 +1,7 @@
-import { withAndroidManifest } from 'expo/config-plugins.js';
-import type { ConfigPlugin } from 'expo/config-plugins.js';
+import { withAndroidManifest } from "expo/config-plugins.js";
+import type { ConfigPlugin } from "expo/config-plugins.js";
 
-const WIFI = 'android.hardware.wifi';
+const WIFI = "android.hardware.wifi";
 
 /**
  * Says the television app can do without Wi-Fi, so the stores still offer it to a box plugged into
@@ -16,13 +16,13 @@ const WIFI = 'android.hardware.wifi';
 const withoutRequiringWifi: ConfigPlugin = (config) =>
   withAndroidManifest(config, (asked) => {
     const manifest = asked.modResults.manifest;
-    const features = (manifest['uses-feature'] ?? []).filter(
-      (feature) => feature.$['android:name'] !== WIFI,
+    const features = (manifest["uses-feature"] ?? []).filter(
+      (feature) => feature.$["android:name"] !== WIFI,
     );
 
-    manifest['uses-feature'] = [
+    manifest["uses-feature"] = [
       ...features,
-      { $: { 'android:name': WIFI, 'android:required': 'false' } },
+      { $: { "android:name": WIFI, "android:required": "false" } },
     ];
 
     return asked;

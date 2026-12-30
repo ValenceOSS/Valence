@@ -1,5 +1,5 @@
-import { randomBytes } from 'node:crypto';
-import type { TrailerParts } from './TrailerParts';
+import { randomBytes } from "node:crypto";
+import type { TrailerParts } from "./TrailerParts";
 
 const KEPT_FOR = 6 * 60 * 60 * 1000;
 
@@ -30,7 +30,7 @@ const createTrailerParts = (now: () => number = Date.now): TrailerParts => {
         }
       }
 
-      const token = randomBytes(18).toString('base64url');
+      const token = randomBytes(18).toString("base64url");
 
       opened.set(token, { urls: [], numbered: new Map(), until: now() + KEPT_FOR });
 
@@ -44,7 +44,7 @@ const createTrailerParts = (now: () => number = Date.now): TrailerParts => {
         held.numbered.set(url, number);
       }
 
-      return `/api/requests/trailers/${token}/${String(number ?? 0)}${isPlaylist ? '.m3u8' : ''}`;
+      return `/api/requests/trailers/${token}/${String(number ?? 0)}${isPlaylist ? ".m3u8" : ""}`;
     },
     urlOf: (token, part) => {
       const held = opened.get(token);

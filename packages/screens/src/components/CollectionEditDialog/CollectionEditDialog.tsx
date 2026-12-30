@@ -1,25 +1,25 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { createCollection, updateCollection } from '@ValenceClient/collections/fetchCollections';
-import { collectionQueries } from '@ValenceClient/query/collectionQueries';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { draftOfTitleRules } from '@ValenceClient/smart/draftOfTitleRules';
-import { titleRulesOf } from '@ValenceClient/smart/titleRulesOf';
-import { SmartRulesEditor } from '@ValenceScreens/components/SmartRulesEditor/SmartRulesEditor';
-import type { CollectionEditDialogProps } from './CollectionEditDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { createCollection, updateCollection } from "@ValenceClient/collections/fetchCollections";
+import { collectionQueries } from "@ValenceClient/query/collectionQueries";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { draftOfTitleRules } from "@ValenceClient/smart/draftOfTitleRules";
+import { titleRulesOf } from "@ValenceClient/smart/titleRulesOf";
+import { SmartRulesEditor } from "@ValenceScreens/components/SmartRulesEditor/SmartRulesEditor";
+import type { CollectionEditDialogProps } from "./CollectionEditDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Makes a collection, or changes one: its name, what it gathers, and whether the order it is in
@@ -50,9 +50,9 @@ const CollectionEditDialog = ({
 }: CollectionEditDialogProps) => {
   const cache = useQueryClient();
   const { may } = useWhatIMayDo();
-  const mayManage = may('library.edit');
-  const [name, setName] = useState(collection?.name ?? '');
-  const [description, setDescription] = useState(collection?.description ?? '');
+  const mayManage = may("library.edit");
+  const [name, setName] = useState(collection?.name ?? "");
+  const [description, setDescription] = useState(collection?.description ?? "");
   const [isOrdered, setIsOrdered] = useState(collection?.isOrdered ?? false);
   const [rules, setRules] = useState(() =>
     draftOfTitleRules(collection?.rules ?? startsWithRules ?? null),
@@ -69,11 +69,11 @@ const CollectionEditDialog = ({
   const hasRulesItReads = collection === undefined || collection.rules !== null;
   const title = isSmart
     ? isNew
-      ? t('common.newSmartCollection')
-      : t('common.editSmartCollection')
+      ? t("common.newSmartCollection")
+      : t("common.editSmartCollection")
     : isNew
-      ? t('common.newCollection')
-      : t('screens.collectionEditDialog.editCollection');
+      ? t("common.newCollection")
+      : t("screens.collectionEditDialog.editCollection");
 
   const [wasOpen, setWasOpen] = useState(isOpen);
 
@@ -81,8 +81,8 @@ const CollectionEditDialog = ({
     setWasOpen(isOpen);
 
     if (isOpen) {
-      setName(collection?.name ?? '');
-      setDescription(collection?.description ?? '');
+      setName(collection?.name ?? "");
+      setDescription(collection?.description ?? "");
       setIsOrdered(collection?.isOrdered ?? false);
       setRules(draftOfTitleRules(collection?.rules ?? startsWithRules ?? null));
       setIsForEveryone(false);
@@ -95,10 +95,10 @@ const CollectionEditDialog = ({
 
   const save = async () => {
     const trimmed = name.trim();
-    const described = description.trim() === '' ? null : description.trim();
+    const described = description.trim() === "" ? null : description.trim();
 
-    if (trimmed === '') {
-      setProblem(t('screens.collectionEditDialog.aCollectionNeedsAName'));
+    if (trimmed === "") {
+      setProblem(t("screens.collectionEditDialog.aCollectionNeedsAName"));
 
       return;
     }
@@ -141,8 +141,8 @@ const CollectionEditDialog = ({
     if (saved === null) {
       setProblem(
         isNew
-          ? t('screens.collectionEditDialog.thatCollectionCouldNotBeMade')
-          : t('common.thatCouldNotBeSaved'),
+          ? t("screens.collectionEditDialog.thatCollectionCouldNotBeMade")
+          : t("common.thatCouldNotBeSaved"),
       );
 
       return;
@@ -157,11 +157,11 @@ const CollectionEditDialog = ({
     <>
       {isNew && letsChooseSmart ? (
         <ListRow
-          title={t('common.smartCollection')}
-          description={t('common.fillsItselfFromItsRules')}
+          title={t("common.smartCollection")}
+          description={t("common.fillsItselfFromItsRules")}
         >
           <Switch
-            label={t('common.smartCollection')}
+            label={t("common.smartCollection")}
             hideLabel
             checked={isSmartChosen}
             onCheckedChange={setIsSmartChosen}
@@ -170,25 +170,25 @@ const CollectionEditDialog = ({
       ) : null}
 
       {isSmart && isNew && mayManage ? (
-        <ListRow title={t('screens.smartRules.whoSeesIt')}>
+        <ListRow title={t("screens.smartRules.whoSeesIt")}>
           <ToggleGroup
-            label={t('screens.smartRules.whoSeesIt')}
+            label={t("screens.smartRules.whoSeesIt")}
             size="sm"
-            value={isForEveryone ? 'everyone' : 'me'}
+            value={isForEveryone ? "everyone" : "me"}
             onValueChange={(next) => {
-              setIsForEveryone(next === 'everyone');
+              setIsForEveryone(next === "everyone");
             }}
           >
-            <Toggle value="me">{t('screens.smartRules.justMe')}</Toggle>
-            <Toggle value="everyone">{t('common.everyone')}</Toggle>
+            <Toggle value="me">{t("screens.smartRules.justMe")}</Toggle>
+            <Toggle value="everyone">{t("common.everyone")}</Toggle>
           </ToggleGroup>
         </ListRow>
       ) : null}
 
       {isMine ? (
-        <ListRow title={t('screens.smartRules.shareItWithEveryone')}>
+        <ListRow title={t("screens.smartRules.shareItWithEveryone")}>
           <Switch
-            label={t('screens.smartRules.shareItWithEveryone')}
+            label={t("screens.smartRules.shareItWithEveryone")}
             hideLabel
             checked={isShared}
             onCheckedChange={setIsShared}
@@ -215,7 +215,7 @@ const CollectionEditDialog = ({
 
       <DialogContent>
         <div className="flex flex-col gap-5">
-          <Field label={t('common.name')} {...(problem === null ? {} : { error: problem })}>
+          <Field label={t("common.name")} {...(problem === null ? {} : { error: problem })}>
             <Input
               value={name}
               onValueChange={(next) => {
@@ -225,10 +225,10 @@ const CollectionEditDialog = ({
             />
           </Field>
 
-          <Field label={t('common.description')}>
+          <Field label={t("common.description")}>
             <Input
               value={description}
-              placeholder={t('screens.collectionEditDialog.whatTheseHaveInCommon')}
+              placeholder={t("screens.collectionEditDialog.whatTheseHaveInCommon")}
               onValueChange={setDescription}
             />
           </Field>
@@ -237,7 +237,7 @@ const CollectionEditDialog = ({
             <>
               <List>{settings}</List>
               <p className="text-[0.8125rem] text-muted">
-                {t('common.theseRulesComeFromANewerValence')}
+                {t("common.theseRulesComeFromANewerValence")}
               </p>
             </>
           ) : isSmart ? (
@@ -248,11 +248,11 @@ const CollectionEditDialog = ({
             <List>
               {settings}
               <ListRow
-                title={t('common.theOrderMatters')}
-                description={t('screens.collectionEditDialog.forASagaWatchedInOrder')}
+                title={t("common.theOrderMatters")}
+                description={t("screens.collectionEditDialog.forASagaWatchedInOrder")}
               >
                 <Switch
-                  label={t('common.theOrderMatters')}
+                  label={t("common.theOrderMatters")}
                   hideLabel
                   checked={isOrdered}
                   onCheckedChange={setIsOrdered}
@@ -264,9 +264,9 @@ const CollectionEditDialog = ({
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
-          label: isNew ? t('common.create') : t('common.save'),
+          label: isNew ? t("common.create") : t("common.save"),
           onChoose: () => {
             void save();
           },
@@ -277,6 +277,6 @@ const CollectionEditDialog = ({
   );
 };
 
-CollectionEditDialog.displayName = 'CollectionEditDialog';
+CollectionEditDialog.displayName = "CollectionEditDialog";
 
 export { CollectionEditDialog };

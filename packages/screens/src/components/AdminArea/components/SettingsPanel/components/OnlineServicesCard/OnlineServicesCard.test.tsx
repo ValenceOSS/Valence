@@ -1,9 +1,9 @@
-import { screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { anAdminOverview } from '@ValenceScreens/testing/anAdminOverview';
-import { renderWithAnswers } from '@ValenceScreens/testing/renderWithAnswers';
-import { OnlineServicesCard } from './OnlineServicesCard';
+import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { anAdminOverview } from "@ValenceScreens/testing/anAdminOverview";
+import { renderWithAnswers } from "@ValenceScreens/testing/renderWithAnswers";
+import { OnlineServicesCard } from "./OnlineServicesCard";
 
 const saved = vi.hoisted(() => ({
   saveCatalogueKey: vi.fn(() => Promise.resolve(true)),
@@ -18,29 +18,29 @@ const saved = vi.hoisted(() => ({
   saveTelemetryEnabled: vi.fn(() => Promise.resolve(true)),
 }));
 
-vi.mock('@ValenceClient/admin/fetchAdmin', () => saved);
+vi.mock("@ValenceClient/admin/fetchAdmin", () => saved);
 
-describe('OnlineServicesCard', () => {
-  it('says which services have a key, and saves a feature as it is switched', async () => {
+describe("OnlineServicesCard", () => {
+  it("says which services have a key, and saves a feature as it is switched", async () => {
     const user = userEvent.setup();
 
     renderWithAnswers(<OnlineServicesCard overview={anAdminOverview({ hasCatalogueKey: true })} />);
 
-    expect(screen.getByText('Key set')).toBeInTheDocument();
-    expect(screen.getAllByText('No key')).toHaveLength(7);
+    expect(screen.getByText("Key set")).toBeInTheDocument();
+    expect(screen.getAllByText("No key")).toHaveLength(7);
 
-    await user.click(screen.getByRole('switch', { name: 'Trailers' }));
+    await user.click(screen.getByRole("switch", { name: "Trailers" }));
 
     expect(saved.saveFetchesCatalogueTrailers).toHaveBeenCalledWith(true);
   });
 
-  it('holds usage statistics off, and says why, where the environment forbids sending', () => {
+  it("holds usage statistics off, and says why, where the environment forbids sending", () => {
     renderWithAnswers(
       <OnlineServicesCard overview={anAdminOverview({ isTelemetryOffByEnvironment: true })} />,
     );
 
-    expect(screen.getByRole('switch', { name: 'Usage statistics' })).toBeDisabled();
-    expect(screen.getByRole('switch', { name: 'Usage statistics' })).not.toBeChecked();
-    expect(screen.queryByRole('button', { name: "See what's sent" })).not.toBeInTheDocument();
+    expect(screen.getByRole("switch", { name: "Usage statistics" })).toBeDisabled();
+    expect(screen.getByRole("switch", { name: "Usage statistics" })).not.toBeChecked();
+    expect(screen.queryByRole("button", { name: "See what's sent" })).not.toBeInTheDocument();
   });
 });

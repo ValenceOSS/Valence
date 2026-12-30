@@ -1,9 +1,9 @@
-import { useMemo } from 'react';
-import { Combobox } from '@ValenceLabs/core/components/Combobox/Combobox';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { t } from '@ValenceI18n/t';
-import { sameWord } from './sameWord';
-import type { TagsFieldProps } from './TagsField.types';
+import { useMemo } from "react";
+import { Combobox } from "@ValenceLabs/core/components/Combobox/Combobox";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { t } from "@ValenceI18n/t";
+import { sameWord } from "./sameWord";
+import type { TagsFieldProps } from "./TagsField.types";
 
 /**
  * A list of words, such as tags or genres, typed or picked from what the library already uses,
@@ -39,8 +39,8 @@ const TagsField = ({
         value={values}
         placeholder={placeholder}
         disabled={disabled}
-        emptyText={t('common.nothingMatchesThat')}
-        addText={(word) => t('screens.tagsField.addWord', { word })}
+        emptyText={t("common.nothingMatchesThat")}
+        addText={(word) => t("screens.tagsField.addWord", { word })}
         onValueChange={(next) => {
           const kept: string[] = [];
 
@@ -48,7 +48,7 @@ const TagsField = ({
             const spelled =
               suggestions.find((one) => sameWord(one.value) === sameWord(word))?.value ?? word;
 
-            if (spelled.trim() !== '' && !kept.some((one) => sameWord(one) === sameWord(spelled))) {
+            if (spelled.trim() !== "" && !kept.some((one) => sameWord(one) === sameWord(spelled))) {
               kept.push(spelled.trim());
             }
           }
@@ -60,6 +60,6 @@ const TagsField = ({
   );
 };
 
-TagsField.displayName = 'TagsField';
+TagsField.displayName = "TagsField";
 
 export { TagsField };

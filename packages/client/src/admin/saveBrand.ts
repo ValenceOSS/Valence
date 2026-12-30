@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { BrandSchema } from '@ValenceContracts/schemas/Brand';
-import type { Brand, BrandSettings } from '@ValenceContracts/schemas/Brand';
+import { z } from "zod";
+import { BrandSchema } from "@ValenceContracts/schemas/Brand";
+import type { Brand, BrandSettings } from "@ValenceContracts/schemas/Brand";
 
 const BrandAnswerSchema = z.object({ brand: BrandSchema });
 
@@ -11,9 +11,9 @@ const BrandAnswerSchema = z.object({ brand: BrandSchema });
  * @returns The brand as it now stands, or null where it could not be saved.
  */
 const saveBrand = async (brand: BrandSettings): Promise<Brand | null> => {
-  const response = await fetch('/api/admin/brand', {
-    method: 'PUT',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/brand", {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(brand),
   }).catch(() => null);
 

@@ -1,7 +1,7 @@
-import { sendToLiveTv } from './sendToLiveTv';
-import { LiveStreamSchema } from '@ValenceContracts/schemas/LiveTv';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
-import type { LiveLeaving, LiveRecording, LiveStream } from '@ValenceContracts/schemas/LiveTv';
+import { sendToLiveTv } from "./sendToLiveTv";
+import { LiveStreamSchema } from "@ValenceContracts/schemas/LiveTv";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
+import type { LiveLeaving, LiveRecording, LiveStream } from "@ValenceContracts/schemas/LiveTv";
 
 /**
  * Asks the server to play an earlier programme of a channel, kept by its provider, from its start.
@@ -13,12 +13,12 @@ import type { LiveLeaving, LiveRecording, LiveStream } from '@ValenceContracts/s
  */
 const watchLiveRecording = (
   channelId: string,
-  recording: Pick<LiveRecording, 'startsAt' | 'endsAt'>,
+  recording: Pick<LiveRecording, "startsAt" | "endsAt">,
   leaving: LiveLeaving | null = null,
 ): Promise<Sent<LiveStream | null>> =>
   sendToLiveTv(
     `/channels/${encodeURIComponent(channelId)}/recordings/watch`,
-    'POST',
+    "POST",
     LiveStreamSchema,
     { startsAt: recording.startsAt, endsAt: recording.endsAt, leaving },
   );

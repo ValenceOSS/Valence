@@ -1,16 +1,16 @@
-import { NO_IDS } from './NO_IDS';
-import type { SourceIds } from './SourceReader';
+import { NO_IDS } from "./NO_IDS";
+import type { SourceIds } from "./SourceReader";
 
 const KEYS: Readonly<Record<string, keyof SourceIds>> = {
-  tmdb: 'tmdb',
-  imdb: 'imdb',
-  tvdb: 'tvdb',
-  musicbrainztrack: 'musicBrainzTrack',
-  musicbrainzrecording: 'musicBrainzTrack',
-  musicbrainzalbum: 'musicBrainzAlbum',
-  musicbrainzreleasegroup: 'musicBrainzReleaseGroup',
-  musicbrainzartist: 'musicBrainzArtist',
-  musicbrainzalbumartist: 'musicBrainzArtist',
+  tmdb: "tmdb",
+  imdb: "imdb",
+  tvdb: "tvdb",
+  musicbrainztrack: "musicBrainzTrack",
+  musicbrainzrecording: "musicBrainzTrack",
+  musicbrainzalbum: "musicBrainzAlbum",
+  musicbrainzreleasegroup: "musicBrainzReleaseGroup",
+  musicbrainzartist: "musicBrainzArtist",
+  musicbrainzalbumartist: "musicBrainzArtist",
 };
 
 /**
@@ -27,9 +27,9 @@ const providerIdsOf = (
 
   for (const [key, value] of Object.entries(providerIds ?? {})) {
     const field = KEYS[key.toLowerCase()];
-    const trimmed = value?.trim() ?? '';
+    const trimmed = value?.trim() ?? "";
 
-    if (field !== undefined && trimmed !== '' && ids[field] === null) {
+    if (field !== undefined && trimmed !== "" && ids[field] === null) {
       ids[field] = trimmed;
     }
   }

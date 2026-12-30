@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const GIVE_UP_MOST = {
   metadataMinutes: 10_080,

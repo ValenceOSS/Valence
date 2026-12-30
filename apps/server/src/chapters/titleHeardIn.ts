@@ -1,17 +1,17 @@
-import { plainly } from '@ValenceServer/text/plainly';
-import { CHAPTER_WORDS } from './CHAPTER_WORDS';
-import { numberAt } from './numberAt';
+import { plainly } from "@ValenceServer/text/plainly";
+import { CHAPTER_WORDS } from "./CHAPTER_WORDS";
+import { numberAt } from "./numberAt";
 
 const NAMES_ITSELF: ReadonlySet<string> = new Set([
-  'prologue',
-  'epilogue',
-  'introduction',
-  'foreword',
-  'afterword',
-  'preface',
-  'interlude',
-  'prolog',
-  'epilog',
+  "prologue",
+  "epilogue",
+  "introduction",
+  "foreword",
+  "afterword",
+  "preface",
+  "interlude",
+  "prolog",
+  "epilog",
 ]);
 
 const MOST_SENTENCES_IN = 4;
@@ -30,7 +30,7 @@ const SHORT_WORD = 3;
 const readsAsATitle = (words: readonly string[]): boolean =>
   words.length > 0 &&
   words.length <= MOST_TITLE_WORDS &&
-  /^[\p{Lu}\p{N}“"'‘]/u.test(words[0] ?? '') &&
+  /^[\p{Lu}\p{N}“"'‘]/u.test(words[0] ?? "") &&
   words.every((word) => word.length <= SHORT_WORD || /^[^\p{L}]*[\p{Lu}\p{N}]/u.test(word));
 
 /**
@@ -39,7 +39,7 @@ const readsAsATitle = (words: readonly string[]): boolean =>
  * @param text - The words.
  * @returns Them alone.
  */
-const bare = (text: string): string => text.replace(/^[\s.,:;–—-]+|[\s.,:;–—-]+$/gu, '');
+const bare = (text: string): string => text.replace(/^[\s.,:;–—-]+|[\s.,:;–—-]+$/gu, "");
 
 /**
  * The parts of a word joined by a hyphen, such as “twenty-one”, and none for punctuation alone.
@@ -47,7 +47,7 @@ const bare = (text: string): string => text.replace(/^[\s.,:;–—-]+|[\s.,:;�
  * @param word - The word, in small letters and without punctuation.
  * @returns Its parts.
  */
-const partsOf = (word: string): string[] => word.split(' ').filter((part) => part !== '');
+const partsOf = (word: string): string[] => word.split(" ").filter((part) => part !== "");
 
 /**
  * Finds the chapter's title in what a narrator says as it begins, such as “Chapter seven. The
@@ -59,21 +59,21 @@ const partsOf = (word: string): string[] => word.split(' ').filter((part) => par
  */
 const titleHeardIn = (heard: string): string | null => {
   const sentences = heard
-    .replace(/\s+/gu, ' ')
+    .replace(/\s+/gu, " ")
     .trim()
     .split(/(?<=[.!?:])\s+/u)
     .slice(0, MOST_SENTENCES_IN + 1);
 
   for (const [at, sentence] of sentences.slice(0, MOST_SENTENCES_IN).entries()) {
-    const written = sentence.split(' ');
+    const written = sentence.split(" ");
     const words = written.map((word) => plainly(word));
-    const first = words[0] ?? '';
-    const next = bare(sentences[at + 1] ?? '');
-    const name = bare(written[0] ?? '');
+    const first = words[0] ?? "";
+    const next = bare(sentences[at + 1] ?? "");
+    const name = bare(written[0] ?? "");
     const label = `${name.charAt(0).toUpperCase()}${name.slice(1).toLowerCase()}`;
 
     if (NAMES_ITSELF.has(first) && words.length === 1) {
-      return readsAsATitle(next.split(' ')) ? `${label}: ${next}` : label;
+      return readsAsATitle(next.split(" ")) ? `${label}: ${next}` : label;
     }
 
     const number = CHAPTER_WORDS.has(first) ? numberAt(words.slice(1).flatMap(partsOf)) : null;
@@ -90,11 +90,11 @@ const titleHeardIn = (heard: string): string | null => {
           held.left <= 0 ? held : { left: held.left - partsOf(word).length, words: held.words + 1 },
         { left: number.used, words: 1 },
       ).words;
-    const rest = bare(written.slice(taken).join(' '));
-    const isSetApart = /[,:;–—-]$/u.test(written[taken - 1] ?? '');
+    const rest = bare(written.slice(taken).join(" "));
+    const isSetApart = /[,:;–—-]$/u.test(written[taken - 1] ?? "");
 
-    if (rest !== '') {
-      const following = rest.split(' ');
+    if (rest !== "") {
+      const following = rest.split(" ");
 
       return readsAsATitle(following) ||
         (isSetApart && /^\P{L}*\p{Lu}/u.test(rest) && following.length <= MOST_TITLE_WORDS)
@@ -102,7 +102,7 @@ const titleHeardIn = (heard: string): string | null => {
         : numbered;
     }
 
-    return next !== '' && readsAsATitle(next.split(' ')) ? `${numbered}: ${next}` : numbered;
+    return next !== "" && readsAsATitle(next.split(" ")) ? `${numbered}: ${next}` : numbered;
   }
 
   return null;

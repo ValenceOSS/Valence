@@ -1,6 +1,6 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { usePagedScroller } from './usePagedScroller';
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { usePagedScroller } from "./usePagedScroller";
 
 /**
  * jsdom lays nothing out and scrolls nothing, so a row has to be described: how wide it looks, how
@@ -8,18 +8,18 @@ import { usePagedScroller } from './usePagedScroller';
  * cannot tell where one card ends, and falls back to moving by a share of the track.
  */
 const rowOf = (visible: number, whole: number) => {
-  Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
+  Object.defineProperty(HTMLElement.prototype, "clientWidth", {
     configurable: true,
     value: visible,
   });
-  Object.defineProperty(HTMLElement.prototype, 'scrollWidth', {
+  Object.defineProperty(HTMLElement.prototype, "scrollWidth", {
     configurable: true,
     value: whole,
   });
 };
 
 const cardsOf = (track: HTMLElement, width: number, gap: number) => {
-  Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
+  Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
     configurable: true,
     value: width,
   });
@@ -29,10 +29,10 @@ const cardsOf = (track: HTMLElement, width: number, gap: number) => {
 
 const attached = (cards = 1) => {
   const { result } = renderHook(() => usePagedScroller<HTMLDivElement>());
-  const track = document.createElement('div');
+  const track = document.createElement("div");
 
   for (let made = 0; made < cards; made += 1) {
-    track.append(document.createElement('span'));
+    track.append(document.createElement("span"));
   }
 
   document.body.append(track);
@@ -42,12 +42,12 @@ const attached = (cards = 1) => {
 };
 
 afterEach(() => {
-  document.body.innerHTML = '';
+  document.body.innerHTML = "";
   vi.restoreAllMocks();
 });
 
-describe('usePagedScroller', () => {
-  it('reads one page from a row that does not run off the edge', () => {
+describe("usePagedScroller", () => {
+  it("reads one page from a row that does not run off the edge", () => {
     rowOf(1000, 1000);
 
     const { result } = attached();
@@ -59,7 +59,7 @@ describe('usePagedScroller', () => {
     expect(result.current.pages.count).toBe(1);
   });
 
-  it('counts the screenfuls a longer row runs to', () => {
+  it("counts the screenfuls a longer row runs to", () => {
     rowOf(1000, 2700);
 
     const { result } = attached();
@@ -71,7 +71,7 @@ describe('usePagedScroller', () => {
     expect(result.current.pages.count).toBeGreaterThan(1);
   });
 
-  it('scrolls smoothly, since a page turn is the row moving', () => {
+  it("scrolls smoothly, since a page turn is the row moving", () => {
     rowOf(1000, 2700);
 
     const { result, track } = attached();
@@ -83,10 +83,10 @@ describe('usePagedScroller', () => {
       result.current.scrollTo(1);
     });
 
-    expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'smooth' }));
+    expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: "smooth" }));
   });
 
-  it('moves by whole cards, so the row never settles on half of one', () => {
+  it("moves by whole cards, so the row never settles on half of one", () => {
     rowOf(1000, 2700);
 
     const { result, track } = attached(9);
@@ -101,10 +101,10 @@ describe('usePagedScroller', () => {
       result.current.scrollTo(1);
     });
 
-    expect(scrollTo).toHaveBeenCalledWith({ left: 3 * 316, behavior: 'smooth' });
+    expect(scrollTo).toHaveBeenCalledWith({ left: 3 * 316, behavior: "smooth" });
   });
 
-  it('leaves the front of the next card showing, which is what says the row goes on', () => {
+  it("leaves the front of the next card showing, which is what says the row goes on", () => {
     rowOf(1000, 2700);
 
     const { result, track } = attached(9);
@@ -118,13 +118,13 @@ describe('usePagedScroller', () => {
     expect(result.current.peek).toBe(1000 - 3 * 316);
   });
 
-  it('counts what hangs over behind as the lane less the gap before the card', () => {
+  it("counts what hangs over behind as the lane less the gap before the card", () => {
     rowOf(1000, 2700);
 
     const { result, track } = attached(9);
 
     cardsOf(track, 300, 16);
-    track.style.paddingLeft = '72px';
+    track.style.paddingLeft = "72px";
 
     act(() => {
       result.current.measure();
@@ -133,7 +133,7 @@ describe('usePagedScroller', () => {
     expect(result.current.behind).toBe(72 - 16);
   });
 
-  it('shows nothing behind a row that holds no lane open, since nothing can sit in one', () => {
+  it("shows nothing behind a row that holds no lane open, since nothing can sit in one", () => {
     rowOf(1000, 2700);
 
     const { result, track } = attached(9);
@@ -147,7 +147,7 @@ describe('usePagedScroller', () => {
     expect(result.current.behind).toBe(0);
   });
 
-  it('moves by a share of the track where there are no cards to measure', () => {
+  it("moves by a share of the track where there are no cards to measure", () => {
     rowOf(1000, 2700);
 
     const { result, track } = attached(0);
@@ -159,10 +159,10 @@ describe('usePagedScroller', () => {
       result.current.scrollTo(1);
     });
 
-    expect(scrollTo).toHaveBeenCalledWith({ left: 850, behavior: 'smooth' });
+    expect(scrollTo).toHaveBeenCalledWith({ left: 850, behavior: "smooth" });
   });
 
-  it('shows nothing hanging over where it could not measure a card', () => {
+  it("shows nothing hanging over where it could not measure a card", () => {
     rowOf(1000, 2700);
 
     const { result } = attached(0);
@@ -174,7 +174,7 @@ describe('usePagedScroller', () => {
     expect(result.current.peek).toBe(0);
   });
 
-  it('does nothing when there is no row yet', () => {
+  it("does nothing when there is no row yet", () => {
     const { result } = renderHook(() => usePagedScroller<HTMLDivElement>());
 
     expect(() => {
@@ -183,14 +183,14 @@ describe('usePagedScroller', () => {
     }).not.toThrow();
   });
 
-  it('says which page is being looked at, read from where the row is scrolled', () => {
+  it("says which page is being looked at, read from where the row is scrolled", () => {
     rowOf(1000, 2700);
 
     const { result, track } = attached(9);
 
     cardsOf(track, 300, 16);
 
-    Object.defineProperty(track, 'scrollLeft', { configurable: true, value: 3 * 316 });
+    Object.defineProperty(track, "scrollLeft", { configurable: true, value: 3 * 316 });
 
     act(() => {
       result.current.measure();
@@ -199,7 +199,7 @@ describe('usePagedScroller', () => {
     expect(result.current.pages.at).toBe(1);
   });
 
-  it('says a row is at its start until it has been moved', () => {
+  it("says a row is at its start until it has been moved", () => {
     rowOf(1000, 3000);
 
     const { result, track } = attached();
@@ -220,7 +220,7 @@ describe('usePagedScroller', () => {
     expect(result.current.isAtStart).toBe(false);
   });
 
-  it('says a row is at its end from where it is, even where that is partway through a page', () => {
+  it("says a row is at its end from where it is, even where that is partway through a page", () => {
     rowOf(1000, 3000);
 
     const { result, track } = attached();

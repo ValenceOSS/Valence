@@ -1,4 +1,4 @@
-import type { MusicSourceKind, MusicSources } from '@ValenceContracts/schemas/MusicSources';
+import type { MusicSourceKind, MusicSources } from "@ValenceContracts/schemas/MusicSources";
 
 /**
  * Narrows an order of kinds of source to those with an indexer turned on, keeping the whole order

@@ -1,5 +1,5 @@
-import { execFileSync } from 'node:child_process';
-import { hostname } from 'node:os';
+import { execFileSync } from "node:child_process";
+import { hostname } from "node:os";
 
 const ASKING_FOR_MS = 2000;
 
@@ -12,12 +12,12 @@ const LOCAL_SUFFIX = /\.local$/u;
  */
 const askTheMac = (): string => {
   try {
-    return execFileSync('scutil', ['--get', 'ComputerName'], {
-      encoding: 'utf8',
+    return execFileSync("scutil", ["--get", "ComputerName"], {
+      encoding: "utf8",
       timeout: ASKING_FOR_MS,
     }).trim();
   } catch {
-    return '';
+    return "";
   }
 };
 
@@ -30,15 +30,15 @@ const askTheMac = (): string => {
  * @returns The name, or nothing where the system gives none.
  */
 const theComputersName = (system: NodeJS.Platform = process.platform): string | null => {
-  const named = system === 'darwin' ? askTheMac() : '';
+  const named = system === "darwin" ? askTheMac() : "";
 
-  if (named !== '') {
+  if (named !== "") {
     return named;
   }
 
-  const host = hostname().replace(LOCAL_SUFFIX, '').trim();
+  const host = hostname().replace(LOCAL_SUFFIX, "").trim();
 
-  return host === '' ? null : host;
+  return host === "" ? null : host;
 };
 
 export { theComputersName };

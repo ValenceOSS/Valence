@@ -1,8 +1,8 @@
-import { inArray } from 'drizzle-orm';
-import { mediaItem } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { ItemMatch } from '@ValenceServer/imports/matchSourceItem';
-import type { MediaOriginStore } from '@ValenceServer/origins/MediaOriginStore';
+import { inArray } from "drizzle-orm";
+import { mediaItem } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { ItemMatch } from "@ValenceServer/imports/matchSourceItem";
+import type { MediaOriginStore } from "@ValenceServer/origins/MediaOriginStore";
 
 const MOST_AT_ONCE = 500;
 
@@ -17,13 +17,13 @@ const MOST_AT_ONCE = 500;
  */
 const rememberImportedFiles = async (
   db: AnyValenceDatabase,
-  origins: Pick<MediaOriginStore, 'recordUnlessKnown'>,
+  origins: Pick<MediaOriginStore, "recordUnlessKnown">,
   matches: ReadonlyMap<string, ItemMatch>,
   source: string,
 ): Promise<void> => {
   const ids = [
     ...new Set(
-      [...matches.values()].flatMap((match) => (match.kind === 'item' ? [match.mediaItemId] : [])),
+      [...matches.values()].flatMap((match) => (match.kind === "item" ? [match.mediaItemId] : [])),
     ),
   ];
 
@@ -34,7 +34,7 @@ const rememberImportedFiles = async (
       .where(inArray(mediaItem.id, ids.slice(at, at + MOST_AT_ONCE)));
 
     await origins.recordUnlessKnown(
-      files.map((file) => ({ ...file, source: 'import', via: source })),
+      files.map((file) => ({ ...file, source: "import", via: source })),
     );
   }
 };

@@ -1,19 +1,19 @@
-import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 
 const placeUnder = (group: HTMLElement, el: HTMLElement, target: string) => {
   const on = group.querySelector<HTMLElement>(target);
   if (on === null) {
-    el.style.setProperty('opacity', '0');
+    el.style.setProperty("opacity", "0");
     return;
   }
-  el.style.setProperty('opacity', '1');
-  el.style.setProperty('width', `${on.offsetWidth}px`);
-  el.style.setProperty('height', `${on.offsetHeight}px`);
-  el.style.setProperty('translate', `${on.offsetLeft}px ${on.offsetTop}px`);
+  el.style.setProperty("opacity", "1");
+  el.style.setProperty("width", `${on.offsetWidth}px`);
+  el.style.setProperty("height", `${on.offsetHeight}px`);
+  el.style.setProperty("translate", `${on.offsetLeft}px ${on.offsetTop}px`);
 };
 
 const placeStill = (group: HTMLElement, el: HTMLElement, target: string) => {
-  el.dataset.still = '';
+  el.dataset.still = "";
   placeUnder(group, el, target);
   requestAnimationFrame(() => delete el.dataset.still);
 };
@@ -22,7 +22,7 @@ const placeStill = (group: HTMLElement, el: HTMLElement, target: string) => {
 const useSlidingMark = (
   root: RefObject<HTMLElement | null>,
   key: string,
-  target = ':scope > [data-pressed]',
+  target = ":scope > [data-pressed]",
 ) => {
   const mark = useRef<HTMLSpanElement>(null);
   const placed = useRef(false);
@@ -56,11 +56,11 @@ const useSlidingMark = (
     const flips = new MutationObserver(() => placeStill(group, el, target));
     flips.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['dir'],
+      attributeFilter: ["dir"],
       subtree: true,
     });
     const presses = new MutationObserver(() => placeUnder(group, el, target));
-    presses.observe(group, { attributes: true, attributeFilter: ['data-pressed'], subtree: true });
+    presses.observe(group, { attributes: true, attributeFilter: ["data-pressed"], subtree: true });
     return () => {
       sizes.disconnect();
       flips.disconnect();

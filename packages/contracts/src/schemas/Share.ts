@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { t } from '@ValenceI18n/t';
+import { z } from "zod";
+import { t } from "@ValenceI18n/t";
 
-const SHARE_KINDS = ['item', 'series', 'book'] as const;
+const SHARE_KINDS = ["item", "series", "book"] as const;
 
 const ShareKindSchema = z.enum(SHARE_KINDS);
 
@@ -50,12 +50,12 @@ const NewShareSchema = z
   })
   .refine(
     (asked) =>
-      asked.kind === 'item'
+      asked.kind === "item"
         ? asked.mediaId !== undefined
-        : asked.kind === 'series'
+        : asked.kind === "series"
           ? asked.seriesId !== undefined
           : asked.bookId !== undefined,
-    { message: t('contracts.schemas.share.aShareNamesAnItemA') },
+    { message: t("contracts.schemas.share.aShareNamesAnItemA") },
   );
 
 const CreatedShareSchema = ShareSchema.extend({ token: z.string().min(1) });
@@ -106,7 +106,7 @@ const isShareLive = (standing: ShareStanding, now: Date): boolean => {
   );
 };
 
-const SHARE_ENDINGS = ['withdrawn', 'expired', 'spent'] as const;
+const SHARE_ENDINGS = ["withdrawn", "expired", "spent"] as const;
 
 const ShareEndingSchema = z.enum(SHARE_ENDINGS);
 
@@ -125,24 +125,24 @@ type ShareEnding = (typeof SHARE_ENDINGS)[number];
  */
 const howShareEnded = (standing: ShareStanding, now: Date): ShareEnding | null => {
   if (standing.revokedAt !== null) {
-    return 'withdrawn';
+    return "withdrawn";
   }
 
   if (standing.expiresAt !== null && standing.expiresAt.getTime() <= now.getTime()) {
-    return 'expired';
+    return "expired";
   }
 
   return standing.viewCap !== null &&
     standing.isReturning !== true &&
     standing.views >= standing.viewCap
-    ? 'spent'
+    ? "spent"
     : null;
 };
 
 const SHARE_ENDING_SAID: Record<ShareEnding, string> = {
-  withdrawn: t('contracts.schemas.share.thisLinkWasWithdrawn'),
-  expired: t('contracts.schemas.share.thisLinkHasExpired'),
-  spent: t('contracts.schemas.share.thisLinkHasBeenUsedUp'),
+  withdrawn: t("contracts.schemas.share.thisLinkWasWithdrawn"),
+  expired: t("contracts.schemas.share.thisLinkHasExpired"),
+  spent: t("contracts.schemas.share.thisLinkHasBeenUsedUp"),
 };
 
 /**
@@ -173,7 +173,7 @@ const shareReaches = (
   scope: { kind: ShareKind; mediaId: string | null; seriesId: string | null },
   item: { id: string; seriesId: string | null },
 ): boolean =>
-  scope.kind === 'item'
+  scope.kind === "item"
     ? scope.mediaId === item.id
     : scope.seriesId !== null && scope.seriesId === item.seriesId;
 

@@ -1,4 +1,4 @@
-import { NO_EMAIL_DOMAIN } from '@ValenceContracts/constants/NO_EMAIL_DOMAIN';
+import { NO_EMAIL_DOMAIN } from "@ValenceContracts/constants/NO_EMAIL_DOMAIN";
 
 /**
  * The placeholder address an account without a real one holds, which better-auth insists on and

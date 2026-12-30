@@ -1,4 +1,4 @@
-import type { Avatar, ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
+import type { Avatar, ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
 
 type FaceSizesProps = {
   name: string;

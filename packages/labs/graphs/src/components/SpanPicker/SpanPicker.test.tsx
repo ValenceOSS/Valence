@@ -1,12 +1,12 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { SpanPicker } from './SpanPicker';
+import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { SpanPicker } from "./SpanPicker";
 
 const values = Array.from({ length: 21 }, (_, i) => i % 5);
 
-describe('SpanPicker', () => {
-  it('moves the chosen span with the arrow keys and to either end', async () => {
+describe("SpanPicker", () => {
+  it("moves the chosen span with the arrow keys and to either end", async () => {
     const onSpanChange = vi.fn();
     render(
       <SpanPicker
@@ -18,17 +18,17 @@ describe('SpanPicker', () => {
         tickOf={(i) => `Day ${i}`}
       />,
     );
-    const window = screen.getByRole('slider', { name: 'Days shown' });
-    expect(window).toHaveAttribute('aria-valuetext', 'Day 5 to Day 15');
+    const window = screen.getByRole("slider", { name: "Days shown" });
+    expect(window).toHaveAttribute("aria-valuetext", "Day 5 to Day 15");
     window.focus();
-    await userEvent.keyboard('{ArrowRight}');
+    await userEvent.keyboard("{ArrowRight}");
     expect(onSpanChange).toHaveBeenLastCalledWith({ start: 6, end: 16 });
-    await userEvent.keyboard('{Home}');
+    await userEvent.keyboard("{Home}");
     expect(onSpanChange).toHaveBeenLastCalledWith({ start: 0, end: 10 });
   });
-  it('drags the span, either of its edges, and brings it to a pressed spot', () => {
+  it("drags the span, either of its edges, and brings it to a pressed spot", () => {
     const onSpanChange = vi.fn();
-    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
       DOMRect.fromRect({ x: 0, y: 0, width: 200, height: 40 }),
     );
     render(
@@ -40,9 +40,9 @@ describe('SpanPicker', () => {
         onSpanChange={onSpanChange}
       />,
     );
-    const span = screen.getByRole('slider', { name: 'Days shown' });
+    const span = screen.getByRole("slider", { name: "Days shown" });
     span.setPointerCapture = vi.fn();
-    const [startEdge, endEdge] = span.querySelectorAll('span');
+    const [startEdge, endEdge] = span.querySelectorAll("span");
     fireEvent.pointerMove(span, { clientX: 10 });
     expect(onSpanChange).not.toHaveBeenCalled();
     fireEvent.pointerDown(span, { pointerId: 1, clientX: 100 });
@@ -62,7 +62,7 @@ describe('SpanPicker', () => {
     vi.restoreAllMocks();
   });
 
-  it('walks the other way in a right-to-left page and ignores other keys', () => {
+  it("walks the other way in a right-to-left page and ignores other keys", () => {
     const onSpanChange = vi.fn();
     render(
       <SpanPicker
@@ -73,15 +73,15 @@ describe('SpanPicker', () => {
         onSpanChange={onSpanChange}
       />,
     );
-    const span = screen.getByRole('slider', { name: 'Days shown' });
-    span.parentElement!.style.direction = 'rtl';
-    fireEvent.keyDown(span, { key: 'ArrowLeft' });
+    const span = screen.getByRole("slider", { name: "Days shown" });
+    span.parentElement!.style.direction = "rtl";
+    fireEvent.keyDown(span, { key: "ArrowLeft" });
     expect(onSpanChange).toHaveBeenLastCalledWith({ start: 6, end: 16 });
-    fireEvent.keyDown(span, { key: 'End' });
+    fireEvent.keyDown(span, { key: "End" });
     expect(onSpanChange).toHaveBeenLastCalledWith({ start: 10, end: 20 });
     onSpanChange.mockClear();
-    fireEvent.keyDown(span, { key: 'Tab' });
-    fireEvent.keyDown(span, { key: 'ArrowRight' });
+    fireEvent.keyDown(span, { key: "Tab" });
+    fireEvent.keyDown(span, { key: "ArrowRight" });
     expect(onSpanChange).toHaveBeenCalledOnce();
   });
 });

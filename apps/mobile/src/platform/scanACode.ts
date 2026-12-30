@@ -1,16 +1,16 @@
-import { requireOptionalNativeModule } from 'expo';
-import { z } from 'zod';
-import type { Scan } from './scanACode.types';
+import { requireOptionalNativeModule } from "expo";
+import { z } from "zod";
+import type { Scan } from "./scanACode.types";
 
 type CodeScanner = {
   scan: () => Promise<object>;
 };
 
-const ScanSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('read'), text: z.string() }),
-  z.object({ kind: z.literal('closed') }),
-  z.object({ kind: z.literal('refused') }),
-  z.object({ kind: z.literal('unable') }),
+const ScanSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("read"), text: z.string() }),
+  z.object({ kind: z.literal("closed") }),
+  z.object({ kind: z.literal("refused") }),
+  z.object({ kind: z.literal("unable") }),
 ]);
 
 /**
@@ -20,15 +20,15 @@ const ScanSchema = z.discriminatedUnion('kind', [
  *   this device, or this build, has no scanner — which is only ever the simulator.
  */
 const scanACode = async (): Promise<Scan> => {
-  const scanner = requireOptionalNativeModule<CodeScanner>('ValenceCodeScanner');
+  const scanner = requireOptionalNativeModule<CodeScanner>("ValenceCodeScanner");
 
   if (scanner === null) {
-    return { kind: 'unable' };
+    return { kind: "unable" };
   }
 
   const read = ScanSchema.safeParse(await scanner.scan());
 
-  return read.success ? read.data : { kind: 'unable' };
+  return read.success ? read.data : { kind: "unable" };
 };
 
 export { scanACode };

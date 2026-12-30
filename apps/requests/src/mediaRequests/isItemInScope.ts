@@ -1,5 +1,5 @@
-import type { SearchScope } from '@ValenceContracts/schemas/MediaRequest';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import type { SearchScope } from "@ValenceContracts/schemas/MediaRequest";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
 /**
  * Whether an episode is in what somebody asked to search for: a season, or one episode of it — for
@@ -12,7 +12,7 @@ import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestIt
  * @returns Whether it is in it.
  */
 const isItemInScope = (
-  item: Pick<RequestItemRecord, 'season' | 'episode' | 'cour' | 'absolute'>,
+  item: Pick<RequestItemRecord, "season" | "episode" | "cour" | "absolute">,
   scope: SearchScope | null,
   isAnime: boolean,
 ): boolean =>

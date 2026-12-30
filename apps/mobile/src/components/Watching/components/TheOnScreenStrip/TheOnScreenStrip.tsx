@@ -1,41 +1,41 @@
-import { MusicNote, User } from '@keyline-icons/react-native';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { onScreenAt } from '@ValenceClient/playback/onScreenAt';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import type { TheOnScreenStripProps } from './TheOnScreenStrip.types';
+import { MusicNote, User } from "@keyline-icons/react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { onScreenAt } from "@ValenceClient/playback/onScreenAt";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import type { TheOnScreenStripProps } from "./TheOnScreenStrip.types";
 
 const FACE = 36;
 
 const styles = StyleSheet.create({
   chip: {
-    alignItems: 'center',
+    alignItems: "center",
     backgroundColor: PLAYER_LOOK.colours.chip,
     borderRadius: 999,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 8,
     maxWidth: 220,
     padding: 4,
     paddingRight: 14,
   },
   face: {
-    alignItems: 'center',
+    alignItems: "center",
     backgroundColor: PLAYER_LOOK.colours.chip,
     borderRadius: FACE / 2,
     height: FACE,
-    justifyContent: 'center',
-    overflow: 'hidden',
+    justifyContent: "center",
+    overflow: "hidden",
     width: FACE,
   },
   name: { color: PLAYER_LOOK.colours.text, fontFamily: FONTS.sans.bold, fontSize: 13 },
-  photo: { height: '100%', width: '100%' },
+  photo: { height: "100%", width: "100%" },
   role: { color: PLAYER_LOOK.colours.quiet, fontFamily: FONTS.sans.semibold, fontSize: 11 },
   row: { gap: 8 },
   said: { flexShrink: 1 },
-  whole: { flexGrow: 0, maxWidth: '100%' },
+  whole: { flexGrow: 0, maxWidth: "100%" },
 });
 
 /**
@@ -97,7 +97,7 @@ const TheOnScreenStrip = ({ onScreen, at, onLookAtPerson, onAlbum }: TheOnScreen
         <Button
           key={person.personId}
           tone="bare"
-          label={person.role === '' ? person.name : `${person.name}, ${person.role}`}
+          label={person.role === "" ? person.name : `${person.name}, ${person.role}`}
           onPress={() => {
             onLookAtPerson(person.personId);
           }}
@@ -114,7 +114,7 @@ const TheOnScreenStrip = ({ onScreen, at, onLookAtPerson, onAlbum }: TheOnScreen
               <Text style={styles.name} numberOfLines={1}>
                 {person.name}
               </Text>
-              {person.role === '' ? null : (
+              {person.role === "" ? null : (
                 <Text style={styles.role} numberOfLines={1}>
                   {person.role}
                 </Text>
@@ -127,6 +127,6 @@ const TheOnScreenStrip = ({ onScreen, at, onLookAtPerson, onAlbum }: TheOnScreen
   );
 };
 
-TheOnScreenStrip.displayName = 'TheOnScreenStrip';
+TheOnScreenStrip.displayName = "TheOnScreenStrip";
 
 export { TheOnScreenStrip };

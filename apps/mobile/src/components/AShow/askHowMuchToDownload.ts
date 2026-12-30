@@ -1,6 +1,6 @@
-import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
-import type { AWayToDownload } from '@ValenceClient/downloads/waysToDownloadAProgramme.types';
-import { t } from '@ValenceI18n/t';
+import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
+import type { AWayToDownload } from "@ValenceClient/downloads/waysToDownloadAProgramme.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Offers the ways to download some of a programme in the system's action sheet: the season on
@@ -17,8 +17,8 @@ const askHowMuchToDownload = async (
   const chosen = await new Promise<number>((settle) => {
     showActionSheet(
       {
-        title: t('common.downloadTitle', { title }),
-        options: [...ways.map((way) => way.label), t('common.cancel')],
+        title: t("common.downloadTitle", { title }),
+        options: [...ways.map((way) => way.label), t("common.cancel")],
         cancelButtonIndex: ways.length,
       },
       settle,

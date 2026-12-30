@@ -1,4 +1,4 @@
-import type { DiskUse } from './DiskUse';
+import type { DiskUse } from "./DiskUse";
 
 const LOW_DISK_FRACTION = 0.05;
 
@@ -31,7 +31,7 @@ const isUnderPressure = (disk: DiskUse): boolean => {
 const findMountFor = (path: string, disks: DiskUse[]): DiskUse | null =>
   disks
     .filter((disk) => {
-      const within = disk.mountPoint.endsWith('/') ? disk.mountPoint : `${disk.mountPoint}/`;
+      const within = disk.mountPoint.endsWith("/") ? disk.mountPoint : `${disk.mountPoint}/`;
 
       return path === disk.mountPoint || path.startsWith(within);
     })

@@ -1,4 +1,4 @@
-const ARR_MASK = '********';
+const ARR_MASK = "********";
 
 /**
  * Whether a secret Radarr, Sonarr, Lidarr or Prowlarr answered with is only the mask it shows in

@@ -1,15 +1,15 @@
-import { CircleArrowDown as CircleArrowDownIcon } from '@keyline-icons/react';
-import { CircleArrowDown as CircleArrowDownFilledIcon } from '@keyline-icons/react/fill';
-import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
-import { describeKeptListening } from '@ValenceClient/downloads/describeKeptListening';
-import { keptListeningOf } from '@ValenceClient/downloads/keptListeningOf';
-import { standingOfKeptListening } from '@ValenceClient/downloads/standingOfKeptListening';
-import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type { RoundAction } from '@ValenceScreens/components/RoundActions/RoundActions.types';
-import type { BookDetail } from '@ValenceContracts/schemas/Book';
-import { t } from '@ValenceI18n/t';
+import { CircleArrowDown as CircleArrowDownIcon } from "@keyline-icons/react";
+import { CircleArrowDown as CircleArrowDownFilledIcon } from "@keyline-icons/react/fill";
+import { canKeepFiles } from "@ValenceClient/downloads/canKeepFiles";
+import { describeKeptListening } from "@ValenceClient/downloads/describeKeptListening";
+import { keptListeningOf } from "@ValenceClient/downloads/keptListeningOf";
+import { standingOfKeptListening } from "@ValenceClient/downloads/standingOfKeptListening";
+import { theKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import { useKeptListening } from "@ValenceClient/downloads/useKeptListening";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import type { RoundAction } from "@ValenceScreens/components/RoundActions/RoundActions.types";
+import type { BookDetail } from "@ValenceContracts/schemas/Book";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The action that downloads an audiobook to this device to listen to offline, and once begun says
@@ -27,14 +27,14 @@ const useAudiobookDownloadAction = (detail: BookDetail | null): RoundAction | nu
 
   const { book } = detail;
   const keep = () => {
-    void theKeptListening().keep(keptListeningOf({ kind: 'audiobook', detail }));
+    void theKeptListening().keep(keptListeningOf({ kind: "audiobook", detail }));
   };
-  const kept = shelf.here.find((one) => one.kind === 'audiobook' && one.id === book.id);
+  const kept = shelf.here.find((one) => one.kind === "audiobook" && one.id === book.id);
 
   if (kept === undefined) {
     return {
-      id: 'download',
-      label: t('common.download'),
+      id: "download",
+      label: t("common.download"),
       icon: CircleArrowDownIcon,
       onChoose: keep,
     };
@@ -45,31 +45,31 @@ const useAudiobookDownloadAction = (detail: BookDetail | null): RoundAction | nu
   );
 
   return {
-    id: 'download',
+    id: "download",
     label: description.says,
     icon: CircleArrowDownFilledIcon,
     onChoose: () => {},
     choices: [
-      ...(description.next === 'remove'
+      ...(description.next === "remove"
         ? []
         : [
             {
-              id: 'pause',
+              id: "pause",
               label:
-                description.next === 'pause'
-                  ? t('common.pauseTitle', { title: book.title })
-                  : t('common.carryOnFetchingTitle', { title: book.title }),
+                description.next === "pause"
+                  ? t("common.pauseTitle", { title: book.title })
+                  : t("common.carryOnFetchingTitle", { title: book.title }),
               onChoose: () => {
-                void theKeptListening().pause('audiobook', book.id, description.next === 'pause');
+                void theKeptListening().pause("audiobook", book.id, description.next === "pause");
               },
             },
           ]),
-      { id: 'again', label: t('common.downloadItAgain'), onChoose: keep },
+      { id: "again", label: t("common.downloadItAgain"), onChoose: keep },
       {
-        id: 'remove',
-        label: t('common.removeTheDownload'),
+        id: "remove",
+        label: t("common.removeTheDownload"),
         onChoose: () => {
-          void theKeptListening().drop('audiobook', book.id);
+          void theKeptListening().drop("audiobook", book.id);
         },
       },
     ],

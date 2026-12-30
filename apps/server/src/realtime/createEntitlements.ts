@@ -1,4 +1,4 @@
-import type { GrantedPermission } from '@ValenceContracts/schemas/Permission';
+import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
 
 type EntitlementOptions = {
   resolve: (accountId: string, profileId: string | null) => Promise<ReadonlySet<GrantedPermission>>;
@@ -31,7 +31,7 @@ const createEntitlements = ({ resolve, now, ttlMs }: EntitlementOptions): Entitl
 
   return {
     of: async (accountId, profileId) => {
-      const key = `${accountId}/${profileId ?? ''}`;
+      const key = `${accountId}/${profileId ?? ""}`;
       const remembered = held.get(key);
 
       if (remembered !== undefined && now() - remembered.at < ttlMs) {

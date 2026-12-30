@@ -1,6 +1,6 @@
-import { groupedMenuColumn } from '@ValenceScreens/components/GroupedMenu/groupedMenuColumn';
-import { useCallback, useMemo, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { groupedMenuColumn } from "@ValenceScreens/components/GroupedMenu/groupedMenuColumn";
+import { useCallback, useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bin as BinFilledIcon,
   Calendar as CalendarFilledIcon,
@@ -8,37 +8,37 @@ import {
   Pen as PenFilledIcon,
   Plus as PlusFilledIcon,
   RefreshCw as RefreshCwFilledIcon,
-} from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { refreshLiveSource } from '@ValenceClient/live/refreshLiveSource';
-import { removeLiveSource } from '@ValenceClient/live/removeLiveSource';
-import { liveQueries } from '@ValenceClient/query/liveQueries';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { EditLiveSourceDialog } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/EditLiveSourceDialog/EditLiveSourceDialog';
-import { LiveGuideDialog } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/LiveGuideDialog/LiveGuideDialog';
-import { AddLiveSourceDialog } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/AddLiveSourceDialog/AddLiveSourceDialog';
-import { XtreamAccountLine } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamAccountLine/XtreamAccountLine';
-import { XtreamCategoriesDialog } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamCategoriesDialog/XtreamCategoriesDialog';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { t } from '@ValenceI18n/t';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import type { LiveSource, LiveSourceKind } from '@ValenceContracts/schemas/LiveTv';
+} from "@keyline-icons/react/fill";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { refreshLiveSource } from "@ValenceClient/live/refreshLiveSource";
+import { removeLiveSource } from "@ValenceClient/live/removeLiveSource";
+import { liveQueries } from "@ValenceClient/query/liveQueries";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
+import { EditLiveSourceDialog } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/EditLiveSourceDialog/EditLiveSourceDialog";
+import { LiveGuideDialog } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/LiveGuideDialog/LiveGuideDialog";
+import { AddLiveSourceDialog } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/AddLiveSourceDialog/AddLiveSourceDialog";
+import { XtreamAccountLine } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamAccountLine/XtreamAccountLine";
+import { XtreamCategoriesDialog } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamCategoriesDialog/XtreamCategoriesDialog";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { LiveSource, LiveSourceKind } from "@ValenceContracts/schemas/LiveTv";
 
 const KIND_NAMES: Readonly<Record<LiveSourceKind, string>> = {
-  stream: t('screens.adminArea.liveTvPanel.oneStream'),
-  playlistUrl: t('screens.adminArea.liveTvPanel.playlistAddress'),
-  playlistFile: t('screens.adminArea.liveTvPanel.playlistFile'),
-  tuner: t('screens.adminArea.liveTvPanel.tuner'),
-  embed: t('screens.adminArea.liveTvPanel.embeddedPage'),
-  xtream: t('screens.adminArea.liveTvPanel.xtream'),
+  stream: t("screens.adminArea.liveTvPanel.oneStream"),
+  playlistUrl: t("screens.adminArea.liveTvPanel.playlistAddress"),
+  playlistFile: t("screens.adminArea.liveTvPanel.playlistFile"),
+  tuner: t("screens.adminArea.liveTvPanel.tuner"),
+  embed: t("screens.adminArea.liveTvPanel.embeddedPage"),
+  xtream: t("screens.adminArea.liveTvPanel.xtream"),
 };
 
 /**
@@ -63,8 +63,8 @@ const LiveTvPanel = () => {
   const columns = useMemo<DataTableColumn<LiveSource>[]>(
     () => [
       {
-        id: 'name',
-        header: t('common.name'),
+        id: "name",
+        header: t("common.name"),
         accessorFn: (source) => source.name,
         meta: { fills: true },
         cell: ({ row }) => (
@@ -76,7 +76,7 @@ const LiveTvPanel = () => {
             {row.original.address === null ? null : (
               <span className="truncate text-xs text-muted">{row.original.address}</span>
             )}
-            {row.original.kind === 'xtream' ? <XtreamAccountLine source={row.original} /> : null}
+            {row.original.kind === "xtream" ? <XtreamAccountLine source={row.original} /> : null}
             {row.original.problem === null ? null : (
               <span className="text-xs text-error">{translateMessage(row.original.problem)}</span>
             )}
@@ -84,19 +84,19 @@ const LiveTvPanel = () => {
         ),
       },
       {
-        id: 'channels',
-        header: t('screens.adminArea.liveTvPanel.channels'),
+        id: "channels",
+        header: t("screens.adminArea.liveTvPanel.channels"),
         accessorFn: (source) => source.channelCount,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-muted">
-            {t('common.count.channels', { count: row.original.channelCount })}
+            {t("common.count.channels", { count: row.original.channelCount })}
           </span>
         ),
       },
       {
-        id: 'read',
-        header: t('screens.adminArea.librariesPanel.lastRead'),
-        accessorFn: (source) => source.refreshedAt ?? '',
+        id: "read",
+        header: t("screens.adminArea.librariesPanel.lastRead"),
+        accessorFn: (source) => source.refreshedAt ?? "",
         cell: ({ row }) => (
           <span className="whitespace-nowrap text-xs text-muted">
             {describeSince(row.original.refreshedAt, Date.now())}
@@ -109,8 +109,8 @@ const LiveTvPanel = () => {
           {
             items: [
               {
-                id: 'read',
-                label: t('screens.adminArea.overviewPanel.diskUsageCard.rescan'),
+                id: "read",
+                label: t("screens.adminArea.overviewPanel.diskUsageCard.rescan"),
                 icon: RefreshCwFilledIcon,
                 isDisabled: reading !== null,
                 onChoose: () => {
@@ -118,7 +118,7 @@ const LiveTvPanel = () => {
                   void refreshLiveSource(item.id)
                     .then(async (sent) => {
                       tellOutcome(
-                        t('screens.adminArea.liveTvPanel.readNameCountChannels', {
+                        t("screens.adminArea.liveTvPanel.readNameCountChannels", {
                           name: item.name,
                           count: String(sent.value?.channelCount ?? 0),
                         }),
@@ -136,18 +136,18 @@ const LiveTvPanel = () => {
           {
             items: [
               {
-                id: 'edit',
-                label: t('screens.adminArea.liveTvPanel.edit'),
+                id: "edit",
+                label: t("screens.adminArea.liveTvPanel.edit"),
                 icon: PenFilledIcon,
                 onChoose: () => {
                   setEditing(item);
                 },
               },
-              ...(item.kind === 'xtream'
+              ...(item.kind === "xtream"
                 ? [
                     {
-                      id: 'categories',
-                      label: t('screens.adminArea.liveTvPanel.categories'),
+                      id: "categories",
+                      label: t("screens.adminArea.liveTvPanel.categories"),
                       icon: ListCheckFilledIcon,
                       onChoose: () => {
                         setChoosing(item);
@@ -156,8 +156,8 @@ const LiveTvPanel = () => {
                   ]
                 : []),
               {
-                id: 'guide',
-                label: t('screens.adminArea.liveTvPanel.tvGuide'),
+                id: "guide",
+                label: t("screens.adminArea.liveTvPanel.tvGuide"),
                 icon: CalendarFilledIcon,
                 onChoose: () => {
                   setGuiding(item);
@@ -168,8 +168,8 @@ const LiveTvPanel = () => {
           {
             items: [
               {
-                id: 'remove',
-                label: t('common.forget'),
+                id: "remove",
+                label: t("common.forget"),
                 icon: BinFilledIcon,
                 isDestructive: true,
                 onChoose: () => {
@@ -186,7 +186,7 @@ const LiveTvPanel = () => {
 
   return (
     <Card
-      title={t('common.liveTv')}
+      title={t("common.liveTv")}
       padding="none"
       actions={
         <PanelCardAction
@@ -195,30 +195,30 @@ const LiveTvPanel = () => {
             setIsAdding(true);
           }}
         >
-          {t('screens.adminArea.liveTvPanel.addASource')}
+          {t("screens.adminArea.liveTvPanel.addASource")}
         </PanelCardAction>
       }
     >
       {sources.isError ? (
         <ErrorState
           size="compact"
-          title={t('common.thatCouldNotBeRead')}
-          tryAgainLabel={t('common.tryAgain')}
+          title={t("common.thatCouldNotBeRead")}
+          tryAgainLabel={t("common.tryAgain")}
           tryingAgain={sources.isFetching}
           onTryAgain={() => {
             void sources.refetch();
           }}
         />
       ) : sources.isPending ? (
-        <Spinner center="area" size="sm" label={t('common.reading')} />
+        <Spinner center="area" size="sm" label={t("common.reading")} />
       ) : (
         <DataTable
           height="fill"
-          label={t('common.liveTv')}
+          label={t("common.liveTv")}
           columns={columns}
           rows={sources.data}
           getRowId={(source) => source.id}
-          empty={t('screens.adminArea.liveTvPanel.noSourcesYet')}
+          empty={t("screens.adminArea.liveTvPanel.noSourcesYet")}
         />
       )}
 
@@ -265,11 +265,11 @@ const LiveTvPanel = () => {
       <AlertDialog
         title={
           removing === null
-            ? t('screens.adminArea.liveTvPanel.removeThisSource')
-            : t('common.removeName', { name: removing.name })
+            ? t("screens.adminArea.liveTvPanel.removeThisSource")
+            : t("common.removeName", { name: removing.name })
         }
-        detail={t('screens.adminArea.liveTvPanel.itsChannelsAndGuideGoWithIt')}
-        confirmLabel={t('common.forget')}
+        detail={t("screens.adminArea.liveTvPanel.itsChannelsAndGuideGoWithIt")}
+        confirmLabel={t("common.forget")}
         destructive
         open={removing !== null}
         onOpenChange={(open) => {
@@ -285,7 +285,7 @@ const LiveTvPanel = () => {
           if (gone !== null) {
             void removeLiveSource(gone.id).then(async (sent) => {
               tellOutcome(
-                t('common.removedName', { name: gone.name }),
+                t("common.removedName", { name: gone.name }),
                 failureOfRefusal(sent.refusal),
               );
               await reread();
@@ -297,6 +297,6 @@ const LiveTvPanel = () => {
   );
 };
 
-LiveTvPanel.displayName = 'LiveTvPanel';
+LiveTvPanel.displayName = "LiveTvPanel";
 
 export { LiveTvPanel };

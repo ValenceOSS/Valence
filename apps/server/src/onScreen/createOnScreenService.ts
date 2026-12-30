@@ -1,13 +1,13 @@
-import { missingCoverUrl } from '@ValenceServer/music/web/missingCoverUrl';
-import { NOBODY_ON_SCREEN } from '@ValenceContracts/schemas/OnScreen';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import type { OnScreen } from '@ValenceContracts/schemas/OnScreen';
-import type { ImportedSong } from '@ValenceServer/playlists/import/ImportedSong';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { OnScreenStore } from './createOnScreenStore';
+import { missingCoverUrl } from "@ValenceServer/music/web/missingCoverUrl";
+import { NOBODY_ON_SCREEN } from "@ValenceContracts/schemas/OnScreen";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
+import type { OnScreen } from "@ValenceContracts/schemas/OnScreen";
+import type { ImportedSong } from "@ValenceServer/playlists/import/ImportedSong";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { OnScreenStore } from "./createOnScreenStore";
 
 type OnScreenServiceOptions = {
-  store: Pick<OnScreenStore, 'read'>;
+  store: Pick<OnScreenStore, "read">;
   wants: () => Promise<{ faces: boolean; songs: boolean }>;
   findSongs: (viewer: Viewer, songs: readonly ImportedSong[]) => Promise<(string | null)[]>;
   listTracks: (viewer: Viewer, ids: readonly string[]) => Promise<MusicTrack[]>;
@@ -73,7 +73,7 @@ const createOnScreenService = ({
         startSeconds,
         endSeconds,
         coverUrl: missingCoverUrl({ releaseId: null, title, artist }),
-        track: tracks.get(ids[at] ?? '') ?? null,
+        track: tracks.get(ids[at] ?? "") ?? null,
       })),
     };
   },

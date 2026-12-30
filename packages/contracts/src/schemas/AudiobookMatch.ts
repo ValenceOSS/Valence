@@ -1,22 +1,22 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const AUDIOBOOK_SOURCES = ['audible', 'hardcover'] as const;
+const AUDIOBOOK_SOURCES = ["audible", "hardcover"] as const;
 
 const AudiobookSourceSchema = z.enum(AUDIOBOOK_SOURCES);
 
 const AUDIOBOOK_FIELDS = [
-  'title',
-  'subtitle',
-  'authors',
-  'narrators',
-  'series',
-  'overview',
-  'genres',
-  'year',
-  'publisher',
-  'language',
-  'cover',
-  'chapters',
+  "title",
+  "subtitle",
+  "authors",
+  "narrators",
+  "series",
+  "overview",
+  "genres",
+  "year",
+  "publisher",
+  "language",
+  "cover",
+  "chapters",
 ] as const;
 
 const AudiobookFieldSchema = z.enum(AUDIOBOOK_FIELDS);
@@ -64,12 +64,12 @@ const ApplyAudiobookMatchSchema = z.object({
   coverFrom: z.object({ source: AudiobookSourceSchema, id: z.string().min(1).max(200) }).optional(),
 });
 
-const AUDIOBOOK_MATCH_STATES = ['matched', 'review'] as const;
+const AUDIOBOOK_MATCH_STATES = ["matched", "review"] as const;
 
 const AudiobookMatchStateSchema = z.enum(AUDIOBOOK_MATCH_STATES);
 
 const AutoMatchOutcomeSchema = z.object({
-  outcome: z.enum(['matched', 'review', 'none']),
+  outcome: z.enum(["matched", "review", "none"]),
   match: AudiobookMatchSchema.nullable(),
   score: z.number().min(0).max(100).nullable(),
   candidates: z.array(AudiobookMatchSchema).default([]),

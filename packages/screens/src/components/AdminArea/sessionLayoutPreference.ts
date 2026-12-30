@@ -1,20 +1,20 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const SessionLayoutSchema = z.enum(['table', 'cards']);
+const SessionLayoutSchema = z.enum(["table", "cards"]);
 
-const STORAGE_KEY = 'valence.sessionLayout';
+const STORAGE_KEY = "valence.sessionLayout";
 
 /**
  * Reads whether this admin last chose to see the open sessions as a table or as cards, on this
  * device, falling back to the table.
  */
-const readSessionLayout = (): 'table' | 'cards' => {
+const readSessionLayout = (): "table" | "cards" => {
   try {
     const parsed = SessionLayoutSchema.safeParse(window.localStorage.getItem(STORAGE_KEY));
 
-    return parsed.success ? parsed.data : 'table';
+    return parsed.success ? parsed.data : "table";
   } catch {
-    return 'table';
+    return "table";
   }
 };
 
@@ -23,7 +23,7 @@ const readSessionLayout = (): 'table' | 'cards' => {
  *
  * @param layout - The way chosen.
  */
-const saveSessionLayout = (layout: 'table' | 'cards'): void => {
+const saveSessionLayout = (layout: "table" | "cards"): void => {
   try {
     window.localStorage.setItem(STORAGE_KEY, layout);
   } catch {}

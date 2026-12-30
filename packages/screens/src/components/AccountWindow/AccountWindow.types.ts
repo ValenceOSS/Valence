@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
-import type { ProfileTheme } from '@ValenceContracts/schemas/ProfileLook';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
-import type { SidebarGroupData } from '@ValenceLabs/core/components/Sidebar/Sidebar.types';
+import type { ReactNode } from "react";
+import type { ProfileTheme } from "@ValenceContracts/schemas/ProfileLook";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
+import type { SidebarGroupData } from "@ValenceLabs/core/components/Sidebar/Sidebar.types";
 
 type AccountWindowAction = {
   id: string;

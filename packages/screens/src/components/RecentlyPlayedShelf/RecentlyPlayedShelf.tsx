@@ -1,15 +1,15 @@
-import { tracksFor } from '@ValenceClient/music/tracksFor';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
-import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
-import { RecentlyPlayedArtwork } from '@ValenceScreens/components/RecentlyPlayedArtwork/RecentlyPlayedArtwork';
-import { isPlayingFrom } from '@ValenceScreens/music/isPlayingFrom';
-import { musicMenuFor } from '@ValenceScreens/music/musicMenuFor';
-import { recentlyPlayedEntryOf } from '@ValenceScreens/music/recentlyPlayedEntryOf';
-import { sourceOfMix } from '@ValenceScreens/music/sourceOfMix';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import type { RecentlyPlayedShelfProps } from './RecentlyPlayedShelf.types';
+import { tracksFor } from "@ValenceClient/music/tracksFor";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
+import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
+import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
+import { RecentlyPlayedArtwork } from "@ValenceScreens/components/RecentlyPlayedArtwork/RecentlyPlayedArtwork";
+import { isPlayingFrom } from "@ValenceScreens/music/isPlayingFrom";
+import { musicMenuFor } from "@ValenceScreens/music/musicMenuFor";
+import { recentlyPlayedEntryOf } from "@ValenceScreens/music/recentlyPlayedEntryOf";
+import { sourceOfMix } from "@ValenceScreens/music/sourceOfMix";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import type { RecentlyPlayedShelfProps } from "./RecentlyPlayedShelf.types";
 
 /**
  * The places music was played from lately — albums, artists, playlists, mixes and liked songs — as
@@ -56,7 +56,7 @@ const RecentlyPlayedShelf = ({ heading, items }: RecentlyPlayedShelfProps) => {
                 void tracksFor(entry.view, entry.name).then((found) => {
                   if (found !== null && found.tracks.length > 0) {
                     player.play(found.tracks, 0, {
-                      source: item.kind === 'mix' ? sourceOfMix(item.mix) : found.source,
+                      source: item.kind === "mix" ? sourceOfMix(item.mix) : found.source,
                       isOrdered: found.isOrdered,
                     });
                   }
@@ -70,6 +70,6 @@ const RecentlyPlayedShelf = ({ heading, items }: RecentlyPlayedShelfProps) => {
   );
 };
 
-RecentlyPlayedShelf.displayName = 'RecentlyPlayedShelf';
+RecentlyPlayedShelf.displayName = "RecentlyPlayedShelf";
 
 export { RecentlyPlayedShelf };

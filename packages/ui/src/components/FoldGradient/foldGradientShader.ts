@@ -182,8 +182,8 @@ void main(){
 }
 `;
 
-export const DEFAULT_FOLD_GRADIENT_COLORS = ['#700000', '#008cff', '#75daff', '#ff0026', '#ff3626'];
+export const DEFAULT_FOLD_GRADIENT_COLORS = ["#700000", "#008cff", "#75daff", "#ff0026", "#ff3626"];
 
-export const DEFAULT_FOLD_GRADIENT_BACKGROUND = '#121212';
+export const DEFAULT_FOLD_GRADIENT_BACKGROUND = "#121212";
 
-export const DEFAULT_FOLD_GRADIENT_SHADOW = '#0a1c2a';
+export const DEFAULT_FOLD_GRADIENT_SHADOW = "#0a1c2a";

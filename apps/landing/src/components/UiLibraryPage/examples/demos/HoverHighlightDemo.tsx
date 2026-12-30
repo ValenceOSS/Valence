@@ -1,7 +1,7 @@
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
+import { HoverHighlight } from "@ValenceUI/HoverHighlight";
+import { useSlidingHighlight } from "@ValenceUI/useSlidingHighlight";
 
-const ROWS = ['Film A', 'Film B', 'Film C', 'Film D'] as const;
+const ROWS = ["Film A", "Film B", "Film C", "Film D"] as const;
 
 /**
  * A short list with one highlight that slides from row to row under the pointer, as menus and lists
@@ -32,6 +32,6 @@ const HoverHighlightDemo = () => {
   );
 };
 
-HoverHighlightDemo.displayName = 'HoverHighlightDemo';
+HoverHighlightDemo.displayName = "HoverHighlightDemo";
 
 export { HoverHighlightDemo };

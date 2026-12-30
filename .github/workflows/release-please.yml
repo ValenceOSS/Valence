@@ -1,4 +1,4 @@
-name: 'Release: Prepare'
+name: "Release: Prepare"
 
 # Keeps the next release open as a pull request, brought up to date on every push to main.
 #
@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   propose:
-    name: 'Release: Open or update the release pull request'
+    name: "Release: Open or update the release pull request"
     if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
     steps:

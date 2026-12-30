@@ -1,9 +1,9 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { EmailSetup, EmailSetupChange } from '@ValenceContracts/schemas/EmailSetup';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { EmailSetup, EmailSetupChange } from "@ValenceContracts/schemas/EmailSetup";
 
-type EmailPurpose = 'passwordResets' | 'setupLinks';
+type EmailPurpose = "passwordResets" | "setupLinks";
 
-type EmailOutcome = { kind: 'sent' } | { kind: 'off' } | { kind: 'failed'; problem: Message };
+type EmailOutcome = { kind: "sent" } | { kind: "off" } | { kind: "failed"; problem: Message };
 
 type LinkEmail = {
   to: string;

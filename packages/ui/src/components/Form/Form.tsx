@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import type { FormProps } from './Form.types';
+import { cn } from "@ValenceUI/cn";
+import type { FormProps } from "./Form.types";
 
 /**
  * Something a person fills in and sends, as one thing: pressing Enter in any of its fields sends it,
@@ -18,12 +18,12 @@ const Form = ({ label, onSubmit, children, isDialog = false, className }: FormPr
     aria-label={label}
     noValidate
     onSubmit={onSubmit}
-    className={cn(isDialog ? 'flex min-h-0 flex-1 flex-col' : 'flex flex-col gap-5', className)}
+    className={cn(isDialog ? "flex min-h-0 flex-1 flex-col" : "flex flex-col gap-5", className)}
   >
     {children}
   </form>
 );
 
-Form.displayName = 'Form';
+Form.displayName = "Form";
 
 export { Form };

@@ -25,7 +25,7 @@ type NativeCarPlay = {
   showMessage: (message: string) => void;
   isConnected: () => boolean;
   addListener: (
-    event: 'onChoose' | 'onCar',
+    event: "onChoose" | "onCar",
     listener: (said: object) => void,
   ) => { remove: () => void };
 };

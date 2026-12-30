@@ -1,12 +1,12 @@
-import * as RadixMenu from '@radix-ui/react-dropdown-menu';
-import { useState } from 'react';
-import { cn } from '@ValenceUI/cn';
-import { PageDots } from '@ValenceUI/PageDots';
-import { usePagedScroller } from '@ValenceUI/usePagedScroller';
-import { tileColumnsFor } from './tileColumnsFor';
-import { tileScale } from './tileScale';
-import type { CSSProperties } from 'react';
-import type { MenuTilesProps } from './MenuTiles.types';
+import * as RadixMenu from "@radix-ui/react-dropdown-menu";
+import { useState } from "react";
+import { cn } from "@ValenceUI/cn";
+import { PageDots } from "@ValenceUI/PageDots";
+import { usePagedScroller } from "@ValenceUI/usePagedScroller";
+import { tileColumnsFor } from "./tileColumnsFor";
+import { tileScale } from "./tileScale";
+import type { CSSProperties } from "react";
+import type { MenuTilesProps } from "./MenuTiles.types";
 
 /**
  * A menu's group drawn as tiles, a face over a name, side by side across the menu's whole width,
@@ -44,15 +44,15 @@ const MenuTiles = ({ items, onLeaveRows, className }: MenuTilesProps) => {
         }
       }}
       className={cn(
-        'relative isolate flex flex-col bg-[var(--tiles-ground)] [contain:inline-size]',
+        "relative isolate flex flex-col bg-[var(--tiles-ground)] [contain:inline-size]",
         className,
       )}
     >
       <span
         aria-hidden
         className={cn(
-          'pointer-events-none absolute inset-0 -z-10 [background-size:6px_6px] [mask-image:linear-gradient(to_bottom,black,transparent)]',
-          '[background-image:radial-gradient(circle,var(--tiles-grain)_0.8px,transparent_1.3px)]',
+          "pointer-events-none absolute inset-0 -z-10 [background-size:6px_6px] [mask-image:linear-gradient(to_bottom,black,transparent)]",
+          "[background-image:radial-gradient(circle,var(--tiles-grain)_0.8px,transparent_1.3px)]",
         )}
       />
 
@@ -68,7 +68,7 @@ const MenuTiles = ({ items, onLeaveRows, className }: MenuTilesProps) => {
             <RadixMenu.Item
               key={item.id}
               disabled={item.isDisabled ?? false}
-              {...(item.isCurrent === true ? { 'aria-current': 'true' as const } : {})}
+              {...(item.isCurrent === true ? { "aria-current": "true" as const } : {})}
               onPointerEnter={() => {
                 setPointedAt(position);
               }}
@@ -84,9 +84,9 @@ const MenuTiles = ({ items, onLeaveRows, className }: MenuTilesProps) => {
               }}
               style={{ width }}
               className={cn(
-                'group/tile relative isolate flex min-w-0 flex-none snap-start cursor-pointer flex-col-reverse items-center gap-2 px-2 py-2 outline-none',
-                position === lit ? 'text-text' : 'text-text-muted',
-                'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40',
+                "group/tile relative isolate flex min-w-0 flex-none snap-start cursor-pointer flex-col-reverse items-center gap-2 px-2 py-2 outline-none",
+                position === lit ? "text-text" : "text-text-muted",
+                "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40",
               )}
             >
               <span className="w-full truncate pb-px text-center text-[0.8125rem] leading-none font-medium">
@@ -96,9 +96,9 @@ const MenuTiles = ({ items, onLeaveRows, className }: MenuTilesProps) => {
                 data-testid="menu-tile-face"
                 style={grown}
                 className={cn(
-                  'flex size-11 items-center justify-center rounded-full p-[3px]',
-                  'transition-[scale,background-color] duration-200 ease-[var(--ease-out)] still:transition-none',
-                  position === lit ? 'bg-on-scrim' : 'bg-on-scrim/15',
+                  "flex size-11 items-center justify-center rounded-full p-[3px]",
+                  "transition-[scale,background-color] duration-200 ease-[var(--ease-out)] still:transition-none",
+                  position === lit ? "bg-on-scrim" : "bg-on-scrim/15",
                 )}
               >
                 {item.icon}
@@ -118,6 +118,6 @@ const MenuTiles = ({ items, onLeaveRows, className }: MenuTilesProps) => {
   );
 };
 
-MenuTiles.displayName = 'MenuTiles';
+MenuTiles.displayName = "MenuTiles";
 
 export { MenuTiles };

@@ -1,11 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Spinner } from '@ValenceUI/Spinner';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { ActivityList } from './components/ActivityList/ActivityList';
-import type { LinkActivityCardProps } from './LinkActivityCard.types';
-import { t } from '@ValenceI18n/t';
+import { useQuery } from "@tanstack/react-query";
+import { CouldNotRead } from "@ValenceUI/CouldNotRead";
+import { Spinner } from "@ValenceUI/Spinner";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { ActivityList } from "./components/ActivityList/ActivityList";
+import type { LinkActivityCardProps } from "./LinkActivityCard.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Both sides of the record between this server and one linked server, a card each: what that
@@ -22,56 +22,56 @@ const LinkActivityCard = ({ server, thisServer }: LinkActivityCardProps) => {
   return (
     <>
       <PanelCard
-        title={t('screens.adminArea.linkedServersPanel.whatNameAskedFor', { name: server.name })}
+        title={t("screens.adminArea.linkedServersPanel.whatNameAskedFor", { name: server.name })}
         isFlush
       >
         {ours.isError ? (
           <CouldNotRead
-            said={t('common.thatCouldNotBeRead')}
+            said={t("common.thatCouldNotBeRead")}
             isTryingAgain={ours.isFetching}
             onTryAgain={() => {
               void ours.refetch();
             }}
           />
         ) : ours.isPending ? (
-          <Spinner isCentered size="sm" label={t('common.reading')} />
+          <Spinner isCentered size="sm" label={t("common.reading")} />
         ) : (
           <ActivityList
             entries={ours.data}
-            itself={t('screens.adminArea.linkedServersPanel.nameItself', { name: server.name })}
-            someone={t('common.someoneFromName', {
+            itself={t("screens.adminArea.linkedServersPanel.nameItself", { name: server.name })}
+            someone={t("common.someoneFromName", {
               name: server.name,
             })}
           />
         )}
       </PanelCard>
 
-      <PanelCard title={t('screens.adminArea.linkedServersPanel.theirRecordOfYourPeople')} isFlush>
+      <PanelCard title={t("screens.adminArea.linkedServersPanel.theirRecordOfYourPeople")} isFlush>
         {theirs.isError ? (
           <CouldNotRead
-            said={t('common.thatCouldNotBeRead')}
+            said={t("common.thatCouldNotBeRead")}
             isTryingAgain={theirs.isFetching}
             onTryAgain={() => {
               void theirs.refetch();
             }}
           />
         ) : theirs.isPending ? (
-          <Spinner isCentered size="sm" label={t('common.reading')} />
-        ) : theirs.data.standing === 'shown' ? (
+          <Spinner isCentered size="sm" label={t("common.reading")} />
+        ) : theirs.data.standing === "shown" ? (
           <ActivityList
             entries={theirs.data.entries}
-            itself={t('screens.adminArea.linkedServersPanel.nameItself', { name: thisServer })}
-            someone={t('common.someoneFromName', {
+            itself={t("screens.adminArea.linkedServersPanel.nameItself", { name: thisServer })}
+            someone={t("common.someoneFromName", {
               name: thisServer,
             })}
           />
         ) : (
           <p className="px-4 py-4 text-sm text-text-muted">
-            {theirs.data.standing === 'notShown'
-              ? t('screens.adminArea.linkedServersPanel.nameDoesNotShowThisServerIts', {
+            {theirs.data.standing === "notShown"
+              ? t("screens.adminArea.linkedServersPanel.nameDoesNotShowThisServerIts", {
                   name: server.name,
                 })
-              : t('screens.adminArea.linkedServersPanel.nameCouldNotBeReached', {
+              : t("screens.adminArea.linkedServersPanel.nameCouldNotBeReached", {
                   name: server.name,
                 })}
           </p>
@@ -81,6 +81,6 @@ const LinkActivityCard = ({ server, thisServer }: LinkActivityCardProps) => {
   );
 };
 
-LinkActivityCard.displayName = 'LinkActivityCard';
+LinkActivityCard.displayName = "LinkActivityCard";
 
 export { LinkActivityCard };

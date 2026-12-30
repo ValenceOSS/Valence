@@ -1,31 +1,31 @@
-import { AUDIOBOOK_FIELDS } from '@ValenceContracts/schemas/AudiobookMatch';
-import { pickConfidentMatch } from '@ValenceServer/books/matching/pickConfidentMatch';
-import { scoreAudiobookMatch } from '@ValenceServer/books/matching/scoreAudiobookMatch';
-import { chaptersForRecording } from '@ValenceServer/books/matching/chaptersForRecording';
-import { scoredSubjectOf } from '@ValenceServer/books/matching/scoredSubjectOf';
-import { findSayingWhy } from '@ValenceServer/sources/findSayingWhy';
+import { AUDIOBOOK_FIELDS } from "@ValenceContracts/schemas/AudiobookMatch";
+import { pickConfidentMatch } from "@ValenceServer/books/matching/pickConfidentMatch";
+import { scoreAudiobookMatch } from "@ValenceServer/books/matching/scoreAudiobookMatch";
+import { chaptersForRecording } from "@ValenceServer/books/matching/chaptersForRecording";
+import { scoredSubjectOf } from "@ValenceServer/books/matching/scoredSubjectOf";
+import { findSayingWhy } from "@ValenceServer/sources/findSayingWhy";
 import {
   applyAudiobookMatchRoute,
   autoMatchAudiobookRoute,
   previewAudiobookMatchRoute,
   searchAudiobookMatchesRoute,
-} from '@ValenceServer/routes/AudiobookMatchRoute';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
+} from "@ValenceServer/routes/AudiobookMatchRoute";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import type {
   AudiobookField,
   AudiobookMatch,
   AudiobookMatchRow,
   AudiobookSource,
-} from '@ValenceContracts/schemas/AudiobookMatch';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { AudiobookFound } from '@ValenceServer/books/matching/AudiobookFound';
-import type { BookMatchSubject } from '@ValenceServer/books/matching/BookMatchSubject';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceContracts/schemas/AudiobookMatch";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";
+import type { BookMatchSubject } from "@ValenceServer/books/matching/BookMatchSubject";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
 
-const NOT_FOR_YOU = refuse('common.thatIsForAdministrators');
+const NOT_FOR_YOU = refuse("common.thatIsForAdministrators");
 
-const NO_SUCH_BOOK = refuse('error.common.noSuchBook');
+const NO_SUCH_BOOK = refuse("error.common.noSuchBook");
 
 const CANDIDATES_KEPT = 5;
 
@@ -69,7 +69,7 @@ const matchOf = (found: AudiobookFound): AudiobookMatch => ({
  * @returns Them, separated by commas.
  */
 const listed = (names: readonly string[] | null | undefined): string | null =>
-  names === null || names === undefined || names.length === 0 ? null : names.join(', ');
+  names === null || names === undefined || names.length === 0 ? null : names.join(", ");
 
 /**
  * A series and the place in it written out, or nothing for none.
@@ -116,7 +116,7 @@ const rowsOf = (
     chapters: [null, chapterCount === 0 ? null : chapterCount.toString()],
   };
 
-  return AUDIOBOOK_FIELDS.filter((field) => field !== 'chapters' || chapterCount > 0).map(
+  return AUDIOBOOK_FIELDS.filter((field) => field !== "chapters" || chapterCount > 0).map(
     (field) => ({
       field,
       current: values[field][0],
@@ -136,7 +136,7 @@ const rowsOf = (
  */
 const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => {
   const { books, audiobookCatalogue: catalogue, requires, log } = context;
-  const mayMatch = (headers: Headers): Promise<boolean> => requires(headers, 'media.override');
+  const mayMatch = (headers: Headers): Promise<boolean> => requires(headers, "media.override");
 
   app.openapi(searchAudiobookMatchesRoute, async (asked) => {
     if (
@@ -147,22 +147,22 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
       return asked.json(NOT_FOR_YOU, 404);
     }
 
-    const subject = await books.readMatchSubject(asked.req.valid('param').bookId);
+    const subject = await books.readMatchSubject(asked.req.valid("param").bookId);
 
     if (subject === null) {
       return asked.json(NO_SUCH_BOOK, 404);
     }
 
-    const query = asked.req.valid('query');
+    const query = asked.req.valid("query");
     const available = await catalogue.sources();
-    const typed = query.keywords?.trim() ?? '';
+    const typed = query.keywords?.trim() ?? "";
     const typedAsin = /^\S+$/u.test(typed) ? asinIn(typed) : null;
     const askOf = (source: AudiobookSource) =>
       typedAsin !== null
         ? { asin: typedAsin }
-        : typed !== ''
+        : typed !== ""
           ? { keywords: typed }
-          : subject.asin !== null && source === 'audible'
+          : subject.asin !== null && source === "audible"
             ? { asin: subject.asin }
             : {
                 title: subject.book.title,
@@ -171,7 +171,7 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
                   : { author: subject.book.authors[0] }),
               };
     const searching = (query.source === undefined ? available : [query.source]).filter(
-      (source) => typedAsin === null || source === 'audible',
+      (source) => typedAsin === null || source === "audible",
     );
     const searched = await Promise.all(
       searching.map((source) => findSayingWhy(() => catalogue.search(source, askOf(source)))),
@@ -209,7 +209,7 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
       return asked.json(NOT_FOR_YOU, 404);
     }
 
-    const { bookId, source, matchId } = asked.req.valid('param');
+    const { bookId, source, matchId } = asked.req.valid("param");
     const subject = await books.readMatchSubject(bookId);
     const found = subject === null ? null : await catalogue.find(source, matchId);
 
@@ -238,8 +238,8 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
       return asked.json(NOT_FOR_YOU, 404);
     }
 
-    const { bookId } = asked.req.valid('param');
-    const choice = asked.req.valid('json');
+    const { bookId } = asked.req.valid("param");
+    const choice = asked.req.valid("json");
     const subject = await books.readMatchSubject(bookId);
     const found = subject === null ? null : await catalogue.find(choice.source, choice.id);
 
@@ -247,7 +247,7 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
       return asked.json(NO_SUCH_BOOK, 404);
     }
 
-    const takesCover = choice.fields.includes('cover');
+    const takesCover = choice.fields.includes("cover");
     const coverOwner =
       !takesCover || choice.coverFrom === undefined
         ? found
@@ -266,7 +266,7 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
       {
         fields: choice.fields,
         cover,
-        chapters: choice.fields.includes('chapters')
+        chapters: choice.fields.includes("chapters")
           ? await chaptersForRecording(catalogue, subject, found)
           : null,
       },
@@ -274,8 +274,8 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
 
     if (applied) {
       log?.info(
-        'catalogue',
-        `Audiobook matching: "${subject.book.title}" matched by hand to "${found.title}" read by ${found.narrators.join(', ') || 'nobody named'} (${found.source} ${found.id}), taking ${choice.fields.join(', ') || 'nothing'}${coverOwner !== null && coverOwner !== found ? `, with the cover of ${coverOwner.source} ${coverOwner.id}` : ''}`,
+        "catalogue",
+        `Audiobook matching: "${subject.book.title}" matched by hand to "${found.title}" read by ${found.narrators.join(", ") || "nobody named"} (${found.source} ${found.id}), taking ${choice.fields.join(", ") || "nothing"}${coverOwner !== null && coverOwner !== found ? `, with the cover of ${coverOwner.source} ${coverOwner.id}` : ""}`,
       );
     }
 
@@ -291,7 +291,7 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
       return asked.json(NOT_FOR_YOU, 404);
     }
 
-    const { bookId } = asked.req.valid('param');
+    const { bookId } = asked.req.valid("param");
     const subject = await books.readMatchSubject(bookId);
 
     if (subject === null) {
@@ -299,18 +299,18 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
     }
 
     const title = `"${subject.book.title}"`;
-    const byAsin = subject.asin === null ? null : await catalogue.find('audible', subject.asin);
+    const byAsin = subject.asin === null ? null : await catalogue.find("audible", subject.asin);
     const byWords = {
       title: subject.book.title,
       ...(subject.book.authors?.[0] === undefined ? {} : { author: subject.book.authors[0] }),
     };
     const onAudible =
-      byAsin === null ? await findSayingWhy(() => catalogue.search('audible', byWords)) : null;
+      byAsin === null ? await findSayingWhy(() => catalogue.search("audible", byWords)) : null;
     const searched = byAsin === null ? (onAudible?.found ?? []) : [byAsin];
     const onHardcover =
-      searched.length > 0 || !(await catalogue.sources()).includes('hardcover')
+      searched.length > 0 || !(await catalogue.sources()).includes("hardcover")
         ? null
-        : await findSayingWhy(() => catalogue.search('hardcover', byWords));
+        : await findSayingWhy(() => catalogue.search("hardcover", byWords));
     const candidates = onHardcover?.found ?? searched;
     const trouble = [onAudible?.refusal, onHardcover?.refusal].filter(
       (one) => one !== null && one !== undefined,
@@ -318,14 +318,14 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
 
     if (subject.asin !== null && byAsin === null) {
       log?.info(
-        'catalogue',
+        "catalogue",
         `Audiobook matching: ${title} names ASIN ${subject.asin}, which Audible does not know, so it was searched for instead`,
       );
     }
 
     for (const one of trouble) {
       log?.warn(
-        'catalogue',
+        "catalogue",
         `Audiobook matching: ${title} could not be searched for: ${one.error}`,
       );
     }
@@ -340,10 +340,10 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
     const isSure = picked !== null && picked.isSure;
 
     if (picked !== null && !picked.isSure) {
-      await books.setMatchState(bookId, 'review');
+      await books.setMatchState(bookId, "review");
     }
 
-    if (picked === null && subject.book.match?.state === 'review') {
+    if (picked === null && subject.book.match?.state === "review") {
       await books.setMatchState(bookId, null);
     }
 
@@ -362,29 +362,29 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
     }
 
     log?.info(
-      'catalogue',
+      "catalogue",
       `Audiobook matching: ${title} — ${
         byAsin !== null
-          ? `looked up its ASIN ${subject.asin ?? ''} on Audible`
-          : `searched ${onHardcover === null ? 'Audible' : 'Audible, then Hardcover'} by "${[byWords.title, byWords.author ?? ''].join(' ').trim()}"`
+          ? `looked up its ASIN ${subject.asin ?? ""} on Audible`
+          : `searched ${onHardcover === null ? "Audible" : "Audible, then Hardcover"} by "${[byWords.title, byWords.author ?? ""].join(" ").trim()}"`
       }; ${
         picked === null
-          ? 'found nothing'
+          ? "found nothing"
           : picked.isSure
-            ? `matched to "${picked.match.title}" read by ${picked.match.narrators.join(', ') || 'nobody named'} (${picked.match.source} ${picked.match.id}), score ${picked.score.toString()}; ${cover === null ? 'no cover' : 'cover taken'}, ${chapters === null ? 'no chapter names' : `${chapters.length.toString()} chapter names`}`
+            ? `matched to "${picked.match.title}" read by ${picked.match.narrators.join(", ") || "nobody named"} (${picked.match.source} ${picked.match.id}), score ${picked.score.toString()}; ${cover === null ? "no cover" : "cover taken"}, ${chapters === null ? "no chapter names" : `${chapters.length.toString()} chapter names`}`
             : `found ${candidates.length.toString()}, not sure enough (best ${picked.score.toString()}, next ${(ranked[1]?.score ?? 0).toString()}), left for a look`
       }`,
     );
 
     log?.debug(
-      'catalogue',
-      `Audiobook matching: ${title} — its files last ${subject.seconds === null ? 'an unknown time' : formatDuration(subject.seconds)}, read by ${(subject.book.narrators ?? []).join(', ') || 'nobody named'}`,
+      "catalogue",
+      `Audiobook matching: ${title} — its files last ${subject.seconds === null ? "an unknown time" : formatDuration(subject.seconds)}, read by ${(subject.book.narrators ?? []).join(", ") || "nobody named"}`,
     );
 
     for (const { one, score } of ranked) {
       log?.debug(
-        'catalogue',
-        `Audiobook matching: ${title} — scored ${score.toString()}: "${one.title}" read by ${one.narrators.join(', ') || 'nobody named'}, ${one.runtimeSeconds === null ? 'length unknown' : formatDuration(one.runtimeSeconds)}${one.isAbridged ? ', abridged' : ''} (${one.source} ${one.id})`,
+        "catalogue",
+        `Audiobook matching: ${title} — scored ${score.toString()}: "${one.title}" read by ${one.narrators.join(", ") || "nobody named"}, ${one.runtimeSeconds === null ? "length unknown" : formatDuration(one.runtimeSeconds)}${one.isAbridged ? ", abridged" : ""} (${one.source} ${one.id})`,
       );
     }
 
@@ -396,9 +396,9 @@ const serveAudiobookMatching = (app: OpenAPIHono, context: AppContext): void => 
 
     return asked.json(
       picked === null
-        ? { outcome: 'none' as const, match: null, score: null, ...kept }
+        ? { outcome: "none" as const, match: null, score: null, ...kept }
         : {
-            outcome: picked.isSure ? ('matched' as const) : ('review' as const),
+            outcome: picked.isSure ? ("matched" as const) : ("review" as const),
             match: matchOf(picked.match),
             score: picked.score,
             ...kept,

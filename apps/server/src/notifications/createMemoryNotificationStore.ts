@@ -1,16 +1,16 @@
-import { randomUUID } from 'node:crypto';
+import { randomUUID } from "node:crypto";
 import {
   DEFAULT_NOTIFICATION_PREFERENCE,
   NOTIFICATION_EVENTS,
-} from '@ValenceContracts/schemas/Notification';
-import type { Notification } from '@ValenceContracts/schemas/Notification';
-import { keptSince } from './keptSince';
+} from "@ValenceContracts/schemas/Notification";
+import type { Notification } from "@ValenceContracts/schemas/Notification";
+import { keptSince } from "./keptSince";
 import type {
   NotificationRecipient,
   NotificationStore,
   Phone,
   PushEndpoint,
-} from './NotificationStore';
+} from "./NotificationStore";
 
 type CreateMemoryNotificationStoreOptions = {
   listAccountIds?: () => Promise<string[]>;

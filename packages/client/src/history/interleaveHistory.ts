@@ -1,9 +1,9 @@
-import type { BookReading } from '@ValenceContracts/schemas/Book';
-import type { Viewing } from '@ValenceContracts/schemas/Viewing';
+import type { BookReading } from "@ValenceContracts/schemas/Book";
+import type { Viewing } from "@ValenceContracts/schemas/Viewing";
 
 type HistoryEntry =
-  | { kind: 'viewing'; at: Date; viewing: Viewing }
-  | { kind: 'reading'; at: Date; reading: BookReading };
+  | { kind: "viewing"; at: Date; viewing: Viewing }
+  | { kind: "reading"; at: Date; reading: BookReading };
 
 /**
  * Puts what somebody watched and what they read into one history, most recent first.
@@ -34,12 +34,12 @@ const interleaveHistory = (
 
   return [
     ...viewings.map((viewing) => ({
-      kind: 'viewing' as const,
+      kind: "viewing" as const,
       at: new Date(viewing.lastWatchedAt),
       viewing,
     })),
     ...shownReadings.map((reading) => ({
-      kind: 'reading' as const,
+      kind: "reading" as const,
       at: new Date(reading.updatedAt),
       reading,
     })),

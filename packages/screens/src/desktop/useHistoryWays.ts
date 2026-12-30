@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import type { RouterHistory } from '@tanstack/react-router';
+import { useEffect, useRef, useState } from "react";
+import type { RouterHistory } from "@tanstack/react-router";
 
-type FollowedHistory = Pick<RouterHistory, 'location' | 'subscribe' | 'back' | 'forward'>;
+type FollowedHistory = Pick<RouterHistory, "location" | "subscribe" | "back" | "forward">;
 
 type HistoryWays = {
   canGoBack: boolean;
@@ -29,7 +29,7 @@ const useHistoryWays = (history: FollowedHistory): HistoryWays => {
       history.subscribe(({ location, action }) => {
         const index = location.state.__TSR_index;
 
-        furthest.current = action.type === 'PUSH' ? index : Math.max(furthest.current, index);
+        furthest.current = action.type === "PUSH" ? index : Math.max(furthest.current, index);
         setAt(index);
         setAhead(furthest.current);
       }),

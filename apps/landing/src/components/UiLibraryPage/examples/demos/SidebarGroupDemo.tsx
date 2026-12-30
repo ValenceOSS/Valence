@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { BookOpen, Film, Search } from '@keyline-icons/react';
-import { SidebarGroup } from '@ValenceUI/SidebarGroup';
+import { useState } from "react";
+import { BookOpen, Film, Search } from "@keyline-icons/react";
+import { SidebarGroup } from "@ValenceUI/SidebarGroup";
 
 const ITEMS = [
-  { id: 'films', label: 'Films', icon: Film },
-  { id: 'books', label: 'Books', icon: BookOpen },
-  { id: 'search', label: 'Search', icon: Search },
+  { id: "films", label: "Films", icon: Film },
+  { id: "books", label: "Books", icon: BookOpen },
+  { id: "search", label: "Search", icon: Search },
 ] as const;
 
 /**
@@ -13,7 +13,7 @@ const ITEMS = [
  * marked.
  */
 const SidebarGroupDemo = () => {
-  const [value, setValue] = useState('films');
+  const [value, setValue] = useState("films");
   const [pointedAt, setPointedAt] = useState<string | null>(null);
 
   return (
@@ -32,6 +32,6 @@ const SidebarGroupDemo = () => {
   );
 };
 
-SidebarGroupDemo.displayName = 'SidebarGroupDemo';
+SidebarGroupDemo.displayName = "SidebarGroupDemo";
 
 export { SidebarGroupDemo };

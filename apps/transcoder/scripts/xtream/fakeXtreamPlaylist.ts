@@ -1,4 +1,4 @@
-import type { FakeXtreamLineup } from './fakeXtreamLineup';
+import type { FakeXtreamLineup } from "./fakeXtreamLineup";
 
 /**
  * Writes text for inside a quoted M3U attribute.
@@ -33,11 +33,11 @@ const fakeXtreamPlaylist = (
   return [
     `#EXTM3U url-tvg="${origin}/xmltv.php?${account}"`,
     ...lineup.streams.flatMap((stream) => [
-      `#EXTINF:-1 tvg-id="${attributeOf(stream.epg_channel_id)}" tvg-name="${attributeOf(stream.name)}" tvg-logo="${attributeOf(stream.stream_icon)}" group-title="${attributeOf(categories.get(stream.category_id) ?? '')}",${stream.name}`,
+      `#EXTINF:-1 tvg-id="${attributeOf(stream.epg_channel_id)}" tvg-name="${attributeOf(stream.name)}" tvg-logo="${attributeOf(stream.stream_icon)}" group-title="${attributeOf(categories.get(stream.category_id) ?? "")}",${stream.name}`,
       `${origin}/live/${encodeURIComponent(username)}/${encodeURIComponent(password)}/${stream.stream_id.toString()}.ts`,
     ]),
-    '',
-  ].join('\n');
+    "",
+  ].join("\n");
 };
 
 export { fakeXtreamPlaylist };

@@ -1,4 +1,4 @@
-import type { QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
+import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
 
 type IncomingDownloads = {
   count: number;
@@ -16,7 +16,7 @@ type IncomingDownloads = {
  * @returns How many are still coming, how large they are together and how much of that has arrived.
  */
 const incomingDownloads = (downloads: readonly QueuedDownload[]): IncomingDownloads => {
-  const coming = downloads.filter(({ state }) => state !== 'done' && state !== 'failed');
+  const coming = downloads.filter(({ state }) => state !== "done" && state !== "failed");
   const sized = coming.flatMap(({ sizeBytes, doneBytes }) =>
     sizeBytes === null || sizeBytes === 0
       ? []

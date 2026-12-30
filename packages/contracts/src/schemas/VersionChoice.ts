@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const VersionChoiceSchema = z.object({
   label: z.string().trim().max(64).nullable().optional(),

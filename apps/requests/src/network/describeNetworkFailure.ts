@@ -14,10 +14,10 @@ const describeNetworkFailure = (error: Error): string => {
     return said;
   }
 
-  const code = 'code' in cause && typeof cause.code === 'string' ? cause.code : null;
-  const why = cause.message === '' ? code : cause.message;
+  const code = "code" in cause && typeof cause.code === "string" ? cause.code : null;
+  const why = cause.message === "" ? code : cause.message;
 
-  return why === null || why === '' || why === error.message ? said : `${said} (${why})`;
+  return why === null || why === "" || why === error.message ? said : `${said} (${why})`;
 };
 
 export { describeNetworkFailure };

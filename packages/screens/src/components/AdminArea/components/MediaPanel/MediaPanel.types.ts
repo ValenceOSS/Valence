@@ -1,13 +1,13 @@
-import type { TitlePlace } from '@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types';
-import type { Freshness } from '@ValenceClient/query/Freshness';
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { Library, MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { MusicAlbum } from '@ValenceContracts/schemas/Music';
-import type { CatalogueAddress } from '@ValenceScreens/components/AdminArea/components/CataloguePanel/CatalogueAddress.types';
-import type { TitleShow, TitleSort } from '@ValenceContracts/schemas/TitleList';
-import type { ArtworkSubject } from '@ValenceScreens/components/AdminArea/components/ArtworkPicker/ArtworkPicker.types';
+import type { TitlePlace } from "@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types";
+import type { Freshness } from "@ValenceClient/query/Freshness";
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { Library, MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
+import type { CatalogueAddress } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/CatalogueAddress.types";
+import type { TitleShow, TitleSort } from "@ValenceContracts/schemas/TitleList";
+import type { ArtworkSubject } from "@ValenceScreens/components/AdminArea/components/ArtworkPicker/ArtworkPicker.types";
 
-type MediaView = 'titles' | 'folders';
+type MediaView = "titles" | "folders";
 
 type ListPlace = {
   library: string | null;

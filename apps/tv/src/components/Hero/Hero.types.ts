@@ -1,6 +1,6 @@
-import type { View } from 'react-native';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import type { View } from "react-native";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 type HeroProps = {
   items: readonly MediaSummary[];

@@ -24,12 +24,12 @@ const createSignedInSockets = (): SignedInSockets => {
       };
     },
     close: (ended) => {
-      const sessionIds = 'sessionIds' in ended ? new Set(ended.sessionIds) : null;
+      const sessionIds = "sessionIds" in ended ? new Set(ended.sessionIds) : null;
 
       for (const [close, held] of open) {
         const isEnded =
           sessionIds === null
-            ? 'accountId' in ended && held.accountId === ended.accountId
+            ? "accountId" in ended && held.accountId === ended.accountId
             : sessionIds.has(held.sessionId);
 
         if (isEnded) {

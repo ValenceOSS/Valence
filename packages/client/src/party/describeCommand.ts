@@ -1,6 +1,6 @@
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import type { SequencedCommand } from '@ValenceContracts/schemas/WatchParty';
-import { t } from '@ValenceI18n/t';
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import type { SequencedCommand } from "@ValenceContracts/schemas/WatchParty";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What to tell the room about something somebody else just did to the picture.
@@ -23,22 +23,22 @@ const describeCommand = (
     return null;
   }
 
-  if (command.command.kind === 'play') {
-    return t('client.party.describeCommand.byNamePressedPlay', { byName: command.byName });
+  if (command.command.kind === "play") {
+    return t("client.party.describeCommand.byNamePressedPlay", { byName: command.byName });
   }
 
-  if (command.command.kind === 'pause') {
-    return t('client.party.describeCommand.byNamePaused', { byName: command.byName });
+  if (command.command.kind === "pause") {
+    return t("client.party.describeCommand.byNamePaused", { byName: command.byName });
   }
 
-  if (command.command.kind === 'seek') {
-    return t('client.party.describeCommand.byNameSkippedToAtSeconds', {
+  if (command.command.kind === "seek") {
+    return t("client.party.describeCommand.byNameSkippedToAtSeconds", {
       byName: command.byName,
       atSeconds: formatDuration(command.command.atSeconds),
     });
   }
 
-  return t('client.party.describeCommand.byNamePutSomethingElseOn', { byName: command.byName });
+  return t("client.party.describeCommand.byNamePutSomethingElseOn", { byName: command.byName });
 };
 
 export { describeCommand };

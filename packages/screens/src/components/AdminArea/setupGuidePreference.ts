@@ -1,6 +1,6 @@
-const HIDDEN_KEY = 'valence.setupGuideHidden';
+const HIDDEN_KEY = "valence.setupGuideHidden";
 
-const VISITED_KEY = 'valence.setupGuideVisited';
+const VISITED_KEY = "valence.setupGuideVisited";
 
 /**
  * Whether the setup guide has been put away on this device.
@@ -9,7 +9,7 @@ const VISITED_KEY = 'valence.setupGuideVisited';
  */
 const isSetupGuideHidden = (): boolean => {
   try {
-    return window.localStorage.getItem(HIDDEN_KEY) === 'true';
+    return window.localStorage.getItem(HIDDEN_KEY) === "true";
   } catch {
     return false;
   }
@@ -20,7 +20,7 @@ const isSetupGuideHidden = (): boolean => {
  */
 const hideSetupGuide = (): void => {
   try {
-    window.localStorage.setItem(HIDDEN_KEY, 'true');
+    window.localStorage.setItem(HIDDEN_KEY, "true");
   } catch {}
 };
 
@@ -31,7 +31,7 @@ const hideSetupGuide = (): void => {
  */
 const hasBeenTakenToSetup = (): boolean => {
   try {
-    return window.localStorage.getItem(VISITED_KEY) === 'true';
+    return window.localStorage.getItem(VISITED_KEY) === "true";
   } catch {
     return true;
   }
@@ -43,7 +43,7 @@ const hasBeenTakenToSetup = (): boolean => {
  */
 const markTakenToSetup = (): void => {
   try {
-    window.localStorage.setItem(VISITED_KEY, 'true');
+    window.localStorage.setItem(VISITED_KEY, "true");
   } catch {}
 };
 

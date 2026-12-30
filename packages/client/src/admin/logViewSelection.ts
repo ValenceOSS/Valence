@@ -1,4 +1,4 @@
-import type { LogView } from './logView.types';
+import type { LogView } from "./logView.types";
 
 const quoted = (value: string): string => (/\s/.test(value) ? `"${value}"` : value);
 
@@ -20,14 +20,14 @@ const logFilterId = (key: string, value: string): string => `${key}:${quoted(val
  */
 const logViewSelection = (view: LogView): Set<string> =>
   new Set([
-    ...view.levels.map((level) => logFilterId('level', level)),
-    ...view.sources.map((source) => logFilterId('source', source)),
-    ...view.jobKinds.map((kind) => logFilterId('kind', kind)),
-    ...(view.ids.jobId === undefined ? [] : [logFilterId('job', view.ids.jobId)]),
-    ...(view.ids.libraryId === undefined ? [] : [logFilterId('library', view.ids.libraryId)]),
-    ...(view.ids.mediaId === undefined ? [] : [logFilterId('media', view.ids.mediaId)]),
-    ...(view.ids.sessionId === undefined ? [] : [logFilterId('session', view.ids.sessionId)]),
-    ...(view.ids.requestId === undefined ? [] : [logFilterId('request', view.ids.requestId)]),
+    ...view.levels.map((level) => logFilterId("level", level)),
+    ...view.sources.map((source) => logFilterId("source", source)),
+    ...view.jobKinds.map((kind) => logFilterId("kind", kind)),
+    ...(view.ids.jobId === undefined ? [] : [logFilterId("job", view.ids.jobId)]),
+    ...(view.ids.libraryId === undefined ? [] : [logFilterId("library", view.ids.libraryId)]),
+    ...(view.ids.mediaId === undefined ? [] : [logFilterId("media", view.ids.mediaId)]),
+    ...(view.ids.sessionId === undefined ? [] : [logFilterId("session", view.ids.sessionId)]),
+    ...(view.ids.requestId === undefined ? [] : [logFilterId("request", view.ids.requestId)]),
   ]);
 
 export { logViewSelection, logFilterId };

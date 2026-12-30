@@ -1,21 +1,21 @@
-import { readdir, stat } from 'node:fs/promises';
-import { basename, dirname, extname, join, relative } from 'node:path';
-import { moveFile } from '@ValenceServer/files/moveFile';
-import { diskRefusalOf } from '@ValenceServer/files/diskRefusalOf';
-import { isSidecarOf } from '@ValenceServer/library/isSidecarOf';
-import { isMediaFile } from '@ValenceServer/library/isMediaFile';
-import { readStackPart } from '@ValenceServer/library/naming/readStackPart';
-import { isUnderAny } from '@ValenceServer/library/isUnderAny';
-import { removeEmptyFoldersUpTo } from '@ValenceServer/library/removeEmptyFoldersUpTo';
+import { readdir, stat } from "node:fs/promises";
+import { basename, dirname, extname, join, relative } from "node:path";
+import { moveFile } from "@ValenceServer/files/moveFile";
+import { diskRefusalOf } from "@ValenceServer/files/diskRefusalOf";
+import { isSidecarOf } from "@ValenceServer/library/isSidecarOf";
+import { isMediaFile } from "@ValenceServer/library/isMediaFile";
+import { readStackPart } from "@ValenceServer/library/naming/readStackPart";
+import { isUnderAny } from "@ValenceServer/library/isUnderAny";
+import { removeEmptyFoldersUpTo } from "@ValenceServer/library/removeEmptyFoldersUpTo";
 
 type MediaFileMove =
-  | { kind: 'moved'; to: string; laterTo: readonly string[] }
-  | { kind: 'outside' }
-  | { kind: 'taken' }
-  | { kind: 'missing' }
-  | { kind: 'readOnly' }
-  | { kind: 'denied' }
-  | { kind: 'failed' };
+  | { kind: "moved"; to: string; laterTo: readonly string[] }
+  | { kind: "outside" }
+  | { kind: "taken" }
+  | { kind: "missing" }
+  | { kind: "readOnly" }
+  | { kind: "denied" }
+  | { kind: "failed" };
 
 /**
  * Moves one media file from one library's folder into another's, at the same place under it, with
@@ -46,7 +46,7 @@ const moveMediaFile = async (
   const paths = [path, ...laterParts];
 
   if (paths.some((one) => one === fromRoot || !isUnderAny(one, [fromRoot]))) {
-    return { kind: 'outside' };
+    return { kind: "outside" };
   }
 
   const moves = paths.map((from) => ({ from, to: join(toRoot, relative(fromRoot, from)) }));
@@ -55,7 +55,7 @@ const moveMediaFile = async (
   );
 
   if (taken.includes(true)) {
-    return { kind: 'taken' };
+    return { kind: "taken" };
   }
 
   const shared = laterParts.length > 0 ? readStackPart(basename(path))?.name : undefined;
@@ -106,7 +106,7 @@ const moveMediaFile = async (
 
   const [to = path, ...laterTo] = moves.map((move) => move.to);
 
-  return { kind: 'moved', to, laterTo };
+  return { kind: "moved", to, laterTo };
 };
 
 export type { MediaFileMove };

@@ -1,5 +1,5 @@
-import { aDownloadClient } from '@ValenceRequests/testing/aDownloadClient';
-import type { SentDownloadRecord } from '@ValenceRequests/downloads/SentDownloadRecord';
+import { aDownloadClient } from "@ValenceRequests/testing/aDownloadClient";
+import type { SentDownloadRecord } from "@ValenceRequests/downloads/SentDownloadRecord";
 
 /**
  * A torrent of Dune sent to the client `aDownloadClient` makes, half downloaded, with anything a
@@ -9,22 +9,22 @@ import type { SentDownloadRecord } from '@ValenceRequests/downloads/SentDownload
  * @returns The download as kept.
  */
 const aSentDownload = (overrides: Partial<SentDownloadRecord> = {}): SentDownloadRecord => ({
-  id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
+  id: "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
   clientId: aDownloadClient().id,
-  remoteId: 'c12fe1c06bba254a9dc9f519b335aa7c1367a88a',
+  remoteId: "c12fe1c06bba254a9dc9f519b335aa7c1367a88a",
   contentPath: null,
-  protocol: 'torrent',
-  libraryKind: 'movies',
-  title: 'Dune',
-  indexerName: 'Jackett',
-  state: 'downloading',
+  protocol: "torrent",
+  libraryKind: "movies",
+  title: "Dune",
+  indexerName: "Jackett",
+  state: "downloading",
   problem: null,
   problemCode: null,
   progress: 0.5,
   sizeBytes: 1000,
   doneBytes: 500,
-  sentAt: '2026-09-19T00:00:00.000Z',
-  startedAt: '2026-09-19T00:00:00.000Z',
+  sentAt: "2026-09-19T00:00:00.000Z",
+  startedAt: "2026-09-19T00:00:00.000Z",
   finishedAt: null,
   libraryId: null,
   libraryPath: null,
@@ -39,7 +39,7 @@ const aSentDownload = (overrides: Partial<SentDownloadRecord> = {}): SentDownloa
   wasPaused: false,
   seedSeconds: null,
   seedRatio: null,
-  updatedAt: '2026-09-19T00:00:00.000Z',
+  updatedAt: "2026-09-19T00:00:00.000Z",
   ...overrides,
 });
 

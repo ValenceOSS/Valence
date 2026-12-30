@@ -1,18 +1,18 @@
-import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { History, Star } from '@keyline-icons/react-native/fill';
-import { ChannelLogo } from '@ValenceTv/components/ChannelLogo/ChannelLogo';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { giveFocusTo } from '@ValenceTv/navigation/giveFocusTo';
-import { guideCellsOf } from '@ValenceClient/live/guideCellsOf';
-import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { MINUTE_MS } from '@ValenceCore/tokens/MINUTE_MS';
-import { GuideCell } from '@ValenceTv/screens/LiveGuide/components/GuideCell/GuideCell';
-import type { View as ViewElement } from 'react-native';
-import type { GuideCell as GuideCellShape } from '@ValenceClient/live/guideCellsOf';
-import type { GuideRowProps } from './GuideRow.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { memo, useCallback, useEffect, useMemo, useRef } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { History, Star } from "@keyline-icons/react-native/fill";
+import { ChannelLogo } from "@ValenceTv/components/ChannelLogo/ChannelLogo";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { giveFocusTo } from "@ValenceTv/navigation/giveFocusTo";
+import { guideCellsOf } from "@ValenceClient/live/guideCellsOf";
+import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { MINUTE_MS } from "@ValenceCore/tokens/MINUTE_MS";
+import { GuideCell } from "@ValenceTv/screens/LiveGuide/components/GuideCell/GuideCell";
+import type { View as ViewElement } from "react-native";
+import type { GuideCell as GuideCellShape } from "@ValenceClient/live/guideCellsOf";
+import type { GuideRowProps } from "./GuideRow.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const CHANNEL_WIDTH = 400;
 
@@ -35,7 +35,7 @@ const cellKeyOf = (cell: GuideCellShape, from: number): string =>
   cell.programme !== null
     ? `${cell.programme.startsAt}/${cell.programme.endsAt}`
     : cell.startsAt === from
-      ? 'start'
+      ? "start"
       : String(cell.startsAt);
 
 /**
@@ -165,14 +165,14 @@ const GuideRowView = ({
 
 const GuideRow = memo(GuideRowView);
 
-GuideRow.displayName = 'GuideRow';
+GuideRow.displayName = "GuideRow";
 
 const styles = StyleSheet.create({
-  row: { flex: 1, flexDirection: 'row', gap: CELL_GAP },
+  row: { flex: 1, flexDirection: "row", gap: CELL_GAP },
   channel: {
     width: CHANNEL_WIDTH,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.sm,
     paddingRight: tokens.space.sm,
   },
@@ -181,13 +181,13 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 2,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   name: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   cells: { flex: 1 },
 });

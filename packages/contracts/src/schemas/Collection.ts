@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import { MediaSummarySchema } from './Library';
-import { PlaylistOwnerSchema } from './Playlist';
-import { TitleRulesSchema } from './SmartRules';
+import { z } from "zod";
+import { MediaSummarySchema } from "./Library";
+import { PlaylistOwnerSchema } from "./Playlist";
+import { TitleRulesSchema } from "./SmartRules";
 
-const COLLECTION_ENTRY_KINDS = ['film', 'series'] as const;
+const COLLECTION_ENTRY_KINDS = ["film", "series"] as const;
 
-const COLLECTION_ORDERS = ['position', 'year', 'title'] as const;
+const COLLECTION_ORDERS = ["position", "year", "title"] as const;
 
 const MOST_COLLECTION_ENTRIES = 1000;
 
@@ -26,7 +26,7 @@ const CollectionSchema = z.object({
   hasOwnArtwork: z.boolean(),
   entryCount: z.number().int().nonnegative(),
   coverMediaIds: z.array(z.string()).max(4),
-  holds: z.array(CollectionEntryKindSchema).default(['film', 'series']),
+  holds: z.array(CollectionEntryKindSchema).default(["film", "series"]),
   isSmart: z.boolean().default(false),
   rules: TitleRulesSchema.nullable().default(null),
   owner: PlaylistOwnerSchema.nullable().default(null),

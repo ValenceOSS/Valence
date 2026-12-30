@@ -1,6 +1,6 @@
-import { isBookKind } from './isBookKind';
-import { isEpisodicKind } from './isEpisodicKind';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import { isBookKind } from "./isBookKind";
+import { isEpisodicKind } from "./isEpisodicKind";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 /**
  * Whether a library of one kind can be changed to another without being scanned afresh: series and

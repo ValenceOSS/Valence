@@ -1,12 +1,12 @@
-import { hostname } from 'node:os';
-import { Bonjour } from 'bonjour-service';
-import { VALENCE_SERVICE_TYPE } from '@ValenceContracts/constants/VALENCE_SERVICE_TYPE';
-import { t } from '@ValenceI18n/t';
+import { hostname } from "node:os";
+import { Bonjour } from "bonjour-service";
+import { VALENCE_SERVICE_TYPE } from "@ValenceContracts/constants/VALENCE_SERVICE_TYPE";
+import { t } from "@ValenceI18n/t";
 
 const USUAL_PORT = 8420;
 
 type Announcement = {
-  on: (event: 'error', listener: (error: Error) => void) => void;
+  on: (event: "error", listener: (error: Error) => void) => void;
 };
 
 type Announcer = {
@@ -35,15 +35,15 @@ type Announcer = {
  * @returns The name to announce.
  */
 const nameOnTheNetwork = (host: string, port = USUAL_PORT, brand: string | null = null): string => {
-  const machine = host.split('.')[0] ?? host;
+  const machine = host.split(".")[0] ?? host;
   const named =
     brand === null
-      ? t('server.discovery.valenceOnHost', { host: machine })
-      : t('server.discovery.brandOnHost', { brand, host: machine });
+      ? t("server.discovery.valenceOnHost", { host: machine })
+      : t("server.discovery.brandOnHost", { brand, host: machine });
 
   return port === USUAL_PORT
     ? named
-    : t('server.discovery.nameWithItsPort', { name: named, port: port.toString() });
+    : t("server.discovery.nameWithItsPort", { name: named, port: port.toString() });
 };
 
 /**
@@ -78,7 +78,7 @@ const announceOnTheNetwork = (
 ): ((done?: () => void) => void) => {
   const failed = (error: Error) => {
     warn(
-      t('server.discovery.announceOnTheNetwork.couldNotAnnounceThisServerOn', {
+      t("server.discovery.announceOnTheNetwork.couldNotAnnounceThisServerOn", {
         message: error.message,
       }),
     );
@@ -88,7 +88,7 @@ const announceOnTheNetwork = (
 
   announcer
     .publish({ name: nameOnTheNetwork(hostname(), port, brand), type: VALENCE_SERVICE_TYPE, port })
-    .on('error', failed);
+    .on("error", failed);
 
   return (done) => {
     announcer.unpublishAll(() => {

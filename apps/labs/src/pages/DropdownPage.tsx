@@ -21,32 +21,32 @@ import {
   Language,
   Sparkles,
   Tv,
-} from '@keyline-icons/react';
-import { useState } from 'react';
+} from "@keyline-icons/react";
+import { useState } from "react";
 import {
   Filter as FilterFill,
   Folder as FolderFill,
   MoreHorizontal as MoreFill,
   Settings as SettingsFill,
-} from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownCheckboxItem } from '@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { DropdownSubmenu } from '@ValenceLabs/core/components/DropdownSubmenu/DropdownSubmenu';
-import { DropdownSwitchItem } from '@ValenceLabs/core/components/DropdownSwitchItem/DropdownSwitchItem';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
+} from "@keyline-icons/react/fill";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownCheckboxItem } from "@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { DropdownSubmenu } from "@ValenceLabs/core/components/DropdownSubmenu/DropdownSubmenu";
+import { DropdownSwitchItem } from "@ValenceLabs/core/components/DropdownSwitchItem/DropdownSwitchItem";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
 
 const DropdownPage = () => {
   const [show, setShow] = useState({ watched: true, progress: true, unwatched: false });
-  const [sort, setSort] = useState('added');
+  const [sort, setSort] = useState("added");
   const [auto, setAuto] = useState(true);
   const [skip, setSkip] = useState(false);
   const [hdr, setHdr] = useState(true);
@@ -275,6 +275,6 @@ const DropdownPage = () => {
     </>
   );
 };
-DropdownPage.displayName = 'DropdownPage';
+DropdownPage.displayName = "DropdownPage";
 
 export { DropdownPage };

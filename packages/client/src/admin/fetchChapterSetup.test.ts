@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fetchChapterSetup } from './fetchChapterSetup';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { fetchChapterSetup } from "./fetchChapterSetup";
 
 const SETUP = {
   prefersFound: false,
@@ -13,13 +13,13 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('fetchChapterSetup', () => {
-  it('reads how chapter titles are found', async () => {
+describe("fetchChapterSetup", () => {
+  it("reads how chapter titles are found", async () => {
     const fetching = vi.fn((_url: string) => Promise.resolve(Response.json(SETUP)));
 
-    vi.stubGlobal('fetch', fetching);
+    vi.stubGlobal("fetch", fetching);
 
     await expect(fetchChapterSetup()).resolves.toEqual(SETUP);
-    expect(fetching.mock.calls[0]?.[0]).toBe('/api/admin/chapters');
+    expect(fetching.mock.calls[0]?.[0]).toBe("/api/admin/chapters");
   });
 });

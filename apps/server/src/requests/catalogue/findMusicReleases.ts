@@ -1,11 +1,11 @@
 /* oxlint-disable valence/no-hard-coded-strings -- MusicBrainz's own names for kinds of release, matched against what it sends */
-import { creditedArtistOf } from '@ValenceServer/requests/musicBrainz/creditedArtistOf';
-import { readReleaseGroupsBetween } from '@ValenceServer/requests/musicBrainz/readReleaseGroupsBetween';
-import { releaseGroupCoverUrl } from '@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl';
-import { yearOfDate } from '@ValenceServer/requests/musicBrainz/yearOfDate';
-import { releaseTypeOf } from '@ValenceServer/requests/musicBrainz/releaseTypeOf';
-import type { FoundRelease } from '@ValenceServer/requests/catalogue/FoundRelease';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { creditedArtistOf } from "@ValenceServer/requests/musicBrainz/creditedArtistOf";
+import { readReleaseGroupsBetween } from "@ValenceServer/requests/musicBrainz/readReleaseGroupsBetween";
+import { releaseGroupCoverUrl } from "@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl";
+import { yearOfDate } from "@ValenceServer/requests/musicBrainz/yearOfDate";
+import { releaseTypeOf } from "@ValenceServer/requests/musicBrainz/releaseTypeOf";
+import type { FoundRelease } from "@ValenceServer/requests/catalogue/FoundRelease";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -18,11 +18,11 @@ const MOST_FOUND = 40;
 const FULL_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const NOT_NEW_MUSIC: ReadonlySet<string> = new Set([
-  'Compilation',
-  'Live',
-  'Remix',
-  'DJ-mix',
-  'Demo',
+  "Compilation",
+  "Live",
+  "Remix",
+  "DJ-mix",
+  "Demo",
 ]);
 
 /**
@@ -58,13 +58,13 @@ const findMusicReleases = async (
     }
 
     for (const group of await readReleaseGroupsBetween(web, artistId, from, to)) {
-      const date = group['first-release-date'];
+      const date = group["first-release-date"];
       const at = Date.parse(date);
 
       if (
         !FULL_DATE.test(date) ||
         seen.has(group.id) ||
-        group['secondary-types'].some((type) => NOT_NEW_MUSIC.has(type)) ||
+        group["secondary-types"].some((type) => NOT_NEW_MUSIC.has(type)) ||
         at < now - RECENT_DAYS * DAY_MS ||
         at > now + AHEAD_DAYS * DAY_MS
       ) {
@@ -77,7 +77,7 @@ const findMusicReleases = async (
 
       found.push({
         title: {
-          kind: 'album',
+          kind: "album",
           id: group.id,
           title: group.title,
           subtitle: by,
@@ -86,7 +86,7 @@ const findMusicReleases = async (
           posterUrl: releaseGroupCoverUrl(group.id, {
             title: group.title,
             artist: by,
-            type: releaseTypeOf(group['primary-type'], group['secondary-types']),
+            type: releaseTypeOf(group["primary-type"], group["secondary-types"]),
           }),
         },
         date,

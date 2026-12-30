@@ -1,5 +1,5 @@
-import { cardArtworkOf } from '@ValenceClient/library/cardArtworkOf';
-import { useArtworkWarming } from '@ValenceScreens/library/useArtworkWarming';
+import { cardArtworkOf } from "@ValenceClient/library/cardArtworkOf";
+import { useArtworkWarming } from "@ValenceScreens/library/useArtworkWarming";
 import {
   useCallback,
   useDeferredValue,
@@ -8,50 +8,50 @@ import {
   useMemo,
   useRef,
   useState,
-} from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { FolderOpen as FolderOpenIcon } from '@keyline-icons/react';
-import { VirtualStack } from '@ValenceLabs/core/components/VirtualStack/VirtualStack';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { freshFlags } from '@ValenceClient/library/freshFlags';
-import { BackToTop } from '@ValenceScreens/components/BackToTop/BackToTop';
-import { ComingUp } from '@ValenceScreens/components/ComingUp/ComingUp';
-import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Hero } from '@ValenceScreens/components/Hero/Hero';
-import { groupIntoRails, RESUMING } from '@ValenceClient/library/groupIntoRails';
-import type { Rail, RailOpens } from '@ValenceClient/library/groupIntoRails';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
-import { showIdOf } from '@ValenceClient/library/showIdOf';
-import { pickUpFrom } from '@ValenceClient/library/pickUpFrom';
-import { watchedAtFor } from '@ValenceClient/playback/watchedAtFor';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { pickFeatured } from '@ValenceClient/library/pickFeatured';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { ScreenTimeLeft } from '@ValenceScreens/components/ScreenTimeLeft/ScreenTimeLeft';
-import { ListeningRow } from './components/ListeningRow/ListeningRow';
-import { LISTENING_ROWS } from '@ValenceScreens/library/LISTENING_ROWS';
-import { useListeningRows } from '@ValenceScreens/library/useListeningRows';
-import { LibraryRail } from '@ValenceScreens/components/LibraryBrowser/components/LibraryRail/LibraryRail';
-import { EmptyLibrary } from '@ValenceScreens/components/LibraryBrowser/components/EmptyLibrary/EmptyLibrary';
-import { byMediaId } from '@ValenceClient/playback/watchProgress';
-import { hasWatchedAnything } from '@ValenceClient/playback/hasWatchedAnything';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { useHomeRows } from '@ValenceClient/library/useHomeRows';
-import { useKidsHomeRows } from '@ValenceClient/library/useKidsHomeRows';
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { useDismissWithUndo } from '@ValenceScreens/library/useDismissWithUndo';
-import { useShell } from '@ValenceClient/shell/useShell';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { isOnItsFirstTry } from '@ValenceClient/query/isOnItsFirstTry';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import type { LibraryKind, MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { LibraryBrowserProps } from './LibraryBrowser.types';
-import { t } from '@ValenceI18n/t';
-import { useKeepGenreOffHome } from '@ValenceScreens/home/useKeepGenreOffHome';
-import { thePageScroller } from '@ValenceLabs/core/functions/thePageScroller';
+} from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { FolderOpen as FolderOpenIcon } from "@keyline-icons/react";
+import { VirtualStack } from "@ValenceLabs/core/components/VirtualStack/VirtualStack";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { freshFlags } from "@ValenceClient/library/freshFlags";
+import { BackToTop } from "@ValenceScreens/components/BackToTop/BackToTop";
+import { ComingUp } from "@ValenceScreens/components/ComingUp/ComingUp";
+import { SplashScreenWithBrand } from "@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Hero } from "@ValenceScreens/components/Hero/Hero";
+import { groupIntoRails, RESUMING } from "@ValenceClient/library/groupIntoRails";
+import type { Rail, RailOpens } from "@ValenceClient/library/groupIntoRails";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
+import { showIdOf } from "@ValenceClient/library/showIdOf";
+import { pickUpFrom } from "@ValenceClient/library/pickUpFrom";
+import { watchedAtFor } from "@ValenceClient/playback/watchedAtFor";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { pickFeatured } from "@ValenceClient/library/pickFeatured";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { ScreenTimeLeft } from "@ValenceScreens/components/ScreenTimeLeft/ScreenTimeLeft";
+import { ListeningRow } from "./components/ListeningRow/ListeningRow";
+import { LISTENING_ROWS } from "@ValenceScreens/library/LISTENING_ROWS";
+import { useListeningRows } from "@ValenceScreens/library/useListeningRows";
+import { LibraryRail } from "@ValenceScreens/components/LibraryBrowser/components/LibraryRail/LibraryRail";
+import { EmptyLibrary } from "@ValenceScreens/components/LibraryBrowser/components/EmptyLibrary/EmptyLibrary";
+import { byMediaId } from "@ValenceClient/playback/watchProgress";
+import { hasWatchedAnything } from "@ValenceClient/playback/hasWatchedAnything";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { useHomeRows } from "@ValenceClient/library/useHomeRows";
+import { useKidsHomeRows } from "@ValenceClient/library/useKidsHomeRows";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { useDismissWithUndo } from "@ValenceScreens/library/useDismissWithUndo";
+import { useShell } from "@ValenceClient/shell/useShell";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { isOnItsFirstTry } from "@ValenceClient/query/isOnItsFirstTry";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import type { LibraryKind, MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { LibraryBrowserProps } from "./LibraryBrowser.types";
+import { t } from "@ValenceI18n/t";
+import { useKeepGenreOffHome } from "@ValenceScreens/home/useKeepGenreOffHome";
+import { thePageScroller } from "@ValenceLabs/core/functions/thePageScroller";
 
 const HERO_COUNT = 5;
 
@@ -71,9 +71,9 @@ const SEARCH_DEBOUNCE_MS = 250;
 
 const HERO_SAMPLE = 200;
 
-const WATCHABLE: ReadonlySet<LibraryKind> = new Set(['movies', 'shows', 'anime']);
+const WATCHABLE: ReadonlySet<LibraryKind> = new Set(["movies", "shows", "anime"]);
 
-const LISTENING = 'listening:';
+const LISTENING = "listening:";
 
 const LISTENING_COMES_AFTER = 2;
 
@@ -123,7 +123,7 @@ const LISTENING_COMES_AFTER = 2;
  *   can keep holding it until there is something behind it worth showing.
  */
 const LibraryBrowser = ({
-  search = '',
+  search = "",
   hasHero = false,
   onFeatureChange,
   onPalette,
@@ -140,7 +140,7 @@ const LibraryBrowser = ({
 }: LibraryBrowserProps) => {
   const { go } = usePlace();
   const { user } = useShell();
-  const [appliedSearch, setAppliedSearch] = useState('');
+  const [appliedSearch, setAppliedSearch] = useState("");
 
   const askedFor = useQuery(libraryQueries.all());
   const libraries = useMemo(() => askedFor.data ?? [], [askedFor.data]);
@@ -150,7 +150,7 @@ const LibraryBrowser = ({
     [libraries],
   );
 
-  const isHome = appliedSearch === '';
+  const isHome = appliedSearch === "";
 
   const page = useQuery({
     ...libraryQueries.across(watchable, { search: appliedSearch, limit: PAGE_SIZE }),
@@ -160,13 +160,13 @@ const LibraryBrowser = ({
   const items = page.data ?? [];
 
   const sample = useQuery({
-    ...libraryQueries.across(watchable, { search: '', limit: HERO_SAMPLE, forHome: true }),
+    ...libraryQueries.across(watchable, { search: "", limit: HERO_SAMPLE, forHome: true }),
     placeholderData: keepPreviousData,
   });
 
   const heroItems = useMemo(() => sample.data ?? [], [sample.data]);
 
-  const sampleIds = heroItems.map((item) => item.id).join(' ');
+  const sampleIds = heroItems.map((item) => item.id).join(" ");
   const [picked, setPicked] = useState(() => ({
     of: sampleIds,
     items: pickFeatured(heroItems, HERO_COUNT),
@@ -217,7 +217,7 @@ const LibraryBrowser = ({
   const [isAtEnd, setIsAtEnd] = useState(false);
 
   useEffect(() => {
-    if (end === null || typeof IntersectionObserver === 'undefined') {
+    if (end === null || typeof IntersectionObserver === "undefined") {
       return;
     }
 
@@ -241,7 +241,7 @@ const LibraryBrowser = ({
   const drawnRails = isHome
     ? [
         ...homeRails.slice(0, listeningAt),
-        ...listening.map((row): Rail => ({ id: `${LISTENING}${row}`, title: '', items: [] })),
+        ...listening.map((row): Rail => ({ id: `${LISTENING}${row}`, title: "", items: [] })),
         ...homeRails.slice(listeningAt),
       ]
     : rails;
@@ -270,13 +270,13 @@ const LibraryBrowser = ({
 
     measure();
     const page = thePageScroller() ?? window;
-    page.addEventListener('scroll', measureSoon, { passive: true });
-    window.addEventListener('resize', measureSoon);
+    page.addEventListener("scroll", measureSoon, { passive: true });
+    window.addEventListener("resize", measureSoon);
 
     return () => {
       cancelAnimationFrame(frame);
-      page.removeEventListener('scroll', measureSoon);
-      window.removeEventListener('resize', measureSoon);
+      page.removeEventListener("scroll", measureSoon);
+      window.removeEventListener("resize", measureSoon);
     };
   }, [end, rails.length]);
 
@@ -303,7 +303,7 @@ const LibraryBrowser = ({
         const isShow = isHome && standsForShows && showIdOf(media) !== null;
         const isPoster = isHome && isKids && showOf === undefined && !isRound;
         const picture = cardArtworkOf(media, {
-          shape: isShow || isPoster ? 'poster' : 'wide',
+          shape: isShow || isPoster ? "poster" : "wide",
           isSeries: isShow,
           drawsLarge: false,
         });
@@ -312,7 +312,7 @@ const LibraryBrowser = ({
       }),
     ),
   );
-  const shownKey = shown.map((media) => media.id).join(',');
+  const shownKey = shown.map((media) => media.id).join(",");
 
   const flagOf = useMemo(
     () => freshFlags([...heroItems, ...rails.flatMap((rail) => rail.items)], openedAt),
@@ -478,7 +478,7 @@ const LibraryBrowser = ({
   if (askedFor.isError || page.isError) {
     return (
       <ErrorState
-        title={t('common.yourLibraryCouldNotBeRead')}
+        title={t("common.yourLibraryCouldNotBeRead")}
         size="page"
         tryingAgain={askedFor.isFetching || page.isFetching}
         onTryAgain={() => {
@@ -492,7 +492,7 @@ const LibraryBrowser = ({
   if (isStillToDraw) {
     return onReading !== undefined ? null : (
       <SplashScreenWithBrand
-        label={t('screens.libraryBrowser.readingYourLibrary')}
+        label={t("screens.libraryBrowser.readingYourLibrary")}
         hasMark={true}
         marksPlace="valence-mark"
       />
@@ -503,35 +503,35 @@ const LibraryBrowser = ({
     return (
       <EmptyState
         icon={FolderOpenIcon}
-        title={t('common.noLibrariesYet')}
+        title={t("common.noLibrariesYet")}
         detail={
           onAddLibrary === undefined
-            ? t('common.askTheServerAdminToAdd')
-            : t('common.addOneToGetStarted')
+            ? t("common.askTheServerAdminToAdd")
+            : t("common.addOneToGetStarted")
         }
         size="page"
         {...(onAddLibrary === undefined
           ? {}
-          : { action: { label: t('common.addALibrary'), onPress: onAddLibrary } })}
+          : { action: { label: t("common.addALibrary"), onPress: onAddLibrary } })}
       />
     );
   }
 
   if (watchable.length === 0) {
-    const hasMusic = libraries.some((entry) => entry.kind === 'music');
+    const hasMusic = libraries.some((entry) => entry.kind === "music");
 
     return (
       <EmptyState
         icon={FolderOpenIcon}
-        title={t('common.nothingToWatchYet')}
-        detail={t('screens.libraryBrowser.thisServerHasNoFilmsOr')}
+        title={t("common.nothingToWatchYet")}
+        detail={t("screens.libraryBrowser.thisServerHasNoFilmsOr")}
         size="page"
         {...(hasMusic
           ? {
               action: {
-                label: t('screens.libraryBrowser.goToMusic'),
+                label: t("screens.libraryBrowser.goToMusic"),
                 onPress: () => {
-                  go({ section: 'music' });
+                  go({ section: "music" });
                 },
               },
             }
@@ -580,10 +580,10 @@ const LibraryBrowser = ({
         ) : null}
 
         <section
-          {...(hasSheet ? { 'data-meets-bar': '' } : {})}
+          {...(hasSheet ? { "data-meets-bar": "" } : {})}
           className={cn(
-            'flex flex-col gap-5 px-4 sm:px-6',
-            hasSheet ? 'valence-sheet relative z-10 pb-16 pt-2' : '',
+            "flex flex-col gap-5 px-4 sm:px-6",
+            hasSheet ? "valence-sheet relative z-10 pb-16 pt-2" : "",
           )}
         >
           {isHome ? <ScreenTimeLeft className="text-muted" /> : null}
@@ -648,7 +648,7 @@ const LibraryBrowser = ({
                   {isHome && hasMore ? (
                     <div ref={setEnd} className="flex h-16 items-center justify-center">
                       {isReadingMore && isAtEnd ? (
-                        <Spinner size="sm" label={t('screens.libraryBrowser.findingMoreToWatch')} />
+                        <Spinner size="sm" label={t("screens.libraryBrowser.findingMoreToWatch")} />
                       ) : null}
                     </div>
                   ) : null}
@@ -662,6 +662,6 @@ const LibraryBrowser = ({
   );
 };
 
-LibraryBrowser.displayName = 'LibraryBrowser';
+LibraryBrowser.displayName = "LibraryBrowser";
 
 export { LibraryBrowser };

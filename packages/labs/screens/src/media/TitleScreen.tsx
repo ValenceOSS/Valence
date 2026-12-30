@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import type { Film } from '@ValenceLabs/screens/media/Film.types';
-import { HomeScreen } from '@ValenceLabs/screens/media/HomeScreen';
-import { TitleDialog } from '@ValenceLabs/screens/media/TitleDialog';
-import type { TitleScreenProps } from '@ValenceLabs/screens/media/TitleScreen.types';
+import { useState } from "react";
+import type { Film } from "@ValenceLabs/screens/media/Film.types";
+import { HomeScreen } from "@ValenceLabs/screens/media/HomeScreen";
+import { TitleDialog } from "@ValenceLabs/screens/media/TitleDialog";
+import type { TitleScreenProps } from "@ValenceLabs/screens/media/TitleScreen.types";
 
 const TitleScreen = ({ film: first, like, cast, ...home }: TitleScreenProps) => {
   const [frame, setFrame] = useState<HTMLDivElement | null>(null);
@@ -28,6 +28,6 @@ const TitleScreen = ({ film: first, like, cast, ...home }: TitleScreenProps) => 
     </HomeScreen>
   );
 };
-TitleScreen.displayName = 'TitleScreen';
+TitleScreen.displayName = "TitleScreen";
 
 export { TitleScreen };

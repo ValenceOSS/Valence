@@ -1,5 +1,5 @@
-import type { CalendarFilter } from '@ValenceClient/calendar/filterCalendar';
-import type { CalendarAudience } from '@ValenceContracts/schemas/ReleaseCalendar';
+import type { CalendarFilter } from "@ValenceClient/calendar/filterCalendar";
+import type { CalendarAudience } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 type CalendarChoice = CalendarFilter & { who: CalendarAudience };
 

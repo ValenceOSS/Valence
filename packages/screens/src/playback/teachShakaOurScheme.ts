@@ -1,4 +1,4 @@
-import type shaka from 'shaka-player/dist/shaka-player.compiled';
+import type shaka from "shaka-player/dist/shaka-player.compiled";
 
 type ShakaSchemePlugin = shaka.extern.SchemePlugin;
 
@@ -14,7 +14,7 @@ type ShakaNetworking = {
   HttpFetchPlugin: { parse: ShakaSchemePlugin };
 };
 
-const ALREADY_KNOWN = new Set(['http:', 'https:', 'blob:', 'data:', 'file:']);
+const ALREADY_KNOWN = new Set(["http:", "https:", "blob:", "data:", "file:"]);
 
 const AS_THE_ENGINE_REGISTERS_HTTP = { priority: 2, reportsProgress: true } as const;
 
@@ -35,7 +35,7 @@ const AS_THE_ENGINE_REGISTERS_HTTP = { priority: 2, reportsProgress: true } as c
  * @param protocol - The scheme the page was served from, colon and all.
  */
 const teachShakaOurScheme = (net: ShakaNetworking, protocol: string): void => {
-  if (!protocol.endsWith(':') || protocol.length < 2 || ALREADY_KNOWN.has(protocol)) {
+  if (!protocol.endsWith(":") || protocol.length < 2 || ALREADY_KNOWN.has(protocol)) {
     return;
   }
 

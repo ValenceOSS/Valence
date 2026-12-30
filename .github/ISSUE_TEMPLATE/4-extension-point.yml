@@ -1,7 +1,7 @@
 name: Extension point request
 description: A plugin or theme needs something the plugin broker doesn't offer yet.
-title: '[Extension point]: '
-labels: ['enhancement']
+title: "[Extension point]: "
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:

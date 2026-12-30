@@ -1,11 +1,11 @@
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { CalendarCard } from '@ValenceTv/screens/Account/components/CalendarCard/CalendarCard';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { ACCOUNT_LAYOUT } from '@ValenceTv/screens/Account/ACCOUNT_LAYOUT';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { CalendarDayShelfProps } from './CalendarDayShelf.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { CalendarCard } from "@ValenceTv/screens/Account/components/CalendarCard/CalendarCard";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { ACCOUNT_LAYOUT } from "@ValenceTv/screens/Account/ACCOUNT_LAYOUT";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { CalendarDayShelfProps } from "./CalendarDayShelf.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * One day on the release calendar, as a shelf of wide cards under its name, on the calendar page of
@@ -38,7 +38,7 @@ const CalendarDayShelf = ({ day, name, onFocus, onOpen }: CalendarDayShelfProps)
   </View>
 );
 
-CalendarDayShelf.displayName = 'CalendarDayShelf';
+CalendarDayShelf.displayName = "CalendarDayShelf";
 
 const styles = StyleSheet.create({
   day: { gap: tokens.space.xs },
@@ -47,9 +47,9 @@ const styles = StyleSheet.create({
     color: tokens.colours.text,
     fontSize: tokens.type.body,
     lineHeight: lineFor(tokens.type.body),
-    fontWeight: '600',
+    fontWeight: "600",
   },
-  row: { overflow: 'hidden', marginHorizontal: -ACCOUNT_LAYOUT.room },
+  row: { overflow: "hidden", marginHorizontal: -ACCOUNT_LAYOUT.room },
   inside: {
     gap: tokens.space.md,
     paddingHorizontal: ACCOUNT_LAYOUT.room,

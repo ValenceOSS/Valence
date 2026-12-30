@@ -1,7 +1,7 @@
-import type { View } from 'react-native';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { View } from "react-native";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
-type MediaCardShape = 'wide' | 'poster';
+type MediaCardShape = "wide" | "poster";
 
 type MediaCardProps = {
   media: MediaSummary;

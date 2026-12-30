@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
-import type { MenuGroup } from '@ValenceUI/OptionMenu.types';
+import type { ReactNode } from "react";
+import type { FilterGroup } from "@ValenceUI/FilterMenu.types";
+import type { MenuGroup } from "@ValenceUI/OptionMenu.types";
 
 type FilterBarMenu = {
   label: string;

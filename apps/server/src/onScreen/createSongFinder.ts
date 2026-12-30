@@ -1,15 +1,15 @@
-import { songStretchesOf } from './songStretchesOf';
-import type { SoughtSong, Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
-import type { HeldSongs } from './HeldOnScreen';
-import type { SoundtrackSong } from './findSoundtrack';
-import type { TitleToLookThrough } from './createOnScreenStore';
+import { songStretchesOf } from "./songStretchesOf";
+import type { SoughtSong, Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
+import type { HeldSongs } from "./HeldOnScreen";
+import type { SoundtrackSong } from "./findSoundtrack";
+import type { TitleToLookThrough } from "./createOnScreenStore";
 
 const ENOUGH_OF_THEM = 0.5;
 
 const SOUNDTRACK_KEPT_MS = 60 * 60 * 1000;
 
 type SongFinderOptions = {
-  transcoder: Pick<Transcoder, 'findSongs'>;
+  transcoder: Pick<Transcoder, "findSongs">;
   soundtrackOf: (title: string) => Promise<SoundtrackSong[]>;
   fileOf: (songs: readonly SoundtrackSong[]) => Promise<(string | null)[]>;
   readPreview: (url: string) => Promise<Uint8Array | null>;
@@ -56,7 +56,7 @@ const createSongFinder = ({
       if (clip === null) {
         missed += 1;
       } else {
-        sought.push({ id: song.id, clip: Buffer.from(clip).toString('base64') });
+        sought.push({ id: song.id, clip: Buffer.from(clip).toString("base64") });
       }
     }
 

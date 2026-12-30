@@ -1,5 +1,5 @@
-import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
-import type { AnimeAudioPolicy } from '@ValenceContracts/schemas/AnimeAudioPolicy';
+import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
+import type { AnimeAudioPolicy } from "@ValenceContracts/schemas/AnimeAudioPolicy";
 
 /**
  * Whether what was fetched of an anime is still waiting on a dub: the show takes subtitles until a
@@ -10,9 +10,9 @@ import type { AnimeAudioPolicy } from '@ValenceContracts/schemas/AnimeAudioPolic
  * @returns Whether a dub should still be looked for.
  */
 const awaitsADub = (policy: AnimeAudioPolicy, filedTitle: string): boolean => {
-  const spoken = parseReleaseName(filedTitle).spokenAudio ?? 'subbed';
+  const spoken = parseReleaseName(filedTitle).spokenAudio ?? "subbed";
 
-  return policy === 'subbedUntilDubbed' && spoken !== 'dubbed' && spoken !== 'dual';
+  return policy === "subbedUntilDubbed" && spoken !== "dubbed" && spoken !== "dual";
 };
 
 export { awaitsADub };

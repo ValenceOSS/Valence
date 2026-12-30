@@ -1,7 +1,7 @@
-import { queryOptions } from '@tanstack/react-query';
-import { fetchShares } from '@ValenceClient/sharing/fetchShares';
+import { queryOptions } from "@tanstack/react-query";
+import { fetchShares } from "@ValenceClient/sharing/fetchShares";
 
-const SHARES = ['shares'] as const;
+const SHARES = ["shares"] as const;
 
 /**
  * The links this account has handed out, and how far each has been used.
@@ -13,7 +13,7 @@ const SHARES = ['shares'] as const;
  */
 const mine = () =>
   queryOptions({
-    queryKey: [...SHARES, 'mine'],
+    queryKey: [...SHARES, "mine"],
     queryFn: () => fetchShares(),
   });
 

@@ -6,30 +6,30 @@ import {
   Share,
   SquarePlay,
   X,
-} from '@keyline-icons/react';
-import { Heart as HeartFill } from '@keyline-icons/react/fill';
-import { useState } from 'react';
-import { t } from '@ValenceI18n/t';
-import { formatList } from '@ValenceI18n/formatList';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { useArtworkLights } from '@ValenceLabs/core/components/MoodBackground/useArtworkLights';
-import { PreviewCard } from '@ValenceLabs/core/components/PreviewCard/PreviewCard';
-import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { PlayButton } from '@ValenceLabs/screens/media/PlayButton';
-import { PosterTile } from '@ValenceLabs/screens/media/PosterTile';
-import type { TitleDialogProps } from '@ValenceLabs/screens/media/TitleDialog.types';
-import { TitleBadges } from '@ValenceLabs/screens/media/TitleBadges';
-import { TitleGenres } from '@ValenceLabs/screens/media/TitleGenres';
-import { TitleMenu } from '@ValenceLabs/screens/media/TitleMenu';
-import { TitleMeta } from '@ValenceLabs/screens/media/TitleMeta';
-import { TitlePreview } from '@ValenceLabs/screens/media/TitlePreview';
-import './media.css';
+} from "@keyline-icons/react";
+import { Heart as HeartFill } from "@keyline-icons/react/fill";
+import { useState } from "react";
+import { t } from "@ValenceI18n/t";
+import { formatList } from "@ValenceI18n/formatList";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { useArtworkLights } from "@ValenceLabs/core/components/MoodBackground/useArtworkLights";
+import { PreviewCard } from "@ValenceLabs/core/components/PreviewCard/PreviewCard";
+import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { PlayButton } from "@ValenceLabs/screens/media/PlayButton";
+import { PosterTile } from "@ValenceLabs/screens/media/PosterTile";
+import type { TitleDialogProps } from "@ValenceLabs/screens/media/TitleDialog.types";
+import { TitleBadges } from "@ValenceLabs/screens/media/TitleBadges";
+import { TitleGenres } from "@ValenceLabs/screens/media/TitleGenres";
+import { TitleMenu } from "@ValenceLabs/screens/media/TitleMenu";
+import { TitleMeta } from "@ValenceLabs/screens/media/TitleMeta";
+import { TitlePreview } from "@ValenceLabs/screens/media/TitlePreview";
+import "./media.css";
 
 const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDialogProps) => {
   const [loved, setLoved] = useState(false);
@@ -65,7 +65,7 @@ const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDi
                 variant="glass"
                 size="lg"
                 icon={X}
-                label={t('common.close')}
+                label={t("common.close")}
                 onClick={onClose}
               />
             </div>
@@ -78,20 +78,20 @@ const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDi
                     variant="glass"
                     size="lg"
                     icon={RotateCcw}
-                    label={t('tv.filmPage.playFromTheBeginning')}
+                    label={t("tv.filmPage.playFromTheBeginning")}
                   />
                 )}
                 <div
                   className="mx-art-round"
                   role="toolbar"
-                  aria-label={t('screens.askableDialog.moreToDoWithThis')}
+                  aria-label={t("screens.askableDialog.moreToDoWithThis")}
                 >
                   <Button
                     variant="glass"
                     size="lg"
                     icon={loved ? HeartFill : Heart}
                     label={
-                      loved ? t('screens.bookDialog.stopKeeping') : t('screens.bookDialog.keep')
+                      loved ? t("screens.bookDialog.stopKeeping") : t("screens.bookDialog.keep")
                     }
                     pressed={loved}
                     onClick={() => setLoved((was) => !was)}
@@ -100,18 +100,18 @@ const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDi
                     variant="glass"
                     size="lg"
                     icon={CircleCheck}
-                    label={seen ? t('common.markAsUnwatched') : t('common.markAsWatched')}
+                    label={seen ? t("common.markAsUnwatched") : t("common.markAsWatched")}
                     pressed={seen}
                     onClick={() => setSeen((was) => !was)}
                   />
-                  <Button variant="glass" size="lg" icon={Share} label={t('common.share')} />
+                  <Button variant="glass" size="lg" icon={Share} label={t("common.share")} />
                   <Button
                     variant="glass"
                     size="lg"
                     icon={SquarePlay}
-                    label={t('common.watchTheTrailer')}
+                    label={t("common.watchTheTrailer")}
                   />
-                  <Button variant="glass" size="lg" icon={MoreHorizontal} label={t('common.more')}>
+                  <Button variant="glass" size="lg" icon={MoreHorizontal} label={t("common.more")}>
                     <ButtonMenu>
                       <TitleMenu />
                     </ButtonMenu>
@@ -131,7 +131,7 @@ const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDi
             </div>
             <div className="mx-detail-side">
               <p>
-                <span>{t('screens.adminArea.titleDetails.directedBy')}</span>
+                <span>{t("screens.adminArea.titleDetails.directedBy")}</span>
                 <PreviewCard
                   side="top"
                   align="start"
@@ -148,11 +148,11 @@ const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDi
                 </PreviewCard>
               </p>
               <p>
-                <span data-label="">{t('common.cast')}</span>
+                <span data-label="">{t("common.cast")}</span>
                 <span>{formatList(cast.slice(0, 4).map((c) => c.name))}</span>
               </p>
               <p>
-                <span data-label="">{t('common.genres')}</span>
+                <span data-label="">{t("common.genres")}</span>
                 <span>{formatList(film.genres)}</span>
               </p>
             </div>
@@ -160,14 +160,14 @@ const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDi
           <div className="mx-detail-shelves">
             <Section
               size="shelf"
-              title={t('common.cast')}
+              title={t("common.cast")}
               actions={
                 <Link href={film.href} look="muted">
-                  {t('labsScreens.castAndCrew')}
+                  {t("labsScreens.castAndCrew")}
                 </Link>
               }
             >
-              <ScrollArea direction="horizontal" label={t('common.cast')} fade={32}>
+              <ScrollArea direction="horizontal" label={t("common.cast")} fade={32}>
                 <ul className="mx-rail mx-cast" data-kind="person">
                   {cast.map((c) => (
                     <li key={c.name}>
@@ -181,8 +181,8 @@ const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDi
                 </ul>
               </ScrollArea>
             </Section>
-            <Section size="shelf" title={t('common.moreLikeThis')}>
-              <ScrollArea direction="horizontal" label={t('common.moreLikeThis')} fade={32}>
+            <Section size="shelf" title={t("common.moreLikeThis")}>
+              <ScrollArea direction="horizontal" label={t("common.moreLikeThis")} fade={32}>
                 <div className="mx-rail" data-kind="poster">
                   {like.map((f) => (
                     <PreviewCard
@@ -204,6 +204,6 @@ const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDi
     </Dialog>
   );
 };
-TitleDialog.displayName = 'TitleDialog';
+TitleDialog.displayName = "TitleDialog";
 
 export { TitleDialog };

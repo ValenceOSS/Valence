@@ -1,16 +1,16 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { renderHook } from '@testing-library/react';
-import { createElement } from 'react';
-import { describe, expect, it, vi } from 'vitest';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { useRereadAfterSongRequest } from './useRereadAfterSongRequest';
-import type { ReactNode } from 'react';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { renderHook } from "@testing-library/react";
+import { createElement } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { useRereadAfterSongRequest } from "./useRereadAfterSongRequest";
+import type { ReactNode } from "react";
 
-describe('useRereadAfterSongRequest', () => {
-  it('reads the requests, playlists, mixes and top songs again, so a missing song shows it was asked for', () => {
+describe("useRereadAfterSongRequest", () => {
+  it("reads the requests, playlists, mixes and top songs again, so a missing song shows it was asked for", () => {
     const cache = new QueryClient();
-    const invalidate = vi.spyOn(cache, 'invalidateQueries');
+    const invalidate = vi.spyOn(cache, "invalidateQueries");
     const { result } = renderHook(() => useRereadAfterSongRequest(), {
       wrapper: ({ children }: { children: ReactNode }) =>
         createElement(QueryClientProvider, { client: cache }, children),

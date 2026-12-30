@@ -1,6 +1,6 @@
-import type { DecodedSubtitle } from './decodeSubtitle';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
+import type { DecodedSubtitle } from "./decodeSubtitle";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 /**
  * Says what a subtitle file was read as and what decided that, for the files where anything was
@@ -15,16 +15,16 @@ import { toMessage } from '@ValenceI18n/toMessage';
  * @returns What to report, or null where nothing was guessed.
  */
 const describeSubtitleCharset = (decoded: DecodedSubtitle): Message | null => {
-  if (decoded.decidedBy === 'bom' || decoded.decidedBy === 'utf8') {
+  if (decoded.decidedBy === "bom" || decoded.decidedBy === "utf8") {
     return null;
   }
 
   const why =
-    decoded.decidedBy === 'language'
-      ? toMessage('server.subtitles.describeSubtitleCharset.fromTheTrackLanguage')
-      : toMessage('server.subtitles.describeSubtitleCharset.aGuessSinceTheFileDoes');
+    decoded.decidedBy === "language"
+      ? toMessage("server.subtitles.describeSubtitleCharset.fromTheTrackLanguage")
+      : toMessage("server.subtitles.describeSubtitleCharset.aGuessSinceTheFileDoes");
 
-  return toMessage('server.subtitles.describeSubtitleCharset.readAsCharsetWhyNotValid', {
+  return toMessage("server.subtitles.describeSubtitleCharset.readAsCharsetWhyNotValid", {
     charset: decoded.charset,
     why,
   });

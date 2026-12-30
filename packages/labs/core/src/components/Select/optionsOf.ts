@@ -1,13 +1,13 @@
-import { Children, isValidElement, type ReactNode } from 'react';
-import type { SelectItemProps } from './Select.types';
+import { Children, isValidElement, type ReactNode } from "react";
+import type { SelectItemProps } from "./Select.types";
 
-type Option = Pick<SelectItemProps, 'value' | 'children' | 'icon' | 'detail'>;
+type Option = Pick<SelectItemProps, "value" | "children" | "icon" | "detail">;
 
 const hasChildren = (props: object): props is { children?: ReactNode | undefined } =>
-  'children' in props;
+  "children" in props;
 
 const isOption = (props: object): props is Option =>
-  'value' in props && 'children' in props && typeof props.children === 'string';
+  "value" in props && "children" in props && typeof props.children === "string";
 
 /** Every option written inside a Select, however deeply grouped, so the trigger can show the chosen one's name and icon. */
 const optionsOf = (nodes: ReactNode): Option[] =>

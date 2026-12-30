@@ -1,17 +1,17 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { Section, Text } from '@expo/ui/swift-ui';
-import { AReaderSheet } from './AReaderSheet';
-import type { AReaderSheetProps } from './AReaderSheet.types';
+import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import { Section, Text } from "@expo/ui/swift-ui";
+import { AReaderSheet } from "./AReaderSheet";
+import type { AReaderSheetProps } from "./AReaderSheet.types";
 
 const PLACES = [
-  { id: 'one', label: 'Chapter one', depth: 0, isHere: true },
-  { id: 'two', label: 'Chapter two', depth: 1, isHere: false },
+  { id: "one", label: "Chapter one", depth: 0, isHere: true },
+  { id: "two", label: "Chapter two", depth: 1, isHere: false },
 ];
 
 const A_BOOKMARK = {
-  id: 'a',
-  place: 'Page 3',
-  chapter: 'Chapter two',
+  id: "a",
+  place: "Page 3",
+  chapter: "Chapter two",
   excerpt: null,
   picture: null,
 };
@@ -58,26 +58,26 @@ const theHostWith = (found: Parameters<typeof screen.container.queryAll>[0]) => 
   const [one] = everyHostWith(found);
 
   if (one === undefined) {
-    throw new Error('Nothing like that was drawn.');
+    throw new Error("Nothing like that was drawn.");
   }
 
   return one;
 };
 
-describe('AReaderSheet', () => {
-  it('rises when open', async () => {
+describe("AReaderSheet", () => {
+  it("rises when open", async () => {
     await render(aSheet());
 
-    expect(theHostWith((one) => 'isPresented' in one.props)).toHaveProp('isPresented', true);
+    expect(theHostWith((one) => "isPresented" in one.props)).toHaveProp("isPresented", true);
   });
 
-  it('says it was put away when pulled down, and when Done is pressed', async () => {
+  it("says it was put away when pulled down, and when Done is pressed", async () => {
     const onClose = jest.fn();
 
     await render(aSheet({ onClose }));
     await fireEvent(
-      theHostWith((one) => 'isPresented' in one.props),
-      'isPresentedChange',
+      theHostWith((one) => "isPresented" in one.props),
+      "isPresentedChange",
       {
         nativeEvent: { isPresented: false },
       },
@@ -86,20 +86,20 @@ describe('AReaderSheet', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
 
     await fireEvent(
-      theHostWith((one) => one.props.label === 'Done'),
-      'buttonPress',
+      theHostWith((one) => one.props.label === "Done"),
+      "buttonPress",
     );
 
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 
-  it('does not say it was put away when it rises', async () => {
+  it("does not say it was put away when it rises", async () => {
     const onClose = jest.fn();
 
     await render(aSheet({ onClose }));
     await fireEvent(
-      theHostWith((one) => 'isPresented' in one.props),
-      'isPresentedChange',
+      theHostWith((one) => "isPresented" in one.props),
+      "isPresentedChange",
       {
         nativeEvent: { isPresented: true },
       },
@@ -119,46 +119,46 @@ describe('AReaderSheet', () => {
       }),
     );
 
-    expect(theHostWith((one) => one.props.title === 'The look')).toBeTruthy();
+    expect(theHostWith((one) => one.props.title === "The look")).toBeTruthy();
     expect(theHostWith((one) => one.props.title === "The reader's own")).toBeTruthy();
   });
 
-  it('lists the places, ticking the open one, and goes to the one pressed', async () => {
+  it("lists the places, ticking the open one, and goes to the one pressed", async () => {
     const onPlace = jest.fn();
 
     await render(aSheet({ onPlace }));
 
-    expect(theHostWith((one) => one.props.title === 'Chapters')).toBeTruthy();
-    expect(everyHostWith((one) => one.props.systemName === 'checkmark')).toHaveLength(1);
+    expect(theHostWith((one) => one.props.title === "Chapters")).toBeTruthy();
+    expect(everyHostWith((one) => one.props.systemName === "checkmark")).toHaveLength(1);
 
     await fireEvent(
-      theHostWith((one) => one.props.text === 'Chapter two'),
-      'buttonPress',
+      theHostWith((one) => one.props.text === "Chapter two"),
+      "buttonPress",
     );
 
-    expect(onPlace).toHaveBeenCalledWith('two');
+    expect(onPlace).toHaveBeenCalledWith("two");
   });
 
-  it('leaves the places out where there is only one', async () => {
+  it("leaves the places out where there is only one", async () => {
     await render(aSheet({ places: PLACES.slice(0, 1) }));
 
-    expect(everyHostWith((one) => one.props.title === 'Chapters')).toHaveLength(0);
+    expect(everyHostWith((one) => one.props.title === "Chapters")).toHaveLength(0);
   });
 
-  it('leaves bookmarks out where the book keeps none', async () => {
+  it("leaves bookmarks out where the book keeps none", async () => {
     await render(aSheet());
 
-    expect(everyHostWith((one) => one.props.text === 'Bookmarks')).toHaveLength(0);
+    expect(everyHostWith((one) => one.props.text === "Bookmarks")).toHaveLength(0);
   });
 
-  it('leads to the bookmarks with how many there are', async () => {
+  it("leads to the bookmarks with how many there are", async () => {
     await render(aSheet({ bookmarks: [A_BOOKMARK] }));
 
-    expect(theHostWith((one) => one.props.text === 'Bookmarks')).toBeTruthy();
-    expect(theHostWith((one) => one.props.text === '1')).toBeTruthy();
+    expect(theHostWith((one) => one.props.text === "Bookmarks")).toBeTruthy();
+    expect(theHostWith((one) => one.props.text === "1")).toBeTruthy();
   });
 
-  it('puts itself away before going to a bookmark, once it has slid down', async () => {
+  it("puts itself away before going to a bookmark, once it has slid down", async () => {
     jest.useFakeTimers();
 
     const onClose = jest.fn();
@@ -166,8 +166,8 @@ describe('AReaderSheet', () => {
 
     await render(aSheet({ onClose, onBookmark, bookmarks: [A_BOOKMARK] }));
     await fireEvent(
-      theHostWith((one) => one.props.text === 'Page 3'),
-      'buttonPress',
+      theHostWith((one) => one.props.text === "Page 3"),
+      "buttonPress",
     );
 
     expect(onClose).toHaveBeenCalledTimes(1);
@@ -177,22 +177,22 @@ describe('AReaderSheet', () => {
       jest.runAllTimers();
     });
 
-    expect(onBookmark).toHaveBeenCalledWith('a');
+    expect(onBookmark).toHaveBeenCalledWith("a");
     jest.useRealTimers();
   });
 
-  it('passes on the bookmarks removed on their page', async () => {
+  it("passes on the bookmarks removed on their page", async () => {
     const onRemoveBookmarks = jest.fn();
 
     await render(aSheet({ onRemoveBookmarks, bookmarks: [A_BOOKMARK] }));
     await fireEvent(
       theHostWith((one) => one.props.deleteEnabled === true),
-      'delete',
+      "delete",
       {
         nativeEvent: { indices: [0] },
       },
     );
 
-    expect(onRemoveBookmarks).toHaveBeenCalledWith(['a']);
+    expect(onRemoveBookmarks).toHaveBeenCalledWith(["a"]);
   });
 });

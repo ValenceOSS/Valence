@@ -1,11 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
-import { Fragment } from 'react';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { linkingQueries } from '@ValenceClient/query/linkingQueries';
-import { AServerHeading } from '@ValenceMobile/components/AServerHeading/AServerHeading';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { t } from '@ValenceI18n/t';
-import type { ALibrariesByServerProps } from './ALibrariesByServer.types';
+import { useQuery } from "@tanstack/react-query";
+import { Fragment } from "react";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { linkingQueries } from "@ValenceClient/query/linkingQueries";
+import { AServerHeading } from "@ValenceMobile/components/AServerHeading/AServerHeading";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { t } from "@ValenceI18n/t";
+import type { ALibrariesByServerProps } from "./ALibrariesByServer.types";
 
 /**
  * Libraries in a card, each drawn by the page it is on: as they are where all are this server's,
@@ -37,7 +37,7 @@ const ALibrariesByServer = <
         <>
           <AServerHeading
             serverId={null}
-            name={t('common.thisServer')}
+            name={t("common.thisServer")}
             colour={here.data?.colour ?? colours.textMuted}
             pictureAt={here.data?.pictureAt ?? null}
           />
@@ -57,7 +57,7 @@ const ALibrariesByServer = <
               name={
                 face?.name ??
                 (first === undefined ? null : originOf(first.id)?.name) ??
-                t('screens.adminArea.linkedServersPanel.linkedServer')
+                t("screens.adminArea.linkedServersPanel.linkedServer")
               }
               colour={face?.colour ?? colours.textMuted}
               pictureAt={face?.pictureAt ?? null}
@@ -70,6 +70,6 @@ const ALibrariesByServer = <
   );
 };
 
-ALibrariesByServer.displayName = 'ALibrariesByServer';
+ALibrariesByServer.displayName = "ALibrariesByServer";
 
 export { ALibrariesByServer };

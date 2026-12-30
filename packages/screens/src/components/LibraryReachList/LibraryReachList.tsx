@@ -1,24 +1,24 @@
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { ChevronsUpDown as ChevronsUpDownIcon, Folder as FolderIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownCheckboxItem } from '@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { reachInWords } from '@ValenceClient/profiles/reachInWords';
-import type { LibraryReach } from '@ValenceContracts/schemas/LibraryAccess';
-import { AGE_CHOICES } from '@ValenceClient/profiles/AGE_CHOICES';
-import type { LibraryReachListProps } from './LibraryReachList.types';
-import { t } from '@ValenceI18n/t';
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { ListHeading } from "@ValenceLabs/core/components/ListHeading/ListHeading";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { ChevronsUpDown as ChevronsUpDownIcon, Folder as FolderIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownCheckboxItem } from "@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { reachInWords } from "@ValenceClient/profiles/reachInWords";
+import type { LibraryReach } from "@ValenceContracts/schemas/LibraryAccess";
+import { AGE_CHOICES } from "@ValenceClient/profiles/AGE_CHOICES";
+import type { LibraryReachListProps } from "./LibraryReachList.types";
+import { t } from "@ValenceI18n/t";
 
 const NOTHING_CHANGING: ReadonlySet<string> = new Set();
 
-const NO_ACCESS = 'noAccess';
+const NO_ACCESS = "noAccess";
 
 /**
  * Every library as a row, drawn as the phone draws it: its icon and name, and how far somebody may
@@ -72,7 +72,7 @@ const LibraryReachList = <Shelf extends LibraryReach>({
           variant="ghost"
           size="sm"
           tooltip={false}
-          aria-label={t('screens.libraryReachList.whatNameCanWatchInLibrary', {
+          aria-label={t("screens.libraryReachList.whatNameCanWatchInLibrary", {
             name: whose,
             library: shelf.name,
           })}
@@ -82,13 +82,13 @@ const LibraryReachList = <Shelf extends LibraryReach>({
           <Icon of={ChevronsUpDownIcon} size={14} />
 
           <ButtonMenu align="end">
-            <DropdownGroup label={t('common.access')}>
+            <DropdownGroup label={t("common.access")}>
               <DropdownRadioGroup
                 value={
                   !shelf.mayView
                     ? NO_ACCESS
                     : shelf.maximumAge === null
-                      ? 'none'
+                      ? "none"
                       : String(shelf.maximumAge)
                 }
                 onValueChange={(id: string) => {
@@ -100,15 +100,15 @@ const LibraryReachList = <Shelf extends LibraryReach>({
 
                   onChange(shelf, {
                     ...(shelf.mayView ? {} : { mayView: true }),
-                    maximumAge: id === 'none' ? null : Number.parseInt(id, 10),
+                    maximumAge: id === "none" ? null : Number.parseInt(id, 10),
                   });
                 }}
               >
                 {[
                   {
                     id: NO_ACCESS,
-                    label: t('screens.libraryReachList.noAccess'),
-                    detail: t('screens.libraryReachList.nothingInThisLibrary'),
+                    label: t("screens.libraryReachList.noAccess"),
+                    detail: t("screens.libraryReachList.nothingInThisLibrary"),
                   },
                   ...agesFor(shelf),
                 ].map((choice) => (
@@ -125,7 +125,7 @@ const LibraryReachList = <Shelf extends LibraryReach>({
             </DropdownGroup>
 
             {!shelf.mayView || shelf.maximumAge === null ? null : (
-              <DropdownGroup label={t('screens.libraryReachList.unratedTitles')}>
+              <DropdownGroup label={t("screens.libraryReachList.unratedTitles")}>
                 <DropdownCheckboxItem
                   checked={shelf.allowsUnrated}
                   onCheckedChange={(isChosen: boolean) => {
@@ -135,7 +135,7 @@ const LibraryReachList = <Shelf extends LibraryReach>({
                     });
                   }}
                 >
-                  {t('common.allowUnrated')}
+                  {t("common.allowUnrated")}
                 </DropdownCheckboxItem>
               </DropdownGroup>
             )}
@@ -147,7 +147,7 @@ const LibraryReachList = <Shelf extends LibraryReach>({
 
   if (shelves.length === 0) {
     return (
-      <EmptyState icon={FolderIcon} title={t('common.thereAreNoLibrariesYet')} size="compact" />
+      <EmptyState icon={FolderIcon} title={t("common.thereAreNoLibrariesYet")} size="compact" />
     );
   }
 
@@ -167,11 +167,11 @@ const LibraryReachList = <Shelf extends LibraryReach>({
       {own.length === 0 ? null : servers.length === 0 ? (
         list(own)
       ) : (
-        <section aria-label={t('common.thisServer')}>
+        <section aria-label={t("common.thisServer")}>
           <ListHeading>
             <span className="flex items-center gap-2">
               {hereFace}
-              {t('common.thisServer')}
+              {t("common.thisServer")}
             </span>
           </ListHeading>
 
@@ -182,13 +182,13 @@ const LibraryReachList = <Shelf extends LibraryReach>({
       {servers.map((server, at) => (
         <section
           key={server.id}
-          aria-label={t('common.fromName', { name: server.name })}
-          className={at === 0 && own.length === 0 ? undefined : 'mt-4'}
+          aria-label={t("common.fromName", { name: server.name })}
+          className={at === 0 && own.length === 0 ? undefined : "mt-4"}
         >
           <ListHeading>
             <span className="flex items-center gap-2">
               {server.face}
-              {t('common.fromName', { name: server.name })}
+              {t("common.fromName", { name: server.name })}
             </span>
           </ListHeading>
 
@@ -199,6 +199,6 @@ const LibraryReachList = <Shelf extends LibraryReach>({
   );
 };
 
-LibraryReachList.displayName = 'LibraryReachList';
+LibraryReachList.displayName = "LibraryReachList";
 
 export { LibraryReachList };

@@ -1,4 +1,4 @@
-import type { PublishedRelease } from '@ValenceContracts/schemas/PublishedRelease';
+import type { PublishedRelease } from "@ValenceContracts/schemas/PublishedRelease";
 
 type ReleaseEntryProps = {
   release: PublishedRelease;

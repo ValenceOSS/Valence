@@ -3,7 +3,7 @@ import type {
   LinkState,
   LinkedServer,
   PublicServerKey,
-} from '@ValenceContracts/schemas/LinkedServer';
+} from "@ValenceContracts/schemas/LinkedServer";
 
 type StoredLinkedServer = LinkedServer & {
   publicKey: PublicServerKey;

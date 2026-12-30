@@ -1,14 +1,14 @@
-import { ChevronDown } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownCheckboxItem } from '@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { chooseFilter } from '@ValenceLabs/core/components/FilterMenu/chooseFilter';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { SegmentTrack } from '@ValenceLabs/core/components/SegmentTrack/SegmentTrack';
-import type { FilterSplitProps } from './FilterSplit.types';
+import { ChevronDown } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownCheckboxItem } from "@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { chooseFilter } from "@ValenceLabs/core/components/FilterMenu/chooseFilter";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { SegmentTrack } from "@ValenceLabs/core/components/SegmentTrack/SegmentTrack";
+import type { FilterSplitProps } from "./FilterSplit.types";
 
 /** Filters laid out side by side in one track, a menu for each group of them (one choice only where a group takes one), after an optional first menu choosing what is being looked through. */
 const FilterSplit = ({
@@ -18,7 +18,7 @@ const FilterSplit = ({
   onChange,
   scope,
   countLabel = (count) => `${count} on`,
-  size = 'md',
+  size = "md",
   className,
 }: FilterSplitProps) => (
   <SegmentTrack label={label} size={size} className={className}>
@@ -62,7 +62,7 @@ const FilterSplit = ({
             <DropdownGroup label={group.name}>
               {group.isSingle === true ? (
                 <DropdownRadioGroup
-                  value={group.options.find((option) => selected.has(option.id))?.id ?? ''}
+                  value={group.options.find((option) => selected.has(option.id))?.id ?? ""}
                   onValueChange={(id: string) => {
                     onChange(chooseFilter(selected, group, id, true));
                   }}
@@ -93,6 +93,6 @@ const FilterSplit = ({
     })}
   </SegmentTrack>
 );
-FilterSplit.displayName = 'FilterSplit';
+FilterSplit.displayName = "FilterSplit";
 
 export { FilterSplit };

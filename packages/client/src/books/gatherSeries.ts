@@ -1,10 +1,10 @@
-import type { Book } from '@ValenceContracts/schemas/Book';
-import { seriesIn } from '@ValenceClient/books/seriesIn';
-import { seriesKeyOf } from '@ValenceClient/books/seriesKeyOf';
+import type { Book } from "@ValenceContracts/schemas/Book";
+import { seriesIn } from "@ValenceClient/books/seriesIn";
+import { seriesKeyOf } from "@ValenceClient/books/seriesKeyOf";
 
 type BookSeries = { name: string; books: Book[] };
 
-type OnTheShelf = { kind: 'book'; book: Book } | { kind: 'series'; series: BookSeries };
+type OnTheShelf = { kind: "book"; book: Book } | { kind: "series"; series: BookSeries };
 
 /**
  * What a shelf shows: its books, with those that are one series gathered into a single place on
@@ -25,7 +25,7 @@ const gatherSeries = (books: readonly Book[]): OnTheShelf[] => {
     const series = key === null ? undefined : together.get(key);
 
     if (key === null || series === undefined || series.books.length < 2) {
-      return [{ kind: 'book', book }];
+      return [{ kind: "book", book }];
     }
 
     if (shown.has(key)) {
@@ -34,7 +34,7 @@ const gatherSeries = (books: readonly Book[]): OnTheShelf[] => {
 
     shown.add(key);
 
-    return [{ kind: 'series', series }];
+    return [{ kind: "series", series }];
   });
 };
 

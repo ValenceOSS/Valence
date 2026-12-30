@@ -1,6 +1,6 @@
-import { discordLookOf } from '@ValenceScreens/playback/discordLookOf';
-import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
-import type { WhatIsBeingListened } from '@ValenceScreens/desktop/theDesktopShell';
+import { discordLookOf } from "@ValenceScreens/playback/discordLookOf";
+import type { DiscordPresence } from "@ValenceContracts/schemas/DiscordPresence";
+import type { WhatIsBeingListened } from "@ValenceScreens/desktop/theDesktopShell";
 
 const A_SECOND = 1000;
 
@@ -41,7 +41,7 @@ const theListeningStatus = ({
   const runs = durationSeconds > 0 ? Math.round(durationSeconds) : null;
 
   return {
-    kind: 'listening',
+    kind: "listening",
     title,
     artists,
     startedAt,

@@ -1,6 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import type { CatalogueStanding, EpisodeOnTheWay } from '@ValenceContracts/schemas/CatalogueTitle';
+import { useQuery } from "@tanstack/react-query";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import type { CatalogueStanding, EpisodeOnTheWay } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const FOLLOWED_EVERY_MS = 30_000;
 
@@ -18,7 +18,7 @@ const useEpisodesOnTheWay = (
   tmdbId: number | null,
 ): { episodes: EpisodeOnTheWay[]; standing: CatalogueStanding | null; isRead: boolean } => {
   const asked = useQuery({
-    ...requestsQueries.askable('series', tmdbId === null ? null : String(tmdbId)),
+    ...requestsQueries.askable("series", tmdbId === null ? null : String(tmdbId)),
     refetchInterval: (query) =>
       (query.state.data?.episodesOnTheWay.length ?? 0) > 0 ? FOLLOWED_EVERY_MS : false,
   });

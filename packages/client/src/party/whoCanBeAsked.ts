@@ -1,5 +1,5 @@
-import type { Avatar, ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
-import type { WatchParty } from '@ValenceContracts/schemas/WatchParty';
+import type { Avatar, ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
+import type { WatchParty } from "@ValenceContracts/schemas/WatchParty";
 
 type Askable = {
   id: string;

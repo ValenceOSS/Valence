@@ -1,11 +1,11 @@
-import type { WindowFrame } from '@ValenceContracts/schemas/WindowFrame';
+import type { WindowFrame } from "@ValenceContracts/schemas/WindowFrame";
 import {
   CLOSE_THE_WINDOW,
   FRAME_CHANGED,
   MAXIMISE_THE_WINDOW,
   MINIMISE_THE_WINDOW,
   WHAT_THE_FRAME_IS,
-} from '@ValenceDesktop/main/windowChannels';
+} from "@ValenceDesktop/main/windowChannels";
 
 type FramedWindow = {
   isMaximized: () => boolean;
@@ -14,10 +14,10 @@ type FramedWindow = {
   maximize: () => void;
   unmaximize: () => void;
   close: () => void;
-  on: ((event: 'maximize', listener: () => void) => void) &
-    ((event: 'unmaximize', listener: () => void) => void) &
-    ((event: 'enter-full-screen', listener: () => void) => void) &
-    ((event: 'leave-full-screen', listener: () => void) => void);
+  on: ((event: "maximize", listener: () => void) => void) &
+    ((event: "unmaximize", listener: () => void) => void) &
+    ((event: "enter-full-screen", listener: () => void) => void) &
+    ((event: "leave-full-screen", listener: () => void) => void);
   webContents: {
     send: (channel: string, frame: WindowFrame) => void;
     ipc: {
@@ -68,10 +68,10 @@ const answerAboutTheFrame = (window: FramedWindow): void => {
     window.close();
   });
 
-  window.on('maximize', tell);
-  window.on('unmaximize', tell);
-  window.on('enter-full-screen', tell);
-  window.on('leave-full-screen', tell);
+  window.on("maximize", tell);
+  window.on("unmaximize", tell);
+  window.on("enter-full-screen", tell);
+  window.on("leave-full-screen", tell);
 };
 
 export { answerAboutTheFrame };

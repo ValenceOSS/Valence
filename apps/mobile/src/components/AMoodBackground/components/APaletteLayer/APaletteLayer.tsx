@@ -1,13 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Animated, StyleSheet } from 'react-native';
-import { bloomsOf } from '@ValenceMobile/components/AMoodBackground/components/APaletteLayer/bloomsOf';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import type { APaletteLayerProps } from './APaletteLayer.types';
+import { useEffect, useMemo, useState } from "react";
+import { Animated, StyleSheet } from "react-native";
+import { bloomsOf } from "@ValenceMobile/components/AMoodBackground/components/APaletteLayer/bloomsOf";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import type { APaletteLayerProps } from "./APaletteLayer.types";
 
 const COMES_IN_OVER = 1200;
 
 const styles = StyleSheet.create({
-  fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
 });
 
 /**
@@ -65,6 +65,6 @@ const APaletteLayer = ({ palette, isLeaving, isThereAlready = false }: APaletteL
   );
 };
 
-APaletteLayer.displayName = 'APaletteLayer';
+APaletteLayer.displayName = "APaletteLayer";
 
 export { APaletteLayer };

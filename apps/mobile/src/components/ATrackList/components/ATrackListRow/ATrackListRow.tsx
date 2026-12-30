@@ -1,10 +1,10 @@
-import { useContext } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { ATrackRow } from '@ValenceMobile/components/ATrackRow/ATrackRow';
-import { NOW_PLAYING } from '@ValenceMobile/components/ATrackList/NOW_PLAYING';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ATrackListRowProps } from './ATrackListRow.types';
+import { useContext } from "react";
+import { StyleSheet, View } from "react-native";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { ATrackRow } from "@ValenceMobile/components/ATrackRow/ATrackRow";
+import { NOW_PLAYING } from "@ValenceMobile/components/ATrackList/NOW_PLAYING";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ATrackListRowProps } from "./ATrackListRow.types";
 
 const styles = StyleSheet.create({
   divided: { borderTopWidth: StyleSheet.hairlineWidth },
@@ -30,6 +30,6 @@ const ATrackListRow = ({ isFirst, ...rest }: ATrackListRowProps) => {
   );
 };
 
-ATrackListRow.displayName = 'ATrackListRow';
+ATrackListRow.displayName = "ATrackListRow";
 
 export { ATrackListRow };

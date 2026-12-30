@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
-const KEY = 'valence.jellyfin.ids';
+const KEY = "valence.jellyfin.ids";
 
 const MOST_KEPT = 20_000;
 
@@ -32,7 +32,7 @@ const asUuid = (hex: string): string =>
 const createJellyfinIdBook = (store: DeviceStore) => {
   const read = (): Record<string, string> => {
     try {
-      const held = BookSchema.safeParse(JsonValueSchema.parse(JSON.parse(store.read(KEY) ?? '{}')));
+      const held = BookSchema.safeParse(JsonValueSchema.parse(JSON.parse(store.read(KEY) ?? "{}")));
 
       return held.success ? held.data : {};
     } catch {
@@ -64,13 +64,13 @@ const createJellyfinIdBook = (store: DeviceStore) => {
 
   return {
     valenceIdOf: (jellyfinId: string): string => {
-      const hex = jellyfinId.replaceAll('-', '').toLowerCase();
+      const hex = jellyfinId.replaceAll("-", "").toLowerCase();
 
       if (!HEX.test(hex)) {
         return jellyfinId;
       }
 
-      const variant = ((Number.parseInt(hex[16] ?? '8', 16) & 0x3) | 0x8).toString(16);
+      const variant = ((Number.parseInt(hex[16] ?? "8", 16) & 0x3) | 0x8).toString(16);
       const marked = `${hex.slice(0, 12)}8${hex.slice(13, 16)}${variant}${hex.slice(17)}`;
 
       if (marked !== hex && book.get(marked) !== hex) {
@@ -81,7 +81,7 @@ const createJellyfinIdBook = (store: DeviceStore) => {
       return asUuid(marked);
     },
     jellyfinIdOf: (valenceId: string): string => {
-      const hex = valenceId.replaceAll('-', '').toLowerCase();
+      const hex = valenceId.replaceAll("-", "").toLowerCase();
 
       return book.get(hex) ?? hex;
     },

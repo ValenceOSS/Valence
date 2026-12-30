@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const STORAGE_KEY = 'valence.changelogSeen';
+const STORAGE_KEY = "valence.changelogSeen";
 
 /**
  * Reads which release's changes this viewer last saw, on this device.

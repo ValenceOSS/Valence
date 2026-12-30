@@ -1,27 +1,27 @@
-import { ChevronLeft, ChevronRight } from '@keyline-icons/react-native';
-import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { signInAsProfile } from '@ValenceClient/profiles/fetchEveryone';
-import { askForPasswordReset } from '@ValenceClient/session/askForPasswordReset';
-import { useCanResetPassword } from '@ValenceClient/about/useCanResetPassword';
-import { ACarriedMark } from '@ValenceMobile/components/ACarriedMark/ACarriedMark';
-import { AFace } from '@ValenceMobile/components/AFace/AFace';
-import { ARising } from '@ValenceMobile/components/ARising/ARising';
-import { AskForTheCode } from '@ValenceMobile/components/AskForTheCode/AskForTheCode';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { UseAPasskey } from '@ValenceMobile/components/UseAPasskey/UseAPasskey';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { THE_CARRIED } from '@ValenceMobile/carrying/THE_CARRIED';
-import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
-import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
-import type { AskForThePasswordProps } from './AskForThePassword.types';
-import { useIsDemoServer } from '@ValenceClient/about/useIsDemoServer';
-import { t } from '@ValenceI18n/t';
+import { ChevronLeft, ChevronRight } from "@keyline-icons/react-native";
+import { useEffect, useRef, useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { signInAsProfile } from "@ValenceClient/profiles/fetchEveryone";
+import { askForPasswordReset } from "@ValenceClient/session/askForPasswordReset";
+import { useCanResetPassword } from "@ValenceClient/about/useCanResetPassword";
+import { ACarriedMark } from "@ValenceMobile/components/ACarriedMark/ACarriedMark";
+import { AFace } from "@ValenceMobile/components/AFace/AFace";
+import { ARising } from "@ValenceMobile/components/ARising/ARising";
+import { AskForTheCode } from "@ValenceMobile/components/AskForTheCode/AskForTheCode";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { UseAPasskey } from "@ValenceMobile/components/UseAPasskey/UseAPasskey";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
+import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
+import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
+import type { AskForThePasswordProps } from "./AskForThePassword.types";
+import { useIsDemoServer } from "@ValenceClient/about/useIsDemoServer";
+import { t } from "@ValenceI18n/t";
 
 const NAMED_AFTER = 100;
 
@@ -29,14 +29,14 @@ const MARK_HIGH = 40;
 
 const FACE = 168;
 
-const RESET_PAGE = '/reset-password';
+const RESET_PAGE = "/reset-password";
 
 const styles = StyleSheet.create({
-  asking: { alignSelf: 'stretch', gap: 14 },
-  rest: { alignItems: 'center', alignSelf: 'stretch', gap: 28 },
-  markAtTheTop: { alignItems: 'center', left: 0, position: 'absolute', right: 0 },
+  asking: { alignSelf: "stretch", gap: 14 },
+  rest: { alignItems: "center", alignSelf: "stretch", gap: 28 },
+  markAtTheTop: { alignItems: "center", left: 0, position: "absolute", right: 0 },
   page: { flex: 1 },
-  whole: { alignItems: 'center', gap: 28 },
+  whole: { alignItems: "center", gap: 28 },
 });
 
 /**
@@ -57,11 +57,11 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
   const canReset = useCanResetPassword();
   const room = useSafeAreaInsets();
   const larger = useHowLargeToDraw();
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [refusal, setRefusal] = useState<string | null>(null);
   const [isTrying, setIsTrying] = useState(false);
   const [wantsCode, setWantsCode] = useState(false);
-  const [reset, setReset] = useState<'idle' | 'asking' | 'sent' | 'failed'>('idle');
+  const [reset, setReset] = useState<"idle" | "asking" | "sent" | "failed">("idle");
   const isDemoServer = useIsDemoServer();
   const hasWalkedIn = useRef(false);
 
@@ -73,13 +73,13 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
 
     setIsTrying(false);
 
-    if (outcome.kind === 'signedIn') {
+    if (outcome.kind === "signedIn") {
       onIn();
 
       return;
     }
 
-    if (outcome.kind === 'needsCode') {
+    if (outcome.kind === "needsCode") {
       THE_CARRIED.carry([MARK_TAG]);
       setWantsCode(true);
 
@@ -93,19 +93,19 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
     const server = platformInUse().serverAddress();
 
     if (server === null) {
-      setReset('failed');
+      setReset("failed");
 
       return;
     }
 
-    setReset('asking');
+    setReset("asking");
 
     const isTaken = await askForPasswordReset(
       { profileId: profile.id },
       new URL(RESET_PAGE, server).toString(),
     );
 
-    setReset(isTaken ? 'sent' : 'failed');
+    setReset(isTaken ? "sent" : "failed");
   };
 
   const latestTry = useRef(tryIt);
@@ -136,7 +136,7 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
         foot={
           <ARising after={NAMED_AFTER} turn={2}>
             <Button tone="ghost" icon={ChevronLeft} onPress={onBack}>
-              {t('common.somebodyElse')}
+              {t("common.somebodyElse")}
             </Button>
           </ARising>
         }
@@ -152,7 +152,7 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
             <ARising after={NAMED_AFTER} turn={1} stretches>
               <View style={styles.asking}>
                 <TextField
-                  label={t('common.name')}
+                  label={t("common.name")}
                   value={profile.name}
                   onValueChange={() => undefined}
                   fills="username"
@@ -160,10 +160,10 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
                 />
 
                 <TextField
-                  label={t('common.password')}
+                  label={t("common.password")}
                   value={password}
                   onValueChange={setPassword}
-                  placeholder={t('common.password')}
+                  placeholder={t("common.password")}
                   isLabelHidden
                   isSecret
                   onSubmit={() => {
@@ -177,16 +177,16 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
                   tone="bold"
                   icon={ChevronRight}
                   isBusy={isTrying}
-                  isDisabled={password === ''}
+                  isDisabled={password === ""}
                   onPress={() => {
                     void tryIt();
                   }}
                 >
-                  {t('screens.profileGate.signIn')}
+                  {t("screens.profileGate.signIn")}
                 </Button>
 
                 <UseAPasskey
-                  label={t('common.useAPasskeyInstead')}
+                  label={t("common.useAPasskeyInstead")}
                   onIn={onIn}
                   profileId={profile.id}
                   isWide
@@ -194,27 +194,27 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
 
                 {!canReset ? (
                   <Words size="small" tone="muted" isCentred>
-                    {t('common.askYourServerAdminForANewPassword')}
+                    {t("common.askYourServerAdminForANewPassword")}
                   </Words>
-                ) : reset === 'sent' ? (
+                ) : reset === "sent" ? (
                   <Words size="small" tone="muted" isCentred>
-                    {t('phone.askForThePassword.aLinkIsOnItsWay', { name: profile.name })}
+                    {t("phone.askForThePassword.aLinkIsOnItsWay", { name: profile.name })}
                   </Words>
                 ) : (
                   <Button
                     tone="quiet"
-                    isBusy={reset === 'asking'}
+                    isBusy={reset === "asking"}
                     onPress={() => {
                       void askForAReset();
                     }}
                   >
-                    {t('common.forgotYourPassword')}
+                    {t("common.forgotYourPassword")}
                   </Button>
                 )}
 
-                {reset === 'failed' ? (
+                {reset === "failed" ? (
                   <Words tone="danger" isCentred>
-                    {t('error.common.thatCouldNotBeDone')}
+                    {t("error.common.thatCouldNotBeDone")}
                   </Words>
                 ) : null}
               </View>
@@ -233,6 +233,6 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
   );
 };
 
-AskForThePassword.displayName = 'AskForThePassword';
+AskForThePassword.displayName = "AskForThePassword";
 
 export { AskForThePassword };

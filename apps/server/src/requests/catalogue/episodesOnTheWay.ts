@@ -1,9 +1,9 @@
-import type { EpisodeOnTheWay } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MediaRequest, RequestItemState } from '@ValenceContracts/schemas/MediaRequest';
+import type { EpisodeOnTheWay } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MediaRequest, RequestItemState } from "@ValenceContracts/schemas/MediaRequest";
 
-const ASKED: ReadonlySet<RequestItemState> = new Set(['waiting', 'wanted', 'searching', 'chosen']);
+const ASKED: ReadonlySet<RequestItemState> = new Set(["waiting", "wanted", "searching", "chosen"]);
 
-const COMING: ReadonlySet<RequestItemState> = new Set(['downloading', 'filing', 'filed']);
+const COMING: ReadonlySet<RequestItemState> = new Set(["downloading", "filing", "filed"]);
 
 /**
  * The episodes of a series that are on their way because somebody asked for them, and how far each
@@ -15,7 +15,7 @@ const COMING: ReadonlySet<RequestItemState> = new Set(['downloading', 'filing', 
  * @returns Each episode on its way.
  */
 const episodesOnTheWay = (request: MediaRequest | undefined): EpisodeOnTheWay[] => {
-  if (request === undefined || request.kind !== 'series' || request.approval === 'refused') {
+  if (request === undefined || request.kind !== "series" || request.approval === "refused") {
     return [];
   }
 
@@ -24,13 +24,13 @@ const episodesOnTheWay = (request: MediaRequest | undefined): EpisodeOnTheWay[] 
       return [];
     }
 
-    const state: EpisodeOnTheWay['state'] | null = COMING.has(item.state)
-      ? 'downloading'
+    const state: EpisodeOnTheWay["state"] | null = COMING.has(item.state)
+      ? "downloading"
       : !ASKED.has(item.state)
         ? null
-        : request.approval === 'awaiting'
-          ? 'awaitingApproval'
-          : 'requested';
+        : request.approval === "awaiting"
+          ? "awaitingApproval"
+          : "requested";
 
     return state === null ? [] : [{ season: item.season, episode: item.episode, state }];
   });

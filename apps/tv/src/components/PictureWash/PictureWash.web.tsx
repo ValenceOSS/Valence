@@ -1,7 +1,7 @@
-import { StyleSheet, View } from 'react-native';
-import { Image } from 'expo-image';
-import { onTheServer } from '@ValenceTv/platform/theServersOrigin';
-import type { PictureWashProps } from './PictureWash.types';
+import { StyleSheet, View } from "react-native";
+import { Image } from "expo-image";
+import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
+import type { PictureWashProps } from "./PictureWash.types";
 
 const CROSSFADES_MS = 900;
 
@@ -30,24 +30,24 @@ const PictureWash = ({ path, blur, style }: PictureWashProps) => (
         contentFit="cover"
         blurRadius={blur / SHRUNK_BY}
         cachePolicy="memory-disk"
-        transition={{ duration: CROSSFADES_MS, effect: 'cross-dissolve' }}
+        transition={{ duration: CROSSFADES_MS, effect: "cross-dissolve" }}
       />
     </View>
   </View>
 );
 
-PictureWash.displayName = 'PictureWash';
+PictureWash.displayName = "PictureWash";
 
 const styles = StyleSheet.create({
-  holds: { overflow: 'hidden' },
+  holds: { overflow: "hidden" },
   shrunk: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     left: 0,
-    width: '12.5%',
-    height: '12.5%',
+    width: "12.5%",
+    height: "12.5%",
     transform: [{ scale: SHRUNK_BY }],
-    transformOrigin: 'top left',
+    transformOrigin: "top left",
   },
 });
 

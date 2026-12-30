@@ -1,23 +1,23 @@
-import { describe, expect, it } from 'vitest';
-import { render } from '@testing-library/react';
-import { ConcernMark } from './ConcernMark';
+import { describe, expect, it } from "vitest";
+import { render } from "@testing-library/react";
+import { ConcernMark } from "./ConcernMark";
 
-describe('ConcernMark', () => {
-  it('colours a broken thing red', () => {
+describe("ConcernMark", () => {
+  it("colours a broken thing red", () => {
     const { container } = render(<ConcernMark tone="broken" />);
 
-    expect(container.firstElementChild?.className).toContain('text-error');
+    expect(container.firstElementChild?.className).toContain("text-error");
   });
 
-  it('colours something needing attention amber', () => {
+  it("colours something needing attention amber", () => {
     const { container } = render(<ConcernMark tone="attention" />);
 
-    expect(container.firstElementChild?.className).toContain('text-busy');
+    expect(container.firstElementChild?.className).toContain("text-busy");
   });
 
-  it('mutes something still being set up', () => {
+  it("mutes something still being set up", () => {
     const { container } = render(<ConcernMark tone="setup" />);
 
-    expect(container.firstElementChild?.className).toContain('text-muted');
+    expect(container.firstElementChild?.className).toContain("text-muted");
   });
 });

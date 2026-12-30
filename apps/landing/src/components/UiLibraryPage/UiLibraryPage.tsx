@@ -1,18 +1,18 @@
-import { useState } from 'react';
-import { Link } from '@tanstack/react-router';
-import { usePagePathname } from '@ValenceLanding/components/LandingShell/usePagePathname';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceUI/Button';
-import { Drawer } from '@ValenceUI/Drawer';
-import { revealTransition, revealVariants } from '@ValenceUI/animations/reveal';
-import { UiComponentView } from '@ValenceLanding/components/UiLibraryPage/components/UiComponentView/UiComponentView';
-import { LandingPageHero } from '@ValenceLanding/components/LandingPageHero/LandingPageHero';
-import { PageBody } from '@ValenceLanding/components/PageBody/PageBody';
-import { VALENCE_REPOSITORY_URL } from '@ValenceCore/project/VALENCE_REPOSITORY_URL';
-import { UiLibrarySidebar } from '@ValenceLanding/components/UiLibraryPage/components/UiLibrarySidebar/UiLibrarySidebar';
-import { UI_EXAMPLE_GROUPS } from '@ValenceLanding/components/UiLibraryPage/examples/UI_EXAMPLE_GROUPS';
-import { groupComponents } from '@ValenceLanding/components/UiLibraryPage/groupComponents';
-import catalogue from 'virtual:ui-catalogue';
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { usePagePathname } from "@ValenceLanding/components/LandingShell/usePagePathname";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceUI/Button";
+import { Drawer } from "@ValenceUI/Drawer";
+import { revealTransition, revealVariants } from "@ValenceUI/animations/reveal";
+import { UiComponentView } from "@ValenceLanding/components/UiLibraryPage/components/UiComponentView/UiComponentView";
+import { LandingPageHero } from "@ValenceLanding/components/LandingPageHero/LandingPageHero";
+import { PageBody } from "@ValenceLanding/components/PageBody/PageBody";
+import { VALENCE_REPOSITORY_URL } from "@ValenceCore/project/VALENCE_REPOSITORY_URL";
+import { UiLibrarySidebar } from "@ValenceLanding/components/UiLibraryPage/components/UiLibrarySidebar/UiLibrarySidebar";
+import { UI_EXAMPLE_GROUPS } from "@ValenceLanding/components/UiLibraryPage/examples/UI_EXAMPLE_GROUPS";
+import { groupComponents } from "@ValenceLanding/components/UiLibraryPage/groupComponents";
+import catalogue from "virtual:ui-catalogue";
 
 const UI_PATH = /^\/ui\/?(?<slug>[^/]*)/u;
 
@@ -27,9 +27,9 @@ const UI_PATH = /^\/ui\/?(?<slug>[^/]*)/u;
 const UiLibraryPage = () => {
   const pathname = usePagePathname();
   const prefersReducedMotion = useReducedMotionConfig();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [isListOpen, setIsListOpen] = useState(false);
-  const slug = (UI_PATH.exec(pathname)?.groups?.slug ?? '').toLowerCase();
+  const slug = (UI_PATH.exec(pathname)?.groups?.slug ?? "").toLowerCase();
   const doc = catalogue.find((one) => one.name.toLowerCase() === slug) ?? null;
   const everything = groupComponents(catalogue, UI_EXAMPLE_GROUPS);
   const shownCount = everything.reduce((sum, one) => sum + one.components.length, 0);
@@ -118,7 +118,7 @@ const UiLibraryPage = () => {
                 initial="hidden"
                 animate="shown"
                 exit="gone"
-                transition={revealTransition(prefersReducedMotion, 'bouncy')}
+                transition={revealTransition(prefersReducedMotion, "bouncy")}
               >
                 {doc === null ? (
                   <section aria-labelledby="ui-library-title" className="flex flex-col gap-8">
@@ -127,8 +127,8 @@ const UiLibraryPage = () => {
                         id="ui-library-title"
                         className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl"
                       >
-                        {slug === ''
-                          ? 'Start from a group'
+                        {slug === ""
+                          ? "Start from a group"
                           : `There is no component called ${slug}`}
                       </h2>
                       <p className="text-[0.9375rem] text-text-muted">
@@ -141,7 +141,7 @@ const UiLibraryPage = () => {
                           <Link
                             to="/ui/$component"
                             resetScroll={false}
-                            params={{ component: (each.components[0]?.name ?? '').toLowerCase() }}
+                            params={{ component: (each.components[0]?.name ?? "").toLowerCase() }}
                             className="flex h-full flex-col gap-3 rounded-xl bg-surface-raised p-5 transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[var(--surface-hover)]"
                           >
                             <span className="flex items-baseline justify-between gap-3">
@@ -154,8 +154,8 @@ const UiLibraryPage = () => {
                               {each.components
                                 .slice(0, 5)
                                 .map((one) => one.name)
-                                .join(', ')}
-                              {each.components.length > 5 ? ' and more' : ''}
+                                .join(", ")}
+                              {each.components.length > 5 ? " and more" : ""}
                             </span>
                           </Link>
                         </li>
@@ -163,7 +163,7 @@ const UiLibraryPage = () => {
                     </ul>
                   </section>
                 ) : (
-                  <UiComponentView doc={doc} group={group?.name ?? ''} examples={examples} />
+                  <UiComponentView doc={doc} group={group?.name ?? ""} examples={examples} />
                 )}
               </motion.div>
             </AnimatePresence>
@@ -174,6 +174,6 @@ const UiLibraryPage = () => {
   );
 };
 
-UiLibraryPage.displayName = 'UiLibraryPage';
+UiLibraryPage.displayName = "UiLibraryPage";
 
 export { UiLibraryPage };

@@ -1,7 +1,7 @@
 import type {
   MusicPreferences,
   MusicPreferencesChange,
-} from '@ValenceContracts/schemas/MusicPreferences';
+} from "@ValenceContracts/schemas/MusicPreferences";
 
 type MusicPreferenceStore = {
   read: (profileId: string) => Promise<MusicPreferences>;

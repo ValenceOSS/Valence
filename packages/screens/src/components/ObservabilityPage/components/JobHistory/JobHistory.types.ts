@@ -1,6 +1,6 @@
-import type { ObservabilitySearch } from '@ValenceClient/admin/ObservabilitySearchSchema';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import type { Job, JobDefinition } from '@ValenceClient/admin/fetchAdmin';
+import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import type { Job, JobDefinition } from "@ValenceClient/admin/fetchAdmin";
 
 type JobHistoryProps = {
   definitions: JobDefinition[];

@@ -1,22 +1,22 @@
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { DitherSparkline } from '@ValenceLabs/graphs/components/DitherSparkline/DitherSparkline';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import type { StatStripProps } from './StatStrip.types';
-import { t } from '@ValenceI18n/t';
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { DitherSparkline } from "@ValenceLabs/graphs/components/DitherSparkline/DitherSparkline";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import type { StatStripProps } from "./StatStrip.types";
+import { t } from "@ValenceI18n/t";
 
 const COLUMN_CLASSES: Record<number, string> = {
-  1: 'lg:grid-cols-1',
-  2: 'lg:grid-cols-2',
-  3: 'lg:grid-cols-3',
-  4: 'lg:grid-cols-4',
-  5: 'lg:grid-cols-4 2xl:grid-cols-5',
+  1: "lg:grid-cols-1",
+  2: "lg:grid-cols-2",
+  3: "lg:grid-cols-3",
+  4: "lg:grid-cols-4",
+  5: "lg:grid-cols-4 2xl:grid-cols-5",
 };
 
 const LAST_SPAN_CLASSES: Record<number, string> = {
-  1: 'col-span-2 lg:col-span-1',
-  3: 'col-span-2 lg:col-span-1',
-  5: 'col-span-2 lg:col-span-4 2xl:col-span-1',
+  1: "col-span-2 lg:col-span-1",
+  3: "col-span-2 lg:col-span-1",
+  5: "col-span-2 lg:col-span-4 2xl:col-span-1",
 };
 
 const WARNS_FROM = 0.75;
@@ -32,7 +32,7 @@ const ALARMS_FROM = 0.9;
  * @param stats - The figures to show, in the order they should read.
  */
 const StatStrip = ({ stats }: StatStripProps) => (
-  <div className={`grid grid-cols-2 gap-3 ${COLUMN_CLASSES[stats.length] ?? 'lg:grid-cols-4'}`}>
+  <div className={`grid grid-cols-2 gap-3 ${COLUMN_CLASSES[stats.length] ?? "lg:grid-cols-4"}`}>
     {stats.map((stat, index) => (
       <Card
         key={stat.label}
@@ -41,15 +41,15 @@ const StatStrip = ({ stats }: StatStripProps) => (
         padding="none"
         className={
           index === stats.length - 1
-            ? `min-w-0 ${LAST_SPAN_CLASSES[stats.length] ?? ''}`
-            : 'min-w-0'
+            ? `min-w-0 ${LAST_SPAN_CLASSES[stats.length] ?? ""}`
+            : "min-w-0"
         }
         {...(stat.info === undefined
           ? {}
           : {
               actions: (
                 <PanelCardInfo
-                  label={t('screens.adminArea.statStrip.aboutLabel', { label: stat.label })}
+                  label={t("screens.adminArea.statStrip.aboutLabel", { label: stat.label })}
                   detail={stat.info}
                   isList
                 />
@@ -80,17 +80,17 @@ const StatStrip = ({ stats }: StatStripProps) => (
                 thin
                 tone={
                   stat.fraction >= ALARMS_FROM
-                    ? 'error'
+                    ? "error"
                     : stat.fraction >= WARNS_FROM
-                      ? 'warning'
-                      : 'primary'
+                      ? "warning"
+                      : "primary"
                 }
                 className="mt-auto px-3 pt-3 pb-3"
               />
             )
           ) : (
             <DitherSparkline
-              label={t('screens.adminArea.statStrip.recentLabel', { label: stat.label })}
+              label={t("screens.adminArea.statStrip.recentLabel", { label: stat.label })}
               points={stat.trend}
               max={stat.trendMax}
               tone={stat.tone}
@@ -105,6 +105,6 @@ const StatStrip = ({ stats }: StatStripProps) => (
   </div>
 );
 
-StatStrip.displayName = 'StatStrip';
+StatStrip.displayName = "StatStrip";
 
 export { StatStrip };

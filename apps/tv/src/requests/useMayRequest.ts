@@ -1,5 +1,5 @@
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
 
 /**
  * Whether this viewer can ask for films and shows this Valence does not have yet: requests have to
@@ -12,7 +12,7 @@ const useMayRequest = (): boolean => {
   const kinds = useRequestableKinds();
   const { may } = useWhatIMayDo();
 
-  return may('requests.ask') && (kinds.has('film') || kinds.has('series'));
+  return may("requests.ask") && (kinds.has("film") || kinds.has("series"));
 };
 
 export { useMayRequest };

@@ -1,5 +1,5 @@
-import { formatCalendarDate } from './formatCalendarDate';
-import { t } from '@ValenceI18n/t';
+import { formatCalendarDate } from "./formatCalendarDate";
+import { t } from "@ValenceI18n/t";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -19,26 +19,26 @@ const describeAirDate = (airDate: string, today: string): string => {
   const now = Date.parse(`${today}T00:00:00Z`);
 
   if (Number.isNaN(aired) || Number.isNaN(now)) {
-    return '';
+    return "";
   }
 
   const days = Math.round((aired - now) / DAY_MS);
 
   if (days < 0) {
-    return t('core.describeAirDate.airedAirDate', { airDate: formatCalendarDate(airDate) });
+    return t("core.describeAirDate.airedAirDate", { airDate: formatCalendarDate(airDate) });
   }
 
   if (days === 0) {
-    return t('core.describeAirDate.airsToday');
+    return t("core.describeAirDate.airsToday");
   }
 
   if (days === 1) {
-    return t('core.describeAirDate.airsTomorrow');
+    return t("core.describeAirDate.airsTomorrow");
   }
 
   return days <= SAID_IN_DAYS_UNTIL
-    ? t('core.describeAirDate.airsInDaysDays', { days: days.toString() })
-    : t('core.describeAirDate.airsAirDate', { airDate: formatCalendarDate(airDate) });
+    ? t("core.describeAirDate.airsInDaysDays", { days: days.toString() })
+    : t("core.describeAirDate.airsAirDate", { airDate: formatCalendarDate(airDate) });
 };
 
 export { describeAirDate };

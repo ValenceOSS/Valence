@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'valence.sidebarCollapsed';
+const STORAGE_KEY = "valence.sidebarCollapsed";
 
 /**
  * Reads whether this viewer left the admin/account sidebar folded to icons. Held on the device
@@ -7,7 +7,7 @@ const STORAGE_KEY = 'valence.sidebarCollapsed';
  */
 const readSidebarCollapsed = (): boolean => {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'true';
+    return window.localStorage.getItem(STORAGE_KEY) === "true";
   } catch {
     return false;
   }
@@ -20,7 +20,7 @@ const readSidebarCollapsed = (): boolean => {
  */
 const saveSidebarCollapsed = (isCollapsed: boolean): void => {
   try {
-    window.localStorage.setItem(STORAGE_KEY, isCollapsed ? 'true' : 'false');
+    window.localStorage.setItem(STORAGE_KEY, isCollapsed ? "true" : "false");
   } catch {}
 };
 

@@ -1,4 +1,4 @@
-import type { AudiobookShelfKind } from '@ValenceContracts/schemas/AudiobookDiscovery';
+import type { AudiobookShelfKind } from "@ValenceContracts/schemas/AudiobookDiscovery";
 
 type AudiobookDiscoverRowsProps = {
   kinds?: readonly AudiobookShelfKind[];

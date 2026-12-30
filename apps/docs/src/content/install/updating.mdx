@@ -89,7 +89,7 @@ The reason to turn it off is to control the moment of change, for example to tak
 
 ```yaml
 environment:
-  MIGRATE_ON_START: 'false'
+  MIGRATE_ON_START: "false"
 ```
 
 With it off, the server starts, logs what is waiting and how to run it, and leaves the database alone. Take your copy, then run the migrations by hand inside the container:

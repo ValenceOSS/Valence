@@ -1,4 +1,4 @@
-import type { DeviceRequest } from '@ValenceClient/session/auth';
+import type { DeviceRequest } from "@ValenceClient/session/auth";
 
 /**
  * Whether the device asking to be signed in with a code is Kodi, through Valence's add-on, rather
@@ -6,6 +6,6 @@ import type { DeviceRequest } from '@ValenceClient/session/auth';
  *
  * @param asking - The device asking, where the server remembers it.
  */
-const isKodiAsking = (asking: DeviceRequest['asking']): boolean => asking?.identity?.app === 'kodi';
+const isKodiAsking = (asking: DeviceRequest["asking"]): boolean => asking?.identity?.app === "kodi";
 
 export { isKodiAsking };

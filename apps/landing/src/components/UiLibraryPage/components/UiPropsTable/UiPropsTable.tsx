@@ -1,14 +1,14 @@
-import { Badge } from '@ValenceUI/Badge';
-import { DataTable } from '@ValenceUI/DataTable';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import type { UiPropsTableProps } from './UiPropsTable.types';
+import { Badge } from "@ValenceUI/Badge";
+import { DataTable } from "@ValenceUI/DataTable";
+import type { DataTableColumn } from "@ValenceUI/DataTable.types";
+import type { UiPropsTableProps } from "./UiPropsTable.types";
 
-type DocumentedProp = UiPropsTableProps['doc']['props'][number];
+type DocumentedProp = UiPropsTableProps["doc"]["props"][number];
 
 const COLUMNS: DataTableColumn<DocumentedProp>[] = [
   {
-    id: 'name',
-    header: 'Prop',
+    id: "name",
+    header: "Prop",
     accessorFn: (prop) => prop.name,
     cell: ({ row }) => (
       <span className="flex min-w-36 flex-wrap items-center gap-2">
@@ -24,8 +24,8 @@ const COLUMNS: DataTableColumn<DocumentedProp>[] = [
     ),
   },
   {
-    id: 'type',
-    header: 'Type',
+    id: "type",
+    header: "Type",
     accessorFn: (prop) => prop.type,
     enableSorting: false,
     cell: ({ row }) =>
@@ -45,9 +45,9 @@ const COLUMNS: DataTableColumn<DocumentedProp>[] = [
       ),
   },
   {
-    id: 'default',
-    header: 'Default',
-    accessorFn: (prop) => prop.defaultValue ?? '',
+    id: "default",
+    header: "Default",
+    accessorFn: (prop) => prop.defaultValue ?? "",
     enableSorting: false,
     cell: ({ row }) =>
       row.original.defaultValue === null ? (
@@ -57,13 +57,13 @@ const COLUMNS: DataTableColumn<DocumentedProp>[] = [
       ),
   },
   {
-    id: 'description',
-    header: 'What it is for',
-    accessorFn: (prop) => prop.description ?? '',
+    id: "description",
+    header: "What it is for",
+    accessorFn: (prop) => prop.description ?? "",
     enableSorting: false,
     meta: { fills: true },
     cell: ({ row }) => (
-      <span className="block text-text-muted">{row.original.description ?? '—'}</span>
+      <span className="block text-text-muted">{row.original.description ?? "—"}</span>
     ),
   },
 ];
@@ -93,10 +93,10 @@ const UiPropsTable = ({ doc }: UiPropsTableProps) => (
 
     {doc.inherits.length === 0 ? null : (
       <p className="text-sm text-text-muted">
-        Also takes everything from{' '}
+        Also takes everything from{" "}
         {doc.inherits.map((inherited, at) => (
           <span key={inherited}>
-            {at === 0 ? '' : ', '}
+            {at === 0 ? "" : ", "}
             <code className="font-mono text-[0.8125rem] text-text">{inherited}</code>
           </span>
         ))}
@@ -106,6 +106,6 @@ const UiPropsTable = ({ doc }: UiPropsTableProps) => (
   </div>
 );
 
-UiPropsTable.displayName = 'UiPropsTable';
+UiPropsTable.displayName = "UiPropsTable";
 
 export { UiPropsTable };

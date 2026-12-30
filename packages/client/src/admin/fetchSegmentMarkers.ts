@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { SegmentMarkerListSchema } from '@ValenceContracts/schemas/SegmentMarker';
-import type { SegmentMarker } from '@ValenceContracts/schemas/SegmentMarker';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { SegmentMarkerListSchema } from "@ValenceContracts/schemas/SegmentMarker";
+import type { SegmentMarker } from "@ValenceContracts/schemas/SegmentMarker";
 
 /**
  * Reads, for each kind of stretch of a file, what detection found, where it found it, and what an

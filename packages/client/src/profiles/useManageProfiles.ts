@@ -1,10 +1,10 @@
-import { useCallback } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
+import { useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { changeProfiles } from "@ValenceClient/profiles/changeProfiles";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 
-type ProfilesChange = Omit<Parameters<typeof changeProfiles>[0], 'accountId'>;
+type ProfilesChange = Omit<Parameters<typeof changeProfiles>[0], "accountId">;
 
 /**
  * Makes a change to an account's profiles as its owner, reading them afresh once it is made.

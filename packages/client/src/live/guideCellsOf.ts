@@ -1,4 +1,4 @@
-import type { LiveProgramme } from '@ValenceContracts/schemas/LiveTv';
+import type { LiveProgramme } from "@ValenceContracts/schemas/LiveTv";
 
 type GuideCell = {
   startsAt: number;

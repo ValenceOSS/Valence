@@ -1,7 +1,7 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { Download, DownloadQuality, Holding } from '@ValenceContracts/schemas/Download';
-import type { TranscoderStreamedFile } from '@ValenceServer/transcoder/TranscoderClient';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { Download, DownloadQuality, Holding } from "@ValenceContracts/schemas/Download";
+import type { TranscoderStreamedFile } from "@ValenceServer/transcoder/TranscoderClient";
 
 type DownloadOption = {
   quality: DownloadQuality;

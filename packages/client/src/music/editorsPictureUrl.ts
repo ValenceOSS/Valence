@@ -1,7 +1,7 @@
-import { catalogueArtistPictureUrl } from '@ValenceClient/music/catalogueArtistPictureUrl';
-import { chartCoverUrl } from '@ValenceClient/music/chartCoverUrl';
-import { cityCoverUrl } from '@ValenceClient/music/cityCoverUrl';
-import type { EditorsPlaylist } from '@ValenceContracts/schemas/MusicEditors';
+import { catalogueArtistPictureUrl } from "@ValenceClient/music/catalogueArtistPictureUrl";
+import { chartCoverUrl } from "@ValenceClient/music/chartCoverUrl";
+import { cityCoverUrl } from "@ValenceClient/music/cityCoverUrl";
+import type { EditorsPlaylist } from "@ValenceContracts/schemas/MusicEditors";
 
 /**
  * The picture Valence draws an editors' playlist on: a city's photograph, a country's flag, or the

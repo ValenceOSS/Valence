@@ -1,11 +1,11 @@
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { RequestCard } from '@ValenceTv/components/RequestCard/RequestCard';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { ACCOUNT_LAYOUT } from '@ValenceTv/screens/Account/ACCOUNT_LAYOUT';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { RequestShelfProps } from './RequestShelf.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { RequestCard } from "@ValenceTv/components/RequestCard/RequestCard";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { ACCOUNT_LAYOUT } from "@ValenceTv/screens/Account/ACCOUNT_LAYOUT";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { RequestShelfProps } from "./RequestShelf.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * One part of the requests list, by what its requests need next, as a shelf of posters under its
@@ -41,7 +41,7 @@ const RequestShelf = ({ name, requests, goingOf, onFocus, onOpen }: RequestShelf
   </View>
 );
 
-RequestShelf.displayName = 'RequestShelf';
+RequestShelf.displayName = "RequestShelf";
 
 const styles = StyleSheet.create({
   shelf: { gap: tokens.space.xs },
@@ -50,9 +50,9 @@ const styles = StyleSheet.create({
     color: tokens.colours.text,
     fontSize: tokens.type.body,
     lineHeight: lineFor(tokens.type.body),
-    fontWeight: '600',
+    fontWeight: "600",
   },
-  row: { overflow: 'hidden', marginHorizontal: -ACCOUNT_LAYOUT.room },
+  row: { overflow: "hidden", marginHorizontal: -ACCOUNT_LAYOUT.room },
   inside: {
     gap: tokens.space.md,
     paddingHorizontal: ACCOUNT_LAYOUT.room,

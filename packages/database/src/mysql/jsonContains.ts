@@ -1,5 +1,5 @@
-import { sql } from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
+import { sql } from "drizzle-orm";
+import type { Column, SQL } from "drizzle-orm";
 
 /**
  * Tells whether a JSON column holds a value — an element of an array, or the keys and values of an

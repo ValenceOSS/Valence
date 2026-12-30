@@ -1,8 +1,8 @@
-import { StyleSheet, View } from 'react-native';
-import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
-import { howWideACell } from '@ValenceMobile/components/APosterGrid/howWideACell';
-import type { AudioTile } from './AudioTile';
-import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
+import { StyleSheet, View } from "react-native";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import { howWideACell } from "@ValenceMobile/components/APosterGrid/howWideACell";
+import type { AudioTile } from "./AudioTile";
+import type { ScreenRows } from "@ValenceMobile/components/Screen/Screen.types";
 
 const AT_LEAST_ACROSS = 2;
 
@@ -11,7 +11,7 @@ const TILE_AT_MOST = 180;
 const GAP = 12;
 
 const styles = StyleSheet.create({
-  row: { columnGap: GAP, flexDirection: 'row', paddingBottom: 16 },
+  row: { columnGap: GAP, flexDirection: "row", paddingBottom: 16 },
 });
 
 /**
@@ -34,7 +34,7 @@ const tileRowsOf = (tiles: readonly AudioTile[], width: number): ScreenRows => {
       tiles
         .slice(at * across, at * across + across)
         .map((tile) => tile.key)
-        .join('|'),
+        .join("|"),
     draw: (at) => (
       <View style={styles.row}>
         {tiles.slice(at * across, at * across + across).map((tile) => (

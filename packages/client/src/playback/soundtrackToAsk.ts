@@ -1,9 +1,9 @@
-import { aboutQueries } from '@ValenceClient/query/aboutQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { NOTHING_ASKED } from '@ValenceClient/playback/NOTHING_ASKED';
-import { soundtrackAsked } from '@ValenceClient/playback/soundtrackAsked';
-import type { SoundtrackAsked } from '@ValenceClient/playback/soundtrackAsked';
-import type { QueryClient } from '@tanstack/react-query';
+import { aboutQueries } from "@ValenceClient/query/aboutQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { NOTHING_ASKED } from "@ValenceClient/playback/NOTHING_ASKED";
+import { soundtrackAsked } from "@ValenceClient/playback/soundtrackAsked";
+import type { SoundtrackAsked } from "@ValenceClient/playback/soundtrackAsked";
+import type { QueryClient } from "@tanstack/react-query";
 
 /**
  * Works out what to ask the server for so a title starts in the soundtrack language this device
@@ -28,7 +28,7 @@ const soundtrackToAsk = async (
     cache.ensureQueryData(libraryQueries.detail(mediaId)).catch(() => null),
     cache
       .ensureQueryData(aboutQueries.server())
-      .then((about) => about.features.includes('playback.audioLanguage'))
+      .then((about) => about.features.includes("playback.audioLanguage"))
       .catch(() => false),
   ]);
 

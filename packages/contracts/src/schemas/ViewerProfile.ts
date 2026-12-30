@@ -1,32 +1,32 @@
-import { ProfileLookSchema } from './ProfileLook';
-import { WayInMessageSchema } from './WayInMessage';
-import { z } from 'zod';
-import { LetterFontSchema, PLUS_JAKARTA_SANS_AS_STORED } from './LetterFont';
-import { SketchSceneSchema } from './SketchScene';
-import { HowOftenToAskSchema, StillWatchingSchema } from './StillWatching';
-import { DEFAULT_DISCORD_PRESENCE, DiscordPresenceSchema } from './DiscordPresence';
-import { MOST_FRAME_ZOOM } from '@ValenceContracts/constants/MOST_FRAME_ZOOM';
-import { SpokenLanguageSchema } from './SpokenLanguage';
+import { ProfileLookSchema } from "./ProfileLook";
+import { WayInMessageSchema } from "./WayInMessage";
+import { z } from "zod";
+import { LetterFontSchema, PLUS_JAKARTA_SANS_AS_STORED } from "./LetterFont";
+import { SketchSceneSchema } from "./SketchScene";
+import { HowOftenToAskSchema, StillWatchingSchema } from "./StillWatching";
+import { DEFAULT_DISCORD_PRESENCE, DiscordPresenceSchema } from "./DiscordPresence";
+import { MOST_FRAME_ZOOM } from "@ValenceContracts/constants/MOST_FRAME_ZOOM";
+import { SpokenLanguageSchema } from "./SpokenLanguage";
 
 const PROFILE_COLOURS = [
-  '#e8503a',
-  '#e8a33a',
-  '#3ac47d',
-  '#3a8ee8',
-  '#8b5ce8',
-  '#e83a90',
-  '#f2c94c',
-  '#9ccc3a',
-  '#2ec4b6',
-  '#3ac2e8',
-  '#4a5ce8',
-  '#c45ce8',
-  '#ff8fa3',
-  '#b5835a',
-  '#8a94a6',
-  '#3b4252',
-  '#e6e1d8',
-  '#111418',
+  "#e8503a",
+  "#e8a33a",
+  "#3ac47d",
+  "#3a8ee8",
+  "#8b5ce8",
+  "#e83a90",
+  "#f2c94c",
+  "#9ccc3a",
+  "#2ec4b6",
+  "#3ac2e8",
+  "#4a5ce8",
+  "#c45ce8",
+  "#ff8fa3",
+  "#b5835a",
+  "#8a94a6",
+  "#3b4252",
+  "#e6e1d8",
+  "#111418",
 ] as const;
 
 const ProfileColourSchema = z
@@ -37,30 +37,30 @@ const ProfileColourSchema = z
 const NAME_MAX = 24;
 
 const AVATAR_STYLES = [
-  'adventurer',
-  'lorelei',
-  'notionists',
-  'bottts',
-  'funEmoji',
-  'thumbs',
+  "adventurer",
+  "lorelei",
+  "notionists",
+  "bottts",
+  "funEmoji",
+  "thumbs",
 ] as const;
 
 const AvatarStyleSchema = z.enum(AVATAR_STYLES);
 
 const PHOTO_FILTERS = [
-  'original',
-  'greyscale',
-  'noir',
-  'warm',
-  'cool',
-  'vivid',
-  'faded',
-  'retro',
-  'sunset',
-  'neon',
-  'blueprint',
-  'psychedelic',
-  'inverted',
+  "original",
+  "greyscale",
+  "noir",
+  "warm",
+  "cool",
+  "vivid",
+  "faded",
+  "retro",
+  "sunset",
+  "neon",
+  "blueprint",
+  "psychedelic",
+  "inverted",
 ] as const;
 
 const PhotoFilterSchema = z.enum(PHOTO_FILTERS);
@@ -71,32 +71,32 @@ const PhotoFrameSchema = z.object({
   y: z.number().min(-1).max(1),
 });
 
-const AvatarSchema = z.discriminatedUnion('kind', [
+const AvatarSchema = z.discriminatedUnion("kind", [
   z.object({
-    kind: z.literal('initial'),
+    kind: z.literal("initial"),
     font: LetterFontSchema.default(PLUS_JAKARTA_SANS_AS_STORED),
     colourTo: ProfileColourSchema.exactOptional(),
   }),
   z.object({
-    kind: z.literal('drawn'),
+    kind: z.literal("drawn"),
     style: AvatarStyleSchema,
     seed: z.string().min(1).max(64),
     isOnColour: z.boolean().exactOptional(),
   }),
   z.object({
-    kind: z.literal('photo'),
+    kind: z.literal("photo"),
     isVideo: z.boolean().default(false),
     frame: PhotoFrameSchema.nullable().default(null),
     hasFramedPicture: z.boolean().default(false),
     filter: PhotoFilterSchema.exactOptional(),
   }),
   z.object({
-    kind: z.literal('orb'),
+    kind: z.literal("orb"),
     orb: z.string().min(1).max(32),
     params: z.record(z.string().max(32), z.number().finite()),
     colours: z.record(z.string().max(32), z.string().regex(/^#[0-9a-f]{6}$/iu)),
   }),
-  z.object({ kind: z.literal('sketch'), scene: SketchSceneSchema }),
+  z.object({ kind: z.literal("sketch"), scene: SketchSceneSchema }),
 ]);
 
 const ViewerProfileSchema = z.object({
@@ -159,7 +159,7 @@ const WayInSchema = ViewerProfileListSchema.extend({
  * @param name - The profile's name as somebody typed it.
  * @returns A single character to draw in the circle.
  */
-const profileInitial = (name: string): string => (name.trim()[0] ?? '?').toUpperCase();
+const profileInitial = (name: string): string => (name.trim()[0] ?? "?").toUpperCase();
 
 /**
  * Builds the address a profile's picture is served from, carrying the profile's own last-updated

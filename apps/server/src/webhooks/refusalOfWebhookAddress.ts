@@ -1,5 +1,5 @@
-import { isWebhookAddressAllowed } from './isWebhookAddressAllowed';
-import type { StringKey } from '@ValenceI18n/StringKey';
+import { isWebhookAddressAllowed } from "./isWebhookAddressAllowed";
+import type { StringKey } from "@ValenceI18n/StringKey";
 
 /**
  * Why a webhook may not be sent to a set of addresses: the local network where only the switch
@@ -18,8 +18,8 @@ const refusalOfWebhookAddress = (
   }
 
   return addresses.some((address) => isWebhookAddressAllowed(address, true))
-    ? 'error.webhook.valenceWillNotSendToTheLocalNetwork'
-    : 'error.common.valenceWillNotSendDeliveriesTo';
+    ? "error.webhook.valenceWillNotSendToTheLocalNetwork"
+    : "error.common.valenceWillNotSendDeliveriesTo";
 };
 
 export { refusalOfWebhookAddress };

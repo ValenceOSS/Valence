@@ -1,11 +1,11 @@
-import { clipText } from './clipText';
-import { discordMarkup } from './discordMarkup';
-import { noticeBodyOf } from './noticeBodyOf';
-import { webhookNoticeFor } from './webhookNoticeFor';
-import type { WebhookTone } from './webhookNoticeFor';
-import type { WebhookPayload } from '@ValenceContracts/schemas/Webhook';
-import { VALENCE_BRAND } from './VALENCE_BRAND';
-import type { WebhookBrand } from './WebhookBrand';
+import { clipText } from "./clipText";
+import { discordMarkup } from "./discordMarkup";
+import { noticeBodyOf } from "./noticeBodyOf";
+import { webhookNoticeFor } from "./webhookNoticeFor";
+import type { WebhookTone } from "./webhookNoticeFor";
+import type { WebhookPayload } from "@ValenceContracts/schemas/Webhook";
+import { VALENCE_BRAND } from "./VALENCE_BRAND";
+import type { WebhookBrand } from "./WebhookBrand";
 
 const COLOURS: Record<WebhookTone, number> = {
   failure: 0xe8503a,
@@ -15,7 +15,7 @@ const COLOURS: Record<WebhookTone, number> = {
   quiet: 0x8b5ce8,
 };
 
-const EVERYDAY: ReadonlySet<WebhookTone> = new Set(['viewing', 'quiet']);
+const EVERYDAY: ReadonlySet<WebhookTone> = new Set(["viewing", "quiet"]);
 
 const TITLE_LIMIT = 256;
 
@@ -60,7 +60,7 @@ const discordEmbedFor = (
 
   return {
     title,
-    ...(description === '' ? {} : { description }),
+    ...(description === "" ? {} : { description }),
     color: brand.accent !== null && EVERYDAY.has(notice.tone) ? brand.accent : COLOURS[notice.tone],
     author: brand.iconUrl === null ? { name: author } : { name: author, icon_url: brand.iconUrl },
     timestamp: payload.occurredAt,

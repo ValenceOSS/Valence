@@ -1,4 +1,4 @@
-import type { PluginTrust } from '@ValenceContracts/schemas/Plugin';
+import type { PluginTrust } from "@ValenceContracts/schemas/Plugin";
 
 type TrustBadgeProps = {
   trust: PluginTrust;

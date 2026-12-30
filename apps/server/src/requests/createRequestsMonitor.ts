@@ -1,15 +1,15 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { createReachabilityWatch } from '@ValenceServer/events/createReachabilityWatch';
-import { NO_WORK } from '@ValenceContracts/schemas/Requests';
-import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
-import type { RequestsOverview, RequestsVpn } from '@ValenceContracts/schemas/Requests';
-import type { RequestsClient } from '@ValenceServer/requests/createRequestsClient';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { createReachabilityWatch } from "@ValenceServer/events/createReachabilityWatch";
+import { NO_WORK } from "@ValenceContracts/schemas/Requests";
+import type { ProblemCode } from "@ValenceContracts/schemas/ProblemCode";
+import type { RequestsOverview, RequestsVpn } from "@ValenceContracts/schemas/Requests";
+import type { RequestsClient } from "@ValenceServer/requests/createRequestsClient";
 
 type CreateRequestsMonitorOptions = {
   address: string;
-  client: Pick<RequestsClient, 'readStatus'>;
+  client: Pick<RequestsClient, "readStatus">;
   now?: () => Date;
   onLost: (reason: Message, problemCode: ProblemCode) => void;
   onRegained: () => void;
@@ -69,8 +69,8 @@ const createRequestsMonitor = ({
     work: NO_WORK,
   };
   let silence: { reason: Message; problemCode: ProblemCode } = {
-    reason: verbatimMessage(''),
-    problemCode: 'RequestsUnreachable',
+    reason: verbatimMessage(""),
+    problemCode: "RequestsUnreachable",
   };
   let lastVpn: RequestsVpn | null = null;
 
@@ -84,8 +84,8 @@ const createRequestsMonitor = ({
   const vpn = createReachabilityWatch({
     onLost: () => {
       onVpnDown(
-        lastVpn?.problem ?? toMessage('server.requests.requestsMonitor.theTunnelIsDown'),
-        lastVpn?.problemCode ?? 'VpnDown',
+        lastVpn?.problem ?? toMessage("server.requests.requestsMonitor.theTunnelIsDown"),
+        lastVpn?.problemCode ?? "VpnDown",
       );
     },
     onRegained: () => {
@@ -101,7 +101,7 @@ const createRequestsMonitor = ({
       const checkedAt = now().toISOString();
       const wasAnswering = latest.isReachable;
 
-      if (reading.kind === 'silent') {
+      if (reading.kind === "silent") {
         silence = { reason: reading.reason, problemCode: reading.problemCode };
         latest = {
           address,

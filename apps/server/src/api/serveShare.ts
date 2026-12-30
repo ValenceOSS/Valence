@@ -1,4 +1,4 @@
-import type { Subject } from '@ValenceServer/visibility/subjectOfRequest';
+import type { Subject } from "@ValenceServer/visibility/subjectOfRequest";
 import {
   createShareRoute,
   listSharesRoute,
@@ -6,17 +6,17 @@ import {
   revokeShareRoute,
   revokeAnybodysShareRoute,
   openShareRoute,
-} from '@ValenceServer/routes/ShareRoute';
-import { SHARE_COOKIE } from '@ValenceServer/sharing/createShareGate';
-import { howShareEnded, isShareLive, whyShareEnded } from '@ValenceContracts/schemas/Share';
-import { rememberGuestFor } from '@ValenceServer/sharing/rememberGuestFor';
-import { getCookie, setCookie } from 'hono/cookie';
-import { randomUUID } from 'node:crypto';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
-import { t } from '@ValenceI18n/t';
-import { createShareCreatorCheck } from '@ValenceServer/sharing/createShareCreatorCheck';
+} from "@ValenceServer/routes/ShareRoute";
+import { SHARE_COOKIE } from "@ValenceServer/sharing/createShareGate";
+import { howShareEnded, isShareLive, whyShareEnded } from "@ValenceContracts/schemas/Share";
+import { rememberGuestFor } from "@ValenceServer/sharing/rememberGuestFor";
+import { getCookie, setCookie } from "hono/cookie";
+import { randomUUID } from "node:crypto";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
+import { t } from "@ValenceI18n/t";
+import { createShareCreatorCheck } from "@ValenceServer/sharing/createShareCreatorCheck";
 
 /**
  * Registers the share endpoints.
@@ -77,50 +77,50 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null || shares === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    if (!(await requires(context.req.raw.headers, 'sharing.link'))) {
-      return context.json(refuse('error.share.thisAccountMayNotShare'), 403);
+    if (!(await requires(context.req.raw.headers, "sharing.link"))) {
+      return context.json(refuse("error.share.thisAccountMayNotShare"), 403);
     }
 
-    const asked = context.req.valid('json');
+    const asked = context.req.valid("json");
 
-    if (asked.kind === 'book') {
+    if (asked.kind === "book") {
       const made =
         asked.bookId === undefined || !(await bookInReach(context.req.raw.headers, asked.bookId))
           ? null
           : await shares.create(account.id, asked, await profileIdOf(context.req.raw.headers));
 
       if (made === null) {
-        return context.json(refuse('error.share.thereIsNothingHereToShare'), 404);
+        return context.json(refuse("error.share.thereIsNothingHereToShare"), 404);
       }
 
-      await recordAudit(context, 'share.created', made.title);
+      await recordAudit(context, "share.created", made.title);
 
       return context.json(made, 201);
     }
 
-    const subjectId = asked.kind === 'item' ? asked.mediaId : asked.seriesId;
+    const subjectId = asked.kind === "item" ? asked.mediaId : asked.seriesId;
 
     const wanted: Subject =
       subjectId === undefined
-        ? { kind: 'none' }
-        : asked.kind === 'item'
-          ? { kind: 'item', mediaId: subjectId }
-          : { kind: 'series', seriesId: subjectId };
+        ? { kind: "none" }
+        : asked.kind === "item"
+          ? { kind: "item", mediaId: subjectId }
+          : { kind: "series", seriesId: subjectId };
 
     if (await isOutOfReach(await viewerOf(context.req.raw.headers), wanted)) {
-      return context.json(refuse('error.share.thereIsNothingHereToShare'), 404);
+      return context.json(refuse("error.share.thereIsNothingHereToShare"), 404);
     }
 
     const made = await shares.create(account.id, asked, await profileIdOf(context.req.raw.headers));
 
     if (made === null) {
-      return context.json(refuse('error.share.thereIsNothingHereToShare'), 404);
+      return context.json(refuse("error.share.thereIsNothingHereToShare"), 404);
     }
 
-    await recordAudit(context, 'share.created', made.title);
+    await recordAudit(context, "share.created", made.title);
 
     return context.json(made, 201);
   });
@@ -129,7 +129,7 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null || shares === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     return context.json(
@@ -142,11 +142,11 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null || shares === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    if (!(await requires(context.req.raw.headers, 'sharing.manage'))) {
-      return context.json(refuse('error.share.thisAccountMayNotLookAt'), 403);
+    if (!(await requires(context.req.raw.headers, "sharing.manage"))) {
+      return context.json(refuse("error.share.thisAccountMayNotLookAt"), 403);
     }
 
     return context.json({ shares: await shares.listEverybody() }, 200);
@@ -156,20 +156,20 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null || shares === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    if (!(await requires(context.req.raw.headers, 'sharing.manage'))) {
-      return context.json(refuse('error.share.thisAccountMayNotWithdrawSomebody'), 403);
+    if (!(await requires(context.req.raw.headers, "sharing.manage"))) {
+      return context.json(refuse("error.share.thisAccountMayNotWithdrawSomebody"), 403);
     }
 
-    const withdrawn = await shares.revokeAnybody(context.req.valid('param').shareId);
+    const withdrawn = await shares.revokeAnybody(context.req.valid("param").shareId);
 
     if (withdrawn === null) {
-      return context.json(refuse('error.share.noSuchLink'), 404);
+      return context.json(refuse("error.share.noSuchLink"), 404);
     }
 
-    await recordAudit(context, 'share.withdrawn', withdrawn.title);
+    await recordAudit(context, "share.withdrawn", withdrawn.title);
 
     if (withdrawn.createdBy !== account.id) {
       await sayALinkWasWithdrawn?.({
@@ -187,17 +187,17 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null || shares === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     const withdrawn = await shares.revoke(
       account.id,
-      context.req.valid('param').shareId,
+      context.req.valid("param").shareId,
       await onlyTheirOwn(context.req.raw.headers),
     );
 
     if (!withdrawn) {
-      return context.json(refuse('error.share.noSuchLink'), 404);
+      return context.json(refuse("error.share.noSuchLink"), 404);
     }
 
     return context.body(null, 204);
@@ -205,14 +205,14 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
 
   app.openapi(openShareRoute, async (context) => {
     if (shares === undefined) {
-      return context.json(refuse('error.common.thisLinkDoesNotWork'), 404);
+      return context.json(refuse("error.common.thisLinkDoesNotWork"), 404);
     }
 
-    const { token } = context.req.valid('param');
+    const { token } = context.req.valid("param");
     const found = await shares.resolve(token);
 
     if (found === null) {
-      return context.json(refuse('error.common.thisLinkDoesNotWork'), 404);
+      return context.json(refuse("error.common.thisLinkDoesNotWork"), 404);
     }
 
     const held = getCookie(context, SHARE_JOINER);
@@ -229,8 +229,8 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
     if (!isShareLive(standing, new Date())) {
       return context.json(
         {
-          error: whyShareEnded(standing, new Date()) ?? t('common.thisLinkNoLongerWorks'),
-          ended: howShareEnded(standing, new Date()) ?? 'withdrawn',
+          error: whyShareEnded(standing, new Date()) ?? t("common.thisLinkNoLongerWorks"),
+          ended: howShareEnded(standing, new Date()) ?? "withdrawn",
         },
         410,
       );
@@ -238,7 +238,7 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
 
     if (!(await creator.stillShares(found.createdBy))) {
       return context.json(
-        { error: t('common.thisLinkNoLongerWorks'), ended: 'withdrawn' as const },
+        { error: t("common.thisLinkNoLongerWorks"), ended: "withdrawn" as const },
         410,
       );
     }
@@ -250,8 +250,8 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
             whyShareEnded(
               { ...standing, views: found.viewCap ?? found.views, isReturning: false },
               new Date(),
-            ) ?? t('common.thisLinkNoLongerWorks'),
-          ended: 'spent' as const,
+            ) ?? t("common.thisLinkNoLongerWorks"),
+          ended: "spent" as const,
         },
         410,
       );
@@ -259,9 +259,9 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
 
     const keptFor = rememberGuestFor(found.expiresAt, new Date(), GUEST_REMEMBERED_FOR_SECONDS);
     const kept = {
-      path: '/',
+      path: "/",
       httpOnly: true,
-      sameSite: 'Lax',
+      sameSite: "Lax",
       secure: (await settings.read()).cookieSecure,
       maxAge: keptFor,
     } as const;
@@ -269,7 +269,7 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
     setCookie(context, SHARE_JOINER, joiner, kept);
     setCookie(context, SHARE_COOKIE, token, kept);
 
-    if (found.kind === 'book') {
+    if (found.kind === "book") {
       const shared =
         books === undefined ||
         found.bookId === null ||
@@ -284,7 +284,7 @@ const serveShare = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const items = await library.itemsForShare({
-      kind: found.kind === 'series' ? 'series' : 'item',
+      kind: found.kind === "series" ? "series" : "item",
       mediaId: found.mediaId,
       seriesId: found.seriesId,
     });

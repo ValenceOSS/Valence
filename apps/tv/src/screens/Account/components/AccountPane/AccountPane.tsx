@@ -1,16 +1,16 @@
-import { useContext, useEffect } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { EdgeFade } from '@ValenceTv/components/EdgeFade/EdgeFade';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { ClosesOnMenu } from '@ValenceTv/screens/Account/components/ClosesOnMenu/ClosesOnMenu';
-import { ACCOUNT_LAYOUT } from '@ValenceTv/screens/Account/ACCOUNT_LAYOUT';
-import { CoversTheBar } from '@ValenceTv/screens/Account/CoversTheBar';
-import { HoldsThePane } from '@ValenceTv/screens/Account/HoldsThePane';
-import { ShowsThePane } from '@ValenceTv/screens/Account/ShowsThePane';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
-import type { AccountPaneProps } from './AccountPane.types';
+import { useContext, useEffect } from "react";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { EdgeFade } from "@ValenceTv/components/EdgeFade/EdgeFade";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { ClosesOnMenu } from "@ValenceTv/screens/Account/components/ClosesOnMenu/ClosesOnMenu";
+import { ACCOUNT_LAYOUT } from "@ValenceTv/screens/Account/ACCOUNT_LAYOUT";
+import { CoversTheBar } from "@ValenceTv/screens/Account/CoversTheBar";
+import { HoldsThePane } from "@ValenceTv/screens/Account/HoldsThePane";
+import { ShowsThePane } from "@ValenceTv/screens/Account/ShowsThePane";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
+import type { AccountPaneProps } from "./AccountPane.types";
 
 /**
  * Where one page of somebody's account is drawn, to the right of the list of pages: its name, and
@@ -68,11 +68,11 @@ const AccountPane = ({ title, children, list = null, onCloseList }: AccountPaneP
   );
 };
 
-AccountPane.displayName = 'AccountPane';
+AccountPane.displayName = "AccountPane";
 
 const styles = StyleSheet.create({
   pane: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     bottom: 0,
     left: ACCOUNT_LAYOUT.paneLeft - ACCOUNT_LAYOUT.room,
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
     color: tokens.colours.text,
     fontSize: tokens.type.title,
     lineHeight: lineFor(tokens.type.title),
-    fontWeight: '700',
+    fontWeight: "700",
     marginBottom: tokens.space.sm,
   },
 });

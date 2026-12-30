@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import type { SharedValue } from 'react-native-reanimated';
-import type { AKeeping } from '@ValenceMobile/components/APageStack/APageStack.types';
+import type { ReactNode } from "react";
+import type { SharedValue } from "react-native-reanimated";
+import type { AKeeping } from "@ValenceMobile/components/APageStack/APageStack.types";
 
 type AStackLayerProps = {
   place: SharedValue<number>;

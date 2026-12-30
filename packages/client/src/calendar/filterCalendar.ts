@@ -1,11 +1,11 @@
-import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
+import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 type CalendarFilter = {
-  kinds: 'all' | 'films' | 'shows';
-  from: 'all' | 'library' | 'requests';
+  kinds: "all" | "films" | "shows";
+  from: "all" | "library" | "requests";
 };
 
-const EVERYTHING: CalendarFilter = { kinds: 'all', from: 'all' };
+const EVERYTHING: CalendarFilter = { kinds: "all", from: "all" };
 
 /**
  * Keeps the entries a viewer has chosen to see: films or shows, and what is already in a library or
@@ -24,11 +24,11 @@ const filterCalendar = (
 ): CalendarEntry[] =>
   entries.filter(
     (entry) =>
-      (filter.kinds === 'all' || (filter.kinds === 'films') === (entry.episode === null)) &&
-      (filter.from === 'all' ||
-        (filter.from === 'library'
-          ? entry.source === 'library'
-          : entry.source === 'request' || entry.requestedBy !== null)),
+      (filter.kinds === "all" || (filter.kinds === "films") === (entry.episode === null)) &&
+      (filter.from === "all" ||
+        (filter.from === "library"
+          ? entry.source === "library"
+          : entry.source === "request" || entry.requestedBy !== null)),
   );
 
 export type { CalendarFilter };

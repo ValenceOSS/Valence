@@ -1,6 +1,6 @@
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { t } from '@ValenceI18n/t';
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Where an episode falls in its programme, as a card says it beneath the programme's name.
@@ -10,12 +10,12 @@ import { t } from '@ValenceI18n/t';
  */
 const whereItFalls = (media: MediaSummary): string => {
   const numbers =
-    typeof media.seasonNumber === 'number' && typeof media.episodeNumber === 'number'
-      ? t('client.library.whereItFalls.sSeasonNumberEEpisodeNumber', {
+    typeof media.seasonNumber === "number" && typeof media.episodeNumber === "number"
+      ? t("client.library.whereItFalls.sSeasonNumberEEpisodeNumber", {
           seasonNumber: media.seasonNumber.toString(),
           episodeNumber: describeEpisodeNumbers(media.episodeNumber, media.episodeNumberEnd),
         })
-      : '';
+      : "";
 
   return `${numbers}${media.title}`;
 };

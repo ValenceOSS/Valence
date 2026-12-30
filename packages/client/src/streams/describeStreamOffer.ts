@@ -1,22 +1,22 @@
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import type { StreamOffer } from '@ValenceContracts/schemas/StreamOffer';
-import { t } from '@ValenceI18n/t';
-import { describeAudioCodec } from '@ValenceClient/library/describeAudioCodec';
-import { describeRange } from '@ValenceClient/library/describeRange';
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import type { StreamOffer } from "@ValenceContracts/schemas/StreamOffer";
+import { t } from "@ValenceI18n/t";
+import { describeAudioCodec } from "@ValenceClient/library/describeAudioCodec";
+import { describeRange } from "@ValenceClient/library/describeRange";
 
-const RANGES: Readonly<Record<StreamOffer['hdr'][number], string>> = {
-  dolbyVision: 'DolbyVision',
-  hdr10plus: 'HDR10Plus',
-  hdr10: 'HDR10',
-  hlg: 'HLG',
+const RANGES: Readonly<Record<StreamOffer["hdr"][number], string>> = {
+  dolbyVision: "DolbyVision",
+  hdr10plus: "HDR10Plus",
+  hdr10: "HDR10",
+  hlg: "HLG",
 };
 
-const SOUNDS: Readonly<Partial<Record<StreamOffer['audio'][number], string>>> = {
-  atmos: 'atmos',
-  truehd: 'truehd',
-  eac3: 'eac3',
-  ac3: 'ac3',
+const SOUNDS: Readonly<Partial<Record<StreamOffer["audio"][number], string>>> = {
+  atmos: "atmos",
+  truehd: "truehd",
+  eac3: "eac3",
+  ac3: "ac3",
 };
 
 /**
@@ -39,12 +39,12 @@ const describeStreamOffer = (offer: StreamOffer): { summary: string; detail: str
       sound === undefined ? null : describeAudioCodec(SOUNDS[sound] ?? sound),
       offer.sizeBytes === null ? null : formatBytes(offer.sizeBytes),
       offer.isReady
-        ? t('client.streams.describeStreamOffer.instant')
-        : t('client.streams.describeStreamOffer.downloadsFirst'),
+        ? t("client.streams.describeStreamOffer.instant")
+        : t("client.streams.describeStreamOffer.downloadsFirst"),
     ]
       .filter((part) => part !== null)
-      .join(' · '),
-    detail: t('client.streams.describeStreamOffer.sourceAndFile', {
+      .join(" · "),
+    detail: t("client.streams.describeStreamOffer.sourceAndFile", {
       source: offer.sourceName,
       file: offer.fileName ?? offer.name,
     }),

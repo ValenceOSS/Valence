@@ -1,4 +1,4 @@
-import type { BookAbout } from '@ValenceContracts/schemas/BookAbout';
+import type { BookAbout } from "@ValenceContracts/schemas/BookAbout";
 
 type BookAboutSectionsProps = {
   known: BookAbout;

@@ -1,5 +1,5 @@
-import { SHOWCASE_FILMS } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_FILMS';
-import { SHOWCASE_STORIES } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_STORIES';
+import { SHOWCASE_FILMS } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_FILMS";
+import { SHOWCASE_STORIES } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_STORIES";
 
 /**
  * Everything the landing's still server says about one of its films, as the app asks for a title.
@@ -18,14 +18,14 @@ const showcaseDetailOf = (mediaId: string): object | null => {
 
   return {
     ...film,
-    container: 'mkv',
+    container: "mkv",
     videoBitDepth: 10,
     canCopySegments: true,
     bitrateKbps: 24000,
     videoLevel: 153,
     videoRefFrames: 4,
-    videoCodecTag: 'hvc1',
-    videoPixelAspect: '1:1',
+    videoCodecTag: "hvc1",
+    videoPixelAspect: "1:1",
     audioStreams: [],
     subtitleStreams: [],
     metadata: {

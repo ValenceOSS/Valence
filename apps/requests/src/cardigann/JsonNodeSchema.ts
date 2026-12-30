@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import type { JsonNode } from '@ValenceRequests/cardigann/JsonNode';
+import { z } from "zod";
+import type { JsonNode } from "@ValenceRequests/cardigann/JsonNode";
 
 const JsonNodeSchema: z.ZodType<JsonNode> = z.lazy(() =>
   z.union([

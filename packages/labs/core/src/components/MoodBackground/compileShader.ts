@@ -1,10 +1,10 @@
-import type { OrbGl } from './MoodBackground.types';
+import type { OrbGl } from "./MoodBackground.types";
 
 /** Compiles one shader, or gives nothing back when it will not compile. */
 const compileShader = (
   gl: Pick<
     OrbGl,
-    'COMPILE_STATUS' | 'createShader' | 'shaderSource' | 'compileShader' | 'getShaderParameter'
+    "COMPILE_STATUS" | "createShader" | "shaderSource" | "compileShader" | "getShaderParameter"
   >,
   kind: number,
   source: string,

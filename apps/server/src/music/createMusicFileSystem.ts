@@ -1,11 +1,11 @@
-import { accessProblemOf } from '@ValenceServer/library/unreadable/accessProblemOf';
-import { problemOfUnreadablePath } from '@ValenceServer/library/unreadable/problemOfUnreadablePath';
-import { readdir, readFile } from 'node:fs/promises';
-import { basename, dirname, extname, join } from 'node:path';
-import { readTrackTags } from './readTrackTags';
-import type { MusicFileSystem } from './scanMusicLibrary';
+import { accessProblemOf } from "@ValenceServer/library/unreadable/accessProblemOf";
+import { problemOfUnreadablePath } from "@ValenceServer/library/unreadable/problemOfUnreadablePath";
+import { readdir, readFile } from "node:fs/promises";
+import { basename, dirname, extname, join } from "node:path";
+import { readTrackTags } from "./readTrackTags";
+import type { MusicFileSystem } from "./scanMusicLibrary";
 
-const LYRIC_EXTENSIONS = ['.lrc', '.txt'] as const;
+const LYRIC_EXTENSIONS = [".lrc", ".txt"] as const;
 
 const FOLDER_ART = /^(cover|folder|front|album)\.(jpe?g|png|webp)$/i;
 
@@ -32,7 +32,7 @@ const findNamed = async (folder: string, pattern: RegExp): Promise<string | null
  *
  * @returns The reads a music scan makes of the disk, apart from listing it.
  */
-const createMusicFileSystem = (): Omit<MusicFileSystem, 'listFiles'> => ({
+const createMusicFileSystem = (): Omit<MusicFileSystem, "listFiles"> => ({
   readTags: readTrackTags,
   accessProblemOf,
   problemOfUnreadablePath,
@@ -41,9 +41,9 @@ const createMusicFileSystem = (): Omit<MusicFileSystem, 'listFiles'> => ({
     const stem = join(dirname(path), basename(path, extname(path)));
 
     for (const extension of LYRIC_EXTENSIONS) {
-      const text = await readFile(`${stem}${extension}`, 'utf8').catch(() => null);
+      const text = await readFile(`${stem}${extension}`, "utf8").catch(() => null);
 
-      if (text !== null && text.trim() !== '') {
+      if (text !== null && text.trim() !== "") {
         return text;
       }
     }

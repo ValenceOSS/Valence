@@ -1,4 +1,4 @@
-import { RequestFailed } from './RequestFailed';
+import { RequestFailed } from "./RequestFailed";
 
 /**
  * What the server said when it refused a read, for a screen to show in place of its own words

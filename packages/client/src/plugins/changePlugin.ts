@@ -1,6 +1,6 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { pluginPath } from '@ValenceClient/plugins/pluginPath';
-import { t } from '@ValenceI18n/t';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { pluginPath } from "@ValenceClient/plugins/pluginPath";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Turns a plugin on or off, or changes its settings. A secret setting left out keeps what it had;
@@ -16,8 +16,8 @@ const changePlugin = async (
 ): Promise<void> => {
   await changeOnServer(
     pluginPath(pluginId),
-    { method: 'PATCH', json: change },
-    t('client.plugins.changePlugin.thatPluginCouldNotBeChanged'),
+    { method: "PATCH", json: change },
+    t("client.plugins.changePlugin.thatPluginCouldNotBeChanged"),
   );
 };
 

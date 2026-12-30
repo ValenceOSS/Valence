@@ -1,5 +1,5 @@
-import { readAv1Colour } from './readAv1Colour';
-import type { Av1Colour } from './readAv1Colour';
+import { readAv1Colour } from "./readAv1Colour";
+import type { Av1Colour } from "./readAv1Colour";
 
 const SEQUENCE_HEADER = 1;
 

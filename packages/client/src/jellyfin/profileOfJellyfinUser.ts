@@ -1,9 +1,9 @@
-import { PROFILE_COLOURS, ViewerProfileSchema } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { JellyfinIdBook } from '@ValenceClient/jellyfin/createJellyfinIdBook';
-import type { JellyfinUser } from '@ValenceClient/jellyfin/JellyfinSchemas';
+import { PROFILE_COLOURS, ViewerProfileSchema } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { JellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
+import type { JellyfinUser } from "@ValenceClient/jellyfin/JellyfinSchemas";
 
-const SOMETIME = '2026-01-01T00:00:00.000Z';
+const SOMETIME = "2026-01-01T00:00:00.000Z";
 
 /**
  * The Jellyfin user somebody signed in as, as the one profile on their account: a Jellyfin user
@@ -18,7 +18,7 @@ const profileOfJellyfinUser = (user: JellyfinUser, book: JellyfinIdBook): Viewer
     id: book.valenceIdOf(user.Id),
     name: user.Name,
     colour: PROFILE_COLOURS[0],
-    avatar: { kind: 'initial' },
+    avatar: { kind: "initial" },
     isOwner: true,
     hasPin: false,
     mayRequest: false,

@@ -1,11 +1,11 @@
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { StreamOffer } from '@ValenceContracts/schemas/StreamOffer';
-import type { Screen } from './pickStreamOffer';
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { StreamOffer } from "@ValenceContracts/schemas/StreamOffer";
+import type { Screen } from "./pickStreamOffer";
 
-const CODECS: Readonly<Record<NonNullable<StreamOffer['codec']>, string | null>> = {
-  h264: 'h264',
-  h265: 'hevc',
-  av1: 'av1',
+const CODECS: Readonly<Record<NonNullable<StreamOffer["codec"]>, string | null>> = {
+  h264: "h264",
+  h265: "hevc",
+  av1: "av1",
   h266: null,
   xvid: null,
   mpeg2: null,
@@ -21,7 +21,7 @@ const CODECS: Readonly<Record<NonNullable<StreamOffer['codec']>, string | null>>
  */
 const screenOfProfile = (profile: DeviceProfile, runtimeMinutes: number | null): Screen => ({
   maxHeight: profile.maxHeight,
-  showsHdr: profile.supportedVideoRanges.some((range) => range !== 'SDR'),
+  showsHdr: profile.supportedVideoRanges.some((range) => range !== "SDR"),
   playsCodec: (codec) => {
     const named = CODECS[codec];
 

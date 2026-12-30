@@ -1,5 +1,5 @@
-import { isAndroidAsAComputer } from '@ValenceCore/functions/isAndroidAsAComputer';
-import type { Platform } from './Platform';
+import { isAndroidAsAComputer } from "@ValenceCore/functions/isAndroidAsAComputer";
+import type { Platform } from "./Platform";
 
 type NavigatorLike = {
   userAgent: string;
@@ -18,31 +18,31 @@ type NavigatorLike = {
  * @returns The platform, or unknown where nothing says.
  */
 const detectPlatform = (from: NavigatorLike): Platform => {
-  const hinted = from.userAgentData?.platform?.toLowerCase() ?? '';
+  const hinted = from.userAgentData?.platform?.toLowerCase() ?? "";
   const agent = from.userAgent.toLowerCase();
   const said = `${hinted} ${agent}`;
 
-  if (/android/u.test(said) || isAndroidAsAComputer(from.userAgent, [from.platform ?? ''])) {
-    return 'android';
+  if (/android/u.test(said) || isAndroidAsAComputer(from.userAgent, [from.platform ?? ""])) {
+    return "android";
   }
 
   if (/iphone|ipad|ipod|\bios\b/u.test(said)) {
-    return 'iphone';
+    return "iphone";
   }
 
   if (/mac/u.test(said)) {
-    return (from.maxTouchPoints ?? 0) > 1 ? 'iphone' : 'mac';
+    return (from.maxTouchPoints ?? 0) > 1 ? "iphone" : "mac";
   }
 
   if (/win/u.test(said)) {
-    return 'windows';
+    return "windows";
   }
 
   if (/linux|x11|cros/u.test(said)) {
-    return 'linux';
+    return "linux";
   }
 
-  return 'unknown';
+  return "unknown";
 };
 
 export { detectPlatform };

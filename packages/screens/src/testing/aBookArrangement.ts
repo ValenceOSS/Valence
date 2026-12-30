@@ -1,4 +1,4 @@
-import type { BookArrangement } from '@ValenceScreens/books/BookArrangement';
+import type { BookArrangement } from "@ValenceScreens/books/BookArrangement";
 
 /**
  * How a page of books is arranged before anybody chooses otherwise: by title, every book, no
@@ -8,10 +8,10 @@ import type { BookArrangement } from '@ValenceScreens/books/BookArrangement';
  * @returns The arrangement.
  */
 const aBookArrangement = (changes: Partial<BookArrangement> = {}): BookArrangement => ({
-  sort: 'title',
+  sort: "title",
   chosen: new Set(),
   status: null,
-  size: 'medium',
+  size: "medium",
   ...changes,
 });
 

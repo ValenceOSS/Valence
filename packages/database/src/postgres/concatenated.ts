@@ -1,5 +1,5 @@
-import { sql } from 'drizzle-orm';
-import type { SQL, SQLWrapper } from 'drizzle-orm';
+import { sql } from "drizzle-orm";
+import type { SQL, SQLWrapper } from "drizzle-orm";
 
 /**
  * Joins pieces of text into one — in place of `||`, which MySQL reads as "or". A missing piece is
@@ -10,7 +10,7 @@ import type { SQL, SQLWrapper } from 'drizzle-orm';
  */
 const concatenated = (...parts: (SQLWrapper | string)[]): SQL<string> =>
   sql<string>`concat(${sql.join(
-    parts.map((part) => (typeof part === 'string' ? sql`${part}::text` : sql`${part}`)),
+    parts.map((part) => (typeof part === "string" ? sql`${part}::text` : sql`${part}`)),
     sql`, `,
   )})`;
 

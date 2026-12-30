@@ -1,38 +1,38 @@
-import { useEffect, useState } from 'react';
-import { Alert, Linking, Share, StyleSheet, View } from 'react-native';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect, useState } from "react";
+import { Alert, Linking, Share, StyleSheet, View } from "react-native";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   CalendarPlus as CalendarPlusIcon,
   Globe as GlobeIcon,
   RefreshCw as RenewIcon,
   Share as ShareIcon,
   Unlink as TurnOffIcon,
-} from '@keyline-icons/react-native';
-import { calendarFeedAddress } from '@ValenceClient/calendar/calendarFeedAddress';
-import { ensureCalendarFeed } from '@ValenceClient/calendar/ensureCalendarFeed';
-import { renewCalendarFeed } from '@ValenceClient/calendar/renewCalendarFeed';
-import { stopCalendarFeed } from '@ValenceClient/calendar/stopCalendarFeed';
-import { saidWhen } from '@ValenceClient/format/saidWhen';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { calendarQueries } from '@ValenceClient/query/calendarQueries';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
-import type { ACalendarSubscribeSheetProps } from './ACalendarSubscribeSheet.types';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+} from "@keyline-icons/react-native";
+import { calendarFeedAddress } from "@ValenceClient/calendar/calendarFeedAddress";
+import { ensureCalendarFeed } from "@ValenceClient/calendar/ensureCalendarFeed";
+import { renewCalendarFeed } from "@ValenceClient/calendar/renewCalendarFeed";
+import { stopCalendarFeed } from "@ValenceClient/calendar/stopCalendarFeed";
+import { saidWhen } from "@ValenceClient/format/saidWhen";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { calendarQueries } from "@ValenceClient/query/calendarQueries";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { ASheet } from "@ValenceMobile/components/ASheet/ASheet";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
+import type { ACalendarSubscribeSheetProps } from "./ACalendarSubscribeSheet.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
-const GOOGLE_CALENDAR = 'https://calendar.google.com/calendar/render';
+const GOOGLE_CALENDAR = "https://calendar.google.com/calendar/render";
 
 const styles = StyleSheet.create({
-  row: { alignItems: 'center', flexDirection: 'row', gap: 14, padding: 14 },
+  row: { alignItems: "center", flexDirection: "row", gap: 14, padding: 14 },
   said: { gap: 2, paddingHorizontal: 16, paddingVertical: 12 },
   whole: { gap: 16 },
-  waiting: { alignItems: 'center', gap: 12, padding: 20 },
+  waiting: { alignItems: "center", gap: 12, padding: 20 },
 });
 
 /**
@@ -88,14 +88,14 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
     doing: () => Promise<boolean>,
   ) => {
     Alert.alert(asking.title, asking.detail, [
-      { text: t('common.keepIt'), style: 'cancel' },
+      { text: t("common.keepIt"), style: "cancel" },
       {
         text: asking.yes,
-        style: 'destructive',
+        style: "destructive",
         onPress: () => {
           void doing().then(async (isDone) => {
             if (!isDone) {
-              Alert.alert(t('common.theCalendarLinkCouldNotBeChanged'));
+              Alert.alert(t("common.theCalendarLinkCouldNotBeChanged"));
 
               return;
             }
@@ -149,14 +149,14 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
   );
 
   return (
-    <ASheet isOpen={isOpen} title={t('common.addToCalendar')} onClose={onClose}>
+    <ASheet isOpen={isOpen} title={t("common.addToCalendar")} onClose={onClose}>
       <View style={styles.whole}>
-        <Words tone="muted">{t('common.subscribeToYourReleaseCalendar')}</Words>
+        <Words tone="muted">{t("common.subscribeToYourReleaseCalendar")}</Words>
 
         {token === null && hasFailed ? (
           <View style={styles.waiting}>
             <Words tone="danger" isCentred>
-              {t('common.theCalendarLinkCouldNotBeMade')}
+              {t("common.theCalendarLinkCouldNotBeMade")}
             </Words>
             <Button
               tone="quiet"
@@ -164,7 +164,7 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
                 setHasFailed(false);
               }}
             >
-              {t('common.tryAgain')}
+              {t("common.tryAgain")}
             </Button>
           </View>
         ) : token === null ? (
@@ -174,16 +174,16 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
         ) : (
           <AGroup>
             {aRow({
-              id: 'phone',
-              label: t('common.appleCalendarOrOutlook'),
+              id: "phone",
+              label: t("common.appleCalendarOrOutlook"),
               of: CalendarPlusIcon,
               act: ({ subscription }) => {
                 void Linking.openURL(subscription);
               },
             })}
             {aRow({
-              id: 'google',
-              label: t('common.googleCalendar'),
+              id: "google",
+              label: t("common.googleCalendar"),
               of: GlobeIcon,
               act: ({ subscription }) => {
                 void Linking.openURL(
@@ -192,8 +192,8 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
               },
             })}
             {aRow({
-              id: 'share',
-              label: t('common.shareLink'),
+              id: "share",
+              label: t("common.shareLink"),
               of: ShareIcon,
               act: ({ page }) => {
                 void Share.share({ url: page, message: page });
@@ -203,41 +203,41 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
         )}
 
         {feed === null || token === null ? null : (
-          <AGroup title={t('common.calendarLink')}>
+          <AGroup title={t("common.calendarLink")}>
             <View style={styles.said}>
               <Words size="small" tone="muted">
                 {readAt === null
-                  ? t('common.notReadByACalendarApp')
-                  : t('common.lastReadLastReadAt', { lastReadAt: readAt })}
+                  ? t("common.notReadByACalendarApp")
+                  : t("common.lastReadLastReadAt", { lastReadAt: readAt })}
               </Words>
             </View>
             {aRow({
-              id: 'renew',
-              label: t('common.makeANewLink'),
+              id: "renew",
+              label: t("common.makeANewLink"),
               of: RenewIcon,
               isKeptOpen: true,
               act: () => {
                 confirm(
                   {
-                    title: t('common.makeANewCalendarLink'),
-                    detail: t('common.theLinkYouHaveNowStops'),
-                    yes: t('common.makeANewLink'),
+                    title: t("common.makeANewCalendarLink"),
+                    detail: t("common.theLinkYouHaveNowStops"),
+                    yes: t("common.makeANewLink"),
                   },
                   async () => (await renewCalendarFeed()) !== null,
                 );
               },
             })}
             {aRow({
-              id: 'stop',
-              label: t('common.turnOff'),
+              id: "stop",
+              label: t("common.turnOff"),
               of: TurnOffIcon,
               ink: colours.danger,
               act: () => {
                 confirm(
                   {
-                    title: t('common.turnOffYourCalendarLink'),
-                    detail: t('common.calendarAppsSubscribedToIt'),
-                    yes: t('common.turnOff'),
+                    title: t("common.turnOffYourCalendarLink"),
+                    detail: t("common.calendarAppsSubscribedToIt"),
+                    yes: t("common.turnOff"),
                   },
                   stopCalendarFeed,
                 );
@@ -250,6 +250,6 @@ const ACalendarSubscribeSheet = ({ isOpen, onClose }: ACalendarSubscribeSheetPro
   );
 };
 
-ACalendarSubscribeSheet.displayName = 'ACalendarSubscribeSheet';
+ACalendarSubscribeSheet.displayName = "ACalendarSubscribeSheet";
 
 export { ACalendarSubscribeSheet };

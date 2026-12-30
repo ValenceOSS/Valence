@@ -1,13 +1,13 @@
-import { vi } from 'vitest';
-import type { PageRequest } from '@ValenceRequests/solver/PageRequest';
-import type { PageLike, ResponseLike } from '@ValenceRequests/solver/toSitePage';
+import { vi } from "vitest";
+import type { PageRequest } from "@ValenceRequests/solver/PageRequest";
+import type { PageLike, ResponseLike } from "@ValenceRequests/solver/toSitePage";
 
 type Box = { x: number; y: number; width: number; height: number };
 
 type AFakeTabOptions = {
   url?: string;
   content?: string | null;
-  frames?: { url: string; box: Box | null | 'unreachable' }[];
+  frames?: { url: string; box: Box | null | "unreachable" }[];
   answer?: string;
   goto?: () => Promise<null>;
 };
@@ -24,10 +24,10 @@ type AFakeTabOptions = {
  * @returns The tab, and what has it hear a response.
  */
 const aFakeTab = ({
-  url = 'about:blank',
-  content = '',
+  url = "about:blank",
+  content = "",
   frames = [],
-  answer = '{}',
+  answer = "{}",
   goto = () => Promise.resolve(null),
 }: AFakeTabOptions = {}) => {
   const listeners: ((response: ResponseLike) => void)[] = [];
@@ -38,7 +38,7 @@ const aFakeTab = ({
   const evaluate = (
     _run: ((request: PageRequest) => Promise<string>) | (() => string),
     request?: PageRequest,
-  ) => Promise.resolve(request === undefined ? 'Mozilla/5.0 Firefox/152.0' : answer);
+  ) => Promise.resolve(request === undefined ? "Mozilla/5.0 Firefox/152.0" : answer);
 
   const tab = {
     url: () => at,
@@ -47,7 +47,7 @@ const aFakeTab = ({
 
       return goto();
     }),
-    on: (_event: 'response', listener: (response: ResponseLike) => void) => {
+    on: (_event: "response", listener: (response: ResponseLike) => void) => {
       listeners.push(listener);
 
       return listeners;
@@ -56,14 +56,14 @@ const aFakeTab = ({
     mainFrame: () => main,
     content: () =>
       content === null
-        ? Promise.reject(new Error('Unable to retrieve content because the page is navigating'))
+        ? Promise.reject(new Error("Unable to retrieve content because the page is navigating"))
         : Promise.resolve(content),
     frames: () =>
       frames.map(({ url: frameUrl, box }) => ({
         url: () => frameUrl,
         frameElement: () =>
-          box === 'unreachable'
-            ? Promise.reject(new Error('Page.adoptNode: frame.domWindow() is undefined'))
+          box === "unreachable"
+            ? Promise.reject(new Error("Page.adoptNode: frame.domWindow() is undefined"))
             : Promise.resolve({ boundingBox: () => Promise.resolve(box) }),
       })),
     mouse: { click: vi.fn(() => Promise.resolve()) },

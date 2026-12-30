@@ -1,5 +1,5 @@
-import 'core-js/stable';
-import type { fillTheGaps as onTheTelevision } from '@ValenceTv/platform/fillTheGaps';
+import "core-js/stable";
+import type { fillTheGaps as onTheTelevision } from "@ValenceTv/platform/fillTheGaps";
 
 /**
  * Fills in what a television's browser lacks: the built-ins newer than the browser engines televisions

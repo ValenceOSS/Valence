@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { refuse } from '@ValenceI18n/refuse';
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import { syntheticJellyfinId } from '@ValenceServer/jellyfin/syntheticJellyfinId';
-import { valenceHeadersOf } from '@ValenceServer/jellyfin/valenceHeadersOf';
-import { JELLYFIN_TOKEN_KINDS } from '@ValenceServer/jellyfin/JELLYFIN_TOKEN_KINDS';
-import type { AppContext } from '@ValenceServer/api/AppContext';
+import { z } from "zod";
+import { refuse } from "@ValenceI18n/refuse";
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
+import { syntheticJellyfinId } from "@ValenceServer/jellyfin/syntheticJellyfinId";
+import { valenceHeadersOf } from "@ValenceServer/jellyfin/valenceHeadersOf";
+import { JELLYFIN_TOKEN_KINDS } from "@ValenceServer/jellyfin/JELLYFIN_TOKEN_KINDS";
+import type { AppContext } from "@ValenceServer/api/AppContext";
 import type {
   JellyfinBackend,
   JellyfinCaller,
@@ -12,7 +12,7 @@ import type {
   JellyfinPlayback,
   JellyfinRefused,
   JellyfinSignedIn,
-} from '@ValenceServer/jellyfin/JellyfinBackend';
+} from "@ValenceServer/jellyfin/JellyfinBackend";
 
 const SignedInSchema = z.object({ token: z.string().min(1) });
 
@@ -24,8 +24,8 @@ const SessionUserSchema = z.object({
 const StartedSchema = z.object({
   sessionId: z.string().min(1),
   delivery: z.union([
-    z.object({ kind: z.literal('hls'), manifestUrl: z.string() }),
-    z.object({ kind: z.literal('direct'), url: z.string() }),
+    z.object({ kind: z.literal("hls"), manifestUrl: z.string() }),
+    z.object({ kind: z.literal("direct"), url: z.string() }),
   ]),
 });
 
@@ -50,9 +50,9 @@ const refusedBy = async (response: Response): Promise<JellyfinRefused> => {
   const status = known.find((one) => one === response.status) ?? 500;
 
   return {
-    kind: 'refused',
+    kind: "refused",
     status,
-    refusal: read.success ? read.data : refuse('error.common.thatCouldNotBeDone'),
+    refusal: read.success ? read.data : refuse("error.common.thatCouldNotBeDone"),
   };
 };
 
@@ -91,7 +91,7 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
     const sent = new Headers(headers);
 
     if (body !== undefined) {
-      sent.set('content-type', 'application/json');
+      sent.set("content-type", "application/json");
     }
 
     return origin.send(
@@ -131,14 +131,14 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
         name: acting.profile.name,
         isOwner: acting.profile.isOwner,
       },
-      isAdministrator: viewer.kind === 'account' && viewer.isAdministrator,
+      isAdministrator: viewer.kind === "account" && viewer.isAdministrator,
     };
   };
 
   const wrongPassword = (): JellyfinRefused => ({
-    kind: 'refused',
+    kind: "refused",
     status: 401,
-    refusal: refuse('server.jellyfin.thatNameOrPasswordIsWrong'),
+    refusal: refuse("server.jellyfin.thatNameOrPasswordIsWrong"),
   });
 
   const asKey = async (
@@ -169,22 +169,22 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
 
     if (profileName !== null && caller.profile.name.toLowerCase() !== profileName.toLowerCase()) {
       return {
-        kind: 'refused',
+        kind: "refused",
         status: 403,
-        refusal: refuse('server.jellyfin.thatKeyIsForAnotherProfile', {
+        refusal: refuse("server.jellyfin.thatKeyIsForAnotherProfile", {
           name: caller.profile.name,
         }),
       };
     }
 
-    return { kind: 'signedIn', caller };
+    return { kind: "signedIn", caller };
   };
 
   const signOutOf = async (origin: JellyfinOrigin, headers: Headers): Promise<void> => {
-    await ask(origin, headers, 'POST', '/api/auth/sign-out', {}).catch(() => null);
+    await ask(origin, headers, "POST", "/api/auth/sign-out", {}).catch(() => null);
   };
 
-  const signIn: JellyfinBackend['signIn'] = async (
+  const signIn: JellyfinBackend["signIn"] = async (
     { identifier, profileName, password },
     origin,
   ) => {
@@ -198,8 +198,8 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
     const answer = await ask(
       origin,
       valenceHeadersOf(null, origin),
-      'POST',
-      isEmail ? '/api/auth/sign-in/email' : '/api/auth/sign-in/username',
+      "POST",
+      isEmail ? "/api/auth/sign-in/email" : "/api/auth/sign-in/username",
       isEmail ? { email: identifier, password } : { username: identifier, password },
     );
 
@@ -233,9 +233,9 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
       await signOutOf(origin, headers);
 
       return {
-        kind: 'refused',
+        kind: "refused",
         status: 404,
-        refusal: refuse('server.jellyfin.noProfileByThatName', { name: profileName }),
+        refusal: refuse("server.jellyfin.noProfileByThatName", { name: profileName }),
       };
     }
 
@@ -243,14 +243,14 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
       await signOutOf(origin, headers);
 
       return {
-        kind: 'refused',
+        kind: "refused",
         status: 403,
-        refusal: refuse('server.jellyfin.thatProfileHasAPin', { name: wanted.name }),
+        refusal: refuse("server.jellyfin.thatProfileHasAPin", { name: wanted.name }),
       };
     }
 
     if (wanted !== undefined) {
-      const chosen = await ask(origin, headers, 'POST', `/api/profiles/${wanted.id}/choose`, {
+      const chosen = await ask(origin, headers, "POST", `/api/profiles/${wanted.id}/choose`, {
         password,
       });
 
@@ -260,25 +260,25 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
         const refused = RefusedWithSchema.safeParse(await chosen.json().catch(() => null));
 
         return {
-          kind: 'refused',
+          kind: "refused",
           status: 403,
           refusal: refused.success
             ? refused.data
-            : refuse('server.jellyfin.thatProfileHasAPin', { name: wanted.name }),
+            : refuse("server.jellyfin.thatProfileHasAPin", { name: wanted.name }),
         };
       }
     }
 
     const caller = await callerOf(token, origin);
 
-    return caller === null ? wrongPassword() : { kind: 'signedIn', caller };
+    return caller === null ? wrongPassword() : { kind: "signedIn", caller };
   };
 
-  const startPlayback: JellyfinBackend['startPlayback'] = async (caller, mediaId, asked) => {
+  const startPlayback: JellyfinBackend["startPlayback"] = async (caller, mediaId, asked) => {
     const answer = await ask(
       caller.origin,
       caller.headers,
-      'POST',
+      "POST",
       `/api/playback/${mediaId}/session`,
       {
         deviceProfile: asked.deviceProfile,
@@ -301,19 +301,19 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
     const started = StartedSchema.safeParse(await answer.json().catch(() => null));
 
     if (!started.success) {
-      return { kind: 'refused', status: 500, refusal: refuse('error.common.thatCouldNotBeDone') };
+      return { kind: "refused", status: 500, refusal: refuse("error.common.thatCouldNotBeDone") };
     }
 
     const { sessionId, delivery } = started.data;
 
-    if (delivery.kind === 'direct') {
-      return { kind: 'direct', sessionId };
+    if (delivery.kind === "direct") {
+      return { kind: "direct", sessionId };
     }
 
     const cast = await ask(
       caller.origin,
       caller.headers,
-      'POST',
+      "POST",
       `/api/playback/session/${encodeURIComponent(sessionId)}/cast`,
     );
     const address = cast.ok ? CastSchema.safeParse(await cast.json().catch(() => null)) : null;
@@ -321,22 +321,22 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
       address?.success === true ? TICKET_IN_ADDRESS.exec(address.data.manifestUrl)?.[1] : undefined;
 
     if (ticket === undefined) {
-      return { kind: 'refused', status: 500, refusal: refuse('error.common.thatCouldNotBeDone') };
+      return { kind: "refused", status: 500, refusal: refuse("error.common.thatCouldNotBeDone") };
     }
 
-    const playback: JellyfinPlayback = { kind: 'hls', sessionId, ticket };
+    const playback: JellyfinPlayback = { kind: "hls", sessionId, ticket };
 
     return playback;
   };
 
   return {
     serverId: async () =>
-      syntheticJellyfinId('server', (await settings.read()).ownerAccountId || 'valence'),
+      syntheticJellyfinId("server", (await settings.read()).ownerAccountId || "valence"),
     serverName: async () => {
       const { brand } = await settings.read();
 
       // oxlint-disable-next-line valence/no-hard-coded-strings -- the product's name, which a Jellyfin app shows as the server's name where no brand is set
-      return brand.name ?? 'Valence';
+      return brand.name ?? "Valence";
     },
     signIn,
     signOut: async (caller) => {
@@ -363,16 +363,16 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
     favourites: async (caller) =>
       (await favourites.list(caller.profile.id)).map((favourite) => favourite.mediaId),
     recordProgress: async (caller, mediaId, report) =>
-      (await ask(caller.origin, caller.headers, 'PUT', `/api/media/${mediaId}/progress`, report))
+      (await ask(caller.origin, caller.headers, "PUT", `/api/media/${mediaId}/progress`, report))
         .ok,
     forgetProgress: async (caller, mediaId) =>
-      (await ask(caller.origin, caller.headers, 'DELETE', `/api/media/${mediaId}/progress`)).ok,
+      (await ask(caller.origin, caller.headers, "DELETE", `/api/media/${mediaId}/progress`)).ok,
     setFavourite: async (caller, mediaId, isFavourite) =>
       (
         await ask(
           caller.origin,
           caller.headers,
-          isFavourite ? 'PUT' : 'DELETE',
+          isFavourite ? "PUT" : "DELETE",
           `/api/media/${mediaId}/favourite`,
         )
       ).ok,
@@ -381,7 +381,7 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
       await ask(
         caller.origin,
         caller.headers,
-        'DELETE',
+        "DELETE",
         `/api/playback/session/${encodeURIComponent(sessionId)}`,
       ).catch(() => null);
     },
@@ -389,18 +389,18 @@ const jellyfinBackendOf = (context: AppContext): JellyfinBackend => {
       ask(
         origin,
         valenceHeadersOf(null, origin),
-        'GET',
+        "GET",
         `/api/playback/cast/${encodeURIComponent(ticket)}/${encodeURIComponent(name)}`,
       ),
     readDirectFile: (caller, mediaId) => {
       const headers = new Headers(caller.headers);
-      const range = caller.origin.headers.get('range');
+      const range = caller.origin.headers.get("range");
 
       if (range !== null) {
-        headers.set('range', range);
+        headers.set("range", range);
       }
 
-      return ask(caller.origin, headers, 'GET', `/api/playback/${mediaId}/file`);
+      return ask(caller.origin, headers, "GET", `/api/playback/${mediaId}/file`);
     },
     readArtwork: async (name, width) => {
       const url = artworkNames === undefined ? null : await artworkNames.urlOf(name);

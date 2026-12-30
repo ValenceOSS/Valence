@@ -1,5 +1,5 @@
-import { WHERE_CHOICE } from './WHERE_CHOICE';
-import type { Library } from '@ValenceContracts/schemas/Library';
+import { WHERE_CHOICE } from "./WHERE_CHOICE";
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 /**
  * The libraries a choice in the navigation stands for: one library by its id, this server's own,

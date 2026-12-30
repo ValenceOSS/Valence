@@ -1,55 +1,55 @@
-import { createRoute, z } from '@hono/zod-openapi';
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import { PlaybackHealthSchema } from '@ValenceServer/presence/PlaybackHealthSchema';
+import { createRoute, z } from "@hono/zod-openapi";
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
+import { PlaybackHealthSchema } from "@ValenceServer/presence/PlaybackHealthSchema";
 
-const PresenceError = RefusalSchema.openapi('PresenceError');
+const PresenceError = RefusalSchema.openapi("PresenceError");
 
 const PresenceHeartbeatRequest = z
   .object({
     isPlaying: z.boolean(),
     health: PlaybackHealthSchema.optional(),
   })
-  .openapi('PresenceHeartbeatRequest');
+  .openapi("PresenceHeartbeatRequest");
 
 const presenceHeartbeatRoute = createRoute({
-  method: 'post',
-  path: '/api/presence/{clientId}/heartbeat',
-  tags: ['Presence'],
-  summary: 'Report whether a tab is playing right now',
+  method: "post",
+  path: "/api/presence/{clientId}/heartbeat",
+  tags: ["Presence"],
+  summary: "Report whether a tab is playing right now",
   request: {
     params: z.object({ clientId: z.string().min(1) }),
-    body: { content: { 'application/json': { schema: PresenceHeartbeatRequest } } },
+    body: { content: { "application/json": { schema: PresenceHeartbeatRequest } } },
   },
   responses: {
-    204: { description: 'The heartbeat was recorded' },
+    204: { description: "The heartbeat was recorded" },
     401: {
-      description: 'Nobody is signed in',
-      content: { 'application/json': { schema: PresenceError } },
+      description: "Nobody is signed in",
+      content: { "application/json": { schema: PresenceError } },
     },
     403: {
-      description: 'The tab belongs to another account',
-      content: { 'application/json': { schema: PresenceError } },
+      description: "The tab belongs to another account",
+      content: { "application/json": { schema: PresenceError } },
     },
   },
 });
 
 const presenceStopWatchingRoute = createRoute({
-  method: 'delete',
-  path: '/api/presence/{clientId}/watching',
-  tags: ['Presence'],
-  summary: 'Say a tab has stopped watching anything',
+  method: "delete",
+  path: "/api/presence/{clientId}/watching",
+  tags: ["Presence"],
+  summary: "Say a tab has stopped watching anything",
   request: {
     params: z.object({ clientId: z.string().min(1) }),
   },
   responses: {
-    204: { description: 'Recorded' },
+    204: { description: "Recorded" },
     401: {
-      description: 'Nobody is signed in',
-      content: { 'application/json': { schema: PresenceError } },
+      description: "Nobody is signed in",
+      content: { "application/json": { schema: PresenceError } },
     },
     403: {
-      description: 'The tab belongs to another account',
-      content: { 'application/json': { schema: PresenceError } },
+      description: "The tab belongs to another account",
+      content: { "application/json": { schema: PresenceError } },
     },
   },
 });

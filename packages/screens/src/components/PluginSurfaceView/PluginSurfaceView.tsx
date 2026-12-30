@@ -1,12 +1,12 @@
-import { useRef, useState } from 'react';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { usePluginSurface } from '@ValenceClient/plugins/usePluginSurface';
-import { PluginSurface } from '@ValenceScreens/components/PluginSurface/PluginSurface';
-import type { PluginSurfaceViewProps } from './PluginSurfaceView.types';
-import { t } from '@ValenceI18n/t';
+import { useRef, useState } from "react";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { usePluginSurface } from "@ValenceClient/plugins/usePluginSurface";
+import { PluginSurface } from "@ValenceScreens/components/PluginSurface/PluginSurface";
+import type { PluginSurfaceViewProps } from "./PluginSurfaceView.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A plugin's page or panel on the web, read from the server and kept current as somebody uses it,
@@ -46,16 +46,16 @@ const PluginSurfaceView = ({ place, className }: PluginSurfaceViewProps) => {
     return (
       <ErrorState
         size="compact"
-        title={t('screens.pluginSurfaceView.thisPluginCouldNotDrawIts')}
-        detail={t('screens.pluginSurfaceView.itMayBeTurnedOffOr')}
-        tryAgainLabel={t('common.tryAgain')}
+        title={t("screens.pluginSurfaceView.thisPluginCouldNotDrawIts")}
+        detail={t("screens.pluginSurfaceView.itMayBeTurnedOffOr")}
+        tryAgainLabel={t("common.tryAgain")}
         onTryAgain={view.retry}
       />
     );
   }
 
   if (view.surface === undefined) {
-    return <Spinner center="area" label={t('screens.pluginSurfaceView.askingThePlugin')} />;
+    return <Spinner center="area" label={t("screens.pluginSurfaceView.askingThePlugin")} />;
   }
 
   return (
@@ -66,16 +66,16 @@ const PluginSurfaceView = ({ place, className }: PluginSurfaceViewProps) => {
         pluginId={place.pluginId}
         surface={view.surface}
         isActing={view.isActing}
-        isPage={place.kind === 'page'}
+        isPage={place.kind === "page"}
         onAct={view.act}
         {...(className === undefined ? {} : { className })}
       />
 
       <AlertDialog
-        title={t('common.areYouSure')}
-        detail={question ?? ''}
-        confirmLabel={t('common.continue')}
-        dismissLabel={t('common.cancel')}
+        title={t("common.areYouSure")}
+        detail={question ?? ""}
+        confirmLabel={t("common.continue")}
+        dismissLabel={t("common.cancel")}
         open={question !== null}
         onOpenChange={(open) => {
           if (!open) {
@@ -90,6 +90,6 @@ const PluginSurfaceView = ({ place, className }: PluginSurfaceViewProps) => {
   );
 };
 
-PluginSurfaceView.displayName = 'PluginSurfaceView';
+PluginSurfaceView.displayName = "PluginSurfaceView";
 
 export { PluginSurfaceView };

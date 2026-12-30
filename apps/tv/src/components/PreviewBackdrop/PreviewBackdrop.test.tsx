@@ -1,23 +1,23 @@
-import { act, render } from '@testing-library/react-native';
-import { Animated } from 'react-native';
-import { z } from 'zod';
-import { PreviewBackdrop } from '@ValenceTv/components/PreviewBackdrop/PreviewBackdrop';
-import { aFakeVideoPlayer } from '@ValenceTv/testing/aFakeVideoPlayer';
+import { act, render } from "@testing-library/react-native";
+import { Animated } from "react-native";
+import { z } from "zod";
+import { PreviewBackdrop } from "@ValenceTv/components/PreviewBackdrop/PreviewBackdrop";
+import { aFakeVideoPlayer } from "@ValenceTv/testing/aFakeVideoPlayer";
 
-const mockReadPreviewState = jest.fn<Promise<'ready' | 'pending' | 'absent'>, [string]>();
+const mockReadPreviewState = jest.fn<Promise<"ready" | "pending" | "absent">, [string]>();
 
 let mockPlayer = aFakeVideoPlayer();
 
-jest.mock('expo-video', () => ({
+jest.mock("expo-video", () => ({
   useVideoPlayer: () => mockPlayer,
   VideoView: () => null,
 }));
 
-jest.mock('@ValenceClient/playback/readPreviewState', () => ({
+jest.mock("@ValenceClient/playback/readPreviewState", () => ({
   readPreviewState: (url: string) => mockReadPreviewState(url),
 }));
 
-const MEDIA_ID = '00000000-0000-4000-8000-000000000001';
+const MEDIA_ID = "00000000-0000-4000-8000-000000000001";
 
 const PREVIEW = `/api/media/${MEDIA_ID}/preview`;
 
@@ -34,12 +34,12 @@ const settle = async (): Promise<void> => {
   });
 };
 
-describe('PreviewBackdrop', () => {
+describe("PreviewBackdrop", () => {
   beforeEach(() => {
     jest.useFakeTimers();
     mockPlayer = aFakeVideoPlayer();
     mockReadPreviewState.mockReset();
-    mockReadPreviewState.mockResolvedValue('ready');
+    mockReadPreviewState.mockResolvedValue("ready");
   });
 
   afterEach(() => {
@@ -47,19 +47,19 @@ describe('PreviewBackdrop', () => {
     jest.restoreAllMocks();
   });
 
-  it('shows the still at once', async () => {
+  it("shows the still at once", async () => {
     const drawn = await render(
       <PreviewBackdrop mediaId={MEDIA_ID} stillPath="/api/media/1/image/backdrop" isPlaying />,
     );
     const [still] =
-      drawn.root?.queryAll((node) => node.type === 'ViewManagerAdapter_ExpoImage') ?? [];
+      drawn.root?.queryAll((node) => node.type === "ViewManagerAdapter_ExpoImage") ?? [];
 
     expect(SourceSchema.parse(still?.props.source)).toEqual([
-      expect.objectContaining({ uri: '/api/media/1/image/backdrop' }),
+      expect.objectContaining({ uri: "/api/media/1/image/backdrop" }),
     ]);
   });
 
-  it('does not ask for the preview until the still has settled', async () => {
+  it("does not ask for the preview until the still has settled", async () => {
     await render(<PreviewBackdrop mediaId={MEDIA_ID} stillPath={null} isPlaying />);
 
     await act(() => {
@@ -69,7 +69,7 @@ describe('PreviewBackdrop', () => {
     expect(mockReadPreviewState).not.toHaveBeenCalled();
   });
 
-  it('plays the preview once the still has settled and the server has one', async () => {
+  it("plays the preview once the still has settled and the server has one", async () => {
     await render(<PreviewBackdrop mediaId={MEDIA_ID} stillPath={null} isPlaying />);
 
     await settle();
@@ -79,8 +79,8 @@ describe('PreviewBackdrop', () => {
     expect(mockPlayer.play).toHaveBeenCalledTimes(1);
   });
 
-  it('stays a still where the preview is not ready', async () => {
-    mockReadPreviewState.mockResolvedValue('pending');
+  it("stays a still where the preview is not ready", async () => {
+    mockReadPreviewState.mockResolvedValue("pending");
 
     await render(<PreviewBackdrop mediaId={MEDIA_ID} stillPath={null} isPlaying />);
 
@@ -90,7 +90,7 @@ describe('PreviewBackdrop', () => {
     expect(mockPlayer.play).not.toHaveBeenCalled();
   });
 
-  it('plays nothing while it is covered', async () => {
+  it("plays nothing while it is covered", async () => {
     await render(<PreviewBackdrop mediaId={MEDIA_ID} stillPath={null} isPlaying={false} />);
 
     await settle();
@@ -99,7 +99,7 @@ describe('PreviewBackdrop', () => {
     expect(mockReadPreviewState).not.toHaveBeenCalled();
   });
 
-  it('forgets the preview when covered before the still has settled', async () => {
+  it("forgets the preview when covered before the still has settled", async () => {
     const drawn = await render(<PreviewBackdrop mediaId={MEDIA_ID} stillPath={null} isPlaying />);
 
     await act(() => {
@@ -113,7 +113,7 @@ describe('PreviewBackdrop', () => {
     expect(mockReadPreviewState).not.toHaveBeenCalled();
   });
 
-  it('plays a preview it has already loaded again without asking for it again', async () => {
+  it("plays a preview it has already loaded again without asking for it again", async () => {
     const drawn = await render(<PreviewBackdrop mediaId={MEDIA_ID} stillPath={null} isPlaying />);
 
     await settle();
@@ -131,27 +131,27 @@ describe('PreviewBackdrop', () => {
     expect(mockPlayer.play).toHaveBeenCalledTimes(2);
   });
 
-  it('fades the preview in over the still once it is playing, and out as it stops', async () => {
+  it("fades the preview in over the still once it is playing, and out as it stops", async () => {
     jest
-      .spyOn(Animated, 'timing')
+      .spyOn(Animated, "timing")
       .mockImplementation((value, config) =>
         runsInJavaScript(value, { ...config, useNativeDriver: false }),
       );
     const drawn = await render(<PreviewBackdrop mediaId={MEDIA_ID} stillPath={null} isPlaying />);
     const [, preview] =
-      drawn.root?.children.flatMap((part) => (typeof part === 'string' ? [] : [part])) ?? [];
+      drawn.root?.children.flatMap((part) => (typeof part === "string" ? [] : [part])) ?? [];
 
     expect(preview).toHaveStyle({ opacity: 0 });
 
     await act(() => {
-      mockPlayer.tell('playingChange', { isPlaying: true });
+      mockPlayer.tell("playingChange", { isPlaying: true });
       jest.advanceTimersByTime(1000);
     });
 
     expect(preview).toHaveStyle({ opacity: 1 });
 
     await act(() => {
-      mockPlayer.tell('playingChange', { isPlaying: false });
+      mockPlayer.tell("playingChange", { isPlaying: false });
       jest.advanceTimersByTime(1000);
     });
 

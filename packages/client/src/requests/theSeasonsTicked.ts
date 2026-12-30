@@ -1,5 +1,5 @@
-import { isSeasonHeld } from '@ValenceClient/requests/isSeasonHeld';
-import type { CatalogueSeason } from '@ValenceContracts/schemas/MediaRequest';
+import { isSeasonHeld } from "@ValenceClient/requests/isSeasonHeld";
+import type { CatalogueSeason } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Which seasons are ticked, where every season is held as null. Every season is each regular

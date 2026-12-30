@@ -1,8 +1,8 @@
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { useEffect, useRef } from 'react';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { noticeOnThisDevice } from '@ValenceClient/notifications/noticeOnThisDevice';
-import type { Notification } from '@ValenceClient/notifications/fetchNotifications';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { useEffect, useRef } from "react";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { noticeOnThisDevice } from "@ValenceClient/notifications/noticeOnThisDevice";
+import type { Notification } from "@ValenceClient/notifications/fetchNotifications";
 
 type DeviceNotifications = {
   isKnown: boolean;

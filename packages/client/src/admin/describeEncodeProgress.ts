@@ -1,5 +1,5 @@
-import type { Reencode } from '@ValenceContracts/schemas/Reencode';
-import { t } from '@ValenceI18n/t';
+import type { Reencode } from "@ValenceContracts/schemas/Reencode";
+import { t } from "@ValenceI18n/t";
 
 const A_MINUTE = 60;
 
@@ -15,13 +15,13 @@ const AN_HOUR = 60 * A_MINUTE;
  */
 const roughly = (speed: string, seconds: number): string => {
   if (seconds < A_MINUTE) {
-    return t('client.admin.describeEncodeProgress.speedLessThanAMinuteLeft', { speed });
+    return t("client.admin.describeEncodeProgress.speedLessThanAMinuteLeft", { speed });
   }
 
   if (seconds < AN_HOUR) {
     const minutes = Math.round(seconds / A_MINUTE);
 
-    return t('client.admin.describeEncodeProgress.speedAboutMinutesLeft', {
+    return t("client.admin.describeEncodeProgress.speedAboutMinutesLeft", {
       speed,
       count: minutes,
     });
@@ -29,7 +29,7 @@ const roughly = (speed: string, seconds: number): string => {
 
   const hours = Math.round(seconds / AN_HOUR);
 
-  return t('client.admin.describeEncodeProgress.speedAboutHoursLeft', { speed, count: hours });
+  return t("client.admin.describeEncodeProgress.speedAboutHoursLeft", { speed, count: hours });
 };
 
 /**
@@ -50,13 +50,13 @@ const roughly = (speed: string, seconds: number): string => {
  */
 const describeEncodeProgress = (reencode: Reencode, now = Date.now()): string => {
   if (reencode.startedAt === null || reencode.progress <= 0) {
-    return '';
+    return "";
   }
 
   const elapsed = (now - Date.parse(reencode.startedAt)) / 1000;
 
   if (!Number.isFinite(elapsed) || elapsed <= 0) {
-    return '';
+    return "";
   }
 
   const speed = (reencode.progress * reencode.durationSeconds) / elapsed;

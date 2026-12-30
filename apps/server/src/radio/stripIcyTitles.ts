@@ -46,7 +46,7 @@ const stripIcyTitles = (
           if (textLeft === 0) {
             const said = TITLE.exec(new TextDecoder().decode(new Uint8Array(text)))?.[1]?.trim();
 
-            onTitle(said === undefined || said === '' ? null : said);
+            onTitle(said === undefined || said === "" ? null : said);
             soundLeft = every;
           }
         }

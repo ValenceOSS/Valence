@@ -1,4 +1,4 @@
-import type { SeriesBook } from '@ValenceContracts/schemas/MediaRequest';
+import type { SeriesBook } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * The cover a book series is shown with where it has none of its own: the first book of the series
@@ -9,7 +9,7 @@ import type { SeriesBook } from '@ValenceContracts/schemas/MediaRequest';
  * @returns The cover, or nothing where none of them has one.
  */
 const seriesCoverOf = (
-  books: readonly Pick<SeriesBook, 'position' | 'isCompanion' | 'coverUrl'>[],
+  books: readonly Pick<SeriesBook, "position" | "isCompanion" | "coverUrl">[],
 ) => {
   const covered = books.filter((book) => book.coverUrl !== null);
   const numbered = covered

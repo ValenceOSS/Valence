@@ -1,4 +1,4 @@
-import type { Permission } from '@ValenceContracts/schemas/Permission';
+import type { Permission } from "@ValenceContracts/schemas/Permission";
 
 /**
  * Whether a request comes with an API key held to some of its account's permissions, which the

@@ -1,12 +1,12 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render } from '@testing-library/react-native';
-import { appearanceQueries } from '@ValenceClient/query/appearanceQueries';
-import { AppearanceSchema } from '@ValenceContracts/schemas/Roundness';
-import { useKeyboardIsUp } from '@ValenceMobile/hooks/useKeyboardIsUp';
-import { theDrawnRoot } from '@ValenceMobile/testing/theDrawnRoot';
-import { AMarkAtTheTop } from './AMarkAtTheTop';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render } from "@testing-library/react-native";
+import { appearanceQueries } from "@ValenceClient/query/appearanceQueries";
+import { AppearanceSchema } from "@ValenceContracts/schemas/Roundness";
+import { useKeyboardIsUp } from "@ValenceMobile/hooks/useKeyboardIsUp";
+import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
+import { AMarkAtTheTop } from "./AMarkAtTheTop";
 
-jest.mock('@ValenceMobile/hooks/useKeyboardIsUp', () => ({
+jest.mock("@ValenceMobile/hooks/useKeyboardIsUp", () => ({
   useKeyboardIsUp: jest.fn(() => false),
 }));
 
@@ -34,21 +34,21 @@ beforeEach(() => {
   jest.mocked(useKeyboardIsUp).mockReturnValue(false);
 });
 
-describe('AMarkAtTheTop', () => {
-  it('draws Valence’s mark at the top, the same way below the clock on every step', async () => {
+describe("AMarkAtTheTop", () => {
+  it("draws Valence’s mark at the top, the same way below the clock on every step", async () => {
     const drawn = await drawTheMarkAtTheTop();
 
-    expect(drawn.getByLabelText('Valence')).toBeTruthy();
-    expect(theDrawnRoot()).toHaveStyle({ position: 'absolute', top: 79, opacity: 1 });
+    expect(drawn.getByLabelText("Valence")).toBeTruthy();
+    expect(theDrawnRoot()).toHaveStyle({ position: "absolute", top: 79, opacity: 1 });
   });
 
-  it('lets touches through to the step beneath', async () => {
+  it("lets touches through to the step beneath", async () => {
     await drawTheMarkAtTheTop();
 
-    expect(theDrawnRoot()).toHaveProp('pointerEvents', 'none');
+    expect(theDrawnRoot()).toHaveProp("pointerEvents", "none");
   });
 
-  it('stays in sight for a keyboard it arrives to, which is the last screen’s on its way down', async () => {
+  it("stays in sight for a keyboard it arrives to, which is the last screen’s on its way down", async () => {
     jest.mocked(useKeyboardIsUp).mockReturnValue(true);
 
     await drawTheMarkAtTheTop();

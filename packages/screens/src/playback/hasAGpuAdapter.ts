@@ -5,6 +5,6 @@
  * @returns Whether it hands one over.
  */
 const hasAGpuAdapter = async (): Promise<boolean> =>
-  'gpu' in navigator && (await navigator.gpu.requestAdapter()) !== null;
+  "gpu" in navigator && (await navigator.gpu.requestAdapter()) !== null;
 
 export { hasAGpuAdapter };

@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import type { MediaSegment } from './MediaSegment';
+import { z } from "zod";
+import type { MediaSegment } from "./MediaSegment";
 
 const WatchProgressSchema = z.object({
   mediaId: z.string().uuid(),
@@ -35,7 +35,7 @@ const watchedFrom = (durationSeconds: number, segments: readonly MediaSegment[] 
     ...segments
       .filter(
         (segment) =>
-          segment.kind === 'credits' &&
+          segment.kind === "credits" &&
           segment.startSeconds >= durationSeconds * CREDITS_COUNT_PAST_SHARE,
       )
       .map((segment) => segment.startSeconds),

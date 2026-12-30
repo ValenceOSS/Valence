@@ -1,9 +1,9 @@
-import { createConnection } from 'mysql2/promise';
-import { z } from 'zod';
-import { readMysqlAddress } from './connection/readMysqlAddress';
-import { COLLATIONS } from './COLLATIONS';
-import { flavourOfVersion } from './flavourOfVersion';
-import { scratchDatabaseName } from './scratchDatabaseName';
+import { createConnection } from "mysql2/promise";
+import { z } from "zod";
+import { readMysqlAddress } from "./connection/readMysqlAddress";
+import { COLLATIONS } from "./COLLATIONS";
+import { flavourOfVersion } from "./flavourOfVersion";
+import { scratchDatabaseName } from "./scratchDatabaseName";
 
 const VersionSchema = z.tuple([z.object({ version: z.string() })]);
 
@@ -17,9 +17,9 @@ const VersionSchema = z.tuple([z.object({ version: z.string() })]);
 const toTheTestServer = async () => {
   const server = process.env.MYSQL_TEST_URL;
 
-  if (server === undefined || server === '') {
+  if (server === undefined || server === "") {
     throw new Error(
-      'MYSQL_TEST_URL is not set. Bring up docker/compose.test.yaml and point it at mysql://root:valence@127.0.0.1:3307 (MySQL) or :3308 (MariaDB).',
+      "MYSQL_TEST_URL is not set. Bring up docker/compose.test.yaml and point it at mysql://root:valence@127.0.0.1:3307 (MySQL) or :3308 (MariaDB).",
     );
   }
 
@@ -40,7 +40,7 @@ const createScratchDatabase = async () => {
   const { server, connection } = await toTheTestServer();
 
   try {
-    const [rows] = await connection.query('select version() as version');
+    const [rows] = await connection.query("select version() as version");
     const [{ version }] = VersionSchema.parse(rows);
     const collation = COLLATIONS[flavourOfVersion(version)];
 

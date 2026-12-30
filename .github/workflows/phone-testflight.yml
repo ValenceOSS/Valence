@@ -1,4 +1,4 @@
-name: 'Deploy: Phone app to TestFlight'
+name: "Deploy: Phone app to TestFlight"
 
 # Builds the phone app on one of GitHub's macOS runners and uploads it to TestFlight.
 #
@@ -39,7 +39,7 @@ on:
       ref:
         type: string
         required: false
-        default: ''
+        default: ""
       profile:
         type: string
         required: false
@@ -47,13 +47,13 @@ on:
       version:
         type: string
         required: false
-        default: ''
+        default: ""
   workflow_dispatch:
     inputs:
       ref:
         description: Branch or commit to build, where it should not be the one this is started from
         required: false
-        default: ''
+        default: ""
       profile:
         description: Which EAS build profile to build with
         type: choice
@@ -64,7 +64,7 @@ on:
       version:
         description: Empty for a build of the code as it is, or a release for the App Store, such as 1.12.0-release
         required: false
-        default: ''
+        default: ""
 
 concurrency:
   group: phone-testflight
@@ -154,7 +154,7 @@ jobs:
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           PROFILE: ${{ inputs.profile }}
-          EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: '1'
+          EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: "1"
 
       - name: Send to TestFlight
         run: >

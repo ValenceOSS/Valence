@@ -1,6 +1,6 @@
-import { join } from 'node:path';
-import { safeFileName } from '@ValenceCore/functions/safeFileName';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import { join } from "node:path";
+import { safeFileName } from "@ValenceCore/functions/safeFileName";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 /**
  * The folder in its library that a film or series is filed into: the one the library already keeps
@@ -15,8 +15,8 @@ const libraryFolderOf = ({
   libraryFolder,
   title,
   year,
-}: Pick<MediaRequestRecord, 'libraryPath' | 'libraryFolder' | 'title' | 'year'>): string =>
+}: Pick<MediaRequestRecord, "libraryPath" | "libraryFolder" | "title" | "year">): string =>
   libraryFolder ??
-  join(libraryPath, `${safeFileName(title)}${year === null ? '' : ` (${year.toString()})`}`);
+  join(libraryPath, `${safeFileName(title)}${year === null ? "" : ` (${year.toString()})`}`);
 
 export { libraryFolderOf };

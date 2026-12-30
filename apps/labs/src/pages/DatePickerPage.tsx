@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { DatePicker } from '@ValenceLabs/core/components/DatePicker/DatePicker';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { DatePicker } from "@ValenceLabs/core/components/DatePicker/DatePicker";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
 
 const DatePickerPage = () => {
   const [day, setDay] = useState<Date | null>(null);
@@ -24,6 +24,6 @@ const DatePickerPage = () => {
     </Section>
   );
 };
-DatePickerPage.displayName = 'DatePickerPage';
+DatePickerPage.displayName = "DatePickerPage";
 
 export { DatePickerPage };

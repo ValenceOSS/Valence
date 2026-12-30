@@ -1,4 +1,4 @@
-import type { BookTextLine } from '@ValenceContracts/schemas/BookText';
+import type { BookTextLine } from "@ValenceContracts/schemas/BookText";
 
 /**
  * Lines of a book's text already in hand, handed out one at a time as lines still being read are.

@@ -1,9 +1,9 @@
-import { Suspense, lazy, useEffect } from 'react';
-import { Spinner } from '@ValenceUI/Spinner';
-import { DocsPageFrame } from '@ValenceDocs/components/DocsPageFrame/DocsPageFrame';
+import { Suspense, lazy, useEffect } from "react";
+import { Spinner } from "@ValenceUI/Spinner";
+import { DocsPageFrame } from "@ValenceDocs/components/DocsPageFrame/DocsPageFrame";
 
 const ApiReference = lazy(() =>
-  import('@ValenceDocs/components/ApiReferencePage/components/ApiReference/ApiReference').then(
+  import("@ValenceDocs/components/ApiReferencePage/components/ApiReference/ApiReference").then(
     ({ ApiReference: loaded }) => ({ default: loaded }),
   ),
 );
@@ -14,7 +14,7 @@ const ApiReference = lazy(() =>
  */
 const ApiReferencePage = () => {
   useEffect(() => {
-    document.title = 'API reference | Valence Docs';
+    document.title = "API reference | Valence Docs";
   }, []);
 
   return (
@@ -32,6 +32,6 @@ const ApiReferencePage = () => {
   );
 };
 
-ApiReferencePage.displayName = 'ApiReferencePage';
+ApiReferencePage.displayName = "ApiReferencePage";
 
 export { ApiReferencePage };

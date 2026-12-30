@@ -1,9 +1,9 @@
-import { JOB_DEFINITIONS, scheduleQueueNameFor } from './jobDefinitions';
-import type { JobDefinition } from './jobDefinitions';
-import { toCron } from './scheduleTrigger';
-import type { JobQueue } from './JobQueue';
-import type { JobScheduleService } from './JobScheduleService';
-import type { JobTriggerStore } from './JobTriggerStore';
+import { JOB_DEFINITIONS, scheduleQueueNameFor } from "./jobDefinitions";
+import type { JobDefinition } from "./jobDefinitions";
+import { toCron } from "./scheduleTrigger";
+import type { JobQueue } from "./JobQueue";
+import type { JobScheduleService } from "./JobScheduleService";
+import type { JobTriggerStore } from "./JobTriggerStore";
 
 type CreateJobScheduleServiceOptions = {
   store: JobTriggerStore;
@@ -100,7 +100,7 @@ const createJobScheduleService = ({
 
       const stored = await store.list();
       const startupKinds = new Set(
-        stored.filter((row) => row.trigger.kind === 'startup').map((row) => row.kind),
+        stored.filter((row) => row.trigger.kind === "startup").map((row) => row.kind),
       );
 
       return definitions

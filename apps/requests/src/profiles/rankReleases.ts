@@ -1,6 +1,6 @@
-import { isScarce } from '@ValenceRequests/profiles/isScarce';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
-import type { Judgement } from '@ValenceContracts/schemas/QualityProfile';
+import { isScarce } from "@ValenceRequests/profiles/isScarce";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
+import type { Judgement } from "@ValenceContracts/schemas/QualityProfile";
 
 type Ranked = { releases: Release[]; judgements: Judgement[]; pickedId: string | null };
 
@@ -11,7 +11,7 @@ type Ranked = { releases: Release[]; judgements: Judgement[]; pickedId: string |
  * @param release - The release.
  * @returns Its band, higher the more popular.
  */
-const bandOf = (release: Pick<Release, 'seeders' | 'grabs'>): number => {
+const bandOf = (release: Pick<Release, "seeders" | "grabs">): number => {
   const count = release.seeders ?? release.grabs;
 
   return count === null ? -1 : count === 0 ? 0 : Math.floor(Math.log10(count)) + 1;
@@ -64,8 +64,8 @@ const rankReleases = (
       (priorityOf.get(left.release.indexerId) ?? 50) -
         (priorityOf.get(right.release.indexerId) ?? 50) ||
       bandOf(right.release) - bandOf(left.release) ||
-      Date.parse(right.release.publishedAt ?? '1970-01-01') -
-        Date.parse(left.release.publishedAt ?? '1970-01-01'),
+      Date.parse(right.release.publishedAt ?? "1970-01-01") -
+        Date.parse(left.release.publishedAt ?? "1970-01-01"),
   );
 
   return {

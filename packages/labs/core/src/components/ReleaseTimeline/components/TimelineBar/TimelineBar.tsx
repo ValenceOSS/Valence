@@ -1,7 +1,7 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { BAR_LOOKS, QUIET_BAR } from './BAR_LOOKS';
-import type { TimelineBarProps } from '@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline.types';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { BAR_LOOKS, QUIET_BAR } from "./BAR_LOOKS";
+import type { TimelineBarProps } from "@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline.types";
 
 /**
  * A show's run along a release timeline, from its first release shown to its last, pressed to open
@@ -21,9 +21,9 @@ const TimelineBar = ({ tone, left, width, dots, isOver, label, onPress }: Timeli
 
   return (
     <div
-      data-over={isOver ? '' : undefined}
+      data-over={isOver ? "" : undefined}
       className={cn(
-        'group/bar absolute top-1/2 h-6 -translate-y-1/2 rounded-[calc(20px*var(--round))] ring-1 ring-inset [transition:filter_0.2s_ease,opacity_0.2s_ease] has-[button:hover]:brightness-125 data-over:opacity-60 motion-reduce:transition-none',
+        "group/bar absolute top-1/2 h-6 -translate-y-1/2 rounded-[calc(20px*var(--round))] ring-1 ring-inset [transition:filter_0.2s_ease,opacity_0.2s_ease] has-[button:hover]:brightness-125 data-over:opacity-60 motion-reduce:transition-none",
         look.bar,
       )}
       style={{ left: `${left.toString()}px`, width: `${width.toString()}px` }}
@@ -40,10 +40,10 @@ const TimelineBar = ({ tone, left, width, dots, isOver, label, onPress }: Timeli
         <span
           key={dot.id}
           aria-hidden="true"
-          data-out={dot.isOut ? '' : undefined}
+          data-out={dot.isOut ? "" : undefined}
           className={cn(
-            'pointer-events-none absolute top-1/2 size-2 -translate-1/2 rounded-[calc(20px*var(--round))]',
-            dot.isOut ? look.out : cn('border-[1.5px] bg-raised', look.coming),
+            "pointer-events-none absolute top-1/2 size-2 -translate-1/2 rounded-[calc(20px*var(--round))]",
+            dot.isOut ? look.out : cn("border-[1.5px] bg-raised", look.coming),
           )}
           style={{ left: `${dot.left.toString()}px` }}
         />
@@ -51,6 +51,6 @@ const TimelineBar = ({ tone, left, width, dots, isOver, label, onPress }: Timeli
     </div>
   );
 };
-TimelineBar.displayName = 'TimelineBar';
+TimelineBar.displayName = "TimelineBar";
 
 export { TimelineBar };

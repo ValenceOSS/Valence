@@ -1,7 +1,7 @@
-import { makeShareToken } from '@ValenceServer/sharing/shareToken';
-import type { CalendarFeed } from '@ValenceContracts/schemas/CalendarFeed';
-import type { CalendarFeedOwner } from '@ValenceServer/calendarFeed/CalendarFeedOwner';
-import type { CalendarFeedService } from '@ValenceServer/calendarFeed/CalendarFeedService';
+import { makeShareToken } from "@ValenceServer/sharing/shareToken";
+import type { CalendarFeed } from "@ValenceContracts/schemas/CalendarFeed";
+import type { CalendarFeedOwner } from "@ValenceServer/calendarFeed/CalendarFeedOwner";
+import type { CalendarFeedService } from "@ValenceServer/calendarFeed/CalendarFeedService";
 
 type Held = CalendarFeedOwner & {
   token: string;

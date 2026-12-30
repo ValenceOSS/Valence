@@ -1,8 +1,8 @@
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
-import type { RowData } from '@tanstack/react-table';
-import type { DataTableColumn } from './DataTable.types';
-import { t } from '@ValenceI18n/t';
+import { ActionMenu } from "@ValenceUI/ActionMenu";
+import type { ActionMenuGroup } from "@ValenceUI/ActionMenu.types";
+import type { RowData } from "@tanstack/react-table";
+import type { DataTableColumn } from "./DataTable.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The last column of a table whose rows can each be acted on: no heading, no sorting, and a menu at
@@ -16,8 +16,8 @@ const rowActionsColumn = <Row extends RowData>(
   nameOf: (row: Row) => string,
   groupsOf: (row: Row) => ActionMenuGroup[] | null,
 ): DataTableColumn<Row> => ({
-  id: 'act',
-  header: '',
+  id: "act",
+  header: "",
   enableSorting: false,
   cell: ({ row }) => {
     const groups = groupsOf(row.original);
@@ -25,7 +25,7 @@ const rowActionsColumn = <Row extends RowData>(
     return groups === null ? null : (
       <span className="flex justify-end">
         <ActionMenu
-          label={t('common.actionsForName', { name: nameOf(row.original) })}
+          label={t("common.actionsForName", { name: nameOf(row.original) })}
           groups={groups}
         />
       </span>

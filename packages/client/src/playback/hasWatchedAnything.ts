@@ -1,5 +1,5 @@
-import { STARTED_AFTER_SECONDS } from '@ValenceContracts/schemas/WatchProgress';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import { STARTED_AFTER_SECONDS } from "@ValenceContracts/schemas/WatchProgress";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 /**
  * Decides whether somebody has watched anything yet: finished something, or got far enough into it

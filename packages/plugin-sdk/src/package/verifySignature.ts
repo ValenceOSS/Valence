@@ -1,4 +1,4 @@
-import { createPublicKey, verify } from 'node:crypto';
+import { createPublicKey, verify } from "node:crypto";
 
 /**
  * Whether some bytes carry a valid Ed25519 signature from a given public key. Anything malformed
@@ -15,8 +15,8 @@ const verifySignature = (bytes: Uint8Array, signature: string, publicKeyPem: str
     const key = createPublicKey(publicKeyPem);
 
     return (
-      key.asymmetricKeyType === 'ed25519' &&
-      verify(null, bytes, key, Buffer.from(signature, 'base64'))
+      key.asymmetricKeyType === "ed25519" &&
+      verify(null, bytes, key, Buffer.from(signature, "base64"))
     );
   } catch {
     return false;

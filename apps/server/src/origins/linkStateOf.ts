@@ -1,5 +1,5 @@
-import { stat } from 'node:fs/promises';
-import type { MediaLink } from '@ValenceContracts/schemas/MediaOrigin';
+import { stat } from "node:fs/promises";
+import type { MediaLink } from "@ValenceContracts/schemas/MediaOrigin";
 
 /**
  * Whether a file is a hard link it shares with somewhere else, as a file placed from a download
@@ -19,7 +19,7 @@ const linkStateOf = async (
     return null;
   }
 
-  return found.nlink > 1 ? 'linked' : 'alone';
+  return found.nlink > 1 ? "linked" : "alone";
 };
 
 export { linkStateOf };

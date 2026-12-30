@@ -1,21 +1,21 @@
-import { withFrameQuery } from '@ValenceContracts/functions/withFrameQuery';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
+import { withFrameQuery } from "@ValenceContracts/functions/withFrameQuery";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
 import {
   CollectionDetailReadSchema,
   CollectionListReadSchema,
   CollectionReadSchema,
-} from '@ValenceContracts/schemas/Collection';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
+} from "@ValenceContracts/schemas/Collection";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
 import type {
   Collection,
   CollectionDetail,
   CollectionSubject,
   CreateCollection,
   UpdateCollection,
-} from '@ValenceContracts/schemas/Collection';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/Collection";
+import { t } from "@ValenceI18n/t";
 
 type CollectionListing = {
   containing?: CollectionSubject;
@@ -33,8 +33,8 @@ type CollectionListing = {
 const change = (path: string, method: string, body?: object): Promise<Response | null> =>
   fetch(path, {
     method,
-    credentials: 'same-origin',
-    headers: body === undefined ? {} : { 'content-type': 'application/json' },
+    credentials: "same-origin",
+    headers: body === undefined ? {} : { "content-type": "application/json" },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   }).catch(() => null);
 
@@ -49,22 +49,22 @@ const fetchCollections = async (listing: CollectionListing = {}): Promise<Collec
   const query = new URLSearchParams();
 
   if (listing.containing !== undefined) {
-    if ('mediaItemId' in listing.containing) {
-      query.set('mediaId', listing.containing.mediaItemId);
+    if ("mediaItemId" in listing.containing) {
+      query.set("mediaId", listing.containing.mediaItemId);
     } else {
-      query.set('seriesId', listing.containing.seriesId);
+      query.set("seriesId", listing.containing.seriesId);
     }
   }
 
   if (listing.withEmpty === true) {
-    query.set('withEmpty', 'true');
+    query.set("withEmpty", "true");
   }
 
   const asked = query.toString();
 
   return (
     await readFromServer(
-      `/api/collections${asked === '' ? '' : `?${asked}`}`,
+      `/api/collections${asked === "" ? "" : `?${asked}`}`,
       CollectionListReadSchema,
     )
   ).collections;
@@ -86,7 +86,7 @@ const fetchCollection = (collectionId: string): Promise<CollectionDetail> =>
  * @returns The collection, or nothing where it could not be made.
  */
 const createCollection = async (input: CreateCollection): Promise<Collection | null> => {
-  const response = await change('/api/collections', 'POST', input);
+  const response = await change("/api/collections", "POST", input);
 
   if (response === null || !response.ok) {
     return null;
@@ -105,7 +105,7 @@ const createCollection = async (input: CreateCollection): Promise<Collection | n
  * @returns Whether it was changed.
  */
 const updateCollection = async (collectionId: string, patch: UpdateCollection): Promise<boolean> =>
-  (await change(`/api/collections/${collectionId}`, 'PATCH', patch))?.ok === true;
+  (await change(`/api/collections/${collectionId}`, "PATCH", patch))?.ok === true;
 
 /**
  * Deletes a collection, leaving everything that was in it where it is.
@@ -114,7 +114,7 @@ const updateCollection = async (collectionId: string, patch: UpdateCollection): 
  * @returns Whether it was deleted.
  */
 const removeCollection = async (collectionId: string): Promise<boolean> =>
-  (await change(`/api/collections/${collectionId}`, 'DELETE'))?.ok === true;
+  (await change(`/api/collections/${collectionId}`, "DELETE"))?.ok === true;
 
 /**
  * Adds films and programmes to the end of a collection.
@@ -127,7 +127,7 @@ const addToCollection = async (
   collectionId: string,
   entries: readonly CollectionSubject[],
 ): Promise<boolean> =>
-  (await change(`/api/collections/${collectionId}/entries`, 'POST', { entries }))?.ok === true;
+  (await change(`/api/collections/${collectionId}/entries`, "POST", { entries }))?.ok === true;
 
 /**
  * Moves an entry to just after another, or to the top.
@@ -142,7 +142,7 @@ const moveInCollection = async (
   entryId: string,
   afterEntryId: string | null,
 ): Promise<boolean> =>
-  (await change(`/api/collections/${collectionId}/entries/${entryId}`, 'PATCH', { afterEntryId }))
+  (await change(`/api/collections/${collectionId}/entries/${entryId}`, "PATCH", { afterEntryId }))
     ?.ok === true;
 
 /**
@@ -153,7 +153,7 @@ const moveInCollection = async (
  * @returns Whether it was taken out.
  */
 const dropFromCollection = async (collectionId: string, entryId: string): Promise<boolean> =>
-  (await change(`/api/collections/${collectionId}/entries/${entryId}`, 'DELETE'))?.ok === true;
+  (await change(`/api/collections/${collectionId}/entries/${entryId}`, "DELETE"))?.ok === true;
 
 /**
  * Where a collection's own artwork is read from, versioned by when the collection last changed so
@@ -163,7 +163,7 @@ const dropFromCollection = async (collectionId: string, entryId: string): Promis
  * @returns The address, or nothing where it has no artwork of its own.
  */
 const collectionArtworkUrl = (
-  collection: Pick<Collection, 'id' | 'hasOwnArtwork' | 'updatedAt'>,
+  collection: Pick<Collection, "id" | "hasOwnArtwork" | "updatedAt">,
 ): string | null =>
   collection.hasOwnArtwork
     ? `/api/collections/${collection.id}/artwork?v=${encodeURIComponent(collection.updatedAt)}`
@@ -183,14 +183,14 @@ const saveCollectionArtwork = async (
   frame: PhotoFrame | null = null,
 ): Promise<string | null> => {
   const response = await fetch(withFrameQuery(`/api/collections/${collectionId}/artwork`, frame), {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': picture.type },
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": picture.type },
     body: picture,
   }).catch(() => null);
 
   if (response === null) {
-    return t('common.thatPictureCouldNotBeSent');
+    return t("common.thatPictureCouldNotBeSent");
   }
 
   if (response.ok) {
@@ -199,7 +199,7 @@ const saveCollectionArtwork = async (
 
   const said = RefusalSchema.safeParse(await response.json().catch(() => null));
 
-  return said.success ? said.data.error : t('common.thatPictureCouldNotBeUsed');
+  return said.success ? said.data.error : t("common.thatPictureCouldNotBeUsed");
 };
 
 /**
@@ -209,7 +209,7 @@ const saveCollectionArtwork = async (
  * @returns Whether it was taken away.
  */
 const dropCollectionArtwork = async (collectionId: string): Promise<boolean> =>
-  (await change(`/api/collections/${collectionId}/artwork`, 'DELETE'))?.ok === true;
+  (await change(`/api/collections/${collectionId}/artwork`, "DELETE"))?.ok === true;
 
 export type { CollectionListing };
 

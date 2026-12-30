@@ -1,9 +1,9 @@
-import { fetchListeningProgress } from '@ValenceClient/books/fetchListening';
-import { tracksOf } from '@ValenceClient/books/tracksOf';
-import { listenedOffline } from '@ValenceClient/offline/listenedOffline';
-import { whoIsListening } from '@ValenceClient/books/theAudiobookPlayer';
-import type { AudiobookPlayer } from '@ValenceClient/books/createAudiobookPlayer';
-import type { BookDetail } from '@ValenceContracts/schemas/Book';
+import { fetchListeningProgress } from "@ValenceClient/books/fetchListening";
+import { tracksOf } from "@ValenceClient/books/tracksOf";
+import { listenedOffline } from "@ValenceClient/offline/listenedOffline";
+import { whoIsListening } from "@ValenceClient/books/theAudiobookPlayer";
+import type { AudiobookPlayer } from "@ValenceClient/books/createAudiobookPlayer";
+import type { BookDetail } from "@ValenceContracts/schemas/Book";
 
 /**
  * Starts listening to a book from wherever the watching profile left off in it, or from the

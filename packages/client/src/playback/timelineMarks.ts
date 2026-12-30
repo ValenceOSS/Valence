@@ -1,8 +1,8 @@
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
 
 type TimelineMarks = {
-  stretches: { from: number; to: number; kind: MediaSegment['kind'] }[];
+  stretches: { from: number; to: number; kind: MediaSegment["kind"] }[];
   notches: number[];
 };
 

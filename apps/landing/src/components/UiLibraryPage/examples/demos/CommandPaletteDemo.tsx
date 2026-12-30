@@ -1,21 +1,21 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { CommandPalette } from '@ValenceUI/CommandPalette';
+import { useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { CommandPalette } from "@ValenceUI/CommandPalette";
 
 const GROUPS = [
   {
-    heading: 'Go to',
+    heading: "Go to",
     items: [
-      { id: 'films', label: 'Films' },
-      { id: 'shows', label: 'Shows' },
-      { id: 'music', label: 'Music', detail: 'Your library' },
+      { id: "films", label: "Films" },
+      { id: "shows", label: "Shows" },
+      { id: "music", label: "Music", detail: "Your library" },
     ],
   },
   {
-    heading: 'Do',
+    heading: "Do",
     items: [
-      { id: 'scan', label: 'Scan every library' },
-      { id: 'theme', label: 'Switch theme' },
+      { id: "scan", label: "Scan every library" },
+      { id: "theme", label: "Switch theme" },
     ],
   },
 ] as const;
@@ -26,12 +26,12 @@ const GROUPS = [
  */
 const CommandPaletteDemo = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const needle = query.trim().toLowerCase();
 
   const close = () => {
     setIsOpen(false);
-    setQuery('');
+    setQuery("");
   };
 
   return (
@@ -62,6 +62,6 @@ const CommandPaletteDemo = () => {
   );
 };
 
-CommandPaletteDemo.displayName = 'CommandPaletteDemo';
+CommandPaletteDemo.displayName = "CommandPaletteDemo";
 
 export { CommandPaletteDemo };

@@ -1,5 +1,5 @@
-import type { TelemetryReport } from '@ValenceContracts/schemas/TelemetryReport';
-import type { TranscodeDevice } from '@ValenceContracts/schemas/TranscodeDevice';
+import type { TelemetryReport } from "@ValenceContracts/schemas/TelemetryReport";
+import type { TranscodeDevice } from "@ValenceContracts/schemas/TranscodeDevice";
 
 const MOST_LISTED = 16;
 
@@ -7,7 +7,7 @@ const MODEL_LENGTH = 120;
 
 const ACCEL_LENGTH = 32;
 
-const QUALCOMM_WORDS = ['qualcomm', 'adreno', 'snapdragon'];
+const QUALCOMM_WORDS = ["qualcomm", "adreno", "snapdragon"];
 
 type GraphicsReading = {
   devices: readonly TranscodeDevice[];
@@ -21,11 +21,11 @@ type GraphicsReading = {
  * @param device - The device the media service found.
  * @returns Its maker, for the report.
  */
-const vendorOf = (device: TranscodeDevice): TelemetryReport['gpus'][number]['vendor'] => {
+const vendorOf = (device: TranscodeDevice): TelemetryReport["gpus"][number]["vendor"] => {
   const name = device.name.toLowerCase();
 
-  return device.vendor === 'other' && QUALCOMM_WORDS.some((word) => name.includes(word))
-    ? 'qualcomm'
+  return device.vendor === "other" && QUALCOMM_WORDS.some((word) => name.includes(word))
+    ? "qualcomm"
     : device.vendor;
 };
 
@@ -39,14 +39,14 @@ const vendorOf = (device: TranscodeDevice): TelemetryReport['gpus'][number]['ven
 const readTelemetryGraphics = ({
   devices,
   accels,
-}: GraphicsReading): Pick<TelemetryReport, 'gpus' | 'accels'> => ({
+}: GraphicsReading): Pick<TelemetryReport, "gpus" | "accels"> => ({
   gpus: devices.slice(0, MOST_LISTED).map((device) => ({
     vendor: vendorOf(device),
     model: device.name.trim().slice(0, MODEL_LENGTH),
   })),
   accels: [
     ...new Set(
-      accels.map((accel) => accel.trim().slice(0, ACCEL_LENGTH)).filter((accel) => accel !== ''),
+      accels.map((accel) => accel.trim().slice(0, ACCEL_LENGTH)).filter((accel) => accel !== ""),
     ),
   ].slice(0, MOST_LISTED),
 });

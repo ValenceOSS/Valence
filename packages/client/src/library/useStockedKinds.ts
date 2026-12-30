@@ -1,11 +1,11 @@
-import { isVideoKind } from '@ValenceContracts/functions/isVideoKind';
-import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { useEveryBook } from '@ValenceClient/books/useEveryBook';
-import { isToHear } from '@ValenceClient/books/isToHear';
-import { isToRead } from '@ValenceClient/books/isToRead';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import { isVideoKind } from "@ValenceContracts/functions/isVideoKind";
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useEveryBook } from "@ValenceClient/books/useEveryBook";
+import { isToHear } from "@ValenceClient/books/isToHear";
+import { isToRead } from "@ValenceClient/books/isToRead";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 type StockedKinds = {
   films: boolean;
@@ -33,7 +33,7 @@ const useStockedKinds = (): StockedKinds | null => {
     [libraries.data],
   );
   const anyFilm = useQuery({
-    ...libraryQueries.across(watchable, { kind: 'films', limit: 1 }),
+    ...libraryQueries.across(watchable, { kind: "films", limit: 1 }),
     enabled: watchable.length > 0,
   });
   const every = useEveryBook();
@@ -52,10 +52,10 @@ const useStockedKinds = (): StockedKinds | null => {
 
   return {
     films: (anyFilm.data ?? []).length > 0,
-    shows: holds('shows') || holds('anime'),
+    shows: holds("shows") || holds("anime"),
     books: shelved.toRead,
     audiobooks: shelved.toHear,
-    music: holds('music'),
+    music: holds("music"),
   };
 };
 

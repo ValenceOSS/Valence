@@ -1,4 +1,4 @@
-import { channelsOf } from '@ValenceCore/functions/channelsOf';
+import { channelsOf } from "@ValenceCore/functions/channelsOf";
 
 /**
  * How bright a colour looks, as its relative luminance: what a screen gives off for it, weighted as

@@ -1,6 +1,6 @@
-import type { CastState } from './castPlayback.types';
+import type { CastState } from "./castPlayback.types";
 
-const OWN_NAMES = ['localhost', '127.0.0.1', '::1', '0.0.0.0'];
+const OWN_NAMES = ["localhost", "127.0.0.1", "::1", "0.0.0.0"];
 
 /**
  * Decides whether a device elsewhere on the network could actually fetch from this address — a
@@ -53,21 +53,21 @@ const watchCastState = (
 ): (() => void) => {
   const stops: (() => void)[] = [];
 
-  if (typeof element.webkitShowPlaybackTargetPicker === 'function') {
+  if (typeof element.webkitShowPlaybackTargetPicker === "function") {
     const look = () => {
-      onChange(element.webkitCurrentPlaybackTargetIsWireless === true ? 'connected' : 'available');
+      onChange(element.webkitCurrentPlaybackTargetIsWireless === true ? "connected" : "available");
     };
 
     const onAvailability = () => {
       look();
     };
 
-    element.addEventListener('webkitplaybacktargetavailabilitychanged', onAvailability);
-    element.addEventListener('webkitcurrentplaybacktargetiswirelesschanged', look);
+    element.addEventListener("webkitplaybacktargetavailabilitychanged", onAvailability);
+    element.addEventListener("webkitcurrentplaybacktargetiswirelesschanged", look);
 
     stops.push(() => {
-      element.removeEventListener('webkitplaybacktargetavailabilitychanged', onAvailability);
-      element.removeEventListener('webkitcurrentplaybacktargetiswirelesschanged', look);
+      element.removeEventListener("webkitplaybacktargetavailabilitychanged", onAvailability);
+      element.removeEventListener("webkitcurrentplaybacktargetiswirelesschanged", look);
     });
   }
 
@@ -77,27 +77,27 @@ const watchCastState = (
   if (remote !== undefined) {
     const said = (state: string) => {
       onChange(
-        state === 'connected' ? 'connected' : state === 'connecting' ? 'connecting' : 'available',
+        state === "connected" ? "connected" : state === "connecting" ? "connecting" : "available",
       );
     };
 
     const onConnecting = () => {
-      onChange('connecting');
+      onChange("connecting");
     };
     const onConnect = () => {
-      onChange('connected');
+      onChange("connected");
     };
     const onDisconnect = () => {
-      onChange('available');
+      onChange("available");
     };
 
-    remote.addEventListener('connecting', onConnecting);
-    remote.addEventListener('connect', onConnect);
-    remote.addEventListener('disconnect', onDisconnect);
+    remote.addEventListener("connecting", onConnecting);
+    remote.addEventListener("connect", onConnect);
+    remote.addEventListener("disconnect", onDisconnect);
 
     void remote
       .watchAvailability(() => {
-        onChange('available');
+        onChange("available");
       })
       .then((watch) => {
         stops.push(() => {
@@ -109,9 +109,9 @@ const watchCastState = (
     said(remote.state);
 
     stops.push(() => {
-      remote.removeEventListener('connecting', onConnecting);
-      remote.removeEventListener('connect', onConnect);
-      remote.removeEventListener('disconnect', onDisconnect);
+      remote.removeEventListener("connecting", onConnecting);
+      remote.removeEventListener("connect", onConnect);
+      remote.removeEventListener("disconnect", onDisconnect);
     });
   }
 
@@ -122,7 +122,7 @@ const watchCastState = (
   };
 };
 
-type PromptOutcome = 'shown' | 'dismissed' | 'refused' | 'unsupported';
+type PromptOutcome = "shown" | "dismissed" | "refused" | "unsupported";
 
 /**
  * Asks the browser to show its own list of devices, since choosing one is something only the browser
@@ -132,13 +132,13 @@ type PromptOutcome = 'shown' | 'dismissed' | 'refused' | 'unsupported';
  * @returns The device chosen, or null where nobody chose one.
  */
 const promptForDevice = async (element: HTMLVideoElement): Promise<PromptOutcome> => {
-  if (typeof element.webkitShowPlaybackTargetPicker === 'function') {
+  if (typeof element.webkitShowPlaybackTargetPicker === "function") {
     try {
       element.webkitShowPlaybackTargetPicker();
 
-      return 'shown';
+      return "shown";
     } catch {
-      return 'refused';
+      return "refused";
     }
   }
 
@@ -146,17 +146,17 @@ const promptForDevice = async (element: HTMLVideoElement): Promise<PromptOutcome
 
   // oxlint-disable-next-line typescript/no-unnecessary-condition -- As above: the type is a promise the browser has not necessarily kept.
   if (remote === undefined) {
-    return 'unsupported';
+    return "unsupported";
   }
 
   try {
     await remote.prompt();
 
-    return 'shown';
+    return "shown";
   } catch (error) {
-    const named = error instanceof Error ? error.name : '';
+    const named = error instanceof Error ? error.name : "";
 
-    return named === 'AbortError' || named === 'NotAllowedError' ? 'dismissed' : 'refused';
+    return named === "AbortError" || named === "NotAllowedError" ? "dismissed" : "refused";
   }
 };
 

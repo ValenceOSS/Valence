@@ -1,4 +1,4 @@
-import type { FixtureTier } from './fixtureMatrix';
+import type { FixtureTier } from "./fixtureMatrix";
 
 type DerivedFixture = {
   name: string;
@@ -12,22 +12,22 @@ type DerivedFixture = {
 
 const DERIVED: readonly DerivedFixture[] = [
   {
-    name: 'vobsub-subtitles',
+    name: "vobsub-subtitles",
     tier: 1,
-    file: 'vobsub-subtitles.mkv',
-    from: 'pgs-subtitles.mkv',
-    subtitleEncoder: 'dvdsub',
-    licence: 'Derived from a fetched fixture; never redistributed',
-    covers: 'DVD bitmap subtitles, which Valence must burn in rather than convert',
+    file: "vobsub-subtitles.mkv",
+    from: "pgs-subtitles.mkv",
+    subtitleEncoder: "dvdsub",
+    licence: "Derived from a fetched fixture; never redistributed",
+    covers: "DVD bitmap subtitles, which Valence must burn in rather than convert",
   },
   {
-    name: 'dvbsub-subtitles',
+    name: "dvbsub-subtitles",
     tier: 1,
-    file: 'dvbsub-subtitles.mkv',
-    from: 'pgs-subtitles.mkv',
-    subtitleEncoder: 'dvbsub',
-    licence: 'Derived from a fetched fixture; never redistributed',
-    covers: 'Broadcast bitmap subtitles, the third image format the schema claims',
+    file: "dvbsub-subtitles.mkv",
+    from: "pgs-subtitles.mkv",
+    subtitleEncoder: "dvbsub",
+    licence: "Derived from a fetched fixture; never redistributed",
+    covers: "Broadcast bitmap subtitles, the third image format the schema claims",
   },
 ];
 
@@ -49,19 +49,19 @@ const derivedArguments = (
   sourcePath: string,
   outputPath: string,
 ): string[] => [
-  '-hide_banner',
-  '-loglevel',
-  'error',
-  '-y',
-  '-i',
+  "-hide_banner",
+  "-loglevel",
+  "error",
+  "-y",
+  "-i",
   sourcePath,
-  '-map',
-  '0:v',
-  '-map',
-  '0:s',
-  '-c:v',
-  'copy',
-  '-c:s',
+  "-map",
+  "0:v",
+  "-map",
+  "0:s",
+  "-c:v",
+  "copy",
+  "-c:s",
   fixture.subtitleEncoder,
   outputPath,
 ];

@@ -1,5 +1,5 @@
-import type { Avatar, ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
-import type { Household } from '@ValenceContracts/schemas/Household';
+import type { Avatar, ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
+import type { Household } from "@ValenceContracts/schemas/Household";
 
 type AccountAvatarDraft = {
   avatar: Avatar;

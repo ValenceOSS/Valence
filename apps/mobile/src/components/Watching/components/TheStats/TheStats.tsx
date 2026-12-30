@@ -1,15 +1,15 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { APlayerPanel } from '@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import type { TheStatsProps } from './TheStats.types';
-import { t } from '@ValenceI18n/t';
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { APlayerPanel } from "@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import type { TheStatsProps } from "./TheStats.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    backgroundColor: "rgba(255, 255, 255, 0.06)",
     borderRadius: 14,
-    flexBasis: '47%',
+    flexBasis: "47%",
     flexGrow: 1,
     gap: 6,
     padding: 14,
@@ -20,9 +20,9 @@ const styles = StyleSheet.create({
     fontSize: 11,
     letterSpacing: 1,
     marginBottom: 2,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
   },
-  cards: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingBottom: 24, paddingTop: 16 },
+  cards: { flexDirection: "row", flexWrap: "wrap", gap: 12, paddingBottom: 24, paddingTop: 16 },
   heading: { paddingRight: 60 },
   name: {
     color: PLAYER_LOOK.colours.quiet,
@@ -30,13 +30,13 @@ const styles = StyleSheet.create({
     fontSize: 12,
     width: 110,
   },
-  row: { flexDirection: 'row', gap: 10 },
+  row: { flexDirection: "row", gap: 10 },
   value: {
     color: PLAYER_LOOK.colours.text,
     flex: 1,
     fontFamily: FONTS.sans.semibold,
     fontSize: 12,
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
   },
 });
 
@@ -50,8 +50,8 @@ const styles = StyleSheet.create({
  * @param onClose - Told to close it.
  */
 const TheStats = ({ groups, onClose }: TheStatsProps) => (
-  <APlayerPanel label={t('phone.watching.closeTheStats')} onClose={onClose}>
-    <Text style={[PLAYER_LOOK.styles.heading, styles.heading]}>{t('common.statsForNerds')}</Text>
+  <APlayerPanel label={t("phone.watching.closeTheStats")} onClose={onClose}>
+    <Text style={[PLAYER_LOOK.styles.heading, styles.heading]}>{t("common.statsForNerds")}</Text>
 
     <ScrollView contentContainerStyle={styles.cards} showsVerticalScrollIndicator={false}>
       {groups.map((group) => (
@@ -72,6 +72,6 @@ const TheStats = ({ groups, onClose }: TheStatsProps) => (
   </APlayerPanel>
 );
 
-TheStats.displayName = 'TheStats';
+TheStats.displayName = "TheStats";
 
 export { TheStats };

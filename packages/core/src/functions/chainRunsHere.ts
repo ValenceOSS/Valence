@@ -1,4 +1,4 @@
-type ChainShape = 'preview' | 'sheet' | 'transcode';
+type ChainShape = "preview" | "sheet" | "transcode";
 
 type VerifiedChain = {
   accel: string;
@@ -37,7 +37,7 @@ const chainRunsHere = (
   shape: ChainShape,
   bitDepth?: number | null,
 ): boolean => {
-  const depth = typeof bitDepth === 'number' && bitDepth > EIGHT_BIT ? TEN_BIT : EIGHT_BIT;
+  const depth = typeof bitDepth === "number" && bitDepth > EIGHT_BIT ? TEN_BIT : EIGHT_BIT;
 
   const found = chains.find(
     (chain) => chain.accel === accel && chain.shape === shape && chain.bitDepth === depth,

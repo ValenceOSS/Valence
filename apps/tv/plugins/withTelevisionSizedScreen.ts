@@ -1,7 +1,7 @@
-import { withMainActivity, withMainApplication } from 'expo/config-plugins.js';
-import type { ConfigPlugin } from 'expo/config-plugins.js';
+import { withMainActivity, withMainApplication } from "expo/config-plugins.js";
+import type { ConfigPlugin } from "expo/config-plugins.js";
 
-const IMPORT = 'import app.valence.tv.screen.TelevisionScreen';
+const IMPORT = "import app.valence.tv.screen.TelevisionScreen";
 
 const FOR_THE_ACTIVITY = `
   override fun attachBaseContext(newBase: android.content.Context) {
@@ -25,7 +25,7 @@ const FOR_THE_APPLICATION = `
  * @returns The file, changed where it had not been already.
  */
 const addToClass = (source: string, className: string, member: string): string => {
-  if (source.includes('TelevisionScreen')) {
+  if (source.includes("TelevisionScreen")) {
     return source;
   }
 
@@ -50,14 +50,14 @@ const withTelevisionSizedScreen: ConfigPlugin = (config) =>
       ...asked,
       modResults: {
         ...asked.modResults,
-        contents: addToClass(asked.modResults.contents, 'MainActivity', FOR_THE_ACTIVITY),
+        contents: addToClass(asked.modResults.contents, "MainActivity", FOR_THE_ACTIVITY),
       },
     })),
     (asked) => ({
       ...asked,
       modResults: {
         ...asked.modResults,
-        contents: addToClass(asked.modResults.contents, 'MainApplication', FOR_THE_APPLICATION),
+        contents: addToClass(asked.modResults.contents, "MainApplication", FOR_THE_APPLICATION),
       },
     }),
   );

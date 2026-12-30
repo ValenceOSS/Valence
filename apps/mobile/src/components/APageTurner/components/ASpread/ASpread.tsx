@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { Animated, PanResponder, Pressable, View } from 'react-native';
-import type { GestureResponderEvent } from 'react-native';
-import { ALeaf } from './components/ALeaf/ALeaf';
-import type { ASpreadProps } from './ASpread.types';
+import { useEffect, useState } from "react";
+import { Animated, PanResponder, Pressable, View } from "react-native";
+import type { GestureResponderEvent } from "react-native";
+import { ALeaf } from "./components/ALeaf/ALeaf";
+import type { ASpreadProps } from "./ASpread.types";
 
 const MOST_ZOOM = 4;
 
@@ -49,10 +49,10 @@ const ASpread = ({ leaves, fit, breadth, tall, isRightToLeft, onTap, onZoomed }:
     fromX: 0,
     fromY: 0,
   }));
-  const [latest] = useState(() => new Map([['now', { onZoomed, breadth, tall }]]));
+  const [latest] = useState(() => new Map([["now", { onZoomed, breadth, tall }]]));
 
   useEffect(() => {
-    latest.set('now', { onZoomed, breadth, tall });
+    latest.set("now", { onZoomed, breadth, tall });
   });
 
   const [responder] = useState(() =>
@@ -85,7 +85,7 @@ const ASpread = ({ leaves, fit, breadth, tall, isRightToLeft, onTap, onZoomed }:
         }
 
         if (now.zoom > 1) {
-          const { breadth: wide, tall: high } = latest.get('now') ?? { breadth, tall };
+          const { breadth: wide, tall: high } = latest.get("now") ?? { breadth, tall };
           const roomAcross = (wide * (now.zoom - 1)) / 2;
           const roomDown = (high * (now.zoom - 1)) / 2;
 
@@ -110,7 +110,7 @@ const ASpread = ({ leaves, fit, breadth, tall, isRightToLeft, onTap, onZoomed }:
           ]).start();
         }
 
-        latest.get('now')?.onZoomed(now.zoom > 1);
+        latest.get("now")?.onZoomed(now.zoom > 1);
       },
     }),
   );
@@ -118,7 +118,7 @@ const ASpread = ({ leaves, fit, breadth, tall, isRightToLeft, onTap, onZoomed }:
   const leaf = breadth / Math.max(1, leaves.length);
 
   return (
-    <View style={{ height: tall, overflow: 'hidden', width: breadth }} {...responder.panHandlers}>
+    <View style={{ height: tall, overflow: "hidden", width: breadth }} {...responder.panHandlers}>
       <Pressable
         onPress={(event) => {
           onTap(event.nativeEvent.pageX);
@@ -126,7 +126,7 @@ const ASpread = ({ leaves, fit, breadth, tall, isRightToLeft, onTap, onZoomed }:
       >
         <Animated.View
           style={{
-            flexDirection: isRightToLeft ? 'row-reverse' : 'row',
+            flexDirection: isRightToLeft ? "row-reverse" : "row",
             height: tall,
             transform: [{ translateX: shift.x }, { translateY: shift.y }, { scale }],
             width: breadth,
@@ -147,6 +147,6 @@ const ASpread = ({ leaves, fit, breadth, tall, isRightToLeft, onTap, onZoomed }:
   );
 };
 
-ASpread.displayName = 'ASpread';
+ASpread.displayName = "ASpread";
 
 export { ASpread };

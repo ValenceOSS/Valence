@@ -16,10 +16,10 @@ const describeDay = (day: string | null | undefined): string | null => {
   return Number.isNaN(at)
     ? null
     : new Date(at).toLocaleDateString(undefined, {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        timeZone: 'UTC',
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
       });
 };
 

@@ -1,6 +1,6 @@
-import { LibraryKindSchema } from '@ValenceContracts/schemas/Library';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { Hidden } from '@ValenceContracts/schemas/Hidden';
+import { LibraryKindSchema } from "@ValenceContracts/schemas/Library";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { Hidden } from "@ValenceContracts/schemas/Hidden";
 
 /**
  * The titles hidden one by one, under each kind of media the server holds — every kind a library is
@@ -18,7 +18,7 @@ const hiddenByKind = (
   hidden: readonly Hidden[],
 ): { kind: LibraryKind; hidden: Hidden[] }[] => {
   const titles = hidden.flatMap((entry) =>
-    entry.kind === 'library'
+    entry.kind === "library"
       ? []
       : [{ entry, kind: LibraryKindSchema.safeParse(entry.libraryKind).data ?? null }],
   );

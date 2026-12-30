@@ -1,8 +1,8 @@
-import { markTheScroller } from '@ValenceDesktop/preload/markTheScroller';
+import { markTheScroller } from "@ValenceDesktop/preload/markTheScroller";
 
-const MARK = 'valenceDesktop';
+const MARK = "valenceDesktop";
 
-const PLATFORM = 'valencePlatform';
+const PLATFORM = "valencePlatform";
 
 /**
  * Marks a page's root element with what the window is and the theme somebody chose.
@@ -12,12 +12,12 @@ const PLATFORM = 'valencePlatform';
  * @param theme - The theme held on this computer, if one was chosen.
  */
 const markTheRoot = (root: HTMLElement, platform: string, theme: string | undefined): void => {
-  root.dataset[MARK] = 'true';
+  root.dataset[MARK] = "true";
   root.dataset[PLATFORM] = platform;
   markTheScroller(root, platform);
 
-  if (theme === 'light' || theme === 'dark') {
-    root.dataset['theme'] = theme;
+  if (theme === "light" || theme === "dark") {
+    root.dataset["theme"] = theme;
   }
 };
 
@@ -42,7 +42,7 @@ const markTheRoot = (root: HTMLElement, platform: string, theme: string | undefi
  * @param theme - The theme held on this computer, if one was chosen.
  */
 const markTheDocument = (within: Document, platform: string, theme?: string): void => {
-  const root = within.querySelector('html');
+  const root = within.querySelector("html");
 
   if (root !== null) {
     markTheRoot(root, platform, theme);
@@ -51,7 +51,7 @@ const markTheDocument = (within: Document, platform: string, theme?: string): vo
   }
 
   const waiting = new MutationObserver(() => {
-    const arrived = within.querySelector('html');
+    const arrived = within.querySelector("html");
 
     if (arrived === null) {
       return;

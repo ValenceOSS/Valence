@@ -1,5 +1,5 @@
-import type { View } from 'react-native';
-import type { KeylineIcon } from '@ValenceTv/components/Icon/Icon.types';
+import type { View } from "react-native";
+import type { KeylineIcon } from "@ValenceTv/components/Icon/Icon.types";
 
 type TabBarProps<Tab extends string> = {
   tabs: readonly { id: Tab; label: string; icon?: KeylineIcon }[];

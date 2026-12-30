@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import type { PgColumn, PgInsertValue, PgTable } from 'drizzle-orm/pg-core';
-import type { AnyDatabase } from '#dialect/AnyDatabase';
+import { z } from "zod";
+import type { PgColumn, PgInsertValue, PgTable } from "drizzle-orm/pg-core";
+import type { AnyDatabase } from "#dialect/AnyDatabase";
 
 const NEW_ID = z.tuple([z.object({ id: z.number() })]);
 

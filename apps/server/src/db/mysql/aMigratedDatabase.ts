@@ -1,9 +1,9 @@
-import { fileURLToPath } from 'node:url';
-import { afterAll, expect } from 'vitest';
-import { z } from 'zod';
-import { createScratchDatabase } from '@ValenceDatabase/mysql/createScratchDatabase';
-import { applyMigrations } from '@ValenceServer/db/mysql/applyMigrations';
-import { createDatabase } from '@ValenceServer/db/mysql/createDatabase';
+import { fileURLToPath } from "node:url";
+import { afterAll, expect } from "vitest";
+import { z } from "zod";
+import { createScratchDatabase } from "@ValenceDatabase/mysql/createScratchDatabase";
+import { applyMigrations } from "@ValenceServer/db/mysql/applyMigrations";
+import { createDatabase } from "@ValenceServer/db/mysql/createDatabase";
 
 type Made = {
   name: string;
@@ -12,7 +12,7 @@ type Made = {
   madeFor: string | undefined;
 };
 
-const MIGRATIONS = fileURLToPath(new URL('../../../drizzle/mysql/', import.meta.url));
+const MIGRATIONS = fileURLToPath(new URL("../../../drizzle/mysql/", import.meta.url));
 
 const TABLES = z.tuple([z.array(z.object({ name: z.string() })), z.array(z.object({}))]);
 
@@ -34,13 +34,13 @@ const emptied = async ({ name, opened }: Made): Promise<void> => {
       ),
     );
 
-    await connection.query('SET FOREIGN_KEY_CHECKS = 0');
+    await connection.query("SET FOREIGN_KEY_CHECKS = 0");
 
     for (const table of tables) {
       await connection.query(`DELETE FROM \`${table.name}\``);
     }
 
-    await connection.query('SET FOREIGN_KEY_CHECKS = 1');
+    await connection.query("SET FOREIGN_KEY_CHECKS = 1");
   } finally {
     connection.release();
   }

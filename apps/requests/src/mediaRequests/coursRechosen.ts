@@ -1,6 +1,6 @@
-import { isSeasonWanted } from '@ValenceRequests/mediaRequests/isSeasonWanted';
-import type { AnimeFacts } from '@ValenceContracts/schemas/Anime';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import { isSeasonWanted } from "@ValenceRequests/mediaRequests/isSeasonWanted";
+import type { AnimeFacts } from "@ValenceContracts/schemas/Anime";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 /**
  * The cours an anime request wants once its cours are worked out differently, so the same episodes
@@ -13,9 +13,9 @@ import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaReq
  * @returns The cours it wants now, or null where they need no saying again.
  */
 const coursRechosen = (
-  kept: Pick<MediaRequestRecord, 'seasons' | 'followsNewSeasons' | 'followsAfter' | 'anime'>,
+  kept: Pick<MediaRequestRecord, "seasons" | "followsNewSeasons" | "followsAfter" | "anime">,
   next: AnimeFacts,
-): Pick<MediaRequestRecord, 'seasons' | 'followsAfter'> | null => {
+): Pick<MediaRequestRecord, "seasons" | "followsAfter"> | null => {
   const before = kept.anime ?? null;
 
   if (before === null || kept.seasons === null) {

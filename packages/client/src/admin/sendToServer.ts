@@ -1,9 +1,9 @@
-import type { z } from 'zod';
-import { t } from '@ValenceI18n/t';
-import { readRefusal } from './readRefusal';
-import type { Refusal } from './readRefusal';
+import type { z } from "zod";
+import { t } from "@ValenceI18n/t";
+import { readRefusal } from "./readRefusal";
+import type { Refusal } from "./readRefusal";
 
-type Answer<Value> = { kind: 'answered'; value: Value } | { kind: 'refused'; refusal: Refusal };
+type Answer<Value> = { kind: "answered"; value: Value } | { kind: "refused"; refusal: Refusal };
 
 /**
  * Sends a request to the server's own API and reads the answer through a schema, telling a refusal
@@ -21,27 +21,27 @@ const sendToServer = async <Value>(
 ): Promise<Answer<Value>> => {
   const response = await fetch(path, {
     method: init.method,
-    credentials: 'same-origin',
+    credentials: "same-origin",
     ...(init.body === undefined
       ? {}
-      : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(init.body) }),
+      : { headers: { "content-type": "application/json" }, body: JSON.stringify(init.body) }),
   }).catch(() => null);
 
   if (response === null) {
-    return { kind: 'refused', refusal: { message: t('common.theServerCouldNotBeReached') } };
+    return { kind: "refused", refusal: { message: t("common.theServerCouldNotBeReached") } };
   }
 
   if (!response.ok) {
-    return { kind: 'refused', refusal: await readRefusal(response) };
+    return { kind: "refused", refusal: await readRefusal(response) };
   }
 
   const read = schema.safeParse(await response.json().catch(() => null));
 
   return read.success
-    ? { kind: 'answered', value: read.data }
+    ? { kind: "answered", value: read.data }
     : {
-        kind: 'refused',
-        refusal: { message: t('client.admin.readRefusal.thatCouldNotBeDoneTry') },
+        kind: "refused",
+        refusal: { message: t("client.admin.readRefusal.thatCouldNotBeDoneTry") },
       };
 };
 

@@ -1,4 +1,4 @@
-const UNITS = ['B', 'KB', 'MB', 'GB', 'TB'] as const;
+const UNITS = ["B", "KB", "MB", "GB", "TB"] as const;
 
 /**
  * Works out the size somebody would say out loud for a number of bytes: the number and the unit it
@@ -16,7 +16,7 @@ const sizeOfBytes = (
   places?: number,
 ): { value: number; unit: string; decimals: number } => {
   if (!Number.isFinite(bytes) || bytes <= 0) {
-    return { value: 0, unit: 'B', decimals: 0 };
+    return { value: 0, unit: "B", decimals: 0 };
   }
 
   const step = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), UNITS.length - 1);
@@ -25,7 +25,7 @@ const sizeOfBytes = (
 
   return {
     value: Number(value.toFixed(decimals)),
-    unit: UNITS[step] ?? 'B',
+    unit: UNITS[step] ?? "B",
     decimals,
   };
 };

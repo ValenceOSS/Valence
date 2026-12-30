@@ -2,7 +2,7 @@ const LINK_LOCAL_FIRST_OCTET = 169;
 
 const LINK_LOCAL_SECOND_OCTET = 254;
 
-const METADATA_HOSTNAMES = new Set(['metadata.google.internal', 'metadata.goog']);
+const METADATA_HOSTNAMES = new Set(["metadata.google.internal", "metadata.goog"]);
 
 const IPV4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
 
@@ -26,7 +26,7 @@ const isLinkLocalIpv4 = (hostname: string): boolean => {
   return first === LINK_LOCAL_FIRST_OCTET && second === LINK_LOCAL_SECOND_OCTET;
 };
 
-const LINK_LOCAL_IPV6_GROUP = 'a9fe';
+const LINK_LOCAL_IPV6_GROUP = "a9fe";
 
 /**
  * Decides whether an IPv6 literal is link-local, including the forms that wear an IPv4 address as a
@@ -37,7 +37,7 @@ const LINK_LOCAL_IPV6_GROUP = 'a9fe';
  * @returns Whether it is link-local.
  */
 const isLinkLocalIpv6 = (hostname: string): boolean => {
-  const address = hostname.replace('[', '').replace(']', '').toLowerCase();
+  const address = hostname.replace("[", "").replace("]", "").toLowerCase();
 
   if (/^fe[89ab]/.test(address)) {
     return true;
@@ -50,7 +50,7 @@ const isLinkLocalIpv6 = (hostname: string): boolean => {
     return false;
   }
 
-  return isLinkLocalIpv4(tail) || tail.split(':')[0] === LINK_LOCAL_IPV6_GROUP;
+  return isLinkLocalIpv4(tail) || tail.split(":")[0] === LINK_LOCAL_IPV6_GROUP;
 };
 
 /**
@@ -68,7 +68,7 @@ const isSafeWebhookUrl = (candidate: string): boolean => {
     return false;
   }
 
-  if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
     return false;
   }
 
@@ -78,7 +78,7 @@ const isSafeWebhookUrl = (candidate: string): boolean => {
     return false;
   }
 
-  if (hostname.includes(':')) {
+  if (hostname.includes(":")) {
     return !isLinkLocalIpv6(hostname);
   }
 

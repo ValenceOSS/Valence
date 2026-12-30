@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { createRateAverage } from './createRateAverage';
+import { describe, expect, it } from "vitest";
+import { createRateAverage } from "./createRateAverage";
 
-describe('createRateAverage', () => {
-  it('averages every rate heard since it was last taken from', () => {
+describe("createRateAverage", () => {
+  it("averages every rate heard since it was last taken from", () => {
     const average = createRateAverage();
 
     average.add(100);
@@ -15,7 +15,7 @@ describe('createRateAverage', () => {
     expect(average.take()).toBe(50);
   });
 
-  it('says nothing, never zero, where no rate was heard', () => {
+  it("says nothing, never zero, where no rate was heard", () => {
     const average = createRateAverage();
 
     average.add(null);
@@ -23,7 +23,7 @@ describe('createRateAverage', () => {
     expect(average.take()).toBeNull();
   });
 
-  it('leaves out the readings that had no rate', () => {
+  it("leaves out the readings that had no rate", () => {
     const average = createRateAverage();
 
     average.add(400);

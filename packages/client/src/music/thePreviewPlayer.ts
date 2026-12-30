@@ -1,8 +1,8 @@
-import { createPreviewPlayer } from '@ValenceClient/music/createPreviewPlayer';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type { PreviewPlayer } from '@ValenceClient/music/createPreviewPlayer';
+import { createPreviewPlayer } from "@ValenceClient/music/createPreviewPlayer";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import type { PreviewPlayer } from "@ValenceClient/music/createPreviewPlayer";
 
 let made: PreviewPlayer | null | undefined = undefined;
 

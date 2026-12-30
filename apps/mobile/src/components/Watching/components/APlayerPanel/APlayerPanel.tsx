@@ -1,55 +1,55 @@
-import { X } from '@keyline-icons/react-native/fill';
-import { useContext, useEffect, useState } from 'react';
-import { Animated, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { ABlur } from '@ValenceMobile/components/ABlur/ABlur';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
-import { CARD_RUN } from '@ValenceMobile/components/Watching/components/APlayerPanel/CARD_RUN';
-import type { APlayerPanelProps } from './APlayerPanel.types';
+import { X } from "@keyline-icons/react-native/fill";
+import { useContext, useEffect, useState } from "react";
+import { Animated, StyleSheet, useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { ABlur } from "@ValenceMobile/components/ABlur/ABlur";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
+import { CARD_RUN } from "@ValenceMobile/components/Watching/components/APlayerPanel/CARD_RUN";
+import type { APlayerPanelProps } from "./APlayerPanel.types";
 
 const CARD_WIDEST = 620;
 
 const SHIFT = 36;
 
 const styles = StyleSheet.create({
-  backdrop: { backgroundColor: 'rgba(0, 0, 0, 0.45)' },
+  backdrop: { backgroundColor: "rgba(0, 0, 0, 0.45)" },
   card: {
-    backgroundColor: '#1c1c1e',
+    backgroundColor: "#1c1c1e",
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     paddingHorizontal: 22,
     paddingTop: 26,
   },
-  cardClose: { padding: 10, position: 'absolute', right: 10, top: 12, zIndex: 1 },
-  centred: { alignItems: 'center', justifyContent: 'flex-end' },
+  cardClose: { padding: 10, position: "absolute", right: 10, top: 12, zIndex: 1 },
+  centred: { alignItems: "center", justifyContent: "flex-end" },
   inCard: { flexShrink: 1 },
   grabber: {
-    alignSelf: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.3)',
+    alignSelf: "center",
+    backgroundColor: "rgba(255, 255, 255, 0.3)",
     borderRadius: 2.5,
     height: 5,
-    position: 'absolute',
+    position: "absolute",
     top: 8,
     width: 40,
   },
-  close: { padding: 10, position: 'absolute', zIndex: 1 },
-  foot: { borderTopLeftRadius: 22, borderTopRightRadius: 22, overflow: 'hidden', top: undefined },
+  close: { padding: 10, position: "absolute", zIndex: 1 },
+  foot: { borderTopLeftRadius: 22, borderTopRightRadius: 22, overflow: "hidden", top: undefined },
   tint: {
-    backgroundColor: 'rgba(0, 0, 0, 0.32)',
+    backgroundColor: "rgba(0, 0, 0, 0.32)",
     bottom: 0,
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
   whole: {
     bottom: 0,
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
@@ -225,6 +225,6 @@ const APlayerPanel = ({
   );
 };
 
-APlayerPanel.displayName = 'APlayerPanel';
+APlayerPanel.displayName = "APlayerPanel";
 
 export { APlayerPanel };

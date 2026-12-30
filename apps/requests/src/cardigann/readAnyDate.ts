@@ -1,7 +1,7 @@
-import { MONTHS } from '@ValenceRequests/cardigann/MONTHS';
-import { readRelativeTime } from '@ValenceRequests/cardigann/readRelativeTime';
+import { MONTHS } from "@ValenceRequests/cardigann/MONTHS";
+import { readRelativeTime } from "@ValenceRequests/cardigann/readRelativeTime";
 
-const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 
 const DAY_MS = 86_400_000;
 
@@ -14,7 +14,7 @@ const DAY_MS = 86_400_000;
 const timeOfDay = (text: string): number | null => {
   const trimmed = text.trim();
 
-  if (trimmed === '') {
+  if (trimmed === "") {
     return 0;
   }
 
@@ -26,7 +26,7 @@ const timeOfDay = (text: string): number | null => {
 
   const hour =
     (Number(match[1]) % (match[4] === undefined ? 24 : 12)) +
-    (match[4]?.toLowerCase().startsWith('p') === true ? 12 : 0);
+    (match[4]?.toLowerCase().startsWith("p") === true ? 12 : 0);
 
   return ((hour * 60 + Number(match[2])) * 60 + Number(match[3] ?? 0)) * 1000;
 };
@@ -45,13 +45,13 @@ const numericDate = (text: string, isDayFirst: boolean): number | null => {
     return null;
   }
 
-  const [, first = '', second = '', third = '', rest = ''] = match;
+  const [, first = "", second = "", third = "", rest = ""] = match;
   const isYearFirst = first.length === 4;
   const year = Number(isYearFirst ? first : third);
   const fullYear = year < 100 ? 2000 + year : year;
   const month = Number(isYearFirst ? second : isDayFirst ? second : first);
   const day = Number(isYearFirst ? third : isDayFirst ? first : second);
-  const time = timeOfDay(rest.replace(/\s*(Z|UTC|GMT)$/i, ''));
+  const time = timeOfDay(rest.replace(/\s*(Z|UTC|GMT)$/i, ""));
 
   return time === null || month < 1 || month > 12 || day < 1 || day > 31
     ? null
@@ -76,7 +76,7 @@ const readAnyDate = (text: string, nowMs: number, isDayFirst = false): Date | nu
   const lower = trimmed.toLowerCase();
   const today = Math.floor(nowMs / DAY_MS) * DAY_MS;
 
-  if (trimmed === '') {
+  if (trimmed === "") {
     return null;
   }
 
@@ -86,15 +86,15 @@ const readAnyDate = (text: string, nowMs: number, isDayFirst = false): Date | nu
     return new Date(trimmed.length >= 13 ? stamp : stamp * 1000);
   }
 
-  if (lower.includes('now') || /\bago\b/.test(lower)) {
+  if (lower.includes("now") || /\bago\b/.test(lower)) {
     return readRelativeTime(lower, nowMs);
   }
 
   const relativeDay = /^(today|yesterday|tomorrow)[\s,]*(?:at)?\s*(.*)$/.exec(lower);
 
   if (relativeDay !== null) {
-    const time = timeOfDay(relativeDay[2] ?? '');
-    const shift = relativeDay[1] === 'yesterday' ? -1 : relativeDay[1] === 'tomorrow' ? 1 : 0;
+    const time = timeOfDay(relativeDay[2] ?? "");
+    const shift = relativeDay[1] === "yesterday" ? -1 : relativeDay[1] === "tomorrow" ? 1 : 0;
 
     return time === null ? null : new Date(today + shift * DAY_MS + time);
   }
@@ -104,8 +104,8 @@ const readAnyDate = (text: string, nowMs: number, isDayFirst = false): Date | nu
   );
 
   if (weekday !== null) {
-    const time = timeOfDay(weekday[2] ?? '');
-    const back = (new Date(today).getUTCDay() - DAYS.indexOf(weekday[1] ?? '') + 7) % 7;
+    const time = timeOfDay(weekday[2] ?? "");
+    const back = (new Date(today).getUTCDay() - DAYS.indexOf(weekday[1] ?? "") + 7) % 7;
 
     return time === null ? null : new Date(today - back * DAY_MS + time);
   }
@@ -114,7 +114,7 @@ const readAnyDate = (text: string, nowMs: number, isDayFirst = false): Date | nu
   const monthDay = /^(\d{1,2})-(\d{1,2})(\s.*)?$/.exec(trimmed);
   const withYear =
     monthDay !== null
-      ? `${year}-${monthDay[1] ?? ''}-${monthDay[2] ?? ''}${monthDay[3] ?? ''}`
+      ? `${year}-${monthDay[1] ?? ""}-${monthDay[2] ?? ""}${monthDay[3] ?? ""}`
       : trimmed.replace(/^(\d{1,2}\s+[A-Za-z]{3,})\s+(\d{1,2}:\d{2}.*)$/, `$1 ${year} $2`);
 
   const numeric = numericDate(withYear, isDayFirst);

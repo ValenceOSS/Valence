@@ -1,5 +1,5 @@
-import type { PictureFrame } from '@ValenceCore/pictures/PictureFrame';
-import { placedPicture } from '@ValenceCore/pictures/placedPicture';
+import type { PictureFrame } from "@ValenceCore/pictures/PictureFrame";
+import { placedPicture } from "@ValenceCore/pictures/placedPicture";
 
 const UNFRAMED = { zoom: 1, x: 0, y: 0 };
 
@@ -20,7 +20,7 @@ const framedPlacement = (
   frame: PictureFrame,
   box: { width: number; height: number },
 ): {
-  position: 'absolute';
+  position: "absolute";
   left: number;
   top: number;
   width: number;
@@ -37,7 +37,7 @@ const framedPlacement = (
   const to = middle(now);
 
   return {
-    position: 'absolute',
+    position: "absolute",
     left: unmoved.left * box.width,
     top: unmoved.top * box.height,
     width: unmoved.width * box.width,

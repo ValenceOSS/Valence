@@ -1,5 +1,5 @@
-import { t } from '@ValenceI18n/t';
-import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
+import { t } from "@ValenceI18n/t";
+import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 /**
  * The line under an entry's title on the release calendar: which episode it is, or which of a
@@ -14,16 +14,16 @@ const describeCalendarEntry = (entry: CalendarEntry): string => {
     const { episodeNumber, title } = entry.episode;
 
     if (
-      title.trim() === '' ||
-      new RegExp(`^episode\\s*0*${episodeNumber}$`, 'iu').test(title.trim())
+      title.trim() === "" ||
+      new RegExp(`^episode\\s*0*${episodeNumber}$`, "iu").test(title.trim())
     ) {
-      return t('client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber', {
+      return t("client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber", {
         seasonNumber: entry.episode.seasonNumber.toString(),
         episodeNumber: episodeNumber.toString(),
       });
     }
 
-    return t('client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumberTitle', {
+    return t("client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumberTitle", {
       seasonNumber: entry.episode.seasonNumber.toString(),
       episodeNumber: entry.episode.episodeNumber.toString(),
       title: entry.episode.title,
@@ -31,13 +31,13 @@ const describeCalendarEntry = (entry: CalendarEntry): string => {
   }
 
   switch (entry.release) {
-    case 'cinema':
-      return t('common.inCinemas');
-    case 'physical':
-      return t('common.onDisc');
-    case 'digital':
-    case 'airs':
-      return t('client.calendar.describeCalendarEntry.toBuyOrRent');
+    case "cinema":
+      return t("common.inCinemas");
+    case "physical":
+      return t("common.onDisc");
+    case "digital":
+    case "airs":
+      return t("client.calendar.describeCalendarEntry.toBuyOrRent");
   }
 };
 

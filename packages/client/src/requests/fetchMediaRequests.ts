@@ -1,9 +1,9 @@
-import { HandedToSchema, HandOffDownloadSchema } from '@ValenceContracts/schemas/ArrApp';
-import type { HandedTo, HandOffDownload } from '@ValenceContracts/schemas/ArrApp';
-import { z } from 'zod';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { sendToRequests } from '@ValenceClient/requests/sendToRequests';
-import { ReleaseSearchOutcomeSchema } from '@ValenceContracts/schemas/Indexer';
+import { HandedToSchema, HandOffDownloadSchema } from "@ValenceContracts/schemas/ArrApp";
+import type { HandedTo, HandOffDownload } from "@ValenceContracts/schemas/ArrApp";
+import { z } from "zod";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { sendToRequests } from "@ValenceClient/requests/sendToRequests";
+import { ReleaseSearchOutcomeSchema } from "@ValenceContracts/schemas/Indexer";
 import {
   BlockedReleaseSchema,
   CatalogueSeasonSchema,
@@ -12,10 +12,10 @@ import {
   MissingSearchSchema,
   MusicCatalogueHitSchema,
   RequestLogEntrySchema,
-} from '@ValenceContracts/schemas/MediaRequest';
-import type { Refusal } from '@ValenceClient/admin/readRefusal';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
-import type { Release, ReleaseSearchOutcome } from '@ValenceContracts/schemas/Indexer';
+} from "@ValenceContracts/schemas/MediaRequest";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
+import type { Release, ReleaseSearchOutcome } from "@ValenceContracts/schemas/Indexer";
 import type {
   BlockedRelease,
   CatalogueSeason,
@@ -30,11 +30,11 @@ import type {
   ProfileAskDecision,
   RequestLogEntry,
   SearchScope,
-} from '@ValenceContracts/schemas/MediaRequest';
-import { queryOfSearchScope } from '@ValenceClient/requests/queryOfSearchScope';
-import type { AnimeAnswer } from '@ValenceContracts/schemas/Anime';
+} from "@ValenceContracts/schemas/MediaRequest";
+import { queryOfSearchScope } from "@ValenceClient/requests/queryOfSearchScope";
+import type { AnimeAnswer } from "@ValenceContracts/schemas/Anime";
 
-const REQUESTS = '/api/requests/media';
+const REQUESTS = "/api/requests/media";
 
 /**
  * Reads a request from what the server answered.
@@ -61,7 +61,7 @@ const fetchMediaRequests = (): Promise<MediaRequest[]> =>
  * @returns The request, or why not.
  */
 const askForMedia = (asked: MediaRequestAsk): Promise<Sent<MediaRequest>> =>
-  sendToRequests(REQUESTS, 'POST', asked, readRequest);
+  sendToRequests(REQUESTS, "POST", asked, readRequest);
 
 /**
  * Searches by hand for something before asking for it, making no request.
@@ -70,7 +70,7 @@ const askForMedia = (asked: MediaRequestAsk): Promise<Sent<MediaRequest>> =>
  * @returns What was found, best first, or why not.
  */
 const findReleasesFor = (asked: MediaRequestAsk): Promise<Sent<ReleaseSearchOutcome>> =>
-  sendToRequests(`${REQUESTS}/releases`, 'POST', asked, async (response) =>
+  sendToRequests(`${REQUESTS}/releases`, "POST", asked, async (response) =>
     ReleaseSearchOutcomeSchema.parse(await response.json()),
   );
 
@@ -82,7 +82,7 @@ const findReleasesFor = (asked: MediaRequestAsk): Promise<Sent<ReleaseSearchOutc
  * @returns The request, or why not.
  */
 const changeMediaRequest = (id: string, change: MediaRequestChange): Promise<Sent<MediaRequest>> =>
-  sendToRequests(`${REQUESTS}/${id}`, 'PATCH', change, readRequest);
+  sendToRequests(`${REQUESTS}/${id}`, "PATCH", change, readRequest);
 
 /**
  * Approves a request, so it is fetched.
@@ -91,7 +91,7 @@ const changeMediaRequest = (id: string, change: MediaRequestChange): Promise<Sen
  * @returns The request, or why not.
  */
 const approveMediaRequest = (id: string): Promise<Sent<MediaRequest>> =>
-  sendToRequests(`${REQUESTS}/${id}/approve`, 'POST', undefined, readRequest);
+  sendToRequests(`${REQUESTS}/${id}/approve`, "POST", undefined, readRequest);
 
 /**
  * Wants something somebody else asked for too, so it shows among your requests and you are told
@@ -101,7 +101,7 @@ const approveMediaRequest = (id: string): Promise<Sent<MediaRequest>> =>
  * @returns The request, or why not.
  */
 const joinMediaRequest = (id: string): Promise<Sent<MediaRequest>> =>
-  sendToRequests(`${REQUESTS}/${id}/join`, 'POST', undefined, readRequest);
+  sendToRequests(`${REQUESTS}/${id}/join`, "POST", undefined, readRequest);
 
 /**
  * Settles a later ask at a higher quality profile: switches the request to it, or keeps the one it
@@ -112,7 +112,7 @@ const joinMediaRequest = (id: string): Promise<Sent<MediaRequest>> =>
  * @returns The request, or why not.
  */
 const decideProfileAsk = (id: string, decision: ProfileAskDecision): Promise<Sent<MediaRequest>> =>
-  sendToRequests(`${REQUESTS}/${id}/profile-ask`, 'POST', decision, readRequest);
+  sendToRequests(`${REQUESTS}/${id}/profile-ask`, "POST", decision, readRequest);
 
 /**
  * Chooses which narration of a book's audiobook to fetch, or more than one.
@@ -122,7 +122,7 @@ const decideProfileAsk = (id: string, decision: ProfileAskDecision): Promise<Sen
  * @returns The request as it now stands, or why it could not be chosen.
  */
 const decideNarration = (id: string, asins: readonly string[]): Promise<Sent<MediaRequest>> =>
-  sendToRequests(`${REQUESTS}/${id}/narration`, 'POST', { asins: [...asins] }, readRequest);
+  sendToRequests(`${REQUESTS}/${id}/narration`, "POST", { asins: [...asins] }, readRequest);
 
 /**
  * Says which episodes an anime release holds that the request was unsure of, and fetches it read
@@ -140,7 +140,7 @@ const answerAnimeQuestion = (
 ): Promise<Sent<MediaRequest>> =>
   sendToRequests(
     `${REQUESTS}/${id}/questions/${encodeURIComponent(questionId)}`,
-    'POST',
+    "POST",
     answer,
     readRequest,
   );
@@ -155,7 +155,7 @@ const answerAnimeQuestion = (
 const dismissAnimeQuestion = (id: string, questionId: string): Promise<Sent<MediaRequest>> =>
   sendToRequests(
     `${REQUESTS}/${id}/questions/${encodeURIComponent(questionId)}`,
-    'DELETE',
+    "DELETE",
     undefined,
     readRequest,
   );
@@ -168,7 +168,7 @@ const dismissAnimeQuestion = (id: string, questionId: string): Promise<Sent<Medi
  */
 const fetchHandedTo = async (id: string): Promise<HandedTo | null> =>
   (
-    await sendToRequests(`${REQUESTS}/${id}/handed-to`, 'GET', undefined, async (response) =>
+    await sendToRequests(`${REQUESTS}/${id}/handed-to`, "GET", undefined, async (response) =>
       HandedToSchema.parse(await response.json()),
     )
   ).value;
@@ -181,7 +181,7 @@ const fetchHandedTo = async (id: string): Promise<HandedTo | null> =>
  * @returns The request, or why not.
  */
 const refuseMediaRequest = (id: string, reason: string): Promise<Sent<MediaRequest>> =>
-  sendToRequests(`${REQUESTS}/${id}/refuse`, 'POST', { reason }, readRequest);
+  sendToRequests(`${REQUESTS}/${id}/refuse`, "POST", { reason }, readRequest);
 
 /**
  * Approves or refuses several requests in one go.
@@ -193,12 +193,12 @@ const refuseMediaRequest = (id: string, reason: string): Promise<Sent<MediaReque
  */
 const decideMediaRequests = (
   ids: readonly string[],
-  decision: 'approve' | 'refuse',
-  reason = '',
+  decision: "approve" | "refuse",
+  reason = "",
 ): Promise<Sent<MediaRequestDecided>> =>
   sendToRequests(
     `${REQUESTS}/decide`,
-    'POST',
+    "POST",
     { ids: [...ids], decision, reason },
     async (response) => MediaRequestDecidedSchema.parse(await response.json()),
   );
@@ -231,7 +231,7 @@ const fetchRequestBlocklist = (id: string): Promise<BlockedRelease[]> =>
  */
 const liftRequestBlock = async (id: string, blockId: string): Promise<Refusal> =>
   (
-    await sendToRequests(`${REQUESTS}/${id}/blocklist/${blockId}`, 'DELETE', undefined, () =>
+    await sendToRequests(`${REQUESTS}/${id}/blocklist/${blockId}`, "DELETE", undefined, () =>
       Promise.resolve(null),
     )
   ).refusal;
@@ -250,7 +250,7 @@ const retryMediaRequest = (
 ): Promise<Sent<MediaRequest>> =>
   sendToRequests(
     `${REQUESTS}/${id}/retry${queryOfSearchScope(scope)}`,
-    'POST',
+    "POST",
     undefined,
     readRequest,
   );
@@ -263,7 +263,7 @@ const retryMediaRequest = (
  * @returns The request, or why not.
  */
 const stopSearchingMediaRequest = (id: string): Promise<Sent<MediaRequest>> =>
-  sendToRequests(`${REQUESTS}/${id}/stop-search`, 'POST', undefined, readRequest);
+  sendToRequests(`${REQUESTS}/${id}/stop-search`, "POST", undefined, readRequest);
 
 /**
  * Says a request has been met by hand — a book somebody added to the library themselves — so it
@@ -273,7 +273,7 @@ const stopSearchingMediaRequest = (id: string): Promise<Sent<MediaRequest>> =>
  * @returns The request, or why not.
  */
 const fulfilMediaRequest = (id: string): Promise<Sent<MediaRequest>> =>
-  sendToRequests(`${REQUESTS}/${id}/fulfil`, 'POST', undefined, readRequest);
+  sendToRequests(`${REQUESTS}/${id}/fulfil`, "POST", undefined, readRequest);
 
 /**
  * Searches for a request by hand, every release judged: for all of it, for one season in packs, or
@@ -296,11 +296,11 @@ const fetchMediaRequestReleases = (
   const narrowed =
     indexers === null
       ? scoped
-      : `${scoped}${scoped === '' ? '?' : '&'}indexers=${indexers.join(',')}`;
+      : `${scoped}${scoped === "" ? "?" : "&"}indexers=${indexers.join(",")}`;
   const asked =
     typed === null
       ? narrowed
-      : `${narrowed}${narrowed === '' ? '?' : '&'}query=${encodeURIComponent(typed)}`;
+      : `${narrowed}${narrowed === "" ? "?" : "&"}query=${encodeURIComponent(typed)}`;
 
   return readFromServer(`${REQUESTS}/${id}/releases${asked}`, ReleaseSearchOutcomeSchema);
 };
@@ -358,7 +358,7 @@ const pickMediaRelease = (
 ): Promise<Sent<MediaRequest>> =>
   sendToRequests(
     `${REQUESTS}/${id}/pick`,
-    'POST',
+    "POST",
     keepsBoth ? { release, keepsBoth } : { release },
     readRequest,
   );
@@ -379,14 +379,14 @@ const removeMediaRequest = async (
   isDeletingFiles = false,
 ): Promise<Refusal> => {
   const query = new URLSearchParams({
-    ...(isDeletingDownloads ? { deleteDownloads: 'true' } : {}),
-    ...(isDeletingFiles ? { deleteFiles: 'true' } : {}),
+    ...(isDeletingDownloads ? { deleteDownloads: "true" } : {}),
+    ...(isDeletingFiles ? { deleteFiles: "true" } : {}),
   }).toString();
 
   return (
     await sendToRequests(
-      `${REQUESTS}/${id}${query === '' ? '' : `?${query}`}`,
-      'DELETE',
+      `${REQUESTS}/${id}${query === "" ? "" : `?${query}`}`,
+      "DELETE",
       undefined,
       () => Promise.resolve(null),
     )
@@ -409,7 +409,7 @@ const stopRequestDownload = (
 ): Promise<Sent<MediaRequest>> =>
   sendToRequests(
     `${REQUESTS}/${id}/downloads/${encodeURIComponent(downloadId)}/stop`,
-    'POST',
+    "POST",
     stopping,
     readRequest,
   );
@@ -429,7 +429,7 @@ const followRequestItems = (
 ): Promise<Sent<MediaRequest>> =>
   sendToRequests(
     `${REQUESTS}/${id}/follow`,
-    'POST',
+    "POST",
     { itemIds: [...itemIds], isFollowed },
     readRequest,
   );
@@ -440,7 +440,7 @@ const followRequestItems = (
  * @returns How many requests were searched for, or why not.
  */
 const searchMissing = (): Promise<Sent<MissingSearch>> =>
-  sendToRequests(`${REQUESTS}/missing`, 'POST', undefined, async (response) =>
+  sendToRequests(`${REQUESTS}/missing`, "POST", undefined, async (response) =>
     MissingSearchSchema.parse(await response.json()),
   );
 

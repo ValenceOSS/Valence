@@ -6,10 +6,10 @@
  * @returns Whether it was written.
  */
 const saveKlipyKey = async (klipyKey: string): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ klipyKey }),
   }).catch(() => null);
 

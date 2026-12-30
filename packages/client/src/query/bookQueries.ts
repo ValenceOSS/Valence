@@ -1,9 +1,9 @@
-import { fetchBookStandings } from '@ValenceClient/books/fetchBookStandings';
-import { fetchAudiobookDiscovery } from '@ValenceClient/books/fetchAudiobookDiscovery';
-import { fetchAudiobookPreferences } from '@ValenceClient/books/fetchAudiobookPreferences';
-import { fetchBookDetails } from '@ValenceClient/books/fetchBookDetails';
-import type { BookDetailsAsk } from '@ValenceClient/books/fetchBookDetails';
-import { queryOptions } from '@tanstack/react-query';
+import { fetchBookStandings } from "@ValenceClient/books/fetchBookStandings";
+import { fetchAudiobookDiscovery } from "@ValenceClient/books/fetchAudiobookDiscovery";
+import { fetchAudiobookPreferences } from "@ValenceClient/books/fetchAudiobookPreferences";
+import { fetchBookDetails } from "@ValenceClient/books/fetchBookDetails";
+import type { BookDetailsAsk } from "@ValenceClient/books/fetchBookDetails";
+import { queryOptions } from "@tanstack/react-query";
 import {
   fetchBook,
   fetchBookContents,
@@ -12,11 +12,11 @@ import {
   fetchReading,
   fetchReadingProgress,
   findBooks,
-} from '@ValenceClient/books/fetchBooks';
-import { fetchListening, fetchListeningProgress } from '@ValenceClient/books/fetchListening';
-import { fetchBookmarks } from '@ValenceClient/books/fetchBookmarks';
+} from "@ValenceClient/books/fetchBooks";
+import { fetchListening, fetchListeningProgress } from "@ValenceClient/books/fetchListening";
+import { fetchBookmarks } from "@ValenceClient/books/fetchBookmarks";
 
-const BOOKS = ['books'] as const;
+const BOOKS = ["books"] as const;
 
 /**
  * The books on a shelf.
@@ -26,7 +26,7 @@ const BOOKS = ['books'] as const;
  */
 const inLibrary = (libraryId: string) =>
   queryOptions({
-    queryKey: [...BOOKS, 'library', libraryId],
+    queryKey: [...BOOKS, "library", libraryId],
     queryFn: () => fetchBooks(libraryId),
   });
 
@@ -38,7 +38,7 @@ const inLibrary = (libraryId: string) =>
  */
 const one = (bookId: string) =>
   queryOptions({
-    queryKey: [...BOOKS, 'one', bookId],
+    queryKey: [...BOOKS, "one", bookId],
     queryFn: () => fetchBook(bookId),
   });
 
@@ -50,7 +50,7 @@ const one = (bookId: string) =>
  */
 const progress = (bookId: string) =>
   queryOptions({
-    queryKey: [...BOOKS, 'progress', bookId],
+    queryKey: [...BOOKS, "progress", bookId],
     queryFn: () => fetchReadingProgress(bookId),
   });
 
@@ -62,7 +62,7 @@ const progress = (bookId: string) =>
  */
 const bookmarks = (bookId: string) =>
   queryOptions({
-    queryKey: [...BOOKS, 'bookmarks', bookId],
+    queryKey: [...BOOKS, "bookmarks", bookId],
     queryFn: () => fetchBookmarks(bookId),
   });
 
@@ -76,7 +76,7 @@ const bookmarks = (bookId: string) =>
  */
 const contents = (bookId: string, chapterId: string) =>
   queryOptions({
-    queryKey: [...BOOKS, 'contents', bookId, chapterId],
+    queryKey: [...BOOKS, "contents", bookId, chapterId],
     queryFn: () => fetchBookContents(bookId, chapterId),
     staleTime: Infinity,
   });
@@ -91,7 +91,7 @@ const contents = (bookId: string, chapterId: string) =>
  */
 const document = (bookId: string, chapterId: string, part: number) =>
   queryOptions({
-    queryKey: [...BOOKS, 'document', bookId, chapterId, part],
+    queryKey: [...BOOKS, "document", bookId, chapterId, part],
     queryFn: () => fetchBookDocument(bookId, chapterId, part),
     staleTime: Infinity,
   });
@@ -107,9 +107,9 @@ const find = (query: { search?: string; ids?: readonly string[] }) =>
   queryOptions({
     queryKey: [
       ...BOOKS,
-      'find',
+      "find",
       query.search ?? null,
-      query.ids === undefined ? null : [...query.ids].sort().join(','),
+      query.ids === undefined ? null : [...query.ids].sort().join(","),
     ],
     queryFn: () => findBooks(query),
     enabled: query.ids === undefined || query.ids.length > 0,
@@ -122,7 +122,7 @@ const find = (query: { search?: string; ids?: readonly string[] }) =>
  */
 const reading = () =>
   queryOptions({
-    queryKey: [...BOOKS, 'reading'],
+    queryKey: [...BOOKS, "reading"],
     queryFn: () => fetchReading(),
   });
 
@@ -133,7 +133,7 @@ const reading = () =>
  */
 const listening = () =>
   queryOptions({
-    queryKey: [...BOOKS, 'listening'],
+    queryKey: [...BOOKS, "listening"],
     queryFn: () => fetchListening(),
   });
 
@@ -145,7 +145,7 @@ const listening = () =>
  */
 const listeningPlace = (bookId: string) =>
   queryOptions({
-    queryKey: [...BOOKS, 'listeningPlace', bookId],
+    queryKey: [...BOOKS, "listeningPlace", bookId],
     queryFn: () => fetchListeningProgress(bookId),
   });
 
@@ -158,7 +158,7 @@ const DISCOVERY_KEPT_MS = 30 * 60_000;
  */
 const discover = () =>
   queryOptions({
-    queryKey: [...BOOKS, 'discover'],
+    queryKey: [...BOOKS, "discover"],
     queryFn: fetchAudiobookDiscovery,
     staleTime: DISCOVERY_KEPT_MS,
   });
@@ -170,7 +170,7 @@ const discover = () =>
  */
 const discoverPreferences = () =>
   queryOptions({
-    queryKey: [...BOOKS, 'discover', 'preferences'],
+    queryKey: [...BOOKS, "discover", "preferences"],
     queryFn: fetchAudiobookPreferences,
   });
 
@@ -184,7 +184,7 @@ const discoverPreferences = () =>
  */
 const details = (ask: BookDetailsAsk | null, isEnabled = true) =>
   queryOptions({
-    queryKey: [...BOOKS, 'details', ask],
+    queryKey: [...BOOKS, "details", ask],
     queryFn: () => (ask === null ? Promise.resolve(null) : fetchBookDetails(ask)),
     enabled: ask !== null && isEnabled,
     staleTime: 3_600_000,
@@ -197,7 +197,7 @@ const details = (ask: BookDetailsAsk | null, isEnabled = true) =>
  */
 const standings = () =>
   queryOptions({
-    queryKey: [...BOOKS, 'standings'],
+    queryKey: [...BOOKS, "standings"],
     queryFn: () => fetchBookStandings(),
   });
 

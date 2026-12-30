@@ -1,12 +1,12 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const TermsSchema = z
   .union([z.array(z.string()), z.string()])
   .nullish()
   .transform((terms) =>
-    (typeof terms === 'string' ? terms.split(',') : (terms ?? []))
+    (typeof terms === "string" ? terms.split(",") : (terms ?? []))
       .map((term) => term.trim())
-      .filter((term) => term !== ''),
+      .filter((term) => term !== ""),
   );
 
 const ArrReleaseProfileSchema = z.object({

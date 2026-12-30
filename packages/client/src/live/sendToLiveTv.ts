@@ -1,6 +1,6 @@
-import { sendToRequests } from '@ValenceClient/requests/sendToRequests';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
-import type { z } from 'zod';
+import { sendToRequests } from "@ValenceClient/requests/sendToRequests";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
+import type { z } from "zod";
 
 /**
  * Asks the server to do something to its live TV, and reads what came back.

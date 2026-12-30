@@ -1,5 +1,5 @@
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
 
 /**
  * Tells the administrator how an action went, in a toast: what was done where it worked, and what

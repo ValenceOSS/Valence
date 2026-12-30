@@ -15,7 +15,7 @@ const timeLeftOf = (seconds: number): string =>
     Math.floor((seconds % SECONDS_IN_HOUR) / SECONDS_IN_MINUTE),
     Math.floor(seconds % SECONDS_IN_MINUTE),
   ]
-    .map((part) => part.toString().padStart(2, '0'))
-    .join(':');
+    .map((part) => part.toString().padStart(2, "0"))
+    .join(":");
 
 export { timeLeftOf };

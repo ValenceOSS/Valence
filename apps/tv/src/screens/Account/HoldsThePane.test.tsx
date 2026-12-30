@@ -1,10 +1,10 @@
-import { useContext } from 'react';
-import type { ReactNode } from 'react';
-import { renderHook } from '@testing-library/react-native';
-import { HoldsThePane } from '@ValenceTv/screens/Account/HoldsThePane';
+import { useContext } from "react";
+import type { ReactNode } from "react";
+import { renderHook } from "@testing-library/react-native";
+import { HoldsThePane } from "@ValenceTv/screens/Account/HoldsThePane";
 
-describe('HoldsThePane', () => {
-  it('keeps nothing where no account is listening', async () => {
+describe("HoldsThePane", () => {
+  it("keeps nothing where no account is listening", async () => {
     const { result } = await renderHook(() => useContext(HoldsThePane));
 
     expect(() => {
@@ -12,7 +12,7 @@ describe('HoldsThePane', () => {
     }).not.toThrow();
   });
 
-  it('hands the account the pane a page is drawn in', async () => {
+  it("hands the account the pane a page is drawn in", async () => {
     const holds = jest.fn();
     const { result } = await renderHook(() => useContext(HoldsThePane), {
       wrapper: ({ children }: { children: ReactNode }) => (

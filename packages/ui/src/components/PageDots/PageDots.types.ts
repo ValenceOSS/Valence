@@ -1,4 +1,4 @@
-import type { MotionValue } from 'motion/react';
+import type { MotionValue } from "motion/react";
 
 type PageDotsProps = {
   count: number;
@@ -8,7 +8,7 @@ type PageDotsProps = {
   label?: string;
   className?: string;
   progress?: MotionValue<number>;
-  tone?: 'page' | 'overlay';
+  tone?: "page" | "overlay";
 };
 
 export type { PageDotsProps };

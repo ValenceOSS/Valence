@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import { QueryClientProvider } from '@tanstack/react-query';
-import { buildQueryClient } from '@ValenceClient/query/queryClient';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { catchUpOnLanguage } from '@ValenceClient/language/catchUpOnLanguage';
-import { useNewWords } from '@ValenceClient/language/useNewWords';
-import { TheWayIn } from '@ValenceTv/screens/TheWayIn/TheWayIn';
-import { ControllerHint } from '@ValenceTv/components/ControllerHint/ControllerHint';
-import { PromptHost } from '@ValenceTv/components/PromptHost/PromptHost';
+import { useEffect, useState } from "react";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { buildQueryClient } from "@ValenceClient/query/queryClient";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { catchUpOnLanguage } from "@ValenceClient/language/catchUpOnLanguage";
+import { useNewWords } from "@ValenceClient/language/useNewWords";
+import { TheWayIn } from "@ValenceTv/screens/TheWayIn/TheWayIn";
+import { ControllerHint } from "@ValenceTv/components/ControllerHint/ControllerHint";
+import { PromptHost } from "@ValenceTv/components/PromptHost/PromptHost";
 
 /**
  * Valence on a television: the whole application, from choosing a server to watching something.
@@ -39,6 +39,6 @@ const Television = () => {
   );
 };
 
-Television.displayName = 'Television';
+Television.displayName = "Television";
 
 export { Television };

@@ -1,5 +1,5 @@
-import type { MusicView } from '@ValenceClient/music/musicView';
+import type { MusicView } from "@ValenceClient/music/musicView";
 
-type ListenedView = Extract<MusicView, { kind: 'album' | 'artist' | 'playlist' | 'liked' | 'mix' }>;
+type ListenedView = Extract<MusicView, { kind: "album" | "artist" | "playlist" | "liked" | "mix" }>;
 
 export type { ListenedView };

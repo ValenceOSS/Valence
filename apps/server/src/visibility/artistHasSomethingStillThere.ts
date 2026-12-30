@@ -1,8 +1,8 @@
-import { and, eq, exists, or, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { mediaItem, musicAlbum, musicArtist, musicTrack, musicTrackArtist } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
+import { and, eq, exists, or, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { mediaItem, musicAlbum, musicArtist, musicTrack, musicTrackArtist } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 
 /**
  * Whether an artist still has a track in their library, on an album of theirs or one they are

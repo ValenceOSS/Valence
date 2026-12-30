@@ -1,4 +1,4 @@
-const ACCEPTED = new Set(['http:', 'https:', 'data:', 'blob:']);
+const ACCEPTED = new Set(["http:", "https:", "data:", "blob:"]);
 
 /**
  * The address of a picture, where the system will take the address as it stands.

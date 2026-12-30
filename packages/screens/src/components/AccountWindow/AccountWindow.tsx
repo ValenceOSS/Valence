@@ -1,22 +1,22 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { stepSlide } from '@ValenceLabs/core/animations/stepSlide';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { Sidebar } from '@ValenceLabs/core/components/Sidebar/Sidebar';
-import { useMatchesMedia } from '@ValenceLabs/core/functions/useMatchesMedia';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { AccountGlow } from '@ValenceScreens/components/AccountWindow/components/AccountGlow/AccountGlow';
-import { AccountPageHead } from '@ValenceScreens/components/AccountWindow/components/AccountPageHead/AccountPageHead';
-import { t } from '@ValenceI18n/t';
-import type { AccountWindowAction, AccountWindowProps } from './AccountWindow.types';
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { stepSlide } from "@ValenceLabs/core/animations/stepSlide";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { X as XIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { Sidebar } from "@ValenceLabs/core/components/Sidebar/Sidebar";
+import { useMatchesMedia } from "@ValenceLabs/core/functions/useMatchesMedia";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { AccountGlow } from "@ValenceScreens/components/AccountWindow/components/AccountGlow/AccountGlow";
+import { AccountPageHead } from "@ValenceScreens/components/AccountWindow/components/AccountPageHead/AccountPageHead";
+import { t } from "@ValenceI18n/t";
+import type { AccountWindowAction, AccountWindowProps } from "./AccountWindow.types";
 
-const ROOM_FOR_TWO = '(min-width: 48rem)';
+const ROOM_FOR_TWO = "(min-width: 48rem)";
 
-const ACTIONS = 'actions';
+const ACTIONS = "actions";
 
 const NO_ACTIONS: readonly AccountWindowAction[] = [];
 
@@ -119,7 +119,7 @@ const AccountWindow = ({
           variant="ghost"
           size="sm"
           shape="pill"
-          label={t('common.close')}
+          label={t("common.close")}
           onClick={onClose}
           className="absolute end-4 top-4 z-10"
           icon={XIcon}
@@ -128,16 +128,16 @@ const AccountWindow = ({
         {hasRoomForTwo || isShowingTheList ? (
           <div
             className={cn(
-              'relative isolate flex min-h-0 flex-col',
-              hasRoomForTwo ? 'w-72 shrink-0 [--panel-width:18rem]' : 'flex-1 [--panel-width:100%]',
+              "relative isolate flex min-h-0 flex-col",
+              hasRoomForTwo ? "w-72 shrink-0 [--panel-width:18rem]" : "flex-1 [--panel-width:100%]",
             )}
           >
             <div
               aria-hidden
               className={cn(
-                'pointer-events-none absolute inset-0 -z-20 bg-panel-card',
-                '[mask-image:linear-gradient(to_bottom,transparent,black_20rem)]',
-                hasRoomForTwo ? 'border-e border-line' : '',
+                "pointer-events-none absolute inset-0 -z-20 bg-panel-card",
+                "[mask-image:linear-gradient(to_bottom,transparent,black_20rem)]",
+                hasRoomForTwo ? "border-e border-line" : "",
               )}
             />
 
@@ -151,7 +151,7 @@ const AccountWindow = ({
                   <motion.div
                     key="aside"
                     custom={1}
-                    variants={stepSlide(prefersReducedMotion, 'x')}
+                    variants={stepSlide(prefersReducedMotion, "x")}
                     initial="enter"
                     animate="center"
                     exit="exit"
@@ -164,7 +164,7 @@ const AccountWindow = ({
                   <motion.div
                     key="list"
                     custom={-1}
-                    variants={stepSlide(prefersReducedMotion, 'x')}
+                    variants={stepSlide(prefersReducedMotion, "x")}
                     initial="enter"
                     animate="center"
                     exit="exit"
@@ -172,7 +172,7 @@ const AccountWindow = ({
                     className="flex min-h-0 flex-1 flex-col"
                   >
                     <Sidebar
-                      label={t('common.whatToChange')}
+                      label={t("common.whatToChange")}
                       layout="cards"
                       className="h-auto min-h-0 flex-1 pt-0 [--w:100%]"
                       groups={
@@ -187,13 +187,13 @@ const AccountWindow = ({
                                   label: action.label,
                                   icon: action.icon,
                                   ...(action.isDestructive === true
-                                    ? { tone: 'error' as const }
+                                    ? { tone: "error" as const }
                                     : {}),
                                 })),
                               },
                             ]
                       }
-                      value={hasRoomForTwo ? showing : ''}
+                      value={hasRoomForTwo ? showing : ""}
                       onNavigate={(next) => {
                         const action = actions.find((candidate) => candidate.id === next);
 
@@ -221,7 +221,7 @@ const AccountWindow = ({
               <motion.div
                 key={showing}
                 custom={direction}
-                variants={stepSlide(prefersReducedMotion, 'y')}
+                variants={stepSlide(prefersReducedMotion, "y")}
                 initial="enter"
                 animate="center"
                 exit="exit"
@@ -254,6 +254,6 @@ const AccountWindow = ({
   );
 };
 
-AccountWindow.displayName = 'AccountWindow';
+AccountWindow.displayName = "AccountWindow";
 
 export { AccountWindow };

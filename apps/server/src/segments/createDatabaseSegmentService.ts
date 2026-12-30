@@ -1,16 +1,16 @@
-import { randomUUID } from 'node:crypto';
-import { and, eq, isNull } from 'drizzle-orm';
-import { VideoChapterListSchema } from '@ValenceContracts/schemas/VideoChapter';
-import { chooseVideoChapters } from '@ValenceServer/chapters/chooseVideoChapters';
-import { KeptEditsSchema } from '@ValenceServer/chapters/KeptEditsSchema';
-import { KeptFoundSchema } from '@ValenceServer/chapters/KeptFoundSchema';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { mediaItem, mediaSegment } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { effectiveSegmentsOf } from './effectiveSegmentsOf';
-import { HeldSegmentSchema } from './HeldSegment';
-import type { HeldSegment } from './HeldSegment';
-import type { SegmentService } from './SegmentService';
+import { randomUUID } from "node:crypto";
+import { and, eq, isNull } from "drizzle-orm";
+import { VideoChapterListSchema } from "@ValenceContracts/schemas/VideoChapter";
+import { chooseVideoChapters } from "@ValenceServer/chapters/chooseVideoChapters";
+import { KeptEditsSchema } from "@ValenceServer/chapters/KeptEditsSchema";
+import { KeptFoundSchema } from "@ValenceServer/chapters/KeptFoundSchema";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { mediaItem, mediaSegment } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { effectiveSegmentsOf } from "./effectiveSegmentsOf";
+import { HeldSegmentSchema } from "./HeldSegment";
+import type { HeldSegment } from "./HeldSegment";
+import type { SegmentService } from "./SegmentService";
 
 /**
  * Keeps every stretch of each item in the database, each by where it came from, so detection runs

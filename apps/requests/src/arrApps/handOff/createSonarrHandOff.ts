@@ -1,21 +1,21 @@
-import { ArrReleaseSchema } from '@ValenceRequests/arrApps/schemas/ArrReleaseSchema';
-import { dirname } from 'node:path';
-import { z } from 'zod';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
-import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
-import type { ArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
-import type { HandOffHandler, ItemSighting } from '@ValenceRequests/arrApps/handOff/HandOffHandler';
-import { ArrAcknowledgementSchema } from '@ValenceRequests/arrApps/schemas/ArrAcknowledgementSchema';
-import { ArrCommandSchema } from '@ValenceRequests/arrApps/schemas/ArrCommandSchema';
-import { ArrFileSchema } from '@ValenceRequests/arrApps/schemas/ArrFileSchema';
-import { ArrIdSchema } from '@ValenceRequests/arrApps/schemas/ArrIdSchema';
-import { SonarrEpisodeSchema } from '@ValenceRequests/arrApps/schemas/SonarrEpisodeSchema';
-import type { SonarrEpisode } from '@ValenceRequests/arrApps/schemas/SonarrEpisodeSchema';
-import { SonarrSeriesSchema } from '@ValenceRequests/arrApps/schemas/SonarrSeriesSchema';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
-import { isSeasonWanted } from '@ValenceRequests/mediaRequests/isSeasonWanted';
+import { ArrReleaseSchema } from "@ValenceRequests/arrApps/schemas/ArrReleaseSchema";
+import { dirname } from "node:path";
+import { z } from "zod";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Fulfilment } from "@ValenceContracts/schemas/ArrApp";
+import { ArrAppFailure } from "@ValenceRequests/arrApps/ArrAppFailure";
+import type { ArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import type { HandOffHandler, ItemSighting } from "@ValenceRequests/arrApps/handOff/HandOffHandler";
+import { ArrAcknowledgementSchema } from "@ValenceRequests/arrApps/schemas/ArrAcknowledgementSchema";
+import { ArrCommandSchema } from "@ValenceRequests/arrApps/schemas/ArrCommandSchema";
+import { ArrFileSchema } from "@ValenceRequests/arrApps/schemas/ArrFileSchema";
+import { ArrIdSchema } from "@ValenceRequests/arrApps/schemas/ArrIdSchema";
+import { SonarrEpisodeSchema } from "@ValenceRequests/arrApps/schemas/SonarrEpisodeSchema";
+import type { SonarrEpisode } from "@ValenceRequests/arrApps/schemas/SonarrEpisodeSchema";
+import { SonarrSeriesSchema } from "@ValenceRequests/arrApps/schemas/SonarrSeriesSchema";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
+import { isSeasonWanted } from "@ValenceRequests/mediaRequests/isSeasonWanted";
 
 const SonarrSeriesListSchema = z.array(SonarrSeriesSchema);
 
@@ -23,7 +23,7 @@ const SonarrEpisodesSchema = z.array(SonarrEpisodeSchema);
 
 const ArrFilesSchema = z.array(ArrFileSchema);
 
-const SETTLED = new Set<RequestItemRecord['state']>(['filed', 'available']);
+const SETTLED = new Set<RequestItemRecord["state"]>(["filed", "available"]);
 
 /**
  * Hands series to Sonarr by their TVDB id — or, where the catalogue gave none, by asking Sonarr to
@@ -36,7 +36,7 @@ const SETTLED = new Set<RequestItemRecord['state']>(['filed', 'available']);
  * @returns The hand-off.
  */
 const createSonarrHandOff = (
-  caller: Pick<ArrCaller, 'read' | 'send'>,
+  caller: Pick<ArrCaller, "read" | "send">,
   now: () => Date = () => new Date(),
 ): HandOffHandler => {
   const tvdbIdOf = async (request: MediaRequestRecord): Promise<number> => {
@@ -47,12 +47,12 @@ const createSonarrHandOff = (
     const [found] =
       request.tmdbId === null
         ? []
-        : await caller.read('/series/lookup', SonarrSeriesListSchema, {
+        : await caller.read("/series/lookup", SonarrSeriesListSchema, {
             term: `tmdb:${request.tmdbId.toString()}`,
           });
 
     if (found === undefined || found.tvdbId <= 0) {
-      throw new ArrAppFailure(toMessage('requests.arrApps.handOff.sonarrCannotFindItsTvdbId'));
+      throw new ArrAppFailure(toMessage("requests.arrApps.handOff.sonarrCannotFindItsTvdbId"));
     }
 
     return found.tvdbId;
@@ -81,8 +81,8 @@ const createSonarrHandOff = (
     }
 
     await caller.send(
-      'PUT',
-      '/episode/monitor',
+      "PUT",
+      "/episode/monitor",
       { episodeIds: asked.map((episode) => episode.id), monitored: true },
       ArrAcknowledgementSchema,
     );
@@ -96,9 +96,9 @@ const createSonarrHandOff = (
 
     if (handOff.searchesOnAdd && aired.length > 0) {
       await caller.send(
-        'POST',
-        '/command',
-        { name: 'EpisodeSearch', episodeIds: aired.map((episode) => episode.id) },
+        "POST",
+        "/command",
+        { name: "EpisodeSearch", episodeIds: aired.map((episode) => episode.id) },
         ArrCommandSchema,
       );
     }
@@ -107,15 +107,15 @@ const createSonarrHandOff = (
   return {
     place: async (request, items, handOff) => {
       const tvdbId = await tvdbIdOf(request);
-      const [kept] = await caller.read('/series', SonarrSeriesListSchema, {
+      const [kept] = await caller.read("/series", SonarrSeriesListSchema, {
         tvdbId: tvdbId.toString(),
       });
 
       if (kept !== undefined) {
         if (!kept.monitored) {
           await caller.send(
-            'PUT',
-            '/series/editor',
+            "PUT",
+            "/series/editor",
             { seriesIds: [kept.id], monitored: true },
             ArrAcknowledgementSchema,
           );
@@ -123,25 +123,25 @@ const createSonarrHandOff = (
 
         await monitorAsked(
           items,
-          await caller.read('/episode', SonarrEpisodesSchema, { seriesId: kept.id.toString() }),
+          await caller.read("/episode", SonarrEpisodesSchema, { seriesId: kept.id.toString() }),
           handOff,
         );
 
         return kept.id;
       }
 
-      const [found] = await caller.read('/series/lookup', SonarrSeriesListSchema, {
+      const [found] = await caller.read("/series/lookup", SonarrSeriesListSchema, {
         term: `tvdb:${tvdbId.toString()}`,
       });
 
       if (found === undefined) {
-        throw new ArrAppFailure(toMessage('requests.arrApps.handOff.sonarrCannotFindItsTvdbId'));
+        throw new ArrAppFailure(toMessage("requests.arrApps.handOff.sonarrCannotFindItsTvdbId"));
       }
 
       return (
         await caller.send(
-          'POST',
-          '/series',
+          "POST",
+          "/series",
           {
             title: found.title,
             tvdbId,
@@ -150,7 +150,7 @@ const createSonarrHandOff = (
             rootFolderPath: handOff.rootFolderPath,
             monitored: true,
             seasonFolder: true,
-            seriesType: 'standard',
+            seriesType: "standard",
             seasons: found.seasons.map((season) => ({
               seasonNumber: season.seasonNumber,
               monitored: isSeasonWanted(request, season.seasonNumber),
@@ -168,9 +168,9 @@ const createSonarrHandOff = (
 
     search: async (_request, handOffId) => {
       await caller.send(
-        'POST',
-        '/command',
-        { name: 'SeriesSearch', seriesId: handOffId },
+        "POST",
+        "/command",
+        { name: "SeriesSearch", seriesId: handOffId },
         ArrCommandSchema,
       );
     },
@@ -179,7 +179,7 @@ const createSonarrHandOff = (
       const seasons = [
         ...new Set(
           items.flatMap((item) =>
-            item.season === null || item.state === 'available' || item.state === 'filed'
+            item.season === null || item.state === "available" || item.state === "filed"
               ? []
               : [item.season],
           ),
@@ -187,7 +187,7 @@ const createSonarrHandOff = (
       ];
       const found = await Promise.all(
         seasons.map((season) =>
-          caller.read('/release', ArrReleaseSchema.array(), {
+          caller.read("/release", ArrReleaseSchema.array(), {
             seriesId: handOffId.toString(),
             seasonNumber: season.toString(),
           }),
@@ -202,7 +202,7 @@ const createSonarrHandOff = (
       const episodes =
         kept.length === 0
           ? []
-          : await caller.read('/episode', SonarrEpisodesSchema, {
+          : await caller.read("/episode", SonarrEpisodesSchema, {
               seriesId: handOffId.toString(),
             });
 
@@ -223,7 +223,7 @@ const createSonarrHandOff = (
 
     monitor: async (_request, items, handOffId, isMonitored) => {
       const episodeIds = (
-        await caller.read('/episode', SonarrEpisodesSchema, { seriesId: handOffId.toString() })
+        await caller.read("/episode", SonarrEpisodesSchema, { seriesId: handOffId.toString() })
       )
         .filter((episode) =>
           items.some(
@@ -235,8 +235,8 @@ const createSonarrHandOff = (
 
       if (episodeIds.length > 0) {
         await caller.send(
-          'PUT',
-          '/episode/monitor',
+          "PUT",
+          "/episode/monitor",
           { episodeIds, monitored: isMonitored },
           ArrAcknowledgementSchema,
         );
@@ -255,8 +255,8 @@ const createSonarrHandOff = (
       const seriesId = handOffId.toString();
       const [series, episodes, files] = await Promise.all([
         caller.read(`/series/${seriesId}`, SonarrSeriesSchema),
-        caller.read('/episode', SonarrEpisodesSchema, { seriesId }),
-        caller.read('/episodefile', ArrFilesSchema, { seriesId }),
+        caller.read("/episode", SonarrEpisodesSchema, { seriesId }),
+        caller.read("/episodefile", ArrFilesSchema, { seriesId }),
       ]);
 
       await monitorAsked(items, episodes, handOff);
@@ -273,7 +273,7 @@ const createSonarrHandOff = (
         if (file !== undefined) {
           return {
             itemId: item.id,
-            kind: 'imported',
+            kind: "imported",
             path: file.path,
             folder: series.path ?? dirname(dirname(file.path)),
             release: file.sceneName ?? null,
@@ -286,8 +286,8 @@ const createSonarrHandOff = (
             : queue.find((record) => record.episodeId === episode.id);
 
         return queued === undefined
-          ? { itemId: item.id, kind: 'missing' }
-          : { itemId: item.id, kind: 'queued', record: queued };
+          ? { itemId: item.id, kind: "missing" }
+          : { itemId: item.id, kind: "queued", record: queued };
       });
     },
   };

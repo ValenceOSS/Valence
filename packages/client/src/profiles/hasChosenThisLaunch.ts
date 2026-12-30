@@ -1,5 +1,5 @@
-import { CHOSEN_THIS_LAUNCH } from './CHOSEN_THIS_LAUNCH';
-import { launchStore } from './launchStore';
+import { CHOSEN_THIS_LAUNCH } from "./CHOSEN_THIS_LAUNCH";
+import { launchStore } from "./launchStore";
 
 /**
  * Whether somebody has chosen who is watching since the app was started, which is what decides

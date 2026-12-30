@@ -1,30 +1,30 @@
-import { z } from 'zod';
-import { ROUTE_LIMITS } from './ROUTE_LIMITS';
+import { z } from "zod";
+import { ROUTE_LIMITS } from "./ROUTE_LIMITS";
 
 const ROUTE_CONTENT_TYPES = [
-  'application/json',
-  'application/xml',
-  'text/xml',
-  'text/plain',
-  'text/csv',
-  'text/calendar',
-  'application/atom+xml',
-  'application/rss+xml',
-  'application/opds+json',
+  "application/json",
+  "application/xml",
+  "text/xml",
+  "text/plain",
+  "text/csv",
+  "text/calendar",
+  "application/atom+xml",
+  "application/rss+xml",
+  "application/opds+json",
 ] as const;
 
 const Id = z.string().min(1).max(200);
 
-const ServeSchema = z.discriminatedUnion('kind', [
+const ServeSchema = z.discriminatedUnion("kind", [
   z
     .object({
-      kind: z.literal('track'),
+      kind: z.literal("track"),
       mediaId: Id,
-      quality: z.enum(['lossless', 'high', 'normal', 'low']).default('lossless'),
+      quality: z.enum(["lossless", "high", "normal", "low"]).default("lossless"),
     })
     .strict(),
-  z.object({ kind: z.literal('albumArtwork'), albumId: Id }).strict(),
-  z.object({ kind: z.literal('artistImage'), artistId: Id }).strict(),
+  z.object({ kind: z.literal("albumArtwork"), albumId: Id }).strict(),
+  z.object({ kind: z.literal("artistImage"), artistId: Id }).strict(),
 ]);
 
 const RouteAnswerSchema = z.union([

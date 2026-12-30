@@ -20,15 +20,15 @@ const YEARS = /(?:^|[\s(])((?:19|20)\d{2})(?=[\s)-]|$)/g;
  * @returns The title, and the year where it gives one.
  */
 const readTitle = (spaced: string): { title: string; year: number | null } => {
-  const unprefixed = spaced.replace(/^\[[^\]]*\]\s*/, '');
+  const unprefixed = spaced.replace(/^\[[^\]]*\]\s*/, "");
   const markers = [
     unprefixed.search(MARKERS),
-    spaced.startsWith('[') ? unprefixed.search(FANSUB_EPISODE) : -1,
+    spaced.startsWith("[") ? unprefixed.search(FANSUB_EPISODE) : -1,
   ].filter((at) => at !== -1);
   const markerAt = markers.length === 0 ? -1 : Math.min(...markers);
   const head = unprefixed.slice(0, markerAt === -1 ? unprefixed.length : Math.max(markerAt, 1));
   const years = [...head.matchAll(YEARS)].filter(
-    (year) => year.index > 0 || year[0].startsWith('('),
+    (year) => year.index > 0 || year[0].startsWith("("),
   );
   const last = years.at(-1);
   const before = years.at(-2);
@@ -42,13 +42,13 @@ const readTitle = (spaced: string): { title: string; year: number | null } => {
   const titleEnd = chosen?.index ?? head.length;
   const title = head
     .slice(0, titleEnd)
-    .replace(/[\s([-]+$/, '')
+    .replace(/[\s([-]+$/, "")
     .trim();
 
-  if (title === '') {
+  if (title === "") {
     const [whole] = head.trim().split(/\s(?=\()|\s-\s/);
 
-    return { title: (whole ?? head).replace(/[()]/g, '').trim(), year: null };
+    return { title: (whole ?? head).replace(/[()]/g, "").trim(), year: null };
   }
 
   return { title, year: chosen?.[1] === undefined ? null : Number(chosen[1]) };

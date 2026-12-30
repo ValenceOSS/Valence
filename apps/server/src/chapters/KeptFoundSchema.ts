@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { ChapterFinderSchema } from '@ValenceContracts/schemas/ChapterTitles';
-import { VideoChapterListSchema } from '@ValenceContracts/schemas/VideoChapter';
+import { z } from "zod";
+import { ChapterFinderSchema } from "@ValenceContracts/schemas/ChapterTitles";
+import { VideoChapterListSchema } from "@ValenceContracts/schemas/VideoChapter";
 
 const FoundChaptersSchema = z.object({
   foundBy: ChapterFinderSchema.nullable(),

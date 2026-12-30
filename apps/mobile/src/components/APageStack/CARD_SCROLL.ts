@@ -1,5 +1,5 @@
-import { createContext } from 'react';
-import type { ACardScroll } from './APageStack.types';
+import { createContext } from "react";
+import type { ACardScroll } from "./APageStack.types";
 
 const CARD_SCROLL = createContext<ACardScroll | null>(null);
 

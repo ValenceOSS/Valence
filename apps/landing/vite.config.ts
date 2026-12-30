@@ -1,22 +1,22 @@
-import { readdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import tailwindcss from '@tailwindcss/vite';
-import { tsImport } from 'tsx/esm/api';
-import { z } from 'zod';
-import type { catalogueSignedBy } from '@ValenceSDK/package/catalogueSignedBy';
-import type { Plugin } from 'vite';
+import { readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { tsImport } from "tsx/esm/api";
+import { z } from "zod";
+import type { catalogueSignedBy } from "@ValenceSDK/package/catalogueSignedBy";
+import type { Plugin } from "vite";
 
-const CHANGELOG_VIRTUAL_ID = 'virtual:changelog';
+const CHANGELOG_VIRTUAL_ID = "virtual:changelog";
 
 const RESOLVED_CHANGELOG_VIRTUAL_ID = `\0${CHANGELOG_VIRTUAL_ID}`;
 
-const REPOSITORY = 'ValenceOSS/Valence';
+const REPOSITORY = "ValenceOSS/Valence";
 
 const RELEASES_URL = `https://api.github.com/repos/${REPOSITORY}/releases?per_page=100`;
 
-const NO_RELEASES = '[]';
+const NO_RELEASES = "[]";
 
 const NO_STARS = '{"stargazers_count":0}';
 
@@ -43,18 +43,18 @@ const fetchFromGitHub = async (url: string, insteadOf: string): Promise<string> 
     return insteadOf;
   }
 
-  const token = process.env.GITHUB_TOKEN ?? '';
+  const token = process.env.GITHUB_TOKEN ?? "";
 
   const response = await fetch(url, {
     headers: {
-      Accept: 'application/vnd.github+json',
-      ...(token === '' ? {} : { Authorization: `Bearer ${token}` }),
+      Accept: "application/vnd.github+json",
+      ...(token === "" ? {} : { Authorization: `Bearer ${token}` }),
     },
   }).catch(() => null);
 
   if (response === null || !response.ok) {
     process.stderr.write(
-      `Could not read ${url} from GitHub${response === null ? '' : `: ${response.status.toString()}`}. Carrying on without it.\n`,
+      `Could not read ${url} from GitHub${response === null ? "" : `: ${response.status.toString()}`}. Carrying on without it.\n`,
     );
 
     return insteadOf;
@@ -87,7 +87,7 @@ const fetchReleases = async (): Promise<string> => {
  * it and never shows a loading state or spends a visitor's own rate limit.
  */
 const changelogContent = (): Plugin => ({
-  name: 'valence-changelog-content',
+  name: "valence-changelog-content",
 
   resolveId: (id) => (id === CHANGELOG_VIRTUAL_ID ? RESOLVED_CHANGELOG_VIRTUAL_ID : undefined),
 
@@ -102,7 +102,7 @@ const changelogContent = (): Plugin => ({
   },
 });
 
-const STARS_VIRTUAL_ID = 'virtual:github-stars';
+const STARS_VIRTUAL_ID = "virtual:github-stars";
 
 const RESOLVED_STARS_VIRTUAL_ID = `\0${STARS_VIRTUAL_ID}`;
 
@@ -127,7 +127,7 @@ const fetchRepository = async (): Promise<string> => {
  * a loading state.
  */
 const githubStarsContent = (): Plugin => ({
-  name: 'valence-github-stars-content',
+  name: "valence-github-stars-content",
 
   resolveId: (id) => (id === STARS_VIRTUAL_ID ? RESOLVED_STARS_VIRTUAL_ID : undefined),
 
@@ -142,20 +142,20 @@ const githubStarsContent = (): Plugin => ({
   },
 });
 
-const CATALOGUE_VIRTUAL_ID = 'virtual:plugin-catalogue';
+const CATALOGUE_VIRTUAL_ID = "virtual:plugin-catalogue";
 
 const RESOLVED_CATALOGUE_VIRTUAL_ID = `\0${CATALOGUE_VIRTUAL_ID}`;
 
 const CATALOGUE_URL =
   process.env.VALENCE_PLUGIN_CATALOGUE_URL ??
-  'https://valenceoss.github.io/valence-plugins/catalogue.json';
+  "https://valenceoss.github.io/valence-plugins/catalogue.json";
 
 const NO_CATALOGUE = '{"format":1,"generatedAt":"1970-01-01T00:00:00.000Z","plugins":[]}';
 
 let cachedCatalogue: Promise<string> | null = null;
 
 const SigningSchema = z.object({
-  catalogueSignedBy: z.custom<typeof catalogueSignedBy>((value) => typeof value === 'function'),
+  catalogueSignedBy: z.custom<typeof catalogueSignedBy>((value) => typeof value === "function"),
 });
 
 const KeysSchema = z.object({ OFFICIAL_PLUGIN_KEYS: z.record(z.string(), z.string()) });
@@ -171,8 +171,8 @@ const KeysSchema = z.object({ OFFICIAL_PLUGIN_KEYS: z.record(z.string(), z.strin
  */
 const isSignedByValence = async (bytes: Uint8Array, signatureText: string): Promise<boolean> => {
   const [signing, keys] = await Promise.all([
-    tsImport('@ValenceSDK/package/catalogueSignedBy', import.meta.url),
-    tsImport('@ValenceSDK/package/OFFICIAL_PLUGIN_KEYS', import.meta.url),
+    tsImport("@ValenceSDK/package/catalogueSignedBy", import.meta.url),
+    tsImport("@ValenceSDK/package/OFFICIAL_PLUGIN_KEYS", import.meta.url),
   ]);
 
   return (
@@ -202,7 +202,7 @@ const fetchCatalogue = async (): Promise<string> => {
   }
 
   cachedCatalogue ??= Promise.all([
-    fetch(CATALOGUE_URL, { headers: { Accept: 'application/json' } }),
+    fetch(CATALOGUE_URL, { headers: { Accept: "application/json" } }),
     fetch(`${CATALOGUE_URL}.sig`),
   ])
     .then(async ([catalogue, signature]) => {
@@ -242,7 +242,7 @@ const fetchCatalogue = async (): Promise<string> => {
  * the plugins page ships with its listing already in it.
  */
 const pluginCatalogueContent = (): Plugin => ({
-  name: 'valence-plugin-catalogue-content',
+  name: "valence-plugin-catalogue-content",
 
   resolveId: (id) => (id === CATALOGUE_VIRTUAL_ID ? RESOLVED_CATALOGUE_VIRTUAL_ID : undefined),
 
@@ -257,13 +257,13 @@ const pluginCatalogueContent = (): Plugin => ({
   },
 });
 
-const UI_CATALOGUE_VIRTUAL_ID = 'virtual:ui-catalogue';
+const UI_CATALOGUE_VIRTUAL_ID = "virtual:ui-catalogue";
 
 const RESOLVED_UI_CATALOGUE_VIRTUAL_ID = `\0${UI_CATALOGUE_VIRTUAL_ID}`;
 
-const REPOSITORY_ROOT = fileURLToPath(new URL('../..', import.meta.url));
+const REPOSITORY_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 
-const UI_COMPONENTS = fileURLToPath(new URL('../../packages/ui/src/components', import.meta.url));
+const UI_COMPONENTS = fileURLToPath(new URL("../../packages/ui/src/components", import.meta.url));
 
 const UiPropSchema = z.object({
   name: z.string(),
@@ -286,7 +286,7 @@ const UiCatalogueSchema = z.array(
 
 const UiCatalogueToolSchema = z.object({
   buildUiCatalogue: z.custom<(root: string) => z.input<typeof UiCatalogueSchema>>(
-    (value) => typeof value === 'function',
+    (value) => typeof value === "function",
   ),
 });
 
@@ -297,7 +297,7 @@ const UiCatalogueToolSchema = z.object({
  * It watches the components folder, so editing a component's props shows up without a restart.
  */
 const uiCatalogueContent = (): Plugin => ({
-  name: 'valence-ui-catalogue-content',
+  name: "valence-ui-catalogue-content",
 
   resolveId: (id) =>
     id === UI_CATALOGUE_VIRTUAL_ID ? RESOLVED_UI_CATALOGUE_VIRTUAL_ID : undefined,
@@ -307,14 +307,14 @@ const uiCatalogueContent = (): Plugin => ({
       return undefined;
     }
 
-    for (const entry of readdirSync(UI_COMPONENTS, { recursive: true, encoding: 'utf8' })) {
-      if (entry.endsWith('.tsx') || entry.endsWith('.types.ts')) {
+    for (const entry of readdirSync(UI_COMPONENTS, { recursive: true, encoding: "utf8" })) {
+      if (entry.endsWith(".tsx") || entry.endsWith(".types.ts")) {
         this.addWatchFile(`${UI_COMPONENTS}/${entry}`);
       }
     }
 
     const tool = UiCatalogueToolSchema.parse(
-      await tsImport('./src/uiCatalogue/buildUiCatalogue.ts', import.meta.url),
+      await tsImport("./src/uiCatalogue/buildUiCatalogue.ts", import.meta.url),
     );
 
     return `export default ${JSON.stringify(UiCatalogueSchema.parse(tool.buildUiCatalogue(REPOSITORY_ROOT)))};`;
@@ -322,21 +322,21 @@ const uiCatalogueContent = (): Plugin => ({
 });
 
 const LandingSitemapToolSchema = z.object({
-  landingSitemap: z.custom<() => string>((value) => typeof value === 'function'),
+  landingSitemap: z.custom<() => string>((value) => typeof value === "function"),
 });
 
 /**
  * Emits the sitemap search engines read, from the site's own list of pages and the changelog.
  */
 const landingSitemapFile = (): Plugin => ({
-  name: 'valence-landing-sitemap',
+  name: "valence-landing-sitemap",
 
   generateBundle: async function generateBundle() {
     const tool = LandingSitemapToolSchema.parse(
-      await tsImport('./src/content/landingSitemap.ts', import.meta.url),
+      await tsImport("./src/content/landingSitemap.ts", import.meta.url),
     );
 
-    this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: tool.landingSitemap() });
+    this.emitFile({ type: "asset", fileName: "sitemap.xml", source: tool.landingSitemap() });
   },
 });
 
@@ -351,13 +351,13 @@ const SHOWCASE_ART =
  * @returns The plugin.
  */
 const showcaseArt = (): Plugin => ({
-  name: 'valence-showcase-art',
+  name: "valence-showcase-art",
   configureServer: (server) => {
     server.middlewares.use((request, _response, next) => {
-      const path = request.url?.split('?')[0] ?? '';
+      const path = request.url?.split("?")[0] ?? "";
 
       if (SHOWCASE_ART.test(path)) {
-        request.url = `${path.replace(/^\/api\//u, '/showcase-api/')}.webp`;
+        request.url = `${path.replace(/^\/api\//u, "/showcase-api/")}.webp`;
       }
 
       next();
@@ -366,11 +366,11 @@ const showcaseArt = (): Plugin => ({
 });
 
 const OnlyUsedStringsToolSchema = z.object({
-  onlyUsedStrings: z.custom<() => Plugin>((value) => typeof value === 'function'),
+  onlyUsedStrings: z.custom<() => Plugin>((value) => typeof value === "function"),
 });
 
 const { onlyUsedStrings } = OnlyUsedStringsToolSchema.parse(
-  await tsImport('@ValenceI18n/onlyUsedStrings', import.meta.url),
+  await tsImport("@ValenceI18n/onlyUsedStrings", import.meta.url),
 );
 
 export default defineConfig({

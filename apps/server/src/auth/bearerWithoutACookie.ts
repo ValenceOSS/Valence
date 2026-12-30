@@ -1,12 +1,12 @@
-import { bearer } from 'better-auth/plugins';
+import { bearer } from "better-auth/plugins";
 
 const A_SESSION_COOKIE = /(?:^|;\s*)(?:__Secure-)?[\w.-]*session_token=/u;
 
 type Asked = { request?: Request | undefined; headers?: Headers | undefined };
 
-type Hook = ReturnType<typeof bearer>['hooks']['before'][number];
+type Hook = ReturnType<typeof bearer>["hooks"]["before"][number];
 
-type HookContext = Parameters<Hook['matcher']>[0];
+type HookContext = Parameters<Hook["matcher"]>[0];
 
 /**
  * Whether a request already carries a session in its cookie.
@@ -15,7 +15,7 @@ type HookContext = Parameters<Hook['matcher']>[0];
  * @returns Whether a session cookie came with it.
  */
 const carriesASessionCookie = (asked: Asked): boolean =>
-  A_SESSION_COOKIE.test(asked.request?.headers.get('cookie') ?? asked.headers?.get('cookie') ?? '');
+  A_SESSION_COOKIE.test(asked.request?.headers.get("cookie") ?? asked.headers?.get("cookie") ?? "");
 
 /**
  * Accepts a session token sent as a bearer, from a client that keeps no cookies of its own — the

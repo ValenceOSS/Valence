@@ -6,7 +6,7 @@ type Photo = {
   height: number;
   alt: string;
   placeholder?: string | undefined;
-  kind?: 'photo' | 'video' | 'live' | 'burst' | undefined;
+  kind?: "photo" | "video" | "live" | "burst" | undefined;
   duration?: string | undefined;
   favourite?: boolean | undefined;
   tones?: readonly string[] | undefined;

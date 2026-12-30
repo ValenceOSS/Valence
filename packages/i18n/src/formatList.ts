@@ -1,4 +1,4 @@
-import { i18n } from './i18n';
+import { i18n } from "./i18n";
 
 /**
  * Writes names as one list in the language being spoken, such as "a, b and c".
@@ -7,6 +7,6 @@ import { i18n } from './i18n';
  * @returns The list.
  */
 const formatList = (names: readonly string[]): string =>
-  new Intl.ListFormat(i18n.language, { type: 'conjunction' }).format(names);
+  new Intl.ListFormat(i18n.language, { type: "conjunction" }).format(names);
 
 export { formatList };

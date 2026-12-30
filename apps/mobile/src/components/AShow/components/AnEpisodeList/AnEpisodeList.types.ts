@@ -1,9 +1,9 @@
-import type { laySeasonsOut } from '@ValenceClient/library/laySeasonsOut';
-import type { EpisodeOnTheWay } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { laySeasonsOut } from "@ValenceClient/library/laySeasonsOut";
+import type { EpisodeOnTheWay } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 type AnEpisodeListProps = {
-  rows: ReturnType<typeof laySeasonsOut>['rows'];
+  rows: ReturnType<typeof laySeasonsOut>["rows"];
   watchedOf: (mediaId: string) => number;
   resumeOf: (mediaId: string) => number | null;
   onWatch: (mediaId: string, startSeconds: number) => void;

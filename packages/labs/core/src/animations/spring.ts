@@ -1,5 +1,5 @@
 const spring = {
-  type: 'spring',
+  type: "spring",
   stiffness: 320,
   damping: 34,
   mass: 0.9,

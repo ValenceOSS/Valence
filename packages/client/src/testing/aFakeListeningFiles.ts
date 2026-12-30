@@ -1,4 +1,4 @@
-import type { FetchedFile, ListeningFiles } from '@ValenceClient/platform/Platform.types';
+import type { FetchedFile, ListeningFiles } from "@ValenceClient/platform/Platform.types";
 
 type Underway = {
   resolve: (fetched: FetchedFile) => void;
@@ -49,7 +49,7 @@ const aFakeListeningFiles = (
       settle(name, { bytes: 10, isComplete: false, failure });
     },
     breakOff: (name) => {
-      underway.get(name)?.reject(new Error('The connection went away'));
+      underway.get(name)?.reject(new Error("The connection went away"));
       underway.delete(name);
     },
     report: (name, bytes, ofBytes) => {

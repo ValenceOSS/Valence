@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
-import { theWindowsOwnMenu } from './theWindowsOwnMenu';
+import { describe, expect, it, vi } from "vitest";
+import { theWindowsOwnMenu } from "./theWindowsOwnMenu";
 
-describe('theWindowsOwnMenu', () => {
-  it('raises no menu on a right click', () => {
+describe("theWindowsOwnMenu", () => {
+  it("raises no menu on a right click", () => {
     let rightClick = (_event: { preventDefault: () => void }): void => undefined;
     const event = { preventDefault: vi.fn() };
 

@@ -1,34 +1,34 @@
-import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
-import { Eye as EyeIcon, EyeOff as EyeOffIcon, Folder as FolderIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
-import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
-import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
-import { useShell } from '@ValenceClient/shell/useShell';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { useHidden } from '@ValenceClient/library/useHidden';
-import { librariesToHide } from '@ValenceClient/library/librariesToHide';
-import { hiddenByKind } from '@ValenceClient/library/hiddenByKind';
-import { LIBRARY_KIND_NAMES } from '@ValenceClient/library/LIBRARY_KIND_NAMES';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { saidWhen } from '@ValenceClient/format/saidWhen';
-import { LibraryKindSchema } from '@ValenceContracts/schemas/Library';
-import { ConfirmHiding } from '@ValenceScreens/components/ConfirmHiding/ConfirmHiding';
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
-import { useLibrariesByOrigin } from '@ValenceScreens/linking/useLibrariesByOrigin';
-import { t } from '@ValenceI18n/t';
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { Eye as EyeIcon, EyeOff as EyeOffIcon, Folder as FolderIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/FramedPicture";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListHeading } from "@ValenceLabs/core/components/ListHeading/ListHeading";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { useShell } from "@ValenceClient/shell/useShell";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { useHidden } from "@ValenceClient/library/useHidden";
+import { librariesToHide } from "@ValenceClient/library/librariesToHide";
+import { hiddenByKind } from "@ValenceClient/library/hiddenByKind";
+import { LIBRARY_KIND_NAMES } from "@ValenceClient/library/LIBRARY_KIND_NAMES";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { saidWhen } from "@ValenceClient/format/saidWhen";
+import { LibraryKindSchema } from "@ValenceContracts/schemas/Library";
+import { ConfirmHiding } from "@ValenceScreens/components/ConfirmHiding/ConfirmHiding";
+import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
+import { libraryLookOf } from "@ValenceScreens/components/AdminArea/libraryLookOf";
+import { useLibrariesByOrigin } from "@ValenceScreens/linking/useLibrariesByOrigin";
+import { t } from "@ValenceI18n/t";
 
 const POSTER_ASPECT = 2 / 3;
 
@@ -73,7 +73,7 @@ const HiddenPanel = () => {
   const kindOf = (libraryId: string) => {
     const known = listed.find((one) => one.id === libraryId);
     const kept = hiding.entries.find(
-      (entry) => entry.kind === 'library' && entry.subjectId === libraryId,
+      (entry) => entry.kind === "library" && entry.subjectId === libraryId,
     );
     const kind = LibraryKindSchema.safeParse(known?.kind ?? kept?.libraryKind);
 
@@ -85,7 +85,7 @@ const HiddenPanel = () => {
   return (
     <>
       {shelves.length === 0 ? null : (
-        <Card title={t('common.libraries')} padding="none">
+        <Card title={t("common.libraries")} padding="none">
           {places.map((place) => (
             <List key={place.key} inset>
               {places.length === 1 ? null : (
@@ -107,7 +107,7 @@ const HiddenPanel = () => {
               )}
 
               {place.libraries.map((shelf) => {
-                const isHidden = hiding.isHidden({ kind: 'library', subjectId: shelf.id });
+                const isHidden = hiding.isHidden({ kind: "library", subjectId: shelf.id });
                 const what = kindOf(shelf.id);
                 const look = what === null ? null : libraryLookOf(what.kind, what.flavour);
 
@@ -115,26 +115,26 @@ const HiddenPanel = () => {
                   <ListRow
                     key={shelf.id}
                     title={shelf.name}
-                    {...(isHidden ? { description: t('common.hidden') } : {})}
+                    {...(isHidden ? { description: t("common.hidden") } : {})}
                     media={<IconTile of={look?.icon ?? FolderIcon} colour={look?.colour ?? null} />}
                   >
                     <Button
-                      variant={isHidden ? 'secondary' : 'ghost'}
+                      variant={isHidden ? "secondary" : "ghost"}
                       size="sm"
                       icon={isHidden ? EyeIcon : EyeOffIcon}
                       tooltip={false}
                       aria-label={
                         isHidden
-                          ? t('screens.accountArea.hiddenPanel.bringTheNameLibraryBack', {
+                          ? t("screens.accountArea.hiddenPanel.bringTheNameLibraryBack", {
                               name: shelf.name,
                             })
-                          : t('screens.accountArea.hiddenPanel.hideTheWholeNameLibrary', {
+                          : t("screens.accountArea.hiddenPanel.hideTheWholeNameLibrary", {
                               name: shelf.name,
                             })
                       }
                       onClick={() => {
                         if (isHidden) {
-                          hiding.show({ kind: 'library', subjectId: shelf.id });
+                          hiding.show({ kind: "library", subjectId: shelf.id });
 
                           return;
                         }
@@ -142,7 +142,7 @@ const HiddenPanel = () => {
                         hiding.askLibrary(shelf.id, shelf.name, what ?? undefined);
                       }}
                     >
-                      {isHidden ? t('screens.accountArea.hiddenPanel.unhide') : t('common.hide')}
+                      {isHidden ? t("screens.accountArea.hiddenPanel.unhide") : t("common.hide")}
                     </Button>
                   </ListRow>
                 );
@@ -154,15 +154,15 @@ const HiddenPanel = () => {
 
       <ConfirmHiding hiding={hiding} />
 
-      <Tabs value={chosen?.kind ?? ''} onValueChange={setShowing}>
+      <Tabs value={chosen?.kind ?? ""} onValueChange={setShowing}>
         <Card
-          title={t('screens.householdProfiles.singleTitles')}
+          title={t("screens.householdProfiles.singleTitles")}
           {...(kinds.length < 2 || chosen === undefined
             ? {}
             : {
                 tabs: (
                   <TabList
-                    label={t('screens.householdProfiles.singleTitles')}
+                    label={t("screens.householdProfiles.singleTitles")}
                     look="underline"
                     size="sm"
                   >
@@ -177,7 +177,7 @@ const HiddenPanel = () => {
         >
           {asked.isError ? (
             <ErrorState
-              title={t('screens.accountArea.hiddenPanel.whatYouHaveHiddenCouldNotBeRead')}
+              title={t("screens.accountArea.hiddenPanel.whatYouHaveHiddenCouldNotBeRead")}
               tryingAgain={asked.isFetching}
               onTryAgain={() => {
                 void asked.refetch();
@@ -186,13 +186,13 @@ const HiddenPanel = () => {
           ) : asked.isPending ? (
             <Spinner
               center="area"
-              label={t('screens.accountArea.hiddenPanel.readingWhatYouHaveHidden')}
+              label={t("screens.accountArea.hiddenPanel.readingWhatYouHaveHidden")}
               size="sm"
             />
           ) : titles.length === 0 ? (
             <EmptyState
               icon={EyeOffIcon}
-              title={t('screens.accountArea.hiddenPanel.youHaveNotHiddenAnythingHiding')}
+              title={t("screens.accountArea.hiddenPanel.youHaveNotHiddenAnythingHiding")}
               size="compact"
             />
           ) : (
@@ -210,9 +210,9 @@ const HiddenPanel = () => {
                         <span className="block aspect-[2/3]" />
                       ) : (
                         <FramedPicture
-                          src={artworkUrl(entry.artworkMediaId, 'poster', {
-                            isOfTitle: entry.kind === 'series',
-                            size: 'small',
+                          src={artworkUrl(entry.artworkMediaId, "poster", {
+                            isOfTitle: entry.kind === "series",
+                            size: "small",
                           })}
                           frame={null}
                           aspect={POSTER_ASPECT}
@@ -225,12 +225,12 @@ const HiddenPanel = () => {
                           size="sm"
                           icon={EyeIcon}
                           tooltip={false}
-                          aria-label={t('common.bringTitleBack', { title: entry.title })}
+                          aria-label={t("common.bringTitleBack", { title: entry.title })}
                           onClick={() => {
                             hiding.show({ kind: entry.kind, subjectId: entry.subjectId });
                           }}
                         >
-                          {t('screens.accountArea.hiddenPanel.unhide')}
+                          {t("screens.accountArea.hiddenPanel.unhide")}
                         </Button>
                       </span>
                     </span>
@@ -240,11 +240,11 @@ const HiddenPanel = () => {
                         {entry.title}
                       </span>
                       <span className="truncate text-xs text-muted">
-                        {entry.kind === 'series'
-                          ? t('screens.accountArea.hiddenPanel.programme')
+                        {entry.kind === "series"
+                          ? t("screens.accountArea.hiddenPanel.programme")
                           : hidden === null
                             ? null
-                            : t('common.hiddenHiddenAt', { hiddenAt: hidden })}
+                            : t("common.hiddenHiddenAt", { hiddenAt: hidden })}
                       </span>
                     </span>
                   </li>
@@ -258,6 +258,6 @@ const HiddenPanel = () => {
   );
 };
 
-HiddenPanel.displayName = 'HiddenPanel';
+HiddenPanel.displayName = "HiddenPanel";
 
 export { HiddenPanel };

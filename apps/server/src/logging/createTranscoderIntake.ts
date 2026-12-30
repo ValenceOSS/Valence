@@ -1,17 +1,17 @@
-import { z } from 'zod';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { LogLevel } from '@ValenceContracts/schemas/Log';
-import type { Logger } from './Logger';
+import { z } from "zod";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { LogLevel } from "@ValenceContracts/schemas/Log";
+import type { Logger } from "./Logger";
 
-const TRANSCODER_LEVELS = ['trace', 'debug', 'info', 'warn', 'error'] as const;
+const TRANSCODER_LEVELS = ["trace", "debug", "info", "warn", "error"] as const;
 
 const NODE_LEVEL_FOR: Readonly<Record<(typeof TRANSCODER_LEVELS)[number], LogLevel>> = {
-  trace: 'debug',
-  debug: 'debug',
-  info: 'info',
-  warn: 'warn',
+  trace: "debug",
+  debug: "debug",
+  info: "info",
+  warn: "warn",
   // oxlint-disable-next-line valence/no-hard-coded-strings -- the transcoder's log level, named as ours
-  error: 'error',
+  error: "error",
 };
 
 const TranscoderLineContextSchema = z.object({
@@ -68,7 +68,7 @@ const createTranscoderIntake = (log: Logger): TranscoderIntake => {
       for (const line of fresh) {
         log
           .about(line.context)
-          [NODE_LEVEL_FOR[line.level]]('transcoder', `${line.source}: ${line.message}`);
+          [NODE_LEVEL_FOR[line.level]]("transcoder", `${line.source}: ${line.message}`);
       }
 
       takenUpToMs = fresh.reduce((newest, line) => Math.max(newest, line.atMs), takenUpToMs);

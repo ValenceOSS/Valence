@@ -1,5 +1,5 @@
-import type { z } from 'zod';
-import type { MediaRequestAskSchema } from '@ValenceContracts/schemas/MediaRequest';
+import type { z } from "zod";
+import type { MediaRequestAskSchema } from "@ValenceContracts/schemas/MediaRequest";
 
 type Asked = z.output<typeof MediaRequestAskSchema>;
 
@@ -16,7 +16,7 @@ const whatAPeerMayAsk = (asked: Asked): Asked => ({
   seasons: asked.seasons,
   followsNewSeasons: asked.followsNewSeasons,
   isPickedByHand: false,
-  origin: 'asked',
+  origin: "asked",
 });
 
 export { whatAPeerMayAsk };

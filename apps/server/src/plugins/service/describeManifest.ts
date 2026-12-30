@@ -1,5 +1,5 @@
-import type { PluginSummary } from '@ValenceContracts/schemas/Plugin';
-import type { PluginManifest } from '@ValenceSDK/manifest/PluginManifestSchema';
+import type { PluginSummary } from "@ValenceContracts/schemas/Plugin";
+import type { PluginManifest } from "@ValenceSDK/manifest/PluginManifestSchema";
 
 /**
  * What an administrator is told about a plugin before or after installing it, read off its
@@ -8,7 +8,7 @@ import type { PluginManifest } from '@ValenceSDK/manifest/PluginManifestSchema';
  * @param manifest - The plugin's manifest.
  * @returns The summary.
  */
-const describeManifest = (manifest: PluginManifest): Omit<PluginSummary, 'trust'> => ({
+const describeManifest = (manifest: PluginManifest): Omit<PluginSummary, "trust"> => ({
   id: manifest.id,
   name: manifest.name,
   version: manifest.version,

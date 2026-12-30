@@ -1,10 +1,10 @@
-import { appleArtworkAt } from '@ValenceServer/music/web/appleArtworkAt';
-import { z } from 'zod';
-import type { ImportedList } from '@ValenceServer/playlists/import/ImportedSong';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import { appleShelvesIn } from './appleShelvesIn';
-import { secondsOf } from '@ValenceServer/playlists/import/secondsOf';
-import { seconds } from '@ValenceServer/playlists/import/seconds';
+import { appleArtworkAt } from "@ValenceServer/music/web/appleArtworkAt";
+import { z } from "zod";
+import type { ImportedList } from "@ValenceServer/playlists/import/ImportedSong";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import { appleShelvesIn } from "./appleShelvesIn";
+import { secondsOf } from "@ValenceServer/playlists/import/secondsOf";
+import { seconds } from "@ValenceServer/playlists/import/seconds";
 
 const LINK = /music\.apple\.com\/([a-z]{2})\/playlist\/(?:[^/?#]+\/)?(pl\.[\w-]+)/i;
 
@@ -14,7 +14,7 @@ const SongSchema = z.object({
   artistName: z.string().min(1),
   tertiaryLinks: z.array(z.object({ title: z.string() })).catch([]),
   artwork: z
-    .object({ dictionary: z.object({ url: z.string().startsWith('https://') }) })
+    .object({ dictionary: z.object({ url: z.string().startsWith("https://") }) })
     .nullable()
     .catch(null),
   subtitleLinks: z
@@ -67,9 +67,9 @@ const readApplePlaylist = async (web: MusicWeb, link: string): Promise<ImportedL
 
   const shelves = appleShelvesIn(page);
   const header = HeaderSchema.safeParse(
-    shelves.find((shelf) => shelf.kind === 'containerDetailHeaderLockup')?.items[0],
+    shelves.find((shelf) => shelf.kind === "containerDetailHeaderLockup")?.items[0],
   );
-  const listed = shelves.find((shelf) => shelf.kind === 'trackLockup')?.items ?? [];
+  const listed = shelves.find((shelf) => shelf.kind === "trackLockup")?.items ?? [];
   let skipped = 0;
   const songs = listed.flatMap((item) => {
     const song = SongSchema.safeParse(item);
@@ -81,11 +81,11 @@ const readApplePlaylist = async (web: MusicWeb, link: string): Promise<ImportedL
     }
 
     const listedAs = song.data.tertiaryLinks[0]?.title ?? null;
-    const album = listedAs?.replace(/ - (?:Single|EP)$/, '') ?? null;
-    const albumType: 'single' | 'ep' | null = listedAs?.endsWith(' - Single')
-      ? 'single'
-      : listedAs?.endsWith(' - EP')
-        ? 'ep'
+    const album = listedAs?.replace(/ - (?:Single|EP)$/, "") ?? null;
+    const albumType: "single" | "ep" | null = listedAs?.endsWith(" - Single")
+      ? "single"
+      : listedAs?.endsWith(" - EP")
+        ? "ep"
         : null;
 
     const artwork = song.data.artwork?.dictionary.url ?? null;
@@ -98,7 +98,7 @@ const readApplePlaylist = async (web: MusicWeb, link: string): Promise<ImportedL
         ...(albumType === null ? {} : { albumType }),
         ...seconds(secondsOf(song.data.duration, 1000)),
         appleArtists: song.data.subtitleLinks.flatMap((link) =>
-          link.segue.destination.contentDescriptor.kind === 'artist'
+          link.segue.destination.contentDescriptor.kind === "artist"
             ? [
                 {
                   name: link.title,
@@ -111,7 +111,7 @@ const readApplePlaylist = async (web: MusicWeb, link: string): Promise<ImportedL
           artwork === null
             ? null
             : appleArtworkAt(
-                artwork.replace('{w}', '100').replace('{h}', '100').replace('{f}', 'jpg'),
+                artwork.replace("{w}", "100").replace("{h}", "100").replace("{f}", "jpg"),
                 COVER_EDGE,
               ),
       },

@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
-import { EmailSecuritySchema } from './EmailSettings';
-import { EmailSendSchema } from './EmailSend';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { EmailSecuritySchema } from "./EmailSettings";
+import { EmailSendSchema } from "./EmailSend";
 
 const EmailSetupSchema = z.object({
   isEnabled: z.boolean(),
@@ -24,9 +24,9 @@ const EmailSetupChangeSchema = z.object({
   port: z.number().int().min(1).max(65_535),
   security: EmailSecuritySchema,
   username: z.string().max(255),
-  password: z.string().max(1024).default(''),
+  password: z.string().max(1024).default(""),
   fromName: z.string().trim().max(200),
-  fromAddress: z.union([z.literal(''), z.string().trim().email().max(320)]),
+  fromAddress: z.union([z.literal(""), z.string().trim().email().max(320)]),
   sendsPasswordResets: z.boolean(),
   sendsSetupLinks: z.boolean(),
 });

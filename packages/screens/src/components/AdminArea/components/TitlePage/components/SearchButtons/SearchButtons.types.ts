@@ -1,4 +1,4 @@
-import type { SearchScope } from '@ValenceContracts/schemas/MediaRequest';
+import type { SearchScope } from "@ValenceContracts/schemas/MediaRequest";
 
 type SearchButtonsProps = {
   scope: SearchScope;

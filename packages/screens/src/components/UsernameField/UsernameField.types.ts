@@ -1,4 +1,4 @@
-import type { HTMLInputAutoCompleteAttribute, KeyboardEvent } from 'react';
+import type { HTMLInputAutoCompleteAttribute, KeyboardEvent } from "react";
 
 type UsernameFieldProps = {
   value: string;

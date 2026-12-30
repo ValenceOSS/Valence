@@ -1,5 +1,5 @@
-import { View } from 'react-native';
-import type { EdgeFadeProps } from './EdgeFade.types';
+import { View } from "react-native";
+import type { EdgeFadeProps } from "./EdgeFade.types";
 
 /**
  * Holds a picture that a television fades out towards one edge, unfaded in a television's browser.
@@ -12,6 +12,6 @@ import type { EdgeFadeProps } from './EdgeFade.types';
  */
 const EdgeFade = ({ style, children }: EdgeFadeProps) => <View style={style}>{children}</View>;
 
-EdgeFade.displayName = 'EdgeFade';
+EdgeFade.displayName = "EdgeFade";
 
 export { EdgeFade };

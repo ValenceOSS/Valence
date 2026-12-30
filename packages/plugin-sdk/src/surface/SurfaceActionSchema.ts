@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { PlainTextSchema } from './PlainTextSchema';
-import { SURFACE_LIMITS } from './SURFACE_LIMITS';
+import { z } from "zod";
+import { PlainTextSchema } from "./PlainTextSchema";
+import { SURFACE_LIMITS } from "./SURFACE_LIMITS";
 
 const SurfaceActionSchema = z.object({
   id: z.string().regex(/^[a-z][a-z0-9._-]{0,63}$/),
@@ -8,7 +8,7 @@ const SurfaceActionSchema = z.object({
     .record(z.string().max(64), z.union([z.string().max(1000), z.number(), z.boolean(), z.null()]))
     .refine(
       (payload) => JSON.stringify(payload).length <= SURFACE_LIMITS.payloadBytes,
-      'An action carries at most 4 KB',
+      "An action carries at most 4 KB",
     )
     .optional(),
   confirm: PlainTextSchema(200).optional(),

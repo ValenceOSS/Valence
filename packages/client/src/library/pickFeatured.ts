@@ -1,6 +1,6 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
-import { collapseToShows } from '@ValenceCore/functions/collapseToShows';
+import { collapseToShows } from "@ValenceCore/functions/collapseToShows";
 
 /**
  * Picks a handful of things to put at the front of a library, at random rather than newest first,

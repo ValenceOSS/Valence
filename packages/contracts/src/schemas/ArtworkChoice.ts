@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const ARTWORK_KINDS = ['poster', 'backdrop', 'logo'] as const;
+const ARTWORK_KINDS = ["poster", "backdrop", "logo"] as const;
 
 const ArtworkKindSchema = z.enum(ARTWORK_KINDS);
 
@@ -11,11 +11,11 @@ const ArtworkOptionSchema = z.object({
   width: z.number().int().nonnegative(),
   height: z.number().int().nonnegative(),
   votes: z.number().int().nonnegative(),
-  source: z.enum(['catalogue', 'fanart']).optional(),
+  source: z.enum(["catalogue", "fanart"]).optional(),
 });
 
 const ArtworkChoicesSchema = z.object({
-  kind: z.enum(['movie', 'tv']),
+  kind: z.enum(["movie", "tv"]),
   options: z.object({
     poster: z.array(ArtworkOptionSchema),
     backdrop: z.array(ArtworkOptionSchema),

@@ -1,4 +1,4 @@
-import type { CardigannDefinition } from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
+import type { CardigannDefinition } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
 
 /**
  * The address to reach a site at: the one the indexer was given, unless the definition lists it as
@@ -11,11 +11,11 @@ import type { CardigannDefinition } from '@ValenceRequests/cardigann/CardigannDe
  */
 const siteLinkFor = (definition: CardigannDefinition, chosen: string): string => {
   const link =
-    chosen === '' || definition.legacylinks.includes(chosen)
+    chosen === "" || definition.legacylinks.includes(chosen)
       ? (definition.links[0] ?? chosen)
       : chosen;
 
-  return link.endsWith('/') ? link : `${link}/`;
+  return link.endsWith("/") ? link : `${link}/`;
 };
 
 export { siteLinkFor };

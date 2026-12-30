@@ -1,29 +1,29 @@
-import { describe, expect, it, vi } from 'vitest';
-import { pruneSnapshots } from '@ValenceServer/db/pruneSnapshots';
+import { describe, expect, it, vi } from "vitest";
+import { pruneSnapshots } from "@ValenceServer/db/pruneSnapshots";
 
-describe('pruneSnapshots', () => {
-  it('deletes all but the newest few', async () => {
+describe("pruneSnapshots", () => {
+  it("deletes all but the newest few", async () => {
     const remove = vi.fn(() => Promise.resolve());
 
-    const doomed = await pruneSnapshots({ names: ['d', 'c', 'b', 'a'], keep: 2, remove });
+    const doomed = await pruneSnapshots({ names: ["d", "c", "b", "a"], keep: 2, remove });
 
-    expect(doomed).toEqual(['b', 'a']);
+    expect(doomed).toEqual(["b", "a"]);
     expect(remove).toHaveBeenCalledTimes(2);
   });
 
-  it('leaves everything where there are no more than it keeps', async () => {
+  it("leaves everything where there are no more than it keeps", async () => {
     const remove = vi.fn(() => Promise.resolve());
 
-    await pruneSnapshots({ names: ['b', 'a'], keep: 3, remove });
+    await pruneSnapshots({ names: ["b", "a"], keep: 3, remove });
 
     expect(remove).not.toHaveBeenCalled();
   });
 
-  it('never deletes the newest, whatever it is asked to keep', async () => {
+  it("never deletes the newest, whatever it is asked to keep", async () => {
     const remove = vi.fn(() => Promise.resolve());
 
-    const doomed = await pruneSnapshots({ names: ['b', 'a'], keep: 0, remove });
+    const doomed = await pruneSnapshots({ names: ["b", "a"], keep: 0, remove });
 
-    expect(doomed).toEqual(['a']);
+    expect(doomed).toEqual(["a"]);
   });
 });

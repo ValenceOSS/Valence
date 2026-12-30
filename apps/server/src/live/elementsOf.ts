@@ -30,7 +30,7 @@ function* elementsOf(text: string, name: string): Generator<FoundElement> {
       return;
     }
 
-    const after = text[opens + opener.length] ?? '';
+    const after = text[opens + opener.length] ?? "";
 
     if (!/[\s>/]/u.test(after)) {
       from = opens + opener.length;
@@ -38,14 +38,14 @@ function* elementsOf(text: string, name: string): Generator<FoundElement> {
     }
 
     if (tagEnds < opens) {
-      tagEnds = text.indexOf('>', opens);
+      tagEnds = text.indexOf(">", opens);
     }
 
     if (tagEnds === -1) {
       return;
     }
 
-    if (text[tagEnds - 1] === '/') {
+    if (text[tagEnds - 1] === "/") {
       from = tagEnds + 1;
       continue;
     }

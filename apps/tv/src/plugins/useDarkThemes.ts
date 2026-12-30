@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
+import { useQuery } from "@tanstack/react-query";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
 
 /**
  * The themes plugins on this server offer that a television can draw in, which are those with dark

@@ -1,4 +1,4 @@
-import { createHmac } from 'node:crypto';
+import { createHmac } from "node:crypto";
 
 /**
  * What one of this server's people is called to one linked server: the same every time for that
@@ -10,6 +10,6 @@ import { createHmac } from 'node:crypto';
  * @returns The pseudonym.
  */
 const pseudonymOf = (secret: string, linkedServerId: string, profileId: string): string =>
-  createHmac('sha256', secret).update(`${linkedServerId}\n${profileId}`).digest('base64url');
+  createHmac("sha256", secret).update(`${linkedServerId}\n${profileId}`).digest("base64url");
 
 export { pseudonymOf };

@@ -1,4 +1,4 @@
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 type RequestCost = {
   bytes: number | null;
@@ -28,7 +28,7 @@ const isGiven = (value: number | null | undefined): value is number =>
  * @param request - The request.
  * @returns How much arrived and how long the longest of it took, each null where nothing said.
  */
-const costOfRequest = (request: Pick<MediaRequest, 'items'>): RequestCost => {
+const costOfRequest = (request: Pick<MediaRequest, "items">): RequestCost => {
   const byDownload = new Map<string, number>();
 
   for (const item of request.items) {

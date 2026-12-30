@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { createSitePool } from './createSitePool';
+import { describe, expect, it, vi } from "vitest";
+import { createSitePool } from "./createSitePool";
 
 /**
  * An agent that can be kept busy and closed.
@@ -81,26 +81,26 @@ const aPool = ({ most = 2, upFor = (): number => 0 } = {}) => {
  */
 const nothing = (): Promise<void> => Promise.resolve();
 
-describe('createSitePool', () => {
-  it('gives a site the same agent each time, and each site its own', async () => {
+describe("createSitePool", () => {
+  it("gives a site the same agent each time, and each site its own", async () => {
     const { pool, opened } = aPool();
 
-    const first = await pool.use('site:a', (agent) => Promise.resolve(agent));
-    const again = await pool.use('site:a', (agent) => Promise.resolve(agent));
-    const other = await pool.use('site:b', (agent) => Promise.resolve(agent));
+    const first = await pool.use("site:a", (agent) => Promise.resolve(agent));
+    const again = await pool.use("site:a", (agent) => Promise.resolve(agent));
+    const other = await pool.use("site:b", (agent) => Promise.resolve(agent));
 
     expect(first).toBe(again);
     expect(other).not.toBe(first);
     expect(opened).toHaveLength(2);
   });
 
-  it('counts the sites it has open', async () => {
+  it("counts the sites it has open", async () => {
     const { pool } = aPool();
 
     expect(pool.size()).toBe(0);
 
-    await pool.use('site:a', nothing);
-    await pool.use('site:b', nothing);
+    await pool.use("site:a", nothing);
+    await pool.use("site:b", nothing);
 
     expect(pool.size()).toBe(2);
 
@@ -109,66 +109,66 @@ describe('createSitePool', () => {
     expect(pool.size()).toBe(0);
   });
 
-  it('opens one agent for two requests that arrive together', async () => {
+  it("opens one agent for two requests that arrive together", async () => {
     const { pool, opened } = aPool();
 
-    await Promise.all([pool.use('site:a', nothing), pool.use('site:a', nothing)]);
+    await Promise.all([pool.use("site:a", nothing), pool.use("site:a", nothing)]);
 
     expect(opened).toHaveLength(1);
   });
 
-  it('closes the agent used longest ago to make room', async () => {
+  it("closes the agent used longest ago to make room", async () => {
     const { pool, opened } = aPool({ most: 2 });
 
-    await pool.use('site:a', nothing);
-    await pool.use('site:b', nothing);
-    await pool.use('site:a', nothing);
-    await pool.use('site:c', nothing);
+    await pool.use("site:a", nothing);
+    await pool.use("site:b", nothing);
+    await pool.use("site:a", nothing);
+    await pool.use("site:c", nothing);
 
     expect(opened[1]?.close).toHaveBeenCalled();
-    expect(pool.has('site:a')).toBe(true);
-    expect(pool.has('site:b')).toBe(false);
+    expect(pool.has("site:a")).toBe(true);
+    expect(pool.has("site:b")).toBe(false);
   });
 
-  it('keeps an agent that is working even when it is the oldest', async () => {
+  it("keeps an agent that is working even when it is the oldest", async () => {
     const { pool, opened } = aPool({ most: 1 });
 
-    await pool.use('site:a', nothing);
+    await pool.use("site:a", nothing);
     opened[0]?.work(1);
-    await pool.use('site:b', nothing);
+    await pool.use("site:b", nothing);
 
     expect(opened[0]?.close).not.toHaveBeenCalled();
-    expect(pool.has('site:a')).toBe(true);
+    expect(pool.has("site:a")).toBe(true);
   });
 
-  it('leaves an agent that is working when its idle time comes', async () => {
+  it("leaves an agent that is working when its idle time comes", async () => {
     const { pool, opened, fireTimers } = aPool();
 
-    await pool.use('site:a', nothing);
+    await pool.use("site:a", nothing);
     opened[0]?.work(1);
     await fireTimers();
 
     expect(opened[0]?.close).not.toHaveBeenCalled();
   });
 
-  it('closes the browser once the last site it was kept for has gone quiet', async () => {
+  it("closes the browser once the last site it was kept for has gone quiet", async () => {
     const { pool, opened, retire, fireTimers } = aPool();
 
-    await pool.use('site:a', nothing);
-    await pool.use('site:b', nothing);
+    await pool.use("site:a", nothing);
+    await pool.use("site:b", nothing);
     await fireTimers();
 
     expect(opened[0]?.close).toHaveBeenCalled();
     expect(opened[1]?.close).toHaveBeenCalled();
     expect(retire).toHaveBeenCalledTimes(1);
-    expect(pool.has('site:a')).toBe(false);
+    expect(pool.has("site:a")).toBe(false);
   });
 
-  it('keeps the browser while another site is still at work', async () => {
+  it("keeps the browser while another site is still at work", async () => {
     const { pool, opened, retire, fireTimers } = aPool();
 
-    await pool.use('site:a', nothing);
-    await pool.use('site:b', nothing);
+    await pool.use("site:a", nothing);
+    await pool.use("site:b", nothing);
     opened[1]?.work(1);
     await fireTimers();
 
@@ -176,58 +176,58 @@ describe('createSitePool', () => {
     expect(retire).not.toHaveBeenCalled();
   });
 
-  it('opens a new agent where the old one’s context has gone', async () => {
+  it("opens a new agent where the old one’s context has gone", async () => {
     const { pool, opened } = aPool();
 
-    await pool.use('site:a', nothing);
+    await pool.use("site:a", nothing);
     await opened[0]?.close();
-    await pool.use('site:a', nothing);
+    await pool.use("site:a", nothing);
 
     expect(opened).toHaveLength(2);
   });
 
-  it('retires the browser once it is due and nothing is working', async () => {
+  it("retires the browser once it is due and nothing is working", async () => {
     let up = 0;
     const { pool, opened, retire } = aPool({ upFor: () => up });
 
-    await pool.use('site:a', nothing);
+    await pool.use("site:a", nothing);
     up = 4_000_000;
-    await pool.use('site:b', nothing);
+    await pool.use("site:b", nothing);
 
     expect(retire).toHaveBeenCalledTimes(1);
     expect(opened[0]?.close).toHaveBeenCalled();
   });
 
-  it('closes everything on the way out', async () => {
+  it("closes everything on the way out", async () => {
     const { pool, opened, retire } = aPool();
 
-    await pool.use('site:a', nothing);
+    await pool.use("site:a", nothing);
     await pool.closeAll();
 
     expect(opened[0]?.close).toHaveBeenCalled();
     expect(retire).toHaveBeenCalled();
   });
 
-  it('forgets an agent a request failed in, closing it and opening a fresh one next time', async () => {
+  it("forgets an agent a request failed in, closing it and opening a fresh one next time", async () => {
     const { pool, opened } = aPool();
-    const agent = await pool.use('site:a', (one) => Promise.resolve(one));
+    const agent = await pool.use("site:a", (one) => Promise.resolve(one));
 
-    await pool.forget('site:a', agent);
+    await pool.forget("site:a", agent);
 
     expect(agent.close).toHaveBeenCalled();
-    expect(pool.has('site:a')).toBe(false);
+    expect(pool.has("site:a")).toBe(false);
 
-    await pool.use('site:a', nothing);
+    await pool.use("site:a", nothing);
 
     expect(opened).toHaveLength(2);
   });
 
-  it('closes a forgotten agent only once the request still using it has finished', async () => {
+  it("closes a forgotten agent only once the request still using it has finished", async () => {
     const { pool } = aPool();
     let finish = (): void => {};
     const inUse = new Promise<AnAgent>((resolve) => {
       void pool.use(
-        'site:a',
+        "site:a",
         (agent) =>
           new Promise<void>((done) => {
             agent.work(1);
@@ -241,10 +241,10 @@ describe('createSitePool', () => {
     });
     const agent = await inUse;
 
-    await pool.forget('site:a', agent);
+    await pool.forget("site:a", agent);
 
     expect(agent.close).not.toHaveBeenCalled();
-    expect(pool.has('site:a')).toBe(false);
+    expect(pool.has("site:a")).toBe(false);
 
     finish();
     await new Promise((resolve) => setTimeout(resolve, 0));
@@ -252,33 +252,33 @@ describe('createSitePool', () => {
     expect(agent.close).toHaveBeenCalled();
   });
 
-  it('never closes the fresh agent that replaced the one being forgotten', async () => {
+  it("never closes the fresh agent that replaced the one being forgotten", async () => {
     const { pool } = aPool();
-    const first = await pool.use('site:a', (one) => Promise.resolve(one));
+    const first = await pool.use("site:a", (one) => Promise.resolve(one));
 
-    await pool.forget('site:a', first);
+    await pool.forget("site:a", first);
 
-    const second = await pool.use('site:a', (one) => Promise.resolve(one));
+    const second = await pool.use("site:a", (one) => Promise.resolve(one));
 
-    await pool.forget('site:a', first);
+    await pool.forget("site:a", first);
 
     expect(second.close).not.toHaveBeenCalled();
-    expect(pool.has('site:a')).toBe(true);
+    expect(pool.has("site:a")).toBe(true);
   });
 
-  it('passes on a task’s failure and carries on', async () => {
+  it("passes on a task’s failure and carries on", async () => {
     const { pool } = aPool();
 
-    await expect(pool.use('site:a', () => Promise.reject(new Error('no')))).rejects.toThrow('no');
-    expect(await pool.use('site:a', () => Promise.resolve('yes'))).toBe('yes');
+    await expect(pool.use("site:a", () => Promise.reject(new Error("no")))).rejects.toThrow("no");
+    expect(await pool.use("site:a", () => Promise.resolve("yes"))).toBe("yes");
   });
 
-  it('lets an agent that never opened go quietly when its idle time comes', async () => {
+  it("lets an agent that never opened go quietly when its idle time comes", async () => {
     const timers: (() => void)[] = [];
     const retire = vi.fn(() => Promise.resolve());
     const unhandled = vi.fn();
     const pool = createSitePool({
-      open: () => Promise.reject(new Error('no browser')),
+      open: () => Promise.reject(new Error("no browser")),
       most: 2,
       idleMs: 60_000,
       restartMs: 3_600_000,
@@ -291,26 +291,26 @@ describe('createSitePool', () => {
       },
     });
 
-    process.on('unhandledRejection', unhandled);
+    process.on("unhandledRejection", unhandled);
 
-    await expect(pool.use('site:a', nothing)).rejects.toThrow('no browser');
+    await expect(pool.use("site:a", nothing)).rejects.toThrow("no browser");
 
     for (const run of timers.splice(0)) {
       run();
     }
 
     await new Promise((resolve) => setTimeout(resolve, 0));
-    process.off('unhandledRejection', unhandled);
+    process.off("unhandledRejection", unhandled);
 
     expect(unhandled).not.toHaveBeenCalled();
-    expect(pool.has('site:a')).toBe(false);
+    expect(pool.has("site:a")).toBe(false);
     expect(retire).toHaveBeenCalled();
   });
 
-  it('lets a failed opening go, for the next request to try again', async () => {
+  it("lets a failed opening go, for the next request to try again", async () => {
     const open = vi
       .fn<() => Promise<AnAgent>>()
-      .mockRejectedValueOnce(new Error('no browser'))
+      .mockRejectedValueOnce(new Error("no browser"))
       .mockResolvedValue(anAgent());
     const pool = createSitePool({
       open,
@@ -321,22 +321,22 @@ describe('createSitePool', () => {
       retire: () => Promise.resolve(),
     });
 
-    await expect(pool.use('site:a', nothing)).rejects.toThrow('no browser');
-    await pool.use('site:b', nothing);
-    await pool.use('site:a', nothing);
+    await expect(pool.use("site:a", nothing)).rejects.toThrow("no browser");
+    await pool.use("site:b", nothing);
+    await pool.use("site:a", nothing);
 
     expect(open).toHaveBeenCalledTimes(3);
   });
 
-  it('closes the browser when the only site it was open for failed', async () => {
+  it("closes the browser when the only site it was open for failed", async () => {
     const { pool, retire, fireTimers } = aPool();
 
     await expect(
-      pool.use('site:a', async (agent) => {
-        await pool.forget('site:a', agent);
-        throw new Error('no');
+      pool.use("site:a", async (agent) => {
+        await pool.forget("site:a", agent);
+        throw new Error("no");
       }),
-    ).rejects.toThrow('no');
+    ).rejects.toThrow("no");
 
     expect(retire).not.toHaveBeenCalled();
 
@@ -345,19 +345,19 @@ describe('createSitePool', () => {
     expect(retire).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps the browser when another site is asked for after one failed', async () => {
+  it("keeps the browser when another site is asked for after one failed", async () => {
     const { pool, retire, fireTimers } = aPool();
     let finish = (): void => {};
 
     await pool
-      .use('site:a', async (agent) => {
-        await pool.forget('site:a', agent);
-        throw new Error('no');
+      .use("site:a", async (agent) => {
+        await pool.forget("site:a", agent);
+        throw new Error("no");
       })
       .catch(() => {});
 
     const asking = pool.use(
-      'site:b',
+      "site:b",
       () =>
         new Promise<void>((resolve) => {
           finish = resolve;

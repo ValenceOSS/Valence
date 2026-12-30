@@ -1,16 +1,16 @@
-import type { AuditAction } from '@ValenceContracts/schemas/Audit';
-import type { AuditToRecord } from '@ValenceServer/audit/AuditService';
-import type { SignInAttempt } from '@ValenceServer/auth/describeSignInAttempt';
-import { LONGEST_IDENTIFIER } from '@ValenceServer/auth/LONGEST_IDENTIFIER';
+import type { AuditAction } from "@ValenceContracts/schemas/Audit";
+import type { AuditToRecord } from "@ValenceServer/audit/AuditService";
+import type { SignInAttempt } from "@ValenceServer/auth/describeSignInAttempt";
+import { LONGEST_IDENTIFIER } from "@ValenceServer/auth/LONGEST_IDENTIFIER";
 
-const SESSION_RENEWAL_PATH = '/get-session';
+const SESSION_RENEWAL_PATH = "/get-session";
 
 const SECURITY_CHANGES: Readonly<Record<string, AuditAction>> = {
-  '/change-password': 'auth.passwordChanged',
-  '/two-factor/enable': 'auth.twoFactorTurnedOn',
-  '/two-factor/disable': 'auth.twoFactorTurnedOff',
-  '/passkey/verify-registration': 'auth.passkeyAdded',
-  '/passkey/delete-passkey': 'auth.passkeyRemoved',
+  "/change-password": "auth.passwordChanged",
+  "/two-factor/enable": "auth.twoFactorTurnedOn",
+  "/two-factor/disable": "auth.twoFactorTurnedOff",
+  "/passkey/verify-registration": "auth.passkeyAdded",
+  "/passkey/delete-passkey": "auth.passkeyRemoved",
 };
 
 /**
@@ -20,23 +20,23 @@ const SECURITY_CHANGES: Readonly<Record<string, AuditAction>> = {
  * @returns The way in, as the audit log names it.
  */
 const methodOf = (path: string): string => {
-  if (path.startsWith('/sign-in')) {
-    return 'password';
+  if (path.startsWith("/sign-in")) {
+    return "password";
   }
 
-  if (path.startsWith('/passkey')) {
-    return 'passkey';
+  if (path.startsWith("/passkey")) {
+    return "passkey";
   }
 
-  if (path.startsWith('/two-factor')) {
-    return 'twoFactor';
+  if (path.startsWith("/two-factor")) {
+    return "twoFactor";
   }
 
-  if (path.startsWith('/device')) {
-    return 'deviceCode';
+  if (path.startsWith("/device")) {
+    return "deviceCode";
   }
 
-  return path.startsWith('/one-time-token') ? 'link' : 'other';
+  return path.startsWith("/one-time-token") ? "link" : "other";
 };
 
 /**
@@ -47,9 +47,9 @@ const methodOf = (path: string): string => {
  * @returns Whether it was.
  */
 const isSigningIn = (path: string): boolean =>
-  path.startsWith('/sign-in') ||
-  path === '/passkey/verify-authentication' ||
-  path.startsWith('/two-factor/verify');
+  path.startsWith("/sign-in") ||
+  path === "/passkey/verify-authentication" ||
+  path.startsWith("/two-factor/verify");
 
 /**
  * Turns one finished request to the sign-in service into the audit entry it deserves, or into
@@ -72,7 +72,7 @@ const auditOfAuthRequest = (attempt: SignInAttempt): AuditToRecord | null => {
       ...where,
       actorId: attempt.account.id,
       actorName: attempt.account.name,
-      action: 'auth.signedIn',
+      action: "auth.signedIn",
       target: attempt.account.name,
       detail: { method: methodOf(attempt.path) },
     };
@@ -84,10 +84,10 @@ const auditOfAuthRequest = (attempt: SignInAttempt): AuditToRecord | null => {
     return {
       ...where,
       actorId: null,
-      actorName: '',
-      action: 'auth.signInFailed',
+      actorName: "",
+      action: "auth.signInFailed",
       target: attempt.identifier?.slice(0, LONGEST_IDENTIFIER) ?? null,
-      detail: { method: methodOf(attempt.path), attempts: '1' },
+      detail: { method: methodOf(attempt.path), attempts: "1" },
     };
   }
 

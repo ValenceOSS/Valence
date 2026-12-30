@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { artworkTheSystemAccepts } from '@ValenceScreens/playback/artworkTheSystemAccepts';
-import type { MusicPlayer, MusicPlayerState } from '@ValenceClient/music/createMusicPlayer';
-import { claimTheSystemsControls } from '@ValenceScreens/playback/claimTheSystemsControls';
-import type { Claim } from '@ValenceScreens/playback/claimTheSystemsControls';
+import { useEffect, useRef } from "react";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { artworkTheSystemAccepts } from "@ValenceScreens/playback/artworkTheSystemAccepts";
+import type { MusicPlayer, MusicPlayerState } from "@ValenceClient/music/createMusicPlayer";
+import { claimTheSystemsControls } from "@ValenceScreens/playback/claimTheSystemsControls";
+import type { Claim } from "@ValenceScreens/playback/claimTheSystemsControls";
 
-const ARTWORK_SIZES = ['256x256', '512x512'] as const;
+const ARTWORK_SIZES = ["256x256", "512x512"] as const;
 
 /**
  * Puts the song playing on the lock screen, the keyboard's media keys and the system's own
@@ -18,9 +18,9 @@ const ARTWORK_SIZES = ['256x256', '512x512'] as const;
 const useMusicSession = (state: MusicPlayerState, player: MusicPlayer): void => {
   const { current } = state;
   const trackId = current?.id ?? null;
-  const title = current?.title ?? '';
-  const artists = current?.artists.map((artist) => artist.name).join(', ') ?? '';
-  const albumTitle = current?.album.title ?? '';
+  const title = current?.title ?? "";
+  const artists = current?.artists.map((artist) => artist.name).join(", ") ?? "";
+  const albumTitle = current?.album.title ?? "";
   const albumId = current?.album.hasArtwork === true ? current.album.id : null;
   const claimRef = useRef<Claim | null>(null);
 
@@ -38,14 +38,14 @@ const useMusicSession = (state: MusicPlayerState, player: MusicPlayer): void => 
         artwork: artwork === null ? [] : ARTWORK_SIZES.map((sizes) => ({ src: artwork, sizes })),
       },
       handlers: [
-        ['play', () => player.resume()],
-        ['pause', () => player.pause()],
-        ['previoustrack', () => player.previous()],
-        ['nexttrack', () => player.next()],
+        ["play", () => player.resume()],
+        ["pause", () => player.pause()],
+        ["previoustrack", () => player.previous()],
+        ["nexttrack", () => player.next()],
         [
-          'seekto',
+          "seekto",
           (details) => {
-            if (typeof details.seekTime === 'number') {
+            if (typeof details.seekTime === "number") {
               player.seek(details.seekTime);
             }
           },

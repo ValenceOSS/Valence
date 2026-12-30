@@ -1,14 +1,14 @@
-import { useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { findSubtitles } from '@ValenceClient/library/findSubtitles';
-import { readSubtitleFinding } from '@ValenceClient/library/readSubtitleFinding';
-import { keepFoundSubtitle } from '@ValenceClient/library/keepFoundSubtitle';
-import { languageName } from '@ValenceClient/playback/languageName';
-import { SUBTITLE_LANGUAGES } from '@ValenceContracts/constants/SUBTITLE_LANGUAGES';
-import { t } from '@ValenceI18n/t';
-import type { Kept } from '@ValenceClient/library/keepFoundSubtitle';
-import type { SubtitleTrack } from '@ValenceClient/playback/fetchSubtitles';
-import type { FoundSubtitle } from '@ValenceContracts/schemas/SubtitleFinding';
+import { useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { findSubtitles } from "@ValenceClient/library/findSubtitles";
+import { readSubtitleFinding } from "@ValenceClient/library/readSubtitleFinding";
+import { keepFoundSubtitle } from "@ValenceClient/library/keepFoundSubtitle";
+import { languageName } from "@ValenceClient/playback/languageName";
+import { SUBTITLE_LANGUAGES } from "@ValenceContracts/constants/SUBTITLE_LANGUAGES";
+import { t } from "@ValenceI18n/t";
+import type { Kept } from "@ValenceClient/library/keepFoundSubtitle";
+import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
+import type { FoundSubtitle } from "@ValenceContracts/schemas/SubtitleFinding";
 
 /**
  * A search of the subtitle sites for one film or episode, as a player on the phone or the
@@ -30,7 +30,7 @@ const useSubtitleSearch = (
   isLooking: boolean,
 ) => {
   const finding = useQuery({
-    queryKey: ['subtitles', 'finding', mediaId],
+    queryKey: ["subtitles", "finding", mediaId],
     queryFn: () => readSubtitleFinding(mediaId),
     enabled: isLooking,
     retry: false,
@@ -41,9 +41,9 @@ const useSubtitleSearch = (
   const [taking, setTaking] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const isTaking = useRef(false);
-  const language = chosen ?? preferred[0] ?? 'en';
+  const language = chosen ?? preferred[0] ?? "en";
   const found = useQuery({
-    queryKey: ['subtitles', 'found', mediaId, language],
+    queryKey: ["subtitles", "found", mediaId, language],
     queryFn: () => findSubtitles(mediaId, language),
     enabled: isLooking && !finding.isPending,
     retry: false,
@@ -75,13 +75,13 @@ const useSubtitleSearch = (
         tracks,
       );
 
-      if (kept.kind === 'refused') {
+      if (kept.kind === "refused") {
         setProblem(kept.problem);
       }
 
       return kept;
     } catch {
-      setProblem(t('common.theServerCouldNotBeReached'));
+      setProblem(t("common.theServerCouldNotBeReached"));
 
       return null;
     } finally {

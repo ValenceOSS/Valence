@@ -1,5 +1,5 @@
-import { AGE_RATED_LIBRARY_KINDS } from '@ValenceContracts/constants/AGE_RATED_LIBRARY_KINDS';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import { AGE_RATED_LIBRARY_KINDS } from "@ValenceContracts/constants/AGE_RATED_LIBRARY_KINDS";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 /**
  * Whether what a library holds carries age ratings, so it can be limited to an age: films, shows and

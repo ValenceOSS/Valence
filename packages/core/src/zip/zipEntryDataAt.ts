@@ -1,5 +1,5 @@
-import type { FileHandle } from 'node:fs/promises';
-import type { ZipEntry } from '@ValenceCore/zip/readZipDirectory';
+import type { FileHandle } from "node:fs/promises";
+import type { ZipEntry } from "@ValenceCore/zip/readZipDirectory";
 
 const LOCAL_FILE_HEADER = 0x04_03_4b_50;
 

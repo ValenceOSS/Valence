@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { theDesktopsStore } from './theDesktopsStore';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { theDesktopsStore } from "./theDesktopsStore";
 
 const onDisk = new Map<string, string>();
 
@@ -28,47 +28,47 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('theDesktopsStore', () => {
-  it('answers with what the file already held, so somebody is asked once rather than at every launch', () => {
-    onDisk.set('valence.server.address', 'https://valence.example.com');
-    vi.stubGlobal('valence', aBridge());
+describe("theDesktopsStore", () => {
+  it("answers with what the file already held, so somebody is asked once rather than at every launch", () => {
+    onDisk.set("valence.server.address", "https://valence.example.com");
+    vi.stubGlobal("valence", aBridge());
 
-    expect(theDesktopsStore(window.valence.preferences).read('valence.server.address')).toBe(
-      'https://valence.example.com',
+    expect(theDesktopsStore(window.valence.preferences).read("valence.server.address")).toBe(
+      "https://valence.example.com",
     );
   });
 
-  it('answers a read without waiting, since a preference is read while something is drawn', () => {
-    vi.stubGlobal('valence', aBridge());
+  it("answers a read without waiting, since a preference is read while something is drawn", () => {
+    vi.stubGlobal("valence", aBridge());
 
     const store = theDesktopsStore(window.valence.preferences);
-    store.write('the-theme', 'dark');
+    store.write("the-theme", "dark");
 
-    expect(store.read('the-theme')).toBe('dark');
+    expect(store.read("the-theme")).toBe("dark");
   });
 
-  it('puts what it was told on the file, which is the point of the file', () => {
-    vi.stubGlobal('valence', aBridge());
+  it("puts what it was told on the file, which is the point of the file", () => {
+    vi.stubGlobal("valence", aBridge());
 
-    theDesktopsStore(window.valence.preferences).write('the-theme', 'dark');
+    theDesktopsStore(window.valence.preferences).write("the-theme", "dark");
 
-    expect(written).toEqual(['the-theme=dark']);
+    expect(written).toEqual(["the-theme=dark"]);
   });
 
-  it('lets go on the file as well as in hand', () => {
-    onDisk.set('the-theme', 'dark');
-    vi.stubGlobal('valence', aBridge());
+  it("lets go on the file as well as in hand", () => {
+    onDisk.set("the-theme", "dark");
+    vi.stubGlobal("valence", aBridge());
 
     const store = theDesktopsStore(window.valence.preferences);
-    store.forget('the-theme');
+    store.forget("the-theme");
 
-    expect(store.read('the-theme')).toBeNull();
-    expect(written).toEqual(['the-theme gone']);
+    expect(store.read("the-theme")).toBeNull();
+    expect(written).toEqual(["the-theme gone"]);
   });
 
-  it('answers with nothing for a preference nobody has set', () => {
-    vi.stubGlobal('valence', aBridge());
+  it("answers with nothing for a preference nobody has set", () => {
+    vi.stubGlobal("valence", aBridge());
 
-    expect(theDesktopsStore(window.valence.preferences).read('never-set')).toBeNull();
+    expect(theDesktopsStore(window.valence.preferences).read("never-set")).toBeNull();
   });
 });

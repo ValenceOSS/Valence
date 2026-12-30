@@ -1,12 +1,12 @@
-import { useRef } from 'react';
-import { Reorder, useDragControls } from 'motion/react';
-import type { MovableRoleProps } from './MovableRole.types';
+import { useRef } from "react";
+import { Reorder, useDragControls } from "motion/react";
+import type { MovableRoleProps } from "./MovableRole.types";
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- a CSS selector, not words anyone reads
-const MENU = '[data-role-menu]';
+const MENU = "[data-role-menu]";
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- a CSS selector, not words anyone reads
-const GRIP = '[data-role-grip]';
+const GRIP = "[data-role-grip]";
 
 /**
  * One role the reader may move, dragged from anywhere on it but its menu, or by its grip alone on a
@@ -32,7 +32,7 @@ const MovableRole = ({ role, onDragEnd, children }: MovableRoleProps) => {
         const target = event.target instanceof Element ? event.target : null;
         const isOnMenu = (target?.closest(MENU) ?? null) !== null;
         const isScrollingByTouch =
-          event.pointerType === 'touch' && (target?.closest(GRIP) ?? null) === null;
+          event.pointerType === "touch" && (target?.closest(GRIP) ?? null) === null;
 
         if (!isOnMenu && !isScrollingByTouch) {
           controls.start(event);
@@ -60,6 +60,6 @@ const MovableRole = ({ role, onDragEnd, children }: MovableRoleProps) => {
   );
 };
 
-MovableRole.displayName = 'MovableRole';
+MovableRole.displayName = "MovableRole";
 
 export { MovableRole };

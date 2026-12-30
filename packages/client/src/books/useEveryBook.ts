@@ -1,8 +1,8 @@
-import { useQueries, useQuery } from '@tanstack/react-query';
-import { isBookKind } from '@ValenceContracts/functions/isBookKind';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import type { Book } from '@ValenceContracts/schemas/Book';
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { isBookKind } from "@ValenceContracts/functions/isBookKind";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import type { Book } from "@ValenceContracts/schemas/Book";
 
 /**
  * Every book in every library that holds books, read library by library, whether to read or to hear.

@@ -1,5 +1,5 @@
-import type { LibraryReach } from '@ValenceContracts/schemas/LibraryAccess';
-import type { ProfileLibrary } from '@ValenceContracts/schemas/ProfileLibraries';
+import type { LibraryReach } from "@ValenceContracts/schemas/LibraryAccess";
+import type { ProfileLibrary } from "@ValenceContracts/schemas/ProfileLibraries";
 
 type ALibraryReachSheetProps = {
   shelf: ProfileLibrary | null;

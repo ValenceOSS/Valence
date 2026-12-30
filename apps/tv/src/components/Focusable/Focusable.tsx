@@ -1,11 +1,11 @@
-import { useContext, useEffect, useState } from 'react';
-import { Animated, Pressable, StyleSheet } from 'react-native';
-import { FadesFocus } from '@ValenceTv/components/Focusable/FadesFocus';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { LiftOnFocus } from '@ValenceTv/components/LiftOnFocus/LiftOnFocus';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { useFocusHints } from '@ValenceTv/components/Focusable/hooks/useFocusHints/useFocusHints';
-import type { FocusableProps } from './Focusable.types';
+import { useContext, useEffect, useState } from "react";
+import { Animated, Pressable, StyleSheet } from "react-native";
+import { FadesFocus } from "@ValenceTv/components/Focusable/FadesFocus";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { LiftOnFocus } from "@ValenceTv/components/LiftOnFocus/LiftOnFocus";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { useFocusHints } from "@ValenceTv/components/Focusable/hooks/useFocusHints/useFocusHints";
+import type { FocusableProps } from "./Focusable.types";
 
 const FADES_OVER_MS = 180;
 
@@ -70,7 +70,7 @@ const Focusable = ({
 }: FocusableProps) => {
   const [isFocused, setIsFocused] = useState(false);
   const [hasHadFocus, setHasHadFocus] = useState(false);
-  const isDrawnByFocus = typeof children === 'function';
+  const isDrawnByFocus = typeof children === "function";
   const fades = useContext(FadesFocus);
   const isStill = useKeepsStill();
   const [lit] = useState(() => new Animated.Value(0));
@@ -142,7 +142,7 @@ const Focusable = ({
           onBlur?.();
         }}
       >
-        {typeof children !== 'function' ? (
+        {typeof children !== "function" ? (
           children
         ) : fades ? (
           <>
@@ -164,6 +164,6 @@ const Focusable = ({
   );
 };
 
-Focusable.displayName = 'Focusable';
+Focusable.displayName = "Focusable";
 
 export { Focusable };

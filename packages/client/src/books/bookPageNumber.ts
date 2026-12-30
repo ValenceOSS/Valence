@@ -1,4 +1,4 @@
-import { fractionOfBook } from '@ValenceClient/books/fractionOfBook';
+import { fractionOfBook } from "@ValenceClient/books/fractionOfBook";
 
 /**
  * What page of the whole book a page of one part is, for numbering it as a printed book would.

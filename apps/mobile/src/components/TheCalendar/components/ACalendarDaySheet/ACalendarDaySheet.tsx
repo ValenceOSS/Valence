@@ -1,21 +1,21 @@
-import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { ChevronLeft, ChevronRight } from '@keyline-icons/react-native';
-import { addDays } from '@ValenceCore/functions/addDays';
-import { nameTheMonth } from '@ValenceClient/calendar/nameTheMonth';
-import { AGlassCircle } from '@ValenceMobile/components/AGlassCircle/AGlassCircle';
-import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { ACalendarMonth } from '@ValenceMobile/components/TheCalendar/components/ACalendarMonth/ACalendarMonth';
-import { t } from '@ValenceI18n/t';
-import type { ACalendarDaySheetProps } from './ACalendarDaySheet.types';
+import { useEffect, useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { ChevronLeft, ChevronRight } from "@keyline-icons/react-native";
+import { addDays } from "@ValenceCore/functions/addDays";
+import { nameTheMonth } from "@ValenceClient/calendar/nameTheMonth";
+import { AGlassCircle } from "@ValenceMobile/components/AGlassCircle/AGlassCircle";
+import { ASheet } from "@ValenceMobile/components/ASheet/ASheet";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { ACalendarMonth } from "@ValenceMobile/components/TheCalendar/components/ACalendarMonth/ACalendarMonth";
+import { t } from "@ValenceI18n/t";
+import type { ACalendarDaySheetProps } from "./ACalendarDaySheet.types";
 
 const NO_ENTRIES = [] as const;
 
 const styles = StyleSheet.create({
-  head: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
-  turns: { flexDirection: 'row', gap: 8 },
+  head: { alignItems: "center", flexDirection: "row", justifyContent: "space-between" },
+  turns: { flexDirection: "row", gap: 8 },
   whole: { gap: 16 },
 });
 
@@ -48,7 +48,7 @@ const ACalendarDaySheet = ({ isOpen, day, today, onPick, onClose }: ACalendarDay
   return (
     <ASheet
       isOpen={isOpen}
-      title={t('common.goToADay')}
+      title={t("common.goToADay")}
       onClose={onClose}
       footer={
         <Button
@@ -58,7 +58,7 @@ const ACalendarDaySheet = ({ isOpen, day, today, onPick, onClose }: ACalendarDay
             pick(today);
           }}
         >
-          {t('common.today')}
+          {t("common.today")}
         </Button>
       }
     >
@@ -68,14 +68,14 @@ const ACalendarDaySheet = ({ isOpen, day, today, onPick, onClose }: ACalendarDay
           <View style={styles.turns}>
             <AGlassCircle
               of={ChevronLeft}
-              label={t('common.previous')}
+              label={t("common.previous")}
               onPress={() => {
                 setMonth(`${addDays(first, -1).slice(0, 7)}-01`);
               }}
             />
             <AGlassCircle
               of={ChevronRight}
-              label={t('common.next')}
+              label={t("common.next")}
               onPress={() => {
                 setMonth(`${addDays(first, 31).slice(0, 7)}-01`);
               }}
@@ -89,6 +89,6 @@ const ACalendarDaySheet = ({ isOpen, day, today, onPick, onClose }: ACalendarDay
   );
 };
 
-ACalendarDaySheet.displayName = 'ACalendarDaySheet';
+ACalendarDaySheet.displayName = "ACalendarDaySheet";
 
 export { ACalendarDaySheet };

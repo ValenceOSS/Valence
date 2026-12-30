@@ -1,6 +1,6 @@
-import { drawnAvatarUrl } from '@ValenceContracts/functions/drawnAvatarUrl';
+import { drawnAvatarUrl } from "@ValenceContracts/functions/drawnAvatarUrl";
 
-const BRING_THEIR_OWN_BACKGROUND: ReadonlySet<string> = new Set(['funEmoji', 'thumbs']);
+const BRING_THEIR_OWN_BACKGROUND: ReadonlySet<string> = new Set(["funEmoji", "thumbs"]);
 
 /**
  * Where to read a drawn face from while it is being made. Most styles are read clear, with the

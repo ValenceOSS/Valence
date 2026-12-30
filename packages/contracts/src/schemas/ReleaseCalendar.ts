@@ -1,21 +1,21 @@
-import { z } from 'zod';
-import { AskingProfileSchema, CalendarDateSchema, MediaRequestKindSchema } from './MediaRequest';
+import { z } from "zod";
+import { AskingProfileSchema, CalendarDateSchema, MediaRequestKindSchema } from "./MediaRequest";
 
-const CALENDAR_RELEASES = ['airs', 'cinema', 'digital', 'physical'] as const;
+const CALENDAR_RELEASES = ["airs", "cinema", "digital", "physical"] as const;
 
-const CALENDAR_STATES = ['available', 'downloading', 'wanted', 'notOutYet', 'notHeld'] as const;
+const CALENDAR_STATES = ["available", "downloading", "wanted", "notOutYet", "notHeld"] as const;
 
-const CALENDAR_SOURCES = ['library', 'request'] as const;
+const CALENDAR_SOURCES = ["library", "request"] as const;
 
-const CALENDAR_AUDIENCES = ['mine', 'everyone'] as const;
+const CALENDAR_AUDIENCES = ["mine", "everyone"] as const;
 
 const LONGEST_CALENDAR_DAYS = 120;
 
-const CalendarOpensSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('show'), showId: z.string().min(1) }),
-  z.object({ kind: z.literal('item'), mediaId: z.string().min(1) }),
+const CalendarOpensSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("show"), showId: z.string().min(1) }),
+  z.object({ kind: z.literal("item"), mediaId: z.string().min(1) }),
   z.object({
-    kind: z.literal('asking'),
+    kind: z.literal("asking"),
     requestKind: MediaRequestKindSchema,
     catalogueId: z.string().min(1),
   }),
@@ -56,15 +56,15 @@ const ReleaseCalendarQuerySchema = z
   .object({
     from: CalendarDateSchema,
     to: CalendarDateSchema,
-    who: z.enum(CALENDAR_AUDIENCES).default('mine'),
+    who: z.enum(CALENDAR_AUDIENCES).default("mine"),
     today: CalendarDateSchema.optional(),
   })
-  .refine(({ from, to }) => from <= to, { path: ['to'] })
+  .refine(({ from, to }) => from <= to, { path: ["to"] })
   .refine(
     ({ from, to }) =>
       (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000 <=
       LONGEST_CALENDAR_DAYS,
-    { path: ['to'] },
+    { path: ["to"] },
   );
 
 type CalendarEntry = z.infer<typeof CalendarEntrySchema>;

@@ -1,5 +1,5 @@
-import { parseWebVtt } from '@ValenceClient/playback/parseWebVtt';
-import type { SubtitleCue } from '@ValenceClient/playback/fetchSubtitleCues';
+import { parseWebVtt } from "@ValenceClient/playback/parseWebVtt";
+import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
 
 const PLAIN_MARGINS = { left: 0, right: 0, vertical: 0 };
 
@@ -27,7 +27,7 @@ const asSubtitleLines = (text: string): SubtitleCue[] =>
     to: cue.to,
     spans: [
       {
-        text: cue.text.replaceAll(LEFTOVER_BLOCK, ''),
+        text: cue.text.replaceAll(LEFTOVER_BLOCK, ""),
         fontFamily: null,
         fontHeight: null,
         colour: null,

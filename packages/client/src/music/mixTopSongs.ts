@@ -1,5 +1,5 @@
-import type { ArtistTopSong } from '@ValenceContracts/schemas/ArtistTopSongs';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
+import type { ArtistTopSong } from "@ValenceContracts/schemas/ArtistTopSongs";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
 
 type MixedTopSongs = {
   tracks: MusicTrack[];
@@ -21,7 +21,7 @@ const mixTopSongs = (
   top: readonly ArtistTopSong[],
 ): MixedTopSongs => {
   const tracks: MusicTrack[] = [];
-  const missing: MixedTopSongs['missing'] = [];
+  const missing: MixedTopSongs["missing"] = [];
   const taken = new Set<string>();
 
   for (const song of top) {

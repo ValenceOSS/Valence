@@ -1,5 +1,5 @@
-import { aFakeMusicPlayerWith } from '@ValenceClient/testing/aFakeMusicPlayerWith';
-import type { MusicPlayer, MusicPlayerState } from '@ValenceClient/music/createMusicPlayer';
+import { aFakeMusicPlayerWith } from "@ValenceClient/testing/aFakeMusicPlayerWith";
+import type { MusicPlayer, MusicPlayerState } from "@ValenceClient/music/createMusicPlayer";
 
 /**
  * A music player that plays nothing and records what it was told, with Jest's spies, for the

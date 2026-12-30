@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { sendToLinking } from './sendToLinking';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
+import { z } from "zod";
+import { sendToLinking } from "./sendToLinking";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
 
 const LinkSyncSchema = z.object({
   libraries: z.number().int().nonnegative(),
@@ -16,6 +16,6 @@ const LinkSyncSchema = z.object({
  * @returns How many libraries and titles were read, and how many had gone, or why it was refused.
  */
 const syncLinkedServer = (id: string): Promise<Sent<z.infer<typeof LinkSyncSchema> | null>> =>
-  sendToLinking(`/${encodeURIComponent(id)}/sync`, 'POST', LinkSyncSchema);
+  sendToLinking(`/${encodeURIComponent(id)}/sync`, "POST", LinkSyncSchema);
 
 export { syncLinkedServer };

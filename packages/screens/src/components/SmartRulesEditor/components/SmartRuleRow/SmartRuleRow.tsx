@@ -1,16 +1,16 @@
-import { EditableListRow } from '@ValenceLabs/core/components/EditableListRow/EditableListRow';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { blankRule } from '@ValenceClient/smart/blankRule';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
-import { nameSmartRuleKind } from '@ValenceScreens/smart/nameSmartRuleKind';
-import type { ReactNode } from 'react';
-import type { RuleDraft } from '@ValenceClient/smart/SmartDraft';
-import type { SmartRuleRowProps } from './SmartRuleRow.types';
-import { t } from '@ValenceI18n/t';
+import { EditableListRow } from "@ValenceLabs/core/components/EditableListRow/EditableListRow";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { blankRule } from "@ValenceClient/smart/blankRule";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
+import { nameSmartRuleKind } from "@ValenceScreens/smart/nameSmartRuleKind";
+import type { ReactNode } from "react";
+import type { RuleDraft } from "@ValenceClient/smart/SmartDraft";
+import type { SmartRuleRowProps } from "./SmartRuleRow.types";
+import { t } from "@ValenceI18n/t";
 
-const STARS = ['1', '2', '3', '4', '5'] as const;
+const STARS = ["1", "2", "3", "4", "5"] as const;
 
 /**
  * One rule of a smart playlist or smart collection, read along a line: what it is about, how it
@@ -56,7 +56,7 @@ const SmartRuleRow = ({
     </Select>
   );
 
-  const number = (field: 'first' | 'second', label: string) => (
+  const number = (field: "first" | "second", label: string) => (
     <Input
       aria-label={label}
       size="sm"
@@ -74,8 +74,8 @@ const SmartRuleRow = ({
     <span className="flex flex-wrap items-center gap-2 text-sm text-muted">{sentence}</span>
   );
 
-  const counted = (field: 'first' | 'second') => {
-    const said = Number(rule[field].replace(',', '.'));
+  const counted = (field: "first" | "second") => {
+    const said = Number(rule[field].replace(",", "."));
 
     return Number.isFinite(said) ? said : 0;
   };
@@ -101,24 +101,24 @@ const SmartRuleRow = ({
   );
 
   const yesOrNo = [
-    { id: 'is', label: t('screens.smartRules.yes') },
-    { id: 'isNot', label: t('screens.profilesPanel.describeProfile.no') },
+    { id: "is", label: t("screens.smartRules.yes") },
+    { id: "isNot", label: t("screens.profilesPanel.describeProfile.no") },
   ];
 
   const controlsOf = (draft: RuleDraft) => {
     switch (draft.kind) {
-      case 'liked':
-      case 'followedArtist':
-        return choice(t('screens.smartRules.condition'), yesOrNo);
-      case 'genre':
+      case "liked":
+      case "followedArtist":
+        return choice(t("screens.smartRules.condition"), yesOrNo);
+      case "genre":
         return (
           <>
-            {choice(t('screens.smartRules.condition'), [
-              { id: 'is', label: t('screens.smartRules.isAnyOf') },
-              { id: 'isNot', label: t('screens.smartRules.isNoneOf') },
+            {choice(t("screens.smartRules.condition"), [
+              { id: "is", label: t("screens.smartRules.isAnyOf") },
+              { id: "isNot", label: t("screens.smartRules.isNoneOf") },
             ])}
             {picker(
-              t('common.genre'),
+              t("common.genre"),
               [...new Set([...genres, ...draft.picked])].map((genre) => ({
                 id: genre,
                 label: genre,
@@ -126,97 +126,97 @@ const SmartRuleRow = ({
             )}
           </>
         );
-      case 'released':
+      case "released":
         return phrase(
           <Sentence
             words="screens.smartRules.fromTo"
             fillings={{
-              from: number('first', t('server.webhooks.discordEmbedFor.from')),
-              to: number('second', t('screens.smartRules.to')),
+              from: number("first", t("server.webhooks.discordEmbedFor.from")),
+              to: number("second", t("screens.smartRules.to")),
             }}
           />,
         );
-      case 'plays':
+      case "plays":
         return phrase(
           <Sentence
             words="screens.smartRules.fromToTimes"
             fillings={{
-              from: number('first', t('screens.smartRules.atLeast')),
-              to: number('second', t('screens.smartRules.atMost')),
+              from: number("first", t("screens.smartRules.atLeast")),
+              to: number("second", t("screens.smartRules.atMost")),
             }}
           />,
         );
-      case 'lastPlayed':
+      case "lastPlayed":
         return (
           <>
-            {choice(t('screens.smartRules.condition'), [
-              { id: 'within', label: t('screens.smartRules.inTheLast') },
-              { id: 'notWithin', label: t('screens.smartRules.notInTheLast') },
+            {choice(t("screens.smartRules.condition"), [
+              { id: "within", label: t("screens.smartRules.inTheLast") },
+              { id: "notWithin", label: t("screens.smartRules.notInTheLast") },
             ])}
             {phrase(
               <Sentence
                 counted="common.count.days"
-                count={counted('first')}
-                fillings={{ count: number('first', t('screens.smartRules.days')) }}
+                count={counted("first")}
+                fillings={{ count: number("first", t("screens.smartRules.days")) }}
               />,
             )}
           </>
         );
-      case 'added':
+      case "added":
         return phrase(
           <Sentence
             counted="screens.smartRules.inTheLastDays"
-            count={counted('first')}
-            fillings={{ count: number('first', t('screens.smartRules.days')) }}
+            count={counted("first")}
+            fillings={{ count: number("first", t("screens.smartRules.days")) }}
           />,
         );
-      case 'runtime':
+      case "runtime":
         return phrase(
           <Sentence
             words="screens.smartRules.fromToMinutes"
             fillings={{
-              from: number('first', t('screens.smartRules.atLeast')),
-              to: number('second', t('screens.smartRules.atMost')),
+              from: number("first", t("screens.smartRules.atLeast")),
+              to: number("second", t("screens.smartRules.atMost")),
             }}
           />,
         );
-      case 'watched':
-        return choice(t('screens.smartRules.condition'), [
-          { id: 'unwatched', label: t('screens.smartRules.notStarted') },
-          { id: 'inProgress', label: t('common.inProgress') },
-          { id: 'finished', label: t('common.finished') },
-          { id: 'notFinished', label: t('screens.smartRules.notFinished') },
+      case "watched":
+        return choice(t("screens.smartRules.condition"), [
+          { id: "unwatched", label: t("screens.smartRules.notStarted") },
+          { id: "inProgress", label: t("common.inProgress") },
+          { id: "finished", label: t("common.finished") },
+          { id: "notFinished", label: t("screens.smartRules.notFinished") },
         ]);
-      case 'rating':
+      case "rating":
         return phrase(
           <Sentence
             words="screens.smartRules.atLeastOutOfTen"
-            fillings={{ rating: number('first', t('screens.smartRules.atLeast')) }}
+            fillings={{ rating: number("first", t("screens.smartRules.atLeast")) }}
           />,
         );
-      case 'yourStars':
+      case "yourStars":
         return choice(
-          t('screens.smartRules.condition'),
+          t("screens.smartRules.condition"),
           STARS.map((stars) => ({
             id: stars,
-            label: t('screens.smartRules.starsOrMore', { count: Number(stars) }),
+            label: t("screens.smartRules.starsOrMore", { count: Number(stars) }),
           })),
         );
-      case 'library':
+      case "library":
         return picker(
-          t('common.libraries'),
+          t("common.libraries"),
           libraries.map((one) => ({ id: one.id, label: one.name })),
         );
-      case 'ageRating':
-        return number('first', t('screens.smartRules.upToAge'));
+      case "ageRating":
+        return number("first", t("screens.smartRules.upToAge"));
     }
   };
 
   return (
-    <EditableListRow removeLabel={t('screens.smartRules.removeThisRule')} onRemove={onRemove}>
+    <EditableListRow removeLabel={t("screens.smartRules.removeThisRule")} onRemove={onRemove}>
       <div className="flex flex-wrap items-center gap-2">
         <Select
-          aria-label={t('screens.smartRules.rule')}
+          aria-label={t("screens.smartRules.rule")}
           size="sm"
           value={rule.kind}
           onValueChange={(next) => {
@@ -249,6 +249,6 @@ const SmartRuleRow = ({
   );
 };
 
-SmartRuleRow.displayName = 'SmartRuleRow';
+SmartRuleRow.displayName = "SmartRuleRow";
 
 export { SmartRuleRow };

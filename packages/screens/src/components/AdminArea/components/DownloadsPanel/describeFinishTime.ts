@@ -12,9 +12,9 @@ const describeFinishTime = (secondsLeft: number, nowMs: number, locale?: string)
   const isToday = at.toDateString() === new Date(nowMs).toDateString();
 
   return new Intl.DateTimeFormat(locale, {
-    ...(isToday ? {} : { weekday: 'short' }),
-    hour: '2-digit',
-    minute: '2-digit',
+    ...(isToday ? {} : { weekday: "short" }),
+    hour: "2-digit",
+    minute: "2-digit",
   }).format(at);
 };
 

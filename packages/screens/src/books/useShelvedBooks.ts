@@ -1,13 +1,13 @@
-import { useMemo } from 'react';
-import { useQueries, useQuery } from '@tanstack/react-query';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { librariesChosen } from '@ValenceClient/library/librariesChosen';
-import { isToHear } from '@ValenceClient/books/isToHear';
-import { isToRead } from '@ValenceClient/books/isToRead';
-import { isBookKind } from '@ValenceContracts/functions/isBookKind';
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { Library } from '@ValenceContracts/schemas/Library';
+import { useMemo } from "react";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { librariesChosen } from "@ValenceClient/library/librariesChosen";
+import { isToHear } from "@ValenceClient/books/isToHear";
+import { isToRead } from "@ValenceClient/books/isToRead";
+import { isBookKind } from "@ValenceContracts/functions/isBookKind";
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 type ShelvedBooks = {
   isKnown: boolean;
@@ -37,7 +37,7 @@ const gathered = (shelves: readonly { data?: Book[] | undefined; isError: boolea
  * @returns Whether the libraries are known yet, the shelves, their books, the shelves with any of
  *   those books on them, and whether any shelf is still being read.
  */
-const useShelvedBooks = (libraryId: string | null, keeps: 'read' | 'heard'): ShelvedBooks => {
+const useShelvedBooks = (libraryId: string | null, keeps: "read" | "heard"): ShelvedBooks => {
   const asked = useQuery(libraryQueries.all());
   const shelves = useMemo(
     () =>
@@ -52,7 +52,7 @@ const useShelvedBooks = (libraryId: string | null, keeps: 'read' | 'heard'): She
     combine: gathered,
   });
   const kept = useMemo(
-    () => onEachShelf.lists.map((list) => list.filter(keeps === 'heard' ? isToHear : isToRead)),
+    () => onEachShelf.lists.map((list) => list.filter(keeps === "heard" ? isToHear : isToRead)),
     [onEachShelf.lists, keeps],
   );
   const books = useMemo(() => kept.flat(), [kept]);

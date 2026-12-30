@@ -1,1 +1,1 @@
-export { millisecondsBetween } from '#dialect/millisecondsBetween';
+export { millisecondsBetween } from "#dialect/millisecondsBetween";

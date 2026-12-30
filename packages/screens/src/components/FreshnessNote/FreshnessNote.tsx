@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
-import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { t } from '@ValenceI18n/t';
-import type { FreshnessNoteProps } from './FreshnessNote.types';
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { fadeVariants } from "@ValenceLabs/core/animations/fadeVariants";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { t } from "@ValenceI18n/t";
+import type { FreshnessNoteProps } from "./FreshnessNote.types";
 
 const UP_TO_DATE_FOR_MS = 3000;
 
@@ -40,11 +40,11 @@ const FreshnessNote = ({ isChecking, couldNotCheck }: FreshnessNoteProps) => {
   }, [isChecking, couldNotCheck]);
 
   const said = isChecking
-    ? t('ui.freshnessNote.checkingForChanges')
+    ? t("ui.freshnessNote.checkingForChanges")
     : couldNotCheck
-      ? t('ui.freshnessNote.couldNotCheckForChanges')
+      ? t("ui.freshnessNote.couldNotCheckForChanges")
       : hasJustChecked
-        ? t('common.upToDate')
+        ? t("common.upToDate")
         : null;
 
   return (
@@ -69,6 +69,6 @@ const FreshnessNote = ({ isChecking, couldNotCheck }: FreshnessNoteProps) => {
   );
 };
 
-FreshnessNote.displayName = 'FreshnessNote';
+FreshnessNote.displayName = "FreshnessNote";
 
 export { FreshnessNote };

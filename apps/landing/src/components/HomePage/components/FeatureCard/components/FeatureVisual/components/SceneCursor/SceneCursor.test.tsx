@@ -1,7 +1,7 @@
-import { render } from '@testing-library/react';
-import { Thumbnail } from '@remotion/player';
-import { describe, expect, it } from 'vitest';
-import { SceneCursor } from './SceneCursor';
+import { render } from "@testing-library/react";
+import { Thumbnail } from "@remotion/player";
+import { describe, expect, it } from "vitest";
+import { SceneCursor } from "./SceneCursor";
 
 /**
  * A scene holding nothing but a pointer that glides from one corner to the middle and presses there.
@@ -16,7 +16,7 @@ const Gliding = () => (
   />
 );
 
-Gliding.displayName = 'Gliding';
+Gliding.displayName = "Gliding";
 
 const pointerAt = (frame: number) => {
   const { container } = render(
@@ -30,28 +30,28 @@ const pointerAt = (frame: number) => {
     />,
   );
 
-  return container.querySelector<HTMLElement>('.z-20');
+  return container.querySelector<HTMLElement>(".z-20");
 };
 
-describe('SceneCursor', () => {
-  it('rests where its path starts and arrives where it goes', () => {
-    expect(pointerAt(0)?.style.left).toBe('10%');
-    expect(pointerAt(25)?.style.left).toBe('50%');
+describe("SceneCursor", () => {
+  it("rests where its path starts and arrives where it goes", () => {
+    expect(pointerAt(0)?.style.left).toBe("10%");
+    expect(pointerAt(25)?.style.left).toBe("50%");
   });
 
-  it('eases between its stops rather than jumping', () => {
-    const halfway = Number.parseFloat(pointerAt(10)?.style.left ?? '0');
+  it("eases between its stops rather than jumping", () => {
+    const halfway = Number.parseFloat(pointerAt(10)?.style.left ?? "0");
 
     expect(halfway).toBeGreaterThan(10);
     expect(halfway).toBeLessThan(50);
   });
 
-  it('presses down where its path says so, and lets go after', () => {
-    expect(pointerAt(31)?.style.transform).toContain('0.88');
-    expect(pointerAt(45)?.style.transform).not.toContain('0.88');
+  it("presses down where its path says so, and lets go after", () => {
+    expect(pointerAt(31)?.style.transform).toContain("0.88");
+    expect(pointerAt(45)?.style.transform).not.toContain("0.88");
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(SceneCursor.displayName).toBe('SceneCursor');
+  it("sets a display name so devtools can identify it", () => {
+    expect(SceneCursor.displayName).toBe("SceneCursor");
   });
 });

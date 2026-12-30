@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { say as toast } from '@ValenceLabs/core/components/Toast/say';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { giveFirstPassword } from '@ValenceClient/setup/giveFirstPassword';
-import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
-import { PasskeyOffer } from '@ValenceScreens/components/PasskeyOffer/PasskeyOffer';
-import { useSignInStanding } from '@ValenceScreens/passkeys/useSignInStanding';
-import type { PasskeyStepProps } from './PasskeyStep.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { say as toast } from "@ValenceLabs/core/components/Toast/say";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { giveFirstPassword } from "@ValenceClient/setup/giveFirstPassword";
+import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH";
+import { PasskeyOffer } from "@ValenceScreens/components/PasskeyOffer/PasskeyOffer";
+import { useSignInStanding } from "@ValenceScreens/passkeys/useSignInStanding";
+import type { PasskeyStepProps } from "./PasskeyStep.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The last step of setting a household up. A passkey is offered as something to take or leave to an
@@ -25,7 +25,7 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
   const cache = useQueryClient();
   const standing = useSignInStanding();
   const [isChoosingAPassword, setIsChoosingAPassword] = useState(false);
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
   const [isKeeping, setIsKeeping] = useState(false);
 
@@ -48,17 +48,17 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
       return;
     }
 
-    toast(t('screens.firstPassword.passwordSet'));
+    toast(t("screens.firstPassword.passwordSet"));
     await readAgain();
   };
 
   return (
     <div className="flex flex-col gap-5">
-      {standing === 'hasPasskey' ? (
+      {standing === "hasPasskey" ? (
         <p className="text-base text-text">
-          {t('screens.householdOnboarding.thatIsSetYouCanSign')}
+          {t("screens.householdOnboarding.thatIsSetYouCanSign")}
         </p>
-      ) : isChoosingAPassword && standing === 'needsAWayIn' ? (
+      ) : isChoosingAPassword && standing === "needsAWayIn" ? (
         <form
           noValidate
           className="flex flex-col gap-3"
@@ -68,8 +68,8 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
           }}
         >
           <Field
-            label={t('common.password')}
-            description={t('common.atLeastCountCharacters', { count: MINIMUM_PASSWORD_LENGTH })}
+            label={t("common.password")}
+            description={t("common.atLeastCountCharacters", { count: MINIMUM_PASSWORD_LENGTH })}
             {...(problem === null ? {} : { error: problem })}
           >
             <Input
@@ -93,7 +93,7 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
             loading={isKeeping}
             disabled={password.length < MINIMUM_PASSWORD_LENGTH}
           >
-            {t('screens.adminArea.accountsPanel.setAPassword')}
+            {t("screens.adminArea.accountsPanel.setAPassword")}
           </Button>
         </form>
       ) : (
@@ -104,7 +104,7 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
         />
       )}
 
-      {standing !== 'needsAWayIn' ? null : (
+      {standing !== "needsAWayIn" ? null : (
         <Button
           variant="ghost"
           size="sm"
@@ -116,8 +116,8 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
           }}
         >
           {isChoosingAPassword
-            ? t('common.useAPasskeyInstead')
-            : t('screens.welcomePage.useAPasswordInstead')}
+            ? t("common.useAPasskeyInstead")
+            : t("screens.welcomePage.useAPasswordInstead")}
         </Button>
       )}
 
@@ -128,15 +128,15 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
         morph={false}
         className="self-start"
         loading={isFinishing}
-        disabled={standing === 'needsAWayIn' || standing === 'reading'}
+        disabled={standing === "needsAWayIn" || standing === "reading"}
         onClick={onFinish}
       >
-        {t('screens.householdOnboarding.finish')}
+        {t("screens.householdOnboarding.finish")}
       </Button>
     </div>
   );
 };
 
-PasskeyStep.displayName = 'PasskeyStep';
+PasskeyStep.displayName = "PasskeyStep";
 
 export { PasskeyStep };

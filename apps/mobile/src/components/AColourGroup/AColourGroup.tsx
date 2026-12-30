@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import { AColourSwatches } from '@ValenceMobile/components/AColourSwatches/AColourSwatches';
-import { ACustomSwatch } from '@ValenceMobile/components/AColourSwatches/components/ACustomSwatch/ACustomSwatch';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import type { AColourGroupProps } from './AColourGroup.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useRef, useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
+import { AColourSwatches } from "@ValenceMobile/components/AColourSwatches/AColourSwatches";
+import { ACustomSwatch } from "@ValenceMobile/components/AColourSwatches/components/ACustomSwatch/ACustomSwatch";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import type { AColourGroupProps } from "./AColourGroup.types";
+import { t } from "@ValenceI18n/t";
 
 const SETTLES_AFTER_MS = 400;
 
@@ -62,7 +62,7 @@ const AColourGroup = ({ value, onChoose }: AColourGroupProps) => {
   };
 
   return (
-    <AGroup title={t('common.colour')}>
+    <AGroup title={t("common.colour")}>
       <View style={styles.swatches}>
         <AColourSwatches
           value={held ?? value}
@@ -73,15 +73,15 @@ const AColourGroup = ({ value, onChoose }: AColourGroupProps) => {
         />
       </View>
       <ACustomSwatch
-        label={t('screens.colourChoice.customColour')}
-        says={t('screens.colourChoice.customColour')}
-        value={isReady ? '' : (held ?? value)}
+        label={t("screens.colourChoice.customColour")}
+        says={t("screens.colourChoice.customColour")}
+        value={isReady ? "" : (held ?? value)}
         onChoose={pick}
       />
     </AGroup>
   );
 };
 
-AColourGroup.displayName = 'AColourGroup';
+AColourGroup.displayName = "AColourGroup";
 
 export { AColourGroup };

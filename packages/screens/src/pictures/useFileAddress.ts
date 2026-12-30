@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 /**
  * An address a chosen file can be drawn from before it is sent anywhere, let go of once the file is

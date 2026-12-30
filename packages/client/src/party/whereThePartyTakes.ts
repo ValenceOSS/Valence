@@ -1,4 +1,4 @@
-import type { WatchParty } from '@ValenceContracts/schemas/WatchParty';
+import type { WatchParty } from "@ValenceContracts/schemas/WatchParty";
 
 type Taken = { mediaId: string; partyId: string; isFromTheStart: boolean };
 
@@ -15,7 +15,7 @@ const whereThePartyTakes = (
   party: WatchParty | null,
   place: { playing: string | null; party: string | null },
 ): Taken | null => {
-  if (party === null || party.kind !== 'watch') {
+  if (party === null || party.kind !== "watch") {
     return null;
   }
 

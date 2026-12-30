@@ -1,11 +1,11 @@
-import { useLayoutEffect } from 'react';
-import { StyleSheet } from 'react-native';
-import Animated, { useAnimatedRef } from 'react-native-reanimated';
-import { THE_CARRIED } from '@ValenceMobile/carrying/THE_CARRIED';
-import { WAITS_FOR_DRAWING } from '@ValenceMobile/carrying/WAITS_FOR_DRAWING';
-import { useTheCarried } from '@ValenceMobile/carrying/useTheCarried';
-import { ACarriedCopy } from '@ValenceMobile/components/TheCarrying/components/ACarriedCopy/ACarriedCopy';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
+import { useLayoutEffect } from "react";
+import { StyleSheet } from "react-native";
+import Animated, { useAnimatedRef } from "react-native-reanimated";
+import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
+import { WAITS_FOR_DRAWING } from "@ValenceMobile/carrying/WAITS_FOR_DRAWING";
+import { useTheCarried } from "@ValenceMobile/carrying/useTheCarried";
+import { ACarriedCopy } from "@ValenceMobile/components/TheCarrying/components/ACarriedCopy/ACarriedCopy";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 
 const NOT_WAITED_FOR = { waitFor: () => () => undefined };
 
@@ -72,6 +72,6 @@ const TheCarrying = () => {
   );
 };
 
-TheCarrying.displayName = 'TheCarrying';
+TheCarrying.displayName = "TheCarrying";
 
 export { TheCarrying };

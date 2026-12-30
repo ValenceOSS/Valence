@@ -1,5 +1,5 @@
-import type { AdminOverview } from '@ValenceClient/admin/fetchAdmin';
-import type { PlacedDevice } from '@ValenceContracts/schemas/TranscodeDevice';
+import type { AdminOverview } from "@ValenceClient/admin/fetchAdmin";
+import type { PlacedDevice } from "@ValenceContracts/schemas/TranscodeDevice";
 
 type DevicePlacementProps = {
   overview: AdminOverview | null;

@@ -1,10 +1,10 @@
 import type {
   ListPlace,
   MediaView,
-} from '@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel.types';
-import type { TitlePlace } from '@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types';
-import type { CatalogueAddress } from '@ValenceScreens/components/AdminArea/components/CataloguePanel/CatalogueAddress.types';
-import type { ObservabilitySearch } from '@ValenceClient/admin/ObservabilitySearchSchema';
+} from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel.types";
+import type { TitlePlace } from "@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types";
+import type { CatalogueAddress } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/CatalogueAddress.types";
+import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
 
 type AdminAreaProps = {
   panel: string;

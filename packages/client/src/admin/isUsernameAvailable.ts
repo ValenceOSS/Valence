@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const AvailabilitySchema = z.object({ isAvailable: z.boolean() });
 
@@ -12,7 +12,7 @@ const AvailabilitySchema = z.object({ isAvailable: z.boolean() });
 const isUsernameAvailable = async (username: string, userId?: string): Promise<boolean | null> => {
   const query = new URLSearchParams({ username, ...(userId === undefined ? {} : { userId }) });
   const response = await fetch(`/api/admin/accounts/username-available?${query.toString()}`, {
-    credentials: 'same-origin',
+    credentials: "same-origin",
   }).catch(() => null);
 
   if (response === null || !response.ok) {

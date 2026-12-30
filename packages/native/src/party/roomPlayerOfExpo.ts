@@ -1,4 +1,4 @@
-import type { RoomPlayer } from '@ValenceClient/party/RoomPlayer';
+import type { RoomPlayer } from "@ValenceClient/party/RoomPlayer";
 
 type ExpoPlayer = {
   currentTime: number;
@@ -31,7 +31,7 @@ const AT_THE_END_WITHIN_SECONDS = 0.25;
  */
 const roomPlayerOfExpo = (player: ExpoPlayer, frameSkewSeconds = 0): RoomPlayer => ({
   readyState: () =>
-    player.status === 'readyToPlay' ? READY : player.status === 'loading' ? LOADING : 0,
+    player.status === "readyToPlay" ? READY : player.status === "loading" ? LOADING : 0,
   currentSeconds: () => player.currentTime,
   frameSkewSeconds: () => frameSkewSeconds,
   bufferedAheadSeconds: () => Math.max(0, player.bufferedPosition - player.currentTime),

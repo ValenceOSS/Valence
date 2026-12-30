@@ -1,14 +1,14 @@
-import type { MissingSongToKeep } from '@ValenceServer/playlists/MissingSongToKeep';
-import type { ImportedSong } from '@ValenceServer/playlists/import/ImportedSong';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
+import type { MissingSongToKeep } from "@ValenceServer/playlists/MissingSongToKeep";
+import type { ImportedSong } from "@ValenceServer/playlists/import/ImportedSong";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 import type {
   CreatePlaylist,
   PlaylistDetail,
   PlaylistSummary,
   UpdatePlaylist,
-} from '@ValenceContracts/schemas/Playlist';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { PictureFault } from '@ValenceServer/profiles/whatIsWrongWithThePicture';
+} from "@ValenceContracts/schemas/Playlist";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { PictureFault } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
 
 type PlaylistArtwork = {
   body: Uint8Array;

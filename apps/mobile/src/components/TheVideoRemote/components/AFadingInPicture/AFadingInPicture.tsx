@@ -1,6 +1,6 @@
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import type { AFadingInPictureProps } from './AFadingInPicture.types';
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import type { AFadingInPictureProps } from "./AFadingInPicture.types";
 
 const STEPS = 24;
 
@@ -55,12 +55,12 @@ const AFadingInPicture = ({ uri, top, height, fade, onMissing }: AFadingInPictur
   );
 };
 
-AFadingInPicture.displayName = 'AFadingInPicture';
+AFadingInPicture.displayName = "AFadingInPicture";
 
 const styles = StyleSheet.create({
-  frame: { left: 0, position: 'absolute', right: 0 },
-  strip: { left: 0, overflow: 'hidden', position: 'absolute', right: 0 },
-  picture: { left: 0, position: 'absolute', right: 0 },
+  frame: { left: 0, position: "absolute", right: 0 },
+  strip: { left: 0, overflow: "hidden", position: "absolute", right: 0 },
+  picture: { left: 0, position: "absolute", right: 0 },
 });
 
 export { AFadingInPicture };

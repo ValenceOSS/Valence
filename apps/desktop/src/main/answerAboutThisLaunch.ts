@@ -1,9 +1,9 @@
-import { ipcMain } from 'electron';
+import { ipcMain } from "electron";
 import {
   FORGET_THIS_LAUNCH,
   READ_THIS_LAUNCH,
   WRITE_THIS_LAUNCH,
-} from '@ValenceDesktop/main/launchChannels';
+} from "@ValenceDesktop/main/launchChannels";
 
 /**
  * Lets every window keep what lasts only until the application quits — who chose a profile since it
@@ -28,13 +28,13 @@ const answerAboutThisLaunch = (): (() => void) => {
   });
 
   ipcMain.on(WRITE_THIS_LAUNCH, (_event, key: string, value: string) => {
-    if (typeof key === 'string' && typeof value === 'string') {
+    if (typeof key === "string" && typeof value === "string") {
       kept.set(key, value);
     }
   });
 
   ipcMain.on(FORGET_THIS_LAUNCH, (_event, key: string) => {
-    if (typeof key === 'string') {
+    if (typeof key === "string") {
       kept.delete(key);
     }
   });

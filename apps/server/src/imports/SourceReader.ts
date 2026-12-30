@@ -1,6 +1,6 @@
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { MediaImportKind } from '@ValenceContracts/schemas/MediaImport';
-import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { MediaImportKind } from "@ValenceContracts/schemas/MediaImport";
+import type { SegmentKind } from "@ValenceContracts/schemas/MediaSegment";
 
 type SourceIdentity = {
   kind: MediaImportKind;
@@ -19,7 +19,7 @@ type SourceIds = {
   musicBrainzArtist: string | null;
 };
 
-type SourceLibraryAccess = { kind: 'all' } | { kind: 'only'; libraryIds: readonly string[] };
+type SourceLibraryAccess = { kind: "all" } | { kind: "only"; libraryIds: readonly string[] };
 
 type SourceCeiling = {
   maximumAge: number;
@@ -33,7 +33,7 @@ type SourceUser = {
   email: string | null;
   isAdministrator: boolean;
   isDisabled: boolean;
-  access: 'readable' | 'needsPin' | 'unreadable';
+  access: "readable" | "needsPin" | "unreadable";
   libraryAccess: SourceLibraryAccess;
   ceiling: SourceCeiling | null;
   avatarUrl: string | null;
@@ -46,7 +46,7 @@ type SourceLibrary = {
   locations: readonly string[];
 };
 
-type SourceItemKind = 'movie' | 'series' | 'episode' | 'artist' | 'album' | 'track' | 'other';
+type SourceItemKind = "movie" | "series" | "episode" | "artist" | "album" | "track" | "other";
 
 type SourceItem = {
   id: string;

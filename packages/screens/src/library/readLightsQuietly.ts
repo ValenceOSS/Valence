@@ -1,6 +1,6 @@
-import type { MoodLight } from '@ValenceLabs/core/components/MoodBackground/MoodBackground.types';
-import { READ_AT } from '@ValenceCore/pictures/lightsOfPixels';
-import { readLights } from '@ValenceScreens/library/readLights';
+import type { MoodLight } from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
+import { READ_AT } from "@ValenceCore/pictures/lightsOfPixels";
+import { readLights } from "@ValenceScreens/library/readLights";
 
 /**
  * Reads the lights in a picture or a playing video without holding up the page: the browser shrinks
@@ -14,7 +14,7 @@ import { readLights } from '@ValenceScreens/library/readLights';
 const readLightsQuietly = async (
   source: HTMLVideoElement | HTMLImageElement,
 ): Promise<MoodLight[]> => {
-  if (typeof createImageBitmap !== 'function') {
+  if (typeof createImageBitmap !== "function") {
     return readLights(source);
   }
 
@@ -22,7 +22,7 @@ const readLightsQuietly = async (
     const small = await createImageBitmap(source, {
       resizeWidth: READ_AT,
       resizeHeight: READ_AT,
-      resizeQuality: 'low',
+      resizeQuality: "low",
     });
 
     try {

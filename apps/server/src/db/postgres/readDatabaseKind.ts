@@ -1,4 +1,4 @@
-import type { DatabaseTls } from '@ValenceDatabase/DatabaseTls';
+import type { DatabaseTls } from "@ValenceDatabase/DatabaseTls";
 
 /**
  * Says which database holds Valence's data, which on this dialect is always Postgres.
@@ -10,6 +10,6 @@ import type { DatabaseTls } from '@ValenceDatabase/DatabaseTls';
 const readDatabaseKind = (
   _databaseUrl: string,
   _tls?: DatabaseTls,
-): Promise<'postgres' | 'mysql' | 'mariadb'> => Promise.resolve('postgres');
+): Promise<"postgres" | "mysql" | "mariadb"> => Promise.resolve("postgres");
 
 export { readDatabaseKind };

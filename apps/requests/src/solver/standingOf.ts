@@ -1,7 +1,7 @@
-import { isCloudflareChallenge } from '@ValenceRequests/cardigann/isCloudflareChallenge';
-import { isDdosGuardChallenge } from '@ValenceRequests/solver/isDdosGuardChallenge';
+import { isCloudflareChallenge } from "@ValenceRequests/cardigann/isCloudflareChallenge";
+import { isDdosGuardChallenge } from "@ValenceRequests/solver/isDdosGuardChallenge";
 
-type Standing = 'clear' | 'challenged' | 'blocked';
+type Standing = "clear" | "challenged" | "blocked";
 
 /**
  * Where a page leaves a request: through, stopped at Cloudflare's or DDoS-Guard's browser check, or refused
@@ -15,15 +15,15 @@ type Standing = 'clear' | 'challenged' | 'blocked';
 const standingOf = (status: number, server: string | null, body: string): Standing => {
   if (
     status === 403 &&
-    (server ?? '').toLowerCase().includes('cloudflare') &&
+    (server ?? "").toLowerCase().includes("cloudflare") &&
     /you have been blocked|cf-error-details/i.test(body)
   ) {
-    return 'blocked';
+    return "blocked";
   }
 
   return isCloudflareChallenge(status, server, body) || isDdosGuardChallenge(status, server, body)
-    ? 'challenged'
-    : 'clear';
+    ? "challenged"
+    : "clear";
 };
 
 export type { Standing };

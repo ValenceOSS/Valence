@@ -1,6 +1,6 @@
-type ToasterTheme = 'light' | 'dark' | 'system';
+type ToasterTheme = "light" | "dark" | "system";
 
-type ToasterPosition = 'top-center' | 'bottom-right';
+type ToasterPosition = "top-center" | "bottom-right";
 
 type ToasterProps = {
   theme?: ToasterTheme;

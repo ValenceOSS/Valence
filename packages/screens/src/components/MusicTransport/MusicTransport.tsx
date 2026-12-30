@@ -2,7 +2,7 @@ import {
   Repeat as RepeatIcon,
   Repeat1 as Repeat1Icon,
   Shuffle as ShuffleIcon,
-} from '@keyline-icons/react';
+} from "@keyline-icons/react";
 import {
   Pause as PauseFilledIcon,
   Play as PlayFilledIcon,
@@ -12,25 +12,25 @@ import {
   Sparkle as SparkleFilledIcon,
   SkipBack as SkipBackFilledIcon,
   SkipForward as SkipForwardFilledIcon,
-} from '@keyline-icons/react/fill';
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
-import { spring } from '@ValenceLabs/core/animations/spring';
-import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { BarButton } from '@ValenceScreens/components/BarButton/BarButton';
-import { useListeningParty } from '@ValenceClient/party/listeningParty';
-import { listenerControls } from '@ValenceClient/party/listenerControls';
-import { shuffleModeOf } from '@ValenceClient/music/shuffleModeOf';
-import type { Variants } from 'motion/react';
-import type { MusicTransportProps } from './MusicTransport.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { fadeVariants } from "@ValenceLabs/core/animations/fadeVariants";
+import { spring } from "@ValenceLabs/core/animations/spring";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { BarButton } from "@ValenceScreens/components/BarButton/BarButton";
+import { useListeningParty } from "@ValenceClient/party/listeningParty";
+import { listenerControls } from "@ValenceClient/party/listenerControls";
+import { shuffleModeOf } from "@ValenceClient/music/shuffleModeOf";
+import type { Variants } from "motion/react";
+import type { MusicTransportProps } from "./MusicTransport.types";
+import { t } from "@ValenceI18n/t";
 
 const POPPING: Variants = {
   hidden: { opacity: 0, scale: 0.5 },
@@ -39,15 +39,15 @@ const POPPING: Variants = {
 };
 
 const SHUFFLE_LABELS = {
-  off: t('common.shuffle'),
-  on: t('common.smartShuffle'),
-  smart: t('common.stopShuffling'),
+  off: t("common.shuffle"),
+  on: t("common.smartShuffle"),
+  smart: t("common.stopShuffling"),
 } as const;
 
 const REPEAT_LABELS = {
-  off: t('common.repeatEverything'),
-  all: t('common.repeatThisSong'),
-  one: t('common.stopRepeating'),
+  off: t("common.repeatEverything"),
+  all: t("common.repeatThisSong"),
+  one: t("common.stopRepeating"),
 } as const;
 
 /**
@@ -78,16 +78,16 @@ const MusicTransport = ({
   state,
   shown,
   player,
-  look = 'bar',
+  look = "bar",
   isIdle = false,
 }: MusicTransportProps) => {
   const listening = useListeningParty();
   const prefersReducedMotion = useReducedMotionConfig();
   const isStill = prefersReducedMotion === true;
-  const isImmersive = look === 'immersive';
+  const isImmersive = look === "immersive";
   const { queue } = state;
   const isOrdered = queue?.isOrdered === true;
-  const repeat = queue?.repeat ?? 'off';
+  const repeat = queue?.repeat ?? "off";
   const shuffling = shuffleModeOf(queue);
   const controls = listenerControls(listening, shown, player);
   const { isFollowing } = controls;
@@ -107,8 +107,8 @@ const MusicTransport = ({
 
   const scrubber = (
     <Slider
-      aria-label={t('screens.musicTransport.whereTheSongIs')}
-      tone={isImmersive ? 'overlay' : 'page'}
+      aria-label={t("screens.musicTransport.whereTheSongIs")}
+      tone={isImmersive ? "overlay" : "page"}
       value={Math.min(position, shown.durationSeconds)}
       max={Math.max(shown.durationSeconds, 1)}
       step={1}
@@ -127,10 +127,10 @@ const MusicTransport = ({
       label={SHUFFLE_LABELS[shuffling]}
       glyph={ShuffleIcon}
       litGlyph={ShuffleFilledIcon}
-      {...(shuffling === 'smart' ? { badge: SparkleFilledIcon } : {})}
-      isLit={shuffling !== 'off'}
+      {...(shuffling === "smart" ? { badge: SparkleFilledIcon } : {})}
+      isLit={shuffling !== "off"}
       isDisabled={isIdle || isSingle || isOrdered || shown.remote !== null || isFollowing}
-      className={isImmersive ? '' : 'hidden md:inline-flex'}
+      className={isImmersive ? "" : "hidden md:inline-flex"}
       onClick={() => {
         player.cycleShuffle();
       }}
@@ -140,11 +140,11 @@ const MusicTransport = ({
   const repeating = (
     <BarButton
       label={REPEAT_LABELS[repeat]}
-      glyph={repeat === 'one' ? Repeat1Icon : RepeatIcon}
-      litGlyph={repeat === 'one' ? Repeat1FilledIcon : RepeatFilledIcon}
-      isLit={repeat !== 'off'}
+      glyph={repeat === "one" ? Repeat1Icon : RepeatIcon}
+      litGlyph={repeat === "one" ? Repeat1FilledIcon : RepeatFilledIcon}
+      isLit={repeat !== "off"}
       isDisabled={isIdle || isSingle || isOrdered || shown.remote !== null || isFollowing}
-      className={isImmersive ? '' : 'hidden md:inline-flex'}
+      className={isImmersive ? "" : "hidden md:inline-flex"}
       onClick={() => {
         player.cycleRepeat();
       }}
@@ -154,7 +154,7 @@ const MusicTransport = ({
   const middle = (
     <>
       <BarButton
-        label={t('common.previous')}
+        label={t("common.previous")}
         glyph={SkipBackFilledIcon}
         iconSize={iconSize}
         isDisabled={isIdle || isSingle || isFollowing}
@@ -165,13 +165,13 @@ const MusicTransport = ({
 
       <Button
         shape="pill"
-        size={isImmersive ? 'md' : 'sm'}
-        aria-label={shown.isPlaying ? t('common.pause') : t('common.play')}
+        size={isImmersive ? "md" : "sm"}
+        aria-label={shown.isPlaying ? t("common.pause") : t("common.play")}
         tooltip={false}
         morph={false}
         className={cn(
-          'relative p-0',
-          isImmersive ? 'size-16 rounded-[1.25rem]' : 'size-9 rounded-full',
+          "relative p-0",
+          isImmersive ? "size-16 rounded-[1.25rem]" : "size-9 rounded-full",
         )}
         disabled={!mayPlayPause}
         onClick={controls.playPause}
@@ -179,7 +179,7 @@ const MusicTransport = ({
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={
-              shown.isLoading && shown.isPlaying ? 'loading' : shown.isPlaying ? 'pause' : 'play'
+              shown.isLoading && shown.isPlaying ? "loading" : shown.isPlaying ? "pause" : "play"
             }
             variants={isStill ? fadeVariants : POPPING}
             initial="hidden"
@@ -189,7 +189,7 @@ const MusicTransport = ({
             className="flex"
           >
             {shown.isLoading && shown.isPlaying ? (
-              <Spinner size="sm" label={t('common.loading')} />
+              <Spinner size="sm" label={t("common.loading")} />
             ) : (
               <Icon
                 of={shown.isPlaying ? PauseFilledIcon : PlayFilledIcon}
@@ -201,7 +201,7 @@ const MusicTransport = ({
       </Button>
 
       <BarButton
-        label={t('common.next')}
+        label={t("common.next")}
         glyph={SkipForwardFilledIcon}
         iconSize={iconSize}
         isDisabled={isIdle || isSingle || isFollowing}
@@ -215,7 +215,7 @@ const MusicTransport = ({
   if (isImmersive) {
     return (
       <div className="flex w-full flex-col gap-4">
-        <div className={isLive ? 'hidden' : 'flex flex-col gap-1'}>
+        <div className={isLive ? "hidden" : "flex flex-col gap-1"}>
           {scrubber}
           <div className="flex justify-between text-xs tabular-nums text-on-scrim/60">
             <span>{formatDuration(position)}</span>
@@ -243,7 +243,7 @@ const MusicTransport = ({
       {isLive ? (
         <div className="flex h-5 items-center gap-2 text-xs text-muted">
           <span className="font-semibold uppercase tracking-[0.12em] text-text">
-            {t('common.live')}
+            {t("common.live")}
           </span>
           {live.how === null ? null : <span>{live.how}</span>}
         </div>
@@ -262,6 +262,6 @@ const MusicTransport = ({
   );
 };
 
-MusicTransport.displayName = 'MusicTransport';
+MusicTransport.displayName = "MusicTransport";
 
 export { MusicTransport };

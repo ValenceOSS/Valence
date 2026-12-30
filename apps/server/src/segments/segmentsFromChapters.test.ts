@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { z } from 'zod';
-import { segmentsFromChapters } from './segmentsFromChapters';
+import { describe, expect, it } from "vitest";
+import { z } from "zod";
+import { segmentsFromChapters } from "./segmentsFromChapters";
 
 const FfprobeChaptersSchema = z.object({
   chapters: z.array(
@@ -21,7 +21,7 @@ const FfprobeChaptersSchema = z.object({
  */
 const chaptersOf = (printed: string) =>
   FfprobeChaptersSchema.parse(JSON.parse(printed)).chapters.map((chapter) => ({
-    title: Object.entries(chapter.tags).find(([key]) => key.toLowerCase() === 'title')?.[1] ?? null,
+    title: Object.entries(chapter.tags).find(([key]) => key.toLowerCase() === "title")?.[1] ?? null,
     startSeconds: Number(chapter.start_time),
     endSeconds: Number(chapter.end_time),
   }));
@@ -55,57 +55,57 @@ const MP4_EPISODE = `{
   ]
 }`;
 
-describe('segmentsFromChapters', () => {
-  it('reads an anime episode’s opening, ending and preview', () => {
+describe("segmentsFromChapters", () => {
+  it("reads an anime episode’s opening, ending and preview", () => {
     expect(segmentsFromChapters(chaptersOf(ANIME_EPISODE), 1440.021)).toEqual([
-      { kind: 'intro', startSeconds: 95.011, endSeconds: 185.018, source: 'chapter' },
-      { kind: 'credits', startSeconds: 1328.994, endSeconds: 1418.999, source: 'chapter' },
-      { kind: 'preview', startSeconds: 1418.999, endSeconds: 1440.021, source: 'chapter' },
+      { kind: "intro", startSeconds: 95.011, endSeconds: 185.018, source: "chapter" },
+      { kind: "credits", startSeconds: 1328.994, endSeconds: 1418.999, source: "chapter" },
+      { kind: "preview", startSeconds: 1418.999, endSeconds: 1440.021, source: "chapter" },
     ]);
   });
 
-  it('reads a numbered film’s opening and end credits, leaving the scene after them to play', () => {
+  it("reads a numbered film’s opening and end credits, leaving the scene after them to play", () => {
     expect(segmentsFromChapters(chaptersOf(BLU_RAY_FILM), 7560)).toEqual([
-      { kind: 'intro', startSeconds: 41, endSeconds: 203.5, source: 'chapter' },
-      { kind: 'credits', startSeconds: 7010, endSeconds: 7480, source: 'chapter' },
+      { kind: "intro", startSeconds: 41, endSeconds: 203.5, source: "chapter" },
+      { kind: "credits", startSeconds: 7010, endSeconds: 7480, source: "chapter" },
     ]);
   });
 
-  it('runs a chapter with no end of its own to the next one, or to the end of the file', () => {
+  it("runs a chapter with no end of its own to the next one, or to the end of the file", () => {
     expect(segmentsFromChapters(chaptersOf(MP4_EPISODE), 2640)).toEqual([
-      { kind: 'recap', startSeconds: 0, endSeconds: 52, source: 'chapter' },
-      { kind: 'intro', startSeconds: 52, endSeconds: 104.5, source: 'chapter' },
-      { kind: 'credits', startSeconds: 2550, endSeconds: 2640, source: 'chapter' },
+      { kind: "recap", startSeconds: 0, endSeconds: 52, source: "chapter" },
+      { kind: "intro", startSeconds: 52, endSeconds: 104.5, source: "chapter" },
+      { kind: "credits", startSeconds: 2550, endSeconds: 2640, source: "chapter" },
     ]);
   });
 
-  it('takes chapters of the same kind side by side as one', () => {
+  it("takes chapters of the same kind side by side as one", () => {
     expect(
       segmentsFromChapters(
         [
-          { title: 'Story', startSeconds: 0, endSeconds: 2400 },
-          { title: 'Ending', startSeconds: 2400, endSeconds: 2460 },
-          { title: 'End Credits', startSeconds: 2460, endSeconds: 2580 },
+          { title: "Story", startSeconds: 0, endSeconds: 2400 },
+          { title: "Ending", startSeconds: 2400, endSeconds: 2460 },
+          { title: "End Credits", startSeconds: 2460, endSeconds: 2580 },
         ],
         2580,
       ),
-    ).toEqual([{ kind: 'credits', startSeconds: 2400, endSeconds: 2580, source: 'chapter' }]);
+    ).toEqual([{ kind: "credits", startSeconds: 2400, endSeconds: 2580, source: "chapter" }]);
   });
 
-  it('leaves out a chapter too long or too far in to be what it is called', () => {
+  it("leaves out a chapter too long or too far in to be what it is called", () => {
     expect(
       segmentsFromChapters(
         [
-          { title: 'Intro', startSeconds: 0, endSeconds: 900 },
-          { title: 'Credits', startSeconds: 900, endSeconds: 905 },
-          { title: 'Story', startSeconds: 905, endSeconds: 2640 },
+          { title: "Intro", startSeconds: 0, endSeconds: 900 },
+          { title: "Credits", startSeconds: 900, endSeconds: 905 },
+          { title: "Story", startSeconds: 905, endSeconds: 2640 },
         ],
         2640,
       ),
     ).toEqual([]);
   });
 
-  it('finds nothing in a file without named chapters', () => {
+  it("finds nothing in a file without named chapters", () => {
     expect(segmentsFromChapters([], 2640)).toEqual([]);
     expect(
       segmentsFromChapters([{ title: null, startSeconds: 0, endSeconds: 2640 }], 2640),

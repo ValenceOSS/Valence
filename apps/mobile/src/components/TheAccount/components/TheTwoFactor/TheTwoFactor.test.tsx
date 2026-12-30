@@ -1,25 +1,25 @@
-import { fireEvent, render, userEvent, waitFor } from '@testing-library/react-native';
-import { setStringAsync } from 'expo-clipboard';
-import { Linking } from 'react-native';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
+import { fireEvent, render, userEvent, waitFor } from "@testing-library/react-native";
+import { setStringAsync } from "expo-clipboard";
+import { Linking } from "react-native";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import {
   disableTwoFactor,
   enableTwoFactor,
   fetchSession,
   verifyTotp,
-} from '@ValenceClient/session/auth';
-import { aSessionUser } from '@ValenceMobile/testing/aSessionUser';
-import { t } from '@ValenceI18n/t';
-import { TheTwoFactor } from './TheTwoFactor';
+} from "@ValenceClient/session/auth";
+import { aSessionUser } from "@ValenceMobile/testing/aSessionUser";
+import { t } from "@ValenceI18n/t";
+import { TheTwoFactor } from "./TheTwoFactor";
 
-jest.mock('expo-clipboard', () => ({
+jest.mock("expo-clipboard", () => ({
   setStringAsync: jest.fn(() => Promise.resolve(true)),
-  getStringAsync: jest.fn(() => Promise.resolve('')),
+  getStringAsync: jest.fn(() => Promise.resolve("")),
   hasStringAsync: jest.fn(() => Promise.resolve(false)),
 }));
 
-jest.mock('@ValenceClient/session/auth', () => ({
-  ...jest.requireActual<object>('@ValenceClient/session/auth'),
+jest.mock("@ValenceClient/session/auth", () => ({
+  ...jest.requireActual<object>("@ValenceClient/session/auth"),
   fetchSession: jest.fn(),
   enableTwoFactor: jest.fn(),
   disableTwoFactor: jest.fn(),
@@ -27,8 +27,8 @@ jest.mock('@ValenceClient/session/auth', () => ({
 }));
 
 const ENROLLED = {
-  totpURI: 'otpauth://totp/Valence:dan?secret=JBSWY3DPEHPK3PXP&issuer=Valence',
-  backupCodes: ['aaaa-1111', 'bbbb-2222'],
+  totpURI: "otpauth://totp/Valence:dan?secret=JBSWY3DPEHPK3PXP&issuer=Valence",
+  backupCodes: ["aaaa-1111", "bbbb-2222"],
 };
 
 type Drawn = Awaited<ReturnType<typeof render>>;
@@ -39,8 +39,8 @@ type Drawn = Awaited<ReturnType<typeof render>>;
  * @param drawn - What was drawn.
  */
 const giveThePassword = async (drawn: Drawn) => {
-  await fireEvent.changeText(await drawn.findByLabelText(t('common.password')), 'secret');
-  await userEvent.press(drawn.getByRole('button', { name: t('common.continue') }));
+  await fireEvent.changeText(await drawn.findByLabelText(t("common.password")), "secret");
+  await userEvent.press(drawn.getByRole("button", { name: t("common.continue") }));
 };
 
 /**
@@ -51,7 +51,7 @@ const giveThePassword = async (drawn: Drawn) => {
  */
 const typeTheCode = async (drawn: Drawn, code: string) => {
   for (const digit of code) {
-    await userEvent.press(drawn.getByRole('button', { name: digit }));
+    await userEvent.press(drawn.getByRole("button", { name: digit }));
   }
 };
 
@@ -63,9 +63,9 @@ const typeTheCode = async (drawn: Drawn, code: string) => {
 const asFarAsTheCode = async () => {
   const drawn = await render(<TheTwoFactor />, { wrapper: CacheScope });
 
-  await userEvent.press(await drawn.findByRole('button', { name: t('common.setUp') }));
+  await userEvent.press(await drawn.findByRole("button", { name: t("common.setUp") }));
   await giveThePassword(drawn);
-  await userEvent.press(await drawn.findByRole('button', { name: t('common.next') }));
+  await userEvent.press(await drawn.findByRole("button", { name: t("common.next") }));
 
   return drawn;
 };
@@ -82,113 +82,113 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-describe('TheTwoFactor', () => {
-  it('says what it is and offers to set it up', async () => {
+describe("TheTwoFactor", () => {
+  it("says what it is and offers to set it up", async () => {
     const drawn = await render(<TheTwoFactor />, { wrapper: CacheScope });
 
-    expect(await drawn.findByText(t('common.aCodeFromAnAuthenticatorApp'))).toBeTruthy();
-    expect(drawn.getByRole('button', { name: t('common.setUp') })).toBeTruthy();
+    expect(await drawn.findByText(t("common.aCodeFromAnAuthenticatorApp"))).toBeTruthy();
+    expect(drawn.getByRole("button", { name: t("common.setUp") })).toBeTruthy();
   });
 
-  it('asks for the password before setting it up, and says when it is wrong', async () => {
+  it("asks for the password before setting it up, and says when it is wrong", async () => {
     jest.mocked(enableTwoFactor).mockResolvedValue(null);
     const drawn = await render(<TheTwoFactor />, { wrapper: CacheScope });
 
-    await userEvent.press(await drawn.findByRole('button', { name: t('common.setUp') }));
+    await userEvent.press(await drawn.findByRole("button", { name: t("common.setUp") }));
 
-    expect(drawn.getByText(t('common.confirmItIsYouBeforeChanging'))).toBeTruthy();
+    expect(drawn.getByText(t("common.confirmItIsYouBeforeChanging"))).toBeTruthy();
 
     await giveThePassword(drawn);
 
-    expect(enableTwoFactor).toHaveBeenCalledWith('secret');
-    expect(await drawn.findByText(t('common.thatIsNotYourPassword'))).toBeTruthy();
+    expect(enableTwoFactor).toHaveBeenCalledWith("secret");
+    expect(await drawn.findByText(t("common.thatIsNotYourPassword"))).toBeTruthy();
   });
 
-  it('adds Valence to an authenticator app in one press, with the key to copy', async () => {
-    const opening = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  it("adds Valence to an authenticator app in one press, with the key to copy", async () => {
+    const opening = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
     const drawn = await render(<TheTwoFactor />, { wrapper: CacheScope });
 
-    await userEvent.press(await drawn.findByRole('button', { name: t('common.setUp') }));
+    await userEvent.press(await drawn.findByRole("button", { name: t("common.setUp") }));
     await giveThePassword(drawn);
     await userEvent.press(
-      await drawn.findByRole('button', {
-        name: t('phone.theAccount.theSecurity.addToPasswords'),
+      await drawn.findByRole("button", {
+        name: t("phone.theAccount.theSecurity.addToPasswords"),
       }),
     );
 
     expect(opening).toHaveBeenCalledWith(ENROLLED.totpURI);
 
     await userEvent.press(
-      drawn.getByRole('button', { name: t('screens.twoFactorSetup.setupKey') }),
+      drawn.getByRole("button", { name: t("screens.twoFactorSetup.setupKey") }),
     );
 
-    expect(setStringAsync).toHaveBeenCalledWith('JBSWY3DPEHPK3PXP');
-    expect(await drawn.findByText(t('common.copied'))).toBeTruthy();
+    expect(setStringAsync).toHaveBeenCalledWith("JBSWY3DPEHPK3PXP");
+    expect(await drawn.findByText(t("common.copied"))).toBeTruthy();
   });
 
-  it('checks the code once its last digit is in, then shows the backup codes to copy', async () => {
+  it("checks the code once its last digit is in, then shows the backup codes to copy", async () => {
     const drawn = await asFarAsTheCode();
 
-    await typeTheCode(drawn, '123456');
+    await typeTheCode(drawn, "123456");
 
     await waitFor(() => {
-      expect(verifyTotp).toHaveBeenCalledWith('123456');
+      expect(verifyTotp).toHaveBeenCalledWith("123456");
     });
-    expect(await drawn.findByText('aaaa-1111')).toBeTruthy();
-    expect(drawn.getByText('bbbb-2222')).toBeTruthy();
+    expect(await drawn.findByText("aaaa-1111")).toBeTruthy();
+    expect(drawn.getByText("bbbb-2222")).toBeTruthy();
 
-    await userEvent.press(drawn.getByRole('button', { name: t('common.copyToClipboard') }));
+    await userEvent.press(drawn.getByRole("button", { name: t("common.copyToClipboard") }));
 
-    expect(setStringAsync).toHaveBeenCalledWith('aaaa-1111\nbbbb-2222');
+    expect(setStringAsync).toHaveBeenCalledWith("aaaa-1111\nbbbb-2222");
 
-    await userEvent.press(drawn.getByRole('button', { name: t('common.done') }));
+    await userEvent.press(drawn.getByRole("button", { name: t("common.done") }));
 
-    expect(await drawn.findByRole('button', { name: t('common.setUp') })).toBeTruthy();
+    expect(await drawn.findByRole("button", { name: t("common.setUp") })).toBeTruthy();
   });
 
-  it('says a wrong code was wrong, and asks again', async () => {
+  it("says a wrong code was wrong, and asks again", async () => {
     jest.mocked(verifyTotp).mockResolvedValue(false);
     const drawn = await asFarAsTheCode();
 
-    await typeTheCode(drawn, '654321');
+    await typeTheCode(drawn, "654321");
 
     expect(
-      await drawn.findByText(t('phone.theAccount.theSecurity.thatCodeIsNotRightTry')),
+      await drawn.findByText(t("phone.theAccount.theSecurity.thatCodeIsNotRightTry")),
     ).toBeTruthy();
-    expect(drawn.queryByText('aaaa-1111')).toBeNull();
+    expect(drawn.queryByText("aaaa-1111")).toBeNull();
   });
 
-  it('goes back to the start when cancelled', async () => {
+  it("goes back to the start when cancelled", async () => {
     const drawn = await render(<TheTwoFactor />, { wrapper: CacheScope });
 
-    await userEvent.press(await drawn.findByRole('button', { name: t('common.setUp') }));
-    await userEvent.press(drawn.getByRole('button', { name: t('common.cancel') }));
+    await userEvent.press(await drawn.findByRole("button", { name: t("common.setUp") }));
+    await userEvent.press(drawn.getByRole("button", { name: t("common.cancel") }));
 
-    expect(await drawn.findByRole('button', { name: t('common.setUp') })).toBeTruthy();
+    expect(await drawn.findByRole("button", { name: t("common.setUp") })).toBeTruthy();
     expect(enableTwoFactor).not.toHaveBeenCalled();
   });
 
-  it('turns it off with the password', async () => {
+  it("turns it off with the password", async () => {
     jest.mocked(fetchSession).mockResolvedValue(aSessionUser({ twoFactorEnabled: true }));
     const drawn = await render(<TheTwoFactor />, { wrapper: CacheScope });
 
-    expect(await drawn.findByText(t('common.yourAccountAsksForACode'))).toBeTruthy();
+    expect(await drawn.findByText(t("common.yourAccountAsksForACode"))).toBeTruthy();
 
-    await userEvent.press(drawn.getByRole('button', { name: t('common.turnOff') }));
+    await userEvent.press(drawn.getByRole("button", { name: t("common.turnOff") }));
     await giveThePassword(drawn);
 
-    expect(disableTwoFactor).toHaveBeenCalledWith('secret');
+    expect(disableTwoFactor).toHaveBeenCalledWith("secret");
     expect(enableTwoFactor).not.toHaveBeenCalled();
   });
 
-  it('keeps it on, and says so, where the password to turn it off is wrong', async () => {
+  it("keeps it on, and says so, where the password to turn it off is wrong", async () => {
     jest.mocked(fetchSession).mockResolvedValue(aSessionUser({ twoFactorEnabled: true }));
     jest.mocked(disableTwoFactor).mockResolvedValue(false);
     const drawn = await render(<TheTwoFactor />, { wrapper: CacheScope });
 
-    await userEvent.press(await drawn.findByRole('button', { name: t('common.turnOff') }));
+    await userEvent.press(await drawn.findByRole("button", { name: t("common.turnOff") }));
     await giveThePassword(drawn);
 
-    expect(await drawn.findByText(t('common.thatIsNotYourPassword'))).toBeTruthy();
+    expect(await drawn.findByText(t("common.thatIsNotYourPassword"))).toBeTruthy();
   });
 });

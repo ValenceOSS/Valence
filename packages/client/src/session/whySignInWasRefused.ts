@@ -1,6 +1,6 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
-const REFUSED_FOR_ITS_ADDRESS = new Set(['INVALID_ORIGIN', 'MISSING_OR_NULL_ORIGIN']);
+const REFUSED_FOR_ITS_ADDRESS = new Set(["INVALID_ORIGIN", "MISSING_OR_NULL_ORIGIN"]);
 
 /**
  * Says why a sign-in was refused, from the code the server refused it with: that the address it was
@@ -12,8 +12,8 @@ const REFUSED_FOR_ITS_ADDRESS = new Set(['INVALID_ORIGIN', 'MISSING_OR_NULL_ORIG
  * @returns The reason.
  */
 const whySignInWasRefused = (code: string | null | undefined, otherwise: string): string =>
-  typeof code === 'string' && REFUSED_FOR_ITS_ADDRESS.has(code)
-    ? t('client.session.whySignInWasRefused.thisAddressIsNotTrusted')
+  typeof code === "string" && REFUSED_FOR_ITS_ADDRESS.has(code)
+    ? t("client.session.whySignInWasRefused.thisAddressIsNotTrusted")
     : otherwise;
 
 export { whySignInWasRefused };

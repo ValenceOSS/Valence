@@ -1,25 +1,25 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
-import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { TabBarMinimizeProvider } from 'expo-glass-tabs';
-import { AGlassTabs } from '@ValenceMobile/components/TheTabs/components/AGlassTabs/AGlassTabs';
-import { ATabFace } from '@ValenceMobile/components/TheTabs/components/ATabFace/ATabFace';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { hasLiquidGlass } from '@ValenceMobile/platform/hasLiquidGlass';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheTabsProps } from './TheTabs.types';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Platform, StyleSheet, View } from "react-native";
+import { SafeAreaInsetsContext, useSafeAreaInsets } from "react-native-safe-area-context";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { TabBarMinimizeProvider } from "expo-glass-tabs";
+import { AGlassTabs } from "@ValenceMobile/components/TheTabs/components/AGlassTabs/AGlassTabs";
+import { ATabFace } from "@ValenceMobile/components/TheTabs/components/ATabFace/ATabFace";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { hasLiquidGlass } from "@ValenceMobile/platform/hasLiquidGlass";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheTabsProps } from "./TheTabs.types";
 
 const A_GUESS_AT_THE_BAR = 62;
 
 const ABOVE_THE_BAR = 8;
 
 const styles = StyleSheet.create({
-  above: { left: 12, position: 'absolute', right: 12 },
-  bar: { borderTopWidth: StyleSheet.hairlineWidth, flexDirection: 'row', paddingTop: 8 },
+  above: { left: 12, position: "absolute", right: 12 },
+  bar: { borderTopWidth: StyleSheet.hairlineWidth, flexDirection: "row", paddingTop: 8 },
   beforeTheBar: { paddingHorizontal: 12 },
-  tab: { alignItems: 'center', gap: 3, paddingVertical: 2 },
+  tab: { alignItems: "center", gap: 3, paddingVertical: 2 },
   whole: { flex: 1 },
 });
 
@@ -63,7 +63,7 @@ const TheTabs = ({ tabs, value, onSelect, children, above, onBarHeight }: TheTab
     latestOnBarHeight.current?.(barHeight);
   }, [barHeight]);
 
-  if (Platform.OS === 'android' || hasLiquidGlass()) {
+  if (Platform.OS === "android" || hasLiquidGlass()) {
     return (
       <View style={[styles.whole, { backgroundColor: colours.surface }]}>
         <TabBarMinimizeProvider>
@@ -138,7 +138,7 @@ const TheTabs = ({ tabs, value, onSelect, children, above, onBarHeight }: TheTab
                   ) : (
                     <ATabFace face={tab.face} isShowing={isShowing} isCarried />
                   )}
-                  <Words size="small" tone={isShowing ? 'accent' : 'muted'}>
+                  <Words size="small" tone={isShowing ? "accent" : "muted"}>
                     {tab.label}
                   </Words>
                 </View>
@@ -151,6 +151,6 @@ const TheTabs = ({ tabs, value, onSelect, children, above, onBarHeight }: TheTab
   );
 };
 
-TheTabs.displayName = 'TheTabs';
+TheTabs.displayName = "TheTabs";
 
 export { TheTabs };

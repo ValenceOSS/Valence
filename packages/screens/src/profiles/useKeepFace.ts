@@ -1,8 +1,8 @@
-import { useCallback } from 'react';
-import { uploadProfilePhoto } from '@ValenceClient/profiles/fetchProfiles';
-import { useProfileChange } from '@ValenceClient/profiles/useProfileChange';
-import { t } from '@ValenceI18n/t';
-import type { FaceChoice } from '@ValenceScreens/components/FaceEditor/FaceEditor.types';
+import { useCallback } from "react";
+import { uploadProfilePhoto } from "@ValenceClient/profiles/fetchProfiles";
+import { useProfileChange } from "@ValenceClient/profiles/useProfileChange";
+import { t } from "@ValenceI18n/t";
+import type { FaceChoice } from "@ValenceScreens/components/FaceEditor/FaceEditor.types";
 
 /**
  * A way to keep the face somebody chose for the profile watching, photograph and all.
@@ -26,7 +26,7 @@ const useKeepFace = () => {
         colour: choice.colour,
       });
 
-      return isKept ? null : t('common.thoseChangesWereNotSaved');
+      return isKept ? null : t("common.thoseChangesWereNotSaved");
     },
     [change],
   );

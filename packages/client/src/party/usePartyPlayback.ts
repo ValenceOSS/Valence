@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
-import type { PartyPlayback } from '@ValenceClient/party/PartyPlayback';
-import type { WatchPartyState } from '@ValenceClient/party/useWatchParty';
+import { useMemo } from "react";
+import type { PartyPlayback } from "@ValenceClient/party/PartyPlayback";
+import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
 
 /**
  * What a player needs to follow the watch party it is part of, from the party this client holds —
@@ -21,7 +21,7 @@ const usePartyPlayback = (
   mediaId: string | null,
 ): PartyPlayback | null => {
   const party =
-    watchParty?.party?.kind === 'watch' && watchParty.party.mediaId === mediaId
+    watchParty?.party?.kind === "watch" && watchParty.party.mediaId === mediaId
       ? watchParty.party
       : null;
   const command = watchParty?.command ?? null;
@@ -47,7 +47,7 @@ const usePartyPlayback = (
             isHost:
               meConnectionId !== null &&
               party.members.some(
-                (member) => member.connectionId === meConnectionId && member.role === 'host',
+                (member) => member.connectionId === meConnectionId && member.role === "host",
               ),
             isHeld: party.isHeld,
             waitingFor,

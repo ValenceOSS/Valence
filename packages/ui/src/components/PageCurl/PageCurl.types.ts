@@ -1,6 +1,6 @@
-import type { MotionValue } from 'motion/react';
-import type { ReactNode } from 'react';
-import type { CurlLeaf, CurlPoint } from '@ValenceCore/functions/pageCurl.types';
+import type { MotionValue } from "motion/react";
+import type { ReactNode } from "react";
+import type { CurlLeaf, CurlPoint } from "@ValenceCore/functions/pageCurl.types";
 
 type PageCurlProps = {
   leaf: CurlLeaf;

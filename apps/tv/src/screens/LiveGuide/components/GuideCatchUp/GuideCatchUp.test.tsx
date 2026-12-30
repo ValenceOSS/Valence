@@ -1,21 +1,21 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { act, render } from '@testing-library/react-native';
-import { liveQueries } from '@ValenceClient/query/liveQueries';
-import { aLiveChannel } from '@ValenceClient/testing/aLiveChannel';
-import { GuideCatchUp } from './GuideCatchUp';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, render } from "@testing-library/react-native";
+import { liveQueries } from "@ValenceClient/query/liveQueries";
+import { aLiveChannel } from "@ValenceClient/testing/aLiveChannel";
+import { GuideCatchUp } from "./GuideCatchUp";
 
 const mockMenu: { back: (() => void) | null } = { back: null };
 
-jest.mock('@ValenceTv/navigation/useMenuToClose', () => ({
+jest.mock("@ValenceTv/navigation/useMenuToClose", () => ({
   useMenuToClose: (back: () => void) => {
     mockMenu.back = back;
   },
 }));
 
-const CHANNEL = aLiveChannel({ name: 'News 24', archiveDays: 3 });
+const CHANNEL = aLiveChannel({ name: "News 24", archiveDays: 3 });
 
-describe('GuideCatchUp', () => {
-  it('is titled by the channel, and Menu puts it away', async () => {
+describe("GuideCatchUp", () => {
+  it("is titled by the channel, and Menu puts it away", async () => {
     const cache = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } });
     const onClose = jest.fn();
 
@@ -27,7 +27,7 @@ describe('GuideCatchUp', () => {
       </QueryClientProvider>,
     );
 
-    expect(drawn.getByText('News 24 – Catch up')).toBeOnTheScreen();
+    expect(drawn.getByText("News 24 – Catch up")).toBeOnTheScreen();
 
     await act(() => {
       mockMenu.back?.();

@@ -1,11 +1,11 @@
 // oxlint-disable react/refs -- everything below runs during a gesture rather than during a render. How far apart two fingers started is read many times a second, nothing is drawn from it, and it must outlive the renders the gesture causes.
-import { useRef, useState } from 'react';
-import { PanResponder } from 'react-native';
-import { howFarApart } from '@ValenceMobile/components/Watching/howFarApart';
-import { theNextWayIn } from '@ValenceMobile/components/Watching/theNextWayIn';
-import { theWayTheyPinched } from '@ValenceMobile/components/Watching/theWayTheyPinched';
-import type { GestureResponderEvent, PanResponderInstance } from 'react-native';
-import type { HowClose } from '@ValenceMobile/components/Watching/howBigToDrawIt';
+import { useRef, useState } from "react";
+import { PanResponder } from "react-native";
+import { howFarApart } from "@ValenceMobile/components/Watching/howFarApart";
+import { theNextWayIn } from "@ValenceMobile/components/Watching/theNextWayIn";
+import { theWayTheyPinched } from "@ValenceMobile/components/Watching/theWayTheyPinched";
+import type { GestureResponderEvent, PanResponderInstance } from "react-native";
+import type { HowClose } from "@ValenceMobile/components/Watching/howBigToDrawIt";
 
 type PinchedToFill = {
   howClose: HowClose;
@@ -28,7 +28,7 @@ const isTwoFingered = (event: GestureResponderEvent): boolean =>
  * @returns How close the picture should be drawn, and the handlers to put on whatever holds it.
  */
 const usePinchToFill = (): PinchedToFill => {
-  const [howClose, setHowClose] = useState<HowClose>('fit');
+  const [howClose, setHowClose] = useState<HowClose>("fit");
   const startedApart = useRef<number | null>(null);
 
   const pinching = PanResponder.create({
@@ -47,7 +47,7 @@ const usePinchToFill = (): PinchedToFill => {
 
       const way = theWayTheyPinched(began, nowApart);
 
-      if (way === 'neither') {
+      if (way === "neither") {
         return;
       }
 

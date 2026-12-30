@@ -1,5 +1,5 @@
-import { sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
+import { sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
 
 /**
  * The default of a JSON column as the expression both MySQL and MariaDB accept, since neither

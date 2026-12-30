@@ -1,12 +1,12 @@
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { eq } from 'drizzle-orm';
-import { blocklistedRelease } from '#dialect/Schema';
-import type { RequestsDatabase } from '#dialect/RequestsDatabase';
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { eq } from "drizzle-orm";
+import { blocklistedRelease } from "#dialect/Schema";
+import type { RequestsDatabase } from "#dialect/RequestsDatabase";
 import type {
   BlockedReleaseRecord,
   BlockedReleaseStore,
-} from '@ValenceRequests/mediaRequests/BlockedReleaseRecord';
+} from "@ValenceRequests/mediaRequests/BlockedReleaseRecord";
 
 type BlockedReleaseRow = typeof blocklistedRelease.$inferSelect;
 

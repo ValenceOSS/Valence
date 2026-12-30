@@ -1,9 +1,9 @@
-import { useId } from 'react';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Label } from '@ValenceLabs/core/components/Label/Label';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { useId } from "react";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Label } from "@ValenceLabs/core/components/Label/Label";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const LabelPage = () => {
   const a = useId();
@@ -40,6 +40,6 @@ const LabelPage = () => {
     </>
   );
 };
-LabelPage.displayName = 'LabelPage';
+LabelPage.displayName = "LabelPage";
 
 export { LabelPage };

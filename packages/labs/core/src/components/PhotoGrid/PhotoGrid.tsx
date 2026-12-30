@@ -1,15 +1,15 @@
-import { X } from '@keyline-icons/react';
-import { useVirtualizer } from '@tanstack/react-virtual';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { PhotoMoment } from '@ValenceLabs/core/components/PhotoMoment/PhotoMoment';
-import { TickRail } from '@ValenceLabs/core/components/TickRail/TickRail';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { PhotoGridProps } from './PhotoGrid.types';
-import { columnsFor } from './columnsFor';
-import { monthsOf } from './monthsOf';
-import { rangeOf } from './rangeOf';
-import './photo-grid.css';
+import { X } from "@keyline-icons/react";
+import { useVirtualizer } from "@tanstack/react-virtual";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { PhotoMoment } from "@ValenceLabs/core/components/PhotoMoment/PhotoMoment";
+import { TickRail } from "@ValenceLabs/core/components/TickRail/TickRail";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { PhotoGridProps } from "./PhotoGrid.types";
+import { columnsFor } from "./columnsFor";
+import { monthsOf } from "./monthsOf";
+import { rangeOf } from "./rangeOf";
+import "./photo-grid.css";
 
 const EMPTY: ReadonlySet<string> = new Set();
 const GUESS = 460;
@@ -24,13 +24,13 @@ const PhotoGrid = ({
   onOpen,
   actions,
   tile = 120,
-  label = 'Photos',
+  label = "Photos",
   className,
 }: PhotoGridProps) => {
   const scroller = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [open, setOpen] = useState<ReadonlySet<string>>(EMPTY);
-  const [month, setMonth] = useState('');
+  const [month, setMonth] = useState("");
   const latest = useRef(selected);
   const anchor = useRef<string | null>(null);
   const painting = useRef<boolean | null>(null);
@@ -51,11 +51,11 @@ const PhotoGrid = ({
     const stop = () => {
       painting.current = null;
     };
-    addEventListener('pointerup', stop);
-    addEventListener('pointercancel', stop);
+    addEventListener("pointerup", stop);
+    addEventListener("pointercancel", stop);
     return () => {
-      removeEventListener('pointerup', stop);
-      removeEventListener('pointercancel', stop);
+      removeEventListener("pointerup", stop);
+      removeEventListener("pointercancel", stop);
     };
   }, []);
 
@@ -99,7 +99,7 @@ const PhotoGrid = ({
   const choosing = onSelectedChange !== undefined;
 
   return (
-    <div className={cn('relative flex h-[680px] min-h-0 gap-2 font-sans text-text', className)}>
+    <div className={cn("relative flex h-[680px] min-h-0 gap-2 font-sans text-text", className)}>
       <div
         ref={scroller}
         role="region"
@@ -108,7 +108,7 @@ const PhotoGrid = ({
         className="min-w-0 flex-1 overflow-y-auto overscroll-contain px-1 pt-1 pb-24 [outline:none] [scrollbar-width:thin]"
         onScroll={scrolled}
         onKeyDown={(event) => {
-          if (event.key === 'Escape' && selecting) {
+          if (event.key === "Escape" && selecting) {
             event.preventDefault();
             change(order, false);
           }
@@ -161,13 +161,13 @@ const PhotoGrid = ({
         <TickRail
           label="Months"
           sections={months}
-          current={month || (months[0]?.id ?? '')}
+          current={month || (months[0]?.id ?? "")}
           className="self-center max-sm:hidden"
           onSelect={(id) => {
             const at = groups.findIndex((g) => `${g.month} ${g.year}` === id);
             if (at === -1) return;
             setMonth(id);
-            virtualiser.scrollToIndex(at, { align: 'start' });
+            virtualiser.scrollToIndex(at, { align: "start" });
           }}
         />
       ) : null}
@@ -195,6 +195,6 @@ const PhotoGrid = ({
     </div>
   );
 };
-PhotoGrid.displayName = 'PhotoGrid';
+PhotoGrid.displayName = "PhotoGrid";
 
 export { PhotoGrid };

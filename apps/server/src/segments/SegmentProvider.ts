@@ -1,10 +1,10 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
-import type { HeldSegment } from './HeldSegment';
-import type { MediaProbe } from '@ValenceServer/transcoder/TranscoderClient';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { SegmentKind } from "@ValenceContracts/schemas/MediaSegment";
+import type { HeldSegment } from "./HeldSegment";
+import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
+import { describeFailure } from "@ValenceServer/logging/describeFailure";
 
 type SegmentCandidate = {
   mediaId: string;
@@ -56,7 +56,7 @@ const isPlausible = (
     return false;
   }
 
-  if (segment.kind === 'intro' || segment.kind === 'recap') {
+  if (segment.kind === "intro" || segment.kind === "recap") {
     return (
       length >= INTRO_BOUNDS.minSeconds &&
       length <= INTRO_BOUNDS.maxSeconds &&
@@ -64,7 +64,7 @@ const isPlausible = (
     );
   }
 
-  if (segment.kind === 'credits') {
+  if (segment.kind === "credits") {
     return (
       length >= CREDITS_BOUNDS.minSeconds &&
       length <= CREDITS_BOUNDS.maxSeconds &&
@@ -116,7 +116,7 @@ const resolveSegments = async (
         provider.name,
         error instanceof Error
           ? verbatimMessage(describeFailure(error))
-          : toMessage('server.segments.segmentProvider.detectionFailed'),
+          : toMessage("server.segments.segmentProvider.detectionFailed"),
       );
 
       continue;

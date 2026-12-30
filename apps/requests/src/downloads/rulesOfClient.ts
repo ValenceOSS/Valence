@@ -1,4 +1,4 @@
-import type { ClientGiveUpRules, GiveUpRules } from '@ValenceContracts/schemas/GiveUpRules';
+import type { ClientGiveUpRules, GiveUpRules } from "@ValenceContracts/schemas/GiveUpRules";
 
 /**
  * When a client's downloads are given up on: each rule the client sets for itself, and the default

@@ -8,8 +8,8 @@
  */
 const baseTitleOf = (title: string): string =>
   title
-    .replace(/\s*(?:\([^)]*\)|\[[^\]]*\])\s*$/u, '')
-    .replace(/\s+[-–—]\s+.*$/u, '')
+    .replace(/\s*(?:\([^)]*\)|\[[^\]]*\])\s*$/u, "")
+    .replace(/\s+[-–—]\s+.*$/u, "")
     .trim() || title.trim();
 
 export { baseTitleOf };

@@ -1,4 +1,4 @@
-const DOCS_ORIGIN = 'https://docs.getvalence.app';
+const DOCS_ORIGIN = "https://docs.getvalence.app";
 
 /**
  * Writes the sitemap search engines read: the home page, the API reference and every page of the
@@ -11,11 +11,11 @@ const sitemapOf = (pages: readonly { path: string }[]): string =>
   [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...['/', '/api', ...pages.map((page) => page.path)].map(
+    ...["/", "/api", ...pages.map((page) => page.path)].map(
       (path) => `  <url><loc>${DOCS_ORIGIN}${path}</loc></url>`,
     ),
-    '</urlset>',
-    '',
-  ].join('\n');
+    "</urlset>",
+    "",
+  ].join("\n");
 
 export { sitemapOf };

@@ -1,22 +1,22 @@
-import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
-import { DeviceLabel } from '@ValenceScreens/components/DeviceLabel/DeviceLabel';
-import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
-import { t } from '@ValenceI18n/t';
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
-import type { RecentViewing } from '@ValenceContracts/schemas/RecentViewing';
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { AccountFace } from "@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace";
+import { DeviceLabel } from "@ValenceScreens/components/DeviceLabel/DeviceLabel";
+import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
+import { t } from "@ValenceI18n/t";
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
+import type { RecentViewing } from "@ValenceContracts/schemas/RecentViewing";
 
-const EVERYONE = 'everyone';
+const EVERYONE = "everyone";
 
 const dayOf = (at: string): string => {
   const then = new Date(at);
@@ -27,29 +27,29 @@ const dayOf = (at: string): string => {
   );
 
   if (days === 0) {
-    return t('common.today');
+    return t("common.today");
   }
 
   if (days === 1) {
-    return t('client.history.describeWhen.yesterday');
+    return t("client.history.describeWhen.yesterday");
   }
 
   if (days < 7) {
-    return then.toLocaleDateString(undefined, { weekday: 'long' });
+    return then.toLocaleDateString(undefined, { weekday: "long" });
   }
 
   return then.toLocaleDateString(undefined, {
-    day: 'numeric',
-    month: 'long',
-    ...(then.getFullYear() === today.getFullYear() ? {} : { year: 'numeric' }),
+    day: "numeric",
+    month: "long",
+    ...(then.getFullYear() === today.getFullYear() ? {} : { year: "numeric" }),
   });
 };
 
 const kindOfLabel = (label: string): ClientKind | undefined =>
   /\b(TV|Fire TV|Apple TV|Android TV|Shield)\b/i.test(label)
-    ? 'tv'
+    ? "tv"
     : /\b(iPhone|iPad|Android|Pixel|Galaxy)\b/i.test(label)
-      ? 'phone'
+      ? "phone"
       : undefined;
 
 /**
@@ -60,7 +60,7 @@ const kindOfLabel = (label: string): ClientKind | undefined =>
  * Says the day and time something was last watched.
  */
 const whenOf = (at: string): string =>
-  `${dayOf(at)}, ${new Date(at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}`;
+  `${dayOf(at)}, ${new Date(at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`;
 
 const WatchHistoryCard = () => {
   const asked = useQuery(adminQueries.watchHistory());
@@ -71,7 +71,7 @@ const WatchHistoryCard = () => {
     ...new Map(
       viewings.map((viewing) => [
         viewing.profileId,
-        viewing.profileName ?? t('screens.admin.nameOfSession.unknownViewer'),
+        viewing.profileName ?? t("screens.admin.nameOfSession.unknownViewer"),
       ]),
     ),
   ];
@@ -83,23 +83,23 @@ const WatchHistoryCard = () => {
 
     return [
       {
-        id: 'title',
-        header: t('common.title'),
-        accessorFn: (viewing) => viewing.seriesTitle ?? viewing.title ?? '',
+        id: "title",
+        header: t("common.title"),
+        accessorFn: (viewing) => viewing.seriesTitle ?? viewing.title ?? "",
         cell: ({ row }) => {
           const viewing = row.original;
 
           return (
             <span className="flex min-w-0 items-center gap-3">
               <img
-                src={artworkUrl(viewing.mediaItemId, 'poster', { isOfTitle: true, size: 'small' })}
+                src={artworkUrl(viewing.mediaItemId, "poster", { isOfTitle: true, size: "small" })}
                 alt=""
                 loading="lazy"
                 className="aspect-[2/3] w-7 shrink-0 rounded bg-wash object-cover"
               />
               <span className="flex min-w-0 max-w-[24rem] flex-col">
                 <span className="truncate font-medium text-text">
-                  {viewing.seriesTitle ?? viewing.title ?? '—'}
+                  {viewing.seriesTitle ?? viewing.title ?? "—"}
                 </span>
                 {viewing.seriesTitle === null || viewing.title === null ? null : (
                   <span className="truncate text-xs text-muted">{viewing.title}</span>
@@ -110,11 +110,11 @@ const WatchHistoryCard = () => {
         },
       },
       {
-        id: 'person',
-        header: t('common.person'),
-        accessorFn: (viewing) => viewing.profileName ?? '',
+        id: "person",
+        header: t("common.person"),
+        accessorFn: (viewing) => viewing.profileName ?? "",
         cell: ({ row }) => {
-          const account = accounts.get(row.original.accountId ?? '');
+          const account = accounts.get(row.original.accountId ?? "");
 
           return (
             <span className="flex min-w-0 items-center gap-2">
@@ -124,17 +124,17 @@ const WatchHistoryCard = () => {
                 </span>
               )}
               <span className="truncate text-text">
-                {row.original.profileName ?? t('screens.admin.nameOfSession.unknownViewer')}
+                {row.original.profileName ?? t("screens.admin.nameOfSession.unknownViewer")}
               </span>
             </span>
           );
         },
       },
       {
-        id: 'device',
+        id: "device",
         meta: { hidesOnPhones: true },
-        header: t('common.device'),
-        accessorFn: (viewing) => viewing.deviceLabel ?? '',
+        header: t("common.device"),
+        accessorFn: (viewing) => viewing.deviceLabel ?? "",
         cell: ({ row }) => {
           const label = row.original.deviceLabel;
           const kind = label === null ? undefined : kindOfLabel(label);
@@ -144,7 +144,7 @@ const WatchHistoryCard = () => {
           ) : (
             <span className="block max-w-[16rem] truncate text-muted">
               <DeviceLabel
-                device={label.replace(/^Valence on /, '')}
+                device={label.replace(/^Valence on /, "")}
                 {...(kind === undefined ? {} : { clientKind: kind })}
               />
             </span>
@@ -152,28 +152,28 @@ const WatchHistoryCard = () => {
         },
       },
       {
-        id: 'watched',
-        header: t('screens.adminArea.watchHistoryCard.watchedFor'),
+        id: "watched",
+        header: t("screens.adminArea.watchHistoryCard.watchedFor"),
         accessorFn: (viewing) => viewing.secondsWatched,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-muted">
             {row.original.secondsWatched < 60
-              ? t('screens.adminArea.watchHistoryCard.underAMinute')
+              ? t("screens.adminArea.watchHistoryCard.underAMinute")
               : hoursInWords(row.original.secondsWatched / 3600)}
-            {row.original.isFinished ? ` · ${t('common.finished')}` : ''}
+            {row.original.isFinished ? ` · ${t("common.finished")}` : ""}
           </span>
         ),
       },
       {
-        id: 'when',
-        header: t('screens.observabilityPage.jobHistory.when'),
+        id: "when",
+        header: t("screens.observabilityPage.jobHistory.when"),
         accessorFn: (viewing) => viewing.lastWatchedAt,
         cell: ({ row }) => (
           <span
             className="whitespace-nowrap tabular-nums text-muted"
             title={new Date(row.original.lastWatchedAt).toLocaleString(undefined, {
-              dateStyle: 'medium',
-              timeStyle: 'short',
+              dateStyle: "medium",
+              timeStyle: "short",
             })}
           >
             {whenOf(row.original.lastWatchedAt)}
@@ -185,14 +185,14 @@ const WatchHistoryCard = () => {
 
   return (
     <Card
-      title={t('common.watchHistory')}
+      title={t("common.watchHistory")}
       padding="none"
       actions={
         viewers.length < 2 ? undefined : (
           <div className="w-40">
             <Select
               size="sm"
-              aria-label={t('common.person')}
+              aria-label={t("common.person")}
               value={viewer}
               onValueChange={(id) => {
                 if (id !== null) {
@@ -200,7 +200,7 @@ const WatchHistoryCard = () => {
                 }
               }}
             >
-              <SelectItem value={EVERYONE}>{t('common.everyone')}</SelectItem>
+              <SelectItem value={EVERYONE}>{t("common.everyone")}</SelectItem>
               {viewers.map(([id, name]) => (
                 <SelectItem key={id} value={id}>
                   {name}
@@ -214,21 +214,21 @@ const WatchHistoryCard = () => {
       {asked.isLoadingError ? (
         <ErrorState
           size="compact"
-          title={t('common.whatItHasDoneCouldNotBeRead')}
-          tryAgainLabel={t('common.tryAgain')}
+          title={t("common.whatItHasDoneCouldNotBeRead")}
+          tryAgainLabel={t("common.tryAgain")}
           tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
           }}
         />
       ) : asked.isPending ? (
-        <Spinner center="area" size="sm" label={t('common.loading')} />
+        <Spinner center="area" size="sm" label={t("common.loading")} />
       ) : (
         <DataTable
-          label={t('common.watchHistory')}
+          label={t("common.watchHistory")}
           columns={
             viewers.length < 2 && viewer === EVERYONE
-              ? columns.filter((column) => column.id !== 'person')
+              ? columns.filter((column) => column.id !== "person")
               : columns
           }
           rows={picked}
@@ -236,13 +236,13 @@ const WatchHistoryCard = () => {
           height="fill"
           pageSize={10}
           look="flush"
-          empty={t('screens.adminArea.watchHistoryCard.nothingWatchedYet')}
+          empty={t("screens.adminArea.watchHistoryCard.nothingWatchedYet")}
         />
       )}
     </Card>
   );
 };
 
-WatchHistoryCard.displayName = 'WatchHistoryCard';
+WatchHistoryCard.displayName = "WatchHistoryCard";
 
 export { WatchHistoryCard };

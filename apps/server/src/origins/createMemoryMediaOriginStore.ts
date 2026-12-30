@@ -1,4 +1,4 @@
-import type { MediaOriginStore, RecordedOrigin } from '@ValenceServer/origins/MediaOriginStore';
+import type { MediaOriginStore, RecordedOrigin } from "@ValenceServer/origins/MediaOriginStore";
 
 /**
  * Keeps where library files came from in memory, for tests and a server run without a database.

@@ -1,9 +1,9 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
-import type { SourceTrouble } from '@ValenceServer/sources/SourceTrouble';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { describeFailure } from "@ValenceServer/logging/describeFailure";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
+import type { SourceTrouble } from "@ValenceServer/sources/SourceTrouble";
 
 /**
  * Asks each metadata provider in turn and takes the first real answer, telling whoever is listening
@@ -27,12 +27,12 @@ const firstAnswerOf = async <Provider extends { name: string }, Found>(
       try {
         return (await ask(provider)) ?? null;
       } catch (error) {
-        troubleWatch.report({ source: provider.name, reason: 'faulty' });
+        troubleWatch.report({ source: provider.name, reason: "faulty" });
         onProblem?.(
           provider.name,
           error instanceof Error
             ? verbatimMessage(describeFailure(error))
-            : toMessage('server.library.metadataProvider.providerFailed'),
+            : toMessage("server.library.metadataProvider.providerFailed"),
         );
 
         return null;

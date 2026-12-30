@@ -6,7 +6,7 @@
  * @returns Below nought where the first comes before the other, above where after, nought where equal.
  */
 const compareVersions = (one: string, other: string): number => {
-  const parts = (version: string) => version.split('.').map(Number);
+  const parts = (version: string) => version.split(".").map(Number);
   const left = parts(one);
   const right = parts(other);
 

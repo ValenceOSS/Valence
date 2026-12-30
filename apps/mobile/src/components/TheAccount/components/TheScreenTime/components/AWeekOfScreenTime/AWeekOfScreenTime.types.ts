@@ -1,4 +1,4 @@
-import type { ScreenTimeDay } from '@ValenceContracts/schemas/ScreenTime';
+import type { ScreenTimeDay } from "@ValenceContracts/schemas/ScreenTime";
 
 type AWeekOfScreenTimeProps = {
   days: readonly ScreenTimeDay[];

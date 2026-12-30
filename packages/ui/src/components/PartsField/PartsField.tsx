@@ -1,12 +1,12 @@
-import { useRef } from 'react';
-import type { KeyboardEvent, MouseEvent } from 'react';
-import { cn } from '@ValenceUI/cn';
-import { TextField } from '@ValenceUI/TextField';
-import { FIELD_SURFACE } from '@ValenceUI/tokens/FIELD_SURFACE';
-import type { PartsFieldProps } from './PartsField.types';
+import { useRef } from "react";
+import type { KeyboardEvent, MouseEvent } from "react";
+import { cn } from "@ValenceUI/cn";
+import { TextField } from "@ValenceUI/TextField";
+import { FIELD_SURFACE } from "@ValenceUI/tokens/FIELD_SURFACE";
+import type { PartsFieldProps } from "./PartsField.types";
 
 const NUMBER =
-  'shrink-0 [&_input]:h-6 [&_input]:w-auto [&_input]:min-w-[1ch] [&_input]:px-0 [&_input]:field-sizing-content [&_input]:tabular-nums';
+  "shrink-0 [&_input]:h-6 [&_input]:w-auto [&_input]:min-w-[1ch] [&_input]:px-0 [&_input]:field-sizing-content [&_input]:tabular-nums";
 
 /**
  * One field made of small numbers typed in place, each followed by a word such as h, min or a colon,
@@ -45,7 +45,7 @@ const PartsField = ({
   };
 
   const keepOnEnter = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+    if (event.key === "Enter" && !event.nativeEvent.isComposing) {
       onCommit();
     }
   };
@@ -56,9 +56,9 @@ const PartsField = ({
       aria-label={label}
       className={cn(
         FIELD_SURFACE,
-        'flex h-8 items-center pe-[3px] text-[0.8125rem] text-text-muted',
-        'hover:border-[var(--surface-divider)] focus-within:focus-ring',
-        isInvalid ? 'border-destructive' : '',
+        "flex h-8 items-center pe-[3px] text-[0.8125rem] text-text-muted",
+        "hover:border-[var(--surface-divider)] focus-within:focus-ring",
+        isInvalid ? "border-destructive" : "",
         className,
       )}
     >
@@ -66,9 +66,9 @@ const PartsField = ({
         <div
           key={part.label}
           className={cn(
-            'flex h-full cursor-text items-center gap-1 pe-2',
-            at === 0 ? 'ps-3' : '',
-            part.isFilling === true ? 'min-w-0 flex-1' : '',
+            "flex h-full cursor-text items-center gap-1 pe-2",
+            at === 0 ? "ps-3" : "",
+            part.isFilling === true ? "min-w-0 flex-1" : "",
           )}
           onMouseDown={pointTo(at)}
         >
@@ -96,6 +96,6 @@ const PartsField = ({
   );
 };
 
-PartsField.displayName = 'PartsField';
+PartsField.displayName = "PartsField";
 
 export { PartsField };

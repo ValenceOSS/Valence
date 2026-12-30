@@ -1,7 +1,7 @@
-import { AppearanceSchema } from '@ValenceContracts/schemas/Roundness';
-import type { Appearance } from '@ValenceContracts/schemas/Roundness';
-import { APPEARANCE_KEPT_AS } from '@ValenceClient/appearance/APPEARANCE_KEPT_AS';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { AppearanceSchema } from "@ValenceContracts/schemas/Roundness";
+import type { Appearance } from "@ValenceContracts/schemas/Roundness";
+import { APPEARANCE_KEPT_AS } from "@ValenceClient/appearance/APPEARANCE_KEPT_AS";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
 /**
  * How this Valence looked the last time this device asked, so its own name and logo can be shown

@@ -1,5 +1,5 @@
-import { GONE_FROM_THE_LIBRARY } from '@ValenceContracts/constants/GONE_FROM_THE_LIBRARY';
-import type { MediaRequest, RequestItem } from '@ValenceContracts/schemas/MediaRequest';
+import { GONE_FROM_THE_LIBRARY } from "@ValenceContracts/constants/GONE_FROM_THE_LIBRARY";
+import type { MediaRequest, RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Whether a request, or one thing it waits for, is marked failed only because what it had in the
@@ -12,7 +12,7 @@ import type { MediaRequest, RequestItem } from '@ValenceContracts/schemas/MediaR
 const isGoneFromTheLibrary = ({
   state,
   problem,
-}: Pick<MediaRequest | RequestItem, 'state' | 'problem'>): boolean =>
-  state === 'failed' && problem?.code === GONE_FROM_THE_LIBRARY.code;
+}: Pick<MediaRequest | RequestItem, "state" | "problem">): boolean =>
+  state === "failed" && problem?.code === GONE_FROM_THE_LIBRARY.code;
 
 export { isGoneFromTheLibrary };

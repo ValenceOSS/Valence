@@ -1,4 +1,4 @@
-import type { ProfileTheme } from '@ValenceContracts/schemas/ProfileLook';
+import type { ProfileTheme } from "@ValenceContracts/schemas/ProfileLook";
 
 type AccountGlowProps = {
   colour: string | null;

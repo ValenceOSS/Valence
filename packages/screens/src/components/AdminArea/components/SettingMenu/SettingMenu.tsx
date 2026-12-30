@@ -1,6 +1,6 @@
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import type { SettingMenuProps } from './SettingMenu.types';
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import type { SettingMenuProps } from "./SettingMenu.types";
 
 /**
  * The menu a setting row answers with: the chosen option in a field that opens the rest, at the
@@ -33,6 +33,6 @@ const SettingMenu = ({ label, value, options, onSelect, fallback }: SettingMenuP
   </Select>
 );
 
-SettingMenu.displayName = 'SettingMenu';
+SettingMenu.displayName = "SettingMenu";
 
 export { SettingMenu };

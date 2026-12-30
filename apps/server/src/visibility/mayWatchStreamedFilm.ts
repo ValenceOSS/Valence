@@ -1,8 +1,8 @@
-import { and, eq, lt } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { ageCeiling, libraryBlock, profileAgeCeiling, profileLibraryBlock } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { and, eq, lt } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { ageCeiling, libraryBlock, profileAgeCeiling, profileLibraryBlock } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**
  * Whether a ceiling's row refuses a film of this age: one above it, or one with no certificate
@@ -37,7 +37,7 @@ const mayWatchStreamedFilm = async (
   viewer: Viewer,
   age: number | null,
 ): Promise<boolean> => {
-  if (viewer.kind !== 'account') {
+  if (viewer.kind !== "account") {
     return false;
   }
 

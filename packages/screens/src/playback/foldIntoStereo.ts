@@ -1,4 +1,4 @@
-import type { StereoWeight } from '@ValenceScreens/playback/stereoWeightsFor';
+import type { StereoWeight } from "@ValenceScreens/playback/stereoWeightsFor";
 
 /**
  * Folds one block of a track's channels into the left and right speaker by each channel's weights.

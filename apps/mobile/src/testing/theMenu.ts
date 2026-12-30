@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react-native';
+import { screen } from "@testing-library/react-native";
 
 /**
  * The system pop-up menu drawn for a choice, found by what is being chosen, and a failure that says
@@ -9,7 +9,7 @@ import { screen } from '@testing-library/react-native';
  */
 const theMenu = (label: string): NonNullable<typeof screen.root> => {
   const [menu] = screen.container.queryAll(
-    (one) => one.props.label === label && 'selection' in one.props,
+    (one) => one.props.label === label && "selection" in one.props,
   );
 
   if (menu === undefined) {

@@ -1,6 +1,6 @@
-import { cn } from '@ValenceUI/cn';
-import { Logo } from '@ValenceUI/Logo';
-import type { LockupProps } from './Lockup.types';
+import { cn } from "@ValenceUI/cn";
+import { Logo } from "@ValenceUI/Logo";
+import type { LockupProps } from "./Lockup.types";
 
 /**
  * The mark and the name set together by the brand's one rule: the mark stands on the baseline and
@@ -15,13 +15,13 @@ import type { LockupProps } from './Lockup.types';
 const Lockup = ({ markColour, wordColour, isStacked = false, className }: LockupProps) => (
   <span
     className={cn(
-      'inline-flex font-wordmark font-[800] leading-none tracking-[-0.045em]',
-      isStacked ? 'flex-col items-center gap-[0.35em]' : 'items-baseline gap-[0.25em]',
+      "inline-flex font-wordmark font-[800] leading-none tracking-[-0.045em]",
+      isStacked ? "flex-col items-center gap-[0.35em]" : "items-baseline gap-[0.25em]",
       className,
     )}
   >
     <span style={{ color: markColour }} className="inline-flex">
-      <Logo isCurrentColour className={isStacked ? 'h-[1.6cap]' : 'h-[1cap]'} />
+      <Logo isCurrentColour className={isStacked ? "h-[1.6cap]" : "h-[1cap]"} />
     </span>
     <span style={{ color: wordColour }} className="pe-[0.06em]">
       Valence
@@ -29,6 +29,6 @@ const Lockup = ({ markColour, wordColour, isStacked = false, className }: Lockup
   </span>
 );
 
-Lockup.displayName = 'Lockup';
+Lockup.displayName = "Lockup";
 
 export { Lockup };

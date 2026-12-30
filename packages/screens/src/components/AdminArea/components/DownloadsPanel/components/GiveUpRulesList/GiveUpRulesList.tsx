@@ -1,19 +1,19 @@
-import { useQuery } from '@tanstack/react-query';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { changeGiveUpRules } from '@ValenceClient/requests/fetchGiveUpRules';
-import { useSavesInTurn } from '@ValenceScreens/admin/useSavesInTurn';
-import { metadataWaitChoices } from './metadataWaitChoices';
-import { slowWaitChoices } from './slowWaitChoices';
-import { stalledWaitChoices } from './stalledWaitChoices';
-import { WaitRow } from './components/WaitRow/WaitRow';
-import { GIVE_UP_MOST } from '@ValenceContracts/schemas/GiveUpRules';
-import type { GiveUpRules } from '@ValenceContracts/schemas/GiveUpRules';
-import { t } from '@ValenceI18n/t';
+import { useQuery } from "@tanstack/react-query";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { changeGiveUpRules } from "@ValenceClient/requests/fetchGiveUpRules";
+import { useSavesInTurn } from "@ValenceScreens/admin/useSavesInTurn";
+import { metadataWaitChoices } from "./metadataWaitChoices";
+import { slowWaitChoices } from "./slowWaitChoices";
+import { stalledWaitChoices } from "./stalledWaitChoices";
+import { WaitRow } from "./components/WaitRow/WaitRow";
+import { GIVE_UP_MOST } from "@ValenceContracts/schemas/GiveUpRules";
+import type { GiveUpRules } from "@ValenceContracts/schemas/GiveUpRules";
+import { t } from "@ValenceI18n/t";
 
 /**
  * When Valence gives up on a download: how long each kind of trouble is waited out before the
@@ -29,9 +29,9 @@ const GiveUpRulesList = () => {
   if (rules.isError) {
     return (
       <ErrorState
-        tryAgainLabel={t('common.tryAgain')}
+        tryAgainLabel={t("common.tryAgain")}
         size="compact"
-        title={t('screens.downloadsPanel.giveUpRulesList.whenDownloadsAreGivenUpOnCouldNotBeRead')}
+        title={t("screens.downloadsPanel.giveUpRulesList.whenDownloadsAreGivenUpOnCouldNotBeRead")}
         tryingAgain={rules.isFetching}
         onTryAgain={() => {
           void rules.refetch();
@@ -44,7 +44,7 @@ const GiveUpRulesList = () => {
     return (
       <Spinner
         center="area"
-        label={t('screens.downloadsPanel.giveUpRulesList.readingWhenDownloadsAreGivenUp')}
+        label={t("screens.downloadsPanel.giveUpRulesList.readingWhenDownloadsAreGivenUp")}
         size="sm"
       />
     );
@@ -59,58 +59,58 @@ const GiveUpRulesList = () => {
   return (
     <div className="flex flex-col gap-2 px-5 pb-2 pt-4">
       <p className="text-sm text-muted">
-        {t('screens.downloadsPanel.giveUpRulesList.everyClientFollowsTheseRules')}
+        {t("screens.downloadsPanel.giveUpRulesList.everyClientFollowsTheseRules")}
       </p>
 
       <List>
         <WaitRow
-          title={t('screens.downloadsPanel.giveUpRulesList.missingMetadata')}
-          description={t('screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat')}
+          title={t("screens.downloadsPanel.giveUpRulesList.missingMetadata")}
+          description={t("screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat")}
           choices={metadataWaitChoices}
           value={kept.metadataMinutes}
           most={GIVE_UP_MOST.metadataMinutes}
           onChange={(metadataMinutes) => {
             change(
               { metadataMinutes },
-              t('screens.downloadsPanel.giveUpRulesList.missingMetadata'),
+              t("screens.downloadsPanel.giveUpRulesList.missingMetadata"),
             );
           }}
         />
 
         <WaitRow
-          title={t('common.stalled')}
-          description={t('screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending')}
+          title={t("common.stalled")}
+          description={t("screens.downloadsPanel.giveUpRulesList.itStartedButNobodyIsSending")}
           choices={stalledWaitChoices}
           value={kept.stalledMinutes}
           most={GIVE_UP_MOST.stalledMinutes}
           onChange={(stalledMinutes) => {
-            change({ stalledMinutes }, t('common.stalled'));
+            change({ stalledMinutes }, t("common.stalled"));
           }}
         />
 
         <WaitRow
-          title={t('screens.downloadsPanel.giveUpRulesList.tooSlow')}
-          description={t('screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged')}
+          title={t("screens.downloadsPanel.giveUpRulesList.tooSlow")}
+          description={t("screens.downloadsPanel.giveUpRulesList.atTheRateItHasAveraged")}
           choices={slowWaitChoices}
           value={kept.slowMinutes}
           most={GIVE_UP_MOST.slowMinutes}
           onChange={(slowMinutes) => {
-            change({ slowMinutes }, t('screens.downloadsPanel.giveUpRulesList.tooSlow'));
+            change({ slowMinutes }, t("screens.downloadsPanel.giveUpRulesList.tooSlow"));
           }}
         />
 
         <ListRow
-          title={t('screens.downloadsPanel.giveUpRulesList.nothingToImport')}
-          description={t('screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes')}
+          title={t("screens.downloadsPanel.giveUpRulesList.nothingToImport")}
+          description={t("screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes")}
         >
           <Switch
-            label={t('screens.downloadsPanel.giveUpRulesList.removeTorrentsWithNothingToImport')}
+            label={t("screens.downloadsPanel.giveUpRulesList.removeTorrentsWithNothingToImport")}
             hideLabel
             checked={kept.refusesUnknownFiles}
             onCheckedChange={() => {
               change(
                 { refusesUnknownFiles: !kept.refusesUnknownFiles },
-                t('screens.downloadsPanel.giveUpRulesList.nothingToImport'),
+                t("screens.downloadsPanel.giveUpRulesList.nothingToImport"),
               );
             }}
           />
@@ -120,6 +120,6 @@ const GiveUpRulesList = () => {
   );
 };
 
-GiveUpRulesList.displayName = 'GiveUpRulesList';
+GiveUpRulesList.displayName = "GiveUpRulesList";
 
 export { GiveUpRulesList };

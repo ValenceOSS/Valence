@@ -1,11 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { collectionQueries } from '@ValenceClient/query/collectionQueries';
-import { collectionsHolding } from '@ValenceClient/collections/collectionsHolding';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { CollectionTile } from '@ValenceScreens/components/CollectionTile/CollectionTile';
-import type { CollectionShelfProps } from './CollectionShelf.types';
-import { t } from '@ValenceI18n/t';
+import { useQuery } from "@tanstack/react-query";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { collectionQueries } from "@ValenceClient/query/collectionQueries";
+import { collectionsHolding } from "@ValenceClient/collections/collectionsHolding";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { CollectionTile } from "@ValenceScreens/components/CollectionTile/CollectionTile";
+import type { CollectionShelfProps } from "./CollectionShelf.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A row of the collections of films, or of programmes — the sagas, box sets and bodies of work that
@@ -21,14 +21,14 @@ import { t } from '@ValenceI18n/t';
  */
 const CollectionShelf = ({ holds, onOpen, className }: CollectionShelfProps) => {
   const { may } = useWhatIMayDo();
-  const asked = useQuery(collectionQueries.all(may('library.edit')));
+  const asked = useQuery(collectionQueries.all(may("library.edit")));
   const collections = collectionsHolding(asked.data ?? [], holds);
 
   if (collections.length === 0) {
     return null;
   }
 
-  const title = t('common.collections');
+  const title = t("common.collections");
 
   return (
     <Rail
@@ -36,9 +36,9 @@ const CollectionShelf = ({ holds, onOpen, className }: CollectionShelfProps) => 
       count={collections.length}
       cards="poster"
       turnLabels={{
-        group: t('ui.rail.turnTitle', { title }),
-        back: t('ui.rail.backAPageOfTitle', { title }),
-        forward: t('ui.rail.forwardAPageOfTitle', { title }),
+        group: t("ui.rail.turnTitle", { title }),
+        back: t("ui.rail.backAPageOfTitle", { title }),
+        forward: t("ui.rail.forwardAPageOfTitle", { title }),
       }}
       {...(className === undefined ? {} : { className })}
     >
@@ -55,6 +55,6 @@ const CollectionShelf = ({ holds, onOpen, className }: CollectionShelfProps) => 
   );
 };
 
-CollectionShelf.displayName = 'CollectionShelf';
+CollectionShelf.displayName = "CollectionShelf";
 
 export { CollectionShelf };

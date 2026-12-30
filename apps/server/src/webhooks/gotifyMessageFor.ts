@@ -1,6 +1,6 @@
-import { markdownMarkup } from './markdownMarkup';
-import { noticeBodyOf } from './noticeBodyOf';
-import type { WebhookNotice } from './webhookNoticeFor';
+import { markdownMarkup } from "./markdownMarkup";
+import { noticeBodyOf } from "./noticeBodyOf";
+import type { WebhookNotice } from "./webhookNoticeFor";
 
 const URGENT_PRIORITY = 8;
 
@@ -11,8 +11,8 @@ type GotifyMessage = {
   message: string;
   priority: number;
   extras: {
-    'client::display': { contentType: 'text/markdown' };
-    'client::notification'?: { bigImageUrl: string };
+    "client::display": { contentType: "text/markdown" };
+    "client::notification"?: { bigImageUrl: string };
   };
 };
 
@@ -28,19 +28,19 @@ type GotifyMessage = {
 const gotifyMessageFor = (notice: WebhookNotice): GotifyMessage => {
   const written = noticeBodyOf(notice, markdownMarkup);
   const body =
-    notice.posterUrl === null || written === ''
+    notice.posterUrl === null || written === ""
       ? written
-      : `${written}\n\n![](${notice.posterUrl.replaceAll('(', '%28').replaceAll(')', '%29').replaceAll(' ', '%20')})`;
+      : `${written}\n\n![](${notice.posterUrl.replaceAll("(", "%28").replaceAll(")", "%29").replaceAll(" ", "%20")})`;
 
   return {
-    ...(body === '' ? {} : { title: notice.title }),
-    message: body === '' ? markdownMarkup.escape(notice.title) : body,
+    ...(body === "" ? {} : { title: notice.title }),
+    message: body === "" ? markdownMarkup.escape(notice.title) : body,
     priority: notice.isUrgent ? URGENT_PRIORITY : ORDINARY_PRIORITY,
     extras: {
-      'client::display': { contentType: 'text/markdown' },
+      "client::display": { contentType: "text/markdown" },
       ...(notice.posterUrl === null
         ? {}
-        : { 'client::notification': { bigImageUrl: notice.posterUrl } }),
+        : { "client::notification": { bigImageUrl: notice.posterUrl } }),
     },
   };
 };

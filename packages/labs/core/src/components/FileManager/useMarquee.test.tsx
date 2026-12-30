@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { useMarquee } from './useMarquee';
+import { useRef, useState } from "react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { useMarquee } from "./useMarquee";
 
 const rectAt = (top: number) => ({
   left: 0,
@@ -33,7 +33,7 @@ const Harness = ({ start = [] }: { start?: string[] }) => {
       onPointerMove={marquee.onPointerMove}
       onPointerUp={marquee.onPointerUp}
     >
-      {['a', 'b', 'c'].map((id, index) => (
+      {["a", "b", "c"].map((id, index) => (
         <span
           key={id}
           data-entry={id}
@@ -42,43 +42,43 @@ const Harness = ({ start = [] }: { start?: string[] }) => {
           }}
         />
       ))}
-      <output>{selected.join(',')}</output>
+      <output>{selected.join(",")}</output>
       {marquee.box === null ? null : <i data-testid="box" />}
     </div>
   );
 };
 
-describe('useMarquee', () => {
-  it('selects what a dragged box touches', () => {
+describe("useMarquee", () => {
+  it("selects what a dragged box touches", () => {
     render(<Harness />);
-    const body = screen.getByTestId('body');
-    fireEvent.pointerDown(body, { button: 0, clientX: 50, clientY: 5, pointerType: 'mouse' });
+    const body = screen.getByTestId("body");
+    fireEvent.pointerDown(body, { button: 0, clientX: 50, clientY: 5, pointerType: "mouse" });
     fireEvent.pointerMove(body, { clientX: 60, clientY: 40 });
-    expect(screen.getByTestId('box')).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('a,b');
+    expect(screen.getByTestId("box")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("a,b");
     fireEvent.pointerUp(body);
-    expect(screen.queryByTestId('box')).toBeNull();
-    expect(screen.getByRole('status')).toHaveTextContent('a,b');
+    expect(screen.queryByTestId("box")).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent("a,b");
   });
 
-  it('adds to the selection with Shift held, and a press without a drag clears it', () => {
-    render(<Harness start={['c']} />);
-    const body = screen.getByTestId('body');
+  it("adds to the selection with Shift held, and a press without a drag clears it", () => {
+    render(<Harness start={["c"]} />);
+    const body = screen.getByTestId("body");
     fireEvent.pointerDown(body, { button: 0, clientX: 50, clientY: 1, shiftKey: true });
     fireEvent.pointerMove(body, { clientX: 60, clientY: 10 });
     fireEvent.pointerUp(body);
-    expect(screen.getByRole('status')).toHaveTextContent('c,a');
+    expect(screen.getByRole("status")).toHaveTextContent("c,a");
     fireEvent.pointerDown(body, { button: 0, clientX: 50, clientY: 1 });
     fireEvent.pointerUp(body);
-    expect(screen.getByRole('status')).toHaveTextContent('');
+    expect(screen.getByRole("status")).toHaveTextContent("");
   });
 
-  it('leaves a press on an entry alone', () => {
-    render(<Harness start={['b']} />);
+  it("leaves a press on an entry alone", () => {
+    render(<Harness start={["b"]} />);
     const entry = document.querySelector('[data-entry="a"]');
-    if (entry === null) throw new Error('missing entry');
+    if (entry === null) throw new Error("missing entry");
     fireEvent.pointerDown(entry, { button: 0, clientX: 50, clientY: 1 });
     fireEvent.pointerUp(entry);
-    expect(screen.getByRole('status')).toHaveTextContent('b');
+    expect(screen.getByRole("status")).toHaveTextContent("b");
   });
 });

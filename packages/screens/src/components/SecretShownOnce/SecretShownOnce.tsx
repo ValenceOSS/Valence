@@ -1,8 +1,8 @@
-import { Copy as CopyIcon, TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { t } from '@ValenceI18n/t';
-import type { SecretShownOnceProps } from './SecretShownOnce.types';
+import { Copy as CopyIcon, TriangleAlert as TriangleAlertIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { t } from "@ValenceI18n/t";
+import type { SecretShownOnceProps } from "./SecretShownOnce.types";
 
 /**
  * A secret the server shows only once, such as a new key or app password, with a warning to copy it
@@ -37,18 +37,18 @@ const SecretShownOnce = ({ warning, details, copied, onCopy }: SecretShownOncePr
           tooltip={false}
           {...(detail.name === null
             ? {}
-            : { 'aria-label': t('screens.appPasswordsPanel.copyName', { name: detail.name }) })}
+            : { "aria-label": t("screens.appPasswordsPanel.copyName", { name: detail.name }) })}
           onClick={() => {
             onCopy(detail.id, detail.value);
           }}
         >
-          {copied === detail.id ? t('common.copied') : t('common.copy')}
+          {copied === detail.id ? t("common.copied") : t("common.copy")}
         </Button>
       </span>
     ))}
   </div>
 );
 
-SecretShownOnce.displayName = 'SecretShownOnce';
+SecretShownOnce.displayName = "SecretShownOnce";
 
 export { SecretShownOnce };

@@ -13,14 +13,14 @@ The types are `ValenceHost` in `@ValenceSDK/host/ValenceHost` and `PluginDefinit
 ## definePlugin
 
 ```ts
-import { definePlugin } from '@ValenceSDK/host/definePlugin';
+import { definePlugin } from "@ValenceSDK/host/definePlugin";
 
 definePlugin({
   pages: { tracking: { render, act } },
-  panels: { 'on-title': { render } },
+  panels: { "on-title": { render } },
   schedules: { sync: async ({ valence }) => {} },
   events: async (event, { valence }) => {},
-  webhooks: { 'on-scrobble': async ({ valence }, request) => {} },
+  webhooks: { "on-scrobble": async ({ valence }, request) => {} },
   onUpgraded: async ({ valence }, { from, to }) => {},
   onSettingsChanged: async ({ valence }, { changed }) => {},
   onUninstall: async ({ valence }) => {},
@@ -60,7 +60,7 @@ type SurfaceContext = {
   valence: ValenceHost;
   viewer: { profileId: string; isAdmin: boolean; isChild: boolean; nodes: string[] };
   subject: {
-    kind: 'title' | 'series' | 'album' | 'artist' | 'playlist' | 'book';
+    kind: "title" | "series" | "album" | "artist" | "playlist" | "book";
     id: string;
   } | null;
 };
@@ -195,10 +195,10 @@ For `hmac`, `algorithm` is `sha1`, `sha256` or `sha512`, and `encoding` is `hex`
 
 ```ts
 const isFromDiscord = await valence.crypto.verify(
-  'ed25519',
+  "ed25519",
   String(settings.publicKey),
-  request.headers['x-signature-timestamp'] + request.body,
-  request.headers['x-signature-ed25519'],
+  request.headers["x-signature-timestamp"] + request.body,
+  request.headers["x-signature-ed25519"],
 );
 ```
 
@@ -244,7 +244,7 @@ The profiles the plugin may act for: those that connected an account to it or op
 ```ts
 type MediaRef = {
   id: string;
-  kind: 'film' | 'series' | 'episode' | 'artist' | 'album' | 'track' | 'book';
+  kind: "film" | "series" | "episode" | "artist" | "album" | "track" | "book";
   title: string;
   year: number | null;
   seriesId: string | null;
@@ -254,7 +254,7 @@ type MediaRef = {
   artist: string | null;
   album: string | null;
   externalIds: Partial<
-    Record<'tmdb' | 'tvdb' | 'imdb' | 'anilist' | 'mal' | 'musicbrainz' | 'isrc', string>
+    Record<"tmdb" | "tvdb" | "imdb" | "anilist" | "mal" | "musicbrainz" | "isrc", string>
   >;
 };
 ```
@@ -283,7 +283,7 @@ type LibraryPage = { items: MediaRef[]; next: string | null };
 let after: string | undefined;
 
 do {
-  const page = await valence.library.list({ kind: 'album', after }, { profileId });
+  const page = await valence.library.list({ kind: "album", after }, { profileId });
 
   for (const album of page.items) {
     await remember(album);
@@ -376,7 +376,7 @@ type ViewingState = {
 ```ts
 type CatalogueHit = {
   catalogueId: string;
-  kind: 'film' | 'series' | 'album' | 'track';
+  kind: "film" | "series" | "album" | "track";
   title: string;
   year: number | null;
   artist: string | null;
@@ -444,7 +444,7 @@ Everything else here is new in plugin API 1.5, made for a plugin that lets [an a
 
 ```ts
 type AlbumAsk = {
-  order: 'added' | 'title' | 'artist' | 'year' | 'recentlyPlayed' | 'mostPlayed' | 'rated';
+  order: "added" | "title" | "artist" | "year" | "recentlyPlayed" | "mostPlayed" | "rated";
   genre?: string;
   years?: { from: number; to: number };
   offset?: number;

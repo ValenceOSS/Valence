@@ -1,5 +1,5 @@
 type PreviewWindowProps = {
-  shade: 'light' | 'dark';
+  shade: "light" | "dark";
   className?: string;
 };
 

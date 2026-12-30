@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const STORAGE_KEY = 'valence.liveTv.lastChannel';
+const STORAGE_KEY = "valence.liveTv.lastChannel";
 
 const ChannelIdSchema = z.string().uuid();
 

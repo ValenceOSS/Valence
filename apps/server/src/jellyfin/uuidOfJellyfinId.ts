@@ -8,7 +8,7 @@ const JELLYFIN_ID = /^[0-9a-f]{32}$/u;
  * @returns The UUID, or nothing where the identifier is not one.
  */
 const uuidOfJellyfinId = (id: string): string | null => {
-  const bare = id.replaceAll('-', '').toLowerCase();
+  const bare = id.replaceAll("-", "").toLowerCase();
 
   if (!JELLYFIN_ID.test(bare)) {
     return null;
@@ -20,7 +20,7 @@ const uuidOfJellyfinId = (id: string): string | null => {
     bare.slice(12, 16),
     bare.slice(16, 20),
     bare.slice(20),
-  ].join('-');
+  ].join("-");
 };
 
 export { uuidOfJellyfinId };

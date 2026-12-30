@@ -1,10 +1,10 @@
-import { act, renderHook, waitFor } from '@testing-library/react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
-import { describe, expect, it, vi } from 'vitest';
-import { useSavesInTurn } from './useSavesInTurn';
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ReactNode } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { useSavesInTurn } from "./useSavesInTurn";
 
-const KEY = ['settings'];
+const KEY = ["settings"];
 
 /**
  * The hook over a fresh cache, with what it was given.
@@ -23,8 +23,8 @@ const saving = (
   return { cache, change: result.current };
 };
 
-describe('useSavesInTurn', () => {
-  it('shows a change at once, and saves changes one after another in the order made', async () => {
+describe("useSavesInTurn", () => {
+  it("shows a change at once, and saves changes one after another in the order made", async () => {
     const order: number[] = [];
     let letFirstGo = () => {};
     const save = vi.fn((settings: number) => {
@@ -41,8 +41,8 @@ describe('useSavesInTurn', () => {
     const { cache, change } = saving(save);
 
     act(() => {
-      change(1, 'One');
-      change(2, 'Two');
+      change(1, "One");
+      change(2, "Two");
     });
 
     expect(cache.getQueryData(KEY)).toBe(2);
@@ -57,14 +57,14 @@ describe('useSavesInTurn', () => {
     });
   });
 
-  it('reads the settings again once a refused save has settled', async () => {
+  it("reads the settings again once a refused save has settled", async () => {
     const { cache, change } = saving(() =>
-      Promise.resolve({ value: null, refusal: { message: 'No.' } }),
+      Promise.resolve({ value: null, refusal: { message: "No." } }),
     );
-    const invalidate = vi.spyOn(cache, 'invalidateQueries');
+    const invalidate = vi.spyOn(cache, "invalidateQueries");
 
     act(() => {
-      change(3, 'Three');
+      change(3, "Three");
     });
 
     await waitFor(() => {

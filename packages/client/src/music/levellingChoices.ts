@@ -1,19 +1,19 @@
-import { LEVELLINGS } from '@ValenceClient/music/musicPreferences';
-import type { MusicLevelling } from '@ValenceClient/music/musicPreferences';
-import { t } from '@ValenceI18n/t';
+import { LEVELLINGS } from "@ValenceClient/music/musicPreferences";
+import type { MusicLevelling } from "@ValenceClient/music/musicPreferences";
+import { t } from "@ValenceI18n/t";
 
 const WORDS: Readonly<Record<MusicLevelling, { label: string; detail: string }>> = {
   off: {
-    label: t('common.off'),
-    detail: t('client.music.levellingChoices.songsPlayAsTheyWereMastered'),
+    label: t("common.off"),
+    detail: t("client.music.levellingChoices.songsPlayAsTheyWereMastered"),
   },
   track: {
-    label: t('client.music.levellingChoices.eachSong'),
-    detail: t('client.music.levellingChoices.everySongPlaysAtOneLoudness'),
+    label: t("client.music.levellingChoices.eachSong"),
+    detail: t("client.music.levellingChoices.everySongPlaysAtOneLoudness"),
   },
   album: {
-    label: t('client.music.levellingChoices.wholeAlbums'),
-    detail: t('client.music.levellingChoices.albumsKeepTheirQuietAndLoud'),
+    label: t("client.music.levellingChoices.wholeAlbums"),
+    detail: t("client.music.levellingChoices.albumsKeepTheirQuietAndLoud"),
   },
 };
 

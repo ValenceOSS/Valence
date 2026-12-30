@@ -1,5 +1,5 @@
-import { join } from 'node:path';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { join } from "node:path";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const setIcon = vi.fn();
 
@@ -7,9 +7,9 @@ let dock: { setIcon: (path: string) => void } | undefined = { setIcon };
 
 let isPackaged = false;
 
-vi.mock('electron', () => ({
+vi.mock("electron", () => ({
   app: {
-    getAppPath: () => '/an/app',
+    getAppPath: () => "/an/app",
     get isPackaged() {
       return isPackaged;
     },
@@ -19,7 +19,7 @@ vi.mock('electron', () => ({
   },
 }));
 
-const { theDockIcon } = await import('./theDockIcon');
+const { theDockIcon } = await import("./theDockIcon");
 
 beforeEach(() => {
   setIcon.mockClear();
@@ -27,14 +27,14 @@ beforeEach(() => {
   isPackaged = false;
 });
 
-describe('theDockIcon', () => {
-  it('puts Valence in the dock, which otherwise shows the engine it was run with', () => {
+describe("theDockIcon", () => {
+  it("puts Valence in the dock, which otherwise shows the engine it was run with", () => {
     theDockIcon();
 
-    expect(setIcon).toHaveBeenCalledWith(join('/an/app', 'build', 'icon-dev.png'));
+    expect(setIcon).toHaveBeenCalledWith(join("/an/app", "build", "icon-dev.png"));
   });
 
-  it('asks for nothing once packaged, where the folder it would ask for is not carried', () => {
+  it("asks for nothing once packaged, where the folder it would ask for is not carried", () => {
     isPackaged = true;
 
     theDockIcon();
@@ -42,7 +42,7 @@ describe('theDockIcon', () => {
     expect(setIcon).not.toHaveBeenCalled();
   });
 
-  it('does nothing where there is no dock, which is everywhere but macOS', () => {
+  it("does nothing where there is no dock, which is everywhere but macOS", () => {
     dock = undefined;
 
     expect(() => {

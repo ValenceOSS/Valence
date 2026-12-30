@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { LibraryFolderSchema } from '@ValenceContracts/schemas/LibraryFiles';
-import type { LibraryFolder } from '@ValenceContracts/schemas/LibraryFiles';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { LibraryFolderSchema } from "@ValenceContracts/schemas/LibraryFiles";
+import type { LibraryFolder } from "@ValenceContracts/schemas/LibraryFiles";
 
 /**
  * What is in a folder inside a library, or the libraries themselves where none is named, for the
@@ -12,7 +12,7 @@ import type { LibraryFolder } from '@ValenceContracts/schemas/LibraryFiles';
 const fetchLibraryFolder = (path: string | null): Promise<LibraryFolder> =>
   readFromServer(
     path === null
-      ? '/api/admin/files'
+      ? "/api/admin/files"
       : `/api/admin/files?${new URLSearchParams({ path }).toString()}`,
     LibraryFolderSchema,
   );

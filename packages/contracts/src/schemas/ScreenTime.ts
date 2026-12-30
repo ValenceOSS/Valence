@@ -1,8 +1,8 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const SCREEN_TIME_COUNTS = ['everything', 'video'] as const;
+const SCREEN_TIME_COUNTS = ["everything", "video"] as const;
 
-const SCREEN_TIME_ENDINGS = ['stop', 'finish', 'oneMore'] as const;
+const SCREEN_TIME_ENDINGS = ["stop", "finish", "oneMore"] as const;
 
 const MinuteOfDaySchema = z.number().int().min(0).max(1439);
 
@@ -20,7 +20,7 @@ const ScreenTimeRulesSchema = z.object({
   whenTimeIsUp: z.enum(SCREEN_TIME_ENDINGS),
 });
 
-const ScreenTimeKindSchema = z.enum(['video', 'music', 'books', 'reading']);
+const ScreenTimeKindSchema = z.enum(["video", "music", "books", "reading"]);
 
 const ScreenTimeDaySchema = z.object({
   day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
@@ -31,7 +31,7 @@ const ScreenTimeDaySchema = z.object({
   extraSeconds: z.number().int().min(0),
 });
 
-const ScreenTimeStateSchema = z.enum(['free', 'counting', 'finishing', 'up', 'bedtime']);
+const ScreenTimeStateSchema = z.enum(["free", "counting", "finishing", "up", "bedtime"]);
 
 const ScreenTimeStandingSchema = z.object({
   state: ScreenTimeStateSchema,

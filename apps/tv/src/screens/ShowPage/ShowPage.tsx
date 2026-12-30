@@ -1,52 +1,52 @@
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
-import { useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { CircleCheck, EyeOff, Plus, RotateCcw, Shuffle, Star } from '@keyline-icons/react-native';
-import { Play } from '@keyline-icons/react-native/fill';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { isShowMissingEpisodes } from '@ValenceClient/library/isShowMissingEpisodes';
-import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { pickUpFrom } from '@ValenceClient/library/pickUpFrom';
-import { watchedAtFor } from '@ValenceClient/playback/watchedAtFor';
-import { qualityBadges } from '@ValenceClient/library/qualityBadges';
-import { useHidden } from '@ValenceClient/library/useHidden';
-import { useRate } from '@ValenceClient/library/useRate';
-import { useStars } from '@ValenceClient/library/useStars';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { canShuffle } from '@ValenceCore/functions/canShuffle';
-import { randomEpisode } from '@ValenceCore/functions/randomEpisode';
-import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
-import { ActionRow } from '@ValenceTv/components/ActionRow/ActionRow';
-import { EpisodeCard } from '@ValenceTv/components/EpisodeCard/EpisodeCard';
-import { TabBar } from '@ValenceTv/components/TabBar/TabBar';
-import { TitleSpread } from '@ValenceTv/components/TitleSpread/TitleSpread';
-import { PluginPanels } from '@ValenceTv/components/PluginPanels/PluginPanels';
-import { StarChoice } from '@ValenceTv/components/StarChoice/StarChoice';
-import { CastRow } from '@ValenceTv/components/CastRow/CastRow';
-import { DetailsRow } from '@ValenceTv/components/DetailsRow/DetailsRow';
-import { describeTitleDetails } from '@ValenceClient/library/describeTitleDetails';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
-import { useConfirmHiding } from '@ValenceNative/library/useConfirmHiding';
-import { joinFacts } from '@ValenceTv/library/joinFacts';
-import { ratingOf } from '@ValenceTv/library/ratingOf';
-import { useProgress } from '@ValenceTv/library/useProgress';
-import { useMarkWatched } from '@ValenceTv/library/useMarkWatched';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { whereFrom } from '@ValenceClient/linking/whereFrom';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { ShowDetail } from '@ValenceContracts/schemas/Show';
-import type { ShowPageProps } from './ShowPage.types';
-import { placeOfEpisode } from '@ValenceTv/library/placeOfEpisode';
-import { t } from '@ValenceI18n/t';
-import { LikeThisShelf } from '@ValenceTv/components/LikeThisShelf/LikeThisShelf';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
+import { useState } from "react";
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
+import { CircleCheck, EyeOff, Plus, RotateCcw, Shuffle, Star } from "@keyline-icons/react-native";
+import { Play } from "@keyline-icons/react-native/fill";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { isShowMissingEpisodes } from "@ValenceClient/library/isShowMissingEpisodes";
+import { nameSeason } from "@ValenceClient/library/nameSeason";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { pickUpFrom } from "@ValenceClient/library/pickUpFrom";
+import { watchedAtFor } from "@ValenceClient/playback/watchedAtFor";
+import { qualityBadges } from "@ValenceClient/library/qualityBadges";
+import { useHidden } from "@ValenceClient/library/useHidden";
+import { useRate } from "@ValenceClient/library/useRate";
+import { useStars } from "@ValenceClient/library/useStars";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { canShuffle } from "@ValenceCore/functions/canShuffle";
+import { randomEpisode } from "@ValenceCore/functions/randomEpisode";
+import { watchedFraction } from "@ValenceContracts/schemas/WatchProgress";
+import { ActionRow } from "@ValenceTv/components/ActionRow/ActionRow";
+import { EpisodeCard } from "@ValenceTv/components/EpisodeCard/EpisodeCard";
+import { TabBar } from "@ValenceTv/components/TabBar/TabBar";
+import { TitleSpread } from "@ValenceTv/components/TitleSpread/TitleSpread";
+import { PluginPanels } from "@ValenceTv/components/PluginPanels/PluginPanels";
+import { StarChoice } from "@ValenceTv/components/StarChoice/StarChoice";
+import { CastRow } from "@ValenceTv/components/CastRow/CastRow";
+import { DetailsRow } from "@ValenceTv/components/DetailsRow/DetailsRow";
+import { describeTitleDetails } from "@ValenceClient/library/describeTitleDetails";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { useConfirmHiding } from "@ValenceNative/library/useConfirmHiding";
+import { joinFacts } from "@ValenceTv/library/joinFacts";
+import { ratingOf } from "@ValenceTv/library/ratingOf";
+import { useProgress } from "@ValenceTv/library/useProgress";
+import { useMarkWatched } from "@ValenceTv/library/useMarkWatched";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { whereFrom } from "@ValenceClient/linking/whereFrom";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { ShowDetail } from "@ValenceContracts/schemas/Show";
+import type { ShowPageProps } from "./ShowPage.types";
+import { placeOfEpisode } from "@ValenceTv/library/placeOfEpisode";
+import { t } from "@ValenceI18n/t";
+import { LikeThisShelf } from "@ValenceTv/components/LikeThisShelf/LikeThisShelf";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const STARRING = 4;
 
@@ -57,7 +57,7 @@ const STARRING = 4;
  * @returns Its key.
  */
 const seasonKey = (seasonNumber: number | null): string =>
-  seasonNumber === null ? 'other' : seasonNumber.toString();
+  seasonNumber === null ? "other" : seasonNumber.toString();
 
 /**
  * What the catalogue says happens in an episode, where it says anything.
@@ -109,13 +109,13 @@ const ShowPage = ({
   const seriesId = show?.seriesId ?? null;
   const hiding = useHidden(viewerId);
   const rate = useRate(viewerId);
-  const stars = useStars(viewerId, { seriesId: seriesId ?? '' });
+  const stars = useStars(viewerId, { seriesId: seriesId ?? "" });
   const isKids = useIsWatchingKids();
-  const mayChangeSettings = useWatchingMay('mayChangeSettings');
+  const mayChangeSettings = useWatchingMay("mayChangeSettings");
   const [isRating, setIsRating] = useState(false);
   const { may } = useWhatIMayDo();
   const kinds = useRequestableKinds();
-  const mayAskForShows = may('requests.ask') && kinds.has('series');
+  const mayAskForShows = may("requests.ask") && kinds.has("series");
 
   useConfirmHiding(hiding);
   useMenuButton(
@@ -136,7 +136,7 @@ const ShowPage = ({
         {asked.isPending ? (
           <ActivityIndicator size="large" color={tokens.colours.text} />
         ) : (
-          <Text style={styles.problem}>{t('tv.showPage.thisProgrammeCouldNotBeFound')}</Text>
+          <Text style={styles.problem}>{t("tv.showPage.thisProgrammeCouldNotBeFound")}</Text>
         )}
       </View>
     );
@@ -160,7 +160,7 @@ const ShowPage = ({
   const current =
     chosen ??
     (carryingOn === null
-      ? (seasons[0]?.id ?? '')
+      ? (seasons[0]?.id ?? "")
       : seasonKey(carryingOn.episode.seasonNumber ?? null));
 
   const episodes = seasons.find((season) => season.id === current)?.episodes ?? [];
@@ -177,12 +177,12 @@ const ShowPage = ({
       mediaId={show.coverMediaId}
       name={show.title}
       hasLogo={cover.data?.metadata.hasLogo ?? false}
-      stillPath={artworkUrl(show.coverMediaId, 'backdrop', { isOfTitle: true })}
+      stillPath={artworkUrl(show.coverMediaId, "backdrop", { isOfTitle: true })}
       facts={joinFacts([
         whereFrom(originOf(libraryId)),
         show.year?.toString(),
-        t('common.count.seasons', { count: show.seasonCount }),
-        typeof show.rating === 'number' ? `★ ${show.rating.toFixed(1)}` : null,
+        t("common.count.seasons", { count: show.seasonCount }),
+        typeof show.rating === "number" ? `★ ${show.rating.toFixed(1)}` : null,
       ])}
       badges={cover.data === undefined || cover.data === null ? [] : qualityBadges(cover.data)}
       rating={
@@ -198,7 +198,7 @@ const ShowPage = ({
         show.overview ?? (carryingOn === null ? null : overviewOf(show, carryingOn.episode))
       }
       credits={
-        starring.length === 0 ? [] : [t('common.starringValue', { value: starring.join(', ') })]
+        starring.length === 0 ? [] : [t("common.starringValue", { value: starring.join(", ") })]
       }
       below={
         <View style={styles.below}>
@@ -207,7 +207,7 @@ const ShowPage = ({
               <TabBar tabs={seasons} current={current} onChoose={setChosen} />
             </View>
           ) : (
-            <Text style={styles.heading}>{t('common.episodes')}</Text>
+            <Text style={styles.heading}>{t("common.episodes")}</Text>
           )}
 
           <FlatList
@@ -256,11 +256,11 @@ const ShowPage = ({
         <ActionRow
           label={
             carryingOn.isResuming
-              ? t('tv.showPage.resumeEpisodeFromStartSeconds', {
+              ? t("tv.showPage.resumeEpisodeFromStartSeconds", {
                   episode: placeOfEpisode(carryingOn.episode),
                   startSeconds: formatDuration(carryingOn.startSeconds),
                 })
-              : t('tv.showPage.playEpisode', { episode: placeOfEpisode(carryingOn.episode) })
+              : t("tv.showPage.playEpisode", { episode: placeOfEpisode(carryingOn.episode) })
           }
           icon={Play}
           hasPreferredFocus
@@ -275,7 +275,7 @@ const ShowPage = ({
 
       {first === null || carryingOn === null || carryingOn.episode.id === first.id ? null : (
         <ActionRow
-          label={t('tv.showPage.playFromTheFirstEpisode')}
+          label={t("tv.showPage.playFromTheFirstEpisode")}
           icon={RotateCcw}
           onPress={() => {
             onPlay(first, 0);
@@ -285,7 +285,7 @@ const ShowPage = ({
 
       {onShuffle === undefined || !canShuffle(everyEpisode) ? null : (
         <ActionRow
-          label={t('common.shuffleEpisodes')}
+          label={t("common.shuffleEpisodes")}
           icon={Shuffle}
           onPress={() => {
             const picked = randomEpisode(everyEpisode, new Set());
@@ -302,11 +302,11 @@ const ShowPage = ({
           label={
             isSeasonWatched
               ? seasons.length > 1
-                ? t('tv.showPage.markThisSeasonUnwatched')
-                : t('tv.showPage.markEveryEpisodeUnwatched')
+                ? t("tv.showPage.markThisSeasonUnwatched")
+                : t("tv.showPage.markEveryEpisodeUnwatched")
               : seasons.length > 1
-                ? t('tv.showPage.markThisSeasonWatched')
-                : t('tv.showPage.markEveryEpisodeWatched')
+                ? t("tv.showPage.markThisSeasonWatched")
+                : t("tv.showPage.markEveryEpisodeWatched")
           }
           icon={CircleCheck}
           onPress={() => {
@@ -317,8 +317,8 @@ const ShowPage = ({
 
       {isKids || seriesId === null ? null : (
         <ActionRow
-          label={stars === null ? t('tv.rating.rateIt') : t('common.yourRating')}
-          {...(stars === null ? {} : { detail: t('common.count.stars', { count: stars }) })}
+          label={stars === null ? t("tv.rating.rateIt") : t("common.yourRating")}
+          {...(stars === null ? {} : { detail: t("common.count.stars", { count: stars }) })}
           icon={Star}
           onPress={() => {
             setIsRating(true);
@@ -332,7 +332,7 @@ const ShowPage = ({
       show.tmdbId === undefined ||
       !isShowMissingEpisodes(show, new Date().toISOString().slice(0, 10)) ? null : (
         <ActionRow
-          label={t('common.requestMore')}
+          label={t("common.requestMore")}
           icon={Plus}
           onPress={() => {
             if (show.tmdbId !== null && show.tmdbId !== undefined) {
@@ -344,7 +344,7 @@ const ShowPage = ({
 
       {seriesId === null || !mayChangeSettings ? null : (
         <ActionRow
-          label={t('common.hide')}
+          label={t("common.hide")}
           icon={EyeOff}
           onPress={() => {
             hiding.ask({
@@ -377,11 +377,11 @@ const ShowPage = ({
   );
 };
 
-ShowPage.displayName = 'ShowPage';
+ShowPage.displayName = "ShowPage";
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  waiting: { flex: 1, alignItems: "center", justifyContent: "center" },
   problem: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
@@ -393,10 +393,10 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },
-  row: { overflow: 'visible' },
+  row: { overflow: "visible" },
   inside: {
     paddingHorizontal: tokens.space.edge,
     paddingVertical: tokens.space.md,

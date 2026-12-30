@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { ChevronsUpDown as ChevronsUpDownIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { PartsField } from '@ValenceUI/PartsField';
-import { FIELD_TEXT } from '@ValenceUI/tokens/FIELD_TEXT';
-import { PARTS_FIELD_END } from '@ValenceUI/tokens/PARTS_FIELD_END';
-import type { TimeFieldProps } from './TimeField.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { ChevronsUpDown as ChevronsUpDownIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceUI/Button";
+import { cn } from "@ValenceUI/cn";
+import { Icon } from "@ValenceUI/Icon";
+import { OptionMenu } from "@ValenceUI/OptionMenu";
+import { PartsField } from "@ValenceUI/PartsField";
+import { FIELD_TEXT } from "@ValenceUI/tokens/FIELD_TEXT";
+import { PARTS_FIELD_END } from "@ValenceUI/tokens/PARTS_FIELD_END";
+import type { TimeFieldProps } from "./TimeField.types";
+import { t } from "@ValenceI18n/t";
 
 const WHOLE = /^\d{1,2}$/u;
 
@@ -19,10 +19,10 @@ const MINUTES_IN_A_DAY = 24 * 60;
  *
  * @returns The hour cycle.
  */
-const hourCycleHere = (): 'h12' | 'h23' => {
-  const cycle = new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hourCycle;
+const hourCycleHere = (): "h12" | "h23" => {
+  const cycle = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hourCycle;
 
-  return cycle === 'h12' || cycle === 'h11' ? 'h12' : 'h23';
+  return cycle === "h12" || cycle === "h11" ? "h12" : "h23";
 };
 
 /**
@@ -32,8 +32,8 @@ const hourCycleHere = (): 'h12' | 'h23' => {
  * @param hourCycle - Whether to tell it in 12 hours or 24.
  * @returns The words.
  */
-const timeInWords = (minuteOfDay: number, hourCycle: 'h12' | 'h23'): string =>
-  new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', hourCycle }).format(
+const timeInWords = (minuteOfDay: number, hourCycle: "h12" | "h23"): string =>
+  new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", hourCycle }).format(
     new Date(2000, 0, 1, Math.floor(minuteOfDay / 60), minuteOfDay % 60),
   );
 
@@ -44,9 +44,9 @@ const timeInWords = (minuteOfDay: number, hourCycle: 'h12' | 'h23'): string =>
  * @returns The words.
  */
 const halfInWords = (isAfternoon: boolean): string =>
-  new Intl.DateTimeFormat(undefined, { hour: 'numeric', hourCycle: 'h12' })
+  new Intl.DateTimeFormat(undefined, { hour: "numeric", hourCycle: "h12" })
     .formatToParts(new Date(2000, 0, 1, isAfternoon ? 15 : 9))
-    .find((part) => part.type === 'dayPeriod')?.value ?? (isAfternoon ? 'PM' : 'AM');
+    .find((part) => part.type === "dayPeriod")?.value ?? (isAfternoon ? "PM" : "AM");
 
 /**
  * The hours and minutes a field shows for a minute of the day.
@@ -55,12 +55,12 @@ const halfInWords = (isAfternoon: boolean): string =>
  * @param hourCycle - Whether to show it in 12 hours or 24.
  * @returns The hours and the minutes as typed.
  */
-const partsOf = (minuteOfDay: number, hourCycle: 'h12' | 'h23') => {
+const partsOf = (minuteOfDay: number, hourCycle: "h12" | "h23") => {
   const hour = Math.floor(minuteOfDay / 60);
 
   return {
-    hours: hourCycle === 'h12' ? String(((hour + 11) % 12) + 1) : String(hour).padStart(2, '0'),
-    minutes: String(minuteOfDay % 60).padStart(2, '0'),
+    hours: hourCycle === "h12" ? String(((hour + 11) % 12) + 1) : String(hour).padStart(2, "0"),
+    minutes: String(minuteOfDay % 60).padStart(2, "0"),
   };
 };
 
@@ -87,7 +87,7 @@ const TimeField = ({
   hourCycle = hourCycleHere(),
   className,
 }: TimeFieldProps) => {
-  const isTwelve = hourCycle === 'h12';
+  const isTwelve = hourCycle === "h12";
   const [typed, setTyped] = useState(() => partsOf(value, hourCycle));
   const [seen, setSeen] = useState(value);
   const [hasMissed, setHasMissed] = useState(false);
@@ -127,7 +127,7 @@ const TimeField = ({
   const times = Array.from({ length: Math.ceil(MINUTES_IN_A_DAY / step) }, (_, at) => at * step);
 
   return (
-    <div className={cn('flex flex-col gap-2', className)}>
+    <div className={cn("flex flex-col gap-2", className)}>
       <span aria-hidden className={FIELD_TEXT.label}>
         {label}
       </span>
@@ -136,16 +136,16 @@ const TimeField = ({
         label={label}
         parts={[
           {
-            label: t('common.fieldHours', { field: label }),
+            label: t("common.fieldHours", { field: label }),
             value: typed.hours,
             onValueChange: (hours) => {
               setTyped({ ...typed, hours });
               setHasMissed(false);
             },
-            after: ':',
+            after: ":",
           },
           {
-            label: t('common.fieldMinutes', { field: label }),
+            label: t("common.fieldMinutes", { field: label }),
             value: typed.minutes,
             onValueChange: (minutes) => {
               setTyped({ ...typed, minutes });
@@ -163,7 +163,7 @@ const TimeField = ({
                 <Button
                   variant="ghost"
                   size="xs"
-                  label={t('common.fieldHalfOfDay', { field: label })}
+                  label={t("common.fieldHalfOfDay", { field: label })}
                   hasTooltip={false}
                   disabled={!isTime}
                   className="text-[0.8125rem] text-text"
@@ -202,7 +202,7 @@ const TimeField = ({
 
       {hasMissed ? (
         <span role="alert" className={FIELD_TEXT.error}>
-          {t('common.thatIsNotATime')}
+          {t("common.thatIsNotATime")}
         </span>
       ) : null}
 
@@ -215,6 +215,6 @@ const TimeField = ({
   );
 };
 
-TimeField.displayName = 'TimeField';
+TimeField.displayName = "TimeField";
 
 export { TimeField };

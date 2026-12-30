@@ -1,26 +1,26 @@
 packages:
-  - 'apps/desktop'
-  - 'apps/mobile'
-  - 'apps/docs'
-  - 'apps/kodi'
-  - 'apps/labs'
-  - 'apps/landing'
-  - 'apps/metrics'
-  - 'apps/web'
-  - 'apps/server'
-  - 'apps/requests'
-  - 'apps/transcoder'
-  - 'apps/tv'
-  - 'packages/*'
-  - 'packages/labs/*'
+  - "apps/desktop"
+  - "apps/mobile"
+  - "apps/docs"
+  - "apps/kodi"
+  - "apps/labs"
+  - "apps/landing"
+  - "apps/metrics"
+  - "apps/web"
+  - "apps/server"
+  - "apps/requests"
+  - "apps/transcoder"
+  - "apps/tv"
+  - "packages/*"
+  - "packages/labs/*"
 
 autoInstallPeers: true
 saveExact: true
 strictPeerDependencies: false
 
 allowBuilds:
-  '@parcel/watcher': false
-  '@prisma/client': false
+  "@parcel/watcher": false
+  "@prisma/client": false
   better-sqlite3: false
   core-js: false
   dtrace-provider: false
@@ -38,7 +38,7 @@ allowBuilds:
 overrides:
   # Patched releases of what other packages bring in, held within the major each one asks for, until
   # those packages ask for them themselves (VAL-353).
-  '@dicebear/initials': 9.4.3
+  "@dicebear/initials": 9.4.3
   better-sqlite3: 13.0.3
   brace-expansion@1: 1.1.20
   brace-expansion@5: 5.0.11
@@ -58,43 +58,43 @@ overrides:
 # there the television's older copy was hoisted, so labs' icons and icon picker no longer matched
 # the web app's react types. As an optional peer it reads its importer's own copy.
 packageExtensions:
-  '@keyline-icons/react':
+  "@keyline-icons/react":
     peerDependencies:
-      '@types/react': '*'
+      "@types/react": "*"
     peerDependenciesMeta:
-      '@types/react':
+      "@types/react":
         optional: true
   frimousse:
     peerDependencies:
-      '@types/react': '*'
+      "@types/react": "*"
     peerDependenciesMeta:
-      '@types/react':
+      "@types/react":
         optional: true
-  '@react-native/jest-preset':
+  "@react-native/jest-preset":
     peerDependencies:
-      react-native: '*'
+      react-native: "*"
   react-native-tvos:
     peerDependencies:
-      react-native: '*'
+      react-native: "*"
 patchedDependencies:
-  '@keyline-icons/react@3.7.0': patches/@keyline-icons__react@3.7.0.patch
+  "@keyline-icons/react@3.7.0": patches/@keyline-icons__react@3.7.0.patch
   expo-glass-tabs@0.1.1: patches/expo-glass-tabs@0.1.1.patch
   expo-video@57.0.4: patches/expo-video@57.0.4.patch
   mediabunny@1.62.0: patches/mediabunny@1.62.0.patch
   react-native-web@0.21.3: patches/react-native-web@0.21.3.patch
 minimumReleaseAgeExclude:
-  - '@expo/cli@58.1.19'
-  - '@expo/config-plugins@58.0.12'
-  - '@expo/config@58.0.11'
-  - '@expo/env@2.5.4'
-  - '@expo/fingerprint@0.21.9'
-  - '@expo/inline-modules@0.2.9'
-  - '@expo/local-build-cache-provider@58.0.11'
-  - '@expo/log-box@58.0.15'
-  - '@expo/metro-config@58.0.21'
-  - '@expo/prebuild-config@58.0.19'
-  - '@expo/router-server@58.0.21'
-  - '@expo/ui@58.0.27'
+  - "@expo/cli@58.1.19"
+  - "@expo/config-plugins@58.0.12"
+  - "@expo/config@58.0.11"
+  - "@expo/env@2.5.4"
+  - "@expo/fingerprint@0.21.9"
+  - "@expo/inline-modules@0.2.9"
+  - "@expo/local-build-cache-provider@58.0.11"
+  - "@expo/log-box@58.0.15"
+  - "@expo/metro-config@58.0.21"
+  - "@expo/prebuild-config@58.0.19"
+  - "@expo/router-server@58.0.21"
+  - "@expo/ui@58.0.27"
   - babel-preset-expo@58.0.24
   - expo-asset@58.0.20
   - expo-constants@58.0.15
@@ -106,16 +106,16 @@ minimumReleaseAgeExclude:
   - expo@58.0.23
   - jest-expo@58.0.14
   - react-native-safe-area-context@5.11.1
-  - '@better-auth/api-key@1.7.23'
-  - '@better-auth/core@1.7.23'
-  - '@better-auth/drizzle-adapter@1.7.23'
-  - '@better-auth/kysely-adapter@1.7.23'
-  - '@better-auth/memory-adapter@1.7.23'
-  - '@better-auth/mongo-adapter@1.7.23'
-  - '@better-auth/passkey@1.7.23'
-  - '@better-auth/prisma-adapter@1.7.23'
-  - '@better-auth/telemetry@1.7.23'
+  - "@better-auth/api-key@1.7.23"
+  - "@better-auth/core@1.7.23"
+  - "@better-auth/drizzle-adapter@1.7.23"
+  - "@better-auth/kysely-adapter@1.7.23"
+  - "@better-auth/memory-adapter@1.7.23"
+  - "@better-auth/mongo-adapter@1.7.23"
+  - "@better-auth/passkey@1.7.23"
+  - "@better-auth/prisma-adapter@1.7.23"
+  - "@better-auth/telemetry@1.7.23"
   - better-auth@1.7.23
   - fast-xml-builder@1.3.2
   - fast-xml-parser@5.12.1
-  - '@keyline-icons/react@3.7.0'
+  - "@keyline-icons/react@3.7.0"

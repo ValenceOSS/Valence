@@ -1,6 +1,6 @@
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { cn } from '@ValenceUI/cn';
-import type { OriginMarkProps } from './OriginMark.types';
+import { Tooltip } from "@ValenceUI/Tooltip";
+import { cn } from "@ValenceUI/cn";
+import type { OriginMarkProps } from "./OriginMark.types";
 
 /**
  * Which other server something comes from, drawn as that server's picture, or its initial in its
@@ -28,8 +28,8 @@ const OriginMark = ({
       aria-label={label}
       style={{ backgroundColor: colour }}
       className={cn(
-        'flex size-6 items-center justify-center overflow-hidden rounded-full text-[0.7rem] font-semibold shadow-sm ring-2 ring-on-scrim',
-        ink === 'dark' ? 'text-letter-dark' : 'text-letter-light',
+        "flex size-6 items-center justify-center overflow-hidden rounded-full text-[0.7rem] font-semibold shadow-sm ring-2 ring-on-scrim",
+        ink === "dark" ? "text-letter-dark" : "text-letter-light",
         className,
       )}
     >
@@ -42,6 +42,6 @@ const OriginMark = ({
   </Tooltip>
 );
 
-OriginMark.displayName = 'OriginMark';
+OriginMark.displayName = "OriginMark";
 
 export { OriginMark };

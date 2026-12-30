@@ -1,6 +1,6 @@
 const TIGHT_SHARE_OF_WHAT_IS_LEFT = 0.6;
 
-type SpaceVerdict = 'fits' | 'tight' | 'willNotFit' | 'unknown';
+type SpaceVerdict = "fits" | "tight" | "willNotFit" | "unknown";
 
 type JudgeFreeSpaceOptions = {
   bytes: number | null;
@@ -24,14 +24,14 @@ type JudgeFreeSpaceOptions = {
  */
 const judgeFreeSpace = ({ bytes, freeBytes }: JudgeFreeSpaceOptions): SpaceVerdict => {
   if (bytes === null || freeBytes === null || bytes <= 0 || freeBytes < 0) {
-    return 'unknown';
+    return "unknown";
   }
 
   if (bytes > freeBytes) {
-    return 'willNotFit';
+    return "willNotFit";
   }
 
-  return bytes > freeBytes * TIGHT_SHARE_OF_WHAT_IS_LEFT ? 'tight' : 'fits';
+  return bytes > freeBytes * TIGHT_SHARE_OF_WHAT_IS_LEFT ? "tight" : "fits";
 };
 
 export type { JudgeFreeSpaceOptions, SpaceVerdict };

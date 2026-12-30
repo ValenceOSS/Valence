@@ -1,5 +1,5 @@
-import type { JobHandler } from '@ValenceServer/jobs/createJobQueue';
-import type { LogScope } from './createLogScope';
+import type { JobHandler } from "@ValenceServer/jobs/createJobQueue";
+import type { LogScope } from "./createLogScope";
 
 /**
  * Wraps every job handler so that whatever it logs says which job it was.
@@ -25,7 +25,7 @@ const traceJobs = (
           {
             jobId,
             jobKind: kind,
-            ...(typeof payload.libraryId === 'string' ? { libraryId: payload.libraryId } : {}),
+            ...(typeof payload.libraryId === "string" ? { libraryId: payload.libraryId } : {}),
           },
           () => run(jobId, payload, attempt),
         ),

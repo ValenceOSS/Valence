@@ -1,10 +1,10 @@
-import { folderOf } from '@ValenceServer/arrEmulation/folderOf';
-import { imagesOf } from '@ValenceServer/arrEmulation/imagesOf';
-import { NEVER_ADDED } from '@ValenceServer/arrEmulation/NEVER_ADDED';
-import { isOnDisk } from '@ValenceServer/arrEmulation/isOnDisk';
-import type { ArrImage } from '@ValenceServer/arrEmulation/imagesOf';
-import type { ArrTitle } from '@ValenceServer/arrEmulation/folderOf';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import { folderOf } from "@ValenceServer/arrEmulation/folderOf";
+import { imagesOf } from "@ValenceServer/arrEmulation/imagesOf";
+import { NEVER_ADDED } from "@ValenceServer/arrEmulation/NEVER_ADDED";
+import { isOnDisk } from "@ValenceServer/arrEmulation/isOnDisk";
+import type { ArrImage } from "@ValenceServer/arrEmulation/imagesOf";
+import type { ArrTitle } from "@ValenceServer/arrEmulation/folderOf";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 type RadarrMovieFacts = {
   tmdbId: number;
@@ -27,8 +27,8 @@ type RadarrMovie = {
   monitored: boolean;
   hasFile: boolean;
   isAvailable: boolean;
-  status: 'released';
-  minimumAvailability: 'released';
+  status: "released";
+  minimumAvailability: "released";
   qualityProfileId: number;
   rootFolderPath: string;
   folderName: string;
@@ -58,18 +58,18 @@ const radarrMovieOf = (facts: RadarrMovieFacts): RadarrMovie => {
     sortTitle: title.title.toLowerCase(),
     tmdbId,
     year: title.year ?? 0,
-    overview: title.overview ?? '',
+    overview: title.overview ?? "",
     titleSlug: tmdbId.toString(),
     images: imagesOf(title.posterUrl),
-    monitored: isHeld || request?.approval === 'approved',
+    monitored: isHeld || request?.approval === "approved",
     hasFile: isHeld || (request !== null && isOnDisk(request)),
     isAvailable: true,
-    status: 'released',
-    minimumAvailability: 'released',
+    status: "released",
+    minimumAvailability: "released",
     qualityProfileId,
     rootFolderPath,
     folderName,
-    path: `${rootFolderPath.replace(/\/+$/, '')}/${folderName}`,
+    path: `${rootFolderPath.replace(/\/+$/, "")}/${folderName}`,
     tags: [],
     added: request?.createdAt ?? NEVER_ADDED,
     sizeOnDisk: 0,

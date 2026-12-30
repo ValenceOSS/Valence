@@ -1,13 +1,13 @@
-import { mkdir, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { PICTURE_FOLDERS } from './PICTURE_FOLDERS';
-import { cropPicture } from './cropPicture';
-import { CROPS } from './CROPS';
-import { framedNameOf } from './framedNameOf';
-import { processFace } from './processFace';
-import { processedNameOf } from './processedNameOf';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import type { PictureTone } from '@ValenceCore/pictures/PictureTone';
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { PICTURE_FOLDERS } from "./PICTURE_FOLDERS";
+import { cropPicture } from "./cropPicture";
+import { CROPS } from "./CROPS";
+import { framedNameOf } from "./framedNameOf";
+import { processFace } from "./processFace";
+import { processedNameOf } from "./processedNameOf";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
 
 /**
  * Keeps an uploaded face three times: the upload exactly as it came, among the originals, and the
@@ -27,13 +27,13 @@ const keepFace = async (
   body: Uint8Array,
   frame: PhotoFrame | null,
   tone: PictureTone | null = null,
-): Promise<'unreadable' | null> => {
+): Promise<"unreadable" | null> => {
   const whole = await processFace(body).catch(() => null);
   const framed =
     whole === null ? null : await cropPicture(body, frame, CROPS.face, tone).catch(() => null);
 
   if (whole === null || framed === null) {
-    return 'unreadable';
+    return "unreadable";
   }
 
   await mkdir(join(directory, PICTURE_FOLDERS.originals), { recursive: true });

@@ -1,20 +1,20 @@
 type MixKind =
-  | 'daily'
-  | 'onRepeat'
-  | 'rediscover'
-  | 'station'
-  | 'genre'
-  | 'decade'
-  | 'newToYou'
-  | 'deepCuts'
-  | 'newReleases'
-  | 'radio'
-  | 'genreDiscovery'
-  | 'throwback'
-  | 'mood'
-  | 'blend'
-  | 'bestOf'
-  | 'unplayed';
+  | "daily"
+  | "onRepeat"
+  | "rediscover"
+  | "station"
+  | "genre"
+  | "decade"
+  | "newToYou"
+  | "deepCuts"
+  | "newReleases"
+  | "radio"
+  | "genreDiscovery"
+  | "throwback"
+  | "mood"
+  | "blend"
+  | "bestOf"
+  | "unplayed";
 
 type MixFace = {
   id: string;

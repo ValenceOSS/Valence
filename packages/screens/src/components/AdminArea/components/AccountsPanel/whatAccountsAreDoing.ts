@@ -1,4 +1,4 @@
-type Doing = 'watching' | 'listening' | 'reading' | 'online';
+type Doing = "watching" | "listening" | "reading" | "online";
 
 type OpenSession = {
   accountId: string | null;
@@ -30,12 +30,12 @@ const whatAccountsAreDoing = (sessions: readonly OpenSession[]): ReadonlyMap<str
 
     const now: Doing =
       session.playback !== null
-        ? 'watching'
+        ? "watching"
         : session.listening !== null || session.bookListening !== null
-          ? 'listening'
+          ? "listening"
           : session.reading !== null
-            ? 'reading'
-            : 'online';
+            ? "reading"
+            : "online";
     const held = doing.get(session.accountId);
 
     if (held === undefined || RANK[now] > RANK[held]) {

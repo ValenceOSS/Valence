@@ -1,4 +1,4 @@
-import type { ArrImportApplied, ArrWantedOutcome } from '@ValenceContracts/schemas/ArrImport';
+import type { ArrImportApplied, ArrWantedOutcome } from "@ValenceContracts/schemas/ArrImport";
 
 type ArrImportOutcomeProps = {
   applied: ArrImportApplied;

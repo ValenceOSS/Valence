@@ -1,5 +1,5 @@
-import { OBSERVABILITY_VIEWS } from '@ValenceClient/admin/ObservabilitySearchSchema';
-import type { ObservabilityView } from '@ValenceClient/admin/ObservabilitySearchSchema';
+import { OBSERVABILITY_VIEWS } from "@ValenceClient/admin/ObservabilitySearchSchema";
+import type { ObservabilityView } from "@ValenceClient/admin/ObservabilitySearchSchema";
 
 /**
  * Reads which view of the jobs and logs page an address asked to open on.
@@ -15,6 +15,6 @@ const readObservabilityView = (
   view: string | undefined,
   panel: string | undefined,
 ): ObservabilityView | undefined =>
-  OBSERVABILITY_VIEWS.find((one) => one === view) ?? (panel === 'logs' ? 'logs' : undefined);
+  OBSERVABILITY_VIEWS.find((one) => one === view) ?? (panel === "logs" ? "logs" : undefined);
 
 export { readObservabilityView };

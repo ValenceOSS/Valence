@@ -1,10 +1,10 @@
-import { takeTurns } from '@ValenceServer/monitor/takeTurns';
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { join } from 'node:path';
-import { PICTURE_FOLDERS } from '@ValenceServer/pictures/PICTURE_FOLDERS';
-import { framedNameOf } from '@ValenceServer/pictures/framedNameOf';
-import { processedNameOf } from '@ValenceServer/pictures/processedNameOf';
+import { takeTurns } from "@ValenceServer/monitor/takeTurns";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { join } from "node:path";
+import { PICTURE_FOLDERS } from "@ValenceServer/pictures/PICTURE_FOLDERS";
+import { framedNameOf } from "@ValenceServer/pictures/framedNameOf";
+import { processedNameOf } from "@ValenceServer/pictures/processedNameOf";
 
 type CacheFileSystem = {
   list: (directory: string) => Promise<string[]>;
@@ -24,7 +24,7 @@ type CleanupImageCacheOptions = {
   onProgress?: (phase: SweepPhase, processed: number, total: number) => void;
 };
 
-type SweepPhase = 'cache' | 'profiles' | 'music';
+type SweepPhase = "cache" | "profiles" | "music";
 
 /**
  * Takes the filename off a path, since what the database points at is a name and what the sweep
@@ -33,7 +33,7 @@ type SweepPhase = 'cache' | 'profiles' | 'music';
  * @param path - The path.
  * @returns Its last segment.
  */
-const baseName = (path: string): string => path.split('/').pop() ?? path;
+const baseName = (path: string): string => path.split("/").pop() ?? path;
 
 const NARROWED_OR_TYPED = /(-w\d+|\.type)$/u;
 
@@ -44,7 +44,7 @@ const NARROWED_OR_TYPED = /(-w\d+|\.type)$/u;
  * @param name - A file in the cache.
  * @returns The name of the picture it was kept for.
  */
-const pictureNamed = (name: string): string => name.replace(NARROWED_OR_TYPED, '');
+const pictureNamed = (name: string): string => name.replace(NARROWED_OR_TYPED, "");
 
 /**
  * Removes every file in some directories that nothing in the database points at any more, which is
@@ -63,8 +63,8 @@ const sweep = async (
   folders: readonly { directory: string; isValid: (fileName: string) => boolean }[],
   files: CacheFileSystem,
   phase: SweepPhase,
-  onProgress?: CleanupImageCacheOptions['onProgress'],
-  onProblem?: CleanupImageCacheOptions['onProblem'],
+  onProgress?: CleanupImageCacheOptions["onProgress"],
+  onProblem?: CleanupImageCacheOptions["onProblem"],
 ): Promise<number> => {
   const listed = (
     await Promise.all(
@@ -135,7 +135,7 @@ const cleanupImageCache = async ({
   const cacheRemoved = await sweep(
     [{ directory: imageCacheDir, isValid: (name) => validCacheNames.has(pictureNamed(name)) }],
     files,
-    'cache',
+    "cache",
     onProgress,
     onProblem,
   );
@@ -162,7 +162,7 @@ const cleanupImageCache = async ({
       },
     ],
     files,
-    'profiles',
+    "profiles",
     onProgress,
     onProblem,
   );
@@ -178,7 +178,7 @@ const cleanupImageCache = async ({
   const musicRemoved = await sweep(
     [{ directory: musicDir, isValid: (name) => artwork.has(name) }],
     files,
-    'music',
+    "music",
     onProgress,
     onProblem,
   );

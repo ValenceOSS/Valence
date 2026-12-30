@@ -1,4 +1,4 @@
-import { PlaylistImportSourceSchema } from '@ValenceContracts/schemas/PlaylistImportSource';
+import { PlaylistImportSourceSchema } from "@ValenceContracts/schemas/PlaylistImportSource";
 
 /**
  * The address of the catalogue playlist a playlist is kept in step with, where it follows one of
@@ -15,7 +15,7 @@ const catalogueUrlOf = (stored: string | null): string | null => {
   try {
     const source = PlaylistImportSourceSchema.safeParse(JSON.parse(stored));
 
-    return source.success && (source.data.kind === 'apple' || source.data.kind === 'deezer')
+    return source.success && (source.data.kind === "apple" || source.data.kind === "deezer")
       ? source.data.url
       : null;
   } catch {

@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import type { NameDialogProps } from './NameDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import type { NameDialogProps } from "./NameDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks what something should be called — a profile being renamed, a playlist folder being made or
@@ -43,7 +43,7 @@ const NameDialog = ({ title, initialName, longest, isOpen, onClose, onSave }: Na
         }
       }}
     >
-      <DialogHeader compact closeLabel={t('common.close')}>
+      <DialogHeader compact closeLabel={t("common.close")}>
         <DialogTitle>{title}</DialogTitle>
       </DialogHeader>
 
@@ -54,7 +54,7 @@ const NameDialog = ({ title, initialName, longest, isOpen, onClose, onSave }: Na
         onSubmit={(event) => {
           event.preventDefault();
 
-          if (wanted === '' || wanted.length > longest) {
+          if (wanted === "" || wanted.length > longest) {
             return;
           }
 
@@ -69,7 +69,7 @@ const NameDialog = ({ title, initialName, longest, isOpen, onClose, onSave }: Na
         }}
       >
         <DialogContent>
-          <Field label={t('common.name')}>
+          <Field label={t("common.name")}>
             <Input
               value={name}
               onValueChange={(next) => {
@@ -82,12 +82,12 @@ const NameDialog = ({ title, initialName, longest, isOpen, onClose, onSave }: Na
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t("common.cancel"), onChoose: onClose }}
           confirm={{
-            label: t('common.save'),
+            label: t("common.save"),
             submit: true,
             loading: isSaving,
-            disabled: wanted === '' || wanted.length > longest,
+            disabled: wanted === "" || wanted.length > longest,
           }}
         />
       </Form>
@@ -95,6 +95,6 @@ const NameDialog = ({ title, initialName, longest, isOpen, onClose, onSave }: Na
   );
 };
 
-NameDialog.displayName = 'NameDialog';
+NameDialog.displayName = "NameDialog";
 
 export { NameDialog };

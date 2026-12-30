@@ -1,6 +1,6 @@
-import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
-import type { AudiobookTrack } from '@ValenceClient/books/createAudiobookPlayer';
-import type { BookChapter } from '@ValenceContracts/schemas/Book';
+import { isAudiobookFormat } from "@ValenceContracts/schemas/Book";
+import type { AudiobookTrack } from "@ValenceClient/books/createAudiobookPlayer";
+import type { BookChapter } from "@ValenceContracts/schemas/Book";
 
 /**
  * The tracks a book is listened to by: its chapters that are sound rather than text, in the order

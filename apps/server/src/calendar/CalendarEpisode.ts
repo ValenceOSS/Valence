@@ -1,4 +1,4 @@
-import type { ShowSummary } from '@ValenceContracts/schemas/Show';
+import type { ShowSummary } from "@ValenceContracts/schemas/Show";
 
 type CalendarEpisode = {
   show: ShowSummary;

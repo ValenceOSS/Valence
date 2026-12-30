@@ -1,6 +1,6 @@
-import { isUploadableTo } from '@ValenceContracts/functions/isUploadableTo';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { QueuedUpload } from './UploadMediaDialog.types';
+import { isUploadableTo } from "@ValenceContracts/functions/isUploadableTo";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { QueuedUpload } from "./UploadMediaDialog.types";
 
 /**
  * Sorts what somebody chose into what a library will take and what it will not, and gives each
@@ -23,7 +23,7 @@ const queueUploads = (
   const skipped: string[] = [];
 
   const pathOf = (file: File) =>
-    file.webkitRelativePath === '' ? file.name : file.webkitRelativePath;
+    file.webkitRelativePath === "" ? file.name : file.webkitRelativePath;
   const inOrder = [...files].sort((one, other) =>
     pathOf(one).localeCompare(pathOf(other), undefined, { numeric: true }),
   );
@@ -36,7 +36,7 @@ const queueUploads = (
         id: `${(first + queued.length).toString()}:${path}`,
         path,
         file,
-        status: 'waiting',
+        status: "waiting",
         message: null,
       });
     } else {

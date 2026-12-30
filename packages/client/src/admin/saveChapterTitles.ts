@@ -1,8 +1,8 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { ChapterTitlesSchema } from '@ValenceContracts/schemas/ChapterTitles';
-import type { ChapterTitles, SaveChapterTitles } from '@ValenceContracts/schemas/ChapterTitles';
-import type { ChaptersOf } from './ChaptersOf.types';
-import { t } from '@ValenceI18n/t';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { ChapterTitlesSchema } from "@ValenceContracts/schemas/ChapterTitles";
+import type { ChapterTitles, SaveChapterTitles } from "@ValenceContracts/schemas/ChapterTitles";
+import type { ChaptersOf } from "./ChaptersOf.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Saves the chapters edited for an audiobook, film or episode, or which set of them it uses.
@@ -19,8 +19,8 @@ const saveChapterTitles = async (
   ChapterTitlesSchema.parse(
     await changeOnServer(
       `/api/${of.kind}/${of.id}/chapter-titles`,
-      { method: 'PUT', json: { use: change.use, chapters: change.chapters } },
-      t('client.admin.saveChapterTitles.theChapterTitlesCouldNotBeSaved'),
+      { method: "PUT", json: { use: change.use, chapters: change.chapters } },
+      t("client.admin.saveChapterTitles.theChapterTitlesCouldNotBeSaved"),
     ),
   );
 

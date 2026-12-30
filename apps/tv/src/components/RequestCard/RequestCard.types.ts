@@ -1,5 +1,5 @@
-import type { RequestProgress } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import type { RequestProgress } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 type RequestCardProps = {
   request: MediaRequest;

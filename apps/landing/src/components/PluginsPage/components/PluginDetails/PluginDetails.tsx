@@ -1,15 +1,15 @@
-import { useId, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { IconArrowUpRight, IconChevronDownFilled } from '@tabler/icons-react';
-import { Button } from '@ValenceUI/Button';
-import { Link } from '@ValenceUI/Link';
-import { cn } from '@ValenceUI/cn';
-import { openSpring, stillTransition } from '@ValenceUI/animations/reveal';
-import { describePermission } from '@ValenceLanding/content/plugins/describePermission';
-import type { PluginDetailsProps } from './PluginDetails.types';
+import { useId, useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { IconArrowUpRight, IconChevronDownFilled } from "@tabler/icons-react";
+import { Button } from "@ValenceUI/Button";
+import { Link } from "@ValenceUI/Link";
+import { cn } from "@ValenceUI/cn";
+import { openSpring, stillTransition } from "@ValenceUI/animations/reveal";
+import { describePermission } from "@ValenceLanding/content/plugins/describePermission";
+import type { PluginDetailsProps } from "./PluginDetails.types";
 
 const QUIET_LINK =
-  'inline-flex items-center gap-1 text-sm font-semibold text-text-muted no-underline hover:text-text';
+  "inline-flex items-center gap-1 text-sm font-semibold text-text-muted no-underline hover:text-text";
 
 /**
  * Everything about a plugin that most visitors can skip, folded away beneath its card: exactly
@@ -38,13 +38,13 @@ const PluginDetails = ({ plugin }: PluginDetailsProps) => {
           setIsOpen((was) => !was);
         }}
       >
-        {isOpen ? 'Hide details' : 'Details'}
+        {isOpen ? "Hide details" : "Details"}
         <IconChevronDownFilled
           size={14}
           aria-hidden
           className={cn(
-            'transition-transform duration-[var(--duration-fast)] motion-reduce:transition-none',
-            isOpen ? 'rotate-180' : '',
+            "transition-transform duration-[var(--duration-fast)] motion-reduce:transition-none",
+            isOpen ? "rotate-180" : "",
           )}
         />
       </Button>
@@ -55,7 +55,7 @@ const PluginDetails = ({ plugin }: PluginDetailsProps) => {
             key="details"
             id={panelId}
             initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
+            animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={transition}
             className="overflow-hidden"
@@ -91,6 +91,6 @@ const PluginDetails = ({ plugin }: PluginDetailsProps) => {
   );
 };
 
-PluginDetails.displayName = 'PluginDetails';
+PluginDetails.displayName = "PluginDetails";
 
 export { PluginDetails };

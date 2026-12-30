@@ -1,18 +1,18 @@
-import { Shuffle } from '@keyline-icons/react-native';
-import { Sparkle as SparkleFilled } from '@keyline-icons/react-native/fill';
-import { StyleSheet, View } from 'react-native';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AShuffleMarkProps } from './AShuffleMark.types';
+import { Shuffle } from "@keyline-icons/react-native";
+import { Sparkle as SparkleFilled } from "@keyline-icons/react-native/fill";
+import { StyleSheet, View } from "react-native";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AShuffleMarkProps } from "./AShuffleMark.types";
 
 const ROOM = 18;
 
 const DOT = 4;
 
 const styles = StyleSheet.create({
-  dot: { borderRadius: DOT / 2, bottom: 2, height: DOT, position: 'absolute', width: DOT },
-  sparkle: { position: 'absolute', right: 1, top: 1 },
-  whole: { alignItems: 'center', justifyContent: 'center' },
+  dot: { borderRadius: DOT / 2, bottom: 2, height: DOT, position: "absolute", width: DOT },
+  sparkle: { position: "absolute", right: 1, top: 1 },
+  whole: { alignItems: "center", justifyContent: "center" },
 });
 
 /**
@@ -26,21 +26,21 @@ const styles = StyleSheet.create({
 const AShuffleMark = ({ mode, size }: AShuffleMarkProps) => {
   const colours = useTheColours();
   const across = size + ROOM;
-  const ink = mode === 'off' ? colours.textMuted : colours.accent;
+  const ink = mode === "off" ? colours.textMuted : colours.accent;
 
   return (
     <View style={[styles.whole, { height: across, width: across }]}>
       <Icon of={Shuffle} size={size} colour={ink} />
-      {mode === 'smart' ? (
+      {mode === "smart" ? (
         <View style={styles.sparkle}>
           <Icon of={SparkleFilled} size={Math.round(size / 2)} colour={ink} />
         </View>
       ) : null}
-      {mode === 'off' ? null : <View style={[styles.dot, { backgroundColor: ink }]} />}
+      {mode === "off" ? null : <View style={[styles.dot, { backgroundColor: ink }]} />}
     </View>
   );
 };
 
-AShuffleMark.displayName = 'AShuffleMark';
+AShuffleMark.displayName = "AShuffleMark";
 
 export { AShuffleMark };

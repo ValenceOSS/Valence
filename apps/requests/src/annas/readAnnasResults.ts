@@ -1,8 +1,8 @@
-import { load } from 'cheerio';
-import { readSize } from '@ValenceRequests/cardigann/readSize';
-import type { AnnasResult } from '@ValenceRequests/annas/AnnasResult';
-import type { Cheerio, CheerioAPI } from 'cheerio';
-import type { AnyNode } from 'domhandler';
+import { load } from "cheerio";
+import { readSize } from "@ValenceRequests/cardigann/readSize";
+import type { AnnasResult } from "@ValenceRequests/annas/AnnasResult";
+import type { Cheerio, CheerioAPI } from "cheerio";
+import type { AnyNode } from "domhandler";
 
 const MD5 = /^[a-f0-9]{32}$/;
 
@@ -18,7 +18,7 @@ const YEAR = /^\d{4}$/;
  * @param text - What it says.
  * @returns The same, tidied.
  */
-const tidy = (text: string): string => text.replace(/\s+/g, ' ').trim();
+const tidy = (text: string): string => text.replace(/\s+/g, " ").trim();
 
 /**
  * Finds the line on a result card that reads like "English [en] · EPUB · 0.4MB · 2014 · …", by the
@@ -30,8 +30,8 @@ const tidy = (text: string): string => text.replace(/\s+/g, ' ').trim();
  */
 const detailsOf = ($: CheerioAPI, card: Cheerio<AnyNode>): string => {
   const marked = card
-    .find('div.font-semibold.text-sm')
-    .filter((_, div) => ($(div).attr('class') ?? '').includes('leading-[1.2]'))
+    .find("div.font-semibold.text-sm")
+    .filter((_, div) => ($(div).attr("class") ?? "").includes("leading-[1.2]"))
     .first();
 
   if (marked.length > 0) {
@@ -39,11 +39,11 @@ const detailsOf = ($: CheerioAPI, card: Cheerio<AnyNode>): string => {
   }
 
   const shaped = card
-    .find('div')
+    .find("div")
     .filter((_, div) => {
       const text = $(div).text();
 
-      return text.includes('·') && /\d\s*[KMG]B/.test(text) && $(div).find('div').length === 0;
+      return text.includes("·") && /\d\s*[KMG]B/.test(text) && $(div).find("div").length === 0;
     })
     .first();
 
@@ -68,10 +68,10 @@ const readAnnasResults = (html: string): AnnasResult[] => {
 
   links.each((_, element) => {
     const link = $(element);
-    const md5 = (link.attr('href') ?? '').split('/').at(-1)?.split(/[?#]/)[0] ?? '';
+    const md5 = (link.attr("href") ?? "").split("/").at(-1)?.split(/[?#]/)[0] ?? "";
     const title = tidy(link.text());
 
-    if (!MD5.test(md5) || title === '' || seen.has(md5)) {
+    if (!MD5.test(md5) || title === "" || seen.has(md5)) {
       return;
     }
 
@@ -86,25 +86,25 @@ const readAnnasResults = (html: string): AnnasResult[] => {
 
       card = parent;
 
-      if (card.hasClass('flex') && card.hasClass('pt-3')) {
+      if (card.hasClass("flex") && card.hasClass("pt-3")) {
         break;
       }
     }
 
     seen.add(md5);
 
-    const authors = card.find("span[class*='icon-[mdi--user-edit]']").first().closest('a').text();
+    const authors = card.find("span[class*='icon-[mdi--user-edit]']").first().closest("a").text();
     const parts = detailsOf($, card)
-      .split('·')
+      .split("·")
       .map((part) => tidy(part));
     const extension =
-      parts.find((part) => !part.includes('[') && EXTENSION.test(part.replaceAll('-', ''))) ?? null;
+      parts.find((part) => !part.includes("[") && EXTENSION.test(part.replaceAll("-", ""))) ?? null;
     const size = parts.find((part) => SIZE.test(part));
 
     results.push({
       md5,
       title,
-      authors: tidy(authors) === '' ? [] : [tidy(authors)],
+      authors: tidy(authors) === "" ? [] : [tidy(authors)],
       extension: extension === null ? null : extension.toLowerCase(),
       sizeBytes: size === undefined ? null : readSize(size),
       year: parts.find((part) => YEAR.test(part)) ?? null,

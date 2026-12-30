@@ -1,4 +1,4 @@
-import type { CardigannSetting } from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
+import type { CardigannSetting } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
 
 const SECRET_NAMES = /pass|key|cookie|token|secret|pin|2fa|otp|pid|captcha/i;
 
@@ -9,7 +9,7 @@ const SECRET_NAMES = /pass|key|cookie|token|secret|pin|2fa|otp|pid|captcha/i;
  * @param setting - The setting.
  * @returns Whether it is secret.
  */
-const isSecretSetting = (setting: Pick<CardigannSetting, 'name' | 'type'>): boolean =>
-  setting.type === 'password' || (setting.type === 'text' && SECRET_NAMES.test(setting.name));
+const isSecretSetting = (setting: Pick<CardigannSetting, "name" | "type">): boolean =>
+  setting.type === "password" || (setting.type === "text" && SECRET_NAMES.test(setting.name));
 
 export { isSecretSetting };

@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const TITLE_SUBJECT_KINDS = ['film', 'show', 'season', 'episode'] as const;
+const TITLE_SUBJECT_KINDS = ["film", "show", "season", "episode"] as const;
 
 const TitleSubjectKindSchema = z.enum(TITLE_SUBJECT_KINDS);
 
@@ -12,7 +12,7 @@ const DaySchema = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/)
   .refine((day) => {
-    const [year = 0, month = 0, date = 0] = day.split('-').map(Number);
+    const [year = 0, month = 0, date = 0] = day.split("-").map(Number);
     const read = new Date(Date.UTC(year, month - 1, date));
 
     return (
@@ -83,34 +83,34 @@ const TITLE_FIELD_SCHEMAS = {
 };
 
 const TitleFieldSchema = z.enum([
-  'title',
-  'sortTitle',
-  'originalTitle',
-  'tagline',
-  'overview',
-  'releaseDate',
-  'addedAt',
-  'status',
-  'genres',
-  'tags',
-  'studios',
-  'networks',
-  'certifications',
-  'rating',
-  'rottenTomatoes',
-  'imdbId',
-  'tvdbId',
-  'anilistId',
-  'malId',
-  'trailer',
-  'cast',
-  'guestStars',
-  'originalLanguage',
-  'countries',
-  'creators',
-  'directors',
-  'writers',
-  'note',
+  "title",
+  "sortTitle",
+  "originalTitle",
+  "tagline",
+  "overview",
+  "releaseDate",
+  "addedAt",
+  "status",
+  "genres",
+  "tags",
+  "studios",
+  "networks",
+  "certifications",
+  "rating",
+  "rottenTomatoes",
+  "imdbId",
+  "tvdbId",
+  "anilistId",
+  "malId",
+  "trailer",
+  "cast",
+  "guestStars",
+  "originalLanguage",
+  "countries",
+  "creators",
+  "directors",
+  "writers",
+  "note",
 ]);
 
 const FIELDS_OF_KIND: Record<
@@ -118,64 +118,64 @@ const FIELDS_OF_KIND: Record<
   readonly z.infer<typeof TitleFieldSchema>[]
 > = {
   film: [
-    'title',
-    'sortTitle',
-    'originalTitle',
-    'tagline',
-    'overview',
-    'releaseDate',
-    'addedAt',
-    'genres',
-    'tags',
-    'studios',
-    'certifications',
-    'rating',
-    'rottenTomatoes',
-    'imdbId',
-    'tvdbId',
-    'trailer',
-    'originalLanguage',
-    'countries',
-    'directors',
-    'writers',
-    'cast',
-    'note',
+    "title",
+    "sortTitle",
+    "originalTitle",
+    "tagline",
+    "overview",
+    "releaseDate",
+    "addedAt",
+    "genres",
+    "tags",
+    "studios",
+    "certifications",
+    "rating",
+    "rottenTomatoes",
+    "imdbId",
+    "tvdbId",
+    "trailer",
+    "originalLanguage",
+    "countries",
+    "directors",
+    "writers",
+    "cast",
+    "note",
   ],
   show: [
-    'title',
-    'sortTitle',
-    'originalTitle',
-    'tagline',
-    'overview',
-    'releaseDate',
-    'status',
-    'genres',
-    'tags',
-    'studios',
-    'networks',
-    'certifications',
-    'rating',
-    'imdbId',
-    'tvdbId',
-    'anilistId',
-    'malId',
-    'trailer',
-    'originalLanguage',
-    'countries',
-    'creators',
-    'cast',
-    'note',
+    "title",
+    "sortTitle",
+    "originalTitle",
+    "tagline",
+    "overview",
+    "releaseDate",
+    "status",
+    "genres",
+    "tags",
+    "studios",
+    "networks",
+    "certifications",
+    "rating",
+    "imdbId",
+    "tvdbId",
+    "anilistId",
+    "malId",
+    "trailer",
+    "originalLanguage",
+    "countries",
+    "creators",
+    "cast",
+    "note",
   ],
-  season: ['title', 'overview', 'releaseDate', 'note'],
+  season: ["title", "overview", "releaseDate", "note"],
   episode: [
-    'title',
-    'overview',
-    'releaseDate',
-    'addedAt',
-    'directors',
-    'writers',
-    'guestStars',
-    'note',
+    "title",
+    "overview",
+    "releaseDate",
+    "addedAt",
+    "directors",
+    "writers",
+    "guestStars",
+    "note",
   ],
 };
 
@@ -188,7 +188,7 @@ const TitleValueSchema = z.union([
   z.null(),
 ]);
 
-const FieldSourceSchema = z.enum(['catalogue', 'file', 'edited', 'locked']);
+const FieldSourceSchema = z.enum(["catalogue", "file", "edited", "locked"]);
 
 const TitleFieldStateSchema = z.object({
   value: TitleValueSchema,
@@ -222,7 +222,7 @@ const TitleChangeSchema = z.object({
   changeSetId: z.string(),
   at: z.string(),
   by: z.string().nullable(),
-  action: z.enum(['set', 'reset', 'lock', 'undo', 'rematch']),
+  action: z.enum(["set", "reset", "lock", "undo", "rematch"]),
   fields: z.array(
     z.object({
       field: TitleFieldSchema,

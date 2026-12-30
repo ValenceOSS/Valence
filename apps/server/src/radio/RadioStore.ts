@@ -1,4 +1,4 @@
-import type { RadioIconScope, RadioStation } from '@ValenceContracts/schemas/RadioStation';
+import type { RadioIconScope, RadioStation } from "@ValenceContracts/schemas/RadioStation";
 
 type RadioIcon = {
   scope: RadioIconScope;

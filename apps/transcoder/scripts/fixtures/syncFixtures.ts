@@ -1,25 +1,25 @@
-import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { z } from 'zod';
-import { fixtureArguments } from './fixtureArguments';
-import { fixtureFileName, fixturesUpTo } from './fixtureMatrix';
-import type { Fixture, FixtureTier } from './fixtureMatrix';
-import { fixturesDirectoryHere } from './fixturesDirectory';
-import { fetchedUpTo } from './fetchedFixtures';
-import type { FetchedFixture } from './fetchedFixtures';
-import { derivedArguments, derivedUpTo } from './derivedFixtures';
-import type { DerivedFixture } from './derivedFixtures';
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { z } from "zod";
+import { fixtureArguments } from "./fixtureArguments";
+import { fixtureFileName, fixturesUpTo } from "./fixtureMatrix";
+import type { Fixture, FixtureTier } from "./fixtureMatrix";
+import { fixturesDirectoryHere } from "./fixturesDirectory";
+import { fetchedUpTo } from "./fetchedFixtures";
+import type { FetchedFixture } from "./fetchedFixtures";
+import { derivedArguments, derivedUpTo } from "./derivedFixtures";
+import type { DerivedFixture } from "./derivedFixtures";
 import {
   baseStreamArguments,
   muxArguments,
   synthesisedUpTo,
   toolUrl,
   TOOLS,
-} from './synthesisedFixtures';
-import type { SynthesisedFixture } from './synthesisedFixtures';
-import { dolbyVisionConfig, hdr10PlusMetadata } from './synthesisedMetadata';
+} from "./synthesisedFixtures";
+import type { SynthesisedFixture } from "./synthesisedFixtures";
+import { dolbyVisionConfig, hdr10PlusMetadata } from "./synthesisedMetadata";
 
 const ManifestEntrySchema = z.object({
   name: z.string().min(1),
@@ -40,9 +40,9 @@ type ManifestEntry = z.infer<typeof ManifestEntrySchema>;
 
 type Manifest = z.infer<typeof ManifestSchema>;
 
-const MANIFEST_PATH = join(import.meta.dirname, '..', '..', '..', '..', 'fixtures.manifest.json');
+const MANIFEST_PATH = join(import.meta.dirname, "..", "..", "..", "..", "fixtures.manifest.json");
 
-const ffmpeg = (): string => process.env['VALENCE_FFMPEG'] ?? 'ffmpeg';
+const ffmpeg = (): string => process.env["VALENCE_FFMPEG"] ?? "ffmpeg";
 
 /**
  * The version string of the FFmpeg that built the corpus.
@@ -54,9 +54,9 @@ const ffmpeg = (): string => process.env['VALENCE_FFMPEG'] ?? 'ffmpeg';
  * @returns The first line of `ffmpeg -version`, or a marker when it cannot be run.
  */
 const ffmpegVersion = (): string => {
-  const result = spawnSync(ffmpeg(), ['-version'], { encoding: 'utf8' });
+  const result = spawnSync(ffmpeg(), ["-version"], { encoding: "utf8" });
 
-  return result.stdout.split('\n')[0]?.trim() ?? 'unknown';
+  return result.stdout.split("\n")[0]?.trim() ?? "unknown";
 };
 
 /**
@@ -66,7 +66,7 @@ const ffmpegVersion = (): string => {
  * @returns Its digest, hex encoded.
  */
 const digestOf = (path: string): string =>
-  createHash('sha256').update(readFileSync(path)).digest('hex');
+  createHash("sha256").update(readFileSync(path)).digest("hex");
 
 const entryFor = (fixture: Fixture, file: string, path: string): ManifestEntry => ({
   name: fixture.name,
@@ -101,7 +101,7 @@ const buildFixture = (
   directory: string,
   force: boolean,
   recorded: ManifestEntry | undefined,
-): { kind: 'built' | 'kept'; entry: ManifestEntry } | { kind: 'failed'; reason: string } => {
+): { kind: "built" | "kept"; entry: ManifestEntry } | { kind: "failed"; reason: string } => {
   const file = fixtureFileName(fixture);
   const path = join(directory, file);
   const present = existsSync(path) && statSync(path).size > 0;
@@ -110,7 +110,7 @@ const buildFixture = (
     const entry = entryFor(fixture, file, path);
 
     if (recorded === undefined || recorded.sha256 === entry.sha256) {
-      return { kind: 'kept', entry };
+      return { kind: "kept", entry };
     }
 
     process.stdout.write(
@@ -118,7 +118,7 @@ const buildFixture = (
     );
   }
 
-  const result = spawnSync(ffmpeg(), fixtureArguments(fixture, path), { encoding: 'utf8' });
+  const result = spawnSync(ffmpeg(), fixtureArguments(fixture, path), { encoding: "utf8" });
 
   if (result.status !== 0 || !existsSync(path) || statSync(path).size === 0) {
     if (existsSync(path)) {
@@ -126,12 +126,12 @@ const buildFixture = (
     }
 
     return {
-      kind: 'failed',
-      reason: result.stderr.trim().split('\n').slice(-3).join('\n'),
+      kind: "failed",
+      reason: result.stderr.trim().split("\n").slice(-3).join("\n"),
     };
   }
 
-  return { kind: 'built', entry: entryFor(fixture, file, path) };
+  return { kind: "built", entry: entryFor(fixture, file, path) };
 };
 
 /**
@@ -141,10 +141,10 @@ const buildFixture = (
  * @returns The highest tier to build.
  */
 const requestedTier = (argv: readonly string[]): FixtureTier => {
-  const flag = argv.indexOf('--tier');
-  const value = flag === -1 ? '' : (argv[flag + 1] ?? '');
+  const flag = argv.indexOf("--tier");
+  const value = flag === -1 ? "" : (argv[flag + 1] ?? "");
 
-  return value === '1' ? 1 : value === '2' ? 2 : 0;
+  return value === "1" ? 1 : value === "2" ? 2 : 0;
 };
 
 /**
@@ -166,7 +166,7 @@ const fetchFixture = async (
   force: boolean,
   recorded: ManifestEntry | undefined,
 ): Promise<
-  { kind: 'built' | 'kept'; entry: ManifestEntry } | { kind: 'failed'; reason: string }
+  { kind: "built" | "kept"; entry: ManifestEntry } | { kind: "failed"; reason: string }
 > => {
   const path = join(directory, fixture.file);
 
@@ -185,33 +185,33 @@ const fetchFixture = async (
 
     if (recorded !== undefined && recorded.sha256 !== entry.sha256) {
       return {
-        kind: 'failed',
+        kind: "failed",
         reason: `checksum does not match the manifest.\n  manifest ${recorded.sha256}\n  on disk  ${entry.sha256}`,
       };
     }
 
-    return { kind: 'kept', entry };
+    return { kind: "kept", entry };
   }
 
   try {
     const response = await fetch(fixture.url);
 
     if (!response.ok) {
-      return { kind: 'failed', reason: `${fixture.url} answered ${response.status.toString()}` };
+      return { kind: "failed", reason: `${fixture.url} answered ${response.status.toString()}` };
     }
 
     writeFileSync(path, Buffer.from(await response.arrayBuffer()));
   } catch (error) {
-    return { kind: 'failed', reason: `${fixture.url} could not be reached: ${String(error)}` };
+    return { kind: "failed", reason: `${fixture.url} could not be reached: ${String(error)}` };
   }
 
   if (statSync(path).size === 0) {
     rmSync(path);
 
-    return { kind: 'failed', reason: `${fixture.url} returned nothing` };
+    return { kind: "failed", reason: `${fixture.url} returned nothing` };
   }
 
-  return { kind: 'built', entry: describe() };
+  return { kind: "built", entry: describe() };
 };
 
 /**
@@ -230,14 +230,14 @@ const deriveFixture = (
   directory: string,
   force: boolean,
 ):
-  | { kind: 'built' | 'kept'; entry: ManifestEntry }
-  | { kind: 'failed'; reason: string }
-  | { kind: 'no-source' } => {
+  | { kind: "built" | "kept"; entry: ManifestEntry }
+  | { kind: "failed"; reason: string }
+  | { kind: "no-source" } => {
   const source = join(directory, fixture.from);
   const path = join(directory, fixture.file);
 
   if (!existsSync(source)) {
-    return { kind: 'no-source' };
+    return { kind: "no-source" };
   }
 
   const describe = (): ManifestEntry => ({
@@ -251,11 +251,11 @@ const deriveFixture = (
   });
 
   if (!force && existsSync(path) && statSync(path).size > 0) {
-    return { kind: 'kept', entry: describe() };
+    return { kind: "kept", entry: describe() };
   }
 
   const result = spawnSync(ffmpeg(), derivedArguments(fixture, source, path), {
-    encoding: 'utf8',
+    encoding: "utf8",
   });
 
   if (result.status !== 0 || !existsSync(path) || statSync(path).size === 0) {
@@ -263,13 +263,13 @@ const deriveFixture = (
       rmSync(path);
     }
 
-    return { kind: 'failed', reason: result.stderr.trim().split('\n').slice(-2).join('\n') };
+    return { kind: "failed", reason: result.stderr.trim().split("\n").slice(-2).join("\n") };
   }
 
-  return { kind: 'built', entry: describe() };
+  return { kind: "built", entry: describe() };
 };
 
-const mkvmerge = (): string => process.env['VALENCE_MKVMERGE'] ?? 'mkvmerge';
+const mkvmerge = (): string => process.env["VALENCE_MKVMERGE"] ?? "mkvmerge";
 
 /**
  * Fetches a metadata tool for this machine, unless it is already here.
@@ -281,51 +281,51 @@ const mkvmerge = (): string => process.env['VALENCE_MKVMERGE'] ?? 'mkvmerge';
 const fetchTool = async (
   tool: keyof typeof TOOLS,
   directory: string,
-): Promise<{ kind: 'ready'; path: string } | { kind: 'failed'; reason: string }> => {
-  const bin = join(directory, 'tools', TOOLS[tool].binary);
+): Promise<{ kind: "ready"; path: string } | { kind: "failed"; reason: string }> => {
+  const bin = join(directory, "tools", TOOLS[tool].binary);
 
   if (existsSync(bin)) {
-    return { kind: 'ready', path: bin };
+    return { kind: "ready", path: bin };
   }
 
   const source = toolUrl(tool, process.platform, process.arch);
 
   if (source === null) {
-    return { kind: 'failed', reason: `no ${TOOLS[tool].binary} build for ${process.platform}` };
+    return { kind: "failed", reason: `no ${TOOLS[tool].binary} build for ${process.platform}` };
   }
 
-  mkdirSync(join(directory, 'tools'), { recursive: true });
+  mkdirSync(join(directory, "tools"), { recursive: true });
 
-  const archive = join(directory, 'tools', `${TOOLS[tool].binary}.download`);
+  const archive = join(directory, "tools", `${TOOLS[tool].binary}.download`);
 
   try {
     const response = await fetch(source.url);
 
     if (!response.ok) {
-      return { kind: 'failed', reason: `${source.url} answered ${response.status.toString()}` };
+      return { kind: "failed", reason: `${source.url} answered ${response.status.toString()}` };
     }
 
     writeFileSync(archive, Buffer.from(await response.arrayBuffer()));
   } catch (error) {
-    return { kind: 'failed', reason: `${source.url} could not be reached: ${String(error)}` };
+    return { kind: "failed", reason: `${source.url} could not be reached: ${String(error)}` };
   }
 
   const unpack =
-    source.archive === 'zip'
-      ? spawnSync('unzip', ['-oj', archive, TOOLS[tool].binary, '-d', join(directory, 'tools')], {
-          encoding: 'utf8',
+    source.archive === "zip"
+      ? spawnSync("unzip", ["-oj", archive, TOOLS[tool].binary, "-d", join(directory, "tools")], {
+          encoding: "utf8",
         })
-      : spawnSync('tar', ['-xzf', archive, '-C', join(directory, 'tools')], { encoding: 'utf8' });
+      : spawnSync("tar", ["-xzf", archive, "-C", join(directory, "tools")], { encoding: "utf8" });
 
   rmSync(archive, { force: true });
 
   if (unpack.status !== 0 || !existsSync(bin)) {
-    return { kind: 'failed', reason: `could not unpack ${TOOLS[tool].binary}` };
+    return { kind: "failed", reason: `could not unpack ${TOOLS[tool].binary}` };
   }
 
-  spawnSync('chmod', ['+x', bin]);
+  spawnSync("chmod", ["+x", bin]);
 
-  return { kind: 'ready', path: bin };
+  return { kind: "ready", path: bin };
 };
 
 /**
@@ -346,7 +346,7 @@ const synthesiseFixture = (
   directory: string,
   tools: { dovi: string; hdr10plus: string },
   force: boolean,
-): { kind: 'built' | 'kept'; entry: ManifestEntry } | { kind: 'failed'; reason: string } => {
+): { kind: "built" | "kept"; entry: ManifestEntry } | { kind: "failed"; reason: string } => {
   const path = join(directory, fixture.file);
 
   const describe = (): ManifestEntry => ({
@@ -359,7 +359,7 @@ const synthesiseFixture = (
   });
 
   if (!force && existsSync(path) && statSync(path).size > 0) {
-    return { kind: 'kept', entry: describe() };
+    return { kind: "kept", entry: describe() };
   }
 
   const stem = join(directory, `.synthesising-${fixture.name}`);
@@ -373,27 +373,27 @@ const synthesiseFixture = (
     }
   };
 
-  const encoded = spawnSync(ffmpeg(), baseStreamArguments(fixture, base), { encoding: 'utf8' });
+  const encoded = spawnSync(ffmpeg(), baseStreamArguments(fixture, base), { encoding: "utf8" });
 
   if (encoded.status !== 0) {
     clean();
 
-    return { kind: 'failed', reason: encoded.stderr.trim().split('\n').slice(-2).join('\n') };
+    return { kind: "failed", reason: encoded.stderr.trim().split("\n").slice(-2).join("\n") };
   }
 
-  if (fixture.system === 'DolbyVision') {
+  if (fixture.system === "DolbyVision") {
     writeFileSync(description, `${JSON.stringify(dolbyVisionConfig(fixture.frames), null, 2)}\n`);
 
-    const rpu = spawnSync(tools.dovi, ['generate', '-j', description, '-o', `${stem}.rpu`], {
-      encoding: 'utf8',
+    const rpu = spawnSync(tools.dovi, ["generate", "-j", description, "-o", `${stem}.rpu`], {
+      encoding: "utf8",
     });
 
     const injected =
       rpu.status === 0
         ? spawnSync(
             tools.dovi,
-            ['inject-rpu', '-i', base, '--rpu-in', `${stem}.rpu`, '-o', carrying],
-            { encoding: 'utf8' },
+            ["inject-rpu", "-i", base, "--rpu-in", `${stem}.rpu`, "-o", carrying],
+            { encoding: "utf8" },
           )
         : rpu;
 
@@ -401,8 +401,8 @@ const synthesiseFixture = (
       clean();
 
       return {
-        kind: 'failed',
-        reason: `dovi_tool: ${injected.stderr.trim().split('\n').pop() ?? ''}`,
+        kind: "failed",
+        reason: `dovi_tool: ${injected.stderr.trim().split("\n").pop() ?? ""}`,
       };
     }
   } else {
@@ -410,44 +410,44 @@ const synthesiseFixture = (
 
     const injected = spawnSync(
       tools.hdr10plus,
-      ['inject', '-i', base, '-j', description, '-o', carrying],
-      { encoding: 'utf8' },
+      ["inject", "-i", base, "-j", description, "-o", carrying],
+      { encoding: "utf8" },
     );
 
     if (injected.status !== 0) {
       clean();
 
       return {
-        kind: 'failed',
-        reason: `hdr10plus_tool: ${injected.stderr.trim().split('\n').pop() ?? ''}`,
+        kind: "failed",
+        reason: `hdr10plus_tool: ${injected.stderr.trim().split("\n").pop() ?? ""}`,
       };
     }
   }
 
-  const muxed = spawnSync(mkvmerge(), muxArguments(carrying, path), { encoding: 'utf8' });
+  const muxed = spawnSync(mkvmerge(), muxArguments(carrying, path), { encoding: "utf8" });
 
   clean();
 
   if (muxed.status !== 0 || !existsSync(path) || statSync(path).size === 0) {
     rmSync(path, { force: true });
 
-    return { kind: 'failed', reason: `mkvmerge: ${muxed.stderr.trim().split('\n').pop() ?? ''}` };
+    return { kind: "failed", reason: `mkvmerge: ${muxed.stderr.trim().split("\n").pop() ?? ""}` };
   }
 
-  return { kind: 'built', entry: describe() };
+  return { kind: "built", entry: describe() };
 };
 
 const main = async (): Promise<void> => {
   const argv = process.argv.slice(2);
   const tier = requestedTier(argv);
-  const force = argv.includes('--force');
+  const force = argv.includes("--force");
   const directory = fixturesDirectoryHere();
 
   mkdirSync(directory, { recursive: true });
 
   const recorded = new Map<string, ManifestEntry>(
     (existsSync(MANIFEST_PATH)
-      ? ManifestSchema.parse(JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'))).fixtures
+      ? ManifestSchema.parse(JSON.parse(readFileSync(MANIFEST_PATH, "utf8"))).fixtures
       : []
     ).map((entry) => [entry.name, entry]),
   );
@@ -461,7 +461,7 @@ const main = async (): Promise<void> => {
   for (const fixture of wanted) {
     const outcome = buildFixture(fixture, directory, force, recorded.get(fixture.name));
 
-    if (outcome.kind === 'failed') {
+    if (outcome.kind === "failed") {
       failures.push(`${fixture.name}: ${outcome.reason}`);
       process.stdout.write(`  ✗ ${fixture.name}\n`);
 
@@ -470,7 +470,7 @@ const main = async (): Promise<void> => {
 
     entries.push(outcome.entry);
     process.stdout.write(
-      `  ${outcome.kind === 'built' ? '+' : '='} ${fixture.name} (${(outcome.entry.bytes / 1024).toFixed(0)}kb)\n`,
+      `  ${outcome.kind === "built" ? "+" : "="} ${fixture.name} (${(outcome.entry.bytes / 1024).toFixed(0)}kb)\n`,
     );
   }
 
@@ -482,7 +482,7 @@ const main = async (): Promise<void> => {
     for (const fixture of fetched) {
       const outcome = await fetchFixture(fixture, directory, force, recorded.get(fixture.name));
 
-      if (outcome.kind === 'failed') {
+      if (outcome.kind === "failed") {
         failures.push(`${fixture.name}: ${outcome.reason}`);
         process.stdout.write(`  ✗ ${fixture.name}\n`);
 
@@ -491,7 +491,7 @@ const main = async (): Promise<void> => {
 
       entries.push(outcome.entry);
       process.stdout.write(
-        `  ${outcome.kind === 'built' ? '↓' : '='} ${fixture.name} (${(outcome.entry.bytes / 1024).toFixed(0)}kb) — ${fixture.covers}\n`,
+        `  ${outcome.kind === "built" ? "↓" : "="} ${fixture.name} (${(outcome.entry.bytes / 1024).toFixed(0)}kb) — ${fixture.covers}\n`,
       );
     }
   }
@@ -504,13 +504,13 @@ const main = async (): Promise<void> => {
     for (const fixture of derived) {
       const outcome = deriveFixture(fixture, directory, force);
 
-      if (outcome.kind === 'no-source') {
+      if (outcome.kind === "no-source") {
         process.stdout.write(`  · ${fixture.name} (needs ${fixture.from}, which is not here)\n`);
 
         continue;
       }
 
-      if (outcome.kind === 'failed') {
+      if (outcome.kind === "failed") {
         failures.push(`${fixture.name}: ${outcome.reason}`);
         process.stdout.write(`  ✗ ${fixture.name}\n`);
 
@@ -519,7 +519,7 @@ const main = async (): Promise<void> => {
 
       entries.push(outcome.entry);
       process.stdout.write(
-        `  ${outcome.kind === 'built' ? '→' : '='} ${fixture.name} (${(outcome.entry.bytes / 1024).toFixed(0)}kb) — ${fixture.covers}\n`,
+        `  ${outcome.kind === "built" ? "→" : "="} ${fixture.name} (${(outcome.entry.bytes / 1024).toFixed(0)}kb) — ${fixture.covers}\n`,
       );
     }
   }
@@ -531,18 +531,18 @@ const main = async (): Promise<void> => {
       `\nSynthesising ${synthesised.length.toString()} fixtures FFmpeg cannot author alone\n`,
     );
 
-    const hasMkvmerge = spawnSync(mkvmerge(), ['--version'], { encoding: 'utf8' }).status === 0;
-    const dovi = await fetchTool('dovi', directory);
-    const hdr10plus = await fetchTool('hdr10plus', directory);
+    const hasMkvmerge = spawnSync(mkvmerge(), ["--version"], { encoding: "utf8" }).status === 0;
+    const dovi = await fetchTool("dovi", directory);
+    const hdr10plus = await fetchTool("hdr10plus", directory);
 
-    if (!hasMkvmerge || dovi.kind === 'failed' || hdr10plus.kind === 'failed') {
+    if (!hasMkvmerge || dovi.kind === "failed" || hdr10plus.kind === "failed") {
       const missing = [
-        hasMkvmerge ? '' : 'mkvmerge (install mkvtoolnix)',
-        dovi.kind === 'failed' ? `dovi_tool (${dovi.reason})` : '',
-        hdr10plus.kind === 'failed' ? `hdr10plus_tool (${hdr10plus.reason})` : '',
-      ].filter((line) => line !== '');
+        hasMkvmerge ? "" : "mkvmerge (install mkvtoolnix)",
+        dovi.kind === "failed" ? `dovi_tool (${dovi.reason})` : "",
+        hdr10plus.kind === "failed" ? `hdr10plus_tool (${hdr10plus.reason})` : "",
+      ].filter((line) => line !== "");
 
-      process.stdout.write(`  · skipped, needing: ${missing.join(', ')}\n`);
+      process.stdout.write(`  · skipped, needing: ${missing.join(", ")}\n`);
     } else {
       for (const fixture of synthesised) {
         const outcome = synthesiseFixture(
@@ -552,7 +552,7 @@ const main = async (): Promise<void> => {
           force,
         );
 
-        if (outcome.kind === 'failed') {
+        if (outcome.kind === "failed") {
           failures.push(`${fixture.name}: ${outcome.reason}`);
           process.stdout.write(`  ✗ ${fixture.name}\n`);
 
@@ -561,7 +561,7 @@ const main = async (): Promise<void> => {
 
         entries.push(outcome.entry);
         process.stdout.write(
-          `  ${outcome.kind === 'built' ? '✦' : '='} ${fixture.name} (${(outcome.entry.bytes / 1024).toFixed(0)}kb) — ${fixture.covers}\n`,
+          `  ${outcome.kind === "built" ? "✦" : "="} ${fixture.name} (${(outcome.entry.bytes / 1024).toFixed(0)}kb) — ${fixture.covers}\n`,
         );
       }
     }
@@ -576,7 +576,7 @@ const main = async (): Promise<void> => {
   );
 
   if (failures.length > 0) {
-    process.stderr.write(`\n${failures.length.toString()} failed:\n${failures.join('\n\n')}\n`);
+    process.stderr.write(`\n${failures.length.toString()} failed:\n${failures.join("\n\n")}\n`);
     process.exit(1);
   }
 };

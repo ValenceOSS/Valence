@@ -1,13 +1,13 @@
-import { NO_TLS } from '@ValenceDatabase/NO_TLS';
-import type { DatabaseTls } from '@ValenceDatabase/DatabaseTls';
-import { rm } from 'node:fs/promises';
-import { join } from 'node:path';
-import { SNAPSHOT_TOOL } from '#dialect/SNAPSHOT_TOOL';
-import { takeSnapshot } from '#dialect/takeSnapshot';
-import { listSnapshots } from '@ValenceServer/db/listSnapshots';
-import { nameSnapshot } from '@ValenceServer/db/nameSnapshot';
-import { pruneSnapshots } from '@ValenceServer/db/pruneSnapshots';
-import { detailsOfSnapshot } from '@ValenceServer/backups/detailsOfSnapshot';
+import { NO_TLS } from "@ValenceDatabase/NO_TLS";
+import type { DatabaseTls } from "@ValenceDatabase/DatabaseTls";
+import { rm } from "node:fs/promises";
+import { join } from "node:path";
+import { SNAPSHOT_TOOL } from "#dialect/SNAPSHOT_TOOL";
+import { takeSnapshot } from "#dialect/takeSnapshot";
+import { listSnapshots } from "@ValenceServer/db/listSnapshots";
+import { nameSnapshot } from "@ValenceServer/db/nameSnapshot";
+import { pruneSnapshots } from "@ValenceServer/db/pruneSnapshots";
+import { detailsOfSnapshot } from "@ValenceServer/backups/detailsOfSnapshot";
 
 type CreateSnapshotBeforeMigratingOptions = {
   databaseUrl: string;
@@ -16,7 +16,7 @@ type CreateSnapshotBeforeMigratingOptions = {
   keep: number;
   isEnabled: boolean;
   readAppliedAt: () => Promise<readonly number[]>;
-  say: (level: 'info' | 'error', line: string) => void;
+  say: (level: "info" | "error", line: string) => void;
   now?: () => Date;
 };
 
@@ -64,20 +64,20 @@ const createSnapshotBeforeMigrating =
     const name = nameSnapshot(now(), last);
     const outcome = await takeSnapshot({ databaseUrl, tls, folder, name });
 
-    if (outcome === 'missing') {
+    if (outcome === "missing") {
       say(
-        'error',
+        "error",
         `${SNAPSHOT_TOOL} is not installed here, so no snapshot was taken before migrating. Rolling back to this point will not be possible.`,
       );
 
       return;
     }
 
-    say('info', `Took a snapshot before migrating: ${join(folder, name)}.`);
+    say("info", `Took a snapshot before migrating: ${join(folder, name)}.`);
 
     await pruneSnapshots({
       names: (await listSnapshots({ folder })).filter(
-        (one) => detailsOfSnapshot(one)?.kind === 'beforeUpgrade',
+        (one) => detailsOfSnapshot(one)?.kind === "beforeUpgrade",
       ),
       keep,
       remove: (old) => rm(join(folder, old)),

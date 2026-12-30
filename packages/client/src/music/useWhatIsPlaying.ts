@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { radioQueries } from '@ValenceClient/query/radioQueries';
-import { t } from '@ValenceI18n/t';
-import type { LiveStation } from '@ValenceClient/music/LiveStation';
-import type { MusicPlayerState, RemoteDevice } from '@ValenceClient/music/createMusicPlayer';
-import type { AudioQuality } from '@ValenceContracts/schemas/Music';
+import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { radioQueries } from "@ValenceClient/query/radioQueries";
+import { t } from "@ValenceI18n/t";
+import type { LiveStation } from "@ValenceClient/music/LiveStation";
+import type { MusicPlayerState, RemoteDevice } from "@ValenceClient/music/createMusicPlayer";
+import type { AudioQuality } from "@ValenceContracts/schemas/Music";
 
 type ShownArtist = { id: string | null; name: string };
 
@@ -76,7 +76,7 @@ const useWhatIsPlaying = (
       trackId: `episode:${episode.key}`,
       title: episode.title,
       artists: [{ id: null, name: episode.showTitle }],
-      albumId: '',
+      albumId: "",
       albumTitle: episode.showTitle,
       hasArtwork: false,
       positionSeconds: state.positionSeconds,
@@ -97,8 +97,8 @@ const useWhatIsPlaying = (
     return {
       trackId: `live:${live.key}`,
       title: title ?? live.name,
-      artists: [{ id: null, name: title === null ? t('client.music.liveRadio') : live.name }],
-      albumId: '',
+      artists: [{ id: null, name: title === null ? t("client.music.liveRadio") : live.name }],
+      albumId: "",
       albumTitle: live.name,
       hasArtwork: false,
       positionSeconds: 0,
@@ -114,8 +114,8 @@ const useWhatIsPlaying = (
         artworkUrl: live.logoUrl,
         how:
           [live.codec, live.bitrate === null ? null : `${live.bitrate.toString()} kbps`]
-            .filter((part) => part !== null && part !== '')
-            .join(' · ') || null,
+            .filter((part) => part !== null && part !== "")
+            .join(" · ") || null,
       },
     };
   }

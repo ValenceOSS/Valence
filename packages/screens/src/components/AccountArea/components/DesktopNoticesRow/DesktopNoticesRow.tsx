@@ -1,7 +1,7 @@
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import type { DesktopNoticesRowProps } from './DesktopNoticesRow.types';
-import { t } from '@ValenceI18n/t';
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import type { DesktopNoticesRowProps } from "./DesktopNoticesRow.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Whether this computer puts a notice up when something new reaches the inbox, in the desktop app.
@@ -11,11 +11,11 @@ import { t } from '@ValenceI18n/t';
  */
 const DesktopNoticesRow = ({ isOn, onToggle }: DesktopNoticesRowProps) => (
   <ListRow
-    title={t('screens.accountArea.profileSettings.desktopNotifications')}
-    description={t('screens.accountArea.profileSettings.showsANoticeOnThisComputer')}
+    title={t("screens.accountArea.profileSettings.desktopNotifications")}
+    description={t("screens.accountArea.profileSettings.showsANoticeOnThisComputer")}
   >
     <Switch
-      label={t('screens.accountArea.profileSettings.desktopNotifications')}
+      label={t("screens.accountArea.profileSettings.desktopNotifications")}
       hideLabel
       checked={isOn}
       onCheckedChange={onToggle}
@@ -23,6 +23,6 @@ const DesktopNoticesRow = ({ isOn, onToggle }: DesktopNoticesRowProps) => (
   </ListRow>
 );
 
-DesktopNoticesRow.displayName = 'DesktopNoticesRow';
+DesktopNoticesRow.displayName = "DesktopNoticesRow";
 
 export { DesktopNoticesRow };

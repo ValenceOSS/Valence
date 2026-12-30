@@ -1,4 +1,4 @@
-import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
+import { reduceTitle } from "@ValenceCore/releases/reduceTitle";
 
 /**
  * Whether a release's title names what was asked for, spelled however the release spelled it.
@@ -10,7 +10,7 @@ import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
 const isSameTitle = (released: string, wanted: string): boolean => {
   const reduced = reduceTitle(released);
 
-  return reduced !== '' && reduced === reduceTitle(wanted);
+  return reduced !== "" && reduced === reduceTitle(wanted);
 };
 
 export { isSameTitle };

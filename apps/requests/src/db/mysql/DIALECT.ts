@@ -1,3 +1,3 @@
-const DIALECT = 'mysql';
+const DIALECT = "mysql";
 
 export { DIALECT };

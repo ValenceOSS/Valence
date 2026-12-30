@@ -1,9 +1,9 @@
-import { AGE_CHOICES } from '@ValenceClient/profiles/AGE_CHOICES';
-import { isAgeRated } from '@ValenceClient/profiles/isAgeRated';
-import { AGE_RATED_LIBRARY_KINDS } from '@ValenceContracts/constants/AGE_RATED_LIBRARY_KINDS';
-import { KIDS_HIGHEST_AGE } from '@ValenceContracts/constants/KIDS_HIGHEST_AGE';
-import type { ProfileLibrary } from '@ValenceContracts/schemas/ProfileLibraries';
-import { t } from '@ValenceI18n/t';
+import { AGE_CHOICES } from "@ValenceClient/profiles/AGE_CHOICES";
+import { isAgeRated } from "@ValenceClient/profiles/isAgeRated";
+import { AGE_RATED_LIBRARY_KINDS } from "@ValenceContracts/constants/AGE_RATED_LIBRARY_KINDS";
+import { KIDS_HIGHEST_AGE } from "@ValenceContracts/constants/KIDS_HIGHEST_AGE";
+import type { ProfileLibrary } from "@ValenceContracts/schemas/ProfileLibraries";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The ages a profile may be held to in a library: only those at or below the account's own, since a
@@ -19,9 +19,9 @@ const agesFor = (shelf: ProfileLibrary, isKids: boolean) => {
   if (!isAgeRated(shelf.kind)) {
     return [
       {
-        id: 'none',
-        label: t('common.allowed'),
-        detail: t('screens.adminArea.ageChoices.anythingInThisLibrary'),
+        id: "none",
+        label: t("common.allowed"),
+        detail: t("screens.adminArea.ageChoices.anythingInThisLibrary"),
       },
     ];
   }
@@ -33,7 +33,7 @@ const agesFor = (shelf: ProfileLibrary, isKids: boolean) => {
   );
 
   return AGE_CHOICES.filter((choice) =>
-    choice.id === 'none'
+    choice.id === "none"
       ? !isCapped
       : highest.every((age) => Number.parseInt(choice.id, 10) <= age),
   );

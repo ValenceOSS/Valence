@@ -1,6 +1,6 @@
-const MUSICBRAINZ = 'musicbrainz.org';
+const MUSICBRAINZ = "musicbrainz.org";
 
-const WEB_SERVICE = '/ws/2/';
+const WEB_SERVICE = "/ws/2/";
 
 /**
  * Where a lookup addressed to musicbrainz.org's web service is asked of a MusicBrainz server of the
@@ -12,9 +12,9 @@ const WEB_SERVICE = '/ws/2/';
  *   is no server of their own.
  */
 const mirroredMusicBrainzAddress = (url: string, server: string): string | null => {
-  const base = server.trim().replace(/\/+$/u, '');
+  const base = server.trim().replace(/\/+$/u, "");
 
-  if (base === '' || !URL.canParse(url) || !URL.canParse(base)) {
+  if (base === "" || !URL.canParse(url) || !URL.canParse(base)) {
     return null;
   }
 

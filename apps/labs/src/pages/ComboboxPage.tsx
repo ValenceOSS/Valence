@@ -1,85 +1,85 @@
-import { Book, Globe, Laptop, Monitor, Smartphone, Tag, Tv, User } from '@keyline-icons/react';
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Combobox } from '@ValenceLabs/core/components/Combobox/Combobox';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { Book, Globe, Laptop, Monitor, Smartphone, Tag, Tv, User } from "@keyline-icons/react";
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Combobox } from "@ValenceLabs/core/components/Combobox/Combobox";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { FormActions } from "@ValenceLabs/core/components/Form/components/FormActions/FormActions";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const LANGUAGES = [
-  'Arabic',
-  'Chinese',
-  'Danish',
-  'Dutch',
-  'English',
-  'Finnish',
-  'French',
-  'German',
-  'Greek',
-  'Hindi',
-  'Italian',
-  'Japanese',
-  'Korean',
-  'Norwegian',
-  'Polish',
-  'Portuguese',
-  'Spanish',
-  'Swedish',
-  'Turkish',
-  'Welsh',
+  "Arabic",
+  "Chinese",
+  "Danish",
+  "Dutch",
+  "English",
+  "Finnish",
+  "French",
+  "German",
+  "Greek",
+  "Hindi",
+  "Italian",
+  "Japanese",
+  "Korean",
+  "Norwegian",
+  "Polish",
+  "Portuguese",
+  "Spanish",
+  "Swedish",
+  "Turkish",
+  "Welsh",
 ].map((l) => ({ value: l.toLowerCase(), label: l }));
 
 const DEVICES = [
-  { value: 'tv', label: 'Apple TV', icon: Tv, detail: 'Living room' },
-  { value: 'mac', label: 'MacBook Pro', icon: Laptop, detail: 'This Mac' },
-  { value: 'phone', label: 'iPhone', icon: Smartphone, detail: 'Marques’s' },
-  { value: 'display', label: 'Studio Display', icon: Monitor, detail: 'Offline', disabled: true },
+  { value: "tv", label: "Apple TV", icon: Tv, detail: "Living room" },
+  { value: "mac", label: "MacBook Pro", icon: Laptop, detail: "This Mac" },
+  { value: "phone", label: "iPhone", icon: Smartphone, detail: "Marques’s" },
+  { value: "display", label: "Studio Display", icon: Monitor, detail: "Offline", disabled: true },
 ];
 
 const GENRES = [
-  'Action',
-  'Animation',
-  'Comedy',
-  'Crime',
-  'Documentary',
-  'Drama',
-  'Family',
-  'Fantasy',
-  'History',
-  'Horror',
-  'Music',
-  'Mystery',
-  'Romance',
-  'Sci-fi',
-  'Thriller',
-  'War',
-  'Western',
+  "Action",
+  "Animation",
+  "Comedy",
+  "Crime",
+  "Documentary",
+  "Drama",
+  "Family",
+  "Fantasy",
+  "History",
+  "Horror",
+  "Music",
+  "Mystery",
+  "Romance",
+  "Sci-fi",
+  "Thriller",
+  "War",
+  "Western",
 ].map((g) => ({ value: g.toLowerCase(), label: g }));
 
 const TAGS = [
-  { value: 'favourite', label: 'favourite', detail: '128' },
-  { value: 'rewatch', label: 'rewatch', detail: '41' },
-  { value: 'kids', label: 'kids', detail: '22' },
-  { value: '4k-hdr', label: '4k-hdr', detail: '9' },
+  { value: "favourite", label: "favourite", detail: "128" },
+  { value: "rewatch", label: "rewatch", detail: "41" },
+  { value: "kids", label: "kids", detail: "22" },
+  { value: "4k-hdr", label: "4k-hdr", detail: "9" },
 ];
 
 const PEOPLE = [
-  'Amy Adams',
-  'Jeremy Renner',
-  'Forest Whitaker',
-  'Denis Villeneuve',
-  'Timothée Chalamet',
-  'Zendaya',
-  'Rebecca Ferguson',
-  'Florence Pugh',
+  "Amy Adams",
+  "Jeremy Renner",
+  "Forest Whitaker",
+  "Denis Villeneuve",
+  "Timothée Chalamet",
+  "Zendaya",
+  "Rebecca Ferguson",
+  "Florence Pugh",
 ].map((p) => ({ value: p, label: p }));
 
 const ComboboxPage = () => {
-  const [lang, setLang] = useState<string | null>('english');
-  const [genres, setGenres] = useState<string[]>(['sci-fi', 'drama']);
-  const [tags, setTags] = useState<string[]>(['rewatch']);
+  const [lang, setLang] = useState<string | null>("english");
+  const [genres, setGenres] = useState<string[]>(["sci-fi", "drama"]);
+  const [tags, setTags] = useState<string[]>(["rewatch"]);
   const [sent, setSent] = useState<string | null>(null);
   return (
     <>
@@ -153,7 +153,7 @@ const ComboboxPage = () => {
             <Field
               name="country"
               label="Metadata language"
-              messages={{ valueMissing: 'Choose a language.' }}
+              messages={{ valueMissing: "Choose a language." }}
             >
               <Combobox name="country" required options={LANGUAGES} placeholder="Type a language" />
             </Field>
@@ -180,6 +180,6 @@ const ComboboxPage = () => {
     </>
   );
 };
-ComboboxPage.displayName = 'ComboboxPage';
+ComboboxPage.displayName = "ComboboxPage";
 
 export { ComboboxPage };

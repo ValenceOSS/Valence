@@ -1,5 +1,5 @@
-import type { ReleaseDownloads } from '@ValenceMetrics/downloads/Downloads';
-import type { ShareRow } from '@ValenceMetrics/stats/MetricsStats';
+import type { ReleaseDownloads } from "@ValenceMetrics/downloads/Downloads";
+import type { ShareRow } from "@ValenceMetrics/stats/MetricsStats";
 
 /**
  * The given releases as shares of their downloads together, largest first, so a share card can

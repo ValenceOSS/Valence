@@ -1,9 +1,9 @@
-import { StyleSheet, View } from 'react-native';
-import Animated, { Extrapolation, interpolate, useAnimatedStyle } from 'react-native-reanimated';
-import { AFace } from '@ValenceMobile/components/AFace/AFace';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { AFaceSlotProps } from './AFaceSlot.types';
+import { StyleSheet, View } from "react-native";
+import Animated, { Extrapolation, interpolate, useAnimatedStyle } from "react-native-reanimated";
+import { AFace } from "@ValenceMobile/components/AFace/AFace";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { AFaceSlotProps } from "./AFaceSlot.types";
 
 const AWAY_SCALE = 0.42;
 
@@ -12,7 +12,7 @@ const FAR_SCALE = 0.34;
 const AWAY_FADE = 0.75;
 
 const styles = StyleSheet.create({
-  slot: { alignItems: 'center', justifyContent: 'center' },
+  slot: { alignItems: "center", justifyContent: "center" },
 });
 
 /**
@@ -51,7 +51,7 @@ const AFaceSlot = ({ at, scrolled, wide, side, profile, isHidden }: AFaceSlotPro
             borderRadius: side / 2,
             height: side,
             opacity: isHidden ? 0 : 1,
-            overflow: 'hidden',
+            overflow: "hidden",
             width: side,
           },
         ]}
@@ -62,6 +62,6 @@ const AFaceSlot = ({ at, scrolled, wide, side, profile, isHidden }: AFaceSlotPro
   );
 };
 
-AFaceSlot.displayName = 'AFaceSlot';
+AFaceSlot.displayName = "AFaceSlot";
 
 export { AFaceSlot };

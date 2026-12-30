@@ -1,4 +1,4 @@
-import type { IndexerDefinitionSetting } from '@ValenceContracts/schemas/IndexerDefinition';
+import type { IndexerDefinitionSetting } from "@ValenceContracts/schemas/IndexerDefinition";
 
 /**
  * Sorts what a site's definition asks for into rows to draw: a row for each setting that takes a
@@ -20,13 +20,13 @@ const gatherSettingRows = (
   const general: string[] = [];
 
   for (const setting of settings) {
-    if (setting.kind !== 'info') {
+    if (setting.kind !== "info") {
       rows.push({ setting, notes: [] });
 
       continue;
     }
 
-    if (setting.detail === null || setting.detail.trim() === '') {
+    if (setting.detail === null || setting.detail.trim() === "") {
       continue;
     }
 

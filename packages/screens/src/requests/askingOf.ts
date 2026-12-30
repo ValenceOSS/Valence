@@ -1,4 +1,4 @@
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * How an address names a title to ask about: its kind and the id it goes by, as `film:438631`.

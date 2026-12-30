@@ -1,13 +1,13 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const SEERR_RADARR_PATH = '/arr/radarr';
+const SEERR_RADARR_PATH = "/arr/radarr";
 
-const SEERR_SONARR_PATH = '/arr/sonarr';
+const SEERR_SONARR_PATH = "/arr/sonarr";
 
 const SeerrSettingsSchema = z.object({
   isEnabled: z.boolean().default(false),
-  apiKey: z.string().default(''),
-  accountId: z.string().default(''),
+  apiKey: z.string().default(""),
+  accountId: z.string().default(""),
 });
 
 const SEERR_DEFAULTS = SeerrSettingsSchema.parse({});

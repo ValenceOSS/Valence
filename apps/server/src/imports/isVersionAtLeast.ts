@@ -8,7 +8,7 @@
  */
 const isVersionAtLeast = (version: string, major: number, minor: number): boolean => {
   const [first = 0, second = 0] = version
-    .split('.')
+    .split(".")
     .map((part) => Number.parseInt(part, 10))
     .map((part) => (Number.isNaN(part) ? 0 : part));
 

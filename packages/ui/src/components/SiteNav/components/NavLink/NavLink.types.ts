@@ -1,7 +1,7 @@
-import type { ComponentType, FocusEvent, ReactNode } from 'react';
-import type { ValenceSite } from '@ValenceCore/project/ValenceSite';
-import type { InSiteLinkProps } from '@ValenceUI/SiteFooter.types';
-import type { NavTarget } from '@ValenceUI/SiteNav.types';
+import type { ComponentType, FocusEvent, ReactNode } from "react";
+import type { ValenceSite } from "@ValenceCore/project/ValenceSite";
+import type { InSiteLinkProps } from "@ValenceUI/SiteFooter.types";
+import type { NavTarget } from "@ValenceUI/SiteNav.types";
 
 type NavLinkProps = {
   target: NavTarget;

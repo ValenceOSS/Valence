@@ -1,6 +1,6 @@
-import { Platform } from 'react-native';
-import { requireOptionalNativeModule } from 'expo';
-import { signInInATab } from '@ValenceMobile/platform/signInInATab';
+import { Platform } from "react-native";
+import { requireOptionalNativeModule } from "expo";
+import { signInInATab } from "@ValenceMobile/platform/signInInATab";
 
 type WebSignIn = {
   signInOnTheWeb?: (address: string) => Promise<string | null>;
@@ -16,14 +16,14 @@ type WebSignIn = {
  *   it could not be opened, or where this build has no native code to open it with.
  */
 const signInOnTheWeb = async (address: string): Promise<string | null> => {
-  const opener = requireOptionalNativeModule<WebSignIn>('ValenceWebSignIn');
+  const opener = requireOptionalNativeModule<WebSignIn>("ValenceWebSignIn");
 
-  if (Platform.OS === 'android' && opener?.openInATab !== undefined) {
+  if (Platform.OS === "android" && opener?.openInATab !== undefined) {
     return signInInATab(address, opener.openInATab);
   }
 
   if (opener?.signInOnTheWeb === undefined) {
-    throw new Error('This build cannot open the browser sheet.');
+    throw new Error("This build cannot open the browser sheet.");
   }
 
   return opener.signInOnTheWeb(address);

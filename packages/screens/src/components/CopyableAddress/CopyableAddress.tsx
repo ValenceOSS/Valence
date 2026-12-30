@@ -1,12 +1,12 @@
-import { useRef } from 'react';
-import { CircleCheck as CircleCheckIcon, Copy as CopyIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { useCopied } from '@ValenceLabs/core/functions/useCopied';
-import { copyFrom } from './copyFrom';
-import type { CopyableAddressProps } from './CopyableAddress.types';
-import { t } from '@ValenceI18n/t';
+import { useRef } from "react";
+import { CircleCheck as CircleCheckIcon, Copy as CopyIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { useCopied } from "@ValenceLabs/core/functions/useCopied";
+import { copyFrom } from "./copyFrom";
+import type { CopyableAddressProps } from "./CopyableAddress.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * An address an administrator hands to an outside service, with what it is for and a way to copy
@@ -33,7 +33,7 @@ const CopyableAddress = ({ title, detail, address }: CopyableAddressProps) => {
             size="xs"
             shape="pill"
             icon={copied ? CircleCheckIcon : CopyIcon}
-            label={copied ? t('common.copied') : t('common.copy')}
+            label={copied ? t("common.copied") : t("common.copy")}
             onClick={() => {
               if (field.current !== null) {
                 void copyFrom(field.current).then((isCopied) => {
@@ -50,6 +50,6 @@ const CopyableAddress = ({ title, detail, address }: CopyableAddressProps) => {
   );
 };
 
-CopyableAddress.displayName = 'CopyableAddress';
+CopyableAddress.displayName = "CopyableAddress";
 
 export { CopyableAddress };

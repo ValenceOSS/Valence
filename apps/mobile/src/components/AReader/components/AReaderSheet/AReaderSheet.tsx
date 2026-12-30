@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   BottomSheet,
   Button,
@@ -15,7 +15,7 @@ import {
   Text,
   Toolbar,
   ToolbarItem,
-} from '@expo/ui/swift-ui';
+} from "@expo/ui/swift-ui";
 import {
   buttonStyle,
   foregroundStyle,
@@ -25,26 +25,26 @@ import {
   padding,
   presentationDetents,
   presentationDragIndicator,
-} from '@expo/ui/swift-ui/modifiers';
-import { StyleSheet } from 'react-native';
-import { readableTitle } from '@ValenceCore/books/readableTitle';
-import { ABookmarksPage } from '@ValenceMobile/components/AReader/components/AReaderSheet/components/ABookmarksPage/ABookmarksPage';
-import type { AReaderSheetProps } from './AReaderSheet.types';
-import { t } from '@ValenceI18n/t';
+} from "@expo/ui/swift-ui/modifiers";
+import { StyleSheet } from "react-native";
+import { readableTitle } from "@ValenceCore/books/readableTitle";
+import { ABookmarksPage } from "@ValenceMobile/components/AReader/components/AReaderSheet/components/ABookmarksPage/ABookmarksPage";
+import type { AReaderSheetProps } from "./AReaderSheet.types";
+import { t } from "@ValenceI18n/t";
 
 const INDENT = 16;
 
-const BOOKMARKS = 'bookmarks';
+const BOOKMARKS = "bookmarks";
 
 const SLIDES_AWAY_MS = 400;
 
 const styles = StyleSheet.create({
-  anchor: { height: 1, left: 0, position: 'absolute', top: 0, width: 1 },
+  anchor: { height: 1, left: 0, position: "absolute", top: 0, width: 1 },
 });
 
-const PRIMARY = foregroundStyle({ type: 'hierarchical', style: 'primary' });
+const PRIMARY = foregroundStyle({ type: "hierarchical", style: "primary" });
 
-const SECONDARY = foregroundStyle({ type: 'hierarchical', style: 'secondary' });
+const SECONDARY = foregroundStyle({ type: "hierarchical", style: "secondary" });
 
 /**
  * A reader's contents and settings as the system draws a sheet of settings: a grouped list rising
@@ -105,8 +105,8 @@ const AReaderSheet = ({
       >
         <Group
           modifiers={[
-            presentationDetents(['medium', 'large']),
-            presentationDragIndicator('visible'),
+            presentationDetents(["medium", "large"]),
+            presentationDragIndicator("visible"),
           ]}
         >
           <NavigationStack path={path} onPathChange={setPath}>
@@ -114,8 +114,8 @@ const AReaderSheet = ({
               <List
                 modifiers={[
                   navigationTitle(title),
-                  navigationBarTitleDisplayMode('inline'),
-                  listStyle('insetGrouped'),
+                  navigationBarTitleDisplayMode("inline"),
+                  listStyle("insetGrouped"),
                 ]}
               >
                 {look}
@@ -125,7 +125,7 @@ const AReaderSheet = ({
                     <NavigationLink value={BOOKMARKS}>
                       <HStack>
                         <Image systemName="bookmark" />
-                        <Text modifiers={[PRIMARY]}>{t('common.bookmarks')}</Text>
+                        <Text modifiers={[PRIMARY]}>{t("common.bookmarks")}</Text>
                         <Spacer />
                         <Text modifiers={[SECONDARY]}>{bookmarks.length.toString()}</Text>
                       </HStack>
@@ -143,7 +143,7 @@ const AReaderSheet = ({
                         onPress={() => {
                           onPlace(place.id);
                         }}
-                        modifiers={[buttonStyle('plain')]}
+                        modifiers={[buttonStyle("plain")]}
                       >
                         <HStack>
                           <Text modifiers={[PRIMARY, padding({ leading: place.depth * INDENT })]}>
@@ -159,7 +159,7 @@ const AReaderSheet = ({
               </List>
               <Toolbar.Content>
                 <ToolbarItem placement="confirmationAction">
-                  <Button label={t('common.done')} onPress={close} />
+                  <Button label={t("common.done")} onPress={close} />
                 </ToolbarItem>
               </Toolbar.Content>
             </Toolbar>
@@ -185,6 +185,6 @@ const AReaderSheet = ({
   );
 };
 
-AReaderSheet.displayName = 'AReaderSheet';
+AReaderSheet.displayName = "AReaderSheet";
 
 export { AReaderSheet };

@@ -1,4 +1,4 @@
-import type { GuardedFetch } from '@ValenceRequests/network/GuardedFetch';
+import type { GuardedFetch } from "@ValenceRequests/network/GuardedFetch";
 
 type GuardFor = (trustedHosts: readonly string[]) => GuardedFetch;
 

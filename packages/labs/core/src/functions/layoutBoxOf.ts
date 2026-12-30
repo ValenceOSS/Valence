@@ -22,7 +22,7 @@ const layoutBoxOf = (
 
   const { body } = document;
   const stands =
-    body.contains(element) && getComputedStyle(body).position === 'fixed'
+    body.contains(element) && getComputedStyle(body).position === "fixed"
       ? body.getBoundingClientRect()
       : { top: 0, left: 0 };
 

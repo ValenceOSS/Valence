@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Link as LinkIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { PopoverPanel } from '@ValenceUI/PopoverPanel';
-import { TextField } from '@ValenceUI/TextField';
-import { isWebAddress } from '@ValenceCore/functions/isWebAddress';
-import { t } from '@ValenceI18n/t';
-import type { LinkPanelProps } from './LinkPanel.types';
+import { useState } from "react";
+import { Link as LinkIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { PopoverPanel } from "@ValenceUI/PopoverPanel";
+import { TextField } from "@ValenceUI/TextField";
+import { isWebAddress } from "@ValenceCore/functions/isWebAddress";
+import { t } from "@ValenceI18n/t";
+import type { LinkPanelProps } from "./LinkPanel.types";
 
 const SCHEME = /^[a-z][a-z\d+.-]*:/iu;
 
@@ -27,10 +27,10 @@ const HOST_AND_PORT = /^(?:localhost|[^\s/:?#]+\.[^\s/:?#]+):\d+(?:[/?#]|$)/iu;
  */
 const LinkPanel = ({ editor, href, disabled = false }: LinkPanelProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [address, setAddress] = useState('');
+  const [address, setAddress] = useState("");
   const typed = address.trim();
   const full =
-    typed === '' || (SCHEME.test(typed) && !HOST_AND_PORT.test(typed)) ? typed : `https://${typed}`;
+    typed === "" || (SCHEME.test(typed) && !HOST_AND_PORT.test(typed)) ? typed : `https://${typed}`;
   const isAddress = isWebAddress(full);
 
   const add = () => {
@@ -43,13 +43,13 @@ const LinkPanel = ({ editor, href, disabled = false }: LinkPanelProps) => {
         .chain()
         .focus()
         .insertContent({
-          type: 'text',
+          type: "text",
           text: full,
-          marks: [{ type: 'link', attrs: { href: full } }],
+          marks: [{ type: "link", attrs: { href: full } }],
         })
         .run();
     } else {
-      editor.chain().focus().extendMarkRange('link').setMark('link', { href: full }).run();
+      editor.chain().focus().extendMarkRange("link").setMark("link", { href: full }).run();
     }
 
     setIsOpen(false);
@@ -57,7 +57,7 @@ const LinkPanel = ({ editor, href, disabled = false }: LinkPanelProps) => {
 
   return (
     <PopoverPanel
-      label={t('screens.adminArea.announcementCard.addALink')}
+      label={t("screens.adminArea.announcementCard.addALink")}
       trigger={<Icon of={LinkIcon} size={15} />}
       triggerLook="smallIcon"
       align="end"
@@ -65,7 +65,7 @@ const LinkPanel = ({ editor, href, disabled = false }: LinkPanelProps) => {
       isOpen={isOpen}
       onOpenChange={(next) => {
         if (next) {
-          setAddress(href ?? '');
+          setAddress(href ?? "");
         }
 
         setIsOpen(next);
@@ -73,18 +73,18 @@ const LinkPanel = ({ editor, href, disabled = false }: LinkPanelProps) => {
     >
       <div className="flex w-72 flex-col gap-3 p-3">
         <TextField
-          label={t('ui.richTextField.linkAddress')}
+          label={t("ui.richTextField.linkAddress")}
           type="url"
           value={address}
           onValueChange={setAddress}
-          placeholder={t('ui.richTextField.linkAddressExample')}
+          placeholder={t("ui.richTextField.linkAddressExample")}
           hasFocusOnMount
           descriptionPlacement="below"
-          {...(typed === '' || isAddress
+          {...(typed === "" || isAddress
             ? {}
-            : { error: t('screens.adminArea.webhooksPanel.thatIsntAWebAddressIt') })}
+            : { error: t("screens.adminArea.webhooksPanel.thatIsntAWebAddressIt") })}
           onKeyDown={(event) => {
-            if (event.key === 'Enter') {
+            if (event.key === "Enter") {
               event.preventDefault();
               add();
             }
@@ -96,15 +96,15 @@ const LinkPanel = ({ editor, href, disabled = false }: LinkPanelProps) => {
               variant="secondary"
               size="sm"
               onClick={() => {
-                editor.chain().focus().extendMarkRange('link').unsetMark('link').run();
+                editor.chain().focus().extendMarkRange("link").unsetMark("link").run();
                 setIsOpen(false);
               }}
             >
-              {t('ui.richTextField.removeLink')}
+              {t("ui.richTextField.removeLink")}
             </Button>
           )}
           <Button variant="confirm" size="sm" disabled={!isAddress} onClick={add}>
-            {href === null ? t('ui.richTextField.addLink') : t('ui.richTextField.saveLink')}
+            {href === null ? t("ui.richTextField.addLink") : t("ui.richTextField.saveLink")}
           </Button>
         </div>
       </div>
@@ -112,6 +112,6 @@ const LinkPanel = ({ editor, href, disabled = false }: LinkPanelProps) => {
   );
 };
 
-LinkPanel.displayName = 'LinkPanel';
+LinkPanel.displayName = "LinkPanel";
 
 export { LinkPanel };

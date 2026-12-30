@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { rewritePlaylist } from './rewritePlaylist';
+import { describe, expect, it } from "vitest";
+import { rewritePlaylist } from "./rewritePlaylist";
 
 const MASTER = `#EXTM3U
 #EXT-X-INDEPENDENT-SEGMENTS
@@ -28,42 +28,42 @@ https://rr1.googlevideo.com/two
  * @returns Its stand-in.
  */
 const through = (url: string, isPlaylist: boolean) =>
-  `/served/${isPlaylist ? 'list' : 'piece'}/${new URL(url).pathname.slice(1)}`;
+  `/served/${isPlaylist ? "list" : "piece"}/${new URL(url).pathname.slice(1)}`;
 
-describe('rewritePlaylist', () => {
-  it('keeps the H.264 pictures and the sound, through the server, without subtitles', () => {
-    const rewritten = rewritePlaylist(MASTER, 'https://manifest.googlevideo.com/master', through);
+describe("rewritePlaylist", () => {
+  it("keeps the H.264 pictures and the sound, through the server, without subtitles", () => {
+    const rewritten = rewritePlaylist(MASTER, "https://manifest.googlevideo.com/master", through);
 
     expect(rewritten).toContain('URI="/served/list/audio"');
-    expect(rewritten).toContain('/served/list/720');
-    expect(rewritten).not.toContain('vp09');
-    expect(rewritten).not.toContain('vp9');
-    expect(rewritten).not.toContain('SUBTITLES');
-    expect(rewritten).not.toContain('googlevideo.com');
+    expect(rewritten).toContain("/served/list/720");
+    expect(rewritten).not.toContain("vp09");
+    expect(rewritten).not.toContain("vp9");
+    expect(rewritten).not.toContain("SUBTITLES");
+    expect(rewritten).not.toContain("googlevideo.com");
   });
 
-  it('puts each piece of a playlist through the server', () => {
-    const rewritten = rewritePlaylist(MEDIA, 'https://manifest.googlevideo.com/720', through);
+  it("puts each piece of a playlist through the server", () => {
+    const rewritten = rewritePlaylist(MEDIA, "https://manifest.googlevideo.com/720", through);
 
-    expect(rewritten.split('\n')).toEqual([
-      '#EXTM3U',
-      '#EXT-X-TARGETDURATION:8',
-      '#EXTINF:4.1,',
-      '/served/piece/one',
-      '#EXTINF:7.0,',
-      '/served/piece/two',
-      '#EXT-X-ENDLIST',
-      '',
+    expect(rewritten.split("\n")).toEqual([
+      "#EXTM3U",
+      "#EXT-X-TARGETDURATION:8",
+      "#EXTINF:4.1,",
+      "/served/piece/one",
+      "#EXTINF:7.0,",
+      "/served/piece/two",
+      "#EXT-X-ENDLIST",
+      "",
     ]);
   });
 
-  it('reads an address written relative to where the playlist was', () => {
+  it("reads an address written relative to where the playlist was", () => {
     const rewritten = rewritePlaylist(
-      '#EXTM3U\n#EXTINF:4,\nsegment/1.ts\n',
-      'https://rr1.googlevideo.com/list/index.m3u8',
+      "#EXTM3U\n#EXTINF:4,\nsegment/1.ts\n",
+      "https://rr1.googlevideo.com/list/index.m3u8",
       through,
     );
 
-    expect(rewritten).toContain('/served/piece/list/segment/1.ts');
+    expect(rewritten).toContain("/served/piece/list/segment/1.ts");
   });
 });

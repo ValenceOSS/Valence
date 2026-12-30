@@ -1,7 +1,7 @@
-import { and, eq, exists, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { favouriteArtist, mediaItem, musicTrackArtist } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { and, eq, exists, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { favouriteArtist, mediaItem, musicTrackArtist } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 /**
  * A condition that holds for a song credited to an artist a profile follows, read from a query of

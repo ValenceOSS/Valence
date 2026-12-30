@@ -5,6 +5,6 @@
  * @param path - The path.
  * @returns The path, tidied.
  */
-const tidyPath = (path: string): string => path.replace(/\\/g, '/').replace(/\/+$/, '');
+const tidyPath = (path: string): string => path.replace(/\\/g, "/").replace(/\/+$/, "");
 
 export { tidyPath };

@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import type { DeviceHints } from '@ValenceContracts/schemas/DeviceHints';
-import { browserOf } from '@ValenceCore/functions/browserOf';
-import { platformIfAny } from '@ValenceClient/platform/installPlatform';
-import { androidFormOf } from '@ValenceWeb/platform/androidFormOf';
-import type { AndroidPage } from '@ValenceWeb/platform/androidFormOf';
+import { z } from "zod";
+import type { DeviceHints } from "@ValenceContracts/schemas/DeviceHints";
+import { browserOf } from "@ValenceCore/functions/browserOf";
+import { platformIfAny } from "@ValenceClient/platform/installPlatform";
+import { androidFormOf } from "@ValenceWeb/platform/androidFormOf";
+import type { AndroidPage } from "@ValenceWeb/platform/androidFormOf";
 
 type Page = AndroidPage & {
   navigator: Navigator;
@@ -26,7 +26,7 @@ const TouchSchema = z.object({ maxTouchPoints: z.number().min(IPAD_TOUCHES) });
 const AskableSchema = z.object({
   userAgentData: z.object({
     getHighEntropyValues: z.custom<(hints: string[]) => Promise<object>>(
-      (asked) => typeof asked === 'function',
+      (asked) => typeof asked === "function",
     ),
   }),
 });
@@ -52,7 +52,7 @@ const askForTheModel = (navigator: Navigator): void => {
   }
 
   void askable.data.userAgentData
-    .getHighEntropyValues(['model'])
+    .getHighEntropyValues(["model"])
     .then((answer) => {
       const read = ModelSchema.safeParse(answer);
 
@@ -84,23 +84,23 @@ const hintsAboutThisBrowser = (page: Page = globalThis): DeviceHints => {
   const brands = BrandsSchema.safeParse(navigator);
   const isOnAHomeScreen =
     OnAHomeScreenSchema.safeParse(navigator).success ||
-    (page.matchMedia?.('(display-mode: standalone)').matches ?? false);
+    (page.matchMedia?.("(display-mode: standalone)").matches ?? false);
   const isAnIpad =
     APPLE_COMPUTER.test(navigator.userAgent) &&
     TouchSchema.safeParse(navigator).success &&
-    (page.CSS?.supports('-webkit-touch-callout', 'none') ?? false);
+    (page.CSS?.supports("-webkit-touch-callout", "none") ?? false);
   const androidForm = androidFormOf(page, platformIfAny()?.store);
   const browser = BraveSchema.safeParse(navigator).success
-    ? 'brave'
+    ? "brave"
     : browserOf(
         navigator.userAgent,
         brands.success ? brands.data.userAgentData.brands.map((one) => one.brand) : [],
       );
 
   return {
-    ...(isOnAHomeScreen ? { app: 'webApp' } : {}),
-    ...(isAnIpad ? { system: 'ipados', form: 'tablet' } : {}),
-    ...(androidForm === null ? {} : { system: 'android', form: androidForm }),
+    ...(isOnAHomeScreen ? { app: "webApp" } : {}),
+    ...(isAnIpad ? { system: "ipados", form: "tablet" } : {}),
+    ...(androidForm === null ? {} : { system: "android", form: androidForm }),
     ...(browser === null ? {} : { browser }),
     ...(asked.model === null ? {} : { model: asked.model }),
   };

@@ -1,13 +1,13 @@
-import { memo, useMemo, useState } from 'react';
-import { Badge } from '@ValenceUI/Badge';
-import { DataTable } from '@ValenceUI/DataTable';
-import { describeElapsed } from '@ValenceScreens/components/AdminArea/describeElapsed';
-import { describeQueueKind } from '@ValenceScreens/components/AdminArea/describeQueueKind';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import type { Job } from '@ValenceClient/admin/fetchAdmin';
-import type { BackgroundJobsProps } from './BackgroundJobs.types';
-import { describeJobStatus } from '@ValenceScreens/status/describeJobStatus';
-import { t } from '@ValenceI18n/t';
+import { memo, useMemo, useState } from "react";
+import { Badge } from "@ValenceUI/Badge";
+import { DataTable } from "@ValenceUI/DataTable";
+import { describeElapsed } from "@ValenceScreens/components/AdminArea/describeElapsed";
+import { describeQueueKind } from "@ValenceScreens/components/AdminArea/describeQueueKind";
+import type { DataTableColumn } from "@ValenceUI/DataTable.types";
+import type { Job } from "@ValenceClient/admin/fetchAdmin";
+import type { BackgroundJobsProps } from "./BackgroundJobs.types";
+import { describeJobStatus } from "@ValenceScreens/status/describeJobStatus";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Sums up what the queue is doing in one line, so the heading says whether anything is happening
@@ -20,9 +20,9 @@ const describeQueue = (jobs: Job[]): string =>
   jobs
     .map(
       (job) =>
-        `${job.id}:${job.state}:${String(job.startedAtMs)}:${String(job.finishedAtMs)}:${job.failure?.message ?? ''}`,
+        `${job.id}:${job.state}:${String(job.startedAtMs)}:${String(job.finishedAtMs)}:${job.failure?.message ?? ""}`,
     )
-    .join('|');
+    .join("|");
 
 const NOTHING_QUEUED: Job[] = [];
 
@@ -61,8 +61,8 @@ const BackgroundJobsTable = ({
   const columns = useMemo<DataTableColumn<Job>[]>(
     () => [
       {
-        id: 'state',
-        header: t('common.state'),
+        id: "state",
+        header: t("common.state"),
         accessorFn: (job) => job.state,
         cell: ({ row }) => (
           <Badge size="sm" tone={describeJobStatus(row.original.state).tone}>
@@ -71,8 +71,8 @@ const BackgroundJobsTable = ({
         ),
       },
       {
-        id: 'kind',
-        header: t('common.job'),
+        id: "kind",
+        header: t("common.job"),
         accessorFn: (job) => describeQueueKind(job.kind),
         cell: ({ row }) => (
           <span
@@ -84,8 +84,8 @@ const BackgroundJobsTable = ({
         ),
       },
       {
-        id: 'subject',
-        header: t('common.subject'),
+        id: "subject",
+        header: t("common.subject"),
         accessorFn: (job) => job.subject,
         cell: ({ row }) => (
           <span className="flex max-w-[16rem] min-w-0 flex-col">
@@ -111,22 +111,22 @@ const BackgroundJobsTable = ({
         ),
       },
       {
-        id: 'finished',
-        header: t('common.finished'),
+        id: "finished",
+        header: t("common.finished"),
         accessorFn: (job) => job.finishedAtMs ?? 0,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-text-muted">
             {row.original.finishedAtMs === null
               ? row.original.startedAtMs === null
-                ? 'waiting'
-                : 'running'
+                ? "waiting"
+                : "running"
               : new Date(row.original.finishedAtMs).toLocaleTimeString()}
           </span>
         ),
       },
       {
-        id: 'took',
-        header: t('common.took'),
+        id: "took",
+        header: t("common.took"),
         accessorFn: (job) => (job.finishedAtMs ?? Date.now()) - (job.startedAtMs ?? Date.now()),
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-text-muted">
@@ -141,20 +141,20 @@ const BackgroundJobsTable = ({
   if (isUnreachable) {
     return (
       <p className="p-6 text-sm text-text-muted">
-        {t('screens.adminArea.backgroundJobs.theQueueCouldNotBeRead')}
+        {t("screens.adminArea.backgroundJobs.theQueueCouldNotBeRead")}
       </p>
     );
   }
 
   return (
     <DataTable
-      label={t('screens.adminArea.backgroundJobs.backgroundJobs')}
+      label={t("screens.adminArea.backgroundJobs.backgroundJobs")}
       columns={columns}
       rows={rows}
       emptyMessage={
         hasRead
-          ? t('screens.adminArea.backgroundJobs.nothingQueued')
-          : t('screens.adminArea.backgroundJobs.readingTheQueue')
+          ? t("screens.adminArea.backgroundJobs.nothingQueued")
+          : t("screens.adminArea.backgroundJobs.readingTheQueue")
       }
       growsOnScroll={growsOnScroll}
       {...(pageSize === undefined ? {} : { pageSize })}
@@ -164,6 +164,6 @@ const BackgroundJobsTable = ({
 
 const BackgroundJobs = memo(BackgroundJobsTable);
 
-BackgroundJobs.displayName = 'BackgroundJobs';
+BackgroundJobs.displayName = "BackgroundJobs";
 
 export { BackgroundJobs };

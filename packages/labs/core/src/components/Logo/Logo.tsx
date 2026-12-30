@@ -1,8 +1,8 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { LogoProps } from './Logo.types';
-import './logo.css';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { LogoProps } from "./Logo.types";
+import "./logo.css";
 
-const MARK = '/valence-logo.svg';
+const MARK = "/valence-logo.svg";
 
 const MARK_IS_WIDER_BY = 140 / 132;
 
@@ -64,17 +64,17 @@ const Logo = ({
   const cutToTheMark = {
     maskImage: `url(${src})`,
     WebkitMaskImage: `url(${src})`,
-    maskSize: 'contain',
-    WebkitMaskSize: 'contain',
-    maskRepeat: 'no-repeat',
-    WebkitMaskRepeat: 'no-repeat',
-    maskPosition: 'center',
-    WebkitMaskPosition: 'center',
+    maskSize: "contain",
+    WebkitMaskSize: "contain",
+    maskRepeat: "no-repeat",
+    WebkitMaskRepeat: "no-repeat",
+    maskPosition: "center",
+    WebkitMaskPosition: "center",
   } as const;
 
   return (
     <span
-      {...(label === undefined ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label })}
+      {...(label === undefined ? { "aria-hidden": true } : { role: "img", "aria-label": label })}
       style={
         size === undefined
           ? { aspectRatio: MARK_IS_WIDER_BY.toString() }
@@ -83,7 +83,7 @@ const Logo = ({
               height: `${(size / BASE_TEXT_PX).toString()}rem`,
             }
       }
-      className={cn('relative inline-block shrink-0 align-baseline', className)}
+      className={cn("relative inline-block shrink-0 align-baseline", className)}
     >
       {hasEdge ? (
         <span
@@ -96,27 +96,27 @@ const Logo = ({
       <span
         aria-hidden
         style={cutToTheMark}
-        className={cn('absolute inset-0 overflow-hidden', hasEdge ? 'bg-surface' : '')}
+        className={cn("absolute inset-0 overflow-hidden", hasEdge ? "bg-surface" : "")}
       >
         <span
           className={cn(
-            'absolute inset-0 overflow-hidden',
+            "absolute inset-0 overflow-hidden",
             isDotted
-              ? '[mask-image:radial-gradient(circle_at_center,#000_34%,transparent_36%)] [mask-position:center] [mask-repeat:repeat] [mask-size:4px_4px]'
-              : '',
+              ? "[mask-image:radial-gradient(circle_at_center,#000_34%,transparent_36%)] [mask-position:center] [mask-repeat:repeat] [mask-size:4px_4px]"
+              : "",
           )}
         >
           <span
             className={cn(
               isCurrentColour
-                ? 'absolute inset-0 bg-current'
+                ? "absolute inset-0 bg-current"
                 : isSolid
-                  ? 'absolute inset-0 bg-text'
-                  : 'absolute -inset-1/2 bg-[conic-gradient(from_140deg,var(--color-text),var(--color-text)_25%,var(--color-accent)_55%,var(--color-text)_85%,var(--color-text))]',
-              isDotted ? 'opacity-60' : '',
+                  ? "absolute inset-0 bg-text"
+                  : "absolute -inset-1/2 bg-[conic-gradient(from_140deg,var(--color-text),var(--color-text)_25%,var(--color-accent)_55%,var(--color-text)_85%,var(--color-text))]",
+              isDotted ? "opacity-60" : "",
               isAnimated && !isDotted && !isSolid && !isCurrentColour
-                ? 'animate-[spin_7s_linear_infinite] motion-reduce:animate-none'
-                : '',
+                ? "animate-[spin_7s_linear_infinite] motion-reduce:animate-none"
+                : "",
             )}
           />
 
@@ -129,6 +129,6 @@ const Logo = ({
   );
 };
 
-Logo.displayName = 'Logo';
+Logo.displayName = "Logo";
 
 export { Logo };

@@ -1,4 +1,4 @@
-const SURFACE_ABILITIES = ['toggleActions'] as const;
+const SURFACE_ABILITIES = ["toggleActions"] as const;
 
 type SurfaceAbility = (typeof SURFACE_ABILITIES)[number];
 

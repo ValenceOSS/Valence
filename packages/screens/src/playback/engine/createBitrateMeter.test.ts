@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createBitrateMeter } from '@ValenceScreens/playback/engine/createBitrateMeter';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createBitrateMeter } from "@ValenceScreens/playback/engine/createBitrateMeter";
 
 /**
  * A track of a packet every tenth of a second, each so many bytes.
@@ -26,8 +26,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('createBitrateMeter', () => {
-  it('reads the bitrate of the two seconds before the playhead, across every track', async () => {
+describe("createBitrateMeter", () => {
+  it("reads the bitrate of the two seconds before the playhead, across every track", async () => {
     const meter = createBitrateMeter([aTrack(12_500), aTrack(1250)], () => 10);
 
     await vi.waitFor(() => {
@@ -36,7 +36,7 @@ describe('createBitrateMeter', () => {
     meter.stop();
   });
 
-  it('has nothing to say before it has measured', () => {
+  it("has nothing to say before it has measured", () => {
     const meter = createBitrateMeter([aTrack(100)], () => 0);
 
     expect(meter.read()).toBeNull();

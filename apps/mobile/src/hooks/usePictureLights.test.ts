@@ -1,7 +1,7 @@
-import { act, renderHook, waitFor } from '@testing-library/react-native';
-import { Skia } from '@shopify/react-native-skia';
-import { READ_AT } from '@ValenceCore/pictures/lightsOfPixels';
-import { usePictureLights } from './usePictureLights';
+import { act, renderHook, waitFor } from "@testing-library/react-native";
+import { Skia } from "@shopify/react-native-skia";
+import { READ_AT } from "@ValenceCore/pictures/lightsOfPixels";
+import { usePictureLights } from "./usePictureLights";
 
 const mockDrawn: {
   pixels: Uint8Array | null;
@@ -15,7 +15,7 @@ const mockDrawn: {
   wide: 342,
 };
 
-jest.mock('@shopify/react-native-skia', () => ({
+jest.mock("@shopify/react-native-skia", () => ({
   AlphaType: { Unpremul: 3 },
   ColorType: { RGBA_8888: 4 },
   FilterMode: { Linear: 1 },
@@ -32,7 +32,7 @@ jest.mock('@shopify/react-native-skia', () => ({
           ? {
               getCanvas: () => {
                 if (mockDrawn.isBroken) {
-                  throw new Error('The picture could not be drawn.');
+                  throw new Error("The picture could not be drawn.");
                 }
 
                 return { drawImageRectOptions: jest.fn() };
@@ -70,9 +70,9 @@ const allOf = (colour: readonly [number, number, number]): Uint8Array => {
  */
 const willArrive = (isThere: boolean) =>
   jest
-    .spyOn(globalThis, 'fetch')
+    .spyOn(globalThis, "fetch")
     .mockImplementation(() =>
-      Promise.resolve(new Response(isThere ? 'picture' : null, { status: isThere ? 200 : 404 })),
+      Promise.resolve(new Response(isThere ? "picture" : null, { status: isThere ? 200 : 404 })),
     );
 
 beforeEach(() => {
@@ -86,43 +86,43 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-describe('usePictureLights', () => {
-  it('lights nothing where there is no picture', async () => {
+describe("usePictureLights", () => {
+  it("lights nothing where there is no picture", async () => {
     const { result } = await renderHook(() => usePictureLights(null));
 
     expect(result.current).toEqual([]);
   });
 
-  it('reads a picture by the web’s sums, a weighted light for each part of it', async () => {
+  it("reads a picture by the web’s sums, a weighted light for each part of it", async () => {
     willArrive(true);
 
-    const { result } = await renderHook(() => usePictureLights('http://one.local/red.jpg'));
+    const { result } = await renderHook(() => usePictureLights("http://one.local/red.jpg"));
 
     await waitFor(() => {
       expect(result.current).toHaveLength(24);
     });
-    expect(result.current[0]).toEqual({ colour: 'rgb(255 0 0)', at: '8.3% 12.5%', weight: 1 });
+    expect(result.current[0]).toEqual({ colour: "rgb(255 0 0)", at: "8.3% 12.5%", weight: 1 });
   });
 
-  it('reads a picture once, however many ask for its lights', async () => {
+  it("reads a picture once, however many ask for its lights", async () => {
     const fetched = willArrive(true);
 
-    const first = await renderHook(() => usePictureLights('http://one.local/once.jpg'));
+    const first = await renderHook(() => usePictureLights("http://one.local/once.jpg"));
 
     await waitFor(() => {
       expect(first.result.current).toHaveLength(24);
     });
 
-    const again = await renderHook(() => usePictureLights('http://one.local/once.jpg'));
+    const again = await renderHook(() => usePictureLights("http://one.local/once.jpg"));
 
     expect(again.result.current).toHaveLength(24);
     expect(fetched).toHaveBeenCalledTimes(1);
   });
 
-  it('lights nothing for a picture that cannot be had', async () => {
+  it("lights nothing for a picture that cannot be had", async () => {
     const fetched = willArrive(false);
 
-    const { result } = await renderHook(() => usePictureLights('http://one.local/gone.jpg'));
+    const { result } = await renderHook(() => usePictureLights("http://one.local/gone.jpg"));
 
     await waitFor(() => {
       expect(fetched).toHaveBeenCalled();
@@ -130,11 +130,11 @@ describe('usePictureLights', () => {
     expect(result.current).toEqual([]);
   });
 
-  it('lights nothing where the phone cannot draw the picture small, rather than failing', async () => {
+  it("lights nothing where the phone cannot draw the picture small, rather than failing", async () => {
     willArrive(true);
     mockDrawn.isDrawable = false;
 
-    const { result } = await renderHook(() => usePictureLights('http://one.local/undrawn.jpg'));
+    const { result } = await renderHook(() => usePictureLights("http://one.local/undrawn.jpg"));
 
     await waitFor(() => {
       expect(Skia.Surface.Make).toHaveBeenCalled();
@@ -142,11 +142,11 @@ describe('usePictureLights', () => {
     expect(result.current).toEqual([]);
   });
 
-  it('lights nothing where the small picture cannot be read back', async () => {
+  it("lights nothing where the small picture cannot be read back", async () => {
     willArrive(true);
     mockDrawn.pixels = null;
 
-    const { result } = await renderHook(() => usePictureLights('http://one.local/unread.jpg'));
+    const { result } = await renderHook(() => usePictureLights("http://one.local/unread.jpg"));
 
     await waitFor(() => {
       expect(Skia.Surface.Make).toHaveBeenCalled();
@@ -154,11 +154,11 @@ describe('usePictureLights', () => {
     expect(result.current).toEqual([]);
   });
 
-  it('lights nothing where drawing the picture small fails, rather than failing itself', async () => {
+  it("lights nothing where drawing the picture small fails, rather than failing itself", async () => {
     willArrive(true);
     mockDrawn.isBroken = true;
 
-    const { result } = await renderHook(() => usePictureLights('http://one.local/broken.jpg'));
+    const { result } = await renderHook(() => usePictureLights("http://one.local/broken.jpg"));
 
     await waitFor(() => {
       expect(Skia.Surface.Make).toHaveBeenCalled();
@@ -166,23 +166,23 @@ describe('usePictureLights', () => {
     expect(result.current).toEqual([]);
   });
 
-  it('reads a picture as large as the largest copy the server narrows one to', async () => {
+  it("reads a picture as large as the largest copy the server narrows one to", async () => {
     willArrive(true);
     mockDrawn.wide = 1280;
 
-    const { result } = await renderHook(() => usePictureLights('http://one.local/album.webp'));
+    const { result } = await renderHook(() => usePictureLights("http://one.local/album.webp"));
 
     await waitFor(() => {
       expect(result.current).toHaveLength(24);
     });
   });
 
-  it('does not decode a picture too large to read in a moment, and lights nothing', async () => {
+  it("does not decode a picture too large to read in a moment, and lights nothing", async () => {
     willArrive(true);
     mockDrawn.wide = 4032;
     jest.mocked(Skia.Surface.Make).mockClear();
 
-    const { result } = await renderHook(() => usePictureLights('http://one.local/photo.jpg'));
+    const { result } = await renderHook(() => usePictureLights("http://one.local/photo.jpg"));
 
     await waitFor(() => {
       expect(Skia.Image.MakeImageFromEncoded).toHaveBeenCalled();
@@ -195,11 +195,11 @@ describe('usePictureLights', () => {
     expect(Skia.Surface.Make).not.toHaveBeenCalled();
   });
 
-  it('keeps the lights it has while the next picture is read', async () => {
+  it("keeps the lights it has while the next picture is read", async () => {
     willArrive(true);
 
     const drawn = await renderHook(({ url }: { url: string }) => usePictureLights(url), {
-      initialProps: { url: 'http://one.local/kept.jpg' },
+      initialProps: { url: "http://one.local/kept.jpg" },
     });
 
     await waitFor(() => {
@@ -207,7 +207,7 @@ describe('usePictureLights', () => {
     });
 
     willArrive(false);
-    await drawn.rerender({ url: 'http://one.local/next.jpg' });
+    await drawn.rerender({ url: "http://one.local/next.jpg" });
 
     expect(drawn.result.current).toHaveLength(24);
   });

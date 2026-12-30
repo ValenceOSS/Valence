@@ -1,6 +1,6 @@
-import { memo } from 'react';
-import { Area, AreaChart, ResponsiveContainer, YAxis } from 'recharts';
-import type { SpanStripProps } from './SpanStrip.types';
+import { memo } from "react";
+import { Area, AreaChart, ResponsiveContainer, YAxis } from "recharts";
+import type { SpanStripProps } from "./SpanStrip.types";
 
 /**
  * Every reading drawn small and filled, behind the window a span picker moves over. Drawn again
@@ -32,6 +32,6 @@ const drawStrip = ({ values, ceiling }: SpanStripProps) => {
 
 const SpanStrip = memo(drawStrip);
 
-SpanStrip.displayName = 'SpanStrip';
+SpanStrip.displayName = "SpanStrip";
 
 export { SpanStrip };

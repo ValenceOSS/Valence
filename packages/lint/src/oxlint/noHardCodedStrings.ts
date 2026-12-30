@@ -1,112 +1,112 @@
-import { defineRule } from '@oxlint/plugins';
-import type { ESTree } from '@oxlint/plugins';
+import { defineRule } from "@oxlint/plugins";
+import type { ESTree } from "@oxlint/plugins";
 
 const WORDED_PROPS = new Set([
-  'accessibilityHint',
-  'accessibilityLabel',
-  'alt',
-  'aria-description',
-  'aria-label',
-  'aria-placeholder',
-  'aria-roledescription',
-  'aria-valuetext',
-  'body',
-  'caption',
-  'cancelLabel',
-  'confirmLabel',
-  'description',
-  'detail',
-  'empty',
-  'emptyText',
-  'error',
-  'eyebrow',
-  'heading',
-  'helper',
-  'hint',
-  'label',
-  'lede',
-  'message',
-  'placeholder',
-  'subtitle',
-  'summary',
-  'text',
-  'title',
-  'tooltip',
+  "accessibilityHint",
+  "accessibilityLabel",
+  "alt",
+  "aria-description",
+  "aria-label",
+  "aria-placeholder",
+  "aria-roledescription",
+  "aria-valuetext",
+  "body",
+  "caption",
+  "cancelLabel",
+  "confirmLabel",
+  "description",
+  "detail",
+  "empty",
+  "emptyText",
+  "error",
+  "eyebrow",
+  "heading",
+  "helper",
+  "hint",
+  "label",
+  "lede",
+  "message",
+  "placeholder",
+  "subtitle",
+  "summary",
+  "text",
+  "title",
+  "tooltip",
 ]);
 
 const QUIET_CALLS = new Set([
-  'cn',
-  'cva',
-  'clsx',
-  'twMerge',
-  'require',
-  'describe',
-  'it',
-  'test',
-  'log',
-  'print',
-  't',
-  'tParts',
-  'toMessage',
-  'verbatimMessage',
-  'refuse',
+  "cn",
+  "cva",
+  "clsx",
+  "twMerge",
+  "require",
+  "describe",
+  "it",
+  "test",
+  "log",
+  "print",
+  "t",
+  "tParts",
+  "toMessage",
+  "verbatimMessage",
+  "refuse",
 ]);
 
-const QUIET_METHODS = new Set(['debug', 'info', 'warn', 'error', 'trace', 'fatal', 'log', 'write']);
+const QUIET_METHODS = new Set(["debug", "info", "warn", "error", "trace", "fatal", "log", "write"]);
 
 const QUIET_OBJECTS = /^(?:console|log|logger|logs|this|stdout|stderr)$/u;
 
 const READING_METHODS = new Set([
-  'addEventListener',
-  'closest',
-  'dispatchEvent',
-  'endsWith',
-  'get',
-  'getAll',
-  'getItem',
-  'header',
-  'has',
-  'includes',
-  'indexOf',
-  'lastIndexOf',
-  'match',
-  'matches',
-  'openapi',
-  'querySelector',
-  'querySelectorAll',
-  'removeEventListener',
-  'removeItem',
-  'replace',
-  'replaceAll',
-  'setItem',
-  'split',
-  'startsWith',
+  "addEventListener",
+  "closest",
+  "dispatchEvent",
+  "endsWith",
+  "get",
+  "getAll",
+  "getItem",
+  "header",
+  "has",
+  "includes",
+  "indexOf",
+  "lastIndexOf",
+  "match",
+  "matches",
+  "openapi",
+  "querySelector",
+  "querySelectorAll",
+  "removeEventListener",
+  "removeItem",
+  "replace",
+  "replaceAll",
+  "setItem",
+  "split",
+  "startsWith",
 ]);
 
 const QUIET_KEYS = new Set([
-  'accept',
-  'authorization',
-  'Authorization',
-  'code',
-  'content-type',
-  'Content-Type',
-  'displayName',
-  'fontFamily',
-  'fontWeight',
-  'id',
-  'kind',
-  'onDelete',
-  'onUpdate',
-  'rel',
-  'sameSite',
-  'tags',
-  'textAlign',
-  'transform',
-  'transformOrigin',
-  'user-agent',
-  'User-Agent',
-  'userAgent',
-  'Vary',
+  "accept",
+  "authorization",
+  "Authorization",
+  "code",
+  "content-type",
+  "Content-Type",
+  "displayName",
+  "fontFamily",
+  "fontWeight",
+  "id",
+  "kind",
+  "onDelete",
+  "onUpdate",
+  "rel",
+  "sameSite",
+  "tags",
+  "textAlign",
+  "transform",
+  "transformOrigin",
+  "user-agent",
+  "User-Agent",
+  "userAgent",
+  "Vary",
 ]);
 
 const QUIET_ATTRIBUTES =
@@ -128,7 +128,7 @@ const PLAIN_WORD = /^[\p{L}’']+[,.!?…:;]?$/u;
 
 const LOWER_CASE_WORD = /^\p{Ll}{2,}$/u;
 
-const SCHEMA_METHODS = new Set(['onDelete', 'onUpdate']);
+const SCHEMA_METHODS = new Set(["onDelete", "onUpdate"]);
 
 const MEASURE = /^[\d.,]+\s?(?:p|K|k|i|MB|GB|TB|kbps|Mbps|fps|Hz|kHz|x|ms|s)$/u;
 
@@ -142,7 +142,7 @@ const DIRECTIVES = /^(?=.*=)[a-z-]+(?:=[\w-]+)?(?:,\s*[a-z-]+(?:=[\w-]+)?)*$/u;
 const ALLOWED_IN =
   /\.(?:test|stories)\.[jt]sx?$|[\\/]testing[\\/]|Route\.ts$|[\\/]server[\\/]src[\\/]db[\\/]/u;
 
-type Place = 'quiet' | 'worded' | 'open';
+type Place = "quiet" | "worded" | "open";
 
 /**
  * Whether a piece of text is plainly for a machine: an identifier, a name run into a number such
@@ -178,9 +178,9 @@ const readsAsCode = (text: string): boolean => {
  * @param test - The condition.
  */
 const asksWhetherOne = (test: ESTree.Expression): boolean =>
-  test.type === 'BinaryExpression' &&
-  (test.operator === '===' || test.operator === '!==') &&
-  [test.left, test.right].some((side) => side.type === 'Literal' && side.value === 1);
+  test.type === "BinaryExpression" &&
+  (test.operator === "===" || test.operator === "!==") &&
+  [test.left, test.right].some((side) => side.type === "Literal" && side.value === 1);
 
 /**
  * Whether the words written around a template's values read as a phrase for a person, such as
@@ -191,7 +191,7 @@ const asksWhetherOne = (test: ESTree.Expression): boolean =>
  * @param node - The template.
  */
 const wordsAroundValues = (node: ESTree.TemplateLiteral): boolean => {
-  const text = node.quasis.map((quasi) => quasi.value.cooked).join('0');
+  const text = node.quasis.map((quasi) => quasi.value.cooked).join("0");
 
   return (
     !readsAsCode(text) && text.split(/\s+/u).some((token) => /^\p{Ll}{2,}[,.!?…:;]?$/u.test(token))
@@ -221,18 +221,18 @@ const readsAsWords = (text: string): boolean => {
  * @param callee - What is being called.
  */
 const calledAs = (callee: ESTree.Expression): { name: string | null; on: string | null } => {
-  if (callee.type === 'Identifier') {
+  if (callee.type === "Identifier") {
     return { name: callee.name, on: null };
   }
 
-  if (callee.type === 'MemberExpression' && callee.property.type === 'Identifier') {
+  if (callee.type === "MemberExpression" && callee.property.type === "Identifier") {
     const on =
-      callee.object.type === 'Identifier'
+      callee.object.type === "Identifier"
         ? callee.object.name
-        : callee.object.type === 'ThisExpression'
-          ? 'this'
-          : callee.object.type === 'MemberExpression' &&
-              callee.object.property.type === 'Identifier'
+        : callee.object.type === "ThisExpression"
+          ? "this"
+          : callee.object.type === "MemberExpression" &&
+              callee.object.property.type === "Identifier"
             ? callee.object.property.name
             : null;
 
@@ -248,11 +248,11 @@ const calledAs = (callee: ESTree.Expression): { name: string | null; on: string 
  * @param key - The key.
  */
 const nameOf = (key: ESTree.Node): string | null => {
-  if (key.type === 'Identifier' || key.type === 'JSXIdentifier') {
+  if (key.type === "Identifier" || key.type === "JSXIdentifier") {
     return key.name;
   }
 
-  if (key.type === 'Literal' && typeof key.value === 'string') {
+  if (key.type === "Literal" && typeof key.value === "string") {
     return key.value;
   }
 
@@ -260,25 +260,25 @@ const nameOf = (key: ESTree.Node): string | null => {
 };
 
 const NEVER_WORDS = new Set<string>([
-  'ImportDeclaration',
-  'ExportAllDeclaration',
-  'ExportNamedDeclaration',
-  'ImportExpression',
-  'TSLiteralType',
-  'TSEnumMember',
-  'SwitchCase',
-  'TSExternalModuleReference',
-  'TaggedTemplateExpression',
+  "ImportDeclaration",
+  "ExportAllDeclaration",
+  "ExportNamedDeclaration",
+  "ImportExpression",
+  "TSLiteralType",
+  "TSEnumMember",
+  "SwitchCase",
+  "TSExternalModuleReference",
+  "TaggedTemplateExpression",
 ]);
 
 const PASSES_THROUGH = new Set<string>([
-  'ConditionalExpression',
-  'LogicalExpression',
-  'TemplateLiteral',
-  'JSXExpressionContainer',
-  'TSAsExpression',
-  'TSSatisfiesExpression',
-  'ArrayExpression',
+  "ConditionalExpression",
+  "LogicalExpression",
+  "TemplateLiteral",
+  "JSXExpressionContainer",
+  "TSAsExpression",
+  "TSSatisfiesExpression",
+  "ArrayExpression",
 ]);
 
 /**
@@ -290,32 +290,32 @@ const PASSES_THROUGH = new Set<string>([
  */
 const placeInACall = (call: ESTree.CallExpression, child: ESTree.Node): Place => {
   if (child === call.callee) {
-    return 'open';
+    return "open";
   }
 
-  if (call.callee.type === 'Super') {
-    return 'quiet';
+  if (call.callee.type === "Super") {
+    return "quiet";
   }
 
   const { name, on } = calledAs(call.callee);
 
   if (name === null) {
-    return 'open';
+    return "open";
   }
 
   if (SCHEMA_METHODS.has(name)) {
-    return 'quiet';
+    return "quiet";
   }
 
   if (on === null) {
-    return QUIET_CALLS.has(name) ? 'quiet' : 'open';
+    return QUIET_CALLS.has(name) ? "quiet" : "open";
   }
 
   return (QUIET_METHODS.has(name) && QUIET_OBJECTS.test(on)) ||
     READING_METHODS.has(name) ||
-    on === 'headers'
-    ? 'quiet'
-    : 'open';
+    on === "headers"
+    ? "quiet"
+    : "open";
 };
 
 /**
@@ -324,60 +324,60 @@ const placeInACall = (call: ESTree.CallExpression, child: ESTree.Node): Place =>
  * @param parent - The step up.
  * @param child - Where the string came up from.
  */
-const placeInAParent = (parent: ESTree.Node, child: ESTree.Node): Place | 'through' => {
+const placeInAParent = (parent: ESTree.Node, child: ESTree.Node): Place | "through" => {
   if (NEVER_WORDS.has(parent.type)) {
-    return 'quiet';
+    return "quiet";
   }
 
   if (PASSES_THROUGH.has(parent.type)) {
-    return 'through';
+    return "through";
   }
 
-  if (parent.type === 'BinaryExpression') {
-    return parent.operator === '+' ? 'through' : 'quiet';
+  if (parent.type === "BinaryExpression") {
+    return parent.operator === "+" ? "through" : "quiet";
   }
 
-  if (parent.type === 'NewExpression') {
-    return parent.callee.type === 'Identifier' && parent.callee.name.endsWith('Error')
-      ? 'quiet'
-      : 'open';
+  if (parent.type === "NewExpression") {
+    return parent.callee.type === "Identifier" && parent.callee.name.endsWith("Error")
+      ? "quiet"
+      : "open";
   }
 
-  if (parent.type === 'CallExpression') {
+  if (parent.type === "CallExpression") {
     return placeInACall(parent, child);
   }
 
-  if (parent.type === 'Property') {
+  if (parent.type === "Property") {
     const key = child === parent.key ? null : nameOf(parent.key);
 
     if (child === parent.key || (key !== null && (QUIET_KEYS.has(key) || HEADER_NAME.test(key)))) {
-      return 'quiet';
+      return "quiet";
     }
 
-    return key !== null && WORDED_PROPS.has(key) ? 'worded' : 'open';
+    return key !== null && WORDED_PROPS.has(key) ? "worded" : "open";
   }
 
-  if (parent.type === 'JSXAttribute') {
+  if (parent.type === "JSXAttribute") {
     const key = nameOf(parent.name);
 
     if (key === null || QUIET_ATTRIBUTES.test(key)) {
-      return 'quiet';
+      return "quiet";
     }
 
-    return WORDED_PROPS.has(key) ? 'worded' : 'open';
+    return WORDED_PROPS.has(key) ? "worded" : "open";
   }
 
-  if (parent.type === 'MemberExpression') {
-    return child === parent.property || nameOf(parent.property) === 'length' ? 'quiet' : 'open';
+  if (parent.type === "MemberExpression") {
+    return child === parent.property || nameOf(parent.property) === "length" ? "quiet" : "open";
   }
 
-  if (parent.type === 'AssignmentExpression') {
-    return parent.left.type === 'MemberExpression' && nameOf(parent.left.property) === 'displayName'
-      ? 'quiet'
-      : 'open';
+  if (parent.type === "AssignmentExpression") {
+    return parent.left.type === "MemberExpression" && nameOf(parent.left.property) === "displayName"
+      ? "quiet"
+      : "open";
   }
 
-  return 'open';
+  return "open";
 };
 
 /**
@@ -393,7 +393,7 @@ const placeOf = (node: ESTree.Node): Place => {
   while (parent !== null) {
     const place = placeInAParent(parent, child);
 
-    if (place !== 'through') {
+    if (place !== "through") {
       return place;
     }
 
@@ -401,15 +401,15 @@ const placeOf = (node: ESTree.Node): Place => {
     parent = parent.parent;
   }
 
-  return 'open';
+  return "open";
 };
 
 const noHardCodedStrings = defineRule({
   meta: {
-    type: 'problem',
+    type: "problem",
     docs: {
       description:
-        'Words a person reads come from @valence/i18n, so that every one of them can be translated.',
+        "Words a person reads come from @valence/i18n, so that every one of them can be translated.",
     },
     messages: {
       words:
@@ -425,17 +425,17 @@ const noHardCodedStrings = defineRule({
     }
 
     const report = (node: ESTree.Node, text: string): void => {
-      context.report({ node, messageId: 'words', data: { hint: text.trim().slice(0, 24) } });
+      context.report({ node, messageId: "words", data: { hint: text.trim().slice(0, 24) } });
     };
 
     const look = (node: ESTree.Node, text: string): void => {
       const place = placeOf(node);
 
-      if (place === 'quiet') {
+      if (place === "quiet") {
         return;
       }
 
-      if (place === 'worded' ? LETTER.test(text) && !readsAsCode(text) : readsAsWords(text)) {
+      if (place === "worded" ? LETTER.test(text) && !readsAsCode(text) : readsAsWords(text)) {
         report(node, text);
       }
     };
@@ -448,18 +448,18 @@ const noHardCodedStrings = defineRule({
      * @param branch - The branch.
      */
     const wordsOfBranch = (branch: ESTree.Expression): string | null => {
-      if (branch.type === 'Literal' && typeof branch.value === 'string') {
+      if (branch.type === "Literal" && typeof branch.value === "string") {
         return branch.value;
       }
 
-      return branch.type === 'TemplateLiteral'
-        ? branch.quasis.map((quasi) => quasi.value.cooked).join('0')
+      return branch.type === "TemplateLiteral"
+        ? branch.quasis.map((quasi) => quasi.value.cooked).join("0")
         : null;
     };
 
     return {
       ConditionalExpression: (node) => {
-        if (!asksWhetherOne(node.test) || placeOf(node) === 'quiet') {
+        if (!asksWhetherOne(node.test) || placeOf(node) === "quiet") {
           return;
         }
 
@@ -474,7 +474,7 @@ const noHardCodedStrings = defineRule({
               !LOWER_CASE_WORD.test(text.trim()),
           )
         ) {
-          context.report({ node, messageId: 'counted' });
+          context.report({ node, messageId: "counted" });
         }
       },
       JSXText: (node) => {
@@ -483,14 +483,14 @@ const noHardCodedStrings = defineRule({
         }
       },
       Literal: (node) => {
-        if (typeof node.value === 'string') {
+        if (typeof node.value === "string") {
           look(node, node.value);
         }
       },
       TemplateLiteral: (node) => {
-        const text = node.quasis.map((quasi) => quasi.value.cooked).join(' ');
+        const text = node.quasis.map((quasi) => quasi.value.cooked).join(" ");
 
-        if (node.expressions.length > 0 && placeOf(node) !== 'quiet' && wordsAroundValues(node)) {
+        if (node.expressions.length > 0 && placeOf(node) !== "quiet" && wordsAroundValues(node)) {
           report(node, text);
 
           return;

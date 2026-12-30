@@ -1,18 +1,18 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { t } from '@ValenceI18n/t';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { SurfaceSchema } from '@ValenceSDK/surface/SurfaceSchema';
-import { SURFACE_LIMITS } from '@ValenceSDK/surface/SURFACE_LIMITS';
-import type { PluginManifest } from '@ValenceSDK/manifest/PluginManifestSchema';
-import type { ImageRef } from '@ValenceSDK/surface/ImageRefSchema';
-import type { Surface } from '@ValenceSDK/surface/SurfaceSchema';
-import type { SurfaceBlock } from '@ValenceSDK/surface/SurfaceBlockSchema';
-import { serviceNotice } from './serviceNotice';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { t } from "@ValenceI18n/t";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
+import { SURFACE_LIMITS } from "@ValenceSDK/surface/SURFACE_LIMITS";
+import type { PluginManifest } from "@ValenceSDK/manifest/PluginManifestSchema";
+import type { ImageRef } from "@ValenceSDK/surface/ImageRefSchema";
+import type { Surface } from "@ValenceSDK/surface/SurfaceSchema";
+import type { SurfaceBlock } from "@ValenceSDK/surface/SurfaceBlockSchema";
+import { serviceNotice } from "./serviceNotice";
 
 const NOT_SHOWN = serviceNotice(
-  t('server.surfaces.cleanSurface.thisCouldNotBeShown'),
-  t('server.surfaces.cleanSurface.thePluginSentSomethingValenceDoes'),
+  t("server.surfaces.cleanSurface.thisCouldNotBeShown"),
+  t("server.surfaces.cleanSurface.thePluginSentSomethingValenceDoes"),
 );
 
 /**
@@ -33,24 +33,24 @@ const cleanSurface = (
 ): { surface: Surface; problem: Message | null } => {
   const hosts = new Set(
     manifest.permissions.flatMap((permission) =>
-      permission.kind === 'network' ? permission.hosts : [],
+      permission.kind === "network" ? permission.hosts : [],
     ),
   );
 
   const allowed = (image: ImageRef | undefined): boolean =>
     image === undefined ||
-    (image.kind === 'asset' && assets.has(image.name)) ||
-    image.kind === 'media' ||
-    (image.kind === 'remote' && hosts.has(new URL(image.url).hostname));
+    (image.kind === "asset" && assets.has(image.name)) ||
+    image.kind === "media" ||
+    (image.kind === "remote" && hosts.has(new URL(image.url).hostname));
 
   const tidy = (blocks: readonly SurfaceBlock[]): SurfaceBlock[] =>
     blocks.flatMap((block): SurfaceBlock[] => {
       switch (block.type) {
-        case 'image':
+        case "image":
           return allowed(block.image) ? [block] : [];
-        case 'row':
+        case "row":
           return [allowed(block.image) ? block : { ...block, image: undefined }];
-        case 'list':
+        case "list":
           return [
             {
               ...block,
@@ -59,19 +59,19 @@ const cleanSurface = (
               ),
             },
           ];
-        case 'section':
+        case "section":
           return [{ ...block, children: tidy(block.children) }];
-        case 'heading':
-        case 'text':
-        case 'notice':
-        case 'button':
-        case 'toggle':
-        case 'textField':
-        case 'select':
-        case 'progress':
-        case 'link':
-        case 'media':
-        case 'divider':
+        case "heading":
+        case "text":
+        case "notice":
+        case "button":
+        case "toggle":
+        case "textField":
+        case "select":
+        case "progress":
+        case "link":
+        case "media":
+        case "divider":
           return [block];
       }
     });
@@ -79,7 +79,7 @@ const cleanSurface = (
   if (Buffer.byteLength(text) > SURFACE_LIMITS.bytes) {
     return {
       surface: NOT_SHOWN,
-      problem: toMessage('server.surfaces.cleanSurface.thePluginAnsweredWithMoreThan', {
+      problem: toMessage("server.surfaces.cleanSurface.thePluginAnsweredWithMoreThan", {
         bytes: SURFACE_LIMITS.bytes,
       }),
     };
@@ -92,7 +92,7 @@ const cleanSurface = (
   } catch {
     return {
       surface: NOT_SHOWN,
-      problem: toMessage('server.surfaces.cleanSurface.thePluginAnsweredWithSomethingThat'),
+      problem: toMessage("server.surfaces.cleanSurface.thePluginAnsweredWithSomethingThat"),
     };
   }
 
@@ -102,8 +102,8 @@ const cleanSurface = (
       problem: verbatimMessage(
         read.error.issues
           .slice(0, 3)
-          .map((issue) => `${issue.path.join('.')}: ${issue.message}`)
-          .join('; '),
+          .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
+          .join("; "),
       ),
     };
   }

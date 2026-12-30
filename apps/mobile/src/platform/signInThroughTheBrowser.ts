@@ -1,8 +1,8 @@
-import { swapTheHandBack } from '@ValenceClient/phone/swapTheHandBack';
-import { aSecretAndItsChallenge } from '@ValenceMobile/platform/aSecretAndItsChallenge';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { signInOnTheWeb } from '@ValenceMobile/platform/signInOnTheWeb';
-import { theCodeIn } from '@ValenceMobile/platform/theCodeIn';
+import { swapTheHandBack } from "@ValenceClient/phone/swapTheHandBack";
+import { aSecretAndItsChallenge } from "@ValenceMobile/platform/aSecretAndItsChallenge";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { signInOnTheWeb } from "@ValenceMobile/platform/signInOnTheWeb";
+import { theCodeIn } from "@ValenceMobile/platform/theCodeIn";
 
 /**
  * Signs this phone in through the Valence web page, which can do what the app cannot, such as ask
@@ -17,24 +17,24 @@ import { theCodeIn } from '@ValenceMobile/platform/theCodeIn';
  */
 const signInThroughTheBrowser = async (
   profileId: string | null = null,
-): Promise<'in' | 'cancelled' | 'failed'> => {
+): Promise<"in" | "cancelled" | "failed"> => {
   const { secret, challenge } = await aSecretAndItsChallenge();
-  const asking = profileId === null ? '' : `&profile=${encodeURIComponent(profileId)}`;
+  const asking = profileId === null ? "" : `&profile=${encodeURIComponent(profileId)}`;
   const came = await signInOnTheWeb(
     onThisServer(`/phone-sign-in?challenge=${challenge}${asking}`),
   ).catch(() => undefined);
 
   if (came === null) {
-    return 'cancelled';
+    return "cancelled";
   }
 
   const code = came === undefined ? null : theCodeIn(came);
 
   if (code === null) {
-    return 'failed';
+    return "failed";
   }
 
-  return (await swapTheHandBack(code, secret)) ? 'in' : 'failed';
+  return (await swapTheHandBack(code, secret)) ? "in" : "failed";
 };
 
 export { signInThroughTheBrowser };

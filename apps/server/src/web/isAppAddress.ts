@@ -1,4 +1,4 @@
-const API_PREFIX = '/api';
+const API_PREFIX = "/api";
 
 const HAS_EXTENSION = /\.[a-z0-9]+$/i;
 

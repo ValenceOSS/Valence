@@ -1,6 +1,6 @@
-import type { Browser } from 'playwright-core';
+import type { Browser } from "playwright-core";
 
-type BrowserLike = Pick<Browser, 'isConnected' | 'close' | 'newContext'>;
+type BrowserLike = Pick<Browser, "isConnected" | "close" | "newContext">;
 
 type CreateBrowserKeeperOptions<T extends BrowserLike> = {
   launch: () => Promise<T>;

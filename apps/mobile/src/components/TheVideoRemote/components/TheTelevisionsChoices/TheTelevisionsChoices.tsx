@@ -1,12 +1,12 @@
-import { Check } from '@keyline-icons/react-native/fill';
-import { StyleSheet, View } from 'react-native';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheTelevisionsChoicesProps } from './TheTelevisionsChoices.types';
+import { Check } from "@keyline-icons/react-native/fill";
+import { StyleSheet, View } from "react-native";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { ASheet } from "@ValenceMobile/components/ASheet/ASheet";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheTelevisionsChoicesProps } from "./TheTelevisionsChoices.types";
 
 const TICK = 20;
 
@@ -14,8 +14,8 @@ const styles = StyleSheet.create({
   groups: { gap: 18, paddingBottom: 8 },
   quieter: { opacity: 0.45 },
   row: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 12,
     minHeight: 50,
     paddingHorizontal: 16,
@@ -80,6 +80,6 @@ const TheTelevisionsChoices = ({ title, sets, isOpen, onClose }: TheTelevisionsC
   );
 };
 
-TheTelevisionsChoices.displayName = 'TheTelevisionsChoices';
+TheTelevisionsChoices.displayName = "TheTelevisionsChoices";
 
 export { TheTelevisionsChoices };

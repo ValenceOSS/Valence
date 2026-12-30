@@ -1,5 +1,5 @@
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import type { ScannedFile, StoredItem } from '@ValenceServer/library/scanLibrary';
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import type { ScannedFile, StoredItem } from "@ValenceServer/library/scanLibrary";
 
 /**
  * The unchanged files of a library worth asking the catalogue about again, so a programme it could

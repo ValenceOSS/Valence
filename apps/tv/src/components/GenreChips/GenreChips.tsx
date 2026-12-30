@@ -1,8 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { GenreChipsProps } from './GenreChips.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { GenreChipsProps } from "./GenreChips.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const AT_MOST = 3;
 
@@ -28,10 +28,10 @@ const GenreChips = ({ genres }: GenreChipsProps) => {
   );
 };
 
-GenreChips.displayName = 'GenreChips';
+GenreChips.displayName = "GenreChips";
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: tokens.space.xs },
+  row: { flexDirection: "row", flexWrap: "wrap", gap: tokens.space.xs },
   chip: {
     backgroundColor: withAlpha(tokens.colours.text, 0.14),
     borderRadius: tokens.radii.round,
@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small - 2,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });
 

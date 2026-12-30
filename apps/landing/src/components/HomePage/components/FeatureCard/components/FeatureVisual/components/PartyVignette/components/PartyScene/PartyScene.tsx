@@ -1,6 +1,6 @@
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { PartyPicture } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/PartyVignette/components/PartyPicture/PartyPicture';
-import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { PartyPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/PartyVignette/components/PartyPicture/PartyPicture";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
 
 const ACTS_AT = 52;
 
@@ -18,7 +18,7 @@ const PartyScene = () => {
     <AbsoluteFill>
       <div
         className="absolute left-1/2 top-12 -translate-x-1/2"
-        {...(isActed ? { 'data-acted': '' } : {})}
+        {...(isActed ? { "data-acted": "" } : {})}
       >
         <PartyPicture isInSync={isActed} />
       </div>
@@ -36,6 +36,6 @@ const PartyScene = () => {
   );
 };
 
-PartyScene.displayName = 'PartyScene';
+PartyScene.displayName = "PartyScene";
 
 export { PartyScene };

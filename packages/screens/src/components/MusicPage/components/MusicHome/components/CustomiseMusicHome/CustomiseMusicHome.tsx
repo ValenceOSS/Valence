@@ -1,33 +1,33 @@
-import { RotateCcw as ResetIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { arrangeMusicHome } from '@ValenceClient/music/arrangeMusicHome';
-import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
-import { MUSIC_HEROES } from '@ValenceContracts/schemas/MusicPreferences';
-import type { MusicHero, MusicHomeSection } from '@ValenceContracts/schemas/MusicPreferences';
-import { describeMusicHomeSection } from '@ValenceScreens/music/describeMusicHomeSection';
-import { NeverSuggested } from './components/NeverSuggested/NeverSuggested';
-import type { CustomiseMusicHomeProps, SectionRow } from './CustomiseMusicHome.types';
-import { t } from '@ValenceI18n/t';
+import { RotateCcw as ResetIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { arrangeMusicHome } from "@ValenceClient/music/arrangeMusicHome";
+import { useMusicPreferences } from "@ValenceClient/music/useMusicPreferences";
+import { MUSIC_HEROES } from "@ValenceContracts/schemas/MusicPreferences";
+import type { MusicHero, MusicHomeSection } from "@ValenceContracts/schemas/MusicPreferences";
+import { describeMusicHomeSection } from "@ValenceScreens/music/describeMusicHomeSection";
+import { NeverSuggested } from "./components/NeverSuggested/NeverSuggested";
+import type { CustomiseMusicHomeProps, SectionRow } from "./CustomiseMusicHome.types";
+import { t } from "@ValenceI18n/t";
 
 const HERO_NAMES: Record<MusicHero, () => string> = {
-  newest: () => t('screens.musicHome.musicFeature.newestInYourLibrary'),
-  recentlyPlayed: () => t('screens.smartRules.lastPlayed'),
-  followedReleases: () => t('screens.musicHome.hero.followedReleases'),
-  trending: () => t('screens.musicHome.hero.trending'),
-  featuredMix: () => t('screens.musicHome.hero.featuredMix'),
-  off: () => t('screens.adminArea.sourcedField.nothing'),
+  newest: () => t("screens.musicHome.musicFeature.newestInYourLibrary"),
+  recentlyPlayed: () => t("screens.smartRules.lastPlayed"),
+  followedReleases: () => t("screens.musicHome.hero.followedReleases"),
+  trending: () => t("screens.musicHome.hero.trending"),
+  featuredMix: () => t("screens.musicHome.hero.featuredMix"),
+  off: () => t("screens.adminArea.sourcedField.nothing"),
 };
 
 /**
@@ -43,7 +43,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
   const { preferences, change } = useMusicPreferences();
   const { shown, hidden } = arrangeMusicHome(preferences?.order ?? [], preferences?.hidden ?? []);
   const every = [...shown, ...hidden];
-  const hero = preferences?.hero ?? 'newest';
+  const hero = preferences?.hero ?? "newest";
 
   const putInOrder = (ids: readonly string[]) => {
     void change({
@@ -62,8 +62,8 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
 
   const columnsFor = (isShown: boolean): DataTableColumn<SectionRow>[] => [
     {
-      id: 'name',
-      header: isShown ? t('common.sections') : t('common.hidden'),
+      id: "name",
+      header: isShown ? t("common.sections") : t("common.hidden"),
       enableSorting: false,
       meta: { fills: true },
       cell: ({ row }) => {
@@ -78,13 +78,13 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
       },
     },
     {
-      id: 'shown',
-      header: '',
+      id: "shown",
+      header: "",
       enableSorting: false,
       meta: { end: true },
       cell: ({ row }) => (
         <Switch
-          label={t('ui.pageDots.showName', {
+          label={t("ui.pageDots.showName", {
             name: describeMusicHomeSection(row.original.id).name,
           })}
           hideLabel
@@ -99,7 +99,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
 
   return (
     <Dialog
-      label={t('screens.musicHome.customiseTheMusicHome')}
+      label={t("screens.musicHome.customiseTheMusicHome")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -108,16 +108,16 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
       }}
       focusFirst
     >
-      <DialogHeader close closeLabel={t('common.close')}>
-        <DialogTitle>{t('screens.musicHome.customiseTheMusicHome')}</DialogTitle>
+      <DialogHeader close closeLabel={t("common.close")}>
+        <DialogTitle>{t("screens.musicHome.customiseTheMusicHome")}</DialogTitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-6">
           <List inset>
-            <ListRow title={t('screens.musicHome.leadWith')}>
+            <ListRow title={t("screens.musicHome.leadWith")}>
               <Select
-                aria-label={t('screens.musicHome.leadWith')}
+                aria-label={t("screens.musicHome.leadWith")}
                 size="sm"
                 value={hero}
                 onValueChange={(id) => {
@@ -135,10 +135,10 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
                 ))}
               </Select>
             </ListRow>
-            {hero === 'newest' ? (
-              <ListRow title={t('screens.musicHome.leaveOutRequested')}>
+            {hero === "newest" ? (
+              <ListRow title={t("screens.musicHome.leaveOutRequested")}>
                 <Switch
-                  label={t('screens.musicHome.leaveOutRequested')}
+                  label={t("screens.musicHome.leaveOutRequested")}
                   hideLabel
                   checked={preferences?.heroLeavesOutRequests ?? true}
                   onCheckedChange={() => {
@@ -153,7 +153,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
 
           <DataTable
             height="auto"
-            label={t('common.sections')}
+            label={t("common.sections")}
             columns={columnsFor(true)}
             rows={shown.map((id) => ({ id }))}
             getRowId={(section) => section.id}
@@ -165,7 +165,7 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
           {hidden.length === 0 ? null : (
             <DataTable
               height="auto"
-              label={t('common.hidden')}
+              label={t("common.hidden")}
               columns={columnsFor(false)}
               rows={hidden.map((id) => ({ id }))}
               getRowId={(section) => section.id}
@@ -186,15 +186,15 @@ const CustomiseMusicHome = ({ isOpen, onClose }: CustomiseMusicHomeProps) => {
               void change({ order: [], hidden: [], hero: null, heroLeavesOutRequests: true });
             }}
           >
-            {t('screens.jobRunner.describeJobGroup.reset')}
+            {t("screens.jobRunner.describeJobGroup.reset")}
           </Button>
         }
-        confirm={{ label: t('common.done'), onChoose: onClose }}
+        confirm={{ label: t("common.done"), onChoose: onClose }}
       />
     </Dialog>
   );
 };
 
-CustomiseMusicHome.displayName = 'CustomiseMusicHome';
+CustomiseMusicHome.displayName = "CustomiseMusicHome";
 
 export { CustomiseMusicHome };

@@ -1,6 +1,6 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { PreviewWindow } from './components/PreviewWindow/PreviewWindow';
-import type { ThemePreviewProps } from './ThemePreview.types';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { PreviewWindow } from "./components/PreviewWindow/PreviewWindow";
+import type { ThemePreviewProps } from "./ThemePreview.types";
 
 /**
  * A small picture of Valence in a theme, so a theme is chosen by how it looks rather than by its
@@ -12,14 +12,14 @@ import type { ThemePreviewProps } from './ThemePreview.types';
 const ThemePreview = ({ theme }: ThemePreviewProps) => (
   <span className="relative block aspect-[16/10] w-full overflow-hidden rounded-lg ring-1 ring-line">
     <PreviewWindow
-      shade={theme === 'dark' ? 'dark' : 'light'}
+      shade={theme === "dark" ? "dark" : "light"}
       className={cn(
-        'absolute inset-0',
-        theme === 'system' && '[clip-path:polygon(0_0,61%_0,41%_100%,0_100%)]',
+        "absolute inset-0",
+        theme === "system" && "[clip-path:polygon(0_0,61%_0,41%_100%,0_100%)]",
       )}
     />
 
-    {theme === 'system' ? (
+    {theme === "system" ? (
       <PreviewWindow
         shade="dark"
         className="absolute inset-0 [clip-path:polygon(60%_0,100%_0,100%_100%,40%_100%)]"
@@ -28,6 +28,6 @@ const ThemePreview = ({ theme }: ThemePreviewProps) => (
   </span>
 );
 
-ThemePreview.displayName = 'ThemePreview';
+ThemePreview.displayName = "ThemePreview";
 
 export { ThemePreview };

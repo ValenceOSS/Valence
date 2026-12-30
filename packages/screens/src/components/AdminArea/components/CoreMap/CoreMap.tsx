@@ -1,9 +1,9 @@
-import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
-import { LiquidFill } from '@ValenceScreens/components/LiquidFill/LiquidFill';
-import type { LiquidTone } from '@ValenceScreens/components/LiquidFill/LiquidFill.types';
-import { threadsOnEachCore } from './threadsOnEachCore';
-import type { CoreMapProps } from './CoreMap.types';
-import { t } from '@ValenceI18n/t';
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { LiquidFill } from "@ValenceScreens/components/LiquidFill/LiquidFill";
+import type { LiquidTone } from "@ValenceScreens/components/LiquidFill/LiquidFill.types";
+import { threadsOnEachCore } from "./threadsOnEachCore";
+import type { CoreMapProps } from "./CoreMap.types";
+import { t } from "@ValenceI18n/t";
 
 const BUSY_FROM = 50;
 
@@ -17,7 +17,7 @@ const STRAINED_FROM = 80;
  * @returns The tone.
  */
 const toneFor = (percent: number): LiquidTone =>
-  percent >= STRAINED_FROM ? 'error' : percent >= BUSY_FROM ? 'warning' : 'success';
+  percent >= STRAINED_FROM ? "error" : percent >= BUSY_FROM ? "warning" : "success";
 
 /**
  * The processor drawn as it is built: a tile for each core, filled from the bottom as busy as each
@@ -41,16 +41,16 @@ const CoreMap = ({ cores, threads, groups, percents }: CoreMapProps) => {
       ? groups.map((group) => ({
           label:
             group.name ??
-            (group.kind === 'performance'
-              ? t('screens.adminArea.coreMap.performance')
-              : group.kind === 'efficiency'
-                ? t('screens.adminArea.coreMap.efficiency')
-                : t('screens.adminArea.hardware.cores')),
+            (group.kind === "performance"
+              ? t("screens.adminArea.coreMap.performance")
+              : group.kind === "efficiency"
+                ? t("screens.adminArea.coreMap.efficiency")
+                : t("screens.adminArea.hardware.cores")),
           cores: group.cores,
         }))
       : [
           {
-            label: t('screens.adminArea.hardware.cores'),
+            label: t("screens.adminArea.hardware.cores"),
             cores: sequential.map((count, core) => {
               const first = sequential.slice(0, core).reduce((sum, n) => sum + n, 0);
 
@@ -62,7 +62,7 @@ const CoreMap = ({ cores, threads, groups, percents }: CoreMapProps) => {
   return (
     <span
       role="img"
-      aria-label={t('screens.adminArea.coreMap.label', {
+      aria-label={t("screens.adminArea.coreMap.label", {
         cores: (cores ?? threads).toLocaleString(),
         threads: threads.toLocaleString(),
       })}
@@ -81,7 +81,7 @@ const CoreMap = ({ cores, threads, groups, percents }: CoreMapProps) => {
 
               return (
                 <span
-                  key={logical.join('-')}
+                  key={logical.join("-")}
                   className="relative flex h-9 overflow-hidden rounded-md border border-[var(--color-line)] bg-wash"
                 >
                   {own.map((percent, thread) => (
@@ -92,7 +92,7 @@ const CoreMap = ({ cores, threads, groups, percents }: CoreMapProps) => {
 
                   <span className="absolute inset-0 flex items-center justify-center text-[0.6875rem] font-semibold tabular-nums text-text">
                     {percents.length === 0 ? (
-                      '—'
+                      "—"
                     ) : (
                       <FormattedNumber value={Math.round(busy)} suffix="%" />
                     )}
@@ -107,6 +107,6 @@ const CoreMap = ({ cores, threads, groups, percents }: CoreMapProps) => {
   );
 };
 
-CoreMap.displayName = 'CoreMap';
+CoreMap.displayName = "CoreMap";
 
 export { CoreMap };

@@ -1,8 +1,8 @@
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { RequestsSolver } from '@ValenceContracts/schemas/Requests';
-import type { Solver } from '@ValenceRequests/solver/createSolver';
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { RequestsSolver } from "@ValenceContracts/schemas/Requests";
+import type { Solver } from "@ValenceRequests/solver/createSolver";
 
 type Failure = { at: number; problem: Message };
 

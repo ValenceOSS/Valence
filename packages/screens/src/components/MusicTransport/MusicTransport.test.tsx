@@ -1,12 +1,12 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
-import { startQueue } from '@ValenceClient/music/playQueue';
-import { aFakeMusicPlayer } from '@ValenceClient/testing/aFakeMusicPlayer';
-import { aTrack } from '@ValenceClient/testing/aTrack';
-import { setListeningParty } from '@ValenceClient/party/listeningParty';
-import { MusicTransport } from './MusicTransport';
-import type { WhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it } from "vitest";
+import { startQueue } from "@ValenceClient/music/playQueue";
+import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
+import { aTrack } from "@ValenceClient/testing/aTrack";
+import { setListeningParty } from "@ValenceClient/party/listeningParty";
+import { MusicTransport } from "./MusicTransport";
+import type { WhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
 
 const TRACK = aTrack(1);
 
@@ -32,45 +32,45 @@ afterEach(() => {
   setListeningParty(null);
 });
 
-describe('MusicTransport', () => {
-  it('pauses, skips and goes back', async () => {
+describe("MusicTransport", () => {
+  it("pauses, skips and goes back", async () => {
     const { player, set } = playing();
 
     set({});
 
     render(<MusicTransport state={player.read()} shown={SHOWN} player={player} />);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Pause' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Previous' }));
+    await userEvent.click(screen.getByRole("button", { name: "Pause" }));
+    await userEvent.click(screen.getByRole("button", { name: "Next" }));
+    await userEvent.click(screen.getByRole("button", { name: "Previous" }));
 
     expect(player.pause).toHaveBeenCalled();
     expect(player.next).toHaveBeenCalled();
     expect(player.previous).toHaveBeenCalled();
   });
 
-  it('says in the immersive look how long is gone and how long is left', () => {
+  it("says in the immersive look how long is gone and how long is left", () => {
     const { player } = playing();
 
     render(<MusicTransport state={player.read()} shown={SHOWN} player={player} look="immersive" />);
 
-    expect(screen.getByText('-2:16').previousElementSibling).toHaveTextContent('1:05');
-    expect(screen.getByRole('button', { name: 'Shuffle' })).toBeInTheDocument();
+    expect(screen.getByText("-2:16").previousElementSibling).toHaveTextContent("1:05");
+    expect(screen.getByRole("button", { name: "Shuffle" })).toBeInTheDocument();
   });
 
-  it('goes to a new place in the song once, when the scrubber is settled on', async () => {
+  it("goes to a new place in the song once, when the scrubber is settled on", async () => {
     const { player } = playing();
 
     render(<MusicTransport state={player.read()} shown={SHOWN} player={player} />);
 
-    screen.getByRole('slider', { name: 'Song position' }).focus();
-    await userEvent.keyboard('{ArrowRight}');
+    screen.getByRole("slider", { name: "Song position" }).focus();
+    await userEvent.keyboard("{ArrowRight}");
 
     expect(player.seek).toHaveBeenCalledTimes(1);
     expect(player.seek).toHaveBeenCalledWith(66);
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(MusicTransport.displayName).toBe('MusicTransport');
+  it("sets a display name so devtools can identify it", () => {
+    expect(MusicTransport.displayName).toBe("MusicTransport");
   });
 });

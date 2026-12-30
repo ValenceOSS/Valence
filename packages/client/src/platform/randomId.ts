@@ -22,11 +22,11 @@ const UUID_VARIANT_BYTE = 8;
  * @returns A version 4 UUID.
  */
 const randomId = (): string => {
-  if (!('crypto' in globalThis)) {
-    throw new Error('This client has no Web Crypto, which its host is meant to provide.');
+  if (!("crypto" in globalThis)) {
+    throw new Error("This client has no Web Crypto, which its host is meant to provide.");
   }
 
-  if (typeof crypto.randomUUID === 'function') {
+  if (typeof crypto.randomUUID === "function") {
     return crypto.randomUUID();
   }
 
@@ -35,7 +35,7 @@ const randomId = (): string => {
   bytes[UUID_VERSION_BYTE] = ((bytes[UUID_VERSION_BYTE] ?? 0) & 0x0f) | 0x40;
   bytes[UUID_VARIANT_BYTE] = ((bytes[UUID_VARIANT_BYTE] ?? 0) & 0x3f) | 0x80;
 
-  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 };

@@ -1,9 +1,9 @@
-import { searchSayingWhy } from '@ValenceClient/admin/searchSayingWhy';
-import { BookMatchListSchema } from '@ValenceContracts/schemas/BookMatch';
-import { MusicMatchListSchema } from '@ValenceClient/admin/MusicMatchListSchema';
-import { sendCorrection } from '@ValenceClient/admin/sendCorrection';
-import type { BookMatch } from '@ValenceContracts/schemas/BookMatch';
-import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
+import { searchSayingWhy } from "@ValenceClient/admin/searchSayingWhy";
+import { BookMatchListSchema } from "@ValenceContracts/schemas/BookMatch";
+import { MusicMatchListSchema } from "@ValenceClient/admin/MusicMatchListSchema";
+import { sendCorrection } from "@ValenceClient/admin/sendCorrection";
+import type { BookMatch } from "@ValenceContracts/schemas/BookMatch";
+import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Searches Open Library for what a book in the library really is.
@@ -25,7 +25,7 @@ const searchBookMatches = (query: string): Promise<BookMatch[] | { problem: stri
  * @returns Nothing where it was corrected, or why it was not.
  */
 const correctBook = (bookId: string, openLibraryId: number): Promise<string | null> =>
-  sendCorrection(`/api/admin/books/${bookId}/match`, 'POST', { openLibraryId });
+  sendCorrection(`/api/admin/books/${bookId}/match`, "POST", { openLibraryId });
 
 /**
  * Goes back to what a book's own file says it is, from the next scan.
@@ -34,7 +34,7 @@ const correctBook = (bookId: string, openLibraryId: number): Promise<string | nu
  * @returns Nothing where it was forgotten, or why it was not.
  */
 const forgetBookCorrection = (bookId: string): Promise<string | null> =>
-  sendCorrection(`/api/admin/books/${bookId}/match`, 'DELETE');
+  sendCorrection(`/api/admin/books/${bookId}/match`, "DELETE");
 
 /**
  * Searches MusicBrainz for what record an album in the library really is.
@@ -56,7 +56,7 @@ const searchAlbumMatches = (query: string): Promise<MusicCatalogueHit[] | { prob
  * @returns Nothing where it was corrected, or why it was not.
  */
 const correctAlbum = (albumId: string, chosen: MusicCatalogueHit): Promise<string | null> =>
-  sendCorrection(`/api/admin/music/albums/${albumId}/match`, 'POST', {
+  sendCorrection(`/api/admin/music/albums/${albumId}/match`, "POST", {
     releaseGroupId: chosen.musicBrainzId,
     title: chosen.title,
     artist: chosen.artist,
@@ -69,7 +69,7 @@ const correctAlbum = (albumId: string, chosen: MusicCatalogueHit): Promise<strin
  * @returns Nothing where it was forgotten, or why it was not.
  */
 const forgetAlbumCorrection = (albumId: string): Promise<string | null> =>
-  sendCorrection(`/api/admin/music/albums/${albumId}/match`, 'DELETE');
+  sendCorrection(`/api/admin/music/albums/${albumId}/match`, "DELETE");
 
 export {
   correctAlbum,

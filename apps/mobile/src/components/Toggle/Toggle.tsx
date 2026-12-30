@@ -1,5 +1,5 @@
-import { Switch, View } from 'react-native';
-import type { ToggleProps } from './Toggle.types';
+import { Switch, View } from "react-native";
+import type { ToggleProps } from "./Toggle.types";
 
 /**
  * A switch, and the only place one is drawn, in the system's own colours, sitting where the row
@@ -22,6 +22,6 @@ const Toggle = ({ label, isOn, onToggle, isDisabled = false }: ToggleProps) => (
   </View>
 );
 
-Toggle.displayName = 'Toggle';
+Toggle.displayName = "Toggle";
 
 export { Toggle };

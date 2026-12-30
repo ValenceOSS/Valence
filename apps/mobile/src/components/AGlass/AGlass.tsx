@@ -1,19 +1,19 @@
-import { StyleSheet, View } from 'react-native';
-import { requireNativeView } from 'expo';
-import { drawsNatively } from '@ValenceMobile/platform/drawsNatively';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { AGlassProps, NativeGlassProps } from './AGlass.types';
+import { StyleSheet, View } from "react-native";
+import { requireNativeView } from "expo";
+import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { AGlassProps, NativeGlassProps } from "./AGlass.types";
 
-const TheGlass = requireNativeView<NativeGlassProps>('ValenceGlass');
+const TheGlass = requireNativeView<NativeGlassProps>("ValenceGlass");
 
 const FILLS = {
   bottom: 0,
   left: 0,
-  position: 'absolute',
+  position: "absolute",
   right: 0,
   top: 0,
-} as const satisfies NativeGlassProps['style'];
+} as const satisfies NativeGlassProps["style"];
 
 /**
  * The system's liquid glass, filling whatever holds it, for a control drawn over it to sit on.
@@ -51,6 +51,6 @@ const AGlass = ({ roundness, tint, isShown = true }: AGlassProps) => {
   );
 };
 
-AGlass.displayName = 'AGlass';
+AGlass.displayName = "AGlass";
 
 export { AGlass };

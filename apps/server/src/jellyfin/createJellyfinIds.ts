@@ -1,13 +1,13 @@
-import { isVideoLibrary } from '@ValenceServer/jellyfin/isVideoLibrary';
-import { jellyfinIdOf } from '@ValenceServer/jellyfin/jellyfinIdOf';
-import { personOfJellyfinId } from '@ValenceServer/jellyfin/personOfJellyfinId';
-import { readSeasonJellyfinId } from '@ValenceServer/jellyfin/readSeasonJellyfinId';
-import { seasonPrefixOf } from '@ValenceServer/jellyfin/seasonPrefixOf';
-import { showJellyfinId } from '@ValenceServer/jellyfin/showJellyfinId';
-import { showKeyOf } from '@ValenceServer/jellyfin/showKeyOf';
-import { uuidOfJellyfinId } from '@ValenceServer/jellyfin/uuidOfJellyfinId';
-import type { JellyfinBackend, JellyfinCaller } from '@ValenceServer/jellyfin/JellyfinBackend';
-import type { JellyfinTarget } from '@ValenceServer/jellyfin/JellyfinTarget';
+import { isVideoLibrary } from "@ValenceServer/jellyfin/isVideoLibrary";
+import { jellyfinIdOf } from "@ValenceServer/jellyfin/jellyfinIdOf";
+import { personOfJellyfinId } from "@ValenceServer/jellyfin/personOfJellyfinId";
+import { readSeasonJellyfinId } from "@ValenceServer/jellyfin/readSeasonJellyfinId";
+import { seasonPrefixOf } from "@ValenceServer/jellyfin/seasonPrefixOf";
+import { showJellyfinId } from "@ValenceServer/jellyfin/showJellyfinId";
+import { showKeyOf } from "@ValenceServer/jellyfin/showKeyOf";
+import { uuidOfJellyfinId } from "@ValenceServer/jellyfin/uuidOfJellyfinId";
+import type { JellyfinBackend, JellyfinCaller } from "@ValenceServer/jellyfin/JellyfinBackend";
+import type { JellyfinTarget } from "@ValenceServer/jellyfin/JellyfinTarget";
 
 type ShowRef = { libraryId: string; showId: string };
 
@@ -24,7 +24,7 @@ const MOST_REMEMBERED = 50_000;
  * @returns How to remember a programme and how to read an identifier.
  */
 const createJellyfinIds = (
-  backend: Pick<JellyfinBackend, 'libraries' | 'listShows' | 'getMedia'>,
+  backend: Pick<JellyfinBackend, "libraries" | "listShows" | "getMedia">,
 ) => {
   const shows = new Map<string, ShowRef>();
   const seasons = new Map<string, ShowRef>();
@@ -45,18 +45,18 @@ const createJellyfinIds = (
     const show = shows.get(id);
 
     if (show !== undefined) {
-      return { kind: 'show', ...show };
+      return { kind: "show", ...show };
     }
 
     const { prefix, seasonNumber } = readSeasonJellyfinId(id);
     const season = seasons.get(prefix);
 
-    return season === undefined ? null : { kind: 'season', ...season, seasonNumber };
+    return season === undefined ? null : { kind: "season", ...season, seasonNumber };
   };
 
   const relearn = async (caller: JellyfinCaller): Promise<void> => {
     const libraries = (await backend.libraries(caller)).filter(
-      (library) => isVideoLibrary(library) && library.kind !== 'movies',
+      (library) => isVideoLibrary(library) && library.kind !== "movies",
     );
 
     for (const library of libraries) {
@@ -67,19 +67,19 @@ const createJellyfinIds = (
   };
 
   const read = async (caller: JellyfinCaller, asked: string): Promise<JellyfinTarget | null> => {
-    const id = asked.replaceAll('-', '').toLowerCase();
+    const id = asked.replaceAll("-", "").toLowerCase();
     const library = (await backend.libraries(caller)).find(
       (one) => jellyfinIdOf(one.id) === id && isVideoLibrary(one),
     );
 
     if (library !== undefined) {
-      return { kind: 'library', library };
+      return { kind: "library", library };
     }
 
     const personId = personOfJellyfinId(id);
 
     if (personId !== null) {
-      return { kind: 'person', personId };
+      return { kind: "person", personId };
     }
 
     const remembered = known(id);
@@ -91,7 +91,7 @@ const createJellyfinIds = (
     const mediaId = uuidOfJellyfinId(id);
 
     if (mediaId !== null && (await backend.getMedia(caller, mediaId)) !== null) {
-      return { kind: 'media', mediaId };
+      return { kind: "media", mediaId };
     }
 
     await relearn(caller);

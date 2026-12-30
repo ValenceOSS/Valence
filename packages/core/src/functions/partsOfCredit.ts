@@ -11,6 +11,6 @@ const partsOfCredit = (credit: string): string[] =>
   credit
     .split(JOINERS)
     .map((part) => part.trim())
-    .filter((part) => part !== '');
+    .filter((part) => part !== "");
 
 export { partsOfCredit };

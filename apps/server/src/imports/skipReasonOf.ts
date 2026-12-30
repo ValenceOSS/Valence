@@ -1,7 +1,7 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { ImportRunOptions } from './ImportRecords';
-import type { SourceUser } from './SourceReader';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { ImportRunOptions } from "./ImportRecords";
+import type { SourceUser } from "./SourceReader";
 
 /**
  * Why somebody on the source is left out of an import, where they are.
@@ -12,14 +12,14 @@ import type { SourceUser } from './SourceReader';
  */
 const skipReasonOf = (
   user: SourceUser,
-  options: Pick<ImportRunOptions, 'skipUserIds'>,
+  options: Pick<ImportRunOptions, "skipUserIds">,
 ): Message | null => {
   if (options.skipUserIds.includes(user.id)) {
-    return toMessage('server.imports.skipReasonOf.youLeftThemOut');
+    return toMessage("server.imports.skipReasonOf.youLeftThemOut");
   }
 
-  if (user.access === 'needsPin') {
-    return toMessage('server.imports.skipReasonOf.theirPinWasNotGiven');
+  if (user.access === "needsPin") {
+    return toMessage("server.imports.skipReasonOf.theirPinWasNotGiven");
   }
 
   return null;

@@ -1,6 +1,6 @@
-import { useNavigate } from '@tanstack/react-router';
-import { Button } from '@ValenceUI/Button';
-import { PageHero } from '@ValenceUI/PageHero';
+import { useNavigate } from "@tanstack/react-router";
+import { Button } from "@ValenceUI/Button";
+import { PageHero } from "@ValenceUI/PageHero";
 
 /**
  * What an address that is not a page shows: the opening card saying where it landed, and the way
@@ -19,7 +19,7 @@ const DocsNotFound = () => {
           variant="confirm"
           size="lg"
           onClick={() => {
-            void navigate({ to: '/' });
+            void navigate({ to: "/" });
           }}
         >
           Back to the documentation home
@@ -29,6 +29,6 @@ const DocsNotFound = () => {
   );
 };
 
-DocsNotFound.displayName = 'DocsNotFound';
+DocsNotFound.displayName = "DocsNotFound";
 
 export { DocsNotFound };

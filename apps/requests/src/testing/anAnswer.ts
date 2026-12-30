@@ -1,4 +1,4 @@
-import type { PageAnswer } from '@ValenceRequests/solver/PageAnswerSchema';
+import type { PageAnswer } from "@ValenceRequests/solver/PageAnswerSchema";
 
 type AnAnswerOptions = {
   url?: string;
@@ -17,15 +17,15 @@ type AnAnswerOptions = {
  * @returns The answer.
  */
 const anAnswer = ({
-  url = 'https://example.org/',
+  url = "https://example.org/",
   status = 200,
-  body = '<title>Search</title>',
-  headers = { 'content-type': 'text/html; charset=utf-8' },
+  body = "<title>Search</title>",
+  headers = { "content-type": "text/html; charset=utf-8" },
 }: AnAnswerOptions = {}): PageAnswer => ({
   url,
   status,
   headers,
-  dataUrl: `data:text/html;base64,${Buffer.from(body).toString('base64')}`,
+  dataUrl: `data:text/html;base64,${Buffer.from(body).toString("base64")}`,
 });
 
 export { anAnswer };

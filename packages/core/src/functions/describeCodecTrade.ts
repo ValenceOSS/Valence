@@ -1,10 +1,10 @@
-import type { ReencodeCodec } from '@ValenceContracts/schemas/Reencode';
-import { t } from '@ValenceI18n/t';
+import type { ReencodeCodec } from "@ValenceContracts/schemas/Reencode";
+import { t } from "@ValenceI18n/t";
 
 const TRADES = {
-  h264: t('core.describeCodecTrade.playedByEverythingIncludingAFifteen'),
-  hevc: t('core.describeCodecTrade.aboutHalfTheSizeOfH'),
-  av1: t('core.describeCodecTrade.theSmallestOfTheThreeAnd'),
+  h264: t("core.describeCodecTrade.playedByEverythingIncludingAFifteen"),
+  hevc: t("core.describeCodecTrade.aboutHalfTheSizeOfH"),
+  av1: t("core.describeCodecTrade.theSmallestOfTheThreeAnd"),
 } as const satisfies Record<ReencodeCodec, string>;
 
 /**

@@ -8,6 +8,6 @@
  * @returns The key.
  */
 const xtreamChannelKeyOf = (streamUrl: string): string =>
-  `xtream:${streamUrl.slice(streamUrl.lastIndexOf('/') + 1).replace(/\.[a-z0-9]+$/iu, '')}`;
+  `xtream:${streamUrl.slice(streamUrl.lastIndexOf("/") + 1).replace(/\.[a-z0-9]+$/iu, "")}`;
 
 export { xtreamChannelKeyOf };

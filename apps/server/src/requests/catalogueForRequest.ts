@@ -1,13 +1,13 @@
-import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import type { CourOrder } from '@ValenceContracts/schemas/Anime';
+import { isBookRequest } from "@ValenceContracts/functions/isBookRequest";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import type { CourOrder } from "@ValenceContracts/schemas/Anime";
 import type {
   MediaRequestKind,
   MusicCatalogueKind,
   RequestCatalogue,
   VideoRequestKind,
-} from '@ValenceContracts/schemas/MediaRequest';
-import type { SongAsked } from '@ValenceServer/requests/musicBrainz/describeSongForRequest';
+} from "@ValenceContracts/schemas/MediaRequest";
+import type { SongAsked } from "@ValenceServer/requests/musicBrainz/describeSongForRequest";
 
 type CatalogueSources = {
   describeForRequest: (
@@ -49,13 +49,13 @@ const catalogueForRequest = (
     asin?: string | null | undefined;
     seriesAsin?: string | null | undefined;
     albumMusicBrainzId?: string | null | undefined;
-    named?: SongAsked['named'];
-    song?: SongAsked['song'];
+    named?: SongAsked["named"];
+    song?: SongAsked["song"];
     courOrder?: CourOrder | null | undefined;
     asAnime?: boolean;
   },
 ): Promise<RequestCatalogue | null> => {
-  if (asked.kind === 'bookSeries') {
+  if (asked.kind === "bookSeries") {
     return asked.seriesAsin === undefined ||
       asked.seriesAsin === null ||
       sources.describeBookSeriesForRequest === undefined
@@ -75,7 +75,7 @@ const catalogueForRequest = (
       : sources.describeAudiobookForRequest(asked.asin);
   }
 
-  if (asked.kind === 'song') {
+  if (asked.kind === "song") {
     return sources.describeSongForRequest === undefined
       ? Promise.resolve(null)
       : sources.describeSongForRequest(asked);

@@ -1,12 +1,12 @@
-import { naturalAudioStreamIndex } from '@ValenceCore/functions/naturalAudioStreamIndex';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
+import { naturalAudioStreamIndex } from "@ValenceCore/functions/naturalAudioStreamIndex";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
 
-const CONTAINERS_THAT_CARRY_A_CODEC_TAG = ['mp4', 'mov'];
+const CONTAINERS_THAT_CARRY_A_CODEC_TAG = ["mp4", "mov"];
 
-const HEVC_TAG_A_PLAYER_WILL_TAKE = 'hvc1';
+const HEVC_TAG_A_PLAYER_WILL_TAKE = "hvc1";
 
-const H264_TAG_A_PLAYER_MAY_REFUSE = 'avc3';
+const H264_TAG_A_PLAYER_MAY_REFUSE = "avc3";
 
 /**
  * Whether a stream can be handed to a player as it is, as far as its codec tag is concerned.
@@ -40,7 +40,7 @@ const mayBeHandedOver = (item: MediaItem): boolean => {
     return true;
   }
 
-  if (item.videoCodec === 'hevc') {
+  if (item.videoCodec === "hevc") {
     return item.videoCodecTag === HEVC_TAG_A_PLAYER_WILL_TAKE;
   }
 
@@ -65,11 +65,11 @@ const mayBeHandedOver = (item: MediaItem): boolean => {
  * @returns Whether the file is being handed over as it is.
  */
 const isDirectPlay = (plan: PlaybackPlan, item: MediaItem, picksItsOwnSound = false): boolean =>
-  plan.container.kind === 'passthrough' &&
-  plan.video.kind === 'passthrough' &&
-  plan.audio.kind === 'passthrough' &&
+  plan.container.kind === "passthrough" &&
+  plan.video.kind === "passthrough" &&
+  plan.audio.kind === "passthrough" &&
   (picksItsOwnSound || plan.audio.streamIndex === naturalAudioStreamIndex(item.audioStreams)) &&
-  plan.subtitles.kind !== 'burnIn' &&
+  plan.subtitles.kind !== "burnIn" &&
   mayBeHandedOver(item);
 
 export { isDirectPlay };

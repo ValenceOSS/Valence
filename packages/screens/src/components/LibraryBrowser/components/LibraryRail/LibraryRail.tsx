@@ -1,21 +1,21 @@
-import { memo } from 'react';
-import { MoreHorizontal as MoreHorizontalIcon } from '@keyline-icons/react';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { t } from '@ValenceI18n/t';
-import { DrawnWhenNear } from '@ValenceLabs/core/components/DrawnWhenNear/DrawnWhenNear';
-import { RoundArtCard } from '@ValenceLabs/core/components/RoundArtCard/RoundArtCard';
-import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
-import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
-import { showIdOf } from '@ValenceClient/library/showIdOf';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
-import type { LibraryRailProps } from './LibraryRail.types';
-import { RESUMING } from '@ValenceClient/library/groupIntoRails';
+import { memo } from "react";
+import { MoreHorizontal as MoreHorizontalIcon } from "@keyline-icons/react";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { t } from "@ValenceI18n/t";
+import { DrawnWhenNear } from "@ValenceLabs/core/components/DrawnWhenNear/DrawnWhenNear";
+import { RoundArtCard } from "@ValenceLabs/core/components/RoundArtCard/RoundArtCard";
+import { RailCard } from "@ValenceScreens/components/RailCard/RailCard";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { useHrefOf } from "@ValenceScreens/navigation/useHrefOf";
+import { NOTHING_OPEN } from "@ValenceScreens/navigation/NOTHING_OPEN";
+import { showIdOf } from "@ValenceClient/library/showIdOf";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { watchedFraction } from "@ValenceContracts/schemas/WatchProgress";
+import type { LibraryRailProps } from "./LibraryRail.types";
+import { RESUMING } from "@ValenceClient/library/groupIntoRails";
 
 const EAGER_CARDS = 8;
 
@@ -83,7 +83,7 @@ const LibraryRailFace = ({
         variant="ghost"
         size="xs"
         icon={MoreHorizontalIcon}
-        label={t('screens.libraryBrowser.libraryRail.titleRowOptions', { title: rail.title })}
+        label={t("screens.libraryBrowser.libraryRail.titleRowOptions", { title: rail.title })}
       >
         <ButtonMenu align="end">
           <DropdownItem
@@ -91,7 +91,7 @@ const LibraryRailFace = ({
               onKeepGenreOffHome(genre);
             }}
           >
-            {t('common.hideGenreFromHome', { genre })}
+            {t("common.hideGenreFromHome", { genre })}
           </DropdownItem>
         </ButtonMenu>
       </Button>
@@ -109,12 +109,12 @@ const LibraryRailFace = ({
                 {...(media.hasBackdrop || media.hasPoster
                   ? {
                       imageUrl: media.hasBackdrop
-                        ? artworkUrl(media.id, 'backdrop', { isOfTitle: true, size: 'medium' })
-                        : artworkUrl(media.id, 'poster', { size: 'medium' }),
+                        ? artworkUrl(media.id, "backdrop", { isOfTitle: true, size: "medium" })
+                        : artworkUrl(media.id, "poster", { size: "medium" }),
                     }
                   : {})}
                 {...(media.hasLogo
-                  ? { logoUrl: artworkUrl(media.id, 'logo', { size: 'medium' }) }
+                  ? { logoUrl: artworkUrl(media.id, "logo", { size: "medium" }) }
                   : {})}
                 isLazy={at >= EAGER_CARDS}
                 onSelect={() => {
@@ -139,7 +139,7 @@ const LibraryRailFace = ({
       {() => (
         <Rail
           title={rail.title}
-          cards={isPosters ? 'poster' : 'wide'}
+          cards={isPosters ? "poster" : "wide"}
           {...(openTitle === undefined ? {} : { onOpen: openTitle })}
           {...(leadsTo === undefined ? {} : { href: leadsTo })}
           {...(action === undefined ? {} : { action })}
@@ -155,8 +155,8 @@ const LibraryRailFace = ({
               <RailCard
                 key={media.id}
                 media={media}
-                look={isHome && showOf === undefined && !isPosters ? 'art' : 'card'}
-                {...(isPosters ? { shape: 'poster' as const } : {})}
+                look={isHome && showOf === undefined && !isPosters ? "art" : "card"}
+                {...(isPosters ? { shape: "poster" as const } : {})}
                 isLazy={at >= EAGER_CARDS}
                 isSeries={isShow}
                 {...(flag === null ? {} : { flag })}
@@ -219,6 +219,6 @@ const drawsTheSame = (before: LibraryRailProps, now: LibraryRailProps): boolean 
 
 const LibraryRail = memo(LibraryRailFace, drawsTheSame);
 
-LibraryRail.displayName = 'LibraryRail';
+LibraryRail.displayName = "LibraryRail";
 
 export { LibraryRail };

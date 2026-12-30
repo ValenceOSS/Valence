@@ -1,13 +1,13 @@
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const SERVER_DATA =
   /<script type="application\/json" id="serialized-server-data">([\s\S]*?)<\/script>/;
 
 const ShelfSchema = z.object({
-  id: z.string().catch(''),
-  itemKind: z.string().catch(''),
+  id: z.string().catch(""),
+  itemKind: z.string().catch(""),
   header: z
     .object({
       item: z.object({ titleLink: z.object({ title: z.string() }).optional() }).optional(),

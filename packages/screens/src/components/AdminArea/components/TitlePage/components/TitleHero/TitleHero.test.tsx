@@ -1,9 +1,9 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { TitleHero } from './TitleHero';
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { TitleHero } from "./TitleHero";
 
-describe('TitleHero', () => {
-  it('names the title, where it stands, its facts, who asked, and what can be done', () => {
+describe("TitleHero", () => {
+  it("names the title, where it stands, its facts, who asked, and what can be done", () => {
     render(
       <TitleHero
         title="A Show"
@@ -12,22 +12,22 @@ describe('TitleHero', () => {
         art="poster"
         backdropUrl="/backdrop.jpg"
         status="missing"
-        facts={['Drama', '3 seasons']}
+        facts={["Drama", "3 seasons"]}
         overview="What it is about."
         askedBy={<span>Asked for by Sam</span>}
         actions={<span>Actions</span>}
       />,
     );
 
-    expect(screen.getByRole('heading', { name: /A Show\s*2019/ })).toBeInTheDocument();
-    expect(screen.getByText('Not found')).toBeInTheDocument();
-    expect(screen.getByText('3 seasons')).toBeInTheDocument();
-    expect(screen.getByText('What it is about.')).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /A Show\s*2019/ })).toBeInTheDocument();
+    expect(screen.getByText("Not found")).toBeInTheDocument();
+    expect(screen.getByText("3 seasons")).toBeInTheDocument();
+    expect(screen.getByText("What it is about.")).toBeInTheDocument();
     expect(screen.getByText(/Asked for by Sam/)).toBeInTheDocument();
-    expect(screen.getByText('Actions')).toBeInTheDocument();
+    expect(screen.getByText("Actions")).toBeInTheDocument();
   });
 
-  it('leaves out what it does not have', () => {
+  it("leaves out what it does not have", () => {
     const { container } = render(
       <TitleHero
         title="A Film"
@@ -43,11 +43,11 @@ describe('TitleHero', () => {
       />,
     );
 
-    expect(container.querySelector('img')).toBeNull();
+    expect(container.querySelector("img")).toBeNull();
     expect(screen.queryByText(/Asked for by/)).not.toBeInTheDocument();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(TitleHero.displayName).toBe('TitleHero');
+  it("sets a display name so devtools can identify it", () => {
+    expect(TitleHero.displayName).toBe("TitleHero");
   });
 });

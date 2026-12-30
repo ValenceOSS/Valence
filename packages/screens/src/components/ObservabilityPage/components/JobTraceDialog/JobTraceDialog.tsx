@@ -1,39 +1,39 @@
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { t } from '@ValenceI18n/t';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
-import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { TimeBars } from '@ValenceLabs/graphs/components/TimeBars/TimeBars';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { LevelToggles } from '@ValenceScreens/components/ObservabilityPage/components/LevelToggles/LevelToggles';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { LOG_LEVELS } from '@ValenceContracts/schemas/Log';
-import type { LogLevel } from '@ValenceContracts/schemas/Log';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { describeJobKind } from '@ValenceClient/admin/describeJobKind';
-import { describeElapsed } from '@ValenceClient/admin/describeElapsed';
-import { describeWords } from '@ValenceClient/admin/describeWords';
-import { useTicking } from '@ValenceScreens/clock/useTicking';
-import { ElapsedTime } from '@ValenceScreens/components/ElapsedTime/ElapsedTime';
-import { describeLogDay, describeLogTime } from '@ValenceClient/admin/describeLogTime';
-import { describeLogSpan, describeLogTick } from '@ValenceClient/admin/describeLogTick';
-import { logsAsText } from '@ValenceClient/admin/logsAsText';
-import { describeLogLevel } from '@ValenceScreens/admin/describeLogLevel';
-import { describeRunStatus } from '@ValenceScreens/status/describeRunStatus';
-import type { JobTraceDialogProps } from './JobTraceDialog.types';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { STATUS_BADGE_TONES } from "@ValenceScreens/requests/STATUS_BADGE_TONES";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { TimeBars } from "@ValenceLabs/graphs/components/TimeBars/TimeBars";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { LevelToggles } from "@ValenceScreens/components/ObservabilityPage/components/LevelToggles/LevelToggles";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { LOG_LEVELS } from "@ValenceContracts/schemas/Log";
+import type { LogLevel } from "@ValenceContracts/schemas/Log";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { describeJobKind } from "@ValenceClient/admin/describeJobKind";
+import { describeElapsed } from "@ValenceClient/admin/describeElapsed";
+import { describeWords } from "@ValenceClient/admin/describeWords";
+import { useTicking } from "@ValenceScreens/clock/useTicking";
+import { ElapsedTime } from "@ValenceScreens/components/ElapsedTime/ElapsedTime";
+import { describeLogDay, describeLogTime } from "@ValenceClient/admin/describeLogTime";
+import { describeLogSpan, describeLogTick } from "@ValenceClient/admin/describeLogTick";
+import { logsAsText } from "@ValenceClient/admin/logsAsText";
+import { describeLogLevel } from "@ValenceScreens/admin/describeLogLevel";
+import { describeRunStatus } from "@ValenceScreens/status/describeRunStatus";
+import type { JobTraceDialogProps } from "./JobTraceDialog.types";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 
 const A_SECOND = 1000;
 
@@ -44,11 +44,11 @@ const BARS = 40;
 const LIVE_EVERY_MS = 2000;
 
 const FACT =
-  'flex flex-col gap-1.5 border-line px-4 py-3 max-sm:odd:border-e sm:not-first:border-s max-sm:nth-[n+3]:border-t';
+  "flex flex-col gap-1.5 border-line px-4 py-3 max-sm:odd:border-e sm:not-first:border-s max-sm:nth-[n+3]:border-t";
 
-const FACT_NAME = 'text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-text/50';
+const FACT_NAME = "text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-text/50";
 
-const FACT_VALUE = 'text-sm font-medium tabular-nums text-text';
+const FACT_VALUE = "text-sm font-medium tabular-nums text-text";
 
 const writeToClipboard = async (text: string): Promise<void> => {
   await navigator.clipboard.writeText(text);
@@ -81,16 +81,16 @@ const JobTraceDialog = ({
   const askedRun = useQuery({
     ...adminQueries.jobRun(jobRunId),
     refetchInterval: ({ state }) =>
-      state.data?.status === 'running' || state.data?.status === 'queued' ? LIVE_EVERY_MS : false,
+      state.data?.status === "running" || state.data?.status === "queued" ? LIVE_EVERY_MS : false,
   });
-  const isRunning = askedRun.data?.status === 'running';
-  const isLive = isRunning || askedRun.data?.status === 'queued';
+  const isRunning = askedRun.data?.status === "running";
+  const isLive = isRunning || askedRun.data?.status === "queued";
   const liveEvery = isLive ? LIVE_EVERY_MS : false;
   const askedLines = useQuery({
     ...adminQueries.logs({
       jobId: jobRunId,
       levels: [...LOG_LEVELS],
-      sort: 'newest',
+      sort: "newest",
       limit: LINES,
     }),
     enabled: jobRunId !== null,
@@ -111,9 +111,9 @@ const JobTraceDialog = ({
 
   useEffect(() => {
     if (wasLive.current && !isLive) {
-      void cache.invalidateQueries({ queryKey: [...adminQueries.key, 'logs'] });
-      void cache.invalidateQueries({ queryKey: [...adminQueries.key, 'logHistogram'] });
-      void cache.invalidateQueries({ queryKey: [...adminQueries.key, 'jobHistoryIssues'] });
+      void cache.invalidateQueries({ queryKey: [...adminQueries.key, "logs"] });
+      void cache.invalidateQueries({ queryKey: [...adminQueries.key, "logHistogram"] });
+      void cache.invalidateQueries({ queryKey: [...adminQueries.key, "jobHistoryIssues"] });
     }
 
     wasLive.current = isLive;
@@ -125,7 +125,7 @@ const JobTraceDialog = ({
   const labels = new Map(definitions.map((one) => [one.kind, translateMessage(one.label)]));
   const label =
     run === null
-      ? t('screens.observabilityPage.jobTraceDialog.jobRun')
+      ? t("screens.observabilityPage.jobTraceDialog.jobRun")
       : describeJobKind(run.kind, labels);
   const status =
     run === null ? null : describeRunStatus({ ...run, issueCount: askedIssues.data?.length });
@@ -135,7 +135,7 @@ const JobTraceDialog = ({
       ? null
       : run.finishedAtMs - run.startedAtMs;
   const issues = askedIssues.data ?? [];
-  const progress = run === null || run.status === 'completed' ? null : run.progress;
+  const progress = run === null || run.status === "completed" ? null : run.progress;
   const shownLines = lines.filter((line) => levels.includes(line.level));
 
   const toggleLevel = (level: LogLevel) => {
@@ -146,7 +146,7 @@ const JobTraceDialog = ({
 
   return (
     <Dialog
-      label={t('screens.observabilityPage.jobTraceDialog.jobTrace')}
+      label={t("screens.observabilityPage.jobTraceDialog.jobTrace")}
       open={jobRunId !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -155,12 +155,12 @@ const JobTraceDialog = ({
       }}
       size="stage"
     >
-      <DialogHeader close closeLabel={t('common.close')}>
+      <DialogHeader close closeLabel={t("common.close")}>
         <DialogTitle>{label}</DialogTitle>
         <DialogSubtitle>
           {jobRunId === null
             ? undefined
-            : t('screens.observabilityPage.jobTraceDialog.runJobRunId', { jobRunId })}
+            : t("screens.observabilityPage.jobTraceDialog.runJobRunId", { jobRunId })}
         </DialogSubtitle>
       </DialogHeader>
 
@@ -168,21 +168,21 @@ const JobTraceDialog = ({
         <div className="flex flex-col gap-5">
           {askedRun.isPending ? (
             <p className="text-sm text-muted">
-              {t('screens.observabilityPage.jobTraceDialog.readingTheRun')}
+              {t("screens.observabilityPage.jobTraceDialog.readingTheRun")}
             </p>
           ) : run === null ? (
             <Alert
-              title={t('screens.observabilityPage.jobTraceDialog.thisRunIsNoLongerIn')}
+              title={t("screens.observabilityPage.jobTraceDialog.thisRunIsNoLongerIn")}
               tone="quiet"
             >
-              {t('screens.observabilityPage.jobTraceDialog.runsAreKeptForAMonth')}
+              {t("screens.observabilityPage.jobTraceDialog.runsAreKeptForAMonth")}
             </Alert>
           ) : (
             <>
               <Card look="well" padding="none" className="overflow-hidden">
                 <dl className="grid grid-cols-2 sm:grid-cols-4">
                   <div className={FACT}>
-                    <dt className={FACT_NAME}>{t('common.status')}</dt>
+                    <dt className={FACT_NAME}>{t("common.status")}</dt>
                     <dd>
                       {status === null ? null : (
                         <Badge size="sm" tone={STATUS_BADGE_TONES[status.tone]}>
@@ -194,11 +194,11 @@ const JobTraceDialog = ({
 
                   <div className={FACT}>
                     <dt className={FACT_NAME}>
-                      {t('screens.observabilityPage.jobTraceDialog.started')}
+                      {t("screens.observabilityPage.jobTraceDialog.started")}
                     </dt>
                     <dd className={FACT_VALUE}>
                       {run.startedAtMs === null
-                        ? t('screens.observabilityPage.jobTraceDialog.waitingToStart')
+                        ? t("screens.observabilityPage.jobTraceDialog.waitingToStart")
                         : `${describeLogDay(run.startedAtMs)}, ${describeLogTime(run.startedAtMs)}`}
                     </dd>
                   </div>
@@ -206,13 +206,13 @@ const JobTraceDialog = ({
                   <div className={FACT}>
                     <dt className={FACT_NAME}>
                       {run.finishedAtMs === null
-                        ? t('screens.observabilityPage.jobTraceDialog.runningFor')
-                        : t('common.took')}
+                        ? t("screens.observabilityPage.jobTraceDialog.runningFor")
+                        : t("common.took")}
                     </dt>
                     <dd className={FACT_VALUE}>
                       {tookMs === null ? (
                         run.startedAtMs === null ? (
-                          '—'
+                          "—"
                         ) : (
                           <ElapsedTime ms={Math.max(0, now - run.startedAtMs)} />
                         )
@@ -224,7 +224,7 @@ const JobTraceDialog = ({
 
                   <div className={FACT}>
                     <dt className={FACT_NAME}>
-                      {t('screens.observabilityPage.jobTraceDialog.linesLogged')}
+                      {t("screens.observabilityPage.jobTraceDialog.linesLogged")}
                     </dt>
                     <dd className={FACT_VALUE}>
                       <FormattedNumber value={askedLines.data?.total ?? 0} />
@@ -238,7 +238,7 @@ const JobTraceDialog = ({
                       <span className="font-medium text-text">
                         {describeWords(translateMessage(progress.phase))}
                       </span>
-                      {' · '}
+                      {" · "}
                       <Sentence
                         words="common.doneOfTotal"
                         fillings={{
@@ -249,7 +249,7 @@ const JobTraceDialog = ({
                     </span>
 
                     <Progress
-                      label={t('screens.observabilityPage.jobTraceDialog.labelProgress', {
+                      label={t("screens.observabilityPage.jobTraceDialog.labelProgress", {
                         label,
                       })}
                       value={progress.total === 0 ? null : progress.processed}
@@ -262,7 +262,7 @@ const JobTraceDialog = ({
 
               {run.errorMessage === null ? null : (
                 <Alert
-                  title={t('screens.observabilityPage.jobTraceDialog.howItFailed')}
+                  title={t("screens.observabilityPage.jobTraceDialog.howItFailed")}
                   tone="error"
                 >
                   {translateMessage(run.errorMessage)}
@@ -271,7 +271,7 @@ const JobTraceDialog = ({
 
               {issues.length === 0 ? null : (
                 <Alert
-                  title={t('screens.observabilityPage.jobTraceDialog.issuesWereRecorded', {
+                  title={t("screens.observabilityPage.jobTraceDialog.issuesWereRecorded", {
                     count: issues.length,
                   })}
                   tone="warning"
@@ -299,7 +299,7 @@ const JobTraceDialog = ({
               />
 
               <TimeBars
-                empty={t('ui.timeBars.nothingInThisTime')}
+                empty={t("ui.timeBars.nothingInThisTime")}
                 legend={false}
                 bars={bars.buckets.map((bucket) => ({
                   atMs: bucket.atMs,
@@ -316,7 +316,7 @@ const JobTraceDialog = ({
                   colour: describeLogLevel(level).colour,
                 }))}
                 bucketMs={bars.bucketMs}
-                label={t('screens.observabilityPage.jobTraceDialog.howMuchThisRunLoggedOver')}
+                label={t("screens.observabilityPage.jobTraceDialog.howMuchThisRunLoggedOver")}
                 formatTick={(atMs) => describeLogTick(atMs, bars.untilMs - bars.fromMs)}
                 formatSpan={describeLogSpan}
               />
@@ -325,7 +325,7 @@ const JobTraceDialog = ({
 
           <Section
             inset
-            title={t('screens.observabilityPage.logExplorer.logLines')}
+            title={t("screens.observabilityPage.logExplorer.logLines")}
             actions={
               <span aria-live="polite" className="text-xs tabular-nums text-muted">
                 <Sentence
@@ -341,16 +341,16 @@ const JobTraceDialog = ({
             <div className="-m-3 sm:-m-4">
               {askedLines.isPending ? (
                 <p className="px-4 py-6 text-sm text-muted">
-                  {t('screens.observabilityPage.jobTraceDialog.readingWhatItLogged')}
+                  {t("screens.observabilityPage.jobTraceDialog.readingWhatItLogged")}
                 </p>
               ) : shownLines.length === 0 ? (
                 <p className="px-4 py-6 text-sm text-muted">
-                  {t('screens.observabilityPage.jobTraceDialog.thisRunLoggedNothingOrWhat')}
+                  {t("screens.observabilityPage.jobTraceDialog.thisRunLoggedNothingOrWhat")}
                 </p>
               ) : (
                 <ol
                   aria-label={t(
-                    'screens.observabilityPage.jobTraceDialog.whatThisRunLoggedInOrder',
+                    "screens.observabilityPage.jobTraceDialog.whatThisRunLoggedInOrder",
                   )}
                   className="flex max-h-[45vh] flex-col divide-y divide-line overflow-y-auto overscroll-contain font-mono text-xs"
                 >
@@ -394,9 +394,9 @@ const JobTraceDialog = ({
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: t('common.close'), onChoose: onClose }}
+        dismiss={{ label: t("common.close"), onChoose: onClose }}
         confirm={{
-          label: t('screens.observabilityPage.jobTraceDialog.openInTheLog'),
+          label: t("screens.observabilityPage.jobTraceDialog.openInTheLog"),
           disabled: jobRunId === null,
           onChoose: () => {
             if (jobRunId !== null) {
@@ -410,17 +410,17 @@ const JobTraceDialog = ({
           disabled={lines.length === 0}
           onClick={() => {
             void copy(logsAsText(lines)).then(() => {
-              worked(t('screens.observabilityPage.jobTraceDialog.copiedTheTrace'));
+              worked(t("screens.observabilityPage.jobTraceDialog.copiedTheTrace"));
             });
           }}
         >
-          {t('screens.observabilityPage.jobTraceDialog.copyTrace')}
+          {t("screens.observabilityPage.jobTraceDialog.copyTrace")}
         </Button>
       </DialogFooter>
     </Dialog>
   );
 };
 
-JobTraceDialog.displayName = 'JobTraceDialog';
+JobTraceDialog.displayName = "JobTraceDialog";
 
 export { JobTraceDialog };

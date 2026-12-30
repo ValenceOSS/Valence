@@ -1,10 +1,10 @@
-import { useRef } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import type { QueryKey } from '@tanstack/react-query';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { t } from '@ValenceI18n/t';
+import { useRef } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import type { QueryKey } from "@tanstack/react-query";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
+import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Saves settings sent whole, showing each change at once and saving them one after another in the
@@ -36,15 +36,15 @@ const useSavesInTurn = <Settings>(
       .then(
         ({ refusal }) => {
           tellOutcome(
-            t('screens.adminArea.giveUpRulesList.whatSaved', { what }),
+            t("screens.adminArea.giveUpRulesList.whatSaved", { what }),
             failureOfRefusal(refusal),
           );
           isOutOfStep.current ||= refusal !== null;
         },
         () => {
           tellOutcome(
-            '',
-            t('screens.downloadsPanel.giveUpRulesList.whatCouldNotBeSaved', { what }),
+            "",
+            t("screens.downloadsPanel.giveUpRulesList.whatCouldNotBeSaved", { what }),
           );
           isOutOfStep.current = true;
         },

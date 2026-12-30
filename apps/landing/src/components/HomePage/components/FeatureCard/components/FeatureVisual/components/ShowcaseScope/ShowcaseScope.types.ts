@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { QueryClient } from '@tanstack/react-query';
+import type { ReactNode } from "react";
+import type { QueryClient } from "@tanstack/react-query";
 
 type ShowcaseScopeProps = {
   seed?: (cache: QueryClient) => void;

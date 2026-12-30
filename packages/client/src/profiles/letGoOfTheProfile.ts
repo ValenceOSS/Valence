@@ -1,6 +1,6 @@
-import { closeTheAudiobook, listenAs } from '@ValenceClient/books/theAudiobookPlayer';
-import { forgetTheControlledDevice } from '@ValenceClient/video/controlledDevice';
-import { profileLetGo } from './profileLetGo';
+import { closeTheAudiobook, listenAs } from "@ValenceClient/books/theAudiobookPlayer";
+import { forgetTheControlledDevice } from "@ValenceClient/video/controlledDevice";
+import { profileLetGo } from "./profileLetGo";
 
 const WAITS_AT_MOST_MS = 3000;
 

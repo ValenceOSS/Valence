@@ -1,11 +1,11 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { WaitRow } from './WaitRow';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { WaitRow } from "./WaitRow";
 
 const CHOICES = [
-  { id: '360', label: 'Six hours' },
-  { id: '1440', label: 'A day' },
+  { id: "360", label: "Six hours" },
+  { id: "1440", label: "A day" },
 ];
 
 /**
@@ -28,30 +28,30 @@ const drawn = (value: number | null) => {
   return { onChange };
 };
 
-describe('WaitRow', () => {
-  it('names the trouble and shows the wait chosen', () => {
+describe("WaitRow", () => {
+  it("names the trouble and shows the wait chosen", () => {
     drawn(360);
 
-    expect(screen.getByText('No peers are sending it.')).toBeInTheDocument();
-    expect(screen.getByRole('combobox', { name: /Stalled/ })).toHaveTextContent('Six hours');
+    expect(screen.getByText("No peers are sending it.")).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: /Stalled/ })).toHaveTextContent("Six hours");
   });
 
-  it('tells the wait chosen, and null for never', async () => {
+  it("tells the wait chosen, and null for never", async () => {
     const actor = userEvent.setup();
     const { onChange } = drawn(360);
 
-    await actor.click(screen.getByRole('combobox', { name: /Stalled/ }));
-    await actor.click(await screen.findByRole('option', { name: /A day/ }));
+    await actor.click(screen.getByRole("combobox", { name: /Stalled/ }));
+    await actor.click(await screen.findByRole("option", { name: /A day/ }));
 
     expect(onChange).toHaveBeenLastCalledWith(1440);
 
-    await actor.click(screen.getByRole('combobox', { name: /Stalled/ }));
-    await actor.click(await screen.findByRole('option', { name: /Never/ }));
+    await actor.click(screen.getByRole("combobox", { name: /Stalled/ }));
+    await actor.click(await screen.findByRole("option", { name: /Never/ }));
 
     expect(onChange).toHaveBeenLastCalledWith(null);
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(WaitRow.displayName).toBe('WaitRow');
+  it("sets a display name so devtools can identify it", () => {
+    expect(WaitRow.displayName).toBe("WaitRow");
   });
 });

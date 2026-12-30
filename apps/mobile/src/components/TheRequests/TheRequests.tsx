@@ -1,13 +1,13 @@
-import { ACardHead } from '@ValenceMobile/components/ACardHead/ACardHead';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { ARequest } from '@ValenceMobile/components/TheSearch/components/ARequest/ARequest';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useAskedBy } from '@ValenceMobile/hooks/useAskedBy';
-import { AWhoAskedMenu } from '@ValenceMobile/components/TheRequests/components/AWhoAskedMenu/AWhoAskedMenu';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheRequestsProps } from './TheRequests.types';
-import { t } from '@ValenceI18n/t';
+import { ACardHead } from "@ValenceMobile/components/ACardHead/ACardHead";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { ARequest } from "@ValenceMobile/components/TheSearch/components/ARequest/ARequest";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useAskedBy } from "@ValenceMobile/hooks/useAskedBy";
+import { AWhoAskedMenu } from "@ValenceMobile/components/TheRequests/components/AWhoAskedMenu/AWhoAskedMenu";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheRequestsProps } from "./TheRequests.types";
+import { t } from "@ValenceI18n/t";
 
 const APART = 10;
 
@@ -27,7 +27,7 @@ const TheRequests = ({ onAsk, onBack }: TheRequestsProps) => {
   return (
     <Screen
       scrolls
-      title={t('common.requests')}
+      title={t("common.requests")}
       onBack={onBack}
       rows={{
         count: shown.length,
@@ -48,19 +48,19 @@ const TheRequests = ({ onAsk, onBack }: TheRequestsProps) => {
         },
       }}
     >
-      <ACardHead title={t('common.requests')} />
+      <ACardHead title={t("common.requests")} />
       <AWhoAskedMenu people={people} chosen={chosen} onChoose={choose} />
       {asked.isPending ? (
         <ASpinner colour={colours.textMuted} />
       ) : asked.isError ? (
-        <Words tone="danger">{t('common.thoseCouldNotBeRead')}</Words>
+        <Words tone="danger">{t("common.thoseCouldNotBeRead")}</Words>
       ) : asked.mine.length === 0 ? (
-        <Words tone="muted">{t('phone.theSearch.asked.nothingAskedForYet')}</Words>
+        <Words tone="muted">{t("phone.theSearch.asked.nothingAskedForYet")}</Words>
       ) : null}
     </Screen>
   );
 };
 
-TheRequests.displayName = 'TheRequests';
+TheRequests.displayName = "TheRequests";
 
 export { TheRequests };

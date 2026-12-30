@@ -1,4 +1,4 @@
-import type { RequestItem } from '@ValenceContracts/schemas/MediaRequest';
+import type { RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * One film, episode or album a request is waiting on, still wanted, with anything a test cares
@@ -8,13 +8,13 @@ import type { RequestItem } from '@ValenceContracts/schemas/MediaRequest';
  * @returns The item, as the server shows it.
  */
 const aRequestItem = (overrides: Partial<RequestItem> = {}): RequestItem => ({
-  id: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+  id: "7c9e6679-7425-40de-944b-e07fc1f90ae7",
   musicBrainzId: null,
   season: null,
   episode: null,
-  title: 'Dune',
+  title: "Dune",
   airDate: null,
-  state: 'wanted',
+  state: "wanted",
   problem: null,
   problemCode: null,
   releaseTitle: null,
@@ -25,7 +25,7 @@ const aRequestItem = (overrides: Partial<RequestItem> = {}): RequestItem => ({
   downloadSeconds: null,
   isFollowed: true,
   lastSearchedAt: null,
-  updatedAt: '2026-09-19T00:00:00.000Z',
+  updatedAt: "2026-09-19T00:00:00.000Z",
   ...overrides,
 });
 

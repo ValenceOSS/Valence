@@ -1,4 +1,4 @@
-import type { QualityPreference } from '@ValenceClient/playback/qualityPreference';
+import type { QualityPreference } from "@ValenceClient/playback/qualityPreference";
 
 type AChromecastAsk = {
   mediaId: string;

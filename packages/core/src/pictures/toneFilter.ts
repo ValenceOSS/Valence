@@ -1,4 +1,4 @@
-import type { PictureTone } from './PictureTone';
+import type { PictureTone } from "./PictureTone";
 
 /**
  * The CSS filter that draws a tone's adjustments, in the order every place that draws one applies
@@ -16,7 +16,7 @@ const toneFilter = (tone: PictureTone): string | undefined => {
     tone.brightness === 1 ? null : `brightness(${tone.brightness.toString()})`,
   ].filter((step) => step !== null);
 
-  return steps.length === 0 ? undefined : steps.join(' ');
+  return steps.length === 0 ? undefined : steps.join(" ");
 };
 
 export { toneFilter };

@@ -1,4 +1,4 @@
-import type { BrowserPlayer } from '@ValenceScreens/playback/BrowserPlayer';
+import type { BrowserPlayer } from "@ValenceScreens/playback/BrowserPlayer";
 
 type BrowserPlayerStatusProps = {
   player: BrowserPlayer;

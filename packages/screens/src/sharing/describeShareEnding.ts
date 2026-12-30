@@ -2,11 +2,11 @@ import {
   Clock as ClockIcon,
   EyeOff as EyeOffIcon,
   Unlink as UnlinkIcon,
-} from '@keyline-icons/react';
-import { SHARE_ENDING_SAID } from '@ValenceContracts/schemas/Share';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
-import type { ShareEnding } from '@ValenceContracts/schemas/Share';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react";
+import { SHARE_ENDING_SAID } from "@ValenceContracts/schemas/Share";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
+import type { ShareEnding } from "@ValenceContracts/schemas/Share";
+import { t } from "@ValenceI18n/t";
 
 type EndingTold = {
   said: string;
@@ -16,15 +16,15 @@ type EndingTold = {
 
 const TOLD: Record<ShareEnding, { detail: string; icon: Glyph }> = {
   withdrawn: {
-    detail: t('screens.sharing.describeShareEnding.somebodyStoppedItWorkingWhoeverSent'),
+    detail: t("screens.sharing.describeShareEnding.somebodyStoppedItWorkingWhoeverSent"),
     icon: UnlinkIcon,
   },
   expired: {
-    detail: t('screens.sharing.describeShareEnding.itWasMadeToLastA'),
+    detail: t("screens.sharing.describeShareEnding.itWasMadeToLastA"),
     icon: ClockIcon,
   },
   spent: {
-    detail: t('screens.sharing.describeShareEnding.itWasMadeToBeOpened'),
+    detail: t("screens.sharing.describeShareEnding.itWasMadeToBeOpened"),
     icon: EyeOffIcon,
   },
 };

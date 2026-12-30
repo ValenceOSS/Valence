@@ -1,11 +1,11 @@
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { useQuery } from '@tanstack/react-query';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import { DiscoveredAudiobookTile } from '@ValenceScreens/components/DiscoveredAudiobookTile/DiscoveredAudiobookTile';
-import type { AudiobookShelf } from '@ValenceContracts/schemas/AudiobookDiscovery';
-import type { AudiobookDiscoverRowsProps } from './AudiobookDiscoverRows.types';
-import { t } from '@ValenceI18n/t';
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { useQuery } from "@tanstack/react-query";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
+import { DiscoveredAudiobookTile } from "@ValenceScreens/components/DiscoveredAudiobookTile/DiscoveredAudiobookTile";
+import type { AudiobookShelf } from "@ValenceContracts/schemas/AudiobookDiscovery";
+import type { AudiobookDiscoverRowsProps } from "./AudiobookDiscoverRows.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What a shelf of discovered audiobooks is headed: what it holds, and for one about a book, a
@@ -16,20 +16,20 @@ import { t } from '@ValenceI18n/t';
  */
 const headingOf = ({ kind, about }: AudiobookShelf): string => {
   switch (kind) {
-    case 'nextInSeries':
-      return t('common.nextInYourSeries');
-    case 'upcoming':
-      return t('screens.audiobookDiscover.comingSoonInYourSeries');
-    case 'becauseYouFinished':
-      return t('screens.audiobookDiscover.becauseYouFinished', { title: about ?? '' });
-    case 'narrator':
-      return t('screens.audiobookDiscover.moreReadBy', { name: about ?? '' });
-    case 'author':
-      return t('common.moreFromName', { name: about ?? '' });
-    case 'similarSeries':
-      return t('common.seriesLikeYours');
-    case 'trending':
-      return t('common.popularAudiobooks');
+    case "nextInSeries":
+      return t("common.nextInYourSeries");
+    case "upcoming":
+      return t("screens.audiobookDiscover.comingSoonInYourSeries");
+    case "becauseYouFinished":
+      return t("screens.audiobookDiscover.becauseYouFinished", { title: about ?? "" });
+    case "narrator":
+      return t("screens.audiobookDiscover.moreReadBy", { name: about ?? "" });
+    case "author":
+      return t("common.moreFromName", { name: about ?? "" });
+    case "similarSeries":
+      return t("common.seriesLikeYours");
+    case "trending":
+      return t("common.popularAudiobooks");
   }
 };
 
@@ -50,14 +50,14 @@ const AudiobookDiscoverRows = ({ kinds, onOpen }: AudiobookDiscoverRowsProps) =>
   );
 
   if (found.isPending && kinds === undefined) {
-    return <Spinner center="area" label={t('screens.audiobookDiscover.findingAudiobooks')} />;
+    return <Spinner center="area" label={t("screens.audiobookDiscover.findingAudiobooks")} />;
   }
 
   return (
     <>
       {shelves.map((shelf) => (
         <MusicShelf
-          key={`${shelf.kind}:${shelf.about ?? ''}`}
+          key={`${shelf.kind}:${shelf.about ?? ""}`}
           heading={headingOf(shelf)}
           tiles={shelf.books.map((book) => ({
             key: book.key,
@@ -69,6 +69,6 @@ const AudiobookDiscoverRows = ({ kinds, onOpen }: AudiobookDiscoverRowsProps) =>
   );
 };
 
-AudiobookDiscoverRows.displayName = 'AudiobookDiscoverRows';
+AudiobookDiscoverRows.displayName = "AudiobookDiscoverRows";
 
 export { AudiobookDiscoverRows };

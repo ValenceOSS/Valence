@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { openLockSession } from './openLockSession';
+import { describe, expect, it, vi } from "vitest";
+import { openLockSession } from "./openLockSession";
 
 /**
  * A pool of one connection that answers each lock query as Postgres would, holding what it is told.
@@ -22,7 +22,7 @@ const aPool = (isFree: boolean) => {
 
             return Promise.resolve({ rows: [{ locked: isFree }] });
           },
-          on: (_event: 'error', listener: () => void) => {
+          on: (_event: "error", listener: () => void) => {
             listeners.push(listener);
           },
         }),
@@ -30,38 +30,38 @@ const aPool = (isFree: boolean) => {
   };
 };
 
-describe('openLockSession', () => {
-  it('takes a library by an advisory lock that does not wait', async () => {
+describe("openLockSession", () => {
+  it("takes a library by an advisory lock that does not wait", async () => {
     const { asked, pool } = aPool(true);
     const session = await openLockSession(pool);
 
-    await expect(session.take('reading:one')).resolves.toBe(true);
-    expect(asked[0]?.text).toContain('pg_try_advisory_lock');
-    expect(asked[0]?.values[1]).toBe('reading:one');
+    await expect(session.take("reading:one")).resolves.toBe(true);
+    expect(asked[0]?.text).toContain("pg_try_advisory_lock");
+    expect(asked[0]?.values[1]).toBe("reading:one");
   });
 
-  it('says so where another session holds it', async () => {
+  it("says so where another session holds it", async () => {
     const { pool } = aPool(false);
     const session = await openLockSession(pool);
 
-    await expect(session.take('reading:one')).resolves.toBe(false);
+    await expect(session.take("reading:one")).resolves.toBe(false);
   });
 
-  it('gives the lock up on the same connection it was taken on', async () => {
+  it("gives the lock up on the same connection it was taken on", async () => {
     const { asked, pool } = aPool(true);
     const session = await openLockSession(pool);
 
-    await session.release('reading:one');
+    await session.release("reading:one");
 
-    expect(asked[0]?.text).toContain('pg_advisory_unlock');
+    expect(asked[0]?.text).toContain("pg_advisory_unlock");
   });
 
-  it('hears when the connection breaks', async () => {
+  it("hears when the connection breaks", async () => {
     const { listeners, pool } = aPool(true);
     const session = await openLockSession(pool);
     const broke = vi.fn();
 
-    session.on('error', broke);
+    session.on("error", broke);
     listeners.forEach((listener) => {
       listener();
     });

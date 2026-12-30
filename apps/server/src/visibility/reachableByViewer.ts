@@ -1,10 +1,10 @@
-import { and, eq, notExists, or, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { libraryBlock, mediaItem, profileLibraryBlock } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { isStreamedItem } from '@ValenceServer/visibility/isStreamedItem';
-import { withinTheCeiling } from '@ValenceServer/visibility/withinTheCeiling';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { and, eq, notExists, or, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { libraryBlock, mediaItem, profileLibraryBlock } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { isStreamedItem } from "@ValenceServer/visibility/isStreamedItem";
+import { withinTheCeiling } from "@ValenceServer/visibility/withinTheCeiling";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**
  * Whether an item is in a library this account and this profile are allowed to reach at all.
@@ -33,7 +33,7 @@ import type { Viewer } from '@ValenceServer/visibility/Viewer';
  * @returns The condition, or nothing where none applies.
  */
 const reachableByViewer = (db: AnyValenceDatabase, viewer: Viewer): SQL | undefined => {
-  if (viewer.kind !== 'account') {
+  if (viewer.kind !== "account") {
     return undefined;
   }
 

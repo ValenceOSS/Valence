@@ -1,5 +1,5 @@
-import ts from 'typescript6';
-import type { UiComponentDoc, UiPropDoc } from './uiCatalogue.types';
+import ts from "typescript6";
+import type { UiComponentDoc, UiPropDoc } from "./uiCatalogue.types";
 
 type Member = { name: string; type: ts.TypeNode | undefined; isOptional: boolean };
 
@@ -18,12 +18,12 @@ const LEADING_DASH = /^-\s*/u;
  */
 const commentText = (comment: string | ts.NodeArray<ts.JSDocComment> | undefined): string => {
   if (comment === undefined) {
-    return '';
+    return "";
   }
 
-  const text = typeof comment === 'string' ? comment : comment.map((part) => part.text).join('');
+  const text = typeof comment === "string" ? comment : comment.map((part) => part.text).join("");
 
-  return text.replace(WHITESPACE, ' ').trim();
+  return text.replace(WHITESPACE, " ").trim();
 };
 
 /**
@@ -73,20 +73,20 @@ const findComponent = (
  */
 const readTsDoc = (statement: ts.Node): { summary: string; params: Map<string, string> } => {
   const params = new Map<string, string>();
-  let summary = '';
+  let summary = "";
 
   for (const doc of ts.getJSDocCommentsAndTags(statement)) {
     if (!ts.isJSDoc(doc)) {
       continue;
     }
 
-    const raw = typeof doc.comment === 'string' ? doc.comment : commentText(doc.comment);
+    const raw = typeof doc.comment === "string" ? doc.comment : commentText(doc.comment);
 
-    summary = (raw.split(/\n\s*\n/u)[0] ?? '').replace(WHITESPACE, ' ').trim();
+    summary = (raw.split(/\n\s*\n/u)[0] ?? "").replace(WHITESPACE, " ").trim();
 
     for (const tag of doc.tags ?? []) {
       if (ts.isJSDocParameterTag(tag) && ts.isIdentifier(tag.name)) {
-        params.set(tag.name.text, commentText(tag.comment).replace(LEADING_DASH, ''));
+        params.set(tag.name.text, commentText(tag.comment).replace(LEADING_DASH, ""));
       }
     }
   }
@@ -275,7 +275,7 @@ const readComponentDocs = (
   const found = findComponent(component, name);
   const { summary, params } =
     found === null
-      ? { summary: '', params: new Map<string, string>() }
+      ? { summary: "", params: new Map<string, string>() }
       : readTsDoc(found.statement);
   const defaults = found === null ? new Map<string, string>() : readDefaults(found.fn, component);
   const alias = findAlias(types, `${name}Props`) ?? findAlias(component, `${name}Props`);
@@ -288,7 +288,7 @@ const readComponentDocs = (
   const props = members.map((member): UiPropDoc => ({
     name: member.name,
     type:
-      member.type === undefined ? 'unknown' : member.type.getText(source).replace(WHITESPACE, ' '),
+      member.type === undefined ? "unknown" : member.type.getText(source).replace(WHITESPACE, " "),
     values: literalValues(member.type, source),
     isRequired: !member.isOptional && !defaults.has(member.name),
     defaultValue: defaults.get(member.name) ?? null,

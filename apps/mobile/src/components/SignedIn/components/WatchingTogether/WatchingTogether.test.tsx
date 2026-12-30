@@ -1,12 +1,12 @@
-import { act, render } from '@testing-library/react-native';
-import { aWatchParty } from '@ValenceClient/testing/aWatchParty';
-import { aWatchPartyStateWith } from '@ValenceClient/testing/aWatchPartyStateWith';
-import { WAIT_FOR_THE_ROOM_MS } from '@ValenceClient/party/whereToBegin';
-import { Watching } from '@ValenceMobile/components/Watching/Watching';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { WatchingTogether } from './WatchingTogether';
+import { act, render } from "@testing-library/react-native";
+import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
+import { aWatchPartyStateWith } from "@ValenceClient/testing/aWatchPartyStateWith";
+import { WAIT_FOR_THE_ROOM_MS } from "@ValenceClient/party/whereToBegin";
+import { Watching } from "@ValenceMobile/components/Watching/Watching";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { WatchingTogether } from "./WatchingTogether";
 
-jest.mock('@ValenceMobile/components/Watching/Watching', () => ({
+jest.mock("@ValenceMobile/components/Watching/Watching", () => ({
   Watching: jest.fn(() => null),
 }));
 
@@ -25,8 +25,8 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-describe('WatchingTogether', () => {
-  it('begins where this account left off, outside a party', async () => {
+describe("WatchingTogether", () => {
+  it("begins where this account left off, outside a party", async () => {
     await render(
       <WatchingTogether
         watchParty={aWatchPartyStateWith(jest.fn)}
@@ -42,7 +42,7 @@ describe('WatchingTogether', () => {
     expect(playerAsDrawn()?.startSeconds).toBe(30);
   });
 
-  it('joins the party it was invited to and begins where the room is', async () => {
+  it("joins the party it was invited to and begins where the room is", async () => {
     const watchParty = aWatchPartyStateWith(jest.fn);
     const drawn = await render(
       <WatchingTogether
@@ -56,8 +56,8 @@ describe('WatchingTogether', () => {
       { wrapper: CacheScope },
     );
 
-    expect(drawn.getByText('Joining the watch party')).toBeTruthy();
-    expect(watchParty.join).toHaveBeenCalledWith('p-1');
+    expect(drawn.getByText("Joining the watch party")).toBeTruthy();
+    expect(watchParty.join).toHaveBeenCalledWith("p-1");
 
     await drawn.rerender(
       <WatchingTogether
@@ -73,7 +73,7 @@ describe('WatchingTogether', () => {
     expect(playerAsDrawn()?.startSeconds).toBe(600);
   });
 
-  it('stops waiting for a room that never answers', async () => {
+  it("stops waiting for a room that never answers", async () => {
     jest.useFakeTimers();
 
     await render(
@@ -95,7 +95,7 @@ describe('WatchingTogether', () => {
     expect(playerAsDrawn()?.startSeconds).toBe(30);
   });
 
-  it('leaves the party on stopping watching', async () => {
+  it("leaves the party on stopping watching", async () => {
     const onDone = jest.fn();
     const watchParty = aWatchPartyStateWith(jest.fn, { party: aWatchParty() });
     await render(
@@ -117,7 +117,7 @@ describe('WatchingTogether', () => {
     expect(onDone).toHaveBeenCalled();
   });
 
-  it('leaves a party it was still joining when they stop', async () => {
+  it("leaves a party it was still joining when they stop", async () => {
     jest.useFakeTimers();
     const watchParty = aWatchPartyStateWith(jest.fn);
 
@@ -143,9 +143,9 @@ describe('WatchingTogether', () => {
     expect(watchParty.leave).toHaveBeenCalled();
   });
 
-  it('leaves a party watching something else, such as the episode before', async () => {
+  it("leaves a party watching something else, such as the episode before", async () => {
     const watchParty = aWatchPartyStateWith(jest.fn, {
-      party: aWatchParty({ mediaId: 'episode-1' }),
+      party: aWatchParty({ mediaId: "episode-1" }),
     });
 
     await render(
@@ -162,10 +162,10 @@ describe('WatchingTogether', () => {
     expect(watchParty.leave).toHaveBeenCalled();
   });
 
-  it('goes on to the title the party has moved to, staying in it', async () => {
+  it("goes on to the title the party has moved to, staying in it", async () => {
     const onPartyMovesTo = jest.fn();
     const watchParty = aWatchPartyStateWith(jest.fn, {
-      party: aWatchParty({ mediaId: 'episode-1' }),
+      party: aWatchParty({ mediaId: "episode-1" }),
     });
     const watching = (party: typeof watchParty) => (
       <WatchingTogether
@@ -178,14 +178,14 @@ describe('WatchingTogether', () => {
     );
     const drawn = await render(watching(watchParty), { wrapper: CacheScope });
 
-    await drawn.rerender(watching({ ...watchParty, party: aWatchParty({ mediaId: 'episode-2' }) }));
+    await drawn.rerender(watching({ ...watchParty, party: aWatchParty({ mediaId: "episode-2" }) }));
 
-    expect(onPartyMovesTo).toHaveBeenCalledWith('episode-2');
+    expect(onPartyMovesTo).toHaveBeenCalledWith("episode-2");
     expect(watchParty.leave).not.toHaveBeenCalled();
   });
 
-  it('stays in a party watching this', async () => {
-    const watchParty = aWatchPartyStateWith(jest.fn, { party: aWatchParty({ mediaId: 'film-1' }) });
+  it("stays in a party watching this", async () => {
+    const watchParty = aWatchPartyStateWith(jest.fn, { party: aWatchParty({ mediaId: "film-1" }) });
 
     await render(
       <WatchingTogether

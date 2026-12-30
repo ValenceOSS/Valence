@@ -1,11 +1,11 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { LetterStudio } from './LetterStudio';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { LetterStudio } from "./LetterStudio";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
-describe('LetterStudio', () => {
-  it('shows every font setting the first letter of the name, marking the one in use', () => {
+describe("LetterStudio", () => {
+  it("shows every font setting the first letter of the name, marking the one in use", () => {
     render(
       <LetterStudio
         step="picture"
@@ -19,13 +19,13 @@ describe('LetterStudio', () => {
       />,
     );
 
-    const current = screen.getByRole('radio', { name: 'Plus Jakarta Sans' });
+    const current = screen.getByRole("radio", { name: "Plus Jakarta Sans" });
 
     expect(current).toBeChecked();
-    expect(screen.getAllByText('M').length).toBeGreaterThan(1);
+    expect(screen.getAllByText("M").length).toBeGreaterThan(1);
   });
 
-  it('says which font was chosen', async () => {
+  it("says which font was chosen", async () => {
     const onFont = vi.fn();
 
     render(
@@ -41,12 +41,12 @@ describe('LetterStudio', () => {
       />,
     );
 
-    await userEvent.click(screen.getByRole('radio', { name: 'Manrope' }));
+    await userEvent.click(screen.getByRole("radio", { name: "Manrope" }));
 
-    expect(onFont).toHaveBeenCalledWith('manrope');
+    expect(onFont).toHaveBeenCalledWith("manrope");
   });
 
-  it('offers the colours and the gradients, marking a gradient in use', async () => {
+  it("offers the colours and the gradients, marking a gradient in use", async () => {
     const onGradient = vi.fn();
 
     render(
@@ -62,11 +62,11 @@ describe('LetterStudio', () => {
       />,
     );
 
-    expect(screen.getByRole('radio', { name: 'Flamingo' })).toBeChecked();
-    expect(screen.getByRole('radio', { name: 'Red' })).not.toBeChecked();
+    expect(screen.getByRole("radio", { name: "Flamingo" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Red" })).not.toBeChecked();
 
-    await userEvent.click(screen.getByRole('radio', { name: 'Blaze' }));
+    await userEvent.click(screen.getByRole("radio", { name: "Blaze" }));
 
-    expect(onGradient).toHaveBeenCalledWith('#f2c94c', '#e8503a');
+    expect(onGradient).toHaveBeenCalledWith("#f2c94c", "#e8503a");
   });
 });

@@ -5,6 +5,6 @@
  * @param text - The SQL.
  * @returns The same SQL, with MySQL's backticks written as double quotes.
  */
-const sqlAsPostgresQuotes = (text: string): string => text.replaceAll('`', '"');
+const sqlAsPostgresQuotes = (text: string): string => text.replaceAll("`", '"');
 
 export { sqlAsPostgresQuotes };

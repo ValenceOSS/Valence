@@ -1,7 +1,7 @@
 type LockSession = {
   take: (key: string) => Promise<boolean>;
   release: (key: string) => Promise<void>;
-  on: (event: 'error', listener: () => void) => void;
+  on: (event: "error", listener: () => void) => void;
 };
 
 type LockSessions = {
@@ -57,7 +57,7 @@ const createDatabaseWorkLock = ({ sessions }: CreateDatabaseWorkLockOptions): Da
   const sessionNow = (): Promise<LockSession> => {
     if (session === null) {
       const opening = sessions.connect().then((connected) => {
-        connected.on('error', () => {
+        connected.on("error", () => {
           if (session === opening) {
             session = null;
           }

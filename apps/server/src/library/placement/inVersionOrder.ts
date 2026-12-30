@@ -1,8 +1,8 @@
-import { pathParts } from './pathParts';
+import { pathParts } from "./pathParts";
 
 const RESOLUTION = /[0-9]{2}[0-9]+[ip]/iu;
 
-const NUMERIC = new Intl.Collator('en', { numeric: true, sensitivity: 'variant' });
+const NUMERIC = new Intl.Collator("en", { numeric: true, sensitivity: "variant" });
 
 /**
  * Orders the versions of one film or episode the way Jellyfin does: the ones naming a resolution
@@ -20,7 +20,7 @@ const inVersionOrder = (paths: readonly string[]): string[] => {
   return [
     ...named.sort(
       (left, right) =>
-        NUMERIC.compare(resolutionOf(right) ?? '', resolutionOf(left) ?? '') ||
+        NUMERIC.compare(resolutionOf(right) ?? "", resolutionOf(left) ?? "") ||
         NUMERIC.compare(pathParts(left).stem, pathParts(right).stem),
     ),
     ...plain.sort((left, right) => NUMERIC.compare(pathParts(left).stem, pathParts(right).stem)),

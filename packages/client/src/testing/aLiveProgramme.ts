@@ -1,4 +1,4 @@
-import type { LiveProgramme } from '@ValenceContracts/schemas/LiveTv';
+import type { LiveProgramme } from "@ValenceContracts/schemas/LiveTv";
 
 /**
  * A programme in the live TV guide for a test, running between two times.

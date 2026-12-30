@@ -1,8 +1,8 @@
-import { StyleSheet, View } from 'react-native';
-import { profileInitial } from '@ValenceContracts/schemas/ViewerProfile';
-import { thePictureFor } from '@ValenceMobile/components/AFace/thePictureFor';
-import { ATabFace } from '@ValenceMobile/components/TheTabs/components/ATabFace/ATabFace';
-import type { ARequesterFacesProps } from './ARequesterFaces.types';
+import { StyleSheet, View } from "react-native";
+import { profileInitial } from "@ValenceContracts/schemas/ViewerProfile";
+import { thePictureFor } from "@ValenceMobile/components/AFace/thePictureFor";
+import { ATabFace } from "@ValenceMobile/components/TheTabs/components/ATabFace/ATabFace";
+import type { ARequesterFacesProps } from "./ARequesterFaces.types";
 
 const AT_MOST = 3;
 
@@ -10,11 +10,11 @@ const RING = 2;
 
 const OVERLAP = -8;
 
-const NOBODY_S_COLOUR = '#636366';
+const NOBODY_S_COLOUR = "#636366";
 
 const styles = StyleSheet.create({
   face: { borderRadius: 999, borderWidth: RING },
-  faces: { flexDirection: 'row' },
+  faces: { flexDirection: "row" },
   over: { marginLeft: OVERLAP },
 });
 
@@ -36,7 +36,7 @@ const ARequesterFaces = ({ askers, faces, ring }: ARequesterFacesProps) => (
 
       return (
         <View
-          key={`${asker.id}/${asker.askingProfile?.profileId ?? ''}`}
+          key={`${asker.id}/${asker.askingProfile?.profileId ?? ""}`}
           style={[styles.face, at === 0 ? null : styles.over, { borderColor: ring }]}
         >
           <ATabFace
@@ -57,6 +57,6 @@ const ARequesterFaces = ({ askers, faces, ring }: ARequesterFacesProps) => (
   </View>
 );
 
-ARequesterFaces.displayName = 'ARequesterFaces';
+ARequesterFaces.displayName = "ARequesterFaces";
 
 export { ARequesterFaces };

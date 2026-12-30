@@ -1,8 +1,8 @@
-import type { MixKind } from '@ValenceContracts/schemas/MusicMix';
+import type { MixKind } from "@ValenceContracts/schemas/MusicMix";
 
 const STAND_INS: Partial<Record<MixKind, MixKind>> = {
-  bestOf: 'genre',
-  unplayed: 'genre',
+  bestOf: "genre",
+  unplayed: "genre",
 };
 
 /**

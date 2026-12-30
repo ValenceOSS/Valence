@@ -1,27 +1,27 @@
-import type { ComponentProps, ReactNode } from 'react';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
-import type { Hold } from './useHoldToConfirm';
+import type { ComponentProps, ReactNode } from "react";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
+import type { Hold } from "./useHoldToConfirm";
 
 type ButtonVariant =
-  | 'primary'
-  | 'secondary'
-  | 'secondary-danger'
-  | 'outline'
-  | 'dashed'
-  | 'ghost'
-  | 'subtle'
-  | 'link'
-  | 'plain'
-  | 'success'
-  | 'warning'
-  | 'error'
-  | 'info'
-  | 'glass';
+  | "primary"
+  | "secondary"
+  | "secondary-danger"
+  | "outline"
+  | "dashed"
+  | "ghost"
+  | "subtle"
+  | "link"
+  | "plain"
+  | "success"
+  | "warning"
+  | "error"
+  | "info"
+  | "glass";
 
 type ButtonLook = {
   variant?: ButtonVariant | undefined;
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | undefined;
-  shape?: 'rounded' | 'pill' | undefined;
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  shape?: "rounded" | "pill" | undefined;
   shadow?: boolean | undefined;
   loading?: boolean | undefined;
   disabled?: boolean | undefined;
@@ -43,6 +43,6 @@ type ButtonProps = ButtonLook & {
   swap?: ReactNode | undefined;
   hold?: Hold & { done?: ReactNode | undefined; hint?: string | undefined };
   children?: ReactNode | undefined;
-} & Omit<ComponentProps<'button'>, 'children' | 'disabled'>;
+} & Omit<ComponentProps<"button">, "children" | "disabled">;
 
 export type { ButtonLook, ButtonProps, ButtonVariant };

@@ -2,8 +2,8 @@ import type {
   ScreenTimeDay,
   ScreenTimeRules,
   ScreenTimeStanding,
-} from '@ValenceContracts/schemas/ScreenTime';
-import { bedtimeAt } from './bedtimeAt';
+} from "@ValenceContracts/schemas/ScreenTime";
+import { bedtimeAt } from "./bedtimeAt";
 
 type StandingInput = {
   rules: ScreenTimeRules | null;
@@ -45,13 +45,13 @@ const standingOf = ({
   const counted =
     used === null
       ? 0
-      : rules?.counts === 'video'
+      : rules?.counts === "video"
         ? used.videoSeconds
         : used.videoSeconds + used.musicSeconds + used.booksSeconds + used.readingSeconds;
 
   if (rules === null) {
     return {
-      state: 'free',
+      state: "free",
       allowanceSeconds: null,
       usedSeconds: counted,
       leftSeconds: null,
@@ -88,13 +88,13 @@ const standingOf = ({
     state:
       leftSeconds === 0
         ? isFinishing
-          ? 'finishing'
+          ? "finishing"
           : isBedtime
-            ? 'bedtime'
-            : 'up'
+            ? "bedtime"
+            : "up"
         : leftSeconds === null
-          ? 'free'
-          : 'counting',
+          ? "free"
+          : "counting",
     allowanceSeconds,
     usedSeconds: counted,
     leftSeconds,

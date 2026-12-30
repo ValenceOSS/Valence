@@ -1,5 +1,5 @@
-import { createContext } from 'react';
+import { createContext } from "react";
 
-const TabListContext = createContext<'segmented' | 'underline' | 'plain'>('segmented');
+const TabListContext = createContext<"segmented" | "underline" | "plain">("segmented");
 
 export { TabListContext };

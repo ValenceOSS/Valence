@@ -1,4 +1,4 @@
-import type { Library, LibraryKind } from '@ValenceContracts/schemas/Library';
+import type { Library, LibraryKind } from "@ValenceContracts/schemas/Library";
 
 /**
  * A library on the landing's still server.
@@ -20,15 +20,15 @@ const aShowcaseLibrary = (
   kind,
   path: `/media/${kind}`,
   itemCount,
-  lastScannedAt: '2026-12-14T09:00:00.000Z',
+  lastScannedAt: "2026-12-14T09:00:00.000Z",
   defaultAudioLanguage: null,
   filesAtOnce: null,
   takesRequests: true,
   requestProfileId: null,
   requestPath: null,
   keepsShowsTogether: true,
-  higherProfileAsks: 'ask',
-  coverShape: 'square',
+  higherProfileAsks: "ask",
+  coverShape: "square",
   linkedServerId: null,
 });
 

@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { ReactNode } from "react";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type TabsProps = {
   value?: string | undefined;
@@ -11,8 +11,8 @@ type TabsProps = {
 
 type TabListProps = {
   label: string;
-  look?: 'segmented' | 'underline' | 'plain' | undefined;
-  size?: 'xs' | 'sm' | 'md' | undefined;
+  look?: "segmented" | "underline" | "plain" | undefined;
+  size?: "xs" | "sm" | "md" | undefined;
   fill?: boolean | undefined;
   children: ReactNode;
   className?: string | undefined;
@@ -79,8 +79,8 @@ type TabNavProps = {
   items: readonly TabNavItem[];
   value: string;
   onNavigate?: ((value: string) => void) | undefined;
-  look?: 'capsule' | 'bar' | undefined;
-  shape?: 'rounded' | 'pill' | undefined;
+  look?: "capsule" | "bar" | undefined;
+  shape?: "rounded" | "pill" | undefined;
   defaultMenu?: string | undefined;
   className?: string | undefined;
 };

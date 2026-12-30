@@ -1,4 +1,4 @@
-import type { MediaImportCounts } from '@ValenceContracts/schemas/MediaImport';
+import type { MediaImportCounts } from "@ValenceContracts/schemas/MediaImport";
 
 /**
  * The counts of an import before anything has been counted.

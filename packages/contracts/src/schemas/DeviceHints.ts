@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import { BrowserSchema } from '@ValenceContracts/schemas/Browser';
+import { z } from "zod";
+import { BrowserSchema } from "@ValenceContracts/schemas/Browser";
 import {
   DeviceAppSchema,
   DeviceFormSchema,
   DeviceSystemSchema,
   DeviceWordsSchema,
-} from '@ValenceContracts/schemas/DeviceIdentity';
+} from "@ValenceContracts/schemas/DeviceIdentity";
 
 const DeviceIdSchema = z.string().regex(/^[\w-]{8,64}$/u);
 

@@ -7,8 +7,8 @@
  */
 const tidyName = (name: string): string =>
   name
-    .replace(/[[\]()_.]+/g, ' ')
-    .replace(/\s+/g, ' ')
+    .replace(/[[\]()_.]+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 
 export { tidyName };

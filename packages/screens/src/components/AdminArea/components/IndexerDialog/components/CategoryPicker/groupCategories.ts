@@ -1,4 +1,4 @@
-import type { IndexerCategory } from '@ValenceContracts/schemas/Indexer';
+import type { IndexerCategory } from "@ValenceContracts/schemas/Indexer";
 
 /**
  * Groups an indexer's categories by what their names say they are part of — "Movies/DVD" and
@@ -15,12 +15,12 @@ const groupCategories = (
   const groups = new Map<string, { category: IndexerCategory; shown: string }[]>();
 
   for (const category of categories) {
-    const at = category.name.indexOf('/');
+    const at = category.name.indexOf("/");
     const name = (at === -1 ? category.name : category.name.slice(0, at)).trim();
     const shown = at === -1 ? category.name : category.name.slice(at + 1).trim();
     const group = groups.get(name) ?? [];
 
-    group.push({ category, shown: shown === '' ? category.name : shown });
+    group.push({ category, shown: shown === "" ? category.name : shown });
     groups.set(name, group);
   }
 

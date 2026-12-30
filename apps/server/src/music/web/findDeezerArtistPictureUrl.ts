@@ -1,12 +1,12 @@
-import { z } from 'zod';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import type { MusicWeb } from './createMusicWeb';
+import { z } from "zod";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import type { MusicWeb } from "./createMusicWeb";
 
 const ArtistsSchema = z.object({
   data: z
     .array(
       z.object({
-        name: z.string().catch(''),
+        name: z.string().catch(""),
         picture_xl: z.string().nullable().catch(null),
       }),
     )
@@ -33,7 +33,7 @@ const findDeezerArtistPictureUrl = async (web: MusicWeb, name: string): Promise<
     : undefined;
   const picture = artist?.picture_xl ?? null;
 
-  return picture === null || picture.includes('/artist//') ? null : picture;
+  return picture === null || picture.includes("/artist//") ? null : picture;
 };
 
 export { findDeezerArtistPictureUrl };

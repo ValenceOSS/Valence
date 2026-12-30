@@ -1,8 +1,8 @@
-import { upsert } from '@ValenceDatabase/upsert';
-import { GIVE_UP_DEFAULTS } from '@ValenceContracts/schemas/GiveUpRules';
-import { giveUpRules } from '#dialect/Schema';
-import type { GiveUpRules } from '@ValenceContracts/schemas/GiveUpRules';
-import type { RequestsDatabase } from '#dialect/RequestsDatabase';
+import { upsert } from "@ValenceDatabase/upsert";
+import { GIVE_UP_DEFAULTS } from "@ValenceContracts/schemas/GiveUpRules";
+import { giveUpRules } from "#dialect/Schema";
+import type { GiveUpRules } from "@ValenceContracts/schemas/GiveUpRules";
+import type { RequestsDatabase } from "#dialect/RequestsDatabase";
 
 type GiveUpRuleStore = {
   read: () => Promise<GiveUpRules>;

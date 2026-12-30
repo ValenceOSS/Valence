@@ -1,11 +1,11 @@
-import type { VideoPlayer } from 'expo-video';
-import type { MediaSegment } from '@ValenceClient/playback/fetchSegments';
-import type { SubtitleCue } from '@ValenceClient/playback/fetchSubtitleCues';
-import type { CaptionStyle } from '@ValenceClient/playback/captionStyle';
-import type { TheControlsProps } from '@ValenceMobile/components/Watching/components/TheControls/TheControls.types';
-import type { ABox } from '@ValenceMobile/components/Watching/howBigToDrawIt';
-import type { AFrame } from '@ValenceMobile/components/Watching/fittedTo';
-import type { PartyPlayback } from '@ValenceClient/party/PartyPlayback';
+import type { VideoPlayer } from "expo-video";
+import type { MediaSegment } from "@ValenceClient/playback/fetchSegments";
+import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
+import type { CaptionStyle } from "@ValenceClient/playback/captionStyle";
+import type { TheControlsProps } from "@ValenceMobile/components/Watching/components/TheControls/TheControls.types";
+import type { ABox } from "@ValenceMobile/components/Watching/howBigToDrawIt";
+import type { AFrame } from "@ValenceMobile/components/Watching/fittedTo";
+import type { PartyPlayback } from "@ValenceClient/party/PartyPlayback";
 
 type TheMovingPartsProps = {
   player: VideoPlayer;
@@ -28,9 +28,9 @@ type TheMovingPartsProps = {
     mediaId: string;
     opensAt: number;
     isOn: boolean;
-    party: Pick<PartyPlayback, 'isHost'> | undefined;
+    party: Pick<PartyPlayback, "isHost"> | undefined;
   };
-  controls: Omit<TheControlsProps, 'at' | 'runsFor' | 'buffered' | 'onSeek' | 'segments'>;
+  controls: Omit<TheControlsProps, "at" | "runsFor" | "buffered" | "onSeek" | "segments">;
 };
 
 export type { TheMovingPartsProps };

@@ -1,7 +1,7 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { PluginTrust } from '@ValenceContracts/schemas/Plugin';
-import type { PluginManifest } from '@ValenceSDK/manifest/PluginManifestSchema';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { PluginTrust } from "@ValenceContracts/schemas/Plugin";
+import type { PluginManifest } from "@ValenceSDK/manifest/PluginManifestSchema";
 
 type PluginSettingValues = Record<string, string | boolean | number>;
 
@@ -47,7 +47,7 @@ type PluginStore = {
   list: () => Promise<InstalledRecord[]>;
   read: (id: string) => Promise<InstalledRecord | null>;
   save: (
-    record: Omit<InstalledRecord, 'installedAt' | 'updatedAt' | 'problem' | 'previousVersion'>,
+    record: Omit<InstalledRecord, "installedAt" | "updatedAt" | "problem" | "previousVersion">,
   ) => Promise<void>;
   keepPrevious: (id: string) => Promise<boolean>;
   forgetPrevious: (id: string) => Promise<void>;
@@ -57,7 +57,7 @@ type PluginStore = {
   restorePrevious: (id: string) => Promise<boolean>;
   change: (
     id: string,
-    changes: Partial<Pick<InstalledRecord, 'isEnabled' | 'settings' | 'problem'>>,
+    changes: Partial<Pick<InstalledRecord, "isEnabled" | "settings" | "problem">>,
   ) => Promise<boolean>;
   remove: (id: string) => Promise<boolean>;
   readValue: (pluginId: string, key: string) => Promise<JsonValue | null>;

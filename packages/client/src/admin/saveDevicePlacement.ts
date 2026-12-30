@@ -1,7 +1,7 @@
 import type {
   HardwareDeviceSetting,
   WhenDevicesFull,
-} from '@ValenceContracts/schemas/DevicePlacement';
+} from "@ValenceContracts/schemas/DevicePlacement";
 
 type DevicePlacementChange = {
   spreadAcrossDevices?: boolean;
@@ -17,10 +17,10 @@ type DevicePlacementChange = {
  * @returns Whether the change was written.
  */
 const saveDevicePlacement = async (change: DevicePlacementChange): Promise<boolean> => {
-  const response = await fetch('/api/admin/settings', {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/settings", {
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(change),
   }).catch(() => null);
 

@@ -1,10 +1,10 @@
-import { Collapsible } from '@base-ui/react/collapsible';
-import { ChevronDown } from '@keyline-icons/react';
-import { useState } from 'react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { countText } from '@ValenceLabs/core/components/Sidebar/countText';
-import { SidebarItem } from '@ValenceLabs/core/components/Sidebar/components/SidebarItem/SidebarItem';
-import type { SidebarGroupProps } from '@ValenceLabs/core/components/Sidebar/Sidebar.types';
+import { Collapsible } from "@base-ui/react/collapsible";
+import { ChevronDown } from "@keyline-icons/react";
+import { useState } from "react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { countText } from "@ValenceLabs/core/components/Sidebar/countText";
+import { SidebarItem } from "@ValenceLabs/core/components/Sidebar/components/SidebarItem/SidebarItem";
+import type { SidebarGroupProps } from "@ValenceLabs/core/components/Sidebar/Sidebar.types";
 
 /** A run of places under an optional heading, which folds away when it's foldable and shows what's waiting inside while folded. */
 const SidebarGroup = ({
@@ -103,6 +103,6 @@ const SidebarGroup = ({
     </Collapsible.Root>
   );
 };
-SidebarGroup.displayName = 'SidebarGroup';
+SidebarGroup.displayName = "SidebarGroup";
 
 export { SidebarGroup };

@@ -1,4 +1,4 @@
-import type { TabsChannel } from '@ValenceClient/profiles/TabsChannel';
+import type { TabsChannel } from "@ValenceClient/profiles/TabsChannel";
 
 /**
  * Tabs of the app that hear one another, as a browser's broadcast channel joins them: what one says

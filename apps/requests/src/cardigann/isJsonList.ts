@@ -1,4 +1,4 @@
-import type { JsonNode } from '@ValenceRequests/cardigann/JsonNode';
+import type { JsonNode } from "@ValenceRequests/cardigann/JsonNode";
 
 /**
  * Whether a JSON value is a list, which `Array.isArray` cannot say of a read-only one.

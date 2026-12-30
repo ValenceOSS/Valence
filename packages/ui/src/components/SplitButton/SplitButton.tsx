@@ -1,17 +1,17 @@
-import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { cn } from '@ValenceUI/cn';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
-import { PLAY_FACE } from '@ValenceUI/tokens/PLAY_FACE';
-import { PRESS_MOTION } from '@ValenceUI/animations/motion';
-import type { SplitButtonProps } from './SplitButton.types';
+import { ChevronDown as ChevronDownIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { OptionMenu } from "@ValenceUI/OptionMenu";
+import { cn } from "@ValenceUI/cn";
+import { JOINED_LOOKS } from "@ValenceUI/tokens/joinedLooks";
+import { PLAY_FACE } from "@ValenceUI/tokens/PLAY_FACE";
+import { PRESS_MOTION } from "@ValenceUI/animations/motion";
+import type { SplitButtonProps } from "./SplitButton.types";
 
 const JOINED_SHAPES = {
-  confirm: 'confirmJoined',
-  secondary: 'secondaryJoined',
-  raised: 'raisedJoined',
+  confirm: "confirmJoined",
+  secondary: "secondaryJoined",
+  raised: "raisedJoined",
 } as const;
 
 const JOINED_ACTIONS = {
@@ -27,17 +27,17 @@ const PARTED_ACTIONS = {
 } as const;
 
 const PARTED_SHAPES = {
-  confirm: 'confirmParted',
-  secondary: 'secondaryParted',
-  raised: 'raisedParted',
+  confirm: "confirmParted",
+  secondary: "secondaryParted",
+  raised: "raisedParted",
 } as const;
 
-const PLAY_ARROW = 'size-[3.25rem] coarse:size-[3.25rem] rounded-e-[0.875rem] shadow-none';
+const PLAY_ARROW = "size-[3.25rem] coarse:size-[3.25rem] rounded-e-[0.875rem] shadow-none";
 
-const PLAY_JOINED = 'rounded-[0.875rem] shadow-[var(--shadow-lifted)]';
+const PLAY_JOINED = "rounded-[0.875rem] shadow-[var(--shadow-lifted)]";
 
 const PARTED_FACE =
-  'h-11 gap-2 rounded-[0.75rem] rounded-e-[4px] px-4 text-[0.9375rem] font-semibold shadow-[var(--shadow-lifted)]';
+  "h-11 gap-2 rounded-[0.75rem] rounded-e-[4px] px-4 text-[0.9375rem] font-semibold shadow-[var(--shadow-lifted)]";
 
 /**
  * One large action with a second at its end: Play, with which edition of a film it plays chosen
@@ -69,44 +69,44 @@ const SplitButton = (props: SplitButtonProps) => {
   const {
     children,
     onClick,
-    tone = 'confirm',
+    tone = "confirm",
     endTone = tone,
-    size = 'lg',
-    shape = 'joined',
+    size = "lg",
+    shape = "joined",
     isDisabled = false,
     className,
   } = props;
-  const endLook = endTone === tone ? '' : 'before:hidden';
+  const endLook = endTone === tone ? "" : "before:hidden";
   const endSize =
-    size === 'sm'
-      ? 'size-7 before:inset-y-1.5'
-      : size === 'md'
-        ? 'size-8 before:inset-y-2'
-        : size === 'play' && shape === 'joined'
-          ? cn(PLAY_ARROW, 'before:inset-y-3.5')
-          : '';
+    size === "sm"
+      ? "size-7 before:inset-y-1.5"
+      : size === "md"
+        ? "size-8 before:inset-y-2"
+        : size === "play" && shape === "joined"
+          ? cn(PLAY_ARROW, "before:inset-y-3.5")
+          : "";
 
   return (
     <div
       className={cn(
-        'inline-flex min-w-0',
-        shape === 'parted' ? 'gap-[3px]' : size === 'play' ? PLAY_JOINED : '',
+        "inline-flex min-w-0",
+        shape === "parted" ? "gap-[3px]" : size === "play" ? PLAY_JOINED : "",
         className,
       )}
     >
       <Button
         variant={tone}
-        size={shape === 'parted' || size === 'play' ? 'none' : size}
-        {...(shape === 'parted' ? {} : { joins: 'next' as const })}
+        size={shape === "parted" || size === "play" ? "none" : size}
+        {...(shape === "parted" ? {} : { joins: "next" as const })}
         disabled={isDisabled}
         className={cn(
-          'min-w-0 flex-1',
-          shape === 'parted'
+          "min-w-0 flex-1",
+          shape === "parted"
             ? PARTED_FACE
             : cn(
-                size === 'play' ? cn(PLAY_FACE, 'rounded-e-none shadow-none') : '',
-                tone === 'confirm' ? '' : 'border-e-0',
-                tone === 'raised' ? 'shadow-none' : '',
+                size === "play" ? cn(PLAY_FACE, "rounded-e-none shadow-none") : "",
+                tone === "confirm" ? "" : "border-e-0",
+                tone === "raised" ? "shadow-none" : "",
               ),
         )}
         onClick={onClick}
@@ -118,9 +118,9 @@ const SplitButton = (props: SplitButtonProps) => {
         <OptionMenu
           label={props.choiceLabel}
           trigger={
-            <Icon of={ChevronDownIcon} size={size === 'sm' ? 14 : size === 'play' ? 18 : 16} />
+            <Icon of={ChevronDownIcon} size={size === "sm" ? 14 : size === "play" ? 18 : 16} />
           }
-          triggerShape={shape === 'parted' ? PARTED_SHAPES[endTone] : JOINED_SHAPES[endTone]}
+          triggerShape={shape === "parted" ? PARTED_SHAPES[endTone] : JOINED_SHAPES[endTone]}
           align="end"
           isDisabled={isDisabled}
           groups={[
@@ -131,7 +131,7 @@ const SplitButton = (props: SplitButtonProps) => {
               onSelect: props.onSelect,
             },
           ]}
-          {...(endSize === '' && endLook === '' ? {} : { className: cn(endSize, endLook) })}
+          {...(endSize === "" && endLook === "" ? {} : { className: cn(endSize, endLook) })}
           {...(props.footer === undefined ? {} : { footer: props.footer })}
         />
       ) : (
@@ -142,10 +142,10 @@ const SplitButton = (props: SplitButtonProps) => {
           label={props.then.label}
           disabled={isDisabled}
           className={cn(
-            'shrink-0 items-center',
+            "shrink-0 items-center",
             PRESS_MOTION,
-            'disabled:cursor-not-allowed disabled:opacity-50',
-            shape === 'parted' ? PARTED_ACTIONS[endTone] : JOINED_ACTIONS[endTone],
+            "disabled:cursor-not-allowed disabled:opacity-50",
+            shape === "parted" ? PARTED_ACTIONS[endTone] : JOINED_ACTIONS[endTone],
             endSize,
             endLook,
           )}
@@ -158,6 +158,6 @@ const SplitButton = (props: SplitButtonProps) => {
   );
 };
 
-SplitButton.displayName = 'SplitButton';
+SplitButton.displayName = "SplitButton";
 
 export { SplitButton };

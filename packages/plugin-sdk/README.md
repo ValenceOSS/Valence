@@ -51,7 +51,7 @@ package in your `tsconfig.json` (esbuild and tsx both read it):
 ## Write
 
 ```ts
-import { definePlugin } from '@ValenceSDK/host/definePlugin';
+import { definePlugin } from "@ValenceSDK/host/definePlugin";
 
 definePlugin({
   pages: {
@@ -62,10 +62,10 @@ definePlugin({
         await valence.storage.set(`visits:${viewer.profileId}`, visits);
 
         return {
-          title: 'Hello',
+          title: "Hello",
           blocks: [
-            { type: 'heading', text: 'Hello from a plugin' },
-            { type: 'text', text: `You have opened this page ${visits.toString()} times.` },
+            { type: "heading", text: "Hello from a plugin" },
+            { type: "text", text: `You have opened this page ${visits.toString()} times.` },
           ],
         };
       },

@@ -6,7 +6,7 @@
  */
 const languageInEnglish = (code: string): string | null => {
   try {
-    return new Intl.DisplayNames(['en'], { type: 'language', fallback: 'none' }).of(code) ?? null;
+    return new Intl.DisplayNames(["en"], { type: "language", fallback: "none" }).of(code) ?? null;
   } catch {
     return null;
   }

@@ -1,5 +1,5 @@
-import type { SegmentSpan } from '@ValenceContracts/schemas/SegmentMarker';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
+import type { SegmentSpan } from "@ValenceContracts/schemas/SegmentMarker";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
 
 type SkipMarkerEditorProps = {
   span: { startSeconds: number; endSeconds: number } | null;

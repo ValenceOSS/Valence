@@ -1,4 +1,4 @@
-import type { MenuOption } from '@ValenceUI/OptionMenu.types';
+import type { MenuOption } from "@ValenceUI/OptionMenu.types";
 
 type SelectFieldProps = {
   label: string;
@@ -8,7 +8,7 @@ type SelectFieldProps = {
   placeholder?: string;
   description?: string;
   error?: string;
-  size?: 'sm' | 'md';
+  size?: "sm" | "md";
   isLabelHidden?: boolean;
   isDisabled?: boolean;
   showsDetail?: boolean;

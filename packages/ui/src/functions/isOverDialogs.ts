@@ -1,4 +1,4 @@
-const OVER_DIALOGS = 'data-over-dialogs';
+const OVER_DIALOGS = "data-over-dialogs";
 
 /**
  * Whether something pressed or focused sits in chrome that stays usable while a dialog is open, such

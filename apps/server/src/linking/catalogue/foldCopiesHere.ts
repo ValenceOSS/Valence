@@ -1,9 +1,9 @@
-import { sharpestStepOf } from '@ValenceCore/functions/sharpestStepOf';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { heldOnThisServer } from '@ValenceServer/visibility/heldOnThisServer';
-import { and, eq, isNotNull, isNull, or } from 'drizzle-orm';
-import { library, mediaItem, series } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
+import { and, eq, isNotNull, isNull, or } from "drizzle-orm";
+import { library, mediaItem, series } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 /**
  * Makes each title a linked library shares that this server already has — the same film by its
@@ -29,12 +29,12 @@ const foldCopiesHere = async (
 
   if (
     shelf === undefined ||
-    (shelf.kind !== 'movies' && shelf.kind !== 'shows' && shelf.kind !== 'anime')
+    (shelf.kind !== "movies" && shelf.kind !== "shows" && shelf.kind !== "anime")
   ) {
     return 0;
   }
 
-  const isEpisodic = shelf.kind !== 'movies';
+  const isEpisodic = shelf.kind !== "movies";
 
   const theirs = await db
     .select({
@@ -98,8 +98,8 @@ const foldCopiesHere = async (
   for (const row of ours) {
     for (const key of [
       isEpisodic ? episodeKey(row) : null,
-      shelf.kind === 'movies' && row.externalId !== null ? `x:${row.externalId}` : null,
-      shelf.kind === 'movies' && row.imdbId !== null ? `i:${row.imdbId}` : null,
+      shelf.kind === "movies" && row.externalId !== null ? `x:${row.externalId}` : null,
+      shelf.kind === "movies" && row.imdbId !== null ? `i:${row.imdbId}` : null,
     ]) {
       if (key !== null && !byKey.has(key)) {
         byKey.set(key, row.id);

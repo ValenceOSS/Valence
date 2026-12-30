@@ -1,5 +1,5 @@
-import { useCallback, useDeferredValue, useMemo, useState } from 'react';
-import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback, useDeferredValue, useMemo, useState } from "react";
+import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bin as BinFilledIcon,
   EyeOff as EyeOffFilledIcon,
@@ -10,40 +10,40 @@ import {
   Move as MoveFilledIcon,
   PenLine as PenLineFilledIcon,
   Search as SearchIcon,
-} from '@keyline-icons/react/fill';
-import { GroupedMenuItems } from '@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { FileManager } from '@ValenceLabs/core/components/FileManager/FileManager';
+} from "@keyline-icons/react/fill";
+import { GroupedMenuItems } from "@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { FileManager } from "@ValenceLabs/core/components/FileManager/FileManager";
 import type {
   FileColumn,
   FileEntry,
   FileManagerLabels,
   FileManagerView,
-} from '@ValenceLabs/core/components/FileManager/FileManager.types';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { createFolder } from '@ValenceClient/admin/createFolder';
-import { changeLibraryFile } from '@ValenceClient/admin/changeLibraryFile';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { RequestFailed } from '@ValenceClient/query/RequestFailed';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { LeaveOutDialog } from '@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog';
-import type { LeaveOutTarget } from '@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog.types';
-import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
-import { libraryHolding } from './libraryHolding';
-import { fileKindOf } from './fileKindOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { failureOfThrown } from '@ValenceScreens/admin/failureOf';
-import { FolderSize } from './components/FolderSize/FolderSize';
-import { UploadMediaDialog } from '@ValenceScreens/components/AdminArea/components/UploadMediaDialog/UploadMediaDialog';
-import { NameEntryDialog } from './components/NameEntryDialog/NameEntryDialog';
-import { MoveEntryDialog } from './components/MoveEntryDialog/MoveEntryDialog';
-import { FileDetails } from './components/FileDetails/FileDetails';
-import { trailInLibrary } from './trailInLibrary';
-import type { LibraryEntry } from '@ValenceContracts/schemas/LibraryFiles';
-import type { FolderColumn, FolderViewProps } from './FolderView.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceLabs/core/components/FileManager/FileManager.types";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { createFolder } from "@ValenceClient/admin/createFolder";
+import { changeLibraryFile } from "@ValenceClient/admin/changeLibraryFile";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { LeaveOutDialog } from "@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog";
+import type { LeaveOutTarget } from "@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog.types";
+import { libraryLookOf } from "@ValenceScreens/components/AdminArea/libraryLookOf";
+import { libraryHolding } from "./libraryHolding";
+import { fileKindOf } from "./fileKindOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { failureOfThrown } from "@ValenceScreens/admin/failureOf";
+import { FolderSize } from "./components/FolderSize/FolderSize";
+import { UploadMediaDialog } from "@ValenceScreens/components/AdminArea/components/UploadMediaDialog/UploadMediaDialog";
+import { NameEntryDialog } from "./components/NameEntryDialog/NameEntryDialog";
+import { MoveEntryDialog } from "./components/MoveEntryDialog/MoveEntryDialog";
+import { FileDetails } from "./components/FileDetails/FileDetails";
+import { trailInLibrary } from "./trailInLibrary";
+import type { LibraryEntry } from "@ValenceContracts/schemas/LibraryFiles";
+import type { FolderColumn, FolderViewProps } from "./FolderView.types";
+import { t } from "@ValenceI18n/t";
 
 const NO_COLUMNS: readonly FolderColumn[] = [];
 
@@ -53,30 +53,30 @@ const NO_COLUMNS: readonly FolderColumn[] = [];
  * @returns Its labels.
  */
 const labelsOf = (): Partial<FileManagerLabels> => ({
-  back: t('common.back'),
-  forward: t('screens.adminArea.fileManager.goForward'),
-  up: t('common.upAFolder'),
-  search: t('screens.adminArea.filesPanel.findInThisFolder'),
-  views: t('screens.adminArea.fileManager.viewAs'),
-  list: t('screens.adminArea.fileManager.asList'),
-  grid: t('screens.adminArea.fileManager.asGrid'),
-  columns: t('screens.adminArea.mediaPanel.columns'),
-  inspector: t('common.details'),
-  places: t('common.libraries'),
-  name: t('common.name'),
-  size: t('common.size'),
-  changed: t('screens.adminArea.filesPanel.changed'),
-  loading: t('screens.adminArea.filesPanel.readingTheFolder'),
-  empty: t('screens.adminArea.filesPanel.thisFolderIsEmpty'),
-  emptyDetail: t('screens.adminArea.fileManager.nothingHasBeenPutHereYet'),
-  dropToUpload: t('screens.adminArea.fileManager.dropToUploadHere'),
-  holds: t('common.holds'),
-  items: (count) => t('common.count.items', { count }),
-  actionsFor: (name) => t('common.actionsForName', { name }),
-  selected: (count) => t('common.count.selected', { count }),
-  selectAll: (count) => t('ui.selectionBar.count.selectAll', { count }),
-  clear: t('common.clear'),
-  actions: t('common.actions'),
+  back: t("common.back"),
+  forward: t("screens.adminArea.fileManager.goForward"),
+  up: t("common.upAFolder"),
+  search: t("screens.adminArea.filesPanel.findInThisFolder"),
+  views: t("screens.adminArea.fileManager.viewAs"),
+  list: t("screens.adminArea.fileManager.asList"),
+  grid: t("screens.adminArea.fileManager.asGrid"),
+  columns: t("screens.adminArea.mediaPanel.columns"),
+  inspector: t("common.details"),
+  places: t("common.libraries"),
+  name: t("common.name"),
+  size: t("common.size"),
+  changed: t("screens.adminArea.filesPanel.changed"),
+  loading: t("screens.adminArea.filesPanel.readingTheFolder"),
+  empty: t("screens.adminArea.filesPanel.thisFolderIsEmpty"),
+  emptyDetail: t("screens.adminArea.fileManager.nothingHasBeenPutHereYet"),
+  dropToUpload: t("screens.adminArea.fileManager.dropToUploadHere"),
+  holds: t("common.holds"),
+  items: (count) => t("common.count.items", { count }),
+  actionsFor: (name) => t("common.actionsForName", { name }),
+  selected: (count) => t("common.count.selected", { count }),
+  selectAll: (count) => t("ui.selectionBar.count.selectAll", { count }),
+  clear: t("common.clear"),
+  actions: t("common.actions"),
 });
 
 /**
@@ -127,7 +127,7 @@ const FolderView = ({
   const [pickedAt, setAt] = useState<string | null>(openAt ?? root);
   const at = pickedAt ?? (root === null ? (libraries[0]?.path ?? null) : null);
   const [wasHanded, setWasHanded] = useState(openAt);
-  const [ownTyped, setTyped] = useState('');
+  const [ownTyped, setTyped] = useState("");
   const typed = search ?? ownTyped;
   const words = useDeferredValue(typed.trim());
   const isSearching = words.length >= 2;
@@ -138,8 +138,8 @@ const FolderView = ({
   const [isDeleting, setIsDeleting] = useState(false);
   const [isNamingFolder, setIsNamingFolder] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
-  const [view, setView] = useState<FileManagerView>('list');
-  const [uploadInto, setUploadInto] = useState('');
+  const [view, setView] = useState<FileManagerView>("list");
+  const [uploadInto, setUploadInto] = useState("");
   const [dropped, setDropped] = useState<readonly File[] | undefined>(undefined);
   const [leaving, setLeaving] = useState<LeaveOutTarget | null>(null);
   const [isOnlyOrphans, setIsOnlyOrphans] = useState(false);
@@ -161,18 +161,18 @@ const FolderView = ({
       ),
     [isSearching, searched.data, folder, keeps],
   );
-  const orphanCount = listed.filter((entry) => entry.status === 'orphaned').length;
-  const rows = isOnlyOrphans ? listed.filter((entry) => entry.status === 'orphaned') : listed;
+  const orphanCount = listed.filter((entry) => entry.status === "orphaned").length;
+  const rows = isOnlyOrphans ? listed.filter((entry) => entry.status === "orphaned") : listed;
   const isInLibrary =
     at !== null && folder?.libraryPath !== null && folder?.libraryPath !== undefined;
   const inLibrary =
     folder?.libraryPath === null || folder?.libraryPath === undefined || folder.path === null
-      ? ''
-      : folder.path.slice(folder.libraryPath.length).replace(/^[\\/]+/, '');
+      ? ""
+      : folder.path.slice(folder.libraryPath.length).replace(/^[\\/]+/, "");
 
   const chosen = rows.filter((entry) => chosenPaths.has(entry.path));
   const show = useCallback((path: string | null) => {
-    setTyped('');
+    setTyped("");
     setChosenPaths(new Set());
     setAt(path);
   }, []);
@@ -191,7 +191,7 @@ const FolderView = ({
 
       return holding === null
         ? path
-        : `${holding.name}/${path.slice(holding.path.length).replace(/^[\\/]+/, '')}`;
+        : `${holding.name}/${path.slice(holding.path.length).replace(/^[\\/]+/, "")}`;
     },
     [libraries],
   );
@@ -245,8 +245,8 @@ const FolderView = ({
 
     const said = done(
       landed.length === 1
-        ? (landed[0]?.name ?? '')
-        : t('common.count.items', { count: landed.length }),
+        ? (landed[0]?.name ?? "")
+        : t("common.count.items", { count: landed.length }),
     );
 
     if (failure !== null && landed.length > 0) {
@@ -270,8 +270,8 @@ const FolderView = ({
         ? []
         : [
             {
-              id: 'leave-out',
-              label: t('common.leaveOutOfTheLibrary'),
+              id: "leave-out",
+              label: t("common.leaveOutOfTheLibrary"),
               icon: EyeOffFilledIcon,
               onChoose: () => {
                 setLeaving({
@@ -330,8 +330,8 @@ const FolderView = ({
   );
 
   const above = useQueries({
-    queries: (view === 'columns' ? trail.slice(0, -1) : []).map((crumb) =>
-      adminQueries.libraryFolder(crumb.value === '' ? null : crumb.value),
+    queries: (view === "columns" ? trail.slice(0, -1) : []).map((crumb) =>
+      adminQueries.libraryFolder(crumb.value === "" ? null : crumb.value),
     ),
   });
 
@@ -354,8 +354,8 @@ const FolderView = ({
           ...(entry.isFolder
             ? [
                 {
-                  id: 'open',
-                  label: t('common.open'),
+                  id: "open",
+                  label: t("common.open"),
                   icon: FolderOpenFilledIcon,
                   onChoose: () => {
                     open(entry.path);
@@ -364,16 +364,16 @@ const FolderView = ({
               ]
             : []),
           {
-            id: 'rename',
-            label: t('screens.adminArea.filesPanel.rename'),
+            id: "rename",
+            label: t("screens.adminArea.filesPanel.rename"),
             icon: PenLineFilledIcon,
             onChoose: () => {
               setRenaming(entry);
             },
           },
           {
-            id: 'move',
-            label: t('common.move'),
+            id: "move",
+            label: t("common.move"),
             icon: MoveFilledIcon,
             onChoose: () => {
               setMoving([entry]);
@@ -388,8 +388,8 @@ const FolderView = ({
           ...(mayDelete
             ? [
                 {
-                  id: 'delete',
-                  label: t('common.delete'),
+                  id: "delete",
+                  label: t("common.delete"),
                   icon: BinFilledIcon,
                   isDestructive: true,
                   onChoose: () => {
@@ -407,10 +407,10 @@ const FolderView = ({
       ? []
       : [
           {
-            id: 'title',
-            header: t('common.title'),
+            id: "title",
+            header: t("common.title"),
             size: 176,
-            sortValue: (shown: FileEntry) => byPath.get(shown.id)?.title ?? '',
+            sortValue: (shown: FileEntry) => byPath.get(shown.id)?.title ?? "",
             cell: (shown: FileEntry) => {
               const entry = byPath.get(shown.id);
               const title = entry?.title;
@@ -424,7 +424,7 @@ const FolderView = ({
                 <Button
                   variant="link"
                   size="xs"
-                  aria-label={t('common.openTitle', { title })}
+                  aria-label={t("common.openTitle", { title })}
                   className="max-w-full min-w-0 justify-start"
                   onClick={(event) => {
                     event.stopPropagation();
@@ -465,10 +465,10 @@ const FolderView = ({
   return (
     <div className="flex h-[calc(100dvh-5.5rem)] min-h-[32rem] flex-col [&>section]:flex-1">
       <FileManager
-        label={t('common.files')}
+        label={t("common.files")}
         trail={trail}
         onNavigate={(id) => {
-          open(id === '' ? null : id);
+          open(id === "" ? null : id);
         }}
         entries={entries}
         levels={levels}
@@ -479,19 +479,19 @@ const FolderView = ({
           isPending ? undefined : !isSearching && status === 404 ? (
             <ErrorState
               size="section"
-              title={t('screens.adminArea.filesPanel.thatFolderIsNotThereAny')}
-              detail={t('screens.adminArea.folderView.itMayHaveBeenMovedOrDeleted')}
+              title={t("screens.adminArea.filesPanel.thatFolderIsNotThereAny")}
+              detail={t("screens.adminArea.folderView.itMayHaveBeenMovedOrDeleted")}
             />
           ) : !isSearching && status === 403 ? (
-            <ErrorState size="section" quiet title={t('error.common.valenceIsNotAllowedToRead')} />
+            <ErrorState size="section" quiet title={t("error.common.valenceIsNotAllowedToRead")} />
           ) : (isSearching ? searched.isError : asked.isError) ? (
             <ErrorState
-              tryAgainLabel={t('common.tryAgain')}
+              tryAgainLabel={t("common.tryAgain")}
               size="compact"
               title={
                 isSearching
-                  ? t('common.theSearchCouldNotBeRead')
-                  : t('screens.adminArea.filesPanel.theFolderCouldNotBeRead')
+                  ? t("common.theSearchCouldNotBeRead")
+                  : t("screens.adminArea.filesPanel.theFolderCouldNotBeRead")
               }
               tryingAgain={isSearching ? searched.isFetching : asked.isFetching}
               onTryAgain={() => {
@@ -508,8 +508,8 @@ const FolderView = ({
               className="m-auto"
               title={
                 isSearching
-                  ? t('screens.adminArea.filesPanel.nothingHereIsCalledThat')
-                  : t('common.thereAreNoLibrariesYet')
+                  ? t("screens.adminArea.filesPanel.nothingHereIsCalledThat")
+                  : t("common.thereAreNoLibrariesYet")
               }
             />
           ) : undefined
@@ -546,7 +546,7 @@ const FolderView = ({
                 : {
                     name:
                       at === null || folder?.path === null || folder?.path === undefined
-                        ? t('common.libraries')
+                        ? t("common.libraries")
                         : library !== null && folder.path === library.path
                           ? library.name
                           : (folder.path.split(/[\\/]/).at(-1) ?? folder.path),
@@ -580,8 +580,8 @@ const FolderView = ({
         onMove={
           canChange
             ? (ids, into) => {
-                void changeEach(entriesOf(ids), { kind: 'move', into }, (name) =>
-                  t('screens.adminArea.filesPanel.movedName', { name }),
+                void changeEach(entriesOf(ids), { kind: "move", into }, (name) =>
+                  t("screens.adminArea.filesPanel.movedName", { name }),
                 ).then((left) => {
                   setChosenPaths(new Set(left.map((entry) => entry.path)));
                 });
@@ -597,7 +597,7 @@ const FolderView = ({
                   return;
                 }
 
-                setUploadInto(into.slice(holding.path.length).replace(/^[\\/]+/, ''));
+                setUploadInto(into.slice(holding.path.length).replace(/^[\\/]+/, ""));
                 setDropped(files);
                 setIsUploading(true);
               }
@@ -614,7 +614,7 @@ const FolderView = ({
                   setIsOnlyOrphans(!isOnlyOrphans);
                 }}
               >
-                {t('screens.adminArea.filesPanel.count.orphanedFiles', { count: orphanCount })}
+                {t("screens.adminArea.filesPanel.count.orphanedFiles", { count: orphanCount })}
               </Button>
             ) : null}
             {isInLibrary ? (
@@ -627,7 +627,7 @@ const FolderView = ({
                     setIsNamingFolder(true);
                   }}
                 >
-                  {t('common.newFolder')}
+                  {t("common.newFolder")}
                 </Button>
                 <Button
                   variant="secondary"
@@ -639,7 +639,7 @@ const FolderView = ({
                     setIsUploading(true);
                   }}
                 >
-                  {t('screens.adminArea.filesPanel.uploadHere')}
+                  {t("screens.adminArea.filesPanel.uploadHere")}
                 </Button>
               </>
             ) : null}
@@ -657,7 +657,7 @@ const FolderView = ({
                       setMoving(entriesOf(picked.map((one) => one.id)));
                     }}
                   >
-                    {t('common.move')}
+                    {t("common.move")}
                   </Button>
                   {mayDelete ? (
                     <Button
@@ -668,7 +668,7 @@ const FolderView = ({
                         setCondemned(entriesOf(picked.map((one) => one.id)));
                       }}
                     >
-                      {t('common.delete')}
+                      {t("common.delete")}
                     </Button>
                   ) : null}
                 </>
@@ -679,8 +679,8 @@ const FolderView = ({
           (isSearching ? searched.data?.isTruncated : folder?.isTruncated) === true ? (
             <p className="text-xs text-muted">
               {isSearching
-                ? t('screens.adminArea.filesPanel.showingTheNearestMatchesOpenA')
-                : t('screens.adminArea.filesPanel.showingTheFirst2000Things')}
+                ? t("screens.adminArea.filesPanel.showingTheNearestMatchesOpenA")
+                : t("screens.adminArea.filesPanel.showingTheFirst2000Things")}
             </p>
           ) : undefined
         }
@@ -695,13 +695,13 @@ const FolderView = ({
       />
 
       <NameEntryDialog
-        key={`rename-${renaming?.path ?? 'none'}`}
+        key={`rename-${renaming?.path ?? "none"}`}
         isOpen={renaming !== null}
         title={
-          renaming === null ? t('common.rename') : t('common.renameName', { name: renaming.name })
+          renaming === null ? t("common.rename") : t("common.renameName", { name: renaming.name })
         }
-        initialName={renaming?.name ?? ''}
-        confirmLabel={t('common.rename')}
+        initialName={renaming?.name ?? ""}
+        confirmLabel={t("common.rename")}
         onClose={() => {
           setRenaming(null);
         }}
@@ -712,8 +712,8 @@ const FolderView = ({
 
           const failure = await change(
             renaming,
-            { kind: 'rename', name },
-            t('screens.adminArea.filesPanel.renamedToName', { name }),
+            { kind: "rename", name },
+            t("screens.adminArea.filesPanel.renamedToName", { name }),
           );
 
           if (failure === null) {
@@ -727,9 +727,9 @@ const FolderView = ({
       <NameEntryDialog
         key={`folder-${isNamingFolder.toString()}`}
         isOpen={isNamingFolder}
-        title={t('common.newFolder')}
+        title={t("common.newFolder")}
         initialName=""
-        confirmLabel={t('common.create')}
+        confirmLabel={t("common.create")}
         onClose={() => {
           setIsNamingFolder(false);
         }}
@@ -740,7 +740,7 @@ const FolderView = ({
 
           const failure = await failureOfThrown(() => createFolder(at, name));
 
-          tellOutcome(t('screens.adminArea.filesPanel.madeTheFolderName', { name }), failure);
+          tellOutcome(t("screens.adminArea.filesPanel.madeTheFolderName", { name }), failure);
 
           if (failure === null) {
             setIsNamingFolder(false);
@@ -756,10 +756,10 @@ const FolderView = ({
           moving === null
             ? null
             : moving.length === 1
-              ? (moving[0]?.name ?? '')
-              : t('common.count.items', { count: moving.length })
+              ? (moving[0]?.name ?? "")
+              : t("common.count.items", { count: moving.length })
         }
-        start={at ?? ''}
+        start={at ?? ""}
         onClose={() => {
           setMoving(null);
         }}
@@ -768,8 +768,8 @@ const FolderView = ({
             return;
           }
 
-          void changeEach(moving, { kind: 'move', into }, (name) =>
-            t('screens.adminArea.filesPanel.movedName', { name }),
+          void changeEach(moving, { kind: "move", into }, (name) =>
+            t("screens.adminArea.filesPanel.movedName", { name }),
           ).then((left) => {
             setMoving(left.length === 0 ? null : left);
             setChosenPaths(new Set(left.map((entry) => entry.path)));
@@ -781,20 +781,20 @@ const FolderView = ({
         open={condemned !== null}
         title={
           condemned === null
-            ? t('screens.adminArea.filesPanel.deleteThis')
-            : t('common.deleteName', {
+            ? t("screens.adminArea.filesPanel.deleteThis")
+            : t("common.deleteName", {
                 name:
                   condemned.length === 1
-                    ? (condemned[0]?.name ?? '')
-                    : t('common.count.items', { count: condemned.length }),
+                    ? (condemned[0]?.name ?? "")
+                    : t("common.count.items", { count: condemned.length }),
               })
         }
         detail={
           condemned?.some((entry) => entry.isFolder) === true
-            ? t('screens.adminArea.filesPanel.theFolderIsDeletedFromThe')
-            : t('screens.adminArea.filesPanel.theFileIsDeletedFromThe')
+            ? t("screens.adminArea.filesPanel.theFolderIsDeletedFromThe")
+            : t("screens.adminArea.filesPanel.theFileIsDeletedFromThe")
         }
-        confirmLabel={t('common.delete')}
+        confirmLabel={t("common.delete")}
         destructive
         busy={isDeleting}
         onOpenChange={(open) => {
@@ -809,8 +809,8 @@ const FolderView = ({
 
           setIsDeleting(true);
 
-          void changeEach(condemned, { kind: 'delete' }, (name) =>
-            t('common.deletedName', { name }),
+          void changeEach(condemned, { kind: "delete" }, (name) =>
+            t("common.deletedName", { name }),
           ).then((left) => {
             setIsDeleting(false);
             setCondemned(left.length === 0 ? null : left);
@@ -836,6 +836,6 @@ const FolderView = ({
   );
 };
 
-FolderView.displayName = 'FolderView';
+FolderView.displayName = "FolderView";
 
 export { FolderView };

@@ -1,13 +1,13 @@
-import { useLayoutEffect, useMemo, useRef } from 'react';
-import { MoreHorizontal } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import { TruncatedText } from '@ValenceLabs/core/components/TruncatedText/TruncatedText';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import { FileGlyph } from '@ValenceLabs/core/components/FileManager/components/FileGlyph/FileGlyph';
-import type { FileEntry } from '@ValenceLabs/core/components/FileManager/FileManager.types';
-import type { FileListProps } from './FileList.types';
+import { useLayoutEffect, useMemo, useRef } from "react";
+import { MoreHorizontal } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { TruncatedText } from "@ValenceLabs/core/components/TruncatedText/TruncatedText";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import { FileGlyph } from "@ValenceLabs/core/components/FileManager/components/FileGlyph/FileGlyph";
+import type { FileEntry } from "@ValenceLabs/core/components/FileManager/FileManager.types";
+import type { FileListProps } from "./FileList.types";
 
 /** A folder as a table, a row an entry, under headings that sort by name, size or when it changed, with each entry's menu at the end of its row. */
 const FileList = ({
@@ -28,7 +28,7 @@ const FileList = ({
 
   const shape = columns
     .map((column) => `${column.id}:${column.header}:${String(column.sortValue !== undefined)}`)
-    .join('|');
+    .join("|");
   const hasMenu = menuOf !== undefined;
   const heads = useMemo(
     () => ({
@@ -43,7 +43,7 @@ const FileList = ({
   const tableColumns = useMemo<DataTableColumn<FileEntry>[]>(
     () => [
       {
-        id: 'name',
+        id: "name",
         header: heads.name,
         accessorFn: (entry) => entry.name,
         meta: { fills: true },
@@ -66,7 +66,7 @@ const FileList = ({
           : {
               accessorFn: (entry: FileEntry) =>
                 latest.current.columns.find((one) => one.id === column.id)?.sortValue?.(entry) ??
-                '',
+                "",
             }),
         meta: { hidesOnPhones: true },
         ...(column.size === undefined ? {} : { size: column.size }),
@@ -74,31 +74,31 @@ const FileList = ({
           latest.current.columns.find((one) => one.id === column.id)?.cell(row.original) ?? null,
       })),
       {
-        id: 'size',
+        id: "size",
         header: heads.size,
         accessorFn: (entry) => entry.sizeBytes ?? -1,
         sortDescFirst: false,
         size: 104,
         meta: { hidesOnPhones: true },
         cell: ({ row }) => (
-          <span className="text-muted tabular-nums">{row.original.size ?? '—'}</span>
+          <span className="text-muted tabular-nums">{row.original.size ?? "—"}</span>
         ),
       },
       {
-        id: 'changed',
+        id: "changed",
         header: heads.changed,
         accessorFn: (entry) => entry.changedAt ?? -1,
         sortDescFirst: false,
         size: 128,
         meta: { hidesOnPhones: true },
         cell: ({ row }) => (
-          <span className="text-muted tabular-nums">{row.original.changed ?? '—'}</span>
+          <span className="text-muted tabular-nums">{row.original.changed ?? "—"}</span>
         ),
       },
       ...(hasMenu
         ? [
             {
-              id: 'actions',
+              id: "actions",
               header: heads.actions,
               size: 96,
               enableSorting: false,
@@ -138,7 +138,7 @@ const FileList = ({
       onSortingChange={(next) => {
         onSortChange(
           next === null
-            ? { by: 'name', descending: false }
+            ? { by: "name", descending: false }
             : { by: next.id, descending: next.descending },
         );
       }}
@@ -146,12 +146,12 @@ const FileList = ({
         const props = entryProps(entry);
 
         return {
-          'data-entry': props['data-entry'],
-          'data-drop': props['data-drop'],
+          "data-entry": props["data-entry"],
+          "data-drop": props["data-drop"],
           tabIndex: props.tabIndex,
           selected: props.pressed === true,
-          'aria-selected': props.pressed === true,
-          'aria-disabled': props.disabled === true || undefined,
+          "aria-selected": props.pressed === true,
+          "aria-disabled": props.disabled === true || undefined,
           draggable: props.draggable,
           onClick: props.onClick,
           onDoubleClick: props.onDoubleClick,
@@ -167,6 +167,6 @@ const FileList = ({
   );
 };
 
-FileList.displayName = 'FileList';
+FileList.displayName = "FileList";
 
 export { FileList };

@@ -1,8 +1,8 @@
-import { toMessage } from './toMessage';
-import type { RefusalBody } from './RefusalBody';
-import type { CountedKey } from './CountedKey';
-import type { MessageValues } from './MessageSchema';
-import type { StringKey } from './StringKey';
+import { toMessage } from "./toMessage";
+import type { RefusalBody } from "./RefusalBody";
+import type { CountedKey } from "./CountedKey";
+import type { MessageValues } from "./MessageSchema";
+import type { StringKey } from "./StringKey";
 
 /**
  * The body a server answers with when it refuses: the English under `error`, where every client

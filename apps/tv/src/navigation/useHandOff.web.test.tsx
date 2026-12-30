@@ -1,9 +1,9 @@
-import { act, render } from '@testing-library/react';
-import { useState } from 'react';
-import { Pressable, Text } from 'react-native';
-import { useHandOff } from '@ValenceTv/navigation/useHandOff';
-import { nextFocusOverrides } from '@ValenceTv/focus/nextFocusOverrides';
-import type { View } from 'react-native';
+import { act, render } from "@testing-library/react";
+import { useState } from "react";
+import { Pressable, Text } from "react-native";
+import { useHandOff } from "@ValenceTv/navigation/useHandOff";
+import { nextFocusOverrides } from "@ValenceTv/focus/nextFocusOverrides";
+import type { View } from "react-native";
 
 type HandOff = ReturnType<typeof useHandOff>;
 
@@ -19,7 +19,7 @@ const Places = ({
   hasTarget = true,
   told,
 }: {
-  heading: 'up' | 'down';
+  heading: "up" | "down";
   hasTarget?: boolean;
   told: (handOff: HandOff) => void;
 }) => {
@@ -43,18 +43,18 @@ const Places = ({
   );
 };
 
-describe('useHandOff in a browser', () => {
-  it('tells the focus engine where the press goes while the remote is on the edge, and forgets it after', () => {
+describe("useHandOff in a browser", () => {
+  it("tells the focus engine where the press goes while the remote is on the edge, and forgets it after", () => {
     let handOff: HandOff | null = null;
     const drawn = render(<Places heading="up" told={(told) => (handOff = told)} />);
-    const edge = drawn.getByLabelText('Edge');
+    const edge = drawn.getByLabelText("Edge");
 
     edge.focus();
     act(() => {
       handOff?.arrive();
     });
 
-    expect(nextFocusOverrides.get(edge)?.up).toBe(drawn.getByLabelText('Target'));
+    expect(nextFocusOverrides.get(edge)?.up).toBe(drawn.getByLabelText("Target"));
 
     act(() => {
       handOff?.leave();
@@ -63,11 +63,11 @@ describe('useHandOff in a browser', () => {
     expect(nextFocusOverrides.get(edge)).toBeUndefined();
   });
 
-  it('keeps what else the edge was told, such as where right goes', () => {
+  it("keeps what else the edge was told, such as where right goes", () => {
     let handOff: HandOff | null = null;
     const drawn = render(<Places heading="down" told={(told) => (handOff = told)} />);
-    const edge = drawn.getByLabelText('Edge');
-    const target = drawn.getByLabelText('Target');
+    const edge = drawn.getByLabelText("Edge");
+    const target = drawn.getByLabelText("Target");
 
     nextFocusOverrides.set(edge, { right: target });
     edge.focus();
@@ -79,12 +79,12 @@ describe('useHandOff in a browser', () => {
     expect(nextFocusOverrides.get(edge)).toEqual({ right: target });
   });
 
-  it('leaves the focus engine to find its own way where there is nothing to hand to', () => {
+  it("leaves the focus engine to find its own way where there is nothing to hand to", () => {
     let handOff: HandOff | null = null;
     const drawn = render(
       <Places heading="up" hasTarget={false} told={(told) => (handOff = told)} />,
     );
-    const edge = drawn.getByLabelText('Edge');
+    const edge = drawn.getByLabelText("Edge");
 
     edge.focus();
     act(() => {

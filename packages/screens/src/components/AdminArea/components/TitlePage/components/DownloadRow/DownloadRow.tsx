@@ -1,11 +1,11 @@
-import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { describeTimeLeft } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeTimeLeft';
-import { speedsOf } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/speedsOf';
-import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
-import type { DownloadRowProps } from './DownloadRow.types';
-import { t } from '@ValenceI18n/t';
+import { X as XIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { describeTimeLeft } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeTimeLeft";
+import { speedsOf } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/speedsOf";
+import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
+import type { DownloadRowProps } from "./DownloadRow.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One of a title's downloads: the release, how far along it is, how fast and how long it has left,
@@ -40,7 +40,7 @@ const DownloadRow = ({ download, onStop }: DownloadRowProps) => {
         </span>
 
         <Progress
-          label={t('screens.offlineShelf.fetchingTitle', {
+          label={t("screens.offlineShelf.fetchingTitle", {
             title: download.releaseTitle,
           })}
           value={percent}
@@ -49,15 +49,15 @@ const DownloadRow = ({ download, onStop }: DownloadRowProps) => {
         />
 
         <span className="flex flex-wrap items-center gap-x-2 truncate text-xs text-muted">
-          {queued?.state === 'paused' ? (
-            <span className="font-medium text-highlight">{t('common.paused')}</span>
+          {queued?.state === "paused" ? (
+            <span className="font-medium text-highlight">{t("common.paused")}</span>
           ) : queued?.wasPaused === true ? (
-            <span>{t('screens.adminArea.titlePage.downloadRow.pausedEarlier')}</span>
+            <span>{t("screens.adminArea.titlePage.downloadRow.pausedEarlier")}</span>
           ) : null}
           {items.some((item) => item.isPickedByHand === true) ? (
-            <span>{t('screens.adminArea.titlePage.downloadRow.pickedByHand')}</span>
+            <span>{t("screens.adminArea.titlePage.downloadRow.pickedByHand")}</span>
           ) : null}
-          {holds > 1 ? <span>{t('common.count.episodes', { count: holds })}</span> : null}
+          {holds > 1 ? <span>{t("common.count.episodes", { count: holds })}</span> : null}
           {queued?.sizeBytes === null || queued?.sizeBytes === undefined ? null : (
             <FormattedBytes bytes={queued.sizeBytes} />
           )}
@@ -69,13 +69,13 @@ const DownloadRow = ({ download, onStop }: DownloadRowProps) => {
       </span>
 
       <span className="w-10 shrink-0 text-end text-sm font-medium tabular-nums text-text">
-        {t('common.percent', { value: percent.toString() })}
+        {t("common.percent", { value: percent.toString() })}
       </span>
 
       <Button
         variant="ghost"
         size="sm"
-        label={t('screens.adminArea.titlePage.downloadRow.stopDownload')}
+        label={t("screens.adminArea.titlePage.downloadRow.stopDownload")}
         onClick={() => {
           onStop(download);
         }}
@@ -85,6 +85,6 @@ const DownloadRow = ({ download, onStop }: DownloadRowProps) => {
   );
 };
 
-DownloadRow.displayName = 'DownloadRow';
+DownloadRow.displayName = "DownloadRow";
 
 export { DownloadRow };

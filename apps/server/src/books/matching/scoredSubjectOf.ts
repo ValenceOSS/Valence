@@ -1,5 +1,5 @@
-import type { BookMatchSubject } from './BookMatchSubject';
-import type { MatchSubject } from './scoreAudiobookMatch';
+import type { BookMatchSubject } from "./BookMatchSubject";
+import type { MatchSubject } from "./scoreAudiobookMatch";
 
 /**
  * The audiobook on the shelf as a match is scored against it.

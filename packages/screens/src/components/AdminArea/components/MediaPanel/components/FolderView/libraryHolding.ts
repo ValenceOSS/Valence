@@ -1,4 +1,4 @@
-import type { Library } from '@ValenceContracts/schemas/Library';
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 /**
  * Which library a file or folder is in, by whose folder holds it. Matched on whole segments, so a
@@ -12,7 +12,7 @@ import type { Library } from '@ValenceContracts/schemas/Library';
 const libraryHolding = (path: string, libraries: readonly Library[]): Library | null =>
   libraries
     .filter((library) => {
-      const root = library.path.replace(/[\\/]+$/u, '');
+      const root = library.path.replace(/[\\/]+$/u, "");
 
       return path.startsWith(`${root}/`) || path.startsWith(`${root}\\`);
     })

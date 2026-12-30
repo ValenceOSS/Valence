@@ -1,4 +1,4 @@
-import type { Arrangement } from '@ValenceClient/library/browseArrangementPreference';
+import type { Arrangement } from "@ValenceClient/library/browseArrangementPreference";
 
 type ArrangementRowProps = {
   arrangement: Arrangement;

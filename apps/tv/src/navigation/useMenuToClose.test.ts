@@ -1,10 +1,10 @@
-import { BackHandler, TVEventControl } from 'react-native';
-import { renderHook } from '@testing-library/react-native';
-import { menuKeyClaims } from '@ValenceTv/navigation/menuKeyClaims';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
-import { useMenuToClose } from '@ValenceTv/navigation/useMenuToClose';
+import { BackHandler, TVEventControl } from "react-native";
+import { renderHook } from "@testing-library/react-native";
+import { menuKeyClaims } from "@ValenceTv/navigation/menuKeyClaims";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { useMenuToClose } from "@ValenceTv/navigation/useMenuToClose";
 
-const PRESS = { type: 'hardwareBackPress', timeStamp: 0 };
+const PRESS = { type: "hardwareBackPress", timeStamp: 0 };
 
 const theRemote = () => {
   const held: { press: Parameters<typeof BackHandler.addEventListener>[1] | null } = {
@@ -13,9 +13,9 @@ const theRemote = () => {
 
   return {
     held,
-    enable: jest.spyOn(TVEventControl, 'enableTVMenuKey').mockImplementation(() => undefined),
-    disable: jest.spyOn(TVEventControl, 'disableTVMenuKey').mockImplementation(() => undefined),
-    listen: jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_type, handler) => {
+    enable: jest.spyOn(TVEventControl, "enableTVMenuKey").mockImplementation(() => undefined),
+    disable: jest.spyOn(TVEventControl, "disableTVMenuKey").mockImplementation(() => undefined),
+    listen: jest.spyOn(BackHandler, "addEventListener").mockImplementation((_type, handler) => {
       held.press = handler;
 
       return { remove: jest.fn() };
@@ -32,8 +32,8 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-describe('useMenuToClose', () => {
-  it('takes Menu to close it over a part of the bar that leaves Menu to the system', async () => {
+describe("useMenuToClose", () => {
+  it("takes Menu to close it over a part of the bar that leaves Menu to the system", async () => {
     const remote = theRemote();
     const close = jest.fn();
 
@@ -54,7 +54,7 @@ describe('useMenuToClose', () => {
     expect(remote.disable).toHaveBeenCalledTimes(1);
   });
 
-  it('leaves the button held as it closes over a screen that holds it', async () => {
+  it("leaves the button held as it closes over a screen that holds it", async () => {
     const remote = theRemote();
 
     await renderHook(() => {
@@ -69,7 +69,7 @@ describe('useMenuToClose', () => {
     expect(remote.disable).not.toHaveBeenCalled();
   });
 
-  it('keeps the button while it is open, even where the screen beneath lets it go', async () => {
+  it("keeps the button while it is open, even where the screen beneath lets it go", async () => {
     const remote = theRemote();
 
     await renderHook(() => {
@@ -82,7 +82,7 @@ describe('useMenuToClose', () => {
     expect(remote.disable).not.toHaveBeenCalled();
   });
 
-  it('listens once while it is open, however often it is drawn again, and closes the latest way', async () => {
+  it("listens once while it is open, however often it is drawn again, and closes the latest way", async () => {
     const remote = theRemote();
     const first = jest.fn();
     const latest = jest.fn();
@@ -101,13 +101,13 @@ describe('useMenuToClose', () => {
     expect(latest).toHaveBeenCalledTimes(1);
   });
 
-  it('lets the last thing opened hear Menu first, even after the one beneath is drawn again', async () => {
-    jest.spyOn(TVEventControl, 'enableTVMenuKey').mockImplementation(() => undefined);
-    jest.spyOn(TVEventControl, 'disableTVMenuKey').mockImplementation(() => undefined);
+  it("lets the last thing opened hear Menu first, even after the one beneath is drawn again", async () => {
+    jest.spyOn(TVEventControl, "enableTVMenuKey").mockImplementation(() => undefined);
+    jest.spyOn(TVEventControl, "disableTVMenuKey").mockImplementation(() => undefined);
 
     const listening: Parameters<typeof BackHandler.addEventListener>[1][] = [];
 
-    jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_type, handler) => {
+    jest.spyOn(BackHandler, "addEventListener").mockImplementation((_type, handler) => {
       listening.push(handler);
 
       return {

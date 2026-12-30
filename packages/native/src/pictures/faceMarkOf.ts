@@ -1,4 +1,4 @@
-import { ringAround } from '@ValenceNative/pictures/ringAround';
+import { ringAround } from "@ValenceNative/pictures/ringAround";
 
 const MARK_SHARE = 0.36;
 
@@ -11,13 +11,13 @@ const OVERHANG_SHARE = 0.04;
 const GLYPH_SHARE = 0.58;
 
 type FaceMarkPlace = {
-  position: 'absolute';
+  position: "absolute";
   width: number;
   height: number;
   borderRadius: number;
   bottom: number;
-  alignItems: 'center';
-  justifyContent: 'center';
+  alignItems: "center";
+  justifyContent: "center";
 } & ({ left: number } | { right: number });
 
 /**
@@ -36,11 +36,11 @@ type FaceMarkPlace = {
  */
 const faceMarkOf = (
   side: number,
-  corner: 'start' | 'end',
+  corner: "start" | "end",
   largest?: number,
   isRound = false,
 ): { mark: FaceMarkPlace; glyph: number } => {
-  'worklet';
+  "worklet";
 
   const size = Math.min(
     largest ?? LARGEST_MARK,
@@ -50,17 +50,17 @@ const faceMarkOf = (
     ? Math.round(side / 2 - (ringAround(side).disc / 2) * Math.SQRT1_2 - size / 2)
     : -Math.round(side * OVERHANG_SHARE);
   const shape = {
-    position: 'absolute',
+    position: "absolute",
     width: size,
     height: size,
     borderRadius: size / 2,
     bottom: overhang,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   } as const;
 
   return {
-    mark: corner === 'start' ? { ...shape, left: overhang } : { ...shape, right: overhang },
+    mark: corner === "start" ? { ...shape, left: overhang } : { ...shape, right: overhang },
     glyph: Math.round(size * GLYPH_SHARE),
   };
 };

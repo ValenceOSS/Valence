@@ -1,8 +1,8 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const SeerrArrServerSchema = z.object({
   id: z.number().int(),
-  name: z.string().default(''),
+  name: z.string().default(""),
   hostname: z.string(),
   port: z.number().int(),
   apiKey: z.string(),

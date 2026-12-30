@@ -1,11 +1,11 @@
-import { t } from '@ValenceI18n/t';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { ReleaseSearchPanel } from '@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/ReleaseSearchPanel';
-import type { ReleaseSearchDialogProps } from './ReleaseSearchDialog.types';
+import { t } from "@ValenceI18n/t";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { ReleaseSearchPanel } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/ReleaseSearchPanel";
+import type { ReleaseSearchDialogProps } from "./ReleaseSearchDialog.types";
 
 /**
  * Searching the indexers by hand, in a dialog: for something no catalogue knows, to see how one
@@ -27,7 +27,7 @@ const ReleaseSearchDialog = ({
   query,
 }: ReleaseSearchDialogProps) => (
   <Dialog
-    label={title ?? ''}
+    label={title ?? ""}
     open={title !== null}
     onOpenChange={(open) => {
       if (!open) {
@@ -36,8 +36,8 @@ const ReleaseSearchDialog = ({
     }}
     size="stage"
   >
-    <DialogHeader compact close closeLabel={t('common.close')}>
-      <DialogTitle>{title ?? ''}</DialogTitle>
+    <DialogHeader compact close closeLabel={t("common.close")}>
+      <DialogTitle>{title ?? ""}</DialogTitle>
       <DialogSubtitle>{detail}</DialogSubtitle>
     </DialogHeader>
 
@@ -55,6 +55,6 @@ const ReleaseSearchDialog = ({
   </Dialog>
 );
 
-ReleaseSearchDialog.displayName = 'ReleaseSearchDialog';
+ReleaseSearchDialog.displayName = "ReleaseSearchDialog";
 
 export { ReleaseSearchDialog };

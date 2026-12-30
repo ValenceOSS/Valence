@@ -1,6 +1,6 @@
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { t } from '@ValenceI18n/t';
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { t } from "@ValenceI18n/t";
 
 /**
  * An episode's place in its programme, as the television's apps write it: "S1: E3".
@@ -9,9 +9,9 @@ import { t } from '@ValenceI18n/t';
  * @returns Its season and number.
  */
 const placeOfEpisode = (
-  episode: Pick<MediaSummary, 'seasonNumber' | 'episodeNumber' | 'episodeNumberEnd'>,
+  episode: Pick<MediaSummary, "seasonNumber" | "episodeNumber" | "episodeNumberEnd">,
 ): string =>
-  t('tv.placeOfEpisode.sValueEValue2', {
+  t("tv.placeOfEpisode.sValueEValue2", {
     value: (episode.seasonNumber ?? 1).toString(),
     value2: describeEpisodeNumbers(episode.episodeNumber ?? 1, episode.episodeNumberEnd),
   });

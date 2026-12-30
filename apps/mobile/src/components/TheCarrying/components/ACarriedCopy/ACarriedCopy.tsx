@@ -1,5 +1,5 @@
-import { memo, useLayoutEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { memo, useLayoutEffect } from "react";
+import { StyleSheet, View } from "react-native";
 import Animated, {
   useAnimatedReaction,
   useAnimatedStyle,
@@ -8,15 +8,15 @@ import Animated, {
   useSharedValue,
   withSpring,
   withTiming,
-} from 'react-native-reanimated';
-import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
-import { THE_CARRIED } from '@ValenceMobile/carrying/THE_CARRIED';
-import { howItIsCarried } from '@ValenceMobile/carrying/howItIsCarried';
-import { whereIs } from '@ValenceMobile/carrying/whereIs';
-import { CARRIED_SCALE } from '@ValenceMobile/carrying/CARRIED_SCALE';
-import { SWEEPING } from '@ValenceMobile/carrying/SWEEPING';
-import type { ARectOnScreen } from '@ValenceMobile/carrying/makeTheCarried.types';
-import type { ACarriedCopyProps } from './ACarriedCopy.types';
+} from "react-native-reanimated";
+import { scheduleOnRN, scheduleOnUI } from "react-native-worklets";
+import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
+import { howItIsCarried } from "@ValenceMobile/carrying/howItIsCarried";
+import { whereIs } from "@ValenceMobile/carrying/whereIs";
+import { CARRIED_SCALE } from "@ValenceMobile/carrying/CARRIED_SCALE";
+import { SWEEPING } from "@ValenceMobile/carrying/SWEEPING";
+import type { ARectOnScreen } from "@ValenceMobile/carrying/makeTheCarried.types";
+import type { ACarriedCopyProps } from "./ACarriedCopy.types";
 
 const LIFTS_BY = 18;
 
@@ -39,7 +39,7 @@ const MOVES_BY = 0.5;
 const NOWHERE = -1;
 
 const styles = StyleSheet.create({
-  copy: { position: 'absolute' },
+  copy: { position: "absolute" },
   parked: { left: PARKED, opacity: 0, top: 0 },
   whole: { flex: 1 },
 });
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
  * @returns Whether they are the same.
  */
 const isAbout = (one: ARectOnScreen, other: ARectOnScreen | null): boolean => {
-  'worklet';
+  "worklet";
 
   return (
     other !== null &&
@@ -71,7 +71,7 @@ const isAbout = (one: ARectOnScreen, other: ARectOnScreen | null): boolean => {
  * @returns Where it waits.
  */
 const liftedFrom = (at: ARectOnScreen): ARectOnScreen => {
-  'worklet';
+  "worklet";
 
   return {
     x: at.x - (at.width * (LIFTS_TO - 1)) / 2,
@@ -124,7 +124,7 @@ const OneCarriedCopy = ({
   const high = useSharedValue(1);
   const aim = useSharedValue<{ at: ARectOnScreen; place: number } | null>(null);
   const lastAt = useSharedValue<ARectOnScreen | null>(null);
-  const told = useSharedValue('');
+  const told = useSharedValue("");
   const fade = useSharedValue(1);
   const adding = useSharedValue(0);
   const id = flight?.id ?? NOWHERE;
@@ -192,7 +192,7 @@ const OneCarriedCopy = ({
     const seen = to === null ? null : whereIs(to, layer);
 
     scheduleOnUI(() => {
-      'worklet';
+      "worklet";
 
       if (flying.get() !== id) {
         base.set(from);
@@ -201,7 +201,7 @@ const OneCarriedCopy = ({
         wide.set(from.width);
         high.set(from.height);
         lastAt.set(null);
-        told.set('');
+        told.set("");
         fade.set(1);
         adding.set(0);
         flying.set(id);
@@ -229,7 +229,7 @@ const OneCarriedCopy = ({
 
       const lifting = setTimeout(() => {
         scheduleOnUI(() => {
-          'worklet';
+          "worklet";
 
           if (flying.get() === id) {
             aim.set({
@@ -296,11 +296,11 @@ const OneCarriedCopy = ({
     };
 
     scheduleOnUI(() => {
-      'worklet';
+      "worklet";
 
       fade.set(
         withTiming(0, { duration: how.fadesOver }, (isFinished?: boolean) => {
-          'worklet';
+          "worklet";
 
           if (isFinished === true) {
             scheduleOnRN(gone, id);
@@ -316,7 +316,7 @@ const OneCarriedCopy = ({
     }
 
     scheduleOnUI(() => {
-      'worklet';
+      "worklet";
 
       flying.set(NOWHERE);
     });
@@ -372,6 +372,6 @@ const OneCarriedCopy = ({
 
 const ACarriedCopy = memo(OneCarriedCopy);
 
-ACarriedCopy.displayName = 'ACarriedCopy';
+ACarriedCopy.displayName = "ACarriedCopy";
 
 export { ACarriedCopy };

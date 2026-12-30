@@ -38,7 +38,7 @@ const deliveredBitrateKbps = ({
   mediaSecondsFetched,
 }: DeliveredBitrateKbpsOptions): number | null => {
   if (
-    typeof declaredBandwidth === 'number' &&
+    typeof declaredBandwidth === "number" &&
     Number.isFinite(declaredBandwidth) &&
     declaredBandwidth > 0
   ) {
@@ -46,8 +46,8 @@ const deliveredBitrateKbps = ({
   }
 
   if (
-    typeof bytesFetched !== 'number' ||
-    typeof mediaSecondsFetched !== 'number' ||
+    typeof bytesFetched !== "number" ||
+    typeof mediaSecondsFetched !== "number" ||
     !Number.isFinite(bytesFetched) ||
     !Number.isFinite(mediaSecondsFetched) ||
     bytesFetched <= 0 ||

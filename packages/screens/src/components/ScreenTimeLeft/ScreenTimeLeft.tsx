@@ -1,6 +1,6 @@
-import { useScreenTimeNote } from '@ValenceClient/screenTime/useScreenTimeNote';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { ScreenTimeLeftProps } from './ScreenTimeLeft.types';
+import { useScreenTimeNote } from "@ValenceClient/screenTime/useScreenTimeNote";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { ScreenTimeLeftProps } from "./ScreenTimeLeft.types";
 
 /**
  * A quiet note of how much screen time the profile watching has left today while it runs down, or
@@ -12,12 +12,12 @@ const ScreenTimeLeft = ({ className }: ScreenTimeLeftProps) => {
   const said = useScreenTimeNote();
 
   return said === null ? null : (
-    <p data-slot="screen-time-left" className={cn('text-sm tabular-nums', className)}>
+    <p data-slot="screen-time-left" className={cn("text-sm tabular-nums", className)}>
       {said}
     </p>
   );
 };
 
-ScreenTimeLeft.displayName = 'ScreenTimeLeft';
+ScreenTimeLeft.displayName = "ScreenTimeLeft";
 
 export { ScreenTimeLeft };

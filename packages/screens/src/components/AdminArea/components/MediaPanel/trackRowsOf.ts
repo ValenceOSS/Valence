@@ -1,7 +1,7 @@
-import type { MusicAlbum, MusicTrack } from '@ValenceContracts/schemas/Music';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { t } from '@ValenceI18n/t';
-import type { ShelfItem } from './ShelfItem.types';
+import type { MusicAlbum, MusicTrack } from "@ValenceContracts/schemas/Music";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { t } from "@ValenceI18n/t";
+import type { ShelfItem } from "./ShelfItem.types";
 
 /**
  * An album's tracks as the rows it opens to on the media shelf, as a series opens to its episodes:
@@ -24,7 +24,7 @@ const trackRowsOf = (album: MusicAlbum, tracks: readonly MusicTrack[] | null): S
   };
 
   if (tracks === null) {
-    return [{ ...blank, id: `${album.id}:reading`, name: t('common.loading'), detail: '' }];
+    return [{ ...blank, id: `${album.id}:reading`, name: t("common.loading"), detail: "" }];
   }
 
   const discs = new Set(tracks.map((track) => track.discNumber ?? 1));
@@ -33,13 +33,13 @@ const trackRowsOf = (album: MusicAlbum, tracks: readonly MusicTrack[] | null): S
     ...blank,
     id: track.id,
     name: track.title,
-    detail: [formatDuration(track.durationSeconds), track.codec.toUpperCase()].join(' · '),
+    detail: [formatDuration(track.durationSeconds), track.codec.toUpperCase()].join(" · "),
     ...(track.trackNumber === null
       ? {}
       : {
           number:
             discs.size > 1
-              ? `${(track.discNumber ?? 1).toString()}-${track.trackNumber.toString().padStart(2, '0')}`
+              ? `${(track.discNumber ?? 1).toString()}-${track.trackNumber.toString().padStart(2, "0")}`
               : track.trackNumber.toString(),
         }),
   }));

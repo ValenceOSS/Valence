@@ -1,7 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
+import { useQuery } from "@tanstack/react-query";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 
-type SignInStanding = 'reading' | 'hasPasskey' | 'needsAWayIn' | 'mayAddAPasskey';
+type SignInStanding = "reading" | "hasPasskey" | "needsAWayIn" | "mayAddAPasskey";
 
 /**
  * How the account signed in gets back in: still being asked, it has a passkey already, it has neither a password nor a
@@ -16,14 +16,14 @@ const useSignInStanding = (): SignInStanding => {
   const passkeys = useQuery(sessionQueries.passkeys());
 
   if (password.isPending || passkeys.isPending) {
-    return 'reading';
+    return "reading";
   }
 
   if ((passkeys.data?.length ?? 0) > 0) {
-    return 'hasPasskey';
+    return "hasPasskey";
   }
 
-  return password.data === false ? 'needsAWayIn' : 'mayAddAPasskey';
+  return password.data === false ? "needsAWayIn" : "mayAddAPasskey";
 };
 
 export type { SignInStanding };

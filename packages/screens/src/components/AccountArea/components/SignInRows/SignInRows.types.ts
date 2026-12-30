@@ -1,4 +1,4 @@
-import type { SessionUser } from '@ValenceContracts/schemas/Session';
+import type { SessionUser } from "@ValenceContracts/schemas/Session";
 
 type SignInRowsProps = {
   user: SessionUser;

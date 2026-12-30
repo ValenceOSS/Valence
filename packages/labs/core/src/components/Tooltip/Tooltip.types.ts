@@ -1,7 +1,7 @@
-import type { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
-import type { ReactElement, ReactNode, RefObject } from 'react';
+import type { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
+import type { ReactElement, ReactNode, RefObject } from "react";
 
-type TooltipSide = 'top' | 'bottom' | 'inline-start' | 'inline-end';
+type TooltipSide = "top" | "bottom" | "inline-start" | "inline-end";
 
 type TooltipWords = {
   label: string;
@@ -34,7 +34,7 @@ type TooltipAtProps = {
   label?: string | undefined;
   detail?: string | undefined;
   children?: ReactNode | undefined;
-  look?: 'tooltip' | 'panel' | undefined;
+  look?: "tooltip" | "panel" | undefined;
   side?: TooltipSide | undefined;
   offset?: number | undefined;
 };

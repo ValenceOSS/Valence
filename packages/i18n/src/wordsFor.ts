@@ -1,4 +1,4 @@
-import type { MessageValues } from './MessageSchema';
+import type { MessageValues } from "./MessageSchema";
 
 /**
  * Turns a message's values into the words that fill its gaps, writing each message inside it by
@@ -15,7 +15,7 @@ const wordsFor = (
   Object.fromEntries(
     Object.entries(values).map(([name, value]) => [
       name,
-      typeof value === 'object' ? translateInner(value) : value,
+      typeof value === "object" ? translateInner(value) : value,
     ]),
   );
 

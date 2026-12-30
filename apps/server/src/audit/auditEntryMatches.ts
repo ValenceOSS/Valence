@@ -1,4 +1,4 @@
-import type { AuditEntry, AuditQuery } from '@ValenceContracts/schemas/Audit';
+import type { AuditEntry, AuditQuery } from "@ValenceContracts/schemas/Audit";
 
 /**
  * Whether an entry belongs on a page of the log narrowed the way the query asks: its kind of
@@ -10,7 +10,7 @@ import type { AuditEntry, AuditQuery } from '@ValenceContracts/schemas/Audit';
  */
 const auditEntryMatches = (entry: AuditEntry, query: AuditQuery): boolean => {
   const atMs = Date.parse(entry.at);
-  const words = (query.search ?? '').toLowerCase();
+  const words = (query.search ?? "").toLowerCase();
 
   return (
     (query.action === undefined || entry.action === query.action) &&
@@ -18,7 +18,7 @@ const auditEntryMatches = (entry: AuditEntry, query: AuditQuery): boolean => {
     (query.actorId === undefined || entry.actorId === query.actorId) &&
     (query.sinceMs === undefined || atMs >= query.sinceMs) &&
     (query.untilMs === undefined || atMs <= query.untilMs) &&
-    (words === '' ||
+    (words === "" ||
       [entry.actorName, entry.target, entry.address].some(
         (said) => said?.toLowerCase().includes(words) === true,
       ))

@@ -1,5 +1,5 @@
-import { RETIRED_PERMISSIONS } from '@ValenceContracts/schemas/Permission';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
+import { RETIRED_PERMISSIONS } from "@ValenceContracts/schemas/Permission";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
 
 /**
  * Every name a permission may be stored under: its own, and those of the permissions since folded

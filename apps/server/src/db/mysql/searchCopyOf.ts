@@ -1,9 +1,9 @@
-import { sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { SEARCH_PUNCTUATION } from '@ValenceCore/functions/SEARCH_PUNCTUATION';
-import { searchCopyWith } from '@ValenceServer/db/searchCopyWith';
+import { sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { SEARCH_PUNCTUATION } from "@ValenceCore/functions/SEARCH_PUNCTUATION";
+import { searchCopyWith } from "@ValenceServer/db/searchCopyWith";
 
-const ACCENTS = SEARCH_PUNCTUATION.accents.replaceAll(/\\u([0-9a-f]{4})/g, '\\x{$1}');
+const ACCENTS = SEARCH_PUNCTUATION.accents.replaceAll(/\\u([0-9a-f]{4})/g, "\\x{$1}");
 
 /**
  * Has some text compared by the collation the copies are kept in, whatever the database's own.
@@ -20,7 +20,7 @@ const readPastAccents = (text: SQL): SQL => sql`(${text} collate utf8mb4_unicode
  * @returns The literal.
  */
 const written = (text: string): SQL =>
-  sql.raw(`'${text.replaceAll('\\', '\\\\').replaceAll("'", "''")}'`);
+  sql.raw(`'${text.replaceAll("\\", "\\\\").replaceAll("'", "''")}'`);
 
 /**
  * Replaces everything a regular expression matches.
@@ -45,7 +45,7 @@ const searchCopyOf = (...texts: SQL[]): SQL =>
   searchCopyWith(texts.map(readPastAccents), {
     joined: (parts) => sql`concat(${sql.join([...parts], sql`, `)})`,
     replaced,
-    withoutAccents: (text) => replaced(text, ACCENTS, ''),
+    withoutAccents: (text) => replaced(text, ACCENTS, ""),
   });
 
 export { searchCopyOf };

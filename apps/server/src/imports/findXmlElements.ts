@@ -1,4 +1,4 @@
-import type { XmlElement } from './readXmlElements';
+import type { XmlElement } from "./readXmlElements";
 
 /**
  * Every element of a name anywhere in a tree, outermost first.

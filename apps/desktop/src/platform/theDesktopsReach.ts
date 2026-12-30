@@ -1,4 +1,4 @@
-import type { Reachability } from '@ValenceClient/platform/Platform.types';
+import type { Reachability } from "@ValenceClient/platform/Platform.types";
 
 /**
  * Whether Valence is answering, according to the process that does the asking.

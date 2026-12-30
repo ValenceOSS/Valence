@@ -1,5 +1,5 @@
-import type { PgDatabase, PgQueryResultHKT } from 'drizzle-orm/pg-core';
-import type { dailyInstalls, installs } from './Schema';
+import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
+import type { dailyInstalls, installs } from "./Schema";
 
 type MetricsSchema = {
   installs: typeof installs;

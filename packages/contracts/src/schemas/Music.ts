@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { t } from '@ValenceI18n/t';
+import { z } from "zod";
+import { t } from "@ValenceI18n/t";
 
-const AUDIO_QUALITIES = ['lossless', 'high', 'normal', 'low'] as const;
+const AUDIO_QUALITIES = ["lossless", "high", "normal", "low"] as const;
 
 const AudioQualitySchema = z.enum(AUDIO_QUALITIES);
 
@@ -10,22 +10,22 @@ const MusicGenreListSchema = z.object({ genres: z.array(z.string()) });
 type AudioQuality = z.infer<typeof AudioQualitySchema>;
 
 const AUDIO_QUALITY_KBPS = { high: 320, normal: 160, low: 96 } as const satisfies Record<
-  Exclude<AudioQuality, 'lossless'>,
+  Exclude<AudioQuality, "lossless">,
   number
 >;
 
 const AUDIO_QUALITY_LABELS: Record<AudioQuality, string> = {
-  lossless: t('common.lossless'),
-  high: t('common.high'),
-  normal: t('common.normal'),
-  low: t('contracts.schemas.music.dataSaver'),
+  lossless: t("common.lossless"),
+  high: t("common.high"),
+  normal: t("common.normal"),
+  low: t("contracts.schemas.music.dataSaver"),
 };
 
 const AUDIO_QUALITY_DETAILS: Record<AudioQuality, string> = {
-  lossless: t('contracts.schemas.music.theFileAsItIsOn'),
-  high: '320 kbps',
-  normal: '160 kbps',
-  low: '96 kbps',
+  lossless: t("contracts.schemas.music.theFileAsItIsOn"),
+  high: "320 kbps",
+  normal: "160 kbps",
+  low: "96 kbps",
 };
 
 const MusicArtistRefSchema = z.object({

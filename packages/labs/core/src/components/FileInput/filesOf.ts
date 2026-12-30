@@ -1,4 +1,4 @@
-import type { Dropped, DroppedEntry, DroppedReader } from './FileInput.types';
+import type { Dropped, DroppedEntry, DroppedReader } from "./FileInput.types";
 
 /**
  * Reads one batch from a folder reader, giving an empty batch if it fails.
@@ -32,10 +32,10 @@ const readAll = async (reader: DroppedReader): Promise<DroppedEntry[]> => {
  * @returns The same file, now carrying its path.
  */
 const withPath = (file: File, path: string | undefined): File => {
-  const relative = (path ?? '').replace(/^\//, '');
+  const relative = (path ?? "").replace(/^\//, "");
 
-  if (relative.includes('/')) {
-    Object.defineProperty(file, 'webkitRelativePath', { value: relative, configurable: true });
+  if (relative.includes("/")) {
+    Object.defineProperty(file, "webkitRelativePath", { value: relative, configurable: true });
   }
 
   return file;

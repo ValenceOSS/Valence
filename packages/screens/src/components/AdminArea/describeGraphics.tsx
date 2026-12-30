@@ -1,7 +1,7 @@
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import type { Monitor } from '@ValenceClient/admin/fetchAdmin';
-import type { Stat } from '@ValenceScreens/components/AdminArea/components/StatStrip/StatStrip.types';
-import { t } from '@ValenceI18n/t';
+import { FormattedNumber } from "@ValenceUI/FormattedNumber";
+import type { Monitor } from "@ValenceClient/admin/fetchAdmin";
+import type { Stat } from "@ValenceScreens/components/AdminArea/components/StatStrip/StatStrip.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Decides what the graphics tile says, and is careful about what it refuses to say. Cards report
@@ -15,46 +15,46 @@ import { t } from '@ValenceI18n/t';
  * @returns The figure, how full the bar should be, and what the figure actually measures.
  */
 const describeGraphics = (
-  graphics: Monitor['resources']['graphics'],
+  graphics: Monitor["resources"]["graphics"],
   notes: readonly string[] = [],
-): Omit<Stat, 'label' | 'detail'> & { detail: string } => {
+): Omit<Stat, "label" | "detail"> & { detail: string } => {
   if (graphics === null) {
     return {
-      value: '—',
+      value: "—",
       detail:
         notes.length === 0
-          ? t('screens.adminArea.describeGraphics.noCardValenceCanRead')
-          : t('screens.adminArea.describeGraphics.noReadingHoverForWhy'),
+          ? t("screens.adminArea.describeGraphics.noCardValenceCanRead")
+          : t("screens.adminArea.describeGraphics.noReadingHoverForWhy"),
     };
   }
 
   if (graphics.encoderPercent !== null) {
     return {
       value: <FormattedNumber value={Math.round(graphics.encoderPercent)} />,
-      unit: '%',
+      unit: "%",
       fraction: graphics.encoderPercent / 100,
       detail:
-        graphics.measured === 'valenceOnly'
-          ? t('screens.adminArea.describeGraphics.videoEngineOursOnly')
-          : t('screens.adminArea.describeGraphics.encoderNotWholeCard'),
+        graphics.measured === "valenceOnly"
+          ? t("screens.adminArea.describeGraphics.videoEngineOursOnly")
+          : t("screens.adminArea.describeGraphics.encoderNotWholeCard"),
     };
   }
 
   if (graphics.devicePercent !== null) {
     return {
       value: <FormattedNumber value={Math.round(graphics.devicePercent)} />,
-      unit: '%',
+      unit: "%",
       fraction: graphics.devicePercent / 100,
-      detail: t('screens.adminArea.describeGraphics.wholeCardNotEncoder'),
+      detail: t("screens.adminArea.describeGraphics.wholeCardNotEncoder"),
     };
   }
 
   return {
-    value: '—',
+    value: "—",
     detail:
       notes.length === 0
-        ? t('screens.adminArea.describeGraphics.nothingReadable')
-        : t('screens.adminArea.describeGraphics.noReadingHoverForWhy'),
+        ? t("screens.adminArea.describeGraphics.nothingReadable")
+        : t("screens.adminArea.describeGraphics.noReadingHoverForWhy"),
   };
 };
 

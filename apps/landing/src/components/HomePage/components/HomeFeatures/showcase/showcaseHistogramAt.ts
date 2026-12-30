@@ -1,4 +1,4 @@
-import type { LogHistogram } from '@ValenceContracts/schemas/Log';
+import type { LogHistogram } from "@ValenceContracts/schemas/Log";
 
 const HOUR = 3_600_000;
 

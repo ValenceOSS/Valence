@@ -1,7 +1,7 @@
-import { cn } from '@ValenceUI/cn';
-import { NAVIGATION } from '@ValenceDocs/content/NAVIGATION';
-import { DocsNav } from '@ValenceDocs/components/DocsNav/DocsNav';
-import type { DocsPageFrameProps } from './DocsPageFrame.types';
+import { cn } from "@ValenceUI/cn";
+import { NAVIGATION } from "@ValenceDocs/content/NAVIGATION";
+import { DocsNav } from "@ValenceDocs/components/DocsNav/DocsNav";
+import type { DocsPageFrameProps } from "./DocsPageFrame.types";
 
 /**
  * What a page of the documentation sits on: one centred grid below the bar with the page edges the home page uses, and on a wide screen the list of every page in a column of its own beside it, its top level with the page's and staying in view as the page scrolls.
@@ -13,8 +13,8 @@ const DocsPageFrame = ({ isWide = false, children }: DocsPageFrameProps) => (
   <div className="pt-[clamp(6.5rem,8vw,7.5rem)]">
     <div
       className={cn(
-        'mx-auto grid w-full gap-12 px-6 pb-16 sm:px-8',
-        isWide ? '' : 'max-w-7xl lg:grid-cols-[15rem_minmax(0,1fr)]',
+        "mx-auto grid w-full gap-12 px-6 pb-16 sm:px-8",
+        isWide ? "" : "max-w-7xl lg:grid-cols-[15rem_minmax(0,1fr)]",
       )}
     >
       {isWide ? null : (
@@ -28,6 +28,6 @@ const DocsPageFrame = ({ isWide = false, children }: DocsPageFrameProps) => (
   </div>
 );
 
-DocsPageFrame.displayName = 'DocsPageFrame';
+DocsPageFrame.displayName = "DocsPageFrame";
 
 export { DocsPageFrame };

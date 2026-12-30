@@ -1,7 +1,7 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createMpeg2FrameSource } from '@ValenceScreens/playback/engine/mpeg2/createMpeg2FrameSource';
-import { splitPictures } from '@ValenceScreens/playback/engine/mpeg2/splitPictures';
-import { EncodedPacket } from 'mediabunny';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createMpeg2FrameSource } from "@ValenceScreens/playback/engine/mpeg2/createMpeg2FrameSource";
+import { splitPictures } from "@ValenceScreens/playback/engine/mpeg2/splitPictures";
+import { EncodedPacket } from "mediabunny";
 
 /**
  * A packet of one picture, of a coding type, at a time.
@@ -27,7 +27,7 @@ const aPicture = (type: number, timestamp: number, withHeader = false): EncodedP
       0x01,
       0xaa,
     ]),
-    type === 1 ? 'key' : 'delta',
+    type === 1 ? "key" : "delta",
     timestamp,
     0.04,
   );
@@ -58,10 +58,10 @@ afterEach(() => {
   decoded.length = 0;
 });
 
-describe('createMpeg2FrameSource', () => {
-  it('decodes a group at a time, keeps its own frames in display order, and leans on the group before', async () => {
+describe("createMpeg2FrameSource", () => {
+  it("decodes a group at a time, keeps its own frames in display order, and leans on the group before", async () => {
     vi.stubGlobal(
-      'VideoFrame',
+      "VideoFrame",
       class {
         timestamp: number;
         duration: number;
@@ -83,7 +83,7 @@ describe('createMpeg2FrameSource', () => {
         },
       },
       decoder,
-      { matrix: 'smpte170m' },
+      { matrix: "smpte170m" },
     );
     const times: number[] = [];
 
@@ -97,11 +97,11 @@ describe('createMpeg2FrameSource', () => {
     ).toHaveLength(4);
   });
 
-  it('closes the frames it decoded but never handed over when a seek stops it', async () => {
+  it("closes the frames it decoded but never handed over when a seek stops it", async () => {
     const closed = vi.fn();
 
     vi.stubGlobal(
-      'VideoFrame',
+      "VideoFrame",
       class {
         timestamp: number;
         duration: number;
@@ -123,7 +123,7 @@ describe('createMpeg2FrameSource', () => {
         },
       },
       decoder,
-      { matrix: 'smpte170m' },
+      { matrix: "smpte170m" },
     );
 
     for await (const frame of source.samples(0)) {

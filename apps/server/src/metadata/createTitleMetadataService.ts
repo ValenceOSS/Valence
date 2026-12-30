@@ -1,23 +1,23 @@
-import { isSameTitleValue } from '@ValenceCore/functions/isSameTitleValue';
-import { and, eq, inArray, isNull, isNotNull, or } from 'drizzle-orm';
-import { mediaItem, series } from '#dialect/Schema';
-import { certificationAgeOf } from '@ValenceServer/library/certificationAgeOf';
-import { readStoredCertifications } from '@ValenceServer/library/readStoredCertifications';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import { isSameTitleValue } from "@ValenceCore/functions/isSameTitleValue";
+import { and, eq, inArray, isNull, isNotNull, or } from "drizzle-orm";
+import { mediaItem, series } from "#dialect/Schema";
+import { certificationAgeOf } from "@ValenceServer/library/certificationAgeOf";
+import { readStoredCertifications } from "@ValenceServer/library/readStoredCertifications";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import {
   CastEntrySchema,
   FIELDS_OF_KIND,
   TITLE_FIELD_SCHEMAS,
   TitleFieldSchema,
-} from '@ValenceContracts/schemas/TitleEdit';
-import { columnOfField } from './columnOfField';
-import { addedAtOfDay } from './addedAtOfDay';
-import { subjectKeysOf } from './subjectKeysOf';
-import { valuesOfCandidate } from './valuesOfCandidate';
-import { retryingDeadlocks } from './retryingDeadlocks';
-import { z } from 'zod';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { CatalogueDescription, SeriesShape } from '@ValenceServer/library/MetadataProvider';
+} from "@ValenceContracts/schemas/TitleEdit";
+import { columnOfField } from "./columnOfField";
+import { addedAtOfDay } from "./addedAtOfDay";
+import { subjectKeysOf } from "./subjectKeysOf";
+import { valuesOfCandidate } from "./valuesOfCandidate";
+import { retryingDeadlocks } from "./retryingDeadlocks";
+import { z } from "zod";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { CatalogueDescription, SeriesShape } from "@ValenceServer/library/MetadataProvider";
 import type {
   MatchPreview,
   TitleEditRequest,
@@ -27,15 +27,15 @@ import type {
   TitleMetadata,
   TitleSubjectKind,
   TitleValue,
-} from '@ValenceContracts/schemas/TitleEdit';
-import type { Actor, FieldChange, Subject, TitleEditStore } from './createTitleEditStore';
-import type { EditableColumns, EditScope } from './EditableColumns';
+} from "@ValenceContracts/schemas/TitleEdit";
+import type { Actor, FieldChange, Subject, TitleEditStore } from "./createTitleEditStore";
+import type { EditableColumns, EditScope } from "./EditableColumns";
 
-type TitleScope = 'title' | 'season' | 'episode';
+type TitleScope = "title" | "season" | "episode";
 
-type Refusal = 'missing' | 'notThisKind' | 'invalid' | 'changedSince' | 'notInCatalogue';
+type Refusal = "missing" | "notThisKind" | "invalid" | "changedSince" | "notInCatalogue";
 
-type MatchCandidate = { externalId: string; kind: 'tv' | 'movie' };
+type MatchCandidate = { externalId: string; kind: "tv" | "movie" };
 
 type MetadataServiceOptions = {
   db: AnyValenceDatabase;
@@ -44,9 +44,9 @@ type MetadataServiceOptions = {
   seriesShape: (externalId: string, mediaId: string) => Promise<SeriesShape | null>;
   describeCandidate?: (
     externalId: string,
-    kind: 'tv' | 'movie',
+    kind: "tv" | "movie",
   ) => Promise<CatalogueDescription | null>;
-  forgetCatalogue?: (externalId: string, kind: 'tv' | 'movie') => void;
+  forgetCatalogue?: (externalId: string, kind: "tv" | "movie") => void;
   onChanged?: (mediaIds: string[]) => void;
 };
 
@@ -56,7 +56,7 @@ const NumberSchema = z.number().nullable().catch(null);
 
 const CastSchema = z.array(CastEntrySchema).nullable().catch(null);
 
-const SHOW_FROM_SHAPE: readonly TitleField[] = ['overview', 'status', 'releaseDate'];
+const SHOW_FROM_SHAPE: readonly TitleField[] = ["overview", "status", "releaseDate"];
 
 const ROW = {
   id: mediaItem.id,
@@ -195,29 +195,29 @@ const createTitleMetadataService = ({
       extraKind: file.extraKind,
     });
 
-    if (keys.kind === 'film') {
-      return scope === 'title'
-        ? { libraryId: file.libraryId, key: keys.film, kind: 'film', scope: 'film' }
+    if (keys.kind === "film") {
+      return scope === "title"
+        ? { libraryId: file.libraryId, key: keys.film, kind: "film", scope: "film" }
         : null;
     }
 
-    if (keys.kind === 'none') {
+    if (keys.kind === "none") {
       return null;
     }
 
-    if (scope === 'title') {
-      return { libraryId: file.libraryId, key: keys.show, kind: 'show', scope: 'show' };
+    if (scope === "title") {
+      return { libraryId: file.libraryId, key: keys.show, kind: "show", scope: "show" };
     }
 
-    if (scope === 'season') {
+    if (scope === "season") {
       return keys.season === null
         ? null
-        : { libraryId: file.libraryId, key: keys.season, kind: 'season', scope: 'show' };
+        : { libraryId: file.libraryId, key: keys.season, kind: "season", scope: "show" };
     }
 
     return keys.episode === null
       ? null
-      : { libraryId: file.libraryId, key: keys.episode, kind: 'episode', scope: 'episode' };
+      : { libraryId: file.libraryId, key: keys.episode, kind: "episode", scope: "episode" };
   };
 
   /**
@@ -229,7 +229,7 @@ const createTitleMetadataService = ({
    */
   const filesOfSubject = async (file: File, kind: TitleSubjectKind): Promise<string[]> => {
     const where =
-      kind === 'film'
+      kind === "film"
         ? file.externalId === null
           ? or(eq(mediaItem.id, file.id), eq(mediaItem.parentId, file.id))
           : and(
@@ -237,7 +237,7 @@ const createTitleMetadataService = ({
               isNull(mediaItem.seriesTitle),
               isNull(mediaItem.extraKind),
             )
-        : kind === 'show'
+        : kind === "show"
           ? file.seriesId === null
             ? eq(mediaItem.id, file.id)
             : and(eq(mediaItem.seriesId, file.seriesId), isNotNull(mediaItem.seriesTitle))
@@ -315,22 +315,22 @@ const createTitleMetadataService = ({
     const kept = await edits.editsFor(subject.libraryId, [subject.key]);
     const columns = columnsOf(file);
     const live =
-      subject.kind === 'season'
+      subject.kind === "season"
         ? await shapeValues(file, file.seasonNumber)
-        : subject.kind === 'show'
+        : subject.kind === "show"
           ? await shapeValues(file, null)
           : {};
-    const isMatched = file.externalId !== null && file.externalId !== '';
+    const isMatched = file.externalId !== null && file.externalId !== "";
     const fields: Partial<Record<TitleField, TitleFieldState>> = {};
 
     for (const field of FIELDS_OF_KIND[subject.kind]) {
       const edit = kept.find((one) => one.field === field);
-      const column = subject.kind === 'season' ? undefined : columnOfField(subject.scope, field);
-      const fromLive = subject.kind === 'season' || SHOW_FROM_SHAPE.includes(field);
+      const column = subject.kind === "season" ? undefined : columnOfField(subject.scope, field);
+      const fromLive = subject.kind === "season" || SHOW_FROM_SHAPE.includes(field);
       const standing =
-        field === 'note'
+        field === "note"
           ? null
-          : fromLive && subject.kind !== 'film' && subject.kind !== 'episode'
+          : fromLive && subject.kind !== "film" && subject.kind !== "episode"
             ? (live[field] ?? null)
             : column === undefined
               ? null
@@ -342,11 +342,11 @@ const createTitleMetadataService = ({
         source:
           edit === undefined
             ? isMatched
-              ? 'catalogue'
-              : 'file'
+              ? "catalogue"
+              : "file"
             : isSameTitleValue(edit.value, edit.catalogue)
-              ? 'locked'
-              : 'edited',
+              ? "locked"
+              : "edited",
         catalogue,
         catalogueChangedAt: edit?.catalogueChangedAt?.toISOString() ?? null,
         setAt: edit?.setAt.toISOString() ?? null,
@@ -381,7 +381,7 @@ const createTitleMetadataService = ({
     values: Partial<Record<TitleField, TitleValue>>,
     catalogue: Partial<Record<TitleField, TitleValue>>,
   ): Promise<void> => {
-    if (subject.kind === 'season') {
+    if (subject.kind === "season") {
       return;
     }
 
@@ -396,11 +396,11 @@ const createTitleMetadataService = ({
         continue;
       }
 
-      if (column === 'certifications') {
+      if (column === "certifications") {
         const under = catalogue.certifications;
         const merged = {
-          ...(under !== null && typeof under === 'object' && !Array.isArray(under) ? under : {}),
-          ...(value !== null && typeof value === 'object' && !Array.isArray(value) ? value : {}),
+          ...(under !== null && typeof under === "object" && !Array.isArray(under) ? under : {}),
+          ...(value !== null && typeof value === "object" && !Array.isArray(value) ? value : {}),
         };
 
         set.certifications = merged;
@@ -408,13 +408,13 @@ const createTitleMetadataService = ({
         continue;
       }
 
-      if (column === 'anilistId' || column === 'malId') {
-        ofSeries[column] = typeof value === 'string' ? Number(value) : null;
+      if (column === "anilistId" || column === "malId") {
+        ofSeries[column] = typeof value === "string" ? Number(value) : null;
         continue;
       }
 
-      if (column === 'addedAt') {
-        if (typeof value === 'string' && value !== file.addedAt.toISOString().slice(0, 10)) {
+      if (column === "addedAt") {
+        if (typeof value === "string" && value !== file.addedAt.toISOString().slice(0, 10)) {
           set.addedAt = addedAtOfDay(value);
         }
 
@@ -423,7 +423,7 @@ const createTitleMetadataService = ({
 
       set[column] = value;
 
-      if (column === 'releaseDate' && subject.kind === 'film' && typeof value === 'string') {
+      if (column === "releaseDate" && subject.kind === "film" && typeof value === "string") {
         set.year = Number.parseInt(value.slice(0, 4), 10);
       }
     }
@@ -449,7 +449,7 @@ const createTitleMetadataService = ({
         .where(inArray(mediaItem.id, ids)),
     );
 
-    if (subject.kind === 'show' && file.seriesId !== null && typeof values.title === 'string') {
+    if (subject.kind === "show" && file.seriesId !== null && typeof values.title === "string") {
       await db.update(series).set({ title: values.title }).where(eq(series.id, file.seriesId));
     }
 
@@ -468,10 +468,10 @@ const createTitleMetadataService = ({
     const subject = file === null ? null : subjectOf(file, scope);
 
     if (file === null) {
-      return 'missing';
+      return "missing";
     }
 
-    return subject === null ? 'notThisKind' : describe(file, subject);
+    return subject === null ? "notThisKind" : describe(file, subject);
   };
 
   /**
@@ -496,11 +496,11 @@ const createTitleMetadataService = ({
     const subject = file === null ? null : subjectOf(file, scope);
 
     if (file === null) {
-      return 'missing';
+      return "missing";
     }
 
     if (subject === null) {
-      return 'notThisKind';
+      return "notThisKind";
     }
 
     const allowed = FIELDS_OF_KIND[subject.kind];
@@ -511,7 +511,7 @@ const createTitleMetadataService = ({
     ];
 
     if (asked.some((field) => !allowed.some((one) => one === field))) {
-      return 'invalid';
+      return "invalid";
     }
 
     const before = await describe(file, subject);
@@ -530,11 +530,11 @@ const createTitleMetadataService = ({
         const checked = TITLE_FIELD_SCHEMAS[field].safeParse(setTo);
 
         if (!checked.success) {
-          return 'invalid';
+          return "invalid";
         }
 
         const isBackToCatalogue =
-          state?.source !== 'locked' && isSameTitleValue(checked.data, under);
+          state?.source !== "locked" && isSameTitleValue(checked.data, under);
 
         changes.push({
           field,
@@ -556,10 +556,10 @@ const createTitleMetadataService = ({
       changes,
       actor,
       request.reset !== undefined && request.set === undefined && request.lock === undefined
-        ? 'reset'
+        ? "reset"
         : request.lock !== undefined && request.set === undefined
-          ? 'lock'
-          : 'set',
+          ? "lock"
+          : "set",
       sharedSetId,
     );
 
@@ -584,11 +584,11 @@ const createTitleMetadataService = ({
     const subject = file === null ? null : subjectOf(file, scope);
 
     if (file === null) {
-      return 'missing';
+      return "missing";
     }
 
     return subject === null
-      ? 'notThisKind'
+      ? "notThisKind"
       : { changes: await edits.history(subject.libraryId, subject.key) };
   };
 
@@ -618,16 +618,16 @@ const createTitleMetadataService = ({
         ? await edits.planUndo(changeSetId)
         : await edits.planUndo(changeSetId, subject);
 
-    if (file === null || subject === null || plan.kind === 'missing') {
-      return 'missing';
+    if (file === null || subject === null || plan.kind === "missing") {
+      return "missing";
     }
 
-    if (plan.kind === 'changedSince') {
-      return 'changedSince';
+    if (plan.kind === "changedSince") {
+      return "changedSince";
     }
 
     if (plan.subject.key !== subject.key || plan.subject.libraryId !== subject.libraryId) {
-      return 'missing';
+      return "missing";
     }
 
     if (isTrying) {
@@ -651,7 +651,7 @@ const createTitleMetadataService = ({
       values[one.field] = one.isEdited ? one.value : under;
     }
 
-    const made = await edits.change(subject, changes, actor, 'undo', sharedSetId);
+    const made = await edits.change(subject, changes, actor, "undo", sharedSetId);
 
     if (made !== null) {
       await writeThrough(file, subject, values, catalogue);
@@ -671,14 +671,14 @@ const createTitleMetadataService = ({
    */
   const lookAhead = async (mediaId: string, candidate: MatchCandidate) => {
     const file = await fileOf(mediaId);
-    const subject = file === null ? null : subjectOf(file, 'title');
+    const subject = file === null ? null : subjectOf(file, "title");
 
     if (file === null) {
-      return 'missing';
+      return "missing";
     }
 
     if (subject === null) {
-      return 'notThisKind';
+      return "notThisKind";
     }
 
     const described = await (
@@ -686,10 +686,10 @@ const createTitleMetadataService = ({
     ).catch(() => null);
 
     if (described === null) {
-      return 'notInCatalogue';
+      return "notInCatalogue";
     }
 
-    const kind: TitleSubjectKind = candidate.kind === 'tv' ? 'show' : 'film';
+    const kind: TitleSubjectKind = candidate.kind === "tv" ? "show" : "film";
 
     return {
       file,
@@ -714,7 +714,7 @@ const createTitleMetadataService = ({
   ): Promise<MatchPreview | Refusal> => {
     const ahead = await lookAhead(mediaId, candidate);
 
-    if (typeof ahead === 'string') {
+    if (typeof ahead === "string") {
       return ahead;
     }
 
@@ -751,14 +751,14 @@ const createTitleMetadataService = ({
   ): Promise<{ changeSetId: string | null } | Refusal> => {
     const ahead = await lookAhead(mediaId, candidate);
 
-    if (typeof ahead === 'string') {
+    if (typeof ahead === "string") {
       return ahead;
     }
 
     const changes = FIELDS_OF_KIND[ahead.kind].flatMap((field): FieldChange[] => {
       const state = ahead.current.fields[field];
       const next = ahead.next[field];
-      const isEdited = state?.source === 'edited' || state?.source === 'locked';
+      const isEdited = state?.source === "edited" || state?.source === "locked";
 
       return state === undefined || !(next === undefined ? isEdited : keep.includes(field))
         ? []
@@ -777,7 +777,7 @@ const createTitleMetadataService = ({
               },
               changes,
               actor,
-              'rematch',
+              "rematch",
             ),
     };
   };
@@ -796,26 +796,26 @@ const createTitleMetadataService = ({
     fields: readonly TitleField[],
   ): Promise<{ updated: number; metadata: TitleMetadata } | Refusal> => {
     const file = await fileOf(mediaId);
-    const subject = file === null ? null : subjectOf(file, 'title');
+    const subject = file === null ? null : subjectOf(file, "title");
 
     if (file === null) {
-      return 'missing';
+      return "missing";
     }
 
-    if (subject === null || file.externalId === null || file.externalId === '') {
-      return 'notThisKind';
+    if (subject === null || file.externalId === null || file.externalId === "") {
+      return "notThisKind";
     }
 
     const matched = {
       externalId: file.externalId,
-      kind: subject.kind === 'show' ? ('tv' as const) : ('movie' as const),
+      kind: subject.kind === "show" ? ("tv" as const) : ("movie" as const),
     };
 
     forgetCatalogue?.(matched.externalId, matched.kind);
 
     const ahead = await lookAhead(mediaId, matched);
 
-    if (typeof ahead === 'string') {
+    if (typeof ahead === "string") {
       return ahead;
     }
 
@@ -825,13 +825,13 @@ const createTitleMetadataService = ({
     for (const field of FIELDS_OF_KIND[subject.kind]) {
       const next = ahead.next[field];
       const state = ahead.current.fields[field];
-      const isLive = subject.kind === 'show' && SHOW_FROM_SHAPE.includes(field);
+      const isLive = subject.kind === "show" && SHOW_FROM_SHAPE.includes(field);
 
       if (!fields.includes(field) || next === undefined || state === undefined || isLive) {
         continue;
       }
 
-      if (state.source === 'edited' || state.source === 'locked') {
+      if (state.source === "edited" || state.source === "locked") {
         noted.push({ subjectKey: subject.key, field, value: next });
       } else if (!isSameTitleValue(state.value, next)) {
         values[field] = next;
@@ -866,10 +866,10 @@ const createTitleMetadataService = ({
     for (const title of titles) {
       onProgress?.(done, titles.length);
 
-      const isShow = title.subjectKind === 'show';
-      const externalId = title.subjectKey.slice(isShow ? 'tv:'.length : 'movie:'.length);
+      const isShow = title.subjectKind === "show";
+      const externalId = title.subjectKey.slice(isShow ? "tv:".length : "movie:".length);
       const described = await (
-        describeCandidate?.(externalId, isShow ? 'tv' : 'movie') ?? Promise.resolve(null)
+        describeCandidate?.(externalId, isShow ? "tv" : "movie") ?? Promise.resolve(null)
       ).catch(() => null);
 
       if (described !== null) {

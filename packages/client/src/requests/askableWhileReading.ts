@@ -1,13 +1,13 @@
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import type { QueryClient } from '@tanstack/react-query';
-import type { ArtistDiscography } from '@ValenceContracts/schemas/ArtistDiscography';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MediaRequestKind, MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import type { QueryClient } from "@tanstack/react-query";
+import type { ArtistDiscography } from "@ValenceContracts/schemas/ArtistDiscography";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MediaRequestKind, MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
 
 type AskableGlimpse = Pick<
   CatalogueTitle,
-  'kind' | 'id' | 'title' | 'subtitle' | 'year' | 'posterUrl'
+  "kind" | "id" | "title" | "subtitle" | "year" | "posterUrl"
 >;
 
 /**
@@ -26,9 +26,9 @@ const askableWhileReading = (
   id: string,
 ): AskableGlimpse | null => {
   for (const [key, discography] of cache.getQueriesData<ArtistDiscography>({
-    queryKey: [...musicQueries.key, 'discography'],
+    queryKey: [...musicQueries.key, "discography"],
   })) {
-    const release = kind === 'album' ? discography?.releases.find((one) => one.id === id) : null;
+    const release = kind === "album" ? discography?.releases.find((one) => one.id === id) : null;
     const artistId = key[2];
 
     if (release !== undefined && release !== null) {
@@ -37,7 +37,7 @@ const askableWhileReading = (
         id,
         title: release.title,
         subtitle:
-          typeof artistId === 'string'
+          typeof artistId === "string"
             ? (cache.getQueryData(musicQueries.artist(artistId).queryKey)?.artist.name ?? null)
             : null,
         year: release.year,
@@ -47,7 +47,7 @@ const askableWhileReading = (
   }
 
   for (const [, titles] of cache.getQueriesData<CatalogueTitle[]>({
-    queryKey: [...requestsQueries.key, 'askable', 'search', kind],
+    queryKey: [...requestsQueries.key, "askable", "search", kind],
   })) {
     const title = titles?.find((one) => one.id === id);
 
@@ -64,7 +64,7 @@ const askableWhileReading = (
   }
 
   for (const [, hits] of cache.getQueriesData<MusicCatalogueHit[]>({
-    queryKey: [...requestsQueries.key, 'musicCatalogue', kind],
+    queryKey: [...requestsQueries.key, "musicCatalogue", kind],
   })) {
     const hit = hits?.find((one) => one.musicBrainzId === id);
 

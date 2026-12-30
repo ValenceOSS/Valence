@@ -1,11 +1,11 @@
-import { applyFilters } from '@ValenceRequests/cardigann/applyFilters';
-import { findInHtml } from '@ValenceRequests/cardigann/findInHtml';
-import { renderTemplate } from '@ValenceRequests/cardigann/renderTemplate';
-import { SelectorMiss } from '@ValenceRequests/cardigann/SelectorMiss';
-import type { Cheerio, CheerioAPI } from 'cheerio';
-import type { AnyNode } from 'domhandler';
-import type { CardigannSelector } from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
-import type { FilterContext } from '@ValenceRequests/cardigann/FilterContext';
+import { applyFilters } from "@ValenceRequests/cardigann/applyFilters";
+import { findInHtml } from "@ValenceRequests/cardigann/findInHtml";
+import { renderTemplate } from "@ValenceRequests/cardigann/renderTemplate";
+import { SelectorMiss } from "@ValenceRequests/cardigann/SelectorMiss";
+import type { Cheerio, CheerioAPI } from "cheerio";
+import type { AnyNode } from "domhandler";
+import type { CardigannSelector } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
+import type { FilterContext } from "@ValenceRequests/cardigann/FilterContext";
 
 /**
  * Reads one value out of a page or a row of one, the way a definition's field describes it: fixed

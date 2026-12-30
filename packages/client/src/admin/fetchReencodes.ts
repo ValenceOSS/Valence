@@ -1,22 +1,22 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
 import {
   ReencodeEstimateSchema,
   ReencodeListSchema,
   ReencodeStartedSchema,
-} from '@ValenceContracts/schemas/Reencode';
-import { RenditionListSchema } from '@ValenceContracts/schemas/Rendition';
+} from "@ValenceContracts/schemas/Reencode";
+import { RenditionListSchema } from "@ValenceContracts/schemas/Rendition";
 import type {
   Reencode,
   ReencodeEstimate,
   ReencodeSettings,
   ReencodeStarted,
-} from '@ValenceContracts/schemas/Reencode';
-import type { Rendition } from '@ValenceContracts/schemas/Rendition';
+} from "@ValenceContracts/schemas/Reencode";
+import type { Rendition } from "@ValenceContracts/schemas/Rendition";
 
 const SENT_AS_JSON = {
-  method: 'POST',
-  credentials: 'same-origin',
-  headers: { 'content-type': 'application/json' },
+  method: "POST",
+  credentials: "same-origin",
+  headers: { "content-type": "application/json" },
 } as const;
 
 /**
@@ -30,7 +30,7 @@ const fetchReencodeEstimate = async (
   mediaIds: readonly string[],
   settings: ReencodeSettings,
 ): Promise<ReencodeEstimate | null> => {
-  const response = await fetch('/api/reencodes/estimate', {
+  const response = await fetch("/api/reencodes/estimate", {
     ...SENT_AS_JSON,
     body: JSON.stringify({ mediaIds, ...settings }),
   }).catch(() => null);
@@ -53,7 +53,7 @@ const startReencodes = async (
   mediaIds: readonly string[],
   settings: ReencodeSettings,
 ): Promise<ReencodeStarted | null> => {
-  const response = await fetch('/api/reencodes', {
+  const response = await fetch("/api/reencodes", {
     ...SENT_AS_JSON,
     body: JSON.stringify({ mediaIds, ...settings }),
   }).catch(() => null);
@@ -71,7 +71,7 @@ const startReencodes = async (
  * @returns All of them, oldest first.
  */
 const fetchReencodes = async (): Promise<Reencode[]> =>
-  (await readFromServer('/api/reencodes', ReencodeListSchema)).reencodes;
+  (await readFromServer("/api/reencodes", ReencodeListSchema)).reencodes;
 
 /**
  * Reads what has been kept beside an item.
@@ -90,8 +90,8 @@ const fetchRenditions = async (mediaId: string): Promise<Rendition[]> =>
  */
 const confirmReencode = async (id: string): Promise<boolean> => {
   const response = await fetch(`/api/reencodes/${id}/confirm`, {
-    method: 'POST',
-    credentials: 'same-origin',
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -105,8 +105,8 @@ const confirmReencode = async (id: string): Promise<boolean> => {
  */
 const rejectReencode = async (id: string): Promise<boolean> => {
   const response = await fetch(`/api/reencodes/${id}/reject`, {
-    method: 'POST',
-    credentials: 'same-origin',
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -120,8 +120,8 @@ const rejectReencode = async (id: string): Promise<boolean> => {
  */
 const cancelReencode = async (id: string): Promise<boolean> => {
   const response = await fetch(`/api/reencodes/${id}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -135,8 +135,8 @@ const cancelReencode = async (id: string): Promise<boolean> => {
  */
 const sampleReencode = async (id: string): Promise<boolean> => {
   const response = await fetch(`/api/reencodes/${id}/sample`, {
-    method: 'POST',
-    credentials: 'same-origin',
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -150,8 +150,8 @@ const sampleReencode = async (id: string): Promise<boolean> => {
  */
 const removeRendition = async (id: string): Promise<boolean> => {
   const response = await fetch(`/api/renditions/${id}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;

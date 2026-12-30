@@ -1,5 +1,5 @@
-import { channelsOf } from '@ValenceCore/functions/channelsOf';
-import { deepTintOf } from '@ValenceCore/functions/deepTintOf';
+import { channelsOf } from "@ValenceCore/functions/channelsOf";
+import { deepTintOf } from "@ValenceCore/functions/deepTintOf";
 
 const AT = /^\s*[\d.]+%\s+([\d.]+)%/u;
 

@@ -1,9 +1,9 @@
-import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
-import { TranscoderError } from '@ValenceServer/transcoder/TranscoderClient';
-import { StreamRefusal } from '@ValenceServer/streamSources/StreamRefusal';
-import { codeOf } from '@ValenceServer/logging/codeOf';
-import { failuresWithin } from '@ValenceServer/logging/failuresWithin';
-import { UNREACHABLE_CODES } from '@ValenceServer/transcoder/UNREACHABLE_CODES';
+import type { PlaybackProblem } from "@ValenceContracts/schemas/PlaybackProblem";
+import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
+import { StreamRefusal } from "@ValenceServer/streamSources/StreamRefusal";
+import { codeOf } from "@ValenceServer/logging/codeOf";
+import { failuresWithin } from "@ValenceServer/logging/failuresWithin";
+import { UNREACHABLE_CODES } from "@ValenceServer/transcoder/UNREACHABLE_CODES";
 
 const NOT_FOUND = 404;
 
@@ -25,20 +25,20 @@ const problemOfStartFailure = (error: Error): PlaybackProblem => {
 
     if (held instanceof TranscoderError) {
       return held.status === NOT_FOUND
-        ? 'missing'
+        ? "missing"
         : held.status === FORBIDDEN
-          ? 'unreadable'
-          : 'unknown';
+          ? "unreadable"
+          : "unknown";
     }
 
     const code = codeOf(held);
 
     if (code !== null && UNREACHABLE_CODES.includes(code)) {
-      return 'converterDown';
+      return "converterDown";
     }
   }
 
-  return 'unknown';
+  return "unknown";
 };
 
 export { problemOfStartFailure };

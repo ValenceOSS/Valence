@@ -1,24 +1,24 @@
-import type { CoverShape } from '@ValenceContracts/schemas/CoverShape';
-import type { ArtistSeparators } from '@ValenceContracts/schemas/ArtistSeparators';
-import type { Occasion } from '@ValenceContracts/constants/OCCASIONS';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import type { WordRule } from '@ValenceContracts/schemas/WordRule';
-import type { EpisodeOrders } from '@ValenceContracts/schemas/EpisodeOrder';
+import type { CoverShape } from "@ValenceContracts/schemas/CoverShape";
+import type { ArtistSeparators } from "@ValenceContracts/schemas/ArtistSeparators";
+import type { Occasion } from "@ValenceContracts/constants/OCCASIONS";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import type { WordRule } from "@ValenceContracts/schemas/WordRule";
+import type { EpisodeOrders } from "@ValenceContracts/schemas/EpisodeOrder";
 import type {
   CatalogueSeasons,
   ChooseSeasonSource,
   SeasonSourceState,
-} from '@ValenceContracts/schemas/SeasonSource';
-import type { whatIsWrongWithThePicture } from '@ValenceServer/profiles/whatIsWrongWithThePicture';
-import type { EntryFacts } from '@ValenceServer/files/describeLibraryEntries';
-import type { HigherProfileAsks } from '@ValenceContracts/schemas/HigherProfileAsks';
-import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
-import type { CatalogueArtwork } from '@ValenceServer/calendar/CatalogueArtwork';
-import type { CatalogueTitleRef } from '@ValenceServer/calendar/CatalogueTitleRef';
-import type { ArtworkChoices, ArtworkKind } from '@ValenceContracts/schemas/ArtworkChoice';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { LeftOut } from '@ValenceContracts/schemas/LeftOut';
-import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
+} from "@ValenceContracts/schemas/SeasonSource";
+import type { whatIsWrongWithThePicture } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
+import type { EntryFacts } from "@ValenceServer/files/describeLibraryEntries";
+import type { HigherProfileAsks } from "@ValenceContracts/schemas/HigherProfileAsks";
+import type { Fulfilment } from "@ValenceContracts/schemas/ArrApp";
+import type { CatalogueArtwork } from "@ValenceServer/calendar/CatalogueArtwork";
+import type { CatalogueTitleRef } from "@ValenceServer/calendar/CatalogueTitleRef";
+import type { ArtworkChoices, ArtworkKind } from "@ValenceContracts/schemas/ArtworkChoice";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { LeftOut } from "@ValenceContracts/schemas/LeftOut";
+import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
 import type {
   ExtraKind,
   Library,
@@ -26,36 +26,36 @@ import type {
   MediaDetail,
   MediaSummary,
   PreviewMoment,
-} from '@ValenceContracts/schemas/Library';
-import type { ComingUp, ShowDetail, ShowSummary, UpNext } from '@ValenceContracts/schemas/Show';
-import type { Person } from '@ValenceContracts/schemas/Person';
-import type { PersonFound } from '@ValenceContracts/schemas/PersonFound';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { LibraryPart } from '@ValenceContracts/schemas/LibraryPart';
-import type { MediaFileDeletion } from '@ValenceServer/library/deleteMediaFile';
-import type { MediaFileMove } from '@ValenceServer/library/moveMediaFile';
+} from "@ValenceContracts/schemas/Library";
+import type { ComingUp, ShowDetail, ShowSummary, UpNext } from "@ValenceContracts/schemas/Show";
+import type { Person } from "@ValenceContracts/schemas/Person";
+import type { PersonFound } from "@ValenceContracts/schemas/PersonFound";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
+import type { MediaFileDeletion } from "@ValenceServer/library/deleteMediaFile";
+import type { MediaFileMove } from "@ValenceServer/library/moveMediaFile";
 import type {
   PatternRenamePlan,
   PatternRenameResult,
-} from '@ValenceContracts/schemas/PatternRename';
-import type { CalendarEpisode } from '@ValenceServer/calendar/CalendarEpisode';
+} from "@ValenceContracts/schemas/PatternRename";
+import type { CalendarEpisode } from "@ValenceServer/calendar/CalendarEpisode";
 
-type MediaDeletion = MediaFileDeletion | { kind: 'absent' };
+type MediaDeletion = MediaFileDeletion | { kind: "absent" };
 
 type MediaMove =
-  | { kind: 'moved'; files: number; jobId: string | null }
-  | { kind: 'absent' }
-  | { kind: 'sameLibrary' }
-  | { kind: 'wrongKind' }
-  | (Exclude<MediaFileMove, { kind: 'moved' }> & { jobId?: string | null });
+  | { kind: "moved"; files: number; jobId: string | null }
+  | { kind: "absent" }
+  | { kind: "sameLibrary" }
+  | { kind: "wrongKind" }
+  | (Exclude<MediaFileMove, { kind: "moved" }> & { jobId?: string | null });
 
 type SeriesDeletion =
-  | { kind: 'deleted'; files: number }
-  | Exclude<MediaDeletion, { kind: 'deleted' }>;
+  | { kind: "deleted"; files: number }
+  | Exclude<MediaDeletion, { kind: "deleted" }>;
 
 type ListItemsOptions = {
   search?: string;
-  kind?: 'films' | 'shows';
+  kind?: "films" | "shows";
   genre?: string;
   genres?: string[];
   decades?: number[];
@@ -66,7 +66,7 @@ type ListItemsOptions = {
   minRating?: number;
   ids?: string[];
   seriesId?: string;
-  order?: 'title' | 'newest' | 'rated' | 'yourRating';
+  order?: "title" | "newest" | "rated" | "yourRating";
   profileId?: string;
   minYourStars?: number;
   withVersions?: boolean;
@@ -84,20 +84,20 @@ type AgeCeiling = {
 };
 
 type AgeSubject = {
-  kind: 'item' | 'series';
+  kind: "item" | "series";
   subjectId: string;
 };
 
 type AgeExceptionEntry = AgeSubject & {
   title: string;
-  effect: 'allow' | 'deny';
+  effect: "allow" | "deny";
   artworkMediaId: string | null;
 };
 
 type ShowService = {
   listShows: (viewer: Viewer, libraryId: string) => Promise<ShowSummary[] | null>;
-  comingUp: (viewer: Viewer, homeLeavesOut?: HomePreferences) => Promise<ComingUp['shows']>;
-  upNext: (viewer: Viewer, homeLeavesOut?: HomePreferences) => Promise<UpNext['episodes']>;
+  comingUp: (viewer: Viewer, homeLeavesOut?: HomePreferences) => Promise<ComingUp["shows"]>;
+  upNext: (viewer: Viewer, homeLeavesOut?: HomePreferences) => Promise<UpNext["episodes"]>;
   releaseCalendar: (viewer: Viewer, from: string, to: string) => Promise<CalendarEpisode[]>;
   airingStills: (catalogueIds: readonly string[]) => Promise<ReadonlyMap<string, string>>;
   catalogueArtwork: (
@@ -108,13 +108,13 @@ type ShowService = {
 
 type CreateLibraryInput = {
   name: string;
-  kind: Library['kind'];
+  kind: Library["kind"];
   flavour?: string | null;
   path: string;
 };
 
 type UpdateLibraryInput = {
-  kind?: 'shows' | 'anime' | 'books' | 'audiobooks';
+  kind?: "shows" | "anime" | "books" | "audiobooks";
   defaultAudioLanguage: string | null;
   filesAtOnce?: number | null;
   takesRequests?: boolean;
@@ -138,16 +138,16 @@ type Correction = {
 };
 
 type LeavingOut =
-  | { kind: 'left'; leftOut: LeftOut; jobId: string | null }
-  | { kind: 'noLibrary' }
-  | { kind: 'outside' };
+  | { kind: "left"; leftOut: LeftOut; jobId: string | null }
+  | { kind: "noLibrary" }
+  | { kind: "outside" };
 
 type BringingBack = { leftOut: LeftOut; jobId: string | null };
 
 type PreviewMomentOutcome =
-  | { kind: 'set'; moment: PreviewMoment }
-  | { kind: 'absent' }
-  | { kind: 'beyondTheEnd'; durationSeconds: number };
+  | { kind: "set"; moment: PreviewMoment }
+  | { kind: "absent" }
+  | { kind: "beyondTheEnd"; durationSeconds: number };
 
 type LibraryService = ShowService & {
   list: (viewer: Viewer) => Promise<Library[]>;
@@ -178,18 +178,18 @@ type LibraryService = ShowService & {
   setException: (
     accountId: string,
     subject: AgeSubject,
-    effect: 'allow' | 'deny',
+    effect: "allow" | "deny",
     grantedBy: string | null,
   ) => Promise<boolean>;
   clearException: (accountId: string, subject: AgeSubject) => Promise<boolean>;
-  exceptionsOn: (subject: AgeSubject) => Promise<{ accountId: string; effect: 'allow' | 'deny' }[]>;
+  exceptionsOn: (subject: AgeSubject) => Promise<{ accountId: string; effect: "allow" | "deny" }[]>;
   getMedia: (id: string) => Promise<MediaDetail | null>;
   getSeries: (seriesId: string) => Promise<{ id: string; title: string } | null>;
   seriesOf: (mediaId: string) => Promise<string | null>;
   findByPerson: (viewer: Viewer, personId: number) => Promise<MediaSummary[]>;
   findPeople: (viewer: Viewer, search: string, limit: number) => Promise<PersonFound[]>;
   itemsForShare: (scope: {
-    kind: 'item' | 'series';
+    kind: "item" | "series";
     mediaId: string | null;
     seriesId: string | null;
   }) => Promise<MediaSummary[]>;
@@ -214,14 +214,14 @@ type LibraryService = ShowService & {
   mediaPathsIn: (libraryId: string) => Promise<Record<string, string>>;
   correctMatch: (
     mediaId: string,
-    reference: { externalId: string; externalKind: 'tv' | 'movie' },
+    reference: { externalId: string; externalKind: "tv" | "movie" },
     by: string | null,
   ) => Promise<Correction | null>;
   forgetCorrection: (mediaId: string) => Promise<Correction | null>;
   unmatch: (mediaId: string, by: string | null) => Promise<Correction | null>;
   refreshTitle: (
     mediaId: string,
-    mode: 'details' | 'artwork' | 'files',
+    mode: "details" | "artwork" | "files",
   ) => Promise<Correction | null>;
   listLeftOut: (libraryId: string) => Promise<LeftOut[] | null>;
   leaveOut: (
@@ -258,29 +258,29 @@ type LibraryService = ShowService & {
   }>;
   readArtworkUrl: (
     mediaId: string,
-    kind: 'poster' | 'backdrop' | 'logo',
+    kind: "poster" | "backdrop" | "logo",
     isOfTitle?: boolean,
   ) => Promise<string | null>;
   readBarePosterUrl: (mediaId: string) => Promise<string | null>;
   readArtworkPart?: (
     mediaId: string,
     part: { season: number; episode: number | null },
-  ) => Promise<ArtworkChoices | 'missing' | 'unmatched' | 'unavailable'>;
+  ) => Promise<ArtworkChoices | "missing" | "unmatched" | "unavailable">;
   chooseArtworkPart?: (
     mediaId: string,
     part: { season: number; episode: number | null },
     url: string | null,
     by: string | null,
-  ) => Promise<{ jobId: string | null } | 'missing' | 'unmatched' | 'unavailable' | 'refused'>;
+  ) => Promise<{ jobId: string | null } | "missing" | "unmatched" | "unavailable" | "refused">;
   readArtworkChoices: (
     mediaId: string,
-  ) => Promise<ArtworkChoices | 'missing' | 'unmatched' | 'unavailable'>;
+  ) => Promise<ArtworkChoices | "missing" | "unmatched" | "unavailable">;
   chooseArtwork: (
     mediaId: string,
     kind: ArtworkKind,
     url: string | null,
     by: string | null,
-  ) => Promise<{ jobId: string | null } | 'missing' | 'unmatched' | 'unavailable' | 'refused'>;
+  ) => Promise<{ jobId: string | null } | "missing" | "unmatched" | "unavailable" | "refused">;
   uploadArtwork?: (
     mediaId: string,
     kind: ArtworkKind,
@@ -289,10 +289,10 @@ type LibraryService = ShowService & {
     frame?: PhotoFrame | null,
   ) => Promise<
     | { jobId: string | null }
-    | 'missing'
-    | 'unmatched'
-    | 'unavailable'
-    | 'refused'
+    | "missing"
+    | "unmatched"
+    | "unavailable"
+    | "refused"
     | { fault: NonNullable<Awaited<ReturnType<typeof whatIsWrongWithThePicture>>> }
   >;
   isOwnArtwork?: (mediaId: string, url: string) => Promise<boolean>;
@@ -311,8 +311,8 @@ type LibraryService = ShowService & {
   readSeasonSource?: (mediaId: string) => Promise<SeasonSourceState>;
   chooseSeasonSource?: (
     mediaId: string,
-    source: ChooseSeasonSource['source'],
-  ) => Promise<Correction | 'noSuchSeason' | 'catalogueUnavailable' | null>;
+    source: ChooseSeasonSource["source"],
+  ) => Promise<Correction | "noSuchSeason" | "catalogueUnavailable" | null>;
   readCatalogueSeasons?: (externalId: string) => Promise<CatalogueSeasons | null>;
   chooseVersion?: (
     mediaId: string,
@@ -321,7 +321,7 @@ type LibraryService = ShowService & {
   planPatternRenames?: (mediaIds: readonly string[]) => Promise<PatternRenamePlan>;
   renameToPattern?: (
     mediaIds: readonly string[],
-    whenTaken: 'skip' | 'number',
+    whenTaken: "skip" | "number",
   ) => Promise<PatternRenameResult>;
 };
 

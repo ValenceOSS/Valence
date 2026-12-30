@@ -5,14 +5,14 @@ import {
   useState,
   type KeyboardEvent,
   type PointerEvent,
-} from 'react';
-import type { ResizableProps, SpringRun } from './Resizable.types';
-import { rubberBand } from './rubberBand';
-import { runSpring } from './runSpring';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import './resizable.css';
-import { resizableEdgeStyles } from './resizableEdgeStyles';
-import { reduced } from '@ValenceLabs/core/animations/reduced';
+} from "react";
+import type { ResizableProps, SpringRun } from "./Resizable.types";
+import { rubberBand } from "./rubberBand";
+import { runSpring } from "./runSpring";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import "./resizable.css";
+import { resizableEdgeStyles } from "./resizableEdgeStyles";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
 
 const STEP = 16;
 const PRESS_SLOP = 4;
@@ -30,14 +30,14 @@ const Resizable = ({
   defaultWidth,
   minWidth,
   maxWidth,
-  edge = 'end',
+  edge = "end",
   disabled = false,
   canFold = false,
   children,
   className,
   onWidthChange,
 }: ResizableProps) => {
-  const outward = edge === 'start' ? -1 : 1;
+  const outward = edge === "start" ? -1 : 1;
   const panel = useRef<HTMLDivElement>(null);
   const handle = useRef<HTMLDivElement>(null);
   const line = useRef<SVGPathElement>(null);
@@ -47,7 +47,7 @@ const Resizable = ({
   const bendRun = useRef<SpringRun | null>(null);
   const held = useRef<{ x: number; width: number; lastX: number; lastTime: number } | null>(null);
   const stillTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const [phase, setPhase] = useState<'resting' | 'dragging' | 'settling'>('resting');
+  const [phase, setPhase] = useState<"resting" | "dragging" | "settling">("resting");
   const [foldedFrom, setFoldedFrom] = useState<number | null>(null);
   const [heldWidth, setHeldWidth] = useState<number | null>(null);
   const turn = useRef(0);
@@ -57,13 +57,13 @@ const Resizable = ({
 
   const draw = (next: number) => {
     width.current = next;
-    panel.current?.style.setProperty('--panel-width', `${next}px`);
-    handle.current?.setAttribute('aria-valuenow', String(settle(next)));
+    panel.current?.style.setProperty("--panel-width", `${next}px`);
+    handle.current?.setAttribute("aria-valuenow", String(settle(next)));
   };
 
   const shape = (next: number) => {
     bend.current = next;
-    line.current?.setAttribute('d', `M12 18 Q${12 + next * 2} 64 12 110`);
+    line.current?.setAttribute("d", `M12 18 Q${12 + next * 2} 64 12 110`);
   };
 
   useLayoutEffect(() => {
@@ -137,7 +137,7 @@ const Resizable = ({
       lastX: event.clientX,
       lastTime: event.timeStamp,
     };
-    setPhase('dragging');
+    setPhase("dragging");
   };
 
   const pull = (event: PointerEvent<HTMLDivElement>) => {
@@ -161,7 +161,7 @@ const Resizable = ({
     clearTimeout(stillTimer.current);
     bendTo(0);
     const moved = event.clientX - hold.x;
-    if (canFold && event.type === 'pointerup' && Math.abs(moved) < PRESS_SLOP) {
+    if (canFold && event.type === "pointerup" && Math.abs(moved) < PRESS_SLOP) {
       draw(hold.width);
       toggleFold();
     } else if (canFold && hold.width + moved * outward < minWidth - FOLD_PAST) {
@@ -172,11 +172,11 @@ const Resizable = ({
       setHeldWidth(null);
       goTo(width.current);
     }
-    setPhase('settling');
+    setPhase("settling");
   };
 
   const press = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (canFold && (event.key === 'Enter' || event.key === ' ')) {
+    if (canFold && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
       toggleFold();
       return;
@@ -201,12 +201,12 @@ const Resizable = ({
     <div
       ref={panel}
       className={cn(
-        'group/rz v-resizable relative min-h-0 w-(--panel-width) flex-none data-[phase=dragging]:cursor-col-resize data-[phase=dragging]:[&_*]:cursor-col-resize',
+        "group/rz v-resizable relative min-h-0 w-(--panel-width) flex-none data-[phase=dragging]:cursor-col-resize data-[phase=dragging]:[&_*]:cursor-col-resize",
         className,
       )}
       data-edge={edge}
       data-phase={phase}
-      data-folded={folded ? '' : undefined}
+      data-folded={folded ? "" : undefined}
     >
       <div
         className="h-full min-w-0 overflow-hidden rounded-[inherit] transition-opacity duration-200 ease-[ease] group-data-folded/rz:opacity-0"
@@ -216,8 +216,8 @@ const Resizable = ({
           className="h-full"
           ref={(el) => {
             if (el === null) return;
-            if (heldWidth === null) el.style.removeProperty('width');
-            else el.style.setProperty('width', `${heldWidth}px`);
+            if (heldWidth === null) el.style.removeProperty("width");
+            else el.style.setProperty("width", `${heldWidth}px`);
           }}
         >
           {children}
@@ -249,7 +249,7 @@ const Resizable = ({
           viewBox="0 0 24 128"
           aria-hidden="true"
           onAnimationEnd={(event) => {
-            if (event.animationName === 'v-resizable-fade') setPhase('resting');
+            if (event.animationName === "v-resizable-fade") setPhase("resting");
           }}
         >
           <path ref={line} d="M12 18 Q12 64 12 110" />
@@ -258,6 +258,6 @@ const Resizable = ({
     </div>
   );
 };
-Resizable.displayName = 'Resizable';
+Resizable.displayName = "Resizable";
 
 export { Resizable };

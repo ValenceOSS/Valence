@@ -1,4 +1,4 @@
-import type { EpisodeNumbering } from '@ValenceServer/library/EpisodeNumbering.types';
+import type { EpisodeNumbering } from "@ValenceServer/library/EpisodeNumbering.types";
 
 const NOT_AN_EPISODE: EpisodeNumbering = {
   seriesTitle: null,

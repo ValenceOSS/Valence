@@ -1,6 +1,6 @@
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 /**
  * Reads what a server said when it refused, in this app's own words where it knows them.

@@ -1,6 +1,6 @@
-import { readdir } from 'node:fs/promises';
-import { join } from 'node:path';
-import { safeFileName } from '@ValenceCore/functions/safeFileName';
+import { readdir } from "node:fs/promises";
+import { join } from "node:path";
+import { safeFileName } from "@ValenceCore/functions/safeFileName";
 
 const PLACED = /^\d+(?:\.\d+)?\s*-\s*/;
 
@@ -28,7 +28,7 @@ const foldersIn = async (folder: string): Promise<string[]> => {
  * @returns Whether it is.
  */
 const isNamedFor = (name: string, title: string): boolean =>
-  name.replace(PLACED, '').toLowerCase() === title.toLowerCase();
+  name.replace(PLACED, "").toLowerCase() === title.toLowerCase();
 
 /**
  * Where a book is already kept in a library, so another copy of it — the book to read beside the
@@ -47,11 +47,11 @@ const findBookFolder = async (
 ): Promise<string | null> => {
   const named = safeFileName(title);
   const within =
-    author === null || safeFileName(author) === ''
+    author === null || safeFileName(author) === ""
       ? libraryPath
       : join(libraryPath, safeFileName(author));
 
-  if (named === '') {
+  if (named === "") {
     return null;
   }
 

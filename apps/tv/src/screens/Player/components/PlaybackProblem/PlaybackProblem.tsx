@@ -1,26 +1,26 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from "react-native";
 import {
   CloudAlert,
   FileAlert,
   ShieldAlert,
   SquarePlayOff,
   TriangleAlert,
-} from '@keyline-icons/react-native';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
-import { Glass } from '@ValenceTv/components/Glass/Glass';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import type { KeylineIcon } from '@ValenceTv/components/Icon/Icon.types';
-import { Shade } from '@ValenceTv/components/Shade/Shade';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { PlaybackProblemGroup } from '@ValenceContracts/schemas/PlaybackProblem';
-import type { PlaybackProblemProps } from './PlaybackProblem.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+} from "@keyline-icons/react-native";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
+import { Glass } from "@ValenceTv/components/Glass/Glass";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import type { KeylineIcon } from "@ValenceTv/components/Icon/Icon.types";
+import { Shade } from "@ValenceTv/components/Shade/Shade";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { PlaybackProblemGroup } from "@ValenceContracts/schemas/PlaybackProblem";
+import type { PlaybackProblemProps } from "./PlaybackProblem.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const BADGE = 120;
 
-const OVER_THE_PICTURE = '#ffffff';
+const OVER_THE_PICTURE = "#ffffff";
 
 const ICONS: Readonly<Record<PlaybackProblemGroup, KeylineIcon>> = {
   file: FileAlert,
@@ -33,11 +33,11 @@ const ICONS: Readonly<Record<PlaybackProblemGroup, KeylineIcon>> = {
 };
 
 const styles = StyleSheet.create({
-  actions: { flexDirection: 'row', gap: tokens.space.md, marginTop: tokens.space.lg },
+  actions: { flexDirection: "row", gap: tokens.space.md, marginTop: tokens.space.lg },
   badge: {
-    alignItems: 'center',
+    alignItems: "center",
     height: BADGE,
-    justifyContent: 'center',
+    justifyContent: "center",
     marginBottom: tokens.space.md,
     width: BADGE,
   },
@@ -45,17 +45,17 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: OVER_THE_PICTURE,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
     marginTop: tokens.space.lg,
     opacity: 0.6,
   },
-  fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
   heading: {
     fontFamily: FONT_FAMILIES.sans,
     color: OVER_THE_PICTURE,
     fontSize: tokens.type.title,
-    fontWeight: '700',
-    textAlign: 'center',
+    fontWeight: "700",
+    textAlign: "center",
   },
   line: {
     fontFamily: FONT_FAMILIES.sans,
@@ -64,9 +64,9 @@ const styles = StyleSheet.create({
     marginTop: tokens.space.sm,
     maxWidth: 1200,
     opacity: 0.72,
-    textAlign: 'center',
+    textAlign: "center",
   },
-  middle: { alignItems: 'center', flex: 1, justifyContent: 'center' },
+  middle: { alignItems: "center", flex: 1, justifyContent: "center" },
 });
 
 /**
@@ -82,13 +82,13 @@ const styles = StyleSheet.create({
  * @param onSignIn - What signing in does, where it is offered.
  */
 const PlaybackProblem = ({ problem, onLeave, onRetry, onSignIn }: PlaybackProblemProps) => {
-  const hasRetry = problem.action === 'retry' && onRetry !== undefined;
-  const hasSignIn = problem.action === 'signIn' && onSignIn !== undefined;
+  const hasRetry = problem.action === "retry" && onRetry !== undefined;
+  const hasSignIn = problem.action === "signIn" && onSignIn !== undefined;
 
   return (
     <View style={styles.fills}>
       <Shade
-        colors={['rgba(0,0,0,0.72)', 'rgba(0,0,0,0.86)']}
+        colors={["rgba(0,0,0,0.72)", "rgba(0,0,0,0.86)"]}
         flat="rgba(0,0,0,0.8)"
         style={styles.fills}
       />
@@ -105,7 +105,7 @@ const PlaybackProblem = ({ problem, onLeave, onRetry, onSignIn }: PlaybackProble
           <View style={styles.actions}>
             {hasRetry ? (
               <Button
-                label={t('common.tryAgain')}
+                label={t("common.tryAgain")}
                 variant="primary"
                 hasPreferredFocus
                 onPress={onRetry}
@@ -114,7 +114,7 @@ const PlaybackProblem = ({ problem, onLeave, onRetry, onSignIn }: PlaybackProble
 
             {hasSignIn ? (
               <Button
-                label={t('screens.profileGate.signIn')}
+                label={t("screens.profileGate.signIn")}
                 variant="primary"
                 hasPreferredFocus
                 onPress={onSignIn}
@@ -122,7 +122,7 @@ const PlaybackProblem = ({ problem, onLeave, onRetry, onSignIn }: PlaybackProble
             ) : null}
 
             <Button
-              label={t('common.goBack')}
+              label={t("common.goBack")}
               variant="secondary"
               hasPreferredFocus={!hasRetry && !hasSignIn}
               onPress={onLeave}
@@ -130,7 +130,7 @@ const PlaybackProblem = ({ problem, onLeave, onRetry, onSignIn }: PlaybackProble
           </View>
 
           <Text style={styles.code}>
-            {t('client.playback.playbackProblems.errorCode', { code: problem.code.toString() })}
+            {t("client.playback.playbackProblems.errorCode", { code: problem.code.toString() })}
           </Text>
         </View>
       </FadeIn>
@@ -138,6 +138,6 @@ const PlaybackProblem = ({ problem, onLeave, onRetry, onSignIn }: PlaybackProble
   );
 };
 
-PlaybackProblem.displayName = 'PlaybackProblem';
+PlaybackProblem.displayName = "PlaybackProblem";
 
 export { PlaybackProblem };

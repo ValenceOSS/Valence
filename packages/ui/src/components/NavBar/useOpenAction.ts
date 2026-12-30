@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 const OPEN = '[aria-expanded="true"]';
 
-const MARKED = '[data-highlight]';
+const MARKED = "[data-highlight]";
 
 /**
  * Reads which action in the dock currently has a panel open, by watching for `aria-expanded` on the
@@ -34,7 +34,7 @@ const useOpenAction = (): {
     const read = () => {
       const opened = holder.querySelector(OPEN);
 
-      setOpenAction(opened?.closest(MARKED)?.getAttribute('data-highlight') ?? null);
+      setOpenAction(opened?.closest(MARKED)?.getAttribute("data-highlight") ?? null);
     };
 
     read();
@@ -43,7 +43,7 @@ const useOpenAction = (): {
 
     watching.observe(holder, {
       attributes: true,
-      attributeFilter: ['aria-expanded'],
+      attributeFilter: ["aria-expanded"],
       subtree: true,
     });
 

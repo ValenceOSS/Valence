@@ -1,7 +1,7 @@
-import { SEARCH_PUNCTUATION } from '@ValenceCore/functions/SEARCH_PUNCTUATION';
-import { PLAIN_LETTERS } from '@ValenceCore/functions/PLAIN_LETTERS';
+import { SEARCH_PUNCTUATION } from "@ValenceCore/functions/SEARCH_PUNCTUATION";
+import { PLAIN_LETTERS } from "@ValenceCore/functions/PLAIN_LETTERS";
 
-const ACCENTS = new RegExp(`${SEARCH_PUNCTUATION.accents}|[ʻʼ]`, 'gu');
+const ACCENTS = new RegExp(`${SEARCH_PUNCTUATION.accents}|[ʻʼ]`, "gu");
 
 /**
  * Folds what was typed and what it is compared with to the same shape: lower case, accents and the
@@ -14,10 +14,10 @@ const ACCENTS = new RegExp(`${SEARCH_PUNCTUATION.accents}|[ʻʼ]`, 'gu');
 const foldForSearch = (said: string): string =>
   PLAIN_LETTERS.reduce(
     (text, [letter, plain]) => text.replaceAll(letter, plain),
-    said.toLowerCase().normalize('NFKD').replace(ACCENTS, '').normalize('NFKC'),
+    said.toLowerCase().normalize("NFKD").replace(ACCENTS, "").normalize("NFKC"),
   )
     .toLowerCase()
-    .replace(/\s+/gu, ' ')
+    .replace(/\s+/gu, " ")
     .trim();
 
 export { foldForSearch };

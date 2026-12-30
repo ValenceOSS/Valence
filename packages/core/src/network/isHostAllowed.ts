@@ -8,12 +8,12 @@
  * @returns Whether the host is allowed.
  */
 const isHostAllowed = (hostname: string, listed: readonly string[]): boolean => {
-  const host = hostname.toLowerCase().replace(/\.$/, '');
+  const host = hostname.toLowerCase().replace(/\.$/, "");
 
   return listed.some((entry) => {
     const allowed = entry.toLowerCase();
 
-    return allowed.startsWith('*.') ? host.endsWith(allowed.slice(1)) : host === allowed;
+    return allowed.startsWith("*.") ? host.endsWith(allowed.slice(1)) : host === allowed;
   });
 };
 

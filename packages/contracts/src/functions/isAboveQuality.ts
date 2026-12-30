@@ -1,5 +1,5 @@
-import { QUALITY_STEP_IDS } from '@ValenceContracts/schemas/QualityStep';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
+import { QUALITY_STEP_IDS } from "@ValenceContracts/schemas/QualityStep";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
 
 /**
  * Whether a quality is above a ceiling, so out of reach of somebody held to it.

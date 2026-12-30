@@ -1,7 +1,7 @@
-import { askForSeries, fetchSeriesDownloadOffer } from '@ValenceClient/downloads/fetchDownloads';
-import { thePhonesProfile } from '@ValenceMobile/playback/thePhonesProfile';
-import { chooseADownloadQuality } from '@ValenceMobile/downloads/chooseADownloadQuality';
-import { t } from '@ValenceI18n/t';
+import { askForSeries, fetchSeriesDownloadOffer } from "@ValenceClient/downloads/fetchDownloads";
+import { thePhonesProfile } from "@ValenceMobile/playback/thePhonesProfile";
+import { chooseADownloadQuality } from "@ValenceMobile/downloads/chooseADownloadQuality";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Offers the qualities some of a programme can be downloaded at, each costed across every episode
@@ -29,8 +29,8 @@ const askToKeepAProgrammeOnThisPhone = async (
 
   const quality = await chooseADownloadQuality(
     offer,
-    t('common.downloadTitle', { title }),
-    t('common.count.episodes', { count: mediaIds.length }),
+    t("common.downloadTitle", { title }),
+    t("common.count.episodes", { count: mediaIds.length }),
   );
 
   if (quality === null) {

@@ -1,14 +1,14 @@
-import { extname } from 'node:path';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { imageTypeFor } from './imageTypeFor';
-import { COMIC_INFO, readComicInfo } from './readComicInfo';
-import { inPageOrder } from './inPageOrder';
-import { readZipDirectory } from '@ValenceCore/zip/readZipDirectory';
-import { MOST_XML_BYTES } from './MOST_XML_BYTES';
-import { readZipEntry } from './readZipEntry';
-import type { ZipEntry } from '@ValenceCore/zip/readZipDirectory';
-import type { FixedBook } from './BookFile';
+import { extname } from "node:path";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { imageTypeFor } from "./imageTypeFor";
+import { COMIC_INFO, readComicInfo } from "./readComicInfo";
+import { inPageOrder } from "./inPageOrder";
+import { readZipDirectory } from "@ValenceCore/zip/readZipDirectory";
+import { MOST_XML_BYTES } from "./MOST_XML_BYTES";
+import { readZipEntry } from "./readZipEntry";
+import type { ZipEntry } from "@ValenceCore/zip/readZipDirectory";
+import type { FixedBook } from "./BookFile";
 
 /**
  * Opens a comic archive, which is a zip of pictures and not much else.
@@ -32,8 +32,8 @@ const openComicZip = async (
 
   if (entries === null) {
     onProblem?.(
-      toMessage('server.books.unreadable.notAnArchive', {
-        archive: 'ZIP',
+      toMessage("server.books.unreadable.notAnArchive", {
+        archive: "ZIP",
         extension: extname(path).slice(1).toLowerCase(),
       }),
     );
@@ -58,7 +58,7 @@ const openComicZip = async (
   const ordered = inPageOrder([...pages.keys()]);
 
   if (ordered.length === 0) {
-    onProblem?.(toMessage('server.books.unreadable.comicHasNoPictures'));
+    onProblem?.(toMessage("server.books.unreadable.comicHasNoPictures"));
 
     return null;
   }
@@ -69,7 +69,7 @@ const openComicZip = async (
     describedBytes === null ? null : readComicInfo(new TextDecoder().decode(describedBytes));
 
   return {
-    layout: 'fixed',
+    layout: "fixed",
     pageCount: ordered.length,
     ...(about === null ? {} : { about }),
     readPage: async (at) => {

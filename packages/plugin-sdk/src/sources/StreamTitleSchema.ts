@@ -1,7 +1,7 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const StreamTitleSchema = z.object({
-  kind: z.literal('film'),
+  kind: z.literal("film"),
   catalogueId: z.string().min(1).max(200),
   tmdbId: z.string().max(40).nullable(),
   imdbId: z.string().max(40).nullable(),

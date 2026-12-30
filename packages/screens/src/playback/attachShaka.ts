@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import { deliveredBitrateKbps } from '@ValenceClient/playback/deliveredBitrateKbps';
-import { teachShakaOurScheme } from '@ValenceScreens/playback/teachShakaOurScheme';
-import { followPlace } from '@ValenceScreens/playback/followPlace';
-import type { FollowedPlace } from '@ValenceScreens/playback/followPlace';
-import type { ShakaNetworking } from '@ValenceScreens/playback/teachShakaOurScheme';
-import type shaka from 'shaka-player/dist/shaka-player.compiled';
-import type { Buffer } from '@ValenceClient/playback/bufferFor';
+import { z } from "zod";
+import { deliveredBitrateKbps } from "@ValenceClient/playback/deliveredBitrateKbps";
+import { teachShakaOurScheme } from "@ValenceScreens/playback/teachShakaOurScheme";
+import { followPlace } from "@ValenceScreens/playback/followPlace";
+import type { FollowedPlace } from "@ValenceScreens/playback/followPlace";
+import type { ShakaNetworking } from "@ValenceScreens/playback/teachShakaOurScheme";
+import type shaka from "shaka-player/dist/shaka-player.compiled";
+import type { Buffer } from "@ValenceClient/playback/bufferFor";
 
 type ShakaVariant = {
   active: boolean;
@@ -76,7 +76,7 @@ const HttpStatusSchema = z.object({
   }),
 });
 
-type PlaybackFault = z.infer<typeof PlaybackFaultSchema>['detail'] & { httpStatus: number | null };
+type PlaybackFault = z.infer<typeof PlaybackFaultSchema>["detail"] & { httpStatus: number | null };
 
 type AttachOptions = {
   element: HTMLVideoElement;
@@ -181,7 +181,7 @@ const deliveredFormat = (
  * dependency, and a session that turns out to be direct play never needs it at all.
  */
 const loadShakaPlayer = async (): Promise<ShakaModule> => {
-  const imported: typeof shaka = (await import('shaka-player/dist/shaka-player.compiled')).default;
+  const imported: typeof shaka = (await import("shaka-player/dist/shaka-player.compiled")).default;
 
   return imported;
 };
@@ -288,7 +288,7 @@ const attachShaka = async ({
 
   const place = given ?? followPlace(element, startSeconds);
 
-  player.addEventListener?.('error', (event) => {
+  player.addEventListener?.("error", (event) => {
     const fault = faultFrom(event);
 
     if (fault !== null) {
@@ -296,7 +296,7 @@ const attachShaka = async ({
     }
   });
 
-  player.addEventListener?.('mediasourcerecovered', () => {
+  player.addEventListener?.("mediasourcerecovered", () => {
     onRecovered?.(place.read());
   });
 
@@ -339,7 +339,7 @@ const attachShaka = async ({
     readEstimatedKbps: () => {
       const estimated = player.getStats?.().estimatedBandwidth;
 
-      return typeof estimated === 'number' && Number.isFinite(estimated) && estimated > 0
+      return typeof estimated === "number" && Number.isFinite(estimated) && estimated > 0
         ? Math.round(estimated / 1000)
         : null;
     },

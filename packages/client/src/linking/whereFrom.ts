@@ -1,4 +1,4 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 /**
  * What to say about where a title comes from, among the facts about it: which linked server, or
@@ -17,7 +17,7 @@ const whereFrom = (
 
   return origin.isReachable
     ? origin.label
-    : t('common.nameCannotBeReachedRightNow', { name: origin.name });
+    : t("common.nameCannotBeReachedRightNow", { name: origin.name });
 };
 
 export { whereFrom };

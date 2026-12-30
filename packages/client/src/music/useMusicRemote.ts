@@ -1,12 +1,12 @@
-import { useEffect, useRef } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { onPresenceEvent } from '@ValenceClient/presence/presenceEvents';
-import { watchMusicDevices } from '@ValenceClient/music/watchMusicDevices';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import type { MusicPlayer } from '@ValenceClient/music/createMusicPlayer';
+import { useEffect, useRef } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { onPresenceEvent } from "@ValenceClient/presence/presenceEvents";
+import { watchMusicDevices } from "@ValenceClient/music/watchMusicDevices";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import type { MusicPlayer } from "@ValenceClient/music/createMusicPlayer";
 
 const FRESH_FOR_MS = 45_000;
 
@@ -101,7 +101,7 @@ const useMusicRemote = (player: MusicPlayer = theMusicPlayer()): void => {
 
   useEffect(() => {
     const stopObeying = onPresenceEvent((event) => {
-      if (event.kind === 'music') {
+      if (event.kind === "music") {
         player.obey(event.command);
       }
     });

@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import type { PartyPasswordDialogProps } from './PartyPasswordDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import type { PartyPasswordDialogProps } from "./PartyPasswordDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks for the password on a party somebody has been invited to.
@@ -27,7 +27,7 @@ import { t } from '@ValenceI18n/t';
  * @returns The dialog.
  */
 const PartyPasswordDialog = ({ isOpen, wasWrong, onJoin, onClose }: PartyPasswordDialogProps) => {
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const join = () => {
     if (password.length > 0) {
       onJoin(password);
@@ -36,7 +36,7 @@ const PartyPasswordDialog = ({ isOpen, wasWrong, onJoin, onClose }: PartyPasswor
 
   return (
     <Dialog
-      label={t('common.partyPasswordDialog.watchPartyPassword')}
+      label={t("common.partyPasswordDialog.watchPartyPassword")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -46,16 +46,16 @@ const PartyPasswordDialog = ({ isOpen, wasWrong, onJoin, onClose }: PartyPasswor
       focusFirst
     >
       <DialogHeader>
-        <DialogTitle>{t('common.partyPasswordDialog.thisWatchPartyHasAPassword')}</DialogTitle>
+        <DialogTitle>{t("common.partyPasswordDialog.thisWatchPartyHasAPassword")}</DialogTitle>
         <DialogSubtitle>
-          {t('common.partyPasswordDialog.whoeverInvitedYouSetOneAsk')}
+          {t("common.partyPasswordDialog.whoeverInvitedYouSetOneAsk")}
         </DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         <Field
-          label={t('common.password')}
-          {...(wasWrong ? { error: t('common.partyPasswordDialog.thatIsNotThePasswordFor') } : {})}
+          label={t("common.password")}
+          {...(wasWrong ? { error: t("common.partyPasswordDialog.thatIsNotThePasswordFor") } : {})}
         >
           <Input
             type="password"
@@ -63,7 +63,7 @@ const PartyPasswordDialog = ({ isOpen, wasWrong, onJoin, onClose }: PartyPasswor
             autoComplete="off"
             onValueChange={setPassword}
             onKeyDown={(event) => {
-              if (event.key === 'Enter') {
+              if (event.key === "Enter") {
                 join();
               }
             }}
@@ -72,9 +72,9 @@ const PartyPasswordDialog = ({ isOpen, wasWrong, onJoin, onClose }: PartyPasswor
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: t('common.notNow'), onChoose: onClose }}
+        dismiss={{ label: t("common.notNow"), onChoose: onClose }}
         confirm={{
-          label: t('common.partyPasswordDialog.join'),
+          label: t("common.partyPasswordDialog.join"),
           onChoose: join,
           disabled: password.length === 0,
         }}
@@ -83,6 +83,6 @@ const PartyPasswordDialog = ({ isOpen, wasWrong, onJoin, onClose }: PartyPasswor
   );
 };
 
-PartyPasswordDialog.displayName = 'PartyPasswordDialog';
+PartyPasswordDialog.displayName = "PartyPasswordDialog";
 
 export { PartyPasswordDialog };

@@ -1,26 +1,26 @@
-import { act, render } from '@testing-library/react-native';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { aTrack } from '@ValenceClient/testing/aTrack';
-import { tracksOf } from '@ValenceClient/books/tracksOf';
-import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
-import { aFakeAudiobookPlayer } from '@ValenceMobile/testing/aFakeAudiobookPlayer';
-import { TheFloatingPlayer } from './TheFloatingPlayer';
-import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
+import { act, render } from "@testing-library/react-native";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { aTrack } from "@ValenceClient/testing/aTrack";
+import { tracksOf } from "@ValenceClient/books/tracksOf";
+import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
+import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
+import { aFakeAudiobookPlayer } from "@ValenceMobile/testing/aFakeAudiobookPlayer";
+import { TheFloatingPlayer } from "./TheFloatingPlayer";
+import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
 
-jest.mock('@ValenceMobile/hooks/usePictureLights', () => {
+jest.mock("@ValenceMobile/hooks/usePictureLights", () => {
   const { usePictureLights: actual } = jest.requireActual<{
     usePictureLights: typeof usePictureLights;
-  }>('@ValenceMobile/hooks/usePictureLights');
+  }>("@ValenceMobile/hooks/usePictureLights");
 
   return { usePictureLights: jest.fn(actual) };
 });
 
 let mockFake = aFakeAudiobookPlayer();
 
-jest.mock('@ValenceMobile/books/thePhonesAudiobookPlayer', () => ({
+jest.mock("@ValenceMobile/books/thePhonesAudiobookPlayer", () => ({
   thePhonesAudiobookPlayer: () => mockFake.player,
 }));
 
@@ -29,8 +29,8 @@ beforeEach(() => {
   mockFake = aFakeAudiobookPlayer();
 });
 
-describe('TheFloatingPlayer', () => {
-  it('carries what is playing over a page of the music library', async () => {
+describe("TheFloatingPlayer", () => {
+  it("carries what is playing over a page of the music library", async () => {
     await act(() => {
       thePhonesMusicPlayer().play([aTrack(1)], 0);
     });
@@ -41,10 +41,10 @@ describe('TheFloatingPlayer', () => {
       },
     );
 
-    expect(drawn.getByText('Track 1')).toBeTruthy();
+    expect(drawn.getByText("Track 1")).toBeTruthy();
   });
 
-  it('reads ahead the colours of the narrowed cover the player is lit by, not the whole one', async () => {
+  it("reads ahead the colours of the narrowed cover the player is lit by, not the whole one", async () => {
     await act(() => {
       thePhonesMusicPlayer().play([aTrack(1)], 0);
     });
@@ -57,7 +57,7 @@ describe('TheFloatingPlayer', () => {
     );
   });
 
-  it('carries a book being heard too', async () => {
+  it("carries a book being heard too", async () => {
     thePhonesMusicPlayer().stop();
 
     const { book, chapters } = anAudiobook();
@@ -72,6 +72,6 @@ describe('TheFloatingPlayer', () => {
       },
     );
 
-    expect(drawn.getByText('Red Rising')).toBeTruthy();
+    expect(drawn.getByText("Red Rising")).toBeTruthy();
   });
 });

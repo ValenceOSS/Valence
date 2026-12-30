@@ -1,15 +1,15 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Audible's own field values and query terms, read by Audible rather than by people */
-import { z } from 'zod';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import { readAudibleBooks } from './readAudibleBooks';
-import type { AudibleBook } from './AudibleBook';
-import type { AudibleMarket } from './audibleMarketOf';
+import { z } from "zod";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import { readAudibleBooks } from "./readAudibleBooks";
+import type { AudibleBook } from "./AudibleBook";
+import type { AudibleMarket } from "./audibleMarketOf";
 
 const AT_ONCE = 50;
 
 const SeriesSchema = z.object({
   product: z.object({
-    title: z.string().catch(''),
+    title: z.string().catch(""),
     relationships: z
       .array(
         z.object({
@@ -47,7 +47,7 @@ const readAudibleSeriesBooks = async (
   }
 
   const members = series.data.product.relationships.filter(
-    (one) => one.relationship_to_product === 'child',
+    (one) => one.relationship_to_product === "child",
   );
   const books: AudibleBook[] = [];
 
@@ -64,7 +64,7 @@ const readAudibleSeriesBooks = async (
 
   for (const member of members) {
     const found = books.find((one) => one.asin === member.asin);
-    const position = (member.sequence ?? '').trim() === '' ? null : (member.sequence ?? null);
+    const position = (member.sequence ?? "").trim() === "" ? null : (member.sequence ?? null);
     const key = position ?? `title:${found?.title.toLowerCase() ?? member.asin}`;
 
     if (found !== undefined && !placed.has(key)) {

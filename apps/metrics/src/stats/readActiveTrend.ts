@@ -1,6 +1,6 @@
-import { sql } from 'drizzle-orm';
-import type { MetricsDatabase } from '@ValenceMetrics/db/MetricsDatabase';
-import type { DayCount } from './MetricsStats';
+import { sql } from "drizzle-orm";
+import type { MetricsDatabase } from "@ValenceMetrics/db/MetricsDatabase";
+import type { DayCount } from "./MetricsStats";
 
 const ACTIVE_WINDOW_DAYS = 30;
 

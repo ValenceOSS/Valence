@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { settleCookieSecurity } from './settleCookieSecurity';
+import { describe, expect, it, vi } from "vitest";
+import { settleCookieSecurity } from "./settleCookieSecurity";
 
 /**
  * Makes a settings store holding one cookie setting, which records what is written to it.
@@ -20,22 +20,22 @@ const storedAs = (cookieSecure: boolean) => {
   };
 };
 
-describe('settleCookieSecurity', () => {
-  it('lets the environment change what setup chose', async () => {
+describe("settleCookieSecurity", () => {
+  it("lets the environment change what setup chose", async () => {
     const settings = storedAs(true);
 
     expect((await settleCookieSecurity(settings, false)).cookieSecure).toBe(false);
     expect(settings.write).toHaveBeenCalledWith({ cookieSecure: false });
   });
 
-  it('keeps what setup chose where the environment says nothing', async () => {
+  it("keeps what setup chose where the environment says nothing", async () => {
     const settings = storedAs(true);
 
     expect((await settleCookieSecurity(settings, undefined)).cookieSecure).toBe(true);
     expect(settings.write).not.toHaveBeenCalled();
   });
 
-  it('writes nothing where the two already agree', async () => {
+  it("writes nothing where the two already agree", async () => {
     const settings = storedAs(false);
 
     await settleCookieSecurity(settings, false);

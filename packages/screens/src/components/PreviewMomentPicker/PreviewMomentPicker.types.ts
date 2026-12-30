@@ -1,4 +1,4 @@
-import type { PreviewMoment } from '@ValenceContracts/schemas/Library';
+import type { PreviewMoment } from "@ValenceContracts/schemas/Library";
 
 type PreviewMomentPickerProps = {
   mediaId: string;

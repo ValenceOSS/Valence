@@ -1,21 +1,21 @@
-import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card';
-import { useLayoutEffect, useRef, useState } from 'react';
-import { closeMorph } from '@ValenceLabs/core/animations/closeMorph';
-import { openMorph } from '@ValenceLabs/core/animations/openMorph';
-import { useSteadyAnchor } from '@ValenceLabs/core/components/Dropdown/useSteadyAnchor';
-import type { PreviewCardProps } from './PreviewCard.types';
-import { usePreviewCardGroup } from './usePreviewCardGroup';
-import '@ValenceLabs/core/components/Dropdown/dropdown.css';
-import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
-import { previewCardStyles } from '@ValenceLabs/core/components/PreviewCard/previewCardStyles';
-import { cn } from '@ValenceLabs/core/functions/cn';
+import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
+import { useLayoutEffect, useRef, useState } from "react";
+import { closeMorph } from "@ValenceLabs/core/animations/closeMorph";
+import { openMorph } from "@ValenceLabs/core/animations/openMorph";
+import { useSteadyAnchor } from "@ValenceLabs/core/components/Dropdown/useSteadyAnchor";
+import type { PreviewCardProps } from "./PreviewCard.types";
+import { usePreviewCardGroup } from "./usePreviewCardGroup";
+import "@ValenceLabs/core/components/Dropdown/dropdown.css";
+import { dropdownPositionerStyles } from "@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles";
+import { previewCardStyles } from "@ValenceLabs/core/components/PreviewCard/previewCardStyles";
+import { cn } from "@ValenceLabs/core/functions/cn";
 
 /** Shows more about whatever the pointer has stopped on without anything being pressed, after a pause so crossing a row of things doesn't flash a card on each; inside a PreviewCardGroup it hands its detail to the group's one card. */
 const PreviewCard = ({
   children,
   detail,
-  side = 'top',
-  align = 'end',
+  side = "top",
+  align = "end",
   list = false,
   media = false,
   defaultOpen = false,
@@ -35,9 +35,9 @@ const PreviewCard = ({
     if (open) {
       if (opened.current) return;
       opened.current = true;
-      el.style.setProperty('opacity', '0');
+      el.style.setProperty("opacity", "0");
       requestAnimationFrame(() => {
-        el.style.removeProperty('opacity');
+        el.style.removeProperty("opacity");
         if (opened.current) openMorph(el, tr);
       });
       return;
@@ -87,7 +87,7 @@ const PreviewCard = ({
           <BasePreviewCard.Popup
             ref={setEl}
             className={cn(
-              previewCardStyles({ look: list ? 'list' : media ? 'media' : 'plain' }),
+              previewCardStyles({ look: list ? "list" : media ? "media" : "plain" }),
               className,
             )}
             data-list={list || undefined}
@@ -100,6 +100,6 @@ const PreviewCard = ({
     </BasePreviewCard.Root>
   );
 };
-PreviewCard.displayName = 'PreviewCard';
+PreviewCard.displayName = "PreviewCard";
 
 export { PreviewCard };

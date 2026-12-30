@@ -1,5 +1,5 @@
-import type { NowListening } from '@ValenceContracts/schemas/BookRemote';
-import type { AudiobookPlayer } from '@ValenceClient/books/createAudiobookPlayer';
+import type { NowListening } from "@ValenceContracts/schemas/BookRemote";
+import type { AudiobookPlayer } from "@ValenceClient/books/createAudiobookPlayer";
 
 const REPORTS_EVERY_MS = 1000;
 

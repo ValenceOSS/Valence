@@ -1,4 +1,4 @@
-import type { LyricLine } from '@ValenceContracts/schemas/Music';
+import type { LyricLine } from "@ValenceContracts/schemas/Music";
 
 /**
  * Which line of synced lyrics is being sung at a moment: the last one whose time has come.

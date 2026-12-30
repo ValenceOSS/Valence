@@ -9,7 +9,7 @@
 const readWholeNumber = (text: string, low: number, high: number): number | null => {
   const value = Number(text.trim());
 
-  return text.trim() !== '' && Number.isInteger(value) && value >= low && value <= high
+  return text.trim() !== "" && Number.isInteger(value) && value >= low && value <= high
     ? value
     : null;
 };

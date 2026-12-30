@@ -1,6 +1,6 @@
-import type { AdminOverview, Monitor } from '@ValenceClient/admin/fetchAdmin';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { t } from '@ValenceI18n/t';
+import type { AdminOverview, Monitor } from "@ValenceClient/admin/fetchAdmin";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { t } from "@ValenceI18n/t";
 
 type CacheRow = {
   label: string;
@@ -25,42 +25,42 @@ type CacheRow = {
  * @returns The rows to show.
  */
 const cacheRows = (
-  cache: Monitor['cache'],
-  artwork: AdminOverview['artwork'],
+  cache: Monitor["cache"],
+  artwork: AdminOverview["artwork"],
   liveSessions: number,
   library: { bytes: number; itemCount: number } | null,
-  bookPages: AdminOverview['bookPages'] = null,
+  bookPages: AdminOverview["bookPages"] = null,
 ): CacheRow[] => {
   const pending = {
-    value: '—',
-    detail: t('screens.cacheBreakdown.cacheRows.stillCounting'),
+    value: "—",
+    detail: t("screens.cacheBreakdown.cacheRows.stillCounting"),
     bytes: null,
   };
 
   return [
     {
-      label: t('common.previewClips'),
+      label: t("common.previewClips"),
       ...(cache === null
         ? pending
         : {
             value: formatBytes(cache.previews.bytes),
             bytes: cache.previews.bytes,
-            detail: t('screens.cacheBreakdown.cacheRows.clips', { count: cache.previews.count }),
+            detail: t("screens.cacheBreakdown.cacheRows.clips", { count: cache.previews.count }),
           }),
     },
     {
-      label: t('screens.cacheBreakdown.cacheRows.scrubThumbnails'),
+      label: t("screens.cacheBreakdown.cacheRows.scrubThumbnails"),
       ...(cache === null
         ? pending
         : {
             value: formatBytes(cache.trickplay.bytes),
             bytes: cache.trickplay.bytes,
-            detail: t('screens.cacheBreakdown.cacheRows.sets', { count: cache.trickplay.count }),
+            detail: t("screens.cacheBreakdown.cacheRows.sets", { count: cache.trickplay.count }),
           }),
     },
     {
-      label: t('screens.cacheBreakdown.cacheRows.transcodeSessions'),
-      hint: t('screens.cacheBreakdown.cacheRows.filesThatWillNotPlayOn'),
+      label: t("screens.cacheBreakdown.cacheRows.transcodeSessions"),
+      hint: t("screens.cacheBreakdown.cacheRows.filesThatWillNotPlayOn"),
       ...(cache === null
         ? pending
         : {
@@ -68,42 +68,42 @@ const cacheRows = (
             bytes: cache.sessions.bytes,
             detail:
               cache.sessions.count <= liveSessions
-                ? t('screens.cacheBreakdown.cacheRows.running', { count: cache.sessions.count })
-                : t('screens.cacheBreakdown.cacheRows.leftBehindCount', {
+                ? t("screens.cacheBreakdown.cacheRows.running", { count: cache.sessions.count })
+                : t("screens.cacheBreakdown.cacheRows.leftBehindCount", {
                     count: cache.sessions.count - liveSessions,
                   }),
           }),
     },
     {
-      label: t('common.artwork'),
+      label: t("common.artwork"),
       ...(artwork === null
         ? pending
         : {
             value: formatBytes(artwork.bytes),
             bytes: artwork.bytes,
-            detail: t('screens.cacheBreakdown.cacheRows.images', { count: artwork.count }),
+            detail: t("screens.cacheBreakdown.cacheRows.images", { count: artwork.count }),
           }),
     },
     ...(bookPages === null || bookPages.count === 0
       ? []
       : [
           {
-            label: t('screens.cacheBreakdown.cacheRows.bookPages'),
-            hint: t('screens.cacheBreakdown.cacheRows.pagesOfBooksAndComicsAre'),
+            label: t("screens.cacheBreakdown.cacheRows.bookPages"),
+            hint: t("screens.cacheBreakdown.cacheRows.pagesOfBooksAndComicsAre"),
             value: formatBytes(bookPages.bytes),
             bytes: bookPages.bytes,
-            detail: t('common.count.pages', { count: bookPages.count }),
+            detail: t("common.count.pages", { count: bookPages.count }),
           },
         ]),
     {
-      label: t('screens.cacheBreakdown.cacheRows.mediaLibrary'),
+      label: t("screens.cacheBreakdown.cacheRows.mediaLibrary"),
       isLibrary: true,
       ...(library === null
         ? pending
         : {
             value: formatBytes(library.bytes),
             bytes: library.bytes,
-            detail: t('common.count.files', { count: library.itemCount }),
+            detail: t("common.count.files", { count: library.itemCount }),
           }),
     },
   ];

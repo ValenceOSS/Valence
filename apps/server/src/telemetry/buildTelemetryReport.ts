@@ -1,27 +1,27 @@
-import { bucketCount } from '@ValenceContracts/functions/bucketCount';
-import { bucketMemoryGb } from '@ValenceContracts/functions/bucketMemoryGb';
-import { TelemetryReportSchema } from '@ValenceContracts/schemas/TelemetryReport';
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
-import type { TelemetryReport } from '@ValenceContracts/schemas/TelemetryReport';
-import type { TranscodeDevice } from '@ValenceContracts/schemas/TranscodeDevice';
-import { bucketClients } from './bucketClients';
-import { readTelemetryCpu } from './readTelemetryCpu';
-import { readTelemetryGraphics } from './readTelemetryGraphics';
-import { readTelemetryOs } from './readTelemetryOs';
-import type { LibraryCounts } from './countTelemetryLibrary';
+import { bucketCount } from "@ValenceContracts/functions/bucketCount";
+import { bucketMemoryGb } from "@ValenceContracts/functions/bucketMemoryGb";
+import { TelemetryReportSchema } from "@ValenceContracts/schemas/TelemetryReport";
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
+import type { TelemetryReport } from "@ValenceContracts/schemas/TelemetryReport";
+import type { TranscodeDevice } from "@ValenceContracts/schemas/TranscodeDevice";
+import { bucketClients } from "./bucketClients";
+import { readTelemetryCpu } from "./readTelemetryCpu";
+import { readTelemetryGraphics } from "./readTelemetryGraphics";
+import { readTelemetryOs } from "./readTelemetryOs";
+import type { LibraryCounts } from "./countTelemetryLibrary";
 
 const VERSION_LENGTH = 40;
 
 type TelemetryReading = {
   installId: string;
   version: string;
-  installMethod: TelemetryReport['installMethod'];
+  installMethod: TelemetryReport["installMethod"];
   os: { platform: string; release: string; arch: string };
   cores: readonly { model: string }[];
   totalMemoryBytes: number;
   devices: readonly TranscodeDevice[];
   accels: readonly string[];
-  database: TelemetryReport['database'];
+  database: TelemetryReport["database"];
   library: LibraryCounts;
   clients: Record<ClientKind, number>;
 };
@@ -38,7 +38,7 @@ const buildTelemetryReport = (reading: TelemetryReading): TelemetryReport =>
   TelemetryReportSchema.parse({
     schemaVersion: 1,
     installId: reading.installId,
-    version: reading.version.trim().slice(0, VERSION_LENGTH) || '0.0.0',
+    version: reading.version.trim().slice(0, VERSION_LENGTH) || "0.0.0",
     installMethod: reading.installMethod,
     os: readTelemetryOs(reading.os),
     cpu: readTelemetryCpu(reading.cores),

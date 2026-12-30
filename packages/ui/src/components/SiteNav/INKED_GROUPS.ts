@@ -1,3 +1,3 @@
-const INKED_GROUPS: ReadonlySet<string> = new Set(['resources']);
+const INKED_GROUPS: ReadonlySet<string> = new Set(["resources"]);
 
 export { INKED_GROUPS };

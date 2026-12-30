@@ -1,4 +1,4 @@
-import type { PlaybackNote } from '@ValenceContracts/schemas/PlaybackNote';
+import type { PlaybackNote } from "@ValenceContracts/schemas/PlaybackNote";
 
 /**
  * Tells the server's log about something a player put right by itself, which otherwise leaves no
@@ -9,8 +9,8 @@ import type { PlaybackNote } from '@ValenceContracts/schemas/PlaybackNote';
  */
 const reportPlaybackNote = async (note: PlaybackNote, clientId: string): Promise<void> => {
   await fetch(`/api/playback/notes?clientId=${encodeURIComponent(clientId)}`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(note),
   }).catch(() => undefined);
 };

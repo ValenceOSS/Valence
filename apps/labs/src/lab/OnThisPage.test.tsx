@@ -1,9 +1,9 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { OnThisPage } from './OnThisPage';
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { OnThisPage } from "./OnThisPage";
 
-describe('OnThisPage', () => {
-  it('lists the sections of the page', async () => {
+describe("OnThisPage", () => {
+  it("lists the sections of the page", async () => {
     render(
       <>
         <div className="content">
@@ -14,9 +14,9 @@ describe('OnThisPage', () => {
         <OnThisPage slug="button" />
       </>,
     );
-    expect(await screen.findByRole('complementary', { name: 'On this page' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Sizes' }).getAttribute('href')).toContain(
-      'button--sizes',
+    expect(await screen.findByRole("complementary", { name: "On this page" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Sizes" }).getAttribute("href")).toContain(
+      "button--sizes",
     );
   });
 });

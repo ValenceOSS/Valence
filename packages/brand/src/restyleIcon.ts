@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const IconDocumentSchema = z.looseObject({
   groups: z.array(z.looseObject({ layers: z.array(z.looseObject({})) })),
@@ -31,7 +31,7 @@ const restyleIcon = (document: string, restyle: Restyle): string => {
             return layer;
           }
 
-          const { 'hidden-specializations': _byAppearance, ...rest } = layer;
+          const { "hidden-specializations": _byAppearance, ...rest } = layer;
 
           return { ...rest, hidden: true };
         }),

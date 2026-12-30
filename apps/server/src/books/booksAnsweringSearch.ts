@@ -1,5 +1,5 @@
-import { foldForSearch } from '@ValenceCore/functions/foldForSearch';
-import { scoreSearchMatch } from '@ValenceCore/functions/scoreSearchMatch';
+import { foldForSearch } from "@ValenceCore/functions/foldForSearch";
+import { scoreSearchMatch } from "@ValenceCore/functions/scoreSearchMatch";
 
 type BookSearched = {
   id: string;
@@ -53,7 +53,7 @@ const booksAnsweringSearch = (
           ...(book.authors ?? []).map((author) => ({ text: author, weight: AUTHOR })),
           ...(book.narrators ?? []).map((narrator) => ({ text: narrator, weight: NARRATOR })),
         ]) ??
-        (phrase !== '' && foldForSearch(book.overview ?? '').includes(phrase)
+        (phrase !== "" && foldForSearch(book.overview ?? "").includes(phrase)
           ? ONLY_IN_ITS_OVERVIEW
           : null),
     }))

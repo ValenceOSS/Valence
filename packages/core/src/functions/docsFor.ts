@@ -1,6 +1,6 @@
-import { DOCS_ADDRESS } from '@ValenceContracts/constants/DOCS_ADDRESS';
-import { PROBLEM_DOCS } from '@ValenceContracts/constants/PROBLEM_DOCS';
-import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
+import { DOCS_ADDRESS } from "@ValenceContracts/constants/DOCS_ADDRESS";
+import { PROBLEM_DOCS } from "@ValenceContracts/constants/PROBLEM_DOCS";
+import type { ProblemCode } from "@ValenceContracts/schemas/ProblemCode";
 
 /**
  * Where the documentation gives the steps that put a problem right, for a problem that has them.

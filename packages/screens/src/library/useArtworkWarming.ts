@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 const AT_ONCE = 6;
 
@@ -48,7 +48,7 @@ const pump = (): void => {
 
       const picture = new Image();
 
-      picture.decoding = 'async';
+      picture.decoding = "async";
       picture.src = url;
       keep(url, picture);
       slots.running += 1;
@@ -73,14 +73,14 @@ const pump = (): void => {
  * @param urls - The pictures, the first to be seen first.
  */
 const useArtworkWarming = (urls: readonly (string | undefined)[]): void => {
-  const wanted = urls.filter((url): url is string => url !== undefined).join('\n');
+  const wanted = urls.filter((url): url is string => url !== undefined).join("\n");
 
   useEffect(() => {
-    if (wanted === '' || typeof Image === 'undefined') {
+    if (wanted === "" || typeof Image === "undefined") {
       return;
     }
 
-    const queue = wanted.split('\n');
+    const queue = wanted.split("\n");
 
     queues.add(queue);
     pump();

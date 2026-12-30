@@ -1,38 +1,38 @@
-import { useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { useState } from "react";
+import { StyleSheet } from "react-native";
 import Reanimated, {
   Easing,
   FadeInDown,
   FadeOut,
   LayoutAnimationConfig,
   LinearTransition,
-} from 'react-native-reanimated';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useManageProfiles } from '@ValenceClient/profiles/useManageProfiles';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { screenTimeQueries } from '@ValenceClient/query/screenTimeQueries';
-import { SCREEN_TIME_ENDINGS } from '@ValenceContracts/schemas/ScreenTime';
-import type { MoreTime, ScreenTimeRules } from '@ValenceContracts/schemas/ScreenTime';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { AControlRow } from '@ValenceMobile/components/AControlRow/AControlRow';
-import { AnAllowanceChoice } from '@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AnAllowanceChoice/AnAllowanceChoice';
-import { AChoiceRow } from '@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AChoiceRow/AChoiceRow';
-import { ATimeRow } from '@ValenceMobile/components/TheAccount/components/TheScreenTime/components/ATimeRow/ATimeRow';
-import { ATodaysScreenTime } from '@ValenceMobile/components/TheAccount/components/TheScreenTime/components/ATodaysScreenTime/ATodaysScreenTime';
-import { AWeekOfScreenTime } from '@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AWeekOfScreenTime/AWeekOfScreenTime';
-import { useOwnersPinFirst } from '@ValenceMobile/components/TheAccount/useOwnersPinFirst';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheScreenTimeProps } from './TheScreenTime.types';
-import { t } from '@ValenceI18n/t';
+} from "react-native-reanimated";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useManageProfiles } from "@ValenceClient/profiles/useManageProfiles";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { screenTimeQueries } from "@ValenceClient/query/screenTimeQueries";
+import { SCREEN_TIME_ENDINGS } from "@ValenceContracts/schemas/ScreenTime";
+import type { MoreTime, ScreenTimeRules } from "@ValenceContracts/schemas/ScreenTime";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { AControlRow } from "@ValenceMobile/components/AControlRow/AControlRow";
+import { AnAllowanceChoice } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AnAllowanceChoice/AnAllowanceChoice";
+import { AChoiceRow } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AChoiceRow/AChoiceRow";
+import { ATimeRow } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/ATimeRow/ATimeRow";
+import { ATodaysScreenTime } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/ATodaysScreenTime/ATodaysScreenTime";
+import { AWeekOfScreenTime } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AWeekOfScreenTime/AWeekOfScreenTime";
+import { useOwnersPinFirst } from "@ValenceMobile/components/TheAccount/useOwnersPinFirst";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheScreenTimeProps } from "./TheScreenTime.types";
+import { t } from "@ValenceI18n/t";
 
 const FIRST_RULES: ScreenTimeRules = {
   weekdayMinutes: 60,
   weekendMinutes: 120,
   bedtime: null,
-  counts: 'everything',
-  whenTimeIsUp: 'finish',
+  counts: "everything",
+  whenTimeIsUp: "finish",
 };
 
 const FIRST_BEDTIME = { from: 20 * 60, until: 7 * 60 };
@@ -79,8 +79,8 @@ const TheScreenTime = ({ profileId }: TheScreenTimeProps) => {
   const list = useQuery(profileQueries.list());
   const query = screenTimeQueries.ofProfile(profileId);
   const held = useQuery(query);
-  const [clashing, setClashing] = useState<'from' | 'until' | null>(null);
-  const [giving, setGiving] = useState<MoreTime['minutes'] | null>(null);
+  const [clashing, setClashing] = useState<"from" | "until" | null>(null);
+  const [giving, setGiving] = useState<MoreTime["minutes"] | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const profile = list.data?.profiles.find((one) => one.id === profileId) ?? null;
   const standing = held.data;
@@ -88,8 +88,8 @@ const TheScreenTime = ({ profileId }: TheScreenTimeProps) => {
   if (profile === null || standing === undefined) {
     return list.isError || held.isError ? (
       <Words tone="danger">
-        {t('screens.householdProfiles.namesScreenTimeCouldNotBeRead', {
-          name: profile?.name ?? '',
+        {t("screens.householdProfiles.namesScreenTimeCouldNotBeRead", {
+          name: profile?.name ?? "",
         })}
       </Words>
     ) : (
@@ -110,7 +110,7 @@ const TheScreenTime = ({ profileId }: TheScreenTimeProps) => {
 
       const path = `/${profileId}/screen-time`;
       const refused = await manage(
-        next === null ? { path, method: 'DELETE' } : { path, method: 'PUT', body: next },
+        next === null ? { path, method: "DELETE" } : { path, method: "PUT", body: next },
       );
 
       if (refused !== null) {
@@ -122,14 +122,14 @@ const TheScreenTime = ({ profileId }: TheScreenTimeProps) => {
     });
   };
 
-  const giveMore = (minutes: MoreTime['minutes']) => {
+  const giveMore = (minutes: MoreTime["minutes"]) => {
     first(async () => {
       setProblem(null);
       setGiving(minutes);
 
       const refused = await manage({
         path: `/${profileId}/screen-time/more`,
-        method: 'POST',
+        method: "POST",
         body: { minutes },
       });
 
@@ -143,13 +143,13 @@ const TheScreenTime = ({ profileId }: TheScreenTimeProps) => {
     });
   };
 
-  const moveBedtime = (end: 'from' | 'until', minute: number) => {
+  const moveBedtime = (end: "from" | "until", minute: number) => {
     if (rules === null || bedtime === null) {
       return;
     }
 
     const moved =
-      end === 'from'
+      end === "from"
         ? { from: minute, until: bedtime.until }
         : { from: bedtime.from, until: minute };
 
@@ -163,7 +163,7 @@ const TheScreenTime = ({ profileId }: TheScreenTimeProps) => {
     keep({ ...rules, bedtime: moved });
   };
 
-  const allowance = (day: 'weekdayMinutes' | 'weekendMinutes', title: string) => {
+  const allowance = (day: "weekdayMinutes" | "weekendMinutes", title: string) => {
     if (rules === null) {
       return null;
     }
@@ -175,7 +175,7 @@ const TheScreenTime = ({ profileId }: TheScreenTimeProps) => {
         value={rules[day]}
         onChange={(minutes) => {
           keep(
-            day === 'weekdayMinutes'
+            day === "weekdayMinutes"
               ? { ...rules, weekdayMinutes: minutes }
               : { ...rules, weekendMinutes: minutes },
           );
@@ -188,9 +188,9 @@ const TheScreenTime = ({ profileId }: TheScreenTimeProps) => {
     <LayoutAnimationConfig skipEntering>
       <AGroup>
         <AControlRow
-          title={t('screens.householdProfiles.screenTime')}
-          detail={t('screens.householdProfiles.aDailyAllowanceAndBedtimeForName', { name })}
-          label={t('screens.householdProfiles.limitNamesScreenTime', { name })}
+          title={t("screens.householdProfiles.screenTime")}
+          detail={t("screens.householdProfiles.aDailyAllowanceAndBedtimeForName", { name })}
+          label={t("screens.householdProfiles.limitNamesScreenTime", { name })}
           isOn={rules !== null}
           onToggle={(isOn) => {
             setClashing(null);
@@ -202,7 +202,7 @@ const TheScreenTime = ({ profileId }: TheScreenTimeProps) => {
       {rules === null ? null : (
         <>
           <Reanimated.View {...rising(0)}>
-            <AGroup title={t('common.today')}>
+            <AGroup title={t("common.today")}>
               <ATodaysScreenTime
                 name={name}
                 today={standing.today}
@@ -213,37 +213,37 @@ const TheScreenTime = ({ profileId }: TheScreenTimeProps) => {
           </Reanimated.View>
 
           <Reanimated.View {...rising(1)}>
-            <AGroup title={t('client.admin.logRanges.last7Days')}>
+            <AGroup title={t("client.admin.logRanges.last7Days")}>
               <AWeekOfScreenTime days={standing.days} />
             </AGroup>
           </Reanimated.View>
 
           <Reanimated.View {...rising(2)}>
-            <AGroup title={t('screens.householdProfiles.dailyAllowance')}>
-              {allowance('weekdayMinutes', t('screens.householdProfiles.weekdays'))}
-              {allowance('weekendMinutes', t('screens.householdProfiles.weekends'))}
+            <AGroup title={t("screens.householdProfiles.dailyAllowance")}>
+              {allowance("weekdayMinutes", t("screens.householdProfiles.weekdays"))}
+              {allowance("weekendMinutes", t("screens.householdProfiles.weekends"))}
               <AChoiceRow
-                title={t('screens.householdProfiles.whatCounts')}
+                title={t("screens.householdProfiles.whatCounts")}
                 items={[
-                  { id: 'everything', label: t('common.everything') },
-                  { id: 'video', label: t('screens.householdProfiles.onlyVideo') },
+                  { id: "everything", label: t("common.everything") },
+                  { id: "video", label: t("screens.householdProfiles.onlyVideo") },
                 ]}
                 value={rules.counts}
                 onSelect={(id) => {
-                  keep({ ...rules, counts: id === 'video' ? 'video' : 'everything' });
+                  keep({ ...rules, counts: id === "video" ? "video" : "everything" });
                 }}
               />
               <AChoiceRow
-                title={t('screens.householdProfiles.whenTimeIsUp')}
+                title={t("screens.householdProfiles.whenTimeIsUp")}
                 items={[
-                  { id: 'stop', label: t('screens.householdProfiles.stopStraightAway') },
-                  { id: 'finish', label: t('screens.householdProfiles.finishWhatIsPlaying') },
+                  { id: "stop", label: t("screens.householdProfiles.stopStraightAway") },
+                  { id: "finish", label: t("screens.householdProfiles.finishWhatIsPlaying") },
                   {
-                    id: 'oneMore',
+                    id: "oneMore",
                     label: t(
-                      rules.counts === 'video'
-                        ? 'screens.householdProfiles.oneMoreEpisode'
-                        : 'screens.householdProfiles.oneMoreEpisodeOrSong',
+                      rules.counts === "video"
+                        ? "screens.householdProfiles.oneMoreEpisode"
+                        : "screens.householdProfiles.oneMoreEpisodeOrSong",
                     ),
                   },
                 ]}
@@ -262,9 +262,9 @@ const TheScreenTime = ({ profileId }: TheScreenTimeProps) => {
           <Reanimated.View {...rising(3)}>
             <AGroup isSmooth>
               <AControlRow
-                title={t('screens.householdProfiles.bedtime')}
-                detail={t('screens.householdProfiles.nothingPlaysAtBedtime')}
-                label={t('screens.householdProfiles.setABedtimeForName', { name })}
+                title={t("screens.householdProfiles.bedtime")}
+                detail={t("screens.householdProfiles.nothingPlaysAtBedtime")}
+                label={t("screens.householdProfiles.setABedtimeForName", { name })}
                 isOn={bedtime !== null}
                 onToggle={(isOn) => {
                   setClashing(null);
@@ -276,28 +276,28 @@ const TheScreenTime = ({ profileId }: TheScreenTimeProps) => {
                 : [
                     <ATimeRow
                       key="from"
-                      title={t('screens.householdProfiles.bedtimeStarts')}
+                      title={t("screens.householdProfiles.bedtimeStarts")}
                       minute={bedtime.from}
                       problem={
-                        clashing === 'from'
-                          ? t('screens.householdProfiles.bedtimeCannotStartAndEndTogether')
+                        clashing === "from"
+                          ? t("screens.householdProfiles.bedtimeCannotStartAndEndTogether")
                           : null
                       }
                       onChange={(minute) => {
-                        moveBedtime('from', minute);
+                        moveBedtime("from", minute);
                       }}
                     />,
                     <ATimeRow
                       key="until"
-                      title={t('screens.householdProfiles.bedtimeEnds')}
+                      title={t("screens.householdProfiles.bedtimeEnds")}
                       minute={bedtime.until}
                       problem={
-                        clashing === 'until'
-                          ? t('screens.householdProfiles.bedtimeCannotStartAndEndTogether')
+                        clashing === "until"
+                          ? t("screens.householdProfiles.bedtimeCannotStartAndEndTogether")
                           : null
                       }
                       onChange={(minute) => {
-                        moveBedtime('until', minute);
+                        moveBedtime("until", minute);
                       }}
                     />,
                   ]}
@@ -317,6 +317,6 @@ const TheScreenTime = ({ profileId }: TheScreenTimeProps) => {
   );
 };
 
-TheScreenTime.displayName = 'TheScreenTime';
+TheScreenTime.displayName = "TheScreenTime";
 
 export { TheScreenTime };

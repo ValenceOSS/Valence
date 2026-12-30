@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { ContainerSchema, VideoCodecSchema, VideoRangeSchema } from './MediaItem';
-import { QualityStepIdSchema } from './QualityStep';
+import { z } from "zod";
+import { ContainerSchema, VideoCodecSchema, VideoRangeSchema } from "./MediaItem";
+import { QualityStepIdSchema } from "./QualityStep";
 
 const KeptCopySchema = z.object({
   quality: QualityStepIdSchema,

@@ -1,6 +1,6 @@
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { TABS_AT_MOST } from '@ValenceMobile/components/TheTabs/TABS_AT_MOST';
-import type { ABesideTheTabs } from './besideTheTabs.types';
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { TABS_AT_MOST } from "@ValenceMobile/components/TheTabs/TABS_AT_MOST";
+import type { ABesideTheTabs } from "./besideTheTabs.types";
 
 const AROUND_THE_TABS = 12;
 

@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { followUpReading } from './followUpReading';
+import { describe, expect, it, vi } from "vitest";
+import { followUpReading } from "./followUpReading";
 
 const aLibrary = () => {
   const asked: string[] = [];
@@ -13,45 +13,45 @@ const aLibrary = () => {
   return {
     asked,
     work: {
-      fetchLogos: step('logos'),
-      detectSegments: step('segments'),
-      regeneratePreviews: step('previews'),
-      regenerateTrickplay: step('trickplay'),
+      fetchLogos: step("logos"),
+      detectSegments: step("segments"),
+      regeneratePreviews: step("previews"),
+      regenerateTrickplay: step("trickplay"),
     },
   };
 };
 
-describe('followUpReading', () => {
-  it('fetches lettering, the intros and credits chapters name, then previews and scrubbing thumbnails, for films', async () => {
+describe("followUpReading", () => {
+  it("fetches lettering, the intros and credits chapters name, then previews and scrubbing thumbnails, for films", async () => {
     const { asked, work } = aLibrary();
 
-    await followUpReading(work, 'films', 'movies');
+    await followUpReading(work, "films", "movies");
 
-    expect(asked).toEqual(['logos', 'segments', 'previews', 'trickplay']);
-    expect(work.fetchLogos).toHaveBeenCalledWith('films');
-    expect(work.detectSegments).toHaveBeenCalledWith('films', true);
+    expect(asked).toEqual(["logos", "segments", "previews", "trickplay"]);
+    expect(work.fetchLogos).toHaveBeenCalledWith("films");
+    expect(work.detectSegments).toHaveBeenCalledWith("films", true);
   });
 
-  it('also looks for intros and credits in a library of programmes', async () => {
+  it("also looks for intros and credits in a library of programmes", async () => {
     const { asked, work } = aLibrary();
 
-    await followUpReading(work, 'shows', 'shows');
+    await followUpReading(work, "shows", "shows");
 
-    expect(asked).toEqual(['logos', 'segments', 'previews', 'trickplay']);
+    expect(asked).toEqual(["logos", "segments", "previews", "trickplay"]);
   });
 
-  it('looks for intros and credits in a library of anime too', async () => {
+  it("looks for intros and credits in a library of anime too", async () => {
     const { asked, work } = aLibrary();
 
-    await followUpReading(work, 'anime', 'anime');
+    await followUpReading(work, "anime", "anime");
 
-    expect(asked).toEqual(['logos', 'segments', 'previews', 'trickplay']);
+    expect(asked).toEqual(["logos", "segments", "previews", "trickplay"]);
   });
 
-  it('does nothing for music', async () => {
+  it("does nothing for music", async () => {
     const { asked, work } = aLibrary();
 
-    await followUpReading(work, 'songs', 'music');
+    await followUpReading(work, "songs", "music");
 
     expect(asked).toEqual([]);
   });

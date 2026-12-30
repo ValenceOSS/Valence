@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useState, type RefObject } from "react";
 
 /** Tells whether a scrolling box has more above or below, so its edges can fade into what's hidden. */
 const useEdgeFade = (box: RefObject<HTMLElement | null>) => {
@@ -17,10 +17,10 @@ const useEdgeFade = (box: RefObject<HTMLElement | null>) => {
     const sizes = new ResizeObserver(measure);
     sizes.observe(el);
     [...el.children].forEach((child) => sizes.observe(child));
-    el.addEventListener('scroll', measure, { passive: true });
+    el.addEventListener("scroll", measure, { passive: true });
     return () => {
       sizes.disconnect();
-      el.removeEventListener('scroll', measure);
+      el.removeEventListener("scroll", measure);
     };
   }, [box]);
   return edges;

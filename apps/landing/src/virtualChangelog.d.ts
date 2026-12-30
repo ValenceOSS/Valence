@@ -1,4 +1,4 @@
-declare module 'virtual:changelog' {
+declare module "virtual:changelog" {
   type GithubReleaseJson = {
     tag_name: string;
     name: string | null;

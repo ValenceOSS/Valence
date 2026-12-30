@@ -1,4 +1,4 @@
-import type { Variants } from 'motion/react';
+import type { Variants } from "motion/react";
 
 const SETTLE = [0.22, 1, 0.36, 1] as const;
 
@@ -18,20 +18,20 @@ const pageVariants = (isStill: boolean): Variants =>
         gone: { opacity: 0, transition: { duration: 0.15 } },
       }
     : {
-        hidden: { opacity: 0, y: 28, scale: 0.985, filter: 'blur(14px)' },
+        hidden: { opacity: 0, y: 28, scale: 0.985, filter: "blur(14px)" },
         shown: {
           opacity: 1,
           y: 0,
           scale: 1,
-          filter: 'blur(0px)',
+          filter: "blur(0px)",
           transition: { duration: 0.6, ease: SETTLE },
-          transitionEnd: { filter: 'none' },
+          transitionEnd: { filter: "none" },
         },
         gone: {
           opacity: 0,
           y: -14,
           scale: 0.99,
-          filter: 'blur(10px)',
+          filter: "blur(10px)",
           transition: { duration: 0.24, ease: SETTLE },
         },
       };

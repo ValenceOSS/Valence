@@ -1,8 +1,8 @@
-import { ShowSummarySchema } from '@ValenceContracts/schemas/Show';
-import { artworkOfJellyfinItem } from '@ValenceClient/jellyfin/artworkOfJellyfinItem';
-import type { ShowSummary } from '@ValenceContracts/schemas/Show';
-import type { JellyfinContext } from '@ValenceClient/jellyfin/JellyfinContext';
-import type { JellyfinItem } from '@ValenceClient/jellyfin/JellyfinSchemas';
+import { ShowSummarySchema } from "@ValenceContracts/schemas/Show";
+import { artworkOfJellyfinItem } from "@ValenceClient/jellyfin/artworkOfJellyfinItem";
+import type { ShowSummary } from "@ValenceContracts/schemas/Show";
+import type { JellyfinContext } from "@ValenceClient/jellyfin/JellyfinContext";
+import type { JellyfinItem } from "@ValenceClient/jellyfin/JellyfinSchemas";
 
 /**
  * A series on a Jellyfin server, summarised as Valence summarises a programme. Valence's apps fetch
@@ -17,7 +17,7 @@ import type { JellyfinItem } from '@ValenceClient/jellyfin/JellyfinSchemas';
 const showSummaryOfJellyfinSeries = (
   series: JellyfinItem,
   libraryId: string,
-  context: Pick<JellyfinContext, 'address' | 'book'>,
+  context: Pick<JellyfinContext, "address" | "book">,
 ): ShowSummary => {
   const id = context.book.valenceIdOf(series.Id);
   const artwork = artworkOfJellyfinItem(series, context.address);

@@ -1,4 +1,4 @@
-import type { TrackLoudness } from '@ValenceContracts/schemas/Music';
+import type { TrackLoudness } from "@ValenceContracts/schemas/Music";
 
 type LoudnessColumns = {
   trackGainDb: number | null;

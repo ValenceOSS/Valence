@@ -1,6 +1,6 @@
-import { CATALOGUE_IMAGES } from '@ValenceServer/images/CATALOGUE_IMAGES';
+import { CATALOGUE_IMAGES } from "@ValenceServer/images/CATALOGUE_IMAGES";
 
-const PICTURES = '/api/catalogue/pictures';
+const PICTURES = "/api/catalogue/pictures";
 
 /**
  * Where this server serves one of the catalogue's pictures from, so a client draws it from here

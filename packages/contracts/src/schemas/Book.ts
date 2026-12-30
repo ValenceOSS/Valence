@@ -1,71 +1,71 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const BOOK_LAYOUTS = ['fixed', 'reflow', 'audio'] as const;
+const BOOK_LAYOUTS = ["fixed", "reflow", "audio"] as const;
 
-const TEXT_BOOK_FORMATS = ['cbz', 'cbr', 'pdf', 'epub'] as const;
+const TEXT_BOOK_FORMATS = ["cbz", "cbr", "pdf", "epub"] as const;
 
-const AUDIOBOOK_FORMATS = ['m4b', 'm4a', 'mp3', 'aac', 'ogg', 'opus', 'flac'] as const;
+const AUDIOBOOK_FORMATS = ["m4b", "m4a", "mp3", "aac", "ogg", "opus", "flac"] as const;
 
 const BOOK_FORMATS = [...TEXT_BOOK_FORMATS, ...AUDIOBOOK_FORMATS] as const;
 
-const READING_DIRECTIONS = ['rightToLeft', 'leftToRight'] as const;
+const READING_DIRECTIONS = ["rightToLeft", "leftToRight"] as const;
 
 const BOOK_DOCUMENT_TAGS = [
-  'p',
-  'div',
-  'span',
-  'br',
-  'hr',
-  'h1',
-  'h2',
-  'h3',
-  'h4',
-  'h5',
-  'h6',
-  'em',
-  'i',
-  'strong',
-  'b',
-  'u',
-  's',
-  'small',
-  'sub',
-  'sup',
-  'mark',
-  'blockquote',
-  'q',
-  'cite',
-  'pre',
-  'code',
-  'ul',
-  'ol',
-  'li',
-  'dl',
-  'dt',
-  'dd',
-  'table',
-  'thead',
-  'tbody',
-  'tfoot',
-  'tr',
-  'th',
-  'td',
-  'caption',
-  'img',
-  'figure',
-  'figcaption',
-  'a',
-  'ruby',
-  'rt',
-  'rp',
-  'section',
-  'article',
-  'aside',
-  'header',
-  'footer',
-  'nav',
-  'abbr',
-  'time',
+  "p",
+  "div",
+  "span",
+  "br",
+  "hr",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "em",
+  "i",
+  "strong",
+  "b",
+  "u",
+  "s",
+  "small",
+  "sub",
+  "sup",
+  "mark",
+  "blockquote",
+  "q",
+  "cite",
+  "pre",
+  "code",
+  "ul",
+  "ol",
+  "li",
+  "dl",
+  "dt",
+  "dd",
+  "table",
+  "thead",
+  "tbody",
+  "tfoot",
+  "tr",
+  "th",
+  "td",
+  "caption",
+  "img",
+  "figure",
+  "figcaption",
+  "a",
+  "ruby",
+  "rt",
+  "rp",
+  "section",
+  "article",
+  "aside",
+  "header",
+  "footer",
+  "nav",
+  "abbr",
+  "time",
 ] as const;
 
 const BookLayoutSchema = z.enum(BOOK_LAYOUTS);
@@ -81,7 +81,7 @@ const ChapterMarkSchema = z.object({
   continues: z
     .boolean()
     .optional()
-    .describe('Whether this is the rest of a chapter that started in the file before.'),
+    .describe("Whether this is the rest of a chapter that started in the file before."),
 });
 
 const BookChapterSchema = z.object({
@@ -247,7 +247,7 @@ const BookmarkListSchema = z.object({ bookmarks: z.array(BookmarkSchema) });
  */
 const directionFor = (
   layout: z.infer<typeof BookLayoutSchema>,
-): z.infer<typeof ReadingDirectionSchema> => (layout === 'fixed' ? 'rightToLeft' : 'leftToRight');
+): z.infer<typeof ReadingDirectionSchema> => (layout === "fixed" ? "rightToLeft" : "leftToRight");
 
 const AUDIOBOOK_FORMAT_SET: ReadonlySet<string> = new Set(AUDIOBOOK_FORMATS);
 
@@ -288,7 +288,7 @@ const PLACE_LINK = /^#valence-part-(\d+)(?::(.+))?$/;
  * @returns The link.
  */
 const linkToBookPlace = (part: number, anchor: string | null): string =>
-  `#valence-part-${part.toString()}${anchor === null ? '' : `:${anchor}`}`;
+  `#valence-part-${part.toString()}${anchor === null ? "" : `:${anchor}`}`;
 
 /**
  * Reads the place a link inside a book points at, where it points at one.

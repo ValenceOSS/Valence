@@ -1,4 +1,4 @@
-import type { AnimeNumbering, AnimeQuestion } from '@ValenceContracts/schemas/Anime';
+import type { AnimeNumbering, AnimeQuestion } from "@ValenceContracts/schemas/Anime";
 
 type AnimeQuestionCardProps = {
   question: AnimeQuestion;

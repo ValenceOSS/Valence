@@ -1,7 +1,7 @@
-import { serverAddress } from '@ValenceClient/session/serverAddress';
-import type { Connect } from '@ValenceClient/realtime/createRealtimeClient';
+import { serverAddress } from "@ValenceClient/session/serverAddress";
+import type { Connect } from "@ValenceClient/realtime/createRealtimeClient";
 
-const PATH = '/api/realtime';
+const PATH = "/api/realtime";
 
 /**
  * Opens the live connection to whichever Valence this client watches.
@@ -27,7 +27,7 @@ const theDesktopsSocket: Connect = (handlers) => {
   }
 
   const asked = new URL(server);
-  const scheme = asked.protocol === 'https:' ? 'wss:' : 'ws:';
+  const scheme = asked.protocol === "https:" ? "wss:" : "ws:";
   const socket = new WebSocket(`${scheme}//${asked.host}${PATH}`);
 
   socket.onopen = () => {

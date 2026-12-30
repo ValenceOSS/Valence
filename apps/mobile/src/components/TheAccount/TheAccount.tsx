@@ -1,19 +1,19 @@
-import { switchProfile } from '@ValenceClient/profiles/switchProfile';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useLayoutEffect, useRef, useState } from 'react';
-import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
-import type { ComponentRef } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { GestureDetector } from 'react-native-gesture-handler';
+import { switchProfile } from "@ValenceClient/profiles/switchProfile";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useLayoutEffect, useRef, useState } from "react";
+import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
+import type { ComponentRef } from "react";
+import { StyleSheet, View } from "react-native";
+import { GestureDetector } from "react-native-gesture-handler";
 import Animated, {
   SlideInLeft,
   SlideInRight,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
-} from 'react-native-reanimated';
-import * as Haptics from 'expo-haptics';
-import { UserPen } from '@keyline-icons/react-native';
+} from "react-native-reanimated";
+import * as Haptics from "expo-haptics";
+import { UserPen } from "@keyline-icons/react-native";
 import {
   Download,
   EyeOff,
@@ -31,51 +31,51 @@ import {
   Settings,
   ShieldCheck,
   Users,
-} from '@keyline-icons/react-native/fill';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { aboutQueries } from '@ValenceClient/query/aboutQueries';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { notificationQueries } from '@ValenceClient/query/notificationQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
-import { isAskedFor } from '@ValenceContracts/functions/isAskedFor';
-import { describeTheBuild } from '@ValenceClient/about/describeTheBuild';
-import { describeTheServer } from '@ValenceClient/about/describeTheServer';
-import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { AFace } from '@ValenceMobile/components/AFace/AFace';
-import { AFaceMarks } from '@ValenceMobile/components/AFaceMarks/AFaceMarks';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { ARising } from '@ValenceMobile/components/ARising/ARising';
-import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useAccountPanels } from '@ValenceMobile/components/TheAccount/useAccountPanels';
-import { ACCOUNT_PANELS } from '@ValenceMobile/components/TheAccount/ACCOUNT_PANELS';
-import { parentPanelOf } from '@ValenceMobile/components/TheAccount/parentPanelOf';
-import { slidesOut } from '@ValenceMobile/components/TheAccount/slidesOut';
-import { arrivesInPlace } from '@ValenceMobile/components/TheAccount/arrivesInPlace';
-import { useSwipeBack } from '@ValenceMobile/hooks/useSwipeBack';
-import { useScrollMemory } from '@ValenceMobile/components/TheAccount/useScrollMemory';
-import { AFaceChooser } from '@ValenceMobile/components/TheAccount/components/AFaceChooser/AFaceChooser';
-import { ACardGlow } from '@ValenceMobile/components/ACardGlow/ACardGlow';
-import { ACardHead } from '@ValenceMobile/components/ACardHead/ACardHead';
-import { useIsShortScreen } from '@ValenceMobile/hooks/useIsShortScreen';
-import { CARD_GOES_BACK } from '@ValenceMobile/components/APageStack/CARD_GOES_BACK';
-import { GROUPS_SEE_THROUGH } from '@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH';
-import { TheDownloads } from '@ValenceMobile/components/TheDownloads/TheDownloads';
-import { DOWNLOAD_KINDS } from '@ValenceMobile/components/TheDownloads/DOWNLOAD_KINDS';
-import { ARequestsList } from '@ValenceMobile/components/TheRequests/components/ARequestsList/ARequestsList';
-import { ANotificationsList } from '@ValenceMobile/components/TheNotifications/components/ANotificationsList/ANotificationsList';
-import { AnAccountPanel } from '@ValenceMobile/components/TheAccount/components/AnAccountPanel/AnAccountPanel';
-import { useAccountPanelHead } from '@ValenceMobile/components/TheAccount/useAccountPanelHead';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import type { ARectOnScreen } from '@ValenceMobile/carrying/makeTheCarried.types';
-import type { TheAccountProps } from './TheAccount.types';
-import { t } from '@ValenceI18n/t';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
+} from "@keyline-icons/react-native/fill";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { aboutQueries } from "@ValenceClient/query/aboutQueries";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { notificationQueries } from "@ValenceClient/query/notificationQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { useHeldFiles } from "@ValenceClient/downloads/useHeldFiles";
+import { isAskedFor } from "@ValenceContracts/functions/isAskedFor";
+import { describeTheBuild } from "@ValenceClient/about/describeTheBuild";
+import { describeTheServer } from "@ValenceClient/about/describeTheServer";
+import { theBuildInfo } from "@ValenceClient/about/theBuildInfo";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { AFace } from "@ValenceMobile/components/AFace/AFace";
+import { AFaceMarks } from "@ValenceMobile/components/AFaceMarks/AFaceMarks";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { ARising } from "@ValenceMobile/components/ARising/ARising";
+import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useAccountPanels } from "@ValenceMobile/components/TheAccount/useAccountPanels";
+import { ACCOUNT_PANELS } from "@ValenceMobile/components/TheAccount/ACCOUNT_PANELS";
+import { parentPanelOf } from "@ValenceMobile/components/TheAccount/parentPanelOf";
+import { slidesOut } from "@ValenceMobile/components/TheAccount/slidesOut";
+import { arrivesInPlace } from "@ValenceMobile/components/TheAccount/arrivesInPlace";
+import { useSwipeBack } from "@ValenceMobile/hooks/useSwipeBack";
+import { useScrollMemory } from "@ValenceMobile/components/TheAccount/useScrollMemory";
+import { AFaceChooser } from "@ValenceMobile/components/TheAccount/components/AFaceChooser/AFaceChooser";
+import { ACardGlow } from "@ValenceMobile/components/ACardGlow/ACardGlow";
+import { ACardHead } from "@ValenceMobile/components/ACardHead/ACardHead";
+import { useIsShortScreen } from "@ValenceMobile/hooks/useIsShortScreen";
+import { CARD_GOES_BACK } from "@ValenceMobile/components/APageStack/CARD_GOES_BACK";
+import { GROUPS_SEE_THROUGH } from "@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH";
+import { TheDownloads } from "@ValenceMobile/components/TheDownloads/TheDownloads";
+import { DOWNLOAD_KINDS } from "@ValenceMobile/components/TheDownloads/DOWNLOAD_KINDS";
+import { ARequestsList } from "@ValenceMobile/components/TheRequests/components/ARequestsList/ARequestsList";
+import { ANotificationsList } from "@ValenceMobile/components/TheNotifications/components/ANotificationsList/ANotificationsList";
+import { AnAccountPanel } from "@ValenceMobile/components/TheAccount/components/AnAccountPanel/AnAccountPanel";
+import { useAccountPanelHead } from "@ValenceMobile/components/TheAccount/useAccountPanelHead";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import type { ARectOnScreen } from "@ValenceMobile/carrying/makeTheCarried.types";
+import type { TheAccountProps } from "./TheAccount.types";
+import { t } from "@ValenceI18n/t";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
 
 const FACE = 132;
 
@@ -90,12 +90,12 @@ const FACE_GONE_AT = 140;
 const SETTLES_AFTER = 80;
 
 const styles = StyleSheet.create({
-  about: { alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingTop: 4 },
+  about: { alignItems: "center", gap: 4, paddingHorizontal: 12, paddingTop: 4 },
   away: { opacity: 0 },
   content: { gap: 24 },
   overTheGlow: { zIndex: 1 },
   whole: { flex: 1 },
-  beneath: { position: 'absolute' },
+  beneath: { position: "absolute" },
 });
 
 /**
@@ -148,12 +148,12 @@ const TheAccount = ({
     enabled: onAsk !== undefined,
   });
   const held = useHeldFiles();
-  const reportsFeatures = useServerHas('server.reportsFeatures');
-  const canLeaveOffHome = useServerHas('home.leavesOut') === true;
-  const hasSeasons = useServerHas('library.seasonalFilms') === true;
+  const reportsFeatures = useServerHas("server.reportsFeatures");
+  const canLeaveOffHome = useServerHas("home.leavesOut") === true;
+  const hasSeasons = useServerHas("library.seasonalFilms") === true;
   const hasHomeChoices = canLeaveOffHome || hasSeasons;
   const { isDemo } = useWhatIMayDo();
-  const mayChangeSettings = useWatchingMay('mayChangeSettings');
+  const mayChangeSettings = useWatchingMay("mayChangeSettings");
   const isKids = useIsWatchingKids();
   const panels = useAccountPanels();
   const pluginPanels = panels.filter((panel) =>
@@ -166,7 +166,7 @@ const TheAccount = ({
   const cache = useQueryClient();
   const household = useQuery(profileQueries.list());
   const canSwitch =
-    useServerHas('profiles.chosenPerSession') === true &&
+    useServerHas("profiles.chosenPerSession") === true &&
     (household.data?.profiles.length ?? 0) > 1;
   const unread = inbox.data?.unread ?? 0;
   const asked = (requests.data ?? []).filter(isAskedFor).length;
@@ -197,7 +197,7 @@ const TheAccount = ({
     tucked.set(tuck.isAtOnce ? tuck.to : withTiming(tuck.to, { duration: SWAPS_OVER }));
   }, [tuck, tucked]);
 
-  const head = useAccountPanelHead(panel ?? 'profile');
+  const head = useAccountPanelHead(panel ?? "profile");
 
   /**
    * Opens a part of the account in this card, or goes back to the account itself: which way it
@@ -214,9 +214,9 @@ const TheAccount = ({
    *   into place, takes its place where it stands.
    */
   const openHere = (next: string | null, isAhead: boolean = next !== null, isSwiped = false) => {
-    const { at, moves } = memory.leave(panel ?? 'account', next ?? 'account', isAhead);
+    const { at, moves } = memory.leave(panel ?? "account", next ?? "account", isAhead);
     const nextParent = next === null ? null : parentPanelOf(next);
-    const nextBeneathKept = memory.keptAt(nextParent ?? 'account');
+    const nextBeneathKept = memory.keptAt(nextParent ?? "account");
 
     const tuckedTo = next === null ? 0 : 1;
     const isAtOnce =
@@ -274,11 +274,11 @@ const TheAccount = ({
   const pageOf = (shown: string | null, isArrived: boolean) => {
     const downloadKind = DOWNLOAD_KINDS.find((kind) => shown === `downloads:${kind}`);
     const downloadedShow =
-      shown?.startsWith('downloads:shows:') === true
-        ? shown.slice('downloads:shows:'.length)
+      shown?.startsWith("downloads:shows:") === true
+        ? shown.slice("downloads:shows:".length)
         : undefined;
 
-    return shown === 'downloads' ? (
+    return shown === "downloads" ? (
       <TheDownloads
         isBare
         onWatch={onWatchHeld}
@@ -293,7 +293,7 @@ const TheAccount = ({
         kind={downloadKind}
         onWatch={onWatchHeld}
         onPlaying={onPlaying}
-        {...(downloadKind === 'shows'
+        {...(downloadKind === "shows"
           ? {
               onOpenShow: (show: string) => {
                 onOpen(`downloads:shows:${show}`);
@@ -309,9 +309,9 @@ const TheAccount = ({
         onWatch={onWatchHeld}
         onPlaying={onPlaying}
       />
-    ) : shown === 'requests' && onAsk !== undefined ? (
+    ) : shown === "requests" && onAsk !== undefined ? (
       <ARequestsList onAsk={onAsk} />
-    ) : shown === 'inbox' ? (
+    ) : shown === "inbox" ? (
       <ANotificationsList onOpen={onOpenPage} onJoin={onJoin} onBack={goBack} />
     ) : shown !== null ? (
       <AnAccountPanel
@@ -328,9 +328,9 @@ const TheAccount = ({
             {mayChangeSettings ? (
               <AnAccountRow
                 icon={UserPen}
-                says={t('phone.theAccount.editProfile')}
+                says={t("phone.theAccount.editProfile")}
                 onPress={() => {
-                  onOpen('profile');
+                  onOpen("profile");
                 }}
               />
             ) : null}
@@ -346,7 +346,7 @@ const TheAccount = ({
             {canSwitch ? (
               <AnAccountRow
                 icon={Users}
-                says={t('screens.appShell.switchProfile')}
+                says={t("screens.appShell.switchProfile")}
                 onPress={() => {
                   void switchProfile(cache);
                 }}
@@ -357,27 +357,27 @@ const TheAccount = ({
 
         {mayChangeSettings ? (
           <ARising isArrived={isArrived} turn={2}>
-            <AGroup title={t('common.preferences')} isSeeThrough lineFrom={LINES_FROM}>
+            <AGroup title={t("common.preferences")} isSeeThrough lineFrom={LINES_FROM}>
               <AnAccountRow
                 icon={Palette}
-                says={t('common.appearance')}
+                says={t("common.appearance")}
                 onPress={() => {
-                  onOpen('appearance');
+                  onOpen("appearance");
                 }}
               />
               <AnAccountRow
                 icon={PlayIcon}
-                says={t('common.playback')}
+                says={t("common.playback")}
                 onPress={() => {
-                  onOpen('playback');
+                  onOpen("playback");
                 }}
               />
               {hasHomeChoices ? (
                 <AnAccountRow
                   icon={Home}
-                  says={t('common.homePage')}
+                  says={t("common.homePage")}
                   onPress={() => {
-                    onOpen('home');
+                    onOpen("home");
                   }}
                 />
               ) : null}
@@ -387,26 +387,26 @@ const TheAccount = ({
 
         {isDemo || profile?.isOwner === false ? null : (
           <ARising isArrived={isArrived} turn={3}>
-            <AGroup title={t('common.signInAndDevices')} isSeeThrough lineFrom={LINES_FROM}>
+            <AGroup title={t("common.signInAndDevices")} isSeeThrough lineFrom={LINES_FROM}>
               <AnAccountRow
                 icon={Users}
-                says={t('common.profiles')}
+                says={t("common.profiles")}
                 onPress={() => {
-                  onOpen('profiles');
+                  onOpen("profiles");
                 }}
               />
               <AnAccountRow
                 icon={ShieldCheck}
-                says={t('common.security')}
+                says={t("common.security")}
                 onPress={() => {
-                  onOpen('security');
+                  onOpen("security");
                 }}
               />
               <AnAccountRow
                 icon={LaptopSmartphone}
-                says={t('common.devices')}
+                says={t("common.devices")}
                 onPress={() => {
-                  onOpen('devices');
+                  onOpen("devices");
                 }}
               />
             </AGroup>
@@ -414,29 +414,29 @@ const TheAccount = ({
         )}
 
         <ARising isArrived={isArrived} turn={4}>
-          <AGroup title={t('common.watchingAndSharing')} isSeeThrough lineFrom={LINES_FROM}>
+          <AGroup title={t("common.watchingAndSharing")} isSeeThrough lineFrom={LINES_FROM}>
             <AnAccountRow
               icon={History}
-              says={t('common.history')}
+              says={t("common.history")}
               onPress={() => {
-                onOpen('history');
+                onOpen("history");
               }}
             />
             {mayChangeSettings ? (
               <AnAccountRow
                 icon={EyeOff}
-                says={t('common.hidden')}
+                says={t("common.hidden")}
                 onPress={() => {
-                  onOpen('hidden');
+                  onOpen("hidden");
                 }}
               />
             ) : null}
             {isKids ? null : (
               <AnAccountRow
                 icon={Link}
-                says={t('common.sharedLinks')}
+                says={t("common.sharedLinks")}
                 onPress={() => {
-                  onOpen('shares');
+                  onOpen("shares");
                 }}
               />
             )}
@@ -445,7 +445,7 @@ const TheAccount = ({
 
         {pluginPanels.length === 0 || !mayChangeSettings ? null : (
           <ARising isArrived={isArrived} turn={5}>
-            <AGroup title={t('common.plugins')} isSeeThrough lineFrom={LINES_FROM}>
+            <AGroup title={t("common.plugins")} isSeeThrough lineFrom={LINES_FROM}>
               {pluginPanels.map((panel) => (
                 <AnAccountRow
                   key={panel.id}
@@ -461,21 +461,21 @@ const TheAccount = ({
         )}
 
         <ARising isArrived={isArrived} turn={6}>
-          <AGroup title={t('common.server')} isSeeThrough lineFrom={LINES_FROM}>
+          <AGroup title={t("common.server")} isSeeThrough lineFrom={LINES_FROM}>
             <AnAccountRow
               icon={Server}
-              says={t('common.changeServerButton')}
+              says={t("common.changeServerButton")}
               {...(address === null ? {} : { value: address })}
               onPress={onElsewhere}
             />
-            <AnAccountRow icon={LogOut} says={t('common.signOut')} isDestructive onPress={onOut} />
+            <AnAccountRow icon={LogOut} says={t("common.signOut")} isDestructive onPress={onOut} />
           </AGroup>
         </ARising>
 
         <View style={styles.about}>
           {isDemo ? (
             <Words size="small" tone="muted" isCentred>
-              {t('common.thisIsASharedDemoAccount')}
+              {t("common.thisIsASharedDemoAccount")}
             </Words>
           ) : null}
 
@@ -493,7 +493,7 @@ const TheAccount = ({
 
           {reportsFeatures === false ? (
             <Words size="small" tone="muted" isCentred>
-              {t('client.about.someFeaturesNeedANewerServer')}
+              {t("client.about.someFeaturesNeedANewerServer")}
             </Words>
           ) : null}
         </View>
@@ -504,8 +504,8 @@ const TheAccount = ({
     profile === null
       ? null
       : new Date(profile.createdAt).toLocaleDateString(undefined, {
-          month: 'long',
-          year: 'numeric',
+          month: "long",
+          year: "numeric",
         });
 
   const choose = () => {
@@ -528,10 +528,10 @@ const TheAccount = ({
       : [
           {
             icon: Download,
-            says: t('common.downloads'),
+            says: t("common.downloads"),
             figure: held.length,
             onPress: () => {
-              onOpen('downloads');
+              onOpen("downloads");
             },
           },
         ]),
@@ -540,19 +540,19 @@ const TheAccount = ({
       : [
           {
             icon: MessageSquarePlus,
-            says: t('common.requests'),
+            says: t("common.requests"),
             figure: requests.isPending ? null : asked,
             onPress: () => {
-              onOpen('requests');
+              onOpen("requests");
             },
           },
         ]),
     {
       icon: unread > 0 ? InboxDot : Inbox,
-      says: t('common.notifications'),
+      says: t("common.notifications"),
       figure: inbox.isPending ? null : unread,
       onPress: () => {
-        onOpen('inbox');
+        onOpen("inbox");
       },
     },
   ];
@@ -570,7 +570,7 @@ const TheAccount = ({
             <Screen
               scrolls
               onBack={panel === null ? onBack : goBack}
-              showing={{ name: panel ?? 'account', at: shownAt }}
+              showing={{ name: panel ?? "account", at: shownAt }}
               onScrolledTo={(y) => {
                 memory.onScrolledTo(y);
                 scrolled.set(y);
@@ -583,13 +583,13 @@ const TheAccount = ({
                 }}
               >
                 {profile === null ? (
-                  <Words size="title">{t('common.account')}</Words>
+                  <Words size="title">{t("common.account")}</Words>
                 ) : (
                   <ACardHead
                     title={profile.name}
                     {...(since === null
                       ? {}
-                      : { detail: t('common.watchingSince', { when: since }) })}
+                      : { detail: t("common.watchingSince", { when: since }) })}
                     inRing={
                       <View style={isFaceAway ? styles.away : null}>
                         <AFace profile={profile} side={face} isUnmarked isBare />
@@ -608,7 +608,7 @@ const TheAccount = ({
                           onRing: panel === null ? choose : goBack,
                         })}
                     ringLabel={
-                      panel === null ? t('phone.faceChooser.pickYourFace') : t('common.back')
+                      panel === null ? t("phone.faceChooser.pickYourFace") : t("common.back")
                     }
                     lit={lit}
                     hasGlow={false}
@@ -622,7 +622,7 @@ const TheAccount = ({
 
               {beneath === undefined ? null : (
                 <Animated.View
-                  key={`beneath:${beneath ?? 'account'}`}
+                  key={`beneath:${beneath ?? "account"}`}
                   style={[
                     styles.content,
                     styles.beneath,
@@ -641,7 +641,7 @@ const TheAccount = ({
               )}
 
               <Animated.View
-                key={panel ?? 'account'}
+                key={panel ?? "account"}
                 style={[styles.content, followed]}
                 onLayout={(event) => {
                   setPageAt(event.nativeEvent.layout.y);
@@ -677,7 +677,7 @@ const TheAccount = ({
                     setIsFaceAway(false);
                   }}
                   onMore={() => {
-                    onOpen('profile');
+                    onOpen("profile");
                   }}
                 />
               ) : null}
@@ -689,6 +689,6 @@ const TheAccount = ({
   );
 };
 
-TheAccount.displayName = 'TheAccount';
+TheAccount.displayName = "TheAccount";
 
 export { TheAccount };

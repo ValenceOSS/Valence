@@ -1,7 +1,7 @@
-import { albumArtworkUrl, artistImageUrl } from '@ValenceClient/music/fetchMusic';
-import type { MusicArtist } from '@ValenceContracts/schemas/Music';
-import type { MusicItem } from '@ValenceTv/music/MusicItem';
-import { t } from '@ValenceI18n/t';
+import { albumArtworkUrl, artistImageUrl } from "@ValenceClient/music/fetchMusic";
+import type { MusicArtist } from "@ValenceContracts/schemas/Music";
+import type { MusicItem } from "@ValenceTv/music/MusicItem";
+import { t } from "@ValenceI18n/t";
 
 /**
  * An artist as a tile: their picture, or the cover of one of their albums where there is none.
@@ -10,16 +10,16 @@ import { t } from '@ValenceI18n/t';
  * @returns The tile's item.
  */
 const artistItem = (artist: MusicArtist): MusicItem => ({
-  kind: 'artist',
+  kind: "artist",
   id: artist.id,
   title: artist.name,
-  detail: t('common.artist'),
+  detail: t("common.artist"),
   art: artist.hasImage
     ? artistImageUrl(artist.id)
     : artist.imageAlbumId === null
       ? null
       : albumArtworkUrl(artist.imageAlbumId),
-  view: { kind: 'artist', id: artist.id },
+  view: { kind: "artist", id: artist.id },
 });
 
 export { artistItem };

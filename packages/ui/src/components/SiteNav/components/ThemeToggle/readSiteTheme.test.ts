@@ -1,8 +1,8 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { readSiteTheme } from './readSiteTheme';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { readSiteTheme } from "./readSiteTheme";
 
 const prefers = (isLight: boolean) => {
-  vi.stubGlobal('matchMedia', () => ({
+  vi.stubGlobal("matchMedia", () => ({
     matches: isLight,
     addEventListener: () => undefined,
     removeEventListener: () => undefined,
@@ -14,30 +14,30 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('readSiteTheme', () => {
-  it('opens in the theme the visitor last chose', () => {
+describe("readSiteTheme", () => {
+  it("opens in the theme the visitor last chose", () => {
     prefers(false);
-    window.localStorage.setItem('valence-landing-theme', 'light');
+    window.localStorage.setItem("valence-landing-theme", "light");
 
-    expect(readSiteTheme()).toBe('light');
+    expect(readSiteTheme()).toBe("light");
   });
 
-  it('follows the system when nothing was chosen', () => {
+  it("follows the system when nothing was chosen", () => {
     prefers(true);
 
-    expect(readSiteTheme()).toBe('light');
+    expect(readSiteTheme()).toBe("light");
   });
 
-  it('opens dark when the system prefers dark', () => {
+  it("opens dark when the system prefers dark", () => {
     prefers(false);
 
-    expect(readSiteTheme()).toBe('dark');
+    expect(readSiteTheme()).toBe("dark");
   });
 
-  it('ignores a stored value it does not recognise', () => {
+  it("ignores a stored value it does not recognise", () => {
     prefers(false);
-    window.localStorage.setItem('valence-landing-theme', 'purple');
+    window.localStorage.setItem("valence-landing-theme", "purple");
 
-    expect(readSiteTheme()).toBe('dark');
+    expect(readSiteTheme()).toBe("dark");
   });
 });

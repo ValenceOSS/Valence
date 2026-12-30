@@ -1,5 +1,5 @@
-import { PASSING_PROBLEMS } from '@ValenceRequests/mediaRequests/PASSING_PROBLEMS';
-import type { BlockedReleaseRecord } from '@ValenceRequests/mediaRequests/BlockedReleaseRecord';
+import { PASSING_PROBLEMS } from "@ValenceRequests/mediaRequests/PASSING_PROBLEMS";
+import type { BlockedReleaseRecord } from "@ValenceRequests/mediaRequests/BlockedReleaseRecord";
 
 const LAPSES_AFTER_MS = 12 * 60 * 60 * 1000;
 
@@ -14,7 +14,7 @@ const LAPSES_AFTER_MS = 12 * 60 * 60 * 1000;
  * @param now - The time.
  * @returns Whether it may be tried again.
  */
-const blockHasLapsed = (block: Pick<BlockedReleaseRecord, 'reason' | 'at'>, now: Date): boolean =>
+const blockHasLapsed = (block: Pick<BlockedReleaseRecord, "reason" | "at">, now: Date): boolean =>
   block.reason.code !== null &&
   PASSING_PROBLEMS.has(block.reason.code) &&
   now.getTime() - Date.parse(block.at) >= LAPSES_AFTER_MS;

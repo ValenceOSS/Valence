@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { SidebarGroup } from '@ValenceLabs/core/components/Sidebar/components/SidebarGroup/SidebarGroup';
-import { SidebarToggle } from '@ValenceLabs/core/components/Sidebar/components/SidebarToggle/SidebarToggle';
-import { useEdgeFade } from './useEdgeFade';
-import { useGlide } from './useGlide';
-import type { SidebarProps } from './Sidebar.types';
-import { TooltipGroup } from '@ValenceLabs/core/components/TooltipGroup/TooltipGroup';
-import './sidebar.css';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { reduced } from '@ValenceLabs/core/animations/reduced';
+import { useEffect, useRef, useState } from "react";
+import { SidebarGroup } from "@ValenceLabs/core/components/Sidebar/components/SidebarGroup/SidebarGroup";
+import { SidebarToggle } from "@ValenceLabs/core/components/Sidebar/components/SidebarToggle/SidebarToggle";
+import { useEdgeFade } from "./useEdgeFade";
+import { useGlide } from "./useGlide";
+import type { SidebarProps } from "./Sidebar.types";
+import { TooltipGroup } from "@ValenceLabs/core/components/TooltipGroup/TooltipGroup";
+import "./sidebar.css";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
 
 /** The app's side navigation, with a header, a lead such as a search under it, and a footer around its places: groups of places with a wash that follows the pointer, a rail it can tuck into, and edges that fade while it scrolls. */
 const Sidebar = ({
@@ -15,11 +15,11 @@ const Sidebar = ({
   groups,
   value,
   onNavigate,
-  state = 'open',
+  state = "open",
   onStateChange,
-  look = 'flush',
-  layout = 'list',
-  placement = 'side',
+  look = "flush",
+  layout = "list",
+  placement = "side",
   header,
   lead,
   footer,
@@ -27,8 +27,8 @@ const Sidebar = ({
 }: SidebarProps) => {
   const [pointed, setPointed] = useState<string | null>(null);
   const lit = pointed ?? value;
-  const top = placement === 'top';
-  const rail = !top && state === 'rail';
+  const top = placement === "top";
+  const rail = !top && state === "rail";
   const scroller = useRef<HTMLDivElement>(null);
   const wash = useGlide(scroller, lit);
   const tick = useGlide(scroller, value);
@@ -43,10 +43,10 @@ const Sidebar = ({
       chosenHere.current = false;
       return;
     }
-    scroller.current?.querySelector('[data-current]')?.scrollIntoView({
-      block: 'nearest',
-      inline: 'nearest',
-      behavior: reduced() ? 'auto' : 'smooth',
+    scroller.current?.querySelector("[data-current]")?.scrollIntoView({
+      block: "nearest",
+      inline: "nearest",
+      behavior: reduced() ? "auto" : "smooth",
     });
   }, [value]);
   const go = (next: string) => {
@@ -57,14 +57,14 @@ const Sidebar = ({
   return (
     <nav
       aria-label={label}
-      inert={(!top && state === 'hidden') || undefined}
+      inert={(!top && state === "hidden") || undefined}
       className={cn(
-        'v-side flex h-full min-h-0 w-(--w) flex-col overflow-clip py-3 font-sans [--w:240px] [--rail:64px] [--item:34px] [--r:calc(var(--item)*var(--round))] [transition:width_0.26s_cubic-bezier(0.23,1,0.32,1),margin_0.26s_cubic-bezier(0.23,1,0.32,1),opacity_0.2s_ease] motion-reduce:[transition:opacity_0.15s_ease] data-[state=rail]:w-(--rail) data-[state=hidden]:w-0 data-[state=hidden]:opacity-0 data-[look=floating]:h-auto data-[look=floating]:self-stretch data-[look=floating]:[margin:16px_0_16px_16px] data-[look=floating]:[border:1px_solid_var(--color-border)] data-[look=floating]:rounded-[calc(28px*var(--round))] data-[look=floating]:bg-(--color-raised) data-[look=floating]:[box-shadow:var(--side-shadow)] [&[data-look=floating][data-state=hidden]]:mx-0 [&[data-look=floating][data-state=hidden]]:[border-width:0] data-[layout=cards]:[--item:40px] data-[placement=top]:h-auto data-[placement=top]:w-full data-[placement=top]:flex-col data-[placement=top]:p-0',
+        "v-side flex h-full min-h-0 w-(--w) flex-col overflow-clip py-3 font-sans [--w:240px] [--rail:64px] [--item:34px] [--r:calc(var(--item)*var(--round))] [transition:width_0.26s_cubic-bezier(0.23,1,0.32,1),margin_0.26s_cubic-bezier(0.23,1,0.32,1),opacity_0.2s_ease] motion-reduce:[transition:opacity_0.15s_ease] data-[state=rail]:w-(--rail) data-[state=hidden]:w-0 data-[state=hidden]:opacity-0 data-[look=floating]:h-auto data-[look=floating]:self-stretch data-[look=floating]:[margin:16px_0_16px_16px] data-[look=floating]:[border:1px_solid_var(--color-border)] data-[look=floating]:rounded-[calc(28px*var(--round))] data-[look=floating]:bg-(--color-raised) data-[look=floating]:[box-shadow:var(--side-shadow)] [&[data-look=floating][data-state=hidden]]:mx-0 [&[data-look=floating][data-state=hidden]]:[border-width:0] data-[layout=cards]:[--item:40px] data-[placement=top]:h-auto data-[placement=top]:w-full data-[placement=top]:flex-col data-[placement=top]:p-0",
         className,
       )}
-      data-state={top ? 'open' : state}
+      data-state={top ? "open" : state}
       data-look={look}
-      data-layout={top ? 'list' : layout}
+      data-layout={top ? "list" : layout}
       data-placement={placement}
     >
       {header === undefined && (onStateChange === undefined || top) ? null : (
@@ -75,7 +75,7 @@ const Sidebar = ({
             </div>
           )}
           {onStateChange === undefined || top ? null : (
-            <SidebarToggle open={!rail} onToggle={() => onStateChange(rail ? 'open' : 'rail')} />
+            <SidebarToggle open={!rail} onToggle={() => onStateChange(rail ? "open" : "rail")} />
           )}
         </div>
       )}
@@ -100,7 +100,7 @@ const Sidebar = ({
               value={value}
               lit={lit}
               rail={rail}
-              cards={!top && layout === 'cards'}
+              cards={!top && layout === "cards"}
               washRef={wash.mark}
               tickRef={tick.mark}
               onNavigate={go}
@@ -119,6 +119,6 @@ const Sidebar = ({
     </nav>
   );
 };
-Sidebar.displayName = 'Sidebar';
+Sidebar.displayName = "Sidebar";
 
 export { Sidebar };

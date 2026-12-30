@@ -11,11 +11,11 @@
 const possessiveOf = (name: string): string => {
   const trimmed = name.trim();
 
-  if (trimmed === '') {
-    return '';
+  if (trimmed === "") {
+    return "";
   }
 
-  return trimmed.toLowerCase().endsWith('s') ? `${trimmed}’` : `${trimmed}’s`;
+  return trimmed.toLowerCase().endsWith("s") ? `${trimmed}’` : `${trimmed}’s`;
 };
 
 export { possessiveOf };

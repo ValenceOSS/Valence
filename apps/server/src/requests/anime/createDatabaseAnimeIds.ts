@@ -1,6 +1,6 @@
-import { and, asc, eq, inArray, isNotNull, isNull, lt, or } from 'drizzle-orm';
-import { library, series, titleEdit } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { and, asc, eq, inArray, isNotNull, isNull, lt, or } from "drizzle-orm";
+import { library, series, titleEdit } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 type AnimeIds = { anilistId: number | null; malId: number | null };
 
@@ -20,7 +20,7 @@ const createDatabaseAnimeIds = (db: AnyValenceDatabase) => ({
       .innerJoin(library, eq(library.id, series.libraryId))
       .where(
         and(
-          eq(library.kind, 'anime'),
+          eq(library.kind, "anime"),
           isNotNull(series.externalId),
           or(isNull(series.animeIdsCheckedAt), lt(series.animeIdsCheckedAt, before)),
         ),
@@ -49,7 +49,7 @@ const createDatabaseAnimeIds = (db: AnyValenceDatabase) => ({
               and(
                 eq(titleEdit.libraryId, held.libraryId),
                 eq(titleEdit.subjectKey, `tv:${held.externalId}`),
-                inArray(titleEdit.field, ['anilistId', 'malId']),
+                inArray(titleEdit.field, ["anilistId", "malId"]),
               ),
             );
     const isEdited = (field: string) => edited.some((one) => one.field === field);
@@ -57,8 +57,8 @@ const createDatabaseAnimeIds = (db: AnyValenceDatabase) => ({
     await db
       .update(series)
       .set({
-        ...(isEdited('anilistId') ? {} : { anilistId: ids.anilistId }),
-        ...(isEdited('malId') ? {} : { malId: ids.malId }),
+        ...(isEdited("anilistId") ? {} : { anilistId: ids.anilistId }),
+        ...(isEdited("malId") ? {} : { malId: ids.malId }),
         animeIdsCheckedAt: at,
       })
       .where(eq(series.id, id));

@@ -1,4 +1,4 @@
-import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
+import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
 
 type ASetting = {
   icon: AGlyph;

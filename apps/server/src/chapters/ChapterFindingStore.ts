@@ -1,5 +1,5 @@
-import type { MatchedChapter } from '@ValenceServer/books/matching/MatchedChapter';
-import type { FoundChapters } from './KeptFoundSchema';
+import type { MatchedChapter } from "@ValenceServer/books/matching/MatchedChapter";
+import type { FoundChapters } from "./KeptFoundSchema";
 
 type AudiobookToName = {
   id: string;

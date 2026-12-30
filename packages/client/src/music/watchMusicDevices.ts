@@ -1,6 +1,6 @@
-import { getRealtimeClient } from '@ValenceClient/realtime/getRealtimeClient';
-import { watchDeviceChanges } from '@ValenceClient/devices/watchDeviceChanges';
-import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClient';
+import { getRealtimeClient } from "@ValenceClient/realtime/getRealtimeClient";
+import { watchDeviceChanges } from "@ValenceClient/devices/watchDeviceChanges";
+import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
 
 /**
  * Listens for this profile's devices changing — one opening or closing, or one starting, pausing or
@@ -13,6 +13,6 @@ import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClien
 const watchMusicDevices = (
   onChanged: () => void,
   client: RealtimeClient = getRealtimeClient(),
-): (() => void) => watchDeviceChanges('musicDevicesChanged', onChanged, client);
+): (() => void) => watchDeviceChanges("musicDevicesChanged", onChanged, client);
 
 export { watchMusicDevices };

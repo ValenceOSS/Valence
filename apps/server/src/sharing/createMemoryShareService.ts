@@ -1,9 +1,9 @@
-import { randomUUID } from 'node:crypto';
-import { isShareLive } from '@ValenceContracts/schemas/Share';
-import { hashShareToken, makeShareToken } from './shareToken';
-import type { ShareKind } from '@ValenceContracts/schemas/Share';
-import type { ResolvedShare, ShareService } from './ShareService';
-import { t } from '@ValenceI18n/t';
+import { randomUUID } from "node:crypto";
+import { isShareLive } from "@ValenceContracts/schemas/Share";
+import { hashShareToken, makeShareToken } from "./shareToken";
+import type { ShareKind } from "@ValenceContracts/schemas/Share";
+import type { ResolvedShare, ShareService } from "./ShareService";
+import { t } from "@ValenceI18n/t";
 
 type MemoryShare = {
   id: string;
@@ -69,9 +69,9 @@ const createMemoryShareService = (
 
     create: (createdBy, asked, profileId) => {
       const subjectId =
-        asked.kind === 'item'
+        asked.kind === "item"
           ? asked.mediaId
-          : asked.kind === 'series'
+          : asked.kind === "series"
             ? asked.seriesId
             : asked.bookId;
 
@@ -91,9 +91,9 @@ const createMemoryShareService = (
         id: randomUUID(),
         tokenHash: hashShareToken(token),
         kind: asked.kind,
-        mediaId: asked.kind === 'item' ? subjectId : null,
-        seriesId: asked.kind === 'series' ? subjectId : null,
-        bookId: asked.kind === 'book' ? subjectId : null,
+        mediaId: asked.kind === "item" ? subjectId : null,
+        seriesId: asked.kind === "series" ? subjectId : null,
+        bookId: asked.kind === "book" ? subjectId : null,
         title,
         createdBy,
         createdByProfileId: profileId,
@@ -128,7 +128,7 @@ const createMemoryShareService = (
         state.shares.map((held) => ({
           ...describe(held, new Date()),
           createdBy: held.createdBy,
-          createdByName: state.names?.[held.createdBy] ?? t('common.somebody'),
+          createdByName: state.names?.[held.createdBy] ?? t("common.somebody"),
           createdByProfileName: null,
         })),
       ),

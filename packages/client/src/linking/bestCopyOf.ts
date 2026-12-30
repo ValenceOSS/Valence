@@ -1,4 +1,4 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * The copy of a title to play where somebody would rather have the best one: a linked server's copy
@@ -12,8 +12,8 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
  * @returns The id of the copy to play instead, or nothing.
  */
 const bestCopyOf = (
-  title: Pick<MediaSummary, 'height'>,
-  copies: readonly Pick<MediaSummary, 'id' | 'height' | 'libraryId'>[],
+  title: Pick<MediaSummary, "height">,
+  copies: readonly Pick<MediaSummary, "id" | "height" | "libraryId">[],
   isReachableElsewhere: (libraryId: string) => boolean,
 ): string | null => {
   const better = copies

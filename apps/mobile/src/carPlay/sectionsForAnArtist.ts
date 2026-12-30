@@ -1,9 +1,9 @@
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { rowForAnAlbum } from '@ValenceMobile/carPlay/rowForAnAlbum';
-import type { MusicArtistDetail } from '@ValenceContracts/schemas/Music';
-import type { CarSection } from '@ValenceMobile/carPlay/NativeCarPlay.types';
-import { t } from '@ValenceI18n/t';
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { rowForAnAlbum } from "@ValenceMobile/carPlay/rowForAnAlbum";
+import type { MusicArtistDetail } from "@ValenceContracts/schemas/Music";
+import type { CarSection } from "@ValenceMobile/carPlay/NativeCarPlay.types";
+import { t } from "@ValenceI18n/t";
 
 const POPULAR_SHOWN = 10;
 
@@ -15,7 +15,7 @@ const POPULAR_SHOWN = 10;
  */
 const sectionsForAnArtist = (detail: MusicArtistDetail): CarSection[] => [
   {
-    title: t('common.popular'),
+    title: t("common.popular"),
     rows: detail.popular.slice(0, POPULAR_SHOWN).map((track, index) => ({
       id: `song:${detail.artist.id}:${index.toString()}`,
       title: track.title,
@@ -24,7 +24,7 @@ const sectionsForAnArtist = (detail: MusicArtistDetail): CarSection[] => [
       opens: false,
     })),
   },
-  { title: t('common.albums'), rows: detail.albums.map(rowForAnAlbum) },
+  { title: t("common.albums"), rows: detail.albums.map(rowForAnAlbum) },
 ];
 
 export { sectionsForAnArtist };

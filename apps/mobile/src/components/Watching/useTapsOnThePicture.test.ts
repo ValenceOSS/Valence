@@ -1,5 +1,5 @@
-import { act, renderHook } from '@testing-library/react-native';
-import { useTapsOnThePicture } from './useTapsOnThePicture';
+import { act, renderHook } from "@testing-library/react-native";
+import { useTapsOnThePicture } from "./useTapsOnThePicture";
 
 beforeEach(() => {
   jest.useFakeTimers();
@@ -9,8 +9,8 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-describe('useTapsOnThePicture', () => {
-  it('counts one tap as a tap, once no second follows', async () => {
+describe("useTapsOnThePicture", () => {
+  it("counts one tap as a tap, once no second follows", async () => {
     const onTap = jest.fn();
     const onLeap = jest.fn();
     const { result } = await renderHook(() => useTapsOnThePicture(400, onTap, onLeap));
@@ -26,7 +26,7 @@ describe('useTapsOnThePicture', () => {
     expect(onLeap).not.toHaveBeenCalled();
   });
 
-  it('leaps forward on a double tap at the right, and back at the left', async () => {
+  it("leaps forward on a double tap at the right, and back at the left", async () => {
     const onLeap = jest.fn();
     const { result } = await renderHook(() => useTapsOnThePicture(400, jest.fn(), onLeap));
 
@@ -36,10 +36,10 @@ describe('useTapsOnThePicture', () => {
     });
 
     expect(onLeap).toHaveBeenLastCalledWith(10);
-    expect(result.current.leap?.way).toBe('forward');
+    expect(result.current.leap?.way).toBe("forward");
   });
 
-  it('treats a single tap anywhere on the picture the same, never playing or pausing', async () => {
+  it("treats a single tap anywhere on the picture the same, never playing or pausing", async () => {
     const onTap = jest.fn();
     const { result } = await renderHook(() => useTapsOnThePicture(300, onTap, jest.fn()));
 

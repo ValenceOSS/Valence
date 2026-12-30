@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { FoundSubtitlesSchema } from '@ValenceContracts/schemas/SubtitleFinding';
-import type { FoundSubtitles } from '@ValenceContracts/schemas/SubtitleFinding';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { FoundSubtitlesSchema } from "@ValenceContracts/schemas/SubtitleFinding";
+import type { FoundSubtitles } from "@ValenceContracts/schemas/SubtitleFinding";
 
 /**
  * Looks for subtitles in one language for a film or episode, on the sites Valence has keys for.

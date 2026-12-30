@@ -1,4 +1,4 @@
-import { hexOfHsv } from '@ValenceCore/functions/hexOfHsv';
+import { hexOfHsv } from "@ValenceCore/functions/hexOfHsv";
 
 const DIMMEST = 0.45;
 

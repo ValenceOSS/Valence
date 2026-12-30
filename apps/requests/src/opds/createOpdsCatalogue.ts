@@ -1,14 +1,14 @@
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import { BOOK_CAPABILITIES } from '@ValenceRequests/opds/BOOK_CAPABILITIES';
-import { measureLink } from '@ValenceRequests/opds/measureLink';
-import { readOpdsFeed } from '@ValenceRequests/opds/readOpdsFeed';
-import { readOpenSearchTemplate } from '@ValenceRequests/opds/readOpenSearchTemplate';
-import { releasesOfOpds } from '@ValenceRequests/opds/releasesOfOpds';
-import type { GuardFor } from '@ValenceRequests/network/GuardFor';
-import type { LinkFetch } from '@ValenceRequests/opds/measureLink';
-import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
-import type { IndexerCapabilities, Release } from '@ValenceContracts/schemas/Indexer';
-import { toMessage } from '@ValenceI18n/toMessage';
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import { BOOK_CAPABILITIES } from "@ValenceRequests/opds/BOOK_CAPABILITIES";
+import { measureLink } from "@ValenceRequests/opds/measureLink";
+import { readOpdsFeed } from "@ValenceRequests/opds/readOpdsFeed";
+import { readOpenSearchTemplate } from "@ValenceRequests/opds/readOpenSearchTemplate";
+import { releasesOfOpds } from "@ValenceRequests/opds/releasesOfOpds";
+import type { GuardFor } from "@ValenceRequests/network/GuardFor";
+import type { LinkFetch } from "@ValenceRequests/opds/measureLink";
+import type { ReleaseFile } from "@ValenceRequests/indexers/ReleaseFile";
+import type { IndexerCapabilities, Release } from "@ValenceContracts/schemas/Indexer";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 type Catalogue = {
   id: string;
@@ -20,7 +20,7 @@ type Catalogue = {
 
 const MOST_BOOK_FEEDS = 8;
 
-const FEED = 'application/atom+xml, application/opensearchdescription+xml, application/xml;q=0.9';
+const FEED = "application/atom+xml, application/opensearchdescription+xml, application/xml;q=0.9";
 
 /**
  * Speaks to OPDS catalogues: finds where each searches, from the OpenSearch description its feed
@@ -56,17 +56,17 @@ const createOpdsCatalogue = (
       });
     } catch {
       throw new IndexerFailure(
-        toMessage('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
+        toMessage("requests.indexers.indexerService.theIndexerCouldNotBeAsked"),
       );
     }
 
     if (response.status === 401 || response.status === 403) {
-      throw new IndexerFailure(toMessage('requests.opds.opdsCatalogue.theCatalogueWantsASignIn'));
+      throw new IndexerFailure(toMessage("requests.opds.opdsCatalogue.theCatalogueWantsASignIn"));
     }
 
     if (!response.ok) {
       throw new IndexerFailure(
-        toMessage('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
+        toMessage("requests.indexers.indexerClient.theIndexerAnsweredStatus", {
           status: response.status.toString(),
         }),
       );
@@ -88,14 +88,14 @@ const createOpdsCatalogue = (
     const template =
       link === null
         ? null
-        : link.type.startsWith('application/opensearchdescription+xml')
+        : link.type.startsWith("application/opensearchdescription+xml")
           ? readOpenSearchTemplate(await (await read(catalogue, link.href)).text(), link.href)
-          : link.href.includes('{searchTerms}')
+          : link.href.includes("{searchTerms}")
             ? link.href
             : null;
 
     if (template === null) {
-      throw new IndexerFailure(toMessage('requests.opds.opdsCatalogue.theCatalogueOffersNoSearch'));
+      throw new IndexerFailure(toMessage("requests.opds.opdsCatalogue.theCatalogueOffersNoSearch"));
     }
 
     templates.set(key, template);
@@ -112,13 +112,13 @@ const createOpdsCatalogue = (
     },
 
     search: async (catalogue: Catalogue, query: string): Promise<Release[]> => {
-      if (query.trim() === '') {
+      if (query.trim() === "") {
         return [];
       }
 
       const address = (await templateOf(catalogue))
-        .replaceAll('{searchTerms}', encodeURIComponent(query.trim()))
-        .replace(/\{[^}]+\?\}/g, '');
+        .replaceAll("{searchTerms}", encodeURIComponent(query.trim()))
+        .replace(/\{[^}]+\?\}/g, "");
       const feed = readOpdsFeed(await (await read(catalogue, address)).text(), address);
       const followed = [];
 

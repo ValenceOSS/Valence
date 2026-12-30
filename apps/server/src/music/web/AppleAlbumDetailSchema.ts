@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const AppleAlbumDetailSchema = z.object({
   notes: z.string().nullable(),

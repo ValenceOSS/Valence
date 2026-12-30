@@ -1,31 +1,31 @@
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { namesOfSession } from '@ValenceScreens/devices/namesOfSession';
-import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
-import { nameOfSession } from '@ValenceScreens/admin/nameOfSession';
-import { useState } from 'react';
-import { SessionCards } from '@ValenceScreens/components/AdminArea/components/SessionCards/SessionCards';
-import { SessionMessageDialog } from '@ValenceScreens/components/AdminArea/components/SessionMessageDialog/SessionMessageDialog';
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { namesOfSession } from "@ValenceScreens/devices/namesOfSession";
+import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
+import { nameOfSession } from "@ValenceScreens/admin/nameOfSession";
+import { useState } from "react";
+import { SessionCards } from "@ValenceScreens/components/AdminArea/components/SessionCards/SessionCards";
+import { SessionMessageDialog } from "@ValenceScreens/components/AdminArea/components/SessionMessageDialog/SessionMessageDialog";
 import {
   readSessionLayout,
   saveSessionLayout,
-} from '@ValenceScreens/components/AdminArea/sessionLayoutPreference';
-import { readGridSize, saveGridSize } from '@ValenceScreens/library/gridSizePreference';
-import { GridSizeChooser } from '@ValenceScreens/components/GridSizeChooser/GridSizeChooser';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { SessionTable } from '@ValenceScreens/components/AdminArea/components/SessionTable/SessionTable';
-import { Grid2x2 as CardsIcon, Table as TableIcon } from '@keyline-icons/react';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import type { ActivityPanelProps } from './ActivityPanel.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceScreens/components/AdminArea/sessionLayoutPreference";
+import { readGridSize, saveGridSize } from "@ValenceScreens/library/gridSizePreference";
+import { GridSizeChooser } from "@ValenceScreens/components/GridSizeChooser/GridSizeChooser";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { SessionTable } from "@ValenceScreens/components/AdminArea/components/SessionTable/SessionTable";
+import { Grid2x2 as CardsIcon, Table as TableIcon } from "@keyline-icons/react";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import type { ActivityPanelProps } from "./ActivityPanel.types";
+import { t } from "@ValenceI18n/t";
 
 const LAYOUTS = [
-  { id: 'table', label: t('screens.adminArea.activityPanel.showAsATable'), glyph: TableIcon },
-  { id: 'cards', label: t('screens.adminArea.activityPanel.showAsCards'), glyph: CardsIcon },
+  { id: "table", label: t("screens.adminArea.activityPanel.showAsATable"), glyph: TableIcon },
+  { id: "cards", label: t("screens.adminArea.activityPanel.showAsCards"), glyph: CardsIcon },
 ] as const;
 
-const CARD_SIZE_KEY = 'valence.sessionCardSize';
+const CARD_SIZE_KEY = "valence.sessionCardSize";
 
 /**
  * Who has the app open, what they are watching, and how well it is going for them — grouped by viewer
@@ -57,7 +57,7 @@ const ActivityPanel = ({
   const [messaging, setMessaging] = useState<string | null>(null);
   const [layout, setLayout] = useState(readSessionLayout);
   const [size, setSize] = useState(() => readGridSize(CARD_SIZE_KEY));
-  const [lastMessaged, setLastMessaged] = useState('');
+  const [lastMessaged, setLastMessaged] = useState("");
   const [signingOut, setSigningOut] = useState<ActiveSession | null>(null);
   const askToSignOut = onSignOut === undefined ? {} : { onSignOut: setSigningOut };
 
@@ -65,12 +65,12 @@ const ActivityPanel = ({
 
   return (
     <Card
-      title={t('common.sessions')}
-      padding={layout === 'table' ? 'none' : 'md'}
-      {...(layout === 'cards' ? { look: 'plain' as const } : {})}
+      title={t("common.sessions")}
+      padding={layout === "table" ? "none" : "md"}
+      {...(layout === "cards" ? { look: "plain" as const } : {})}
       actions={
         <>
-          {layout === 'cards' ? (
+          {layout === "cards" ? (
             <GridSizeChooser
               value={size}
               onValueChange={(chosen) => {
@@ -80,7 +80,7 @@ const ActivityPanel = ({
             />
           ) : null}
           <ToggleGroup
-            label={t('screens.adminArea.activityPanel.showSessionsAs')}
+            label={t("screens.adminArea.activityPanel.showSessionsAs")}
             size="sm"
             value={layout}
             onValueChange={(id) => {
@@ -100,8 +100,8 @@ const ActivityPanel = ({
       }
     >
       {isReading ? (
-        <Spinner center="area" size="sm" label={t('common.loading')} />
-      ) : layout === 'table' ? (
+        <Spinner center="area" size="sm" label={t("common.loading")} />
+      ) : layout === "table" ? (
         <SessionTable
           sessions={sessions}
           busyClientId={busyClientId}
@@ -142,13 +142,13 @@ const ActivityPanel = ({
         }}
       />
       <AlertDialog
-        title={t('common.signThisDeviceOut')}
+        title={t("common.signThisDeviceOut")}
         detail={
           signingOut === null
-            ? ''
-            : t('common.nameWillBeSignedOutAnd', { name: namesOfSession(signingOut).device })
+            ? ""
+            : t("common.nameWillBeSignedOutAnd", { name: namesOfSession(signingOut).device })
         }
-        confirmLabel={t('common.signItOut')}
+        confirmLabel={t("common.signItOut")}
         destructive
         open={signingOut !== null}
         onOpenChange={(open) => {
@@ -170,6 +170,6 @@ const ActivityPanel = ({
   );
 };
 
-ActivityPanel.displayName = 'ActivityPanel';
+ActivityPanel.displayName = "ActivityPanel";
 
 export { ActivityPanel };

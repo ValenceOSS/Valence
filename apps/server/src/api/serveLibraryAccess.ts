@@ -1,4 +1,4 @@
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
 import {
   readExceptionsOnRoute,
   readLibraryAccessRoute,
@@ -9,10 +9,10 @@ import {
   readExceptionsRoute,
   setExceptionRoute,
   clearExceptionRoute,
-} from '@ValenceServer/routes/LibraryAccessRoute';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/LibraryAccessRoute";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
 
 /**
  * Registers the library access endpoints.
@@ -24,7 +24,7 @@ const serveLibraryAccess = (app: OpenAPIHono, context: AppContext): void => {
   const { library, requires, readAccount, mayDecideAccess } = context;
 
   app.openapi(readLibraryAccessRoute, async (context) => {
-    const { userId } = context.req.valid('param');
+    const { userId } = context.req.valid("param");
     const refusal = await mayDecideAccess(context.req.raw, userId);
 
     if (refusal !== null) {
@@ -56,7 +56,7 @@ const serveLibraryAccess = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(allowLibraryRoute, async (context) => {
-    const { userId, libraryId } = context.req.valid('param');
+    const { userId, libraryId } = context.req.valid("param");
     const refusal = await mayDecideAccess(context.req.raw, userId);
 
     if (refusal !== null) {
@@ -64,7 +64,7 @@ const serveLibraryAccess = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if ((await library.list(asTheServer)).every((shelf) => shelf.id !== libraryId)) {
-      return context.json(refuse('error.common.noSuchLibrary'), 404);
+      return context.json(refuse("error.common.noSuchLibrary"), 404);
     }
 
     await library.allowLibrary(userId, libraryId);
@@ -73,7 +73,7 @@ const serveLibraryAccess = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(refuseLibraryRoute, async (context) => {
-    const { userId, libraryId } = context.req.valid('param');
+    const { userId, libraryId } = context.req.valid("param");
     const refusal = await mayDecideAccess(context.req.raw, userId);
 
     if (refusal !== null) {
@@ -81,7 +81,7 @@ const serveLibraryAccess = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if ((await library.list(asTheServer)).every((shelf) => shelf.id !== libraryId)) {
-      return context.json(refuse('error.common.noSuchLibrary'), 404);
+      return context.json(refuse("error.common.noSuchLibrary"), 404);
     }
 
     await library.refuseLibrary(userId, libraryId);
@@ -90,7 +90,7 @@ const serveLibraryAccess = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(setCeilingRoute, async (context) => {
-    const { userId, libraryId } = context.req.valid('param');
+    const { userId, libraryId } = context.req.valid("param");
     const refusal = await mayDecideAccess(context.req.raw, userId);
 
     if (refusal !== null) {
@@ -98,10 +98,10 @@ const serveLibraryAccess = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if ((await library.list(asTheServer)).every((shelf) => shelf.id !== libraryId)) {
-      return context.json(refuse('error.common.noSuchLibrary'), 404);
+      return context.json(refuse("error.common.noSuchLibrary"), 404);
     }
 
-    const { maximumAge, allowsUnrated } = context.req.valid('json');
+    const { maximumAge, allowsUnrated } = context.req.valid("json");
 
     await library.setCeiling(userId, { libraryId, maximumAge, allowsUnrated });
 
@@ -109,7 +109,7 @@ const serveLibraryAccess = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(clearCeilingRoute, async (context) => {
-    const { userId, libraryId } = context.req.valid('param');
+    const { userId, libraryId } = context.req.valid("param");
     const refusal = await mayDecideAccess(context.req.raw, userId);
 
     if (refusal !== null) {
@@ -122,7 +122,7 @@ const serveLibraryAccess = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(readExceptionsRoute, async (context) => {
-    const { userId } = context.req.valid('param');
+    const { userId } = context.req.valid("param");
     const refusal = await mayDecideAccess(context.req.raw, userId);
 
     if (refusal !== null) {
@@ -133,35 +133,35 @@ const serveLibraryAccess = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(readExceptionsOnRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'account.manage'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (!(await requires(context.req.raw.headers, "account.manage"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const { kind, subjectId } = context.req.valid('param');
+    const { kind, subjectId } = context.req.valid("param");
 
     return context.json({ accounts: await library.exceptionsOn({ kind, subjectId }) }, 200);
   });
 
   app.openapi(setExceptionRoute, async (context) => {
-    const { userId } = context.req.valid('param');
+    const { userId } = context.req.valid("param");
     const refusal = await mayDecideAccess(context.req.raw, userId);
 
     if (refusal !== null) {
       return context.json(refusal, 403);
     }
 
-    const { kind, subjectId, effect } = context.req.valid('json');
+    const { kind, subjectId, effect } = context.req.valid("json");
     const actor = await readAccount(context.req.raw.headers);
 
     if (!(await library.setException(userId, { kind, subjectId }, effect, actor?.id ?? null))) {
-      return context.json(refuse('error.libraryAccess.noSuchThingToMakeAn'), 404);
+      return context.json(refuse("error.libraryAccess.noSuchThingToMakeAn"), 404);
     }
 
     return context.body(null, 204);
   });
 
   app.openapi(clearExceptionRoute, async (context) => {
-    const { userId, kind, subjectId } = context.req.valid('param');
+    const { userId, kind, subjectId } = context.req.valid("param");
     const refusal = await mayDecideAccess(context.req.raw, userId);
 
     if (refusal !== null) {

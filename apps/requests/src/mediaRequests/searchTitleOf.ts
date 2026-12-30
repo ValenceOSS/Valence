@@ -1,6 +1,6 @@
-import { volumeOf } from '@ValenceRequests/mediaRequests/volumeOf';
-import { queryTitleOf } from '@ValenceRequests/mediaRequests/queryTitleOf';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import { volumeOf } from "@ValenceRequests/mediaRequests/volumeOf";
+import { queryTitleOf } from "@ValenceRequests/mediaRequests/queryTitleOf";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 /**
  * The title a request is searched for by, made safe to search with — and for a film, followed by
@@ -12,11 +12,11 @@ import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaReq
  * @param request - What was asked for.
  * @returns The title to search by.
  */
-const searchTitleOf = (request: Pick<MediaRequestRecord, 'kind' | 'title' | 'year'>): string => {
-  const volume = request.kind === 'book' ? volumeOf(request.title) : null;
+const searchTitleOf = (request: Pick<MediaRequestRecord, "kind" | "title" | "year">): string => {
+  const volume = request.kind === "book" ? volumeOf(request.title) : null;
   const title = queryTitleOf(volume === null ? request.title : volume.series);
 
-  return request.kind !== 'film' || request.year === null || title.endsWith(request.year.toString())
+  return request.kind !== "film" || request.year === null || title.endsWith(request.year.toString())
     ? title
     : `${title} ${request.year.toString()}`;
 };

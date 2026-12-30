@@ -1,6 +1,6 @@
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import { t } from '@ValenceI18n/t';
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
+import { t } from "@ValenceI18n/t";
 
 /**
  * How far through a transfer something is, as a fraction.
@@ -34,28 +34,28 @@ const describeKeeping = (file: HeldFile): string => {
   const fraction = keptFraction(file);
   const done = fraction === null ? null : `${Math.round(fraction * 100).toString()}%`;
 
-  if (file.state === 'failed') {
-    return file.failure ?? t('core.describeKeeping.thatCouldNotBeFetchedTo');
+  if (file.state === "failed") {
+    return file.failure ?? t("core.describeKeeping.thatCouldNotBeFetchedTo");
   }
 
-  if (file.state === 'paused') {
+  if (file.state === "paused") {
     return done === null
-      ? t('core.describeKeeping.pausedAtBytesWhatIsHere', { bytes: formatBytes(file.bytes) })
-      : t('core.describeKeeping.pausedAtDoneWhatIsHere', { done });
+      ? t("core.describeKeeping.pausedAtBytesWhatIsHere", { bytes: formatBytes(file.bytes) })
+      : t("core.describeKeeping.pausedAtDoneWhatIsHere", { done });
   }
 
-  if (file.state === 'fetching') {
-    const speed = file.bytesPerSecond === null ? '' : `, ${formatBytes(file.bytesPerSecond)}/s`;
+  if (file.state === "fetching") {
+    const speed = file.bytesPerSecond === null ? "" : `, ${formatBytes(file.bytesPerSecond)}/s`;
 
     return done === null
-      ? t('core.describeKeeping.fetchingBytesSoFarSpeed', {
+      ? t("core.describeKeeping.fetchingBytesSoFarSpeed", {
           bytes: formatBytes(file.bytes),
           speed,
         })
-      : t('core.describeKeeping.fetchingDoneSpeed', { done, speed });
+      : t("core.describeKeeping.fetchingDoneSpeed", { done, speed });
   }
 
-  return t('core.describeKeeping.onThisDeviceBytes', { bytes: formatBytes(file.bytes) });
+  return t("core.describeKeeping.onThisDeviceBytes", { bytes: formatBytes(file.bytes) });
 };
 
 export { describeKeeping, keptFraction };

@@ -1,4 +1,4 @@
-import { requireOptionalNativeModule } from 'expo';
+import { requireOptionalNativeModule } from "expo";
 
 type AFrame = { x: number; y: number; width: number; height: number };
 
@@ -17,7 +17,7 @@ type NativeTopRow = {
  *   phone cannot say.
  */
 const theTopRow = async (): Promise<ATopRow> => {
-  const reading = requireOptionalNativeModule<NativeTopRow>('ValenceSideStrip')?.theTopRow;
+  const reading = requireOptionalNativeModule<NativeTopRow>("ValenceSideStrip")?.theTopRow;
 
   return reading === undefined ? { hasAHinge: false, cameras: [] } : reading();
 };

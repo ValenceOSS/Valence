@@ -1,17 +1,17 @@
-import { z } from 'zod';
+import { z } from "zod";
 import {
   UPLOAD_PIECE_BYTES,
   UploadPiecesSchema,
   UploadStartedSchema,
-} from '@ValenceContracts/schemas/UploadPieces';
+} from "@ValenceContracts/schemas/UploadPieces";
 import {
   forgetUnfinishedUpload,
   keyOfUpload,
   readUnfinishedUploads,
   rememberUnfinishedUpload,
-} from '@ValenceClient/library/unfinishedUploads';
-import { sendBody } from '@ValenceClient/library/sendBody';
-import type { SendBody } from '@ValenceClient/library/sendBody';
+} from "@ValenceClient/library/unfinishedUploads";
+import { sendBody } from "@ValenceClient/library/sendBody";
+import type { SendBody } from "@ValenceClient/library/sendBody";
 
 const UploadedSchema = z.object({ path: z.string(), bytes: z.number().int().nonnegative() });
 
@@ -38,7 +38,7 @@ type UploadOptions = {
 const refusalFrom = async (response: Response): Promise<Error> => {
   const parsed = ErrorBodySchema.safeParse(await response.json().catch(() => null));
 
-  return new Error(parsed.success ? parsed.data.error : 'The file could not be uploaded.');
+  return new Error(parsed.success ? parsed.data.error : "The file could not be uploaded.");
 };
 
 /**
@@ -83,7 +83,7 @@ const uploadMedia = async (
   if (file.size <= UPLOAD_PIECE_BYTES) {
     const response = await send(
       `${uploads}?${new URLSearchParams({ path }).toString()}`,
-      { method: 'POST', body: file, signal },
+      { method: "POST", body: file, signal },
       (sent) => {
         onProgress?.(file.size === 0 ? 0 : sent / file.size);
       },
@@ -121,7 +121,7 @@ const uploadMedia = async (
     carried === null
       ? await fetch(
           `${uploads}/start?${new URLSearchParams({ path, bytes: file.size.toString() }).toString()}`,
-          { method: 'POST', signal: signal ?? null },
+          { method: "POST", signal: signal ?? null },
         )
       : null;
 
@@ -159,7 +159,7 @@ const uploadMedia = async (
         const sent = await send(
           `${upload}/pieces/${index.toString()}`,
           {
-            method: 'PUT',
+            method: "PUT",
             body: file.slice(index * pieceBytes, (index + 1) * pieceBytes),
             signal,
           },
@@ -194,7 +194,7 @@ const uploadMedia = async (
       }
     }
 
-    const finished = await fetch(`${upload}/finish`, { method: 'POST', signal: signal ?? null });
+    const finished = await fetch(`${upload}/finish`, { method: "POST", signal: signal ?? null });
 
     if (!finished.ok) {
       isForGood = finished.status < 500;
@@ -208,7 +208,7 @@ const uploadMedia = async (
   } catch (error) {
     if (isForGood || signal?.aborted === true) {
       forgetUnfinishedUpload(key);
-      await fetch(upload, { method: 'DELETE' }).catch(() => null);
+      await fetch(upload, { method: "DELETE" }).catch(() => null);
     }
 
     throw error;

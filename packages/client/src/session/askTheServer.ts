@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import { platformIfAny } from '@ValenceClient/platform/installPlatform';
+import { z } from "zod";
+import { platformIfAny } from "@ValenceClient/platform/installPlatform";
 
-const PLACEHOLDER = 'http://valence.invalid';
+const PLACEHOLDER = "http://valence.invalid";
 
 const WhereWeAreSchema = z.object({ protocol: z.string(), origin: z.string() });
 
-const ACCEPTED = new Set(['http:', 'https:']);
+const ACCEPTED = new Set(["http:", "https:"]);
 
 /**
  * The base better-auth is given to build its addresses on.
@@ -27,7 +27,7 @@ const ACCEPTED = new Set(['http:', 'https:']);
  * @returns The base to build on.
  */
 const whereWeAre = (): { protocol: string; origin: string } | null => {
-  const read = WhereWeAreSchema.safeParse(Reflect.get(globalThis, 'location'));
+  const read = WhereWeAreSchema.safeParse(Reflect.get(globalThis, "location"));
 
   return read.success ? read.data : null;
 };
@@ -73,7 +73,7 @@ const asOurOwn = (input: string): string =>
 const onOurServer = (path: string): string => {
   const address = platformIfAny()?.serverAddress() ?? null;
 
-  return address === null || path.startsWith('http') ? path : new URL(path, address).toString();
+  return address === null || path.startsWith("http") ? path : new URL(path, address).toString();
 };
 
 /**

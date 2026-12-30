@@ -1,4 +1,4 @@
-import type { RequestsVpn } from '@ValenceContracts/schemas/Requests';
+import type { RequestsVpn } from "@ValenceContracts/schemas/Requests";
 
 type CreateVpnWatchOptions = {
   read: () => Promise<RequestsVpn>;

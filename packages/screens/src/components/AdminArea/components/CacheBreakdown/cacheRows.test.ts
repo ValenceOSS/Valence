@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import type { Monitor } from '@ValenceClient/admin/fetchAdmin';
-import { cacheRows } from './cacheRows';
+import { describe, expect, it } from "vitest";
+import type { Monitor } from "@ValenceClient/admin/fetchAdmin";
+import { cacheRows } from "./cacheRows";
 
-const cache = (overrides: Partial<NonNullable<Monitor['cache']>> = {}): Monitor['cache'] => ({
+const cache = (overrides: Partial<NonNullable<Monitor["cache"]>> = {}): Monitor["cache"] => ({
   previews: { count: 12, bytes: 3 * 1024 ** 3 },
   trickplay: { count: 12, bytes: 500 * 1024 ** 2 },
   sessions: { count: 1, bytes: 40 * 1024 ** 2 },
@@ -13,38 +13,38 @@ const cache = (overrides: Partial<NonNullable<Monitor['cache']>> = {}): Monitor[
 const labelled = (label: string, rows: ReturnType<typeof cacheRows>) =>
   rows.find((row) => row.label === label);
 
-describe('cacheRows', () => {
-  it('names every kind, even before anything has been counted', () => {
+describe("cacheRows", () => {
+  it("names every kind, even before anything has been counted", () => {
     expect(cacheRows(null, null, 0, null).map((row) => row.label)).toEqual([
-      'Preview clips',
-      'Scrub thumbnails',
-      'Transcode sessions',
-      'Artwork',
-      'Media library',
+      "Preview clips",
+      "Scrub thumbnails",
+      "Transcode sessions",
+      "Artwork",
+      "Media library",
     ]);
   });
 
-  it('says it is still counting rather than claiming an empty cache', () => {
+  it("says it is still counting rather than claiming an empty cache", () => {
     const rows = cacheRows(null, null, 0, null);
 
-    expect(rows.every((row) => row.value === '—')).toBe(true);
-    expect(rows.every((row) => row.detail === 'Still counting')).toBe(true);
+    expect(rows.every((row) => row.value === "—")).toBe(true);
+    expect(rows.every((row) => row.detail === "Still counting")).toBe(true);
   });
 
-  it('reports what each kind costs', () => {
+  it("reports what each kind costs", () => {
     const rows = cacheRows(cache(), { count: 40, bytes: 20 * 1024 ** 2, atMs: 1 }, 0, null);
 
-    expect(labelled('Preview clips', rows)?.value).toBe('3.0 GB');
-    expect(labelled('Scrub thumbnails', rows)?.value).toBe('500 MB');
-    expect(labelled('Artwork', rows)?.value).toBe('20 MB');
+    expect(labelled("Preview clips", rows)?.value).toBe("3.0 GB");
+    expect(labelled("Scrub thumbnails", rows)?.value).toBe("500 MB");
+    expect(labelled("Artwork", rows)?.value).toBe("20 MB");
   });
 
-  it('counts each kind in its own words', () => {
+  it("counts each kind in its own words", () => {
     const rows = cacheRows(cache(), { count: 40, bytes: 1, atMs: 1 }, 0, null);
 
-    expect(labelled('Preview clips', rows)?.detail).toBe('12 clips');
-    expect(labelled('Scrub thumbnails', rows)?.detail).toBe('12 sets');
-    expect(labelled('Artwork', rows)?.detail).toBe('40 images');
+    expect(labelled("Preview clips", rows)?.detail).toBe("12 clips");
+    expect(labelled("Scrub thumbnails", rows)?.detail).toBe("12 sets");
+    expect(labelled("Artwork", rows)?.detail).toBe("40 images");
   });
 
   it('does not say "1 items"', () => {
@@ -55,18 +55,18 @@ describe('cacheRows', () => {
       null,
     );
 
-    expect(labelled('Preview clips', rows)?.detail).toBe('1 clip');
-    expect(labelled('Artwork', rows)?.detail).toBe('1 image');
+    expect(labelled("Preview clips", rows)?.detail).toBe("1 clip");
+    expect(labelled("Artwork", rows)?.detail).toBe("1 image");
   });
 
-  describe('transcode working directories', () => {
-    it('reports them as running when that is what they are', () => {
+  describe("transcode working directories", () => {
+    it("reports them as running when that is what they are", () => {
       const rows = cacheRows(cache({ sessions: { count: 2, bytes: 100 } }), null, 2, null);
 
-      expect(labelled('Transcode sessions', rows)?.detail).toBe('2 running');
+      expect(labelled("Transcode sessions", rows)?.detail).toBe("2 running");
     });
 
-    it('does not report an abandoned directory as work in progress', () => {
+    it("does not report an abandoned directory as work in progress", () => {
       const rows = cacheRows(
         cache({ sessions: { count: 112, bytes: 65 * 1024 ** 3 } }),
         null,
@@ -74,37 +74,37 @@ describe('cacheRows', () => {
         null,
       );
 
-      expect(labelled('Transcode sessions', rows)?.detail).toBe('111 left behind');
+      expect(labelled("Transcode sessions", rows)?.detail).toBe("111 left behind");
     });
 
-    it('counts what is left behind rather than what is on the disk', () => {
+    it("counts what is left behind rather than what is on the disk", () => {
       const rows = cacheRows(cache({ sessions: { count: 3, bytes: 10 } }), null, 2, null);
 
-      expect(labelled('Transcode sessions', rows)?.detail).toBe('1 left behind');
+      expect(labelled("Transcode sessions", rows)?.detail).toBe("1 left behind");
     });
 
-    it('does not go negative when more are running than have directories', () => {
+    it("does not go negative when more are running than have directories", () => {
       const rows = cacheRows(cache({ sessions: { count: 1, bytes: 10 } }), null, 4, null);
 
-      expect(labelled('Transcode sessions', rows)?.detail).toBe('1 running');
+      expect(labelled("Transcode sessions", rows)?.detail).toBe("1 running");
     });
   });
 
-  it('reports the kinds one service knows while the other is still counting', () => {
+  it("reports the kinds one service knows while the other is still counting", () => {
     const rows = cacheRows(cache(), null, 0, null);
 
-    expect(labelled('Preview clips', rows)?.value).toBe('3.0 GB');
-    expect(labelled('Artwork', rows)?.detail).toBe('Still counting');
+    expect(labelled("Preview clips", rows)?.value).toBe("3.0 GB");
+    expect(labelled("Artwork", rows)?.detail).toBe("Still counting");
   });
 
-  it('reports artwork while the media service is still counting', () => {
+  it("reports artwork while the media service is still counting", () => {
     const rows = cacheRows(null, { count: 3, bytes: 1024, atMs: 1 }, 0, null);
 
-    expect(labelled('Artwork', rows)?.value).toBe('1.0 KB');
-    expect(labelled('Preview clips', rows)?.detail).toBe('Still counting');
+    expect(labelled("Artwork", rows)?.value).toBe("1.0 KB");
+    expect(labelled("Preview clips", rows)?.detail).toBe("Still counting");
   });
 
-  it('reports an empty cache as empty once it has actually been counted', () => {
+  it("reports an empty cache as empty once it has actually been counted", () => {
     const rows = cacheRows(
       cache({ previews: { count: 0, bytes: 0 } }),
       { count: 0, bytes: 0, atMs: 1 },
@@ -112,33 +112,33 @@ describe('cacheRows', () => {
       null,
     );
 
-    expect(labelled('Preview clips', rows)?.value).toBe('0 B');
-    expect(labelled('Preview clips', rows)?.detail).toBe('0 clips');
+    expect(labelled("Preview clips", rows)?.value).toBe("0 B");
+    expect(labelled("Preview clips", rows)?.detail).toBe("0 clips");
   });
 
-  describe('the pages of books', () => {
-    it('leaves them out on a server that has kept none, which is most of them', () => {
-      expect(labelled('Book pages', cacheRows(null, null, 0, null))).toBeUndefined();
+  describe("the pages of books", () => {
+    it("leaves them out on a server that has kept none, which is most of them", () => {
+      expect(labelled("Book pages", cacheRows(null, null, 0, null))).toBeUndefined();
       expect(
-        labelled('Book pages', cacheRows(null, null, 0, null, { count: 0, bytes: 0, atMs: 1 })),
+        labelled("Book pages", cacheRows(null, null, 0, null, { count: 0, bytes: 0, atMs: 1 })),
       ).toBeUndefined();
     });
 
-    it('reports what they cost and how many there are, beside the artwork', () => {
+    it("reports what they cost and how many there are, beside the artwork", () => {
       const rows = cacheRows(null, null, 0, null, { count: 300, bytes: 5 * 1024 ** 2, atMs: 1 });
 
-      expect(labelled('Book pages', rows)?.value).toBe('5.0 MB');
-      expect(labelled('Book pages', rows)?.detail).toBe('300 pages');
-      expect(rows.map((row) => row.label).indexOf('Book pages')).toBe(
-        rows.map((row) => row.label).indexOf('Artwork') + 1,
+      expect(labelled("Book pages", rows)?.value).toBe("5.0 MB");
+      expect(labelled("Book pages", rows)?.detail).toBe("300 pages");
+      expect(rows.map((row) => row.label).indexOf("Book pages")).toBe(
+        rows.map((row) => row.label).indexOf("Artwork") + 1,
       );
     });
 
-    it('says when they are let go', () => {
+    it("says when they are let go", () => {
       const rows = cacheRows(null, null, 0, null, { count: 1, bytes: 1, atMs: 1 });
 
-      expect(labelled('Book pages', rows)?.hint).toMatch(/30 days/);
-      expect(labelled('Book pages', rows)?.detail).toBe('1 page');
+      expect(labelled("Book pages", rows)?.hint).toMatch(/30 days/);
+      expect(labelled("Book pages", rows)?.detail).toBe("1 page");
     });
   });
 });

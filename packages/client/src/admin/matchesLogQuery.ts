@@ -1,6 +1,6 @@
-import type { LogQuery, LogRecord } from '@ValenceContracts/schemas/Log';
+import type { LogQuery, LogRecord } from "@ValenceContracts/schemas/Log";
 
-const ID_FIELDS = ['jobId', 'libraryId', 'mediaId', 'sessionId', 'requestId'] as const;
+const ID_FIELDS = ["jobId", "libraryId", "mediaId", "sessionId", "requestId"] as const;
 
 /**
  * Whether a record belongs in what is on screen.
@@ -17,7 +17,7 @@ const ID_FIELDS = ['jobId', 'libraryId', 'mediaId', 'sessionId', 'requestId'] as
 const matchesLogQuery = (record: LogRecord, query: Partial<LogQuery>): boolean => {
   const levels = query.levels ?? [];
   const sources = query.sources ?? [];
-  const search = (query.search ?? '').trim().toLowerCase();
+  const search = (query.search ?? "").trim().toLowerCase();
 
   if (levels.length > 0 && !levels.includes(record.level)) {
     return false;
@@ -29,35 +29,35 @@ const matchesLogQuery = (record: LogRecord, query: Partial<LogQuery>): boolean =
 
   const jobKinds = query.jobKinds ?? [];
 
-  if (jobKinds.length > 0 && !jobKinds.includes(record.context.jobKind ?? '')) {
+  if (jobKinds.length > 0 && !jobKinds.includes(record.context.jobKind ?? "")) {
     return false;
   }
 
   for (const field of ID_FIELDS) {
     const wanted = query[field];
 
-    if (typeof wanted === 'string' && record.context[field] !== wanted) {
+    if (typeof wanted === "string" && record.context[field] !== wanted) {
       return false;
     }
   }
 
-  if (typeof query.sinceMs === 'number' && record.atMs < query.sinceMs) {
+  if (typeof query.sinceMs === "number" && record.atMs < query.sinceMs) {
     return false;
   }
 
-  if (typeof query.untilMs === 'number' && record.atMs > query.untilMs) {
+  if (typeof query.untilMs === "number" && record.atMs > query.untilMs) {
     return false;
   }
 
   return (
-    search === '' ||
+    search === "" ||
     [
       record.message,
       record.detail,
       record.source,
       record.id,
       ...Object.values(record.context),
-    ].some((text) => (text ?? '').toLowerCase().includes(search))
+    ].some((text) => (text ?? "").toLowerCase().includes(search))
   );
 };
 

@@ -1,12 +1,12 @@
-import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { ChevronUp as ChevronUpIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { useHasScrolledPast } from '@ValenceLabs/core/functions/useHasScrolledPast';
-import type { BackToTopProps } from './BackToTop.types';
-import { t } from '@ValenceI18n/t';
-import { thePageScroller } from '@ValenceLabs/core/functions/thePageScroller';
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { ChevronUp as ChevronUpIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useHasScrolledPast } from "@ValenceLabs/core/functions/useHasScrolledPast";
+import type { BackToTopProps } from "./BackToTop.types";
+import { t } from "@ValenceI18n/t";
+import { thePageScroller } from "@ValenceLabs/core/functions/thePageScroller";
 
 /**
  * The way back to the top of a page long enough to have lost it, which a page that goes on for as
@@ -34,7 +34,7 @@ import { thePageScroller } from '@ValenceLabs/core/functions/thePageScroller';
  * @param label - What it does in words, for anything reading the page aloud.
  * @param className - Extra classes for the caller's own layout.
  */
-const BackToTop = ({ label = t('ui.backToTop.backToTop'), className }: BackToTopProps) => {
+const BackToTop = ({ label = t("ui.backToTop.backToTop"), className }: BackToTopProps) => {
   const { mark, hasPassed } = useHasScrolledPast();
   const prefersReducedMotion = useReducedMotionConfig();
 
@@ -46,7 +46,7 @@ const BackToTop = ({ label = t('ui.backToTop.backToTop'), className }: BackToTop
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 8, scale: 0.96 }}
           transition={{ duration: 0.18 }}
-          className={cn('fixed bottom-6 end-6 z-40', className)}
+          className={cn("fixed bottom-6 end-6 z-40", className)}
         >
           <Button
             variant="secondary"
@@ -57,7 +57,7 @@ const BackToTop = ({ label = t('ui.backToTop.backToTop'), className }: BackToTop
             onClick={() => {
               (thePageScroller() ?? window).scrollTo({
                 top: 0,
-                behavior: prefersReducedMotion === true ? 'auto' : 'smooth',
+                behavior: prefersReducedMotion === true ? "auto" : "smooth",
               });
             }}
           />
@@ -75,6 +75,6 @@ const BackToTop = ({ label = t('ui.backToTop.backToTop'), className }: BackToTop
   );
 };
 
-BackToTop.displayName = 'BackToTop';
+BackToTop.displayName = "BackToTop";
 
 export { BackToTop };

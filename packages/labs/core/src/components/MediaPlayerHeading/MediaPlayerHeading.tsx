@@ -1,7 +1,7 @@
-import { ArrowLeft } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { MediaPlayerHeadingProps } from './MediaPlayerHeading.types';
+import { ArrowLeft } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { MediaPlayerHeadingProps } from "./MediaPlayerHeading.types";
 
 /** What is playing, across the top of a player: a way back, the title and a line under it, a notice such as its age rating, and anything more at the end; it fades while the player rests. */
 const MediaPlayerHeading = ({
@@ -10,14 +10,14 @@ const MediaPlayerHeading = ({
   notice,
   actions,
   onClose,
-  closeLabel = 'Back',
+  closeLabel = "Back",
   isHidden = false,
   className,
 }: MediaPlayerHeadingProps) => (
   <div
     hidden={isHidden}
     className={cn(
-      'pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start gap-3 px-4 pt-4 pb-12 [background:var(--player-scrim-top)] [transition:opacity_0.2s_cubic-bezier(0.23,1,0.32,1)] group-data-resting/player:opacity-0 motion-reduce:transition-none',
+      "pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start gap-3 px-4 pt-4 pb-12 [background:var(--player-scrim-top)] [transition:opacity_0.2s_cubic-bezier(0.23,1,0.32,1)] group-data-resting/player:opacity-0 motion-reduce:transition-none",
       className,
     )}
   >
@@ -33,7 +33,7 @@ const MediaPlayerHeading = ({
       />
     )}
     <div
-      className={cn('flex min-w-0 flex-1 flex-col', onClose === undefined ? 'ps-2 pt-1' : 'pt-1.5')}
+      className={cn("flex min-w-0 flex-1 flex-col", onClose === undefined ? "ps-2 pt-1" : "pt-1.5")}
     >
       <h2 className="truncate text-lg leading-6 font-semibold">{label}</h2>
       {detail === undefined ? null : (
@@ -46,6 +46,6 @@ const MediaPlayerHeading = ({
     )}
   </div>
 );
-MediaPlayerHeading.displayName = 'MediaPlayerHeading';
+MediaPlayerHeading.displayName = "MediaPlayerHeading";
 
 export { MediaPlayerHeading };

@@ -1,6 +1,6 @@
-import { theServerThisPhoneWatches } from './theServerThisPhoneWatches';
-import { THE_SERVER_ADDRESS } from './THE_SERVER_ADDRESS';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
+import { theServerThisPhoneWatches } from "./theServerThisPhoneWatches";
+import { THE_SERVER_ADDRESS } from "./THE_SERVER_ADDRESS";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 const aStore = (held: Map<string, string>): DeviceStore => ({
   read: (key) => held.get(key) ?? null,
@@ -12,14 +12,14 @@ const aStore = (held: Map<string, string>): DeviceStore => ({
   },
 });
 
-describe('theServerThisPhoneWatches', () => {
-  it('reads the address somebody gave', () => {
-    const held = new Map([[THE_SERVER_ADDRESS, 'http://192.168.1.36:8420']]);
+describe("theServerThisPhoneWatches", () => {
+  it("reads the address somebody gave", () => {
+    const held = new Map([[THE_SERVER_ADDRESS, "http://192.168.1.36:8420"]]);
 
-    expect(theServerThisPhoneWatches(aStore(held))).toBe('http://192.168.1.36:8420');
+    expect(theServerThisPhoneWatches(aStore(held))).toBe("http://192.168.1.36:8420");
   });
 
-  it('answers nothing before anybody has said', () => {
+  it("answers nothing before anybody has said", () => {
     expect(theServerThisPhoneWatches(aStore(new Map()))).toBeNull();
   });
 });

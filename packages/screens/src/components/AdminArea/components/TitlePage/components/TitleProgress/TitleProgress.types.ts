@@ -1,5 +1,5 @@
-import type { RequestDownload } from '@ValenceClient/requests/downloadsOfRequest';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import type { RequestDownload } from "@ValenceClient/requests/downloadsOfRequest";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 type TitleProgressProps = {
   request: MediaRequest;

@@ -1,4 +1,4 @@
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 /**
  * A device store held in memory, for tests.

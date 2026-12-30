@@ -1,4 +1,4 @@
-import { scrypt } from 'node:crypto';
+import { scrypt } from "node:crypto";
 
 const COST = 16_384;
 
@@ -14,7 +14,7 @@ const COST = 16_384;
  */
 const scryptOf = (secret: string, salt: Buffer, length: number): Promise<Buffer> =>
   new Promise((resolve, reject) => {
-    scrypt(secret.normalize('NFKC'), salt, length, { N: COST }, (error, derived) => {
+    scrypt(secret.normalize("NFKC"), salt, length, { N: COST }, (error, derived) => {
       if (error === null) {
         resolve(derived);
       } else {

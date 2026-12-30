@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { CataloguePageSchema } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { CataloguePage } from '@ValenceContracts/schemas/CatalogueTitle';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { CataloguePageSchema } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { CataloguePage } from "@ValenceContracts/schemas/CatalogueTitle";
 
 /**
  * Reads the albums or artists most listened to now, of every genre or of one, each saying where it
@@ -12,7 +12,7 @@ import type { CataloguePage } from '@ValenceContracts/schemas/CatalogueTitle';
  * @returns The whole chart, as one page.
  */
 const fetchMusicChart = (
-  kind: 'album' | 'artist',
+  kind: "album" | "artist",
   genre: number,
   country: string | null = null,
 ): Promise<CataloguePage> =>

@@ -62,7 +62,7 @@ const fromHsl = (hue: number, saturation: number, lightness: number): string => 
               ? [step, 0, chroma]
               : [chroma, 0, step];
 
-  return `rgb(${[red, green, blue].map((channel) => Math.round((channel + base) * 255).toString()).join(', ')})`;
+  return `rgb(${[red, green, blue].map((channel) => Math.round((channel + base) * 255).toString()).join(", ")})`;
 };
 
 /**

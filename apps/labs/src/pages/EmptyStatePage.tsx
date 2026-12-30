@@ -1,7 +1,7 @@
-import { Clapperboard, FolderPlus, ListMusic, Search, Settings } from '@keyline-icons/react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Clapperboard, FolderPlus, ListMusic, Search, Settings } from "@keyline-icons/react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
 
 const noop = () => undefined;
 
@@ -17,8 +17,8 @@ const EmptyStatePage = () => (
           icon={FolderPlus}
           title="Add your first library"
           detail="Point Valence at a folder of films, programmes or music and it'll find the artwork, years and episodes for you."
-          action={{ label: 'Add a library', onPress: noop, icon: FolderPlus }}
-          secondary={{ label: 'Open settings', onPress: noop, icon: Settings }}
+          action={{ label: "Add a library", onPress: noop, icon: FolderPlus }}
+          secondary={{ label: "Open settings", onPress: noop, icon: Settings }}
         />
       </div>
     </Demo>
@@ -38,8 +38,8 @@ const EmptyStatePage = () => (
           icon={Search}
           title="Nothing matches “villenueve”"
           detail="Check the spelling, or search everything instead of just Films."
-          action={{ label: 'Search everything', onPress: noop }}
-          secondary={{ label: 'Clear search', onPress: noop }}
+          action={{ label: "Search everything", onPress: noop }}
+          secondary={{ label: "Clear search", onPress: noop }}
         />
       </div>
     </Demo>
@@ -51,7 +51,7 @@ const EmptyStatePage = () => (
             size="compact"
             icon={ListMusic}
             title="No playlists yet"
-            action={{ label: 'New playlist', onPress: noop }}
+            action={{ label: "New playlist", onPress: noop }}
           />
         </div>
         <div className="es-card">
@@ -67,6 +67,6 @@ const EmptyStatePage = () => (
     </Demo>
   </Section>
 );
-EmptyStatePage.displayName = 'EmptyStatePage';
+EmptyStatePage.displayName = "EmptyStatePage";
 
 export { EmptyStatePage };

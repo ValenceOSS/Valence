@@ -1,7 +1,7 @@
-import type { JSONContent } from '@tiptap/core';
-import { flattenMarks } from '@ValenceCore/functions/flattenMarks';
-import { readMessageLines } from '@ValenceCore/functions/readMessageLines';
-import type { MessageLine } from '@ValenceCore/functions/readMarks.types';
+import type { JSONContent } from "@tiptap/core";
+import { flattenMarks } from "@ValenceCore/functions/flattenMarks";
+import { readMessageLines } from "@ValenceCore/functions/readMessageLines";
+import type { MessageLine } from "@ValenceCore/functions/readMarks.types";
 
 /**
  * One line of a message as an editor paragraph, its words carrying their formatting as marks.
@@ -11,15 +11,15 @@ import type { MessageLine } from '@ValenceCore/functions/readMarks.types';
  */
 const paragraphOf = (line: MessageLine): JSONContent => {
   const content = flattenMarks(line.marks).map((run): JSONContent => ({
-    type: 'text',
+    type: "text",
     text: run.text,
     marks: [
       ...run.styles.map((style) => ({ type: style })),
-      ...(run.href === null ? [] : [{ type: 'link', attrs: { href: run.href } }]),
+      ...(run.href === null ? [] : [{ type: "link", attrs: { href: run.href } }]),
     ],
   }));
 
-  return content.length === 0 ? { type: 'paragraph' } : { type: 'paragraph', content };
+  return content.length === 0 ? { type: "paragraph" } : { type: "paragraph", content };
 };
 
 /**
@@ -36,26 +36,26 @@ const toEditorContent = (text: string): JSONContent => {
     const last = blocks.at(-1);
     const paragraph = paragraphOf(line);
 
-    if (line.kind === 'quote') {
-      if (last?.type === 'blockquote') {
+    if (line.kind === "quote") {
+      if (last?.type === "blockquote") {
         last.content = [...(last.content ?? []), paragraph];
       } else {
-        blocks.push({ type: 'blockquote', content: [paragraph] });
+        blocks.push({ type: "blockquote", content: [paragraph] });
       }
-    } else if (line.kind === 'item') {
-      const item = { type: 'listItem', content: [paragraph] };
+    } else if (line.kind === "item") {
+      const item = { type: "listItem", content: [paragraph] };
 
-      if (last?.type === 'bulletList') {
+      if (last?.type === "bulletList") {
         last.content = [...(last.content ?? []), item];
       } else {
-        blocks.push({ type: 'bulletList', content: [item] });
+        blocks.push({ type: "bulletList", content: [item] });
       }
     } else {
       blocks.push(paragraph);
     }
   }
 
-  return { type: 'doc', content: blocks };
+  return { type: "doc", content: blocks };
 };
 
 export { toEditorContent };

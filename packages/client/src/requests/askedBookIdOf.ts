@@ -1,4 +1,4 @@
-import { asinOfBookId } from '@ValenceContracts/functions/asinOfBookId';
+import { asinOfBookId } from "@ValenceContracts/functions/asinOfBookId";
 
 /**
  * The id a book is asked for by: its Audible id where it was listed from Audible, or else its Open

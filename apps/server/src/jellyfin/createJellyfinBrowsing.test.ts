@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { createJellyfinBrowsing } from './createJellyfinBrowsing';
-import { createJellyfinIds } from './createJellyfinIds';
-import { ItemsQuerySchema } from './JellyfinRequests';
-import { aJellyfinBackend } from './testing/aJellyfinBackend';
-import { aJellyfinCaller } from './testing/aJellyfinCaller';
+import { describe, expect, it } from "vitest";
+import { createJellyfinBrowsing } from "./createJellyfinBrowsing";
+import { createJellyfinIds } from "./createJellyfinIds";
+import { ItemsQuerySchema } from "./JellyfinRequests";
+import { aJellyfinBackend } from "./testing/aJellyfinBackend";
+import { aJellyfinCaller } from "./testing/aJellyfinCaller";
 
 /**
  * Browsing over the stand-in for Valence.
@@ -19,15 +19,15 @@ const browsingOf = () => {
   };
 };
 
-describe('createJellyfinBrowsing', () => {
-  it('lists the views when nothing narrower is asked for', async () => {
+describe("createJellyfinBrowsing", () => {
+  it("lists the views when nothing narrower is asked for", async () => {
     const { browsing } = browsingOf();
     const listed = await browsing.items(aJellyfinCaller(), ItemsQuerySchema.parse({}));
 
-    expect(listed.Items.map((one) => one.Type)).toEqual(['CollectionFolder', 'CollectionFolder']);
+    expect(listed.Items.map((one) => one.Type)).toEqual(["CollectionFolder", "CollectionFolder"]);
   });
 
-  it('keeps only what a filter asks for', async () => {
+  it("keeps only what a filter asks for", async () => {
     const { browsing, backend, film } = browsingOf();
     const caller = aJellyfinCaller();
 
@@ -36,50 +36,50 @@ describe('createJellyfinBrowsing', () => {
     const played = await browsing.items(
       caller,
       ItemsQuerySchema.parse({
-        recursive: 'true',
-        includeitemtypes: 'Movie,Episode',
-        isplayed: 'true',
+        recursive: "true",
+        includeitemtypes: "Movie,Episode",
+        isplayed: "true",
       }),
     );
     const unplayed = await browsing.items(
       caller,
       ItemsQuerySchema.parse({
-        recursive: 'true',
-        includeitemtypes: 'Movie,Episode',
-        filters: 'IsUnplayed',
+        recursive: "true",
+        includeitemtypes: "Movie,Episode",
+        filters: "IsUnplayed",
       }),
     );
 
-    expect(played.Items.map((one) => one.Name)).toEqual(['Sneakers']);
+    expect(played.Items.map((one) => one.Name)).toEqual(["Sneakers"]);
     expect(unplayed.TotalRecordCount).toBe(2);
   });
 
-  it('orders newest first where asked', async () => {
+  it("orders newest first where asked", async () => {
     const { browsing } = browsingOf();
     const listed = await browsing.items(
       aJellyfinCaller(),
       ItemsQuerySchema.parse({
-        recursive: 'true',
-        includeitemtypes: 'Movie,Series',
-        sortby: 'DateCreated',
-        sortorder: 'Descending',
+        recursive: "true",
+        includeitemtypes: "Movie,Series",
+        sortby: "DateCreated",
+        sortorder: "Descending",
       }),
     );
 
-    expect(listed.Items.map((one) => one.Name)).toEqual(['Twin Peaks', 'Sneakers']);
+    expect(listed.Items.map((one) => one.Name)).toEqual(["Twin Peaks", "Sneakers"]);
   });
 
-  it('reads nothing under an identifier that is nothing here', async () => {
+  it("reads nothing under an identifier that is nothing here", async () => {
     const { browsing } = browsingOf();
 
     expect(
       (
         await browsing.items(
           aJellyfinCaller(),
-          ItemsQuerySchema.parse({ parentid: 'f'.repeat(32) }),
+          ItemsQuerySchema.parse({ parentid: "f".repeat(32) }),
         )
       ).TotalRecordCount,
     ).toBe(0);
-    expect(await browsing.seasons(aJellyfinCaller(), 'f'.repeat(32))).toBeNull();
+    expect(await browsing.seasons(aJellyfinCaller(), "f".repeat(32))).toBeNull();
   });
 });

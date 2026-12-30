@@ -1,5 +1,5 @@
-import type { ObservabilitySearch } from '@ValenceClient/admin/ObservabilitySearchSchema';
-import type { JobDefinition } from '@ValenceClient/admin/fetchAdmin';
+import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
+import type { JobDefinition } from "@ValenceClient/admin/fetchAdmin";
 
 type LogExplorerProps = {
   definitions: JobDefinition[];

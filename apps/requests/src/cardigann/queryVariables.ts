@@ -1,13 +1,13 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Cardigann templates spell a set flag as True */
-import type { ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
-import type { TemplateValue } from '@ValenceRequests/cardigann/TemplateVariables';
+import type { ReleaseSearch } from "@ValenceContracts/schemas/Indexer";
+import type { TemplateValue } from "@ValenceRequests/cardigann/TemplateVariables";
 
 const TYPES = {
-  search: 'search',
-  movie: 'movie',
-  tv: 'tvsearch',
-  music: 'music',
-  book: 'book',
+  search: "search",
+  movie: "movie",
+  tv: "tvsearch",
+  music: "music",
+  book: "book",
 } as const;
 
 /**
@@ -20,7 +20,7 @@ const TYPES = {
 const episodeText = (season: number | undefined, episode: number | undefined): string | null =>
   season === undefined
     ? null
-    : `S${season.toString().padStart(2, '0')}${episode === undefined ? '' : `E${episode.toString().padStart(2, '0')}`}`;
+    : `S${season.toString().padStart(2, "0")}${episode === undefined ? "" : `E${episode.toString().padStart(2, "0")}`}`;
 
 /**
  * The `.Query` variables a search gives a definition's templates, and `.Query.Keywords`: what was
@@ -34,11 +34,11 @@ const episodeText = (season: number | undefined, episode: number | undefined): s
  * @returns The variables.
  */
 const queryVariables = (search: ReleaseSearch): Record<string, TemplateValue> => {
-  const mode = search.mode ?? 'search';
-  const words = search.query?.trim() ?? '';
-  const flag = (isTrue: boolean) => (isTrue ? 'True' : null);
+  const mode = search.mode ?? "search";
+  const words = search.query?.trim() ?? "";
+  const flag = (isTrue: boolean) => (isTrue ? "True" : null);
   const episode = episodeText(search.season, search.episode);
-  const imdb = search.imdbId?.replace(/^tt/, '') ?? null;
+  const imdb = search.imdbId?.replace(/^tt/, "") ?? null;
   const isIdSearch =
     episode !== null ||
     imdb !== null ||
@@ -48,51 +48,51 @@ const queryVariables = (search: ReleaseSearch): Record<string, TemplateValue> =>
     search.album !== undefined;
 
   return {
-    '.Query.Type': TYPES[mode],
-    '.Query.Q': words,
-    '.Query.Keywords': [words, episode].filter((part) => part !== null && part !== '').join(' '),
-    '.Query.Categories': (search.categories ?? []).map(String),
-    '.Query.Limit': null,
-    '.Query.Offset': null,
-    '.Query.Extended': null,
-    '.Query.APIKey': null,
-    '.Query.Genre': null,
-    '.Query.Year': null,
-    '.Query.Movie': null,
-    '.Query.Series': null,
-    '.Query.IMDBID': imdb === null ? null : `tt${imdb.padStart(7, '0')}`,
-    '.Query.IMDBIDShort': imdb,
-    '.Query.TMDBID': search.tmdbId?.toString() ?? null,
-    '.Query.TVDBID': search.tvdbId?.toString() ?? null,
-    '.Query.TVRageID': null,
-    '.Query.TVMazeID': null,
-    '.Query.TraktID': null,
-    '.Query.DoubanID': null,
-    '.Query.Season': search.season?.toString() ?? null,
-    '.Query.Ep': search.episode?.toString() ?? null,
-    '.Query.Episode': episode,
-    '.Query.Artist': search.artist ?? null,
-    '.Query.Album': search.album ?? null,
-    '.Query.Label': null,
-    '.Query.Track': null,
-    '.Query.Author': null,
-    '.Query.Title': null,
-    '.Query.Publisher': null,
-    '.Query.IsSearch': flag(mode === 'search'),
-    '.Query.IsMovieSearch': flag(mode === 'movie'),
-    '.Query.IsTVSearch': flag(mode === 'tv'),
-    '.Query.IsMusicSearch': flag(mode === 'music'),
-    '.Query.IsBookSearch': flag(mode === 'book'),
-    '.Query.IsImdbQuery': flag(imdb !== null),
-    '.Query.IsTmdbQuery': flag(search.tmdbId !== undefined),
-    '.Query.IsTvdbQuery': flag(search.tvdbId !== undefined),
-    '.Query.IsTVRageQuery': null,
-    '.Query.IsTvmazeQuery': null,
-    '.Query.IsTraktQuery': null,
-    '.Query.IsDoubanQuery': null,
-    '.Query.IsGenreQuery': null,
-    '.Query.IsIdSearch': flag(isIdSearch),
-    '.Query.IsRssSearch': flag(words === '' && !isIdSearch),
+    ".Query.Type": TYPES[mode],
+    ".Query.Q": words,
+    ".Query.Keywords": [words, episode].filter((part) => part !== null && part !== "").join(" "),
+    ".Query.Categories": (search.categories ?? []).map(String),
+    ".Query.Limit": null,
+    ".Query.Offset": null,
+    ".Query.Extended": null,
+    ".Query.APIKey": null,
+    ".Query.Genre": null,
+    ".Query.Year": null,
+    ".Query.Movie": null,
+    ".Query.Series": null,
+    ".Query.IMDBID": imdb === null ? null : `tt${imdb.padStart(7, "0")}`,
+    ".Query.IMDBIDShort": imdb,
+    ".Query.TMDBID": search.tmdbId?.toString() ?? null,
+    ".Query.TVDBID": search.tvdbId?.toString() ?? null,
+    ".Query.TVRageID": null,
+    ".Query.TVMazeID": null,
+    ".Query.TraktID": null,
+    ".Query.DoubanID": null,
+    ".Query.Season": search.season?.toString() ?? null,
+    ".Query.Ep": search.episode?.toString() ?? null,
+    ".Query.Episode": episode,
+    ".Query.Artist": search.artist ?? null,
+    ".Query.Album": search.album ?? null,
+    ".Query.Label": null,
+    ".Query.Track": null,
+    ".Query.Author": null,
+    ".Query.Title": null,
+    ".Query.Publisher": null,
+    ".Query.IsSearch": flag(mode === "search"),
+    ".Query.IsMovieSearch": flag(mode === "movie"),
+    ".Query.IsTVSearch": flag(mode === "tv"),
+    ".Query.IsMusicSearch": flag(mode === "music"),
+    ".Query.IsBookSearch": flag(mode === "book"),
+    ".Query.IsImdbQuery": flag(imdb !== null),
+    ".Query.IsTmdbQuery": flag(search.tmdbId !== undefined),
+    ".Query.IsTvdbQuery": flag(search.tvdbId !== undefined),
+    ".Query.IsTVRageQuery": null,
+    ".Query.IsTvmazeQuery": null,
+    ".Query.IsTraktQuery": null,
+    ".Query.IsDoubanQuery": null,
+    ".Query.IsGenreQuery": null,
+    ".Query.IsIdSearch": flag(isIdSearch),
+    ".Query.IsRssSearch": flag(words === "" && !isIdSearch),
   };
 };
 

@@ -1,6 +1,6 @@
-import type { HTMLInputAutoCompleteAttribute } from 'react';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
-import type { MenuOption } from '@ValenceUI/OptionMenu.types';
+import type { HTMLInputAutoCompleteAttribute } from "react";
+import type { IconGlyph } from "@ValenceUI/Icon.types";
+import type { MenuOption } from "@ValenceUI/OptionMenu.types";
 
 type ScopedChoice = {
   label: string;
@@ -22,9 +22,9 @@ type ScopedFieldProps = {
   onValueChange: (value: string) => void;
   choices?: readonly ScopedChoice[];
   submit?: ScopedSubmit;
-  size?: 'md' | 'lg';
+  size?: "md" | "lg";
   placeholder?: string;
-  type?: 'search' | 'text' | 'password';
+  type?: "search" | "text" | "password";
   autoComplete?: HTMLInputAutoCompleteAttribute;
   description?: string;
   isLabelHidden?: boolean;

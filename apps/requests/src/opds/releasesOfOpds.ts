@@ -1,7 +1,7 @@
-import { BOOK_FILE_TYPES } from '@ValenceRequests/opds/BOOK_FILE_TYPES';
-import { directBookRelease } from '@ValenceRequests/opds/directBookRelease';
-import type { OpdsEntry } from '@ValenceRequests/opds/OpdsEntry';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
+import { BOOK_FILE_TYPES } from "@ValenceRequests/opds/BOOK_FILE_TYPES";
+import { directBookRelease } from "@ValenceRequests/opds/directBookRelease";
+import type { OpdsEntry } from "@ValenceRequests/opds/OpdsEntry";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
 
 /**
  * Turns the books in an OPDS feed into releases: one for each file type a book can be downloaded

@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { ReactNode } from "react";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
-type AlertTone = 'quiet' | 'info' | 'success' | 'warning' | 'error';
+type AlertTone = "quiet" | "info" | "success" | "warning" | "error";
 
 type AlertProps = {
   title: string;

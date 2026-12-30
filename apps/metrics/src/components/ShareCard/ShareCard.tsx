@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useId } from 'react';
-import { formatShare } from '@ValenceMetrics/format/formatShare';
-import { shadeAt } from '@ValenceMetrics/components/ShareCard/shadeAt';
-import type { ShareCardProps } from './ShareCard.types';
+import { useId } from "react";
+import { formatShare } from "@ValenceMetrics/format/formatShare";
+import { shadeAt } from "@ValenceMetrics/components/ShareCard/shadeAt";
+import type { ShareCardProps } from "./ShareCard.types";
 
 /**
  * One question about the servers that report, such as which database they run on, on a plain
@@ -21,7 +21,7 @@ const ShareCard = ({
   title,
   rows,
   note,
-  emptyMessage = 'Not enough servers to show yet.',
+  emptyMessage = "Not enough servers to show yet.",
 }: ShareCardProps) => {
   const titleId = useId();
   const top = rows[0];
@@ -77,6 +77,6 @@ const ShareCard = ({
   );
 };
 
-ShareCard.displayName = 'ShareCard';
+ShareCard.displayName = "ShareCard";
 
 export { ShareCard };

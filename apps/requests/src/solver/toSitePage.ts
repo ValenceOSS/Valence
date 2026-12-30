@@ -1,9 +1,9 @@
-import { fetchHere } from '@ValenceRequests/solver/fetchHere';
-import { PageAnswerSchema } from '@ValenceRequests/solver/PageAnswerSchema';
-import { standingOf } from '@ValenceRequests/solver/standingOf';
-import type { Standing } from '@ValenceRequests/solver/standingOf';
-import type { PageAnswer } from '@ValenceRequests/solver/PageAnswerSchema';
-import type { PageRequest } from '@ValenceRequests/solver/PageRequest';
+import { fetchHere } from "@ValenceRequests/solver/fetchHere";
+import { PageAnswerSchema } from "@ValenceRequests/solver/PageAnswerSchema";
+import { standingOf } from "@ValenceRequests/solver/standingOf";
+import type { Standing } from "@ValenceRequests/solver/standingOf";
+import type { PageAnswer } from "@ValenceRequests/solver/PageAnswerSchema";
+import type { PageRequest } from "@ValenceRequests/solver/PageRequest";
 
 type Box = { x: number; y: number; width: number; height: number };
 
@@ -16,9 +16,9 @@ type ResponseLike = {
 
 type PageLike = {
   url(): string;
-  goto(url: string, options: { waitUntil: 'commit'; timeout: number }): Promise<object | null>;
-  waitForLoadState(state: 'domcontentloaded', options: { timeout: number }): Promise<void>;
-  on(event: 'response', listener: (response: ResponseLike) => void): object;
+  goto(url: string, options: { waitUntil: "commit"; timeout: number }): Promise<object | null>;
+  waitForLoadState(state: "domcontentloaded", options: { timeout: number }): Promise<void>;
+  on(event: "response", listener: (response: ResponseLike) => void): object;
   mainFrame(): object;
   content(): Promise<string>;
   frames(): { url(): string; frameElement(): Promise<{ boundingBox(): Promise<Box | null> }> }[];
@@ -31,7 +31,7 @@ type PageLike = {
 
 type SitePage = {
   origin: () => string;
-  visit: (url: string, timeoutMs: number) => Promise<'visited' | 'download'>;
+  visit: (url: string, timeoutMs: number) => Promise<"visited" | "download">;
   standing: () => Promise<Standing>;
   clickTurnstile: () => Promise<boolean>;
   fetch: (request: PageRequest) => Promise<PageAnswer>;
@@ -40,7 +40,7 @@ type SitePage = {
   close: () => Promise<void>;
 };
 
-const TURNSTILE = 'challenges.cloudflare.com';
+const TURNSTILE = "challenges.cloudflare.com";
 
 const CHECKBOX_INSET = 21;
 
@@ -60,7 +60,7 @@ const SETTLE_MS = 5000;
 const toSitePage = (page: PageLike): SitePage => {
   let shown: ResponseLike | null = null;
 
-  page.on('response', (response) => {
+  page.on("response", (response) => {
     if (response.request().isNavigationRequest() && response.frame() === page.mainFrame()) {
       shown = response;
     }
@@ -71,21 +71,21 @@ const toSitePage = (page: PageLike): SitePage => {
       try {
         return new URL(page.url()).origin;
       } catch {
-        return 'null';
+        return "null";
       }
     },
 
     visit: async (url, timeoutMs) => {
       try {
-        await page.goto(url, { waitUntil: 'commit', timeout: timeoutMs });
+        await page.goto(url, { waitUntil: "commit", timeout: timeoutMs });
         await page
-          .waitForLoadState('domcontentloaded', { timeout: Math.min(timeoutMs, SETTLE_MS) })
+          .waitForLoadState("domcontentloaded", { timeout: Math.min(timeoutMs, SETTLE_MS) })
           .catch(() => {});
 
-        return 'visited';
+        return "visited";
       } catch (error) {
-        if (error instanceof Error && error.message.includes('Download is starting')) {
-          return 'download';
+        if (error instanceof Error && error.message.includes("Download is starting")) {
+          return "download";
         }
 
         throw error;
@@ -96,13 +96,13 @@ const toSitePage = (page: PageLike): SitePage => {
       const last: ResponseLike | null = shown;
 
       if (last === null) {
-        return 'clear';
+        return "clear";
       }
 
       const body = await page.content().catch(() => null);
 
       return body === null
-        ? 'challenged'
+        ? "challenged"
         : standingOf(last.status(), last.headers().server ?? null, body);
     },
 

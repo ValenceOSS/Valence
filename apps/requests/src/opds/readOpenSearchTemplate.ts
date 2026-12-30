@@ -1,16 +1,16 @@
-import { XMLParser } from 'fast-xml-parser';
-import { z } from 'zod';
+import { XMLParser } from "fast-xml-parser";
+import { z } from "zod";
 
 const parser = new XMLParser({
   ignoreAttributes: false,
-  attributeNamePrefix: '@',
+  attributeNamePrefix: "@",
   removeNSPrefix: true,
-  isArray: (name) => name === 'Url',
+  isArray: (name) => name === "Url",
 });
 
 const DescriptionSchema = z.object({
   OpenSearchDescription: z.object({
-    Url: z.array(z.object({ '@template': z.string(), '@type': z.string().optional() })),
+    Url: z.array(z.object({ "@template": z.string(), "@type": z.string().optional() })),
   }),
 });
 
@@ -30,15 +30,15 @@ const readOpenSearchTemplate = (xml: string, describedAt: string): string | null
   }
 
   const atom = read.data.OpenSearchDescription.Url.find((url) =>
-    (url['@type'] ?? '').startsWith('application/atom+xml'),
+    (url["@type"] ?? "").startsWith("application/atom+xml"),
   );
 
   return atom === undefined
     ? null
-    : (URL.parse(atom['@template'], describedAt)
+    : (URL.parse(atom["@template"], describedAt)
         ?.toString()
-        .replaceAll('%7B', '{')
-        .replaceAll('%7D', '}') ?? null);
+        .replaceAll("%7B", "{")
+        .replaceAll("%7D", "}") ?? null);
 };
 
 export { readOpenSearchTemplate };

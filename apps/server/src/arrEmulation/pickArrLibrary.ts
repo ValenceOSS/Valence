@@ -1,4 +1,4 @@
-import type { ArrLibrary } from '@ValenceServer/arrEmulation/ArrEmulation';
+import type { ArrLibrary } from "@ValenceServer/arrEmulation/ArrEmulation";
 
 /**
  * Strips the slashes a folder's path may end with, so that `/media/Films/` and `/media/Films` are
@@ -7,7 +7,7 @@ import type { ArrLibrary } from '@ValenceServer/arrEmulation/ArrEmulation';
  * @param path - The path.
  * @returns The path without them.
  */
-const trimmed = (path: string): string => path.replace(/\/+$/, '');
+const trimmed = (path: string): string => path.replace(/\/+$/, "");
 
 /**
  * The library Overseerr or Jellyseerr chose, by the root folder it was offered as.

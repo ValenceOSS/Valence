@@ -1,6 +1,6 @@
-import { LogHistogramSchema } from '@ValenceContracts/schemas/Log';
-import { postForLogs } from './postForLogs';
-import type { LogHistogram, LogHistogramQuery } from '@ValenceContracts/schemas/Log';
+import { LogHistogramSchema } from "@ValenceContracts/schemas/Log";
+import { postForLogs } from "./postForLogs";
+import type { LogHistogram, LogHistogramQuery } from "@ValenceContracts/schemas/Log";
 
 const NOTHING: LogHistogram = { fromMs: 0, untilMs: 0, bucketMs: 60_000, buckets: [] };
 
@@ -11,6 +11,6 @@ const NOTHING: LogHistogram = { fromMs: 0, untilMs: 0, bucketMs: 60_000, buckets
  * @returns The bars, earliest first, or none where the server could not say.
  */
 const fetchLogHistogram = (query: Partial<LogHistogramQuery>): Promise<LogHistogram> =>
-  postForLogs('/api/admin/logs/histogram', query, LogHistogramSchema, NOTHING);
+  postForLogs("/api/admin/logs/histogram", query, LogHistogramSchema, NOTHING);
 
 export { fetchLogHistogram };

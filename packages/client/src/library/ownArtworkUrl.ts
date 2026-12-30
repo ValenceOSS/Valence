@@ -8,7 +8,7 @@
  * @returns Where to draw it.
  */
 const ownArtworkUrl = (mediaId: string, url: string): string =>
-  url.startsWith('valence-')
+  url.startsWith("valence-")
     ? `/api/media/${mediaId}/artwork/picture?url=${encodeURIComponent(url)}`
     : url;
 

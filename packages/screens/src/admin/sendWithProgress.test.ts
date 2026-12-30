@@ -1,17 +1,17 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { sendWithProgress } from './sendWithProgress';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { sendWithProgress } from "./sendWithProgress";
 
 type Listener = (event: { loaded: number }) => void;
 
 class FakeSending {
   static last: FakeSending | null = null;
 
-  method = '';
-  address = '';
+  method = "";
+  address = "";
   headers: Record<string, string> = {};
-  responseType = '';
+  responseType = "";
   status = 0;
-  responseText = '';
+  responseText = "";
   sent: Blob | null = null;
   wasAborted = false;
   private heard = new Map<string, Listener[]>();
@@ -44,7 +44,7 @@ class FakeSending {
 
   abort() {
     this.wasAborted = true;
-    this.fire('abort');
+    this.fire("abort");
   }
 
   fire(type: string, loaded = 0) {
@@ -60,7 +60,7 @@ class FakeSending {
 
 const sending = (): FakeSending => {
   if (FakeSending.last === null) {
-    throw new Error('Nothing was sent.');
+    throw new Error("Nothing was sent.");
   }
 
   return FakeSending.last;
@@ -68,43 +68,43 @@ const sending = (): FakeSending => {
 
 beforeEach(() => {
   FakeSending.last = null;
-  vi.stubGlobal('XMLHttpRequest', FakeSending);
+  vi.stubGlobal("XMLHttpRequest", FakeSending);
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('sendWithProgress', () => {
-  it('sends the body as raw bytes, to the address, with the method it was given', () => {
-    const body = new Blob(['a piece']);
+describe("sendWithProgress", () => {
+  it("sends the body as raw bytes, to the address, with the method it was given", () => {
+    const body = new Blob(["a piece"]);
 
-    void sendWithProgress('/api/upload', { method: 'PUT', body });
+    void sendWithProgress("/api/upload", { method: "PUT", body });
 
     expect(sending()).toMatchObject({
-      method: 'PUT',
-      address: '/api/upload',
-      headers: { 'content-type': 'application/octet-stream' },
+      method: "PUT",
+      address: "/api/upload",
+      headers: { "content-type": "application/octet-stream" },
       sent: body,
     });
   });
 
-  it('says how many bytes have left as they go', () => {
+  it("says how many bytes have left as they go", () => {
     const onSent = vi.fn<(bytes: number) => void>();
 
-    void sendWithProgress('/api/upload', { method: 'PUT', body: new Blob(['abcd']) }, onSent);
-    sending().fire('upload:progress', 1);
-    sending().fire('upload:progress', 3);
+    void sendWithProgress("/api/upload", { method: "PUT", body: new Blob(["abcd"]) }, onSent);
+    sending().fire("upload:progress", 1);
+    sending().fire("upload:progress", 3);
 
     expect(onSent.mock.calls).toEqual([[1], [3]]);
   });
 
-  it('hands back what the server answered, the way fetch would', async () => {
-    const answer = sendWithProgress('/api/upload', { method: 'POST', body: new Blob(['a']) });
+  it("hands back what the server answered, the way fetch would", async () => {
+    const answer = sendWithProgress("/api/upload", { method: "POST", body: new Blob(["a"]) });
 
     sending().status = 201;
     sending().responseText = '{"bytes":1}';
-    sending().fire('load');
+    sending().fire("load");
 
     const answered = await answer;
 
@@ -112,49 +112,49 @@ describe('sendWithProgress', () => {
     await expect(answered.json()).resolves.toEqual({ bytes: 1 });
   });
 
-  it('gives an answer with no body where the status allows none', async () => {
-    const answer = sendWithProgress('/api/upload', { method: 'PUT', body: new Blob(['a']) });
+  it("gives an answer with no body where the status allows none", async () => {
+    const answer = sendWithProgress("/api/upload", { method: "PUT", body: new Blob(["a"]) });
 
     sending().status = 204;
-    sending().fire('load');
+    sending().fire("load");
 
     expect((await answer).body).toBeNull();
   });
 
-  it('fails in plain words when the connection drops', async () => {
-    const answer = sendWithProgress('/api/upload', { method: 'PUT', body: new Blob(['a']) });
+  it("fails in plain words when the connection drops", async () => {
+    const answer = sendWithProgress("/api/upload", { method: "PUT", body: new Blob(["a"]) });
 
-    sending().fire('error');
+    sending().fire("error");
 
-    await expect(answer).rejects.toThrow('The connection dropped.');
+    await expect(answer).rejects.toThrow("The connection dropped.");
   });
 
-  it('stops sending when it is cancelled', async () => {
+  it("stops sending when it is cancelled", async () => {
     const stop = new AbortController();
-    const answer = sendWithProgress('/api/upload', {
-      method: 'PUT',
-      body: new Blob(['a']),
+    const answer = sendWithProgress("/api/upload", {
+      method: "PUT",
+      body: new Blob(["a"]),
       signal: stop.signal,
     });
 
     stop.abort();
 
-    await expect(answer).rejects.toThrow('The upload was stopped.');
+    await expect(answer).rejects.toThrow("The upload was stopped.");
     expect(sending().wasAborted).toBe(true);
   });
 
-  it('sends nothing where it was cancelled before it began', async () => {
+  it("sends nothing where it was cancelled before it began", async () => {
     const stop = new AbortController();
 
     stop.abort();
 
     await expect(
-      sendWithProgress('/api/upload', {
-        method: 'PUT',
-        body: new Blob(['a']),
+      sendWithProgress("/api/upload", {
+        method: "PUT",
+        body: new Blob(["a"]),
         signal: stop.signal,
       }),
-    ).rejects.toThrow('The upload was stopped.');
+    ).rejects.toThrow("The upload was stopped.");
     expect(FakeSending.last).toBeNull();
   });
 });

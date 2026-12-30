@@ -1,6 +1,6 @@
-import type { MoodLight } from '@ValenceLabs/core/components/MoodBackground/MoodBackground.types';
+import type { MoodLight } from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
 
-type WayInLook = 'title' | 'spotlight';
+type WayInLook = "title" | "spotlight";
 
 type WayInBackgroundProps = {
   splashscreen?: string | null;

@@ -1,8 +1,8 @@
-import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import type { ClockTimeChoiceProps } from './ClockTimeChoice.types';
+import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import type { ClockTimeChoiceProps } from "./ClockTimeChoice.types";
 
 const STEP = 30;
 
@@ -45,6 +45,6 @@ const ClockTimeChoice = ({ label, value, onChange, error }: ClockTimeChoiceProps
   );
 };
 
-ClockTimeChoice.displayName = 'ClockTimeChoice';
+ClockTimeChoice.displayName = "ClockTimeChoice";
 
 export { ClockTimeChoice };

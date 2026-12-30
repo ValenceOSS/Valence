@@ -1,5 +1,5 @@
-import type { ListedTitle } from './listedTitlesOf';
-import type { TitleSort } from '@ValenceContracts/schemas/TitleList';
+import type { ListedTitle } from "./listedTitlesOf";
+import type { TitleSort } from "@ValenceContracts/schemas/TitleList";
 
 /**
  * What a title is put in order by for a sort.
@@ -12,21 +12,21 @@ const valueOfSort = (title: ListedTitle, sort: TitleSort): string | number => {
   const { row } = title;
 
   switch (sort) {
-    case 'title':
+    case "title":
       return row.order;
-    case 'year':
+    case "year":
       return row.year ?? 0;
-    case 'quality':
+    case "quality":
       return title.maxHeight;
-    case 'codec':
-      return row.looks.isCodecMixed ? '~' : (row.looks.codec ?? '').toLowerCase();
-    case 'audio':
+    case "codec":
+      return row.looks.isCodecMixed ? "~" : (row.looks.codec ?? "").toLowerCase();
+    case "audio":
       return title.audioKey;
-    case 'length':
+    case "length":
       return row.durationSeconds;
-    case 'size':
+    case "size":
       return row.sizeBytes ?? 0;
-    case 'added':
+    case "added":
       return row.latestAddedAt;
   }
 };

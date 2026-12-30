@@ -1,9 +1,9 @@
-import { requireOptionalNativeModule } from 'expo';
-import { spatialiseEvenStereo } from './spatialiseEvenStereo';
-import type { VideoPlayer } from 'expo-video';
+import { requireOptionalNativeModule } from "expo";
+import { spatialiseEvenStereo } from "./spatialiseEvenStereo";
+import type { VideoPlayer } from "expo-video";
 
-jest.mock('expo', () => ({
-  ...jest.requireActual<object>('expo'),
+jest.mock("expo", () => ({
+  ...jest.requireActual<object>("expo"),
   requireOptionalNativeModule: jest.fn(),
 }));
 
@@ -20,8 +20,8 @@ beforeEach(() => {
   sayingItMay.mockReset().mockReturnValue(true);
 });
 
-describe('spatialiseEvenStereo', () => {
-  it('asks the phone to place two channels as it would six', () => {
+describe("spatialiseEvenStereo", () => {
+  it("asks the phone to place two channels as it would six", () => {
     jest.mocked(requireOptionalNativeModule).mockReturnValue({ spatialiseEvenStereo: sayingItMay });
 
     const player = aPlayer();
@@ -30,22 +30,22 @@ describe('spatialiseEvenStereo', () => {
     expect(sayingItMay).toHaveBeenCalledWith(player);
   });
 
-  it('asks for the one piece of Swift that knows how', () => {
+  it("asks for the one piece of Swift that knows how", () => {
     jest.mocked(requireOptionalNativeModule).mockReturnValue({ spatialiseEvenStereo: sayingItMay });
 
     spatialiseEvenStereo(aPlayer());
 
-    expect(requireOptionalNativeModule).toHaveBeenCalledWith('ValenceSpatialAudio');
+    expect(requireOptionalNativeModule).toHaveBeenCalledWith("ValenceSpatialAudio");
   });
 
-  it('says nothing was said where there is nothing loaded to say it about', () => {
+  it("says nothing was said where there is nothing loaded to say it about", () => {
     sayingItMay.mockReturnValue(false);
     jest.mocked(requireOptionalNativeModule).mockReturnValue({ spatialiseEvenStereo: sayingItMay });
 
     expect(spatialiseEvenStereo(aPlayer())).toBe(false);
   });
 
-  it('carries on where this build has no such piece of Swift in it', () => {
+  it("carries on where this build has no such piece of Swift in it", () => {
     jest.mocked(requireOptionalNativeModule).mockReturnValue(null);
 
     expect(spatialiseEvenStereo(aPlayer())).toBe(false);

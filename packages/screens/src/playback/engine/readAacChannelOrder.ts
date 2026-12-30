@@ -8,7 +8,7 @@ const SAMPLE_RATE = 48_000;
 
 const FRAMES = 8192;
 
-const asked: { order: Promise<'wave' | 'aac' | null> | null } = { order: null };
+const asked: { order: Promise<"wave" | "aac" | null> | null } = { order: null };
 
 /**
  * Asks this browser which order its AAC encoder reads six channels in, by encoding a tone in the
@@ -20,9 +20,9 @@ const asked: { order: Promise<'wave' | 'aac' | null> | null } = { order: null };
  *
  * @returns The order, or nothing where it could not be told.
  */
-const readAacChannelOrder = (): Promise<'wave' | 'aac' | null> => {
+const readAacChannelOrder = (): Promise<"wave" | "aac" | null> => {
   asked.order ??= (async () => {
-    if (typeof AudioEncoder === 'undefined' || typeof AudioDecoder === 'undefined') {
+    if (typeof AudioEncoder === "undefined" || typeof AudioDecoder === "undefined") {
       return null;
     }
 
@@ -42,14 +42,14 @@ const readAacChannelOrder = (): Promise<'wave' | 'aac' | null> => {
     }
 
     encoder.configure({
-      codec: 'mp4a.40.2',
+      codec: "mp4a.40.2",
       sampleRate: SAMPLE_RATE,
       numberOfChannels: SIX,
       bitrate: 384_000,
     });
     encoder.encode(
       new AudioData({
-        format: 'f32-planar',
+        format: "f32-planar",
         sampleRate: SAMPLE_RATE,
         numberOfFrames: FRAMES,
         numberOfChannels: SIX,
@@ -70,7 +70,7 @@ const readAacChannelOrder = (): Promise<'wave' | 'aac' | null> => {
         for (let plane = 0; plane < Math.min(SIX, data.numberOfChannels); plane += 1) {
           const samples = new Float32Array(data.numberOfFrames);
 
-          data.copyTo(samples, { planeIndex: plane, format: 'f32-planar' });
+          data.copyTo(samples, { planeIndex: plane, format: "f32-planar" });
           loudness[plane] =
             (loudness[plane] ?? 0) + samples.reduce((sum, value) => sum + value * value, 0);
         }
@@ -91,7 +91,7 @@ const readAacChannelOrder = (): Promise<'wave' | 'aac' | null> => {
 
     const loudest = loudness.indexOf(Math.max(...loudness));
 
-    return loudest === CENTRE ? 'wave' : loudest === RIGHT ? 'aac' : null;
+    return loudest === CENTRE ? "wave" : loudest === RIGHT ? "aac" : null;
   })().catch(() => null);
 
   return asked.order;

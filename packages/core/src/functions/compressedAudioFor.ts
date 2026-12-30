@@ -1,7 +1,7 @@
-import { channelsWithin } from '@ValenceCore/functions/channelsWithin';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
+import { channelsWithin } from "@ValenceCore/functions/channelsWithin";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 
-const CODEC = 'eac3';
+const CODEC = "eac3";
 
 const MAX_CHANNELS = 6;
 

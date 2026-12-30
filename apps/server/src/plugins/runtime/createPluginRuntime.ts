@@ -1,24 +1,24 @@
-import { MessageError } from '@ValenceI18n/MessageError';
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { createPluginSandbox } from '@ValenceServer/plugins/sandbox/createPluginSandbox';
-import { HOST_METHODS } from '@ValenceServer/plugins/broker/HOST_METHODS';
+import { MessageError } from "@ValenceI18n/MessageError";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { createPluginSandbox } from "@ValenceServer/plugins/sandbox/createPluginSandbox";
+import { HOST_METHODS } from "@ValenceServer/plugins/broker/HOST_METHODS";
 import type {
   PluginSandbox,
   CreatePluginSandboxOptions,
-} from '@ValenceServer/plugins/sandbox/createPluginSandbox';
-import type { SandboxHandler } from '@ValenceServer/plugins/sandbox/SandboxProtocol';
-import type { BrokerScope } from '@ValenceServer/plugins/broker/BrokerScope';
-import type { PluginBroker } from '@ValenceServer/plugins/broker/createPluginBroker';
-import type { InstalledRecord } from '@ValenceServer/plugins/store/PluginStore';
+} from "@ValenceServer/plugins/sandbox/createPluginSandbox";
+import type { SandboxHandler } from "@ValenceServer/plugins/sandbox/SandboxProtocol";
+import type { BrokerScope } from "@ValenceServer/plugins/broker/BrokerScope";
+import type { PluginBroker } from "@ValenceServer/plugins/broker/createPluginBroker";
+import type { InstalledRecord } from "@ValenceServer/plugins/store/PluginStore";
 
 type RunnablePlugin = { record: InstalledRecord; code: string };
 
 type CreatePluginRuntimeOptions = {
   brokerFor: (record: InstalledRecord) => PluginBroker;
   onProblem: (pluginId: string, problem: Message) => void;
-  onLog: (pluginId: string, level: 'info' | 'warn' | 'error', message: string) => void;
+  onLog: (pluginId: string, level: "info" | "warn" | "error", message: string) => void;
   start?: (options: CreatePluginSandboxOptions<BrokerScope>) => Promise<PluginSandbox<BrokerScope>>;
   now?: () => number;
 };
@@ -31,7 +31,7 @@ type PluginRuntime = {
     scope: BrokerScope,
   ) => Promise<string>;
   stop: (pluginId: string) => void;
-  stateOf: (pluginId: string) => 'running' | 'idle' | 'failed';
+  stateOf: (pluginId: string) => "running" | "idle" | "failed";
   stopAll: () => void;
 };
 
@@ -128,7 +128,7 @@ const createPluginRuntime = ({
               ? error.translatable
               : error instanceof Error
                 ? verbatimMessage(error.message)
-                : toMessage('server.runtime.pluginRuntime.thePluginWouldNotStart'),
+                : toMessage("server.runtime.pluginRuntime.thePluginWouldNotStart"),
           );
         }
       },
@@ -157,10 +157,10 @@ const createPluginRuntime = ({
     },
     stateOf: (pluginId) => {
       if (running.has(pluginId)) {
-        return 'running';
+        return "running";
       }
 
-      return failures.has(pluginId) ? 'failed' : 'idle';
+      return failures.has(pluginId) ? "failed" : "idle";
     },
     stopAll: () => {
       for (const pluginId of running.keys()) {

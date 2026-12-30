@@ -1,56 +1,56 @@
-import { PLUGIN_ROUTE_PATH } from '@ValenceServer/plugins/routes/PLUGIN_ROUTE_PATH';
+import { PLUGIN_ROUTE_PATH } from "@ValenceServer/plugins/routes/PLUGIN_ROUTE_PATH";
 
 type PublicRoute = {
-  method: 'GET' | 'HEAD' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  method: "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "DELETE";
   path: RegExp;
 };
 
 const PUBLIC_ROUTES: readonly PublicRoute[] = [
-  { method: 'GET', path: /^\/api\/health$/ },
-  { method: 'GET', path: /^\/api\/about$/ },
-  { method: 'GET', path: /^\/api\/setup\/status$/ },
-  { method: 'GET', path: /^\/api\/appearance$/ },
-  { method: 'POST', path: /^\/api\/setup$/ },
-  { method: 'GET', path: /^\/api\/auth\// },
-  { method: 'POST', path: /^\/api\/auth\// },
-  { method: 'GET', path: /^\/api\/profiles\/avatars\/[^/]+$/ },
-  { method: 'GET', path: /^\/api\/artwork\/[0-9a-f]{32}-w\d{2,4}\.webp$/ },
-  { method: 'POST', path: /^\/api\/profiles\/[^/]+\/sign-in$/ },
-  { method: 'POST', path: /^\/api\/phone\/exchange$/ },
-  { method: 'GET', path: /^\/api\/share\/[^/]+$/ },
-  { method: 'GET', path: /^\/api\/calendar\/feed\/[A-Za-z0-9_-]{43}\.ics$/ },
-  { method: 'GET', path: /^\/api\/playback\/cast\/[A-Za-z0-9_-]{43}\/[^/]+$/ },
-  { method: 'GET', path: /^\/api\/music\/cast\/[A-Za-z0-9_-]{43}$/ },
-  { method: 'POST', path: /^\/api\/password-reset$/ },
-  { method: 'GET', path: /^\/api\/setup-links\/[A-Za-z0-9_-]{32,128}$/ },
-  { method: 'POST', path: /^\/api\/setup-links\/[A-Za-z0-9_-]{32,128}$/ },
-  { method: 'GET', path: /^\/api\/federation\/v1\// },
-  { method: 'POST', path: /^\/api\/federation\/v1\// },
-  { method: 'DELETE', path: /^\/api\/federation\/v1\// },
-  { method: 'GET', path: /^\/api\/openapi\.json$/ },
+  { method: "GET", path: /^\/api\/health$/ },
+  { method: "GET", path: /^\/api\/about$/ },
+  { method: "GET", path: /^\/api\/setup\/status$/ },
+  { method: "GET", path: /^\/api\/appearance$/ },
+  { method: "POST", path: /^\/api\/setup$/ },
+  { method: "GET", path: /^\/api\/auth\// },
+  { method: "POST", path: /^\/api\/auth\// },
+  { method: "GET", path: /^\/api\/profiles\/avatars\/[^/]+$/ },
+  { method: "GET", path: /^\/api\/artwork\/[0-9a-f]{32}-w\d{2,4}\.webp$/ },
+  { method: "POST", path: /^\/api\/profiles\/[^/]+\/sign-in$/ },
+  { method: "POST", path: /^\/api\/phone\/exchange$/ },
+  { method: "GET", path: /^\/api\/share\/[^/]+$/ },
+  { method: "GET", path: /^\/api\/calendar\/feed\/[A-Za-z0-9_-]{43}\.ics$/ },
+  { method: "GET", path: /^\/api\/playback\/cast\/[A-Za-z0-9_-]{43}\/[^/]+$/ },
+  { method: "GET", path: /^\/api\/music\/cast\/[A-Za-z0-9_-]{43}$/ },
+  { method: "POST", path: /^\/api\/password-reset$/ },
+  { method: "GET", path: /^\/api\/setup-links\/[A-Za-z0-9_-]{32,128}$/ },
+  { method: "POST", path: /^\/api\/setup-links\/[A-Za-z0-9_-]{32,128}$/ },
+  { method: "GET", path: /^\/api\/federation\/v1\// },
+  { method: "POST", path: /^\/api\/federation\/v1\// },
+  { method: "DELETE", path: /^\/api\/federation\/v1\// },
+  { method: "GET", path: /^\/api\/openapi\.json$/ },
   {
-    method: 'GET',
+    method: "GET",
     path: /^\/api\/plugins\/[a-z][a-z0-9-]{2,63}\/accounts\/[a-z][a-z0-9-]{0,39}\/connect$/,
   },
-  { method: 'GET', path: /^\/api\/plugins\/oauth\/callback$/ },
+  { method: "GET", path: /^\/api\/plugins\/oauth\/callback$/ },
   {
-    method: 'POST',
+    method: "POST",
     path: /^\/api\/plugins\/[a-z][a-z0-9-]{2,63}\/hooks\/[a-z][a-z0-9-]{0,39}\/[A-Za-z0-9_-]{16,64}$/,
   },
-  { method: 'GET', path: PLUGIN_ROUTE_PATH },
-  { method: 'HEAD', path: PLUGIN_ROUTE_PATH },
-  { method: 'POST', path: PLUGIN_ROUTE_PATH },
-  { method: 'PUT', path: PLUGIN_ROUTE_PATH },
-  { method: 'PATCH', path: PLUGIN_ROUTE_PATH },
-  { method: 'DELETE', path: PLUGIN_ROUTE_PATH },
+  { method: "GET", path: PLUGIN_ROUTE_PATH },
+  { method: "HEAD", path: PLUGIN_ROUTE_PATH },
+  { method: "POST", path: PLUGIN_ROUTE_PATH },
+  { method: "PUT", path: PLUGIN_ROUTE_PATH },
+  { method: "PATCH", path: PLUGIN_ROUTE_PATH },
+  { method: "DELETE", path: PLUGIN_ROUTE_PATH },
 ];
 
 const FACE_ROUTES: readonly PublicRoute[] = [
-  { method: 'GET', path: /^\/api\/profiles\/everyone$/ },
-  { method: 'GET', path: /^\/api\/profiles\/[^/]+\/avatar$/ },
-  { method: 'GET', path: /^\/api\/profiles\/[^/]+\/household$/ },
-  { method: 'GET', path: /^\/api\/splashscreen$/ },
-  { method: 'GET', path: /^\/api\/brand\/logo$/ },
+  { method: "GET", path: /^\/api\/profiles\/everyone$/ },
+  { method: "GET", path: /^\/api\/profiles\/[^/]+\/avatar$/ },
+  { method: "GET", path: /^\/api\/profiles\/[^/]+\/household$/ },
+  { method: "GET", path: /^\/api\/splashscreen$/ },
+  { method: "GET", path: /^\/api\/brand\/logo$/ },
 ];
 
 /**

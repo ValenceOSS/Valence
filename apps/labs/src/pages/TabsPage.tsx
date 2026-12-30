@@ -18,7 +18,7 @@ import {
   List,
   Tv,
   User,
-} from '@keyline-icons/react';
+} from "@keyline-icons/react";
 import {
   Activity as ActivityFill,
   Cog as CogFill,
@@ -35,50 +35,50 @@ import {
   List as ListFill,
   Tv as TvFill,
   User as UserFill,
-} from '@keyline-icons/react/fill';
-import { useState } from 'react';
-import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
-import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
-import { TabNav } from '@ValenceLabs/core/components/TabNav/TabNav';
-import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
-import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import './admin-lab.css';
+} from "@keyline-icons/react/fill";
+import { useState } from "react";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { TabNav } from "@ValenceLabs/core/components/TabNav/TabNav";
+import { TabPanel } from "@ValenceLabs/core/components/TabPanel/TabPanel";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import "./admin-lab.css";
 
 const SHELVES = [
-  'Overview',
-  'Episodes',
-  'Extras',
-  'Cast and crew',
-  'Reviews',
-  'Related',
-  'Details',
+  "Overview",
+  "Episodes",
+  "Extras",
+  "Cast and crew",
+  "Reviews",
+  "Related",
+  "Details",
 ];
 
 const PLACES = [
-  { value: 'home', label: 'Home', href: '#/tabs', icon: Home, activeIcon: HomeFill },
-  { value: 'shows', label: 'Shows', href: '#/tabs', icon: Tv, activeIcon: TvFill },
-  { value: 'films', label: 'Films', href: '#/tabs', icon: Film, activeIcon: FilmFill },
-  { value: 'audio', label: 'Audio', href: '#/tabs', icon: Headphones, activeIcon: HeadphonesFill },
-  { value: 'books', label: 'Books', href: '#/tabs', icon: Book, activeIcon: BookFill },
-  { value: 'discover', label: 'Discover', href: '#/tabs', icon: Compass, activeIcon: CompassFill },
+  { value: "home", label: "Home", href: "#/tabs", icon: Home, activeIcon: HomeFill },
+  { value: "shows", label: "Shows", href: "#/tabs", icon: Tv, activeIcon: TvFill },
+  { value: "films", label: "Films", href: "#/tabs", icon: Film, activeIcon: FilmFill },
+  { value: "audio", label: "Audio", href: "#/tabs", icon: Headphones, activeIcon: HeadphonesFill },
+  { value: "books", label: "Books", href: "#/tabs", icon: Book, activeIcon: BookFill },
+  { value: "discover", label: "Discover", href: "#/tabs", icon: Compass, activeIcon: CompassFill },
   {
-    value: 'calendar',
-    label: 'Calendar',
-    href: '#/tabs',
+    value: "calendar",
+    label: "Calendar",
+    href: "#/tabs",
     icon: Calendar,
     activeIcon: CalendarFill,
   },
 ];
 
 const REQUEST_PAGES = [
-  { value: 'requests', label: 'Requests', href: '#/tabs', icon: Grid2x2 },
+  { value: "requests", label: "Requests", href: "#/tabs", icon: Grid2x2 },
   {
-    value: 'catalogue',
-    label: 'Catalogue',
-    href: '#/tabs',
+    value: "catalogue",
+    label: "Catalogue",
+    href: "#/tabs",
     icon: ClipboardList,
     badge: (
       <Badge tone="error" soft size="tally">
@@ -86,24 +86,24 @@ const REQUEST_PAGES = [
       </Badge>
     ),
   },
-  { value: 'indexers', label: 'Indexers', href: '#/tabs', icon: GlobeSearch },
-  { value: 'quality', label: 'Quality profiles', href: '#/tabs', icon: SlidersHorizontal },
-  { value: 'downloads', label: 'Downloads', href: '#/tabs', icon: Download },
+  { value: "indexers", label: "Indexers", href: "#/tabs", icon: GlobeSearch },
+  { value: "quality", label: "Quality profiles", href: "#/tabs", icon: SlidersHorizontal },
+  { value: "downloads", label: "Downloads", href: "#/tabs", icon: Download },
 ];
 
 const adminPlaces = (page: string, onPage: (value: string) => void) => [
-  { value: 'overview', label: 'Overview', href: '#/tabs', icon: Grid2x2, activeIcon: Grid2x2Fill },
+  { value: "overview", label: "Overview", href: "#/tabs", icon: Grid2x2, activeIcon: Grid2x2Fill },
   {
-    value: 'activity',
-    label: 'Activity',
-    href: '#/tabs',
+    value: "activity",
+    label: "Activity",
+    href: "#/tabs",
     icon: Activity,
     activeIcon: ActivityFill,
   },
   {
-    value: 'content',
-    label: 'Content',
-    href: '#/tabs',
+    value: "content",
+    label: "Content",
+    href: "#/tabs",
     icon: Folders,
     activeIcon: FoldersFill,
     badge: (
@@ -112,11 +112,11 @@ const adminPlaces = (page: string, onPage: (value: string) => void) => [
       </Badge>
     ),
   },
-  { value: 'people', label: 'People', href: '#/tabs', icon: Users, activeIcon: UsersFill },
+  { value: "people", label: "People", href: "#/tabs", icon: Users, activeIcon: UsersFill },
   {
-    value: 'requests',
-    label: 'Requests',
-    href: '#/tabs',
+    value: "requests",
+    label: "Requests",
+    href: "#/tabs",
     icon: Grid2x2,
     activeIcon: Grid2x2Fill,
     badge: (
@@ -124,18 +124,18 @@ const adminPlaces = (page: string, onPage: (value: string) => void) => [
         1
       </Badge>
     ),
-    menu: { label: 'Requests', items: REQUEST_PAGES, value: page, onValueChange: onPage },
+    menu: { label: "Requests", items: REQUEST_PAGES, value: page, onValueChange: onPage },
   },
-  { value: 'system', label: 'System', href: '#/tabs', icon: Cog, activeIcon: CogFill },
+  { value: "system", label: "System", href: "#/tabs", icon: Cog, activeIcon: CogFill },
 ];
 
 const TabsPage = () => {
-  const [admin, setAdmin] = useState('overview');
-  const [requestPage, setRequestPage] = useState('requests');
-  const [tab, setTab] = useState('overview');
-  const [place, setPlace] = useState('home');
-  const [library, setLibrary] = useState('home-all');
-  const [films, setFilms] = useState('home-films');
+  const [admin, setAdmin] = useState("overview");
+  const [requestPage, setRequestPage] = useState("requests");
+  const [tab, setTab] = useState("overview");
+  const [place, setPlace] = useState("home");
+  const [library, setLibrary] = useState("home-all");
+  const [films, setFilms] = useState("home-films");
   return (
     <>
       <Section
@@ -214,35 +214,35 @@ const TabsPage = () => {
             <TabNav
               label="Places"
               items={PLACES.map((p) =>
-                p.value === 'films'
+                p.value === "films"
                   ? {
                       ...p,
                       choices: {
-                        label: 'Film library',
+                        label: "Film library",
                         options: [
-                          { value: 'home-films', label: 'All films', group: 'Home' },
-                          { value: 'home-4k', label: '4K', group: 'Home' },
-                          { value: 'home-classics', label: 'Classics', group: 'Home' },
-                          { value: 'cabin-films', label: 'All films', group: 'Cabin' },
-                          { value: 'mum-films', label: 'All films', group: "Mum's server" },
-                          { value: 'mum-family', label: 'Family', group: "Mum's server" },
+                          { value: "home-films", label: "All films", group: "Home" },
+                          { value: "home-4k", label: "4K", group: "Home" },
+                          { value: "home-classics", label: "Classics", group: "Home" },
+                          { value: "cabin-films", label: "All films", group: "Cabin" },
+                          { value: "mum-films", label: "All films", group: "Mum's server" },
+                          { value: "mum-family", label: "Family", group: "Mum's server" },
                         ],
                         value: films,
                         onValueChange: setFilms,
                       },
                     }
-                  : p.value === 'shows'
+                  : p.value === "shows"
                     ? {
                         ...p,
                         choices: {
-                          label: 'Show library',
+                          label: "Show library",
                           options: [
-                            { value: 'home-all', label: 'All shows', group: 'Home' },
-                            { value: 'home-kids', label: 'Kids', group: 'Home' },
-                            { value: 'home-anime', label: 'Anime', group: 'Home' },
-                            { value: 'cabin-all', label: 'All shows', group: 'Cabin' },
-                            { value: 'cabin-docs', label: 'Documentaries', group: 'Cabin' },
-                            { value: 'mum-all', label: 'All shows', group: "Mum's server" },
+                            { value: "home-all", label: "All shows", group: "Home" },
+                            { value: "home-kids", label: "Kids", group: "Home" },
+                            { value: "home-anime", label: "Anime", group: "Home" },
+                            { value: "cabin-all", label: "All shows", group: "Cabin" },
+                            { value: "cabin-docs", label: "Documentaries", group: "Cabin" },
+                            { value: "mum-all", label: "All shows", group: "Mum's server" },
                           ],
                           value: library,
                           onValueChange: setLibrary,
@@ -291,6 +291,6 @@ const TabsPage = () => {
     </>
   );
 };
-TabsPage.displayName = 'TabsPage';
+TabsPage.displayName = "TabsPage";
 
 export { TabsPage };

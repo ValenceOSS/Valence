@@ -1,38 +1,38 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Lock as LockFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Form } from '@ValenceUI/Form';
-import { Icon } from '@ValenceUI/Icon';
-import { FormField } from '@ValenceUI/FormField';
-import { ScrollRail } from '@ValenceUI/ScrollRail';
-import { ROLE_COLOURS } from '@ValenceUI/tokens/roleColours';
-import { ColourChoice } from '@ValenceScreens/components/ColourChoice/ColourChoice';
-import { TabPanel } from '@ValenceUI/TabPanel';
-import { TabRow } from '@ValenceUI/TabRow';
-import { Tabs } from '@ValenceUI/Tabs';
-import { TextField } from '@ValenceUI/TextField';
-import { useTravelDirection } from '@ValenceUI/useTravelDirection';
-import { cn } from '@ValenceUI/cn';
-import { assignRole, createRole, removeRole, updateRole } from '@ValenceClient/admin/fetchRoles';
-import { roleStreamLimit } from '@ValenceClient/admin/roleStreamLimit';
-import { saveRoleStreamLimit } from '@ValenceClient/admin/saveRoleStreamLimit';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { holdTheSame } from '@ValenceScreens/admin/holdTheSame';
-import { readTypedStreamLimit } from '@ValenceScreens/admin/readTypedStreamLimit';
-import { typedStreamLimitOf } from '@ValenceScreens/admin/typedStreamLimitOf';
-import { StreamLimitCard } from '@ValenceScreens/components/AdminArea/components/StreamLimitCard/StreamLimitCard';
-import type { TypedStreamLimit } from '@ValenceScreens/components/AdminArea/components/StreamLimitCard/StreamLimitCard.types';
-import type { StreamLimit } from '@ValenceContracts/schemas/StreamLimit';
-import type { GrantedPermission } from '@ValenceContracts/schemas/Permission';
-import { PermissionEditor } from '@ValenceScreens/components/AdminArea/components/RolesPanel/components/PermissionEditor/PermissionEditor';
-import { RoleMembers } from '@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleMembers/RoleMembers';
-import type { RoleEditorProps } from './RoleEditor.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Lock as LockFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceUI/Button";
+import { Form } from "@ValenceUI/Form";
+import { Icon } from "@ValenceUI/Icon";
+import { FormField } from "@ValenceUI/FormField";
+import { ScrollRail } from "@ValenceUI/ScrollRail";
+import { ROLE_COLOURS } from "@ValenceUI/tokens/roleColours";
+import { ColourChoice } from "@ValenceScreens/components/ColourChoice/ColourChoice";
+import { TabPanel } from "@ValenceUI/TabPanel";
+import { TabRow } from "@ValenceUI/TabRow";
+import { Tabs } from "@ValenceUI/Tabs";
+import { TextField } from "@ValenceUI/TextField";
+import { useTravelDirection } from "@ValenceUI/useTravelDirection";
+import { cn } from "@ValenceUI/cn";
+import { assignRole, createRole, removeRole, updateRole } from "@ValenceClient/admin/fetchRoles";
+import { roleStreamLimit } from "@ValenceClient/admin/roleStreamLimit";
+import { saveRoleStreamLimit } from "@ValenceClient/admin/saveRoleStreamLimit";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { holdTheSame } from "@ValenceScreens/admin/holdTheSame";
+import { readTypedStreamLimit } from "@ValenceScreens/admin/readTypedStreamLimit";
+import { typedStreamLimitOf } from "@ValenceScreens/admin/typedStreamLimitOf";
+import { StreamLimitCard } from "@ValenceScreens/components/AdminArea/components/StreamLimitCard/StreamLimitCard";
+import type { TypedStreamLimit } from "@ValenceScreens/components/AdminArea/components/StreamLimitCard/StreamLimitCard.types";
+import type { StreamLimit } from "@ValenceContracts/schemas/StreamLimit";
+import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
+import { PermissionEditor } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/PermissionEditor/PermissionEditor";
+import { RoleMembers } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleMembers/RoleMembers";
+import type { RoleEditorProps } from "./RoleEditor.types";
+import { t } from "@ValenceI18n/t";
 
-const TABS = ['permissions', 'members', 'streaming'] as const;
+const TABS = ["permissions", "members", "streaming"] as const;
 
 type Tab = (typeof TABS)[number];
 
@@ -108,21 +108,21 @@ const RoleEditor = ({
   onCancel,
 }: RoleEditorProps) => {
   const cache = useQueryClient();
-  const [tab, setTab] = useState<Tab>('permissions');
+  const [tab, setTab] = useState<Tab>("permissions");
   const [edits, setEdits] = useState<RoleEdits>({});
   const [problem, setProblem] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const travel = useTravelDirection([...TABS], tab);
   const isNew = role === null;
 
-  const limitKey = ['admin', 'roleStreamLimit', role?.id ?? ''];
+  const limitKey = ["admin", "roleStreamLimit", role?.id ?? ""];
   const askedLimit = useQuery({
     queryKey: limitKey,
-    queryFn: () => roleStreamLimit(role?.id ?? ''),
+    queryFn: () => roleStreamLimit(role?.id ?? ""),
     enabled: !isNew,
   });
 
-  const savedName = role?.name ?? '';
+  const savedName = role?.name ?? "";
   const savedColor = role?.color ?? null;
   const savedPermissions = role?.permissions ?? NO_PERMISSIONS;
   const savedMemberIds =
@@ -166,16 +166,16 @@ const RoleEditor = ({
   const save = async (): Promise<{ id: string | null; refused: string | null }> => {
     const id = role?.id ?? null;
 
-    if (name.trim() === '') {
-      return { id, refused: t('screens.adminArea.rolesPanel.giveTheRoleAName') };
+    if (name.trim() === "") {
+      return { id, refused: t("screens.adminArea.rolesPanel.giveTheRoleAName") };
     }
 
     const { maxBitrateKbps, maxStreams, maxQuality, limitsDownloads } = readTypedStreamLimit(limit);
 
     if (maxBitrateKbps === undefined || maxStreams === undefined) {
-      setTab('streaming');
+      setTab("streaming");
 
-      return { id, refused: t('screens.adminArea.accountStreamLimits.notALimit') };
+      return { id, refused: t("screens.adminArea.accountStreamLimits.notALimit") };
     }
 
     const read: StreamLimit = { maxBitrateKbps, maxStreams, maxQuality, limitsDownloads };
@@ -186,7 +186,7 @@ const RoleEditor = ({
       if (made.role === null) {
         return {
           id: null,
-          refused: made.refusal?.message ?? t('client.admin.readRefusal.thatCouldNotBeDoneTry'),
+          refused: made.refusal?.message ?? t("client.admin.readRefusal.thatCouldNotBeDoneTry"),
         };
       }
 
@@ -240,10 +240,10 @@ const RoleEditor = ({
       const saved = await saveRoleStreamLimit(id, read);
 
       if (saved === null) {
-        return t('screens.adminArea.accountStreamLimits.couldNotSave');
+        return t("screens.adminArea.accountStreamLimits.couldNotSave");
       }
 
-      cache.setQueryData(['admin', 'roleStreamLimit', id], saved);
+      cache.setQueryData(["admin", "roleStreamLimit", id], saved);
     }
 
     return null;
@@ -253,8 +253,8 @@ const RoleEditor = ({
     <Form
       label={
         isNew
-          ? t('screens.adminArea.rolesPanel.createARole')
-          : t('common.editName', { name: savedName })
+          ? t("screens.adminArea.rolesPanel.createARole")
+          : t("common.editName", { name: savedName })
       }
       isDialog
       onSubmit={(event) => {
@@ -277,7 +277,7 @@ const RoleEditor = ({
 
           if (isNew && id !== null) {
             tellOutcome(
-              t('screens.adminArea.rolesPanel.createdTheNewRoleNameRole', {
+              t("screens.adminArea.rolesPanel.createdTheNewRoleNameRole", {
                 newRoleName: name.trim(),
               }),
               refused,
@@ -294,7 +294,7 @@ const RoleEditor = ({
           }
 
           setEdits({});
-          tellOutcome(t('screens.adminArea.rolesPanel.roleSaved'), null);
+          tellOutcome(t("screens.adminArea.rolesPanel.roleSaved"), null);
 
           if (id !== null) {
             onSaved(id);
@@ -315,7 +315,7 @@ const RoleEditor = ({
           {isOutOfReach ? (
             <p className="flex items-center gap-2 text-sm text-text-muted">
               <Icon of={LockFilledIcon} size={13} tone="faint" className="shrink-0" />
-              {t('screens.adminArea.rolesPanel.thisRoleIsAtOrAboveYours')}
+              {t("screens.adminArea.rolesPanel.thisRoleIsAtOrAboveYours")}
             </p>
           ) : null}
 
@@ -324,24 +324,24 @@ const RoleEditor = ({
             className="mb-2 flex min-w-0 flex-wrap items-start gap-x-8 gap-y-4"
           >
             <TextField
-              label={t('common.name')}
+              label={t("common.name")}
               value={name}
-              placeholder={t('screens.adminArea.rolesPanel.newRole')}
+              placeholder={t("screens.adminArea.rolesPanel.newRole")}
               onValueChange={(next) => {
                 edit({ name: next });
               }}
-              {...(problem !== null && name.trim() === ''
-                ? { error: t('screens.adminArea.rolesPanel.giveTheRoleAName') }
+              {...(problem !== null && name.trim() === ""
+                ? { error: t("screens.adminArea.rolesPanel.giveTheRoleAName") }
                 : {})}
               className="w-full max-w-xs"
             />
 
-            <FormField label={t('common.colour')} className="min-w-0 flex-1">
+            <FormField label={t("common.colour")} className="min-w-0 flex-1">
               <div className="-mt-1.5 -mb-[1.375rem]">
                 <ScrollRail className="flex items-center px-1.5 py-1.5">
                   <ColourChoice
-                    label={t('common.colour')}
-                    value={color ?? ''}
+                    label={t("common.colour")}
+                    value={color ?? ""}
                     presets={ROLE_COLOURS}
                     clear={{
                       isChosen: color === null,
@@ -360,21 +360,21 @@ const RoleEditor = ({
           </fieldset>
 
           <TabRow
-            label={t('screens.adminArea.rolesPanel.whatToChangeAboutThisRole')}
+            label={t("screens.adminArea.rolesPanel.whatToChangeAboutThisRole")}
             tone="underlined"
             size="sm"
             value={tab}
             groups={[
               {
                 items: [
-                  { id: 'permissions', label: t('screens.adminArea.rolesPanel.permissions') },
+                  { id: "permissions", label: t("screens.adminArea.rolesPanel.permissions") },
                   {
-                    id: 'members',
-                    label: t('screens.adminArea.rolesPanel.membersMemberCount', {
+                    id: "members",
+                    label: t("screens.adminArea.rolesPanel.membersMemberCount", {
                       memberCount: memberIds.size.toString(),
                     }),
                   },
-                  { id: 'streaming', label: t('client.admin.groupPermissions.streaming') },
+                  { id: "streaming", label: t("client.admin.groupPermissions.streaming") },
                 ],
               },
             ]}
@@ -442,7 +442,7 @@ const RoleEditor = ({
                 }}
               >
                 <p className="px-1 text-sm text-text-muted">
-                  {t('screens.adminArea.roleStreamLimits.everybodyHoldingIt')}
+                  {t("screens.adminArea.roleStreamLimits.everybodyHoldingIt")}
                 </p>
               </StreamLimitCard>
             </div>
@@ -456,20 +456,20 @@ const RoleEditor = ({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
-              transition={{ type: 'spring', stiffness: 520, damping: 40 }}
+              transition={{ type: "spring", stiffness: 520, damping: 40 }}
               className="flex shrink-0 flex-wrap items-center gap-3 border-t border-[var(--surface-line)] px-5 py-3"
             >
               <p
                 role="status"
                 className={cn(
-                  'min-w-0 flex-1 text-sm',
-                  problem === null ? 'text-text-muted' : 'text-danger',
+                  "min-w-0 flex-1 text-sm",
+                  problem === null ? "text-text-muted" : "text-danger",
                 )}
               >
                 {problem ??
                   (isNew
-                    ? t('screens.adminArea.rolesPanel.thisRoleIsNotSavedYet')
-                    : t('screens.adminArea.rolesPanel.youHaveUnsavedChanges'))}
+                    ? t("screens.adminArea.rolesPanel.thisRoleIsNotSavedYet")
+                    : t("screens.adminArea.rolesPanel.youHaveUnsavedChanges"))}
               </p>
 
               <Button
@@ -487,11 +487,11 @@ const RoleEditor = ({
                   setProblem(null);
                 }}
               >
-                {isNew ? t('common.cancel') : t('screens.jobRunner.describeJobGroup.reset')}
+                {isNew ? t("common.cancel") : t("screens.jobRunner.describeJobGroup.reset")}
               </Button>
 
               <Button variant="confirm" size="sm" type="submit" isLoading={isSaving}>
-                {isNew ? t('screens.adminArea.rolesPanel.createRole') : t('common.saveChanges')}
+                {isNew ? t("screens.adminArea.rolesPanel.createRole") : t("common.saveChanges")}
               </Button>
             </motion.div>
           ) : null}
@@ -501,6 +501,6 @@ const RoleEditor = ({
   );
 };
 
-RoleEditor.displayName = 'RoleEditor';
+RoleEditor.displayName = "RoleEditor";
 
 export { RoleEditor };

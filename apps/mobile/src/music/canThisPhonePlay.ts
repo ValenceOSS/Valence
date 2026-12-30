@@ -1,4 +1,4 @@
-import { Platform } from 'react-native';
+import { Platform } from "react-native";
 
 /**
  * Whether this phone plays a kind of audio file: an iPhone plays everything but Ogg, and Android
@@ -8,6 +8,6 @@ import { Platform } from 'react-native';
  * @returns Whether it plays.
  */
 const canThisPhonePlay = (type: string): boolean =>
-  Platform.OS === 'android' || !type.startsWith('audio/ogg');
+  Platform.OS === "android" || !type.startsWith("audio/ogg");
 
 export { canThisPhonePlay };

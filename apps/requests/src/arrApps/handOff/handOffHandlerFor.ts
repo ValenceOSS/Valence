@@ -1,9 +1,9 @@
-import type { ArrAppKind } from '@ValenceContracts/schemas/ArrApp';
-import type { ArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
-import { createLidarrHandOff } from '@ValenceRequests/arrApps/handOff/createLidarrHandOff';
-import { createRadarrHandOff } from '@ValenceRequests/arrApps/handOff/createRadarrHandOff';
-import { createSonarrHandOff } from '@ValenceRequests/arrApps/handOff/createSonarrHandOff';
-import type { HandOffHandler } from '@ValenceRequests/arrApps/handOff/HandOffHandler';
+import type { ArrAppKind } from "@ValenceContracts/schemas/ArrApp";
+import type { ArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import { createLidarrHandOff } from "@ValenceRequests/arrApps/handOff/createLidarrHandOff";
+import { createRadarrHandOff } from "@ValenceRequests/arrApps/handOff/createRadarrHandOff";
+import { createSonarrHandOff } from "@ValenceRequests/arrApps/handOff/createSonarrHandOff";
+import type { HandOffHandler } from "@ValenceRequests/arrApps/handOff/HandOffHandler";
 
 /**
  * How a kind of app is handed requests: Radarr films, Sonarr series and Lidarr music, while
@@ -15,16 +15,16 @@ import type { HandOffHandler } from '@ValenceRequests/arrApps/handOff/HandOffHan
  */
 const handOffHandlerFor = (
   kind: ArrAppKind,
-  caller: Pick<ArrCaller, 'read' | 'send'>,
+  caller: Pick<ArrCaller, "read" | "send">,
 ): HandOffHandler | null => {
   switch (kind) {
-    case 'radarr':
+    case "radarr":
       return createRadarrHandOff(caller);
-    case 'sonarr':
+    case "sonarr":
       return createSonarrHandOff(caller);
-    case 'lidarr':
+    case "lidarr":
       return createLidarrHandOff(caller);
-    case 'prowlarr':
+    case "prowlarr":
       return null;
   }
 };

@@ -1,5 +1,5 @@
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import type { AudioDecision, VideoDecision } from '@ValenceContracts/schemas/PlaybackPlan';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import type { AudioDecision, VideoDecision } from "@ValenceContracts/schemas/PlaybackPlan";
 
 /**
  * Writes one axis of a playback plan as a line an operator can read: the decision taken, and the
@@ -21,7 +21,7 @@ const describeAxis = (kind: string, detail: string): string => `${kind} — ${de
  * @returns The decision, its reason, and the size and bitrate being encoded to where one applies.
  */
 const describeVideoAxis = (video: VideoDecision): string =>
-  video.kind === 'passthrough'
+  video.kind === "passthrough"
     ? describeAxis(video.kind, translateMessage(video.reason.detail))
     : `${describeAxis(video.kind, translateMessage(video.reason.detail))} (${video.maxWidth.toString()}x${video.maxHeight.toString()} @ ${video.maxBitrateKbps.toString()}kbps)`;
 
@@ -33,7 +33,7 @@ const describeVideoAxis = (video: VideoDecision): string =>
  * @returns The decision, its reason, and the bitrate being encoded to where one applies.
  */
 const describeAudioAxis = (audio: AudioDecision): string =>
-  audio.kind === 'passthrough'
+  audio.kind === "passthrough"
     ? describeAxis(audio.kind, translateMessage(audio.reason.detail))
     : `${describeAxis(audio.kind, translateMessage(audio.reason.detail))} (${audio.maxBitrateKbps.toString()}kbps)`;
 

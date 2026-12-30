@@ -5,6 +5,6 @@
  * @returns The address.
  */
 const theAddressOf = (input: RequestInfo | URL): string =>
-  typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+  typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
 
 export { theAddressOf };

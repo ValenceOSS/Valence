@@ -1,15 +1,15 @@
-import type { PreviewAudio } from '@ValenceClient/music/PreviewAudio';
-import type { AudioLike } from '@ValenceClient/music/createMusicPlayer';
-import type { ListeningAudio } from '@ValenceClient/books/createAudiobookPlayer';
-import type { Connect } from '@ValenceClient/realtime/createRealtimeClient';
-import type { HeldFile, WhatToKeep } from '@ValenceContracts/schemas/HeldFile';
-import type { Trickplay } from '@ValenceClient/playback/fetchTrickplay';
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
-import type { DeviceHints } from '@ValenceContracts/schemas/DeviceHints';
-import type { PasskeyAssertion } from '@ValenceContracts/schemas/PasskeyAssertion';
-import type { PasskeyAttestation } from '@ValenceContracts/schemas/PasskeyAttestation';
-import type { PasskeyCreationOptions } from '@ValenceContracts/schemas/PasskeyCreationOptions';
-import type { PasskeyRequestOptions } from '@ValenceContracts/schemas/PasskeyRequestOptions';
+import type { PreviewAudio } from "@ValenceClient/music/PreviewAudio";
+import type { AudioLike } from "@ValenceClient/music/createMusicPlayer";
+import type { ListeningAudio } from "@ValenceClient/books/createAudiobookPlayer";
+import type { Connect } from "@ValenceClient/realtime/createRealtimeClient";
+import type { HeldFile, WhatToKeep } from "@ValenceContracts/schemas/HeldFile";
+import type { Trickplay } from "@ValenceClient/playback/fetchTrickplay";
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
+import type { DeviceHints } from "@ValenceContracts/schemas/DeviceHints";
+import type { PasskeyAssertion } from "@ValenceContracts/schemas/PasskeyAssertion";
+import type { PasskeyAttestation } from "@ValenceContracts/schemas/PasskeyAttestation";
+import type { PasskeyCreationOptions } from "@ValenceContracts/schemas/PasskeyCreationOptions";
+import type { PasskeyRequestOptions } from "@ValenceContracts/schemas/PasskeyRequestOptions";
 
 type DeviceStore = {
   read: (key: string) => string | null;
@@ -81,21 +81,21 @@ type MusicAudio = {
   canPlay: (type: string) => boolean;
 };
 
-type PasskeyHandOff = 'in' | 'cancelled' | 'failed';
+type PasskeyHandOff = "in" | "cancelled" | "failed";
 
 type Passkeys =
-  | { kind: 'in-the-page' }
+  | { kind: "in-the-page" }
   | {
-      kind: 'through-the-system';
+      kind: "through-the-system";
       ask: (options: PasskeyRequestOptions) => Promise<PasskeyAssertion | null>;
       make: (options: PasskeyCreationOptions) => Promise<PasskeyAttestation | null>;
     }
   | {
-      kind: 'through-a-sign-in-page';
+      kind: "through-a-sign-in-page";
       signIn: (profileId: string | null) => Promise<PasskeyHandOff>;
       addOne: () => void;
     }
-  | { kind: 'none'; why: string };
+  | { kind: "none"; why: string };
 
 type Platform = {
   store: DeviceStore;

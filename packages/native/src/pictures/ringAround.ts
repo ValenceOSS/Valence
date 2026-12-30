@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet } from "react-native";
 
 const RING_SHARE = 0.053;
 
@@ -14,7 +14,7 @@ const HAIRLINE = StyleSheet.hairlineWidth;
  * @returns The band's width and the disc's.
  */
 const ringAround = (side: number): { band: number; disc: number } => {
-  'worklet';
+  "worklet";
 
   const band = Math.max(THINNEST_RING, Math.round(side * RING_SHARE));
 

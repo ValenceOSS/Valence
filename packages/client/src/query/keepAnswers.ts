@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import type { Query, QueryClient, QueryKey } from '@tanstack/react-query';
-import { KEPT_QUERIES } from '@ValenceClient/query/KEPT_QUERIES';
-import type { KeptQuery } from '@ValenceClient/query/KEPT_QUERIES';
-import type { KeptAnswers } from '@ValenceClient/platform/Platform.types';
+import { z } from "zod";
+import type { Query, QueryClient, QueryKey } from "@tanstack/react-query";
+import { KEPT_QUERIES } from "@ValenceClient/query/KEPT_QUERIES";
+import type { KeptQuery } from "@ValenceClient/query/KEPT_QUERIES";
+import type { KeptAnswers } from "@ValenceClient/platform/Platform.types";
 
 const KEPT_FOR_MS = 30 * 86_400_000;
 
@@ -72,7 +72,7 @@ const keepAnswers = (answers: QueryClient, accountId: string, kept: KeptAnswers)
     }
 
     answers.setQueryData(query.queryKey, stored.data, { updatedAt: stored.updatedAt });
-    void answers.invalidateQueries({ queryKey: query.queryKey, exact: true, refetchType: 'none' });
+    void answers.invalidateQueries({ queryKey: query.queryKey, exact: true, refetchType: "none" });
   };
 
   const stopWatching = answers.getQueryCache().subscribe((event) => {
@@ -82,15 +82,15 @@ const keepAnswers = (answers: QueryClient, accountId: string, kept: KeptAnswers)
       return;
     }
 
-    if (event.type === 'added') {
+    if (event.type === "added") {
       fill(query);
 
       return;
     }
 
     if (
-      event.type !== 'updated' ||
-      event.action.type !== 'success' ||
+      event.type !== "updated" ||
+      event.action.type !== "success" ||
       event.action.manual === true ||
       keptQueryOf(query.queryKey) === null
     ) {

@@ -1,4 +1,4 @@
-const PREFIX = 'plugin:';
+const PREFIX = "plugin:";
 
 /**
  * Which plugin page an account tab stands for, where it stands for one. A plugin page's tab is named
@@ -13,12 +13,12 @@ const pluginPageOf = (tab: string): { pluginId: string; pageId: string } | null 
     return null;
   }
 
-  const [pluginId, pageId, ...rest] = tab.slice(PREFIX.length).split(':');
+  const [pluginId, pageId, ...rest] = tab.slice(PREFIX.length).split(":");
 
   return pluginId === undefined ||
     pageId === undefined ||
-    pluginId === '' ||
-    pageId === '' ||
+    pluginId === "" ||
+    pageId === "" ||
     rest.length > 0
     ? null
     : { pluginId, pageId };

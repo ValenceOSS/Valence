@@ -1,4 +1,4 @@
-import type { ExternalIds } from './ExternalIds.types';
+import type { ExternalIds } from "./ExternalIds.types";
 
 const LONGEST_NFO = 64 * 1024;
 
@@ -31,7 +31,7 @@ const readNfoIds = (contents: string): ExternalIds => {
     const type = match.groups?.type?.toLowerCase();
     const value = match.groups?.value ?? null;
 
-    if ((type === 'tmdb' || type === 'imdb' || type === 'tvdb') && found[type] === null) {
+    if ((type === "tmdb" || type === "imdb" || type === "tvdb") && found[type] === null) {
       found[type] = value;
     }
   }
@@ -39,7 +39,7 @@ const readNfoIds = (contents: string): ExternalIds => {
   for (const match of text.matchAll(NAMED_TAG)) {
     const tag = match.groups?.tag?.toLowerCase();
     const value = match.groups?.value ?? null;
-    const type = tag === 'tmdbid' ? 'tmdb' : tag === 'tvdbid' ? 'tvdb' : 'imdb';
+    const type = tag === "tmdbid" ? "tmdb" : tag === "tvdbid" ? "tvdb" : "imdb";
 
     if (found[type] === null) {
       found[type] = value;

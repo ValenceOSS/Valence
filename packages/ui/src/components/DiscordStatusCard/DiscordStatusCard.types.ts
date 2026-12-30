@@ -1,6 +1,6 @@
 type DiscordStatusTime =
-  | { kind: 'progress'; elapsed: string; total: string; fraction: number }
-  | { kind: 'elapsed'; elapsed: string };
+  | { kind: "progress"; elapsed: string; total: string; fraction: number }
+  | { kind: "elapsed"; elapsed: string };
 
 type DiscordStatusCardProps = {
   heading: string;

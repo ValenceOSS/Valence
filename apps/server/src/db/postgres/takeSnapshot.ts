@@ -1,9 +1,9 @@
-import { mkdir } from 'node:fs/promises';
-import { join } from 'node:path';
-import { NO_TLS } from '@ValenceDatabase/NO_TLS';
-import type { DatabaseTls } from '@ValenceDatabase/DatabaseTls';
-import { postgresTlsEnvironment } from '@ValenceServer/db/postgresTlsEnvironment';
-import { runTool } from '@ValenceServer/db/runTool';
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
+import { NO_TLS } from "@ValenceDatabase/NO_TLS";
+import type { DatabaseTls } from "@ValenceDatabase/DatabaseTls";
+import { postgresTlsEnvironment } from "@ValenceServer/db/postgresTlsEnvironment";
+import { runTool } from "@ValenceServer/db/runTool";
 
 type TakeSnapshotOptions = {
   databaseUrl: string;
@@ -36,16 +36,16 @@ const takeSnapshot = async ({
   name,
   run = runTool,
   makeFolder = (path) => mkdir(path, { recursive: true }),
-}: TakeSnapshotOptions): Promise<'taken' | 'missing'> => {
+}: TakeSnapshotOptions): Promise<"taken" | "missing"> => {
   await makeFolder(folder);
 
   const outcome = await run(
-    'pg_dump',
-    ['--format=custom', '--create', `--file=${join(folder, name)}`, `--dbname=${databaseUrl}`],
+    "pg_dump",
+    ["--format=custom", "--create", `--file=${join(folder, name)}`, `--dbname=${databaseUrl}`],
     postgresTlsEnvironment(tls),
   );
 
-  return outcome === 'ran' ? 'taken' : 'missing';
+  return outcome === "ran" ? "taken" : "missing";
 };
 
 export type { TakeSnapshotOptions };

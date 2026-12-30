@@ -7,15 +7,15 @@
  * @returns The programme folder, or null.
  */
 const seriesFolderUnder = (root: string, folder: string): string | null => {
-  const base = root.replace(/\/+$/, '');
+  const base = root.replace(/\/+$/, "");
 
   if (!folder.startsWith(`${base}/`)) {
     return null;
   }
 
-  const [first] = folder.slice(base.length + 1).split('/');
+  const [first] = folder.slice(base.length + 1).split("/");
 
-  return first === undefined || first === '' ? null : `${base}/${first}`;
+  return first === undefined || first === "" ? null : `${base}/${first}`;
 };
 
 export { seriesFolderUnder };

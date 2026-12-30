@@ -1,28 +1,28 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { AudioStream, MediaItem, VideoRange } from '@ValenceContracts/schemas/MediaItem';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { Converted } from '@ValenceContracts/schemas/Converted';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { AudioStream, MediaItem, VideoRange } from "@ValenceContracts/schemas/MediaItem";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { Converted } from "@ValenceContracts/schemas/Converted";
 import type {
   AudioDecision,
   ContainerDecision,
   PlaybackPlan,
   SubtitleDecision,
   VideoDecision,
-} from '@ValenceContracts/schemas/PlaybackPlan';
-import type { QualityClamp } from './resolveQualityStep';
-import { aacKbpsFor } from './aacKbpsFor';
-import { channelsWithin } from './channelsWithin';
-import { soundShareOf } from './soundShareOf';
-import { soundToPlay } from './soundToPlay';
-import { whySoundIsRefused } from './whySoundIsRefused';
-import { isImageSubtitle } from './isImageSubtitle';
-import { selectForcedSubtitle } from './selectForcedSubtitle';
-import { encodeBitrateFor } from './encodeBitrateFor';
-import { ladderBitrateFor } from './ladderBitrateFor';
-import { surroundCodecFor } from './surroundCodecFor';
+} from "@ValenceContracts/schemas/PlaybackPlan";
+import type { QualityClamp } from "./resolveQualityStep";
+import { aacKbpsFor } from "./aacKbpsFor";
+import { channelsWithin } from "./channelsWithin";
+import { soundShareOf } from "./soundShareOf";
+import { soundToPlay } from "./soundToPlay";
+import { whySoundIsRefused } from "./whySoundIsRefused";
+import { isImageSubtitle } from "./isImageSubtitle";
+import { selectForcedSubtitle } from "./selectForcedSubtitle";
+import { encodeBitrateFor } from "./encodeBitrateFor";
+import { ladderBitrateFor } from "./ladderBitrateFor";
+import { surroundCodecFor } from "./surroundCodecFor";
 
-type SubtitleBurnIn = 'chosen' | 'file';
+type SubtitleBurnIn = "chosen" | "file";
 /**
  * Decides what the file should be delivered in: the container it is already in where the device
  * says it can play that container holding this file's codecs, and the fallback the device asked for
@@ -63,10 +63,10 @@ const decideContainer = (
 
   if (holdsThisFile) {
     return {
-      kind: 'passthrough',
+      kind: "passthrough",
       reason: {
-        code: 'ClientSupportsSource',
-        detail: toMessage('core.negotiatePlayback.clientDirectPlaysTheContainerContainer', {
+        code: "ClientSupportsSource",
+        detail: toMessage("core.negotiatePlayback.clientDirectPlaysTheContainerContainer", {
           container: media.container,
         }),
       },
@@ -76,16 +76,16 @@ const decideContainer = (
   const target = profile.transcodingProfiles[0];
 
   return {
-    kind: 'remux',
-    target: target === undefined ? 'mp4' : target.container,
+    kind: "remux",
+    target: target === undefined ? "mp4" : target.container,
     reason: {
-      code: 'ContainerNotSupported',
+      code: "ContainerNotSupported",
       detail:
         entries.length === 0
-          ? toMessage('core.negotiatePlayback.clientDoesNotSupportTheContainer', {
+          ? toMessage("core.negotiatePlayback.clientDoesNotSupportTheContainer", {
               container: media.container,
             })
-          : toMessage('core.negotiatePlayback.clientDoesNotPlayVideoCodecWith', {
+          : toMessage("core.negotiatePlayback.clientDoesNotPlayVideoCodecWith", {
               videoCodec: media.videoCodec,
               container: media.container,
             }),
@@ -140,9 +140,9 @@ const rangeFor = (media: MediaItem, profile: DeviceProfile): VideoRange | null =
 const conversionRangeFor = (
   media: MediaItem,
   profile: DeviceProfile,
-  targetCodec: DeviceProfile['tenBitVideoCodecs'][number],
+  targetCodec: DeviceProfile["tenBitVideoCodecs"][number],
 ): VideoRange =>
-  profile.tenBitVideoCodecs.includes(targetCodec) ? (rangeFor(media, profile) ?? 'SDR') : 'SDR';
+  profile.tenBitVideoCodecs.includes(targetCodec) ? (rangeFor(media, profile) ?? "SDR") : "SDR";
 
 /**
  * Decides what to do with the picture: pass it through untouched where the device can play it as it
@@ -187,7 +187,7 @@ const decideVideo = (
   soundKbps = 0,
 ): VideoDecision => {
   const fallback = profile.transcodingProfiles[0];
-  const targetCodec = fallback === undefined ? 'h264' : fallback.videoCodec;
+  const targetCodec = fallback === undefined ? "h264" : fallback.videoCodec;
   const clamp = qualityClamp ?? null;
 
   const stated = profile.maxBitrateKbps ?? null;
@@ -205,23 +205,23 @@ const decideVideo = (
 
   const transcodeTo = (
     code:
-      | 'VideoCodecNotSupported'
-      | 'VideoProfileNotSupported'
-      | 'VideoBitrateAboveLimit'
-      | 'VideoResolutionAboveLimit'
-      | 'VideoRangeNotSupported'
-      | 'VideoNotSegmentable'
-      | 'VideoLevelNotSupported'
-      | 'VideoFramerateNotSupported'
-      | 'InterlacedVideoNotSupported'
-      | 'RefFramesNotSupported'
-      | 'AnamorphicVideoNotSupported'
-      | 'VideoRotationNotSupported'
-      | 'UserForcedTranscode'
-      | 'ClientCouldNotPlayTheCopy',
+      | "VideoCodecNotSupported"
+      | "VideoProfileNotSupported"
+      | "VideoBitrateAboveLimit"
+      | "VideoResolutionAboveLimit"
+      | "VideoRangeNotSupported"
+      | "VideoNotSegmentable"
+      | "VideoLevelNotSupported"
+      | "VideoFramerateNotSupported"
+      | "InterlacedVideoNotSupported"
+      | "RefFramesNotSupported"
+      | "AnamorphicVideoNotSupported"
+      | "VideoRotationNotSupported"
+      | "UserForcedTranscode"
+      | "ClientCouldNotPlayTheCopy",
     detail: Message,
   ): VideoDecision => ({
-    kind: 'transcode',
+    kind: "transcode",
     codec: targetCodec,
     range: conversionRangeFor(media, profile, targetCodec),
     maxBitrateKbps:
@@ -247,8 +247,8 @@ const decideVideo = (
 
   if (converted !== undefined && converted !== null) {
     return transcodeTo(
-      'ClientCouldNotPlayTheCopy',
-      toMessage('core.negotiatePlayback.theClientCouldNotPlayThePicture'),
+      "ClientCouldNotPlayTheCopy",
+      toMessage("core.negotiatePlayback.theClientCouldNotPlayThePicture"),
     );
   }
 
@@ -258,8 +258,8 @@ const decideVideo = (
 
   if (!codecSupported) {
     return transcodeTo(
-      'VideoCodecNotSupported',
-      toMessage('core.negotiatePlayback.clientDoesNotSupportTheVideoCodec', {
+      "VideoCodecNotSupported",
+      toMessage("core.negotiatePlayback.clientDoesNotSupportTheVideoCodec", {
         videoCodec: media.videoCodec,
       }),
     );
@@ -267,8 +267,8 @@ const decideVideo = (
 
   if (!media.canCopySegments) {
     return transcodeTo(
-      'VideoNotSegmentable',
-      toMessage('core.negotiatePlayback.theSourceCannotBeCutInto'),
+      "VideoNotSegmentable",
+      toMessage("core.negotiatePlayback.theSourceCannotBeCutInto"),
     );
   }
 
@@ -281,8 +281,8 @@ const decideVideo = (
     media.videoLevel > levelCeiling
   ) {
     return transcodeTo(
-      'VideoLevelNotSupported',
-      toMessage('core.negotiatePlayback.clientDecodesVideoCodecToLevelLevelCeiling', {
+      "VideoLevelNotSupported",
+      toMessage("core.negotiatePlayback.clientDecodesVideoCodecToLevelLevelCeiling", {
         videoCodec: media.videoCodec,
         levelCeiling: levelCeiling.toString(),
         videoLevel: media.videoLevel.toString(),
@@ -298,8 +298,8 @@ const decideVideo = (
     media.videoFrameRate > profile.maxFrameRate
   ) {
     return transcodeTo(
-      'VideoFramerateNotSupported',
-      toMessage('core.negotiatePlayback.sourceRunsAtVideoFrameRateFpsAnd', {
+      "VideoFramerateNotSupported",
+      toMessage("core.negotiatePlayback.sourceRunsAtVideoFrameRateFpsAnd", {
         videoFrameRate: media.videoFrameRate.toFixed(3),
         maxFrameRate: profile.maxFrameRate.toString(),
       }),
@@ -308,8 +308,8 @@ const decideVideo = (
 
   if (media.videoIsInterlaced && !profile.canPlayInterlaced) {
     return transcodeTo(
-      'InterlacedVideoNotSupported',
-      toMessage('core.negotiatePlayback.sourceIsInterlacedAndTheClient'),
+      "InterlacedVideoNotSupported",
+      toMessage("core.negotiatePlayback.sourceIsInterlacedAndTheClient"),
     );
   }
 
@@ -321,8 +321,8 @@ const decideVideo = (
     media.videoRefFrames > profile.maxRefFrames
   ) {
     return transcodeTo(
-      'RefFramesNotSupported',
-      toMessage('core.negotiatePlayback.sourceKeepsVideoRefFramesReferenceFramesAnd', {
+      "RefFramesNotSupported",
+      toMessage("core.negotiatePlayback.sourceKeepsVideoRefFramesReferenceFramesAnd", {
         videoRefFrames: media.videoRefFrames.toString(),
         maxRefFrames: profile.maxRefFrames.toString(),
       }),
@@ -332,13 +332,13 @@ const decideVideo = (
   const isAnamorphic =
     media.videoPixelAspect !== null &&
     media.videoPixelAspect !== undefined &&
-    media.videoPixelAspect !== '1/1';
+    media.videoPixelAspect !== "1/1";
 
   if (isAnamorphic && !profile.canPlayAnamorphic) {
     return transcodeTo(
-      'AnamorphicVideoNotSupported',
-      toMessage('core.negotiatePlayback.anamorphicSource', {
-        aspect: media.videoPixelAspect ?? '',
+      "AnamorphicVideoNotSupported",
+      toMessage("core.negotiatePlayback.anamorphicSource", {
+        aspect: media.videoPixelAspect ?? "",
       }),
     );
   }
@@ -350,8 +350,8 @@ const decideVideo = (
 
   if (isRotated && !profile.canRotate) {
     return transcodeTo(
-      'VideoRotationNotSupported',
-      toMessage('core.negotiatePlayback.sourceIsRotated', {
+      "VideoRotationNotSupported",
+      toMessage("core.negotiatePlayback.sourceIsRotated", {
         degrees: (media.videoRotationDegrees ?? 0).toString(),
       }),
     );
@@ -359,8 +359,8 @@ const decideVideo = (
 
   if (media.videoBitDepth > 8 && !profile.tenBitVideoCodecs.includes(media.videoCodec)) {
     return transcodeTo(
-      'VideoProfileNotSupported',
-      toMessage('core.negotiatePlayback.clientDoesNotSupportVideoCodecAt', {
+      "VideoProfileNotSupported",
+      toMessage("core.negotiatePlayback.clientDoesNotSupportVideoCodecAt", {
         videoCodec: media.videoCodec,
         videoBitDepth: media.videoBitDepth.toString(),
       }),
@@ -369,8 +369,8 @@ const decideVideo = (
 
   if (rangeFor(media, profile) === null) {
     return transcodeTo(
-      'VideoRangeNotSupported',
-      toMessage('core.negotiatePlayback.clientDoesNotSupportTheVideoRange', {
+      "VideoRangeNotSupported",
+      toMessage("core.negotiatePlayback.clientDoesNotSupportTheVideoRange", {
         videoRange: media.videoRange,
       }),
     );
@@ -382,14 +382,14 @@ const decideVideo = (
 
     return forcedByQuality
       ? transcodeTo(
-          'UserForcedTranscode',
-          toMessage('core.negotiatePlayback.qualityStepLimitsBitrateToMaxBitrateKbps', {
+          "UserForcedTranscode",
+          toMessage("core.negotiatePlayback.qualityStepLimitsBitrateToMaxBitrateKbps", {
             maxBitrateKbps: maxBitrateKbps.toString(),
           }),
         )
       : transcodeTo(
-          'VideoBitrateAboveLimit',
-          toMessage('core.negotiatePlayback.sourceBitrateBitrateKbpsKbpsExceedsThe', {
+          "VideoBitrateAboveLimit",
+          toMessage("core.negotiatePlayback.sourceBitrateBitrateKbpsKbpsExceedsThe", {
             bitrateKbps: media.bitrateKbps.toString(),
             maxBitrateKbps: maxBitrateKbps.toString(),
           }),
@@ -398,8 +398,8 @@ const decideVideo = (
 
   if (clamp !== null && (media.width > clamp.maxWidth || media.height > clamp.maxHeight)) {
     return transcodeTo(
-      'UserForcedTranscode',
-      toMessage('core.negotiatePlayback.qualityStepLimitsResolutionToMaxWidth', {
+      "UserForcedTranscode",
+      toMessage("core.negotiatePlayback.qualityStepLimitsResolutionToMaxWidth", {
         maxWidth: clamp.maxWidth.toString(),
         maxHeight: clamp.maxHeight.toString(),
       }),
@@ -407,10 +407,10 @@ const decideVideo = (
   }
 
   return {
-    kind: 'passthrough',
+    kind: "passthrough",
     reason: {
-      code: 'ClientSupportsSource',
-      detail: toMessage('core.negotiatePlayback.clientDirectPlaysVideoCodecAtThis', {
+      code: "ClientSupportsSource",
+      detail: toMessage("core.negotiatePlayback.clientDirectPlaysVideoCodecAtThis", {
         videoCodec: media.videoCodec,
       }),
     },
@@ -467,32 +467,32 @@ const decideAudio = (
 
   if (stream === undefined) {
     return {
-      kind: 'passthrough',
+      kind: "passthrough",
       streamIndex: null,
       reason: {
-        code: 'ClientSupportsSource',
-        detail: toMessage('core.negotiatePlayback.sourceHasNoAudioStream'),
+        code: "ClientSupportsSource",
+        detail: toMessage("core.negotiatePlayback.sourceHasNoAudioStream"),
       },
     };
   }
 
   const channels = channelsWithin(Math.min(stream.channels, profile.maxAudioChannels), mostKbps);
   const surroundCodec =
-    compressedBitrateKbps === null && converted !== 'pictureAndSound'
+    compressedBitrateKbps === null && converted !== "pictureAndSound"
       ? surroundCodecFor(profile, channels)
       : null;
-  const refused: AudioDecision['reason'] | null =
-    converted === 'pictureAndSound'
+  const refused: AudioDecision["reason"] | null =
+    converted === "pictureAndSound"
       ? {
-          code: 'ClientCouldNotPlayTheCopy',
-          detail: toMessage('core.negotiatePlayback.theClientCouldNotPlayTheSound'),
+          code: "ClientCouldNotPlayTheCopy",
+          detail: toMessage("core.negotiatePlayback.theClientCouldNotPlayTheSound"),
         }
       : whySoundIsRefused(stream, profile);
-  const targetCodec = surroundCodec ?? fallback?.audioCodec ?? 'aac';
+  const targetCodec = surroundCodec ?? fallback?.audioCodec ?? "aac";
 
   if (refused !== null) {
     return {
-      kind: 'transcode',
+      kind: "transcode",
       streamIndex: stream.index,
       codec: targetCodec,
       channels,
@@ -507,15 +507,15 @@ const decideAudio = (
 
   if (compressedBitrateKbps !== null) {
     return {
-      kind: 'transcode',
+      kind: "transcode",
       streamIndex: stream.index,
       codec: targetCodec,
       channels,
       maxBitrateKbps: mostKbps ?? compressedBitrateKbps,
       reason: {
-        code: 'UserForcedTranscode',
+        code: "UserForcedTranscode",
         detail: toMessage(
-          'core.negotiatePlayback.qualityStepCompressesAudioToCompressedBitrateKbps',
+          "core.negotiatePlayback.qualityStepCompressesAudioToCompressedBitrateKbps",
           {
             compressedBitrateKbps: compressedBitrateKbps.toString(),
           },
@@ -525,11 +525,11 @@ const decideAudio = (
   }
 
   return {
-    kind: 'passthrough',
+    kind: "passthrough",
     streamIndex: stream.index,
     reason: {
-      code: 'ClientSupportsSource',
-      detail: toMessage('core.negotiatePlayback.clientDirectPlaysCodecAtChannels', {
+      code: "ClientSupportsSource",
+      detail: toMessage("core.negotiatePlayback.clientDirectPlaysCodecAtChannels", {
         codec: stream.codec,
         channels: stream.channels.toString(),
       }),
@@ -567,13 +567,13 @@ const decideSubtitles = (
   spokenLanguage?: string | null,
   burnIn?: SubtitleBurnIn | null,
 ): SubtitleDecision => {
-  if (burnIn === 'file') {
+  if (burnIn === "file") {
     return {
-      kind: 'burnIn',
+      kind: "burnIn",
       streamIndex: null,
       reason: {
-        code: 'SubtitleFormatNotSupported',
-        detail: toMessage('core.negotiatePlayback.drawnInForAnotherScreen'),
+        code: "SubtitleFormatNotSupported",
+        detail: toMessage("core.negotiatePlayback.drawnInForAnotherScreen"),
       },
     };
   }
@@ -587,35 +587,35 @@ const decideSubtitles = (
 
   if (stream === undefined) {
     return {
-      kind: 'none',
+      kind: "none",
       reason: {
-        code: 'ClientSupportsSource',
+        code: "ClientSupportsSource",
         detail:
           media.subtitleStreams.length === 0
-            ? toMessage('core.negotiatePlayback.sourceHasNoSubtitleStream')
-            : toMessage('core.negotiatePlayback.noSubtitleWasAskedForAnd'),
+            ? toMessage("core.negotiatePlayback.sourceHasNoSubtitleStream")
+            : toMessage("core.negotiatePlayback.noSubtitleWasAskedForAnd"),
       },
     };
   }
 
-  if (burnIn === 'chosen' && chosen !== undefined) {
+  if (burnIn === "chosen" && chosen !== undefined) {
     return {
-      kind: 'burnIn',
+      kind: "burnIn",
       streamIndex: stream.index,
       reason: {
-        code: 'SubtitleFormatNotSupported',
-        detail: toMessage('core.negotiatePlayback.drawnInForAnotherScreen'),
+        code: "SubtitleFormatNotSupported",
+        detail: toMessage("core.negotiatePlayback.drawnInForAnotherScreen"),
       },
     };
   }
 
   if (profile.supportedSubtitleFormats.includes(stream.format)) {
     return {
-      kind: 'passthrough',
+      kind: "passthrough",
       streamIndex: stream.index,
       reason: {
-        code: 'ClientSupportsSource',
-        detail: toMessage('core.negotiatePlayback.clientRendersFormatSubtitles', {
+        code: "ClientSupportsSource",
+        detail: toMessage("core.negotiatePlayback.clientRendersFormatSubtitles", {
           format: stream.format,
         }),
       },
@@ -624,11 +624,11 @@ const decideSubtitles = (
 
   if (isImageSubtitle(stream.format)) {
     return {
-      kind: 'burnIn',
+      kind: "burnIn",
       streamIndex: stream.index,
       reason: {
-        code: 'SubtitleFormatNotSupported',
-        detail: toMessage('core.negotiatePlayback.formatIsImageBasedAndCannot', {
+        code: "SubtitleFormatNotSupported",
+        detail: toMessage("core.negotiatePlayback.formatIsImageBasedAndCannot", {
           format: stream.format,
         }),
       },
@@ -636,12 +636,12 @@ const decideSubtitles = (
   }
 
   return {
-    kind: 'sidecar',
+    kind: "sidecar",
     streamIndex: stream.index,
-    format: 'webvtt',
+    format: "webvtt",
     reason: {
-      code: 'SubtitleFormatNotSupported',
-      detail: toMessage('core.negotiatePlayback.clientDoesNotRenderFormatDelivering', {
+      code: "SubtitleFormatNotSupported",
+      detail: toMessage("core.negotiatePlayback.clientDoesNotRenderFormatDelivering", {
         format: stream.format,
       }),
     },
@@ -679,7 +679,7 @@ const negotiatePlayback = (
     preferredLanguage: preferredAudioLanguage,
     chosenStreamIndex: chosenAudioStreamIndex,
     isConvertedAnyway:
-      converted === 'pictureAndSound' || (qualityClamp?.maxAudioBitrateKbps ?? null) !== null,
+      converted === "pictureAndSound" || (qualityClamp?.maxAudioBitrateKbps ?? null) !== null,
   });
 
   const audio = decideAudio(sound, profile, qualityClamp, converted);
@@ -692,7 +692,7 @@ const negotiatePlayback = (
       profile,
       qualityClamp,
       converted,
-      audio.kind === 'transcode' ? audio.maxBitrateKbps : 0,
+      audio.kind === "transcode" ? audio.maxBitrateKbps : 0,
     ),
     audio,
     subtitles: decideSubtitles(

@@ -1,26 +1,26 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { PinField } from '@ValenceLabs/core/components/PinField/PinField';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
-import { useGivingMoreTime } from '@ValenceClient/screenTime/useGivingMoreTime';
-import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
-import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
-import { FaceRing } from '@ValenceScreens/components/FaceRing/FaceRing';
-import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
-import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
-import { lightsOfAColour } from '@ValenceScreens/library/lightsOfAColour';
-import { DurationMenus } from './components/DurationMenus/DurationMenus';
-import type { ScreenTimeIsUpProps } from './ScreenTimeIsUp.types';
-import { t } from '@ValenceI18n/t';
+import { useLayoutEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { PinField } from "@ValenceLabs/core/components/PinField/PinField";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { Plus as PlusIcon } from "@keyline-icons/react";
+import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
+import { useGivingMoreTime } from "@ValenceClient/screenTime/useGivingMoreTime";
+import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
+import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
+import { FaceRing } from "@ValenceScreens/components/FaceRing/FaceRing";
+import { ProfileFace } from "@ValenceScreens/components/ProfileFace/ProfileFace";
+import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
+import { lightsOfAColour } from "@ValenceScreens/library/lightsOfAColour";
+import { DurationMenus } from "./components/DurationMenus/DurationMenus";
+import type { ScreenTimeIsUpProps } from "./ScreenTimeIsUp.types";
+import { t } from "@ValenceI18n/t";
 
 const EASES_OUT = [0.22, 1, 0.36, 1] as const;
 
-const CUSTOM = 'custom';
+const CUSTOM = "custom";
 
 const MOST_HOURS = 12;
 
@@ -40,7 +40,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
   const [isAsking, setIsAsking] = useState(false);
   const [isCustom, setIsCustom] = useState(false);
   const giving = useGivingMoreTime();
-  const isBedtime = standing.state === 'bedtime';
+  const isBedtime = standing.state === "bedtime";
   const isStill = useReducedMotionConfig() === true;
   const swaps = {
     initial: isStill ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.97 },
@@ -91,16 +91,16 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
       <header className="-mt-2 flex max-w-md flex-col gap-2">
         <h1 className="text-4xl font-semibold tracking-tight text-text">
           {isBedtime
-            ? t('screens.screenTime.itIsBedtime')
-            : t('screens.screenTime.thatIsItForToday')}
+            ? t("screens.screenTime.itIsBedtime")
+            : t("screens.screenTime.thatIsItForToday")}
         </h1>
 
         <p className="text-base text-text/75">
           {isBedtime && standing.bedtime !== null
-            ? t('screens.screenTime.bedtimeEndsAtTime', {
+            ? t("screens.screenTime.bedtimeEndsAtTime", {
                 time: clockTimeOf(standing.bedtime.until),
               })
-            : t('screens.screenTime.screenTimeStartsAgainTomorrow')}
+            : t("screens.screenTime.screenTimeStartsAgainTomorrow")}
         </p>
       </header>
 
@@ -113,7 +113,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
           <AnimatePresence mode="wait" initial={false}>
             {isAsking ? (
               <motion.div key="asking" {...swaps} className="w-full max-w-sm">
-                <Card title={t('screens.screenTime.moreTime')} className="w-full text-start">
+                <Card title={t("screens.screenTime.moreTime")} className="w-full text-start">
                   <form
                     noValidate
                     className="flex w-full flex-col gap-4"
@@ -124,11 +124,11 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
                     }}
                   >
                     <p className="text-sm text-muted">
-                      {t('screens.screenTime.theOwnerCanGiveMoreTime')}
+                      {t("screens.screenTime.theOwnerCanGiveMoreTime")}
                     </p>
 
                     <ToggleGroup
-                      label={t('screens.screenTime.moreTime')}
+                      label={t("screens.screenTime.moreTime")}
                       tone="card"
                       fill
                       value={isCustom ? CUSTOM : String(giving.minutes)}
@@ -148,7 +148,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
                         </Toggle>
                       ))}
                       <Toggle value={CUSTOM}>
-                        {t('screens.adminArea.addLibraryDialog.custom')}
+                        {t("screens.adminArea.addLibraryDialog.custom")}
                       </Toggle>
                     </ToggleGroup>
 
@@ -161,7 +161,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
                           }
                           animate={{
                             opacity: 1,
-                            height: 'auto',
+                            height: "auto",
                             marginTop: 0,
                             transition: { duration: isStill ? 0 : 0.28, ease: EASES_OUT },
                           }}
@@ -182,7 +182,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
                     </AnimatePresence>
 
                     <PinField
-                      label={t('screens.screenTime.ownersPin')}
+                      label={t("screens.screenTime.ownersPin")}
                       length={PIN_DIGITS}
                       value={giving.pin}
                       onValueChange={giving.typePin}
@@ -192,7 +192,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
                       wrongs={giving.refusals}
                       disabled={giving.isSending}
                       autoFocus
-                      deleteLabel={t('common.delete')}
+                      deleteLabel={t("common.delete")}
                       {...(giving.problem === null ? {} : { error: giving.problem })}
                     />
 
@@ -206,7 +206,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
                         giving.startAgain();
                       }}
                     >
-                      {t('common.cancel')}
+                      {t("common.cancel")}
                     </Button>
                   </form>
                 </Card>
@@ -214,7 +214,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
             ) : (
               <motion.div key="choices" {...swaps} className="flex w-full max-w-xs flex-col gap-3">
                 <Button variant="primary" size="lg" onClick={onSwitchProfile}>
-                  {t('screens.appShell.switchProfile')}
+                  {t("screens.appShell.switchProfile")}
                 </Button>
 
                 {standing.mayAskForMore ? (
@@ -232,7 +232,7 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
                       setIsAsking(true);
                     }}
                   >
-                    {t('phone.theScreenTime.addTime')}
+                    {t("phone.theScreenTime.addTime")}
                   </Button>
                 ) : null}
               </motion.div>
@@ -244,6 +244,6 @@ const ScreenTimeIsUp = ({ standing, watcher, onSwitchProfile }: ScreenTimeIsUpPr
   );
 };
 
-ScreenTimeIsUp.displayName = 'ScreenTimeIsUp';
+ScreenTimeIsUp.displayName = "ScreenTimeIsUp";
 
 export { ScreenTimeIsUp };

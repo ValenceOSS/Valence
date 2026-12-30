@@ -1,4 +1,4 @@
-import { stat } from 'node:fs/promises';
+import { stat } from "node:fs/promises";
 
 /**
  * Whether a file is there.

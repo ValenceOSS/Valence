@@ -1,6 +1,6 @@
-import { Select as BaseSelect } from '@base-ui/react/select';
-import type { ReactNode } from 'react';
-import { dropdownGroupLabelStyles } from '@ValenceLabs/core/components/Dropdown/dropdownGroupLabelStyles';
+import { Select as BaseSelect } from "@base-ui/react/select";
+import type { ReactNode } from "react";
+import { dropdownGroupLabelStyles } from "@ValenceLabs/core/components/Dropdown/dropdownGroupLabelStyles";
 
 /** Options that belong together under a small heading. */
 const SelectGroup = ({ label, children }: { label?: string | undefined; children: ReactNode }) => (
@@ -11,6 +11,6 @@ const SelectGroup = ({ label, children }: { label?: string | undefined; children
     {children}
   </BaseSelect.Group>
 );
-SelectGroup.displayName = 'SelectGroup';
+SelectGroup.displayName = "SelectGroup";
 
 export { SelectGroup };

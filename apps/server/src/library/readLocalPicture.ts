@@ -1,11 +1,11 @@
-import { readFile } from 'node:fs/promises';
-import { extname, join } from 'node:path';
-import { handedOutCopyOf } from '@ValenceServer/pictures/handedOutCopyOf';
-import { uploadAddressOf } from './uploadAddressOf';
+import { readFile } from "node:fs/promises";
+import { extname, join } from "node:path";
+import { handedOutCopyOf } from "@ValenceServer/pictures/handedOutCopyOf";
+import { uploadAddressOf } from "./uploadAddressOf";
 
 const DISK = /^valence-disk:([A-Za-z0-9_-]+)$/u;
 
-const PICTURE_EXTENSIONS: ReadonlySet<string> = new Set(['.jpg', '.jpeg', '.png', '.webp']);
+const PICTURE_EXTENSIONS: ReadonlySet<string> = new Set([".jpg", ".jpeg", ".png", ".webp"]);
 
 /**
  * Reads a picture kept on this server rather than at the catalogue: one beside a title's files on
@@ -27,8 +27,8 @@ const readLocalPicture = async (url: string, uploads: string): Promise<Response 
 
   const path =
     disk?.[1] === undefined
-      ? join(uploads, upload?.id ?? '')
-      : Buffer.from(disk[1], 'base64url').toString('utf8');
+      ? join(uploads, upload?.id ?? "")
+      : Buffer.from(disk[1], "base64url").toString("utf8");
 
   if (disk !== null && !PICTURE_EXTENSIONS.has(extname(path).toLowerCase())) {
     return new Response(null, { status: 415 });
@@ -42,7 +42,7 @@ const readLocalPicture = async (url: string, uploads: string): Promise<Response 
 
     return cleaned === null
       ? new Response(null, { status: 415 })
-      : new Response(cleaned, { headers: { 'content-type': 'image/webp' } });
+      : new Response(cleaned, { headers: { "content-type": "image/webp" } });
   } catch {
     return new Response(null, { status: 404 });
   }

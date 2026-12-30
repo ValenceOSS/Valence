@@ -1,4 +1,4 @@
-import type { DayParts } from './ReleaseTimeline.types';
+import type { DayParts } from "./ReleaseTimeline.types";
 
 /**
  * Days written the reader's way, in the parts a timeline's ruler shows, each format made once and
@@ -10,12 +10,12 @@ import type { DayParts } from './ReleaseTimeline.types';
  */
 const dayPartsOf = (days: readonly string[], locale?: string): DayParts[] => {
   const format = (options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
-  const weekday = format({ weekday: 'narrow' });
-  const number = format({ day: 'numeric' });
-  const month = format({ month: 'long' });
-  const monthAndYear = format({ month: 'long', year: 'numeric' });
-  const whole = format({ weekday: 'long', day: 'numeric', month: 'long' });
+    new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" });
+  const weekday = format({ weekday: "narrow" });
+  const number = format({ day: "numeric" });
+  const month = format({ month: "long" });
+  const monthAndYear = format({ month: "long", year: "numeric" });
+  const whole = format({ weekday: "long", day: "numeric", month: "long" });
 
   return days.map((date) => {
     const day = new Date(`${date}T00:00:00Z`);
@@ -24,7 +24,7 @@ const dayPartsOf = (days: readonly string[], locale?: string): DayParts[] => {
     return {
       weekday: weekday.format(day),
       number: number.format(day),
-      month: (date.slice(5, 7) === '01' ? monthAndYear : month).format(day),
+      month: (date.slice(5, 7) === "01" ? monthAndYear : month).format(day),
       whole: whole.format(day),
       isWeekend: inWeek === 0 || inWeek === 6,
       isMonday: inWeek === 1,

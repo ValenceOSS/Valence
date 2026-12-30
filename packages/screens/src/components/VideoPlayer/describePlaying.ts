@@ -1,5 +1,5 @@
-import { namePlaying } from '@ValenceClient/playback/namePlaying';
-import type { Playing } from '@ValenceClient/playback/namePlaying';
+import { namePlaying } from "@ValenceClient/playback/namePlaying";
+import type { Playing } from "@ValenceClient/playback/namePlaying";
 
 /**
  * Names what is playing as one line, with the year it is from bracketed after it, because the year

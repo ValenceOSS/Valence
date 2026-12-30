@@ -1,5 +1,5 @@
-import { TVFocusGuideView } from 'react-native';
-import type { FocusGuideProps } from './FocusGuide.types';
+import { TVFocusGuideView } from "react-native";
+import type { FocusGuideProps } from "./FocusGuide.types";
 
 /**
  * A part of the screen that shapes where the remote goes inside it: coming back to what was last
@@ -46,6 +46,6 @@ const FocusGuide = ({
   </TVFocusGuideView>
 );
 
-FocusGuide.displayName = 'FocusGuide';
+FocusGuide.displayName = "FocusGuide";
 
 export { FocusGuide };

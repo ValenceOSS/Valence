@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { readServerBrand } from '@ValenceClient/session/readServerBrand';
-import { recentServerAddresses } from '@ValenceClient/session/serverAddress';
-import { recentServerNames } from '@ValenceClient/session/recentServerNames';
-import { rememberServerName } from '@ValenceClient/session/rememberServerName';
-import type { ServerBrand } from '@ValenceClient/session/ServerBrand';
+import { useEffect, useRef, useState } from "react";
+import { readServerBrand } from "@ValenceClient/session/readServerBrand";
+import { recentServerAddresses } from "@ValenceClient/session/serverAddress";
+import { recentServerNames } from "@ValenceClient/session/recentServerNames";
+import { rememberServerName } from "@ValenceClient/session/rememberServerName";
+import type { ServerBrand } from "@ValenceClient/session/ServerBrand";
 
 /**
  * Asks each server a picker offers how it presents itself, once each and all at once, for the

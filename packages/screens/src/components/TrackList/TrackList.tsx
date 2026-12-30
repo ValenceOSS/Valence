@@ -1,40 +1,40 @@
-import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { TRACK_HEADING } from '@ValenceScreens/components/TrackList/TRACK_HEADING';
-import { SONG_SEPARATOR } from '@ValenceScreens/components/TrackList/SONG_SEPARATOR';
-import type { ReactNode } from 'react';
-import { useTable } from '@tanstack/react-table';
-import type { SortingState } from '@tanstack/react-table';
-import { Reorder } from 'motion/react';
+import { useMayRequestSongs } from "@ValenceClient/requests/useMayRequestSongs";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { TRACK_HEADING } from "@ValenceScreens/components/TrackList/TRACK_HEADING";
+import { SONG_SEPARATOR } from "@ValenceScreens/components/TrackList/SONG_SEPARATOR";
+import type { ReactNode } from "react";
+import { useTable } from "@tanstack/react-table";
+import type { SortingState } from "@tanstack/react-table";
+import { Reorder } from "motion/react";
 import {
   ArrowDown as ArrowDownIcon,
   ArrowUp as ArrowUpIcon,
   Clock as ClockIcon,
-} from '@keyline-icons/react';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { HoverHighlight } from '@ValenceLabs/core/components/HoverHighlight/HoverHighlight';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
-import { useSlidingHighlight } from '@ValenceLabs/core/functions/useSlidingHighlight';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { useFavourites } from '@ValenceClient/library/useFavourites';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { ExplicitMark } from '@ValenceScreens/components/ExplicitMark/ExplicitMark';
-import { Equaliser } from '@ValenceScreens/components/Equaliser/Equaliser';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { TrackMenu } from '@ValenceScreens/components/TrackMenu/TrackMenu';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { KeepHeart } from '@ValenceScreens/components/KeepHeart/KeepHeart';
-import { MissingSongRow } from '@ValenceScreens/components/TrackList/components/MissingSongRow/MissingSongRow';
-import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowColumns';
-import { trackListColumns } from './trackListColumns';
-import { trackListFeatures } from './trackListFeatures';
-import type { TrackListMissingSong, TrackListProps } from './TrackList.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react";
+import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { HoverHighlight } from "@ValenceLabs/core/components/HoverHighlight/HoverHighlight";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { VirtualGrid } from "@ValenceLabs/core/components/VirtualGrid/VirtualGrid";
+import { useSlidingHighlight } from "@ValenceLabs/core/functions/useSlidingHighlight";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { useFavourites } from "@ValenceClient/library/useFavourites";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { ExplicitMark } from "@ValenceScreens/components/ExplicitMark/ExplicitMark";
+import { Equaliser } from "@ValenceScreens/components/Equaliser/Equaliser";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { TrackMenu } from "@ValenceScreens/components/TrackMenu/TrackMenu";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { KeepHeart } from "@ValenceScreens/components/KeepHeart/KeepHeart";
+import { MissingSongRow } from "@ValenceScreens/components/TrackList/components/MissingSongRow/MissingSongRow";
+import { trackRowColumns } from "@ValenceScreens/components/TrackList/trackRowColumns";
+import { trackListColumns } from "./trackListColumns";
+import { trackListFeatures } from "./trackListFeatures";
+import type { TrackListMissingSong, TrackListProps } from "./TrackList.types";
+import { t } from "@ValenceI18n/t";
 
 const LONG_LIST = 150;
 const ONE_ACROSS = 100_000;
@@ -76,7 +76,7 @@ const TrackList = ({
   onPlay,
   showsAlbum = true,
   showsArtwork = false,
-  numbering = 'position',
+  numbering = "position",
   onRemove,
   onUnlink,
   onMove,
@@ -102,7 +102,7 @@ const TrackList = ({
     columns: trackListColumns,
     state: { sorting },
     onSortingChange: (next) => {
-      setSorting(typeof next === 'function' ? next(sorting) : next);
+      setSorting(typeof next === "function" ? next(sorting) : next);
     },
   });
   const isSorted = sorting.length > 0;
@@ -112,24 +112,24 @@ const TrackList = ({
   );
   const sortedIndices = table.getRowModel().rows.map((row) => row.original.index);
 
-  const tracksKey = tracks.map((track) => track.id).join(',');
+  const tracksKey = tracks.map((track) => track.id).join(",");
   const isLong = isAlwaysVirtual || tracks.length > LONG_LIST;
   const isDraggable = onReorder !== undefined && missing.length === 0 && !isLong && !isSorted;
   const sequence: (
-    | { kind: 'track'; index: number }
-    | { kind: 'missing'; song: TrackListMissingSong }
+    | { kind: "track"; index: number }
+    | { kind: "missing"; song: TrackListMissingSong }
   )[] = isLong
     ? [
         ...sortedIndices.flatMap((index) => [
           ...(isSorted ? [] : missing.filter((song) => song.before === index)).map((song) => ({
-            kind: 'missing' as const,
+            kind: "missing" as const,
             song,
           })),
-          { kind: 'track' as const, index },
+          { kind: "track" as const, index },
         ]),
         ...missing
           .filter((song) => isSorted || song.before >= tracks.length)
-          .map((song) => ({ kind: 'missing' as const, song })),
+          .map((song) => ({ kind: "missing" as const, song })),
       ]
     : [];
   const missingRow = (song: TrackListMissingSong) => (
@@ -157,7 +157,7 @@ const TrackList = ({
   );
 
   useEffect(() => {
-    setOrder(tracksKey === '' ? [] : tracksKey.split(',').map((_, index) => index));
+    setOrder(tracksKey === "" ? [] : tracksKey.split(",").map((_, index) => index));
   }, [tracksKey]);
 
   const shown = isSorted ? sortedIndices : order;
@@ -172,19 +172,19 @@ const TrackList = ({
           variant="plain"
           morph={false}
           tooltip={false}
-          {...(named === undefined ? {} : { 'aria-label': named })}
+          {...(named === undefined ? {} : { "aria-label": named })}
           className={cn(
-            'gap-1 [font-size:inherit] pointer-fine:hover:text-text',
-            direction === false ? '' : 'text-text',
+            "gap-1 [font-size:inherit] pointer-fine:hover:text-text",
+            direction === false ? "" : "text-text",
           )}
           onClick={() => {
             column?.toggleSorting();
           }}
         >
           {heading}
-          {direction === 'asc' ? (
+          {direction === "asc" ? (
             <Icon of={ArrowUpIcon} size={12} />
-          ) : direction === 'desc' ? (
+          ) : direction === "desc" ? (
             <Icon of={ArrowDownIcon} size={12} />
           ) : null}
         </Button>
@@ -202,7 +202,7 @@ const TrackList = ({
     const isCurrent = track.id === playingId;
     const isLiked = favourites.isKept(track.id);
     const number =
-      numbering === 'track'
+      numbering === "track"
         ? (track.trackNumber ?? position + 1)
         : position + 1 + missing.filter((song) => song.before <= index).length;
 
@@ -211,12 +211,12 @@ const TrackList = ({
         <span className="relative flex size-8 items-center justify-center text-sm tabular-nums text-muted">
           <span
             className={cn(
-              'group-hover:opacity-0 group-has-[:focus-visible]:opacity-0',
-              isCurrent ? 'text-text' : '',
+              "group-hover:opacity-0 group-has-[:focus-visible]:opacity-0",
+              isCurrent ? "text-text" : "",
             )}
           >
             {isCurrent && state.isPlaying ? (
-              <Equaliser label={t('common.playing')} />
+              <Equaliser label={t("common.playing")} />
             ) : (
               number.toString()
             )}
@@ -228,8 +228,8 @@ const TrackList = ({
             icon={isCurrent && state.isPlaying ? PauseFilledIcon : PlayFilledIcon}
             label={
               isCurrent && state.isPlaying
-                ? t('common.pauseTitle', { title: track.title })
-                : t('common.playTitle', { title: track.title })
+                ? t("common.pauseTitle", { title: track.title })
+                : t("common.playTitle", { title: track.title })
             }
             tooltip={false}
             shape="pill"
@@ -262,8 +262,8 @@ const TrackList = ({
               morph={false}
               tooltip={false}
               className={cn(
-                'block min-w-0 truncate text-start text-[0.9375rem] [&>.v-btn-text]:inline',
-                isCurrent ? 'font-bold text-text' : 'font-medium text-text',
+                "block min-w-0 truncate text-start text-[0.9375rem] [&>.v-btn-text]:inline",
+                isCurrent ? "font-bold text-text" : "font-medium text-text",
               )}
               onClick={() => {
                 onPlay(index);
@@ -277,7 +277,7 @@ const TrackList = ({
 
               {track.isLossless ? (
                 <span className="me-1 rounded-mark bg-wash px-1 text-[0.625rem] font-semibold uppercase tracking-wide">
-                  {t('common.lossless')}
+                  {t("common.lossless")}
                 </span>
               ) : null}
 
@@ -289,12 +289,12 @@ const TrackList = ({
                     tooltip={false}
                     className="[font-size:inherit] pointer-fine:hover:underline"
                     onClick={() => {
-                      open({ kind: 'artist', id: artist.id });
+                      open({ kind: "artist", id: artist.id });
                     }}
                   >
                     {artist.name}
                   </Button>
-                  {at < track.artists.length - 1 ? ',' : ''}
+                  {at < track.artists.length - 1 ? "," : ""}
                 </span>
               ))}
             </span>
@@ -309,7 +309,7 @@ const TrackList = ({
               tooltip={false}
               className="block max-w-full truncate [font-size:inherit] pointer-fine:hover:underline [&>.v-btn-text]:inline"
               onClick={() => {
-                open({ kind: 'album', id: track.album.id });
+                open({ kind: "album", id: track.album.id });
               }}
             >
               {track.album.title}
@@ -323,15 +323,15 @@ const TrackList = ({
           pressed={isLiked}
           aria-label={
             isLiked
-              ? t('common.unlikeTitle', { title: track.title })
-              : t('common.likeTitle', { title: track.title })
+              ? t("common.unlikeTitle", { title: track.title })
+              : t("common.likeTitle", { title: track.title })
           }
           tooltip={false}
           className={cn(
-            'size-8 justify-self-end rounded-full transition-opacity',
+            "size-8 justify-self-end rounded-full transition-opacity",
             isLiked
-              ? 'text-text'
-              : 'text-muted opacity-0 group-hover:opacity-100 focus-visible:opacity-100',
+              ? "text-text"
+              : "text-muted opacity-0 group-hover:opacity-100 focus-visible:opacity-100",
           )}
           onClick={() => {
             favourites.toggle(track.id);
@@ -365,14 +365,14 @@ const TrackList = ({
             ? {}
             : {
                 onMoveUp: () => {
-                  onMove(index, 'up');
+                  onMove(index, "up");
                 },
               })}
           {...(onMove === undefined || position === tracks.length - 1
             ? {}
             : {
                 onMoveDown: () => {
-                  onMove(index, 'down');
+                  onMove(index, "down");
                 },
               })}
         />
@@ -384,15 +384,15 @@ const TrackList = ({
     <div ref={containerRef} className="relative" onPointerMove={follow} onPointerLeave={clear}>
       {hasHeading ? (
         <div className={cn(TRACK_HEADING, columns)}>
-          {sortedBy('position', '#', 'flex size-8 items-center justify-center')}
-          {sortedBy('title', t('common.title'), '')}
-          {showsAlbum ? sortedBy('album', t('common.album'), 'hidden md:flex') : null}
+          {sortedBy("position", "#", "flex size-8 items-center justify-center")}
+          {sortedBy("title", t("common.title"), "")}
+          {showsAlbum ? sortedBy("album", t("common.album"), "hidden md:flex") : null}
           <span className="w-4" />
           {sortedBy(
-            'duration',
+            "duration",
             <Icon of={ClockIcon} size={14} />,
-            'flex justify-end',
-            t('common.duration'),
+            "flex justify-end",
+            t("common.duration"),
           )}
           <span className="w-8" />
         </div>
@@ -415,7 +415,7 @@ const TrackList = ({
               return null;
             }
 
-            if (entry.kind === 'missing') {
+            if (entry.kind === "missing") {
               return missingRow(entry.song);
             }
 
@@ -425,7 +425,7 @@ const TrackList = ({
                 role="listitem"
                 data-highlight
                 className={cn(
-                  'group relative grid items-center gap-3 rounded-tile px-3 py-2',
+                  "group relative grid items-center gap-3 rounded-tile px-3 py-2",
                   SONG_SEPARATOR,
                   columns,
                 )}
@@ -471,9 +471,9 @@ const TrackList = ({
                     }
                   }}
                   className={cn(
-                    'group relative grid items-center gap-3 rounded-tile px-3 py-2',
+                    "group relative grid items-center gap-3 rounded-tile px-3 py-2",
                     SONG_SEPARATOR,
-                    isDraggable ? 'cursor-grab active:cursor-grabbing' : '',
+                    isDraggable ? "cursor-grab active:cursor-grabbing" : "",
                     columns,
                   )}
                   onDoubleClick={() => {
@@ -492,6 +492,6 @@ const TrackList = ({
   );
 };
 
-TrackList.displayName = 'TrackList';
+TrackList.displayName = "TrackList";
 
 export { TrackList };

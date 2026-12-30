@@ -3,8 +3,8 @@ import {
   Monitor as MonitorIcon,
   MonitorSparkles as MonitorSparklesIcon,
   Smartphone as SmartphoneIcon,
-} from '@keyline-icons/react';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+} from "@keyline-icons/react";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 /**
  * The mark beside a quality somebody may ask for, read from its name as the phone reads it, since a

@@ -1,4 +1,4 @@
-import type { ArtworkKind } from '@ValenceContracts/schemas/ArtworkChoice';
+import type { ArtworkKind } from "@ValenceContracts/schemas/ArtworkChoice";
 
 type ArtworkTileProps = {
   kind: ArtworkKind;

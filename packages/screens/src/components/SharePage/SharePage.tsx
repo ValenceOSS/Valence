@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
-import { ShareArea } from '@ValenceScreens/components/ShareArea/ShareArea';
-import { VideoPlayer } from '@ValenceScreens/components/VideoPlayer/VideoPlayer';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { shareEndingFor } from '@ValenceClient/sharing/shareEndingFor';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { ShareEnding } from '@ValenceContracts/schemas/Share';
-import type { SharePageProps } from './SharePage.types';
-import { GuestReader } from '@ValenceScreens/components/GuestReader/GuestReader';
-import type { Book } from '@ValenceContracts/schemas/Book';
+import { useEffect, useState } from "react";
+import { ShareArea } from "@ValenceScreens/components/ShareArea/ShareArea";
+import { VideoPlayer } from "@ValenceScreens/components/VideoPlayer/VideoPlayer";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { shareEndingFor } from "@ValenceClient/sharing/shareEndingFor";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { ShareEnding } from "@ValenceContracts/schemas/Share";
+import type { SharePageProps } from "./SharePage.types";
+import { GuestReader } from "@ValenceScreens/components/GuestReader/GuestReader";
+import type { Book } from "@ValenceContracts/schemas/Book";
 
 const ASK_EVERY_MILLISECONDS = 5000;
 
@@ -37,7 +37,7 @@ const SharePage = ({ name, askEveryMilliseconds = ASK_EVERY_MILLISECONDS }: Shar
   const [reading, setReading] = useState<Book | null>(null);
   const [reached, setReached] = useState<Map<string, number>>(new Map());
   const [ended, setEnded] = useState<ShareEnding | null>(null);
-  const token = place.shareToken ?? '';
+  const token = place.shareToken ?? "";
 
   const isInUse = playing !== null || reading !== null;
 
@@ -109,6 +109,6 @@ const SharePage = ({ name, askEveryMilliseconds = ASK_EVERY_MILLISECONDS }: Shar
   );
 };
 
-SharePage.displayName = 'SharePage';
+SharePage.displayName = "SharePage";
 
 export { SharePage };

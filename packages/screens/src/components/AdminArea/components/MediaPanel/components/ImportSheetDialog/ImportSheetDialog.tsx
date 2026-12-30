@@ -1,24 +1,24 @@
-import { useState } from 'react';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { useQueryClient } from '@tanstack/react-query';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { rowsOfCsv } from '@ValenceCore/functions/rowsOfCsv';
-import { fetchTitlePage } from '@ValenceClient/admin/fetchTitlePage';
-import { editTitleMetadata } from '@ValenceClient/admin/fetchTitleMetadata';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { labelOfField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField';
-import { changesOfSheet } from '@ValenceScreens/components/AdminArea/components/MediaPanel/changesOfSheet';
-import type { SheetChange } from '@ValenceScreens/components/AdminArea/components/MediaPanel/changesOfSheet';
-import type { TitleRow } from '@ValenceContracts/schemas/TitleList';
-import type { ImportSheetDialogProps } from './ImportSheetDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { useQueryClient } from "@tanstack/react-query";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { FileInput } from "@ValenceLabs/core/components/FileInput/FileInput";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { rowsOfCsv } from "@ValenceCore/functions/rowsOfCsv";
+import { fetchTitlePage } from "@ValenceClient/admin/fetchTitlePage";
+import { editTitleMetadata } from "@ValenceClient/admin/fetchTitleMetadata";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { labelOfField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField";
+import { changesOfSheet } from "@ValenceScreens/components/AdminArea/components/MediaPanel/changesOfSheet";
+import type { SheetChange } from "@ValenceScreens/components/AdminArea/components/MediaPanel/changesOfSheet";
+import type { TitleRow } from "@ValenceContracts/schemas/TitleList";
+import type { ImportSheetDialogProps } from "./ImportSheetDialog.types";
+import { t } from "@ValenceI18n/t";
 
 const PAGE = 500;
 
@@ -48,7 +48,7 @@ const ImportSheetDialog = ({ libraryId, onClose }: ImportSheetDialogProps) => {
 
       do {
         const page = await fetchTitlePage(
-          { libraryId, sort: 'title', isDescending: false, search: '', show: 'all', filters: [] },
+          { libraryId, sort: "title", isDescending: false, search: "", show: "all", filters: [] },
           after,
         );
 
@@ -77,9 +77,9 @@ const ImportSheetDialog = ({ libraryId, onClose }: ImportSheetDialogProps) => {
     setSent(0);
 
     for (const [at, change] of changes.entries()) {
-      const answer = await editTitleMetadata(change.row.lead.id, 'title', { set: change.set });
+      const answer = await editTitleMetadata(change.row.lead.id, "title", { set: change.set });
 
-      if (answer.kind === 'saved') {
+      if (answer.kind === "saved") {
         changed += 1;
       }
 
@@ -87,16 +87,16 @@ const ImportSheetDialog = ({ libraryId, onClose }: ImportSheetDialogProps) => {
     }
 
     await cache.invalidateQueries({ queryKey: adminQueries.key });
-    worked(t('screens.adminArea.importSheet.count.changedTitles', { count: changed }));
+    worked(t("screens.adminArea.importSheet.count.changedTitles", { count: changed }));
     close();
   };
 
   const changes = read?.changes ?? [];
-  const kindOf = (row: TitleRow) => (row.kind === 'show' ? 'show' : 'film');
+  const kindOf = (row: TitleRow) => (row.kind === "show" ? "show" : "film");
 
   return (
     <Dialog
-      label={t('screens.adminArea.importSheet.importASpreadsheet')}
+      label={t("screens.adminArea.importSheet.importASpreadsheet")}
       open={libraryId !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -106,21 +106,21 @@ const ImportSheetDialog = ({ libraryId, onClose }: ImportSheetDialogProps) => {
       size="stage"
       holdsOutsideClicks={read !== null}
     >
-      <DialogHeader close closeLabel={t('common.close')}>
-        <DialogTitle>{t('screens.adminArea.importSheet.importASpreadsheet')}</DialogTitle>
+      <DialogHeader close closeLabel={t("common.close")}>
+        <DialogTitle>{t("screens.adminArea.importSheet.importASpreadsheet")}</DialogTitle>
       </DialogHeader>
       <DialogContent>
         <div className="flex flex-col gap-4">
           <p className="font-body text-sm text-muted">
-            {t('screens.adminArea.importSheet.bringBackAnEditedExport')}
+            {t("screens.adminArea.importSheet.bringBackAnEditedExport")}
           </p>
           {read === null ? (
             isReading ? (
-              <Spinner size="sm" label={t('screens.adminArea.importSheet.readingIt')} />
+              <Spinner size="sm" label={t("screens.adminArea.importSheet.readingIt")} />
             ) : (
               <div>
                 <FileInput
-                  aria-label={t('screens.adminArea.importSheet.chooseTheFile')}
+                  aria-label={t("screens.adminArea.importSheet.chooseTheFile")}
                   accept=".csv,text/csv"
                   variant="secondary"
                   size="sm"
@@ -133,7 +133,7 @@ const ImportSheetDialog = ({ libraryId, onClose }: ImportSheetDialogProps) => {
                     }
                   }}
                 >
-                  {t('screens.adminArea.importSheet.chooseTheFile')}
+                  {t("screens.adminArea.importSheet.chooseTheFile")}
                 </FileInput>
               </div>
             )
@@ -141,12 +141,12 @@ const ImportSheetDialog = ({ libraryId, onClose }: ImportSheetDialogProps) => {
             <>
               {read.unfound === 0 ? null : (
                 <p className="font-body text-sm text-muted">
-                  {t('screens.adminArea.importSheet.count.rowsNotFound', { count: read.unfound })}
+                  {t("screens.adminArea.importSheet.count.rowsNotFound", { count: read.unfound })}
                 </p>
               )}
               {changes.length === 0 ? (
                 <p className="font-body text-sm text-text">
-                  {t('screens.adminArea.importSheet.nothingToChange')}
+                  {t("screens.adminArea.importSheet.nothingToChange")}
                 </p>
               ) : (
                 <ul className="flex flex-col divide-y divide-line">
@@ -157,22 +157,22 @@ const ImportSheetDialog = ({ libraryId, onClose }: ImportSheetDialogProps) => {
                       </span>
                       {Object.entries(change.set).map(([field, value]) => (
                         <span key={field} className="font-body text-xs text-muted">
-                          {t('screens.adminArea.titleHistory.fieldChanged', {
+                          {t("screens.adminArea.titleHistory.fieldChanged", {
                             field: labelOfField(
-                              field === 'title'
-                                ? 'title'
-                                : field === 'sortTitle'
-                                  ? 'sortTitle'
-                                  : field === 'releaseDate'
-                                    ? 'releaseDate'
-                                    : 'genres',
+                              field === "title"
+                                ? "title"
+                                : field === "sortTitle"
+                                  ? "sortTitle"
+                                  : field === "releaseDate"
+                                    ? "releaseDate"
+                                    : "genres",
                               kindOf(change.row),
                             ),
                             change:
                               value === null
-                                ? t('screens.adminArea.sourcedField.nothing')
+                                ? t("screens.adminArea.sourcedField.nothing")
                                 : Array.isArray(value)
-                                  ? value.join(', ')
+                                  ? value.join(", ")
                                   : value,
                           })}
                         </span>
@@ -189,19 +189,19 @@ const ImportSheetDialog = ({ libraryId, onClose }: ImportSheetDialogProps) => {
         lead={
           sent === null ? null : (
             <span className="text-sm text-muted">
-              {t('screens.adminArea.importSheet.changedSentOfCount', {
+              {t("screens.adminArea.importSheet.changedSentOfCount", {
                 sent: sent.toLocaleString(),
                 count: changes.length.toLocaleString(),
               })}
             </span>
           )
         }
-        dismiss={{ label: t('common.cancel'), onChoose: close }}
+        dismiss={{ label: t("common.cancel"), onChoose: close }}
         {...(changes.length === 0
           ? {}
           : {
               confirm: {
-                label: t('screens.adminArea.importSheet.count.changesTitles', {
+                label: t("screens.adminArea.importSheet.count.changesTitles", {
                   count: changes.length,
                 }),
                 onChoose: () => {
@@ -215,6 +215,6 @@ const ImportSheetDialog = ({ libraryId, onClose }: ImportSheetDialogProps) => {
   );
 };
 
-ImportSheetDialog.displayName = 'ImportSheetDialog';
+ImportSheetDialog.displayName = "ImportSheetDialog";
 
 export { ImportSheetDialog };

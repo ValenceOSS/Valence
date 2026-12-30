@@ -1,42 +1,42 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { Palette } from '@keyline-icons/react-native';
-import { Canvas, Circle, SweepGradient, vec } from '@shopify/react-native-skia';
-import { inkFor } from '@ValenceClient/library/inkFor';
-import { AColourPicker } from '@ValenceMobile/components/AColourPicker/AColourPicker';
-import { SWATCH } from '@ValenceMobile/components/AColourSwatches/SWATCH';
-import { ASwatchRing } from '@ValenceMobile/components/AColourSwatches/components/ASwatchRing/ASwatchRing';
-import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { HUES } from '@ValenceMobile/pictures/HUES';
-import { LETTER_INKS } from '@ValenceNative/library/LETTER_INKS';
-import type { ACustomSwatchProps } from './ACustomSwatch.types';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { Palette } from "@keyline-icons/react-native";
+import { Canvas, Circle, SweepGradient, vec } from "@shopify/react-native-skia";
+import { inkFor } from "@ValenceClient/library/inkFor";
+import { AColourPicker } from "@ValenceMobile/components/AColourPicker/AColourPicker";
+import { SWATCH } from "@ValenceMobile/components/AColourSwatches/SWATCH";
+import { ASwatchRing } from "@ValenceMobile/components/AColourSwatches/components/ASwatchRing/ASwatchRing";
+import { ASheet } from "@ValenceMobile/components/ASheet/ASheet";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { HUES } from "@ValenceMobile/pictures/HUES";
+import { LETTER_INKS } from "@ValenceNative/library/LETTER_INKS";
+import type { ACustomSwatchProps } from "./ACustomSwatch.types";
 
 const WHEEL = 3;
 
 const styles = StyleSheet.create({
   middle: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: SWATCH / 2 - WHEEL,
     height: SWATCH - WHEEL * 2,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: WHEEL,
-    position: 'absolute',
+    position: "absolute",
     top: WHEEL,
     width: SWATCH - WHEEL * 2,
   },
   row: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 12,
     paddingHorizontal: 16,
     paddingVertical: 10,
   },
   says: { flex: 1 },
-  swatch: { borderRadius: SWATCH / 2, height: SWATCH, overflow: 'hidden', width: SWATCH },
+  swatch: { borderRadius: SWATCH / 2, height: SWATCH, overflow: "hidden", width: SWATCH },
 });
 
 /**
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
 const ACustomSwatch = ({ label, value, onChoose, says }: ACustomSwatchProps) => {
   const colours = useTheColours();
   const [isPicking, setIsPicking] = useState(false);
-  const isOwn = value !== '';
+  const isOwn = value !== "";
 
   return (
     <>
@@ -128,6 +128,6 @@ const ACustomSwatch = ({ label, value, onChoose, says }: ACustomSwatchProps) => 
   );
 };
 
-ACustomSwatch.displayName = 'ACustomSwatch';
+ACustomSwatch.displayName = "ACustomSwatch";
 
 export { ACustomSwatch };

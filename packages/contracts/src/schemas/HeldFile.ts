@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { DownloadQualitySchema } from '@ValenceContracts/schemas/Download';
+import { z } from "zod";
+import { DownloadQualitySchema } from "@ValenceContracts/schemas/Download";
 
-const HELD_STATES = ['fetching', 'paused', 'here', 'failed'] as const;
+const HELD_STATES = ["fetching", "paused", "here", "failed"] as const;
 
 const HeldStateSchema = z.enum(HELD_STATES);
 

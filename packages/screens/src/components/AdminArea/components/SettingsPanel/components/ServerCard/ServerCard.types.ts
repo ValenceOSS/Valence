@@ -1,4 +1,4 @@
-import type { AdminOverview } from '@ValenceClient/admin/fetchAdmin';
+import type { AdminOverview } from "@ValenceClient/admin/fetchAdmin";
 
 type ServerCardProps = {
   overview: AdminOverview | null;

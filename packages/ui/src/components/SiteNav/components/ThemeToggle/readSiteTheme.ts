@@ -1,4 +1,4 @@
-const KEY = 'valence-landing-theme';
+const KEY = "valence-landing-theme";
 
 /**
  * Asks the system whether it prefers light, where the browser can say; one that cannot is taken to
@@ -7,8 +7,8 @@ const KEY = 'valence-landing-theme';
  * @returns Whether the system prefers light.
  */
 const prefersLight = (): boolean =>
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-color-scheme: light)').matches;
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-color-scheme: light)").matches;
 
 /**
  * Reads which theme the site should open in: the one the visitor last chose here, or, if they never
@@ -16,18 +16,18 @@ const prefersLight = (): boolean =>
  *
  * @returns Light or dark.
  */
-const readSiteTheme = (): 'light' | 'dark' => {
+const readSiteTheme = (): "light" | "dark" => {
   try {
     const kept = window.localStorage.getItem(KEY);
 
-    if (kept === 'light' || kept === 'dark') {
+    if (kept === "light" || kept === "dark") {
       return kept;
     }
   } catch {
-    return prefersLight() ? 'light' : 'dark';
+    return prefersLight() ? "light" : "dark";
   }
 
-  return prefersLight() ? 'light' : 'dark';
+  return prefersLight() ? "light" : "dark";
 };
 
 export { readSiteTheme };

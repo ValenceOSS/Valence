@@ -1,4 +1,4 @@
-import type { Gif } from '@ValenceContracts/schemas/Gif';
+import type { Gif } from "@ValenceContracts/schemas/Gif";
 
 /**
  * Fetches a chosen GIF as a file, so it becomes somebody's picture the same way an upload does.
@@ -15,7 +15,7 @@ const pictureOfGif = async (gif: Gif): Promise<File | null> => {
 
   const bytes = await response.blob().catch(() => null);
 
-  return bytes === null ? null : new File([bytes], `${gif.id}.gif`, { type: 'image/gif' });
+  return bytes === null ? null : new File([bytes], `${gif.id}.gif`, { type: "image/gif" });
 };
 
 export { pictureOfGif };

@@ -1,9 +1,9 @@
-import { queryOfPart } from '@ValenceClient/library/queryOfPart';
-import type { ArtworkPart } from '@ValenceClient/library/queryOfPart';
-import { z } from 'zod';
-import { ArtworkChoicesSchema } from '@ValenceContracts/schemas/ArtworkChoice';
-import type { ArtworkChoices } from '@ValenceContracts/schemas/ArtworkChoice';
-import { t } from '@ValenceI18n/t';
+import { queryOfPart } from "@ValenceClient/library/queryOfPart";
+import type { ArtworkPart } from "@ValenceClient/library/queryOfPart";
+import { z } from "zod";
+import { ArtworkChoicesSchema } from "@ValenceContracts/schemas/ArtworkChoice";
+import type { ArtworkChoices } from "@ValenceContracts/schemas/ArtworkChoice";
+import { t } from "@ValenceI18n/t";
 
 const AnswerSchema = z.union([ArtworkChoicesSchema, z.object({ error: z.string() })]);
 
@@ -20,24 +20,24 @@ const fetchArtworkChoices = async (
   part?: ArtworkPart,
 ): Promise<ArtworkChoices | { problem: string }> => {
   const response = await fetch(`/api/media/${mediaId}/artwork${queryOfPart(part)}`, {
-    credentials: 'same-origin',
+    credentials: "same-origin",
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: t('common.theServerCouldNotBeReached') };
+    return { problem: t("common.theServerCouldNotBeReached") };
   }
 
   const answer = AnswerSchema.safeParse(await response.json().catch(() => null));
 
-  if (response.ok && answer.success && 'options' in answer.data) {
+  if (response.ok && answer.success && "options" in answer.data) {
     return answer.data;
   }
 
   return {
     problem:
-      answer.success && 'error' in answer.data
+      answer.success && "error" in answer.data
         ? answer.data.error
-        : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t("common.theServerAnsweredStatus", { status: response.status.toString() }),
   };
 };
 

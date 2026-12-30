@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { Animated } from 'react-native';
-import type { ALetterProps } from './ALetter.types';
+import { useEffect, useState } from "react";
+import { Animated } from "react-native";
+import type { ALetterProps } from "./ALetter.types";
 
 const RISES_FROM = 8;
 
@@ -53,7 +53,7 @@ const ALetter = ({ letter, isShown, waitsFor, isStill, style }: ALetterProps) =>
           opacity: arrived.interpolate({
             inputRange: [0, 1],
             outputRange: [0, 1],
-            extrapolate: 'clamp',
+            extrapolate: "clamp",
           }),
           transform: [
             {
@@ -68,6 +68,6 @@ const ALetter = ({ letter, isShown, waitsFor, isStill, style }: ALetterProps) =>
   );
 };
 
-ALetter.displayName = 'ALetter';
+ALetter.displayName = "ALetter";
 
 export { ALetter };

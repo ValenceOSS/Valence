@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { notify } from '@ValenceUI/notify';
-import { setCeiling, setLibraryAccess } from '@ValenceClient/admin/fetchLibraryAccess';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { LibraryReachList } from '@ValenceScreens/components/LibraryReachList/LibraryReachList';
-import { t } from '@ValenceI18n/t';
-import type { LibraryReach } from '@ValenceContracts/schemas/LibraryAccess';
-import type { AccountLibrariesPageProps } from './AccountLibrariesPage.types';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { notify } from "@ValenceUI/notify";
+import { setCeiling, setLibraryAccess } from "@ValenceClient/admin/fetchLibraryAccess";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { LibraryReachList } from "@ValenceScreens/components/LibraryReachList/LibraryReachList";
+import { t } from "@ValenceI18n/t";
+import type { LibraryReach } from "@ValenceContracts/schemas/LibraryAccess";
+import type { AccountLibrariesPageProps } from "./AccountLibrariesPage.types";
 
 const NO_SHELVES: readonly LibraryReach[] = [];
 
@@ -83,19 +83,19 @@ const AccountLibrariesPage = ({ accountId, name, onChanged }: AccountLibrariesPa
 
       {shelves.length === 0 || shelves.some((shelf) => shelf.mayView) ? null : (
         <p className="px-1 text-xs text-text-muted">
-          {t('screens.adminArea.accountsPanel.theyCanReachNothingAtAll')}
+          {t("screens.adminArea.accountsPanel.theyCanReachNothingAtAll")}
         </p>
       )}
 
       {shelves.every((shelf) => shelf.maximumAge === null) ? null : (
         <p className="px-1 text-xs text-text-muted">
-          {t('screens.adminArea.accountsPanel.aLimitAppliesToThisAccount')}
+          {t("screens.adminArea.accountsPanel.aLimitAppliesToThisAccount")}
         </p>
       )}
     </div>
   );
 };
 
-AccountLibrariesPage.displayName = 'AccountLibrariesPage';
+AccountLibrariesPage.displayName = "AccountLibrariesPage";
 
 export { AccountLibrariesPage };

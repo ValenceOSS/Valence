@@ -1,12 +1,12 @@
-import { KeyRound } from '@keyline-icons/react-native';
-import { useState } from 'react';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { signInThroughTheBrowser } from '@ValenceMobile/platform/signInThroughTheBrowser';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { whyNoPasskeysAt } from '@ValenceClient/session/whyNoPasskeysAt';
-import type { UseAPasskeyProps } from './UseAPasskey.types';
-import { t } from '@ValenceI18n/t';
+import { KeyRound } from "@keyline-icons/react-native";
+import { useState } from "react";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { signInThroughTheBrowser } from "@ValenceMobile/platform/signInThroughTheBrowser";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { whyNoPasskeysAt } from "@ValenceClient/session/whyNoPasskeysAt";
+import type { UseAPasskeyProps } from "./UseAPasskey.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Signs somebody in with a passkey, through the Valence web page in the system's browser sheet.
@@ -35,13 +35,13 @@ const UseAPasskey = ({ label, onIn, profileId, isWide = false }: UseAPasskeyProp
 
     setIsTrying(false);
 
-    if (outcome === 'in') {
+    if (outcome === "in") {
       onIn();
 
       return;
     }
 
-    setHasFailed(outcome === 'failed');
+    setHasFailed(outcome === "failed");
   };
 
   if (unable !== null) {
@@ -50,7 +50,7 @@ const UseAPasskey = ({ label, onIn, profileId, isWide = false }: UseAPasskeyProp
 
   return (
     <>
-      {hasFailed ? <Words tone="danger">{t('common.thatDidNotSignYouIn')}</Words> : null}
+      {hasFailed ? <Words tone="danger">{t("common.thatDidNotSignYouIn")}</Words> : null}
 
       <Button
         tone="ghost"
@@ -67,6 +67,6 @@ const UseAPasskey = ({ label, onIn, profileId, isWide = false }: UseAPasskeyProp
   );
 };
 
-UseAPasskey.displayName = 'UseAPasskey';
+UseAPasskey.displayName = "UseAPasskey";
 
 export { UseAPasskey };

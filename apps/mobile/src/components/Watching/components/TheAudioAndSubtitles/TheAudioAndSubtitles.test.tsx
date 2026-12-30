@@ -1,19 +1,19 @@
-import { render, userEvent } from '@testing-library/react-native';
-import { TheAudioAndSubtitles } from './TheAudioAndSubtitles';
-import type { ASetOfChoices } from '@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types';
+import { render, userEvent } from "@testing-library/react-native";
+import { TheAudioAndSubtitles } from "./TheAudioAndSubtitles";
+import type { ASetOfChoices } from "@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types";
 
 const subtitles: ASetOfChoices = {
-  heading: 'Subtitles',
-  chosen: 'off',
+  heading: "Subtitles",
+  chosen: "off",
   choices: [
-    { id: 'off', label: 'Off' },
-    { id: 'en', label: 'English' },
+    { id: "off", label: "Off" },
+    { id: "en", label: "English" },
   ],
   onChoose: jest.fn(),
 };
 
-describe('TheAudioAndSubtitles', () => {
-  it('offers to find subtitles under the ones there are', async () => {
+describe("TheAudioAndSubtitles", () => {
+  it("offers to find subtitles under the ones there are", async () => {
     const onFind = jest.fn();
     const drawn = await render(
       <TheAudioAndSubtitles
@@ -26,12 +26,12 @@ describe('TheAudioAndSubtitles', () => {
       />,
     );
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Find subtitles' }));
+    await userEvent.press(drawn.getByRole("button", { name: "Find subtitles" }));
 
     expect(onFind).toHaveBeenCalled();
   });
 
-  it('offers to find subtitles for something that has none', async () => {
+  it("offers to find subtitles for something that has none", async () => {
     const drawn = await render(
       <TheAudioAndSubtitles
         audio={null}
@@ -43,11 +43,11 @@ describe('TheAudioAndSubtitles', () => {
       />,
     );
 
-    expect(drawn.getByText('There are no subtitles for this.')).toBeTruthy();
-    expect(drawn.getByRole('button', { name: 'Find subtitles' })).toBeTruthy();
+    expect(drawn.getByText("There are no subtitles for this.")).toBeTruthy();
+    expect(drawn.getByRole("button", { name: "Find subtitles" })).toBeTruthy();
   });
 
-  it('offers no search to somebody who may not add to the library', async () => {
+  it("offers no search to somebody who may not add to the library", async () => {
     const drawn = await render(
       <TheAudioAndSubtitles
         audio={null}
@@ -57,7 +57,7 @@ describe('TheAudioAndSubtitles', () => {
       />,
     );
 
-    expect(drawn.getByText('English')).toBeTruthy();
-    expect(drawn.queryByRole('button', { name: 'Find subtitles' })).toBeNull();
+    expect(drawn.getByText("English")).toBeTruthy();
+    expect(drawn.queryByRole("button", { name: "Find subtitles" })).toBeNull();
   });
 });

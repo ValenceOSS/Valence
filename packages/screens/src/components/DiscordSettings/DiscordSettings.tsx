@@ -1,91 +1,91 @@
-import { ListGroup } from '@ValenceLabs/core/components/ListGroup/ListGroup';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import { useQuery } from '@tanstack/react-query';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
-import { DiscordPreview } from '@ValenceScreens/components/DiscordSettings/components/DiscordPreview/DiscordPreview';
-import { DiscordLogoPreview } from '@ValenceScreens/components/DiscordSettings/components/DiscordLogoPreview/DiscordLogoPreview';
-import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
-import { theDiscordLogo } from '@ValenceClient/discord/theDiscordLogo';
+import { ListGroup } from "@ValenceLabs/core/components/ListGroup/ListGroup";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import { useQuery } from "@tanstack/react-query";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { libraryLookOf } from "@ValenceScreens/components/AdminArea/libraryLookOf";
+import { DiscordPreview } from "@ValenceScreens/components/DiscordSettings/components/DiscordPreview/DiscordPreview";
+import { DiscordLogoPreview } from "@ValenceScreens/components/DiscordSettings/components/DiscordLogoPreview/DiscordLogoPreview";
+import { theBuildInfo } from "@ValenceClient/about/theBuildInfo";
+import { theDiscordLogo } from "@ValenceClient/discord/theDiscordLogo";
 import {
   DEFAULT_DISCORD_PRESENCE,
   DiscordPresenceSchema,
-} from '@ValenceContracts/schemas/DiscordPresence';
-import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { useProfileSetting } from '@ValenceScreens/profiles/useProfileSetting';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/DiscordPresence";
+import type { DiscordPresence } from "@ValenceContracts/schemas/DiscordPresence";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { useProfileSetting } from "@ValenceScreens/profiles/useProfileSetting";
+import { t } from "@ValenceI18n/t";
 
 const STATUS_CHOICES = [
-  { id: 'valence', label: t('common.valence') },
-  { id: 'title', label: t('common.title') },
+  { id: "valence", label: t("common.valence") },
+  { id: "title", label: t("common.title") },
 ] as const;
 
 const LOGO_CHOICES = [
-  { id: 'light', label: t('common.light'), logo: 'light', showsDevLogo: false },
-  { id: 'dark', label: t('common.dark'), logo: 'dark', showsDevLogo: false },
+  { id: "light", label: t("common.light"), logo: "light", showsDevLogo: false },
+  { id: "dark", label: t("common.dark"), logo: "dark", showsDevLogo: false },
   {
-    id: 'devLight',
-    label: t('screens.discordSettings.devLight'),
-    logo: 'light',
+    id: "devLight",
+    label: t("screens.discordSettings.devLight"),
+    logo: "light",
     showsDevLogo: true,
   },
   {
-    id: 'devDark',
-    label: t('screens.discordSettings.devDark'),
-    logo: 'dark',
+    id: "devDark",
+    label: t("screens.discordSettings.devDark"),
+    logo: "dark",
     showsDevLogo: true,
   },
 ] as const;
 
 const TIME_CHOICES = [
-  { id: 'remaining', label: t('common.timeLeft') },
-  { id: 'elapsed', label: t('screens.discordSettings.timeElapsed') },
+  { id: "remaining", label: t("common.timeLeft") },
+  { id: "elapsed", label: t("screens.discordSettings.timeElapsed") },
 ] as const;
 
 const HOW_IT_LOOKS = [
   {
-    key: 'showsArtwork',
-    title: t('common.artwork'),
-    description: t('screens.discordSettings.showsThePosterOrAlbumCover'),
+    key: "showsArtwork",
+    title: t("common.artwork"),
+    description: t("screens.discordSettings.showsThePosterOrAlbumCover"),
   },
   {
-    key: 'showsWhilePaused',
-    title: t('screens.discordSettings.whilePaused'),
-    description: t('screens.discordSettings.keepsShowingWhatYouRePlaying'),
+    key: "showsWhilePaused",
+    title: t("screens.discordSettings.whilePaused"),
+    description: t("screens.discordSettings.keepsShowingWhatYouRePlaying"),
   },
   {
-    key: 'showsBrowsing',
-    title: t('screens.discordSettings.whileBrowsing'),
-    description: t('screens.discordSettings.showsThatValenceIsOpenWhile'),
+    key: "showsBrowsing",
+    title: t("screens.discordSettings.whileBrowsing"),
+    description: t("screens.discordSettings.showsThatValenceIsOpenWhile"),
   },
   {
-    key: 'showsTmdbLink',
-    title: t('screens.discordSettings.tmdbButton'),
-    description: t('screens.discordSettings.addsAButtonThatOpensThe'),
+    key: "showsTmdbLink",
+    title: t("screens.discordSettings.tmdbButton"),
+    description: t("screens.discordSettings.addsAButtonThatOpensThe"),
   },
   {
-    key: 'showsPartySize',
-    title: t('screens.discordSettings.watchPartySize'),
-    description: t('screens.discordSettings.showsHowManyPeopleAreWatching'),
+    key: "showsPartySize",
+    title: t("screens.discordSettings.watchPartySize"),
+    description: t("screens.discordSettings.showsHowManyPeopleAreWatching"),
   },
 ] as const;
 
 const WHAT_IS_SHOWN = [
-  { key: 'sharesFilms', title: t('common.films'), kind: 'movies' },
-  { key: 'sharesShows', title: t('common.shows'), kind: 'shows' },
-  { key: 'sharesAnime', title: t('common.anime'), kind: 'anime' },
-  { key: 'sharesMusic', title: t('common.music'), kind: 'music' },
+  { key: "sharesFilms", title: t("common.films"), kind: "movies" },
+  { key: "sharesShows", title: t("common.shows"), kind: "shows" },
+  { key: "sharesAnime", title: t("common.anime"), kind: "anime" },
+  { key: "sharesMusic", title: t("common.music"), kind: "music" },
 ] as const satisfies readonly { key: string; title: string; kind: LibraryKind }[];
 
 /**
@@ -116,7 +116,7 @@ const DiscordSettings = () => {
   };
 
   const flip = (
-    key: Exclude<(typeof HOW_IT_LOOKS | typeof WHAT_IS_SHOWN)[number]['key'], 'sharesAnime'>,
+    key: Exclude<(typeof HOW_IT_LOOKS | typeof WHAT_IS_SHOWN)[number]["key"], "sharesAnime">,
   ) => {
     keep({
       discordPresence: DiscordPresenceSchema.parse({ ...presence, [key]: !presence[key] }),
@@ -127,14 +127,14 @@ const DiscordSettings = () => {
     <>
       {!isShown ? null : <DiscordPreview settings={presence} />}
 
-      <Card title={t('screens.adminArea.webhookFields.discord')} padding="none">
+      <Card title={t("screens.adminArea.webhookFields.discord")} padding="none">
         <List inset>
           <ListRow
-            title={t('screens.accountArea.profileSettings.showWhatIAmPlayingOn')}
-            description={t('screens.accountArea.profileSettings.theTitleAndTheSeriesAnd')}
+            title={t("screens.accountArea.profileSettings.showWhatIAmPlayingOn")}
+            description={t("screens.accountArea.profileSettings.theTitleAndTheSeriesAnd")}
           >
             <Switch
-              label={t('screens.accountArea.profileSettings.showWhatIAmPlayingOn')}
+              label={t("screens.accountArea.profileSettings.showWhatIAmPlayingOn")}
               hideLabel
               checked={isShown}
               disabled={profile === null}
@@ -147,12 +147,12 @@ const DiscordSettings = () => {
           {!isShown ? null : (
             <>
               <ListRow
-                title={t('common.status')}
-                description={t('screens.discordSettings.showsValenceOrTheTitleOfWhatYoureWatching')}
+                title={t("common.status")}
+                description={t("screens.discordSettings.showsValenceOrTheTitleOfWhatYoureWatching")}
               >
                 <ToggleGroup
                   size="sm"
-                  label={t('common.status')}
+                  label={t("common.status")}
                   value={presence.statusShows}
                   onValueChange={(chosen) => {
                     change({
@@ -169,12 +169,12 @@ const DiscordSettings = () => {
               </ListRow>
 
               <ListGroup
-                title={t('screens.adminArea.artworkPicker.logo')}
-                description={t('screens.discordSettings.theValenceLogoShownOnYour')}
+                title={t("screens.adminArea.artworkPicker.logo")}
+                description={t("screens.discordSettings.theValenceLogoShownOnYour")}
               >
                 <RadioGroup
                   look="tiles"
-                  label={t('screens.adminArea.artworkPicker.logo')}
+                  label={t("screens.adminArea.artworkPicker.logo")}
                   hideLabel
                   value={
                     logosOffered.find(
@@ -207,12 +207,12 @@ const DiscordSettings = () => {
               </ListGroup>
 
               <ListRow
-                title={t('common.time')}
-                description={t('screens.discordSettings.countsDownTheTimeLeftOr')}
+                title={t("common.time")}
+                description={t("screens.discordSettings.countsDownTheTimeLeftOr")}
               >
                 <ToggleGroup
                   size="sm"
-                  label={t('common.time')}
+                  label={t("common.time")}
                   value={presence.time}
                   onValueChange={(chosen) => {
                     change({ time: DiscordPresenceSchema.shape.time.parse(chosen) });
@@ -245,11 +245,11 @@ const DiscordSettings = () => {
 
       {!isShown ? null : (
         <Card
-          title={t('common.whatToShow')}
+          title={t("common.whatToShow")}
           actions={
             <PanelCardInfo
-              label={t('common.aboutName', { name: t('common.whatToShow') })}
-              detail={t('screens.discordSettings.choosesWhatCanAppearInYour')}
+              label={t("common.aboutName", { name: t("common.whatToShow") })}
+              detail={t("screens.discordSettings.choosesWhatCanAppearInYour")}
             />
           }
           padding="none"
@@ -269,9 +269,9 @@ const DiscordSettings = () => {
                   <Switch
                     label={title}
                     hideLabel
-                    checked={key === 'sharesAnime' ? isSharingAnime : presence[key]}
+                    checked={key === "sharesAnime" ? isSharingAnime : presence[key]}
                     onCheckedChange={() => {
-                      if (key === 'sharesAnime') {
+                      if (key === "sharesAnime") {
                         change({ sharesAnime: !isSharingAnime });
                       } else {
                         flip(key);
@@ -315,6 +315,6 @@ const DiscordSettings = () => {
   );
 };
 
-DiscordSettings.displayName = 'DiscordSettings';
+DiscordSettings.displayName = "DiscordSettings";
 
 export { DiscordSettings };

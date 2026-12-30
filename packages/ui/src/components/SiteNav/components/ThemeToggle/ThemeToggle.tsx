@@ -1,13 +1,13 @@
-import { useEffect } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Moon as MoonIcon, Sun as SunIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { t } from '@ValenceI18n/t';
-import { keepSiteTheme } from './keepSiteTheme';
-import { readSiteTheme } from './readSiteTheme';
-import { useSiteTheme } from './useSiteTheme';
-import type { ThemeToggleProps } from './ThemeToggle.types';
+import { useEffect } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Moon as MoonIcon, Sun as SunIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { t } from "@ValenceI18n/t";
+import { keepSiteTheme } from "./keepSiteTheme";
+import { readSiteTheme } from "./readSiteTheme";
+import { useSiteTheme } from "./useSiteTheme";
+import type { ThemeToggleProps } from "./ThemeToggle.types";
 
 /**
  * Switches the whole site between light and dark from the bar: a sun while it is dark, to go light,
@@ -20,10 +20,10 @@ import type { ThemeToggleProps } from './ThemeToggle.types';
 const ThemeToggle = ({ className }: ThemeToggleProps) => {
   const theme = useSiteTheme();
   const isStill = useReducedMotionConfig() === true;
-  const next = theme === 'dark' ? 'light' : 'dark';
+  const next = theme === "dark" ? "light" : "dark";
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', readSiteTheme());
+    document.documentElement.setAttribute("data-theme", readSiteTheme());
   }, []);
 
   return (
@@ -31,11 +31,11 @@ const ThemeToggle = ({ className }: ThemeToggleProps) => {
       variant="ghost"
       size="lg"
       isIconOnly
-      label={t(next === 'light' ? 'ui.siteNav.switchToLightMode' : 'ui.siteNav.switchToDarkMode')}
+      label={t(next === "light" ? "ui.siteNav.switchToLightMode" : "ui.siteNav.switchToDarkMode")}
       {...(className === undefined ? {} : { className })}
       onClick={() => {
         keepSiteTheme(next);
-        document.documentElement.setAttribute('data-theme', next);
+        document.documentElement.setAttribute("data-theme", next);
       }}
     >
       <AnimatePresence mode="popLayout" initial={false}>
@@ -45,15 +45,15 @@ const ThemeToggle = ({ className }: ThemeToggleProps) => {
           initial={isStill ? false : { rotate: -90, scale: 0.4, opacity: 0 }}
           animate={{ rotate: 0, scale: 1, opacity: 1 }}
           exit={isStill ? { opacity: 0 } : { rotate: 90, scale: 0.4, opacity: 0 }}
-          transition={{ type: 'spring', stiffness: 420, damping: 22 }}
+          transition={{ type: "spring", stiffness: 420, damping: 22 }}
         >
-          <Icon of={theme === 'dark' ? SunIcon : MoonIcon} size={16} />
+          <Icon of={theme === "dark" ? SunIcon : MoonIcon} size={16} />
         </motion.span>
       </AnimatePresence>
     </Button>
   );
 };
 
-ThemeToggle.displayName = 'ThemeToggle';
+ThemeToggle.displayName = "ThemeToggle";
 
 export { ThemeToggle };

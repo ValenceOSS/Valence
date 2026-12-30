@@ -1,9 +1,9 @@
-import { AUDIO_QUALITY_KBPS } from '@ValenceContracts/schemas/Music';
-import { isAlreadyAsSmall } from '@ValenceCore/functions/isAlreadyAsSmall';
-import type { AudioQuality } from '@ValenceContracts/schemas/Music';
-import type { TrackFile } from './MusicService';
+import { AUDIO_QUALITY_KBPS } from "@ValenceContracts/schemas/Music";
+import { isAlreadyAsSmall } from "@ValenceCore/functions/isAlreadyAsSmall";
+import type { AudioQuality } from "@ValenceContracts/schemas/Music";
+import type { TrackFile } from "./MusicService";
 
-type Rendition = { kind: 'original' } | { kind: 'encoded'; kbps: 96 | 160 | 320 };
+type Rendition = { kind: "original" } | { kind: "encoded"; kbps: 96 | 160 | 320 };
 
 /**
  * Decides what to send for a track at a quality somebody chose.
@@ -17,12 +17,12 @@ type Rendition = { kind: 'original' } | { kind: 'encoded'; kbps: 96 | 160 | 320 
  * @returns Whether to send the file or an encode of it, and at what bitrate.
  */
 const renditionFor = (file: TrackFile, quality: AudioQuality): Rendition => {
-  if (quality === 'lossless') {
-    return { kind: 'original' };
+  if (quality === "lossless") {
+    return { kind: "original" };
   }
 
   const kbps = AUDIO_QUALITY_KBPS[quality];
-  return isAlreadyAsSmall(file, kbps) ? { kind: 'original' } : { kind: 'encoded', kbps };
+  return isAlreadyAsSmall(file, kbps) ? { kind: "original" } : { kind: "encoded", kbps };
 };
 
 export type { Rendition };

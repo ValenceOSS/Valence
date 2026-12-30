@@ -1,20 +1,20 @@
-import { StyleSheet, View } from 'react-native';
-import { chapterPlaying } from '@ValenceClient/books/chapterPlaying';
-import { describeLength } from '@ValenceClient/books/describeLength';
-import { Slider } from '@ValenceMobile/components/Slider/Slider';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { asAClock } from '@ValenceMobile/components/Watching/asAClock';
-import { useTheBook } from '@ValenceMobile/hooks/useTheBook';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ThePlaceInTheChapterProps } from './ThePlaceInTheChapter.types';
-import { t } from '@ValenceI18n/t';
+import { StyleSheet, View } from "react-native";
+import { chapterPlaying } from "@ValenceClient/books/chapterPlaying";
+import { describeLength } from "@ValenceClient/books/describeLength";
+import { Slider } from "@ValenceMobile/components/Slider/Slider";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { asAClock } from "@ValenceMobile/components/Watching/asAClock";
+import { useTheBook } from "@ValenceMobile/hooks/useTheBook";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ThePlaceInTheChapterProps } from "./ThePlaceInTheChapter.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
-  lasts: { alignItems: 'flex-end' },
-  left: { flex: 2, alignItems: 'center' },
+  lasts: { alignItems: "flex-end" },
+  left: { flex: 2, alignItems: "center" },
   time: { flex: 1 },
-  times: { alignItems: 'center', flexDirection: 'row' },
+  times: { alignItems: "center", flexDirection: "row" },
 });
 
 /**
@@ -36,7 +36,7 @@ const ThePlaceInTheChapter = ({ title }: ThePlaceInTheChapterProps) => {
   return (
     <View>
       <Slider
-        label={t('common.moveThroughTitle', { title })}
+        label={t("common.moveThroughTitle", { title })}
         value={position}
         furthest={lasts}
         colour={colours.text}
@@ -54,7 +54,7 @@ const ThePlaceInTheChapter = ({ title }: ThePlaceInTheChapterProps) => {
         </View>
         <View style={styles.left}>
           <Words size="small" tone="muted">
-            {t('common.durationLeft', { timeLeft: describeLength(left) })}
+            {t("common.durationLeft", { timeLeft: describeLength(left) })}
           </Words>
         </View>
         <View style={[styles.time, styles.lasts]}>
@@ -67,6 +67,6 @@ const ThePlaceInTheChapter = ({ title }: ThePlaceInTheChapterProps) => {
   );
 };
 
-ThePlaceInTheChapter.displayName = 'ThePlaceInTheChapter';
+ThePlaceInTheChapter.displayName = "ThePlaceInTheChapter";
 
 export { ThePlaceInTheChapter };

@@ -1,20 +1,20 @@
-import { bytesPerHour } from '@ValenceCore/functions/bytesPerHour';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { isAlreadyAsSmall } from '@ValenceCore/functions/isAlreadyAsSmall';
+import { bytesPerHour } from "@ValenceCore/functions/bytesPerHour";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { isAlreadyAsSmall } from "@ValenceCore/functions/isAlreadyAsSmall";
 import {
   AUDIO_QUALITY_DETAILS,
   AUDIO_QUALITY_KBPS,
   AUDIO_QUALITY_LABELS,
-} from '@ValenceContracts/schemas/Music';
-import type { AudioQuality, MusicTrack } from '@ValenceContracts/schemas/Music';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/Music";
+import type { AudioQuality, MusicTrack } from "@ValenceContracts/schemas/Music";
+import { t } from "@ValenceI18n/t";
 
 type QualityChoice = {
   label: string;
   detail: string;
 };
 
-type PlayingFile = Pick<MusicTrack, 'codec' | 'isLossless' | 'bitrateKbps'>;
+type PlayingFile = Pick<MusicTrack, "codec" | "isLossless" | "bitrateKbps">;
 
 /**
  * Says what a quality sends, then roughly what an hour of it uses.
@@ -24,7 +24,7 @@ type PlayingFile = Pick<MusicTrack, 'codec' | 'isLossless' | 'bitrateKbps'>;
  * @returns The line.
  */
 const withAnHourOf = (what: string, kbps: number): string =>
-  t('client.music.describeAudioQuality.whatAboutSizeAnHour', {
+  t("client.music.describeAudioQuality.whatAboutSizeAnHour", {
     what,
     size: formatBytes(bytesPerHour(kbps)),
   });
@@ -43,7 +43,7 @@ const withAnHourOf = (what: string, kbps: number): string =>
  * @returns Its name and the line beneath it.
  */
 const describeAudioQuality = (quality: AudioQuality, file: PlayingFile | null): QualityChoice => {
-  if (quality === 'lossless') {
+  if (quality === "lossless") {
     if (file === null) {
       return { label: AUDIO_QUALITY_LABELS.lossless, detail: AUDIO_QUALITY_DETAILS.lossless };
     }
@@ -51,13 +51,13 @@ const describeAudioQuality = (quality: AudioQuality, file: PlayingFile | null): 
     const what =
       file.bitrateKbps === null
         ? file.codec.toUpperCase()
-        : t('client.music.describeAudioQuality.codecKbps', {
+        : t("client.music.describeAudioQuality.codecKbps", {
             codec: file.codec.toUpperCase(),
             kbps: file.bitrateKbps.toString(),
           });
 
     return {
-      label: file.isLossless ? AUDIO_QUALITY_LABELS.lossless : t('common.original'),
+      label: file.isLossless ? AUDIO_QUALITY_LABELS.lossless : t("common.original"),
       detail: file.bitrateKbps === null ? what : withAnHourOf(what, file.bitrateKbps),
     };
   }
@@ -67,7 +67,7 @@ const describeAudioQuality = (quality: AudioQuality, file: PlayingFile | null): 
   if (file !== null && isAlreadyAsSmall(file, kbps) && file.bitrateKbps !== null) {
     return {
       label: AUDIO_QUALITY_LABELS[quality],
-      detail: t('client.music.describeAudioQuality.playsTheOriginalAboutSizeAnHour', {
+      detail: t("client.music.describeAudioQuality.playsTheOriginalAboutSizeAnHour", {
         size: formatBytes(bytesPerHour(file.bitrateKbps)),
       }),
     };

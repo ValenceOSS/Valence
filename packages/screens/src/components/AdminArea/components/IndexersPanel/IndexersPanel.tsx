@@ -1,11 +1,11 @@
-import { StateWithReason } from '@ValenceScreens/components/AdminArea/components/StateWithReason/StateWithReason';
-import { groupedMenuColumn } from '@ValenceScreens/components/GroupedMenu/groupedMenuColumn';
-import { INDEXER_PRIVACY_LOOKS } from '@ValenceScreens/admin/INDEXER_PRIVACY_LOOKS';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { useCallback, useMemo, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { StateWithReason } from "@ValenceScreens/components/AdminArea/components/StateWithReason/StateWithReason";
+import { groupedMenuColumn } from "@ValenceScreens/components/GroupedMenu/groupedMenuColumn";
+import { INDEXER_PRIVACY_LOOKS } from "@ValenceScreens/admin/INDEXER_PRIVACY_LOOKS";
+import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
+import { useCallback, useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bin as BinFilledIcon,
   Download as DownloadFilledIcon,
@@ -15,38 +15,38 @@ import {
   SearchList as SearchListFilledIcon,
   ToggleOff as ToggleOffIcon,
   ToggleOn as ToggleOnIcon,
-} from '@keyline-icons/react/fill';
-import { ReleaseSearchDialog } from '@ValenceScreens/components/AdminArea/components/ReleaseSearchDialog/ReleaseSearchDialog';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { isEveryLibraryHandedOff } from '@ValenceClient/requests/isEveryLibraryHandedOff';
-import { changeIndexer, removeIndexer } from '@ValenceClient/requests/fetchIndexers';
-import { importArrIndexers } from '@ValenceClient/requests/fetchArrApps';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { IndexerDialog } from '@ValenceScreens/components/AdminArea/components/IndexerDialog/IndexerDialog';
-import { IndexerCatalogueDialog } from '@ValenceScreens/components/AdminArea/components/IndexerCatalogueDialog/IndexerCatalogueDialog';
-import type { IndexerStart } from '@ValenceScreens/components/AdminArea/IndexerStart';
-import { describeIndexerSearches } from './describeIndexerSearches';
-import { describeIndexerState } from './describeIndexerState';
-import { describeTestRound } from './describeTestRound';
-import { testAndSayWhy } from './testAndSayWhy';
-import { whichToTest } from './whichToTest';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import type { Indexer } from '@ValenceContracts/schemas/Indexer';
-import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { ReleaseSearchDialog } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchDialog/ReleaseSearchDialog";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { isEveryLibraryHandedOff } from "@ValenceClient/requests/isEveryLibraryHandedOff";
+import { changeIndexer, removeIndexer } from "@ValenceClient/requests/fetchIndexers";
+import { importArrIndexers } from "@ValenceClient/requests/fetchArrApps";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { IndexerDialog } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/IndexerDialog";
+import { IndexerCatalogueDialog } from "@ValenceScreens/components/AdminArea/components/IndexerCatalogueDialog/IndexerCatalogueDialog";
+import type { IndexerStart } from "@ValenceScreens/components/AdminArea/IndexerStart";
+import { describeIndexerSearches } from "./describeIndexerSearches";
+import { describeIndexerState } from "./describeIndexerState";
+import { describeTestRound } from "./describeTestRound";
+import { testAndSayWhy } from "./testAndSayWhy";
+import { whichToTest } from "./whichToTest";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { Indexer } from "@ValenceContracts/schemas/Indexer";
+import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";
+import { t } from "@ValenceI18n/t";
 
 const KIND_LABELS: Readonly<Record<string, string>> = {
-  torznab: t('common.torznab'),
-  newznab: t('common.newznab'),
-  cardigann: t('common.site'),
+  torznab: t("common.torznab"),
+  newznab: t("common.newznab"),
+  cardigann: t("common.site"),
 };
 
 const TESTED_AT_ONCE = 4;
@@ -74,7 +74,7 @@ const IndexersPanel = () => {
   const [searchingOn, setSearchingOn] = useState<Indexer | null>(null);
   const [isChoosing, setIsChoosing] = useState(false);
 
-  useAdminCommand('addIndexer', () => {
+  useAdminCommand("addIndexer", () => {
     setIsChoosing(true);
   });
   const [start, setStart] = useState<IndexerStart | null>(null);
@@ -94,7 +94,7 @@ const IndexersPanel = () => {
   );
 
   const toTest = whichToTest(asked.data ?? []);
-  const prowlarrs = (apps.data ?? []).filter((app) => app.kind === 'prowlarr');
+  const prowlarrs = (apps.data ?? []).filter((app) => app.kind === "prowlarr");
   const appNames = useMemo(
     () => new Map((apps.data ?? []).map((app) => [app.id, app.name])),
     [apps.data],
@@ -114,19 +114,19 @@ const IndexersPanel = () => {
               sent.refusal === null
                 ? []
                 : [
-                    t('screens.adminArea.downloadsPanel.nameProblem', {
+                    t("screens.adminArea.downloadsPanel.nameProblem", {
                       name: prowlarr.name,
                       problem: sent.refusal.message,
                     }),
                   ],
             )
-            .join(' ') || null;
+            .join(" ") || null;
         const done = outcomes
           .flatMap(({ prowlarr, sent }) =>
             sent.value === null
               ? []
               : [
-                  t('screens.adminArea.indexersPanel.fromNameAddedUpdatedRemoved', {
+                  t("screens.adminArea.indexersPanel.fromNameAddedUpdatedRemoved", {
                     name: prowlarr.name,
                     added: sent.value.added.toString(),
                     updated: sent.value.updated.toString(),
@@ -134,7 +134,7 @@ const IndexersPanel = () => {
                   }),
                 ],
           )
-          .join(' ');
+          .join(" ");
 
         tellOutcome(done, failure);
         setProblem(failure);
@@ -145,7 +145,7 @@ const IndexersPanel = () => {
       });
   };
 
-  useAdminCommand('importFromProwlarr', () => {
+  useAdminCommand("importFromProwlarr", () => {
     void importFromProwlarr();
   });
 
@@ -177,7 +177,7 @@ const IndexersPanel = () => {
       });
   };
 
-  useAdminCommand('testAllIndexers', () => {
+  useAdminCommand("testAllIndexers", () => {
     void testAll();
   });
 
@@ -188,7 +188,7 @@ const IndexersPanel = () => {
 
       void testAndSayWhy(indexer)
         .then((failure) => {
-          tellOutcome(t('common.nameAnswered', { name: indexer.name }), failure);
+          tellOutcome(t("common.nameAnswered", { name: indexer.name }), failure);
           setProblem(failure);
         })
         .then(reread)
@@ -204,8 +204,8 @@ const IndexersPanel = () => {
         .then(({ refusal }) => {
           tellOutcome(
             indexer.isEnabled
-              ? t('common.turnedOffName', { name: indexer.name })
-              : t('common.turnedOnName', { name: indexer.name }),
+              ? t("common.turnedOffName", { name: indexer.name })
+              : t("common.turnedOnName", { name: indexer.name }),
             failureOfRefusal(refusal),
           );
           setProblem(refusal?.message ?? null);
@@ -215,8 +215,8 @@ const IndexersPanel = () => {
 
     return [
       {
-        id: 'name',
-        header: t('screens.adminArea.indexersPanel.indexer'),
+        id: "name",
+        header: t("screens.adminArea.indexersPanel.indexer"),
         accessorFn: (indexer) => indexer.name,
         cell: ({ row }) => (
           <span className="flex min-w-0 flex-col gap-0.5">
@@ -225,8 +225,8 @@ const IndexersPanel = () => {
 
               {row.original.sourceAppId === null ? null : (
                 <Badge size="sm" tone="outline">
-                  {t('common.fromName', {
-                    name: appNames.get(row.original.sourceAppId) ?? t('common.prowlarr'),
+                  {t("common.fromName", {
+                    name: appNames.get(row.original.sourceAppId) ?? t("common.prowlarr"),
                   })}
                 </Badge>
               )}
@@ -237,9 +237,9 @@ const IndexersPanel = () => {
         ),
       },
       {
-        id: 'privacy',
+        id: "privacy",
         meta: { hidesOnPhones: true },
-        header: t('screens.adminArea.indexerCatalogueDialog.privacy'),
+        header: t("screens.adminArea.indexerCatalogueDialog.privacy"),
         accessorFn: (indexer) => indexer.privacy ?? indexer.kind,
         cell: ({ row }) => {
           const look =
@@ -253,15 +253,15 @@ const IndexersPanel = () => {
         },
       },
       {
-        id: 'priority',
-        header: t('common.priority'),
+        id: "priority",
+        header: t("common.priority"),
         meta: {
           hidesOnPhones: true,
           info: (
             <PanelCardInfo
-              label={t('screens.adminArea.indexersPanel.aboutPriority')}
+              label={t("screens.adminArea.indexersPanel.aboutPriority")}
               align="start"
-              detail={t('screens.adminArea.indexersPanel.priorityAbout')}
+              detail={t("screens.adminArea.indexersPanel.priorityAbout")}
             />
           ),
         },
@@ -269,24 +269,24 @@ const IndexersPanel = () => {
         cell: ({ row }) => <span className="text-sm text-text">{row.original.priority}</span>,
       },
       {
-        id: 'searches',
+        id: "searches",
         meta: { hidesOnPhones: true },
-        header: t('screens.adminArea.indexersPanel.canSearch'),
+        header: t("screens.adminArea.indexersPanel.canSearch"),
         accessorFn: describeIndexerSearches,
         cell: ({ row }) => (
           <span className="text-xs text-muted">{describeIndexerSearches(row.original)}</span>
         ),
       },
       {
-        id: 'state',
-        header: t('common.status'),
+        id: "state",
+        header: t("common.status"),
         accessorFn: (indexer) => describeIndexerState(indexer).label,
         cell: ({ row }) => {
           const state = describeIndexerState(row.original);
 
           return testing.has(row.original.id) ? (
             <Badge size="sm" tone="working">
-              {t('screens.adminArea.indexersPanel.testing')}
+              {t("screens.adminArea.indexersPanel.testing")}
             </Badge>
           ) : (
             <StateWithReason state={state} />
@@ -299,16 +299,16 @@ const IndexersPanel = () => {
           {
             items: [
               {
-                id: 'edit',
-                label: t('common.change'),
+                id: "edit",
+                label: t("common.change"),
                 icon: PenFilledIcon,
                 onChoose: () => {
                   setEditing(item);
                 },
               },
               {
-                id: 'test',
-                label: t('common.test'),
+                id: "test",
+                label: t("common.test"),
                 icon: PlugFilledIcon,
                 isDisabled: testing.size > 0 || isTestingAll,
                 onChoose: () => {
@@ -316,9 +316,9 @@ const IndexersPanel = () => {
                 },
               },
               {
-                id: 'testSearch',
-                label: t('screens.adminArea.indexersPanel.testSearch'),
-                detail: t('screens.adminArea.indexersPanel.searchesItAloneSoYouSee'),
+                id: "testSearch",
+                label: t("screens.adminArea.indexersPanel.testSearch"),
+                detail: t("screens.adminArea.indexersPanel.searchesItAloneSoYouSee"),
                 icon: SearchListFilledIcon,
                 isDisabled: !item.isEnabled,
                 onChoose: () => {
@@ -326,8 +326,8 @@ const IndexersPanel = () => {
                 },
               },
               {
-                id: 'switch',
-                label: item.isEnabled ? t('common.switchOff') : t('common.switchOn'),
+                id: "switch",
+                label: item.isEnabled ? t("common.switchOff") : t("common.switchOn"),
                 icon: item.isEnabled ? ToggleOffIcon : ToggleOnIcon,
                 onChoose: () => {
                   switchOnOrOff(item);
@@ -338,8 +338,8 @@ const IndexersPanel = () => {
           {
             items: [
               {
-                id: 'remove',
-                label: t('common.forget'),
+                id: "remove",
+                label: t("common.forget"),
                 icon: BinFilledIcon,
                 isDestructive: true,
                 onChoose: () => {
@@ -353,14 +353,14 @@ const IndexersPanel = () => {
     ];
   }, [appNames, isTestingAll, reread, testing]);
 
-  const testedSoFar = t('screens.adminArea.indexersPanel.testedTestedOfAll', {
+  const testedSoFar = t("screens.adminArea.indexersPanel.testedTestedOfAll", {
     tested: round.tested.toString(),
     all: round.of.toString(),
   });
 
   return (
     <Card
-      title={t('common.indexers')}
+      title={t("common.indexers")}
       padding="none"
       actions={
         <>
@@ -370,7 +370,7 @@ const IndexersPanel = () => {
             isDisabled={toTest.length === 0 || testing.size > 0}
             onClick={testAll}
           >
-            {isTestingAll ? testedSoFar : t('screens.adminArea.indexersPanel.testAll')}
+            {isTestingAll ? testedSoFar : t("screens.adminArea.indexersPanel.testAll")}
           </PanelCardAction>
 
           <span aria-live="polite" className="sr-only">
@@ -383,7 +383,7 @@ const IndexersPanel = () => {
               isLoading={isImporting}
               onClick={importFromProwlarr}
             >
-              {t('screens.adminArea.indexersPanel.importFromProwlarr')}
+              {t("screens.adminArea.indexersPanel.importFromProwlarr")}
             </PanelCardAction>
           )}
 
@@ -393,7 +393,7 @@ const IndexersPanel = () => {
               setIsChoosing(true);
             }}
           >
-            {t('common.addAnIndexer')}
+            {t("common.addAnIndexer")}
           </PanelCardAction>
         </>
       }
@@ -402,9 +402,9 @@ const IndexersPanel = () => {
         title={
           searchingOn === null
             ? null
-            : t('screens.adminArea.indexersPanel.testSearchOnName', { name: searchingOn.name })
+            : t("screens.adminArea.indexersPanel.testSearchOnName", { name: searchingOn.name })
         }
-        detail={t('screens.adminArea.indexersPanel.searchesItAloneSoYouSee')}
+        detail={t("screens.adminArea.indexersPanel.searchesItAloneSoYouSee")}
         indexerIds={searchingOn === null ? [] : [searchingOn.id]}
         onClose={() => {
           setSearchingOn(null);
@@ -446,11 +446,11 @@ const IndexersPanel = () => {
       <AlertDialog
         title={
           removing === null
-            ? t('screens.adminArea.indexersPanel.removeThisIndexer')
-            : t('common.removeName', { name: removing.name })
+            ? t("screens.adminArea.indexersPanel.removeThisIndexer")
+            : t("common.removeName", { name: removing.name })
         }
-        detail={t('screens.adminArea.indexersPanel.itWillNotBeSearchedAgain')}
-        confirmLabel={t('common.forget')}
+        detail={t("screens.adminArea.indexersPanel.itWillNotBeSearchedAgain")}
+        confirmLabel={t("common.forget")}
         destructive
         open={removing !== null}
         onOpenChange={(open) => {
@@ -467,7 +467,7 @@ const IndexersPanel = () => {
             void removeIndexer(gone.id)
               .then((refusal) => {
                 tellOutcome(
-                  t('common.removedName', { name: gone.name }),
+                  t("common.removedName", { name: gone.name }),
                   failureOfRefusal(refusal),
                 );
                 setProblem(refusal?.message ?? null);
@@ -483,17 +483,17 @@ const IndexersPanel = () => {
         </p>
       )}
 
-      {isEveryLibraryHandedOff(libraries.data ?? [], ['movies', 'shows', 'anime', 'music']) ? (
+      {isEveryLibraryHandedOff(libraries.data ?? [], ["movies", "shows", "anime", "music"]) ? (
         <p className="px-4 pt-3 text-sm text-muted">
-          {t('screens.adminArea.indexersPanel.everyLibraryHandsOff')}
+          {t("screens.adminArea.indexersPanel.everyLibraryHandsOff")}
         </p>
       ) : null}
 
       {asked.isError ? (
         <ErrorState
-          tryAgainLabel={t('common.tryAgain')}
+          tryAgainLabel={t("common.tryAgain")}
           size="compact"
-          title={t('screens.adminArea.indexersPanel.theIndexersCouldNotBeRead')}
+          title={t("screens.adminArea.indexersPanel.theIndexersCouldNotBeRead")}
           tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -502,27 +502,27 @@ const IndexersPanel = () => {
       ) : asked.isPending ? (
         <Spinner
           center="area"
-          label={t('screens.adminArea.indexersPanel.readingTheIndexers')}
+          label={t("screens.adminArea.indexersPanel.readingTheIndexers")}
           size="sm"
         />
       ) : (
         <DataTable
           height="fill"
-          label={t('common.indexers')}
+          label={t("common.indexers")}
           columns={
             new Set(asked.data.map((indexer) => indexer.priority)).size > 1
               ? columns
-              : columns.filter((column) => column.id !== 'priority')
+              : columns.filter((column) => column.id !== "priority")
           }
           rows={asked.data}
           getRowId={(indexer) => indexer.id}
-          empty={t('screens.adminArea.indexersPanel.noIndexersYetAddASite')}
+          empty={t("screens.adminArea.indexersPanel.noIndexersYetAddASite")}
         />
       )}
     </Card>
   );
 };
 
-IndexersPanel.displayName = 'IndexersPanel';
+IndexersPanel.displayName = "IndexersPanel";
 
 export { IndexersPanel };

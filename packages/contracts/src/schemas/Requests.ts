@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
-import { IndexerHealthSchema } from './Indexer';
-import { ProblemCodeFieldSchema } from './ProblemCode';
-import { BookFormatSchema, MEDIA_REQUEST_KINDS, MediaRequestKindSchema } from './MediaRequest';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { IndexerHealthSchema } from "./Indexer";
+import { ProblemCodeFieldSchema } from "./ProblemCode";
+import { BookFormatSchema, MEDIA_REQUEST_KINDS, MediaRequestKindSchema } from "./MediaRequest";
 
 const RequestsVpnSchema = z.object({
   isConfigured: z.boolean(),
@@ -26,7 +26,7 @@ const RequestsSolverSchema = z.object({
     .string()
     .nullable()
     .optional()
-    .describe('The site the last failure was on, or left out by a service too old to say.'),
+    .describe("The site the last failure was on, or left out by a service too old to say."),
   problem: MessageSchema.nullable(),
   startProblem: MessageSchema.nullable(),
 });
@@ -60,7 +60,7 @@ const RequestsMemorySchema = z.object({
     .nullable()
     .default(null)
     .describe(
-      'Percent of one core the requests service, its browser included, has used lately, or nothing before it has measured twice.',
+      "Percent of one core the requests service, its browser included, has used lately, or nothing before it has measured twice.",
     ),
 });
 
@@ -68,7 +68,7 @@ const RequestsAvailabilitySchema = z.object({
   isEnabled: z.boolean(),
   kinds: z
     .array(MediaRequestKindSchema)
-    .default(() => MEDIA_REQUEST_KINDS.filter((kind) => kind !== 'song')),
+    .default(() => MEDIA_REQUEST_KINDS.filter((kind) => kind !== "song")),
   bookFormats: z.array(BookFormatSchema).optional(),
   songs: z.boolean().optional(),
 });

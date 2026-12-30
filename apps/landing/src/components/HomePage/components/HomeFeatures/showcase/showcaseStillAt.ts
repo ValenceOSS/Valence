@@ -1,5 +1,5 @@
-import { SHOWCASE_FILMS } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_FILMS';
-import { showcaseGuideOf } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/showcaseGuideOf';
+import { SHOWCASE_FILMS } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_FILMS";
+import { showcaseGuideOf } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/showcaseGuideOf";
 
 /**
  * A still of what the landing's first channel is showing at a moment, from the film's own backdrop.

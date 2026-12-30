@@ -1,9 +1,9 @@
-import { ShowDetailSchema } from '@ValenceContracts/schemas/Show';
-import { mediaSummaryOfJellyfinItem } from '@ValenceClient/jellyfin/mediaSummaryOfJellyfinItem';
-import { showSummaryOfJellyfinSeries } from '@ValenceClient/jellyfin/showSummaryOfJellyfinSeries';
-import type { ShowDetail } from '@ValenceContracts/schemas/Show';
-import type { JellyfinContext } from '@ValenceClient/jellyfin/JellyfinContext';
-import type { JellyfinItem } from '@ValenceClient/jellyfin/JellyfinSchemas';
+import { ShowDetailSchema } from "@ValenceContracts/schemas/Show";
+import { mediaSummaryOfJellyfinItem } from "@ValenceClient/jellyfin/mediaSummaryOfJellyfinItem";
+import { showSummaryOfJellyfinSeries } from "@ValenceClient/jellyfin/showSummaryOfJellyfinSeries";
+import type { ShowDetail } from "@ValenceContracts/schemas/Show";
+import type { JellyfinContext } from "@ValenceClient/jellyfin/JellyfinContext";
+import type { JellyfinItem } from "@ValenceClient/jellyfin/JellyfinSchemas";
 
 /**
  * A series and its episodes on a Jellyfin server, described as Valence describes a programme: its
@@ -19,7 +19,7 @@ const showDetailOfJellyfin = (
   series: JellyfinItem,
   episodes: readonly JellyfinItem[],
   libraryId: string,
-  context: Pick<JellyfinContext, 'address' | 'book'>,
+  context: Pick<JellyfinContext, "address" | "book">,
 ): ShowDetail => {
   const seasons = new Map<number | null, JellyfinItem[]>();
 

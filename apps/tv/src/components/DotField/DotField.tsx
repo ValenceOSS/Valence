@@ -1,9 +1,9 @@
-import { StyleSheet, View } from 'react-native';
-import type { DotFieldProps } from './DotField.types';
+import { StyleSheet, View } from "react-native";
+import type { DotFieldProps } from "./DotField.types";
 
 const PITCH = 6;
 
-const DOTS = 'radial-gradient(circle, rgba(255, 255, 255, 0.22) 0.8px, transparent 1.3px)';
+const DOTS = "radial-gradient(circle, rgba(255, 255, 255, 0.22) 0.8px, transparent 1.3px)";
 
 /**
  * A field of fine dots across the top of the screen, fading out as it goes down, as the phone and
@@ -34,14 +34,14 @@ const DotField = ({ high, fadesOver }: DotFieldProps) => {
   );
 };
 
-DotField.displayName = 'DotField';
+DotField.displayName = "DotField";
 
 const styles = StyleSheet.create({
-  holder: { position: 'absolute', top: 0, left: 0, right: 0 },
+  holder: { position: "absolute", top: 0, left: 0, right: 0 },
   dots: {
     experimental_backgroundImage: DOTS,
-    experimental_backgroundRepeat: 'repeat',
-    experimental_backgroundSize: '6px 6px',
+    experimental_backgroundRepeat: "repeat",
+    experimental_backgroundSize: "6px 6px",
   },
 });
 

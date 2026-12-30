@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { mapWithLimit } from './mapWithLimit';
+import { describe, expect, it } from "vitest";
+import { mapWithLimit } from "./mapWithLimit";
 
 /**
  * A promise somebody else decides when to finish.
@@ -16,14 +16,14 @@ const held = () => {
   return { promise, release: () => release() };
 };
 
-describe('mapWithLimit', () => {
-  it('answers for every item', async () => {
+describe("mapWithLimit", () => {
+  it("answers for every item", async () => {
     const doubled = await mapWithLimit([1, 2, 3], 2, (item) => Promise.resolve(item * 2));
 
     expect(doubled).toEqual([2, 4, 6]);
   });
 
-  it('keeps the answers in the order they were asked, not the order they finished', async () => {
+  it("keeps the answers in the order they were asked, not the order they finished", async () => {
     const answers = await mapWithLimit([30, 10, 20], 3, async (item) => {
       await new Promise((resolve) => setTimeout(resolve, item));
 
@@ -33,7 +33,7 @@ describe('mapWithLimit', () => {
     expect(answers).toEqual([30, 10, 20]);
   });
 
-  it('runs no more than the limit at once', async () => {
+  it("runs no more than the limit at once", async () => {
     let running = 0;
     let most = 0;
 
@@ -53,7 +53,7 @@ describe('mapWithLimit', () => {
     expect(most).toBe(3);
   });
 
-  it('starts the next one as soon as a slot frees, rather than in batches', async () => {
+  it("starts the next one as soon as a slot frees, rather than in batches", async () => {
     const first = held();
     const started: number[] = [];
 
@@ -73,19 +73,19 @@ describe('mapWithLimit', () => {
     expect(started).toEqual([0, 1, 2]);
   });
 
-  it('does nothing at all with nothing to do', async () => {
-    await expect(mapWithLimit([], 4, () => Promise.reject(new Error('never')))).resolves.toEqual(
+  it("does nothing at all with nothing to do", async () => {
+    await expect(mapWithLimit([], 4, () => Promise.reject(new Error("never")))).resolves.toEqual(
       [],
     );
   });
 
-  it('treats a limit of nought as one, since nought would never finish', async () => {
+  it("treats a limit of nought as one, since nought would never finish", async () => {
     const answers = await mapWithLimit([1, 2], 0, (item) => Promise.resolve(item));
 
     expect(answers).toEqual([1, 2]);
   });
 
-  it('never runs more workers than there are items', async () => {
+  it("never runs more workers than there are items", async () => {
     let most = 0;
     let running = 0;
 
@@ -101,15 +101,15 @@ describe('mapWithLimit', () => {
     expect(most).toBeLessThanOrEqual(2);
   });
 
-  it('lets a failure through rather than swallowing it', async () => {
+  it("lets a failure through rather than swallowing it", async () => {
     await expect(
       mapWithLimit([1, 2], 2, (item) =>
-        item === 2 ? Promise.reject(new Error('no')) : Promise.resolve(item),
+        item === 2 ? Promise.reject(new Error("no")) : Promise.resolve(item),
       ),
-    ).rejects.toThrow('no');
+    ).rejects.toThrow("no");
   });
 
-  it('skips a hole in a sparse list rather than working on nothing', async () => {
+  it("skips a hole in a sparse list rather than working on nothing", async () => {
     const sparse: number[] = [];
 
     sparse[0] = 1;

@@ -1,13 +1,13 @@
-import { randomUUID } from 'node:crypto';
-import { AUDIT_FOLDS_WITHIN_MS } from './AUDIT_FOLDS_WITHIN_MS';
-import { sameAuditEvent } from './sameAuditEvent';
-import { NOTHING_SHARED } from '@ValenceContracts/constants/NOTHING_SHARED';
+import { randomUUID } from "node:crypto";
+import { AUDIT_FOLDS_WITHIN_MS } from "./AUDIT_FOLDS_WITHIN_MS";
+import { sameAuditEvent } from "./sameAuditEvent";
+import { NOTHING_SHARED } from "@ValenceContracts/constants/NOTHING_SHARED";
 import type {
   FederationActivity,
   LinkSharing,
   RemotePerson,
-} from '@ValenceContracts/schemas/LinkSharing';
-import type { LinkSharingStore } from './LinkSharingStore';
+} from "@ValenceContracts/schemas/LinkSharing";
+import type { LinkSharingStore } from "./LinkSharingStore";
 
 type HeldPerson = RemotePerson & { linkedServerId: string; pseudonym: string };
 

@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { installPlugin } from '@ValenceClient/plugins/installPlugin';
-import { InstallReview } from '@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/InstallReview/InstallReview';
-import type { InstallReviewDialogProps } from './InstallReviewDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { installPlugin } from "@ValenceClient/plugins/installPlugin";
+import { InstallReview } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/InstallReview/InstallReview";
+import type { InstallReviewDialogProps } from "./InstallReviewDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Shows the last look before a plugin is installed, who made it, who vouches for it and what it may
@@ -23,11 +23,11 @@ const InstallReviewDialog = ({ preview, onClose, onInstalled }: InstallReviewDia
     setIsUnderstood(false);
   }, [preview?.token]);
 
-  const isUnsigned = preview?.trust === 'unsigned';
+  const isUnsigned = preview?.trust === "unsigned";
 
   return (
     <Dialog
-      label={t('screens.pluginsPanel.installReviewDialog.installAPlugin')}
+      label={t("screens.pluginsPanel.installReviewDialog.installAPlugin")}
       open={preview !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -52,7 +52,7 @@ const InstallReviewDialog = ({ preview, onClose, onInstalled }: InstallReviewDia
             })
               .then(() => {
                 worked(
-                  t('screens.pluginsPanel.installReviewDialog.installedName', {
+                  t("screens.pluginsPanel.installReviewDialog.installedName", {
                     name: preview.plugin.name,
                   }),
                 );
@@ -71,6 +71,6 @@ const InstallReviewDialog = ({ preview, onClose, onInstalled }: InstallReviewDia
   );
 };
 
-InstallReviewDialog.displayName = 'InstallReviewDialog';
+InstallReviewDialog.displayName = "InstallReviewDialog";
 
 export { InstallReviewDialog };

@@ -1,27 +1,27 @@
-import { HexColourSchema } from '@ValenceSDK/theme/HexColourSchema';
-import type { PluginTheme } from '@ValenceSDK/theme/PluginThemeSchema';
-import type { ThemeTokens } from '@ValenceSDK/theme/ThemeTokensSchema';
+import { HexColourSchema } from "@ValenceSDK/theme/HexColourSchema";
+import type { PluginTheme } from "@ValenceSDK/theme/PluginThemeSchema";
+import type { ThemeTokens } from "@ValenceSDK/theme/ThemeTokensSchema";
 
 const PROPERTIES: Readonly<Record<keyof ThemeTokens, readonly string[]>> = {
-  accent: ['--color-accent', '--color-accent-hover'],
-  accentContrast: ['--color-accent-contrast'],
-  surface: ['--color-surface'],
-  surfaceRaised: ['--color-surface-raised'],
-  text: ['--color-text'],
-  textMuted: ['--color-text-muted'],
-  border: ['--color-border'],
-  danger: ['--color-danger'],
-  highlight: ['--color-highlight'],
-  success: ['--color-success'],
+  accent: ["--color-accent", "--color-accent-hover"],
+  accentContrast: ["--color-accent-contrast"],
+  surface: ["--color-surface"],
+  surfaceRaised: ["--color-surface-raised"],
+  text: ["--color-text"],
+  textMuted: ["--color-text-muted"],
+  border: ["--color-border"],
+  danger: ["--color-danger"],
+  highlight: ["--color-highlight"],
+  success: ["--color-success"],
 };
 
-const CORNERS: Readonly<Record<PluginTheme['corners'], string>> = {
-  sharp: '0.35',
-  standard: '1',
-  round: '1.6',
+const CORNERS: Readonly<Record<PluginTheme["corners"], string>> = {
+  sharp: "0.35",
+  standard: "1",
+  round: "1.6",
 };
 
-const OWNED = [...Object.values(PROPERTIES).flat(), '--radius-scale'];
+const OWNED = [...Object.values(PROPERTIES).flat(), "--radius-scale"];
 
 /**
  * The custom properties a plugin theme sets for the scheme in force, where it has one for it. Every
@@ -34,7 +34,7 @@ const OWNED = [...Object.values(PROPERTIES).flat(), '--radius-scale'];
  */
 const pluginThemeProperties = (
   theme: PluginTheme,
-  scheme: 'dark' | 'light',
+  scheme: "dark" | "light",
 ): Record<string, string> | null => {
   const tokens = theme[scheme];
 
@@ -42,7 +42,7 @@ const pluginThemeProperties = (
     return null;
   }
 
-  const properties: Record<string, string> = { '--radius-scale': CORNERS[theme.corners] };
+  const properties: Record<string, string> = { "--radius-scale": CORNERS[theme.corners] };
 
   for (const [token, owned] of Object.entries(PROPERTIES)) {
     if (token in tokens) {

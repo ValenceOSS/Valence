@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { Info as InfoIcon, TriangleAlert as WarningIcon, X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { NoticeCardProps, NoticeTone } from './NoticeCard.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useRef, useState } from "react";
+import { Info as InfoIcon, TriangleAlert as WarningIcon, X as XIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { NoticeCardProps, NoticeTone } from "./NoticeCard.types";
+import { t } from "@ValenceI18n/t";
 
 const SECOND_MS = 1000;
 
@@ -19,15 +19,15 @@ const SECOND_MS = 1000;
  */
 const markOf = (tone: NoticeTone) => {
   switch (tone) {
-    case 'worked':
-      return <Spinner status="done" label={t('common.done')} />;
-    case 'working':
-      return <Spinner status="running" label={t('common.running')} />;
-    case 'failed':
-      return <Spinner status="failed" label={t('common.failed')} />;
-    case 'warning':
+    case "worked":
+      return <Spinner status="done" label={t("common.done")} />;
+    case "working":
+      return <Spinner status="running" label={t("common.running")} />;
+    case "failed":
+      return <Spinner status="failed" label={t("common.failed")} />;
+    case "warning":
       return <Icon of={WarningIcon} size={18} className="text-highlight" />;
-    case 'info':
+    case "info":
       return <Icon of={InfoIcon} size={18} tone="muted" />;
   }
 };
@@ -65,7 +65,7 @@ const NoticeCard = ({
   const [left, setLeft] = useState(countdown?.seconds ?? 0);
   const [isPaused, setIsPaused] = useState(false);
   const shell = useRef<HTMLDivElement>(null);
-  const isDanger = tone === 'failed';
+  const isDanger = tone === "failed";
   const seconds = countdown?.seconds;
 
   useEffect(() => {
@@ -73,7 +73,7 @@ const NoticeCard = ({
   }, [seconds, tone]);
 
   useEffect(() => {
-    const stack = shell.current?.closest('[data-sonner-toaster]') ?? shell.current;
+    const stack = shell.current?.closest("[data-sonner-toaster]") ?? shell.current;
 
     if (countdown === undefined || stack === null) {
       return undefined;
@@ -89,14 +89,14 @@ const NoticeCard = ({
       setIsPaused(document.hidden);
     };
 
-    stack.addEventListener('pointerenter', pause);
-    stack.addEventListener('pointerleave', resume);
-    document.addEventListener('visibilitychange', follow);
+    stack.addEventListener("pointerenter", pause);
+    stack.addEventListener("pointerleave", resume);
+    document.addEventListener("visibilitychange", follow);
 
     return () => {
-      stack.removeEventListener('pointerenter', pause);
-      stack.removeEventListener('pointerleave', resume);
-      document.removeEventListener('visibilitychange', follow);
+      stack.removeEventListener("pointerenter", pause);
+      stack.removeEventListener("pointerleave", resume);
+      document.removeEventListener("visibilitychange", follow);
     };
   }, [countdown]);
 
@@ -121,9 +121,9 @@ const NoticeCard = ({
       <div
         ref={shell}
         className={cn(
-          'mx-auto flex w-fit max-w-[min(30rem,calc(100vw-2rem))] items-center gap-2.5 rounded-full border py-1.5 pe-1.5 ps-3.5 text-text',
-          'border-line bg-raised shadow-[var(--shadow-raise)]',
-          isDanger && 'border-error/30',
+          "mx-auto flex w-fit max-w-[min(30rem,calc(100vw-2rem))] items-center gap-2.5 rounded-full border py-1.5 pe-1.5 ps-3.5 text-text",
+          "border-line bg-raised shadow-[var(--shadow-raise)]",
+          isDanger && "border-error/30",
         )}
       >
         <span className="flex shrink-0 items-center [&_svg]:size-4">{markOf(tone)}</span>
@@ -151,7 +151,7 @@ const NoticeCard = ({
         <Button
           variant="subtle"
           size="xs"
-          label={t('common.dismiss')}
+          label={t("common.dismiss")}
           onClick={onDismiss}
           className="shrink-0"
           icon={XIcon}
@@ -164,10 +164,10 @@ const NoticeCard = ({
     <div
       ref={shell}
       className={cn(
-        'flex w-[min(26rem,calc(100vw-2rem))] flex-col rounded-2xl border p-1',
-        'border-line bg-raised shadow-[var(--shadow-raise)]',
-        '',
-        isDanger && 'border-error/30',
+        "flex w-[min(26rem,calc(100vw-2rem))] flex-col rounded-2xl border p-1",
+        "border-line bg-raised shadow-[var(--shadow-raise)]",
+        "",
+        isDanger && "border-error/30",
       )}
     >
       <div className="text-text">
@@ -197,7 +197,7 @@ const NoticeCard = ({
           <Button
             variant="subtle"
             size="xs"
-            label={t('common.dismiss')}
+            label={t("common.dismiss")}
             onClick={onDismiss}
             className="-mt-0.5 shrink-0"
             icon={XIcon}
@@ -213,9 +213,9 @@ const NoticeCard = ({
             <span />
           ) : (
             <p className="text-muted">
-              {countdown.lead ?? t('ui.noticeCard.thisWillCloseIn')}{' '}
-              <span className={cn('tabular-nums', isDanger ? 'text-error' : 'text-text')}>
-                {t('common.count.seconds', { count: left })}
+              {countdown.lead ?? t("ui.noticeCard.thisWillCloseIn")}{" "}
+              <span className={cn("tabular-nums", isDanger ? "text-error" : "text-text")}>
+                {t("common.count.seconds", { count: left })}
               </span>
             </p>
           )}
@@ -238,6 +238,6 @@ const NoticeCard = ({
   );
 };
 
-NoticeCard.displayName = 'NoticeCard';
+NoticeCard.displayName = "NoticeCard";
 
 export { NoticeCard };

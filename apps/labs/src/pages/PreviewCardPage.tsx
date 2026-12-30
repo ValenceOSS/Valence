@@ -1,13 +1,13 @@
-import { Info } from '@keyline-icons/react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { PreviewCard } from '@ValenceLabs/core/components/PreviewCard/PreviewCard';
-import { PreviewCardGroup } from '@ValenceLabs/core/components/PreviewCardGroup/PreviewCardGroup';
-import { FILMS } from '@ValenceLabsSite/pages/media/FILMS';
-import { TitlePreview } from '@ValenceLabs/screens/media/TitlePreview';
-import '@ValenceLabs/screens/media/media.css';
-import './media-lab.css';
+import { Info } from "@keyline-icons/react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { PreviewCard } from "@ValenceLabs/core/components/PreviewCard/PreviewCard";
+import { PreviewCardGroup } from "@ValenceLabs/core/components/PreviewCardGroup/PreviewCardGroup";
+import { FILMS } from "@ValenceLabsSite/pages/media/FILMS";
+import { TitlePreview } from "@ValenceLabs/screens/media/TitlePreview";
+import "@ValenceLabs/screens/media/media.css";
+import "./media-lab.css";
 
 const Shelf = () => (
   <div className="mx-pc-shelf">
@@ -26,13 +26,13 @@ const Shelf = () => (
     ))}
   </div>
 );
-Shelf.displayName = 'Shelf';
+Shelf.displayName = "Shelf";
 
 const HOURS = [2, 1, 0, 0, 0, 1, 3, 5, 4, 3, 3, 4, 6, 5, 4, 4, 6, 8, 11, 14, 16, 13, 9, 5];
 
 const People = () => (
   <p className="pc-copy">
-    Directed by{' '}
+    Directed by{" "}
     <PreviewCard
       detail={
         <div className="pc-person">
@@ -46,7 +46,7 @@ const People = () => (
     >
       <span className="pc-name">Denis Villeneuve</span>
     </PreviewCard>
-    , with a score by{' '}
+    , with a score by{" "}
     <PreviewCard
       detail={
         <div className="pc-person">
@@ -60,7 +60,7 @@ const People = () => (
     .
   </p>
 );
-People.displayName = 'People';
+People.displayName = "People";
 
 const Note = () => (
   <PreviewCard
@@ -74,7 +74,7 @@ const Note = () => (
     </span>
   </PreviewCard>
 );
-Note.displayName = 'Note';
+Note.displayName = "Note";
 
 const Hours = () => (
   <PreviewCardGroup block list delay={150}>
@@ -85,7 +85,7 @@ const Hours = () => (
           detail={
             <>
               <span className="pc-list-head">
-                {String(hour).padStart(2, '0')}:00 – {String((hour + 1) % 24).padStart(2, '0')}:00
+                {String(hour).padStart(2, "0")}:00 – {String((hour + 1) % 24).padStart(2, "0")}:00
               </span>
               <span className="pc-list-row">
                 <span>Streams on average</span>
@@ -105,7 +105,7 @@ const Hours = () => (
     </div>
   </PreviewCardGroup>
 );
-Hours.displayName = 'Hours';
+Hours.displayName = "Hours";
 
 const PreviewCardPage = () => (
   <Section
@@ -128,6 +128,6 @@ const PreviewCardPage = () => (
     </Demo>
   </Section>
 );
-PreviewCardPage.displayName = 'PreviewCardPage';
+PreviewCardPage.displayName = "PreviewCardPage";
 
 export { PreviewCardPage };

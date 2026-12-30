@@ -1,12 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { isMouseWheel } from '@ValenceLabs/core/functions/isMouseWheel';
-import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
-import { movedFrame } from '@ValenceCore/pictures/movedFrame';
-import { zoomedFrame } from '@ValenceCore/pictures/zoomedFrame';
-import type { KeyboardEvent, PointerEvent } from 'react';
-import type { PictureFrame } from '@ValenceCore/pictures/PictureFrame';
-import type { PictureFramerProps } from './PictureFramer.types';
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { isMouseWheel } from "@ValenceLabs/core/functions/isMouseWheel";
+import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/FramedPicture";
+import { movedFrame } from "@ValenceCore/pictures/movedFrame";
+import { zoomedFrame } from "@ValenceCore/pictures/zoomedFrame";
+import type { KeyboardEvent, PointerEvent } from "react";
+import type { PictureFrame } from "@ValenceCore/pictures/PictureFrame";
+import type { PictureFramerProps } from "./PictureFramer.types";
 
 const WHEEL_ZOOM_PER_PIXEL = 0.002;
 
@@ -30,9 +30,9 @@ const KEY_MOVES: Readonly<Partial<Record<string, { x: number; y: number }>>> = {
 };
 
 const KEY_ZOOMS: Readonly<Partial<Record<string, number>>> = {
-  '+': KEY_ZOOM,
-  '=': KEY_ZOOM,
-  '-': 1 / KEY_ZOOM,
+  "+": KEY_ZOOM,
+  "=": KEY_ZOOM,
+  "-": 1 / KEY_ZOOM,
   _: 1 / KEY_ZOOM,
 };
 
@@ -59,7 +59,7 @@ const PictureFramer = ({
   tone = null,
   mostZoom,
   label,
-  shape = 'rounded',
+  shape = "rounded",
   onFrame,
   className,
 }: PictureFramerProps) => {
@@ -84,7 +84,7 @@ const PictureFramer = ({
 
     measure();
 
-    if (typeof ResizeObserver === 'undefined') {
+    if (typeof ResizeObserver === "undefined") {
       return;
     }
 
@@ -161,10 +161,10 @@ const PictureFramer = ({
       }
     };
 
-    element.addEventListener('wheel', wheel, { passive: false });
+    element.addEventListener("wheel", wheel, { passive: false });
 
     return () => {
-      element.removeEventListener('wheel', wheel);
+      element.removeEventListener("wheel", wheel);
     };
   });
 
@@ -254,9 +254,9 @@ const PictureFramer = ({
       aria-label={label}
       tabIndex={0}
       className={cn(
-        '[corner-shape:round] relative touch-none select-none overflow-hidden rounded-[calc(40px*var(--round))] bg-wash outline-none',
-        'focus-visible:[outline:var(--focus-ring)] focus-visible:outline-offset-2',
-        isHeld ? 'cursor-grabbing' : 'cursor-grab',
+        "[corner-shape:round] relative touch-none select-none overflow-hidden rounded-[calc(40px*var(--round))] bg-wash outline-none",
+        "focus-visible:[outline:var(--focus-ring)] focus-visible:outline-offset-2",
+        isHeld ? "cursor-grabbing" : "cursor-grab",
         className,
       )}
       onPointerDown={press}
@@ -279,8 +279,8 @@ const PictureFramer = ({
           />
           <div
             className={cn(
-              '[corner-shape:round] absolute inset-0 isolate overflow-hidden ring-2 ring-mist/80',
-              shape === 'circle' ? 'rounded-[50%]' : 'rounded-[calc(32px*var(--round))]',
+              "[corner-shape:round] absolute inset-0 isolate overflow-hidden ring-2 ring-mist/80",
+              shape === "circle" ? "rounded-[50%]" : "rounded-[calc(32px*var(--round))]",
             )}
           >
             <FramedPicture
@@ -297,6 +297,6 @@ const PictureFramer = ({
   );
 };
 
-PictureFramer.displayName = 'PictureFramer';
+PictureFramer.displayName = "PictureFramer";
 
 export { PictureFramer };

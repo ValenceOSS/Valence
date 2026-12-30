@@ -1,4 +1,4 @@
-import type { MusicPlays } from './MusicPlays';
+import type { MusicPlays } from "./MusicPlays";
 
 /**
  * The songs each profile has heard, held in memory, for a server run without a database and for

@@ -1,5 +1,5 @@
-import { choiceListeners } from './choiceListeners';
-import type { StoredChoice } from './StoredChoice';
+import { choiceListeners } from "./choiceListeners";
+import type { StoredChoice } from "./StoredChoice";
 
 /**
  * Watches one of this device's choices for a new answer.

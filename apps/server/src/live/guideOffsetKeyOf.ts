@@ -1,4 +1,4 @@
-import type { LiveGuideOffsetScope } from '@ValenceContracts/schemas/LiveGuideOffset';
+import type { LiveGuideOffsetScope } from "@ValenceContracts/schemas/LiveGuideOffset";
 
 /**
  * What a correction to a channel's guide is kept under, for the scope it was asked for: the channel
@@ -13,11 +13,11 @@ const guideOffsetKeyOf = (
   scope: LiveGuideOffsetScope,
 ): string | null => {
   switch (scope) {
-    case 'channel':
+    case "channel":
       return channel.id;
-    case 'source':
+    case "source":
       return channel.sourceId;
-    case 'guide':
+    case "guide":
       return channel.guideId === null ? null : `${channel.sourceId}\n${channel.guideId}`;
   }
 };

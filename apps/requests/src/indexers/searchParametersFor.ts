@@ -1,16 +1,16 @@
-import { idsTakenBy } from '@ValenceRequests/indexers/idsTakenBy';
+import { idsTakenBy } from "@ValenceRequests/indexers/idsTakenBy";
 import type {
   IndexerCapabilities,
   IndexerSearchMode,
   ReleaseSearch,
-} from '@ValenceContracts/schemas/Indexer';
+} from "@ValenceContracts/schemas/Indexer";
 
 const FUNCTIONS: Record<IndexerSearchMode, string> = {
-  search: 'search',
-  movie: 'movie',
-  tv: 'tvsearch',
-  music: 'music',
-  book: 'book',
+  search: "search",
+  movie: "movie",
+  tv: "tvsearch",
+  music: "music",
+  book: "book",
 };
 
 /**
@@ -33,29 +33,29 @@ const searchParametersFor = (
   capabilities: IndexerCapabilities | null,
   categories: readonly number[],
 ): Record<string, string> => {
-  const mode = search.mode ?? 'search';
+  const mode = search.mode ?? "search";
   const supported = capabilities?.modes.find((one) => one.mode === mode) ?? null;
-  const isFitting = mode === 'search' || capabilities === null || supported !== null;
+  const isFitting = mode === "search" || capabilities === null || supported !== null;
   const takes = (parameter: string) =>
     isFitting &&
     (supported === null ? capabilities === null : supported.parameters.includes(parameter));
 
   const wanted: Record<string, string | undefined> = {
-    t: isFitting ? FUNCTIONS[mode] : 'search',
+    t: isFitting ? FUNCTIONS[mode] : "search",
     q:
       search.query === undefined ||
-      search.query === '' ||
+      search.query === "" ||
       Object.keys(idsTakenBy(search, capabilities)).length > 0
         ? undefined
         : search.query,
-    imdbid: takes('imdbid') ? search.imdbId?.replace(/^tt/, '') : undefined,
-    tmdbid: takes('tmdbid') ? search.tmdbId?.toString() : undefined,
-    tvdbid: takes('tvdbid') ? search.tvdbId?.toString() : undefined,
-    season: takes('season') ? search.season?.toString() : undefined,
-    ep: takes('ep') ? search.episode?.toString() : undefined,
-    artist: takes('artist') ? search.artist : undefined,
-    album: takes('album') ? search.album : undefined,
-    cat: [...(search.categories ?? categories)].join(',') || undefined,
+    imdbid: takes("imdbid") ? search.imdbId?.replace(/^tt/, "") : undefined,
+    tmdbid: takes("tmdbid") ? search.tmdbId?.toString() : undefined,
+    tvdbid: takes("tvdbid") ? search.tvdbId?.toString() : undefined,
+    season: takes("season") ? search.season?.toString() : undefined,
+    ep: takes("ep") ? search.episode?.toString() : undefined,
+    artist: takes("artist") ? search.artist : undefined,
+    album: takes("album") ? search.album : undefined,
+    cat: [...(search.categories ?? categories)].join(",") || undefined,
     limit: capabilities?.limit?.toString(),
   };
 

@@ -1,4 +1,4 @@
-import type { FederationActivity } from '@ValenceContracts/schemas/LinkSharing';
+import type { FederationActivity } from "@ValenceContracts/schemas/LinkSharing";
 
 type ActivityListProps = {
   entries: readonly FederationActivity[];

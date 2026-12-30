@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
-import { listenAs, theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
+import { useEffect } from "react";
+import { listenAs, theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
 
 /**
  * Stops the music and the audiobook once another profile is watching, or the account signs out, so

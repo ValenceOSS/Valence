@@ -1,9 +1,9 @@
-import { randomUUID } from 'node:crypto';
-import { processFace } from '@ValenceServer/pictures/processFace';
-import { whatIsWrongWithThePicture } from '@ValenceServer/profiles/whatIsWrongWithThePicture';
-import { HOUSEHOLD_LIMITS } from './HouseholdPicture';
-import type { Avatar, ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
-import type { HouseholdService } from './HouseholdService';
+import { randomUUID } from "node:crypto";
+import { processFace } from "@ValenceServer/pictures/processFace";
+import { whatIsWrongWithThePicture } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
+import { HOUSEHOLD_LIMITS } from "./HouseholdPicture";
+import type { Avatar, ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
+import type { HouseholdService } from "./HouseholdService";
 
 type Held = {
   name: string | null;
@@ -93,8 +93,8 @@ const createMemoryHouseholdService = (
         one.colour = request.colour;
       }
 
-      if (request.avatar !== undefined && request.avatar?.kind !== 'photo') {
-        one.avatar = request.avatar?.kind === 'drawn' ? request.avatar : null;
+      if (request.avatar !== undefined && request.avatar?.kind !== "photo") {
+        one.avatar = request.avatar?.kind === "drawn" ? request.avatar : null;
         one.picture = null;
       }
 
@@ -113,7 +113,7 @@ const createMemoryHouseholdService = (
       const picture = held(userId).picture;
 
       return Promise.resolve(
-        picture === null ? null : { body: picture, contentType: 'image/webp' },
+        picture === null ? null : { body: picture, contentType: "image/webp" },
       );
     },
 
@@ -129,13 +129,13 @@ const createMemoryHouseholdService = (
       const processed = await processFace(photo.body).catch(() => null);
 
       if (processed === null) {
-        return 'unreadable';
+        return "unreadable";
       }
 
       const one = held(userId);
 
       one.picture = processed;
-      one.avatar = { kind: 'photo', isVideo: false, frame: frame ?? null, hasFramedPicture: true };
+      one.avatar = { kind: "photo", isVideo: false, frame: frame ?? null, hasFramedPicture: true };
       one.updatedAt = new Date().toISOString();
 
       return null;

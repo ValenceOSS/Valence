@@ -1,5 +1,5 @@
-import { createGuardedFetch } from '@ValenceRequests/network/createGuardedFetch';
-import type { GuardedFetch } from '@ValenceRequests/network/GuardedFetch';
+import { createGuardedFetch } from "@ValenceRequests/network/createGuardedFetch";
+import type { GuardedFetch } from "@ValenceRequests/network/GuardedFetch";
 
 const WAIT_MS = 20_000;
 

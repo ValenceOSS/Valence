@@ -1,4 +1,4 @@
-import { UPSTREAM_DOCS } from './UPSTREAM_DOCS';
+import { UPSTREAM_DOCS } from "./UPSTREAM_DOCS";
 
 const RADIX = /^@radix-ui\/react-(?<slug>[a-z-]+)$/u;
 
@@ -15,10 +15,10 @@ const upstreamOf = (specifier: string): { name: string; url: string } | null => 
   const slug = RADIX.exec(specifier)?.groups?.slug;
 
   if (slug !== undefined) {
-    const words = slug.split('-').map((word) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`);
+    const words = slug.split("-").map((word) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`);
 
     return {
-      name: `Radix ${words.join(' ')}`,
+      name: `Radix ${words.join(" ")}`,
       url: `https://www.radix-ui.com/primitives/docs/components/${slug}`,
     };
   }

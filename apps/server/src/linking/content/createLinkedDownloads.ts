@@ -1,7 +1,7 @@
-import type { DownloadOffer, DownloadService } from '@ValenceServer/downloads/DownloadService';
-import type { LinkedTitle } from './createLinkedPlayback';
+import type { DownloadOffer, DownloadService } from "@ValenceServer/downloads/DownloadService";
+import type { LinkedTitle } from "./createLinkedPlayback";
 
-type MayKeep = 'here' | 'original' | 'not';
+type MayKeep = "here" | "original" | "not";
 
 /**
  * Keeps to the original copies an offer makes of something from a linked server.
@@ -11,9 +11,9 @@ type MayKeep = 'here' | 'original' | 'not';
  * @returns The offer.
  */
 const offeringOnly = (offered: DownloadOffer | null, may: MayKeep): DownloadOffer | null =>
-  offered === null || may === 'here'
+  offered === null || may === "here"
     ? offered
-    : { ...offered, options: offered.options.filter((option) => option.quality === 'original') };
+    : { ...offered, options: offered.options.filter((option) => option.quality === "original") };
 
 /**
  * Downloads that keep a linked title, or a linked programme's episodes, only where the server that
@@ -34,7 +34,7 @@ const createLinkedDownloads = (
   allowsDownloads: (serverId: string) => boolean,
 ): DownloadService => {
   const mayKeepFrom = (serverId: string | null): MayKeep =>
-    serverId === null ? 'here' : allowsDownloads(serverId) ? 'original' : 'not';
+    serverId === null ? "here" : allowsDownloads(serverId) ? "original" : "not";
   const mayKeep = async (mediaId: string) =>
     mayKeepFrom((await linkedTitleOf(mediaId))?.serverId ?? null);
 
@@ -44,13 +44,13 @@ const createLinkedDownloads = (
     offer: async (mediaId, deviceProfile) => {
       const may = await mayKeep(mediaId);
 
-      return may === 'not' ? null : offeringOnly(await local.offer(mediaId, deviceProfile), may);
+      return may === "not" ? null : offeringOnly(await local.offer(mediaId, deviceProfile), may);
     },
 
     offerSeries: async (seriesId, deviceProfile, mediaIds) => {
       const may = mayKeepFrom(await linkedServerOfSeries(seriesId));
 
-      return may === 'not'
+      return may === "not"
         ? null
         : offeringOnly(await local.offerSeries(seriesId, deviceProfile, mediaIds), may);
     },
@@ -58,7 +58,7 @@ const createLinkedDownloads = (
     ask: async (profileId, clientId, mediaId, quality, audioLanguages) => {
       const may = await mayKeep(mediaId);
 
-      return may === 'not' || (may === 'original' && quality !== 'original')
+      return may === "not" || (may === "original" && quality !== "original")
         ? null
         : local.ask(profileId, clientId, mediaId, quality, audioLanguages);
     },
@@ -66,7 +66,7 @@ const createLinkedDownloads = (
     askForSeries: async (profileId, clientId, seriesId, quality, audioLanguages, mediaIds) => {
       const may = mayKeepFrom(await linkedServerOfSeries(seriesId));
 
-      return may === 'not' || (may === 'original' && quality !== 'original')
+      return may === "not" || (may === "original" && quality !== "original")
         ? []
         : local.askForSeries(profileId, clientId, seriesId, quality, audioLanguages, mediaIds);
     },

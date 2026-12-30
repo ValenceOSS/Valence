@@ -1,8 +1,8 @@
 // oxlint-disable-next-line import/default -- Vite answers a `?worker&url` import with the bundled worker's address as its default, whatever the module itself exports
-import volumeBoostWorkletAddress from '@ValenceScreens/playback/volumeBoostWorklet?worker&url';
-import { useEffect, useRef } from 'react';
-import type { RefObject } from 'react';
-import { VOLUME_BOOST_PROCESSOR } from '@ValenceScreens/playback/VOLUME_BOOST_PROCESSOR';
+import volumeBoostWorkletAddress from "@ValenceScreens/playback/volumeBoostWorklet?worker&url";
+import { useEffect, useRef } from "react";
+import type { RefObject } from "react";
+import { VOLUME_BOOST_PROCESSOR } from "@ValenceScreens/playback/VOLUME_BOOST_PROCESSOR";
 
 const NO_BOOST = 1;
 
@@ -20,7 +20,7 @@ type MaybeWorklets = { audioWorklet?: AudioWorklet };
  * @param context - The context to wake.
  */
 const wake = (context: AudioContext): void => {
-  if (context.state !== 'running' && context.state !== 'closed') {
+  if (context.state !== "running" && context.state !== "closed") {
     void context.resume().catch(() => undefined);
   }
 };
@@ -64,10 +64,10 @@ const processorIn = async (
 
   const processor = new AudioWorkletNode(context, VOLUME_BOOST_PROCESSOR, {
     outputChannelCount: [2],
-    channelCountMode: 'max',
-    channelInterpretation: 'discrete',
+    channelCountMode: "max",
+    channelInterpretation: "discrete",
   });
-  const boost = processor.parameters.get('boost');
+  const boost = processor.parameters.get("boost");
 
   if (boost === undefined) {
     return null;
@@ -162,12 +162,12 @@ const useVolumeBoost = (videoRef: RefObject<HTMLMediaElement | null>, boost: num
       });
     };
 
-    element.addEventListener('play', onPlayOrUnmute);
-    element.addEventListener('volumechange', onPlayOrUnmute);
+    element.addEventListener("play", onPlayOrUnmute);
+    element.addEventListener("volumechange", onPlayOrUnmute);
 
     return () => {
-      element.removeEventListener('play', onPlayOrUnmute);
-      element.removeEventListener('volumechange', onPlayOrUnmute);
+      element.removeEventListener("play", onPlayOrUnmute);
+      element.removeEventListener("volumechange", onPlayOrUnmute);
 
       if (element.isConnected) {
         return;

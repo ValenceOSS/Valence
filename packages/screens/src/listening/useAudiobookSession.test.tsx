@@ -1,11 +1,11 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { tracksOf } from '@ValenceClient/books/tracksOf';
-import { useAudiobookPlayer } from '@ValenceClient/books/useAudiobookPlayer';
-import { useAudiobookSession } from '@ValenceScreens/listening/useAudiobookSession';
-import { aFakeAudiobookPlayer } from '@ValenceClient/testing/aFakeAudiobookPlayer';
-import { aFakeMediaSession } from '@ValenceScreens/testing/aFakeMediaSession';
-import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { tracksOf } from "@ValenceClient/books/tracksOf";
+import { useAudiobookPlayer } from "@ValenceClient/books/useAudiobookPlayer";
+import { useAudiobookSession } from "@ValenceScreens/listening/useAudiobookSession";
+import { aFakeAudiobookPlayer } from "@ValenceClient/testing/aFakeAudiobookPlayer";
+import { aFakeMediaSession } from "@ValenceScreens/testing/aFakeMediaSession";
+import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 
 let session = aFakeMediaSession();
 
@@ -15,7 +15,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  Reflect.deleteProperty(navigator, 'mediaSession');
+  Reflect.deleteProperty(navigator, "mediaSession");
 });
 
 /**
@@ -35,48 +35,48 @@ const listening = () => {
 
   act(() => {
     fake.player.open(book, tracksOf(chapters), null);
-    fake.audio.fire('loadedmetadata');
-    fake.audio.fire('playing');
+    fake.audio.fire("loadedmetadata");
+    fake.audio.fire("playing");
   });
 
   return fake;
 };
 
-describe('useAudiobookSession', () => {
-  it('says which book is playing, and by whom', () => {
+describe("useAudiobookSession", () => {
+  it("says which book is playing, and by whom", () => {
     listening();
 
-    expect(session.metadata).toMatchObject({ title: 'Red Rising', artist: 'Pierce Brown' });
-    expect(session.playbackState).toBe('playing');
+    expect(session.metadata).toMatchObject({ title: "Red Rising", artist: "Pierce Brown" });
+    expect(session.playbackState).toBe("playing");
   });
 
-  it('skips back and on, and between chapters, from the system’s buttons', () => {
+  it("skips back and on, and between chapters, from the system’s buttons", () => {
     const { player } = listening();
 
     act(() => {
-      session.press('seekforward');
+      session.press("seekforward");
     });
 
     expect(player.read().bookPositionSeconds).toBe(30);
 
     act(() => {
-      session.press('seekbackward', { seekOffset: 10 });
+      session.press("seekbackward", { seekOffset: 10 });
     });
 
     expect(player.read().bookPositionSeconds).toBe(20);
 
     act(() => {
-      session.press('nexttrack');
+      session.press("nexttrack");
     });
 
     expect(player.read().bookPositionSeconds).toBe(600);
   });
 
-  it('pauses from the system’s buttons, and gives them up once the book is closed', () => {
+  it("pauses from the system’s buttons, and gives them up once the book is closed", () => {
     const { player, audio } = listening();
 
     act(() => {
-      session.press('pause');
+      session.press("pause");
     });
 
     expect(audio.pause).toHaveBeenCalled();

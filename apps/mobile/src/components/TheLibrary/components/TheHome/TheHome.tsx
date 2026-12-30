@@ -1,7 +1,7 @@
-import { hasWatchedAnything } from '@ValenceClient/playback/hasWatchedAnything';
-import { Film, FolderOpen } from '@keyline-icons/react-native';
-import { RESUMING } from '@ValenceClient/library/groupIntoRails';
-import { useAskToDismiss } from '@ValenceNative/library/useAskToDismiss';
+import { hasWatchedAnything } from "@ValenceClient/playback/hasWatchedAnything";
+import { Film, FolderOpen } from "@keyline-icons/react-native";
+import { RESUMING } from "@ValenceClient/library/groupIntoRails";
+import { useAskToDismiss } from "@ValenceNative/library/useAskToDismiss";
 import {
   memo,
   useCallback,
@@ -11,37 +11,37 @@ import {
   useMemo,
   useRef,
   useState,
-} from 'react';
-import { freshFlags } from '@ValenceClient/library/freshFlags';
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { FlatList, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { isOnItsFirstTry } from '@ValenceClient/query/isOnItsFirstTry';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { howToFillIt } from '@ValenceClient/library/howToFillIt';
-import { pickFeatured } from '@ValenceClient/library/pickFeatured';
-import { useHomeRows } from '@ValenceClient/library/useHomeRows';
-import { useKidsHomeRows } from '@ValenceClient/library/useKidsHomeRows';
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { byMediaId } from '@ValenceClient/playback/watchProgress';
-import { AnArrival } from '@ValenceMobile/components/AnArrival/AnArrival';
-import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { THE_FIRST_SCREEN_IS_READY } from '@ValenceMobile/components/ASplash/THE_FIRST_SCREEN_IS_READY';
-import { TheFeatured } from '@ValenceMobile/components/TheLibrary/components/TheFeatured/TheFeatured';
-import { AHomeShelf } from '@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf';
-import { useHoldAGenre } from '@ValenceMobile/components/TheLibrary/components/TheHome/useHoldAGenre';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
-import type { ComingUp } from '@ValenceContracts/schemas/Show';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { AShelfOf } from '@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf.types';
-import type { TheHomeProps } from './TheHome.types';
-import { t } from '@ValenceI18n/t';
-import { TABS_FOLLOW_SCROLLING } from '@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+} from "react";
+import { freshFlags } from "@ValenceClient/library/freshFlags";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { FlatList, StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { isOnItsFirstTry } from "@ValenceClient/query/isOnItsFirstTry";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { howToFillIt } from "@ValenceClient/library/howToFillIt";
+import { pickFeatured } from "@ValenceClient/library/pickFeatured";
+import { useHomeRows } from "@ValenceClient/library/useHomeRows";
+import { useKidsHomeRows } from "@ValenceClient/library/useKidsHomeRows";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { byMediaId } from "@ValenceClient/playback/watchProgress";
+import { AnArrival } from "@ValenceMobile/components/AnArrival/AnArrival";
+import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { THE_FIRST_SCREEN_IS_READY } from "@ValenceMobile/components/ASplash/THE_FIRST_SCREEN_IS_READY";
+import { TheFeatured } from "@ValenceMobile/components/TheLibrary/components/TheFeatured/TheFeatured";
+import { AHomeShelf } from "@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf";
+import { useHoldAGenre } from "@ValenceMobile/components/TheLibrary/components/TheHome/useHoldAGenre";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { NativeScrollEvent, NativeSyntheticEvent } from "react-native";
+import type { ComingUp } from "@ValenceContracts/schemas/Show";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { AShelfOf } from "@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf.types";
+import type { TheHomeProps } from "./TheHome.types";
+import { t } from "@ValenceI18n/t";
+import { TABS_FOLLOW_SCROLLING } from "@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const FEATURED = 5;
 
@@ -51,7 +51,7 @@ const SCROLLED = 4;
 
 const STILL_SEEN_BY = 96;
 
-const NOTHING_COMING: ComingUp['shows'] = [];
+const NOTHING_COMING: ComingUp["shows"] = [];
 
 const NOTHING_FEATURED: readonly MediaSummary[] = [];
 
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
  * @returns Its key.
  */
 const keyOfShelf = (shelf: AShelfOf): string =>
-  shelf.kind === 'rail' ? shelf.rail.id : 'coming-up';
+  shelf.kind === "rail" ? shelf.rail.id : "coming-up";
 
 /**
  * The library's front page, as the web's: a few things featured, then shelves — what somebody is
@@ -122,7 +122,7 @@ const TheHomePage = ({
   const viewer = who.data?.id ?? null;
   const isKids = useIsWatchingKids();
   const everyonesHome = useHomeRows(
-    isKids ? null : (viewer ?? ''),
+    isKids ? null : (viewer ?? ""),
     watchable,
     progress,
     viewer !== null && !isKids,
@@ -142,7 +142,7 @@ const TheHomePage = ({
   const askToDismiss = useAskToDismiss();
   const holdAGenre = useHoldAGenre();
   const sample = useQuery({
-    ...libraryQueries.across(watchable, { search: '', limit: FEATURED_FROM, forHome: true }),
+    ...libraryQueries.across(watchable, { search: "", limit: FEATURED_FROM, forHome: true }),
     placeholderData: keepPreviousData,
     enabled: hasHero,
   });
@@ -173,7 +173,7 @@ const TheHomePage = ({
 
           return flag === null ? [] : [`${media.id}=${flag}`];
         })
-        .join('|'),
+        .join("|"),
     [everyTitle, fresh],
   );
   const [flags, setFlags] = useState(() => ({ flagged, flagOf: fresh }));
@@ -187,16 +187,16 @@ const TheHomePage = ({
   const withComingUp = useMemo(() => {
     const shelves = home.rails.flatMap((rail): AShelfOf[] =>
       rail.id === RESUMING && upcoming.length > 0
-        ? [{ kind: 'rail', rail }, { kind: 'comingUp' }]
-        : [{ kind: 'rail', rail }],
+        ? [{ kind: "rail", rail }, { kind: "comingUp" }]
+        : [{ kind: "rail", rail }],
     );
 
     return upcoming.length > 0 && !home.rails.some((rail) => rail.id === RESUMING)
-      ? [{ kind: 'comingUp' } satisfies AShelfOf, ...shelves]
+      ? [{ kind: "comingUp" } satisfies AShelfOf, ...shelves]
       : shelves;
   }, [home.rails, upcoming]);
   const isEmpty =
-    librariesAre !== 'reading' &&
+    librariesAre !== "reading" &&
     !isReading &&
     (watchable.length === 0 || isKids || !sample.isPending) &&
     withComingUp.length === 0 &&
@@ -329,20 +329,20 @@ const TheHomePage = ({
           isKids ? (
             <ANothingHere
               of={Film}
-              title={t('common.nothingToWatchYet')}
-              detail={t('common.askTheOwnerToLetYouWatchMore')}
+              title={t("common.nothingToWatchYet")}
+              detail={t("common.askTheOwnerToLetYouWatchMore")}
             />
-          ) : librariesAre === 'missing' ? (
+          ) : librariesAre === "missing" ? (
             <ANothingHere
               of={FolderOpen}
-              title={t('common.noLibrariesYet')}
-              detail={howToFillIt('noLibraries', false)}
+              title={t("common.noLibrariesYet")}
+              detail={howToFillIt("noLibraries", false)}
             />
           ) : (
             <ANothingHere
               of={Film}
-              title={t('common.nothingToWatchYet')}
-              detail={howToFillIt('everyLibrary', false)}
+              title={t("common.nothingToWatchYet")}
+              detail={howToFillIt("everyLibrary", false)}
             />
           )
         ) : undefined
@@ -359,6 +359,6 @@ const TheHomePage = ({
 
 const TheHome = memo(TheHomePage);
 
-TheHome.displayName = 'TheHome';
+TheHome.displayName = "TheHome";
 
 export { TheHome };

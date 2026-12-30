@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { playbackQueries } from '@ValenceClient/query/playbackQueries';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import type { OnScreen } from '@ValenceContracts/schemas/OnScreen';
+import { useQuery } from "@tanstack/react-query";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { playbackQueries } from "@ValenceClient/query/playbackQueries";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import type { OnScreen } from "@ValenceContracts/schemas/OnScreen";
 
 /**
  * Who appears in the title playing and which songs play in it, where the profile watching wants to
@@ -13,7 +13,7 @@ import type { OnScreen } from '@ValenceContracts/schemas/OnScreen';
  * @returns What was found, or null where there is nothing to say.
  */
 const useOnScreen = (mediaId: string, isOffered = true): OnScreen | null => {
-  const canSay = useServerHas('playback.onScreen') === true;
+  const canSay = useServerHas("playback.onScreen") === true;
   const watching = useQuery(profileQueries.watching());
   const isOn = isOffered && canSay && watching.data?.showsOnScreen === true;
   const found = useQuery({ ...playbackQueries.onScreen(mediaId), enabled: isOn });

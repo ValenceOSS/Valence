@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
-import type { MenuOption } from '@ValenceUI/OptionMenu.types';
+import type { ReactNode } from "react";
+import type { MenuOption } from "@ValenceUI/OptionMenu.types";
 
-type SplitButtonTone = 'confirm' | 'secondary' | 'raised';
+type SplitButtonTone = "confirm" | "secondary" | "raised";
 
 type SplitButtonChoice = {
   choiceLabel: string;
@@ -23,8 +23,8 @@ type SplitButtonProps = {
   onClick: () => void;
   tone?: SplitButtonTone;
   endTone?: SplitButtonTone;
-  size?: 'sm' | 'md' | 'lg' | 'play';
-  shape?: 'joined' | 'parted';
+  size?: "sm" | "md" | "lg" | "play";
+  shape?: "joined" | "parted";
   isDisabled?: boolean;
   className?: string;
 } & (

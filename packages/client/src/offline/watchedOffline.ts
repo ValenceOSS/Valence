@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { fetchWatchProgress, reportWatchProgress } from '@ValenceClient/playback/watchProgress';
-import { hasWatchedToTheEnd } from '@ValenceContracts/schemas/WatchProgress';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { fetchWatchProgress, reportWatchProgress } from "@ValenceClient/playback/watchProgress";
+import { hasWatchedToTheEnd } from "@ValenceContracts/schemas/WatchProgress";
 
-const STORAGE_KEY = 'valence.offline.watched';
+const STORAGE_KEY = "valence.offline.watched";
 
 const WRITE_EVERY_SECONDS = 5;
 

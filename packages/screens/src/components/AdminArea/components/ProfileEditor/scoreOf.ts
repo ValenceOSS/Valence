@@ -5,7 +5,7 @@
  * @returns The score, null for none, or undefined where it is not a whole number.
  */
 const scoreOf = (text: string): number | null | undefined => {
-  if (text.trim() === '') {
+  if (text.trim() === "") {
     return null;
   }
 

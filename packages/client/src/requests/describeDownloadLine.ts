@@ -1,8 +1,8 @@
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { partsOfTimeLeft } from '@ValenceCore/functions/partsOfTimeLeft';
-import { describeDownloadHold } from '@ValenceClient/requests/describeDownloadHold';
-import type { RequestProgress } from '@ValenceContracts/schemas/CatalogueTitle';
-import { t } from '@ValenceI18n/t';
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { partsOfTimeLeft } from "@ValenceCore/functions/partsOfTimeLeft";
+import { describeDownloadHold } from "@ValenceClient/requests/describeDownloadHold";
+import type { RequestProgress } from "@ValenceContracts/schemas/CatalogueTitle";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says how a download is going in one line of words, for a screen that shows it as text rather
@@ -21,7 +21,7 @@ const describeDownloadLine = (progress: RequestProgress): string | null => {
     parts.push(
       progress.doneBytes === null
         ? formatBytes(progress.sizeBytes)
-        : t('common.doneOfTotal', {
+        : t("common.doneOfTotal", {
             done: formatBytes(progress.doneBytes),
             total: formatBytes(progress.sizeBytes),
           }),
@@ -37,14 +37,14 @@ const describeDownloadLine = (progress: RequestProgress): string | null => {
 
     parts.push(
       left === null
-        ? t('client.requests.describeDownloadLine.underAMinuteLeft')
-        : t('common.durationLeft', {
-            timeLeft: left.map((part) => `${part.value.toString()} ${part.unit}`).join(' '),
+        ? t("client.requests.describeDownloadLine.underAMinuteLeft")
+        : t("common.durationLeft", {
+            timeLeft: left.map((part) => `${part.value.toString()} ${part.unit}`).join(" "),
           }),
     );
   }
 
-  return parts.length === 0 ? null : parts.join(' · ');
+  return parts.length === 0 ? null : parts.join(" · ");
 };
 
 export { describeDownloadLine };

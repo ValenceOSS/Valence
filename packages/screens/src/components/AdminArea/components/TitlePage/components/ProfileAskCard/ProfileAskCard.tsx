@@ -1,7 +1,7 @@
-import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import type { ProfileAskCardProps } from './ProfileAskCard.types';
-import { t } from '@ValenceI18n/t';
+import { nameOfAskerFor } from "@ValenceClient/requests/nameOfAskerFor";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import type { ProfileAskCardProps } from "./ProfileAskCard.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Where a title waits on the operator because somebody asked for it at a higher quality profile
@@ -21,16 +21,16 @@ const ProfileAskCard = ({
   canKeepBoth,
   onDecide,
 }: ProfileAskCardProps) => {
-  const asked = ask.profileName ?? t('common.aHigherProfile');
-  const current = currentName ?? t('common.itsLibrarysProfile');
+  const asked = ask.profileName ?? t("common.aHigherProfile");
+  const current = currentName ?? t("common.itsLibrarysProfile");
 
   return (
     <section
-      aria-label={t('screens.adminArea.titlePage.profileAskCard.aHigherQualityAsk')}
+      aria-label={t("screens.adminArea.titlePage.profileAskCard.aHigherQualityAsk")}
       className="flex flex-col gap-3 rounded-2xl border border-line bg-surface-raised p-5 sm:flex-row sm:items-center"
     >
       <p className="flex-1 text-sm text-text">
-        {t('screens.adminArea.titlePage.profileAskCard.nameAskedForProfile', {
+        {t("screens.adminArea.titlePage.profileAskCard.nameAskedForProfile", {
           name: nameOfAskerFor(ask.asker, null),
           asked,
           current,
@@ -44,10 +44,10 @@ const ProfileAskCard = ({
             size="sm"
             disabled={isBusy}
             onClick={() => {
-              onDecide('both');
+              onDecide("both");
             }}
           >
-            {t('screens.adminArea.titlePage.profileAskCard.getBoth')}
+            {t("screens.adminArea.titlePage.profileAskCard.getBoth")}
           </Button>
         ) : null}
         <Button
@@ -55,26 +55,26 @@ const ProfileAskCard = ({
           size="sm"
           loading={isBusy}
           onClick={() => {
-            onDecide('switch');
+            onDecide("switch");
           }}
         >
-          {t('screens.adminArea.titlePage.profileAskCard.switchToProfile', { profile: asked })}
+          {t("screens.adminArea.titlePage.profileAskCard.switchToProfile", { profile: asked })}
         </Button>
         <Button
           variant="secondary"
           size="sm"
           disabled={isBusy}
           onClick={() => {
-            onDecide('keep');
+            onDecide("keep");
           }}
         >
-          {t('screens.adminArea.titlePage.profileAskCard.keepProfile', { profile: current })}
+          {t("screens.adminArea.titlePage.profileAskCard.keepProfile", { profile: current })}
         </Button>
       </span>
     </section>
   );
 };
 
-ProfileAskCard.displayName = 'ProfileAskCard';
+ProfileAskCard.displayName = "ProfileAskCard";
 
 export { ProfileAskCard };

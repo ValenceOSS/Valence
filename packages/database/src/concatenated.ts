@@ -1,1 +1,1 @@
-export { concatenated } from '#dialect/concatenated';
+export { concatenated } from "#dialect/concatenated";

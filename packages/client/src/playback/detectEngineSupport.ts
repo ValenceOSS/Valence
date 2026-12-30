@@ -1,62 +1,62 @@
-import type { EngineSupport } from './EngineSupport';
-import type { EnginesBrowser } from './EnginesBrowser';
-import type { ToneMappingCheck } from './ToneMappingCheck';
+import type { EngineSupport } from "./EngineSupport";
+import type { EnginesBrowser } from "./EnginesBrowser";
+import type { ToneMappingCheck } from "./ToneMappingCheck";
 
 const VIDEO_PROBES = [
-  { codec: 'h264', config: 'avc1.640033' },
-  { codec: 'hevc', config: 'hvc1.1.6.L153.B0' },
-  { codec: 'av1', config: 'av01.0.13M.08' },
-  { codec: 'vp9', config: 'vp09.00.41.08' },
-  { codec: 'vp8', config: 'vp8' },
+  { codec: "h264", config: "avc1.640033" },
+  { codec: "hevc", config: "hvc1.1.6.L153.B0" },
+  { codec: "av1", config: "av01.0.13M.08" },
+  { codec: "vp9", config: "vp09.00.41.08" },
+  { codec: "vp8", config: "vp8" },
 ] as const;
 
 const TEN_BIT_VIDEO_PROBES = [
-  { codec: 'hevc', config: 'hvc1.2.4.L153.B0' },
-  { codec: 'av1', config: 'av01.0.13M.10' },
-  { codec: 'vp9', config: 'vp09.02.41.10' },
+  { codec: "hevc", config: "hvc1.2.4.L153.B0" },
+  { codec: "av1", config: "av01.0.13M.10" },
+  { codec: "vp9", config: "vp09.02.41.10" },
 ] as const;
 
 const REMUXED_VIDEO = [
-  { codec: 'h264', mimeType: 'video/mp4; codecs="avc1.640033"' },
-  { codec: 'hevc', mimeType: 'video/mp4; codecs="hvc1.1.6.L153.B0"' },
-  { codec: 'av1', mimeType: 'video/mp4; codecs="av01.0.13M.08"' },
-  { codec: 'vp9', mimeType: 'video/mp4; codecs="vp09.00.41.08"' },
+  { codec: "h264", mimeType: 'video/mp4; codecs="avc1.640033"' },
+  { codec: "hevc", mimeType: 'video/mp4; codecs="hvc1.1.6.L153.B0"' },
+  { codec: "av1", mimeType: 'video/mp4; codecs="av01.0.13M.08"' },
+  { codec: "vp9", mimeType: 'video/mp4; codecs="vp09.00.41.08"' },
 ] as const;
 
 const REMUXED_TEN_BIT_VIDEO = [
-  { codec: 'hevc', mimeType: 'video/mp4; codecs="hvc1.2.4.L153.B0"' },
-  { codec: 'av1', mimeType: 'video/mp4; codecs="av01.0.13M.10"' },
-  { codec: 'vp9', mimeType: 'video/mp4; codecs="vp09.02.41.10"' },
+  { codec: "hevc", mimeType: 'video/mp4; codecs="hvc1.2.4.L153.B0"' },
+  { codec: "av1", mimeType: 'video/mp4; codecs="av01.0.13M.10"' },
+  { codec: "vp9", mimeType: 'video/mp4; codecs="vp09.02.41.10"' },
 ] as const;
 
-const RESUMED_ONLY_FROM_IDR = 'hevc';
+const RESUMED_ONLY_FROM_IDR = "hevc";
 
 const CARRIED_AUDIO = [
-  { codec: 'aac', mimeType: 'audio/mp4; codecs="mp4a.40.2"' },
-  { codec: 'opus', mimeType: 'audio/mp4; codecs="opus"' },
-  { codec: 'flac', mimeType: 'audio/mp4; codecs="flac"' },
-  { codec: 'mp3', mimeType: 'audio/mp4; codecs="mp3"' },
-  { codec: 'ac3', mimeType: 'audio/mp4; codecs="ac-3"' },
-  { codec: 'eac3', mimeType: 'audio/mp4; codecs="ec-3"' },
+  { codec: "aac", mimeType: 'audio/mp4; codecs="mp4a.40.2"' },
+  { codec: "opus", mimeType: 'audio/mp4; codecs="opus"' },
+  { codec: "flac", mimeType: 'audio/mp4; codecs="flac"' },
+  { codec: "mp3", mimeType: 'audio/mp4; codecs="mp3"' },
+  { codec: "ac3", mimeType: 'audio/mp4; codecs="ac-3"' },
+  { codec: "eac3", mimeType: 'audio/mp4; codecs="ec-3"' },
 ] as const;
 
 const DECODED_AUDIO = [
-  { codec: 'aac', config: 'mp4a.40.2' },
-  { codec: 'opus', config: 'opus' },
-  { codec: 'flac', config: 'flac' },
-  { codec: 'mp3', config: 'mp3' },
-  { codec: 'vorbis', config: 'vorbis' },
+  { codec: "aac", config: "mp4a.40.2" },
+  { codec: "opus", config: "opus" },
+  { codec: "flac", config: "flac" },
+  { codec: "mp3", config: "mp3" },
+  { codec: "vorbis", config: "vorbis" },
 ] as const;
 
-const DECODED_IN_THE_PAGE = ['pcm'] as const;
+const DECODED_IN_THE_PAGE = ["pcm"] as const;
 
-const DECODED_WITH_WEBASSEMBLY = ['ac3', 'eac3', 'dts'] as const;
+const DECODED_WITH_WEBASSEMBLY = ["ac3", "eac3", "dts"] as const;
 
 const LOSSLESS_AS = 'audio/mp4; codecs="flac"';
 
-const DECODED_BY_VALENCE = ['truehd'] as const;
+const DECODED_BY_VALENCE = ["truehd"] as const;
 
-const PICTURES_DECODED_BY_VALENCE = ['mpeg2'] as const;
+const PICTURES_DECODED_BY_VALENCE = ["mpeg2"] as const;
 
 const RE_ENCODED_AS = 'audio/mp4; codecs="opus"';
 
@@ -101,7 +101,7 @@ const toneMappingCheckOf = async (
   try {
     return await check(codec);
   } catch (error) {
-    return { outcome: 'failed', reason: error instanceof Error ? error.message : String(error) };
+    return { outcome: "failed", reason: error instanceof Error ? error.message : String(error) };
   }
 };
 
@@ -167,7 +167,7 @@ const detectEngineSupport = async (browser: EnginesBrowser): Promise<EngineSuppo
       canEncodeAudio !== null &&
       (await answerOf(() =>
         canEncodeAudio({
-          codec: 'opus',
+          codec: "opus",
           sampleRate: 48_000,
           numberOfChannels: 2,
           bitrate: 192_000,
@@ -218,7 +218,7 @@ const detectEngineSupport = async (browser: EnginesBrowser): Promise<EngineSuppo
               codec,
               tenBitVideoCodecs.includes(codec)
                 ? await toneMappingCheckOf(checkToneMapping, codec)
-                : { outcome: 'notDecodable' },
+                : { outcome: "notDecodable" },
             ]),
           ),
         );
@@ -231,7 +231,7 @@ const detectEngineSupport = async (browser: EnginesBrowser): Promise<EngineSuppo
         remuxVideoCodecs,
         remuxTenBitVideoCodecs: REMUXED_TEN_BIT_VIDEO.filter(remuxes).map(({ codec }) => codec),
         toneMappedCodecs: Object.entries(toneMappingChecks)
-          .filter(([, check]) => check?.outcome === 'trusted')
+          .filter(([, check]) => check?.outcome === "trusted")
           .map(([codec]) => codec),
         toneMappingChecks,
         audioCodecs,

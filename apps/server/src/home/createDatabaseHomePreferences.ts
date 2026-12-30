@@ -1,8 +1,8 @@
-import { eq } from 'drizzle-orm';
-import { upsert } from '@ValenceDatabase/upsert';
-import { homePreference } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { HomePreferenceStore } from './HomePreferenceStore';
+import { eq } from "drizzle-orm";
+import { upsert } from "@ValenceDatabase/upsert";
+import { homePreference } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { HomePreferenceStore } from "./HomePreferenceStore";
 
 /**
  * What each profile keeps off its home page, kept in the database.
@@ -11,7 +11,7 @@ import type { HomePreferenceStore } from './HomePreferenceStore';
  * @returns The store.
  */
 const createDatabaseHomePreferences = (db: AnyValenceDatabase): HomePreferenceStore => {
-  const read: HomePreferenceStore['read'] = async (profileId) => {
+  const read: HomePreferenceStore["read"] = async (profileId) => {
     const [row] = await db
       .select()
       .from(homePreference)

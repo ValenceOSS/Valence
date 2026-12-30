@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { createPlaylist, updatePlaylist } from '@ValenceClient/music/fetchPlaylists';
-import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import type { APlaylistDetailsProps } from './APlaylistDetails.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { createPlaylist, updatePlaylist } from "@ValenceClient/music/fetchPlaylists";
+import { ASheet } from "@ValenceMobile/components/ASheet/ASheet";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { Toggle } from "@ValenceMobile/components/Toggle/Toggle";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import type { APlaylistDetailsProps } from "./APlaylistDetails.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
-  ordered: { alignItems: 'center', flexDirection: 'row', gap: 12 },
+  ordered: { alignItems: "center", flexDirection: "row", gap: 12 },
   orderedWords: { flex: 1, gap: 2 },
 });
 
@@ -24,8 +24,8 @@ const styles = StyleSheet.create({
  * @param onDone - Told which playlist was made or saved.
  */
 const APlaylistDetails = ({ isOpen, editing, onClose, onDone }: APlaylistDetailsProps) => {
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
   const [isOrdered, setIsOrdered] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -35,8 +35,8 @@ const APlaylistDetails = ({ isOpen, editing, onClose, onDone }: APlaylistDetails
       return;
     }
 
-    setName(editing?.name ?? '');
-    setDescription(editing?.description ?? '');
+    setName(editing?.name ?? "");
+    setDescription(editing?.description ?? "");
     setIsOrdered(editing?.isOrdered ?? false);
     setProblem(null);
   }, [isOpen, editing]);
@@ -44,8 +44,8 @@ const APlaylistDetails = ({ isOpen, editing, onClose, onDone }: APlaylistDetails
   const save = async () => {
     const called = name.trim();
 
-    if (called === '') {
-      setProblem(t('common.aPlaylistNeedsAName'));
+    if (called === "") {
+      setProblem(t("common.aPlaylistNeedsAName"));
 
       return;
     }
@@ -57,14 +57,14 @@ const APlaylistDetails = ({ isOpen, editing, onClose, onDone }: APlaylistDetails
     if (editing === null) {
       const made = await createPlaylist({
         name: called,
-        ...(said === '' ? {} : { description: said }),
+        ...(said === "" ? {} : { description: said }),
         isOrdered,
       });
 
       setIsSaving(false);
 
       if (made === null) {
-        setProblem(t('common.thatPlaylistCouldNotBeMade'));
+        setProblem(t("common.thatPlaylistCouldNotBeMade"));
 
         return;
       }
@@ -76,14 +76,14 @@ const APlaylistDetails = ({ isOpen, editing, onClose, onDone }: APlaylistDetails
 
     const isSaved = await updatePlaylist(editing.id, {
       name: called,
-      description: said === '' ? null : said,
+      description: said === "" ? null : said,
       isOrdered,
     });
 
     setIsSaving(false);
 
     if (!isSaved) {
-      setProblem(t('common.thatCouldNotBeSaved'));
+      setProblem(t("common.thatCouldNotBeSaved"));
 
       return;
     }
@@ -94,32 +94,32 @@ const APlaylistDetails = ({ isOpen, editing, onClose, onDone }: APlaylistDetails
   return (
     <ASheet
       isOpen={isOpen}
-      title={editing === null ? t('common.newPlaylist') : t('common.editPlaylist')}
-      closeLabel={t('common.cancel')}
+      title={editing === null ? t("common.newPlaylist") : t("common.editPlaylist")}
+      closeLabel={t("common.cancel")}
       onClose={onClose}
     >
       <TextField
-        label={t('common.name')}
+        label={t("common.name")}
         value={name}
         onValueChange={setName}
-        placeholder={t('common.name')}
+        placeholder={t("common.name")}
       />
       <TextField
-        label={t('common.description')}
+        label={t("common.description")}
         value={description}
         onValueChange={setDescription}
-        placeholder={t('common.description')}
+        placeholder={t("common.description")}
       />
 
       {editing?.isSmart === true ? null : (
         <View style={styles.ordered}>
           <View style={styles.orderedWords}>
-            <Words>{t('common.theOrderMatters')}</Words>
+            <Words>{t("common.theOrderMatters")}</Words>
             <Words size="small" tone="muted">
-              {t('common.forChaptersASeriesInRelease')}
+              {t("common.forChaptersASeriesInRelease")}
             </Words>
           </View>
-          <Toggle label={t('common.theOrderMatters')} isOn={isOrdered} onToggle={setIsOrdered} />
+          <Toggle label={t("common.theOrderMatters")} isOn={isOrdered} onToggle={setIsOrdered} />
         </View>
       )}
 
@@ -131,12 +131,12 @@ const APlaylistDetails = ({ isOpen, editing, onClose, onDone }: APlaylistDetails
           void save();
         }}
       >
-        {editing === null ? t('common.create') : t('common.save')}
+        {editing === null ? t("common.create") : t("common.save")}
       </Button>
     </ASheet>
   );
 };
 
-APlaylistDetails.displayName = 'APlaylistDetails';
+APlaylistDetails.displayName = "APlaylistDetails";
 
 export { APlaylistDetails };

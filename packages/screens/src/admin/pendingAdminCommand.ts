@@ -1,4 +1,4 @@
-import type { AdminCommandId } from '@ValenceScreens/components/AdminArea/adminCommands';
+import type { AdminCommandId } from "@ValenceScreens/components/AdminArea/adminCommands";
 
 let pending: AdminCommandId | null = null;
 

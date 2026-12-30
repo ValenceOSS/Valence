@@ -1,4 +1,4 @@
-import type { WatchParty } from '@ValenceContracts/schemas/WatchParty';
+import type { WatchParty } from "@ValenceContracts/schemas/WatchParty";
 
 /**
  * A party watching a film, with nobody in it and nothing held up, for a test to change what it needs.
@@ -7,9 +7,9 @@ import type { WatchParty } from '@ValenceContracts/schemas/WatchParty';
  * @returns The party.
  */
 const aWatchParty = (change: Partial<WatchParty> = {}): WatchParty => ({
-  id: 'p-1',
-  kind: 'watch',
-  mediaId: 'film-1',
+  id: "p-1",
+  kind: "watch",
+  mediaId: "film-1",
   createdAtMs: 0,
   everyoneMaySeek: true,
   everyoneMayPlayPause: true,

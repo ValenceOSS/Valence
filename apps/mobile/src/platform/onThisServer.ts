@@ -1,4 +1,4 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
 const WHOLE = /^[a-z][a-z0-9+.-]*:/iu;
 
@@ -16,6 +16,6 @@ const WHOLE = /^[a-z][a-z0-9+.-]*:/iu;
  * @returns The whole address.
  */
 const onThisServer = (path: string): string =>
-  WHOLE.test(path) ? path : `${platformInUse().serverAddress() ?? ''}${path}`;
+  WHOLE.test(path) ? path : `${platformInUse().serverAddress() ?? ""}${path}`;
 
 export { onThisServer };

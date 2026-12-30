@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { ClientKindSchema } from './ClientKind';
+import { z } from "zod";
+import { ClientKindSchema } from "./ClientKind";
 
 const AboutSchema = z.object({
   version: z.string().optional(),

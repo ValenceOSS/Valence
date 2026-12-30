@@ -1,17 +1,17 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 const DOLBY: Readonly<Record<string, () => string>> = {
-  atmos: () => t('client.library.qualityBadges.dolbyAtmos'),
-  truehd: () => t('client.library.qualityBadges.dolbyTrueHD'),
-  eac3: () => t('client.library.qualityBadges.dolbyDigital2'),
-  ac3: () => t('client.library.qualityBadges.dolbyDigital'),
+  atmos: () => t("client.library.qualityBadges.dolbyAtmos"),
+  truehd: () => t("client.library.qualityBadges.dolbyTrueHD"),
+  eac3: () => t("client.library.qualityBadges.dolbyDigital2"),
+  ac3: () => t("client.library.qualityBadges.dolbyDigital"),
 };
 
 const FORMATS: Readonly<Record<string, string>> = {
   // oxlint-disable-next-line valence/no-hard-coded-strings -- a sound format's own name
-  opus: 'Opus',
+  opus: "Opus",
   // oxlint-disable-next-line valence/no-hard-coded-strings -- a sound format's own name
-  vorbis: 'Vorbis',
+  vorbis: "Vorbis",
 };
 
 /**

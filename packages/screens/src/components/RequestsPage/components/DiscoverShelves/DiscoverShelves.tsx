@@ -1,21 +1,21 @@
-import { Fragment, useLayoutEffect, useRef } from 'react';
-import { useQueries, useQuery } from '@tanstack/react-query';
-import { useShell } from '@ValenceClient/shell/useShell';
-import { isOnItsFirstTry } from '@ValenceClient/query/isOnItsFirstTry';
-import { DiscoverHero } from '@ValenceScreens/components/RequestsPage/components/DiscoverHero/DiscoverHero';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { discoverHeroTitles } from '@ValenceClient/requests/discoverHeroTitles';
-import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { AskableMusicShelf } from '@ValenceScreens/components/RequestsPage/components/AskableMusicShelf/AskableMusicShelf';
-import { OnItsWayShelf } from '@ValenceScreens/components/RequestsPage/components/OnItsWayShelf/OnItsWayShelf';
-import { StudiosRail } from '@ValenceScreens/components/RequestsPage/components/StudiosRail/StudiosRail';
-import { TitleShelf } from '@ValenceScreens/components/RequestsPage/components/TitleShelf/TitleShelf';
-import type { CatalogueShelf } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { DiscoverShelvesProps } from './DiscoverShelves.types';
-import { t } from '@ValenceI18n/t';
+import { Fragment, useLayoutEffect, useRef } from "react";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { useShell } from "@ValenceClient/shell/useShell";
+import { isOnItsFirstTry } from "@ValenceClient/query/isOnItsFirstTry";
+import { DiscoverHero } from "@ValenceScreens/components/RequestsPage/components/DiscoverHero/DiscoverHero";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { discoverHeroTitles } from "@ValenceClient/requests/discoverHeroTitles";
+import { isBookRequest } from "@ValenceContracts/functions/isBookRequest";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { AskableMusicShelf } from "@ValenceScreens/components/RequestsPage/components/AskableMusicShelf/AskableMusicShelf";
+import { OnItsWayShelf } from "@ValenceScreens/components/RequestsPage/components/OnItsWayShelf/OnItsWayShelf";
+import { StudiosRail } from "@ValenceScreens/components/RequestsPage/components/StudiosRail/StudiosRail";
+import { TitleShelf } from "@ValenceScreens/components/RequestsPage/components/TitleShelf/TitleShelf";
+import type { CatalogueShelf } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { DiscoverShelvesProps } from "./DiscoverShelves.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Whether a shelf holds music, which decides how it is drawn: covers and faces rather than posters.
@@ -91,7 +91,7 @@ const DiscoverShelves = ({
     return (
       <ErrorState
         size="section"
-        title={t('common.whatThereIsToAskForCouldNotBeRead')}
+        title={t("common.whatThereIsToAskForCouldNotBeRead")}
         tryingAgain={discovered.isFetching}
         onTryAgain={() => {
           void discovered.refetch();
@@ -101,7 +101,7 @@ const DiscoverShelves = ({
   }
 
   if (discovered.data === undefined) {
-    return <Spinner center="page" label={t('common.readingWhatThereIsToAsk')} />;
+    return <Spinner center="page" label={t("common.readingWhatThereIsToAsk")} />;
   }
 
   const { shelves, studios } = discovered.data;
@@ -138,6 +138,6 @@ const DiscoverShelves = ({
   );
 };
 
-DiscoverShelves.displayName = 'DiscoverShelves';
+DiscoverShelves.displayName = "DiscoverShelves";
 
 export { DiscoverShelves };

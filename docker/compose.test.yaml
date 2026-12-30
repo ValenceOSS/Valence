@@ -14,11 +14,11 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: valence
     ports:
-      - '3307:3306'
+      - "3307:3306"
     tmpfs:
       - /var/lib/mysql
     healthcheck:
-      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '-uroot', '-pvalence']
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pvalence"]
       interval: 2s
       retries: 60
 
@@ -29,11 +29,11 @@ services:
     environment:
       MARIADB_ROOT_PASSWORD: valence
     ports:
-      - '3308:3306'
+      - "3308:3306"
     tmpfs:
       - /var/lib/mysql
     healthcheck:
-      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 2s
       retries: 60
 
@@ -45,10 +45,10 @@ services:
     environment:
       MARIADB_ROOT_PASSWORD: valence
     ports:
-      - '3309:3306'
+      - "3309:3306"
     tmpfs:
       - /var/lib/mysql
     healthcheck:
-      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 2s
       retries: 60

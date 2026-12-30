@@ -1,5 +1,5 @@
-import { segmentsLitAt } from '@ValenceCore/functions/segmentsLitAt';
-import { glowOverATurn } from './glowOverATurn';
+import { segmentsLitAt } from "@ValenceCore/functions/segmentsLitAt";
+import { glowOverATurn } from "./glowOverATurn";
 
 const COUNT = 8;
 
@@ -27,8 +27,8 @@ const brightnessAt = (
   return end === start ? high : low + ((tick - start) / (end - start)) * (high - low);
 };
 
-describe('glowOverATurn', () => {
-  it('runs from the start of a turn to its end, never going back', () => {
+describe("glowOverATurn", () => {
+  it("runs from the start of a turn to its end, never going back", () => {
     for (let at = 0; at < COUNT; at += 1) {
       const { inputRange } = glowOverATurn(at, COUNT, 0.8, 0.2, (share) => share);
 
@@ -41,7 +41,7 @@ describe('glowOverATurn', () => {
     }
   });
 
-  it('is lit at every tick the ring lights it on, and dim at every other', () => {
+  it("is lit at every tick the ring lights it on, and dim at every other", () => {
     for (let at = 0; at < COUNT; at += 1) {
       const glow = glowOverATurn(at, COUNT, 0.8, 0.2, (share) => share);
 

@@ -1,5 +1,5 @@
-import { readFile, readdir } from 'node:fs/promises';
-import { join } from 'node:path';
+import { readFile, readdir } from "node:fs/promises";
+import { join } from "node:path";
 
 /**
  * Finds a process and every process under it, however deep, from a `/proc` filesystem.
@@ -21,8 +21,8 @@ const processTreeIn = async (proc: string, pid: number): Promise<number[] | null
     names
       .filter((name) => /^\d+$/.test(name))
       .map(async (name) => {
-        const stat = await readFile(join(proc, name, 'stat'), 'utf8').catch(() => null);
-        const fields = stat?.slice(stat.lastIndexOf(')') + 2).split(' ');
+        const stat = await readFile(join(proc, name, "stat"), "utf8").catch(() => null);
+        const fields = stat?.slice(stat.lastIndexOf(")") + 2).split(" ");
         const parent = Number(fields?.[1]);
 
         if (Number.isInteger(parent)) {

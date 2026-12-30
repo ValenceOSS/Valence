@@ -1,12 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { ChevronRight } from '@keyline-icons/react-native';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
-import type { SettingRowProps } from './SettingRow.types';
+import { StyleSheet, Text, View } from "react-native";
+import { ChevronRight } from "@keyline-icons/react-native";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
+import type { SettingRowProps } from "./SettingRow.types";
 
 const ICON = 32;
 
@@ -47,7 +47,7 @@ const SettingRow = ({
 }: SettingRowProps) => (
   <Focusable
     ref={ref}
-    label={[label, hint, detail].filter((part) => part !== undefined).join(', ')}
+    label={[label, hint, detail].filter((part) => part !== undefined).join(", ")}
     scale={1}
     onPress={onPress}
     {...(onFocus === undefined ? {} : { onFocus })}
@@ -98,25 +98,25 @@ const SettingRow = ({
   </Focusable>
 );
 
-SettingRow.displayName = 'SettingRow';
+SettingRow.displayName = "SettingRow";
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.sm,
     minHeight: 80,
     paddingHorizontal: tokens.space.md,
     paddingVertical: tokens.space.xs,
   },
-  marked: { backgroundColor: 'rgba(255,255,255,0.12)' },
-  focused: { backgroundColor: '#ffffff' },
+  marked: { backgroundColor: "rgba(255,255,255,0.12)" },
+  focused: { backgroundColor: "#ffffff" },
   words: { flex: 1, gap: 2 },
   label: {
     fontFamily: FONT_FAMILIES.sans,
     fontSize: tokens.type.body,
     lineHeight: lineFor(tokens.type.body),
-    fontWeight: '500',
+    fontWeight: "500",
   },
   hint: {
     fontFamily: FONT_FAMILIES.sans,
@@ -126,26 +126,26 @@ const styles = StyleSheet.create({
   detail: {
     fontFamily: FONT_FAMILIES.sans,
     flexShrink: 1,
-    maxWidth: '50%',
+    maxWidth: "50%",
     fontSize: tokens.type.small,
     lineHeight: lineFor(tokens.type.small),
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
   },
-  set: { fontWeight: '700' },
+  set: { fontWeight: "700" },
   count: {
     minWidth: 40,
-    alignItems: 'center',
+    alignItems: "center",
     paddingHorizontal: tokens.space.xs,
     borderRadius: tokens.radii.round,
-    backgroundColor: 'rgba(255,255,255,0.16)',
+    backgroundColor: "rgba(255,255,255,0.16)",
   },
-  countFocused: { backgroundColor: 'rgba(0,0,0,0.1)' },
+  countFocused: { backgroundColor: "rgba(0,0,0,0.1)" },
   number: {
     fontFamily: FONT_FAMILIES.sans,
     fontSize: tokens.type.small,
     lineHeight: lineFor(tokens.type.small),
-    fontWeight: '700',
-    fontVariant: ['tabular-nums'],
+    fontWeight: "700",
+    fontVariant: ["tabular-nums"],
   },
 });
 

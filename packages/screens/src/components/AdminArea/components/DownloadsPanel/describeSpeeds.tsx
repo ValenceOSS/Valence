@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { speedsOf } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/speedsOf';
+import type { ReactNode } from "react";
+import { speedsOf } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/speedsOf";
 
 /**
  * Says how fast something is coming down and going up on one line, leaving out a direction there

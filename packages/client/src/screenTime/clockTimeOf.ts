@@ -7,7 +7,7 @@
 const clockTimeOf = (minuteOfDay: number): string =>
   new Date(2000, 0, 1, Math.floor(minuteOfDay / 60), minuteOfDay % 60).toLocaleTimeString(
     undefined,
-    { hour: '2-digit', minute: '2-digit' },
+    { hour: "2-digit", minute: "2-digit" },
   );
 
 export { clockTimeOf };

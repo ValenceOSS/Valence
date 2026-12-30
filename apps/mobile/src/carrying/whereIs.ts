@@ -1,5 +1,5 @@
-import type { AnimatedRef } from 'react-native-reanimated';
-import type { ARectOnScreen } from './makeTheCarried.types';
+import type { AnimatedRef } from "react-native-reanimated";
+import type { ARectOnScreen } from "./makeTheCarried.types";
 
 /**
  * Where a view is on screen, from the top left of the layer things are carried in, read at once

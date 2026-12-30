@@ -1,4 +1,4 @@
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
 
 const SUBTLE = 0.06;
 

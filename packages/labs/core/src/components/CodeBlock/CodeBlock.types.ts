@@ -1,11 +1,11 @@
 type CodeToken = {
-  kind: 'plain' | 'comment' | 'string' | 'tag' | 'attr' | 'keyword' | 'number' | 'brace';
+  kind: "plain" | "comment" | "string" | "tag" | "attr" | "keyword" | "number" | "brace";
   text: string;
 };
 
 type CodeBlockProps = {
   code: string;
-  language?: 'tsx' | 'text' | undefined;
+  language?: "tsx" | "text" | undefined;
   label?: string | undefined;
   numbers?: boolean | undefined;
   marked?: readonly (number | readonly [number, number])[] | undefined;
@@ -15,7 +15,7 @@ type CodeBlockProps = {
   wrap?: boolean | undefined;
   foldAt?: number | undefined;
   open?: boolean | undefined;
-  look?: 'panel' | 'flush' | undefined;
+  look?: "panel" | "flush" | undefined;
   className?: string | undefined;
 };
 

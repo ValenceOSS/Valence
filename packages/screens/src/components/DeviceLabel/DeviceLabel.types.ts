@@ -1,5 +1,5 @@
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
-import type { DeviceIdentity } from '@ValenceContracts/schemas/DeviceIdentity';
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
+import type { DeviceIdentity } from "@ValenceContracts/schemas/DeviceIdentity";
 
 type DeviceLabelProps = {
   device: string;

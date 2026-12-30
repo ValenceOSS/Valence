@@ -1,23 +1,23 @@
-import { useCallback, useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { SEASON_STANDING_NAMES } from '@ValenceClient/requests/SEASON_STANDING_NAMES';
-import { isSeasonHeld } from '@ValenceClient/requests/isSeasonHeld';
-import { theSeasonsTicked } from '@ValenceClient/requests/theSeasonsTicked';
-import { tickASeason } from '@ValenceClient/requests/tickASeason';
-import { tickEverySeason } from '@ValenceClient/requests/tickEverySeason';
-import type { SeasonChooserProps } from './SeasonChooser.types';
-import { t } from '@ValenceI18n/t';
+import { useCallback, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Plus as PlusIcon } from "@keyline-icons/react";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { nameSeason } from "@ValenceClient/library/nameSeason";
+import { SEASON_STANDING_NAMES } from "@ValenceClient/requests/SEASON_STANDING_NAMES";
+import { isSeasonHeld } from "@ValenceClient/requests/isSeasonHeld";
+import { theSeasonsTicked } from "@ValenceClient/requests/theSeasonsTicked";
+import { tickASeason } from "@ValenceClient/requests/tickASeason";
+import { tickEverySeason } from "@ValenceClient/requests/tickEverySeason";
+import type { SeasonChooserProps } from "./SeasonChooser.types";
+import { t } from "@ValenceI18n/t";
 
 const COVER =
-  'flex aspect-[2/3] w-12 shrink-0 items-center justify-center overflow-hidden rounded-[calc(20px*var(--round))] bg-wash ring-1 ring-border';
+  "flex aspect-[2/3] w-12 shrink-0 items-center justify-center overflow-hidden rounded-[calc(20px*var(--round))] bg-wash ring-1 ring-border";
 
 /**
  * Which of a series' seasons to ask for, drawn as a programme's episodes are: a heading with a way
@@ -89,11 +89,11 @@ const SeasonChooser = ({
   return (
     <div className="flex flex-col gap-3">
       <header className="flex items-center justify-between gap-3">
-        <h3 className="text-lg font-semibold text-text">{t('screens.seasonChooser.seasons')}</h3>
+        <h3 className="text-lg font-semibold text-text">{t("screens.seasonChooser.seasons")}</h3>
 
         {rows.length === 0 ? null : (
           <Switch
-            label={t('common.everySeason')}
+            label={t("common.everySeason")}
             checked={isEveryOne}
             onCheckedChange={() => {
               choose(tickEverySeason(seasons, rows, !isEveryOne));
@@ -105,16 +105,16 @@ const SeasonChooser = ({
       {listed.data === undefined ? (
         <Spinner
           center="area"
-          label={t('screens.seasonChooser.askingTheCatalogueForItsSeasons')}
+          label={t("screens.seasonChooser.askingTheCatalogueForItsSeasons")}
           size="sm"
         />
       ) : rows.length === 0 ? (
         <p className="text-sm text-muted">
-          {t('screens.seasonChooser.theCatalogueListsNoSeasonsFor')}
+          {t("screens.seasonChooser.theCatalogueListsNoSeasonsFor")}
         </p>
       ) : (
         <>
-          <div role="group" aria-label={t('screens.seasonChooser.whichSeasons')}>
+          <div role="group" aria-label={t("screens.seasonChooser.whichSeasons")}>
             <List>
               {rows.map((row) => {
                 const name = row.name ?? nameSeason(row.season);
@@ -125,12 +125,12 @@ const SeasonChooser = ({
                     key={row.season}
                     title={name}
                     description={[
-                      t('common.count.episodes', { count: row.episodeCount }),
+                      t("common.count.episodes", { count: row.episodeCount }),
                       row.firstAired?.slice(0, 4) ?? null,
                       SEASON_STANDING_NAMES[row.standing],
                     ]
                       .filter((part) => part !== null)
-                      .join(' · ')}
+                      .join(" · ")}
                     media={
                       <span className={COVER}>
                         {row.posterUrl === null || row.posterUrl === undefined ? (
@@ -162,8 +162,8 @@ const SeasonChooser = ({
               })}
 
               <ListRow
-                title={t('phone.theSeasons.newSeasons')}
-                description={t('phone.theSeasons.fetchedAsEachOneAirs')}
+                title={t("phone.theSeasons.newSeasons")}
+                description={t("phone.theSeasons.fetchedAsEachOneAirs")}
                 media={
                   <span className={COVER}>
                     <Icon of={PlusIcon} size={22} tone="muted" />
@@ -171,7 +171,7 @@ const SeasonChooser = ({
                 }
               >
                 <Switch
-                  label={t('common.getNewSeasonsAsTheyCome')}
+                  label={t("common.getNewSeasonsAsTheyCome")}
                   hideLabel
                   checked={isFollowing}
                   disabled={isFollowedAlready}
@@ -183,10 +183,10 @@ const SeasonChooser = ({
 
           <p className="text-xs text-muted">
             {isEveryOne
-              ? t('common.everySeason')
+              ? t("common.everySeason")
               : ticked.length === 0
-                ? t('screens.seasonChooser.noSeasonIsTakenYet')
-                : t('screens.seasonChooser.chosenOfSeasons', {
+                ? t("screens.seasonChooser.noSeasonIsTakenYet")
+                : t("screens.seasonChooser.chosenOfSeasons", {
                     length: ticked.filter((season) => season > 0).length.toString(),
                     count: open.length,
                   })}
@@ -197,6 +197,6 @@ const SeasonChooser = ({
   );
 };
 
-SeasonChooser.displayName = 'SeasonChooser';
+SeasonChooser.displayName = "SeasonChooser";
 
 export { SeasonChooser };

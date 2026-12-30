@@ -12,8 +12,8 @@ const anchorsOf = (source: string): Set<string> => {
   const seen = new Map<string, number>();
   let isInCode = false;
 
-  for (const line of source.split('\n')) {
-    if (line.startsWith('```')) {
+  for (const line of source.split("\n")) {
+    if (line.startsWith("```")) {
       isInCode = !isInCode;
       continue;
     }
@@ -25,10 +25,10 @@ const anchorsOf = (source: string): Set<string> => {
     }
 
     const slug = heading
-      .replace(/`([^`]*)`/gu, '$1')
+      .replace(/`([^`]*)`/gu, "$1")
       .toLowerCase()
-      .replace(/[^\p{L}\p{N}\s_-]/gu, '')
-      .replace(/\s/gu, '-');
+      .replace(/[^\p{L}\p{N}\s_-]/gu, "")
+      .replace(/\s/gu, "-");
     let anchor = slug;
 
     while (seen.has(anchor)) {

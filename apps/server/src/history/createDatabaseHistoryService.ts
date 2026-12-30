@@ -1,17 +1,17 @@
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { randomUUID } from 'node:crypto';
-import { and, desc, eq, gte, inArray, isNull, lt, sql } from 'drizzle-orm';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { watchHistory, watchTally, mediaItem, viewerProfile } from '#dialect/Schema';
-import { upsert } from '@ValenceDatabase/upsert';
-import { incoming } from '@ValenceDatabase/incoming';
-import { decideViewing } from './decideViewing';
-import { createSittingTally } from './createSittingTally';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { HistoryService, Viewing } from './HistoryService';
-import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
-import { summariseViewings } from './summariseViewings';
-import { tallyViewings } from './tallyViewings';
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { randomUUID } from "node:crypto";
+import { and, desc, eq, gte, inArray, isNull, lt, sql } from "drizzle-orm";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { watchHistory, watchTally, mediaItem, viewerProfile } from "#dialect/Schema";
+import { upsert } from "@ValenceDatabase/upsert";
+import { incoming } from "@ValenceDatabase/incoming";
+import { decideViewing } from "./decideViewing";
+import { createSittingTally } from "./createSittingTally";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { HistoryService, Viewing } from "./HistoryService";
+import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
+import { summariseViewings } from "./summariseViewings";
+import { tallyViewings } from "./tallyViewings";
 
 const TALLIES_AT_ONCE = 500;
 
@@ -113,7 +113,7 @@ const createDatabaseHistoryService = (db: AnyValenceDatabase): HistoryService =>
         { ...seen, secondsBefore: tally.read(sitting, seen.at) },
       );
 
-      if (decided.kind === 'ignore') {
+      if (decided.kind === "ignore") {
         tally.keep(sitting, seen.at, tally.read(sitting, seen.at) + seen.secondsWatched);
 
         return null;
@@ -121,7 +121,7 @@ const createDatabaseHistoryService = (db: AnyValenceDatabase): HistoryService =>
 
       tally.forget(sitting);
 
-      if (decided.kind === 'extend') {
+      if (decided.kind === "extend") {
         await db
           .update(watchHistory)
           .set({

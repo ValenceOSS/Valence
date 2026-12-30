@@ -6,11 +6,11 @@ import {
   useMemo,
   useRef,
   useState,
-} from 'react';
-import { useWhereTheClockIs } from '@ValenceMobile/hooks/useWhereTheClockIs';
-import { CLOCK_LINE } from '@ValenceMobile/platform/CLOCK_LINE';
-import { CLOCK_ROW_HIGH } from '@ValenceMobile/platform/CLOCK_ROW_HIGH';
-import type { ComponentRef } from 'react';
+} from "react";
+import { useWhereTheClockIs } from "@ValenceMobile/hooks/useWhereTheClockIs";
+import { CLOCK_LINE } from "@ValenceMobile/platform/CLOCK_LINE";
+import { CLOCK_ROW_HIGH } from "@ValenceMobile/platform/CLOCK_ROW_HIGH";
+import type { ComponentRef } from "react";
 import {
   Animated,
   DeviceEventEmitter,
@@ -19,22 +19,22 @@ import {
   TextInput,
   View,
   useWindowDimensions,
-} from 'react-native';
-import type { FlatList, GestureResponderEvent, ScrollViewInstance } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { FIELD_FOCUSED } from '@ValenceMobile/components/Screen/FIELD_FOCUSED';
-import { SCROLLED_BY } from '@ValenceMobile/components/Screen/SCROLLED_BY';
-import { BRINGS_INTO_VIEW } from '@ValenceMobile/components/Screen/BRINGS_INTO_VIEW';
-import { BackArrow } from '@ValenceMobile/components/BackArrow/BackArrow';
-import { CARD_SCROLL } from '@ValenceMobile/components/APageStack/CARD_SCROLL';
-import { IS_A_CARD } from '@ValenceMobile/components/APageStack/IS_A_CARD';
-import { TABS_FOLLOW_SCROLLING } from '@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING';
-import { TheTopBar } from '@ValenceMobile/components/Screen/components/TheTopBar/TheTopBar';
-import { useNarrowSide } from '@ValenceMobile/components/Screen/useNarrowSide';
-import type { ScreenProps } from './Screen.types';
+} from "react-native";
+import type { FlatList, GestureResponderEvent, ScrollViewInstance } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { FIELD_FOCUSED } from "@ValenceMobile/components/Screen/FIELD_FOCUSED";
+import { SCROLLED_BY } from "@ValenceMobile/components/Screen/SCROLLED_BY";
+import { BRINGS_INTO_VIEW } from "@ValenceMobile/components/Screen/BRINGS_INTO_VIEW";
+import { BackArrow } from "@ValenceMobile/components/BackArrow/BackArrow";
+import { CARD_SCROLL } from "@ValenceMobile/components/APageStack/CARD_SCROLL";
+import { IS_A_CARD } from "@ValenceMobile/components/APageStack/IS_A_CARD";
+import { TABS_FOLLOW_SCROLLING } from "@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING";
+import { TheTopBar } from "@ValenceMobile/components/Screen/components/TheTopBar/TheTopBar";
+import { useNarrowSide } from "@ValenceMobile/components/Screen/useNarrowSide";
+import type { ScreenProps } from "./Screen.types";
 
 const CLEAR_OF_THE_ARROW = 56;
 
@@ -63,11 +63,11 @@ const SPEED_OVER = 100;
 const NO_ROWS: readonly number[] = [];
 
 const styles = StyleSheet.create({
-  aside: { justifyContent: 'center', position: 'absolute' },
-  centred: { flex: 1, gap: 16, justifyContent: 'center' },
-  centredScrolling: { flexGrow: 1, justifyContent: 'center' },
-  corner: { position: 'absolute', right: 12 },
-  foot: { alignItems: 'center', left: SCREEN_EDGE, position: 'absolute', right: SCREEN_EDGE },
+  aside: { justifyContent: "center", position: "absolute" },
+  centred: { flex: 1, gap: 16, justifyContent: "center" },
+  centredScrolling: { flexGrow: 1, justifyContent: "center" },
+  corner: { position: "absolute", right: 12 },
+  foot: { alignItems: "center", left: SCREEN_EDGE, position: "absolute", right: SCREEN_EDGE },
   inside: { gap: 20, paddingHorizontal: SCREEN_EDGE },
   row: { paddingHorizontal: SCREEN_EDGE },
   whole: { flex: 1 },
@@ -177,7 +177,7 @@ const Screen = ({
   const barFrom =
     head === undefined ? PAST_THE_TITLE : Math.max(headTall - room.top - BAR_REACH, 0);
   const ground = {
-    backgroundColor: behind === undefined && !isSeeThrough ? colours.surface : 'transparent',
+    backgroundColor: behind === undefined && !isSeeThrough ? colours.surface : "transparent",
   };
   const { height: screenTall } = useWindowDimensions();
   const narrowSide = useNarrowSide();
@@ -432,11 +432,11 @@ const Screen = ({
       );
     };
 
-    const shown = Keyboard.addListener('keyboardDidShow', ({ endCoordinates }) => {
+    const shown = Keyboard.addListener("keyboardDidShow", ({ endCoordinates }) => {
       keyboardTop = endCoordinates.screenY;
       clearTheField();
     });
-    const hidden = Keyboard.addListener('keyboardDidHide', () => {
+    const hidden = Keyboard.addListener("keyboardDidHide", () => {
       keyboardTop = null;
     });
     const focused = DeviceEventEmitter.addListener(FIELD_FOCUSED, clearTheField);
@@ -470,9 +470,9 @@ const Screen = ({
     scrollEventThrottle: 16,
     automaticallyAdjustKeyboardInsets: true,
     alwaysBounceVertical: !holdsStillWhileItFits,
-    keyboardShouldPersistTaps: 'handled',
+    keyboardShouldPersistTaps: "handled",
     ...(startsAt === undefined ? {} : { contentOffset: { x: 0, y: startsAt } }),
-    keyboardDismissMode: 'interactive',
+    keyboardDismissMode: "interactive",
     ...(hasBar
       ? { onScroll: withBar }
       : onScrolled === undefined &&
@@ -650,6 +650,6 @@ const Screen = ({
   );
 };
 
-Screen.displayName = 'Screen';
+Screen.displayName = "Screen";
 
 export { Screen };

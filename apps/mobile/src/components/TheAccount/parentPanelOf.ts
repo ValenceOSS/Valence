@@ -10,27 +10,27 @@
  * @returns The page to go back to, or null for the account itself.
  */
 const parentPanelOf = (panel: string): string | null => {
-  const [kind, profileId, part] = panel.split(':');
+  const [kind, profileId, part] = panel.split(":");
 
-  if ((kind === 'security' || kind === 'devices' || kind === 'hidden') && profileId !== undefined) {
+  if ((kind === "security" || kind === "devices" || kind === "hidden") && profileId !== undefined) {
     return kind;
   }
 
-  if (kind === 'downloads' && profileId === 'shows' && part !== undefined) {
-    return 'downloads:shows';
+  if (kind === "downloads" && profileId === "shows" && part !== undefined) {
+    return "downloads:shows";
   }
 
-  if (kind === 'downloads' && profileId !== undefined) {
-    return 'downloads';
+  if (kind === "downloads" && profileId !== undefined) {
+    return "downloads";
   }
 
-  if (kind !== 'profile' || profileId === undefined) {
+  if (kind !== "profile" || profileId === undefined) {
     return null;
   }
 
   return part === undefined
-    ? 'profiles'
-    : part === 'blocked' || part === 'allowed' || part === 'screenTime'
+    ? "profiles"
+    : part === "blocked" || part === "allowed" || part === "screenTime"
       ? `profile:${profileId}:controls`
       : `profile:${profileId}`;
 };

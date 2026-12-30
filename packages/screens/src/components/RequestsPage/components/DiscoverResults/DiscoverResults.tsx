@@ -1,17 +1,17 @@
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { useDiscoverSearch } from '@ValenceClient/requests/useDiscoverSearch';
-import { describeStanding } from '@ValenceClient/requests/describeStanding';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
-import { AskableBookTile } from '@ValenceScreens/components/RequestsPage/components/AskableBookTile/AskableBookTile';
-import { CatalogueTile } from '@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile';
-import { SeeAllButton } from '@ValenceScreens/components/RequestsPage/components/SeeAllButton/SeeAllButton';
-import { askingOf } from '@ValenceScreens/requests/askingOf';
-import type { CatalogueSearch, CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { DiscoverKind, DiscoverResultsProps } from './DiscoverResults.types';
-import { t } from '@ValenceI18n/t';
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { useDiscoverSearch } from "@ValenceClient/requests/useDiscoverSearch";
+import { describeStanding } from "@ValenceClient/requests/describeStanding";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
+import { AskableBookTile } from "@ValenceScreens/components/RequestsPage/components/AskableBookTile/AskableBookTile";
+import { CatalogueTile } from "@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile";
+import { SeeAllButton } from "@ValenceScreens/components/RequestsPage/components/SeeAllButton/SeeAllButton";
+import { askingOf } from "@ValenceScreens/requests/askingOf";
+import type { CatalogueSearch, CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { DiscoverKind, DiscoverResultsProps } from "./DiscoverResults.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What Discover's search found in the catalogues that is not on the server yet, a rail for each
@@ -27,7 +27,7 @@ import { t } from '@ValenceI18n/t';
  */
 const DiscoverResults = ({ query, kinds, onAsk, onSeeAll }: DiscoverResultsProps) => {
   const found = useDiscoverSearch(query);
-  const readsOn = useServerHas('requests.searchPages') === true;
+  const readsOn = useServerHas("requests.searchPages") === true;
   const shows = (kind: DiscoverKind) => kinds === undefined || kinds.has(kind);
 
   /**
@@ -64,34 +64,34 @@ const DiscoverResults = ({ query, kinds, onAsk, onSeeAll }: DiscoverResultsProps
   };
 
   if (found.isPending && found.count === 0) {
-    return <Spinner center="area" label={t('common.readingTheCatalogue')} />;
+    return <Spinner center="area" label={t("common.readingTheCatalogue")} />;
   }
 
   if (found.count === 0) {
     return (
       <p
-        {...(found.problem === null ? {} : { role: 'alert' })}
+        {...(found.problem === null ? {} : { role: "alert" })}
         className="py-12 text-center text-muted"
       >
-        {found.problem ?? t('screens.requestsPage.nothingInTheCataloguesMatches', { query })}
+        {found.problem ?? t("screens.requestsPage.nothingInTheCataloguesMatches", { query })}
       </p>
     );
   }
 
   return (
     <div className="flex flex-col gap-8">
-      {shows('films') ? posters(t('common.movies'), found.films, { kind: 'film', query }) : null}
-      {shows('shows') ? posters(t('common.shows'), found.shows, { kind: 'series', query }) : null}
+      {shows("films") ? posters(t("common.movies"), found.films, { kind: "film", query }) : null}
+      {shows("shows") ? posters(t("common.shows"), found.shows, { kind: "series", query }) : null}
 
-      {found.artists.length === 0 || !shows('artists') ? null : (
-        <Rail title={t('common.artists')} cards="person">
+      {found.artists.length === 0 || !shows("artists") ? null : (
+        <Rail title={t("common.artists")} cards="person">
           {found.artists.map((title) => (
             <MusicTile
               key={title.id}
               title={title.title}
               detail={[title.subtitle, describeStanding(title.standing)?.label ?? null]
                 .filter((part) => part !== null)
-                .join(' · ')}
+                .join(" · ")}
               shape="round"
               artwork={
                 <MusicArtwork
@@ -109,8 +109,8 @@ const DiscoverResults = ({ query, kinds, onAsk, onSeeAll }: DiscoverResultsProps
         </Rail>
       )}
 
-      {found.books.length === 0 || !shows('books') ? null : (
-        <Rail title={t('common.books')} cards="poster">
+      {found.books.length === 0 || !shows("books") ? null : (
+        <Rail title={t("common.books")} cards="poster">
           {found.books.map((title) => (
             <AskableBookTile key={title.id} title={title} onAsk={onAsk} />
           ))}
@@ -120,6 +120,6 @@ const DiscoverResults = ({ query, kinds, onAsk, onSeeAll }: DiscoverResultsProps
   );
 };
 
-DiscoverResults.displayName = 'DiscoverResults';
+DiscoverResults.displayName = "DiscoverResults";
 
 export { DiscoverResults };

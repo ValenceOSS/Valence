@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { circleMask } from './circleMask';
+import { describe, expect, it } from "vitest";
+import { circleMask } from "./circleMask";
 
 /**
  * How opaque one pixel of a mask is.
@@ -13,8 +13,8 @@ import { circleMask } from './circleMask';
 const alphaAt = (mask: Buffer, pixels: number, x: number, y: number): number =>
   mask[(y * pixels + x) * 4 + 3] ?? -1;
 
-describe('circleMask', () => {
-  it('fills the middle and leaves the corners empty', () => {
+describe("circleMask", () => {
+  it("fills the middle and leaves the corners empty", () => {
     const mask = circleMask(64);
 
     expect(mask).toHaveLength(64 * 64 * 4);
@@ -23,7 +23,7 @@ describe('circleMask', () => {
     expect(alphaAt(mask, 64, 63, 63)).toBe(0);
   });
 
-  it('reaches the middle of each edge', () => {
+  it("reaches the middle of each edge", () => {
     const mask = circleMask(64);
 
     expect(alphaAt(mask, 64, 32, 0)).toBeGreaterThan(0);

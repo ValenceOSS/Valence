@@ -1,5 +1,5 @@
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { tokens } from '@ValenceTv/theme/tokens';
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { tokens } from "@ValenceTv/theme/tokens";
 
 const OVER_THE_LIGHTS = {
   color: withAlpha(tokens.colours.text, 0.74),

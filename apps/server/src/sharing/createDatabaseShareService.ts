@@ -1,19 +1,19 @@
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { upsert } from '@ValenceDatabase/upsert';
-import { randomUUID } from 'node:crypto';
-import { and, count, desc, eq, isNull } from 'drizzle-orm';
-import { book, mediaItem, series, share, shareVisit, user, viewerProfile } from '#dialect/Schema';
-import { coverEpisodesOf } from '@ValenceServer/library/coverEpisodesOf';
-import { isShareLive } from '@ValenceContracts/schemas/Share';
-import { hashShareToken, makeShareToken } from './shareToken';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { AdminShare, Share, ShareKind } from '@ValenceContracts/schemas/Share';
-import type { ResolvedShare, ShareService } from './ShareService';
-import { t } from '@ValenceI18n/t';
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { upsert } from "@ValenceDatabase/upsert";
+import { randomUUID } from "node:crypto";
+import { and, count, desc, eq, isNull } from "drizzle-orm";
+import { book, mediaItem, series, share, shareVisit, user, viewerProfile } from "#dialect/Schema";
+import { coverEpisodesOf } from "@ValenceServer/library/coverEpisodesOf";
+import { isShareLive } from "@ValenceContracts/schemas/Share";
+import { hashShareToken, makeShareToken } from "./shareToken";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AdminShare, Share, ShareKind } from "@ValenceContracts/schemas/Share";
+import type { ResolvedShare, ShareService } from "./ShareService";
+import { t } from "@ValenceI18n/t";
 
 const LIMIT = 500;
 
-const GONE = t('server.sharing.databaseShareService.somethingNoLongerHere');
+const GONE = t("server.sharing.databaseShareService.somethingNoLongerHere");
 
 /**
  * Reads a stored kind back as one Valence recognises, so a row written by a later version does not
@@ -23,7 +23,7 @@ const GONE = t('server.sharing.databaseShareService.somethingNoLongerHere');
  * @returns The kind, or null where it is not one.
  */
 const readKind = (stored: string): ShareKind | null =>
-  stored === 'item' || stored === 'series' || stored === 'book' ? stored : null;
+  stored === "item" || stored === "series" || stored === "book" ? stored : null;
 
 /**
  * The columns every listing reads: the link, how far it has been used, and what it points at.
@@ -119,7 +119,7 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
    * @param mediaId - The file shared.
    * @returns Its season, number and title, or nothing when it is not an episode.
    */
-  const episodeOf = async (mediaId: string): Promise<Share['episode']> => {
+  const episodeOf = async (mediaId: string): Promise<Share["episode"]> => {
     const rows = await db
       .select({
         seriesTitle: mediaItem.seriesTitle,
@@ -158,7 +158,7 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
   };
 
   const titleOf = async (kind: ShareKind, subjectId: string): Promise<string | null> => {
-    if (kind === 'series') {
+    if (kind === "series") {
       const rows = await db
         .select({ title: series.title })
         .from(series)
@@ -168,7 +168,7 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
       return rows[0]?.title ?? null;
     }
 
-    if (kind === 'book') {
+    if (kind === "book") {
       const rows = await db
         .select({ title: book.title })
         .from(book)
@@ -199,12 +199,12 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
     const covers = await coverEpisodesOf(
       db,
       shares.flatMap((one) =>
-        one.kind === 'series' && one.seriesId !== null ? [one.seriesId] : [],
+        one.kind === "series" && one.seriesId !== null ? [one.seriesId] : [],
       ),
     );
 
     return shares.map((one) =>
-      one.kind === 'series' && one.seriesId !== null
+      one.kind === "series" && one.seriesId !== null
         ? { ...one, artworkMediaId: covers.get(one.seriesId) ?? null }
         : one,
     );
@@ -219,9 +219,9 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
     }
 
     const title =
-      kind === 'series'
+      kind === "series"
         ? row.seriesTitle
-        : kind === 'book'
+        : kind === "book"
           ? row.bookTitle
           : (row.itemSeriesTitle ?? row.itemTitle);
 
@@ -231,10 +231,10 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
       mediaId: row.mediaItemId,
       seriesId: row.seriesId,
       bookId: row.bookId,
-      artworkMediaId: kind === 'item' && row.itemTitle !== null ? row.mediaItemId : null,
+      artworkMediaId: kind === "item" && row.itemTitle !== null ? row.mediaItemId : null,
       title: title ?? GONE,
       episode:
-        kind === 'item' && row.itemSeriesTitle !== null
+        kind === "item" && row.itemSeriesTitle !== null
           ? {
               seasonNumber: row.itemSeasonNumber,
               episodeNumber: row.itemEpisodeNumber,
@@ -261,9 +261,9 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
   return {
     create: async (createdBy, asked, profileId) => {
       const subjectId =
-        asked.kind === 'item'
+        asked.kind === "item"
           ? asked.mediaId
-          : asked.kind === 'series'
+          : asked.kind === "series"
             ? asked.seriesId
             : asked.bookId;
 
@@ -289,9 +289,9 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
         id,
         tokenHash: hashShareToken(token),
         kind: asked.kind,
-        mediaItemId: asked.kind === 'item' ? subjectId : null,
-        seriesId: asked.kind === 'series' ? subjectId : null,
-        bookId: asked.kind === 'book' ? subjectId : null,
+        mediaItemId: asked.kind === "item" ? subjectId : null,
+        seriesId: asked.kind === "series" ? subjectId : null,
+        bookId: asked.kind === "book" ? subjectId : null,
         createdBy,
         createdByProfileId: profileId,
         createdAt,
@@ -304,17 +304,17 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
         id,
         token,
         kind: asked.kind,
-        mediaId: asked.kind === 'item' ? subjectId : null,
-        seriesId: asked.kind === 'series' ? subjectId : null,
-        bookId: asked.kind === 'book' ? subjectId : null,
+        mediaId: asked.kind === "item" ? subjectId : null,
+        seriesId: asked.kind === "series" ? subjectId : null,
+        bookId: asked.kind === "book" ? subjectId : null,
         artworkMediaId:
-          asked.kind === 'item'
+          asked.kind === "item"
             ? subjectId
-            : asked.kind === 'series'
+            : asked.kind === "series"
               ? ((await coverEpisodesOf(db, [subjectId])).get(subjectId) ?? null)
               : null,
         title,
-        episode: asked.kind === 'item' ? await episodeOf(subjectId) : null,
+        episode: asked.kind === "item" ? await episodeOf(subjectId) : null,
         createdAt: createdAt.toISOString(),
         expiresAt: expiresAt === null ? null : expiresAt.toISOString(),
         viewCap: asked.viewCap ?? null,

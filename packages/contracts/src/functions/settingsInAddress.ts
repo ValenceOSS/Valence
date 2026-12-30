@@ -17,7 +17,7 @@ const settingsInAddress = (address: string, names: readonly string[]): Record<st
     names.flatMap((name) => {
       const value = query.get(name);
 
-      return value === null || value === '' ? [] : [[name, value]];
+      return value === null || value === "" ? [] : [[name, value]];
     }),
   );
 };

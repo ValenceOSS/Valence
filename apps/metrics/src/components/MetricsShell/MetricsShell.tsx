@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { usePathname } from 'next/navigation';
-import { SiteFooter } from '@ValenceUI/SiteFooter';
-import { SiteNav } from '@ValenceUI/SiteNav';
-import { SiteStart } from '@ValenceUI/SiteStart';
-import { MetricsLink } from '@ValenceMetrics/components/MetricsLink/MetricsLink';
-import type { MetricsShellProps } from './MetricsShell.types';
+import { usePathname } from "next/navigation";
+import { SiteFooter } from "@ValenceUI/SiteFooter";
+import { SiteNav } from "@ValenceUI/SiteNav";
+import { SiteStart } from "@ValenceUI/SiteStart";
+import { MetricsLink } from "@ValenceMetrics/components/MetricsLink/MetricsLink";
+import type { MetricsShellProps } from "./MetricsShell.types";
 
 /**
  * What every page of the statistics site sits in: the bar every Valence site carries, clear over
@@ -30,6 +30,6 @@ const MetricsShell = ({ starCount, children }: MetricsShellProps) => {
   );
 };
 
-MetricsShell.displayName = 'MetricsShell';
+MetricsShell.displayName = "MetricsShell";
 
 export { MetricsShell };

@@ -1,7 +1,7 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { join } from 'node:path';
-import { PAGE_WIDTHS } from '@ValenceServer/books/snapWidth';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { join } from "node:path";
+import { PAGE_WIDTHS } from "@ValenceServer/books/snapWidth";
 
 type CachedChapter = {
   name: string;

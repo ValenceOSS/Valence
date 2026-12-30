@@ -1,6 +1,6 @@
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
-import type { HeldSegment } from './HeldSegment';
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
+import type { HeldSegment } from "./HeldSegment";
 
 type SegmentService = {
   list: (mediaId: string) => Promise<MediaSegment[]>;

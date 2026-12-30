@@ -1,5 +1,5 @@
-import { albumsInRelease } from '@ValenceRequests/mediaRequests/albumsInRelease';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import { albumsInRelease } from "@ValenceRequests/mediaRequests/albumsInRelease";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 /**
  * Whether a release fetched for a song is the album the song was asked from, rather than the
@@ -11,7 +11,7 @@ import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaReq
  * @returns Whether the release names the album.
  */
 const isTheAlbum = (
-  request: Pick<MediaRequestRecord, 'title' | 'artistName' | 'aliases' | 'song'>,
+  request: Pick<MediaRequestRecord, "title" | "artistName" | "aliases" | "song">,
   release: string,
 ): boolean => {
   const album = request.song?.album ?? null;

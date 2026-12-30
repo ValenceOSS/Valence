@@ -1,5 +1,5 @@
-import { jellyfinLinks } from '@ValenceClient/jellyfin/jellyfinLinks';
-import { platformIfAny } from '@ValenceClient/platform/installPlatform';
+import { jellyfinLinks } from "@ValenceClient/jellyfin/jellyfinLinks";
+import { platformIfAny } from "@ValenceClient/platform/installPlatform";
 
 /**
  * Whether the server this app is pointed at is a Jellyfin one, for what has no Jellyfin

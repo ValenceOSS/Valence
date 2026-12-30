@@ -9,50 +9,50 @@ import {
   SkipForward,
   Strikethrough,
   Underline,
-} from '@keyline-icons/react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
-import { TooltipGroup } from '@ValenceLabs/core/components/TooltipGroup/TooltipGroup';
-import { TruncatedText } from '@ValenceLabs/core/components/TruncatedText/TruncatedText';
+} from "@keyline-icons/react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import { TooltipGroup } from "@ValenceLabs/core/components/TooltipGroup/TooltipGroup";
+import { TruncatedText } from "@ValenceLabs/core/components/TruncatedText/TruncatedText";
 
 const PlayerControls = () => (
   <Row>
     <Button variant="ghost" icon={Shuffle} label="Shuffle" />
-    <Button variant="ghost" icon={SkipBack} label="Previous" shortcut={['mod', '←']} />
-    <Button variant="primary" shape="pill" icon={Play} label="Play" shortcut={['Space']} />
-    <Button variant="ghost" icon={SkipForward} label="Next" shortcut={['mod', '→']} />
+    <Button variant="ghost" icon={SkipBack} label="Previous" shortcut={["mod", "←"]} />
+    <Button variant="primary" shape="pill" icon={Play} label="Play" shortcut={["Space"]} />
+    <Button variant="ghost" icon={SkipForward} label="Next" shortcut={["mod", "→"]} />
     <Button variant="ghost" icon={Repeat} label="Repeat" />
   </Row>
 );
-PlayerControls.displayName = 'PlayerControls';
+PlayerControls.displayName = "PlayerControls";
 
 const Toolbar = () => (
   <TooltipGroup arrow>
     <div className="tt-bar" role="toolbar" aria-label="Formatting">
-      <Button variant="ghost" size="sm" icon={Bold} label="Bold" shortcut={['mod', 'B']} />
-      <Button variant="ghost" size="sm" icon={Italic} label="Italic" shortcut={['mod', 'I']} />
+      <Button variant="ghost" size="sm" icon={Bold} label="Bold" shortcut={["mod", "B"]} />
+      <Button variant="ghost" size="sm" icon={Italic} label="Italic" shortcut={["mod", "I"]} />
       <Button
         variant="ghost"
         size="sm"
         icon={Underline}
         label="Underline"
-        shortcut={['mod', 'U']}
+        shortcut={["mod", "U"]}
       />
       <Button variant="ghost" size="sm" icon={Strikethrough} label="Strikethrough" />
-      <Button variant="ghost" size="sm" icon={Code} label="Code" shortcut={['mod', 'E']} />
+      <Button variant="ghost" size="sm" icon={Code} label="Code" shortcut={["mod", "E"]} />
     </div>
   </TooltipGroup>
 );
-Toolbar.displayName = 'Toolbar';
+Toolbar.displayName = "Toolbar";
 
 const Detail = () => (
   <Row>
     <Tooltip
       label="Dune Part Two"
-      detail={'Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.HDR.DV.TrueHD.Atmos.7.1-FGT.mkv'}
+      detail={"Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.HDR.DV.TrueHD.Atmos.7.1-FGT.mkv"}
     >
       <span className="tt-file" tabIndex={0}>
         Dune Part Two
@@ -65,20 +65,20 @@ const Detail = () => (
     </Tooltip>
   </Row>
 );
-Detail.displayName = 'Detail';
+Detail.displayName = "Detail";
 
 const Arrow = () => (
   <Row>
-    {(['top', 'bottom', 'inline-start', 'inline-end'] as const).map((side) => (
-      <Tooltip key={side} label={`On the ${side.replace('inline-', '')}`} side={side} arrow>
+    {(["top", "bottom", "inline-start", "inline-end"] as const).map((side) => (
+      <Tooltip key={side} label={`On the ${side.replace("inline-", "")}`} side={side} arrow>
         <span className="tt-file" tabIndex={0}>
-          {side.replace('inline-', '')}
+          {side.replace("inline-", "")}
         </span>
       </Tooltip>
     ))}
   </Row>
 );
-Arrow.displayName = 'Arrow';
+Arrow.displayName = "Arrow";
 
 const TooltipPage = () => (
   <>
@@ -121,6 +121,6 @@ const TooltipPage = () => (
     </Section>
   </>
 );
-TooltipPage.displayName = 'TooltipPage';
+TooltipPage.displayName = "TooltipPage";
 
 export { TooltipPage };

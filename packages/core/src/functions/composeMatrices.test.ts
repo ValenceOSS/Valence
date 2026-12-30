@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { applyMatrix } from './applyMatrix';
-import { composeMatrices } from './composeMatrices';
+import { describe, expect, it } from "vitest";
+import { applyMatrix } from "./applyMatrix";
+import { composeMatrices } from "./composeMatrices";
 
-describe('composeMatrices', () => {
-  it('does the inner matrix first and the outer second', () => {
+describe("composeMatrices", () => {
+  it("does the inner matrix first and the outer second", () => {
     const move = [1, 0, 0, 1, 10, 0] as const;
     const double = [2, 0, 0, 2, 0, 0] as const;
     const point = { x: 1, y: 1 };

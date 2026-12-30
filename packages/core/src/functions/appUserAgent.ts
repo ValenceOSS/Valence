@@ -11,12 +11,12 @@
  */
 const appUserAgent = (device: string): string => {
   const printable = device
-    .replaceAll('’', "'")
-    .replaceAll(/[^\x20-\x7E]/gu, '')
-    .replaceAll(/[()]/gu, '')
+    .replaceAll("’", "'")
+    .replaceAll(/[^\x20-\x7E]/gu, "")
+    .replaceAll(/[()]/gu, "")
     .trim();
 
-  return `Valence (${printable === '' ? 'Valence app' : printable})`;
+  return `Valence (${printable === "" ? "Valence app" : printable})`;
 };
 
 export { appUserAgent };

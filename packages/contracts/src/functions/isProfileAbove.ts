@@ -1,4 +1,4 @@
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 
 /**
  * Whether one quality profile is above another in the order the operator put them in, highest
@@ -9,8 +9,8 @@ import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
  * @returns Whether it is higher.
  */
 const isProfileAbove = (
-  profile: Pick<QualityProfile, 'position'>,
-  other: Pick<QualityProfile, 'position'>,
+  profile: Pick<QualityProfile, "position">,
+  other: Pick<QualityProfile, "position">,
 ): boolean => profile.position < other.position;
 
 export { isProfileAbove };

@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { joinedStretches } from './joinedStretches';
+import { describe, expect, it } from "vitest";
+import { joinedStretches } from "./joinedStretches";
 
-describe('joinedStretches', () => {
-  it('joins stretches that are close together, whatever order they come in', () => {
+describe("joinedStretches", () => {
+  it("joins stretches that are close together, whatever order they come in", () => {
     expect(
       joinedStretches(
         [
@@ -18,7 +18,7 @@ describe('joinedStretches', () => {
     ]);
   });
 
-  it('keeps the longer end of a stretch holding another', () => {
+  it("keeps the longer end of a stretch holding another", () => {
     expect(
       joinedStretches(
         [

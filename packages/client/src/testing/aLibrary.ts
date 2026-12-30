@@ -1,4 +1,4 @@
-import type { Library } from '@ValenceContracts/schemas/Library';
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 /**
  * A library of this server's own, with whatever a test cares about changed.
@@ -7,10 +7,10 @@ import type { Library } from '@ValenceContracts/schemas/Library';
  * @returns The library.
  */
 const aLibrary = (change: Partial<Library> = {}): Library => ({
-  id: '00000000-0000-4000-8000-0000000000a1',
-  name: 'Films',
-  kind: 'movies',
-  path: '/films',
+  id: "00000000-0000-4000-8000-0000000000a1",
+  name: "Films",
+  kind: "movies",
+  path: "/films",
   itemCount: 0,
   lastScannedAt: null,
   defaultAudioLanguage: null,
@@ -19,8 +19,8 @@ const aLibrary = (change: Partial<Library> = {}): Library => ({
   requestProfileId: null,
   requestPath: null,
   keepsShowsTogether: true,
-  higherProfileAsks: 'ask',
-  coverShape: 'square',
+  higherProfileAsks: "ask",
+  coverShape: "square",
   linkedServerId: null,
   ...change,
 });

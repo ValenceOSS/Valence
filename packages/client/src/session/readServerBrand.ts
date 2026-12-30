@@ -1,5 +1,5 @@
-import { AppearanceSchema } from '@ValenceContracts/schemas/Roundness';
-import type { ServerBrand } from '@ValenceClient/session/ServerBrand';
+import { AppearanceSchema } from "@ValenceContracts/schemas/Roundness";
+import type { ServerBrand } from "@ValenceClient/session/ServerBrand";
 
 const ALLOW_MS = 4000;
 
@@ -16,11 +16,11 @@ const readServerBrand = async (
   address: string,
   fetcher: typeof fetch = fetch,
 ): Promise<ServerBrand | null> => {
-  const root = address.replace(/\/+$/u, '');
+  const root = address.replace(/\/+$/u, "");
 
   try {
     const answered = await fetcher(`${root}/api/appearance`, {
-      headers: { accept: 'application/json' },
+      headers: { accept: "application/json" },
       signal: AbortSignal.timeout(ALLOW_MS),
     });
 
@@ -38,7 +38,7 @@ const readServerBrand = async (
 
     return {
       name: read.data.brand.name,
-      logo: logo === null || !logo.startsWith('/') ? logo : `${root}${logo}`,
+      logo: logo === null || !logo.startsWith("/") ? logo : `${root}${logo}`,
     };
   } catch {
     return null;

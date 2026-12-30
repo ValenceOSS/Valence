@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { readXtreamJson } from './readXtreamJson';
-import { xtreamApiAddressOf } from './xtreamApiAddressOf';
-import { XtreamNumberSchema } from './XtreamNumberSchema';
-import type { XtreamAccount, XtreamLogin } from '@ValenceContracts/schemas/LiveTv';
+import { z } from "zod";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { readXtreamJson } from "./readXtreamJson";
+import { xtreamApiAddressOf } from "./xtreamApiAddressOf";
+import { XtreamNumberSchema } from "./XtreamNumberSchema";
+import type { XtreamAccount, XtreamLogin } from "@ValenceContracts/schemas/LiveTv";
 
 const MOST_BYTES = 1024 * 1024;
 
@@ -27,18 +27,18 @@ const AccountSchema = z.object({
  * @param status - The provider's word, such as `Active` or `Banned`.
  * @returns The state.
  */
-const statusOf = (status: string | null | undefined): XtreamAccount['status'] => {
-  const said = (status ?? '').trim().toLowerCase();
+const statusOf = (status: string | null | undefined): XtreamAccount["status"] => {
+  const said = (status ?? "").trim().toLowerCase();
 
-  if (said === 'active') {
-    return 'active';
+  if (said === "active") {
+    return "active";
   }
 
-  if (said === 'expired') {
-    return 'expired';
+  if (said === "expired") {
+    return "expired";
   }
 
-  return said === 'disabled' || said === 'banned' ? 'disabled' : 'unknown';
+  return said === "disabled" || said === "banned" ? "disabled" : "unknown";
 };
 
 /**
@@ -79,24 +79,24 @@ const readXtreamAccount = async (
   now: Date,
   fetcher: typeof fetch,
 ): Promise<{ account: XtreamAccount; timezone: string | null } | Message> => {
-  const address = xtreamApiAddressOf(login, 'player_api.php');
+  const address = xtreamApiAddressOf(login, "player_api.php");
   const read = await readXtreamJson(address, MOST_BYTES, AccountSchema, fetcher);
 
   if (read === null) {
     return (await isRefusedAt(address, fetcher))
-      ? toMessage('server.live.theProviderRefusedTheLogin')
-      : toMessage('server.live.theProviderCouldNotBeReached');
+      ? toMessage("server.live.theProviderRefusedTheLogin")
+      : toMessage("server.live.theProviderCouldNotBeReached");
   }
 
   if (read.user_info.auth !== 1) {
-    return toMessage('server.live.theProviderRefusedTheLogin');
+    return toMessage("server.live.theProviderRefusedTheLogin");
   }
 
   const info = read.user_info;
   const endsAt =
     info.exp_date === null || info.exp_date <= 0 ? null : new Date(info.exp_date * 1000);
   const status =
-    endsAt !== null && endsAt.getTime() <= now.getTime() ? 'expired' : statusOf(info.status);
+    endsAt !== null && endsAt.getTime() <= now.getTime() ? "expired" : statusOf(info.status);
 
   return {
     account: {

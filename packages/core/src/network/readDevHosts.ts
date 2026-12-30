@@ -16,17 +16,17 @@ const readDevHosts = (
   value: string | undefined,
   environment: string | undefined,
 ): ReadonlyMap<string, DevHost> => {
-  const entries = (value ?? '')
-    .split(',')
+  const entries = (value ?? "")
+    .split(",")
     .map((entry) => entry.trim())
-    .filter((entry) => entry !== '');
+    .filter((entry) => entry !== "");
 
   if (entries.length === 0) {
     return new Map();
   }
 
-  if (environment === 'production') {
-    throw new Error('VALENCE_DEV_HOSTS is for development and is refused in production.');
+  if (environment === "production") {
+    throw new Error("VALENCE_DEV_HOSTS is for development and is refused in production.");
   }
 
   return new Map(
@@ -38,7 +38,7 @@ const readDevHosts = (
         throw new Error(`VALENCE_DEV_HOSTS has ${entry}, which is not host=address:port.`);
       }
 
-      return [match[1].toLowerCase(), { address: match[2].replace(/^\[|\]$/g, ''), port }] as const;
+      return [match[1].toLowerCase(), { address: match[2].replace(/^\[|\]$/g, ""), port }] as const;
     }),
   );
 };

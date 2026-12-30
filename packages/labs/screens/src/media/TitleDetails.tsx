@@ -1,14 +1,14 @@
-import { MoreHorizontal, RotateCcw } from '@keyline-icons/react';
-import { t } from '@ValenceI18n/t';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import type { Film } from '@ValenceLabs/screens/media/Film.types';
-import { PlayButton } from '@ValenceLabs/screens/media/PlayButton';
-import { TitleBadges } from '@ValenceLabs/screens/media/TitleBadges';
-import { TitleGenres } from '@ValenceLabs/screens/media/TitleGenres';
-import { TitleMenu } from '@ValenceLabs/screens/media/TitleMenu';
-import { TitleMeta } from '@ValenceLabs/screens/media/TitleMeta';
-import './media.css';
+import { MoreHorizontal, RotateCcw } from "@keyline-icons/react";
+import { t } from "@ValenceI18n/t";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import type { Film } from "@ValenceLabs/screens/media/Film.types";
+import { PlayButton } from "@ValenceLabs/screens/media/PlayButton";
+import { TitleBadges } from "@ValenceLabs/screens/media/TitleBadges";
+import { TitleGenres } from "@ValenceLabs/screens/media/TitleGenres";
+import { TitleMenu } from "@ValenceLabs/screens/media/TitleMenu";
+import { TitleMeta } from "@ValenceLabs/screens/media/TitleMeta";
+import "./media.css";
 
 const TitleDetails = ({ film }: { film: Film }) => (
   <div className="mx-preview">
@@ -22,9 +22,9 @@ const TitleDetails = ({ film }: { film: Film }) => (
     <div className="mx-preview-actions">
       <PlayButton film={film} />
       {film.position === undefined ? null : (
-        <Button size="lg" icon={RotateCcw} label={t('tv.filmPage.playFromTheBeginning')} />
+        <Button size="lg" icon={RotateCcw} label={t("tv.filmPage.playFromTheBeginning")} />
       )}
-      <Button size="lg" icon={MoreHorizontal} label={t('common.more')}>
+      <Button size="lg" icon={MoreHorizontal} label={t("common.more")}>
         <ButtonMenu>
           <TitleMenu />
         </ButtonMenu>
@@ -32,6 +32,6 @@ const TitleDetails = ({ film }: { film: Film }) => (
     </div>
   </div>
 );
-TitleDetails.displayName = 'TitleDetails';
+TitleDetails.displayName = "TitleDetails";
 
 export { TitleDetails };

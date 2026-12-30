@@ -1,14 +1,14 @@
-import * as RadixProgress from '@radix-ui/react-progress';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import type { ProgressBarProps, ProgressTone } from './ProgressBar.types';
+import * as RadixProgress from "@radix-ui/react-progress";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import type { ProgressBarProps, ProgressTone } from "./ProgressBar.types";
 
 const TONES: Readonly<Record<ProgressTone, string>> = {
-  primary: 'bg-primary',
-  quiet: 'bg-text-muted/60',
-  success: 'bg-success',
-  warning: 'bg-highlight',
-  danger: 'bg-danger',
+  primary: "bg-primary",
+  quiet: "bg-text-muted/60",
+  success: "bg-success",
+  warning: "bg-highlight",
+  danger: "bg-danger",
 };
 
 /**
@@ -36,13 +36,13 @@ const ProgressBar = ({
   readout,
   isFull = false,
   isThin = false,
-  tone = 'primary',
+  tone = "primary",
   className,
 }: ProgressBarProps) => {
   const isStill = useReducedMotionConfig() === true;
 
   return (
-    <div className={cn('flex items-center gap-2', isFull ? 'w-full' : 'shrink-0', className)}>
+    <div className={cn("flex items-center gap-2", isFull ? "w-full" : "shrink-0", className)}>
       {children}
 
       <RadixProgress.Root
@@ -51,25 +51,25 @@ const ProgressBar = ({
         aria-label={label}
         data-slot="progress"
         className={cn(
-          'block overflow-hidden rounded-full bg-track',
-          isThin ? 'h-1' : 'h-1.5',
-          isFull ? 'w-full' : 'w-20 shrink-0',
+          "block overflow-hidden rounded-full bg-track",
+          isThin ? "h-1" : "h-1.5",
+          isFull ? "w-full" : "w-20 shrink-0",
         )}
       >
         {value === null ? (
           <motion.span
-            className={cn('block h-full w-2/5 rounded-full', TONES[tone])}
-            initial={{ x: '-100%' }}
-            animate={isStill ? { x: '75%' } : { x: ['-100%', '250%'] }}
+            className={cn("block h-full w-2/5 rounded-full", TONES[tone])}
+            initial={{ x: "-100%" }}
+            animate={isStill ? { x: "75%" } : { x: ["-100%", "250%"] }}
             transition={
-              isStill ? { duration: 0 } : { duration: 1.4, ease: 'easeInOut', repeat: Infinity }
+              isStill ? { duration: 0 } : { duration: 1.4, ease: "easeInOut", repeat: Infinity }
             }
           />
         ) : (
           <RadixProgress.Indicator
             style={{ width: `${((value / max) * 100).toString()}%` }}
             className={cn(
-              'block h-full rounded-full transition-[width,background-color] duration-[var(--duration-slow)] ease-[var(--ease-out)] motion-reduce:transition-none',
+              "block h-full rounded-full transition-[width,background-color] duration-[var(--duration-slow)] ease-[var(--ease-out)] motion-reduce:transition-none",
               TONES[tone],
             )}
           />
@@ -81,6 +81,6 @@ const ProgressBar = ({
   );
 };
 
-ProgressBar.displayName = 'ProgressBar';
+ProgressBar.displayName = "ProgressBar";
 
 export { ProgressBar };

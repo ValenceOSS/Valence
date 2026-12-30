@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { createPortal } from 'react-dom';
-import { Bell as BellIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
-import { ADMIN_NOTICES } from '@ValenceScreens/components/AdminPage/ADMIN_NOTICES';
-import { useBarSlot } from '@ValenceScreens/components/AdminPage/useBarSlot';
-import { ConcernList } from '@ValenceScreens/components/AdminArea/components/ConcernList/ConcernList';
-import type { ConcernsBellProps } from './ConcernsBell.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { createPortal } from "react-dom";
+import { Bell as BellIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import { ADMIN_NOTICES } from "@ValenceScreens/components/AdminPage/ADMIN_NOTICES";
+import { useBarSlot } from "@ValenceScreens/components/AdminPage/useBarSlot";
+import { ConcernList } from "@ValenceScreens/components/AdminArea/components/ConcernList/ConcernList";
+import type { ConcernsBellProps } from "./ConcernsBell.types";
+import { t } from "@ValenceI18n/t";
 
 const COUNTED_UP_TO = 9;
 
@@ -30,8 +30,8 @@ const ConcernsBell = ({ concerns, onOpenPanel, onDismiss }: ConcernsBellProps) =
 
   return createPortal(
     <Popover
-      label={t('common.needsAttention')}
-      title={t('common.needsAttention')}
+      label={t("common.needsAttention")}
+      title={t("common.needsAttention")}
       side="bottom"
       align="end"
       open={isOpen}
@@ -42,10 +42,10 @@ const ConcernsBell = ({ concerns, onOpenPanel, onDismiss }: ConcernsBellProps) =
           variant="ghost"
           size="sm"
           icon={BellIcon}
-          label={t('common.needsAttention')}
+          label={t("common.needsAttention")}
           count={concerns.length}
           countMax={COUNTED_UP_TO}
-          countLabel={t('screens.adminArea.concernsBell.countNeedAttention', {
+          countLabel={t("screens.adminArea.concernsBell.countNeedAttention", {
             count: concerns.length,
           })}
         />
@@ -53,7 +53,7 @@ const ConcernsBell = ({ concerns, onOpenPanel, onDismiss }: ConcernsBellProps) =
     >
       {concerns.length === 0 ? (
         <p className="px-1 pb-1 text-sm text-muted">
-          {t('screens.adminArea.concernsBell.allClear')}
+          {t("screens.adminArea.concernsBell.allClear")}
         </p>
       ) : (
         <ConcernList
@@ -70,6 +70,6 @@ const ConcernsBell = ({ concerns, onOpenPanel, onDismiss }: ConcernsBellProps) =
   );
 };
 
-ConcernsBell.displayName = 'ConcernsBell';
+ConcernsBell.displayName = "ConcernsBell";
 
 export { ConcernsBell };

@@ -1,8 +1,8 @@
-import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import type { Me } from '@ValenceContracts/functions/isMyAsk';
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import type { Me } from "@ValenceContracts/functions/isMyAsk";
 
 /**
  * Who is looking, as their account and the profile watching on this device, for telling their own

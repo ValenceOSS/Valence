@@ -1,4 +1,4 @@
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 
 const ArrAcknowledgementSchema = JsonValueSchema;
 

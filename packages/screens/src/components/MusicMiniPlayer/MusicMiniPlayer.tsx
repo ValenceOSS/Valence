@@ -1,19 +1,19 @@
-import { Pause as PauseIcon, Play as PlayIcon } from '@keyline-icons/react/fill';
-import { X as XIcon } from '@keyline-icons/react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { PlayingBars } from '@ValenceScreens/components/PlayingBars/PlayingBars';
-import type { MusicMiniPlayerProps } from './MusicMiniPlayer.types';
-import { t } from '@ValenceI18n/t';
+import { Pause as PauseIcon, Play as PlayIcon } from "@keyline-icons/react/fill";
+import { X as XIcon } from "@keyline-icons/react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { fadeVariants } from "@ValenceLabs/core/animations/fadeVariants";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { PlayingBars } from "@ValenceScreens/components/PlayingBars/PlayingBars";
+import type { MusicMiniPlayerProps } from "./MusicMiniPlayer.types";
+import { t } from "@ValenceI18n/t";
 
 const ARRIVING = {
-  hidden: { opacity: 0, y: '20%' },
+  hidden: { opacity: 0, y: "20%" },
   shown: { opacity: 1, y: 0 },
-  gone: { opacity: 0, y: '20%' },
+  gone: { opacity: 0, y: "20%" },
 };
 
 /**
@@ -38,7 +38,7 @@ const ARRIVING = {
 const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlayerProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
   const isStill = prefersReducedMotion === true;
-  const arriving = revealTransition(prefersReducedMotion, 'heavy');
+  const arriving = revealTransition(prefersReducedMotion, "heavy");
 
   return (
     <AnimatePresence>
@@ -57,7 +57,7 @@ const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlay
               variant="plain"
               morph={false}
               tooltip={false}
-              aria-label={t('common.openTitle', { title: shown.title })}
+              aria-label={t("common.openTitle", { title: shown.title })}
               className="flex h-auto min-w-0 items-center gap-2 p-0"
               onClick={onOpen}
             >
@@ -72,7 +72,7 @@ const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlay
                   {shown.title}
                 </span>
                 <span className="max-w-36 truncate text-xs text-muted">
-                  {shown.artists.map((artist) => artist.name).join(', ')}
+                  {shown.artists.map((artist) => artist.name).join(", ")}
                 </span>
               </span>
             </Button>
@@ -84,7 +84,7 @@ const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlay
               size="sm"
               shape="pill"
               icon={shown.isPlaying ? PauseIcon : PlayIcon}
-              label={shown.isPlaying ? t('common.pause') : t('common.play')}
+              label={shown.isPlaying ? t("common.pause") : t("common.play")}
               onClick={onTogglePlay}
             />
 
@@ -94,7 +94,7 @@ const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlay
                 size="sm"
                 shape="pill"
                 icon={XIcon}
-                label={t('screens.musicMiniPlayer.stopAndClose')}
+                label={t("screens.musicMiniPlayer.stopAndClose")}
                 onClick={onClose}
               />
             )}
@@ -105,6 +105,6 @@ const MusicMiniPlayer = ({ shown, onOpen, onTogglePlay, onClose }: MusicMiniPlay
   );
 };
 
-MusicMiniPlayer.displayName = 'MusicMiniPlayer';
+MusicMiniPlayer.displayName = "MusicMiniPlayer";
 
 export { MusicMiniPlayer };

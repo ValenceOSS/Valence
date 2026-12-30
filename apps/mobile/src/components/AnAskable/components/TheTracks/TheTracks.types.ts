@@ -1,4 +1,4 @@
-import type { CatalogueTrack } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { CatalogueTrack } from "@ValenceContracts/schemas/CatalogueTitle";
 
 type TheTracksProps = {
   tracks: readonly CatalogueTrack[];

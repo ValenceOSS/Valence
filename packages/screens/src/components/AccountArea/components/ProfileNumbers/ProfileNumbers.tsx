@@ -1,26 +1,26 @@
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { ChartColumn as ChartIcon } from '@keyline-icons/react';
-import { useState } from 'react';
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { ChartColumn as ChartIcon } from "@keyline-icons/react";
+import { useState } from "react";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
   BookOpen as BookOpenIcon,
   Film as FilmIcon,
   MusicNote as MusicNoteIcon,
-} from '@keyline-icons/react/fill';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+} from "@keyline-icons/react/fill";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import {
   HISTORY_SUMMARY_RANGES,
   HistorySummaryRangeSchema,
-} from '@ValenceContracts/schemas/HistorySummary';
-import type { HistorySummaryRange } from '@ValenceContracts/schemas/HistorySummary';
-import { PanelCardChoice } from '@ValenceScreens/components/PanelCardChoice/PanelCardChoice';
-import { historyRangeName } from '@ValenceClient/history/historyRangeName';
-import { statisticsOf } from '@ValenceClient/history/statisticsOf';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/HistorySummary";
+import type { HistorySummaryRange } from "@ValenceContracts/schemas/HistorySummary";
+import { PanelCardChoice } from "@ValenceScreens/components/PanelCardChoice/PanelCardChoice";
+import { historyRangeName } from "@ValenceClient/history/historyRangeName";
+import { statisticsOf } from "@ValenceClient/history/statisticsOf";
+import { t } from "@ValenceI18n/t";
 
 const ICONS = { watching: FilmIcon, music: MusicNoteIcon, books: BookOpenIcon } as const;
 
@@ -39,7 +39,7 @@ const RANGES = HISTORY_SUMMARY_RANGES.map((range) => ({
  * since the rest of the page stands without them.
  */
 const ProfileNumbers = () => {
-  const [range, setRange] = useState<HistorySummaryRange>('all');
+  const [range, setRange] = useState<HistorySummaryRange>("all");
   const libraries = useQuery(libraryQueries.all()).data ?? [];
   const summary = useQuery({
     ...viewingQueries.summary(range),
@@ -56,11 +56,11 @@ const ProfileNumbers = () => {
 
   return (
     <Card
-      title={t('common.statistics')}
+      title={t("common.statistics")}
       padding="none"
       actions={
         <PanelCardChoice
-          label={t('screens.adminArea.statisticsRangeChoice.howFarBackToLook')}
+          label={t("screens.adminArea.statisticsRangeChoice.howFarBackToLook")}
           options={RANGES}
           value={range}
           onSelect={(id) => {
@@ -76,7 +76,7 @@ const ProfileNumbers = () => {
       {rows.length === 0 ? (
         <EmptyState
           icon={ChartIcon}
-          title={t('screens.accountArea.nothingInThisTime')}
+          title={t("screens.accountArea.nothingInThisTime")}
           size="compact"
         />
       ) : (
@@ -96,6 +96,6 @@ const ProfileNumbers = () => {
   );
 };
 
-ProfileNumbers.displayName = 'ProfileNumbers';
+ProfileNumbers.displayName = "ProfileNumbers";
 
 export { ProfileNumbers };

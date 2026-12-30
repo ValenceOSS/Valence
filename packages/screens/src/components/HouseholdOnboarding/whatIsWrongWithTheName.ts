@@ -1,5 +1,5 @@
-import { NAME_MAX } from '@ValenceContracts/schemas/ViewerProfile';
-import { t } from '@ValenceI18n/t';
+import { NAME_MAX } from "@ValenceContracts/schemas/ViewerProfile";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says why somebody cannot be called something, so the step can say it before anybody presses on.
@@ -14,12 +14,12 @@ import { t } from '@ValenceI18n/t';
 const whatIsWrongWithTheName = (name: string): string | null => {
   const trimmed = name.trim();
 
-  if (trimmed === '') {
-    return t('common.enterAName');
+  if (trimmed === "") {
+    return t("common.enterAName");
   }
 
   return trimmed.length > NAME_MAX
-    ? t('screens.householdOnboarding.whatIsWrongWithTheName.keepItToNAMEMAXCharacters', {
+    ? t("screens.householdOnboarding.whatIsWrongWithTheName.keepItToNAMEMAXCharacters", {
         NAME_MAX: NAME_MAX.toString(),
       })
     : null;

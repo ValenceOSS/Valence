@@ -1,34 +1,34 @@
-import { PageTitle } from '@ValenceScreens/components/PageTitle/PageTitle';
-import { useRef } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { useWheelInto } from '@ValenceScreens/navigation/useWheelInto';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { placeOfArrival } from '@ValenceScreens/requests/placeOfArrival';
-import { describeBrowsing } from '@ValenceScreens/requests/describeBrowsing';
-import { readBrowsing } from '@ValenceScreens/requests/readBrowsing';
-import { viewOfBrowsing } from '@ValenceScreens/requests/viewOfBrowsing';
-import { requestsViewShown } from '@ValenceScreens/requests/requestsViewShown';
-import { requestsViewsFor } from '@ValenceScreens/requests/requestsViewsFor';
-import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { useShell } from '@ValenceClient/shell/useShell';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Inbox as InboxIcon } from '@keyline-icons/react';
-import { CatalogueBrowser } from './components/CatalogueBrowser/CatalogueBrowser';
-import { DiscoverShelves } from './components/DiscoverShelves/DiscoverShelves';
-import { BooksDiscover } from './components/BooksDiscover/BooksDiscover';
-import { RequestsList } from './components/RequestsList/RequestsList';
-import { DiscoverResults } from './components/DiscoverResults/DiscoverResults';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { readDiscoverSearch } from '@ValenceScreens/requests/readDiscoverSearch';
-import { readDiscoverFound } from '@ValenceScreens/requests/readDiscoverFound';
-import { viewOfDiscoverFound } from '@ValenceScreens/requests/viewOfDiscoverFound';
-import { describeCatalogueSearch } from '@ValenceClient/requests/describeCatalogueSearch';
-import { CatalogueGrid } from './components/CatalogueGrid/CatalogueGrid';
-import { viewOfDiscoverSearch } from '@ValenceScreens/requests/viewOfDiscoverSearch';
-import { t } from '@ValenceI18n/t';
+import { PageTitle } from "@ValenceScreens/components/PageTitle/PageTitle";
+import { useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useWheelInto } from "@ValenceScreens/navigation/useWheelInto";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { placeOfArrival } from "@ValenceScreens/requests/placeOfArrival";
+import { describeBrowsing } from "@ValenceScreens/requests/describeBrowsing";
+import { readBrowsing } from "@ValenceScreens/requests/readBrowsing";
+import { viewOfBrowsing } from "@ValenceScreens/requests/viewOfBrowsing";
+import { requestsViewShown } from "@ValenceScreens/requests/requestsViewShown";
+import { requestsViewsFor } from "@ValenceScreens/requests/requestsViewsFor";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { useShell } from "@ValenceClient/shell/useShell";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Inbox as InboxIcon } from "@keyline-icons/react";
+import { CatalogueBrowser } from "./components/CatalogueBrowser/CatalogueBrowser";
+import { DiscoverShelves } from "./components/DiscoverShelves/DiscoverShelves";
+import { BooksDiscover } from "./components/BooksDiscover/BooksDiscover";
+import { RequestsList } from "./components/RequestsList/RequestsList";
+import { DiscoverResults } from "./components/DiscoverResults/DiscoverResults";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { readDiscoverSearch } from "@ValenceScreens/requests/readDiscoverSearch";
+import { readDiscoverFound } from "@ValenceScreens/requests/readDiscoverFound";
+import { viewOfDiscoverFound } from "@ValenceScreens/requests/viewOfDiscoverFound";
+import { describeCatalogueSearch } from "@ValenceClient/requests/describeCatalogueSearch";
+import { CatalogueGrid } from "./components/CatalogueGrid/CatalogueGrid";
+import { viewOfDiscoverSearch } from "@ValenceScreens/requests/viewOfDiscoverSearch";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The Requests page: somewhere to find things that are not in the library yet and ask for them, in
@@ -56,7 +56,7 @@ const RequestsPage = () => {
   const found = readDiscoverFound(place.requestsView);
   const shown = requestsViewShown(place.requestsView);
   const showing =
-    !isKnown || requestsViewsFor(kinds).some((view) => view.id === shown) ? shown : 'discover';
+    !isKnown || requestsViewsFor(kinds).some((view) => view.id === shown) ? shown : "discover";
 
   const ask = (asking: string) => {
     go({ asking });
@@ -65,18 +65,18 @@ const RequestsPage = () => {
   const studioName =
     discovered.data?.studios.find((studio) => studio.id === browsing?.studio)?.name ?? null;
 
-  if (held !== undefined && !held.includes('requests.ask') && !held.includes('requests.askMusic')) {
+  if (held !== undefined && !held.includes("requests.ask") && !held.includes("requests.askMusic")) {
     return (
       <main className="flex flex-1 flex-col px-4 sm:px-6">
         <ErrorState
           quiet
           size="page"
           icon={InboxIcon}
-          title={t('screens.requestsPage.requestingIsOff')}
+          title={t("screens.requestsPage.requestingIsOff")}
           detail={
             watcher?.mayRequest === false
-              ? t('screens.requestsPage.theOwnerCanAllowIt')
-              : t('screens.requestsPage.anAdministratorCanAllowIt')
+              ? t("screens.requestsPage.theOwnerCanAllowIt")
+              : t("screens.requestsPage.anAdministratorCanAllowIt")
           }
         />
       </main>
@@ -88,16 +88,16 @@ const RequestsPage = () => {
       ref={page}
       className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance)-var(--music-bar-room,0px))] min-h-[28rem] flex-col"
     >
-      <PageTitle className="sr-only">{t('common.explore')}</PageTitle>
+      <PageTitle className="sr-only">{t("common.explore")}</PageTitle>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-raised [--rail-lane:1rem] sm:[--rail-lane:1.5rem]">
         <motion.div
-          key={place.requestsView ?? 'discover'}
+          key={place.requestsView ?? "discover"}
           initial={{ opacity: 0, y: prefersReducedMotion === true ? 0 : 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={
             prefersReducedMotion === true
               ? { duration: 0.2 }
-              : { type: 'spring', duration: 0.45, bounce: 0.15 }
+              : { type: "spring", duration: 0.45, bounce: 0.15 }
           }
           className="flex flex-col gap-8 px-[var(--rail-lane)] pt-6 pb-10"
         >
@@ -115,17 +115,17 @@ const RequestsPage = () => {
                     go({ requestsView: viewOfDiscoverSearch(found.query) });
                   }}
                 >
-                  {t('screens.requestsPage.backToResults')}
+                  {t("screens.requestsPage.backToResults")}
                 </Button>
               </span>
 
               <CatalogueGrid browsing={found} onAsk={ask} />
             </>
-          ) : showing === 'discover' && finding !== null ? (
+          ) : showing === "discover" && finding !== null ? (
             <>
               <span className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-2xl font-semibold tracking-tight text-text">
-                  {t('screens.requestsPage.resultsForQuery', { query: finding })}
+                  {t("screens.requestsPage.resultsForQuery", { query: finding })}
                 </h2>
 
                 <Button
@@ -135,7 +135,7 @@ const RequestsPage = () => {
                     go({ requestsView: null });
                   }}
                 >
-                  {t('screens.requestsPage.backToExplore')}
+                  {t("screens.requestsPage.backToExplore")}
                 </Button>
               </span>
 
@@ -147,20 +147,20 @@ const RequestsPage = () => {
                 }}
               />
             </>
-          ) : showing === 'discover' ? (
+          ) : showing === "discover" ? (
             <DiscoverShelves
               onAsk={ask}
               onBrowse={(next) => {
                 go({ requestsView: viewOfBrowsing(next) });
               }}
               onOpenRequests={() => {
-                go({ requestsView: 'mine' });
+                go({ requestsView: "mine" });
               }}
               onBrowseStudio={(studioId) => {
                 go({
                   requestsView: viewOfBrowsing({
-                    kind: 'film',
-                    list: 'popular',
+                    kind: "film",
+                    list: "popular",
                     studio: studioId,
                   }),
                 });
@@ -174,7 +174,7 @@ const RequestsPage = () => {
 
               <CatalogueBrowser key={browsing.kind} browsing={browsing} onAsk={ask} />
             </>
-          ) : showing === 'books' ? (
+          ) : showing === "books" ? (
             <BooksDiscover onAsk={ask} />
           ) : (
             <RequestsList
@@ -190,6 +190,6 @@ const RequestsPage = () => {
   );
 };
 
-RequestsPage.displayName = 'RequestsPage';
+RequestsPage.displayName = "RequestsPage";
 
 export { RequestsPage };

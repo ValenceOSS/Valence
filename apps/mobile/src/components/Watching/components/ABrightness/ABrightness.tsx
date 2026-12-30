@@ -1,12 +1,12 @@
 // oxlint-disable react/refs -- the gesture's handlers run while a thumb drags rather than during a render. Where the drag began and the level last set are read many times a second, nothing is drawn from the refs, and they must outlive the renders the drag causes.
-import { Sun } from '@keyline-icons/react-native/fill';
-import * as Brightness from 'expo-brightness';
-import { useEffect, useRef, useState } from 'react';
-import { PanResponder, StyleSheet, View } from 'react-native';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import type { ABrightnessProps } from './ABrightness.types';
-import { t } from '@ValenceI18n/t';
+import { Sun } from "@keyline-icons/react-native/fill";
+import * as Brightness from "expo-brightness";
+import { useEffect, useRef, useState } from "react";
+import { PanResponder, StyleSheet, View } from "react-native";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import type { ABrightnessProps } from "./ABrightness.types";
+import { t } from "@ValenceI18n/t";
 
 const TALL = 130;
 
@@ -18,18 +18,18 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     bottom: 0,
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
   },
-  reach: { alignItems: 'center', height: TALL, justifyContent: 'center', width: REACH },
+  reach: { alignItems: "center", height: TALL, justifyContent: "center", width: REACH },
   track: {
     backgroundColor: PLAYER_LOOK.colours.rest,
     borderRadius: 3,
     height: TALL,
-    overflow: 'hidden',
+    overflow: "hidden",
     width: 6,
   },
-  whole: { alignItems: 'center', gap: 14 },
+  whole: { alignItems: "center", gap: 14 },
 });
 
 /**
@@ -75,7 +75,7 @@ const ABrightness = ({ onTouched }: ABrightnessProps) => {
   return (
     <View
       style={styles.whole}
-      accessibilityLabel={t('phone.watching.brightness')}
+      accessibilityLabel={t("phone.watching.brightness")}
       accessibilityRole="adjustable"
     >
       <Icon of={Sun} size={PLAYER_LOOK.icon} colour={PLAYER_LOOK.colours.text} />
@@ -88,6 +88,6 @@ const ABrightness = ({ onTouched }: ABrightnessProps) => {
   );
 };
 
-ABrightness.displayName = 'ABrightness';
+ABrightness.displayName = "ABrightness";
 
 export { ABrightness };

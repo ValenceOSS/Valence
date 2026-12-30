@@ -1,5 +1,5 @@
-import { StyleSheet, View } from 'react-native';
-import type { ACardPartProps } from './ACardPart.types';
+import { StyleSheet, View } from "react-native";
+import type { ACardPartProps } from "./ACardPart.types";
 
 const styles = StyleSheet.create({
   part: { marginTop: 12 },
@@ -14,6 +14,6 @@ const styles = StyleSheet.create({
  */
 const ACardPart = ({ children }: ACardPartProps) => <View style={styles.part}>{children}</View>;
 
-ACardPart.displayName = 'ACardPart';
+ACardPart.displayName = "ACardPart";
 
 export { ACardPart };

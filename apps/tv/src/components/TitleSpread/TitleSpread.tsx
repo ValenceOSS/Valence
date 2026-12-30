@@ -1,18 +1,18 @@
-import { Children, useRef, useState } from 'react';
-import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Badges } from '@ValenceTv/components/Badges/Badges';
-import { GenreChips } from '@ValenceTv/components/GenreChips/GenreChips';
-import { EdgeFade } from '@ValenceTv/components/EdgeFade/EdgeFade';
-import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
-import { PreviewBackdrop } from '@ValenceTv/components/PreviewBackdrop/PreviewBackdrop';
-import { TitleLockup } from '@ValenceTv/components/TitleLockup/TitleLockup';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { TitleSpreadProps } from './TitleSpread.types';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { Children, useRef, useState } from "react";
+import { Platform, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Badges } from "@ValenceTv/components/Badges/Badges";
+import { GenreChips } from "@ValenceTv/components/GenreChips/GenreChips";
+import { EdgeFade } from "@ValenceTv/components/EdgeFade/EdgeFade";
+import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
+import { PreviewBackdrop } from "@ValenceTv/components/PreviewBackdrop/PreviewBackdrop";
+import { TitleLockup } from "@ValenceTv/components/TitleLockup/TitleLockup";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { TitleSpreadProps } from "./TitleSpread.types";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const COLUMN = 760;
 
@@ -81,7 +81,7 @@ const TitleSpread = ({
       ref={page}
       style={styles.page}
       showsVerticalScrollIndicator={false}
-      {...(Platform.OS === 'ios' ? { snapToAlignment: 'item' as const } : {})}
+      {...(Platform.OS === "ios" ? { snapToAlignment: "item" as const } : {})}
     >
       <FadeIn>
         <View
@@ -115,11 +115,11 @@ const TitleSpread = ({
 
             <GenreChips genres={genres} />
 
-            {tagline === undefined || tagline === null || tagline === '' ? null : (
+            {tagline === undefined || tagline === null || tagline === "" ? null : (
               <Text style={styles.tagline}>{tagline}</Text>
             )}
 
-            {overview === undefined || overview === null || overview === '' ? null : (
+            {overview === undefined || overview === null || overview === "" ? null : (
               <Text numberOfLines={5} style={styles.overview}>
                 {overview}
               </Text>
@@ -167,20 +167,20 @@ const TitleSpread = ({
   );
 };
 
-TitleSpread.displayName = 'TitleSpread';
+TitleSpread.displayName = "TitleSpread";
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  picture: { position: 'absolute', top: 0, right: 0 },
+  picture: { position: "absolute", top: 0, right: 0 },
   withBelow: { paddingBottom: tokens.space.lg },
-  alone: { justifyContent: 'center', paddingBottom: tokens.space.xl },
+  alone: { justifyContent: "center", paddingBottom: tokens.space.xl },
   column: {
     width: COLUMN,
     marginLeft: tokens.space.edge,
     paddingTop: tokens.space.xl + tokens.space.lg,
     gap: tokens.space.sm,
   },
-  factsRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: tokens.space.sm },
+  factsRow: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: tokens.space.sm },
   facts: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   overview: {
     fontFamily: FONT_FAMILIES.sans,
@@ -204,10 +204,10 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 2,
-    fontStyle: 'italic',
+    fontStyle: "italic",
   },
   actions: { marginTop: tokens.space.md },
-  actionList: { gap: tokens.space.xs, alignItems: 'flex-start' },
+  actionList: { gap: tokens.space.xs, alignItems: "flex-start" },
 });
 
 export { TitleSpread };

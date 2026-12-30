@@ -1,4 +1,4 @@
-import type { ObservabilitySearch } from './ObservabilitySearchSchema';
+import type { ObservabilitySearch } from "./ObservabilitySearchSchema";
 
 /**
  * Lays a change over what the address already says. A field the change gives as nothing is taken

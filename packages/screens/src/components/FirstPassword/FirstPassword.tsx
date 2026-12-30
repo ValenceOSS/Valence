@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { say as labsSay } from '@ValenceLabs/core/components/Toast/say';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { giveFirstPassword } from '@ValenceClient/setup/giveFirstPassword';
-import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
-import type { FirstPasswordProps } from './FirstPassword.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { say as labsSay } from "@ValenceLabs/core/components/Toast/say";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { giveFirstPassword } from "@ValenceClient/setup/giveFirstPassword";
+import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH";
+import type { FirstPasswordProps } from "./FirstPassword.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Lets an account set up with only a passkey choose its first password, so that somebody whose
@@ -22,7 +22,7 @@ const FirstPassword = ({ onChanged }: FirstPasswordProps) => {
   const cache = useQueryClient();
   const asked = useQuery(sessionQueries.password());
   const [isChoosing, setIsChoosing] = useState(false);
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
   const [isBusy, setIsBusy] = useState(false);
 
@@ -32,7 +32,7 @@ const FirstPassword = ({ onChanged }: FirstPasswordProps) => {
 
   const stop = () => {
     setIsChoosing(false);
-    setPassword('');
+    setPassword("");
     setProblem(null);
   };
 
@@ -51,7 +51,7 @@ const FirstPassword = ({ onChanged }: FirstPasswordProps) => {
     }
 
     stop();
-    labsSay(t('screens.firstPassword.passwordSet'));
+    labsSay(t("screens.firstPassword.passwordSet"));
     await cache.invalidateQueries({ queryKey: sessionQueries.password().queryKey });
     onChanged();
   };
@@ -59,8 +59,8 @@ const FirstPassword = ({ onChanged }: FirstPasswordProps) => {
   return (
     <div className="flex flex-col">
       <ListRow
-        title={t('common.password')}
-        description={t('screens.firstPassword.yourAccountHasNoPasswordYet')}
+        title={t("common.password")}
+        description={t("screens.firstPassword.yourAccountHasNoPasswordYet")}
       >
         {isChoosing ? undefined : (
           <Button
@@ -70,7 +70,7 @@ const FirstPassword = ({ onChanged }: FirstPasswordProps) => {
               setIsChoosing(true);
             }}
           >
-            {t('common.setUp')}
+            {t("common.setUp")}
           </Button>
         )}
       </ListRow>
@@ -85,8 +85,8 @@ const FirstPassword = ({ onChanged }: FirstPasswordProps) => {
           }}
         >
           <Field
-            label={t('common.password')}
-            description={t('common.atLeastCountCharacters', { count: MINIMUM_PASSWORD_LENGTH })}
+            label={t("common.password")}
+            description={t("common.atLeastCountCharacters", { count: MINIMUM_PASSWORD_LENGTH })}
             {...(problem === null ? {} : { error: problem })}
           >
             <Input
@@ -105,10 +105,10 @@ const FirstPassword = ({ onChanged }: FirstPasswordProps) => {
               loading={isBusy}
               disabled={password.length < MINIMUM_PASSWORD_LENGTH}
             >
-              {t('common.save')}
+              {t("common.save")}
             </Button>
             <Button type="button" variant="ghost" onClick={stop}>
-              {t('common.cancel')}
+              {t("common.cancel")}
             </Button>
           </div>
         </form>
@@ -117,6 +117,6 @@ const FirstPassword = ({ onChanged }: FirstPasswordProps) => {
   );
 };
 
-FirstPassword.displayName = 'FirstPassword';
+FirstPassword.displayName = "FirstPassword";
 
 export { FirstPassword };

@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const RelatedSchema = z.object({
   data: z.array(z.object({ id: z.number().int().positive(), name: z.string() })).catch([]),

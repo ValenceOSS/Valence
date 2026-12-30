@@ -1,6 +1,6 @@
-import { createAuthEndpoint } from 'better-auth/api';
-import { z } from 'zod';
-import type { BetterAuthPlugin } from 'better-auth';
+import { createAuthEndpoint } from "better-auth/api";
+import { z } from "zod";
+import type { BetterAuthPlugin } from "better-auth";
 
 /**
  * Lets the server ask whether a password is an account's, without signing anybody in or touching a
@@ -13,11 +13,11 @@ import type { BetterAuthPlugin } from 'better-auth';
  */
 const checkThePassword = () =>
   ({
-    id: 'check-the-password',
+    id: "check-the-password",
     endpoints: {
       checkThePassword: createAuthEndpoint.serverOnly(
         {
-          method: 'POST',
+          method: "POST",
           body: z.object({ userId: z.string().min(1), password: z.string().min(1) }),
         },
         async (context) => {

@@ -1,20 +1,20 @@
-import { CalendarDays } from '@keyline-icons/react';
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Calendar } from '@ValenceLabs/core/components/Calendar/Calendar';
-import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { TimelineBar } from '@ValenceLabs/core/components/ReleaseTimeline/components/TimelineBar/TimelineBar';
-import { TimelineShowCell } from '@ValenceLabs/core/components/ReleaseTimeline/components/TimelineShowCell/TimelineShowCell';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { dayPartsOf } from './dayPartsOf';
-import { dateOfDay } from './dateOfDay';
-import { dayOfDate } from './dayOfDate';
-import { daysBetween } from './daysBetween';
-import { rowsInView } from './rowsInView';
-import { TIMELINE_SIZES } from './TIMELINE_SIZES';
-import type { ReleaseTimelineProps, TimelineScale } from './ReleaseTimeline.types';
+import { CalendarDays } from "@keyline-icons/react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Calendar } from "@ValenceLabs/core/components/Calendar/Calendar";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { TimelineBar } from "@ValenceLabs/core/components/ReleaseTimeline/components/TimelineBar/TimelineBar";
+import { TimelineShowCell } from "@ValenceLabs/core/components/ReleaseTimeline/components/TimelineShowCell/TimelineShowCell";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { dayPartsOf } from "./dayPartsOf";
+import { dateOfDay } from "./dateOfDay";
+import { dayOfDate } from "./dayOfDate";
+import { daysBetween } from "./daysBetween";
+import { rowsInView } from "./rowsInView";
+import { TIMELINE_SIZES } from "./TIMELINE_SIZES";
+import type { ReleaseTimelineProps, TimelineScale } from "./ReleaseTimeline.types";
 
 /**
  * What comes out when, as a timeline: the shows down the side, held in place as the days scroll
@@ -50,14 +50,14 @@ const ReleaseTimeline = ({
   until,
   today,
   onOpen,
-  defaultScale = 'weeks',
+  defaultScale = "weeks",
   focus,
   onPick,
-  todayLabel = 'Today',
-  pickLabel = 'Go to a date',
-  scaleLabel = 'Scale',
-  weeksLabel = 'Weeks',
-  monthsLabel = 'Months',
+  todayLabel = "Today",
+  pickLabel = "Go to a date",
+  scaleLabel = "Scale",
+  weeksLabel = "Weeks",
+  monthsLabel = "Months",
   locale,
   corner,
   className,
@@ -75,7 +75,7 @@ const ReleaseTimeline = ({
       parts: dayPartsOf(between, locale),
       indexOf: new Map(between.map((date, index) => [date, index])),
       monthStarts: between.flatMap((date, index) =>
-        index === 0 || date.endsWith('-01') ? [index] : [],
+        index === 0 || date.endsWith("-01") ? [index] : [],
       ),
     };
   }, [from, until, locale]);
@@ -104,8 +104,8 @@ const ReleaseTimeline = ({
                   ? []
                   : [`${release.label}, ${parts[at]?.whole ?? release.date}`];
               })
-              .join('; '),
-          ].join(': '),
+              .join("; "),
+          ].join(": "),
         };
       }),
     [rows, indexOf, parts, today],
@@ -141,7 +141,7 @@ const ReleaseTimeline = ({
         size="xs"
         value={scale}
         onValueChange={(next) => {
-          if (next === 'weeks' || next === 'months') {
+          if (next === "weeks" || next === "months") {
             kept.current = (scroller.current?.scrollLeft ?? 0) / dayWidth;
             setScale(next);
           }
@@ -157,7 +157,7 @@ const ReleaseTimeline = ({
   const aimedAt = focus ?? today;
   const turnTo = (date: string) => {
     if (indexOf.has(date)) {
-      scroller.current?.scrollTo({ left: leftOf(date), behavior: 'smooth' });
+      scroller.current?.scrollTo({ left: leftOf(date), behavior: "smooth" });
     }
 
     onPick?.(date);
@@ -220,7 +220,7 @@ const ReleaseTimeline = ({
   return (
     <div
       className={cn(
-        'v-release-timeline relative isolate flex min-h-0 flex-col overflow-hidden bg-raised [--timeline-bg:var(--color-raised)]',
+        "v-release-timeline relative isolate flex min-h-0 flex-col overflow-hidden bg-raised [--timeline-bg:var(--color-raised)]",
         className,
       )}
     >
@@ -249,7 +249,7 @@ const ReleaseTimeline = ({
               width: `${(days.length * dayWidth).toString()}px`,
             }}
           >
-            {scale === 'weeks'
+            {scale === "weeks"
               ? parts.map((day, index) =>
                   day.isWeekend ? (
                     <span
@@ -357,13 +357,13 @@ const ReleaseTimeline = ({
               {parts.map((day, index) => {
                 const isToday = index === todayAt;
                 const isNearToday = todayAt !== undefined && Math.abs(index - todayAt) < 3;
-                const isShown = scale === 'weeks' || isToday || (day.isMonday && !isNearToday);
+                const isShown = scale === "weeks" || isToday || (day.isMonday && !isNearToday);
 
                 return isShown ? (
                   <span
                     key={days[index]}
                     title={day.whole}
-                    data-today={isToday ? '' : undefined}
+                    data-today={isToday ? "" : undefined}
                     className="group/day absolute flex flex-col items-center justify-center gap-0.5 leading-none tabular-nums"
                     style={{
                       top: `${TIMELINE_SIZES.months.toString()}px`,
@@ -372,19 +372,19 @@ const ReleaseTimeline = ({
                       height: `${TIMELINE_SIZES.days.toString()}px`,
                     }}
                   >
-                    {scale === 'weeks' ? (
+                    {scale === "weeks" ? (
                       <span className="text-[10px] font-medium text-muted uppercase">
                         {day.weekday}
                       </span>
                     ) : null}
                     <span
                       className={cn(
-                        'rounded-[calc(20px*var(--round))] px-1.5 py-0.5 text-xs font-medium whitespace-nowrap',
+                        "rounded-[calc(20px*var(--round))] px-1.5 py-0.5 text-xs font-medium whitespace-nowrap",
                         isToday
-                          ? 'bg-primary font-semibold text-on-primary'
+                          ? "bg-primary font-semibold text-on-primary"
                           : day.isWeekend
-                            ? 'text-muted'
-                            : 'text-text',
+                            ? "text-muted"
+                            : "text-text",
                       )}
                     >
                       {day.number}
@@ -434,7 +434,7 @@ const ReleaseTimeline = ({
                   />
                   {shown.length === 0 ? null : (
                     <TimelineBar
-                      tone={row.state?.tone ?? 'quiet'}
+                      tone={row.state?.tone ?? "quiet"}
                       left={left}
                       width={(end - start + 1) * dayWidth - 6}
                       dots={shown.map((release) => ({
@@ -456,6 +456,6 @@ const ReleaseTimeline = ({
     </div>
   );
 };
-ReleaseTimeline.displayName = 'ReleaseTimeline';
+ReleaseTimeline.displayName = "ReleaseTimeline";
 
 export { ReleaseTimeline };

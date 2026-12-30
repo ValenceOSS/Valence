@@ -1,11 +1,11 @@
-import { Image } from 'expo-image';
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import { View } from 'react-native';
-import { heldCookies } from '@ValenceMobile/platform/heldCookies';
-import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
-import { isPictureHeld } from '@ValenceMobile/platform/isPictureHeld';
-import { useSayingWhenDrawn } from '@ValenceMobile/carrying/useSayingWhenDrawn';
-import type { ARemotePictureProps } from './ARemotePicture.types';
+import { Image } from "expo-image";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { View } from "react-native";
+import { heldCookies } from "@ValenceMobile/platform/heldCookies";
+import { useLookedUpPicture } from "@ValenceClient/music/useLookedUpPicture";
+import { isPictureHeld } from "@ValenceMobile/platform/isPictureHeld";
+import { useSayingWhenDrawn } from "@ValenceMobile/carrying/useSayingWhenDrawn";
+import type { ARemotePictureProps } from "./ARemotePicture.types";
 
 const FADES_IN_OVER = 120;
 
@@ -48,7 +48,7 @@ const FADES_IN_OVER = 120;
 const ARemotePicture = ({
   uri,
   style,
-  fit = 'cover',
+  fit = "cover",
   isTopKept = false,
   blur,
   label,
@@ -119,7 +119,7 @@ const ARemotePicture = ({
       style={drawnOn}
       source={source}
       contentFit={fit}
-      contentPosition={isTopKept ? 'top' : 'center'}
+      contentPosition={isTopKept ? "top" : "center"}
       {...(blur === undefined ? {} : { blurRadius: blur })}
       cachePolicy="memory-disk"
       transition={isCarried ? 0 : FADES_IN_OVER}
@@ -138,6 +138,6 @@ const ARemotePicture = ({
   );
 };
 
-ARemotePicture.displayName = 'ARemotePicture';
+ARemotePicture.displayName = "ARemotePicture";
 
 export { ARemotePicture };

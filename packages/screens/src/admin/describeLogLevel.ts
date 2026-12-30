@@ -1,6 +1,6 @@
-import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
-import type { LogLevel } from '@ValenceContracts/schemas/Log';
-import { t } from '@ValenceI18n/t';
+import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
+import type { LogLevel } from "@ValenceContracts/schemas/Log";
+import { t } from "@ValenceI18n/t";
 
 /**
  * How a level looks wherever it is drawn — its words, the tone of a badge for it and the colour of a
@@ -11,25 +11,25 @@ import { t } from '@ValenceI18n/t';
  */
 const describeLogLevel = (level: LogLevel): { label: string; tone: BadgeTone; colour: string } => {
   switch (level) {
-    case 'debug':
+    case "debug":
       return {
-        label: t('screens.admin.describeLogLevel.debug'),
-        tone: 'quiet',
-        colour: 'var(--color-muted)',
+        label: t("screens.admin.describeLogLevel.debug"),
+        tone: "quiet",
+        colour: "var(--color-muted)",
       };
-    case 'info':
+    case "info":
       return {
-        label: t('screens.admin.describeLogLevel.info'),
-        tone: 'accent',
-        colour: 'var(--color-accent)',
+        label: t("screens.admin.describeLogLevel.info"),
+        tone: "accent",
+        colour: "var(--color-accent)",
       };
-    case 'warn':
-      return { label: t('common.warnings'), tone: 'warning', colour: 'var(--color-highlight)' };
-    case 'error':
+    case "warn":
+      return { label: t("common.warnings"), tone: "warning", colour: "var(--color-highlight)" };
+    case "error":
       return {
-        label: t('screens.admin.describeLogLevel.errors'),
-        tone: 'error',
-        colour: 'var(--color-error)',
+        label: t("screens.admin.describeLogLevel.errors"),
+        tone: "error",
+        colour: "var(--color-error)",
       };
   }
 };

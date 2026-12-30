@@ -1,25 +1,25 @@
 // oxlint-disable react/refs -- everything below runs during a gesture rather than during a render. Where a finger was and how far apart two started are read many times a second, nothing is drawn from them, and they must outlive the renders the gesture causes.
-import { useCallback, useContext, useRef, useState } from 'react';
-import { SHEET_HOLD } from '@ValenceMobile/components/ASheet/SHEET_HOLD';
-import { PanResponder, StyleSheet, View } from 'react-native';
-import { ATonedPicture } from '@ValenceMobile/components/ATonedPicture/ATonedPicture';
-import { howFarApart } from '@ValenceMobile/components/Watching/howFarApart';
-import { movedFrame } from '@ValenceCore/pictures/movedFrame';
-import { framedPlacement } from '@ValenceMobile/pictures/framedPlacement';
-import { zoomedFrame } from '@ValenceCore/pictures/zoomedFrame';
-import { MOST_FRAME_ZOOM } from '@ValenceContracts/constants/MOST_FRAME_ZOOM';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import type { AFramerProps } from './AFramer.types';
-import { t } from '@ValenceI18n/t';
+import { useCallback, useContext, useRef, useState } from "react";
+import { SHEET_HOLD } from "@ValenceMobile/components/ASheet/SHEET_HOLD";
+import { PanResponder, StyleSheet, View } from "react-native";
+import { ATonedPicture } from "@ValenceMobile/components/ATonedPicture/ATonedPicture";
+import { howFarApart } from "@ValenceMobile/components/Watching/howFarApart";
+import { movedFrame } from "@ValenceCore/pictures/movedFrame";
+import { framedPlacement } from "@ValenceMobile/pictures/framedPlacement";
+import { zoomedFrame } from "@ValenceCore/pictures/zoomedFrame";
+import { MOST_FRAME_ZOOM } from "@ValenceContracts/constants/MOST_FRAME_ZOOM";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import type { AFramerProps } from "./AFramer.types";
+import { t } from "@ValenceI18n/t";
 
 const ZOOM_STEP = 1.25;
 
 const SOFT_CORNERS = 0.06;
 
 const styles = StyleSheet.create({
-  box: { overflow: 'hidden' },
-  whole: { height: '100%', width: '100%' },
+  box: { overflow: "hidden" },
+  whole: { height: "100%", width: "100%" },
 });
 
 /**
@@ -141,12 +141,12 @@ const AFramer = ({
       {...dragging.panHandlers}
       accessible
       accessibilityRole="adjustable"
-      accessibilityLabel={t('common.wherePictureSits')}
-      accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+      accessibilityLabel={t("common.wherePictureSits")}
+      accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
       onAccessibilityAction={(event) => {
         zoomTo(
           latest.current.zoom *
-            (event.nativeEvent.actionName === 'increment' ? ZOOM_STEP : 1 / ZOOM_STEP),
+            (event.nativeEvent.actionName === "increment" ? ZOOM_STEP : 1 / ZOOM_STEP),
         );
       }}
       style={[
@@ -156,7 +156,7 @@ const AFramer = ({
           height,
           backgroundColor: colours.surfaceRaised,
           borderRadius: width * roundness,
-          borderCurve: 'continuous',
+          borderCurve: "continuous",
         },
       ]}
     >
@@ -167,6 +167,6 @@ const AFramer = ({
   );
 };
 
-AFramer.displayName = 'AFramer';
+AFramer.displayName = "AFramer";
 
 export { AFramer };

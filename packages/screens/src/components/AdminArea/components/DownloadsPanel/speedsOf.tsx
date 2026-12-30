@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
+import type { ReactNode } from "react";
+import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
 
 /**
  * How fast something is coming down and going up, each on its own, leaving out a direction there is

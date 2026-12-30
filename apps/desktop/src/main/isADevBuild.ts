@@ -1,4 +1,4 @@
-const DEV_VERSION = '-dev';
+const DEV_VERSION = "-dev";
 
 /**
  * Whether this Valence is a build still being worked on rather than a release: run from source, a

@@ -1,13 +1,13 @@
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import {
   PlaylistFolderSchema,
   PlaylistFoldersSchema,
-} from '@ValenceContracts/schemas/PlaylistFolder';
+} from "@ValenceContracts/schemas/PlaylistFolder";
 import type {
   ChangePlaylistFolder,
   PlaylistFolder,
   PlaylistFolders,
-} from '@ValenceContracts/schemas/PlaylistFolder';
+} from "@ValenceContracts/schemas/PlaylistFolder";
 
 const NOT_FOUND = 404;
 
@@ -22,8 +22,8 @@ const NOT_FOUND = 404;
 const send = (path: string, method: string, body?: object): Promise<Response | null> =>
   fetch(path, {
     method,
-    credentials: 'same-origin',
-    headers: body === undefined ? {} : { 'content-type': 'application/json' },
+    credentials: "same-origin",
+    headers: body === undefined ? {} : { "content-type": "application/json" },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   }).catch(() => null);
 
@@ -51,10 +51,10 @@ const folderFrom = async (response: Response | null): Promise<PlaylistFolder | n
  * @returns The folders and where each filed playlist is.
  */
 const fetchPlaylistFolders = async (): Promise<PlaylistFolders> => {
-  const response = await send('/api/playlist-folders', 'GET');
+  const response = await send("/api/playlist-folders", "GET");
 
   if (response === null || (!response.ok && response.status !== NOT_FOUND)) {
-    throw new Error('The playlist folders could not be read');
+    throw new Error("The playlist folders could not be read");
   }
 
   if (!response.ok) {
@@ -77,7 +77,7 @@ const createPlaylistFolder = async (
   name: string,
   parentId: string | null,
 ): Promise<PlaylistFolder | null> =>
-  folderFrom(await send('/api/playlist-folders', 'POST', { name, parentId }));
+  folderFrom(await send("/api/playlist-folders", "POST", { name, parentId }));
 
 /**
  * Renames a folder, or moves it into another or out to the top.
@@ -90,7 +90,7 @@ const changePlaylistFolder = async (
   folderId: string,
   change: ChangePlaylistFolder,
 ): Promise<PlaylistFolder | null> =>
-  folderFrom(await send(`/api/playlist-folders/${folderId}`, 'PATCH', change));
+  folderFrom(await send(`/api/playlist-folders/${folderId}`, "PATCH", change));
 
 /**
  * Removes a folder, moving everything in it up to where it sat.
@@ -99,7 +99,7 @@ const changePlaylistFolder = async (
  * @returns Whether it was removed.
  */
 const removePlaylistFolder = async (folderId: string): Promise<boolean> =>
-  (await send(`/api/playlist-folders/${folderId}`, 'DELETE'))?.ok === true;
+  (await send(`/api/playlist-folders/${folderId}`, "DELETE"))?.ok === true;
 
 /**
  * Files a playlist in a folder, or takes it out to the top.
@@ -109,7 +109,7 @@ const removePlaylistFolder = async (folderId: string): Promise<boolean> =>
  * @returns Whether it was filed.
  */
 const filePlaylist = async (playlistId: string, folderId: string | null): Promise<boolean> =>
-  (await send(`/api/playlists/${playlistId}/folder`, 'PUT', { folderId }))?.ok === true;
+  (await send(`/api/playlists/${playlistId}/folder`, "PUT", { folderId }))?.ok === true;
 
 export {
   changePlaylistFolder,

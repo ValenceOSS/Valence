@@ -1,5 +1,5 @@
-import type { PlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
-import type { Statistics, StatisticsRange } from '@ValenceContracts/schemas/Statistics';
+import type { PlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
+import type { Statistics, StatisticsRange } from "@ValenceContracts/schemas/Statistics";
 
 type PlayToRecord = {
   profileId: string | null;

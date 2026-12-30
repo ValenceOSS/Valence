@@ -1,5 +1,5 @@
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { negotiatePlayback } from '@ValenceCore/functions/negotiatePlayback';
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { negotiatePlayback } from "@ValenceCore/functions/negotiatePlayback";
 
 type MediaForDownload = {
   findForPlayback: (mediaId: string) => Promise<{

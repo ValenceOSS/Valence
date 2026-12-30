@@ -1,5 +1,5 @@
-import type { Message } from './MessageSchema';
-import type { RefusalBody } from './RefusalBody';
+import type { Message } from "./MessageSchema";
+import type { RefusalBody } from "./RefusalBody";
 
 /**
  * Reads a server's refusal as the message it gave.

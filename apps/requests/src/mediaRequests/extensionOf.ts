@@ -1,4 +1,4 @@
-import { extname } from 'node:path';
+import { extname } from "node:path";
 
 /**
  * A file's extension, lower case and without its dot.

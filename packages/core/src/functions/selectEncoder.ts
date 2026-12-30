@@ -1,6 +1,6 @@
-import type { ToneMapping } from '@ValenceContracts/schemas/ToneMapping';
-import { chainRunsHere } from '@ValenceCore/functions/chainRunsHere';
-import type { VerifiedChain } from '@ValenceCore/functions/chainRunsHere';
+import type { ToneMapping } from "@ValenceContracts/schemas/ToneMapping";
+import { chainRunsHere } from "@ValenceCore/functions/chainRunsHere";
+import type { VerifiedChain } from "@ValenceCore/functions/chainRunsHere";
 
 type VerifiedEncoder = {
   codec: string;
@@ -41,12 +41,12 @@ type Capabilities = {
 const selectEncoder = (
   capabilities: Capabilities,
   codec: string,
-  forced = '',
+  forced = "",
   bitDepth?: number,
 ): VerifiedEncoder | null => {
   const wanted = forced.trim().toLowerCase();
 
-  if (wanted !== '') {
+  if (wanted !== "") {
     const matches = (encoder: VerifiedEncoder) =>
       encoder.codec === codec && encoder.accel === wanted;
 
@@ -54,20 +54,20 @@ const selectEncoder = (
       capabilities.encoders.find(matches) ??
       (capabilities.rejected ?? []).find(matches) ??
       capabilities.encoders.find(
-        (encoder) => encoder.codec === codec && encoder.accel === 'none',
+        (encoder) => encoder.codec === codec && encoder.accel === "none",
       ) ??
       null
     );
   }
 
   const proved = (encoder: VerifiedEncoder) =>
-    chainRunsHere(capabilities.chains ?? [], encoder.accel, 'transcode', bitDepth);
+    chainRunsHere(capabilities.chains ?? [], encoder.accel, "transcode", bitDepth);
 
   return (
     capabilities.encoders.find(
-      (encoder) => encoder.codec === codec && encoder.accel !== 'none' && proved(encoder),
+      (encoder) => encoder.codec === codec && encoder.accel !== "none" && proved(encoder),
     ) ??
-    capabilities.encoders.find((encoder) => encoder.codec === codec && encoder.accel === 'none') ??
+    capabilities.encoders.find((encoder) => encoder.codec === codec && encoder.accel === "none") ??
     capabilities.encoders.find((encoder) => encoder.codec === codec) ??
     null
   );

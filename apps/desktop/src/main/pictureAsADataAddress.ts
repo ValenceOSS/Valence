@@ -55,11 +55,11 @@ const pictureAsADataAddress = async (
 ): Promise<string | null> => {
   try {
     const answered = await fetcher(picture, { signal: AbortSignal.timeout(ALLOW_MS) });
-    const kind = answered.headers.get('content-type') ?? '';
+    const kind = answered.headers.get("content-type") ?? "";
 
-    const said = Number(answered.headers.get('content-length') ?? Number.NaN);
+    const said = Number(answered.headers.get("content-length") ?? Number.NaN);
 
-    if (!answered.ok || !kind.startsWith('image/') || said > mostBytes) {
+    if (!answered.ok || !kind.startsWith("image/") || said > mostBytes) {
       return null;
     }
 
@@ -67,7 +67,7 @@ const pictureAsADataAddress = async (
 
     return bytes === null
       ? null
-      : `data:${kind.split(';')[0] ?? kind};base64,${bytes.toString('base64')}`;
+      : `data:${kind.split(";")[0] ?? kind};base64,${bytes.toString("base64")}`;
   } catch {
     return null;
   }

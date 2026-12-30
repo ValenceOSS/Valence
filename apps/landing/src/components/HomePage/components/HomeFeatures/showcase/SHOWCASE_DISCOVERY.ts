@@ -1,35 +1,35 @@
-import type { CatalogueDiscovery } from '@ValenceContracts/schemas/CatalogueTitle';
-import { SHOWCASE_BOOKS } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_BOOKS';
-import { SHOWCASE_FILMS } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_FILMS';
+import type { CatalogueDiscovery } from "@ValenceContracts/schemas/CatalogueTitle";
+import { SHOWCASE_BOOKS } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_BOOKS";
+import { SHOWCASE_FILMS } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_FILMS";
 
-const ASKABLE = { status: 'askable', mediaId: null, requestId: null, requestState: null } as const;
+const ASKABLE = { status: "askable", mediaId: null, requestId: null, requestState: null } as const;
 
 const SHOWCASE_DISCOVERY: CatalogueDiscovery = {
   shelves: [
     {
-      id: 'trending-films',
-      title: 'Trending films',
+      id: "trending-films",
+      title: "Trending films",
       browse: null,
       titles: SHOWCASE_FILMS.map((film, at) => ({
-        kind: 'film',
+        kind: "film",
         id: film.id,
         title: film.title,
         subtitle: null,
         year: film.year,
         overview: null,
-        posterUrl: `${film.artwork?.poster ?? ''}-w342.webp`,
+        posterUrl: `${film.artwork?.poster ?? ""}-w342.webp`,
         standing:
           at % 3 === 0
-            ? { status: 'library', mediaId: film.id, requestId: null, requestState: null }
+            ? { status: "library", mediaId: film.id, requestId: null, requestState: null }
             : ASKABLE,
       })),
     },
     {
-      id: 'popular-books',
-      title: 'Popular books',
+      id: "popular-books",
+      title: "Popular books",
       browse: null,
       titles: SHOWCASE_BOOKS.map((book) => ({
-        kind: 'book',
+        kind: "book",
         id: book.id,
         title: book.title,
         subtitle: book.authors?.[0] ?? null,

@@ -7,6 +7,6 @@ const GROUP = 4;
  * @returns It in groups.
  */
 const groupFingerprint = (fingerprint: string): string =>
-  (fingerprint.match(new RegExp(`.{1,${GROUP.toString()}}`, 'gu')) ?? []).join(' ');
+  (fingerprint.match(new RegExp(`.{1,${GROUP.toString()}}`, "gu")) ?? []).join(" ");
 
 export { groupFingerprint };

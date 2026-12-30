@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { groupReleases } from '@ValenceClient/requests/groupReleases';
-import type { CatalogueAlbum, ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
+import { describe, expect, it } from "vitest";
+import { groupReleases } from "@ValenceClient/requests/groupReleases";
+import type { CatalogueAlbum, ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
 
 let counted = 0;
 
@@ -19,41 +19,41 @@ const aRelease = (
   };
 };
 
-describe('groupReleases', () => {
-  it('splits releases by what each one is, in the order the kinds are offered', () => {
+describe("groupReleases", () => {
+  it("splits releases by what each one is, in the order the kinds are offered", () => {
     const groups = groupReleases([
-      aRelease('A single', 'single'),
-      aRelease('An album', 'album'),
-      aRelease('A live record', 'live'),
-      aRelease('An EP', 'ep'),
+      aRelease("A single", "single"),
+      aRelease("An album", "album"),
+      aRelease("A live record", "live"),
+      aRelease("An EP", "ep"),
     ]);
 
-    expect(groups.map((group) => group.title)).toEqual(['Albums', 'EPs', 'Singles', 'Live']);
+    expect(groups.map((group) => group.title)).toEqual(["Albums", "EPs", "Singles", "Live"]);
   });
 
-  it('puts the newest of each kind first', () => {
+  it("puts the newest of each kind first", () => {
     const [albums] = groupReleases([
-      aRelease('Older', 'album', '1973-03-01'),
-      aRelease('Newer', 'album', '1979-11-30'),
+      aRelease("Older", "album", "1973-03-01"),
+      aRelease("Newer", "album", "1979-11-30"),
     ]);
 
-    expect(albums?.albums.map((album) => album.title)).toEqual(['Newer', 'Older']);
+    expect(albums?.albums.map((album) => album.title)).toEqual(["Newer", "Older"]);
   });
 
-  it('leaves out a kind the artist has none of', () => {
-    const groups = groupReleases([aRelease('An album', 'album')]);
+  it("leaves out a kind the artist has none of", () => {
+    const groups = groupReleases([aRelease("An album", "album")]);
 
-    expect(groups.map((group) => group.title)).toEqual(['Albums']);
+    expect(groups.map((group) => group.title)).toEqual(["Albums"]);
   });
 
-  it('keeps a release the catalogue has not typed, at the end', () => {
-    const groups = groupReleases([aRelease('Untyped', null), aRelease('An album', 'album')]);
+  it("keeps a release the catalogue has not typed, at the end", () => {
+    const groups = groupReleases([aRelease("Untyped", null), aRelease("An album", "album")]);
 
-    expect(groups.map((group) => group.title)).toEqual(['Albums', 'Other releases']);
-    expect(groups.at(-1)?.albums.map((album) => album.title)).toEqual(['Untyped']);
+    expect(groups.map((group) => group.title)).toEqual(["Albums", "Other releases"]);
+    expect(groups.at(-1)?.albums.map((album) => album.title)).toEqual(["Untyped"]);
   });
 
-  it('has nothing to show for an artist with no releases', () => {
+  it("has nothing to show for an artist with no releases", () => {
     expect(groupReleases([])).toEqual([]);
   });
 });

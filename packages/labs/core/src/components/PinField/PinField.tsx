@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react';
-import { reduced } from '@ValenceLabs/core/animations/reduced';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { OtpInput } from '@ValenceLabs/core/components/OtpInput/OtpInput';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { PinPad } from './components/PinPad/PinPad';
-import type { PinFieldProps } from './PinField.types';
+import { useEffect, useRef } from "react";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { OtpInput } from "@ValenceLabs/core/components/OtpInput/OtpInput";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { PinPad } from "./components/PinPad/PinPad";
+import type { PinFieldProps } from "./PinField.types";
 
 const FULL_AFTER = 180;
 
@@ -45,7 +45,7 @@ const PinField = ({
   disabled = false,
   autoFocus = false,
   keypad = true,
-  deleteLabel = 'Delete',
+  deleteLabel = "Delete",
   className,
 }: PinFieldProps) => {
   const row = useRef<HTMLDivElement>(null);
@@ -59,8 +59,8 @@ const PinField = ({
 
     const element = row.current;
 
-    if (isNewWrong && !reduced() && element !== null && 'animate' in element) {
-      element.animate(SHAKE, { duration: 300, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    if (isNewWrong && !reduced() && element !== null && "animate" in element) {
+      element.animate(SHAKE, { duration: 300, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
     }
   }, [wrongs]);
 
@@ -83,7 +83,7 @@ const PinField = ({
       return;
     }
 
-    const kept = typed.replace(/\D/gu, '').slice(0, length);
+    const kept = typed.replace(/\D/gu, "").slice(0, length);
 
     onValueChange(kept);
 
@@ -96,7 +96,7 @@ const PinField = ({
   };
 
   return (
-    <div data-slot="pin-field" className={cn('flex flex-col items-center gap-4', className)}>
+    <div data-slot="pin-field" className={cn("flex flex-col items-center gap-4", className)}>
       <Field
         label={label}
         description={description}
@@ -112,7 +112,7 @@ const PinField = ({
             value={value}
             onValueChange={take}
             autoFocus={autoFocus}
-            autoComplete={choosing ? 'new-password' : 'off'}
+            autoComplete={choosing ? "new-password" : "off"}
           />
         </div>
       </Field>
@@ -132,6 +132,6 @@ const PinField = ({
     </div>
   );
 };
-PinField.displayName = 'PinField';
+PinField.displayName = "PinField";
 
 export { PinField };

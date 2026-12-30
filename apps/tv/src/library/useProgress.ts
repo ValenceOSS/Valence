@@ -1,8 +1,8 @@
-import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { byMediaId } from '@ValenceClient/playback/watchProgress';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { byMediaId } from "@ValenceClient/playback/watchProgress";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 /**
  * How far through everything this viewer is, by title.

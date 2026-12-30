@@ -1,6 +1,6 @@
-import type { RequestProgress } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import type { RequestProgress } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * How the downloads a viewer's requests are waiting on are coming along — and nothing of anybody
@@ -11,7 +11,7 @@ import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
  * @returns Each download of theirs, as it is going.
  */
 const progressOf = (
-  requests: readonly Pick<MediaRequest, 'items'>[],
+  requests: readonly Pick<MediaRequest, "items">[],
   downloads: readonly QueuedDownload[],
 ): RequestProgress[] => {
   const theirs = new Set(

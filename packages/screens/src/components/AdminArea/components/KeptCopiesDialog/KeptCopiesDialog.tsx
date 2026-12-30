@@ -1,21 +1,21 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Bin as BinFilledIcon, Tape as TapeIcon } from '@keyline-icons/react/fill';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { removeRendition } from '@ValenceClient/admin/fetchReencodes';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { failureOfAnswer } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import type { KeptCopiesDialogProps } from './KeptCopiesDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Bin as BinFilledIcon, Tape as TapeIcon } from "@keyline-icons/react/fill";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { removeRendition } from "@ValenceClient/admin/fetchReencodes";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { failureOfAnswer } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
+import type { KeptCopiesDialogProps } from "./KeptCopiesDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The copies kept alongside one film or episode — whether an administrator kept one or
@@ -38,8 +38,8 @@ const KeptCopiesDialog = ({ subject, onClose }: KeptCopiesDialogProps) => {
 
     setRemoving(null);
     tellOutcome(
-      t('screens.adminArea.keptCopiesDialog.removedTheCopy'),
-      failureOfAnswer(isGone, t('screens.adminArea.keptCopiesDialog.thatCopyCouldNotBeRemoved')),
+      t("screens.adminArea.keptCopiesDialog.removedTheCopy"),
+      failureOfAnswer(isGone, t("screens.adminArea.keptCopiesDialog.thatCopyCouldNotBeRemoved")),
     );
     void cache.invalidateQueries({
       queryKey: adminQueries.renditions(subject?.mediaId ?? null).queryKey,
@@ -49,8 +49,8 @@ const KeptCopiesDialog = ({ subject, onClose }: KeptCopiesDialogProps) => {
 
   const title =
     subject === null
-      ? t('screens.adminArea.keptCopiesDialog.keptCopies')
-      : t('screens.adminArea.keptCopiesDialog.copiesKeptOfName', { name: subject.name });
+      ? t("screens.adminArea.keptCopiesDialog.keptCopies")
+      : t("screens.adminArea.keptCopiesDialog.copiesKeptOfName", { name: subject.name });
 
   return (
     <Dialog
@@ -66,21 +66,21 @@ const KeptCopiesDialog = ({ subject, onClose }: KeptCopiesDialogProps) => {
       <DialogHeader>
         <DialogTitle>{title}</DialogTitle>
         <DialogSubtitle>
-          {t('screens.adminArea.keptCopiesDialog.aDevicePlaysTheLargestCopy')}
+          {t("screens.adminArea.keptCopiesDialog.aDevicePlaysTheLargestCopy")}
         </DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         {asked.isError ? (
           <p className="text-sm text-muted">
-            {t('screens.adminArea.keptCopiesDialog.theCopiesCouldNotBeRead')}
+            {t("screens.adminArea.keptCopiesDialog.theCopiesCouldNotBeRead")}
           </p>
         ) : copies.length === 0 ? (
           <EmptyState
             size="compact"
             icon={TapeIcon}
-            title={t('screens.adminArea.keptCopiesDialog.noCopiesAreKept')}
-            detail={t('screens.adminArea.keptCopiesDialog.aCopyIsMadeByKeeping')}
+            title={t("screens.adminArea.keptCopiesDialog.noCopiesAreKept")}
+            detail={t("screens.adminArea.keptCopiesDialog.aCopyIsMadeByKeeping")}
           />
         ) : (
           <ul className="flex flex-col gap-2">
@@ -103,7 +103,7 @@ const KeptCopiesDialog = ({ subject, onClose }: KeptCopiesDialogProps) => {
                     void remove(copy.id);
                   }}
                 >
-                  {t('common.forget')}
+                  {t("common.forget")}
                 </PanelCardAction>
               </li>
             ))}
@@ -111,11 +111,11 @@ const KeptCopiesDialog = ({ subject, onClose }: KeptCopiesDialogProps) => {
         )}
       </DialogContent>
 
-      <DialogFooter dismiss={{ label: t('common.close'), onChoose: onClose }} />
+      <DialogFooter dismiss={{ label: t("common.close"), onChoose: onClose }} />
     </Dialog>
   );
 };
 
-KeptCopiesDialog.displayName = 'KeptCopiesDialog';
+KeptCopiesDialog.displayName = "KeptCopiesDialog";
 
 export { KeptCopiesDialog };

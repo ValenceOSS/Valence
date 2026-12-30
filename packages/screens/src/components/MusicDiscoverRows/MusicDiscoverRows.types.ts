@@ -1,4 +1,4 @@
-type MusicDiscoverRow = 'trendingArtists' | 'popularAlbums' | 'releases';
+type MusicDiscoverRow = "trendingArtists" | "popularAlbums" | "releases";
 
 type MusicDiscoverRowsProps = {
   onAsk: (asking: string) => void;

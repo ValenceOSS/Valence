@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import type { DiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
+import { z } from "zod";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import type { DiskAnswers } from "@ValenceServer/sources/createDiskAnswers";
 
 type AppleTold = {
   learnArtist: (name: string, appleArtistId: string) => void;
@@ -15,7 +15,7 @@ const SAVED_AFTER_MS = 5000;
 
 const KEPT_FOR_MS = 30 * 24 * 60 * 60 * 1000;
 
-const SAVED_AS = 'apple-told:artists';
+const SAVED_AS = "apple-told:artists";
 
 const SavedSchema = z.record(z.string(), z.string().regex(/^\d{1,15}$/u));
 
@@ -74,14 +74,14 @@ const createAppleTold = (answers: DiskAnswers | null = null): AppleTold => {
 
   return {
     learnArtist: (name, appleArtistId) => {
-      if (/^\d{1,15}$/u.test(appleArtistId) && name.trim() !== '') {
+      if (/^\d{1,15}$/u.test(appleArtistId) && name.trim() !== "") {
         hold(artists, nameKey(name), appleArtistId);
         save();
       }
     },
     artistIdOf: (name) => artists.get(nameKey(name)) ?? null,
     learnAlbum: (appleAlbumId, album) => {
-      if (/^\d{1,15}$/u.test(appleAlbumId) && album.title.trim() !== '') {
+      if (/^\d{1,15}$/u.test(appleAlbumId) && album.title.trim() !== "") {
         hold(albums, appleAlbumId, album);
       }
     },

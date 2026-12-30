@@ -1,4 +1,4 @@
-import type { ABesideTheTabs } from '@ValenceMobile/components/TheTabs/besideTheTabs.types';
+import type { ABesideTheTabs } from "@ValenceMobile/components/TheTabs/besideTheTabs.types";
 
 type TheVideoRemoteBesideProps = {
   beside: ABesideTheTabs;

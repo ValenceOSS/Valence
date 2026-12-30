@@ -1,10 +1,10 @@
-import { useId, useRef, useState } from 'react';
-import { cn } from '@ValenceUI/cn';
-import { buttonStyles } from '@ValenceUI/Button/buttonStyles';
-import { Spinner } from '@ValenceUI/Spinner';
-import { readDroppedFiles } from './readDroppedFiles';
-import type { FilePickerProps } from './FilePicker.types';
-import { t } from '@ValenceI18n/t';
+import { useId, useRef, useState } from "react";
+import { cn } from "@ValenceUI/cn";
+import { buttonStyles } from "@ValenceUI/Button/buttonStyles";
+import { Spinner } from "@ValenceUI/Spinner";
+import { readDroppedFiles } from "./readDroppedFiles";
+import type { FilePickerProps } from "./FilePicker.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The one place a file is chosen. Wraps the file input that browsers insist on styling their own
@@ -40,8 +40,8 @@ const FilePicker = ({
   isFolder = false,
   isDropZone = false,
   children,
-  variant = 'glossy',
-  size = 'md',
+  variant = "glossy",
+  size = "md",
   isLoading = false,
   isActive = false,
   disabled = false,
@@ -49,7 +49,7 @@ const FilePicker = ({
 }: FilePickerProps) => {
   const isDisabled = disabled || isLoading;
 
-  const folderAttributes = isFolder ? { webkitdirectory: '' } : {};
+  const folderAttributes = isFolder ? { webkitdirectory: "" } : {};
   const [isOver, setIsOver] = useState(false);
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -92,18 +92,18 @@ const FilePicker = ({
       className={cn(
         isDropZone
           ? cn(
-              'flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-10 text-center text-sm',
-              'transition-colors duration-[var(--duration-fast)] has-[:focus-visible]:focus-ring',
+              "flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-10 text-center text-sm",
+              "transition-colors duration-[var(--duration-fast)] has-[:focus-visible]:focus-ring",
               isOver
-                ? 'border-primary bg-[var(--surface-hover)] text-text'
-                : 'border-[var(--surface-line)] bg-[var(--surface-hover)] text-text-muted hover:border-[var(--surface-divider)] hover:text-text',
+                ? "border-primary bg-[var(--surface-hover)] text-text"
+                : "border-[var(--surface-line)] bg-[var(--surface-hover)] text-text-muted hover:border-[var(--surface-divider)] hover:text-text",
             )
           : cn(
               buttonStyles({ variant, size }),
-              'cursor-pointer has-[:focus-visible]:focus-ring',
-              isActive ? 'bg-active' : '',
+              "cursor-pointer has-[:focus-visible]:focus-ring",
+              isActive ? "bg-active" : "",
             ),
-        isDisabled ? 'cursor-not-allowed opacity-50' : '',
+        isDisabled ? "cursor-not-allowed opacity-50" : "",
         className,
       )}
     >
@@ -130,18 +130,18 @@ const FilePicker = ({
             onPick(file);
           }
 
-          event.target.value = '';
+          event.target.value = "";
         }}
       />
 
       {isLoading ? (
-        <Spinner size={size === 'sm' ? 'sm' : 'md'} label={t('common.working')} />
+        <Spinner size={size === "sm" ? "sm" : "md"} label={t("common.working")} />
       ) : null}
       {children}
     </label>
   );
 };
 
-FilePicker.displayName = 'FilePicker';
+FilePicker.displayName = "FilePicker";
 
 export { FilePicker };

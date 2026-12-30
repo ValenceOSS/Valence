@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -8,16 +8,16 @@ import {
   Lock,
   Scan,
   Unlock,
-} from '@keyline-icons/react-native';
-import { Bookmark as BookmarkFilled } from '@keyline-icons/react-native/fill';
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { AGlassCircle } from '@ValenceMobile/components/AGlassCircle/AGlassCircle';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { AReaderSideProps } from './AReaderSide.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react-native";
+import { Bookmark as BookmarkFilled } from "@keyline-icons/react-native/fill";
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { AGlassCircle } from "@ValenceMobile/components/AGlassCircle/AGlassCircle";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { AReaderSideProps } from "./AReaderSide.types";
+import { t } from "@ValenceI18n/t";
 
 const TITLE_THICK = 20;
 
@@ -28,24 +28,24 @@ const COVER_TALL = 1.42;
 const FIT_GLYPHS = { both: Scan, height: ChevronsUpDown, width: ChevronsLeftRight } as const;
 
 const FIT_SAYS = {
-  both: t('phone.aReader.aReaderSide.showingWholePagesFillTheWidth'),
-  height: t('phone.aReader.aReaderSide.fillingTheHeightShowWholePages'),
-  width: t('phone.aReader.aReaderSide.fillingTheWidthFillTheHeight'),
+  both: t("phone.aReader.aReaderSide.showingWholePagesFillTheWidth"),
+  height: t("phone.aReader.aReaderSide.fillingTheHeightShowWholePages"),
+  width: t("phone.aReader.aReaderSide.fillingTheWidthFillTheHeight"),
 } as const;
 
 const styles = StyleSheet.create({
-  bar: { borderRadius: BAR_THICK / 2, overflow: 'hidden', position: 'absolute', width: BAR_THICK },
-  buttons: { alignItems: 'center', gap: 14 },
-  cover: { borderRadius: 8, overflow: 'hidden' },
-  foot: { alignItems: 'center', gap: 6 },
-  middle: { alignSelf: 'stretch', flex: 1 },
-  side: { alignItems: 'center', gap: 16, position: 'absolute' },
+  bar: { borderRadius: BAR_THICK / 2, overflow: "hidden", position: "absolute", width: BAR_THICK },
+  buttons: { alignItems: "center", gap: 14 },
+  cover: { borderRadius: 8, overflow: "hidden" },
+  foot: { alignItems: "center", gap: 6 },
+  middle: { alignSelf: "stretch", flex: 1 },
+  side: { alignItems: "center", gap: 16, position: "absolute" },
   title: {
-    alignItems: 'center',
+    alignItems: "center",
     height: TITLE_THICK,
-    justifyContent: 'center',
-    position: 'absolute',
-    transform: [{ rotate: '-90deg' }],
+    justifyContent: "center",
+    position: "absolute",
+    transform: [{ rotate: "-90deg" }],
   },
 });
 
@@ -103,19 +103,19 @@ const AReaderSide = ({
       style={[
         styles.side,
         { bottom: below + 16, top, width: breadth },
-        side === 'left' ? { left: 0 } : { right: 0 },
+        side === "left" ? { left: 0 } : { right: 0 },
       ]}
     >
       <View style={styles.buttons}>
         <AGlassCircle
           of={isRightToLeft ? ArrowLeft : ArrowRight}
-          label={t('common.nextPage')}
+          label={t("common.nextPage")}
           onPress={onForward}
           ink={ink}
         />
         <AGlassCircle
           of={isMarked ? BookmarkFilled : Bookmark}
-          label={isMarked ? t('common.removeBookmark') : t('common.bookmarkThisPage')}
+          label={isMarked ? t("common.removeBookmark") : t("common.bookmarkThisPage")}
           onPress={onMark}
           ink={ink}
         />
@@ -123,8 +123,8 @@ const AReaderSide = ({
           of={isLocked ? Lock : Unlock}
           label={
             isLocked
-              ? t('phone.aReader.aReaderSide.letThePagesTurn')
-              : t('phone.aReader.aReaderSide.holdThePagesStill')
+              ? t("phone.aReader.aReaderSide.letThePagesTurn")
+              : t("phone.aReader.aReaderSide.holdThePagesStill")
           }
           onPress={onLock}
           ink={ink}
@@ -185,15 +185,15 @@ const AReaderSide = ({
         ) : (
           <Button
             tone="bare"
-            label={t('common.readOnTitle', { title: next.title })}
+            label={t("common.readOnTitle", { title: next.title })}
             onPress={onReadOn}
           >
             <View style={styles.foot}>
               <View style={[styles.cover, { height: cover * COVER_TALL, width: cover }]}>
-                <ARemotePicture uri={next.cover} style={{ height: '100%', width: '100%' }} />
+                <ARemotePicture uri={next.cover} style={{ height: "100%", width: "100%" }} />
               </View>
               <Words size="small" isCentred colour={ink}>
-                {t('phone.aReader.aReaderSide.readOn')}
+                {t("phone.aReader.aReaderSide.readOn")}
               </Words>
             </View>
           </Button>
@@ -203,6 +203,6 @@ const AReaderSide = ({
   );
 };
 
-AReaderSide.displayName = 'AReaderSide';
+AReaderSide.displayName = "AReaderSide";
 
 export { AReaderSide };

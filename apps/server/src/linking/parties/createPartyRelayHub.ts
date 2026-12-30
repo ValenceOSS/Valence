@@ -1,9 +1,9 @@
-import { PEER_MEMBER } from './PEER_MEMBER';
-import { THEIR_OWN } from './THEIR_OWN';
-import { FromServerSchema } from '@ValenceContracts/schemas/Realtime';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { FromServer } from '@ValenceContracts/schemas/Realtime';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { PEER_MEMBER } from "./PEER_MEMBER";
+import { THEIR_OWN } from "./THEIR_OWN";
+import { FromServerSchema } from "@ValenceContracts/schemas/Realtime";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { FromServer } from "@ValenceContracts/schemas/Realtime";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type Heard = { connection: string; message: FromServer };
 
@@ -30,11 +30,11 @@ const createPartyRelayHub = (now: () => number = Date.now) => {
       return null;
     }
 
-    const [serverId, ...rest] = member.slice(PEER_MEMBER.length).split('~');
+    const [serverId, ...rest] = member.slice(PEER_MEMBER.length).split("~");
 
     return serverId === undefined || rest.length === 0
       ? null
-      : { serverId, connection: rest.join('~') };
+      : { serverId, connection: rest.join("~") };
   };
 
   const asTheirs = (serverId: string, message: FromServer): FromServer =>
@@ -64,7 +64,7 @@ const createPartyRelayHub = (now: () => number = Date.now) => {
     write: keep,
     tell: (members: readonly string[], payload: JsonValue) => {
       for (const member of members) {
-        keep(member, { kind: 'event', topic: 'party', atMs: now(), folded: 0, payload });
+        keep(member, { kind: "event", topic: "party", atMs: now(), folded: 0, payload });
       }
     },
     asOurs: (serverId: string, text: string) =>

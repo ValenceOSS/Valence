@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import type { AnimatedRef } from 'react-native-reanimated';
-import type { AFlight } from '@ValenceMobile/carrying/makeTheCarried.types';
+import type { ReactNode } from "react";
+import type { AnimatedRef } from "react-native-reanimated";
+import type { AFlight } from "@ValenceMobile/carrying/makeTheCarried.types";
 
 type ACarriedCopyProps = {
   tag: string;

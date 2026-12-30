@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 /** The heading of a chart's tip, saying when the readings under the pointer were taken. */
 const ChartTipHeading = ({ children }: { children: ReactNode }) => (
@@ -6,6 +6,6 @@ const ChartTipHeading = ({ children }: { children: ReactNode }) => (
     {children}
   </div>
 );
-ChartTipHeading.displayName = 'ChartTipHeading';
+ChartTipHeading.displayName = "ChartTipHeading";
 
 export { ChartTipHeading };

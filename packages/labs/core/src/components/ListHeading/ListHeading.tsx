@@ -1,4 +1,4 @@
-import type { ListHeadingProps } from '@ValenceLabs/core/components/List/List.types';
+import type { ListHeadingProps } from "@ValenceLabs/core/components/List/List.types";
 
 /** The quiet line at the top of an information card saying what it's about or when it was read, drawn like a menu's own heading. */
 const ListHeading = ({ children }: ListHeadingProps) => (
@@ -6,6 +6,6 @@ const ListHeading = ({ children }: ListHeadingProps) => (
     {children}
   </p>
 );
-ListHeading.displayName = 'ListHeading';
+ListHeading.displayName = "ListHeading";
 
 export { ListHeading };

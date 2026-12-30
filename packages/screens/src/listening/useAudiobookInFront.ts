@@ -1,9 +1,9 @@
-import { useEffect, useSyncExternalStore } from 'react';
-import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
-import type { AudiobookPlayer } from '@ValenceClient/books/createAudiobookPlayer';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { isAudiobookInFront } from './isAudiobookInFront';
-import { setFrontPlayer, useFrontPlayer } from './frontPlayer';
+import { useEffect, useSyncExternalStore } from "react";
+import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
+import type { AudiobookPlayer } from "@ValenceClient/books/createAudiobookPlayer";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { isAudiobookInFront } from "./isAudiobookInFront";
+import { setFrontPlayer, useFrontPlayer } from "./frontPlayer";
 
 /**
  * Whether the audiobook's bar, rather than the music's, is the one at the foot of the page — the one
@@ -41,13 +41,13 @@ const useAudiobookInFront = (book: AudiobookPlayer = theAudiobookPlayer()): bool
 
   useEffect(() => {
     if (isBookPlaying) {
-      setFrontPlayer('audiobook');
+      setFrontPlayer("audiobook");
     }
   }, [isBookPlaying]);
 
   useEffect(() => {
     if (isMusicPlaying) {
-      setFrontPlayer('music');
+      setFrontPlayer("music");
     }
   }, [isMusicPlaying]);
 

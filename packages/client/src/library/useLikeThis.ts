@@ -1,7 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { useQuery } from "@tanstack/react-query";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const NOTHING_ALIKE: readonly MediaSummary[] = [];
 
@@ -13,7 +13,7 @@ const NOTHING_ALIKE: readonly MediaSummary[] = [];
  * @returns The titles, most alike first, a programme by its first episode; none until they arrive.
  */
 const useLikeThis = (mediaId: string | null): readonly MediaSummary[] => {
-  const canSay = useServerHas('library.likeness') === true;
+  const canSay = useServerHas("library.likeness") === true;
   const alike = useQuery(libraryQueries.likeThis(mediaId, canSay));
 
   return alike.data ?? NOTHING_ALIKE;

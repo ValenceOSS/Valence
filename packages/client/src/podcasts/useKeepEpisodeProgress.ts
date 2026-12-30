@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { podcastQueries } from '@ValenceClient/query/podcastQueries';
-import { keepPodcastProgress } from '@ValenceClient/podcasts/fetchPodcasts';
-import type { MusicPlayerState } from '@ValenceClient/music/createMusicPlayer';
+import { useEffect, useRef } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { podcastQueries } from "@ValenceClient/query/podcastQueries";
+import { keepPodcastProgress } from "@ValenceClient/podcasts/fetchPodcasts";
+import type { MusicPlayerState } from "@ValenceClient/music/createMusicPlayer";
 
 const KEPT_EVERY_SECONDS = 15;
 
@@ -16,7 +16,7 @@ const FINISHED_WITHIN_SECONDS = 30;
  */
 const useKeepEpisodeProgress = (state: MusicPlayerState): void => {
   const cache = useQueryClient();
-  const lastKept = useRef({ key: '', at: -Infinity, isPlaying: false });
+  const lastKept = useRef({ key: "", at: -Infinity, isPlaying: false });
   const { episode, positionSeconds, durationSeconds, isPlaying } = state;
 
   useEffect(() => {

@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { createThreadedAudioMatcher } from './createThreadedAudioMatcher';
-import { matchSeason } from './matchSeason';
-import type { SeasonToMatch } from './matchSeason';
+import { describe, expect, it } from "vitest";
+import { createThreadedAudioMatcher } from "./createThreadedAudioMatcher";
+import { matchSeason } from "./matchSeason";
+import type { SeasonToMatch } from "./matchSeason";
 
 const FPS = 15.625;
 
@@ -54,14 +54,14 @@ const aSeason = (episodes: number, isShared: boolean): SeasonToMatch => {
   };
 };
 
-describe('createThreadedAudioMatcher', { timeout: MATCHING_A_LONG_SEASON_MS }, () => {
-  it('answers as matching on this thread would', async () => {
+describe("createThreadedAudioMatcher", { timeout: MATCHING_A_LONG_SEASON_MS }, () => {
+  it("answers as matching on this thread would", async () => {
     const season = aSeason(8, true);
 
     expect(await createThreadedAudioMatcher().matchSeason(season)).toEqual(matchSeason(season));
   });
 
-  it('keeps this thread answering while it matches a long season', async () => {
+  it("keeps this thread answering while it matches a long season", async () => {
     const matcher = createThreadedAudioMatcher();
 
     await matcher.matchSeason(aSeason(3, true));
@@ -83,7 +83,7 @@ describe('createThreadedAudioMatcher', { timeout: MATCHING_A_LONG_SEASON_MS }, (
     expect(beats).toBeGreaterThan(10);
   });
 
-  it('says it could not match what it could not read, rather than never answering', async () => {
+  it("says it could not match what it could not read, rather than never answering", async () => {
     const season = { ...aSeason(3, true), enough: Number.NaN };
 
     await expect(createThreadedAudioMatcher().matchSeason(season)).rejects.toThrow();

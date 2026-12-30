@@ -1,5 +1,5 @@
-import type { BookReading } from '@ValenceContracts/schemas/Book';
-import { t } from '@ValenceI18n/t';
+import type { BookReading } from "@ValenceContracts/schemas/Book";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says how far into a book somebody got: a share of it for text that reflows, and a page of a
@@ -10,17 +10,17 @@ import { t } from '@ValenceI18n/t';
  */
 const describeReadingPlace = (reading: BookReading): string => {
   if (reading.fraction !== null) {
-    return t('common.percentRead', { percent: Math.round(reading.fraction * 100).toString() });
+    return t("common.percentRead", { percent: Math.round(reading.fraction * 100).toString() });
   }
 
   const page = (reading.pageNumber ?? 0) + 1;
 
   return reading.pageCount === null
-    ? t('client.books.describeReadingPlace.chapterTitlePagePage', {
+    ? t("client.books.describeReadingPlace.chapterTitlePagePage", {
         chapterTitle: reading.chapterTitle,
         page: page.toString(),
       })
-    : t('client.books.describeReadingPlace.chapterTitlePagePageOfPageCount', {
+    : t("client.books.describeReadingPlace.chapterTitlePagePageOfPageCount", {
         chapterTitle: reading.chapterTitle,
         page: page.toString(),
         pageCount: reading.pageCount.toString(),

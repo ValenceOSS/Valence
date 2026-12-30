@@ -1,4 +1,4 @@
-import type { LocalNotice, Platform } from '@ValenceClient/platform/Platform.types';
+import type { LocalNotice, Platform } from "@ValenceClient/platform/Platform.types";
 
 /**
  * Puts a notice up on this machine directly, the way a chat client does while it is open, rather
@@ -12,7 +12,7 @@ import type { LocalNotice, Platform } from '@ValenceClient/platform/Platform.typ
  *
  * @param notice - What happened, and what to do once somebody presses it.
  */
-const notifyLocally: Platform['notifyLocally'] = (notice: LocalNotice): void => {
+const notifyLocally: Platform["notifyLocally"] = (notice: LocalNotice): void => {
   const shown = new Notification(notice.title, { body: notice.body });
 
   if (notice.onOpen !== undefined) {
@@ -33,7 +33,7 @@ const notifyLocally: Platform['notifyLocally'] = (notice: LocalNotice): void => 
  *
  * @param count - How many are unread.
  */
-const setUnreadBadge: Platform['setUnreadBadge'] = (count: number): void => {
+const setUnreadBadge: Platform["setUnreadBadge"] = (count: number): void => {
   window.valence.notifications.setBadge(count);
 };
 

@@ -1,26 +1,26 @@
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
-import { LibraryKindSchema } from './Library';
-import { SetupLinkLifetimeSchema } from './SetupLink';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { LibraryKindSchema } from "./Library";
+import { SetupLinkLifetimeSchema } from "./SetupLink";
 
-const MEDIA_IMPORT_KINDS = ['jellyfin', 'emby', 'plex'] as const;
+const MEDIA_IMPORT_KINDS = ["jellyfin", "emby", "plex"] as const;
 
 const MEDIA_IMPORT_RUN_STATES = [
-  'planning',
-  'planned',
-  'importing',
-  'completed',
-  'failed',
-  'cancelled',
+  "planning",
+  "planned",
+  "importing",
+  "completed",
+  "failed",
+  "cancelled",
 ] as const;
 
-const MEDIA_IMPORT_PERSON_ACCESS = ['readable', 'needsPin', 'unreadable'] as const;
+const MEDIA_IMPORT_PERSON_ACCESS = ["readable", "needsPin", "unreadable"] as const;
 
-const MEDIA_IMPORT_OUTCOMES = ['created', 'linked', 'you', 'failed'] as const;
+const MEDIA_IMPORT_OUTCOMES = ["created", "linked", "you", "failed"] as const;
 
-const MEDIA_IMPORT_UNMATCHED_KINDS = ['movie', 'episode', 'series', 'track', 'other'] as const;
+const MEDIA_IMPORT_UNMATCHED_KINDS = ["movie", "episode", "series", "track", "other"] as const;
 
-const REQUESTS_REACH = ['off', 'unreachable', 'reachable'] as const;
+const REQUESTS_REACH = ["off", "unreachable", "reachable"] as const;
 
 const MediaImportKindSchema = z.enum(MEDIA_IMPORT_KINDS);
 

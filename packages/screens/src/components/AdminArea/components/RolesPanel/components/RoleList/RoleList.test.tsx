@@ -1,40 +1,40 @@
-import { render, screen, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import type { Role } from '@ValenceContracts/schemas/Permission';
-import { RoleList } from './RoleList';
-import type { RoleListProps } from './RoleList.types';
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import type { Role } from "@ValenceContracts/schemas/Permission";
+import { RoleList } from "./RoleList";
+import type { RoleListProps } from "./RoleList.types";
 
 const OWNER: Role = {
-  id: 'role_0',
-  name: 'Owner',
+  id: "role_0",
+  name: "Owner",
   position: 400,
-  color: '#ff0000',
-  permissions: ['administrator'],
+  color: "#ff0000",
+  permissions: ["administrator"],
 };
 
 const ADMINISTRATOR: Role = {
-  id: 'role_1',
-  name: 'Administrator',
+  id: "role_1",
+  name: "Administrator",
   position: 300,
   color: null,
-  permissions: ['administrator'],
+  permissions: ["administrator"],
 };
 
 const HELPER: Role = {
-  id: 'role_3',
-  name: 'Helper',
+  id: "role_3",
+  name: "Helper",
   position: 200,
   color: null,
-  permissions: ['jobs.run'],
+  permissions: ["jobs.run"],
 };
 
 const MEMBER: Role = {
-  id: 'role_2',
-  name: 'Member',
+  id: "role_2",
+  name: "Member",
   position: 100,
   color: null,
-  permissions: ['sharing.link'],
+  permissions: ["sharing.link"],
 };
 
 const ROLES = [OWNER, ADMINISTRATOR, HELPER, MEMBER];
@@ -73,71 +73,76 @@ const draw = (overrides: Partial<RoleListProps> = {}): RoleListProps => {
  * @param name - The role's name.
  */
 const openMenuOf = async (name: string) => {
-  await userEvent.click(screen.getByRole('button', { name: `Actions for ${name}` }));
+  await userEvent.click(screen.getByRole("button", { name: `Actions for ${name}` }));
 };
 
-describe('RoleList', () => {
-  it('lists every role highest first, each with how many hold it', () => {
+describe("RoleList", () => {
+  it("lists every role highest first, each with how many hold it", () => {
     draw();
 
-    const items = within(screen.getByRole('list', { name: 'Roles, highest first' })).getAllByRole(
-      'listitem',
+    const items = within(screen.getByRole("list", { name: "Roles, highest first" })).getAllByRole(
+      "listitem",
     );
 
     expect(items.map((item) => item.textContent)).toEqual([
-      expect.stringContaining('Owner'),
-      expect.stringContaining('Administrator'),
-      expect.stringContaining('Helper'),
-      expect.stringContaining('Member'),
+      expect.stringContaining("Owner"),
+      expect.stringContaining("Administrator"),
+      expect.stringContaining("Helper"),
+      expect.stringContaining("Member"),
     ]);
-    expect(items[1]).toHaveTextContent('2 members');
-    expect(items[2]).toHaveTextContent('0 members');
-    expect(items[3]).toHaveTextContent('5 members');
+    expect(items[1]).toHaveTextContent("2 members");
+    expect(items[2]).toHaveTextContent("0 members");
+    expect(items[3]).toHaveTextContent("5 members");
   });
 
-  it('marks the role that is open', () => {
+  it("marks the role that is open", () => {
     draw({ chosenId: HELPER.id });
 
-    expect(screen.getByRole('button', { name: /^Helper/ })).toHaveAttribute('aria-current', 'true');
-    expect(screen.getByRole('button', { name: /^Member/ })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole("button", { name: "Helper0 members" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: "Member5 members" })).not.toHaveAttribute(
+      "aria-current",
+    );
   });
 
-  it('is told which role was pressed', async () => {
+  it("is told which role was pressed", async () => {
     const props = draw();
 
-    await userEvent.click(screen.getByRole('button', { name: /^Member/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Member5 members" }));
 
     expect(props.onChoose).toHaveBeenCalledWith(MEMBER.id);
   });
 
-  it('keeps roles out of reach at the top with a lock and no menu, but still opens them', async () => {
+  it("keeps roles out of reach at the top with a lock and no menu, but still opens them", async () => {
     const props = draw({ outOfReach: new Set([OWNER.id]) });
 
-    const above = screen.getByRole('list', { name: 'Roles above yours' });
+    const above = screen.getByRole("list", { name: "Roles above yours" });
 
-    expect(within(above).getByText('Owner')).toBeInTheDocument();
-    expect(within(above).getByRole('img', { name: 'Above your role' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Actions for Owner' })).not.toBeInTheDocument();
+    expect(within(above).getByText("Owner")).toBeInTheDocument();
+    expect(within(above).getByRole("img", { name: "Above your role" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Actions for Owner" })).not.toBeInTheDocument();
     expect(
-      within(screen.getByRole('list', { name: 'Roles, highest first' })).queryByText('Owner'),
+      within(screen.getByRole("list", { name: "Roles, highest first" })).queryByText("Owner"),
     ).not.toBeInTheDocument();
 
-    await userEvent.click(within(above).getByRole('button', { name: /Owner/ }));
+    await userEvent.click(within(above).getByRole("button", { name: /Owner/ }));
 
     expect(props.onChoose).toHaveBeenCalledWith(OWNER.id);
   });
 
-  it('draws no list of roles above the reader’s where none are', () => {
+  it("draws no list of roles above the reader’s where none are", () => {
     draw();
 
-    expect(screen.queryByRole('list', { name: 'Roles above yours' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Roles above yours" })).not.toBeInTheDocument();
   });
 
-  it('moves a role up a place, keeping the roles out of reach on top', async () => {
+  it("moves a role up a place, keeping the roles out of reach on top", async () => {
     const props = draw({ outOfReach: new Set([OWNER.id]) });
 
-    await openMenuOf('Member');
-    await userEvent.click(await screen.findByRole('menuitem', { name: /Move up/ }));
+    await openMenuOf("Member");
+    await userEvent.click(await screen.findByRole("menuitem", { name: /Move up/ }));
 
     expect(props.onReorder).toHaveBeenCalledWith([
       OWNER.id,
@@ -147,11 +152,11 @@ describe('RoleList', () => {
     ]);
   });
 
-  it('moves a role down a place', async () => {
+  it("moves a role down a place", async () => {
     const props = draw();
 
-    await openMenuOf('Administrator');
-    await userEvent.click(await screen.findByRole('menuitem', { name: /Move down/ }));
+    await openMenuOf("Administrator");
+    await userEvent.click(await screen.findByRole("menuitem", { name: /Move down/ }));
 
     expect(props.onReorder).toHaveBeenCalledWith([
       OWNER.id,
@@ -161,68 +166,68 @@ describe('RoleList', () => {
     ]);
   });
 
-  it('will not move the highest role it can move any higher', async () => {
+  it("will not move the highest role it can move any higher", async () => {
     draw({ outOfReach: new Set([OWNER.id]) });
 
-    await openMenuOf('Administrator');
+    await openMenuOf("Administrator");
 
-    expect(await screen.findByRole('menuitem', { name: /Move up/ })).toHaveAttribute(
-      'aria-disabled',
-      'true',
+    expect(await screen.findByRole("menuitem", { name: /Move up/ })).toHaveAttribute(
+      "aria-disabled",
+      "true",
     );
-    expect(screen.getByRole('menuitem', { name: /Move down/ })).not.toHaveAttribute(
-      'aria-disabled',
+    expect(screen.getByRole("menuitem", { name: /Move down/ })).not.toHaveAttribute(
+      "aria-disabled",
     );
   });
 
-  it('will not move the lowest role any lower', async () => {
+  it("will not move the lowest role any lower", async () => {
     draw();
 
-    await openMenuOf('Member');
+    await openMenuOf("Member");
 
-    expect(await screen.findByRole('menuitem', { name: /Move down/ })).toHaveAttribute(
-      'aria-disabled',
-      'true',
+    expect(await screen.findByRole("menuitem", { name: /Move down/ })).toHaveAttribute(
+      "aria-disabled",
+      "true",
     );
   });
 
-  it('is told which role somebody asked to delete', async () => {
+  it("is told which role somebody asked to delete", async () => {
     const props = draw();
 
-    await openMenuOf('Helper');
-    await userEvent.click(await screen.findByRole('menuitem', { name: /Delete role/ }));
+    await openMenuOf("Helper");
+    await userEvent.click(await screen.findByRole("menuitem", { name: /Delete role/ }));
 
     expect(props.onDelete).toHaveBeenCalledWith(HELPER);
   });
 
-  it('will not delete a role that grants everything, and says why', async () => {
+  it("will not delete a role that grants everything, and says why", async () => {
     const props = draw();
 
-    await openMenuOf('Administrator');
+    await openMenuOf("Administrator");
 
-    const remove = await screen.findByRole('menuitem', { name: /Delete role/ });
+    const remove = await screen.findByRole("menuitem", { name: /Delete role/ });
 
-    expect(remove).toHaveAttribute('aria-disabled', 'true');
-    expect(remove).toHaveTextContent('Roles with every permission can’t be deleted');
+    expect(remove).toHaveAttribute("aria-disabled", "true");
+    expect(remove).toHaveTextContent("Roles with every permission can’t be deleted");
 
     await userEvent.click(remove);
 
     expect(props.onDelete).not.toHaveBeenCalled();
   });
 
-  it('shows a role being made at the foot of the list, chosen, with no menu', () => {
-    draw({ newRoleName: 'New role', chosenId: 'new' });
+  it("shows a role being made at the foot of the list, chosen, with no menu", () => {
+    draw({ newRoleName: "New role", chosenId: "new" });
 
-    const made = screen.getByRole('button', { name: 'New role' });
+    const made = screen.getByRole("button", { name: "New role" });
 
-    expect(made).toHaveAttribute('aria-current', 'true');
+    expect(made).toHaveAttribute("aria-current", "true");
     expect(
-      within(screen.getByRole('list', { name: 'Roles, highest first' })).queryByText('New role'),
+      within(screen.getByRole("list", { name: "Roles, highest first" })).queryByText("New role"),
     ).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Actions for New role' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Actions for New role" })).not.toBeInTheDocument();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(RoleList.displayName).toBe('RoleList');
+  it("sets a display name so devtools can identify it", () => {
+    expect(RoleList.displayName).toBe("RoleList");
   });
 });

@@ -1,32 +1,32 @@
-import { useEffect, useRef, useState } from 'react';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { holdWatching } from '@ValenceClient/playback/holdWatching';
-import { theReadiedEpisode } from '@ValenceClient/playback/theReadiedEpisode';
-import { beginReadiedSession } from '@ValenceClient/playback/beginReadiedSession';
+import { useEffect, useRef, useState } from "react";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { holdWatching } from "@ValenceClient/playback/holdWatching";
+import { theReadiedEpisode } from "@ValenceClient/playback/theReadiedEpisode";
+import { beginReadiedSession } from "@ValenceClient/playback/beginReadiedSession";
 import {
   heartbeatPlaybackSession,
   sendPresenceHeartbeat,
   startPlaybackSession,
   stopPlaybackSession,
-} from '@ValenceClient/playback/startPlaybackSession';
-import { onTheServer } from '@ValenceTv/platform/theServersOrigin';
-import { signedHeadersFor } from '@ValenceTv/platform/theSessionToken';
-import { theTvsProfile } from '@ValenceTv/playback/theTvsProfile';
-import { whyItAsksAgain } from '@ValenceTv/playback/whyItAsksAgain';
-import type { Asked } from '@ValenceTv/playback/whyItAsksAgain';
-import type { Converted } from '@ValenceContracts/schemas/Converted';
-import type { QualityPreference } from '@ValenceClient/playback/qualityPreference';
-import type { StartedSession } from '@ValenceClient/playback/startPlaybackSession';
-import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
-import type { PresenceHealth } from '@ValenceNative/playback/presenceHealthOfExpo';
+} from "@ValenceClient/playback/startPlaybackSession";
+import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
+import { signedHeadersFor } from "@ValenceTv/platform/theSessionToken";
+import { theTvsProfile } from "@ValenceTv/playback/theTvsProfile";
+import { whyItAsksAgain } from "@ValenceTv/playback/whyItAsksAgain";
+import type { Asked } from "@ValenceTv/playback/whyItAsksAgain";
+import type { Converted } from "@ValenceContracts/schemas/Converted";
+import type { QualityPreference } from "@ValenceClient/playback/qualityPreference";
+import type { StartedSession } from "@ValenceClient/playback/startPlaybackSession";
+import type { PlaybackProblem } from "@ValenceContracts/schemas/PlaybackProblem";
+import type { PresenceHealth } from "@ValenceNative/playback/presenceHealthOfExpo";
 
 type Session =
-  | { kind: 'starting' }
-  | { kind: 'failed'; reason: string; problem: PlaybackProblem }
-  | { kind: 'lost' }
+  | { kind: "starting" }
+  | { kind: "failed"; reason: string; problem: PlaybackProblem }
+  | { kind: "lost" }
   | {
-      kind: 'ready';
-      source: { uri: string; headers: Record<string, string>; contentType: 'hls' | 'auto' };
+      kind: "ready";
+      source: { uri: string; headers: Record<string, string>; contentType: "hls" | "auto" };
       started: StartedSession;
     };
 
@@ -75,7 +75,7 @@ const usePlaybackSession = (
   audioLanguage?: string,
   isHeld = false,
 ): Session => {
-  const [session, setSession] = useState<Session>({ kind: 'starting' });
+  const [session, setSession] = useState<Session>({ kind: "starting" });
   const asking = useRef(isPlaying);
   const measuring = useRef(measure);
   const askedBefore = useRef<Asked | null>(null);
@@ -106,7 +106,7 @@ const usePlaybackSession = (
     const startedBecause = whyItAsksAgain(askedBefore.current, askedNow);
 
     askedBefore.current = askedNow;
-    setSession({ kind: 'starting' });
+    setSession({ kind: "starting" });
 
     const readied =
       converted === undefined
@@ -143,11 +143,11 @@ const usePlaybackSession = (
             [],
             audioLanguage,
           )
-        : Promise.resolve({ kind: 'started' as const, session: readied })
+        : Promise.resolve({ kind: "started" as const, session: readied })
     ).then((outcome) => {
-      if (outcome.kind === 'failed') {
+      if (outcome.kind === "failed") {
         if (!isAbandoned) {
-          setSession({ kind: 'failed', reason: outcome.reason, problem: outcome.problem });
+          setSession({ kind: "failed", reason: outcome.reason, problem: outcome.problem });
         }
 
         return;
@@ -165,12 +165,12 @@ const usePlaybackSession = (
 
       const { delivery } = outcome.session;
 
-      if (delivery.kind === 'hls') {
+      if (delivery.kind === "hls") {
         timers.push(
           setInterval(() => {
             void heartbeatPlaybackSession(started, asking.current(), clientId).then((answer) => {
-              if (answer === 'gone' && !isAbandoned) {
-                setSession({ kind: 'lost' });
+              if (answer === "gone" && !isAbandoned) {
+                setSession({ kind: "lost" });
               }
             });
           }, SESSION_HEARTBEAT_MS),
@@ -183,14 +183,14 @@ const usePlaybackSession = (
         }, PRESENCE_HEARTBEAT_MS),
       );
 
-      const sent = delivery.kind === 'hls' ? delivery.manifestUrl : delivery.url;
+      const sent = delivery.kind === "hls" ? delivery.manifestUrl : delivery.url;
 
       setSession({
-        kind: 'ready',
+        kind: "ready",
         source: {
           uri: onTheServer(sent),
           headers: signedHeadersFor(sent),
-          contentType: delivery.kind === 'hls' ? 'hls' : 'auto',
+          contentType: delivery.kind === "hls" ? "hls" : "auto",
         },
         started: outcome.session,
       });

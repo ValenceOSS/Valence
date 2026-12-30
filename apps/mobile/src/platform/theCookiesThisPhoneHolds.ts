@@ -1,4 +1,4 @@
-import { requireOptionalNativeModule } from 'expo';
+import { requireOptionalNativeModule } from "expo";
 
 type Cookies = {
   cookieHeaderFor?: (address: string) => Promise<string | null>;
@@ -17,7 +17,7 @@ type Cookies = {
  * @returns What to send as `Cookie`, or nothing where this phone holds none for it.
  */
 const theCookiesThisPhoneHolds = async (address: string): Promise<string | null> => {
-  const jar = requireOptionalNativeModule<Cookies>('ValenceCookies');
+  const jar = requireOptionalNativeModule<Cookies>("ValenceCookies");
 
   if (jar?.cookieHeaderFor === undefined) {
     return null;
@@ -25,7 +25,7 @@ const theCookiesThisPhoneHolds = async (address: string): Promise<string | null>
 
   const held = await jar.cookieHeaderFor(address).catch(() => null);
 
-  return held === null || held === '' ? null : held;
+  return held === null || held === "" ? null : held;
 };
 
 export { theCookiesThisPhoneHolds };

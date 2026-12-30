@@ -1,13 +1,13 @@
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { drawingToShow } from '@ValenceClient/profiles/drawingToShow';
-import { useSettledValue } from '@ValenceClient/profiles/useSettledValue';
-import { ColourChoice } from '@ValenceScreens/components/ColourChoice/ColourChoice';
-import { AVATAR_STYLE_NAMES } from '@ValenceClient/profiles/AVATAR_STYLE_NAMES';
-import { AVATAR_STYLES } from '@ValenceContracts/schemas/ViewerProfile';
-import type { DrawnStudioProps } from './DrawnStudio.types';
-import { t } from '@ValenceI18n/t';
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { drawingToShow } from "@ValenceClient/profiles/drawingToShow";
+import { useSettledValue } from "@ValenceClient/profiles/useSettledValue";
+import { ColourChoice } from "@ValenceScreens/components/ColourChoice/ColourChoice";
+import { AVATAR_STYLE_NAMES } from "@ValenceClient/profiles/AVATAR_STYLE_NAMES";
+import { AVATAR_STYLES } from "@ValenceContracts/schemas/ViewerProfile";
+import type { DrawnStudioProps } from "./DrawnStudio.types";
+import { t } from "@ValenceI18n/t";
 
 const SETTLES_AFTER = 250;
 
@@ -36,11 +36,11 @@ const DrawnStudio = ({
 }: DrawnStudioProps) => {
   const settledColour = useSettledValue(colour, SETTLES_AFTER);
 
-  return step === 'picture' ? (
-    <Section title={t('screens.faceEditor.drawnStudio.style')}>
+  return step === "picture" ? (
+    <Section title={t("screens.faceEditor.drawnStudio.style")}>
       <RadioGroup
         look="cards"
-        label={t('screens.faceEditor.drawnStudio.style')}
+        label={t("screens.faceEditor.drawnStudio.style")}
         hideLabel
         value={style}
         onValueChange={(next) => {
@@ -69,10 +69,10 @@ const DrawnStudio = ({
       </RadioGroup>
     </Section>
   ) : (
-    <Section title={t('common.background')}>
+    <Section title={t("common.background")}>
       <ColourChoice
-        label={t('common.colour')}
-        value={isOnColour ? colour : ''}
+        label={t("common.colour")}
+        value={isOnColour ? colour : ""}
         onChange={onColour}
         clear={{ isChosen: !isOnColour, onChoose: onClear }}
       />
@@ -80,6 +80,6 @@ const DrawnStudio = ({
   );
 };
 
-DrawnStudio.displayName = 'DrawnStudio';
+DrawnStudio.displayName = "DrawnStudio";
 
 export { DrawnStudio };

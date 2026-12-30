@@ -1,16 +1,16 @@
-import type { TELEMETRY_MEMORY_BUCKETS } from '@ValenceContracts/schemas/TelemetryReport';
+import type { TELEMETRY_MEMORY_BUCKETS } from "@ValenceContracts/schemas/TelemetryReport";
 
 const GIGABYTE = 1024 ** 3;
 
 const HELD_BACK_ALLOWANCE = 1.1;
 
 const BANDS = [
-  { below: 4, band: '<4' },
-  { below: 8, band: '4-8' },
-  { below: 16, band: '8-16' },
-  { below: 32, band: '16-32' },
-  { below: 64, band: '32-64' },
-  { below: 128, band: '64-128' },
+  { below: 4, band: "<4" },
+  { below: 8, band: "4-8" },
+  { below: 16, band: "8-16" },
+  { below: 32, band: "16-32" },
+  { below: 64, band: "32-64" },
+  { below: 128, band: "64-128" },
 ] as const;
 
 /**
@@ -24,7 +24,7 @@ const BANDS = [
 const bucketMemoryGb = (totalBytes: number): (typeof TELEMETRY_MEMORY_BUCKETS)[number] => {
   const gigabytes = (totalBytes / GIGABYTE) * HELD_BACK_ALLOWANCE;
 
-  return BANDS.find((band) => gigabytes < band.below)?.band ?? '128+';
+  return BANDS.find((band) => gigabytes < band.below)?.band ?? "128+";
 };
 
 export { bucketMemoryGb };

@@ -1,5 +1,5 @@
-import { titleWordsOf } from './titleWordsOf';
-import type { AudiobookMatch } from '@ValenceContracts/schemas/AudiobookMatch';
+import { titleWordsOf } from "./titleWordsOf";
+import type { AudiobookMatch } from "@ValenceContracts/schemas/AudiobookMatch";
 
 const CLOSE_LENGTH = 0.03;
 
@@ -22,10 +22,10 @@ type MatchSubject = {
  */
 const nameWordsOf = (name: string): string =>
   name
-    .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
 /**
@@ -36,16 +36,16 @@ const nameWordsOf = (name: string): string =>
  * @returns 1 for a whole name in both, 0.6 for a shared surname, otherwise 0.
  */
 const peopleAgree = (ours: readonly string[], theirs: readonly string[]): number => {
-  const mine = ours.map(nameWordsOf).filter((name) => name !== '');
-  const yours = theirs.map(nameWordsOf).filter((name) => name !== '');
+  const mine = ours.map(nameWordsOf).filter((name) => name !== "");
+  const yours = theirs.map(nameWordsOf).filter((name) => name !== "");
 
   if (mine.some((name) => yours.includes(name))) {
     return 1;
   }
 
-  const surnames = new Set(yours.map((name) => name.split(' ').at(-1) ?? ''));
+  const surnames = new Set(yours.map((name) => name.split(" ").at(-1) ?? ""));
 
-  return mine.some((name) => surnames.has(name.split(' ').at(-1) ?? '')) ? 0.6 : 0;
+  return mine.some((name) => surnames.has(name.split(" ").at(-1) ?? "")) ? 0.6 : 0;
 };
 
 /**
@@ -68,16 +68,16 @@ const scoreAudiobookMatch = (subject: MatchSubject, match: AudiobookMatch): numb
   const ours = titleWordsOf(subject.title);
   const theirs = titleWordsOf(match.title);
 
-  if (ours === '' || theirs === '') {
+  if (ours === "" || theirs === "") {
     return 0;
   }
 
-  const shared = ours.split(' ').filter((word) => theirs.split(' ').includes(word)).length;
+  const shared = ours.split(" ").filter((word) => theirs.split(" ").includes(word)).length;
 
   if (shared === 0) {
     return 0;
   }
-  const overlap = shared / Math.max(ours.split(' ').length, theirs.split(' ').length);
+  const overlap = shared / Math.max(ours.split(" ").length, theirs.split(" ").length);
   const title =
     ours === theirs ? 50 : ours.includes(theirs) || theirs.includes(ours) ? 38 : overlap * 35;
   const authors =

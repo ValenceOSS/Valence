@@ -1,8 +1,8 @@
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { shortDeviceName } from '@ValenceScreens/admin/shortDeviceName';
-import { t } from '@ValenceI18n/t';
-import { loadOfDevice } from './loadOfDevice';
-import type { DeviceLoadListProps } from './DeviceLoadList.types';
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { shortDeviceName } from "@ValenceScreens/admin/shortDeviceName";
+import { t } from "@ValenceI18n/t";
+import { loadOfDevice } from "./loadOfDevice";
+import type { DeviceLoadListProps } from "./DeviceLoadList.types";
 
 /**
  * Every graphics device streams are spread across: how many streams each is encoding, out of how
@@ -13,7 +13,7 @@ import type { DeviceLoadListProps } from './DeviceLoadList.types';
 const DeviceLoadList = ({ devices }: DeviceLoadListProps) => (
   <>
     <span className="block px-2.5 pt-1 pb-0.5 text-[13px] font-medium text-muted">
-      {t('screens.adminArea.graphicsDevices')}
+      {t("screens.adminArea.graphicsDevices")}
     </span>
 
     <ul className="flex flex-col">
@@ -24,11 +24,11 @@ const DeviceLoadList = ({ devices }: DeviceLoadListProps) => (
 
             <span className="shrink-0 text-xs tabular-nums text-muted">
               {device.capacity > 0
-                ? t('screens.adminArea.deviceLoadList.streamsOfCapacity', {
+                ? t("screens.adminArea.deviceLoadList.streamsOfCapacity", {
                     streams: device.streams.toString(),
                     count: device.capacity,
                   })
-                : t('screens.adminArea.deviceLoadList.streams', { count: device.streams })}
+                : t("screens.adminArea.deviceLoadList.streams", { count: device.streams })}
             </span>
           </span>
 
@@ -39,6 +39,6 @@ const DeviceLoadList = ({ devices }: DeviceLoadListProps) => (
   </>
 );
 
-DeviceLoadList.displayName = 'DeviceLoadList';
+DeviceLoadList.displayName = "DeviceLoadList";
 
 export { DeviceLoadList };

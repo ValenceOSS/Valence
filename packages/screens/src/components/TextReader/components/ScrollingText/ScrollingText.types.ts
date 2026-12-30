@@ -1,10 +1,10 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties } from "react";
 
 type ScrollingLanding =
-  | { kind: 'within'; within: number }
-  | { kind: 'anchor'; anchor: string }
-  | { kind: 'start' }
-  | { kind: 'end' };
+  | { kind: "within"; within: number }
+  | { kind: "anchor"; anchor: string }
+  | { kind: "start" }
+  | { kind: "end" };
 
 type ScrollingTextProps = {
   bookId: string;

@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes } from "node:crypto";
 
 type ConnectTicket = {
   accountId: string;
@@ -42,7 +42,7 @@ const createConnectTickets = ({
     issue: (ticket: ConnectTicket): string => {
       forget();
 
-      const token = random(24).toString('base64url');
+      const token = random(24).toString("base64url");
 
       tickets.set(token, { ...ticket, expiresAt: now() + TICKET_FOR_MILLISECONDS });
 

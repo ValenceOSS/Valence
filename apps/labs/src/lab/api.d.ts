@@ -1,4 +1,4 @@
-declare module 'virtual:lab-api' {
+declare module "virtual:lab-api" {
   type Prop = {
     name: string;
     type: string;

@@ -1,13 +1,13 @@
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
-import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { PLAYER_TOASTS } from '@ValenceScreens/components/VideoPlayer/PLAYER_TOASTS';
-import { playlistGroupFor } from '@ValenceScreens/music/playlistGroupFor';
-import type { OnScreenSongProps } from './OnScreenSong.types';
-import { t } from '@ValenceI18n/t';
+import { Plus as PlusIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { PLAYER_TOASTS } from "@ValenceScreens/components/VideoPlayer/PLAYER_TOASTS";
+import { playlistGroupFor } from "@ValenceScreens/music/playlistGroupFor";
+import type { OnScreenSongProps } from "./OnScreenSong.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The song playing in the scene, with who it is by. One in the music library opens its album and
@@ -50,7 +50,7 @@ const OnScreenSong = ({ song, onOpenAlbum, hasMenu = false }: OnScreenSongProps)
 
       {hasMenu ? (
         <GroupedMenu
-          label={t('common.addToPlaylist')}
+          label={t("common.addToPlaylist")}
           icon={PlusIcon}
           variant="ghost"
           size="sm"
@@ -61,7 +61,7 @@ const OnScreenSong = ({ song, onOpenAlbum, hasMenu = false }: OnScreenSongProps)
               () => Promise.resolve([track.id]),
               playlists,
               () => {
-                worked(t('screens.music.playlistGroupFor.addedToName', { name: track.title }), {
+                worked(t("screens.music.playlistGroupFor.addedToName", { name: track.title }), {
                   where: PLAYER_TOASTS,
                 });
               },
@@ -74,6 +74,6 @@ const OnScreenSong = ({ song, onOpenAlbum, hasMenu = false }: OnScreenSongProps)
   );
 };
 
-OnScreenSong.displayName = 'OnScreenSong';
+OnScreenSong.displayName = "OnScreenSong";
 
 export { OnScreenSong };

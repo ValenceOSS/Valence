@@ -1,22 +1,22 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { LogLevelBadge } from './LogLevelBadge';
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { LogLevelBadge } from "./LogLevelBadge";
 
-describe('LogLevelBadge', () => {
-  it('says the level in words rather than as its code', () => {
+describe("LogLevelBadge", () => {
+  it("says the level in words rather than as its code", () => {
     render(<LogLevelBadge level="info" />);
 
-    expect(screen.getByText('Info')).toBeInTheDocument();
-    expect(screen.queryByText('INFO')).not.toBeInTheDocument();
+    expect(screen.getByText("Info")).toBeInTheDocument();
+    expect(screen.queryByText("INFO")).not.toBeInTheDocument();
   });
 
-  it('puts a mark beside every level, quiet ones included', () => {
+  it("puts a mark beside every level, quiet ones included", () => {
     const { container } = render(<LogLevelBadge level="debug" />);
 
-    expect(container.querySelector('svg')).not.toBeNull();
+    expect(container.querySelector("svg")).not.toBeNull();
   });
 
-  it('calls a warning a warning, and an error an error', () => {
+  it("calls a warning a warning, and an error an error", () => {
     render(
       <>
         <LogLevelBadge level="warn" />
@@ -24,11 +24,11 @@ describe('LogLevelBadge', () => {
       </>,
     );
 
-    expect(screen.getByText('Warning')).toBeInTheDocument();
-    expect(screen.getByText('Error')).toBeInTheDocument();
+    expect(screen.getByText("Warning")).toBeInTheDocument();
+    expect(screen.getByText("Error")).toBeInTheDocument();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(LogLevelBadge.displayName).toBe('LogLevelBadge');
+  it("sets a display name so devtools can identify it", () => {
+    expect(LogLevelBadge.displayName).toBe("LogLevelBadge");
   });
 });

@@ -1,5 +1,5 @@
-import { REENCODES_STILL_TO_BE_WRITTEN } from '@ValenceContracts/schemas/Reencode';
-import type { Reencode } from '@ValenceContracts/schemas/Reencode';
+import { REENCODES_STILL_TO_BE_WRITTEN } from "@ValenceContracts/schemas/Reencode";
+import type { Reencode } from "@ValenceContracts/schemas/Reencode";
 
 type SortedReencodes = {
   awaitingReview: Reencode[];
@@ -19,13 +19,13 @@ type SortedReencodes = {
  * @returns Those waiting for somebody, those still being worked on, and those that are over.
  */
 const sortReencodes = (reencodes: readonly Reencode[]): SortedReencodes => ({
-  awaitingReview: reencodes.filter((one) => one.state === 'awaitingReview'),
+  awaitingReview: reencodes.filter((one) => one.state === "awaitingReview"),
   underWay: reencodes.filter((one) =>
     REENCODES_STILL_TO_BE_WRITTEN.some((state) => state === one.state),
   ),
   settled: reencodes.filter(
     (one) =>
-      one.state !== 'awaitingReview' &&
+      one.state !== "awaitingReview" &&
       !REENCODES_STILL_TO_BE_WRITTEN.some((state) => state === one.state),
   ),
 });

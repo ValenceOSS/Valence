@@ -1,9 +1,9 @@
-import { Animated } from 'react-native';
-import { render } from '@testing-library/react-native';
-import { ASegment } from './ASegment';
+import { Animated } from "react-native";
+import { render } from "@testing-library/react-native";
+import { ASegment } from "./ASegment";
 
-describe('ASegment', () => {
-  it('draws one segment of the ring, as bright as it is told', async () => {
+describe("ASegment", () => {
+  it("draws one segment of the ring, as bright as it is told", async () => {
     const drawn = await render(
       <ASegment
         glow={new Animated.Value(0.5)}

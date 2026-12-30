@@ -1,4 +1,4 @@
-import type { Direction } from '@ValenceTv/focus/Direction';
+import type { Direction } from "@ValenceTv/focus/Direction";
 
 type GuideRule = {
   isRemembering: boolean;

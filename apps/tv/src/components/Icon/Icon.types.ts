@@ -1,4 +1,4 @@
-import type { JSX } from 'react';
+import type { JSX } from "react";
 
 type KeylineIcon = (props: { size?: number; color?: string }) => JSX.Element;
 

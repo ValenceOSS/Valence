@@ -1,11 +1,11 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { readRefusal } from './readRefusal';
-import type { Refusal } from './readRefusal';
-import { z } from 'zod';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { readRefusal } from "./readRefusal";
+import type { Refusal } from "./readRefusal";
+import { z } from "zod";
 import {
   WebhookDeliverySchema,
   WebhookSubscriptionSchema,
-} from '@ValenceContracts/schemas/Webhook';
+} from "@ValenceContracts/schemas/Webhook";
 import type {
   CustomWebhook,
   WebhookDelivery,
@@ -13,8 +13,8 @@ import type {
   WebhookPreset,
   WebhookSubscribableEvent,
   WebhookSubscription,
-} from '@ValenceContracts/schemas/Webhook';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/Webhook";
+import { t } from "@ValenceI18n/t";
 
 const CreatedWebhookSchema = WebhookSubscriptionSchema.extend({ secret: z.string() });
 
@@ -48,7 +48,7 @@ type NewWebhook = {
 const fetchWebhooks = async (): Promise<WebhookSubscription[]> => {
   return (
     await readFromServer(
-      '/api/webhooks',
+      "/api/webhooks",
       z.object({ webhooks: z.array(WebhookSubscriptionSchema) }),
     )
   ).webhooks;
@@ -64,15 +64,15 @@ const fetchWebhooks = async (): Promise<WebhookSubscription[]> => {
 const createWebhook = async (
   webhook: NewWebhook,
 ): Promise<{ created: CreatedWebhook | null; refusal: Refusal }> => {
-  const response = await fetch('/api/webhooks', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/webhooks", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(webhook),
   }).catch(() => null);
 
   if (response === null) {
-    return { created: null, refusal: { message: t('common.theServerCouldNotBeReached') } };
+    return { created: null, refusal: { message: t("common.theServerCouldNotBeReached") } };
   }
 
   const refusal = await readRefusal(response);
@@ -103,14 +103,14 @@ const setWebhookEnabled = async (id: string, enabled: boolean): Promise<Refusal>
  */
 const changeWebhook = async (id: string, change: WebhookChange): Promise<Refusal> => {
   const response = await fetch(`/api/webhooks/${id}`, {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(change),
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -123,12 +123,12 @@ const changeWebhook = async (id: string, change: WebhookChange): Promise<Refusal
  */
 const deleteWebhook = async (id: string): Promise<Refusal> => {
   const response = await fetch(`/api/webhooks/${id}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -140,12 +140,12 @@ const deleteWebhook = async (id: string): Promise<Refusal> => {
  */
 const testWebhook = async (id: string): Promise<Refusal> => {
   const response = await fetch(`/api/webhooks/${id}/test`, {
-    method: 'POST',
-    credentials: 'same-origin',
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -173,12 +173,12 @@ const fetchWebhookDeliveries = async (id: string): Promise<WebhookDelivery[]> =>
  */
 const redeliverWebhook = async (id: string, deliveryId: string): Promise<Refusal> => {
   const response = await fetch(`/api/webhooks/${id}/deliveries/${deliveryId}/redeliver`, {
-    method: 'POST',
-    credentials: 'same-origin',
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 

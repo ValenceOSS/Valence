@@ -1,10 +1,10 @@
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 type DiskShare = {
   id: string;
   label: string;
   bytes: number;
-  is: 'library' | 'valence' | 'else' | 'free';
+  is: "library" | "valence" | "else" | "free";
   libraryKind?: LibraryKind;
 };
 
@@ -39,7 +39,7 @@ const diskShares = (
       id: library.id,
       label: library.name,
       bytes: library.sizeBytes ?? 0,
-      is: 'library' as const,
+      is: "library" as const,
       libraryKind: library.kind,
     }))
     .filter((share) => share.bytes > 0)
@@ -55,9 +55,9 @@ const diskShares = (
     ...fitted,
     ...(valenceBytes === null
       ? []
-      : [{ id: 'valence', label: names.valence, bytes: valence, is: 'valence' as const }]),
-    { id: 'else', label: names.else, bytes: rest, is: 'else' as const },
-    { id: 'free', label: names.free, bytes: disk.availableBytes, is: 'free' as const },
+      : [{ id: "valence", label: names.valence, bytes: valence, is: "valence" as const }]),
+    { id: "else", label: names.else, bytes: rest, is: "else" as const },
+    { id: "free", label: names.free, bytes: disk.availableBytes, is: "free" as const },
   ];
 };
 

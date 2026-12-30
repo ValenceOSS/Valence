@@ -1,4 +1,4 @@
-import type { MediaRequestChange } from '@ValenceContracts/schemas/MediaRequest';
+import type { MediaRequestChange } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Makes a change to a request that files it only where the library it is moved into says: a filing

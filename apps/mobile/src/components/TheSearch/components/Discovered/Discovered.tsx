@@ -1,17 +1,17 @@
-import { Fragment, memo } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { Fragment, memo } from "react";
+import { useQuery } from "@tanstack/react-query";
 
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { ACatalogueCard } from '@ValenceMobile/components/ACatalogueCard/ACatalogueCard';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { ADiscoverHero } from '@ValenceMobile/components/TheSearch/components/ADiscoverHero/ADiscoverHero';
-import { AStudiosRail } from '@ValenceMobile/components/TheSearch/components/AStudiosRail/AStudiosRail';
-import { discoverHeroTitles } from '@ValenceClient/requests/discoverHeroTitles';
-import type { DiscoveredProps } from './Discovered.types';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { ACatalogueCard } from "@ValenceMobile/components/ACatalogueCard/ACatalogueCard";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { ADiscoverHero } from "@ValenceMobile/components/TheSearch/components/ADiscoverHero/ADiscoverHero";
+import { AStudiosRail } from "@ValenceMobile/components/TheSearch/components/AStudiosRail/AStudiosRail";
+import { discoverHeroTitles } from "@ValenceClient/requests/discoverHeroTitles";
+import type { DiscoveredProps } from "./Discovered.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const STUDIOS_AFTER = 1;
 
@@ -30,7 +30,7 @@ const DiscoveredSection = ({ onAsk, onSeeAll }: DiscoveredProps) => {
   }
 
   if (discovered.isError) {
-    return <Words tone="danger">{t('common.thatCouldNotBeRead')}</Words>;
+    return <Words tone="danger">{t("common.thatCouldNotBeRead")}</Words>;
   }
 
   const shelves = discovered.data.shelves.filter((shelf) => shelf.titles.length > 0);
@@ -63,7 +63,7 @@ const DiscoveredSection = ({ onAsk, onSeeAll }: DiscoveredProps) => {
             <AStudiosRail
               studios={studios}
               onOpen={(studio) => {
-                onSeeAll({ kind: 'film', list: 'popular', studio: studio.id }, studio.name);
+                onSeeAll({ kind: "film", list: "popular", studio: studio.id }, studio.name);
               }}
             />
           )}
@@ -75,6 +75,6 @@ const DiscoveredSection = ({ onAsk, onSeeAll }: DiscoveredProps) => {
 
 const Discovered = memo(DiscoveredSection);
 
-Discovered.displayName = 'Discovered';
+Discovered.displayName = "Discovered";
 
 export { Discovered };

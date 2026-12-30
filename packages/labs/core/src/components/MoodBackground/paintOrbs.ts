@@ -1,14 +1,14 @@
-import { reduced } from '@ValenceLabs/core/animations/reduced';
-import { compileShader } from './compileShader';
-import { moodOrbShader } from './moodOrbShader';
-import type { OrbGl, OrbPainting, Orbs } from './MoodBackground.types';
-import { packedOrbs } from './packedOrbs';
+import { reduced } from "@ValenceLabs/core/animations/reduced";
+import { compileShader } from "./compileShader";
+import { moodOrbShader } from "./moodOrbShader";
+import type { OrbGl, OrbPainting, Orbs } from "./MoodBackground.types";
+import { packedOrbs } from "./packedOrbs";
 
 const ORB_REACH = 0.24;
 const FOLLOWS_WITHIN_MS = 240;
 const SETTLED = 0.002;
 const PIXEL_BUDGET = 640 * 400;
-const VERTEX = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}';
+const VERTEX = "#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}";
 
 /** Paints the orbs onto a canvas and eases them towards the ones asked for, drifting if told to, or gives nothing back when the shaders will not compile. */
 const paintOrbs = (
@@ -28,16 +28,16 @@ const paintOrbs = (
   gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const a = gl.getAttribLocation(program, 'a');
+  const a = gl.getAttribLocation(program, "a");
   gl.enableVertexAttribArray(a);
   gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
   const at = (name: string) => gl.getUniformLocation(program, name);
   const [time, resolution, orbs, reach, drift] = [
-    'u_time',
-    'u_resolution',
-    'u_orbs',
-    'u_reach',
-    'u_drift',
+    "u_time",
+    "u_resolution",
+    "u_orbs",
+    "u_reach",
+    "u_drift",
   ].map(at);
   const still = reduced();
   const moving = drifting && !still;

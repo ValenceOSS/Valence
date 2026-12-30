@@ -1,4 +1,4 @@
-import type { useKeepsStill as onTheTelevision } from '@ValenceTv/platform/useKeepsStill';
+import type { useKeepsStill as onTheTelevision } from "@ValenceTv/platform/useKeepsStill";
 
 /**
  * Whether a television's browser keeps things still, which it always does. Its processor is a

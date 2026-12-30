@@ -1,7 +1,7 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import { basename, join, sep } from 'node:path';
+import { readFileSync, readdirSync } from "node:fs";
+import { basename, join, sep } from "node:path";
 
-const OPENS_A_DATABASE = /#dialect\/(aMigratedDatabase|aScratchDatabase|aPlayground)'/;
+const OPENS_A_DATABASE = /#dialect\/(aMigratedDatabase|aScratchDatabase|aPlayground)['"]/;
 
 /**
  * Finds the test files under a folder that open a real database, or that test the mysql dialect
@@ -13,24 +13,24 @@ const OPENS_A_DATABASE = /#dialect\/(aMigratedDatabase|aScratchDatabase|aPlaygro
  * @param folder - The folder under it to look in.
  * @returns Each such file's path, relative to the package.
  */
-const findEngineTests = (root: string, folder = 'src'): string[] => {
-  const files = readdirSync(join(root, folder), { recursive: true, encoding: 'utf8' })
-    .filter((path) => path.endsWith('.ts'))
+const findEngineTests = (root: string, folder = "src"): string[] => {
+  const files = readdirSync(join(root, folder), { recursive: true, encoding: "utf8" })
+    .filter((path) => path.endsWith(".ts"))
     .map((path) => join(folder, path));
-  const textOf = (path: string): string => readFileSync(join(root, path), 'utf8');
+  const textOf = (path: string): string => readFileSync(join(root, path), "utf8");
   const helpers = files
-    .filter((path) => !path.endsWith('.test.ts') && OPENS_A_DATABASE.test(textOf(path)))
-    .map((path) => basename(path, '.ts'))
-    .filter((name) => !['aMigratedDatabase', 'aScratchDatabase', 'aPlayground'].includes(name));
-  const throughAHelper = new RegExp(`/(${helpers.join('|')})'`);
+    .filter((path) => !path.endsWith(".test.ts") && OPENS_A_DATABASE.test(textOf(path)))
+    .map((path) => basename(path, ".ts"))
+    .filter((name) => !["aMigratedDatabase", "aScratchDatabase", "aPlayground"].includes(name));
+  const throughAHelper = new RegExp(`/(${helpers.join("|")})['"]`);
 
   return files
-    .filter((path) => path.endsWith('.test.ts'))
+    .filter((path) => path.endsWith(".test.ts"))
     .filter((path) => {
       const text = textOf(path);
 
       return (
-        path.split(sep).includes('mysql') ||
+        path.split(sep).includes("mysql") ||
         OPENS_A_DATABASE.test(text) ||
         (helpers.length > 0 && throughAHelper.test(text))
       );

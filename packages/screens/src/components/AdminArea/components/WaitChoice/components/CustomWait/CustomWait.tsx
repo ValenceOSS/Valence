@@ -1,19 +1,19 @@
-import { useState } from 'react';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { countOfWait } from '@ValenceScreens/admin/countOfWait';
-import { MINUTES_IN } from '@ValenceScreens/admin/MINUTES_IN';
-import { unitOfWait } from '@ValenceScreens/admin/unitOfWait';
-import type { WaitUnit } from '@ValenceScreens/admin/WaitUnit';
-import type { CustomWaitProps } from './CustomWait.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { countOfWait } from "@ValenceScreens/admin/countOfWait";
+import { MINUTES_IN } from "@ValenceScreens/admin/MINUTES_IN";
+import { unitOfWait } from "@ValenceScreens/admin/unitOfWait";
+import type { WaitUnit } from "@ValenceScreens/admin/WaitUnit";
+import type { CustomWaitProps } from "./CustomWait.types";
+import { t } from "@ValenceI18n/t";
 
 const WHOLE = /^\d+$/u;
 
-const UNITS = ['minutes', 'hours', 'days'] as const;
+const UNITS = ["minutes", "hours", "days"] as const;
 
 /**
  * Whether a choice from the unit menu names a unit.
@@ -38,9 +38,9 @@ const isUnit = (id: string): id is WaitUnit => UNITS.some((unit) => unit === id)
  * @param menu - A menu joined on after the unit, if there is one.
  */
 const CustomWait = ({ label, value, most, hasFocusOnMount, onCommit, menu }: CustomWaitProps) => {
-  const startsIn: WaitUnit = value === null ? 'hours' : unitOfWait(value);
+  const startsIn: WaitUnit = value === null ? "hours" : unitOfWait(value);
   const [unit, setUnit] = useState(startsIn);
-  const [typed, setTyped] = useState(value === null ? '' : String(value / MINUTES_IN[startsIn]));
+  const [typed, setTyped] = useState(value === null ? "" : String(value / MINUTES_IN[startsIn]));
   const [seen, setSeen] = useState(value);
   const trimmed = typed.trim();
   const count = WHOLE.test(trimmed) ? Number(trimmed) : null;
@@ -66,9 +66,9 @@ const CustomWait = ({ label, value, most, hasFocusOnMount, onCommit, menu }: Cus
   };
 
   const problem =
-    trimmed === '' || isKeepable(minutesIn(unit))
+    trimmed === "" || isKeepable(minutesIn(unit))
       ? undefined
-      : t('screens.adminArea.addTriggerDialog.aWholeNumberFrom1To', {
+      : t("screens.adminArea.addTriggerDialog.aWholeNumberFrom1To", {
           most: Math.floor(most / MINUTES_IN[unit]).toString(),
         });
 
@@ -84,14 +84,14 @@ const CustomWait = ({ label, value, most, hasFocusOnMount, onCommit, menu }: Cus
             commit(minutesIn(unit));
           }}
           onKeyDown={(event) => {
-            if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+            if (event.key === "Enter" && !event.nativeEvent.isComposing) {
               event.preventDefault();
               commit(minutesIn(unit));
             }
           }}
         />
         <Select
-          aria-label={t('screens.adminArea.addTriggerDialog.unit')}
+          aria-label={t("screens.adminArea.addTriggerDialog.unit")}
           value={unit}
           onValueChange={(id) => {
             if (id !== null && isUnit(id)) {
@@ -113,6 +113,6 @@ const CustomWait = ({ label, value, most, hasFocusOnMount, onCommit, menu }: Cus
   );
 };
 
-CustomWait.displayName = 'CustomWait';
+CustomWait.displayName = "CustomWait";
 
 export { CustomWait };

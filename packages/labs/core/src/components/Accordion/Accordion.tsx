@@ -1,8 +1,8 @@
-import { Accordion as BaseAccordion } from '@base-ui/react/accordion';
-import { ChevronDown } from '@keyline-icons/react';
-import { useLayoutEffect, useRef, useState } from 'react';
-import type { AccordionProps } from './Accordion.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
+import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
+import { ChevronDown } from "@keyline-icons/react";
+import { useLayoutEffect, useRef, useState } from "react";
+import type { AccordionProps } from "./Accordion.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
 
 type Box = { top: number; height: number };
 
@@ -29,7 +29,7 @@ const Accordion = ({ items, defaultValue = null, className }: AccordionProps) =>
     <BaseAccordion.Root
       ref={list}
       className={cn(
-        'relative flex flex-col rounded-[calc(28px*var(--round))] border border-border bg-surface p-2 font-sans text-text [--acc-ease:cubic-bezier(0.32,0.72,0,1)]',
+        "relative flex flex-col rounded-[calc(28px*var(--round))] border border-border bg-surface p-2 font-sans text-text [--acc-ease:cubic-bezier(0.32,0.72,0,1)]",
         className,
       )}
       value={open === null ? [] : [open]}
@@ -67,6 +67,6 @@ const Accordion = ({ items, defaultValue = null, className }: AccordionProps) =>
     </BaseAccordion.Root>
   );
 };
-Accordion.displayName = 'Accordion';
+Accordion.displayName = "Accordion";
 
 export { Accordion };

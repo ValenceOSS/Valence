@@ -5,18 +5,18 @@ import {
   RotateCw10s,
   Volume,
   VolumeOff,
-} from '@keyline-icons/react';
-import { Pause, Play } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { MEDIA_PLAYER_TIMES } from '@ValenceLabs/core/components/MediaPlayer/MEDIA_PLAYER_TIMES';
-import { playTime } from '@ValenceLabs/core/components/MediaPlayer/playTime';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { minutesLeft } from '@ValenceLabs/core/components/ProgrammeGuide/minutesLeft';
-import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { MEDIA_PLAYER_LABELS } from './MEDIA_PLAYER_LABELS';
-import { JUMP_KEYS } from './JUMP_KEYS';
-import type { MediaPlayerControlsProps } from './MediaPlayerControls.types';
+} from "@keyline-icons/react";
+import { Pause, Play } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { MEDIA_PLAYER_TIMES } from "@ValenceLabs/core/components/MediaPlayer/MEDIA_PLAYER_TIMES";
+import { playTime } from "@ValenceLabs/core/components/MediaPlayer/playTime";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { minutesLeft } from "@ValenceLabs/core/components/ProgrammeGuide/minutesLeft";
+import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { MEDIA_PLAYER_LABELS } from "./MEDIA_PLAYER_LABELS";
+import { JUMP_KEYS } from "./JUMP_KEYS";
+import type { MediaPlayerControlsProps } from "./MediaPlayerControls.types";
 
 /** The bar along a player's foot: where it is and a way through it, marked at each chapter and shaded over stretches such as the intro, then play, a jump either way, the sound, the time, the chapter and full screen, with the caller's own controls before full screen. */
 const MediaPlayerControls = ({
@@ -56,8 +56,8 @@ const MediaPlayerControls = ({
   return (
     <div
       className={cn(
-        'absolute inset-x-0 bottom-0 z-10 flex flex-col gap-1 px-4 pt-14 pb-3 [background:var(--player-scrim)] [transition:opacity_0.2s_cubic-bezier(0.23,1,0.32,1)] group-data-resting/player:opacity-0 motion-reduce:transition-none',
-        isShown ? '' : 'invisible',
+        "absolute inset-x-0 bottom-0 z-10 flex flex-col gap-1 px-4 pt-14 pb-3 [background:var(--player-scrim)] [transition:opacity_0.2s_cubic-bezier(0.23,1,0.32,1)] group-data-resting/player:opacity-0 motion-reduce:transition-none",
+        isShown ? "" : "invisible",
         className,
       )}
     >
@@ -228,6 +228,6 @@ const MediaPlayerControls = ({
     </div>
   );
 };
-MediaPlayerControls.displayName = 'MediaPlayerControls';
+MediaPlayerControls.displayName = "MediaPlayerControls";
 
 export { MediaPlayerControls };

@@ -1,11 +1,11 @@
-import type { TitleField, TitleValue } from '@ValenceContracts/schemas/TitleEdit';
+import type { TitleField, TitleValue } from "@ValenceContracts/schemas/TitleEdit";
 
-const NUMBERS: readonly TitleField[] = ['rating', 'rottenTomatoes'];
+const NUMBERS: readonly TitleField[] = ["rating", "rottenTomatoes"];
 
 const YOUTUBE =
   /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/u;
 
-const CLEARABLE_TO_NOTHING: readonly TitleField[] = ['title'];
+const CLEARABLE_TO_NOTHING: readonly TitleField[] = ["title"];
 
 /**
  * Reads what was typed into a field as the value it is saved as.
@@ -20,18 +20,18 @@ const valueOfTyped = (field: TitleField, typed: string): TitleValue => {
   if (NUMBERS.includes(field)) {
     const read = Number(trimmed);
 
-    return trimmed === '' || Number.isNaN(read) ? null : read;
+    return trimmed === "" || Number.isNaN(read) ? null : read;
   }
 
-  if (field === 'originalLanguage') {
-    return trimmed === '' ? null : trimmed.toLowerCase();
+  if (field === "originalLanguage") {
+    return trimmed === "" ? null : trimmed.toLowerCase();
   }
 
-  if (field === 'trailer') {
-    return trimmed === '' ? null : (YOUTUBE.exec(trimmed)?.[1] ?? trimmed);
+  if (field === "trailer") {
+    return trimmed === "" ? null : (YOUTUBE.exec(trimmed)?.[1] ?? trimmed);
   }
 
-  return trimmed === '' && !CLEARABLE_TO_NOTHING.includes(field) ? null : typed;
+  return trimmed === "" && !CLEARABLE_TO_NOTHING.includes(field) ? null : typed;
 };
 
 export { valueOfTyped };

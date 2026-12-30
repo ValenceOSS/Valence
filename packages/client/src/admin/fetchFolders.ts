@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { FolderListingSchema } from '@ValenceContracts/schemas/Folder';
-import type { FolderListing } from '@ValenceContracts/schemas/Folder';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { FolderListingSchema } from "@ValenceContracts/schemas/Folder";
+import type { FolderListing } from "@ValenceContracts/schemas/Folder";
 
 /**
  * Lists the folders inside a folder on the machine running Valence, or the places worth starting
@@ -12,7 +12,7 @@ import type { FolderListing } from '@ValenceContracts/schemas/Folder';
 const fetchFolders = async (path: string | null): Promise<FolderListing> =>
   readFromServer(
     path === null
-      ? '/api/admin/folders'
+      ? "/api/admin/folders"
       : `/api/admin/folders?${new URLSearchParams({ path }).toString()}`,
     FolderListingSchema,
   );

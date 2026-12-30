@@ -1,7 +1,7 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { CatalogueListingSchema, TitleFilesSchema } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { CatalogueEntry, TitleFiles } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { CatalogueListingSchema, TitleFilesSchema } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { CatalogueEntry, TitleFiles } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Reads the admin Catalogue: every title the libraries hold and every title asked for, with where
@@ -10,8 +10,8 @@ import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
  * @returns The titles.
  */
 const fetchTitleCatalogue = async (): Promise<CatalogueEntry[]> =>
-  (await readFromServer('/api/admin/requests/catalogue', CatalogueListingSchema)).entries.map(
-    (entry) => (entry.isGone === true ? { ...entry, status: 'gone' } : entry),
+  (await readFromServer("/api/admin/requests/catalogue", CatalogueListingSchema)).entries.map(
+    (entry) => (entry.isGone === true ? { ...entry, status: "gone" } : entry),
   );
 
 /**

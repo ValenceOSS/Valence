@@ -1,4 +1,4 @@
-import type { PlaybackProblemReport } from '@ValenceContracts/schemas/PlaybackProblem';
+import type { PlaybackProblemReport } from "@ValenceContracts/schemas/PlaybackProblem";
 
 /**
  * Tells the server what stopped something playing, so its admin hears about it without anybody
@@ -13,8 +13,8 @@ const reportPlaybackProblem = async (
   clientId: string,
 ): Promise<void> => {
   await fetch(`/api/playback/problems?clientId=${encodeURIComponent(clientId)}`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(report),
   }).catch(() => undefined);
 };

@@ -1,4 +1,4 @@
-import { isTheServerUp } from '@ValenceClient/session/isTheServerUp';
+import { isTheServerUp } from "@ValenceClient/session/isTheServerUp";
 
 const ASK_EVERY_MS = 3000;
 

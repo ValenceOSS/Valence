@@ -1,9 +1,9 @@
-import { isAbsolute, resolve } from 'node:path';
-import { findByName } from '@ValenceServer/folders/findByName';
-import type { FolderSearch } from '@ValenceContracts/schemas/Folder';
-import type { FolderDisk } from '@ValenceServer/folders/FolderDisk';
+import { isAbsolute, resolve } from "node:path";
+import { findByName } from "@ValenceServer/folders/findByName";
+import type { FolderSearch } from "@ValenceContracts/schemas/Folder";
+import type { FolderDisk } from "@ValenceServer/folders/FolderDisk";
 
-type FolderSearchAnswer = { kind: 'found'; search: FolderSearch } | { kind: 'relative' };
+type FolderSearchAnswer = { kind: "found"; search: FolderSearch } | { kind: "relative" };
 
 /**
  * Finds the folders whose names hold some words, below a folder on the machine running Valence — or,
@@ -24,19 +24,19 @@ const searchFolders = async (
   words: string,
   within?: string,
 ): Promise<FolderSearchAnswer> => {
-  if (within !== undefined && within.trim() !== '' && !isAbsolute(within)) {
-    return { kind: 'relative' };
+  if (within !== undefined && within.trim() !== "" && !isAbsolute(within)) {
+    return { kind: "relative" };
   }
 
   const starts =
-    within === undefined || within.trim() === ''
-      ? (await disk.roots()).filter((root) => resolve(root) !== resolve('/'))
+    within === undefined || within.trim() === ""
+      ? (await disk.roots()).filter((root) => resolve(root) !== resolve("/"))
       : [resolve(within)];
 
   const { found, isTruncated } = await findByName(disk, words, starts, false);
 
   return {
-    kind: 'found',
+    kind: "found",
     search: { folders: found.map(({ name, path }) => ({ name, path })), isTruncated },
   };
 };

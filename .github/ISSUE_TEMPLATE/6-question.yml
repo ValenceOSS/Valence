@@ -1,7 +1,7 @@
 name: Question
 description: Ask how to do something, when the documentation doesn't answer it.
-title: '[Question]: '
-labels: ['question']
+title: "[Question]: "
+labels: ["question"]
 body:
   - type: markdown
     attributes:

@@ -1,5 +1,5 @@
-import { driveKeyOf } from './driveKeyOf';
-import type { DiskUse } from './libraryDisks';
+import { driveKeyOf } from "./driveKeyOf";
+import type { DiskUse } from "./libraryDisks";
 
 /**
  * Measures the whole drive a filesystem is part of. A ZFS dataset reports only what it holds itself

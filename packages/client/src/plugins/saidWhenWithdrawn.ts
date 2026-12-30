@@ -1,5 +1,5 @@
-import type { PluginChange } from '@ValenceContracts/schemas/Plugin';
-import { t } from '@ValenceI18n/t';
+import type { PluginChange } from "@ValenceContracts/schemas/Plugin";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What to tell somebody whose plugin page closed because an administrator withdrew the plugin.
@@ -8,11 +8,11 @@ import { t } from '@ValenceI18n/t';
  * @param change - Whether it was turned off or removed.
  * @returns The sentence to show.
  */
-const saidWhenWithdrawn = (pluginName: string, change: PluginChange['change']): string =>
+const saidWhenWithdrawn = (pluginName: string, change: PluginChange["change"]): string =>
   t(
-    change === 'removed'
-      ? 'client.plugins.saidWhenWithdrawn.pluginWasRemoved'
-      : 'client.plugins.saidWhenWithdrawn.pluginWasTurnedOff',
+    change === "removed"
+      ? "client.plugins.saidWhenWithdrawn.pluginWasRemoved"
+      : "client.plugins.saidWhenWithdrawn.pluginWasTurnedOff",
     { pluginName },
   );
 

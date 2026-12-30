@@ -1,13 +1,13 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { aStillPlatform } from '@ValenceClient/platform/aStillPlatform';
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { aStillPlatform } from "@ValenceClient/platform/aStillPlatform";
 import {
   forgetPlatform,
   installPlatform,
   platformInUse,
-} from '@ValenceClient/platform/installPlatform';
-import { APP_ICON_KEY } from './APP_ICON_KEY';
-import { chooseAppIcon } from './chooseAppIcon';
-import { chosenAppIcon } from './chosenAppIcon';
+} from "@ValenceClient/platform/installPlatform";
+import { APP_ICON_KEY } from "./APP_ICON_KEY";
+import { chooseAppIcon } from "./chooseAppIcon";
+import { chosenAppIcon } from "./chosenAppIcon";
 
 beforeEach(() => {
   installPlatform(aStillPlatform());
@@ -17,23 +17,23 @@ afterEach(() => {
   forgetPlatform();
 });
 
-describe('chooseAppIcon', () => {
-  it('keeps a light or dark icon, and forgets the choice to follow the system', () => {
-    expect(chosenAppIcon()).toBe('system');
+describe("chooseAppIcon", () => {
+  it("keeps a light or dark icon, and forgets the choice to follow the system", () => {
+    expect(chosenAppIcon()).toBe("system");
 
-    chooseAppIcon('dark');
+    chooseAppIcon("dark");
 
-    expect(chosenAppIcon()).toBe('dark');
+    expect(chosenAppIcon()).toBe("dark");
 
-    chooseAppIcon('system');
+    chooseAppIcon("system");
 
     expect(platformInUse().store.read(APP_ICON_KEY)).toBeNull();
-    expect(chosenAppIcon()).toBe('system');
+    expect(chosenAppIcon()).toBe("system");
   });
 
-  it('follows the system where what was kept no longer reads', () => {
-    platformInUse().store.write(APP_ICON_KEY, 'purple');
+  it("follows the system where what was kept no longer reads", () => {
+    platformInUse().store.write(APP_ICON_KEY, "purple");
 
-    expect(chosenAppIcon()).toBe('system');
+    expect(chosenAppIcon()).toBe("system");
   });
 });

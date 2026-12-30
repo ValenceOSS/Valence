@@ -1,13 +1,13 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
-const SoundPreferenceSchema = z.enum(['muted', 'audible']);
+const SoundPreferenceSchema = z.enum(["muted", "audible"]);
 
 type SoundPreference = z.infer<typeof SoundPreferenceSchema>;
 
-const STORAGE_KEY = 'valence.soundPreference';
+const STORAGE_KEY = "valence.soundPreference";
 
-const DEFAULT_SOUND_PREFERENCE: SoundPreference = 'muted';
+const DEFAULT_SOUND_PREFERENCE: SoundPreference = "muted";
 
 /**
  * Reads whether this viewer has asked the clips a library page plays to be audible. Muted unless

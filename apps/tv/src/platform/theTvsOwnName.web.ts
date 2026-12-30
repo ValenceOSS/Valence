@@ -1,4 +1,4 @@
-import type { theTvsOwnName as onTheTelevision } from '@ValenceTv/platform/theTvsOwnName';
+import type { theTvsOwnName as onTheTelevision } from "@ValenceTv/platform/theTvsOwnName";
 
 /**
  * What a television's browser was named, which it never says. What Expo offers as the device's name

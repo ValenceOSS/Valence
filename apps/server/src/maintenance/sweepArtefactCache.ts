@@ -1,14 +1,14 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { previewRequestFor } from '@ValenceServer/library/previewRequestFor';
-import type { PreviewMoment } from '@ValenceContracts/schemas/Library';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
-import type { PreviewQuality } from '@ValenceContracts/schemas/PreviewQuality';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { previewRequestFor } from "@ValenceServer/library/previewRequestFor";
+import type { PreviewMoment } from "@ValenceContracts/schemas/Library";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
+import type { PreviewQuality } from "@ValenceContracts/schemas/PreviewQuality";
 import type {
   PreviewSweepSubject,
   SweepReport,
   TrickplayRequest,
-} from '@ValenceServer/transcoder/TranscoderClient';
-import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
+} from "@ValenceServer/transcoder/TranscoderClient";
+import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
 
 type LiveItem = {
   path: string;
@@ -77,7 +77,7 @@ const sweepArtefactCache = async ({
       ),
     )
     .catch((error: Error) => {
-      onProblem?.('previews', reasonOfMediaServiceFailure(error));
+      onProblem?.("previews", reasonOfMediaServiceFailure(error));
 
       return nothing;
     });
@@ -91,7 +91,7 @@ const sweepArtefactCache = async ({
       })),
     )
     .catch((error: Error) => {
-      onProblem?.('trickplay', reasonOfMediaServiceFailure(error));
+      onProblem?.("trickplay", reasonOfMediaServiceFailure(error));
 
       return nothing;
     });

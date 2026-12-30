@@ -1,9 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { genresToOffer } from '@ValenceClient/home/genresToOffer';
-import { homeLibrariesOf } from '@ValenceClient/home/homeLibrariesOf';
-import { useHomePreferences } from '@ValenceClient/home/useHomePreferences';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { useQuery } from "@tanstack/react-query";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { genresToOffer } from "@ValenceClient/home/genresToOffer";
+import { homeLibrariesOf } from "@ValenceClient/home/homeLibrariesOf";
+import { useHomePreferences } from "@ValenceClient/home/useHomePreferences";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 
 /**
  * What the profile watching keeps off its home page, the libraries and genres it may keep off, and
@@ -14,7 +14,7 @@ import { libraryQueries } from '@ValenceClient/query/libraryQueries';
  *   genre to choose from by name, and the change.
  */
 const useHomePageChoices = () => {
-  const isOffered = useServerHas('home.leavesOut') === true;
+  const isOffered = useServerHas("home.leavesOut") === true;
   const { preferences, isUnreadable, readAgain, change } = useHomePreferences(isOffered);
   const libraries = useQuery({ ...libraryQueries.all(), enabled: isOffered });
   const facets = useQuery({ ...libraryQueries.facets(), enabled: isOffered });

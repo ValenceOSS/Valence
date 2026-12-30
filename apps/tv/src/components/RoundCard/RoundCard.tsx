@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Shade } from '@ValenceTv/components/Shade/Shade';
-import { ROUND_CARD_SIZE } from '@ValenceTv/components/RoundCard/ROUND_CARD_SIZE';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
-import type { RoundCardProps } from './RoundCard.types';
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Shade } from "@ValenceTv/components/Shade/Shade";
+import { ROUND_CARD_SIZE } from "@ValenceTv/components/RoundCard/ROUND_CARD_SIZE";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
+import type { RoundCardProps } from "./RoundCard.types";
 
 /**
  * A programme as a large round picture with its logo across the lower part, the way a child's front
@@ -24,9 +24,9 @@ const RoundCard = ({ media, onPress, isUrgent = false, upTo }: RoundCardProps) =
   const [hasNoLogo, setHasNoLogo] = useState(false);
   const isLettered = media.hasLogo && !hasNoLogo;
   const picture = media.hasBackdrop
-    ? artworkUrl(media.id, 'backdrop', { isOfTitle: true, size: 'medium' })
+    ? artworkUrl(media.id, "backdrop", { isOfTitle: true, size: "medium" })
     : media.hasPoster
-      ? artworkUrl(media.id, 'poster', { size: 'medium' })
+      ? artworkUrl(media.id, "poster", { size: "medium" })
       : null;
 
   return (
@@ -43,7 +43,7 @@ const RoundCard = ({ media, onPress, isUrgent = false, upTo }: RoundCardProps) =
         <Artwork path={picture} isUrgent={isUrgent} style={StyleSheet.absoluteFill} />
 
         <Shade
-          colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.6)']}
+          colors={["rgba(0,0,0,0)", "rgba(0,0,0,0.6)"]}
           start={{ x: 0.5, y: 0.4 }}
           end={{ x: 0.5, y: 1 }}
           flat="rgba(0,0,0,0.28)"
@@ -52,7 +52,7 @@ const RoundCard = ({ media, onPress, isUrgent = false, upTo }: RoundCardProps) =
 
         {isLettered ? (
           <Artwork
-            path={artworkUrl(media.id, 'logo', { size: 'medium' })}
+            path={artworkUrl(media.id, "logo", { size: "medium" })}
             fit="contain"
             isUrgent={isUrgent}
             style={styles.logo}
@@ -70,34 +70,34 @@ const RoundCard = ({ media, onPress, isUrgent = false, upTo }: RoundCardProps) =
   );
 };
 
-RoundCard.displayName = 'RoundCard';
+RoundCard.displayName = "RoundCard";
 
 const styles = StyleSheet.create({
   circle: {
     width: ROUND_CARD_SIZE,
     height: ROUND_CARD_SIZE,
     borderRadius: ROUND_CARD_SIZE / 2,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.raised,
   },
   logo: {
-    position: 'absolute',
-    left: '18%',
-    bottom: '14%',
-    width: '64%',
-    height: '28%',
-    backgroundColor: 'transparent',
+    position: "absolute",
+    left: "18%",
+    bottom: "14%",
+    width: "64%",
+    height: "28%",
+    backgroundColor: "transparent",
   },
   name: {
-    position: 'absolute',
-    left: '14%',
-    right: '14%',
-    bottom: '16%',
+    position: "absolute",
+    left: "14%",
+    right: "14%",
+    bottom: "16%",
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '700',
-    textAlign: 'center',
+    fontWeight: "700",
+    textAlign: "center",
   },
 });
 

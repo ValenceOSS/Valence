@@ -1,34 +1,34 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   ArrowDownWideNarrow as SortIcon,
   Search as SearchIcon,
   User as UserIcon,
   Users as UsersIcon,
-} from '@keyline-icons/react';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { MusicMenuButton } from '@ValenceScreens/components/MusicMenuButton/MusicMenuButton';
-import { t } from '@ValenceI18n/t';
-import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { ArtistShelf } from '@ValenceScreens/components/ArtistShelf/ArtistShelf';
-import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
-import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
-import type { ArtistOrder } from '@ValenceClient/music/fetchMusic';
-import { MusicTopBar } from '@ValenceScreens/components/MusicTopBar/MusicTopBar';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+} from "@keyline-icons/react";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { MusicMenuButton } from "@ValenceScreens/components/MusicMenuButton/MusicMenuButton";
+import { t } from "@ValenceI18n/t";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { ArtistShelf } from "@ValenceScreens/components/ArtistShelf/ArtistShelf";
+import { MUSIC_LANES } from "@ValenceScreens/music/musicLanes";
+import { useLightTheMusic } from "@ValenceScreens/music/useLightTheMusic";
+import type { ArtistOrder } from "@ValenceClient/music/fetchMusic";
+import { MusicTopBar } from "@ValenceScreens/components/MusicTopBar/MusicTopBar";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
 
 const ORDERS = [
-  { id: 'recent', label: t('common.recentlyAdded') },
-  { id: 'title', label: t('common.aZ') },
+  { id: "recent", label: t("common.recentlyAdded") },
+  { id: "title", label: t("common.aZ") },
 ] as const;
 
 const WHICH = [
-  { id: 'all', label: t('common.everyone') },
-  { id: 'followed', label: t('common.following') },
+  { id: "all", label: t("common.everyone") },
+  { id: "followed", label: t("common.following") },
 ] as const;
 
 /**
@@ -45,8 +45,8 @@ const isOrder = (id: string): id is ArtistOrder => ORDERS.some((order) => order.
  */
 const ArtistsView = () => {
   const [isFollowedOnly, setIsFollowedOnly] = useState(false);
-  const [order, setOrder] = useState<ArtistOrder>('title');
-  const [typed, setTyped] = useState('');
+  const [order, setOrder] = useState<ArtistOrder>("title");
+  const [typed, setTyped] = useState("");
   const artists = useQuery(musicQueries.artists(isFollowedOnly, order));
 
   useLightTheMusic(null);
@@ -54,7 +54,7 @@ const ArtistsView = () => {
   const which = (
     <>
       <Field
-        label={t('screens.musicPage.mergeArtistsDialog.searchArtists')}
+        label={t("screens.musicPage.mergeArtistsDialog.searchArtists")}
         hideLabel
         className="w-full sm:w-64 sm:flex-none"
       >
@@ -63,33 +63,33 @@ const ArtistsView = () => {
           size="sm"
           icon={SearchIcon}
           value={typed}
-          placeholder={t('screens.musicPage.mergeArtistsDialog.searchArtists')}
+          placeholder={t("screens.musicPage.mergeArtistsDialog.searchArtists")}
           onValueChange={setTyped}
         />
       </Field>
-      <ButtonGroup label={t('common.whichArtistsToShow')} variant="secondary">
+      <ButtonGroup label={t("common.whichArtistsToShow")} variant="secondary">
         <MusicMenuButton
-          label={t('common.whichArtistsToShow')}
+          label={t("common.whichArtistsToShow")}
           icon={UsersIcon}
-          shows={isFollowedOnly ? t('common.following') : t('common.everyone')}
+          shows={isFollowedOnly ? t("common.following") : t("common.everyone")}
           choices={[
             {
-              label: t('common.show'),
-              value: isFollowedOnly ? 'followed' : 'all',
+              label: t("common.show"),
+              value: isFollowedOnly ? "followed" : "all",
               options: WHICH,
               onChange: (id) => {
-                setIsFollowedOnly(id === 'followed');
+                setIsFollowedOnly(id === "followed");
               },
             },
           ]}
         />
         <MusicMenuButton
-          label={t('screens.musicPage.artistsView.sortArtistsBy')}
+          label={t("screens.musicPage.artistsView.sortArtistsBy")}
           icon={SortIcon}
-          shows={ORDERS.find((one) => one.id === order)?.label ?? ''}
+          shows={ORDERS.find((one) => one.id === order)?.label ?? ""}
           choices={[
             {
-              label: t('common.order'),
+              label: t("common.order"),
               value: order,
               options: ORDERS,
               onChange: (id) => {
@@ -108,7 +108,7 @@ const ArtistsView = () => {
     return (
       <div className={`py-8 ${MUSIC_LANES.page}`}>
         <Skeleton
-          label={t('screens.musicPage.artistsView.readingYourArtists')}
+          label={t("screens.musicPage.artistsView.readingYourArtists")}
           className="h-64 w-full"
         />
       </div>
@@ -120,7 +120,7 @@ const ArtistsView = () => {
       <div className="flex flex-col gap-6 pb-12">
         <MusicTopBar>{which}</MusicTopBar>
         <ErrorState
-          title={t('common.yourArtistsCouldNotBeRead')}
+          title={t("common.yourArtistsCouldNotBeRead")}
           tryingAgain={artists.isFetching}
           onTryAgain={() => {
             void artists.refetch();
@@ -133,33 +133,33 @@ const ArtistsView = () => {
   const found = artists.data;
   const wanted = typed.trim().toLocaleLowerCase();
   const shown = found.filter(
-    (artist) => wanted === '' || artist.name.toLocaleLowerCase().includes(wanted),
+    (artist) => wanted === "" || artist.name.toLocaleLowerCase().includes(wanted),
   );
 
   return (
     <div className="flex flex-col gap-6 pb-12">
-      <MusicTopBar count={t('common.count.artists', { count: shown.length })}>{which}</MusicTopBar>
+      <MusicTopBar count={t("common.count.artists", { count: shown.length })}>{which}</MusicTopBar>
       {found.length > 0 && shown.length === 0 ? (
-        <EmptyState icon={SearchIcon} title={t('common.nothingMatchesThat')} />
+        <EmptyState icon={SearchIcon} title={t("common.nothingMatchesThat")} />
       ) : found.length === 0 ? (
         <>
           <EmptyState
             icon={UserIcon}
-            title={isFollowedOnly ? t('common.notFollowingAnybodyYet') : t('common.noArtistsYet')}
+            title={isFollowedOnly ? t("common.notFollowingAnybodyYet") : t("common.noArtistsYet")}
             detail={
               isFollowedOnly
-                ? t('common.followAnArtistFromTheirPage')
-                : t('common.onceAMusicLibraryHasBeen2')
+                ? t("common.followAnArtistFromTheirPage")
+                : t("common.onceAMusicLibraryHasBeen2")
             }
           />
         </>
       ) : (
-        <ArtistShelf heading={t('common.artists')} layout="page" artists={shown} />
+        <ArtistShelf heading={t("common.artists")} layout="page" artists={shown} />
       )}
     </div>
   );
 };
 
-ArtistsView.displayName = 'ArtistsView';
+ArtistsView.displayName = "ArtistsView";
 
 export { ArtistsView };

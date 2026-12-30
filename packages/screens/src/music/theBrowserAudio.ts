@@ -1,6 +1,6 @@
-import type { AudioLike } from '@ValenceClient/music/createMusicPlayer';
-import { twoDeckAudio } from '@ValenceScreens/music/twoDeckAudio';
-import type { TwoDecks } from '@ValenceScreens/music/twoDeckAudio';
+import type { AudioLike } from "@ValenceClient/music/createMusicPlayer";
+import { twoDeckAudio } from "@ValenceScreens/music/twoDeckAudio";
+import type { TwoDecks } from "@ValenceScreens/music/twoDeckAudio";
 
 let made: TwoDecks | null = null;
 

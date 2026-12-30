@@ -1,4 +1,4 @@
-import type { CoreGroup } from '@ValenceContracts/schemas/Hardware';
+import type { CoreGroup } from "@ValenceContracts/schemas/Hardware";
 
 type CoreMapProps = {
   cores: number | null;

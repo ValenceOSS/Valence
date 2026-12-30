@@ -5,11 +5,11 @@ type FolderEntry = {
 };
 
 type DirectoryRead =
-  | { kind: 'read'; entries: FolderEntry[] }
-  | { kind: 'missing' }
-  | { kind: 'unreadable' };
+  | { kind: "read"; entries: FolderEntry[] }
+  | { kind: "missing" }
+  | { kind: "unreadable" };
 
-type DirectoryMade = 'made' | 'exists' | 'missing' | 'readOnly' | 'denied';
+type DirectoryMade = "made" | "exists" | "missing" | "readOnly" | "denied";
 
 type FolderDisk = {
   readDirectory: (path: string) => Promise<DirectoryRead>;

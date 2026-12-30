@@ -1,9 +1,9 @@
-import { useCallback } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { radioQueries } from '@ValenceClient/query/radioQueries';
-import { notePlayedStation } from '@ValenceClient/radio/fetchRadio';
-import type { RadioStation } from '@ValenceContracts/schemas/RadioStation';
+import { useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { radioQueries } from "@ValenceClient/query/radioQueries";
+import { notePlayedStation } from "@ValenceClient/radio/fetchRadio";
+import type { RadioStation } from "@ValenceContracts/schemas/RadioStation";
 
 /**
  * Plays a radio station live in place of whatever was playing, and notes it as played so it is

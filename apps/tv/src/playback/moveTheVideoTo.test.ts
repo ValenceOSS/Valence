@@ -1,7 +1,7 @@
-import { moveTheVideoTo } from '@ValenceTv/playback/moveTheVideoTo';
+import { moveTheVideoTo } from "@ValenceTv/playback/moveTheVideoTo";
 
-describe('moveTheVideoTo', () => {
-  it('tells the player where to play from', () => {
+describe("moveTheVideoTo", () => {
+  it("tells the player where to play from", () => {
     const player = { currentTime: 0 };
 
     moveTheVideoTo(player, 42);

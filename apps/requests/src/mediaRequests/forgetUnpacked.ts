@@ -1,4 +1,4 @@
-import { rm } from 'node:fs/promises';
+import { rm } from "node:fs/promises";
 
 /**
  * Takes away the folders a download's zips were unpacked into, once their books are filed.

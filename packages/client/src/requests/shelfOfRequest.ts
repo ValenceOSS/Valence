@@ -1,7 +1,7 @@
-import { isYetToComeOut } from '@ValenceClient/requests/isYetToComeOut';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import { isYetToComeOut } from "@ValenceClient/requests/isYetToComeOut";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
-const REQUEST_SHELVES = ['approve', 'progress', 'coming', 'wanted', 'here', 'refused'] as const;
+const REQUEST_SHELVES = ["approve", "progress", "coming", "wanted", "here", "refused"] as const;
 
 type RequestShelf = (typeof REQUEST_SHELVES)[number];
 
@@ -18,23 +18,23 @@ const shelfOfRequest = (
   today = new Date().toISOString().slice(0, 10),
 ): RequestShelf => {
   switch (request.state) {
-    case 'awaitingApproval':
-      return 'approve';
-    case 'refused':
-      return 'refused';
-    case 'available':
-      return 'here';
-    case 'wanted':
-    case 'failed':
-      return 'wanted';
-    case 'waiting':
-      return isYetToComeOut(request, today) ? 'coming' : 'progress';
-    case 'searching':
-    case 'chosen':
-    case 'downloading':
-    case 'filing':
-    case 'filed':
-      return 'progress';
+    case "awaitingApproval":
+      return "approve";
+    case "refused":
+      return "refused";
+    case "available":
+      return "here";
+    case "wanted":
+    case "failed":
+      return "wanted";
+    case "waiting":
+      return isYetToComeOut(request, today) ? "coming" : "progress";
+    case "searching":
+    case "chosen":
+    case "downloading":
+    case "filing":
+    case "filed":
+      return "progress";
   }
 };
 

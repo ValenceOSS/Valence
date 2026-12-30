@@ -1,8 +1,8 @@
-import { audioKbpsOf } from '@ValenceCore/functions/audioKbpsOf';
-import { planReencode } from '@ValenceCore/functions/planReencode';
-import { reencodeBitrateFor } from '@ValenceCore/functions/reencodeBitrateFor';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { ReencodeSettings } from '@ValenceContracts/schemas/Reencode';
+import { audioKbpsOf } from "@ValenceCore/functions/audioKbpsOf";
+import { planReencode } from "@ValenceCore/functions/planReencode";
+import { reencodeBitrateFor } from "@ValenceCore/functions/reencodeBitrateFor";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
 
 const BITS_IN_A_KILOBIT = 1000;
 
@@ -59,13 +59,13 @@ const estimateReencodeBytes = (item: MediaItem, settings: ReencodeSettings): num
     return (
       total +
       bytesFor(
-        track.kind === 'encode' ? track.maxBitrateKbps : audioKbpsOf(stream),
+        track.kind === "encode" ? track.maxBitrateKbps : audioKbpsOf(stream),
         durationSeconds,
       )
     );
   }, 0);
 
-  if (plan.video.kind === 'encode') {
+  if (plan.video.kind === "encode") {
     const { expectedKbps } = reencodeBitrateFor(
       item,
       settings.quality,
@@ -76,7 +76,7 @@ const estimateReencodeBytes = (item: MediaItem, settings: ReencodeSettings): num
     return bytesFor(expectedKbps, durationSeconds) + audioAfter;
   }
 
-  if (typeof sizeBytes !== 'number' || sizeBytes <= 0) {
+  if (typeof sizeBytes !== "number" || sizeBytes <= 0) {
     return null;
   }
 

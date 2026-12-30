@@ -1,9 +1,9 @@
-import { render, renderHook } from '@testing-library/react-native';
-import { Text } from 'react-native';
-import { useAnimatedRef } from 'react-native-reanimated';
-import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
-import type { AFlight } from '@ValenceMobile/carrying/makeTheCarried.types';
-import { ACarriedCopy } from './ACarriedCopy';
+import { render, renderHook } from "@testing-library/react-native";
+import { Text } from "react-native";
+import { useAnimatedRef } from "react-native-reanimated";
+import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
+import type { AFlight } from "@ValenceMobile/carrying/makeTheCarried.types";
+import { ACarriedCopy } from "./ACarriedCopy";
 
 /**
  * Draws Valence's mark.
@@ -32,8 +32,8 @@ const LIFTED: AFlight = {
   isLetGo: false,
 };
 
-describe('ACarriedCopy', () => {
-  it('waits out of sight off the screen while its place shows it', async () => {
+describe("ACarriedCopy", () => {
+  it("waits out of sight off the screen while its place shows it", async () => {
     const layer = (await renderHook(() => useAnimatedRef())).result.current;
     const drawn = await render(
       <ACarriedCopy
@@ -48,15 +48,15 @@ describe('ACarriedCopy', () => {
       />,
     );
 
-    expect(drawn.getByText('Valence').parent?.parent).toHaveStyle({
-      position: 'absolute',
+    expect(drawn.getByText("Valence").parent?.parent).toHaveStyle({
+      position: "absolute",
       left: -10000,
       opacity: 0,
     });
-    expect(drawn.queryByText('80')).toBeNull();
+    expect(drawn.queryByText("80")).toBeNull();
   });
 
-  it('shows itself exactly where its place was once it is lifted', async () => {
+  it("shows itself exactly where its place was once it is lifted", async () => {
     const layer = (await renderHook(() => useAnimatedRef())).result.current;
     const drawn = await render(
       <ACarriedCopy
@@ -71,8 +71,8 @@ describe('ACarriedCopy', () => {
       />,
     );
 
-    expect(drawn.getByText('Valence').parent?.parent).toHaveStyle({
-      position: 'absolute',
+    expect(drawn.getByText("Valence").parent?.parent).toHaveStyle({
+      position: "absolute",
       left: 20,
       top: 100,
       width: 80,
@@ -80,7 +80,7 @@ describe('ACarriedCopy', () => {
     });
   });
 
-  it('draws what the place it is going to adds over it, at the size it flies at', async () => {
+  it("draws what the place it is going to adds over it, at the size it flies at", async () => {
     const layer = (await renderHook(() => useAnimatedRef())).result.current;
     const drawn = await render(
       <ACarriedCopy
@@ -95,6 +95,6 @@ describe('ACarriedCopy', () => {
       />,
     );
 
-    expect(drawn.getByText('80')).toBeTruthy();
+    expect(drawn.getByText("80")).toBeTruthy();
   });
 });

@@ -1,30 +1,30 @@
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
 import type {
   ArrImportClient,
   ArrImportSecret,
   ArrPathMapping,
-} from '@ValenceContracts/schemas/ArrImport';
+} from "@ValenceContracts/schemas/ArrImport";
 import {
   DEFAULT_DOWNLOAD_CATEGORIES,
   DownloadCategoriesSchema,
-} from '@ValenceContracts/schemas/DownloadClient';
+} from "@ValenceContracts/schemas/DownloadClient";
 import type {
   DownloadCategories,
   DownloadClientDraft,
   DownloadClientKind,
-} from '@ValenceContracts/schemas/DownloadClient';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { DownloadClientRecord } from '@ValenceRequests/downloads/DownloadClientRecord';
-import type { ArrSetup } from '@ValenceRequests/arrImport/ArrSetup';
-import { CATEGORY_FIELDS } from '@ValenceRequests/arrImport/CATEGORY_FIELDS';
-import { CLIENT_KINDS } from '@ValenceRequests/arrImport/CLIENT_KINDS';
-import { clientAddressOf } from '@ValenceRequests/arrImport/clientAddressOf';
-import { fieldsOf } from '@ValenceRequests/arrImport/fieldsOf';
-import { isMasked } from '@ValenceRequests/arrImport/isMasked';
-import { mapArrPath } from '@ValenceRequests/arrImport/mapArrPath';
-import { sameAddress } from '@ValenceRequests/arrImport/sameAddress';
-import type { ArrProvider } from '@ValenceRequests/arrImport/schemas/ArrProviderSchema';
+} from "@ValenceContracts/schemas/DownloadClient";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { DownloadClientRecord } from "@ValenceRequests/downloads/DownloadClientRecord";
+import type { ArrSetup } from "@ValenceRequests/arrImport/ArrSetup";
+import { CATEGORY_FIELDS } from "@ValenceRequests/arrImport/CATEGORY_FIELDS";
+import { CLIENT_KINDS } from "@ValenceRequests/arrImport/CLIENT_KINDS";
+import { clientAddressOf } from "@ValenceRequests/arrImport/clientAddressOf";
+import { fieldsOf } from "@ValenceRequests/arrImport/fieldsOf";
+import { isMasked } from "@ValenceRequests/arrImport/isMasked";
+import { mapArrPath } from "@ValenceRequests/arrImport/mapArrPath";
+import { sameAddress } from "@ValenceRequests/arrImport/sameAddress";
+import type { ArrProvider } from "@ValenceRequests/arrImport/schemas/ArrProviderSchema";
 
 type PlannedClient = {
   report: ArrImportClient;
@@ -54,7 +54,7 @@ const categoriesOf = (
     const { libraryKind, field } = CATEGORY_FIELDS[setup.kind];
     const category = fieldsOf(provider.fields).text(field);
 
-    if (category !== '' && named[libraryKind] === undefined) {
+    if (category !== "" && named[libraryKind] === undefined) {
       named[libraryKind] = category;
     }
   }
@@ -117,7 +117,7 @@ const plannedClientsOf = (
       80,
     );
     const from = [...new Set(seen.map(({ setup }) => setup.source.name))];
-    const implementation = first?.provider.implementation ?? '';
+    const implementation = first?.provider.implementation ?? "";
 
     if (kind === null || url === null) {
       return {
@@ -128,13 +128,13 @@ const plannedClientsOf = (
           kind,
           url,
           from,
-          standing: 'unsupported',
+          standing: "unsupported",
           notes: [
             kind === null
-              ? toMessage('requests.arrImport.valenceCannotUseClientYet', {
+              ? toMessage("requests.arrImport.valenceCannotUseClientYet", {
                   client: implementation,
                 })
-              : toMessage('requests.arrImport.itListsNoHost'),
+              : toMessage("requests.arrImport.itListsNoHost"),
           ],
         },
         draft: null,
@@ -145,38 +145,38 @@ const plannedClientsOf = (
 
     const asked: ArrImportSecret[] = [];
 
-    const secretOf = (field: ArrImportSecret['field']): string => {
+    const secretOf = (field: ArrImportSecret["field"]): string => {
       const values = seen
         .map(({ provider }) => fieldsOf(provider.fields).text(field))
-        .filter((value) => value !== '');
+        .filter((value) => value !== "");
       const plain = values.find((value) => !isMasked(value));
 
       if (plain !== undefined || values.length === 0) {
-        return plain ?? '';
+        return plain ?? "";
       }
 
       const secretKey = `client:${key}:${field}`;
 
       asked.push({ key: secretKey, field, item: name, from });
 
-      return secrets[secretKey] ?? '';
+      return secrets[secretKey] ?? "";
     };
 
     const notes: Message[] = [];
     const { categories, isKept } = categoriesOf(seen);
-    const host = first === undefined ? '' : fieldsOf(first.provider.fields).text('host');
+    const host = first === undefined ? "" : fieldsOf(first.provider.fields).text("host");
     const remote = seen
       .flatMap(({ setup }) => setup.remotePaths)
       .find((mapping) => mapping.host.toLowerCase() === host.toLowerCase());
     const username =
       seen
-        .map(({ provider }) => fieldsOf(provider.fields).text('username'))
-        .find((value) => value !== '') ?? '';
+        .map(({ provider }) => fieldsOf(provider.fields).text("username"))
+        .find((value) => value !== "") ?? "";
     const priority = Math.min(...seen.map(({ provider }) => provider.priority));
     const kept = existing.find((record) => record.kind === kind && sameAddress(record.url, url));
 
     if (!isKept) {
-      notes.push(toMessage('requests.arrImport.someCategoriesKeepValencesOwn'));
+      notes.push(toMessage("requests.arrImport.someCategoriesKeepValencesOwn"));
     }
 
     return {
@@ -187,7 +187,7 @@ const plannedClientsOf = (
         kind,
         url,
         from,
-        standing: kept === undefined ? 'new' : 'kept',
+        standing: kept === undefined ? "new" : "kept",
         notes,
       },
       draft: {
@@ -195,11 +195,11 @@ const plannedClientsOf = (
         kind,
         url,
         username: username.slice(0, 200),
-        password: secretOf('password'),
-        apiKey: secretOf('apiKey'),
+        password: secretOf("password"),
+        apiKey: secretOf("apiKey"),
         categories,
-        remotePath: remote?.remotePath ?? '',
-        localPath: remote === undefined ? '' : mapArrPath(remote.localPath, mappings),
+        remotePath: remote?.remotePath ?? "",
+        localPath: remote === undefined ? "" : mapArrPath(remote.localPath, mappings),
         priority: Math.min(50, Math.max(1, Number.isFinite(priority) ? priority : 25)),
         isEnabled: seen.some(({ provider }) => provider.enable),
       },

@@ -1,20 +1,20 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { Play } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { nameTheNextEpisode } from '@ValenceClient/playback/nameTheNextEpisode';
-import { t } from '@ValenceI18n/t';
-import type { NextEpisodeCardProps } from './NextEpisodeCard.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { Play } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { nameTheNextEpisode } from "@ValenceClient/playback/nameTheNextEpisode";
+import { t } from "@ValenceI18n/t";
+import type { NextEpisodeCardProps } from "./NextEpisodeCard.types";
 
 const ARRIVES = { duration: 0.35, ease: [0.23, 1, 0.32, 1] } as const;
 
 const LEAVES = { duration: 0.16, ease: [0.23, 1, 0.32, 1] } as const;
 
-const OFF_TO_THE_SIDE = { opacity: 0, transform: 'translateX(24px) scale(0.97)' } as const;
+const OFF_TO_THE_SIDE = { opacity: 0, transform: "translateX(24px) scale(0.97)" } as const;
 
-const IN_PLACE = { opacity: 1, transform: 'translateX(0px) scale(1)' } as const;
+const IN_PLACE = { opacity: 1, transform: "translateX(0px) scale(1)" } as const;
 
-const COUNTS_BETWEEN_TICKS = { duration: 0.3, ease: 'linear' } as const;
+const COUNTS_BETWEEN_TICKS = { duration: 0.3, ease: "linear" } as const;
 
 /**
  * The card in the corner as an episode ends, offering the next one: its still, with a bar that fills
@@ -49,7 +49,7 @@ const NextEpisodeCard = ({
         <div className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-void">
           {episode.hasBackdrop === true ? (
             <img
-              src={artworkUrl(episode.id, 'backdrop', { size: 'medium' })}
+              src={artworkUrl(episode.id, "backdrop", { size: "medium" })}
               alt=""
               className="h-full w-full object-cover"
             />
@@ -58,10 +58,10 @@ const NextEpisodeCard = ({
 
         <div className="flex min-w-0 flex-col gap-0.5">
           <p className="flex items-baseline gap-2 text-xs font-medium text-(--player-ink-soft)">
-            {t('common.nextEpisode')}
+            {t("common.nextEpisode")}
             {isCounting && prefersReducedMotion ? (
               <span className="tabular-nums">
-                {t('common.startsInCountSeconds', { count: Math.ceil(offer.secondsLeft) })}
+                {t("common.startsInCountSeconds", { count: Math.ceil(offer.secondsLeft) })}
               </span>
             ) : null}
           </p>
@@ -89,17 +89,17 @@ const NextEpisodeCard = ({
               transition={COUNTS_BETWEEN_TICKS}
             />
           ) : null}
-          {t('common.playNextEpisode')}
+          {t("common.playNextEpisode")}
         </Button>
 
         <Button variant="glass" shape="pill" onClick={onWatchCredits}>
-          {t('common.watchCredits')}
+          {t("common.watchCredits")}
         </Button>
       </div>
     </motion.div>
   );
 };
 
-NextEpisodeCard.displayName = 'NextEpisodeCard';
+NextEpisodeCard.displayName = "NextEpisodeCard";
 
 export { NextEpisodeCard };

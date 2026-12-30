@@ -1,9 +1,9 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { waitForTheServer } from './waitForTheServer';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { waitForTheServer } from "./waitForTheServer";
 
 const answers = vi.hoisted(() => ({ isUp: vi.fn<() => Promise<boolean>>() }));
 
-vi.mock('@ValenceClient/session/isTheServerUp', () => ({ isTheServerUp: answers.isUp }));
+vi.mock("@ValenceClient/session/isTheServerUp", () => ({ isTheServerUp: answers.isUp }));
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -14,8 +14,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('waitForTheServer', () => {
-  it('says so once the server answers', async () => {
+describe("waitForTheServer", () => {
+  it("says so once the server answers", async () => {
     answers.isUp.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
     const onBack = vi.fn();
     const onGaveUp = vi.fn();
@@ -31,7 +31,7 @@ describe('waitForTheServer', () => {
     expect(onGaveUp).not.toHaveBeenCalled();
   });
 
-  it('gives up after two minutes of no answer', async () => {
+  it("gives up after two minutes of no answer", async () => {
     answers.isUp.mockResolvedValue(false);
     const onBack = vi.fn();
     const onGaveUp = vi.fn();
@@ -47,7 +47,7 @@ describe('waitForTheServer', () => {
     expect(onBack).not.toHaveBeenCalled();
   });
 
-  it('stops asking once it is told to', async () => {
+  it("stops asking once it is told to", async () => {
     answers.isUp.mockResolvedValue(true);
     const onBack = vi.fn();
 

@@ -1,6 +1,6 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { borderPaint } from './borderPaint';
-import type { AvatarBorderProps } from './AvatarBorder.types';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { borderPaint } from "./borderPaint";
+import type { AvatarBorderProps } from "./AvatarBorder.types";
 
 /**
  * A border around a round picture such as an Avatar, of the kind and colours somebody chose: a
@@ -15,9 +15,9 @@ import type { AvatarBorderProps } from './AvatarBorder.types';
  */
 const AvatarBorder = ({ kind, colour, to = colour, children, className }: AvatarBorderProps) => (
   <span
-    data-border={kind ?? 'none'}
+    data-border={kind ?? "none"}
     className={cn(
-      'v-avatar-border [corner-shape:round] relative inline-grid shrink-0 rounded-[50%] [--bw:3px] *:size-full *:min-h-0 *:min-w-0',
+      "v-avatar-border [corner-shape:round] relative inline-grid shrink-0 rounded-[50%] [--bw:3px] *:size-full *:min-h-0 *:min-w-0",
       className,
     )}
     style={borderPaint(kind, colour, to)}
@@ -26,6 +26,6 @@ const AvatarBorder = ({ kind, colour, to = colour, children, className }: Avatar
   </span>
 );
 
-AvatarBorder.displayName = 'AvatarBorder';
+AvatarBorder.displayName = "AvatarBorder";
 
 export { AvatarBorder };

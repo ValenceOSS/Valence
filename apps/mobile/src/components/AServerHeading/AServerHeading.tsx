@@ -1,8 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { AServerFace } from '@ValenceMobile/components/AServerFace/AServerFace';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AServerHeadingProps } from './AServerHeading.types';
+import { StyleSheet, Text, View } from "react-native";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { AServerFace } from "@ValenceMobile/components/AServerFace/AServerFace";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AServerHeadingProps } from "./AServerHeading.types";
 
 const FACE = 18;
 
@@ -11,11 +11,11 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.sans.medium,
     fontSize: 12,
     letterSpacing: 0.8,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
   },
   row: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 8,
     paddingHorizontal: 16,
     paddingVertical: 12,
@@ -48,6 +48,6 @@ const AServerHeading = ({ serverId, name, colour, pictureAt }: AServerHeadingPro
   );
 };
 
-AServerHeading.displayName = 'AServerHeading';
+AServerHeading.displayName = "AServerHeading";
 
 export { AServerHeading };

@@ -1,6 +1,6 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
-const STORAGE_KEY = 'valence.reader.panel';
+const STORAGE_KEY = "valence.reader.panel";
 
 /**
  * Whether a reader's side panel stays open beside the page, as somebody last left it on this device.
@@ -11,7 +11,7 @@ const STORAGE_KEY = 'valence.reader.panel';
  *
  * @returns Whether it is pinned.
  */
-const readPanelPinned = (): boolean => platformInUse().store.read(STORAGE_KEY) === 'pinned';
+const readPanelPinned = (): boolean => platformInUse().store.read(STORAGE_KEY) === "pinned";
 
 /**
  * Remembers whether a reader's side panel stays open beside the page.
@@ -19,7 +19,7 @@ const readPanelPinned = (): boolean => platformInUse().store.read(STORAGE_KEY) =
  * @param isPinned - Whether it is pinned.
  */
 const writePanelPinned = (isPinned: boolean): void => {
-  platformInUse().store.write(STORAGE_KEY, isPinned ? 'pinned' : 'loose');
+  platformInUse().store.write(STORAGE_KEY, isPinned ? "pinned" : "loose");
 };
 
 export { readPanelPinned, writePanelPinned };

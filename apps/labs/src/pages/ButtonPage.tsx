@@ -16,7 +16,7 @@ import {
   SquarePlay,
   VolumeOff,
   X,
-} from '@keyline-icons/react';
+} from "@keyline-icons/react";
 import {
   Bell,
   Bin,
@@ -34,41 +34,41 @@ import {
   Share,
   Underline,
   Pause,
-} from '@keyline-icons/react/fill';
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonContainer } from '@ValenceLabs/core/components/ButtonContainer/ButtonContainer';
-import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { ButtonSplit } from '@ValenceLabs/core/components/ButtonSplit/ButtonSplit';
-import type { ButtonVariant } from '@ValenceLabs/core/components/Button/Button.types';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { TooltipGroup } from '@ValenceLabs/core/components/TooltipGroup/TooltipGroup';
-import { PROFILE } from '@ValenceLabsSite/pages/media/PROFILE';
-import { filmOf } from '@ValenceLabsSite/pages/media/filmOf';
-import '@ValenceLabs/screens/media/media.css';
-import './media-lab.css';
-import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
+} from "@keyline-icons/react/fill";
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonContainer } from "@ValenceLabs/core/components/ButtonContainer/ButtonContainer";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { ButtonSplit } from "@ValenceLabs/core/components/ButtonSplit/ButtonSplit";
+import type { ButtonVariant } from "@ValenceLabs/core/components/Button/Button.types";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { TooltipGroup } from "@ValenceLabs/core/components/TooltipGroup/TooltipGroup";
+import { PROFILE } from "@ValenceLabsSite/pages/media/PROFILE";
+import { filmOf } from "@ValenceLabsSite/pages/media/filmOf";
+import "@ValenceLabs/screens/media/media.css";
+import "./media-lab.css";
+import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
 
 const VARIANTS: readonly ButtonVariant[] = [
-  'primary',
-  'secondary',
-  'secondary-danger',
-  'outline',
-  'dashed',
-  'ghost',
-  'link',
-  'success',
-  'warning',
-  'error',
-  'info',
+  "primary",
+  "secondary",
+  "secondary-danger",
+  "outline",
+  "dashed",
+  "ghost",
+  "link",
+  "success",
+  "warning",
+  "error",
+  "info",
 ];
-const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 
 const MoreItems = () => (
   <>
@@ -83,7 +83,7 @@ const MoreItems = () => (
     </DropdownItem>
   </>
 );
-MoreItems.displayName = 'MoreItems';
+MoreItems.displayName = "MoreItems";
 
 const ButtonPage = () => {
   const [loading, setLoading] = useState(false);
@@ -92,8 +92,8 @@ const ButtonPage = () => {
   const [playing, setPlaying] = useState(false);
   const [loved, setLoved] = useState(true);
   const [subs, setSubs] = useState(true);
-  const [edition, setEdition] = useState('4k');
-  const [marks, setMarks] = useState<readonly string[]>(['b']);
+  const [edition, setEdition] = useState("4k");
+  const [marks, setMarks] = useState<readonly string[]>(["b"]);
   const toggleMark = (m: string) =>
     setMarks((x) => (x.includes(m) ? x.filter((y) => y !== m) : [...x, m]));
   const tryLoading = () => {
@@ -106,7 +106,7 @@ const ButtonPage = () => {
         title="Variants"
         note={
           <>
-            Eleven variants. Status fills use each colour's deeper shade for their text.{' '}
+            Eleven variants. Status fills use each colour's deeper shade for their text.{" "}
             <code>plain</code> is kept out of this page until the 101 bare buttons are decided.
           </>
         }
@@ -114,7 +114,7 @@ const ButtonPage = () => {
         <Demo title="Every variant" wide>
           <Row>
             {VARIANTS.map((v) => (
-              <Button key={v} variant={v} icon={v === 'link' ? undefined : Play}>
+              <Button key={v} variant={v} icon={v === "link" ? undefined : Play}>
                 {v[0]!.toUpperCase() + v.slice(1)}
               </Button>
             ))}
@@ -214,7 +214,7 @@ const ButtonPage = () => {
           <>
             <code>swap</code> gives a button a second label that slides up into place when it's
             pointed at, focused or pressed, while the button keeps the width of the longer of the
-            two, so nothing beside it moves. It says a little more about what pressing will do:{' '}
+            two, so nothing beside it moves. It says a little more about what pressing will do:{" "}
             <em>Download</em> becomes <em>Get 4K, 62 GB</em>. The first label is still the button's
             name to a screen reader. <code>hold</code> makes a button you press and hold to confirm,
             for something hard to undo. A fill wipes across it at a steady pace over 1.2 seconds.
@@ -240,22 +240,22 @@ const ButtonPage = () => {
               variant="secondary"
               size="lg"
               shape="pill"
-              hold={{ onConfirm: () => setCleared((n) => n + 1), done: 'Cleared' }}
+              hold={{ onConfirm: () => setCleared((n) => n + 1), done: "Cleared" }}
             >
               Hold to clear history
             </Button>
             <Button
               variant="outline"
               icon={BinLine}
-              hold={{ onConfirm: () => setCleared((n) => n + 1), duration: 2000, done: 'Deleted' }}
+              hold={{ onConfirm: () => setCleared((n) => n + 1), duration: 2000, done: "Deleted" }}
             >
               Delete library
             </Button>
           </Row>
           <p className="lab-note">
             {cleared === 0
-              ? 'Nothing confirmed yet.'
-              : `Confirmed ${cleared} ${cleared === 1 ? 'time' : 'times'}.`}
+              ? "Nothing confirmed yet."
+              : `Confirmed ${cleared} ${cleared === 1 ? "time" : "times"}.`}
           </p>
         </Demo>
       </Section>
@@ -263,10 +263,10 @@ const ButtonPage = () => {
         title="Groups, split buttons and menus"
         note={
           <>
-            A split button is written as children:{' '}
+            A split button is written as children:{" "}
             <code>
               {
-                '<Button><ButtonContainer>Play<ButtonSplit>…</ButtonSplit></ButtonContainer></Button>'
+                "<Button><ButtonContainer>Play<ButtonSplit>…</ButtonSplit></ButtonContainer></Button>"
               }
             </code>
             . A Button holding <code>ButtonMenu</code> becomes a Dropdown trigger.
@@ -280,22 +280,22 @@ const ButtonPage = () => {
                 size="sm"
                 icon={Bold}
                 label="Bold"
-                pressed={marks.includes('b')}
-                onClick={() => toggleMark('b')}
+                pressed={marks.includes("b")}
+                onClick={() => toggleMark("b")}
               />
               <Button
                 size="sm"
                 icon={Italic}
                 label="Italic"
-                pressed={marks.includes('i')}
-                onClick={() => toggleMark('i')}
+                pressed={marks.includes("i")}
+                onClick={() => toggleMark("i")}
               />
               <Button
                 size="sm"
                 icon={Underline}
                 label="Underline"
-                pressed={marks.includes('u')}
-                onClick={() => toggleMark('u')}
+                pressed={marks.includes("u")}
+                onClick={() => toggleMark("u")}
               />
             </ButtonGroup>
             <ButtonGroup label="History" variant="ghost">
@@ -362,7 +362,7 @@ const ButtonPage = () => {
         <Demo title="Glass, over artwork" wide>
           <div
             className="mx-art"
-            style={{ backgroundImage: `url(${filmOf('dune-part-two').backdrop})` }}
+            style={{ backgroundImage: `url(${filmOf("dune-part-two").backdrop})` }}
           >
             <div className="mx-art-top">
               <Button
@@ -425,10 +425,10 @@ const ButtonPage = () => {
             <Button size="lg" shape="pill" avatar={PROFILE}>
               {PROFILE.name}
             </Button>
-            <Button shape="pill" avatar={{ name: 'Priya Natarajan' }}>
+            <Button shape="pill" avatar={{ name: "Priya Natarajan" }}>
               Priya
             </Button>
-            <Button size="sm" shape="pill" variant="ghost" avatar={{ name: 'Theo Lindqvist' }}>
+            <Button size="sm" shape="pill" variant="ghost" avatar={{ name: "Theo Lindqvist" }}>
               Theo
             </Button>
           </Row>
@@ -483,6 +483,6 @@ const ButtonPage = () => {
     </>
   );
 };
-ButtonPage.displayName = 'ButtonPage';
+ButtonPage.displayName = "ButtonPage";
 
 export { ButtonPage };

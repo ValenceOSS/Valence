@@ -1,5 +1,5 @@
-import { hashOfRelease } from '@ValenceCore/releases/hashOfRelease';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
+import { hashOfRelease } from "@ValenceCore/releases/hashOfRelease";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
 
 /**
  * Releases with each one kept once where more than one indexer found it: the same torrent by its
@@ -15,7 +15,7 @@ const withoutRepeats = (releases: readonly Release[]): Release[] => {
   return releases.filter((release) => {
     const key =
       hashOfRelease(release) ??
-      `${release.protocol}:${release.title.toLowerCase()}:${release.sizeBytes?.toString() ?? '?'}`;
+      `${release.protocol}:${release.title.toLowerCase()}:${release.sizeBytes?.toString() ?? "?"}`;
 
     if (seen.has(key)) {
       return false;

@@ -1,19 +1,19 @@
-import { randomUUID } from 'node:crypto';
-import { and, asc, desc, eq, gt, gte, inArray, lt, lte, notInArray, or } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { containsInsensitively } from '@ValenceDatabase/containsInsensitively';
-import { isNotDistinctFrom } from '@ValenceDatabase/isNotDistinctFrom';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
-import { AuditActionSchema } from '@ValenceContracts/schemas/Audit';
-import type { AuditQuery } from '@ValenceContracts/schemas/Audit';
-import { auditEntry } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { readAuditCursor, writeAuditCursor } from './auditCursor';
-import { auditExpiry } from './auditExpiry';
-import { mergeAuditDetail } from './mergeAuditDetail';
-import { SIGN_IN_AUDIT_ACTIONS } from './SIGN_IN_AUDIT_ACTIONS';
-import type { AuditService } from './AuditService';
+import { randomUUID } from "node:crypto";
+import { and, asc, desc, eq, gt, gte, inArray, lt, lte, notInArray, or } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { containsInsensitively } from "@ValenceDatabase/containsInsensitively";
+import { isNotDistinctFrom } from "@ValenceDatabase/isNotDistinctFrom";
+import { likeLiterally } from "@ValenceDatabase/likeLiterally";
+import { AuditActionSchema } from "@ValenceContracts/schemas/Audit";
+import type { AuditQuery } from "@ValenceContracts/schemas/Audit";
+import { auditEntry } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { readAuditCursor, writeAuditCursor } from "./auditCursor";
+import { auditExpiry } from "./auditExpiry";
+import { mergeAuditDetail } from "./mergeAuditDetail";
+import { SIGN_IN_AUDIT_ACTIONS } from "./SIGN_IN_AUDIT_ACTIONS";
+import type { AuditService } from "./AuditService";
 
 /**
  * The conditions a page of the log is narrowed by: what kind of change, whose, when, and words
@@ -23,7 +23,7 @@ import type { AuditService } from './AuditService';
  * @returns The condition every entry shown satisfies.
  */
 const narrowedBy = (query: AuditQuery): SQL | undefined => {
-  const pattern = `%${likeLiterally(query.search ?? '')}%`;
+  const pattern = `%${likeLiterally(query.search ?? "")}%`;
 
   return and(
     query.action === undefined ? undefined : eq(auditEntry.action, query.action),
@@ -33,7 +33,7 @@ const narrowedBy = (query: AuditQuery): SQL | undefined => {
     query.actorId === undefined ? undefined : eq(auditEntry.actorId, query.actorId),
     query.sinceMs === undefined ? undefined : gte(auditEntry.at, new Date(query.sinceMs)),
     query.untilMs === undefined ? undefined : lte(auditEntry.at, new Date(query.untilMs)),
-    query.search === undefined || query.search === ''
+    query.search === undefined || query.search === ""
       ? undefined
       : or(
           containsInsensitively(auditEntry.actorName, pattern),
@@ -99,7 +99,7 @@ const createDatabaseAuditService = (
   },
   list: async (query) => {
     const after = query.cursor === undefined ? null : readAuditCursor(query.cursor);
-    const isOldestFirst = query.order === 'oldest';
+    const isOldestFirst = query.order === "oldest";
     const beyond = isOldestFirst ? gt : lt;
     const ordered = isOldestFirst ? asc : desc;
     const rows = await db

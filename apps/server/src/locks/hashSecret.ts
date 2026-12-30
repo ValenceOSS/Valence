@@ -1,5 +1,5 @@
-import { randomBytes } from 'node:crypto';
-import { scryptOf } from './scryptOf';
+import { randomBytes } from "node:crypto";
+import { scryptOf } from "./scryptOf";
 
 /**
  * Keeps a password or PIN as something that can be checked against and never read back: a salted
@@ -12,7 +12,7 @@ const hashSecret = async (secret: string): Promise<string> => {
   const salt = randomBytes(16);
   const hash = await scryptOf(secret, salt, 32);
 
-  return `scrypt$${salt.toString('base64url')}$${hash.toString('base64url')}`;
+  return `scrypt$${salt.toString("base64url")}$${hash.toString("base64url")}`;
 };
 
 export { hashSecret };

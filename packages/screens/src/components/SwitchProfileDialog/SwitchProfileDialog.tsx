@@ -1,26 +1,26 @@
-import { useEffect, useRef, useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { PinField } from '@ValenceLabs/core/components/PinField/PinField';
-import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
-import { checkThePassword } from '@ValenceClient/profiles/checkThePassword';
-import { letGoOfTheProfile } from '@ValenceClient/profiles/letGoOfTheProfile';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
-import { useChoosingAPin } from '@ValenceClient/profiles/useChoosingAPin';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { SwitchProfileDialogProps } from './SwitchProfileDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { PinField } from "@ValenceLabs/core/components/PinField/PinField";
+import { chooseProfile } from "@ValenceClient/profiles/chooseProfile";
+import { checkThePassword } from "@ValenceClient/profiles/checkThePassword";
+import { letGoOfTheProfile } from "@ValenceClient/profiles/letGoOfTheProfile";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
+import { useChoosingAPin } from "@ValenceClient/profiles/useChoosingAPin";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { SwitchProfileDialogProps } from "./SwitchProfileDialog.types";
+import { t } from "@ValenceI18n/t";
 
-type Asking = { kind: 'pin' } | { kind: 'newPin' | 'password'; why: string | null };
+type Asking = { kind: "pin" } | { kind: "newPin" | "password"; why: string | null };
 
 /**
  * What a profile is first asked for: the account's password and a new PIN where parental controls
@@ -30,7 +30,7 @@ type Asking = { kind: 'pin' } | { kind: 'newPin' | 'password'; why: string | nul
  * @returns What to ask for.
  */
 const firstAskOf = (profile: ViewerProfile | null): Asking =>
-  profile?.needsAPin === true ? { kind: 'password', why: null } : { kind: 'pin' };
+  profile?.needsAPin === true ? { kind: "password", why: null } : { kind: "pin" };
 
 /**
  * Asks for what a profile needs over whatever is showing and switches to it once that is right, so
@@ -44,9 +44,9 @@ const firstAskOf = (profile: ViewerProfile | null): Asking =>
 const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => {
   const cache = useQueryClient();
   const [asking, setAsking] = useState<Asking>(() => firstAskOf(profile));
-  const [pin, setPin] = useState('');
+  const [pin, setPin] = useState("");
   const choosing = useChoosingAPin();
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [hasThePassword, setHasThePassword] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [isAsking, setIsAsking] = useState(false);
@@ -58,10 +58,10 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
     passwordTurn.current += 1;
     setIsAsking(false);
     setAsking(firstAskOf(profile));
-    setPin('');
+    setPin("");
     startAfresh();
     setWrongs(0);
-    setPassword('');
+    setPassword("");
     setHasThePassword(false);
     setProblem(null);
   }, [profile, startAfresh]);
@@ -70,18 +70,18 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
     return null;
   }
 
-  const isNew = asking.kind !== 'pin';
-  const asksThePassword = asking.kind === 'password' && !hasThePassword;
-  const title = t('screens.appShell.switchToName', { name: profile.name });
+  const isNew = asking.kind !== "pin";
+  const asksThePassword = asking.kind === "password" && !hasThePassword;
+  const title = t("screens.appShell.switchToName", { name: profile.name });
   const detail =
-    asking.kind === 'pin' || (asking.kind === 'password' && hasThePassword)
+    asking.kind === "pin" || (asking.kind === "password" && hasThePassword)
       ? undefined
       : (asking.why ??
-        (asking.kind === 'password'
-          ? t('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name })
+        (asking.kind === "password"
+          ? t("screens.whoIsWatching.enterThePasswordToChoose", { name: profile.name })
           : undefined));
   const shown =
-    problem ?? (choosing.isMismatched ? t('screens.whoIsWatching.thosePinsDoNotMatch') : null);
+    problem ?? (choosing.isMismatched ? t("screens.whoIsWatching.thosePinsDoNotMatch") : null);
 
   /**
    * Checks the PIN or password first, letting go of what the current profile was doing only once
@@ -94,36 +94,36 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
     setProblem(null);
 
     const proof =
-      asking.kind === 'pin'
+      asking.kind === "pin"
         ? { pin: typed }
-        : asking.kind === 'password'
+        : asking.kind === "password"
           ? { password, newPin: typed }
           : { newPin: typed };
     const checked = await chooseProfile(profile.id, proof, true);
 
-    if (checked.kind === 'chosen') {
+    if (checked.kind === "chosen") {
       await letGoOfTheProfile();
     }
 
-    const choice = checked.kind === 'chosen' ? await chooseProfile(profile.id, proof) : checked;
+    const choice = checked.kind === "chosen" ? await chooseProfile(profile.id, proof) : checked;
 
     setIsAsking(false);
 
-    if (choice.kind !== 'chosen') {
-      setPin('');
+    if (choice.kind !== "chosen") {
+      setPin("");
       reset();
     }
 
     switch (choice.kind) {
-      case 'chosen':
+      case "chosen":
         await cache.invalidateQueries({ queryKey: profileQueries.key });
         onClose();
         break;
-      case 'needsNewPin':
-      case 'needsPassword':
-        if (asking.kind === 'pin') {
+      case "needsNewPin":
+      case "needsPassword":
+        if (asking.kind === "pin") {
           setAsking({
-            kind: choice.kind === 'needsNewPin' ? 'newPin' : 'password',
+            kind: choice.kind === "needsNewPin" ? "newPin" : "password",
             why: choice.reason,
           });
         } else {
@@ -132,17 +132,17 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
           setHasThePassword(false);
         }
         break;
-      case 'needsPin':
-        setProblem(choice.reason ?? t('error.profiles.thatPinIsWrong'));
+      case "needsPin":
+        setProblem(choice.reason ?? t("error.profiles.thatPinIsWrong"));
         setWrongs((made) => made + 1);
         break;
-      case 'waiting':
-      case 'refused':
+      case "waiting":
+      case "refused":
         setProblem(choice.reason);
         setWrongs((made) => made + 1);
 
-        if (asking.kind === 'password') {
-          setPassword('');
+        if (asking.kind === "password") {
+          setPassword("");
           setHasThePassword(false);
         }
         break;
@@ -195,13 +195,13 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
           onSubmit={(event) => {
             event.preventDefault();
 
-            if (password !== '' && !isAsking) {
+            if (password !== "" && !isAsking) {
               void takeThePassword();
             }
           }}
         >
           <DialogContent>
-            <Field label={t('common.password')} {...(problem === null ? {} : { error: problem })}>
+            <Field label={t("common.password")} {...(problem === null ? {} : { error: problem })}>
               <Input
                 type="password"
                 value={password}
@@ -216,11 +216,11 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
           </DialogContent>
 
           <DialogFooter
-            dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+            dismiss={{ label: t("common.cancel"), onChoose: onClose }}
             confirm={{
-              label: t('common.continue'),
+              label: t("common.continue"),
               submit: true,
-              disabled: password === '',
+              disabled: password === "",
               loading: isAsking,
             }}
           />
@@ -231,10 +231,10 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
             <PinField
               label={
                 !isNew
-                  ? t('screens.whoIsWatching.pin')
+                  ? t("screens.whoIsWatching.pin")
                   : choosing.isAgain
-                    ? t('screens.whoIsWatching.typeThePinAgain')
-                    : t('screens.whoIsWatching.newPin')
+                    ? t("screens.whoIsWatching.typeThePinAgain")
+                    : t("screens.whoIsWatching.newPin")
               }
               length={PIN_DIGITS}
               choosing={isNew}
@@ -259,17 +259,17 @@ const SwitchProfileDialog = ({ profile, onClose }: SwitchProfileDialogProps) => 
               wrongs={wrongs + choosing.misses}
               disabled={isAsking}
               autoFocus
-              deleteLabel={t('common.delete')}
+              deleteLabel={t("common.delete")}
             />
           </DialogContent>
 
-          <DialogFooter dismiss={{ label: t('common.cancel'), onChoose: onClose }} />
+          <DialogFooter dismiss={{ label: t("common.cancel"), onChoose: onClose }} />
         </>
       )}
     </Dialog>
   );
 };
 
-SwitchProfileDialog.displayName = 'SwitchProfileDialog';
+SwitchProfileDialog.displayName = "SwitchProfileDialog";
 
 export { SwitchProfileDialog };

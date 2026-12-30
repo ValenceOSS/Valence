@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { READING_THEME_IDS } from '@ValenceCore/tokens/READING_THEME_IDS';
+import type { ReactNode } from "react";
+import type { READING_THEME_IDS } from "@ValenceCore/tokens/READING_THEME_IDS";
 
 type ReadingLookProps = {
   theme: (typeof READING_THEME_IDS)[number];

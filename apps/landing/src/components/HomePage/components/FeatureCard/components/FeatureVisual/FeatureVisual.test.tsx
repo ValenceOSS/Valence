@@ -1,34 +1,34 @@
-import { render, waitFor } from '@testing-library/react';
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FeatureVisual } from './FeatureVisual';
-import type { FeatureVisualKind } from './FeatureVisual.types';
+import { render, waitFor } from "@testing-library/react";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { FeatureVisual } from "./FeatureVisual";
+import type { FeatureVisualKind } from "./FeatureVisual.types";
 
 const KINDS: FeatureVisualKind[] = [
-  'devices',
-  'hdr',
-  'reader',
-  'party',
-  'offline',
-  'notifications',
-  'jobs',
-  'webhooks',
-  'setup',
-  'contract',
-  'apiKeys',
-  'plugins',
-  'terminal',
-  'household',
-  'auth',
+  "devices",
+  "hdr",
+  "reader",
+  "party",
+  "offline",
+  "notifications",
+  "jobs",
+  "webhooks",
+  "setup",
+  "contract",
+  "apiKeys",
+  "plugins",
+  "terminal",
+  "household",
+  "auth",
 ];
 
 class SeenAtOnce implements IntersectionObserver {
   readonly root = null;
 
-  readonly rootMargin = '0px';
+  readonly rootMargin = "0px";
 
   readonly thresholds = [0];
 
-  readonly scrollMargin = '0px';
+  readonly scrollMargin = "0px";
 
   constructor(protected readonly told: IntersectionObserverCallback) {}
 
@@ -82,43 +82,43 @@ class NeverSeen extends SeenAtOnce {
 }
 
 beforeAll(async () => {
-  await import('@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/DevicesVignette/DevicesVignette');
+  await import("@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/DevicesVignette/DevicesVignette");
 }, 180_000);
 
 beforeEach(() => {
-  vi.stubGlobal('IntersectionObserver', SeenAtOnce);
+  vi.stubGlobal("IntersectionObserver", SeenAtOnce);
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('FeatureVisual', () => {
+describe("FeatureVisual", () => {
   it.each(KINDS)(
-    'draws the %s picture, hidden from assistive technology and out of reach unless it is for playing with',
+    "draws the %s picture, hidden from assistive technology and out of reach unless it is for playing with",
     async (kind) => {
       const { container } = render(<FeatureVisual kind={kind} />);
       const picture = container.firstElementChild;
 
-      expect(picture).toHaveAttribute('aria-hidden', 'true');
+      expect(picture).toHaveAttribute("aria-hidden", "true");
 
       await waitFor(
         () => {
-          expect(picture?.textContent).not.toBe('');
+          expect(picture?.textContent).not.toBe("");
         },
         { timeout: 10_000 },
       );
 
-      if (kind === 'reader') {
-        expect(picture).not.toHaveAttribute('inert');
+      if (kind === "reader") {
+        expect(picture).not.toHaveAttribute("inert");
       } else {
-        expect(picture).toHaveAttribute('inert');
+        expect(picture).toHaveAttribute("inert");
       }
     },
   );
 
-  it('fetches and draws nothing until the card nears the screen', async () => {
-    vi.stubGlobal('IntersectionObserver', NeverSeen);
+  it("fetches and draws nothing until the card nears the screen", async () => {
+    vi.stubGlobal("IntersectionObserver", NeverSeen);
 
     const { container } = render(<FeatureVisual kind="devices" />);
 
@@ -126,10 +126,10 @@ describe('FeatureVisual', () => {
       setTimeout(resolve, 50);
     });
 
-    expect(container.firstElementChild?.textContent).toBe('');
+    expect(container.firstElementChild?.textContent).toBe("");
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(FeatureVisual.displayName).toBe('FeatureVisual');
+  it("sets a display name so devtools can identify it", () => {
+    expect(FeatureVisual.displayName).toBe("FeatureVisual");
   });
 });

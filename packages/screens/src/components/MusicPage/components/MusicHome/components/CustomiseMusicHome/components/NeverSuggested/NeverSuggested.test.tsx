@@ -1,18 +1,18 @@
-import { screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { NeverSuggested } from './NeverSuggested';
+import { screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
+import { NeverSuggested } from "./NeverSuggested";
 
 const CHOSEN = {
   country: null,
-  homeCountry: 'GB',
+  homeCountry: "GB",
   order: [],
   hidden: [],
   hero: null,
   heroLeavesOutRequests: true,
-  blockedArtists: ['Nickelback'],
-  blockedGenres: ['Country'],
+  blockedArtists: ["Nickelback"],
+  blockedGenres: ["Country"],
 };
 
 const sent: string[] = [];
@@ -24,9 +24,9 @@ afterEach(() => {
 
 const serve = () => {
   vi.stubGlobal(
-    'fetch',
+    "fetch",
     vi.fn((_path: string, init?: RequestInit) => {
-      if (init?.method === 'PATCH' && typeof init.body === 'string') {
+      if (init?.method === "PATCH" && typeof init.body === "string") {
         sent.push(init.body);
       }
 
@@ -35,31 +35,31 @@ const serve = () => {
   );
 };
 
-describe('NeverSuggested', () => {
-  it('lists the artists and genres never suggested, and lets one be suggested again', async () => {
+describe("NeverSuggested", () => {
+  it("lists the artists and genres never suggested, and lets one be suggested again", async () => {
     serve();
     renderInAnAddress(<NeverSuggested />);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Suggest Nickelback again' }));
+    await userEvent.click(await screen.findByRole("button", { name: "Suggest Nickelback again" }));
 
-    expect(screen.getByText('Country')).toBeInTheDocument();
+    expect(screen.getByText("Country")).toBeInTheDocument();
     await waitFor(() => {
       expect(sent).toEqual([JSON.stringify({ blockedArtists: [] })]);
     });
   });
 
-  it('never suggests a genre typed in', async () => {
+  it("never suggests a genre typed in", async () => {
     serve();
     renderInAnAddress(<NeverSuggested />);
 
-    await screen.findByText('Nickelback');
+    await screen.findByText("Nickelback");
     await userEvent.type(
-      screen.getByRole('textbox', { name: 'Never suggest a genre' }),
-      'Polka{Enter}',
+      screen.getByRole("textbox", { name: "Never suggest a genre" }),
+      "Polka{Enter}",
     );
 
     await waitFor(() => {
-      expect(sent).toEqual([JSON.stringify({ blockedGenres: ['Country', 'Polka'] })]);
+      expect(sent).toEqual([JSON.stringify({ blockedGenres: ["Country", "Polka"] })]);
     });
   });
 });

@@ -1,22 +1,22 @@
-import type { ReactNode } from 'react';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { PartyPlayback } from '@ValenceClient/party/PartyPlayback';
-import type { StillWatchingAsk } from '@ValenceScreens/components/VideoPlayer/components/PausedScreen/PausedScreen.types';
+import type { ReactNode } from "react";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { PartyPlayback } from "@ValenceClient/party/PartyPlayback";
+import type { StillWatchingAsk } from "@ValenceScreens/components/VideoPlayer/components/PausedScreen/PausedScreen.types";
 
 type VideoPlayerProps = {
-  media: Pick<MediaSummary, 'id' | 'title' | 'durationSeconds'> &
+  media: Pick<MediaSummary, "id" | "title" | "durationSeconds"> &
     Partial<
       Pick<
         MediaSummary,
-        | 'seriesTitle'
-        | 'seasonNumber'
-        | 'episodeNumber'
-        | 'hasPoster'
-        | 'hasLogo'
-        | 'year'
-        | 'releaseDate'
-        | 'extraKind'
-        | 'libraryId'
+        | "seriesTitle"
+        | "seasonNumber"
+        | "episodeNumber"
+        | "hasPoster"
+        | "hasLogo"
+        | "year"
+        | "releaseDate"
+        | "extraKind"
+        | "libraryId"
       >
     >;
   isImmersive?: boolean;
@@ -45,6 +45,6 @@ type VideoPlayerProps = {
   };
 };
 
-type PlayerState = 'starting' | 'playing' | 'reconnecting' | 'failed';
+type PlayerState = "starting" | "playing" | "reconnecting" | "failed";
 
 export type { PlayerState, VideoPlayerProps };

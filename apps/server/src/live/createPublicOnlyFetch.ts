@@ -1,6 +1,6 @@
-import { FINAL_ADDRESS } from './FINAL_ADDRESS';
-import { isPublicWebAddress } from './isPublicWebAddress';
-import type { Resolve } from './isPublicWebAddress';
+import { FINAL_ADDRESS } from "./FINAL_ADDRESS";
+import { isPublicWebAddress } from "./isPublicWebAddress";
+import type { Resolve } from "./isPublicWebAddress";
 
 const MOST_HOPS = 5;
 
@@ -23,11 +23,11 @@ const createPublicOnlyFetch =
 
     for (let hop = 0; hop <= MOST_HOPS; hop += 1) {
       if (!(await isPublicWebAddress(address, resolve))) {
-        throw new TypeError('that address is not on the public internet');
+        throw new TypeError("that address is not on the public internet");
       }
 
-      const response = await inner(address, { ...init, redirect: 'manual' });
-      const location = response.headers.get('location');
+      const response = await inner(address, { ...init, redirect: "manual" });
+      const location = response.headers.get("location");
 
       if (REDIRECTS.has(response.status) && location !== null) {
         void response.body?.cancel();
@@ -41,13 +41,13 @@ const createPublicOnlyFetch =
       if (final !== null && !(await isPublicWebAddress(final, resolve))) {
         void response.body?.cancel();
 
-        throw new TypeError('that address is not on the public internet');
+        throw new TypeError("that address is not on the public internet");
       }
 
       return response;
     }
 
-    throw new TypeError('too many redirects');
+    throw new TypeError("too many redirects");
   };
 
 export { createPublicOnlyFetch };

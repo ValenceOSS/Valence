@@ -1,4 +1,4 @@
-import type { AddedAccount } from '@ValenceClient/admin/fetchAccounts';
+import type { AddedAccount } from "@ValenceClient/admin/fetchAccounts";
 
 type AddAccountDialogProps = {
   isOpen: boolean;

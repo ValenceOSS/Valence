@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useThePhonesAudiobookPlayer } from '@ValenceMobile/hooks/useThePhonesAudiobookPlayer';
+import { useState } from "react";
+import { useThePhonesAudiobookPlayer } from "@ValenceMobile/hooks/useThePhonesAudiobookPlayer";
 import {
   BookOpen,
   Gauge,
@@ -7,42 +7,42 @@ import {
   Moon,
   SkipBack,
   SkipForward,
-} from '@keyline-icons/react-native';
-import { Pause as PauseFilled, Play as PlayFilled } from '@keyline-icons/react-native/fill';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { goToChapterBeside } from '@ValenceClient/books/goToChapterBeside';
-import { LISTENING_CHOICES } from '@ValenceClient/books/LISTENING_CHOICES';
-import { useChapterPlaying } from '@ValenceClient/books/useChapterPlaying';
-import { ALitCircle } from '@ValenceMobile/components/ALitCircle/ALitCircle';
-import { AirPlayButton } from '@ValenceMobile/components/AirPlayButton/AirPlayButton';
-import { AMoodBackground } from '@ValenceMobile/components/AMoodBackground/AMoodBackground';
-import { AVolumeSlider } from '@ValenceMobile/components/AVolumeSlider/AVolumeSlider';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { PLAYERS_APART } from '@ValenceMobile/audio/PLAYERS_APART';
-import { playerColumns } from '@ValenceMobile/audio/playerColumns';
-import { ARoundAction } from '@ValenceMobile/components/ARoundAction/ARoundAction';
-import { ASkipBy } from '@ValenceMobile/components/TheListeningPlayer/components/ASkipBy/ASkipBy';
-import { TheChapterList } from '@ValenceMobile/components/TheListeningPlayer/components/TheChapterList/TheChapterList';
-import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
-import { TheChoices } from '@ValenceMobile/components/TheListeningPlayer/components/TheChoices/TheChoices';
-import { ThePlaceInTheChapter } from '@ValenceMobile/components/TheListeningPlayer/components/ThePlaceInTheChapter/ThePlaceInTheChapter';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheBook } from '@ValenceMobile/hooks/useTheBook';
-import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { BESIDE_THE_ARROW } from '@ValenceMobile/audio/BESIDE_THE_ARROW';
-import { useWhereTheClockIs } from '@ValenceMobile/hooks/useWhereTheClockIs';
-import { CLOCK_ROW_HIGH } from '@ValenceMobile/platform/CLOCK_ROW_HIGH';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { drawsNatively } from '@ValenceMobile/platform/drawsNatively';
-import type { ListeningPanel } from '@ValenceClient/books/listeningChoices';
-import type { TheListeningPlayerProps } from './TheListeningPlayer.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react-native";
+import { Pause as PauseFilled, Play as PlayFilled } from "@keyline-icons/react-native/fill";
+import { StyleSheet, useWindowDimensions, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { goToChapterBeside } from "@ValenceClient/books/goToChapterBeside";
+import { LISTENING_CHOICES } from "@ValenceClient/books/LISTENING_CHOICES";
+import { useChapterPlaying } from "@ValenceClient/books/useChapterPlaying";
+import { ALitCircle } from "@ValenceMobile/components/ALitCircle/ALitCircle";
+import { AirPlayButton } from "@ValenceMobile/components/AirPlayButton/AirPlayButton";
+import { AMoodBackground } from "@ValenceMobile/components/AMoodBackground/AMoodBackground";
+import { AVolumeSlider } from "@ValenceMobile/components/AVolumeSlider/AVolumeSlider";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { PLAYERS_APART } from "@ValenceMobile/audio/PLAYERS_APART";
+import { playerColumns } from "@ValenceMobile/audio/playerColumns";
+import { ARoundAction } from "@ValenceMobile/components/ARoundAction/ARoundAction";
+import { ASkipBy } from "@ValenceMobile/components/TheListeningPlayer/components/ASkipBy/ASkipBy";
+import { TheChapterList } from "@ValenceMobile/components/TheListeningPlayer/components/TheChapterList/TheChapterList";
+import { useAudiobookCoverShape } from "@ValenceClient/books/useAudiobookCoverShape";
+import { TheChoices } from "@ValenceMobile/components/TheListeningPlayer/components/TheChoices/TheChoices";
+import { ThePlaceInTheChapter } from "@ValenceMobile/components/TheListeningPlayer/components/ThePlaceInTheChapter/ThePlaceInTheChapter";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheBook } from "@ValenceMobile/hooks/useTheBook";
+import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { BESIDE_THE_ARROW } from "@ValenceMobile/audio/BESIDE_THE_ARROW";
+import { useWhereTheClockIs } from "@ValenceMobile/hooks/useWhereTheClockIs";
+import { CLOCK_ROW_HIGH } from "@ValenceMobile/platform/CLOCK_ROW_HIGH";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
+import type { ListeningPanel } from "@ValenceClient/books/listeningChoices";
+import type { TheListeningPlayerProps } from "./TheListeningPlayer.types";
+import { t } from "@ValenceI18n/t";
 
 const TITLE_ROOM = 90;
 
@@ -53,17 +53,17 @@ const BESIDE_SHARE = 0.42;
 const BESIDE_IS_LARGER_BY = 1.25;
 
 const styles = StyleSheet.create({
-  art: { alignItems: 'center', borderRadius: 16, justifyContent: 'center', overflow: 'hidden' },
+  art: { alignItems: "center", borderRadius: 16, justifyContent: "center", overflow: "hidden" },
   beside: { flex: 1 },
   besideWithWays: { gap: 20 },
   column: { gap: 20 },
-  controls: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
-  extras: { alignItems: 'flex-start', flexDirection: 'row', justifyContent: 'space-around' },
-  fills: { height: '100%', width: '100%' },
+  controls: { alignItems: "center", flexDirection: "row", justifyContent: "space-between" },
+  extras: { alignItems: "flex-start", flexDirection: "row", justifyContent: "space-around" },
+  fills: { height: "100%", width: "100%" },
   floating: {
-    alignSelf: 'center',
+    alignSelf: "center",
     borderRadius: 16,
-    shadowColor: '#000000',
+    shadowColor: "#000000",
     shadowOffset: { height: 16, width: 0 },
     shadowOpacity: 0.4,
     shadowRadius: 28,
@@ -71,12 +71,12 @@ const styles = StyleSheet.create({
   foot: { gap: 14 },
   reach: { padding: 10 },
   said: { gap: 2 },
-  sideBySide: { flexDirection: 'row', gap: PLAYERS_APART },
+  sideBySide: { flexDirection: "row", gap: PLAYERS_APART },
   split: { flex: 1 },
-  besideTheTitle: { alignItems: 'center', flexDirection: 'row' },
+  besideTheTitle: { alignItems: "center", flexDirection: "row" },
   saidBeside: { flex: 1 },
-  top: { flex: 1, gap: 20, justifyContent: 'center' },
-  upright: { alignSelf: 'center', flex: 1 },
+  top: { flex: 1, gap: 20, justifyContent: "center" },
+  upright: { alignSelf: "center", flex: 1 },
 });
 
 /**
@@ -106,10 +106,10 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
   const clockTakes = useWhereTheClockIs();
   const [panel, setPanel] = useState<ListeningPanel | null>(null);
   const { book } = state;
-  const isTall = useAudiobookCoverShape(book === null ? [] : [book]) === 'poster';
+  const isTall = useAudiobookCoverShape(book === null ? [] : [book]) === "poster";
   const cover = book?.hasCover === true ? onThisServer(bookCoverUrl(book.id)) : null;
   const lights = usePictureLights(
-    book?.hasCover === true ? onThisServer(bookCoverUrl(book.id, 'small')) : null,
+    book?.hasCover === true ? onThisServer(bookCoverUrl(book.id, "small")) : null,
   );
   const edges = useSafeAreaInsets();
   const { isSideBySide, across } = playerColumns(width, height, edges.left + edges.right);
@@ -127,45 +127,45 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
     return (
       <Screen centres onBack={onBack} goesBackDown>
         <Words tone="muted" isCentred>
-          {t('common.nothingIsPlaying')}
+          {t("common.nothingIsPlaying")}
         </Words>
       </Screen>
     );
   }
 
   const chapter = state.chapters[at];
-  const isSleeping = state.sleep.kind !== 'off';
+  const isSleeping = state.sleep.kind !== "off";
   const isFaster = state.speed !== 1;
 
   const ways = (
     <View style={styles.extras}>
       <ARoundAction
         icon={SkipBack}
-        says={t('common.chapterBefore')}
+        says={t("common.chapterBefore")}
         onPress={() => {
           goToChapterBeside(player, -1);
         }}
       />
 
       {drawsNatively() ? (
-        <ARoundAction drawn={<AirPlayButton isBare />} says={t('phone.theMusicPlayer.airPlay')} />
+        <ARoundAction drawn={<AirPlayButton isBare />} says={t("phone.theMusicPlayer.airPlay")} />
       ) : null}
 
       {isSideBySide ? null : (
         <ARoundAction
           icon={ListOrdered}
-          says={t('common.chapters')}
-          isChosen={panel === 'chapters'}
-          isLit={panel === 'chapters'}
+          says={t("common.chapters")}
+          isChosen={panel === "chapters"}
+          isLit={panel === "chapters"}
           onPress={() => {
-            setPanel('chapters');
+            setPanel("chapters");
           }}
         />
       )}
 
       <ARoundAction
         icon={SkipForward}
-        says={t('common.nextChapter')}
+        says={t("common.nextChapter")}
         onPress={() => {
           goToChapterBeside(player, 1);
         }}
@@ -212,7 +212,7 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
               <Words tone="muted" lines={isBesideTheTitle ? 2 : 1}>
                 {book.authors === null || book.authors.length === 0
                   ? book.title
-                  : `${book.title} · ${book.authors.join(', ')}`}
+                  : `${book.title} · ${book.authors.join(", ")}`}
               </Words>
             </View>
           </View>
@@ -223,12 +223,12 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
             <View style={styles.controls}>
               <Button
                 tone="bare"
-                label={t('phone.theListeningPlayer.speedSpeed', {
+                label={t("phone.theListeningPlayer.speedSpeed", {
                   speed: state.speed.toString(),
                 })}
                 isChosen={isFaster}
                 onPress={() => {
-                  setPanel('speed');
+                  setPanel("speed");
                 }}
               >
                 <ALitCircle of={Gauge} size={20} isLit={isFaster} />
@@ -236,7 +236,7 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
 
               <Button
                 tone="bare"
-                label={t('common.backBackSecondsSeconds', {
+                label={t("common.backBackSecondsSeconds", {
                   backSeconds: LISTENING_CHOICES.backSeconds.toString(),
                 })}
                 onPress={() => {
@@ -250,7 +250,7 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
 
               <Button
                 tone="bare"
-                label={state.isPlaying ? t('common.pause') : t('common.play')}
+                label={state.isPlaying ? t("common.pause") : t("common.play")}
                 onPress={() => {
                   player.toggle();
                 }}
@@ -266,7 +266,7 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
 
               <Button
                 tone="bare"
-                label={t('common.onForwardSecondsSeconds', {
+                label={t("common.onForwardSecondsSeconds", {
                   forwardSeconds: LISTENING_CHOICES.forwardSeconds.toString(),
                 })}
                 onPress={() => {
@@ -281,11 +281,11 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
               <Button
                 tone="bare"
                 label={
-                  isSleeping ? t('phone.theListeningPlayer.sleepTimerOn2') : t('common.sleepTimer')
+                  isSleeping ? t("phone.theListeningPlayer.sleepTimerOn2") : t("common.sleepTimer")
                 }
                 isChosen={isSleeping}
                 onPress={() => {
-                  setPanel('sleep');
+                  setPanel("sleep");
                 }}
               >
                 <ALitCircle of={Moon} size={20} isLit={isSleeping} />
@@ -300,14 +300,14 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
               <Words size="small" tone="muted" isCentred>
                 {[
                   isFaster ? `${state.speed.toString()}×` : null,
-                  state.sleep.kind === 'endOfChapter'
-                    ? t('phone.theListeningPlayer.stopsAtTheEndOfThis')
+                  state.sleep.kind === "endOfChapter"
+                    ? t("phone.theListeningPlayer.stopsAtTheEndOfThis")
                     : isSleeping
-                      ? t('phone.theListeningPlayer.sleepTimerOn')
+                      ? t("phone.theListeningPlayer.sleepTimerOn")
                       : null,
                 ]
                   .filter((part) => part !== null)
-                  .join(' · ')}
+                  .join(" · ")}
               </Words>
             ) : null}
 
@@ -343,6 +343,6 @@ const TheListeningPlayer = ({ onBack }: TheListeningPlayerProps) => {
   );
 };
 
-TheListeningPlayer.displayName = 'TheListeningPlayer';
+TheListeningPlayer.displayName = "TheListeningPlayer";
 
 export { TheListeningPlayer };

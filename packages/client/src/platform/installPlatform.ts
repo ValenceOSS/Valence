@@ -1,5 +1,5 @@
-import { carryOldKeysOver } from '@ValenceClient/platform/carryOldKeysOver';
-import type { Platform } from '@ValenceClient/platform/Platform.types';
+import { carryOldKeysOver } from "@ValenceClient/platform/carryOldKeysOver";
+import type { Platform } from "@ValenceClient/platform/Platform.types";
 
 let installed: Platform | null = null;
 
@@ -40,7 +40,7 @@ const installPlatform = (platform: Platform): void => {
  */
 const platformInUse = (): Platform => {
   if (installed === null) {
-    throw new Error('No platform was installed. A client must call installPlatform on the way up.');
+    throw new Error("No platform was installed. A client must call installPlatform on the way up.");
   }
 
   return installed;

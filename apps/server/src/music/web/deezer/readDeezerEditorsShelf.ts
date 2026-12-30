@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import type { EditorsShelf } from '@ValenceContracts/schemas/MusicEditors';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import type { EditorsShelf } from "@ValenceContracts/schemas/MusicEditors";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const ChartSchema = z.object({
   data: z
@@ -38,7 +38,7 @@ const readDeezerEditorsShelf = async (
         title: one.title,
         curator: one.user?.name ?? null,
         coverUrl: one.picture_xl,
-        source: 'deezer' as const,
+        source: "deezer" as const,
         leadArtist: null,
         chart: null,
       }))

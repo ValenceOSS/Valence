@@ -1,4 +1,4 @@
-import type { PageBodyProps } from './PageBody.types';
+import type { PageBodyProps } from "./PageBody.types";
 
 /**
  * A run of a getvalence.app page beneath its opening card, set across the full width on the home
@@ -10,6 +10,6 @@ const PageBody = ({ children }: PageBodyProps) => (
   <section className="bg-[var(--home-back)] p-6 sm:p-8">{children}</section>
 );
 
-PageBody.displayName = 'PageBody';
+PageBody.displayName = "PageBody";
 
 export { PageBody };

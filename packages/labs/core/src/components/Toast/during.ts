@@ -1,7 +1,7 @@
-import type { Notice } from './Toast.types';
-import { failed } from './failed';
-import { worked } from './worked';
-import { working } from './working';
+import type { Notice } from "./Toast.types";
+import { failed } from "./failed";
+import { worked } from "./worked";
+import { working } from "./working";
 
 /** Says something is under way while it runs, then turns the same toast into how it went. */
 const during = async <Value>(
@@ -15,7 +15,7 @@ const during = async <Value>(
   try {
     const value = await task;
     const said = outcome(value);
-    if ('worked' in said) worked(said.worked, { id, ...where });
+    if ("worked" in said) worked(said.worked, { id, ...where });
     else failed(said.failed, { id, ...where });
     return value;
   } catch (error) {

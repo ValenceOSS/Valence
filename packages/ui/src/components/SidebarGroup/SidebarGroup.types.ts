@@ -1,6 +1,6 @@
-import type { CSSProperties } from 'react';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
-import type { BrandMarkName } from '@ValenceUI/BrandGlyph.types';
+import type { CSSProperties } from "react";
+import type { IconGlyph } from "@ValenceUI/Icon.types";
+import type { BrandMarkName } from "@ValenceUI/BrandGlyph.types";
 
 type SidebarItem = {
   id: string;

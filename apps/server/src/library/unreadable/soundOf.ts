@@ -1,6 +1,6 @@
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { IAudioMetadata } from 'music-metadata';
-import { SoundlessFileError } from './SoundlessFileError';
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { IAudioMetadata } from "music-metadata";
+import { SoundlessFileError } from "./SoundlessFileError";
 
 /**
  * Checks that a file's audio can be listened to, saying plainly what is missing where it cannot:
@@ -12,7 +12,7 @@ import { SoundlessFileError } from './SoundlessFileError';
  */
 const soundOf = (meta: IAudioMetadata): number => {
   if (meta.format.hasAudio === false) {
-    throw new SoundlessFileError(toMessage('server.library.unreadable.noSound'));
+    throw new SoundlessFileError(toMessage("server.library.unreadable.noSound"));
   }
 
   if (meta.format.codec === undefined) {
@@ -20,9 +20,9 @@ const soundOf = (meta: IAudioMetadata): number => {
 
     throw new SoundlessFileError(
       named === undefined
-        ? toMessage('server.library.unreadable.noSound')
-        : toMessage('server.library.unreadable.unknownCodec', {
-            codec: named.replace(/^<|>$/gu, ''),
+        ? toMessage("server.library.unreadable.noSound")
+        : toMessage("server.library.unreadable.unknownCodec", {
+            codec: named.replace(/^<|>$/gu, ""),
           }),
     );
   }
@@ -30,7 +30,7 @@ const soundOf = (meta: IAudioMetadata): number => {
   const seconds = meta.format.duration ?? 0;
 
   if (seconds <= 0) {
-    throw new SoundlessFileError(toMessage('server.library.unreadable.noLength'));
+    throw new SoundlessFileError(toMessage("server.library.unreadable.noLength"));
   }
 
   return seconds;

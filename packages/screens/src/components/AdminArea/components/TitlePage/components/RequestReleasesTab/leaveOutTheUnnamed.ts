@@ -1,6 +1,6 @@
-import type { ReleaseSearchOutcome } from '@ValenceContracts/schemas/Indexer';
+import type { ReleaseSearchOutcome } from "@ValenceContracts/schemas/Indexer";
 
-const UNNAMED = 'requests.mediaRequests.judgeForRequest.itsNameDoesNotSayItIs';
+const UNNAMED = "requests.mediaRequests.judgeForRequest.itsNameDoesNotSayItIs";
 
 /**
  * A search's releases without the ones whose names are not this title at all, which an indexer

@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react';
+import type { MouseEvent } from "react";
 
 /** Whether a click is a plain left click, not one asking for a new tab or window. */
 const isPlainClick = (event: MouseEvent<HTMLAnchorElement>): boolean =>

@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
-const STORAGE_KEY = 'valence.theme';
+const STORAGE_KEY = "valence.theme";
 
-const THEMES = ['system', 'light', 'dark'] as const;
+const THEMES = ["system", "light", "dark"] as const;
 
-const ThemeSchema = z.enum(THEMES).catch('system');
+const ThemeSchema = z.enum(THEMES).catch("system");
 
 type Theme = (typeof THEMES)[number];
 
@@ -34,7 +34,7 @@ const chosenTheme = (): Theme => ThemeSchema.parse(platformInUse().store.read(ST
 const chooseTheme = (theme: Theme): void => {
   const { store } = platformInUse();
 
-  if (theme === 'system') {
+  if (theme === "system") {
     store.forget(STORAGE_KEY);
   } else {
     store.write(STORAGE_KEY, theme);

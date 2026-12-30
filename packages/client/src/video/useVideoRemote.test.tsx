@@ -1,9 +1,9 @@
-import { act, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { controlDevice, readControlledDevice } from '@ValenceClient/video/controlledDevice';
-import { renderHookInACache } from '@ValenceClient/testing/renderHookInACache';
-import { useVideoRemote } from '@ValenceClient/video/useVideoRemote';
-import type { VideoDevice, VideoNowWatching } from '@ValenceContracts/schemas/VideoRemote';
+import { act, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { controlDevice, readControlledDevice } from "@ValenceClient/video/controlledDevice";
+import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
+import { useVideoRemote } from "@ValenceClient/video/useVideoRemote";
+import type { VideoDevice, VideoNowWatching } from "@ValenceContracts/schemas/VideoRemote";
 
 const changes = vi.hoisted(() => {
   const heard: (() => void)[] = [];
@@ -11,7 +11,7 @@ const changes = vi.hoisted(() => {
   return { heard };
 });
 
-vi.mock('@ValenceClient/devices/watchDeviceChanges', () => ({
+vi.mock("@ValenceClient/devices/watchDeviceChanges", () => ({
   watchDeviceChanges: (_which: string, onChanged: () => void) => {
     changes.heard.push(onChanged);
 
@@ -24,13 +24,13 @@ const devices = vi.hoisted(() => ({
   sendVideoCommand: vi.fn(() => Promise.resolve(true)),
 }));
 
-vi.mock('@ValenceClient/video/videoDevices', () => devices);
+vi.mock("@ValenceClient/video/videoDevices", () => devices);
 
 const NOW = 1_000_000;
 
 const watching = (overrides: Partial<VideoNowWatching> = {}): VideoNowWatching => ({
-  mediaId: '00000000-0000-4000-8000-000000000001',
-  title: 'Arrival',
+  mediaId: "00000000-0000-4000-8000-000000000001",
+  title: "Arrival",
   subtitle: null,
   hasBackdrop: true,
   positionSeconds: 60,
@@ -48,9 +48,9 @@ const watching = (overrides: Partial<VideoNowWatching> = {}): VideoNowWatching =
 });
 
 const theTv = (nowWatching: VideoNowWatching | null): VideoDevice => ({
-  clientId: 'tv',
-  label: 'Living room',
-  kind: 'tv',
+  clientId: "tv",
+  label: "Living room",
+  kind: "tv",
   nowWatching,
 });
 
@@ -66,7 +66,7 @@ let clock = NOW;
 
 beforeEach(() => {
   clock = NOW;
-  vi.spyOn(Date, 'now').mockImplementation(() => clock);
+  vi.spyOn(Date, "now").mockImplementation(() => clock);
   changes.heard = [];
   devices.fetchVideoDevices.mockReset();
   devices.fetchVideoDevices.mockResolvedValue([]);
@@ -78,8 +78,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('useVideoRemote', () => {
-  it('controls nothing until a film is sent somewhere', () => {
+describe("useVideoRemote", () => {
+  it("controls nothing until a film is sent somewhere", () => {
     const { result } = renderHookInACache(() => useVideoRemote());
 
     expect(result.current.device).toBeNull();
@@ -87,7 +87,7 @@ describe('useVideoRemote', () => {
     expect(result.current.positionSeconds).toBe(0);
   });
 
-  it('does not ask for the devices while it controls nothing', async () => {
+  it("does not ask for the devices while it controls nothing", async () => {
     renderHookInACache(() => useVideoRemote());
 
     await new Promise((resolve) => setTimeout(resolve, 20));
@@ -95,21 +95,21 @@ describe('useVideoRemote', () => {
     expect(devices.fetchVideoDevices).not.toHaveBeenCalled();
   });
 
-  it('shows what the device it controls says it is watching', async () => {
+  it("shows what the device it controls says it is watching", async () => {
     devices.fetchVideoDevices.mockResolvedValue([theTv(watching())]);
-    controlDevice({ clientId: 'tv', label: 'Living room' });
+    controlDevice({ clientId: "tv", label: "Living room" });
 
     const { result } = renderHookInACache(() => useVideoRemote());
 
     await waitFor(() => {
-      expect(result.current.watching?.title).toBe('Arrival');
+      expect(result.current.watching?.title).toBe("Arrival");
     });
-    expect(result.current.device).toEqual({ clientId: 'tv', label: 'Living room' });
+    expect(result.current.device).toEqual({ clientId: "tv", label: "Living room" });
   });
 
-  it('moves a playing film on from where it was last reported', async () => {
+  it("moves a playing film on from where it was last reported", async () => {
     devices.fetchVideoDevices.mockResolvedValue([theTv(watching())]);
-    controlDevice({ clientId: 'tv', label: 'Living room' });
+    controlDevice({ clientId: "tv", label: "Living room" });
 
     const { result } = renderHookInACache(() => useVideoRemote());
 
@@ -124,9 +124,9 @@ describe('useVideoRemote', () => {
     });
   });
 
-  it('holds a paused film where it was reported', async () => {
+  it("holds a paused film where it was reported", async () => {
     devices.fetchVideoDevices.mockResolvedValue([theTv(watching({ isPlaying: false }))]);
-    controlDevice({ clientId: 'tv', label: 'Living room' });
+    controlDevice({ clientId: "tv", label: "Living room" });
 
     const { result } = renderHookInACache(() => useVideoRemote());
 
@@ -136,26 +136,26 @@ describe('useVideoRemote', () => {
     expect(result.current.positionSeconds).toBe(60);
   });
 
-  it('sends a command to the device it controls', () => {
-    controlDevice({ clientId: 'tv', label: 'Living room' });
+  it("sends a command to the device it controls", () => {
+    controlDevice({ clientId: "tv", label: "Living room" });
 
     const { result } = renderHookInACache(() => useVideoRemote());
 
-    result.current.send({ kind: 'pause' });
+    result.current.send({ kind: "pause" });
 
-    expect(devices.sendVideoCommand).toHaveBeenCalledWith('tv', { kind: 'pause' });
+    expect(devices.sendVideoCommand).toHaveBeenCalledWith("tv", { kind: "pause" });
   });
 
-  it('sends nothing while it controls nothing', () => {
+  it("sends nothing while it controls nothing", () => {
     const { result } = renderHookInACache(() => useVideoRemote());
 
-    result.current.send({ kind: 'pause' });
+    result.current.send({ kind: "pause" });
 
     expect(devices.sendVideoCommand).not.toHaveBeenCalled();
   });
 
-  it('stops being the remote when let go', () => {
-    controlDevice({ clientId: 'tv', label: 'Living room' });
+  it("stops being the remote when let go", () => {
+    controlDevice({ clientId: "tv", label: "Living room" });
 
     const { result } = renderHookInACache(() => useVideoRemote());
 
@@ -167,9 +167,9 @@ describe('useVideoRemote', () => {
     expect(readControlledDevice()).toBeNull();
   });
 
-  it('keeps waiting for a device that has not yet started what it was sent', async () => {
+  it("keeps waiting for a device that has not yet started what it was sent", async () => {
     devices.fetchVideoDevices.mockResolvedValue([theTv(null)]);
-    controlDevice({ clientId: 'tv', label: 'Living room' });
+    controlDevice({ clientId: "tv", label: "Living room" });
 
     renderHookInACache(() => useVideoRemote());
 
@@ -178,12 +178,12 @@ describe('useVideoRemote', () => {
     });
     await new Promise((resolve) => setTimeout(resolve, 20));
 
-    expect(readControlledDevice()).toEqual({ clientId: 'tv', label: 'Living room' });
+    expect(readControlledDevice()).toEqual({ clientId: "tv", label: "Living room" });
   });
 
-  it('keeps hold of another television it moves on to before that one has said anything', async () => {
+  it("keeps hold of another television it moves on to before that one has said anything", async () => {
     devices.fetchVideoDevices.mockResolvedValue([theTv(watching())]);
-    controlDevice({ clientId: 'tv', label: 'Living room' });
+    controlDevice({ clientId: "tv", label: "Living room" });
 
     const { result } = renderHookInACache(() => useVideoRemote());
 
@@ -193,20 +193,20 @@ describe('useVideoRemote', () => {
 
     devices.fetchVideoDevices.mockResolvedValue([
       theTv(watching()),
-      { clientId: 'bedroom', label: 'Bedroom', kind: 'tv', nowWatching: null },
+      { clientId: "bedroom", label: "Bedroom", kind: "tv", nowWatching: null },
     ]);
     act(() => {
-      controlDevice({ clientId: 'bedroom', label: 'Bedroom' });
+      controlDevice({ clientId: "bedroom", label: "Bedroom" });
     });
     hearAChange();
     await new Promise((resolve) => setTimeout(resolve, 20));
 
-    expect(readControlledDevice()).toEqual({ clientId: 'bedroom', label: 'Bedroom' });
+    expect(readControlledDevice()).toEqual({ clientId: "bedroom", label: "Bedroom" });
   });
 
-  it('lets go once the device it controls says it has stopped', async () => {
+  it("lets go once the device it controls says it has stopped", async () => {
     devices.fetchVideoDevices.mockResolvedValue([theTv(watching())]);
-    controlDevice({ clientId: 'tv', label: 'Living room' });
+    controlDevice({ clientId: "tv", label: "Living room" });
 
     const { result } = renderHookInACache(() => useVideoRemote());
 
@@ -222,9 +222,9 @@ describe('useVideoRemote', () => {
     });
   });
 
-  it('lets go once the device it controls closes', async () => {
+  it("lets go once the device it controls closes", async () => {
     devices.fetchVideoDevices.mockResolvedValue([theTv(watching())]);
-    controlDevice({ clientId: 'tv', label: 'Living room' });
+    controlDevice({ clientId: "tv", label: "Living room" });
 
     const { result } = renderHookInACache(() => useVideoRemote());
 

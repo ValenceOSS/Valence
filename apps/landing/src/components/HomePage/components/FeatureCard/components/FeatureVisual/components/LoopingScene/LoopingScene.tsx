@@ -1,16 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
-import { Thumbnail } from '@remotion/player';
-import { useInView, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { STAGE } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/STAGE';
-import type { LoopingSceneProps, SceneAnchor } from './LoopingScene.types';
+import { useEffect, useRef, useState } from "react";
+import { Thumbnail } from "@remotion/player";
+import { useInView, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import { STAGE } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/STAGE";
+import type { LoopingSceneProps, SceneAnchor } from "./LoopingScene.types";
 
 const FPS = 30;
 
 const PINNED: Readonly<Record<SceneAnchor, string>> = {
-  left: 'left-0',
-  right: 'right-0',
-  centre: 'left-1/2 -translate-x-1/2',
+  left: "left-0",
+  right: "right-0",
+  centre: "left-1/2 -translate-x-1/2",
 };
 
 /**
@@ -71,7 +71,7 @@ const LoopingScene = ({ scene, frames, still, startsAt = 0, anchor }: LoopingSce
     <div
       ref={holder}
       style={{ width: STAGE.width, height: STAGE.height }}
-      className={cn('absolute top-0', PINNED[anchor])}
+      className={cn("absolute top-0", PINNED[anchor])}
       data-scene-frame=""
     >
       <Thumbnail
@@ -81,12 +81,12 @@ const LoopingScene = ({ scene, frames, still, startsAt = 0, anchor }: LoopingSce
         compositionWidth={STAGE.width}
         compositionHeight={STAGE.height}
         frameToDisplay={isStill ? still : frame}
-        style={{ width: '100%', height: '100%' }}
+        style={{ width: "100%", height: "100%" }}
       />
     </div>
   );
 };
 
-LoopingScene.displayName = 'LoopingScene';
+LoopingScene.displayName = "LoopingScene";
 
 export { LoopingScene };

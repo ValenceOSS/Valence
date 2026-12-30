@@ -1,5 +1,5 @@
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ProfileChange } from './ProfileChange';
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ProfileChange } from "./ProfileChange";
 
 /**
  * Keeps a change to the profile watching, sending its name and colour beside it as the server asks.
@@ -9,12 +9,12 @@ import type { ProfileChange } from './ProfileChange';
  * @returns Whether the server kept it.
  */
 const changeWatchingProfile = async (
-  profile: Pick<ViewerProfile, 'id' | 'name' | 'colour'>,
+  profile: Pick<ViewerProfile, "id" | "name" | "colour">,
   change: ProfileChange,
 ): Promise<boolean> => {
   const response = await fetch(`/api/profiles/${profile.id}`, {
-    method: 'PATCH',
-    headers: { 'content-type': 'application/json' },
+    method: "PATCH",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ ...change, name: profile.name, colour: profile.colour }),
   }).catch(() => null);
 

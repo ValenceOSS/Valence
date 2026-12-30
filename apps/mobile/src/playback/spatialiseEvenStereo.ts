@@ -1,5 +1,5 @@
-import { requireOptionalNativeModule } from 'expo';
-import type { VideoPlayer } from 'expo-video';
+import { requireOptionalNativeModule } from "expo";
+import type { VideoPlayer } from "expo-video";
 
 type SpatialAudio = {
   spatialiseEvenStereo: (player: VideoPlayer) => boolean;
@@ -22,7 +22,7 @@ type SpatialAudio = {
  * @returns Whether it was said, which is false where nothing is loaded to say it about.
  */
 const spatialiseEvenStereo = (player: VideoPlayer): boolean =>
-  requireOptionalNativeModule<SpatialAudio>('ValenceSpatialAudio')?.spatialiseEvenStereo(player) ??
+  requireOptionalNativeModule<SpatialAudio>("ValenceSpatialAudio")?.spatialiseEvenStereo(player) ??
   false;
 
 export { spatialiseEvenStereo };

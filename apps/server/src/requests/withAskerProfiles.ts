@@ -1,4 +1,4 @@
-import type { MediaRequest, Requester } from '@ValenceContracts/schemas/MediaRequest';
+import type { MediaRequest, Requester } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Requests with the profile each asker's face is drawn from filled in, apart from the quality

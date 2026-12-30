@@ -1,4 +1,4 @@
-import type { Monitor } from '@ValenceClient/admin/fetchAdmin';
+import type { Monitor } from "@ValenceClient/admin/fetchAdmin";
 
 /**
  * Works out how much of the whole machine Valence itself is using, counting every part of it: the API
@@ -11,7 +11,7 @@ import type { Monitor } from '@ValenceClient/admin/fetchAdmin';
  * @param resources - The latest readings, or null before any have arrived.
  * @returns Valence's share of the machine as a percentage, or null where it cannot be worked out.
  */
-const valenceCpuShare = (resources: Monitor['resources'] | null): number | null => {
+const valenceCpuShare = (resources: Monitor["resources"] | null): number | null => {
   if (resources === null || resources.cpuCount <= 0) {
     return null;
   }

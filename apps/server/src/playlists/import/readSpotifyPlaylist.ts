@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { ImportedList } from './ImportedSong';
+import { z } from "zod";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { ImportedList } from "./ImportedSong";
 
 const PageSchema = z.object({
   props: z.object({
@@ -8,7 +8,7 @@ const PageSchema = z.object({
       state: z.object({
         data: z.object({
           entity: z.object({
-            name: z.string().catch(''),
+            name: z.string().catch(""),
             trackList: z
               .array(z.object({ title: z.string(), subtitle: z.string() }).nullable().catch(null))
               .catch([]),
@@ -54,7 +54,7 @@ const readSpotifyPlaylist = async (web: MusicWeb, link: string): Promise<Importe
   const { name, trackList } = read.data.props.pageProps.state.data.entity;
 
   return {
-    name: name === '' ? null : name,
+    name: name === "" ? null : name,
     songs: trackList.flatMap((one) =>
       one === null ? [] : [{ title: one.title, artist: one.subtitle, album: null }],
     ),

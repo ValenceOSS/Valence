@@ -1,11 +1,11 @@
-import { TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { judgeFreeSpace } from '@ValenceCore/functions/judgeFreeSpace';
-import { t } from '@ValenceI18n/t';
-import type { DownloadOptionsProps } from './DownloadOptions.types';
+import { TriangleAlert as TriangleAlertIcon } from "@keyline-icons/react";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { judgeFreeSpace } from "@ValenceCore/functions/judgeFreeSpace";
+import { t } from "@ValenceI18n/t";
+import type { DownloadOptionsProps } from "./DownloadOptions.types";
 
 /**
  * The sizes a download can be made in, what each costs, and whether the chosen one fits on this
@@ -33,7 +33,7 @@ const DownloadOptions = ({
   return (
     <>
       <RadioGroup
-        label={t('screens.downloadDialog.howLargeToMakeIt')}
+        label={t("screens.downloadDialog.howLargeToMakeIt")}
         hideLabel
         look="rows"
         value={picked?.quality ?? null}
@@ -47,9 +47,9 @@ const DownloadOptions = ({
       >
         {options.map((option) => {
           const note = option.isAboveLimit
-            ? t('common.aboveYourLimit')
+            ? t("common.aboveYourLimit")
             : option.wouldTranscode
-              ? t('screens.downloadDialog.converted')
+              ? t("screens.downloadDialog.converted")
               : null;
 
           return (
@@ -71,9 +71,9 @@ const DownloadOptions = ({
                 <span className="flex max-w-40 flex-col items-end gap-0.5">
                   <span className="text-sm font-semibold text-text tabular-nums">
                     {option.bytes === null
-                      ? t('screens.downloadDialog.sizeUnknown')
+                      ? t("screens.downloadDialog.sizeUnknown")
                       : isOfASeries
-                        ? t('screens.downloadDialog.aboutSize', {
+                        ? t("screens.downloadDialog.aboutSize", {
                             size: formatBytes(option.bytes),
                           })
                         : formatBytes(option.bytes)}
@@ -89,9 +89,9 @@ const DownloadOptions = ({
         })}
       </RadioGroup>
 
-      {verdict === 'unknown' ? null : verdict === 'fits' ? (
+      {verdict === "unknown" ? null : verdict === "fits" ? (
         <p className="mt-4 text-sm text-muted">
-          {t('screens.downloadDialog.valueAndThisDeviceHasValue2', {
+          {t("screens.downloadDialog.valueAndThisDeviceHasValue2", {
             value: formatBytes(picked?.bytes ?? 0),
             value2: formatBytes(freeBytes ?? 0),
           })}
@@ -99,20 +99,20 @@ const DownloadOptions = ({
       ) : (
         <Alert
           className="mt-4"
-          tone={verdict === 'willNotFit' ? 'error' : 'warning'}
+          tone={verdict === "willNotFit" ? "error" : "warning"}
           icon={TriangleAlertIcon}
           title={
-            verdict === 'willNotFit'
-              ? t('screens.downloadDialog.thatWillNotFit')
-              : t('screens.downloadDialog.thatIsMostOfWhatIs')
+            verdict === "willNotFit"
+              ? t("screens.downloadDialog.thatWillNotFit")
+              : t("screens.downloadDialog.thatIsMostOfWhatIs")
           }
         >
-          {verdict === 'willNotFit'
-            ? t('screens.downloadDialog.itNeedsValueAndThisDevice', {
+          {verdict === "willNotFit"
+            ? t("screens.downloadDialog.itNeedsValueAndThisDevice", {
                 value: formatBytes(picked?.bytes ?? 0),
                 value2: formatBytes(freeBytes ?? 0),
               })
-            : t('screens.downloadDialog.valueOfTheValue2FreeOn', {
+            : t("screens.downloadDialog.valueOfTheValue2FreeOn", {
                 value: formatBytes(picked?.bytes ?? 0),
                 value2: formatBytes(freeBytes ?? 0),
               })}
@@ -122,6 +122,6 @@ const DownloadOptions = ({
   );
 };
 
-DownloadOptions.displayName = 'DownloadOptions';
+DownloadOptions.displayName = "DownloadOptions";
 
 export { DownloadOptions };

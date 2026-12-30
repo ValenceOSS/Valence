@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
-import type { QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
-import type { Library } from '@ValenceContracts/schemas/Library';
+import type { ReactNode } from "react";
+import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 type DownloadQueueTableProps = {
   downloads: readonly QueuedDownload[];
-  libraries: readonly Pick<Library, 'id' | 'name' | 'kind'>[];
+  libraries: readonly Pick<Library, "id" | "name" | "kind">[];
   busyId: string | null;
   busyIds?: ReadonlySet<string>;
   chosen?: ReadonlySet<string>;

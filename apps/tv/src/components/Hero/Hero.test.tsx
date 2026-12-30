@@ -1,24 +1,24 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { act, fireEvent, render, userEvent } from '@testing-library/react-native';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { Hero } from '@ValenceTv/components/Hero/Hero';
-import type { ReactNode } from 'react';
-import type { HeroProps } from '@ValenceTv/components/Hero/Hero.types';
-import type { MediaDetail, MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { ShowDetail } from '@ValenceContracts/schemas/Show';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, fireEvent, render, userEvent } from "@testing-library/react-native";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { Hero } from "@ValenceTv/components/Hero/Hero";
+import type { ReactNode } from "react";
+import type { HeroProps } from "@ValenceTv/components/Hero/Hero.types";
+import type { MediaDetail, MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { ShowDetail } from "@ValenceContracts/schemas/Show";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 const ARRIVAL: MediaSummary = {
-  id: '00000000-0000-4000-8000-000000000001',
-  libraryId: '00000000-0000-4000-8000-0000000000aa',
-  title: 'Arrival',
+  id: "00000000-0000-4000-8000-000000000001",
+  libraryId: "00000000-0000-4000-8000-0000000000aa",
+  title: "Arrival",
   year: 2016,
   durationSeconds: 7200,
   width: 3840,
   height: 2160,
-  videoCodec: 'hevc',
-  videoRange: 'DolbyVision',
-  addedAt: '2026-08-10T00:00:00.000Z',
+  videoCodec: "hevc",
+  videoRange: "DolbyVision",
+  addedAt: "2026-08-10T00:00:00.000Z",
   hasPoster: true,
   hasBackdrop: true,
   hasLogo: false,
@@ -27,23 +27,23 @@ const ARRIVAL: MediaSummary = {
   seasonNumber: null,
   episodeNumber: null,
   rating: 7.9,
-  genres: ['Drama', 'Science Fiction', 'Mystery'],
+  genres: ["Drama", "Science Fiction", "Mystery"],
 };
 
 const SICARIO: MediaSummary = {
   ...ARRIVAL,
-  id: '00000000-0000-4000-8000-000000000002',
-  title: 'Sicario',
+  id: "00000000-0000-4000-8000-000000000002",
+  title: "Sicario",
   rating: null,
   genres: [],
 };
 
 const EPISODE: MediaSummary = {
   ...ARRIVAL,
-  id: '00000000-0000-4000-8000-000000000003',
-  title: 'System',
-  seriesId: '00000000-0000-4000-8000-0000000000bb',
-  seriesTitle: 'The Bear',
+  id: "00000000-0000-4000-8000-000000000003",
+  title: "System",
+  seriesId: "00000000-0000-4000-8000-0000000000bb",
+  seriesTitle: "The Bear",
   seasonNumber: 1,
   episodeNumber: 1,
   rating: null,
@@ -53,22 +53,22 @@ const EPISODE: MediaSummary = {
 const ARRIVAL_DETAIL: MediaDetail = {
   id: ARRIVAL.id,
   libraryId: ARRIVAL.libraryId,
-  title: 'Arrival',
-  container: 'matroska',
+  title: "Arrival",
+  container: "matroska",
   durationSeconds: 7200,
-  videoCodec: 'hevc',
-  videoRange: 'DolbyVision',
+  videoCodec: "hevc",
+  videoRange: "DolbyVision",
   videoBitDepth: 10,
   canCopySegments: true,
   videoIsInterlaced: false,
   width: 3840,
   height: 2160,
   bitrateKbps: 20_000,
-  audioStreams: [{ index: 1, codec: 'eac3', channels: 6, isDefault: true, isAtmos: false }],
+  audioStreams: [{ index: 1, codec: "eac3", channels: 6, isDefault: true, isAtmos: false }],
   subtitleStreams: [],
   addedAt: ARRIVAL.addedAt,
   metadata: {
-    overview: 'A linguist is recruited to talk with visitors from elsewhere.',
+    overview: "A linguist is recruited to talk with visitors from elsewhere.",
     hasPoster: true,
     hasBackdrop: true,
     hasLogo: false,
@@ -76,16 +76,16 @@ const ARRIVAL_DETAIL: MediaDetail = {
 };
 
 const THE_BEAR: ShowDetail = {
-  id: '00000000-0000-4000-8000-0000000000bb',
+  id: "00000000-0000-4000-8000-0000000000bb",
   libraryId: ARRIVAL.libraryId,
-  title: 'The Bear',
+  title: "The Bear",
   seasonCount: 1,
   episodeCount: 8,
-  latestAddedAt: '2026-08-10T00:00:00.000Z',
+  latestAddedAt: "2026-08-10T00:00:00.000Z",
   coverMediaId: EPISODE.id,
-  seriesId: '00000000-0000-4000-8000-0000000000bb',
+  seriesId: "00000000-0000-4000-8000-0000000000bb",
   seasons: [],
-  overview: 'A young chef comes home to run his family sandwich shop.',
+  overview: "A young chef comes home to run his family sandwich shop.",
 };
 
 const anAnsweringCache = (): QueryClient => {
@@ -121,32 +121,32 @@ const drawHero = async (props: Partial<HeroProps> = {}) => {
   );
 };
 
-describe('Hero', () => {
-  it('shows the title with everything needed to decide on it', async () => {
+describe("Hero", () => {
+  it("shows the title with everything needed to decide on it", async () => {
     const drawn = await drawHero();
 
-    expect(drawn.getByText('Arrival')).toBeTruthy();
-    expect(drawn.getByText('★ 7.9   ·   2016   ·   2:00:00')).toBeTruthy();
-    expect(drawn.getByText('Science Fiction')).toBeTruthy();
-    expect(drawn.getByText('Mystery')).toBeTruthy();
-    expect(drawn.getByText('4K')).toBeTruthy();
-    expect(drawn.getByText('Dolby Vision')).toBeTruthy();
-    expect(drawn.getByText('5.1')).toBeTruthy();
+    expect(drawn.getByText("Arrival")).toBeTruthy();
+    expect(drawn.getByText("★ 7.9   ·   2016   ·   2:00:00")).toBeTruthy();
+    expect(drawn.getByText("Science Fiction")).toBeTruthy();
+    expect(drawn.getByText("Mystery")).toBeTruthy();
+    expect(drawn.getByText("4K")).toBeTruthy();
+    expect(drawn.getByText("Dolby Vision")).toBeTruthy();
+    expect(drawn.getByText("5.1")).toBeTruthy();
     expect(
-      drawn.getByText('A linguist is recruited to talk with visitors from elsewhere.'),
+      drawn.getByText("A linguist is recruited to talk with visitors from elsewhere."),
     ).toBeTruthy();
   });
 
-  it('plays the title from the start', async () => {
+  it("plays the title from the start", async () => {
     const onPlay = jest.fn();
     const drawn = await drawHero({ onPlay });
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Play' }));
+    await userEvent.press(drawn.getByRole("button", { name: "Play" }));
 
     expect(onPlay).toHaveBeenCalledWith(ARRIVAL, 0);
   });
 
-  it('offers to carry on from where this viewer left it', async () => {
+  it("offers to carry on from where this viewer left it", async () => {
     const onPlay = jest.fn();
     const progress = new Map<string, WatchProgress>([
       [
@@ -156,37 +156,37 @@ describe('Hero', () => {
           positionSeconds: 1200,
           durationSeconds: 7200,
           isFinished: false,
-          updatedAt: '2026-09-20T00:00:00.000Z',
+          updatedAt: "2026-09-20T00:00:00.000Z",
         },
       ],
     ]);
     const drawn = await drawHero({ onPlay, progress });
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Resume 20:00' }));
+    await userEvent.press(drawn.getByRole("button", { name: "Resume 20:00" }));
 
     expect(onPlay).toHaveBeenCalledWith(ARRIVAL, 1200);
   });
 
-  it('opens the title’s page', async () => {
+  it("opens the title’s page", async () => {
     const onInspect = jest.fn();
     const drawn = await drawHero({ onInspect });
 
-    await userEvent.press(drawn.getByRole('button', { name: 'More info' }));
+    await userEvent.press(drawn.getByRole("button", { name: "More info" }));
 
     expect(onInspect).toHaveBeenCalledWith(ARRIVAL);
   });
 
-  it('describes a show by the show rather than the episode', async () => {
+  it("describes a show by the show rather than the episode", async () => {
     const drawn = await drawHero({ items: [EPISODE] });
 
-    expect(drawn.getByText('The Bear')).toBeTruthy();
-    expect(drawn.getByText('2016   ·   Series')).toBeTruthy();
+    expect(drawn.getByText("The Bear")).toBeTruthy();
+    expect(drawn.getByText("2016   ·   Series")).toBeTruthy();
     expect(
-      drawn.getByText('A young chef comes home to run his family sandwich shop.'),
+      drawn.getByText("A young chef comes home to run his family sandwich shop."),
     ).toBeTruthy();
   });
 
-  it('says which title is showing', async () => {
+  it("says which title is showing", async () => {
     const onFeature = jest.fn();
 
     await drawHero({ onFeature });
@@ -194,22 +194,22 @@ describe('Hero', () => {
     expect(onFeature).toHaveBeenCalledWith(ARRIVAL);
   });
 
-  it('asks the page to show it whole when the remote comes onto its buttons', async () => {
+  it("asks the page to show it whole when the remote comes onto its buttons", async () => {
     const onReached = jest.fn();
     const drawn = await drawHero({ onReached });
 
-    await fireEvent(drawn.getByRole('button', { name: 'More info' }), 'focus');
+    await fireEvent(drawn.getByRole("button", { name: "More info" }), "focus");
 
     expect(onReached).toHaveBeenCalledTimes(1);
   });
 
-  it('draws nothing where there is nothing to feature', async () => {
+  it("draws nothing where there is nothing to feature", async () => {
     const drawn = await drawHero({ items: [] });
 
     expect(drawn.toJSON()).toBeNull();
   });
 
-  describe('taking turns', () => {
+  describe("taking turns", () => {
     beforeEach(() => {
       jest.useFakeTimers();
     });
@@ -218,39 +218,39 @@ describe('Hero', () => {
       jest.useRealTimers();
     });
 
-    it('moves on to the next title once a turn has run', async () => {
+    it("moves on to the next title once a turn has run", async () => {
       const drawn = await drawHero({ items: [ARRIVAL, SICARIO] });
 
-      expect(drawn.getByText('Arrival')).toBeTruthy();
+      expect(drawn.getByText("Arrival")).toBeTruthy();
 
       await act(() => {
         jest.advanceTimersByTime(21_000);
       });
 
-      expect(drawn.getByText('Sicario')).toBeTruthy();
-      expect(drawn.queryByText('Arrival')).toBeNull();
+      expect(drawn.getByText("Sicario")).toBeTruthy();
+      expect(drawn.queryByText("Arrival")).toBeNull();
     });
 
-    it('holds still while the remote is on its buttons', async () => {
+    it("holds still while the remote is on its buttons", async () => {
       const drawn = await drawHero({ items: [ARRIVAL, SICARIO] });
 
-      await fireEvent(drawn.getByRole('button', { name: 'Play' }), 'focus');
+      await fireEvent(drawn.getByRole("button", { name: "Play" }), "focus");
 
       await act(() => {
         jest.advanceTimersByTime(45_000);
       });
 
-      expect(drawn.getByText('Arrival')).toBeTruthy();
+      expect(drawn.getByText("Arrival")).toBeTruthy();
     });
 
-    it('holds still while another page covers it', async () => {
+    it("holds still while another page covers it", async () => {
       const drawn = await drawHero({ items: [ARRIVAL, SICARIO], isCovered: true });
 
       await act(() => {
         jest.advanceTimersByTime(45_000);
       });
 
-      expect(drawn.getByText('Arrival')).toBeTruthy();
+      expect(drawn.getByText("Arrival")).toBeTruthy();
     });
   });
 });

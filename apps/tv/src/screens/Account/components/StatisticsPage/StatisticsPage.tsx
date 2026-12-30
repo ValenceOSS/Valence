@@ -1,28 +1,28 @@
-import { useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { BookOpen, Film, Headphones } from '@keyline-icons/react-native';
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { historyRangeName } from '@ValenceClient/history/historyRangeName';
-import { statisticsOf } from '@ValenceClient/history/statisticsOf';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
+import { useRef, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { BookOpen, Film, Headphones } from "@keyline-icons/react-native";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { historyRangeName } from "@ValenceClient/history/historyRangeName";
+import { statisticsOf } from "@ValenceClient/history/statisticsOf";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import {
   HISTORY_SUMMARY_RANGES,
   HistorySummaryRangeSchema,
-} from '@ValenceContracts/schemas/HistorySummary';
-import type { HistorySummaryRange } from '@ValenceContracts/schemas/HistorySummary';
-import { giveFocusTo } from '@ValenceTv/navigation/giveFocusTo';
-import { ChoicePanel } from '@ValenceTv/components/ChoicePanel/ChoicePanel';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { SettingGroup } from '@ValenceTv/components/SettingGroup/SettingGroup';
-import { SettingRow } from '@ValenceTv/components/SettingRow/SettingRow';
-import { AccountPane } from '@ValenceTv/screens/Account/components/AccountPane/AccountPane';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { StatisticsPageProps } from './StatisticsPage.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+} from "@ValenceContracts/schemas/HistorySummary";
+import type { HistorySummaryRange } from "@ValenceContracts/schemas/HistorySummary";
+import { giveFocusTo } from "@ValenceTv/navigation/giveFocusTo";
+import { ChoicePanel } from "@ValenceTv/components/ChoicePanel/ChoicePanel";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { SettingGroup } from "@ValenceTv/components/SettingGroup/SettingGroup";
+import { SettingRow } from "@ValenceTv/components/SettingRow/SettingRow";
+import { AccountPane } from "@ValenceTv/screens/Account/components/AccountPane/AccountPane";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { StatisticsPageProps } from "./StatisticsPage.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const ICONS = { watching: Film, music: Headphones, books: BookOpen } as const;
 
@@ -36,7 +36,7 @@ const ICONS = { watching: Film, music: Headphones, books: BookOpen } as const;
  * @param onTop - Told when the remote lands on the page's first row.
  */
 const StatisticsPage = ({ onTop }: StatisticsPageProps) => {
-  const [range, setRange] = useState<HistorySummaryRange>('all');
+  const [range, setRange] = useState<HistorySummaryRange>("all");
   const [isChoosing, setIsChoosing] = useState(false);
   const rangeRow = useRef<View>(null);
   const libraries = useQuery(libraryQueries.all()).data ?? [];
@@ -56,12 +56,12 @@ const StatisticsPage = ({ onTop }: StatisticsPageProps) => {
 
   return (
     <AccountPane
-      title={t('common.statistics')}
+      title={t("common.statistics")}
       onCloseList={close}
       list={
         isChoosing ? (
           <ChoicePanel
-            title={t('screens.adminArea.statisticsRangeChoice.howFarBackToLook')}
+            title={t("screens.adminArea.statisticsRangeChoice.howFarBackToLook")}
             onClose={close}
             choices={HISTORY_SUMMARY_RANGES.map((one) => ({
               id: one,
@@ -84,7 +84,7 @@ const StatisticsPage = ({ onTop }: StatisticsPageProps) => {
       <SettingGroup>
         <SettingRow
           ref={rangeRow}
-          label={t('screens.adminArea.statisticsRangeChoice.howFarBackToLook')}
+          label={t("screens.adminArea.statisticsRangeChoice.howFarBackToLook")}
           detail={historyRangeName(range)}
           opensAList
           onFocus={onTop}
@@ -95,7 +95,7 @@ const StatisticsPage = ({ onTop }: StatisticsPageProps) => {
       </SettingGroup>
 
       {summary !== undefined && rows.length === 0 ? (
-        <Text style={styles.nothing}>{t('screens.accountArea.nothingInThisTime')}</Text>
+        <Text style={styles.nothing}>{t("screens.accountArea.nothingInThisTime")}</Text>
       ) : null}
 
       {rows.length === 0 ? null : (
@@ -118,12 +118,12 @@ const StatisticsPage = ({ onTop }: StatisticsPageProps) => {
   );
 };
 
-StatisticsPage.displayName = 'StatisticsPage';
+StatisticsPage.displayName = "StatisticsPage";
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.md,
     paddingHorizontal: tokens.space.md,
     paddingVertical: tokens.space.sm,
@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
     color: tokens.colours.text,
     fontSize: tokens.type.body,
     lineHeight: lineFor(tokens.type.body),
-    fontWeight: '600',
+    fontWeight: "600",
   },
   line: {
     fontFamily: FONT_FAMILIES.sans,
@@ -147,8 +147,8 @@ const styles = StyleSheet.create({
     color: tokens.colours.text,
     fontSize: tokens.type.body,
     lineHeight: lineFor(tokens.type.body),
-    fontWeight: '700',
-    fontVariant: ['tabular-nums'],
+    fontWeight: "700",
+    fontVariant: ["tabular-nums"],
   },
   nothing: {
     fontFamily: FONT_FAMILIES.sans,

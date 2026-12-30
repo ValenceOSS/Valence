@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { HOUSE_BLOOMS } from '@ValenceNative/pictures/HOUSE_BLOOMS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { glowOf } from '@ValenceNative/pictures/glowOf';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { APaletteLayer } from '@ValenceMobile/components/AMoodBackground/components/APaletteLayer/APaletteLayer';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import type { ALight, AMoodBackgroundProps } from './AMoodBackground.types';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Animated, StyleSheet, View, useWindowDimensions } from "react-native";
+import { HOUSE_BLOOMS } from "@ValenceNative/pictures/HOUSE_BLOOMS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { glowOf } from "@ValenceNative/pictures/glowOf";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { APaletteLayer } from "@ValenceMobile/components/AMoodBackground/components/APaletteLayer/APaletteLayer";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import type { ALight, AMoodBackgroundProps } from "./AMoodBackground.types";
 
 const CHANGES_OVER = 1200;
 
@@ -23,8 +23,8 @@ const NO_LIGHTS: readonly string[] = [];
 const NO_PALETTE: readonly ALight[] = [];
 
 const styles = StyleSheet.create({
-  fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
-  glow: { left: 0, position: 'absolute', right: 0, top: 0 },
+  fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
+  glow: { left: 0, position: "absolute", right: 0, top: 0 },
 });
 
 /**
@@ -75,19 +75,19 @@ const AMoodBackground = ({
   const [crossed] = useState(() => new Animated.Value(1));
   const heldNow = useRef(lights[0] ?? null);
   const chosen = lights[0] ?? null;
-  const paletteKey = palette.map((light) => light.colour).join('|');
+  const paletteKey = palette.map((light) => light.colour).join("|");
   const [layers, setLayers] = useState<
     { key: string; palette: readonly ALight[]; isLeaving: boolean; isThereAlready?: boolean }[]
   >(() =>
-    paletteKey === '' ? [] : [{ key: paletteKey, palette, isLeaving: false, isThereAlready: true }],
+    paletteKey === "" ? [] : [{ key: paletteKey, palette, isLeaving: false, isThereAlready: true }],
   );
-  const [paletted] = useState(() => new Animated.Value(paletteKey === '' ? 0 : 1));
-  const [hasHouseLights, setHasHouseLights] = useState(paletteKey === '');
+  const [paletted] = useState(() => new Animated.Value(paletteKey === "" ? 0 : 1));
+  const [hasHouseLights, setHasHouseLights] = useState(paletteKey === "");
 
-  const lookingAt = `${paletteKey}/${chosen ?? ''}`;
+  const lookingAt = `${paletteKey}/${chosen ?? ""}`;
   const [settledOn, setSettledOn] = useState(lookingAt);
 
-  if (paletteKey === '' && !hasHouseLights) {
+  if (paletteKey === "" && !hasHouseLights) {
     setHasHouseLights(true);
   }
 
@@ -122,7 +122,7 @@ const AMoodBackground = ({
   }, [lookingAt, isStill]);
 
   useEffect(() => {
-    const toValue = paletteKey === '' ? 0 : 1;
+    const toValue = paletteKey === "" ? 0 : 1;
 
     if (isStill) {
       paletted.setValue(toValue);
@@ -135,7 +135,7 @@ const AMoodBackground = ({
       }).start();
     }
 
-    if (paletteKey === '') {
+    if (paletteKey === "") {
       return undefined;
     }
 
@@ -252,6 +252,6 @@ const AMoodBackground = ({
   );
 };
 
-AMoodBackground.displayName = 'AMoodBackground';
+AMoodBackground.displayName = "AMoodBackground";
 
 export { AMoodBackground };

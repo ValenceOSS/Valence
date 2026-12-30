@@ -1,4 +1,4 @@
-import type { CurlFold, CurlPoint } from '@ValenceCore/functions/pageCurl.types';
+import type { CurlFold, CurlPoint } from "@ValenceCore/functions/pageCurl.types";
 
 /**
  * Cuts a shape along a crease and keeps one side of it: the side the corner was carried away
@@ -13,9 +13,9 @@ import type { CurlFold, CurlPoint } from '@ValenceCore/functions/pageCurl.types'
 const clipToFold = (
   polygon: readonly CurlPoint[],
   fold: CurlFold,
-  side: 'flap' | 'rest',
+  side: "flap" | "rest",
 ): CurlPoint[] => {
-  const sign = side === 'rest' ? 1 : -1;
+  const sign = side === "rest" ? 1 : -1;
   const reach = (point: CurlPoint): number =>
     sign * ((point.x - fold.at.x) * fold.normal.x + (point.y - fold.at.y) * fold.normal.y);
 

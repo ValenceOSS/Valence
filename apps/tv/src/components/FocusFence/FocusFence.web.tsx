@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { View } from 'react-native';
-import { guideRules } from '@ValenceTv/focus/guideRules';
-import { useDrawnElement } from '@ValenceTv/web/useDrawnElement';
-import type { FocusFenceProps } from './FocusFence.types';
+import { useEffect, useRef } from "react";
+import { View } from "react-native";
+import { guideRules } from "@ValenceTv/focus/guideRules";
+import { useDrawnElement } from "@ValenceTv/web/useDrawnElement";
+import type { FocusFenceProps } from "./FocusFence.types";
 
 /**
  * Keeps the remote out of what it holds while shut, for a television's browser: a plain view the
@@ -31,10 +31,10 @@ const FocusFence = ({ isShut, style, children }: FocusFenceProps) => {
       }
     };
 
-    element.addEventListener('focusin', keep);
+    element.addEventListener("focusin", keep);
 
     return () => {
-      element.removeEventListener('focusin', keep);
+      element.removeEventListener("focusin", keep);
     };
   }, [element]);
 
@@ -72,6 +72,6 @@ const FocusFence = ({ isShut, style, children }: FocusFenceProps) => {
   );
 };
 
-FocusFence.displayName = 'FocusFence';
+FocusFence.displayName = "FocusFence";
 
 export { FocusFence };

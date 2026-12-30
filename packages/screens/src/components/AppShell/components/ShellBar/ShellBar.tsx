@@ -1,11 +1,11 @@
-import { motion } from 'motion/react';
-import { Menu } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { TabNav } from '@ValenceLabs/core/components/TabNav/TabNav';
-import type { ShellBarProps } from './ShellBar.types';
-import { t } from '@ValenceI18n/t';
+import { motion } from "motion/react";
+import { Menu } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { TabNav } from "@ValenceLabs/core/components/TabNav/TabNav";
+import type { ShellBarProps } from "./ShellBar.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The bar along the top of the app: Valence's mark on the left, the places to go in a capsule in
@@ -30,7 +30,7 @@ const ShellBar = ({ brand, places, section, onSelect, tools, solidity }: ShellBa
 
         {places.length === 0 ? null : (
           <span className="flex shrink-0 md:hidden">
-            <Button variant="ghost" icon={Menu} label={t('common.places')}>
+            <Button variant="ghost" icon={Menu} label={t("common.places")}>
               <ButtonMenu align="start">
                 {places.map((place) => (
                   <DropdownItem
@@ -52,7 +52,7 @@ const ShellBar = ({ brand, places, section, onSelect, tools, solidity }: ShellBa
 
       {places.length === 0 ? null : (
         <TabNav
-          label={t('common.sections')}
+          label={t("common.sections")}
           items={places}
           value={section}
           onNavigate={onSelect}
@@ -66,6 +66,6 @@ const ShellBar = ({ brand, places, section, onSelect, tools, solidity }: ShellBa
   </header>
 );
 
-ShellBar.displayName = 'ShellBar';
+ShellBar.displayName = "ShellBar";
 
 export { ShellBar };

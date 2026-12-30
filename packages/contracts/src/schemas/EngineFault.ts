@@ -1,12 +1,12 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const ENGINE_FAULT_STAGES = [
-  'opening',
-  'decoding',
-  'drawing',
-  'refused',
-  'repackaging',
-  'seeking',
+  "opening",
+  "decoding",
+  "drawing",
+  "refused",
+  "repackaging",
+  "seeking",
 ] as const;
 
 const EngineFaultSchema = z.object({

@@ -1,5 +1,5 @@
-import type { EngineFault } from '@ValenceContracts/schemas/EngineFault';
-import { faultOf } from './faultOf';
+import type { EngineFault } from "@ValenceContracts/schemas/EngineFault";
+import { faultOf } from "./faultOf";
 
 const HELD_AHEAD = 4;
 
@@ -83,7 +83,7 @@ const createFrameQueue = <Sample extends Frame>(
       }
     } catch (error) {
       if (isCurrent()) {
-        onFault(faultOf('decoding', error instanceof Error ? error : null));
+        onFault(faultOf("decoding", error instanceof Error ? error : null));
       }
     }
   };

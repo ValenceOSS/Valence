@@ -1,9 +1,9 @@
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { groupedMenuColumn } from '@ValenceScreens/components/GroupedMenu/groupedMenuColumn';
-import { isVideoKind } from '@ValenceContracts/functions/isVideoKind';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { groupedMenuColumn } from "@ValenceScreens/components/GroupedMenu/groupedMenuColumn";
+import { isVideoKind } from "@ValenceContracts/functions/isVideoKind";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import {
   Bin as BinFilledIcon,
   FileArrowUp as FileArrowUpFilledIcon,
@@ -13,44 +13,44 @@ import {
   RefreshCw as RefreshCwFilledIcon,
   RotateCw as RotateCwFilledIcon,
   Settings as SettingsFilledIcon,
-} from '@keyline-icons/react/fill';
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { linkingQueries } from '@ValenceClient/query/linkingQueries';
-import { useSyncLinkedServer } from '@ValenceScreens/admin/useSyncLinkedServer';
-import { TableSection } from '@ValenceScreens/components/AdminArea/components/TableSection/TableSection';
-import { UploadMediaDialog } from '@ValenceScreens/components/AdminArea/components/UploadMediaDialog/UploadMediaDialog';
-import { AdminSetupGuide } from '@ValenceScreens/components/AdminArea/components/AdminSetupGuide/AdminSetupGuide';
-import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { deleteLibrary } from '@ValenceClient/library/fetchLibrary';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { describeItemCount } from './describeItemCount';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { describeScanResult } from '@ValenceClient/admin/describeScanResult';
-import { AddLibraryDialog } from '@ValenceScreens/components/AddLibraryDialog/AddLibraryDialog';
-import { LibrarySettingsDialog } from '@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/LibrarySettingsDialog';
-import { RunningWorkDialog } from '@ValenceScreens/components/AdminArea/components/RunningWorkDialog/RunningWorkDialog';
-import { describeScanKind } from '@ValenceScreens/components/AdminArea/describeScanKind';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import type { LibrariesPanelProps, LibraryRow } from './LibrariesPanel.types';
-import { PanelCardMenu } from '@ValenceScreens/components/PanelCardMenu/PanelCardMenu';
-import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { FolderLink } from '@ValenceScreens/components/FolderLink/FolderLink';
-import { readingOf } from '@ValenceScreens/components/AdminArea/readingOf';
-import { workOf } from '@ValenceScreens/components/AdminArea/workOf';
-import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
-import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
-import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
-import { t } from '@ValenceI18n/t';
-import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
+} from "@keyline-icons/react/fill";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { linkingQueries } from "@ValenceClient/query/linkingQueries";
+import { useSyncLinkedServer } from "@ValenceScreens/admin/useSyncLinkedServer";
+import { TableSection } from "@ValenceScreens/components/AdminArea/components/TableSection/TableSection";
+import { UploadMediaDialog } from "@ValenceScreens/components/AdminArea/components/UploadMediaDialog/UploadMediaDialog";
+import { AdminSetupGuide } from "@ValenceScreens/components/AdminArea/components/AdminSetupGuide/AdminSetupGuide";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { deleteLibrary } from "@ValenceClient/library/fetchLibrary";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { describeItemCount } from "./describeItemCount";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { describeScanResult } from "@ValenceClient/admin/describeScanResult";
+import { AddLibraryDialog } from "@ValenceScreens/components/AddLibraryDialog/AddLibraryDialog";
+import { LibrarySettingsDialog } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/LibrarySettingsDialog";
+import { RunningWorkDialog } from "@ValenceScreens/components/AdminArea/components/RunningWorkDialog/RunningWorkDialog";
+import { describeScanKind } from "@ValenceScreens/components/AdminArea/describeScanKind";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import { libraryLookOf } from "@ValenceScreens/components/AdminArea/libraryLookOf";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import type { LibrariesPanelProps, LibraryRow } from "./LibrariesPanel.types";
+import { PanelCardMenu } from "@ValenceScreens/components/PanelCardMenu/PanelCardMenu";
+import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { FolderLink } from "@ValenceScreens/components/FolderLink/FolderLink";
+import { readingOf } from "@ValenceScreens/components/AdminArea/readingOf";
+import { workOf } from "@ValenceScreens/components/AdminArea/workOf";
+import { STATUS_LOOK } from "@ValenceClient/status/STATUS_LOOK";
+import { STATUS_BADGE_TONES } from "@ValenceScreens/requests/STATUS_BADGE_TONES";
+import { LIBRARY_KIND_NAMES } from "@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES";
+import { t } from "@ValenceI18n/t";
+import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";
 
 /**
  * The folders Valence reads and what it is doing to them: adding one, scanning one or all of them,
@@ -109,7 +109,7 @@ const LibrariesPanel = ({
   const { syncing, sync } = useSyncLinkedServer();
   const [isAdding, setIsAdding] = useState(false);
 
-  useAdminCommand('addLibrary', () => {
+  useAdminCommand("addLibrary", () => {
     setIsAdding(true);
   });
   const [isConfirmingReset, setIsConfirmingReset] = useState(false);
@@ -135,8 +135,8 @@ const LibrariesPanel = ({
   const columns = useMemo<DataTableColumn<LibraryRow>[]>(
     () => [
       {
-        id: 'name',
-        header: t('common.library'),
+        id: "name",
+        header: t("common.library"),
         accessorFn: (library) => library.name,
         meta: { fills: true },
         cell: ({ row }) => {
@@ -164,8 +164,8 @@ const LibrariesPanel = ({
         },
       },
       {
-        id: 'items',
-        header: t('common.items'),
+        id: "items",
+        header: t("common.items"),
         accessorFn: (library) => library.itemCount,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-muted">
@@ -174,20 +174,20 @@ const LibrariesPanel = ({
         ),
       },
       {
-        id: 'size',
-        header: t('common.size'),
+        id: "size",
+        header: t("common.size"),
         meta: { hidesOnPhones: true },
         accessorFn: (library) => library.sizeBytes ?? -1,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-muted">
-            {row.original.sizeBytes === undefined ? '—' : formatBytes(row.original.sizeBytes)}
+            {row.original.sizeBytes === undefined ? "—" : formatBytes(row.original.sizeBytes)}
           </span>
         ),
       },
       {
-        id: 'scanned',
-        header: t('screens.adminArea.librariesPanel.lastRead'),
-        accessorFn: (library) => library.lastScannedAt ?? '',
+        id: "scanned",
+        header: t("screens.adminArea.librariesPanel.lastRead"),
+        accessorFn: (library) => library.lastScannedAt ?? "",
         cell: ({ row }) => (
           <div className="flex flex-col gap-0.5">
             <span className="whitespace-nowrap text-xs text-muted">
@@ -197,8 +197,8 @@ const LibrariesPanel = ({
             {row.original.lastScan === undefined ? null : (
               <span
                 className={cn(
-                  'whitespace-nowrap text-xs',
-                  row.original.lastScan.failed === 0 ? 'text-muted' : 'text-error',
+                  "whitespace-nowrap text-xs",
+                  row.original.lastScan.failed === 0 ? "text-muted" : "text-error",
                 )}
               >
                 {describeScanResult(row.original.lastScan)}
@@ -208,8 +208,8 @@ const LibrariesPanel = ({
         ),
       },
       {
-        id: 'state',
-        header: t('common.status'),
+        id: "state",
+        header: t("common.status"),
         enableSorting: false,
         cell: ({ row }) => {
           const busy = row.original.work;
@@ -217,7 +217,7 @@ const LibrariesPanel = ({
           if (busy.length === 0) {
             return (
               <Badge size="sm" tone="success">
-                {t('common.upToDate')}
+                {t("common.upToDate")}
               </Badge>
             );
           }
@@ -227,13 +227,13 @@ const LibrariesPanel = ({
               <Badge size="sm" tone={STATUS_BADGE_TONES[STATUS_LOOK.working.tone]}>
                 {row.original.reading === undefined
                   ? STATUS_LOOK.working.label
-                  : t('common.reading')}
+                  : t("common.reading")}
               </Badge>
 
               <Button
                 variant="subtle"
                 size="xs"
-                label={t('screens.adminArea.librariesPanel.whatNameIsDoing', {
+                label={t("screens.adminArea.librariesPanel.whatNameIsDoing", {
                   name: row.original.name,
                 })}
                 onClick={() => {
@@ -246,21 +246,21 @@ const LibrariesPanel = ({
         },
       },
       {
-        id: 'scan',
-        header: '',
+        id: "scan",
+        header: "",
         enableSorting: false,
         meta: { end: true, hidesOnPhones: true },
         cell: ({ row }) => (
           <Button
             variant="ghost"
             size="sm"
-            aria-label={t('common.scanForChanges')}
+            aria-label={t("common.scanForChanges")}
             disabled={row.original.reading !== undefined}
             onClick={() => {
               latest.current.onScan(row.original.id);
             }}
           >
-            {t('screens.adminArea.overviewPanel.diskUsageCard.rescan')}
+            {t("screens.adminArea.overviewPanel.diskUsageCard.rescan")}
             <Icon of={RefreshCwFilledIcon} size={14} />
           </Button>
         ),
@@ -271,8 +271,8 @@ const LibrariesPanel = ({
           {
             items: [
               {
-                id: 'scan',
-                label: t('common.scanForChanges'),
+                id: "scan",
+                label: t("common.scanForChanges"),
                 icon: RefreshCwFilledIcon,
                 isDisabled: item.reading !== undefined,
                 onChoose: () => {
@@ -280,16 +280,16 @@ const LibrariesPanel = ({
                 },
               },
               {
-                id: 'upload',
-                label: t('common.uploadMedia'),
+                id: "upload",
+                label: t("common.uploadMedia"),
                 icon: FileArrowUpFilledIcon,
                 onChoose: () => {
                   setUploadingTo(item);
                 },
               },
               {
-                id: 'reread',
-                label: t('screens.adminArea.librariesPanel.readEveryFileAgain'),
+                id: "reread",
+                label: t("screens.adminArea.librariesPanel.readEveryFileAgain"),
                 icon: RotateCwFilledIcon,
                 isDisabled: item.reading !== undefined,
                 onChoose: () => {
@@ -299,8 +299,8 @@ const LibrariesPanel = ({
               ...(isVideoKind(item.kind)
                 ? [
                     {
-                      id: 'previews',
-                      label: t('common.generateMissingPreviews'),
+                      id: "previews",
+                      label: t("common.generateMissingPreviews"),
                       icon: ImagesFilledIcon,
                       isDisabled: item.reading !== undefined,
                       onChoose: () => {
@@ -314,8 +314,8 @@ const LibrariesPanel = ({
           {
             items: [
               {
-                id: 'settings',
-                label: t('screens.adminArea.librariesPanel.librarySettings'),
+                id: "settings",
+                label: t("screens.adminArea.librariesPanel.librarySettings"),
                 icon: SettingsFilledIcon,
                 onChoose: () => {
                   setSettingsLibraryId(item.id);
@@ -326,8 +326,8 @@ const LibrariesPanel = ({
           {
             items: [
               {
-                id: 'delete',
-                label: t('screens.adminArea.librariesPanel.deleteLibrary'),
+                id: "delete",
+                label: t("screens.adminArea.librariesPanel.deleteLibrary"),
                 icon: BinFilledIcon,
                 isDestructive: true,
                 onChoose: () => {
@@ -352,14 +352,14 @@ const LibrariesPanel = ({
   const faceList = faces.data;
   const serverNameOf = useCallback(
     (library: Library) =>
-      faceList?.find((server) => server.id === library.linkedServerId)?.name ?? '',
+      faceList?.find((server) => server.id === library.linkedServerId)?.name ?? "",
     [faceList],
   );
   const linkedColumns = useMemo<DataTableColumn<LibraryRow>[]>(
     () => [
       {
-        id: 'name',
-        header: t('common.library'),
+        id: "name",
+        header: t("common.library"),
         accessorFn: (library) => library.name,
         cell: ({ row }) => (
           <span className="flex min-w-0 flex-col gap-0.5">
@@ -371,29 +371,29 @@ const LibrariesPanel = ({
             </span>
 
             <span className="truncate text-xs text-muted">
-              {t('common.fromName', { name: serverNameOf(row.original) })}
+              {t("common.fromName", { name: serverNameOf(row.original) })}
             </span>
           </span>
         ),
       },
-      ...columns.filter((column) => column.id === 'items' || column.id === 'scanned'),
+      ...columns.filter((column) => column.id === "items" || column.id === "scanned"),
       {
-        id: 'act',
-        header: '',
+        id: "act",
+        header: "",
         enableSorting: false,
         cell: ({ row }) => {
-          const serverId = row.original.linkedServerId ?? '';
+          const serverId = row.original.linkedServerId ?? "";
 
           return (
             <span className="flex justify-end">
               <GroupedMenu
-                label={t('common.actionsForName', { name: row.original.name })}
+                label={t("common.actionsForName", { name: row.original.name })}
                 groups={[
                   {
                     items: [
                       {
-                        id: 'sync',
-                        label: t('screens.adminArea.linkedServersPanel.readAgainNow'),
+                        id: "sync",
+                        label: t("screens.adminArea.linkedServersPanel.readAgainNow"),
                         icon: RefreshCwFilledIcon,
                         isDisabled: syncing !== null,
                         onChoose: () => {
@@ -414,7 +414,7 @@ const LibrariesPanel = ({
 
   return (
     <Card
-      title={t('common.libraries')}
+      title={t("common.libraries")}
       padding="none"
       className="min-h-[calc(100dvh-5.5rem)] [&>.v-card-body]:flex [&>.v-card-body]:flex-col"
       actions={
@@ -425,27 +425,27 @@ const LibrariesPanel = ({
               setIsAdding(true);
             }}
           >
-            {t('common.addLibrary')}
+            {t("common.addLibrary")}
           </PanelCardAction>
           <PanelCardMenu
-            label={t('screens.adminArea.librariesPanel.libraryActions')}
+            label={t("screens.adminArea.librariesPanel.libraryActions")}
             groups={[
               {
                 items: [
                   {
-                    id: 'scanAll',
+                    id: "scanAll",
                     label: isScanningAll
-                      ? t('screens.adminArea.librariesPanel.scanningAllLibraries')
-                      : t('screens.adminArea.adminSetupGuide.scanAll'),
+                      ? t("screens.adminArea.librariesPanel.scanningAllLibraries")
+                      : t("screens.adminArea.adminSetupGuide.scanAll"),
                     icon: RotateCwFilledIcon,
                     isDisabled: isBusy || isScanningAll,
                     onChoose: onScanAll,
                   },
                   {
-                    id: 'resetAll',
+                    id: "resetAll",
                     label: isResettingAll
-                      ? t('screens.adminArea.librariesPanel.resettingAndRebuilding')
-                      : t('common.resetAndRebuild'),
+                      ? t("screens.adminArea.librariesPanel.resettingAndRebuilding")
+                      : t("common.resetAndRebuild"),
                     icon: BinFilledIcon,
                     isDestructive: true,
                     isDisabled: isBusy || isResettingAll,
@@ -462,10 +462,10 @@ const LibrariesPanel = ({
     >
       {isUnreachable ? (
         <p className="p-6 text-sm text-muted">
-          {t('screens.adminArea.librariesPanel.theLibrariesCouldNotBeRead')}
+          {t("screens.adminArea.librariesPanel.theLibrariesCouldNotBeRead")}
         </p>
       ) : isReading ? (
-        <Spinner center="area" size="sm" label={t('common.readingTheLibraries')} />
+        <Spinner center="area" size="sm" label={t("common.readingTheLibraries")} />
       ) : (
         <>
           {isSetupHidden || onOpenSettings === undefined || onHideSetup === undefined ? null : (
@@ -487,33 +487,33 @@ const LibrariesPanel = ({
 
           {libraries.length === 0 ? (
             <p className="p-6 text-sm text-muted">
-              {t('screens.adminArea.librariesPanel.noLibrariesYetAddOnePointing')}
+              {t("screens.adminArea.librariesPanel.noLibrariesYetAddOnePointing")}
             </p>
           ) : linked.length === 0 ? (
             <DataTable
               height="fill"
               className="flex-1"
-              label={t('screens.adminArea.librariesPanel.libraryRoots')}
+              label={t("screens.adminArea.librariesPanel.libraryRoots")}
               columns={columns}
               rows={own}
             />
           ) : (
             <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto pb-2">
               {own.length === 0 ? null : (
-                <TableSection title={t('common.thisServer')}>
+                <TableSection title={t("common.thisServer")}>
                   <DataTable
                     height="compact"
-                    label={t('common.thisServer')}
+                    label={t("common.thisServer")}
                     columns={columns}
                     rows={own}
                   />
                 </TableSection>
               )}
 
-              <TableSection title={t('common.linkedServers')}>
+              <TableSection title={t("common.linkedServers")}>
                 <DataTable
                   height="compact"
-                  label={t('common.linkedServers')}
+                  label={t("common.linkedServers")}
                   columns={linkedColumns}
                   rows={linked}
                 />
@@ -524,10 +524,10 @@ const LibrariesPanel = ({
       )}
 
       <RunningWorkDialog
-        title={watching?.name ?? ''}
+        title={watching?.name ?? ""}
         isOpen={watching !== null && watchedWork.length > 0}
         progress={watchedWork.map((entry) => ({
-          label: describeScanKind(entry.kind, watching?.name ?? ''),
+          label: describeScanKind(entry.kind, watching?.name ?? ""),
           phase: entry.phase,
           processed: entry.processed,
           total: entry.total,
@@ -547,11 +547,11 @@ const LibrariesPanel = ({
       <AlertDialog
         title={
           deleting === null
-            ? t('screens.adminArea.librariesPanel.deleteThisLibrary')
-            : t('common.deleteName', { name: deleting.name })
+            ? t("screens.adminArea.librariesPanel.deleteThisLibrary")
+            : t("common.deleteName", { name: deleting.name })
         }
-        detail={t('screens.adminArea.librariesPanel.valenceForgetsThisLibraryAndEverything')}
-        confirmLabel={t('screens.adminArea.librariesPanel.deleteLibrary')}
+        detail={t("screens.adminArea.librariesPanel.valenceForgetsThisLibraryAndEverything")}
+        confirmLabel={t("screens.adminArea.librariesPanel.deleteLibrary")}
         destructive
         busy={isDeleting}
         open={deleting !== null}
@@ -571,11 +571,11 @@ const LibrariesPanel = ({
 
           void deleteLibrary(doomed.id)
             .then(() => {
-              tellOutcome(t('common.deletedName', { name: doomed.name }), null);
+              tellOutcome(t("common.deletedName", { name: doomed.name }), null);
               onLibraryDeleted(doomed.id);
             })
             .catch(() => {
-              failed(t('common.nameCouldNotBeDeleted', { name: doomed.name }));
+              failed(t("common.nameCouldNotBeDeleted", { name: doomed.name }));
             })
             .finally(() => {
               setIsDeleting(false);
@@ -587,13 +587,13 @@ const LibrariesPanel = ({
       <AlertDialog
         title={
           rereading === null
-            ? t('screens.adminArea.librariesPanel.readEveryFileAgain2')
-            : t('screens.adminArea.librariesPanel.readEveryFileInNameAgain', {
+            ? t("screens.adminArea.librariesPanel.readEveryFileAgain2")
+            : t("screens.adminArea.librariesPanel.readEveryFileInNameAgain", {
                 name: rereading.name,
               })
         }
-        detail={t('screens.adminArea.librariesPanel.everyFileIsProbedAgainRather')}
-        confirmLabel={t('screens.adminArea.librariesPanel.readEveryFileAgain')}
+        detail={t("screens.adminArea.librariesPanel.everyFileIsProbedAgainRather")}
+        confirmLabel={t("screens.adminArea.librariesPanel.readEveryFileAgain")}
         open={rereading !== null}
         onOpenChange={(open) => {
           if (!open) {
@@ -622,9 +622,9 @@ const LibrariesPanel = ({
       />
 
       <AlertDialog
-        title={t('screens.adminArea.librariesPanel.resetAndRebuildEveryLibrary')}
-        detail={t('screens.adminArea.librariesPanel.everyItemInEveryLibraryWill')}
-        confirmLabel={t('common.resetAndRebuild')}
+        title={t("screens.adminArea.librariesPanel.resetAndRebuildEveryLibrary")}
+        detail={t("screens.adminArea.librariesPanel.everyItemInEveryLibraryWill")}
+        confirmLabel={t("common.resetAndRebuild")}
         destructive
         busy={isResettingAll}
         open={isConfirmingReset}
@@ -650,7 +650,7 @@ const LibrariesPanel = ({
       />
 
       <LibrarySettingsDialog
-        key={settingsLibraryId ?? 'none'}
+        key={settingsLibraryId ?? "none"}
         profiles={profiles}
         arrApps={arrApps}
         library={libraries.find((entry) => entry.id === settingsLibraryId) ?? null}
@@ -665,6 +665,6 @@ const LibrariesPanel = ({
   );
 };
 
-LibrariesPanel.displayName = 'LibrariesPanel';
+LibrariesPanel.displayName = "LibrariesPanel";
 
 export { LibrariesPanel };

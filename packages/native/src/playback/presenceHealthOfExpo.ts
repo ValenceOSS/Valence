@@ -1,4 +1,4 @@
-import type { sendPresenceHeartbeat } from '@ValenceClient/playback/startPlaybackSession';
+import type { sendPresenceHeartbeat } from "@ValenceClient/playback/startPlaybackSession";
 
 type PresenceHealth = NonNullable<Parameters<typeof sendPresenceHeartbeat>[2]>;
 

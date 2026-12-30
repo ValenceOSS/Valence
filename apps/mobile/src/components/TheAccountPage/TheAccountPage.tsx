@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { ACardHead } from '@ValenceMobile/components/ACardHead/ACardHead';
-import { GROUPS_SEE_THROUGH } from '@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH';
-import { AnAccountPanel } from '@ValenceMobile/components/TheAccount/components/AnAccountPanel/AnAccountPanel';
-import { parentPanelOf } from '@ValenceMobile/components/TheAccount/parentPanelOf';
-import { useScrollMemory } from '@ValenceMobile/components/TheAccount/useScrollMemory';
-import { useAccountPanelHead } from '@ValenceMobile/components/TheAccount/useAccountPanelHead';
-import type { TheAccountPageProps } from './TheAccountPage.types';
+import { useState } from "react";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { ACardHead } from "@ValenceMobile/components/ACardHead/ACardHead";
+import { GROUPS_SEE_THROUGH } from "@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH";
+import { AnAccountPanel } from "@ValenceMobile/components/TheAccount/components/AnAccountPanel/AnAccountPanel";
+import { parentPanelOf } from "@ValenceMobile/components/TheAccount/parentPanelOf";
+import { useScrollMemory } from "@ValenceMobile/components/TheAccount/useScrollMemory";
+import { useAccountPanelHead } from "@ValenceMobile/components/TheAccount/useAccountPanelHead";
+import type { TheAccountPageProps } from "./TheAccountPage.types";
 
 /**
  * One part of the account on a page of its own, with a way back and its name at its head, since a
@@ -64,6 +64,6 @@ const TheAccountPage = ({ panel, onBack, onWatch, onRead }: TheAccountPageProps)
   );
 };
 
-TheAccountPage.displayName = 'TheAccountPage';
+TheAccountPage.displayName = "TheAccountPage";
 
 export { TheAccountPage };

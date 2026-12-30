@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { ProfilePinDialog } from '@ValenceScreens/components/ProfilePinDialog/ProfilePinDialog';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { changeProfiles } from "@ValenceClient/profiles/changeProfiles";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { ProfilePinDialog } from "@ValenceScreens/components/ProfilePinDialog/ProfilePinDialog";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The PIN on the profile watching, which it sets, changes or takes off for itself here rather than
@@ -29,7 +29,7 @@ const ProfileLockRow = () => {
 
     const refused = await changeProfiles({
       path: `/${profile.id}/pin`,
-      method: 'PUT',
+      method: "PUT",
       body: { pin },
     });
 
@@ -45,12 +45,12 @@ const ProfileLockRow = () => {
     return true;
   };
 
-  const name = profile?.name ?? '';
+  const name = profile?.name ?? "";
 
   return (
     <ListRow
-      title={t('screens.accountArea.profilePin')}
-      description={t('screens.accountArea.askedForBeforeAnybodyCanWatchAsYou')}
+      title={t("screens.accountArea.profilePin")}
+      description={t("screens.accountArea.askedForBeforeAnybodyCanWatchAsYou")}
     >
       <div className="flex flex-wrap justify-end gap-2">
         <Button
@@ -62,8 +62,8 @@ const ProfileLockRow = () => {
           }}
         >
           {profile?.hasPin === true
-            ? t('screens.householdProfiles.changeThePin')
-            : t('screens.householdProfiles.setAPin')}
+            ? t("screens.householdProfiles.changeThePin")
+            : t("screens.householdProfiles.setAPin")}
         </Button>
 
         {profile?.hasPin === true ? (
@@ -74,7 +74,7 @@ const ProfileLockRow = () => {
               setIsRemoving(true);
             }}
           >
-            {t('screens.householdProfiles.removeThePin')}
+            {t("screens.householdProfiles.removeThePin")}
           </Button>
         ) : null}
       </div>
@@ -89,9 +89,9 @@ const ProfileLockRow = () => {
       />
 
       <AlertDialog
-        title={t('screens.householdProfiles.removeNamesPin', { name })}
-        detail={t('screens.householdProfiles.anybodyCanThenChooseName', { name })}
-        confirmLabel={t('screens.householdProfiles.removeThePin')}
+        title={t("screens.householdProfiles.removeNamesPin", { name })}
+        detail={t("screens.householdProfiles.anybodyCanThenChooseName", { name })}
+        confirmLabel={t("screens.householdProfiles.removeThePin")}
         busy={isBusy}
         open={isRemoving}
         onOpenChange={(open) => {
@@ -111,6 +111,6 @@ const ProfileLockRow = () => {
   );
 };
 
-ProfileLockRow.displayName = 'ProfileLockRow';
+ProfileLockRow.displayName = "ProfileLockRow";
 
 export { ProfileLockRow };

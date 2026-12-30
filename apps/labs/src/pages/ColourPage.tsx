@@ -1,17 +1,17 @@
-import { useEffect, useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { contrast } from '@ValenceLabsSite/lab/contrast';
-import { resolveHex } from '@ValenceLabsSite/lab/resolveHex';
-import { FAMILIES } from '@ValenceLabsSite/lab/FAMILIES';
-import { ROLES } from '@ValenceLabsSite/lab/ROLES';
-import { PaletteGrid } from '@ValenceLabsSite/lab/PaletteGrid';
+import { useEffect, useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { contrast } from "@ValenceLabsSite/lab/contrast";
+import { resolveHex } from "@ValenceLabsSite/lab/resolveHex";
+import { FAMILIES } from "@ValenceLabsSite/lab/FAMILIES";
+import { ROLES } from "@ValenceLabsSite/lab/ROLES";
+import { PaletteGrid } from "@ValenceLabsSite/lab/PaletteGrid";
 
 const useTick = () => {
   const [tick, setTick] = useState(0);
   useEffect(() => {
     const watch = new MutationObserver(() => setTick((t) => t + 1));
-    watch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    watch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     return () => watch.disconnect();
   }, []);
   return tick;
@@ -22,35 +22,35 @@ const Copy = ({ text }: { text: string }) => {
   return (
     <code
       className="copy"
-      data-done={done ? '' : undefined}
+      data-done={done ? "" : undefined}
       onClick={() => {
         void navigator.clipboard.writeText(text);
         setDone(true);
         window.setTimeout(() => setDone(false), 900);
       }}
     >
-      {done ? 'Copied' : text}
+      {done ? "Copied" : text}
     </code>
   );
 };
-Copy.displayName = 'Copy';
+Copy.displayName = "Copy";
 
 const PAIRS = [
-  ['text', 'surface'],
-  ['muted', 'surface'],
-  ['muted', 'raised'],
-  ['accent', 'surface'],
-  ['on-primary', 'primary'],
-  ['success-on', 'success'],
-  ['warning-on', 'warning'],
-  ['attention-on', 'attention'],
-  ['error-on', 'error'],
-  ['info-on', 'info'],
-  ['success-ink', 'surface'],
-  ['warning-ink', 'surface'],
-  ['attention-ink', 'surface'],
-  ['error-ink', 'surface'],
-  ['info-ink', 'surface'],
+  ["text", "surface"],
+  ["muted", "surface"],
+  ["muted", "raised"],
+  ["accent", "surface"],
+  ["on-primary", "primary"],
+  ["success-on", "success"],
+  ["warning-on", "warning"],
+  ["attention-on", "attention"],
+  ["error-on", "error"],
+  ["info-on", "info"],
+  ["success-ink", "surface"],
+  ["warning-ink", "surface"],
+  ["attention-ink", "surface"],
+  ["error-ink", "surface"],
+  ["info-ink", "surface"],
 ] as const;
 
 const ColourPage = () => {
@@ -69,7 +69,7 @@ const ColourPage = () => {
         title="Named colours"
         note={
           <>
-            Every colour has one name and one token, <code>--color-name</code>, so Tailwind gives{' '}
+            Every colour has one name and one token, <code>--color-name</code>, so Tailwind gives{" "}
             <code>bg-name</code>, <code>text-name</code> and <code>border-name</code>. Components
             never use these directly; they use the roles below. Click a class to copy it.
           </>
@@ -138,8 +138,8 @@ const ColourPage = () => {
         title="Contrast"
         note="Worked out live from the tokens above. 4.5 : 1 is the bar for text; 3 : 1 is enough for icons and large text."
       >
-        {(['light', 'dark'] as const).map((scheme) => (
-          <Demo key={scheme} title={scheme === 'light' ? 'Light mode' : 'Dark mode'}>
+        {(["light", "dark"] as const).map((scheme) => (
+          <Demo key={scheme} title={scheme === "light" ? "Light mode" : "Dark mode"}>
             <div className="pairs" style={{ colorScheme: scheme }}>
               {PAIRS.map(([fg, bg]) => {
                 const ratio = contrast(resolveHex(fg, scheme), resolveHex(bg, scheme));
@@ -152,7 +152,7 @@ const ColourPage = () => {
                     <span>
                       {fg} on {bg}
                     </span>
-                    <b data-pass={ratio >= 4.5 ? 'aa' : ratio >= 3 ? 'large' : 'fail'}>
+                    <b data-pass={ratio >= 4.5 ? "aa" : ratio >= 3 ? "large" : "fail"}>
                       {ratio.toFixed(1)} : 1
                     </b>
                   </div>
@@ -165,6 +165,6 @@ const ColourPage = () => {
     </>
   );
 };
-ColourPage.displayName = 'ColourPage';
+ColourPage.displayName = "ColourPage";
 
 export { ColourPage };

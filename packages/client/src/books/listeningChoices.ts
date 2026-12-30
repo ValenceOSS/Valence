@@ -1,11 +1,11 @@
-import { chapterPlaying } from '@ValenceClient/books/chapterPlaying';
-import { describeSpeed } from '@ValenceClient/books/describeSpeed';
-import { LISTENING_CHOICES } from '@ValenceClient/books/LISTENING_CHOICES';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import type { AudiobookPlayerState } from '@ValenceClient/books/createAudiobookPlayer';
-import { t } from '@ValenceI18n/t';
+import { chapterPlaying } from "@ValenceClient/books/chapterPlaying";
+import { describeSpeed } from "@ValenceClient/books/describeSpeed";
+import { LISTENING_CHOICES } from "@ValenceClient/books/LISTENING_CHOICES";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import type { AudiobookPlayerState } from "@ValenceClient/books/createAudiobookPlayer";
+import { t } from "@ValenceI18n/t";
 
-type ListeningPanel = 'speed' | 'sleep' | 'chapters';
+type ListeningPanel = "speed" | "sleep" | "chapters";
 
 type ListeningChoice = {
   id: string;
@@ -26,7 +26,7 @@ const listeningChoices = (
   panel: ListeningPanel,
   state: AudiobookPlayerState,
 ): ListeningChoice[] => {
-  if (panel === 'speed') {
+  if (panel === "speed") {
     return LISTENING_CHOICES.speeds.map((speed) => ({
       id: speed.toString(),
       label: describeSpeed(speed),
@@ -34,18 +34,18 @@ const listeningChoices = (
     }));
   }
 
-  if (panel === 'sleep') {
+  if (panel === "sleep") {
     return [
-      { id: 'off', label: t('common.off'), isCurrent: state.sleep.kind === 'off' },
+      { id: "off", label: t("common.off"), isCurrent: state.sleep.kind === "off" },
       ...LISTENING_CHOICES.sleepMinutes.map((minutes) => ({
         id: minutes.toString(),
-        label: t('client.books.listeningChoices.minutesMinutes', { minutes: minutes.toString() }),
+        label: t("client.books.listeningChoices.minutesMinutes", { minutes: minutes.toString() }),
         isCurrent: false,
       })),
       {
-        id: 'endOfChapter',
-        label: t('client.books.listeningChoices.endOfThisChapter'),
-        isCurrent: state.sleep.kind === 'endOfChapter',
+        id: "endOfChapter",
+        label: t("client.books.listeningChoices.endOfThisChapter"),
+        isCurrent: state.sleep.kind === "endOfChapter",
       },
     ];
   }

@@ -1,4 +1,4 @@
-import type { Reencode } from '@ValenceContracts/schemas/Reencode';
+import type { Reencode } from "@ValenceContracts/schemas/Reencode";
 
 type ReencodeReviewProps = {
   reencode: Reencode | null;

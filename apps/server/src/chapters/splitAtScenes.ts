@@ -1,5 +1,5 @@
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
-import type { CreditFrame } from '@ValenceServer/transcoder/TranscoderClient';
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
+import type { CreditFrame } from "@ValenceServer/transcoder/TranscoderClient";
 
 const LONG_SECONDS = 70 * 60;
 

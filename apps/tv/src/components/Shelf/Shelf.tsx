@@ -1,16 +1,16 @@
-import { memo } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
-import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
-import { MediaCard } from '@ValenceTv/components/MediaCard/MediaCard';
-import { RoundCard } from '@ValenceTv/components/RoundCard/RoundCard';
-import { ROUND_CARD_SIZE } from '@ValenceTv/components/RoundCard/ROUND_CARD_SIZE';
-import { cardSizes } from '@ValenceTv/components/MediaCard/cardSizes';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { ShelfProps } from './Shelf.types';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { FocusedOnTop } from '@ValenceTv/components/FocusedOnTop/FocusedOnTop';
-import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
+import { memo } from "react";
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
+import { watchedFraction } from "@ValenceContracts/schemas/WatchProgress";
+import { MediaCard } from "@ValenceTv/components/MediaCard/MediaCard";
+import { RoundCard } from "@ValenceTv/components/RoundCard/RoundCard";
+import { ROUND_CARD_SIZE } from "@ValenceTv/components/RoundCard/ROUND_CARD_SIZE";
+import { cardSizes } from "@ValenceTv/components/MediaCard/cardSizes";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { ShelfProps } from "./Shelf.types";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { FocusedOnTop } from "@ValenceTv/components/FocusedOnTop/FocusedOnTop";
+import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";
 
 const LARGER = 1.3;
 
@@ -80,7 +80,7 @@ const ShelfRow = ({
   progress,
   onOpen,
   onHold,
-  shape = 'wide',
+  shape = "wide",
   isLarge = false,
   isRound = false,
   areEpisodes = false,
@@ -153,17 +153,17 @@ const ShelfRow = ({
 
 const Shelf = memo(ShelfRow, isSameShelf);
 
-Shelf.displayName = 'Shelf';
+Shelf.displayName = "Shelf";
 
 const styles = StyleSheet.create({
   shelf: { gap: tokens.space.xs },
   title: {
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },
-  row: { overflow: 'visible', marginTop: -tokens.space.xs },
+  row: { overflow: "visible", marginTop: -tokens.space.xs },
   inside: {
     paddingHorizontal: tokens.space.edge,
     paddingVertical: tokens.space.md,

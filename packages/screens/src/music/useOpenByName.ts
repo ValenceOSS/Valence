@@ -1,13 +1,13 @@
-import { useCallback } from 'react';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { dismiss } from '@ValenceLabs/core/components/Toast/dismiss';
-import { say as toast } from '@ValenceLabs/core/components/Toast/say';
-import { working } from '@ValenceLabs/core/components/Toast/working';
-import { findByName } from '@ValenceClient/music/findByName';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import type { AskedByName } from '@ValenceClient/music/findByName';
-import { t } from '@ValenceI18n/t';
+import { useCallback } from "react";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { dismiss } from "@ValenceLabs/core/components/Toast/dismiss";
+import { say as toast } from "@ValenceLabs/core/components/Toast/say";
+import { working } from "@ValenceLabs/core/components/Toast/working";
+import { findByName } from "@ValenceClient/music/findByName";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import type { AskedByName } from "@ValenceClient/music/findByName";
+import { t } from "@ValenceI18n/t";
 
 const SAID_FINDING_AFTER_MS = 500;
 
@@ -25,10 +25,10 @@ const useOpenByName = (): ((asked: AskedByName) => void) => {
 
   return useCallback(
     (asked: AskedByName) => {
-      const name = asked.kind === 'album' ? asked.album : asked.artist;
+      const name = asked.kind === "album" ? asked.album : asked.artist;
       const id = `finding-${asked.kind}-${name}`;
       const saying = setTimeout(() => {
-        working(t('screens.openByName.finding', { name }), { id });
+        working(t("screens.openByName.finding", { name }), { id });
       }, SAID_FINDING_AFTER_MS);
 
       void findByName(asked).then((found) => {
@@ -36,16 +36,16 @@ const useOpenByName = (): ((asked: AskedByName) => void) => {
         dismiss(id);
 
         if (found === null) {
-          failed(t('screens.openByName.couldNotFind', { name }));
+          failed(t("screens.openByName.couldNotFind", { name }));
 
           return;
         }
 
         if (found.isArtistInstead) {
-          toast(t('screens.openByName.artistInstead', { album: name, artist: asked.artist }));
+          toast(t("screens.openByName.artistInstead", { album: name, artist: asked.artist }));
         }
 
-        if ('view' in found.place) {
+        if ("view" in found.place) {
           open(found.place.view);
         } else {
           go({ asking: `${found.place.ask.kind}:${found.place.ask.id}` });

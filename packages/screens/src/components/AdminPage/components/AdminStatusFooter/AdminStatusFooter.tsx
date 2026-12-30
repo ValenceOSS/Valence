@@ -1,19 +1,19 @@
 import {
   CircleArrowDown as CircleArrowDownFilledIcon,
   CircleCheck as CircleCheckFilledIcon,
-} from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { t } from '@ValenceI18n/t';
-import { AccelerationNote } from '@ValenceScreens/components/AdminPage/components/AccelerationNote/AccelerationNote';
-import type { AdminStatusFooterProps } from './AdminStatusFooter.types';
+} from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { t } from "@ValenceI18n/t";
+import { AccelerationNote } from "@ValenceScreens/components/AdminPage/components/AccelerationNote/AccelerationNote";
+import type { AdminStatusFooterProps } from "./AdminStatusFooter.types";
 
 const PILL_LOOKS = {
-  quiet: 'border-success/25 bg-success/10 text-success',
-  warning: 'border-busy/25 bg-busy/10 text-busy',
-  danger: 'border-error/25 bg-error/10 text-error',
-  update: 'border-highlight/30 bg-highlight/10 text-highlight',
+  quiet: "border-success/25 bg-success/10 text-success",
+  warning: "border-busy/25 bg-busy/10 text-busy",
+  danger: "border-error/25 bg-error/10 text-error",
+  update: "border-highlight/30 bg-highlight/10 text-highlight",
 } as const;
 
 /**
@@ -43,19 +43,19 @@ const AdminStatusFooter = ({
   isInHeader = false,
   isPillOnly = false,
 }: AdminStatusFooterProps) => {
-  const look = latest === null ? (acceleration?.tone ?? 'quiet') : 'update';
+  const look = latest === null ? (acceleration?.tone ?? "quiet") : "update";
 
   return (
     <div
       className={cn(
-        'flex min-w-0 items-center gap-3',
-        isInHeader ? 'shrink-0' : 'border-t border-line px-2.5 pt-3',
+        "flex min-w-0 items-center gap-3",
+        isInHeader ? "shrink-0" : "border-t border-line px-2.5 pt-3",
       )}
     >
       {isPillOnly ? null : (
-        <span className={cn('flex min-w-0 flex-col', isInHeader ? 'items-end text-end' : 'flex-1')}>
+        <span className={cn("flex min-w-0 flex-col", isInHeader ? "items-end text-end" : "flex-1")}>
           <span className="truncate text-[0.8125rem] font-medium text-text">
-            {t('common.valence')}
+            {t("common.valence")}
           </span>
 
           {acceleration === null ? null : (
@@ -79,24 +79,24 @@ const AdminStatusFooter = ({
           tooltip={false}
           label={
             latest === null
-              ? t('screens.adminPage.valenceVersion', { version })
+              ? t("screens.adminPage.valenceVersion", { version })
               : isLatestADevBuild
-                ? t('common.updateToDevBuild', { commit: latest })
-                : t('common.updateToVersion', { version: latest })
+                ? t("common.updateToDevBuild", { commit: latest })
+                : t("common.updateToVersion", { version: latest })
           }
           aria-label={
             latest === null
-              ? t('screens.adminPage.valenceVersion', { version })
+              ? t("screens.adminPage.valenceVersion", { version })
               : isLatestADevBuild
-                ? t('common.updateToDevBuild', { commit: latest })
-                : t('common.updateToVersion', { version: latest })
+                ? t("common.updateToDevBuild", { commit: latest })
+                : t("common.updateToVersion", { version: latest })
           }
           onClick={onOpenUpdates}
           className={cn(
-            'inline-flex shrink-0 items-center rounded-full border font-medium tabular-nums',
+            "inline-flex shrink-0 items-center rounded-full border font-medium tabular-nums",
             isInHeader
-              ? 'h-8 gap-1.5 pe-2.5 ps-3 text-[0.8125rem]'
-              : 'h-6 gap-1 pe-1.5 ps-2 text-xs',
+              ? "h-8 gap-1.5 pe-2.5 ps-3 text-[0.8125rem]"
+              : "h-6 gap-1 pe-1.5 ps-2 text-xs",
             PILL_LOOKS[look],
           )}
         >
@@ -111,6 +111,6 @@ const AdminStatusFooter = ({
   );
 };
 
-AdminStatusFooter.displayName = 'AdminStatusFooter';
+AdminStatusFooter.displayName = "AdminStatusFooter";
 
 export { AdminStatusFooter };

@@ -1,7 +1,7 @@
-import { sendToLinking } from './sendToLinking';
-import { RemotePersonSchema } from '@ValenceContracts/schemas/LinkSharing';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
-import type { RemotePerson } from '@ValenceContracts/schemas/LinkSharing';
+import { sendToLinking } from "./sendToLinking";
+import { RemotePersonSchema } from "@ValenceContracts/schemas/LinkSharing";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
+import type { RemotePerson } from "@ValenceContracts/schemas/LinkSharing";
 
 /**
  * Blocks one person from a linked server, or lets them back in.
@@ -18,7 +18,7 @@ const blockRemotePerson = (
 ): Promise<Sent<RemotePerson | null>> =>
   sendToLinking(
     `/${encodeURIComponent(id)}/people/${encodeURIComponent(personId)}/block`,
-    isBlocked ? 'PUT' : 'DELETE',
+    isBlocked ? "PUT" : "DELETE",
     RemotePersonSchema,
   );
 

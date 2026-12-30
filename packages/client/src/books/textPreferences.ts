@@ -1,23 +1,23 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { MOST_GAP } from '@ValenceClient/books/readerPreferences';
-import { READING_THEME_IDS } from '@ValenceCore/tokens/READING_THEME_IDS';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { MOST_GAP } from "@ValenceClient/books/readerPreferences";
+import { READING_THEME_IDS } from "@ValenceCore/tokens/READING_THEME_IDS";
 
-const STORAGE_KEY = 'valence.reader.text';
+const STORAGE_KEY = "valence.reader.text";
 
-const TEXT_SIZES = ['small', 'medium', 'large', 'larger'] as const;
+const TEXT_SIZES = ["small", "medium", "large", "larger"] as const;
 
-const TEXT_SPACINGS = ['tight', 'normal', 'loose'] as const;
+const TEXT_SPACINGS = ["tight", "normal", "loose"] as const;
 
-const TEXT_MARGINS = ['narrow', 'normal', 'wide'] as const;
+const TEXT_MARGINS = ["narrow", "normal", "wide"] as const;
 
-const TEXT_PAGES = ['light', 'sepia', 'dark'] as const;
+const TEXT_PAGES = ["light", "sepia", "dark"] as const;
 
 const TextPreferencesSchema = z.object({
-  size: z.enum(TEXT_SIZES).catch('medium'),
-  spacing: z.enum(TEXT_SPACINGS).catch('normal'),
-  margins: z.enum(TEXT_MARGINS).catch('normal'),
-  page: z.enum(TEXT_PAGES).catch('light'),
+  size: z.enum(TEXT_SIZES).catch("medium"),
+  spacing: z.enum(TEXT_SPACINGS).catch("normal"),
+  margins: z.enum(TEXT_MARGINS).catch("normal"),
+  page: z.enum(TEXT_PAGES).catch("light"),
   isDouble: z.boolean().catch(true),
   gap: z.number().int().min(0).max(MOST_GAP).catch(24),
   isAnimated: z.boolean().catch(true),
@@ -28,10 +28,10 @@ const TextPreferencesSchema = z.object({
 type TextPreferences = z.infer<typeof TextPreferencesSchema>;
 
 const DEFAULTS: TextPreferences = {
-  size: 'medium',
-  spacing: 'normal',
-  margins: 'normal',
-  page: 'light',
+  size: "medium",
+  spacing: "normal",
+  margins: "normal",
+  page: "light",
   isDouble: true,
   gap: 24,
   isAnimated: true,

@@ -1,4 +1,4 @@
-name: 'Build: Android phone APK'
+name: "Build: Android phone APK"
 
 # Builds the phone app for Android as an APK, for installing by hand outside Google Play, and attaches
 # it to a release as valence-android.apk.
@@ -22,13 +22,13 @@ on:
       tag:
         type: string
         required: false
-        default: ''
+        default: ""
   workflow_dispatch:
     inputs:
       tag:
         description: Release tag to build and attach the APK to; empty for the latest release
         required: false
-        default: ''
+        default: ""
 
 concurrency:
   group: android-apk-${{ inputs.tag }}
@@ -85,7 +85,7 @@ jobs:
       - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
       - run: pnpm install --frozen-lockfile
 
@@ -105,7 +105,7 @@ jobs:
           --output "$RUNNER_TEMP/valence-android.apk"
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-          EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: '1'
+          EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: "1"
 
       - name: Attach to the release
         run: gh release upload "$TAG" "$RUNNER_TEMP/valence-android.apk" --clobber --repo "$GITHUB_REPOSITORY"

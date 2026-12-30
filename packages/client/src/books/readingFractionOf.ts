@@ -1,4 +1,4 @@
-import type { BookReading } from '@ValenceContracts/schemas/Book';
+import type { BookReading } from "@ValenceContracts/schemas/Book";
 
 /**
  * How full a book's progress bar is: the share of an ebook read, or how far through the chapter

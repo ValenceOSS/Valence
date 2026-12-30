@@ -1,6 +1,6 @@
-import type { BookAbout } from './BookFile';
+import type { BookAbout } from "./BookFile";
 
-const COMIC_INFO = 'comicinfo.xml';
+const COMIC_INFO = "comicinfo.xml";
 
 const TITLE = /<Title\b[^>]{0,2000}>([^<]*)<\/Title>/i;
 
@@ -21,7 +21,7 @@ const WRITER = /<Writer\b[^>]{0,2000}>([^<]*)<\/Writer>/i;
 const textIn = (pattern: RegExp, xml: string): string | null => {
   const found = pattern.exec(xml)?.[1]?.trim();
 
-  return found === undefined || found === '' ? null : found;
+  return found === undefined || found === "" ? null : found;
 };
 
 /**
@@ -47,9 +47,9 @@ const readComicInfo = (xml: string): BookAbout | null => {
       writers === null
         ? []
         : writers
-            .split(',')
+            .split(",")
             .map((name) => name.trim())
-            .filter((name) => name !== ''),
+            .filter((name) => name !== ""),
     description: textIn(SUMMARY, xml),
   };
 

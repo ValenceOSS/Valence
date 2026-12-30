@@ -1,6 +1,6 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 type PhotographFileSystem = {
   list: (directory: string) => Promise<string[]>;
@@ -67,7 +67,7 @@ const movePhotographsOnce = async ({
         name,
         error instanceof Error
           ? verbatimMessage(error.message)
-          : toMessage('server.profiles.movePhotographsOnce.itCouldNotBeMoved'),
+          : toMessage("server.profiles.movePhotographsOnce.itCouldNotBeMoved"),
       );
     }
   }

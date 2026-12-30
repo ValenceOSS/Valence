@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { TroubleReason } from '@ValenceServer/sources/SourceTrouble';
+import { z } from "zod";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { TroubleReason } from "@ValenceServer/sources/SourceTrouble";
 
 const QUOTA_EXCEEDED = 4;
 
@@ -25,9 +25,9 @@ const deezerTroubleOf = (answer: JsonValue): TroubleReason | null => {
   }
 
   return read.data.error.code === QUOTA_EXCEEDED
-    ? 'rateLimited'
+    ? "rateLimited"
     : read.data.error.code === SERVICE_BUSY
-      ? 'faulty'
+      ? "faulty"
       : null;
 };
 

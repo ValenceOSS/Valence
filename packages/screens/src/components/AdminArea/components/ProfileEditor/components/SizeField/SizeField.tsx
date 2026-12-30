@@ -1,18 +1,18 @@
-import { useState } from 'react';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import type { SizeFieldProps } from './SizeField.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import type { SizeFieldProps } from "./SizeField.types";
+import { t } from "@ValenceI18n/t";
 
-type Unit = 'gb' | 'mb';
+type Unit = "gb" | "mb";
 
 const PER: Readonly<Record<Unit, number>> = { gb: 1024, mb: 1 };
 
 const UNITS: readonly { id: Unit; label: string }[] = [
-  { id: 'gb', label: t('screens.profileEditor.qualitySizes.gigabytesAnHour') },
-  { id: 'mb', label: t('screens.profileEditor.qualitySizes.megabytesAnHour') },
+  { id: "gb", label: t("screens.profileEditor.qualitySizes.gigabytesAnHour") },
+  { id: "mb", label: t("screens.profileEditor.qualitySizes.megabytesAnHour") },
 ];
 
 /**
@@ -25,8 +25,8 @@ const UNITS: readonly { id: Unit; label: string }[] = [
  */
 const writtenIn = (megabytes: number | null, unit: Unit): string =>
   megabytes === null
-    ? ''
-    : Number((megabytes / PER[unit]).toFixed(unit === 'gb' ? 2 : 0)).toString();
+    ? ""
+    : Number((megabytes / PER[unit]).toFixed(unit === "gb" ? 2 : 0)).toString();
 
 /**
  * A size an hour for one end of a quality's limits, typed in gigabytes or megabytes as chosen at
@@ -40,7 +40,7 @@ const writtenIn = (megabytes: number | null, unit: Unit): string =>
  * @param onChange - Told the size in megabytes, or null, once it is set.
  */
 const SizeField = ({ label, megabytes, onChange }: SizeFieldProps) => {
-  const [unit, setUnit] = useState<Unit>('gb');
+  const [unit, setUnit] = useState<Unit>("gb");
   const [text, setText] = useState(writtenIn(megabytes, unit));
   const [shownFor, setShownFor] = useState(megabytes);
 
@@ -53,8 +53,8 @@ const SizeField = ({ label, megabytes, onChange }: SizeFieldProps) => {
     const typed = text.trim();
     const amount = Number(typed);
 
-    if (typed === '' || !Number.isFinite(amount) || amount <= 0) {
-      setText('');
+    if (typed === "" || !Number.isFinite(amount) || amount <= 0) {
+      setText("");
 
       if (megabytes !== null) {
         onChange(null);
@@ -76,13 +76,13 @@ const SizeField = ({ label, megabytes, onChange }: SizeFieldProps) => {
         type="number"
         min={0}
         value={text}
-        placeholder={t('common.noLimit')}
+        placeholder={t("common.noLimit")}
         onValueChange={setText}
         onBlur={take}
       />
       <Select
         size="sm"
-        aria-label={t('screens.profileEditor.qualitySizes.unitForLabel', { label })}
+        aria-label={t("screens.profileEditor.qualitySizes.unitForLabel", { label })}
         value={unit}
         onValueChange={(next) => {
           const chosen = UNITS.find((one) => one.id === next)?.id;
@@ -103,6 +103,6 @@ const SizeField = ({ label, megabytes, onChange }: SizeFieldProps) => {
   );
 };
 
-SizeField.displayName = 'SizeField';
+SizeField.displayName = "SizeField";
 
 export { SizeField };

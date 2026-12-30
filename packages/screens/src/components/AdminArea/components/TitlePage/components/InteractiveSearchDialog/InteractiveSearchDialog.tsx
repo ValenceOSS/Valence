@@ -1,13 +1,13 @@
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { RequestReleasesTab } from '@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestReleasesTab/RequestReleasesTab';
-import { MagnetForm } from '@ValenceScreens/components/AdminArea/components/TitlePage/components/MagnetForm/MagnetForm';
-import { nameSearchScope } from '@ValenceClient/requests/nameSearchScope';
-import type { InteractiveSearchDialogProps } from './InteractiveSearchDialog.types';
-import { t } from '@ValenceI18n/t';
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { RequestReleasesTab } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestReleasesTab/RequestReleasesTab";
+import { MagnetForm } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/MagnetForm/MagnetForm";
+import { nameSearchScope } from "@ValenceClient/requests/nameSearchScope";
+import type { InteractiveSearchDialogProps } from "./InteractiveSearchDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Interactive search for a title: every release the indexers have for it, judged and best first,
@@ -27,12 +27,12 @@ const InteractiveSearchDialog = ({
 }: InteractiveSearchDialogProps) => {
   const title =
     request === null
-      ? t('screens.adminArea.titlePage.interactiveSearch')
+      ? t("screens.adminArea.titlePage.interactiveSearch")
       : scope === null
-        ? t('screens.adminArea.titlePage.interactiveSearchDialog.interactiveSearchForTitle', {
+        ? t("screens.adminArea.titlePage.interactiveSearchDialog.interactiveSearchForTitle", {
             title: request.title,
           })
-        : t('screens.adminArea.titlePage.interactiveSearchDialog.interactiveSearchForTitleScope', {
+        : t("screens.adminArea.titlePage.interactiveSearchDialog.interactiveSearchForTitleScope", {
             title: request.title,
             scope: nameSearchScope(scope),
           });
@@ -48,12 +48,12 @@ const InteractiveSearchDialog = ({
       }}
       size="stage"
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
+      <DialogHeader compact close closeLabel={t("common.close")}>
         <DialogTitle>{title}</DialogTitle>
         <DialogSubtitle>
           {scope !== null && scope.episode === null
-            ? t('screens.adminArea.titlePage.interactiveSearchDialog.onlyWholeSeasonReleases')
-            : t('screens.adminArea.titlePage.interactiveSearchDialog.pickingOneReplaces')}
+            ? t("screens.adminArea.titlePage.interactiveSearchDialog.onlyWholeSeasonReleases")
+            : t("screens.adminArea.titlePage.interactiveSearchDialog.pickingOneReplaces")}
         </DialogSubtitle>
       </DialogHeader>
 
@@ -86,6 +86,6 @@ const InteractiveSearchDialog = ({
   );
 };
 
-InteractiveSearchDialog.displayName = 'InteractiveSearchDialog';
+InteractiveSearchDialog.displayName = "InteractiveSearchDialog";
 
 export { InteractiveSearchDialog };

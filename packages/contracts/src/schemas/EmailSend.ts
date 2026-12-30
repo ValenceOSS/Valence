@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
 
-const EMAIL_KINDS = ['setupLink', 'passwordReset', 'test'] as const;
+const EMAIL_KINDS = ["setupLink", "passwordReset", "test"] as const;
 
-const EMAIL_SEND_STATES = ['sent', 'failed'] as const;
+const EMAIL_SEND_STATES = ["sent", "failed"] as const;
 
 const EmailKindSchema = z.enum(EMAIL_KINDS);
 

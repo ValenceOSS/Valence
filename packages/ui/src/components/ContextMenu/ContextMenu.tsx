@@ -1,12 +1,12 @@
-import * as RadixContextMenu from '@radix-ui/react-context-menu';
-import { cn } from '@ValenceUI/cn';
-import { POPUP_MOTION } from '@ValenceUI/animations/motion';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { MENU } from '@ValenceUI/tokens/menu';
-import { MenuItemFace } from '@ValenceUI/MenuItemFace';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
-import { usePortalContainer } from '@ValenceUI/usePortalContainer';
-import type { ContextMenuProps } from './ContextMenu.types';
+import * as RadixContextMenu from "@radix-ui/react-context-menu";
+import { cn } from "@ValenceUI/cn";
+import { POPUP_MOTION } from "@ValenceUI/animations/motion";
+import { HoverHighlight } from "@ValenceUI/HoverHighlight";
+import { MENU } from "@ValenceUI/tokens/menu";
+import { MenuItemFace } from "@ValenceUI/MenuItemFace";
+import { useSlidingHighlight } from "@ValenceUI/useSlidingHighlight";
+import { usePortalContainer } from "@ValenceUI/usePortalContainer";
+import type { ContextMenuProps } from "./ContextMenu.types";
 
 /**
  * The menu that opens where somebody right-clicks — or presses and holds on a touch screen — over
@@ -35,7 +35,7 @@ const ContextMenu = ({
 
   return (
     <RadixContextMenu.Root>
-      <RadixContextMenu.Trigger disabled={isDisabled} className={cn('block', className)}>
+      <RadixContextMenu.Trigger disabled={isDisabled} className={cn("block", className)}>
         {children}
       </RadixContextMenu.Trigger>
 
@@ -48,7 +48,7 @@ const ContextMenu = ({
           collisionPadding={8}
           className={cn(
             MENU.content,
-            'max-h-[min(80vh,var(--radix-context-menu-content-available-height))] overflow-y-auto',
+            "max-h-[min(80vh,var(--radix-context-menu-content-available-height))] overflow-y-auto",
             POPUP_MOTION,
           )}
         >
@@ -65,7 +65,7 @@ const ContextMenu = ({
             {groups.map((group, index) => (
               <RadixContextMenu.Group
                 key={group.name ?? `group-${index.toString()}`}
-                className={cn(MENU.group, index === 0 ? '' : MENU.groupAfterFirst)}
+                className={cn(MENU.group, index === 0 ? "" : MENU.groupAfterFirst)}
               >
                 {group.name === undefined ? null : (
                   <RadixContextMenu.Label className={MENU.label}>
@@ -78,7 +78,7 @@ const ContextMenu = ({
                     key={item.id}
                     data-highlight={item.id}
                     disabled={item.isDisabled ?? false}
-                    {...(item.isCurrent === true ? { 'aria-current': 'true' as const } : {})}
+                    {...(item.isCurrent === true ? { "aria-current": "true" as const } : {})}
                     onSelect={(event) => {
                       if (item.keepsOpen === true) {
                         event.preventDefault();
@@ -103,6 +103,6 @@ const ContextMenu = ({
   );
 };
 
-ContextMenu.displayName = 'ContextMenu';
+ContextMenu.displayName = "ContextMenu";
 
 export { ContextMenu };

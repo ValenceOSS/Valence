@@ -1,10 +1,10 @@
-import { isSameTitle } from '@ValenceRequests/mediaRequests/isSameTitle';
-import { namesInTitle } from '@ValenceRequests/mediaRequests/namesInTitle';
-import type { ParsedRelease } from '@ValenceContracts/schemas/ParsedRelease';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { isSameTitle } from "@ValenceRequests/mediaRequests/isSameTitle";
+import { namesInTitle } from "@ValenceRequests/mediaRequests/namesInTitle";
+import type { ParsedRelease } from "@ValenceContracts/schemas/ParsedRelease";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
-type Matchable = Pick<RequestItemRecord, 'id' | 'season' | 'episode' | 'airDate'>;
+type Matchable = Pick<RequestItemRecord, "id" | "season" | "episode" | "airDate">;
 
 /**
  * Whether a release's year could be the one asked for: a year either side, since a film's year
@@ -80,7 +80,7 @@ const byAbsoluteNumber = <Item extends Matchable>(
  * @returns The ones it holds, or none where it is not for this request.
  */
 const matchRelease = <Item extends Matchable>(
-  request: Pick<MediaRequestRecord, 'kind' | 'title' | 'aliases' | 'year'>,
+  request: Pick<MediaRequestRecord, "kind" | "title" | "aliases" | "year">,
   items: readonly Item[],
   parsed: ParsedRelease,
   madeAt: string | null = null,
@@ -99,7 +99,7 @@ const matchRelease = <Item extends Matchable>(
     parsed.airDate !== null ||
     parsed.isCompleteSeries;
 
-  if (request.kind === 'film') {
+  if (request.kind === "film") {
     return isEpisodic ? [] : items.filter((item) => item.season === null);
   }
 

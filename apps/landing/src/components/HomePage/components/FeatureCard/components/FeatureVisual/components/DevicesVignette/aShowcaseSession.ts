@@ -1,7 +1,7 @@
-import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
-import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
+import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 
 type ShowcaseSessionOf = {
   id: string;
@@ -23,24 +23,24 @@ const LASTS_SECONDS = 3120;
  * @returns The plan the server would have made.
  */
 const planOf = (isConverting: boolean): PlaybackPlan => {
-  const asItIs = { code: 'ClientSupportsSource', detail: verbatimMessage('') } as const;
+  const asItIs = { code: "ClientSupportsSource", detail: verbatimMessage("") } as const;
 
   return {
-    mediaId: 'showcase',
-    container: { kind: 'passthrough', reason: asItIs },
+    mediaId: "showcase",
+    container: { kind: "passthrough", reason: asItIs },
     video: isConverting
       ? {
-          kind: 'transcode',
-          codec: 'h264',
-          range: 'SDR',
+          kind: "transcode",
+          codec: "h264",
+          range: "SDR",
           maxBitrateKbps: 8000,
           maxWidth: 1920,
           maxHeight: 1080,
-          reason: { code: 'VideoCodecNotSupported', detail: verbatimMessage('') },
+          reason: { code: "VideoCodecNotSupported", detail: verbatimMessage("") },
         }
-      : { kind: 'passthrough', reason: asItIs },
-    audio: { kind: 'passthrough', streamIndex: 1, reason: asItIs },
-    subtitles: { kind: 'none', reason: asItIs },
+      : { kind: "passthrough", reason: asItIs },
+    audio: { kind: "passthrough", streamIndex: 1, reason: asItIs },
+    subtitles: { kind: "none", reason: asItIs },
   };
 };
 
@@ -76,7 +76,7 @@ const aShowcaseSession = (of: ShowcaseSessionOf): ActiveSession => ({
     episodeNumber: of.episode?.number ?? null,
     hasPoster: false,
     hasBackdrop: false,
-    mode: of.isConverting ? 'transcode' : 'direct',
+    mode: of.isConverting ? "transcode" : "direct",
     plan: planOf(of.isConverting),
     reuse: null,
     hardware: null,

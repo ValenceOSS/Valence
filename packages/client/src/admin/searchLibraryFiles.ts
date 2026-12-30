@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { LibraryFileSearchSchema } from '@ValenceContracts/schemas/LibraryFiles';
-import type { LibraryFileSearch } from '@ValenceContracts/schemas/LibraryFiles';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { LibraryFileSearchSchema } from "@ValenceContracts/schemas/LibraryFiles";
+import type { LibraryFileSearch } from "@ValenceContracts/schemas/LibraryFiles";
 
 /**
  * Finds files and folders inside the libraries whose names hold some words, a few levels below a

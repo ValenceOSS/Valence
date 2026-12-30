@@ -1,14 +1,14 @@
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { MediaTile } from '@ValenceLabs/core/components/MediaTile/MediaTile';
-import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
-import { useMatchesMedia } from '@ValenceLabs/core/functions/useMatchesMedia';
-import { catalogueArtUrl } from '@ValenceClient/requests/catalogueArtUrl';
-import { TITLE_STATUS_TONES } from '@ValenceScreens/requests/TITLE_STATUS_TONES';
-import { meterOf } from './meterOf';
-import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
-import type { CatalogueGridProps } from './CatalogueGrid.types';
-import { t } from '@ValenceI18n/t';
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { MediaTile } from "@ValenceLabs/core/components/MediaTile/MediaTile";
+import { VirtualGrid } from "@ValenceLabs/core/components/VirtualGrid/VirtualGrid";
+import { useMatchesMedia } from "@ValenceLabs/core/functions/useMatchesMedia";
+import { catalogueArtUrl } from "@ValenceClient/requests/catalogueArtUrl";
+import { TITLE_STATUS_TONES } from "@ValenceScreens/requests/TITLE_STATUS_TONES";
+import { meterOf } from "./meterOf";
+import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
+import type { CatalogueGridProps } from "./CatalogueGrid.types";
+import { t } from "@ValenceI18n/t";
 
 const CARD_WIDTHS: Readonly<Record<MediaGridSize, number>> = {
   small: 130,
@@ -22,7 +22,7 @@ const PHONE_CARD_WIDTHS: Readonly<Record<MediaGridSize, number>> = {
   large: 220,
 };
 
-const ROOM_OF_A_TABLET = '(min-width: 48rem)';
+const ROOM_OF_A_TABLET = "(min-width: 48rem)";
 
 const POSTER_TO_WIDTH = 1.5;
 
@@ -58,7 +58,7 @@ const CatalogueGrid = ({
   return (
     <VirtualGrid
       count={entries.length}
-      label={t('screens.adminArea.cataloguePanel.titles')}
+      label={t("screens.adminArea.cataloguePanel.titles")}
       leastCardWidth={least}
       rowHeight={least * (isSquare ? 1 : POSTER_TO_WIDTH) + UNDER_A_CARD}
     >
@@ -71,15 +71,15 @@ const CatalogueGrid = ({
 
         const imageUrl = catalogueArtUrl(entry);
         const meter = meterOf(entry);
-        const isChoosable = isChoosing && entry.status === 'toApprove' && entry.requestId !== null;
+        const isChoosable = isChoosing && entry.status === "toApprove" && entry.requestId !== null;
 
         return (
           <div className="relative">
             <MediaTile
               title={entry.title}
-              subtitle={entry.subtitle ?? entry.year?.toString() ?? ''}
+              subtitle={entry.subtitle ?? entry.year?.toString() ?? ""}
               picture={imageUrl}
-              shape={isSquare ? 'square' : 'poster'}
+              shape={isSquare ? "square" : "poster"}
               corner={
                 <span role="img" aria-label={meter.label} className="flex">
                   <Badge
@@ -87,8 +87,8 @@ const CatalogueGrid = ({
                     tone={TITLE_STATUS_TONES[entry.status].badge}
                     icon={TITLE_STATUS_TONES[entry.status].icon ?? null}
                   >
-                    {entry.status === 'library' && entry.held < entry.total
-                      ? t('screens.adminArea.titlePage.seasonList.heldOfTotal', {
+                    {entry.status === "library" && entry.held < entry.total
+                      ? t("screens.adminArea.titlePage.seasonList.heldOfTotal", {
                           held: entry.held.toString(),
                           total: entry.total.toString(),
                         })
@@ -96,7 +96,7 @@ const CatalogueGrid = ({
                   </Badge>
                 </span>
               }
-              {...(meter.value < 100 && (entry.held > 0 || entry.status === 'missing')
+              {...(meter.value < 100 && (entry.held > 0 || entry.status === "missing")
                 ? { meter }
                 : {})}
               onPress={() => {
@@ -111,7 +111,7 @@ const CatalogueGrid = ({
             {isChoosable ? (
               <span className="absolute start-2 top-2 rounded-md z-20 bg-raised p-1 shadow-raise">
                 <Checkbox
-                  label={t('common.selectTitle', { title: entry.title })}
+                  label={t("common.selectTitle", { title: entry.title })}
                   hideLabel
                   checked={chosen.has(entry.key)}
                   onCheckedChange={(isChosen) => {
@@ -127,6 +127,6 @@ const CatalogueGrid = ({
   );
 };
 
-CatalogueGrid.displayName = 'CatalogueGrid';
+CatalogueGrid.displayName = "CatalogueGrid";
 
 export { CatalogueGrid };

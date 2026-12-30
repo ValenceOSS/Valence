@@ -1,4 +1,4 @@
-import { webNameKey } from '@ValenceServer/music/web/webNameKey';
+import { webNameKey } from "@ValenceServer/music/web/webNameKey";
 
 const SOUNDTRACK =
   /\b(?:soundtrack|sound track|motion picture|score|ost|music from|songs from|series)\b/u;
@@ -6,7 +6,7 @@ const SOUNDTRACK =
 const NOT_THE_RECORDINGS =
   /\b(?:karaoke|tribute|lullaby|made famous|cover version|piano version)\b/u;
 
-const wordsOf = (name: string): string => ` ${name.replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
+const wordsOf = (name: string): string => ` ${name.replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
 
 /**
  * Whether an album is, by its name, the music of a film or a show, and not somebody else playing it.
@@ -21,7 +21,7 @@ const isSoundtrackOf = (album: string, title: string): boolean => {
   const wanted = wordsOf(webNameKey(title)).trim();
 
   return (
-    wanted !== '' &&
+    wanted !== "" &&
     wordsOf(named).includes(` ${wanted} `) &&
     SOUNDTRACK.test(named) &&
     !NOT_THE_RECORDINGS.test(named)

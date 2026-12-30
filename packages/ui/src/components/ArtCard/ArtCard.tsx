@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Link } from '@ValenceUI/Link';
-import { cn } from '@ValenceUI/cn';
-import { WatchedBar } from '@ValenceUI/WatchedBar';
-import type { ArtCardProps } from './ArtCard.types';
+import { useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { Link } from "@ValenceUI/Link";
+import { cn } from "@ValenceUI/cn";
+import { WatchedBar } from "@ValenceUI/WatchedBar";
+import type { ArtCardProps } from "./ArtCard.types";
 
 /**
  * A title as a picture alone, the way a streaming service's home page lays one out: its backdrop,
@@ -50,13 +50,13 @@ const ArtCard = ({
         <img
           src={imageUrl}
           alt=""
-          {...(isLazy ? { loading: 'lazy' } : {})}
+          {...(isLazy ? { loading: "lazy" } : {})}
           decoding="async"
           draggable={false}
           className={`absolute inset-0 size-full object-cover ${
             isStill
-              ? ''
-              : 'transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] motion-reduce:transition-none hover-hover:group-hover:scale-[1.03]'
+              ? ""
+              : "transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] motion-reduce:transition-none hover-hover:group-hover:scale-[1.03]"
           }`}
         />
       )}
@@ -67,7 +67,7 @@ const ArtCard = ({
         <img
           src={logoUrl}
           alt=""
-          {...(isLazy ? { loading: 'lazy' } : {})}
+          {...(isLazy ? { loading: "lazy" } : {})}
           decoding="async"
           draggable={false}
           className="absolute bottom-[14%] start-[6%] max-h-[40%] max-w-[55%] object-contain object-left-bottom drop-shadow-lg"
@@ -90,7 +90,7 @@ const ArtCard = ({
   );
 
   return (
-    <div className={cn('flex flex-col gap-2', className)}>
+    <div className={cn("flex flex-col gap-2", className)}>
       {href === undefined ? (
         <Button
           variant="bare"
@@ -119,6 +119,6 @@ const ArtCard = ({
   );
 };
 
-ArtCard.displayName = 'ArtCard';
+ArtCard.displayName = "ArtCard";
 
 export { ArtCard };

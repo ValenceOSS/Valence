@@ -1,5 +1,5 @@
-import { concernKey } from '@ValenceScreens/components/AdminArea/concernKey';
-import type { Concern } from '@ValenceScreens/components/AdminArea/collectConcerns';
+import { concernKey } from "@ValenceScreens/components/AdminArea/concernKey";
+import type { Concern } from "@ValenceScreens/components/AdminArea/collectConcerns";
 
 /**
  * The dismissals still worth keeping: those of concerns that still stand. Once a concern has gone,
@@ -12,7 +12,7 @@ import type { Concern } from '@ValenceScreens/components/AdminArea/collectConcer
  */
 const standingDismissals = (
   dismissed: readonly string[],
-  concerns: readonly Pick<Concern, 'id' | 'title'>[],
+  concerns: readonly Pick<Concern, "id" | "title">[],
 ): string[] => {
   const standing = new Set(concerns.map(concernKey));
 

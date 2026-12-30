@@ -1,13 +1,13 @@
-import { serverAddress } from '@ValenceClient/session/serverAddress';
-import { whyNoPasskeysAt } from '@ValenceClient/session/whyNoPasskeysAt';
-import { swapTheHandBack } from '@ValenceClient/phone/swapTheHandBack';
-import { aSecretAndItsChallenge } from '@ValenceDesktop/platform/aSecretAndItsChallenge';
-import type { Passkeys } from '@ValenceClient/platform/Platform.types';
+import { serverAddress } from "@ValenceClient/session/serverAddress";
+import { whyNoPasskeysAt } from "@ValenceClient/session/whyNoPasskeysAt";
+import { swapTheHandBack } from "@ValenceClient/phone/swapTheHandBack";
+import { aSecretAndItsChallenge } from "@ValenceDesktop/platform/aSecretAndItsChallenge";
+import type { Passkeys } from "@ValenceClient/platform/Platform.types";
 
 type Reply<Done> =
-  | { kind: 'done'; done: Done }
-  | { kind: 'cancelled' }
-  | { kind: 'failed'; reason: string };
+  | { kind: "done"; done: Done }
+  | { kind: "cancelled" }
+  | { kind: "failed"; reason: string };
 
 /**
  * Reads what the app's own process said about a passkey the way the application expects: what came
@@ -17,11 +17,11 @@ type Reply<Done> =
  * @returns What came of it, or nothing.
  */
 const whatCameOf = <Done>(reply: Reply<Done>): Done | null => {
-  if (reply.kind === 'failed') {
+  if (reply.kind === "failed") {
     throw new Error(reply.reason);
   }
 
-  return reply.kind === 'done' ? reply.done : null;
+  return reply.kind === "done" ? reply.done : null;
 };
 
 /**
@@ -41,30 +41,30 @@ const theDesktopsPasskeys = (): Passkeys => {
   const unable = address === null ? null : whyNoPasskeysAt(address);
 
   if (unable !== null) {
-    return { kind: 'none', why: unable };
+    return { kind: "none", why: unable };
   }
 
   const { passkeys } = window.valence;
 
-  if (passkeys.way === 'system') {
+  if (passkeys.way === "system") {
     return {
-      kind: 'through-the-system',
+      kind: "through-the-system",
       ask: async (options) => whatCameOf(await passkeys.ask(options)),
       make: async (options) => whatCameOf(await passkeys.make(options)),
     };
   }
 
   return {
-    kind: 'through-a-sign-in-page',
+    kind: "through-a-sign-in-page",
     signIn: async (profileId) => {
       const { secret, challenge } = await aSecretAndItsChallenge();
       const reply = await passkeys.signInOnAPage(challenge, profileId);
 
-      if (reply.kind !== 'done') {
+      if (reply.kind !== "done") {
         return reply.kind;
       }
 
-      return (await swapTheHandBack(reply.done, secret)) ? 'in' : 'failed';
+      return (await swapTheHandBack(reply.done, secret)) ? "in" : "failed";
     },
     addOne: () => {
       passkeys.addOneInTheBrowser();

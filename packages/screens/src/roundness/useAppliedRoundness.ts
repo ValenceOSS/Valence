@@ -1,8 +1,8 @@
-import { useLayoutEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { useOfflineMode } from '@ValenceClient/offline/useOfflineMode';
-import { appearanceQueries } from '@ValenceClient/query/appearanceQueries';
-import { applyRoundness } from '@ValenceScreens/roundness/applyRoundness';
+import { useLayoutEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useOfflineMode } from "@ValenceClient/offline/useOfflineMode";
+import { appearanceQueries } from "@ValenceClient/query/appearanceQueries";
+import { applyRoundness } from "@ValenceScreens/roundness/applyRoundness";
 
 /**
  * Keeps the document marked with how round the server says everything should be.
@@ -14,7 +14,7 @@ import { applyRoundness } from '@ValenceScreens/roundness/applyRoundness';
 const useAppliedRoundness = (): void => {
   const { isOffline } = useOfflineMode();
   const asked = useQuery({ ...appearanceQueries.appearance(), enabled: !isOffline });
-  const roundness = asked.data?.roundness ?? 'default';
+  const roundness = asked.data?.roundness ?? "default";
 
   useLayoutEffect(() => {
     applyRoundness(roundness);

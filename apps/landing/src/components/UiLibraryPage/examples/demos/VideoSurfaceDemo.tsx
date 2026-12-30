@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { VideoSurface } from '@ValenceUI/VideoSurface';
+import { useRef } from "react";
+import { VideoSurface } from "@ValenceUI/VideoSurface";
 
 /**
  * The surface every video in Valence plays on, here waiting on its poster, as it stands before a
@@ -20,6 +20,6 @@ const VideoSurfaceDemo = () => {
   );
 };
 
-VideoSurfaceDemo.displayName = 'VideoSurfaceDemo';
+VideoSurfaceDemo.displayName = "VideoSurfaceDemo";
 
 export { VideoSurfaceDemo };

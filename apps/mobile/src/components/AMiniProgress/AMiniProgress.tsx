@@ -1,10 +1,10 @@
-import { StyleSheet, View } from 'react-native';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { AMiniProgressProps } from './AMiniProgress.types';
+import { StyleSheet, View } from "react-native";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { AMiniProgressProps } from "./AMiniProgress.types";
 
 const styles = StyleSheet.create({
-  track: { borderRadius: 2, height: 3, marginTop: 5, overflow: 'hidden' },
+  track: { borderRadius: 2, height: 3, marginTop: 5, overflow: "hidden" },
   played: { borderRadius: 2, height: 3 },
 });
 
@@ -36,6 +36,6 @@ const AMiniProgress = ({ positionSeconds, durationSeconds }: AMiniProgressProps)
   );
 };
 
-AMiniProgress.displayName = 'AMiniProgress';
+AMiniProgress.displayName = "AMiniProgress";
 
 export { AMiniProgress };

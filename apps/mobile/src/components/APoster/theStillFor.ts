@@ -1,6 +1,6 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Where to read a still from a title — its backdrop, or its poster where it has no backdrop — or
@@ -11,9 +11,9 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
  */
 const theStillFor = (media: MediaSummary): string | null =>
   media.hasBackdrop
-    ? onThisServer(artworkUrl(media.id, 'backdrop', { size: 'medium' }))
+    ? onThisServer(artworkUrl(media.id, "backdrop", { size: "medium" }))
     : media.hasPoster
-      ? onThisServer(artworkUrl(media.id, 'poster', { size: 'medium' }))
+      ? onThisServer(artworkUrl(media.id, "poster", { size: "medium" }))
       : null;
 
 export { theStillFor };

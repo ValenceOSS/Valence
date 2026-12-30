@@ -1,5 +1,5 @@
-import { useLayoutEffect } from 'react';
-import type { RefObject } from 'react';
+import { useLayoutEffect } from "react";
+import type { RefObject } from "react";
 
 type ScrollHeldParts = {
   scroller: RefObject<HTMLElement | null>;
@@ -27,7 +27,7 @@ const useScrollHeldAsItShrinks = ({ scroller, content, spacer }: ScrollHeldParts
       scrolled === null ||
       held === null ||
       room === null ||
-      typeof ResizeObserver === 'undefined'
+      typeof ResizeObserver === "undefined"
     ) {
       return undefined;
     }
@@ -58,11 +58,11 @@ const useScrollHeldAsItShrinks = ({ scroller, content, spacer }: ScrollHeldParts
     });
 
     watcher.observe(held);
-    scrolled.addEventListener('scroll', onScroll, { passive: true });
+    scrolled.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       watcher.disconnect();
-      scrolled.removeEventListener('scroll', onScroll);
+      scrolled.removeEventListener("scroll", onScroll);
     };
   }, [scroller, content, spacer]);
 };

@@ -1,4 +1,4 @@
-import type { FilePlace } from '@ValenceLabs/core/components/FileManager/FileManager.types';
+import type { FilePlace } from "@ValenceLabs/core/components/FileManager/FileManager.types";
 
 type FilePlacesProps = {
   label: string;

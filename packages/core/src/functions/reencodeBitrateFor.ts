@@ -1,8 +1,8 @@
-import { efficiencyOf } from '@ValenceCore/functions/encodeBitrateFor';
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import { frameRateAllowance } from '@ValenceCore/functions/resolveQualityStep';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
+import { efficiencyOf } from "@ValenceCore/functions/encodeBitrateFor";
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import { frameRateAllowance } from "@ValenceCore/functions/resolveQualityStep";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
 
 type ReencodeBitrate = {
   capKbps: number;

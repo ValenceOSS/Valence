@@ -1,11 +1,11 @@
-import { whereANotificationLeads } from '@ValenceClient/notifications/whereANotificationLeads';
-import type { Notification } from '@ValenceContracts/schemas/Notification';
+import { whereANotificationLeads } from "@ValenceClient/notifications/whereANotificationLeads";
+import type { Notification } from "@ValenceContracts/schemas/Notification";
 
-type NotificationSubject = 'music' | 'film' | 'show' | 'book';
+type NotificationSubject = "music" | "film" | "show" | "book";
 
-const ABOUT_MUSIC = new Set(['server.notifications.summariseNewMedia.somethingNewToListenTo']);
+const ABOUT_MUSIC = new Set(["server.notifications.summariseNewMedia.somethingNewToListenTo"]);
 
-const ABOUT_AN_EPISODE = new Set(['server.notifications.noticesOfNewMedia.newEpisodeOfShow']);
+const ABOUT_AN_EPISODE = new Set(["server.notifications.noticesOfNewMedia.newEpisodeOfShow"]);
 
 /**
  * What kind of thing a notification is about, so it can be marked with the library it went into: an
@@ -17,23 +17,23 @@ const ABOUT_AN_EPISODE = new Set(['server.notifications.noticesOfNewMedia.newEpi
  * @returns The kind, or nothing where it is about no one kind.
  */
 const whatANotificationIsAbout = (
-  notification: Pick<Notification, 'title' | 'link'>,
+  notification: Pick<Notification, "title" | "link">,
 ): NotificationSubject | null => {
   const leads = whereANotificationLeads(notification.link);
-  const code = notification.title.code ?? '';
+  const code = notification.title.code ?? "";
 
   switch (leads?.kind) {
-    case 'album':
-    case 'playlist':
-      return 'music';
-    case 'series':
-      return 'show';
-    case 'book':
-      return 'book';
-    case 'title':
-      return ABOUT_AN_EPISODE.has(code) ? 'show' : 'film';
+    case "album":
+    case "playlist":
+      return "music";
+    case "series":
+      return "show";
+    case "book":
+      return "book";
+    case "title":
+      return ABOUT_AN_EPISODE.has(code) ? "show" : "film";
     case undefined:
-      return ABOUT_MUSIC.has(code) ? 'music' : null;
+      return ABOUT_MUSIC.has(code) ? "music" : null;
   }
 };
 

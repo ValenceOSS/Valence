@@ -1,21 +1,21 @@
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { groupCalendarByDay } from '@ValenceClient/calendar/groupCalendarByDay';
-import { nameTheDay } from '@ValenceClient/calendar/nameTheDay';
-import { calendarQueries } from '@ValenceClient/query/calendarQueries';
-import { addDays } from '@ValenceCore/functions/addDays';
-import { localDayOf } from '@ValenceCore/functions/localDayOf';
-import { CALENDAR_PICTURE } from '@ValenceTv/screens/Account/components/CalendarCard/CALENDAR_PICTURE';
-import { ShelfSkeleton } from '@ValenceTv/screens/Account/components/ShelfSkeleton/ShelfSkeleton';
-import { AccountPane } from '@ValenceTv/screens/Account/components/AccountPane/AccountPane';
-import { CalendarDayShelf } from '@ValenceTv/screens/Account/components/CalendarDayShelf/CalendarDayShelf';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { CalendarPageProps } from './CalendarPage.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
+import { groupCalendarByDay } from "@ValenceClient/calendar/groupCalendarByDay";
+import { nameTheDay } from "@ValenceClient/calendar/nameTheDay";
+import { calendarQueries } from "@ValenceClient/query/calendarQueries";
+import { addDays } from "@ValenceCore/functions/addDays";
+import { localDayOf } from "@ValenceCore/functions/localDayOf";
+import { CALENDAR_PICTURE } from "@ValenceTv/screens/Account/components/CalendarCard/CALENDAR_PICTURE";
+import { ShelfSkeleton } from "@ValenceTv/screens/Account/components/ShelfSkeleton/ShelfSkeleton";
+import { AccountPane } from "@ValenceTv/screens/Account/components/AccountPane/AccountPane";
+import { CalendarDayShelf } from "@ValenceTv/screens/Account/components/CalendarDayShelf/CalendarDayShelf";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { CalendarPageProps } from "./CalendarPage.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const UPCOMING_DAYS = 60;
 
@@ -35,24 +35,24 @@ const DAYS_AT_A_TIME = 7;
 const CalendarPage = ({ onOpen, onTop, onBelow, isReady }: CalendarPageProps) => {
   const today = localDayOf();
   const asked = useQuery(
-    calendarQueries.releases(today, addDays(today, UPCOMING_DAYS - 1), 'mine'),
+    calendarQueries.releases(today, addDays(today, UPCOMING_DAYS - 1), "mine"),
   );
   const days = groupCalendarByDay(asked.data ?? []);
   const [reach, setReach] = useState(DAYS_AT_A_TIME);
 
   return (
-    <AccountPane title={t('common.calendar')}>
+    <AccountPane title={t("common.calendar")}>
       {asked.isPending || !isReady ? (
         <>
           <ShelfSkeleton hasName {...CALENDAR_PICTURE} />
           <ShelfSkeleton hasName {...CALENDAR_PICTURE} />
         </>
       ) : asked.isError ? (
-        <Text style={styles.nothing}>{t('common.thoseCouldNotBeRead')}</Text>
+        <Text style={styles.nothing}>{t("common.thoseCouldNotBeRead")}</Text>
       ) : days.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.nothing}>{t('common.nothingComesOutOnTheseDays')}</Text>
-          <Text style={styles.hint}>{t('common.episodesAndRequestsAppearHere')}</Text>
+          <Text style={styles.nothing}>{t("common.nothingComesOutOnTheseDays")}</Text>
+          <Text style={styles.hint}>{t("common.episodesAndRequestsAppearHere")}</Text>
         </View>
       ) : (
         days.slice(0, reach).map((day, at) => (
@@ -79,7 +79,7 @@ const CalendarPage = ({ onOpen, onTop, onBelow, isReady }: CalendarPageProps) =>
   );
 };
 
-CalendarPage.displayName = 'CalendarPage';
+CalendarPage.displayName = "CalendarPage";
 
 const styles = StyleSheet.create({
   empty: { gap: tokens.space.xs },

@@ -1,5 +1,5 @@
-import type { Library, MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { ReencodeEstimate, ReencodeSettings } from '@ValenceContracts/schemas/Reencode';
+import type { Library, MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { ReencodeEstimate, ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
 
 type ReencodeDialogProps = {
   isOpen: boolean;

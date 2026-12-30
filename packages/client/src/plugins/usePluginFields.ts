@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { startingFields } from '@ValenceClient/plugins/startingFields';
-import type { Surface } from '@ValenceSDK/surface/SurfaceSchema';
-import type { SurfaceAction } from '@ValenceSDK/surface/SurfaceActionSchema';
+import { useState } from "react";
+import { startingFields } from "@ValenceClient/plugins/startingFields";
+import type { Surface } from "@ValenceSDK/surface/SurfaceSchema";
+import type { SurfaceAction } from "@ValenceSDK/surface/SurfaceActionSchema";
 
 type Fields = Record<string, string | boolean>;
 
@@ -43,7 +43,7 @@ const usePluginFields = (
     setHeld({
       fields: {
         ...starting,
-        ...Object.fromEntries(kept.map((field) => [field, held.fields[field] ?? ''])),
+        ...Object.fromEntries(kept.map((field) => [field, held.fields[field] ?? ""])),
       },
       changed: kept,
     });
@@ -75,7 +75,7 @@ const usePluginFields = (
       return {
         fields: {
           ...was.fields,
-          ...Object.fromEntries(back.map((field) => [field, sent.fields[field] ?? ''])),
+          ...Object.fromEntries(back.map((field) => [field, sent.fields[field] ?? ""])),
         },
         changed: [...new Set([...was.changed, ...back])],
       };

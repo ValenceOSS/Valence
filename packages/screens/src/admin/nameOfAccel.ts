@@ -1,4 +1,4 @@
-import { accelerationOptions } from '@ValenceScreens/components/AdminArea/accelerationOptions';
+import { accelerationOptions } from "@ValenceScreens/components/AdminArea/accelerationOptions";
 
 /**
  * Names a hardware backend the way the hardware acceleration setting does.

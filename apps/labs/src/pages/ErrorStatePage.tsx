@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { ArrowLeft, Compass, Download, Puzzle } from '@keyline-icons/react';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { ArrowLeft, Compass, Download, Puzzle } from "@keyline-icons/react";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
 
 const useRetry = () => {
   const [trying, setTrying] = useState(false);
@@ -40,7 +40,7 @@ const ErrorStatePage = () => {
             icon={Compass}
             title="Page not found"
             detail="It may have been moved or deleted."
-            action={{ label: 'Go to home page', onPress: () => {} }}
+            action={{ label: "Go to home page", onPress: () => {} }}
             tryAgainLabel="Go back"
             tryAgainIcon={ArrowLeft}
             onTryAgain={() => {}}
@@ -103,6 +103,6 @@ const ErrorStatePage = () => {
     </Section>
   );
 };
-ErrorStatePage.displayName = 'ErrorStatePage';
+ErrorStatePage.displayName = "ErrorStatePage";
 
 export { ErrorStatePage };

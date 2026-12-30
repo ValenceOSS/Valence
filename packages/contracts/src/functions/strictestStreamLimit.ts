@@ -1,6 +1,6 @@
-import { NO_STREAM_LIMIT } from '@ValenceContracts/schemas/StreamLimit';
-import { qualityUnderCeiling } from '@ValenceContracts/functions/qualityUnderCeiling';
-import type { StreamLimit } from '@ValenceContracts/schemas/StreamLimit';
+import { NO_STREAM_LIMIT } from "@ValenceContracts/schemas/StreamLimit";
+import { qualityUnderCeiling } from "@ValenceContracts/functions/qualityUnderCeiling";
+import type { StreamLimit } from "@ValenceContracts/schemas/StreamLimit";
 
 /**
  * The limit an account streams under, from its own and those of every role it holds: the lowest

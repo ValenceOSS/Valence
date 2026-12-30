@@ -1,10 +1,10 @@
-import { mkdtemp, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { parseFile } from 'music-metadata';
-import { describe, expect, it } from 'vitest';
-import { parseAudioFile } from './parseAudioFile';
-import { aFlacFile } from '@ValenceCore/testing/aFlacFile';
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { parseFile } from "music-metadata";
+import { describe, expect, it } from "vitest";
+import { parseAudioFile } from "./parseAudioFile";
+import { aFlacFile } from "@ValenceCore/testing/aFlacFile";
 
 /**
  * Writes a FLAC with the given comments and no audio frames, which is enough for its length to be
@@ -14,7 +14,7 @@ import { aFlacFile } from '@ValenceCore/testing/aFlacFile';
  * @returns Where it was written.
  */
 const writeFlac = async (comments: readonly string[]): Promise<string> => {
-  const path = join(await mkdtemp(join(tmpdir(), 'valence-flac-')), 'track.flac');
+  const path = join(await mkdtemp(join(tmpdir(), "valence-flac-")), "track.flac");
 
   await writeFile(path, aFlacFile(comments));
 
@@ -28,7 +28,7 @@ const writeFlac = async (comments: readonly string[]): Promise<string> => {
  * @returns The comment's value.
  */
 const pictureWithStrayCharacter = (): string => {
-  const mime = Buffer.from('image/png');
+  const mime = Buffer.from("image/png");
   const head = Buffer.alloc(8);
   const sizes = Buffer.alloc(24);
 
@@ -41,7 +41,7 @@ const pictureWithStrayCharacter = (): string => {
 
   const block = Buffer.concat([head, mime, sizes, Buffer.from([0x89])]);
 
-  return `${block.toString('base64').replace(/=+$/u, '')}z=`;
+  return `${block.toString("base64").replace(/=+$/u, "")}z=`;
 };
 
 /**
@@ -56,7 +56,7 @@ const box = (type: string, ...parts: readonly Buffer[]): Buffer => {
   const head = Buffer.alloc(8);
 
   head.writeUInt32BE(body.length + 8, 0);
-  head.write(type, 4, 'latin1');
+  head.write(type, 4, "latin1");
 
   return Buffer.concat([head, body]);
 };
@@ -99,14 +99,14 @@ const track = (
   header.writeUInt32BE(4000, 20);
 
   return box(
-    'trak',
-    box('tkhd', header),
-    ...(chapters === undefined ? [] : [box('tref', box('chap', words(chapters)))]),
+    "trak",
+    box("tkhd", header),
+    ...(chapters === undefined ? [] : [box("tref", box("chap", words(chapters)))]),
     box(
-      'mdia',
-      box('mdhd', words(0, 0, 0, 1000, 4000), Buffer.alloc(4)),
-      box('hdlr', words(0, 0), Buffer.from(handler, 'latin1'), Buffer.alloc(13)),
-      box('minf', box('stbl', ...sampleTables)),
+      "mdia",
+      box("mdhd", words(0, 0, 0, 1000, 4000), Buffer.alloc(4)),
+      box("hdlr", words(0, 0), Buffer.from(handler, "latin1"), Buffer.alloc(13)),
+      box("minf", box("stbl", ...sampleTables)),
     ),
   );
 };
@@ -119,7 +119,7 @@ const track = (
  * @returns Where it was written.
  */
 const writeAudiobookWithPackedChapters = async (): Promise<string> => {
-  const path = join(await mkdtemp(join(tmpdir(), 'valence-m4b-')), 'book.m4b');
+  const path = join(await mkdtemp(join(tmpdir(), "valence-m4b-")), "book.m4b");
   const movieHeader = Buffer.alloc(100);
 
   movieHeader.writeUInt32BE(1000, 12);
@@ -136,97 +136,97 @@ const writeAudiobookWithPackedChapters = async (): Promise<string> => {
 
   const soundEntry = Buffer.concat([
     words(36),
-    Buffer.from('mp4a', 'latin1'),
+    Buffer.from("mp4a", "latin1"),
     Buffer.alloc(6),
     Buffer.from([0, 1]),
     sound,
   ]);
   const textEntry = Buffer.concat([
     words(16),
-    Buffer.from('text', 'latin1'),
+    Buffer.from("text", "latin1"),
     Buffer.alloc(6),
     Buffer.from([0, 1]),
   ]);
   const chapterTables = [
-    box('stsd', words(0, 1), textEntry),
-    box('stts', words(0, 1, 2, 2000)),
-    box('stsc', words(0, 1, 1, 2, 1)),
-    box('stsz', words(0, 0, 2, 9, 20)),
-    box('stco', words(0, 1, 0)),
+    box("stsd", words(0, 1), textEntry),
+    box("stts", words(0, 1, 2, 2000)),
+    box("stsc", words(0, 1, 1, 2, 1)),
+    box("stsz", words(0, 0, 2, 9, 20)),
+    box("stco", words(0, 1, 0)),
   ];
 
   await writeFile(
     path,
     Buffer.concat([
-      box('ftyp', Buffer.from('M4B ', 'latin1'), words(0x200), Buffer.from('M4B isom', 'latin1')),
+      box("ftyp", Buffer.from("M4B ", "latin1"), words(0x200), Buffer.from("M4B isom", "latin1")),
       box(
-        'moov',
-        box('mvhd', movieHeader),
+        "moov",
+        box("mvhd", movieHeader),
         track(
           1,
-          'soun',
+          "soun",
           [
-            box('stsd', words(0, 1), soundEntry),
-            box('stts', words(0, 1, 1, 4000)),
-            box('stsc', words(0, 1, 1, 1, 1)),
-            box('stsz', words(0, 0, 1, 64)),
-            box('stco', words(0, 1, 0)),
+            box("stsd", words(0, 1), soundEntry),
+            box("stts", words(0, 1, 1, 4000)),
+            box("stsc", words(0, 1, 1, 1, 1)),
+            box("stsz", words(0, 0, 1, 64)),
+            box("stco", words(0, 1, 0)),
           ],
           2,
         ),
-        track(2, 'text', chapterTables),
+        track(2, "text", chapterTables),
       ),
-      box('mdat', Buffer.alloc(64)),
+      box("mdat", Buffer.alloc(64)),
     ]),
   );
 
   return path;
 };
 
-describe('parseAudioFile', () => {
-  it('reads a file as it is', async () => {
-    const meta = await parseAudioFile(await writeFlac(['TITLE=Opening']), { duration: true });
+describe("parseAudioFile", () => {
+  it("reads a file as it is", async () => {
+    const meta = await parseAudioFile(await writeFlac(["TITLE=Opening"]), { duration: true });
 
-    expect(meta.common.title).toBe('Opening');
+    expect(meta.common.title).toBe("Opening");
     expect(meta.format.duration).toBe(1);
   });
 
-  it('keeps an embedded picture whose base64 ends with a stray character', async () => {
+  it("keeps an embedded picture whose base64 ends with a stray character", async () => {
     const value = pictureWithStrayCharacter();
 
-    expect(value.replace(/=+$/u, '').length % 4).toBe(1);
+    expect(value.replace(/=+$/u, "").length % 4).toBe(1);
 
     const meta = await parseAudioFile(
-      await writeFlac(['TITLE=Opening', `METADATA_BLOCK_PICTURE=${value}`]),
+      await writeFlac(["TITLE=Opening", `METADATA_BLOCK_PICTURE=${value}`]),
       { duration: true },
     );
 
-    expect(meta.common.title).toBe('Opening');
+    expect(meta.common.title).toBe("Opening");
     expect(meta.common.picture).toMatchObject([
-      { format: 'image/png', data: new Uint8Array([0x89]) },
+      { format: "image/png", data: new Uint8Array([0x89]) },
     ]);
   });
 
-  it('reads a file whose embedded picture cannot be mended, without the picture', async () => {
-    const path = await writeFlac(['TITLE=Opening', 'METADATA_BLOCK_PICTURE=AAAAA/9lz=']);
+  it("reads a file whose embedded picture cannot be mended, without the picture", async () => {
+    const path = await writeFlac(["TITLE=Opening", "METADATA_BLOCK_PICTURE=AAAAA/9lz="]);
 
     const meta = await parseAudioFile(path, { duration: true });
 
-    expect(meta.common.title).toBe('Opening');
+    expect(meta.common.title).toBe("Opening");
     expect(meta.format.duration).toBe(1);
     expect(meta.common.picture).toBeUndefined();
   });
 
-  it('gives the first reading’s error where the file cannot be read at all', async () => {
-    const path = join(await mkdtemp(join(tmpdir(), 'valence-flac-')), 'track.flac');
+  it("gives the first reading’s error where the file cannot be read at all", async () => {
+    const path = join(await mkdtemp(join(tmpdir(), "valence-flac-")), "track.flac");
 
-    await writeFile(path, Buffer.from('not audio at all'));
+    await writeFile(path, Buffer.from("not audio at all"));
 
     await expect(parseAudioFile(path, { duration: true })).rejects.toThrow();
   });
 
-  it('does not try again where pictures were already being skipped', async () => {
-    const path = await writeFlac(['METADATA_BLOCK_PICTURE=AAAAA/9lz=']);
+  it("does not try again where pictures were already being skipped", async () => {
+    const path = await writeFlac(["METADATA_BLOCK_PICTURE=AAAAA/9lz="]);
 
     await expect(parseAudioFile(path, { duration: true, skipCovers: true })).resolves.toMatchObject(
       {
@@ -235,7 +235,7 @@ describe('parseAudioFile', () => {
     );
   });
 
-  it('reads an m4b whose chapter titles share a chunk, without its chapters', async () => {
+  it("reads an m4b whose chapter titles share a chunk, without its chapters", async () => {
     const path = await writeAudiobookWithPackedChapters();
 
     await expect(parseFile(path, { duration: true, includeChapters: true })).rejects.toBeInstanceOf(
@@ -248,7 +248,7 @@ describe('parseAudioFile', () => {
     expect(meta.format.chapters).toBeUndefined();
   });
 
-  it('does not try again without chapters where they were not asked for', async () => {
+  it("does not try again without chapters where they were not asked for", async () => {
     const path = await writeAudiobookWithPackedChapters();
 
     await expect(parseAudioFile(path, { duration: true })).resolves.toMatchObject({

@@ -1,5 +1,5 @@
-import type { IndexerRecord } from '@ValenceRequests/indexers/IndexerRecord';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import type { IndexerRecord } from "@ValenceRequests/indexers/IndexerRecord";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 /**
  * Which indexers a request may be searched on: the ones it was given by hand where it has any, and
@@ -12,8 +12,8 @@ import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaReq
  * @returns The ids of the indexers to search, or nothing where every indexer may be searched.
  */
 const indexersFor = (
-  request: Pick<MediaRequestRecord, 'libraryId' | 'indexerIds'>,
-  indexers: readonly Pick<IndexerRecord, 'id' | 'libraryIds'>[],
+  request: Pick<MediaRequestRecord, "libraryId" | "indexerIds">,
+  indexers: readonly Pick<IndexerRecord, "id" | "libraryIds">[],
   chosen: readonly string[] | null = null,
 ): string[] | undefined => {
   const given = request.indexerIds ?? null;

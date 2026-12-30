@@ -1,9 +1,9 @@
-import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
-import type { Askable } from './whoCanBeAsked';
+import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
+import type { Askable } from "./whoCanBeAsked";
 
-type AskableFace = Pick<ViewerProfile, 'id' | 'name' | 'colour' | 'avatar' | 'updatedAt'> & {
+type AskableFace = Pick<ViewerProfile, "id" | "name" | "colour" | "avatar" | "updatedAt"> & {
   pictureUrl?: string | undefined;
 };
 
@@ -20,8 +20,8 @@ const faceOfAskable = (person: Askable): AskableFace => ({
   id: person.id,
   name: person.name,
   colour: person.colour ?? PROFILE_COLOURS[0],
-  avatar: person.avatar ?? { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
-  updatedAt: person.updatedAt ?? '',
+  avatar: person.avatar ?? { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
+  updatedAt: person.updatedAt ?? "",
   pictureUrl: person.pictureUrl,
 });
 

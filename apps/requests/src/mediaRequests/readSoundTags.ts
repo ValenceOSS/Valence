@@ -1,4 +1,4 @@
-import { parseFile } from 'music-metadata';
+import { parseFile } from "music-metadata";
 
 type SoundTags = {
   album: string | null;

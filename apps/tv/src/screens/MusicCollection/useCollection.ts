@@ -1,16 +1,16 @@
-import { useQuery } from '@tanstack/react-query';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { albumItem } from '@ValenceTv/music/albumItem';
-import { artistItem } from '@ValenceTv/music/artistItem';
-import { LIKED_SONGS } from '@ValenceTv/music/LIKED_SONGS';
-import { mixItem } from '@ValenceTv/music/mixItem';
-import { playlistItem } from '@ValenceTv/music/playlistItem';
-import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
-import type { QueueSource } from '@ValenceClient/music/playQueue';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import type { MusicItem } from '@ValenceTv/music/MusicItem';
-import type { ListenedView } from '@ValenceTv/music/ListenedView';
-import { t } from '@ValenceI18n/t';
+import { useQuery } from "@tanstack/react-query";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { albumItem } from "@ValenceTv/music/albumItem";
+import { artistItem } from "@ValenceTv/music/artistItem";
+import { LIKED_SONGS } from "@ValenceTv/music/LIKED_SONGS";
+import { mixItem } from "@ValenceTv/music/mixItem";
+import { playlistItem } from "@ValenceTv/music/playlistItem";
+import { mixTopSongs } from "@ValenceClient/music/mixTopSongs";
+import type { QueueSource } from "@ValenceClient/music/playQueue";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
+import type { MusicItem } from "@ValenceTv/music/MusicItem";
+import type { ListenedView } from "@ValenceTv/music/ListenedView";
+import { t } from "@ValenceI18n/t";
 
 const ARTIST_ROWS_AT_FIRST = 10;
 
@@ -46,11 +46,11 @@ type Collection = {
  */
 const lengthOf = (tracks: readonly MusicTrack[]): string => {
   const minutes = Math.round(tracks.reduce((all, track) => all + track.durationSeconds, 0) / 60);
-  const songs = t('common.count.songs', { count: tracks.length });
+  const songs = t("common.count.songs", { count: tracks.length });
 
   return minutes < 60
-    ? t('common.songsAndMinutes', { songs, minutes: minutes.toString() })
-    : t('tv.musicCollection.useCollection.songsValueHrValue2Min', {
+    ? t("common.songsAndMinutes", { songs, minutes: minutes.toString() })
+    : t("tv.musicCollection.useCollection.songsValueHrValue2Min", {
         songs,
         value: Math.floor(minutes / 60).toString(),
         value2: (minutes % 60).toString(),
@@ -69,46 +69,46 @@ const lengthOf = (tracks: readonly MusicTrack[]): string => {
  */
 const useCollection = (view: ListenedView): Collection | null => {
   const album = useQuery({
-    ...musicQueries.album(view.kind === 'album' ? view.id : ''),
-    enabled: view.kind === 'album',
+    ...musicQueries.album(view.kind === "album" ? view.id : ""),
+    enabled: view.kind === "album",
   });
   const artist = useQuery({
-    ...musicQueries.artist(view.kind === 'artist' ? view.id : ''),
-    enabled: view.kind === 'artist',
+    ...musicQueries.artist(view.kind === "artist" ? view.id : ""),
+    enabled: view.kind === "artist",
   });
   const top = useQuery({
-    ...musicQueries.topSongs(artist.data?.artist.name ?? ''),
-    enabled: view.kind === 'artist' && artist.data !== undefined,
+    ...musicQueries.topSongs(artist.data?.artist.name ?? ""),
+    enabled: view.kind === "artist" && artist.data !== undefined,
   });
   const playlist = useQuery({
-    ...musicQueries.playlist(view.kind === 'playlist' ? view.id : ''),
-    enabled: view.kind === 'playlist',
+    ...musicQueries.playlist(view.kind === "playlist" ? view.id : ""),
+    enabled: view.kind === "playlist",
   });
-  const liked = useQuery({ ...musicQueries.liked(), enabled: view.kind === 'liked' });
+  const liked = useQuery({ ...musicQueries.liked(), enabled: view.kind === "liked" });
   const mix = useQuery({
-    ...musicQueries.mix(view.kind === 'mix' ? view.id : ''),
-    enabled: view.kind === 'mix',
+    ...musicQueries.mix(view.kind === "mix" ? view.id : ""),
+    enabled: view.kind === "mix",
   });
 
-  if (view.kind === 'album' && album.data !== undefined) {
+  if (view.kind === "album" && album.data !== undefined) {
     const { tracks } = album.data;
     const item = albumItem(album.data.album);
 
     return {
       item,
       by: album.data.album.artist.name,
-      facts: [album.data.album.year?.toString(), lengthOf(tracks)].filter(Boolean).join(' · '),
+      facts: [album.data.album.year?.toString(), lengthOf(tracks)].filter(Boolean).join(" · "),
       tracks,
       missing: [],
       albums: [],
-      source: { kind: 'album', id: view.id, name: item.title },
+      source: { kind: "album", id: view.id, name: item.title },
       isOrdered: false,
       showsAlbum: false,
       rowsAtFirst: null,
     };
   }
 
-  if (view.kind === 'artist' && artist.data !== undefined && !top.isPending) {
+  if (view.kind === "artist" && artist.data !== undefined && !top.isPending) {
     const item = artistItem(artist.data.artist);
     const mixed = mixTopSongs(artist.data.popular, top.data?.songs ?? []);
 
@@ -116,9 +116,9 @@ const useCollection = (view: ListenedView): Collection | null => {
       item,
       by: null,
       facts: [
-        t('common.count.albums', { count: artist.data.artist.albumCount }),
-        t('common.count.songs', { count: artist.data.artist.trackCount }),
-      ].join(' · '),
+        t("common.count.albums", { count: artist.data.artist.albumCount }),
+        t("common.count.songs", { count: artist.data.artist.trackCount }),
+      ].join(" · "),
       tracks: mixed.tracks,
       missing: mixed.missing.map(({ before, song }) => ({
         before,
@@ -131,14 +131,14 @@ const useCollection = (view: ListenedView): Collection | null => {
         isRequested: song.isRequested === true,
       })),
       albums: [...artist.data.albums, ...artist.data.appearsOn].map(albumItem),
-      source: { kind: 'artist', id: view.id, name: item.title },
+      source: { kind: "artist", id: view.id, name: item.title },
       isOrdered: false,
       showsAlbum: true,
       rowsAtFirst: ARTIST_ROWS_AT_FIRST,
     };
   }
 
-  if (view.kind === 'playlist' && playlist.data !== undefined) {
+  if (view.kind === "playlist" && playlist.data !== undefined) {
     const tracks: MusicTrack[] = [];
     const missing: MissingSong[] = [];
 
@@ -168,20 +168,20 @@ const useCollection = (view: ListenedView): Collection | null => {
       tracks,
       missing,
       albums: [],
-      source: { kind: 'playlist', id: view.id, name: item.title },
+      source: { kind: "playlist", id: view.id, name: item.title },
       isOrdered: playlist.data.playlist.isOrdered,
       showsAlbum: true,
       rowsAtFirst: null,
     };
   }
 
-  if (view.kind === 'mix' && mix.data !== undefined) {
+  if (view.kind === "mix" && mix.data !== undefined) {
     const item = mixItem(mix.data);
 
     return {
       item,
       by: null,
-      facts: [mix.data.detail, lengthOf(mix.data.tracks)].filter(Boolean).join(' · '),
+      facts: [mix.data.detail, lengthOf(mix.data.tracks)].filter(Boolean).join(" · "),
       tracks: mix.data.tracks,
       missing: mix.data.suggested.map((song) => ({
         before: song.before,
@@ -194,14 +194,14 @@ const useCollection = (view: ListenedView): Collection | null => {
         isRequested: song.isRequested === true,
       })),
       albums: [],
-      source: { kind: 'tracks', id: view.id, name: item.title, isMix: true },
+      source: { kind: "tracks", id: view.id, name: item.title, isMix: true },
       isOrdered: false,
       showsAlbum: true,
       rowsAtFirst: null,
     };
   }
 
-  if (view.kind === 'liked' && liked.data !== undefined) {
+  if (view.kind === "liked" && liked.data !== undefined) {
     return {
       item: LIKED_SONGS,
       by: null,
@@ -209,7 +209,7 @@ const useCollection = (view: ListenedView): Collection | null => {
       tracks: liked.data,
       missing: [],
       albums: [],
-      source: { kind: 'liked', id: null, name: LIKED_SONGS.title },
+      source: { kind: "liked", id: null, name: LIKED_SONGS.title },
       isOrdered: false,
       showsAlbum: true,
       rowsAtFirst: null,

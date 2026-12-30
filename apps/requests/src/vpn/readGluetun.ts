@@ -1,14 +1,14 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { z } from 'zod';
-import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
-import type { RequestsVpn } from '@ValenceContracts/schemas/Requests';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { z } from "zod";
+import type { ProblemCode } from "@ValenceContracts/schemas/ProblemCode";
+import type { RequestsVpn } from "@ValenceContracts/schemas/Requests";
 
 const TunnelSchema = z.object({ status: z.string() });
 
 const AddressSchema = z.object({
-  public_ip: z.string().default(''),
-  country: z.string().default(''),
+  public_ip: z.string().default(""),
+  country: z.string().default(""),
 });
 
 type ReadGluetunOptions = {
@@ -53,13 +53,13 @@ const readGluetun = async ({
   now = () => new Date(),
   timeoutMs = 5000,
 }: ReadGluetunOptions): Promise<RequestsVpn> => {
-  if (address === '') {
+  if (address === "") {
     return NOT_SET_UP;
   }
 
-  const headers: Record<string, string> = apiKey === '' ? {} : { 'X-API-Key': apiKey };
+  const headers: Record<string, string> = apiKey === "" ? {} : { "X-API-Key": apiKey };
   const checkedAt = now().toISOString();
-  const down = (problem: Message, problemCode: ProblemCode = 'VpnDown'): RequestsVpn => ({
+  const down = (problem: Message, problemCode: ProblemCode = "VpnDown"): RequestsVpn => ({
     isConfigured: true,
     isUp: false,
     publicAddress: null,
@@ -76,12 +76,12 @@ const readGluetun = async ({
     });
 
     if (tunnel.status === 401 || tunnel.status === 403) {
-      return down(toMessage('requests.vpn.readGluetun.keyRefused'), 'VpnKeyRefused');
+      return down(toMessage("requests.vpn.readGluetun.keyRefused"), "VpnKeyRefused");
     }
 
     if (!tunnel.ok) {
       return down(
-        toMessage('requests.vpn.readGluetun.gluetunAnsweredStatus', {
+        toMessage("requests.vpn.readGluetun.gluetunAnsweredStatus", {
           status: tunnel.status.toString(),
         }),
       );
@@ -89,8 +89,8 @@ const readGluetun = async ({
 
     const { status } = TunnelSchema.parse(await tunnel.json());
 
-    if (status !== 'running') {
-      return down(toMessage('requests.vpn.readGluetun.theTunnelIsStatus', { status }));
+    if (status !== "running") {
+      return down(toMessage("requests.vpn.readGluetun.theTunnelIsStatus", { status }));
     }
 
     const leaving = await fetch(`${address}/v1/publicip/ip`, {
@@ -102,8 +102,8 @@ const readGluetun = async ({
     return {
       isConfigured: true,
       isUp: true,
-      publicAddress: where === null || where.public_ip === '' ? null : where.public_ip,
-      country: where === null || where.country === '' ? null : where.country,
+      publicAddress: where === null || where.public_ip === "" ? null : where.public_ip,
+      country: where === null || where.country === "" ? null : where.country,
       checkedAt,
       problem: null,
       problemCode: null,
@@ -111,8 +111,8 @@ const readGluetun = async ({
   } catch (error) {
     return down(
       error instanceof z.ZodError
-        ? toMessage('requests.vpn.readGluetun.gluetunAnsweredSomethingThatWasNot')
-        : toMessage('requests.vpn.readGluetun.gluetunCouldNotBeReachedAt', { address }),
+        ? toMessage("requests.vpn.readGluetun.gluetunAnsweredSomethingThatWasNot")
+        : toMessage("requests.vpn.readGluetun.gluetunCouldNotBeReachedAt", { address }),
     );
   }
 };

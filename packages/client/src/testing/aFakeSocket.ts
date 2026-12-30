@@ -1,4 +1,4 @@
-import type { RealtimeEvent, RealtimeTopic } from '@ValenceContracts/schemas/Realtime';
+import type { RealtimeEvent, RealtimeTopic } from "@ValenceContracts/schemas/Realtime";
 
 /**
  * A socket that says nothing until a test says it did, and remembers what it was asked to stop
@@ -31,7 +31,7 @@ const aFakeSocket = () => {
         onResume = run;
 
         return () => {
-          stopped.push('resumed');
+          stopped.push("resumed");
         };
       },
     },

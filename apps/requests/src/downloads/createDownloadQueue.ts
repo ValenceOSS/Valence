@@ -1,47 +1,47 @@
-import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { t } from '@ValenceI18n/t';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { FilesJudged } from '@ValenceRequests/downloads/FilesJudged';
-import type { FilingBoard } from '@ValenceRequests/downloads/FilingBoard';
-import { NOTHING_JUDGED } from '@ValenceRequests/downloads/NOTHING_JUDGED';
-import { randomUUID } from 'node:crypto';
-import { categoryKindOf } from '@ValenceContracts/functions/categoryKindOf';
-import { protocolOfClient } from '@ValenceContracts/functions/protocolOfClient';
-import { ReleaseSendSchema } from '@ValenceContracts/schemas/DownloadQueue';
-import { DownloadClientFailure } from '@ValenceRequests/downloads/DownloadClientFailure';
-import { sortTorrentFiles } from '@ValenceRequests/downloads/sortTorrentFiles';
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import { waitThenRun } from '@ValenceRequests/timing/waitThenRun';
-import { hasSeededEnough } from '@ValenceRequests/downloads/hasSeededEnough';
-import { removesByDefault, seedingRuleFor } from '@ValenceRequests/downloads/seedingRuleFor';
-import type { NotSent } from '@ValenceRequests/downloads/NotSent';
-import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
+import { isSingleMagnetLink } from "@ValenceRequests/indexers/isSingleMagnetLink";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { t } from "@ValenceI18n/t";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { FilesJudged } from "@ValenceRequests/downloads/FilesJudged";
+import type { FilingBoard } from "@ValenceRequests/downloads/FilingBoard";
+import { NOTHING_JUDGED } from "@ValenceRequests/downloads/NOTHING_JUDGED";
+import { randomUUID } from "node:crypto";
+import { categoryKindOf } from "@ValenceContracts/functions/categoryKindOf";
+import { protocolOfClient } from "@ValenceContracts/functions/protocolOfClient";
+import { ReleaseSendSchema } from "@ValenceContracts/schemas/DownloadQueue";
+import { DownloadClientFailure } from "@ValenceRequests/downloads/DownloadClientFailure";
+import { sortTorrentFiles } from "@ValenceRequests/downloads/sortTorrentFiles";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import { waitThenRun } from "@ValenceRequests/timing/waitThenRun";
+import { hasSeededEnough } from "@ValenceRequests/downloads/hasSeededEnough";
+import { removesByDefault, seedingRuleFor } from "@ValenceRequests/downloads/seedingRuleFor";
+import type { NotSent } from "@ValenceRequests/downloads/NotSent";
+import type { ProblemCode } from "@ValenceContracts/schemas/ProblemCode";
 import type {
   DownloadQueue,
   DownloadStreamFrame,
   QueuedDownload,
   QueuedDownloadState,
   ReleaseSend,
-} from '@ValenceContracts/schemas/DownloadQueue';
+} from "@ValenceContracts/schemas/DownloadQueue";
 import type {
   ClientItem,
   DownloadClientAdapter,
-} from '@ValenceRequests/downloads/DownloadClientAdapter';
-import type { DownloadClientRecord } from '@ValenceRequests/downloads/DownloadClientRecord';
-import type { DownloadClientService } from '@ValenceRequests/downloads/createDownloadClientService';
-import type { EventStore } from '@ValenceRequests/events/EventStore';
+} from "@ValenceRequests/downloads/DownloadClientAdapter";
+import type { DownloadClientRecord } from "@ValenceRequests/downloads/DownloadClientRecord";
+import type { DownloadClientService } from "@ValenceRequests/downloads/createDownloadClientService";
+import type { EventStore } from "@ValenceRequests/events/EventStore";
 import type {
   SentDownloadRecord,
   SentDownloadStore,
-} from '@ValenceRequests/downloads/SentDownloadRecord';
-import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
-import type { Schedule } from '@ValenceRequests/timing/Schedule';
-import type { Indexer } from '@ValenceContracts/schemas/Indexer';
-import type { TorrentLayout } from '@ValenceRequests/downloads/TorrentLayout';
+} from "@ValenceRequests/downloads/SentDownloadRecord";
+import type { ReleaseFile } from "@ValenceRequests/indexers/ReleaseFile";
+import type { Schedule } from "@ValenceRequests/timing/Schedule";
+import type { Indexer } from "@ValenceContracts/schemas/Indexer";
+import type { TorrentLayout } from "@ValenceRequests/downloads/TorrentLayout";
 
 type CreateDownloadQueueOptions = {
-  clients: Pick<DownloadClientService, 'records' | 'adapterOf'>;
+  clients: Pick<DownloadClientService, "records" | "adapterOf">;
   downloads: SentDownloadStore;
   events: EventStore;
   indexers?: { records: () => Promise<SeedingIndexer[]> };
@@ -56,25 +56,25 @@ type CreateDownloadQueueOptions = {
   schedule?: Schedule;
   watchedEveryMs?: number;
   idleEveryMs?: number;
-  board?: Pick<FilingBoard, 'stateOf' | 'progressOf'>;
+  board?: Pick<FilingBoard, "stateOf" | "progressOf">;
 };
 
 type SeedingIndexer = Pick<
   Indexer,
-  'id' | 'name' | 'privacy' | 'removesWhenDone' | 'seedSeconds' | 'seedRatio'
+  "id" | "name" | "privacy" | "removesWhenDone" | "seedSeconds" | "seedRatio"
 >;
 
 type Live = Pick<
   ClientItem,
-  | 'phase'
-  | 'sharerQueue'
-  | 'progress'
-  | 'doneBytes'
-  | 'downloadBytesPerSecond'
-  | 'uploadBytesPerSecond'
-  | 'secondsLeft'
-  | 'seeds'
-  | 'peers'
+  | "phase"
+  | "sharerQueue"
+  | "progress"
+  | "doneBytes"
+  | "downloadBytesPerSecond"
+  | "uploadBytesPerSecond"
+  | "secondsLeft"
+  | "seeds"
+  | "peers"
 >;
 
 type ClientReading = {
@@ -90,20 +90,20 @@ const WATCHED_EVERY_MS = 2000;
 
 const IDLE_EVERY_MS = 30_000;
 
-const UNASKABLE = toMessage('common.theClientCouldNotBeAsked');
+const UNASKABLE = toMessage("common.theClientCouldNotBeAsked");
 
 const PROGRESS_WORTH_KEEPING = 0.01;
 
 const MISSING_AFTER_MS = 60_000;
 
 const FILES_CHECKED_WHILE: ReadonlySet<QueuedDownloadState> = new Set([
-  'queued',
-  'downloading',
-  'stalled',
-  'paused',
+  "queued",
+  "downloading",
+  "stalled",
+  "paused",
 ]);
 
-const NOTHING_LIVE: Omit<Live, 'progress' | 'doneBytes'> = {
+const NOTHING_LIVE: Omit<Live, "progress" | "doneBytes"> = {
   phase: null,
   downloadBytesPerSecond: null,
   uploadBytesPerSecond: null,
@@ -123,7 +123,7 @@ const NOTHING_LIVE: Omit<Live, 'progress' | 'doneBytes'> = {
  * @returns Whether to clear it up.
  */
 const removesNow = (
-  record: Pick<SentDownloadRecord, 'indexerId' | 'indexerName' | 'removesWhenDone'>,
+  record: Pick<SentDownloadRecord, "indexerId" | "indexerName" | "removesWhenDone">,
   indexers: readonly SeedingIndexer[],
 ): boolean => {
   const { indexerId = null } = record;
@@ -217,13 +217,13 @@ const createDownloadQueue = ({
       clientId: record.clientId,
       clientName:
         named.get(record.clientId)?.name ??
-        t('requests.downloads.downloadQueue.aClientThatHasGone'),
+        t("requests.downloads.downloadQueue.aClientThatHasGone"),
       protocol: record.protocol,
       libraryKind: record.libraryKind,
       title: record.title,
       indexerName: record.indexerName,
       state: record.state,
-      canPause: !['plugin', 'direct'].includes(named.get(record.clientId)?.kind ?? ''),
+      canPause: !["plugin", "direct"].includes(named.get(record.clientId)?.kind ?? ""),
       wasPaused: record.wasPaused,
       problem: record.problem,
       problemCode: record.problemCode,
@@ -282,14 +282,14 @@ const createDownloadQueue = ({
       return;
     }
 
-    const frame: DownloadStreamFrame = { kind: 'queue', queue: await queue() };
+    const frame: DownloadStreamFrame = { kind: "queue", queue: await queue() };
     const pending = await events.pending();
 
     for (const listener of listeners) {
       listener(frame);
 
       if (pending.length > 0) {
-        listener({ kind: 'events', events: pending });
+        listener({ kind: "events", events: pending });
       }
     }
   };
@@ -306,16 +306,16 @@ const createDownloadQueue = ({
 
       const isJustSent = now().getTime() - Date.parse(record.sentAt) < MISSING_AFTER_MS;
 
-      if (record.state === 'done' || record.state === 'failed' || isJustSent) {
+      if (record.state === "done" || record.state === "failed" || isJustSent) {
         return;
       }
 
       await downloads.remove(record.id);
       await events.add({
-        kind: 'failed',
+        kind: "failed",
         title: record.title,
         clientName,
-        problem: toMessage('requests.downloads.downloadQueue.itIsNoLongerInClientName', {
+        problem: toMessage("requests.downloads.downloadQueue.itIsNoLongerInClientName", {
           clientName,
         }),
       });
@@ -360,21 +360,21 @@ const createDownloadQueue = ({
 
     await downloads.update(record.id, {
       ...next,
-      ...(next.state === 'paused' ? { wasPaused: true } : {}),
+      ...(next.state === "paused" ? { wasPaused: true } : {}),
       problemCode: null,
-      ...(next.state === 'done' && record.finishedAt === null ? { finishedAt: at } : {}),
+      ...(next.state === "done" && record.finishedAt === null ? { finishedAt: at } : {}),
       ...(hasStarted ? { startedAt: at } : {}),
       updatedAt: at,
     });
 
-    if (next.state === 'failed' && record.state !== 'failed') {
+    if (next.state === "failed" && record.state !== "failed") {
       await events.add({
-        kind: 'failed',
+        kind: "failed",
         title: record.title,
         clientName,
         problem:
           next.problem ??
-          toMessage('requests.downloads.downloadQueue.clientNameSaysItFailed', { clientName }),
+          toMessage("requests.downloads.downloadQueue.clientNameSaysItFailed", { clientName }),
       });
     }
   };
@@ -383,12 +383,12 @@ const createDownloadQueue = ({
     record: SentDownloadRecord,
     item: ClientItem | null,
     adapter: DownloadClientAdapter,
-    client: Pick<DownloadClientRecord, 'name' | 'giveUpRules'>,
+    client: Pick<DownloadClientRecord, "name" | "giveUpRules">,
   ): Promise<void> => {
     const clientName = client.name;
 
     if (
-      record.protocol !== 'torrent' ||
+      record.protocol !== "torrent" ||
       record.filesChecked ||
       item === null ||
       !FILES_CHECKED_WHILE.has(item.state) ||
@@ -433,12 +433,12 @@ const createDownloadQueue = ({
 
     const problem =
       sorted.program !== null
-        ? toMessage('requests.downloads.downloadQueue.itHoldsAProgramProgramWhich', {
+        ? toMessage("requests.downloads.downloadQueue.itHoldsAProgramProgramWhich", {
             program: sorted.program,
           })
         : sorted.hasWanted
           ? judged.refusal
-          : toMessage('requests.downloads.downloadQueue.itHoldsNothingValenceCanFile');
+          : toMessage("requests.downloads.downloadQueue.itHoldsNothingValenceCanFile");
 
     if (problem === null) {
       const skipping = new Set(judged.skipping);
@@ -460,32 +460,32 @@ const createDownloadQueue = ({
     await adapter.remove(record.remoteId, true);
     live.delete(record.id);
     await downloads.update(record.id, {
-      state: 'failed',
+      state: "failed",
       problem,
       filesChecked: true,
       updatedAt: at,
     });
-    await events.add({ kind: 'failed', title: record.title, clientName, problem });
+    await events.add({ kind: "failed", title: record.title, clientName, problem });
   };
 
   const clearUp = async (
     record: SentDownloadRecord,
     item: ClientItem | null,
     adapter: DownloadClientAdapter,
-    client: Pick<DownloadClientRecord, 'name' | 'kind'>,
+    client: Pick<DownloadClientRecord, "name" | "kind">,
     seeders: () => Promise<SeedingIndexer[]>,
   ): Promise<boolean> => {
     const clientName = client.name;
 
     if (
       item === null ||
-      item.state !== 'done' ||
+      item.state !== "done" ||
       (record.filedInto === null && record.isUnneeded !== true)
     ) {
       return false;
     }
 
-    const isCopy = client.kind === 'plugin' || client.kind === 'direct';
+    const isCopy = client.kind === "plugin" || client.kind === "direct";
 
     if (
       !isCopy &&
@@ -512,7 +512,7 @@ const createDownloadQueue = ({
 
     await downloads.remove(record.id);
     await events.add({
-      kind: 'sweptUp',
+      kind: "sweptUp",
       title: record.title,
       clientName,
     });
@@ -635,7 +635,7 @@ const createDownloadQueue = ({
     send: async (release: ReleaseSend): Promise<QueuedDownload | NotSent> => {
       const read = ReleaseSendSchema.parse(release);
       const kept = await clients.records();
-      const wanted = read.protocol === 'soulseek' ? read.indexerId : read.clientId;
+      const wanted = read.protocol === "soulseek" ? read.indexerId : read.clientId;
       const client =
         wanted === undefined
           ? kept
@@ -648,11 +648,11 @@ const createDownloadQueue = ({
           refused:
             wanted === undefined
               ? toMessage(
-                  read.protocol === 'torrent'
-                    ? 'requests.downloads.noTorrentClient'
-                    : 'requests.downloads.noUsenetClient',
+                  read.protocol === "torrent"
+                    ? "requests.downloads.noTorrentClient"
+                    : "requests.downloads.noUsenetClient",
                 )
-              : toMessage('requests.downloads.downloadQueue.thatDownloadClientIsNotSet'),
+              : toMessage("requests.downloads.downloadQueue.thatDownloadClientIsNotSet"),
           problemCode: null,
           isTheRelease: false,
         };
@@ -660,7 +660,7 @@ const createDownloadQueue = ({
 
       if (protocolOfClient(client) !== read.protocol) {
         return {
-          refused: toMessage('requests.downloads.downloadQueue.nameCannotTakeAProtocolRelease', {
+          refused: toMessage("requests.downloads.downloadQueue.nameCannotTakeAProtocolRelease", {
             name: client.name,
             protocol: read.protocol,
           }),
@@ -671,23 +671,23 @@ const createDownloadQueue = ({
 
       let file: ReleaseFile | null;
 
-      if (read.url.startsWith('magnet:') && !isSingleMagnetLink(read.url)) {
+      if (read.url.startsWith("magnet:") && !isSingleMagnetLink(read.url)) {
         return {
-          refused: toMessage('requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent'),
+          refused: toMessage("requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent"),
           problemCode: null,
           isTheRelease: true,
         };
       }
 
       try {
-        file = read.url.startsWith('magnet:')
-          ? { kind: 'magnet', url: read.url }
+        file = read.url.startsWith("magnet:")
+          ? { kind: "magnet", url: read.url }
           : await fetchRelease(read.indexerId, read.url);
       } catch (error) {
         return error instanceof IndexerFailure
           ? { refused: error.translatable, problemCode: error.problemCode, isTheRelease: true }
           : {
-              refused: toMessage('requests.app.theReleaseCouldNotBeFetched'),
+              refused: toMessage("requests.app.theReleaseCouldNotBeFetched"),
               problemCode: null,
               isTheRelease: true,
             };
@@ -695,7 +695,7 @@ const createDownloadQueue = ({
 
       if (file === null) {
         return {
-          refused: toMessage('requests.downloads.downloadQueue.theIndexerThatFoundItIs'),
+          refused: toMessage("requests.downloads.downloadQueue.theIndexerThatFoundItIs"),
           problemCode: null,
           isTheRelease: true,
         };
@@ -722,7 +722,7 @@ const createDownloadQueue = ({
         (record) => record.clientId === client.id && record.remoteId === remoteId,
       );
       const already =
-        found?.protocol === 'torrent' && found.filesChecked
+        found?.protocol === "torrent" && found.filesChecked
           ? ((await downloads.update(found.id, { filesChecked: false, updatedAt: at })) ?? found)
           : found;
       const refiled =
@@ -760,7 +760,7 @@ const createDownloadQueue = ({
           libraryKind: read.libraryKind,
           title: read.title,
           indexerName: read.indexerName,
-          state: 'queued',
+          state: "queued",
           problem: null,
           problemCode: null,
           progress: 0,
@@ -774,7 +774,7 @@ const createDownloadQueue = ({
 
       if (already === undefined) {
         await events.add({
-          kind: 'started',
+          kind: "started",
           title: read.title,
           clientName: client.name,
         });
@@ -838,7 +838,7 @@ const createDownloadQueue = ({
       }
 
       await downloads.update(found.record.id, {
-        state: 'processing',
+        state: "processing",
         updatedAt: now().toISOString(),
       });
 
@@ -860,12 +860,12 @@ const createDownloadQueue = ({
       listeners.add(listener);
 
       void (async () => {
-        listener({ kind: 'queue', queue: await queue() });
+        listener({ kind: "queue", queue: await queue() });
 
         const pending = await events.pending();
 
         if (pending.length > 0) {
-          listener({ kind: 'events', events: pending });
+          listener({ kind: "events", events: pending });
         }
       })();
 

@@ -1,8 +1,8 @@
-import { and, asc, desc, eq, exists, gte, lte, not, or, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { nullsLast } from '@ValenceDatabase/nullsLast';
-import { qualified } from '@ValenceDatabase/qualified';
-import { truth } from '@ValenceDatabase/truth';
+import { and, asc, desc, eq, exists, gte, lte, not, or, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { nullsLast } from "@ValenceDatabase/nullsLast";
+import { qualified } from "@ValenceDatabase/qualified";
+import { truth } from "@ValenceDatabase/truth";
 import {
   favouriteArtist,
   library,
@@ -10,17 +10,17 @@ import {
   musicAlbum,
   musicPlay,
   musicTrack,
-} from '#dialect/Schema';
-import { MOST_SMART_ENTRIES } from '@ValenceContracts/schemas/SmartRules';
-import { isByAFollowedArtist } from '@ValenceServer/music/isByAFollowedArtist';
-import { isLikedBy } from '@ValenceServer/music/isLikedBy';
-import { trackVisibleTo } from '@ValenceServer/music/trackVisibleTo';
-import { daysBefore } from './daysBefore';
-import { hasAnyGenre } from './hasAnyGenre';
-import { shuffledBy } from './shuffledBy';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { SongOrder, SongRule, SongRules } from '@ValenceContracts/schemas/SmartRules';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+} from "#dialect/Schema";
+import { MOST_SMART_ENTRIES } from "@ValenceContracts/schemas/SmartRules";
+import { isByAFollowedArtist } from "@ValenceServer/music/isByAFollowedArtist";
+import { isLikedBy } from "@ValenceServer/music/isLikedBy";
+import { trackVisibleTo } from "@ValenceServer/music/trackVisibleTo";
+import { daysBefore } from "./daysBefore";
+import { hasAnyGenre } from "./hasAnyGenre";
+import { shuffledBy } from "./shuffledBy";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { SongOrder, SongRule, SongRules } from "@ValenceContracts/schemas/SmartRules";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type SmartSong = {
   id: string;
@@ -50,7 +50,7 @@ const songsMatching = async (
   db: AnyValenceDatabase,
   { listId, viewer, profileId, rules, now }: SongsAsked,
 ): Promise<SmartSong[]> => {
-  const theirs = profileId ?? '';
+  const theirs = profileId ?? "";
 
   const plays = sql<number>`(select count(*) from ${musicPlay} where ${qualified(musicPlay.trackId)} = ${qualified(mediaItem.id)} and ${qualified(musicPlay.profileId)} = ${theirs})`;
 
@@ -90,28 +90,28 @@ const songsMatching = async (
 
   const conditionOf = (rule: SongRule): SQL | undefined => {
     switch (rule.kind) {
-      case 'liked':
+      case "liked":
         return rule.is ? isLiked : not(isLiked);
-      case 'followedArtist':
+      case "followedArtist":
         return rule.is ? isByAFollowedArtistOrAlbum : not(isByAFollowedArtistOrAlbum);
-      case 'genre':
+      case "genre":
         return hasAnyGenre(musicAlbum.genres, rule.anyOf, rule.isNegated);
-      case 'released':
+      case "released":
         return and(
           rule.from === null ? undefined : gte(musicAlbum.year, rule.from),
           rule.to === null ? undefined : lte(musicAlbum.year, rule.to),
         );
-      case 'plays':
+      case "plays":
         return and(
           rule.atLeast === null ? undefined : gte(plays, rule.atLeast),
           rule.atMost === null ? undefined : lte(plays, rule.atMost),
         );
-      case 'lastPlayed': {
+      case "lastPlayed": {
         const recently = playedSince(daysBefore(now, rule.withinDays));
 
         return rule.isNegated ? not(recently) : recently;
       }
-      case 'added':
+      case "added":
         return gte(mediaItem.addedAt, daysBefore(now, rule.withinDays));
     }
   };
@@ -123,17 +123,17 @@ const songsMatching = async (
 
   const orderOf = (order: SongOrder): SQL[] => {
     switch (order) {
-      case 'random':
+      case "random":
         return [asc(shuffledBy(mediaItem.id, listId, now))];
-      case 'mostPlayed':
-        return [desc(plays), nullsLast(lastPlayed, 'desc'), asc(mediaItem.title)];
-      case 'lastPlayed':
-        return [nullsLast(lastPlayed, 'desc'), asc(mediaItem.title)];
-      case 'added':
+      case "mostPlayed":
+        return [desc(plays), nullsLast(lastPlayed, "desc"), asc(mediaItem.title)];
+      case "lastPlayed":
+        return [nullsLast(lastPlayed, "desc"), asc(mediaItem.title)];
+      case "added":
         return [desc(mediaItem.addedAt), asc(musicAlbum.title), ...inAlbumOrder];
-      case 'released':
-        return [nullsLast(musicAlbum.year, 'desc'), asc(musicAlbum.title), ...inAlbumOrder];
-      case 'title':
+      case "released":
+        return [nullsLast(musicAlbum.year, "desc"), asc(musicAlbum.title), ...inAlbumOrder];
+      case "title":
         return [asc(mediaItem.title)];
     }
   };

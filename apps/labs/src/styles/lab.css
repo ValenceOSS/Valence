@@ -41,16 +41,16 @@
   flex: none;
   background: color-mix(in oklab, var(--color-text) 20%, transparent);
 }
-.dot[data-status='designing'] {
+.dot[data-status="designing"] {
   background: var(--color-info);
 }
-.dot[data-status='review'] {
+.dot[data-status="review"] {
   background: var(--color-warning);
 }
-.dot[data-status='complete'] {
+.dot[data-status="complete"] {
   background: var(--color-success);
 }
-.dot[data-status='in-repo'] {
+.dot[data-status="in-repo"] {
   background: var(--color-success);
   box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-success) 35%, transparent);
 }
@@ -64,16 +64,16 @@
   color: var(--color-muted);
   white-space: nowrap;
 }
-.status[data-status='designing'] {
+.status[data-status="designing"] {
   background: color-mix(in oklab, var(--color-info) 18%, transparent);
   color: var(--color-info-ink);
 }
-.status[data-status='review'] {
+.status[data-status="review"] {
   background: color-mix(in oklab, var(--color-warning) 26%, transparent);
   color: var(--color-warning-ink);
 }
-.status[data-status='complete'],
-.status[data-status='in-repo'] {
+.status[data-status="complete"],
+.status[data-status="in-repo"] {
   background: color-mix(in oklab, var(--color-success) 22%, transparent);
   color: var(--color-success-ink);
 }
@@ -255,11 +255,11 @@ table:not(.v-table-grid) {
   background: var(--color-raised);
   color: var(--color-text);
 }
-.pair b[data-pass='fail'] {
+.pair b[data-pass="fail"] {
   background: var(--color-error);
   color: var(--color-error-on);
 }
-.pair b[data-pass='large'] {
+.pair b[data-pass="large"] {
   background: var(--color-warning);
   color: var(--color-warning-on);
 }
@@ -881,7 +881,7 @@ table:not(.v-table-grid) {
   border-radius: 10px;
 }
 .po-notes li[data-fresh]::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 7px;
   top: 14px;
@@ -1238,7 +1238,7 @@ table:not(.v-table-grid) {
   border-radius: calc(48px*var(--round));
   background: var(--color-surface);
 }
-.es-page .v-empty[data-size='page'] {
+.es-page .v-empty[data-size="page"] {
   min-height: 480px;
 }
 .es-heading {

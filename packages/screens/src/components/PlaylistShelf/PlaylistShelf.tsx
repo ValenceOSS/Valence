@@ -1,19 +1,19 @@
-import { fetchPlaylist } from '@ValenceClient/music/fetchPlaylists';
-import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
-import { CoverOrigin } from '@ValenceScreens/components/CoverOrigin/CoverOrigin';
-import { takeOffCover } from '@ValenceScreens/music/coverFlight';
-import { PlaylistArt } from '@ValenceScreens/components/PlaylistArt/PlaylistArt';
-import { PlaylistCover } from '@ValenceScreens/components/PlaylistCover/PlaylistCover';
-import { Folder as FolderFilledIcon } from '@keyline-icons/react/fill';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
-import { musicMenuFor } from '@ValenceScreens/music/musicMenuFor';
-import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import { isPlayingFrom } from '@ValenceScreens/music/isPlayingFrom';
-import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
-import type { PlaylistShelfProps } from './PlaylistShelf.types';
-import { t } from '@ValenceI18n/t';
+import { fetchPlaylist } from "@ValenceClient/music/fetchPlaylists";
+import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
+import { CoverOrigin } from "@ValenceScreens/components/CoverOrigin/CoverOrigin";
+import { takeOffCover } from "@ValenceScreens/music/coverFlight";
+import { PlaylistArt } from "@ValenceScreens/components/PlaylistArt/PlaylistArt";
+import { PlaylistCover } from "@ValenceScreens/components/PlaylistCover/PlaylistCover";
+import { Folder as FolderFilledIcon } from "@keyline-icons/react/fill";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
+import { musicMenuFor } from "@ValenceScreens/music/musicMenuFor";
+import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
+import { isPlayingFrom } from "@ValenceScreens/music/isPlayingFrom";
+import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
+import type { PlaylistShelfProps } from "./PlaylistShelf.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The line under a playlist's name: whose it is where it is somebody else's, and how much is in it,
@@ -27,12 +27,12 @@ const describePlaylist = (playlist: PlaylistSummary): string =>
     playlist.isMine
       ? null
       : playlist.owner === null
-        ? t('screens.playlistShelf.byARemovedProfile')
-        : t('screens.playlistShelf.byOwner', { owner: playlist.owner.name }),
-    t('common.count.items', { count: playlist.entryCount + playlist.missingCount }),
+        ? t("screens.playlistShelf.byARemovedProfile")
+        : t("screens.playlistShelf.byOwner", { owner: playlist.owner.name }),
+    t("common.count.items", { count: playlist.entryCount + playlist.missingCount }),
   ]
     .filter((part) => part !== null)
-    .join(' · ');
+    .join(" · ");
 
 /**
  * A shelf of playlists under it, each opening its page or playing straight away, any folders of
@@ -53,7 +53,7 @@ const PlaylistShelf = ({
   heading,
   about,
   playlists,
-  layout = 'rail',
+  layout = "rail",
   leading,
   folders = [],
   folderMenuFor,
@@ -75,13 +75,13 @@ const PlaylistShelf = ({
       layout={layout}
       action={action}
       tiles={[
-        ...(leading === undefined ? [] : [{ key: 'leading', tile: <MusicTile {...leading} /> }]),
+        ...(leading === undefined ? [] : [{ key: "leading", tile: <MusicTile {...leading} /> }]),
         ...folders.map(({ folder, count }) => ({
           key: `folder:${folder.id}`,
           tile: (
             <MusicTile
               title={folder.name}
-              detail={t('common.count.playlists', { count })}
+              detail={t("common.count.playlists", { count })}
               artwork={
                 <PlaylistCover
                   name={folder.name}
@@ -92,7 +92,7 @@ const PlaylistShelf = ({
                 />
               }
               onOpen={() => {
-                open({ kind: 'folder', id: folder.id });
+                open({ kind: "folder", id: folder.id });
               }}
               {...(folderMenuFor === undefined ? {} : { menu: folderMenuFor(folder) })}
             />
@@ -114,11 +114,11 @@ const PlaylistShelf = ({
                   `playlist:${playlist.id}`,
                   <PlaylistArt playlist={playlist} className="w-full" />,
                 );
-                open({ kind: 'playlist', id: playlist.id });
+                open({ kind: "playlist", id: playlist.id });
               }}
               menu={[
                 ...musicMenuFor(
-                  { kind: 'playlist', id: playlist.id },
+                  { kind: "playlist", id: playlist.id },
                   playlist.name,
                   player,
                   open,
@@ -127,10 +127,10 @@ const PlaylistShelf = ({
                 ...(playlistMenuFor?.(playlist) ?? []),
               ]}
               isPlaying={
-                state.isPlaying && isPlayingFrom({ kind: 'playlist', id: playlist.id }, state)
+                state.isPlaying && isPlayingFrom({ kind: "playlist", id: playlist.id }, state)
               }
               onPlay={() => {
-                if (isPlayingFrom({ kind: 'playlist', id: playlist.id }, state)) {
+                if (isPlayingFrom({ kind: "playlist", id: playlist.id }, state)) {
                   player.toggle();
 
                   return;
@@ -142,7 +142,7 @@ const PlaylistShelf = ({
                   );
 
                   player.play(tracks, 0, {
-                    source: { kind: 'playlist', id: playlist.id, name: playlist.name },
+                    source: { kind: "playlist", id: playlist.id, name: playlist.name },
                     isOrdered: playlist.isOrdered,
                   });
                 });
@@ -155,6 +155,6 @@ const PlaylistShelf = ({
   );
 };
 
-PlaylistShelf.displayName = 'PlaylistShelf';
+PlaylistShelf.displayName = "PlaylistShelf";
 
 export { PlaylistShelf, describePlaylist };

@@ -1,16 +1,16 @@
-import { AxisRight } from '@visx/axis';
-import { GridRows } from '@visx/grid';
-import { Group } from '@visx/group';
-import { ParentSize } from '@visx/responsive';
-import { scaleLinear } from '@visx/scale';
-import { useId, useRef, useState, type PointerEvent } from 'react';
-import { TooltipAt } from '@ValenceLabs/core/components/TooltipAt/TooltipAt';
-import { monotoneArea } from '@ValenceLabs/graphs/components/Chart/monotoneArea';
-import { monotoneLine } from '@ValenceLabs/graphs/components/Chart/monotoneLine';
-import type { TrendChartProps } from './TrendChart.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { chartStyles } from '@ValenceLabs/graphs/components/Chart/chartStyles';
-import { chartAxisStyles } from '@ValenceLabs/graphs/components/Chart/chartAxisStyles';
+import { AxisRight } from "@visx/axis";
+import { GridRows } from "@visx/grid";
+import { Group } from "@visx/group";
+import { ParentSize } from "@visx/responsive";
+import { scaleLinear } from "@visx/scale";
+import { useId, useRef, useState, type PointerEvent } from "react";
+import { TooltipAt } from "@ValenceLabs/core/components/TooltipAt/TooltipAt";
+import { monotoneArea } from "@ValenceLabs/graphs/components/Chart/monotoneArea";
+import { monotoneLine } from "@ValenceLabs/graphs/components/Chart/monotoneLine";
+import type { TrendChartProps } from "./TrendChart.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { chartStyles } from "@ValenceLabs/graphs/components/Chart/chartStyles";
+import { chartAxisStyles } from "@ValenceLabs/graphs/components/Chart/chartAxisStyles";
 
 const EDGE = { top: 8, right: 60, bottom: 4, left: 0 };
 
@@ -20,19 +20,19 @@ const TrendChart = ({
   values,
   lines = [],
   ceiling,
-  colour = 'var(--color-accent)',
+  colour = "var(--color-accent)",
   gridLines,
   tickOf = (v) => String(v),
   tipOf,
   height = 360,
-  empty = 'Nothing measured yet.',
+  empty = "Nothing measured yet.",
   className,
 }: TrendChartProps) => {
   const fill = useId();
   const box = useRef<HTMLElement>(null);
   const [on, setOn] = useState<number | null>(null);
   if (values.length === 0)
-    return <p className={cn('m-0 px-0 py-6 text-[13px] text-muted', className)}>{empty}</p>;
+    return <p className={cn("m-0 px-0 py-6 text-[13px] text-muted", className)}>{empty}</p>;
   const series = [
     { values, colour, main: true },
     ...lines.map((line) => ({ ...line, main: false })),
@@ -125,8 +125,8 @@ const TrendChart = ({
                       hideAxisLine
                       hideTicks
                       tickFormat={(v) => tickOf(Number(v))}
-                      axisClassName={chartAxisStyles({ size: 'trend' })}
-                      tickLabelProps={{ textAnchor: 'start', dx: 12, dy: 4 }}
+                      axisClassName={chartAxisStyles({ size: "trend" })}
+                      tickLabelProps={{ textAnchor: "start", dx: 12, dy: 4 }}
                     />
                   )}
                   <rect
@@ -157,6 +157,6 @@ const TrendChart = ({
     </figure>
   );
 };
-TrendChart.displayName = 'TrendChart';
+TrendChart.displayName = "TrendChart";
 
 export { TrendChart };

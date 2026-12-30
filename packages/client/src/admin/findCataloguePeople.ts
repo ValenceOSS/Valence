@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { CataloguePeopleSchema } from '@ValenceContracts/schemas/CataloguePeople';
-import type { CataloguePerson } from '@ValenceContracts/schemas/CataloguePeople';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { CataloguePeopleSchema } from "@ValenceContracts/schemas/CataloguePeople";
+import type { CataloguePerson } from "@ValenceContracts/schemas/CataloguePeople";
 
 /**
  * Finds people in the catalogue by name, for an administrator adding somebody to a title's cast.
@@ -11,7 +11,7 @@ import type { CataloguePerson } from '@ValenceContracts/schemas/CataloguePeople'
 const findCataloguePeople = async (name: string): Promise<CataloguePerson[]> => {
   const looking = name.trim();
 
-  if (looking === '') {
+  if (looking === "") {
     return [];
   }
 

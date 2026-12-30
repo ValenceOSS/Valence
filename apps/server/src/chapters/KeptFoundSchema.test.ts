@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { KeptFoundSchema } from './KeptFoundSchema';
+import { describe, expect, it } from "vitest";
+import { KeptFoundSchema } from "./KeptFoundSchema";
 
-describe('KeptFoundSchema', () => {
-  it('reads anything it does not know as nothing kept', () => {
+describe("KeptFoundSchema", () => {
+  it("reads anything it does not know as nothing kept", () => {
     expect(KeptFoundSchema.parse(null)).toBeNull();
-    expect(KeptFoundSchema.parse({ foundBy: 'elsewhere' })).toBeNull();
+    expect(KeptFoundSchema.parse({ foundBy: "elsewhere" })).toBeNull();
   });
 });

@@ -1,13 +1,13 @@
-import { episodesByChoice } from '@ValenceContracts/functions/episodesByChoice';
-import { seasonsOf } from '@ValenceContracts/functions/seasonsOf';
-import type { Asked } from '@ValenceContracts/functions/seasonsOf';
-import type { AnimeFacts } from '@ValenceContracts/schemas/Anime';
+import { episodesByChoice } from "@ValenceContracts/functions/episodesByChoice";
+import { seasonsOf } from "@ValenceContracts/functions/seasonsOf";
+import type { Asked } from "@ValenceContracts/functions/seasonsOf";
+import type { AnimeFacts } from "@ValenceContracts/schemas/Anime";
 import type {
   CatalogueEpisode,
   CatalogueSeason,
   HeldEpisode,
   RequestItem,
-} from '@ValenceContracts/schemas/MediaRequest';
+} from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * An anime's cours as somebody asking for it chooses among them, in place of its seasons: how many
@@ -24,14 +24,14 @@ import type {
 const courSeasonsOf = (
   episodes: readonly CatalogueEpisode[],
   anime: AnimeFacts,
-  requests: readonly { items: readonly (Asked & Pick<RequestItem, 'cour'>)[] }[],
+  requests: readonly { items: readonly (Asked & Pick<RequestItem, "cour">)[] }[],
   held: readonly HeldEpisode[],
-  matched: ReadonlyMap<number, NonNullable<CatalogueSeason['matchedTo']>> = new Map(),
+  matched: ReadonlyMap<number, NonNullable<CatalogueSeason["matchedTo"]>> = new Map(),
 ): CatalogueSeason[] => {
   const courOf = (season: number, episode: number) =>
     anime.episodes.find((one) => one.season === season && one.episode === episode)?.cour ?? season;
   const heldByCour = new Map<number, number>();
-  const matchedByCour = new Map<number, NonNullable<CatalogueSeason['matchedTo']>>();
+  const matchedByCour = new Map<number, NonNullable<CatalogueSeason["matchedTo"]>>();
 
   for (const one of held) {
     const cour = courOf(one.season, one.episode);

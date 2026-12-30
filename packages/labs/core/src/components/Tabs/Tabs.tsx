@@ -1,5 +1,5 @@
-import { Tabs as BaseTabs } from '@base-ui/react/tabs';
-import type { TabsProps } from './Tabs.types';
+import { Tabs as BaseTabs } from "@base-ui/react/tabs";
+import type { TabsProps } from "./Tabs.types";
 
 /** Holds a row of tabs and the panels they switch between, with one panel shown at a time. */
 const Tabs = ({ value, defaultValue, onValueChange, children, className }: TabsProps) => (
@@ -14,6 +14,6 @@ const Tabs = ({ value, defaultValue, onValueChange, children, className }: TabsP
     {children}
   </BaseTabs.Root>
 );
-Tabs.displayName = 'Tabs';
+Tabs.displayName = "Tabs";
 
 export { Tabs };

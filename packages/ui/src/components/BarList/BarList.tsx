@@ -1,8 +1,8 @@
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { ScrollFade } from '@ValenceUI/ScrollFade';
-import type { BarListProps } from './BarList.types';
+import { FormattedNumber } from "@ValenceUI/FormattedNumber";
+import { Button } from "@ValenceUI/Button";
+import { cn } from "@ValenceUI/cn";
+import { ScrollFade } from "@ValenceUI/ScrollFade";
+import type { BarListProps } from "./BarList.types";
 
 /**
  * A ranked list where each row has a slim bar under it, as long as its share of the biggest, and the
@@ -32,13 +32,13 @@ const BarList = ({
   figureOf,
   chosen,
   onChoose,
-  fill = 'striped',
+  fill = "striped",
   className,
 }: BarListProps) => {
   const biggest = Math.max(1, ...items.map((item) => item.value));
 
   return (
-    <div className={cn('flex min-h-0 flex-col gap-1', className)}>
+    <div className={cn("flex min-h-0 flex-col gap-1", className)}>
       <div className="flex items-center justify-between px-2 text-[0.6875rem] font-medium text-text-muted">
         <span>{heading}</span>
         <span>{valueHeading}</span>
@@ -55,7 +55,7 @@ const BarList = ({
                 <span className="flex w-full flex-col gap-1.5 text-start">
                   <span className="flex items-baseline justify-between gap-3">
                     <span className="flex min-w-0 flex-col">
-                      <span className={cn('truncate', isChosen && 'font-semibold')}>
+                      <span className={cn("truncate", isChosen && "font-semibold")}>
                         {item.label}
                       </span>
                       {item.detail === undefined ? null : (
@@ -80,12 +80,12 @@ const BarList = ({
                     <span
                       data-fill
                       className={cn(
-                        'block h-full rounded-full',
-                        fill === 'solid'
-                          ? 'bg-accent'
+                        "block h-full rounded-full",
+                        fill === "solid"
+                          ? "bg-accent"
                           : [
-                              'bg-[repeating-linear-gradient(-45deg,var(--color-text)_0_2px,transparent_2px_5px)]',
-                              isChosen ? 'opacity-90' : 'opacity-50',
+                              "bg-[repeating-linear-gradient(-45deg,var(--color-text)_0_2px,transparent_2px_5px)]",
+                              isChosen ? "opacity-90" : "opacity-50",
                             ],
                       )}
                       style={{ width: `${((item.value / biggest) * 100).toFixed(1)}%` }}
@@ -121,6 +121,6 @@ const BarList = ({
   );
 };
 
-BarList.displayName = 'BarList';
+BarList.displayName = "BarList";
 
 export { BarList };

@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { Gif as GifIcon, ImagePlus as UploadIcon, Type as LetterIcon } from '@keyline-icons/react';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { ChoiceTile } from '@ValenceLabs/core/components/ChoiceTile/ChoiceTile';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { useState } from "react";
+import { Gif as GifIcon, ImagePlus as UploadIcon, Type as LetterIcon } from "@keyline-icons/react";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { ChoiceTile } from "@ValenceLabs/core/components/ChoiceTile/ChoiceTile";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const POSTERS = [
-  '/art/interstellar-poster-w640.webp',
-  '/art/dune-part-two-poster-w640.webp',
-  '/art/arrival-poster-w640.webp',
-  '/art/inception-poster-w640.webp',
+  "/art/interstellar-poster-w640.webp",
+  "/art/dune-part-two-poster-w640.webp",
+  "/art/arrival-poster-w640.webp",
+  "/art/inception-poster-w640.webp",
 ];
 
 const ChoiceTilePage = () => {
@@ -27,7 +27,7 @@ const ChoiceTilePage = () => {
             onClick={() => undefined}
             {...(hasPicture
               ? {
-                  removeLabel: 'Remove picture',
+                  removeLabel: "Remove picture",
                   onRemove: () => {
                     setHasPicture(false);
                   },
@@ -76,6 +76,6 @@ const ChoiceTilePage = () => {
     </Section>
   );
 };
-ChoiceTilePage.displayName = 'ChoiceTilePage';
+ChoiceTilePage.displayName = "ChoiceTilePage";
 
 export { ChoiceTilePage };

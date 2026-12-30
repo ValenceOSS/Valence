@@ -1,5 +1,5 @@
-import { sql } from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
+import { sql } from "drizzle-orm";
+import type { Column, SQL } from "drizzle-orm";
 
 /**
  * Orders by a value with the rows that have none after all the rest, in either direction —
@@ -9,7 +9,7 @@ import type { Column, SQL } from 'drizzle-orm';
  * @param direction - Smallest first, or largest first.
  * @returns The ordering, for `orderBy`.
  */
-const nullsLast = (value: Column | SQL, direction: 'asc' | 'desc'): SQL =>
+const nullsLast = (value: Column | SQL, direction: "asc" | "desc"): SQL =>
   sql`(${value} is null), ${value} ${sql.raw(direction)}`;
 
 export { nullsLast };

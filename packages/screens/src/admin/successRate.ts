@@ -1,4 +1,4 @@
-import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
+import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
 
 /**
  * How reliably a kind of job has finished: the share of the runs that ended that ended well. A run
@@ -21,14 +21,14 @@ const successRate = (completed: number, failed: number): number | null =>
  */
 const toneOfSuccessRate = (rate: number | null): BadgeTone => {
   if (rate === null) {
-    return 'quiet';
+    return "quiet";
   }
 
   if (rate >= 0.99) {
-    return 'success';
+    return "success";
   }
 
-  return rate >= 0.9 ? 'warning' : 'error';
+  return rate >= 0.9 ? "warning" : "error";
 };
 
 export { successRate, toneOfSuccessRate };

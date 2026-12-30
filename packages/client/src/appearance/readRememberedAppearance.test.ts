@@ -1,7 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { readRememberedAppearance } from './readRememberedAppearance';
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { readRememberedAppearance } from "./readRememberedAppearance";
 
 const held = new Map<string, string>();
 
@@ -26,25 +26,25 @@ afterEach(() => {
   forgetPlatform();
 });
 
-describe('readRememberedAppearance', () => {
-  it('has nothing before this device has asked', () => {
+describe("readRememberedAppearance", () => {
+  it("has nothing before this device has asked", () => {
     expect(readRememberedAppearance()).toBeUndefined();
   });
 
-  it('gives back how the server looked the last time', () => {
+  it("gives back how the server looked the last time", () => {
     held.set(
-      'valence.appearance',
-      JSON.stringify({ roundness: 'soft', brand: { name: 'Home Cinema', logo: '/logo.png' } }),
+      "valence.appearance",
+      JSON.stringify({ roundness: "soft", brand: { name: "Home Cinema", logo: "/logo.png" } }),
     );
 
     expect(readRememberedAppearance()?.brand).toMatchObject({
-      name: 'Home Cinema',
-      logo: '/logo.png',
+      name: "Home Cinema",
+      logo: "/logo.png",
     });
   });
 
-  it('has nothing where what was kept no longer reads', () => {
-    held.set('valence.appearance', '{not json');
+  it("has nothing where what was kept no longer reads", () => {
+    held.set("valence.appearance", "{not json");
 
     expect(readRememberedAppearance()).toBeUndefined();
   });

@@ -1,9 +1,9 @@
-import { useRef } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { useFitWidth } from '@ValenceUI/useFitWidth';
-import { cn } from '@ValenceUI/cn';
-import { letterArrival, openSpring } from '@ValenceUI/animations/reveal';
-import type { WordRevealProps } from './WordReveal.types';
+import { useRef } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { useFitWidth } from "@ValenceUI/useFitWidth";
+import { cn } from "@ValenceUI/cn";
+import { letterArrival, openSpring } from "@ValenceUI/animations/reveal";
+import type { WordRevealProps } from "./WordReveal.types";
 
 const LETTER_STEP = 0.035;
 
@@ -32,7 +32,7 @@ const WordReveal = ({
   return (
     <motion.span
       aria-hidden
-      className={cn('flex overflow-hidden', className)}
+      className={cn("flex overflow-hidden", className)}
       initial={isStill ? false : { width: 0 }}
       animate={{ width: isShown ? (wordWidth ?? 0) : 0 }}
       transition={openSpring}
@@ -40,7 +40,7 @@ const WordReveal = ({
       <span
         ref={wordRef}
         className={cn(
-          'flex whitespace-pre font-sans font-medium tracking-tight text-text',
+          "flex whitespace-pre font-sans font-medium tracking-tight text-text",
           wordClassName,
         )}
       >
@@ -60,6 +60,6 @@ const WordReveal = ({
   );
 };
 
-WordReveal.displayName = 'WordReveal';
+WordReveal.displayName = "WordReveal";
 
 export { WordReveal };

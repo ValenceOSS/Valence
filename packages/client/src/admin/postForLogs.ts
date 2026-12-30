@@ -1,4 +1,4 @@
-import type { ZodType } from 'zod';
+import type { ZodType } from "zod";
 
 /**
  * Asks the server a question about the log and reads the answer.
@@ -20,9 +20,9 @@ const postForLogs = async <Answer>(
   nothing: Answer,
 ): Promise<Answer> => {
   const response = await fetch(path, {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(query),
   }).catch(() => null);
 

@@ -1,4 +1,4 @@
-import { BlockList, isIP } from 'node:net';
+import { BlockList, isIP } from "node:net";
 
 /**
  * Makes a check for whether an address belongs to one of the proxies this server believes about
@@ -14,8 +14,8 @@ const trustedProxyCheck = (ranges: readonly string[]): ((address: string) => boo
   const trusted = new BlockList();
 
   for (const range of ranges) {
-    const [address = '', length] = range.split('/');
-    const family = isIP(address) === 6 ? 'ipv6' : 'ipv4';
+    const [address = "", length] = range.split("/");
+    const family = isIP(address) === 6 ? "ipv6" : "ipv4";
 
     if (length === undefined) {
       trusted.addAddress(address, family);
@@ -27,7 +27,7 @@ const trustedProxyCheck = (ranges: readonly string[]): ((address: string) => boo
   return (address) => {
     const family = isIP(address);
 
-    return family !== 0 && trusted.check(address, family === 6 ? 'ipv6' : 'ipv4');
+    return family !== 0 && trusted.check(address, family === 6 ? "ipv6" : "ipv4");
   };
 };
 

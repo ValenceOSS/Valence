@@ -1,12 +1,12 @@
-import { SETTINGS_FOLD_WITHIN_MS } from '@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS';
-import type { RecordAudit } from '@ValenceServer/audit/RecordAudit';
-import { telemetryPreviewRoute, telemetryResetIdRoute } from '@ValenceServer/routes/TelemetryRoute';
-import { refuse } from '@ValenceI18n/refuse';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
-import type { TelemetryService } from './TelemetryService';
+import { SETTINGS_FOLD_WITHIN_MS } from "@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS";
+import type { RecordAudit } from "@ValenceServer/audit/RecordAudit";
+import { telemetryPreviewRoute, telemetryResetIdRoute } from "@ValenceServer/routes/TelemetryRoute";
+import { refuse } from "@ValenceI18n/refuse";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
+import type { TelemetryService } from "./TelemetryService";
 
-const MAY_NOT = refuse('common.thatIsForAdministrators');
+const MAY_NOT = refuse("common.thatIsForAdministrators");
 
 type TelemetryRouteOptions = {
   telemetry: TelemetryService;
@@ -26,7 +26,7 @@ const registerTelemetryRoutes = (
   { telemetry, requires, recordAudit }: TelemetryRouteOptions,
 ): void => {
   app.openapi(telemetryPreviewRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
       return context.json(MAY_NOT, 403);
     }
 
@@ -34,7 +34,7 @@ const registerTelemetryRoutes = (
   });
 
   app.openapi(telemetryResetIdRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
       return context.json(MAY_NOT, 403);
     }
 
@@ -42,9 +42,9 @@ const registerTelemetryRoutes = (
 
     await recordAudit?.(
       context,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'telemetryInstallId' },
+      { settings: "telemetryInstallId" },
       { foldWithinMs: SETTINGS_FOLD_WITHIN_MS },
     );
 

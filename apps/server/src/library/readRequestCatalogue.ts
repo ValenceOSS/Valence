@@ -1,7 +1,7 @@
 /* oxlint-disable valence/no-hard-coded-strings -- the catalogue's own status values, matched rather than shown */
-import { z } from 'zod';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
+import { z } from "zod";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
 
 const RequestDetailSchema = z.object({
   title: z.string().optional(),
@@ -76,7 +76,7 @@ const DIGITAL = 4;
 
 const PHYSICAL = 5;
 
-const ENDED = new Set(['Ended', 'Canceled']);
+const ENDED = new Set(["Ended", "Canceled"]);
 
 const MOST_ALIASES = 20;
 
@@ -118,7 +118,7 @@ const readRequestCatalogue = (
   const found = read.data;
   const title = found.title ?? found.name;
 
-  if (title === undefined || title === '') {
+  if (title === undefined || title === "") {
     return null;
   }
 
@@ -151,7 +151,7 @@ const readRequestCatalogue = (
     title,
     year: firstAired === null ? null : Number(firstAired.slice(0, 4)),
     aliases: [...new Set(aliases)].slice(0, MOST_ALIASES),
-    overview: found.overview === undefined || found.overview === '' ? null : found.overview,
+    overview: found.overview === undefined || found.overview === "" ? null : found.overview,
     posterUrl: posterUrlOf(found.poster_path),
     runtimeMinutes:
       (found.runtime ?? found.episode_run_time[0] ?? 0) > 0
@@ -169,7 +169,7 @@ const readRequestCatalogue = (
         ? listed.data.episodes.map((episode) => ({
             season: episode.season_number ?? listed.data.season_number ?? 0,
             episode: episode.episode_number,
-            title: episode.name ?? '',
+            title: episode.name ?? "",
             airDate: calendarDateOf(episode.air_date),
           }))
         : [];
@@ -178,7 +178,7 @@ const readRequestCatalogue = (
     isEnded: found.status !== undefined && ENDED.has(found.status),
     isAnime:
       found.genres.some((genre) => genre.id === ANIMATION) &&
-      (found.origin_country.includes('JP') || found.original_language === 'ja'),
+      (found.origin_country.includes("JP") || found.original_language === "ja"),
     artist: null,
     albums: [],
     tvdbId: found.external_ids?.tvdb_id ?? null,

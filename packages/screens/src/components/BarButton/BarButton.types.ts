@@ -1,5 +1,5 @@
-import type { IconGlyph } from '@ValenceLabs/core/components/Icon/Icon.types';
-import type { ReactNode } from 'react';
+import type { IconGlyph } from "@ValenceLabs/core/components/Icon/Icon.types";
+import type { ReactNode } from "react";
 
 type BarButtonDrawing =
   | { glyph: IconGlyph; litGlyph?: IconGlyph; face?: never }

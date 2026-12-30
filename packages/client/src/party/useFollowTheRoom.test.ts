@@ -1,17 +1,17 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { useFollowTheRoom } from './useFollowTheRoom';
-import type { FollowTheRoom } from './useFollowTheRoom';
-import type { PartyPlayback } from './PartyPlayback';
-import type { RoomPlayer } from './RoomPlayer';
-import { reportPlaybackNote } from '@ValenceClient/playback/reportPlaybackNote';
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useFollowTheRoom } from "./useFollowTheRoom";
+import type { FollowTheRoom } from "./useFollowTheRoom";
+import type { PartyPlayback } from "./PartyPlayback";
+import type { RoomPlayer } from "./RoomPlayer";
+import { reportPlaybackNote } from "@ValenceClient/playback/reportPlaybackNote";
 
-vi.mock('@ValenceClient/playback/reportPlaybackNote', () => ({
+vi.mock("@ValenceClient/playback/reportPlaybackNote", () => ({
   reportPlaybackNote: vi.fn(() => Promise.resolve()),
 }));
 
-vi.mock('@ValenceClient/platform/installPlatform', () => ({
-  platformInUse: () => ({ thisClientId: () => 'tab-1' }),
+vi.mock("@ValenceClient/platform/installPlatform", () => ({
+  platformInUse: () => ({ thisClientId: () => "tab-1" }),
 }));
 
 type FakePlayer = RoomPlayer & {
@@ -69,9 +69,9 @@ const aPlayer = (at: number, paused = false): FakePlayer => {
  * @returns The party.
  */
 const aParty = (change: Partial<PartyPlayback> = {}): PartyPlayback => ({
-  id: 'a-party',
+  id: "a-party",
   command: null,
-  meConnectionId: 'me',
+  meConnectionId: "me",
   referenceSeconds: null,
   jitterMs: 0,
   isPlaying: true,
@@ -129,8 +129,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('useFollowTheRoom', () => {
-  it('jumps to the room once on joining part-way through, and only when far off', () => {
+describe("useFollowTheRoom", () => {
+  it("jumps to the room once on joining part-way through, and only when far off", () => {
     const player = aPlayer(10);
 
     follow(player, aParty({ referenceSeconds: 600 }));
@@ -144,12 +144,12 @@ describe('useFollowTheRoom', () => {
     expect(near.seekTo).not.toHaveBeenCalled();
     expect(reportPlaybackNote).toHaveBeenCalledTimes(1);
     expect(reportPlaybackNote).toHaveBeenCalledWith(
-      { kind: 'caughtUp', partyId: 'a-party', fromSeconds: 10, toSeconds: 600, because: 'joined' },
-      'tab-1',
+      { kind: "caughtUp", partyId: "a-party", fromSeconds: 10, toSeconds: 600, because: "joined" },
+      "tab-1",
     );
   });
 
-  it('notes a jump by the frame shown, where the picture runs behind the clock', () => {
+  it("notes a jump by the frame shown, where the picture runs behind the clock", () => {
     const player = aPlayer(100);
 
     player.skew = 5;
@@ -159,18 +159,18 @@ describe('useFollowTheRoom', () => {
     expect(player.seekTo).toHaveBeenCalledWith(115);
     expect(reportPlaybackNote).toHaveBeenCalledWith(
       expect.objectContaining({ fromSeconds: 105, toSeconds: 120 }),
-      'tab-1',
+      "tab-1",
     );
   });
 
-  it('applies a command once, by its sequence, and says who sent it', () => {
+  it("applies a command once, by its sequence, and says who sent it", () => {
     const player = aPlayer(100);
     const command = {
       sequence: 4,
       atMs: 1,
-      byName: 'Jo',
-      byConnectionId: 'them',
-      command: { kind: 'seek' as const, atSeconds: 300 },
+      byName: "Jo",
+      byConnectionId: "them",
+      command: { kind: "seek" as const, atSeconds: 300 },
     };
     const { change, onSaid } = follow(player, aParty({ command }));
 
@@ -182,7 +182,7 @@ describe('useFollowTheRoom', () => {
     expect(player.seekTo).toHaveBeenCalledTimes(1);
   });
 
-  it('runs while the room runs, and stops while somebody holds it up', () => {
+  it("runs while the room runs, and stops while somebody holds it up", () => {
     const player = aPlayer(100, true);
     const { change } = follow(player, aParty());
 
@@ -193,7 +193,7 @@ describe('useFollowTheRoom', () => {
     expect(player.pause).toHaveBeenCalled();
   });
 
-  it('leaves a player that has reached the end there while the room still plays', () => {
+  it("leaves a player that has reached the end there while the room still plays", () => {
     const player = aPlayer(7200, true);
 
     player.ended = true;
@@ -205,7 +205,7 @@ describe('useFollowTheRoom', () => {
     expect(player.play).not.toHaveBeenCalled();
   });
 
-  it('runs a player the room has sent back from the end', () => {
+  it("runs a player the room has sent back from the end", () => {
     const player = aPlayer(7200, true);
 
     player.ended = true;
@@ -219,7 +219,7 @@ describe('useFollowTheRoom', () => {
     expect(player.play).toHaveBeenCalled();
   });
 
-  it('reports where it is every second, and stops reporting on leaving', () => {
+  it("reports where it is every second, and stops reporting on leaving", () => {
     const player = aPlayer(42);
     const party = aParty();
     const { change } = follow(player, party);
@@ -242,7 +242,7 @@ describe('useFollowTheRoom', () => {
     expect(party.onReport).not.toHaveBeenCalled();
   });
 
-  it('eases a little drift with speed and snaps a lot', () => {
+  it("eases a little drift with speed and snaps a lot", () => {
     const player = aPlayer(100);
     const { change } = follow(player, aParty({ referenceSeconds: 100 }));
 
@@ -255,12 +255,12 @@ describe('useFollowTheRoom', () => {
     expect(player.at).toBe(110);
     expect(player.rate).toBe(1);
     expect(reportPlaybackNote).toHaveBeenCalledWith(
-      expect.objectContaining({ toSeconds: 110, because: 'drifted' }),
-      'tab-1',
+      expect.objectContaining({ toSeconds: 110, because: "drifted" }),
+      "tab-1",
     );
   });
 
-  it('lines everybody up on the room’s frame while the room is held', () => {
+  it("lines everybody up on the room’s frame while the room is held", () => {
     const player = aPlayer(100, true);
     const { change } = follow(player, aParty({ isHeld: true, referenceSeconds: 100 }));
 
@@ -269,7 +269,7 @@ describe('useFollowTheRoom', () => {
     expect(player.at).toBe(100.5);
   });
 
-  it('does nothing outside a party', () => {
+  it("does nothing outside a party", () => {
     const player = aPlayer(5, true);
 
     follow(player, undefined);

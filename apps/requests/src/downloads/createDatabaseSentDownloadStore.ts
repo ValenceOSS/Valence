@@ -1,11 +1,11 @@
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { eq } from 'drizzle-orm';
-import { sentDownload } from '#dialect/Schema';
-import type { RequestsDatabase } from '#dialect/RequestsDatabase';
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { eq } from "drizzle-orm";
+import { sentDownload } from "#dialect/Schema";
+import type { RequestsDatabase } from "#dialect/RequestsDatabase";
 import type {
   SentDownloadRecord,
   SentDownloadStore,
-} from '@ValenceRequests/downloads/SentDownloadRecord';
+} from "@ValenceRequests/downloads/SentDownloadRecord";
 
 type SentDownloadRow = typeof sentDownload.$inferSelect;
 

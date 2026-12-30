@@ -1,10 +1,10 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { ChoiceTile } from './ChoiceTile';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { ChoiceTile } from "./ChoiceTile";
 
-describe('ChoiceTile', () => {
-  it('is pressed by its name, showing what is chosen inside it', async () => {
+describe("ChoiceTile", () => {
+  it("is pressed by its name, showing what is chosen inside it", async () => {
     const onClick = vi.fn();
 
     render(
@@ -13,13 +13,13 @@ describe('ChoiceTile', () => {
       </ChoiceTile>,
     );
 
-    await userEvent.click(screen.getByRole('button', { name: 'Change picture' }));
+    await userEvent.click(screen.getByRole("button", { name: "Change picture" }));
 
     expect(onClick).toHaveBeenCalled();
-    expect(screen.getByText('Face')).toBeInTheDocument();
+    expect(screen.getByText("Face")).toBeInTheDocument();
   });
 
-  it('shows its name over a backdrop when asked', () => {
+  it("shows its name over a backdrop when asked", () => {
     render(
       <ChoiceTile
         label="Choose GIF"
@@ -29,14 +29,14 @@ describe('ChoiceTile', () => {
       />,
     );
 
-    expect(screen.getByText('Choose GIF')).toBeInTheDocument();
+    expect(screen.getByText("Choose GIF")).toBeInTheDocument();
   });
 
-  it('offers taking the choice away only when it can be', async () => {
+  it("offers taking the choice away only when it can be", async () => {
     const onRemove = vi.fn();
     const { rerender } = render(<ChoiceTile label="Border" onClick={vi.fn()} />);
 
-    expect(screen.queryByRole('button', { name: 'Remove' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Remove" })).not.toBeInTheDocument();
 
     rerender(
       <ChoiceTile
@@ -46,7 +46,7 @@ describe('ChoiceTile', () => {
         removeLabel="Remove border"
       />,
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Remove border' }));
+    await userEvent.click(screen.getByRole("button", { name: "Remove border" }));
 
     expect(onRemove).toHaveBeenCalled();
   });

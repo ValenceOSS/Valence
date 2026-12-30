@@ -1,30 +1,30 @@
-import { useMemo, useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { ChartFigures } from '@ValenceLabs/graphs/components/ChartFigures/ChartFigures';
-import { ChartTipHeading } from '@ValenceLabs/graphs/components/ChartTipHeading/ChartTipHeading';
-import { ChartTipNote } from '@ValenceLabs/graphs/components/ChartTipNote/ChartTipNote';
-import { ChartTipRow } from '@ValenceLabs/graphs/components/ChartTipRow/ChartTipRow';
-import type { ChosenSpan } from '@ValenceLabs/graphs/components/Chart/Chart.types';
-import { SpanPicker } from '@ValenceLabs/graphs/components/SpanPicker/SpanPicker';
-import { TrendChart } from '@ValenceLabs/graphs/components/TrendChart/TrendChart';
+import { useMemo, useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { ChartFigures } from "@ValenceLabs/graphs/components/ChartFigures/ChartFigures";
+import { ChartTipHeading } from "@ValenceLabs/graphs/components/ChartTipHeading/ChartTipHeading";
+import { ChartTipNote } from "@ValenceLabs/graphs/components/ChartTipNote/ChartTipNote";
+import { ChartTipRow } from "@ValenceLabs/graphs/components/ChartTipRow/ChartTipRow";
+import type { ChosenSpan } from "@ValenceLabs/graphs/components/Chart/Chart.types";
+import { SpanPicker } from "@ValenceLabs/graphs/components/SpanPicker/SpanPicker";
+import { TrendChart } from "@ValenceLabs/graphs/components/TrendChart/TrendChart";
 
 const COLOURS = {
-  processor: 'var(--color-accent)',
-  load: 'var(--color-highlight)',
-  memory: 'var(--color-success)',
-  graphics: 'var(--color-busy)',
-  inbound: 'var(--color-inbound)',
-  outbound: 'var(--color-outbound)',
+  processor: "var(--color-accent)",
+  load: "var(--color-highlight)",
+  memory: "var(--color-success)",
+  graphics: "var(--color-busy)",
+  inbound: "var(--color-inbound)",
+  outbound: "var(--color-outbound)",
 } as const;
 const READINGS = 336;
 const STEP = 30 * 60 * 1000;
 const STARTS = new Date(2026, 11, 10, 15, 0).getTime();
 const WHEN = new Intl.DateTimeFormat(undefined, {
-  weekday: 'short',
-  hour: '2-digit',
-  minute: '2-digit',
+  weekday: "short",
+  hour: "2-digit",
+  minute: "2-digit",
   hour12: false,
 });
 const GRID = [0, 25, 50, 75, 100] as const;
@@ -76,16 +76,16 @@ type Reading = ReturnType<typeof weekOfReadings>[number];
 const softened = (week: readonly Reading[]): Reading[] =>
   week.map((reading, i) => {
     const near = week.slice(Math.max(0, i - 1), i + 2);
-    const mean = (key: Exclude<keyof Reading, 'at'>) =>
+    const mean = (key: Exclude<keyof Reading, "at">) =>
       near.reduce((sum, r) => sum + r[key], 0) / near.length;
     return {
       at: reading.at,
-      processor: mean('processor'),
-      load: mean('load'),
-      memory: mean('memory'),
-      graphics: mean('graphics'),
-      inbound: mean('inbound'),
-      outbound: mean('outbound'),
+      processor: mean("processor"),
+      load: mean("load"),
+      memory: mean("memory"),
+      graphics: mean("graphics"),
+      inbound: mean("inbound"),
+      outbound: mean("outbound"),
     };
   });
 
@@ -99,21 +99,21 @@ const LoadChart = () => {
   const average = processor.reduce((sum, v) => sum + v, 0) / Math.max(processor.length, 1);
   const networkPeak = Math.max(1, ...held.flatMap((r) => [r.inbound, r.outbound]));
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <ChartFigures
         figures={[
-          { label: 'Latest', value: latest === undefined ? '—' : round(latest.processor) },
-          { label: 'Average', value: round(average) },
-          { label: 'Peak', value: round(Math.max(0, ...processor)), align: 'center' },
+          { label: "Latest", value: latest === undefined ? "—" : round(latest.processor) },
+          { label: "Average", value: round(average) },
+          { label: "Peak", value: round(Math.max(0, ...processor)), align: "center" },
           {
-            label: 'Load average',
-            value: latest === undefined ? '—' : latest.load.toFixed(2),
-            align: 'end',
+            label: "Load average",
+            value: latest === undefined ? "—" : latest.load.toFixed(2),
+            align: "end",
           },
           {
-            label: 'Memory',
-            value: latest === undefined ? '—' : `${Math.round((latest.memory / 100) * MEMORY)} GB`,
-            align: 'end',
+            label: "Memory",
+            value: latest === undefined ? "—" : `${Math.round((latest.memory / 100) * MEMORY)} GB`,
+            align: "end",
           },
         ]}
       />
@@ -174,7 +174,7 @@ const LoadChart = () => {
     </div>
   );
 };
-LoadChart.displayName = 'LoadChart';
+LoadChart.displayName = "LoadChart";
 
 const SINGLE = [
   4,
@@ -224,7 +224,7 @@ const TrendChartPage = () => (
           height={200}
           tipOf={(i) => (
             <ChartTipRow label="Processor" colour={COLOURS.processor}>
-              {SINGLE[i] === null || SINGLE[i] === undefined ? 'Not measured' : round(SINGLE[i])}
+              {SINGLE[i] === null || SINGLE[i] === undefined ? "Not measured" : round(SINGLE[i])}
             </ChartTipRow>
           )}
         />
@@ -232,6 +232,6 @@ const TrendChartPage = () => (
     </Demo>
   </Section>
 );
-TrendChartPage.displayName = 'TrendChartPage';
+TrendChartPage.displayName = "TrendChartPage";
 
 export { TrendChartPage };

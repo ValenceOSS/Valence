@@ -1,13 +1,13 @@
-import { useCallback } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { say as toast } from '@ValenceLabs/core/components/Toast/say';
-import { followAudiobooks, hideAudiobooks } from '@ValenceClient/books/fetchAudiobookPreferences';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
+import { useCallback } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { say as toast } from "@ValenceLabs/core/components/Toast/say";
+import { followAudiobooks, hideAudiobooks } from "@ValenceClient/books/fetchAudiobookPreferences";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
 import type {
   AudiobookFollow,
   AudiobookHidden,
-} from '@ValenceContracts/schemas/AudiobookPreferences';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/AudiobookPreferences";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What somebody has said about the audiobooks suggested to them — the series and authors they
@@ -25,18 +25,18 @@ const useAudiobookWishes = () => {
   const after = useCallback(
     (isSaved: boolean, done: string) => {
       if (!isSaved) {
-        toast(t('common.thatCouldNotBeSavedTryAgain'));
+        toast(t("common.thatCouldNotBeSavedTryAgain"));
 
         return;
       }
 
       toast(done);
-      void cache.invalidateQueries({ queryKey: [...bookQueries.key, 'discover'] });
+      void cache.invalidateQueries({ queryKey: [...bookQueries.key, "discover"] });
     },
     [cache],
   );
 
-  const isFollowing = (kind: AudiobookFollow['kind'], key: string) =>
+  const isFollowing = (kind: AudiobookFollow["kind"], key: string) =>
     follows.some((one) => one.kind === kind && one.key === key);
 
   const follow = useCallback(
@@ -45,8 +45,8 @@ const useAudiobookWishes = () => {
         after(
           isSaved,
           isFollowed
-            ? t('screens.audiobookDiscover.nowFollowingName', { name: wanted.name })
-            : t('screens.audiobookDiscover.noLongerFollowingName', { name: wanted.name }),
+            ? t("screens.audiobookDiscover.nowFollowingName", { name: wanted.name })
+            : t("screens.audiobookDiscover.noLongerFollowingName", { name: wanted.name }),
         );
       });
     },
@@ -59,8 +59,8 @@ const useAudiobookWishes = () => {
         after(
           isSaved,
           isHidden
-            ? t('screens.audiobookDiscover.wontSuggestName', { name: unwanted.name })
-            : t('screens.audiobookDiscover.willSuggestNameAgain', { name: unwanted.name }),
+            ? t("screens.audiobookDiscover.wontSuggestName", { name: unwanted.name })
+            : t("screens.audiobookDiscover.willSuggestNameAgain", { name: unwanted.name }),
         );
       });
     },

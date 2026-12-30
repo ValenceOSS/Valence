@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
-import { BackHandler, TVEventControl } from 'react-native';
-import { menuKeyClaims } from '@ValenceTv/navigation/menuKeyClaims';
+import { useEffect, useRef } from "react";
+import { BackHandler, TVEventControl } from "react-native";
+import { menuKeyClaims } from "@ValenceTv/navigation/menuKeyClaims";
 
 /**
  * Takes the remote's Menu button to close something open over a screen — a panel, a reader — while
@@ -26,7 +26,7 @@ const useMenuToClose = (onClose: () => void): void => {
     menuKeyClaims.overlays += 1;
     TVEventControl.enableTVMenuKey();
 
-    const listening = BackHandler.addEventListener('hardwareBackPress', () => {
+    const listening = BackHandler.addEventListener("hardwareBackPress", () => {
       latest.current();
 
       return true;

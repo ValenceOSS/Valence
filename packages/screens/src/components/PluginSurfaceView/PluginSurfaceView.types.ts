@@ -1,4 +1,4 @@
-import type { PluginPlace } from '@ValenceClient/plugins/PluginPlace';
+import type { PluginPlace } from "@ValenceClient/plugins/PluginPlace";
 
 type PluginSurfaceViewProps = {
   place: PluginPlace;

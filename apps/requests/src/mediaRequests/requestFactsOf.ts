@@ -1,4 +1,4 @@
-import type { RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
+import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * The facts a request keeps from the catalogue, its TVDB and IMDb ids and an anime's cours only where

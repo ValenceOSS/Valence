@@ -7,8 +7,8 @@
  * @returns The path.
  */
 const pluginPath = (pluginId: string, ...rest: readonly string[]): string =>
-  ['/api/plugins', pluginId, ...rest]
+  ["/api/plugins", pluginId, ...rest]
     .map((part, at) => (at === 0 ? part : encodeURIComponent(part)))
-    .join('/');
+    .join("/");
 
 export { pluginPath };

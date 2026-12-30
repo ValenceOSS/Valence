@@ -1,7 +1,7 @@
 /* oxlint-disable valence/no-hard-coded-strings -- why a trailer could not be found, written to the server's log, which stays English */
-import { execFile } from 'node:child_process';
-import type { TrailerAnswer } from './TrailerAnswer';
-import type { YtDlpSetup } from './YtDlpSetup';
+import { execFile } from "node:child_process";
+import type { TrailerAnswer } from "./TrailerAnswer";
+import type { YtDlpSetup } from "./YtDlpSetup";
 
 type Ran = {
   failure: { code: string | null; message: string } | null;
@@ -13,9 +13,9 @@ const A_YOUTUBE_ID = /^[\w-]{11}$/u;
 
 const GIVES_UP_AFTER = 30_000;
 
-const STREAMED = 'bv*[protocol^=m3u8][vcodec^=avc1]';
+const STREAMED = "bv*[protocol^=m3u8][vcodec^=avc1]";
 
-const A_PLAYLIST = 'https://manifest.googlevideo.com/';
+const A_PLAYLIST = "https://manifest.googlevideo.com/";
 
 /**
  * Asks yt-dlp where a YouTube video is streamed from, without downloading any of it: the address of
@@ -40,7 +40,7 @@ const askYtDlp = async (
             error === null
               ? null
               : {
-                  code: typeof error.code === 'string' ? error.code : null,
+                  code: typeof error.code === "string" ? error.code : null,
                   message: error.message,
                 },
           output,
@@ -50,21 +50,21 @@ const askYtDlp = async (
     }),
 ): Promise<TrailerAnswer> => {
   if (!A_YOUTUBE_ID.test(youTubeId)) {
-    return { kind: 'failed', why: 'not a YouTube video id' };
+    return { kind: "failed", why: "not a YouTube video id" };
   }
 
   const args = [
-    '--print',
-    '%(manifest_url)s',
-    '--format',
+    "--print",
+    "%(manifest_url)s",
+    "--format",
     STREAMED,
-    '--no-playlist',
-    '--no-warnings',
-    '--no-js-runtimes',
-    '--js-runtimes',
+    "--no-playlist",
+    "--no-warnings",
+    "--no-js-runtimes",
+    "--js-runtimes",
     `node:${setup.runtime}`,
-    ...(setup.cookies === null ? [] : ['--cookies', setup.cookies]),
-    '--',
+    ...(setup.cookies === null ? [] : ["--cookies", setup.cookies]),
+    "--",
     youTubeId,
   ];
 
@@ -72,19 +72,19 @@ const askYtDlp = async (
 
   if (failure !== null) {
     return {
-      kind: 'failed',
-      why: failure.code === 'ENOENT' ? 'yt-dlp is not installed' : said.trim() || failure.message,
+      kind: "failed",
+      why: failure.code === "ENOENT" ? "yt-dlp is not installed" : said.trim() || failure.message,
     };
   }
 
   const url = output
-    .split('\n')
+    .split("\n")
     .map((line) => line.trim())
     .find((line) => line.startsWith(A_PLAYLIST));
 
   return url === undefined
-    ? { kind: 'failed', why: 'yt-dlp found no stream' }
-    : { kind: 'found', url };
+    ? { kind: "failed", why: "yt-dlp found no stream" }
+    : { kind: "found", url };
 };
 
 export { askYtDlp };

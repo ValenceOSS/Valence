@@ -1,20 +1,20 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { eq } from 'drizzle-orm';
-import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
-import { jobSchedule, queuedJob } from '#dialect/Schema';
-import { createJobQueue } from './createJobQueue';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
-import type { JobQueue } from './JobQueue';
-import type { JobPauses } from './JobPauseStore';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { eq } from "drizzle-orm";
+import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { jobSchedule, queuedJob } from "#dialect/Schema";
+import { createJobQueue } from "./createJobQueue";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
+import type { JobQueue } from "./JobQueue";
+import type { JobPauses } from "./JobPauseStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 
-const CHECK_DISK = 'server.checkDiskSpace';
+const CHECK_DISK = "server.checkDiskSpace";
 
-const SCAN = 'library.scan';
+const SCAN = "library.scan";
 
-const TRICKPLAY = 'library.regenerateTrickplay';
+const TRICKPLAY = "library.regenerateTrickplay";
 
 type Database = Awaited<ReturnType<typeof aMigratedDatabase>>;
 
@@ -48,7 +48,7 @@ const started: JobQueue[] = [];
  * @param options - Everything but the database.
  * @returns The queue.
  */
-const aQueue = (options: Omit<Parameters<typeof createJobQueue>[0], 'db'>): JobQueue => {
+const aQueue = (options: Omit<Parameters<typeof createJobQueue>[0], "db">): JobQueue => {
   const queue = createJobQueue({ db, pollEveryMs: 5, ...options });
 
   started.push(queue);
@@ -66,7 +66,7 @@ const rowOf = async (id: string | null) => {
   const [row] = await db
     .select()
     .from(queuedJob)
-    .where(eq(queuedJob.id, id ?? ''))
+    .where(eq(queuedJob.id, id ?? ""))
     .limit(1);
 
   return row;
@@ -86,8 +86,8 @@ afterEach(async () => {
   started.length = 0;
 });
 
-describe('createJobQueue', () => {
-  it('runs a job that carries nothing, which is every job on a clock', async () => {
+describe("createJobQueue", () => {
+  it("runs a job that carries nothing, which is every job on a clock", async () => {
     const handler = vi.fn(() => Promise.resolve());
     const queue = aQueue({ handlers: { [CHECK_DISK]: handler } });
 
@@ -100,12 +100,12 @@ describe('createJobQueue', () => {
     });
   });
 
-  it('runs a job outside the read that queued it, so its trouble is not that read’s', async () => {
+  it("runs a job outside the read that queued it, so its trouble is not that read’s", async () => {
     const ran = aGate();
     const queue = aQueue({
       handlers: {
         [CHECK_DISK]: () => {
-          troubleWatch.report({ source: 'TMDB', reason: 'faulty' });
+          troubleWatch.report({ source: "TMDB", reason: "faulty" });
           ran.open();
 
           return Promise.resolve();
@@ -123,7 +123,7 @@ describe('createJobQueue', () => {
     expect(trouble).toBeNull();
   });
 
-  it('reports a job that finished as finished, and remembers that it did', async () => {
+  it("reports a job that finished as finished, and remembers that it did", async () => {
     const onFinished = vi.fn();
     const queue = aQueue({ handlers: { [CHECK_DISK]: () => Promise.resolve() }, onFinished });
 
@@ -132,7 +132,7 @@ describe('createJobQueue', () => {
     const id = await queue.enqueue(CHECK_DISK, {});
 
     await vi.waitFor(async () => {
-      expect(await queue.readState(id ?? '')).toBe('completed');
+      expect(await queue.readState(id ?? "")).toBe("completed");
     });
     expect(onFinished).toHaveBeenCalledWith({
       kind: CHECK_DISK,
@@ -143,7 +143,7 @@ describe('createJobQueue', () => {
     });
   });
 
-  it('counts a stopped job that threw on its way out as stopped, and does not try it again', async () => {
+  it("counts a stopped job that threw on its way out as stopped, and does not try it again", async () => {
     const onFinished = vi.fn();
     const gate = aGate();
     const handler = vi.fn(() => gate.passed);
@@ -151,17 +151,17 @@ describe('createJobQueue', () => {
 
     await queue.startWorking();
 
-    const id = await queue.enqueue(TRICKPLAY, { libraryId: 'films' });
+    const id = await queue.enqueue(TRICKPLAY, { libraryId: "films" });
 
     await vi.waitFor(() => {
       expect(handler).toHaveBeenCalled();
     });
-    await expect(queue.cancel(id ?? '')).resolves.toBe(true);
+    await expect(queue.cancel(id ?? "")).resolves.toBe(true);
 
-    gate.fail(new Error('The media service rejected /trickplay.'));
+    gate.fail(new Error("The media service rejected /trickplay."));
 
     await vi.waitFor(async () => {
-      expect((await rowOf(id))?.state).toBe('cancelled');
+      expect((await rowOf(id))?.state).toBe("cancelled");
     });
     expect(onFinished).toHaveBeenCalledWith(
       expect.objectContaining({ jobId: id, reason: null, wasStopped: true }),
@@ -169,7 +169,7 @@ describe('createJobQueue', () => {
     expect(handler).toHaveBeenCalledTimes(1);
   });
 
-  it('says a job that ended because it was asked to stop was stopped', async () => {
+  it("says a job that ended because it was asked to stop was stopped", async () => {
     const onFinished = vi.fn();
     const gate = aGate();
     const handler = vi.fn(() => gate.passed);
@@ -177,12 +177,12 @@ describe('createJobQueue', () => {
 
     await queue.startWorking();
 
-    const id = await queue.enqueue(SCAN, { libraryId: 'films' });
+    const id = await queue.enqueue(SCAN, { libraryId: "films" });
 
     await vi.waitFor(() => {
       expect(handler).toHaveBeenCalled();
     });
-    await queue.cancel(id ?? '');
+    await queue.cancel(id ?? "");
     gate.open();
 
     await vi.waitFor(() => {
@@ -192,7 +192,7 @@ describe('createJobQueue', () => {
     });
   });
 
-  it('holds a paused job at its next step until it is resumed, alone or with everything', async () => {
+  it("holds a paused job at its next step until it is resumed, alone or with everything", async () => {
     const gate = aGate();
     const seen: (string | null)[] = [];
     let steps = 0;
@@ -211,7 +211,7 @@ describe('createJobQueue', () => {
 
     await queue.startWorking();
 
-    const id = (await queue.enqueue(SCAN, { libraryId: 'films' })) ?? '';
+    const id = (await queue.enqueue(SCAN, { libraryId: "films" })) ?? "";
 
     await vi.waitFor(() => {
       expect(seen).toEqual([id]);
@@ -234,7 +234,7 @@ describe('createJobQueue', () => {
     expect(queue.currentJob()).toBeNull();
   });
 
-  it('holds again, after a restart, what was paused before it', async () => {
+  it("holds again, after a restart, what was paused before it", async () => {
     const kept: JobPauses = { isEverythingPaused: false, jobIds: [] };
     const pauses = {
       read: () => Promise.resolve(kept),
@@ -244,7 +244,7 @@ describe('createJobQueue', () => {
         return Promise.resolve();
       },
     };
-    const id = (await aQueue({ handlers: {} }).enqueue(SCAN, { libraryId: 'films' })) ?? '';
+    const id = (await aQueue({ handlers: {} }).enqueue(SCAN, { libraryId: "films" })) ?? "";
 
     kept.jobIds = [id];
 
@@ -265,12 +265,12 @@ describe('createJobQueue', () => {
     queue.resumeAll();
     queue.resume(id);
     await vi.waitFor(async () => {
-      expect((await rowOf(id))?.state).toBe('completed');
+      expect((await rowOf(id))?.state).toBe("completed");
     });
     expect(kept).toEqual({ isEverythingPaused: false, jobIds: [] });
   });
 
-  it('lets a paused job that is cancelled go on to stop', async () => {
+  it("lets a paused job that is cancelled go on to stop", async () => {
     const onFinished = vi.fn();
     const queue: JobQueue = aQueue({
       handlers: {
@@ -284,12 +284,12 @@ describe('createJobQueue', () => {
 
     await queue.startWorking();
 
-    const id = await queue.enqueue(SCAN, { libraryId: 'films' });
+    const id = await queue.enqueue(SCAN, { libraryId: "films" });
 
     await vi.waitFor(() => {
-      expect(queue.isPaused(id ?? '')).toBe(true);
+      expect(queue.isPaused(id ?? "")).toBe(true);
     });
-    await queue.cancel(id ?? '');
+    await queue.cancel(id ?? "");
 
     await vi.waitFor(() => {
       expect(onFinished).toHaveBeenCalledWith(
@@ -298,48 +298,48 @@ describe('createJobQueue', () => {
     });
   });
 
-  it('says what a job is about, from the library its payload names or else its subject', async () => {
+  it("says what a job is about, from the library its payload names or else its subject", async () => {
     const onFinished = vi.fn();
     const handler = vi.fn(() => Promise.resolve());
     const queue = aQueue({
-      handlers: { [SCAN]: handler, 'server.prepareDownload': () => Promise.resolve() },
+      handlers: { [SCAN]: handler, "server.prepareDownload": () => Promise.resolve() },
       onFinished,
     });
 
     await queue.startWorking();
 
-    const scan = await queue.enqueue(SCAN, { libraryId: 'films', force: true });
-    const download = await queue.enqueue('server.prepareDownload', { subject: 'Arrival' });
+    const scan = await queue.enqueue(SCAN, { libraryId: "films", force: true });
+    const download = await queue.enqueue("server.prepareDownload", { subject: "Arrival" });
 
     await vi.waitFor(() => {
       expect(onFinished).toHaveBeenCalledTimes(2);
     });
-    expect(handler).toHaveBeenCalledWith(scan, { libraryId: 'films', force: true }, { attempt: 1 });
+    expect(handler).toHaveBeenCalledWith(scan, { libraryId: "films", force: true }, { attempt: 1 });
     expect(onFinished).toHaveBeenCalledWith(
-      expect.objectContaining({ jobId: scan, subject: 'films' }),
+      expect.objectContaining({ jobId: scan, subject: "films" }),
     );
     expect(onFinished).toHaveBeenCalledWith(
-      expect.objectContaining({ jobId: download, subject: 'Arrival' }),
+      expect.objectContaining({ jobId: download, subject: "Arrival" }),
     );
   });
 
-  it('has the run on record before the work that amends it begins', async () => {
+  it("has the run on record before the work that amends it begins", async () => {
     const order: string[] = [];
     const recorded = aGate();
     const handler = vi.fn(() => {
-      order.push('handler');
+      order.push("handler");
 
       return Promise.resolve();
     });
     const queue = aQueue({
       handlers: { [CHECK_DISK]: handler },
       onStarted: async () => {
-        order.push('started');
+        order.push("started");
         await recorded.passed;
-        order.push('recorded');
+        order.push("recorded");
       },
       onFinished: () => {
-        order.push('finished');
+        order.push("finished");
       },
     });
 
@@ -347,24 +347,24 @@ describe('createJobQueue', () => {
     await queue.enqueue(CHECK_DISK, {});
 
     await vi.waitFor(() => {
-      expect(order).toEqual(['started']);
+      expect(order).toEqual(["started"]);
     });
     expect(handler).not.toHaveBeenCalled();
 
     recorded.open();
 
     await vi.waitFor(() => {
-      expect(order).toEqual(['started', 'recorded', 'handler', 'finished']);
+      expect(order).toEqual(["started", "recorded", "handler", "finished"]);
     });
   });
 
-  it('reports progress as the running job announces it', async () => {
+  it("reports progress as the running job announces it", async () => {
     const onProgress = vi.fn();
     const gate = aGate();
     const queue: JobQueue = aQueue({
       handlers: {
         [CHECK_DISK]: (jobId) => {
-          queue.reportProgress(jobId, verbatimMessage('checking'), 1, 2);
+          queue.reportProgress(jobId, verbatimMessage("checking"), 1, 2);
 
           return gate.passed;
         },
@@ -377,8 +377,8 @@ describe('createJobQueue', () => {
     const id = await queue.enqueue(CHECK_DISK, {});
 
     await vi.waitFor(() => {
-      expect(queue.readProgress(id ?? '')).toEqual({
-        phase: verbatimMessage('checking'),
+      expect(queue.readProgress(id ?? "")).toEqual({
+        phase: verbatimMessage("checking"),
         processed: 1,
         total: 2,
         item: null,
@@ -387,7 +387,7 @@ describe('createJobQueue', () => {
     expect(queue.listRunning()).toEqual([expect.objectContaining({ jobId: id, kind: CHECK_DISK })]);
     expect(onProgress).toHaveBeenCalledWith({
       jobId: id,
-      phase: verbatimMessage('checking'),
+      phase: verbatimMessage("checking"),
       processed: 1,
       total: 2,
       item: null,
@@ -396,9 +396,9 @@ describe('createJobQueue', () => {
     gate.open();
   });
 
-  it('fails a job that has had every try its kind allows, saying why', async () => {
+  it("fails a job that has had every try its kind allows, saying why", async () => {
     const onFinished = vi.fn();
-    const handler = vi.fn(() => Promise.reject(new Error('the disk is gone')));
+    const handler = vi.fn(() => Promise.reject(new Error("the disk is gone")));
     const queue = aQueue({
       handlers: { [CHECK_DISK]: handler },
       perKind: { [CHECK_DISK]: { retries: 0 } },
@@ -410,21 +410,21 @@ describe('createJobQueue', () => {
     const id = await queue.enqueue(CHECK_DISK, {});
 
     await vi.waitFor(async () => {
-      expect(await rowOf(id)).toMatchObject({ state: 'failed', lastError: 'the disk is gone' });
+      expect(await rowOf(id)).toMatchObject({ state: "failed", lastError: "the disk is gone" });
     });
     expect(onFinished).toHaveBeenCalledWith(
       expect.objectContaining({
         jobId: id,
-        reason: verbatimMessage('the disk is gone'),
+        reason: verbatimMessage("the disk is gone"),
         wasStopped: false,
       }),
     );
     expect(handler).toHaveBeenCalledTimes(1);
   });
 
-  it('puts a job that failed back to wait a while, where its kind allows another try', async () => {
+  it("puts a job that failed back to wait a while, where its kind allows another try", async () => {
     const queue = aQueue({
-      handlers: { [CHECK_DISK]: () => Promise.reject(new Error('not yet')) },
+      handlers: { [CHECK_DISK]: () => Promise.reject(new Error("not yet")) },
     });
 
     await queue.startWorking();
@@ -432,12 +432,12 @@ describe('createJobQueue', () => {
     const id = await queue.enqueue(CHECK_DISK, {});
 
     await vi.waitFor(async () => {
-      expect(await rowOf(id)).toMatchObject({ state: 'queued', attempts: 1, lastError: 'not yet' });
+      expect(await rowOf(id)).toMatchObject({ state: "queued", attempts: 1, lastError: "not yet" });
     });
     expect((await rowOf(id))?.runAfter.getTime()).toBeGreaterThan(Date.now());
   });
 
-  it('runs nothing until it is told to start, so a handler cannot fire mid-assembly', async () => {
+  it("runs nothing until it is told to start, so a handler cannot fire mid-assembly", async () => {
     const handler = vi.fn(() => Promise.resolve());
     const queue = aQueue({ handlers: { [CHECK_DISK]: handler } });
 
@@ -455,13 +455,13 @@ describe('createJobQueue', () => {
     });
   });
 
-  it('holds a job back for a while, for work that has to be asked for again later', async () => {
+  it("holds a job back for a while, for work that has to be asked for again later", async () => {
     const handler = vi.fn(() => Promise.resolve());
     const queue = aQueue({ handlers: { [SCAN]: handler } });
 
     await queue.startWorking();
 
-    const id = await queue.enqueueAfter(SCAN, { libraryId: 'films' }, 30, 'films');
+    const id = await queue.enqueueAfter(SCAN, { libraryId: "films" }, 30, "films");
 
     await new Promise((resolve) => {
       setTimeout(resolve, 50);
@@ -471,38 +471,38 @@ describe('createJobQueue', () => {
     expect((await rowOf(id))?.runAfter.getTime()).toBeGreaterThan(Date.now() + 25_000);
   });
 
-  it('keeps one job waiting under a key, and gives the key up once that job starts', async () => {
+  it("keeps one job waiting under a key, and gives the key up once that job starts", async () => {
     const gate = aGate();
     const handler = vi.fn(() => gate.passed);
     const queue = aQueue({ handlers: { [SCAN]: handler } });
 
-    const first = await queue.enqueue(SCAN, { libraryId: 'films' }, 'films');
+    const first = await queue.enqueue(SCAN, { libraryId: "films" }, "films");
 
-    await expect(queue.enqueue(SCAN, { libraryId: 'films' }, 'films')).resolves.toBeNull();
-    await expect(queue.enqueue(SCAN, { libraryId: 'shows' }, 'shows')).resolves.not.toBeNull();
+    await expect(queue.enqueue(SCAN, { libraryId: "films" }, "films")).resolves.toBeNull();
+    await expect(queue.enqueue(SCAN, { libraryId: "shows" }, "shows")).resolves.not.toBeNull();
 
     await queue.startWorking();
 
     await vi.waitFor(() => {
-      expect(handler).toHaveBeenCalledWith(first, { libraryId: 'films' }, { attempt: 1 });
+      expect(handler).toHaveBeenCalledWith(first, { libraryId: "films" }, { attempt: 1 });
     });
-    await expect(queue.enqueue(SCAN, { libraryId: 'films' }, 'films')).resolves.not.toBeNull();
+    await expect(queue.enqueue(SCAN, { libraryId: "films" }, "films")).resolves.not.toBeNull();
 
     gate.open();
   });
 
-  it('runs as many of a kind at once as that kind is set to', async () => {
+  it("runs as many of a kind at once as that kind is set to", async () => {
     const gate = aGate();
     const handler = vi.fn(() => gate.passed);
     const queue = aQueue({
-      handlers: { 'server.prepareDownload': handler },
-      perKind: { 'server.prepareDownload': { atOnce: 2 } },
+      handlers: { "server.prepareDownload": handler },
+      perKind: { "server.prepareDownload": { atOnce: 2 } },
     });
 
     await queue.startWorking();
 
-    for (const subject of ['Arrival', 'Heat', 'Alien']) {
-      await queue.enqueue('server.prepareDownload', { subject });
+    for (const subject of ["Arrival", "Heat", "Alien"]) {
+      await queue.enqueue("server.prepareDownload", { subject });
     }
 
     await vi.waitFor(() => {
@@ -521,41 +521,41 @@ describe('createJobQueue', () => {
     });
   });
 
-  it('stops what a library has running, and drops what it has waiting', async () => {
+  it("stops what a library has running, and drops what it has waiting", async () => {
     const gate = aGate();
     const handler = vi.fn(() => gate.passed);
     const queue = aQueue({ handlers: { [SCAN]: handler, [TRICKPLAY]: () => gate.passed } });
 
     await queue.startWorking();
 
-    const scanning = await queue.enqueue(SCAN, { libraryId: 'films' });
-    const sheets = await queue.enqueue(TRICKPLAY, { libraryId: 'films' });
+    const scanning = await queue.enqueue(SCAN, { libraryId: "films" });
+    const sheets = await queue.enqueue(TRICKPLAY, { libraryId: "films" });
 
     await vi.waitFor(() => {
       expect(queue.listRunning()).toHaveLength(2);
     });
 
-    const waiting = await queue.enqueue(SCAN, { libraryId: 'films' });
-    const elsewhere = await queue.enqueue(SCAN, { libraryId: 'shows' });
+    const waiting = await queue.enqueue(SCAN, { libraryId: "films" });
+    const elsewhere = await queue.enqueue(SCAN, { libraryId: "shows" });
 
-    await expect(queue.cancelFor('films')).resolves.toBe(3);
-    expect(queue.isCancelled(scanning ?? '')).toBe(true);
-    expect(queue.isCancelled(sheets ?? '')).toBe(true);
-    expect((await rowOf(waiting))?.state).toBe('cancelled');
-    expect((await rowOf(elsewhere))?.state).toBe('queued');
+    await expect(queue.cancelFor("films")).resolves.toBe(3);
+    expect(queue.isCancelled(scanning ?? "")).toBe(true);
+    expect(queue.isCancelled(sheets ?? "")).toBe(true);
+    expect((await rowOf(waiting))?.state).toBe("cancelled");
+    expect((await rowOf(elsewhere))?.state).toBe("queued");
 
     gate.open();
   });
 
-  it('drops a job that is only waiting, and says so only where there was one to drop', async () => {
+  it("drops a job that is only waiting, and says so only where there was one to drop", async () => {
     const handler = vi.fn(() => Promise.resolve());
     const queue = aQueue({ handlers: { [SCAN]: handler } });
-    const id = await queue.enqueue(SCAN, { libraryId: 'films' });
+    const id = await queue.enqueue(SCAN, { libraryId: "films" });
 
-    await expect(queue.cancel(id ?? '')).resolves.toBe(true);
-    await expect(queue.cancel(id ?? '')).resolves.toBe(false);
-    await expect(queue.cancel('nothing-by-that-name')).resolves.toBe(false);
-    await expect(queue.readState(id ?? '')).resolves.toBe('failed');
+    await expect(queue.cancel(id ?? "")).resolves.toBe(true);
+    await expect(queue.cancel(id ?? "")).resolves.toBe(false);
+    await expect(queue.cancel("nothing-by-that-name")).resolves.toBe(false);
+    await expect(queue.readState(id ?? "")).resolves.toBe("failed");
 
     await queue.startWorking();
     await new Promise((resolve) => {
@@ -565,15 +565,15 @@ describe('createJobQueue', () => {
     expect(handler).not.toHaveBeenCalled();
   });
 
-  it('names the job a library already has going, running or waiting', async () => {
+  it("names the job a library already has going, running or waiting", async () => {
     const gate = aGate();
     const queue = aQueue({
       handlers: { [SCAN]: () => gate.passed, [CHECK_DISK]: () => gate.passed },
     });
 
-    const waiting = await queue.enqueue(SCAN, { libraryId: 'shows' }, 'shows');
+    const waiting = await queue.enqueue(SCAN, { libraryId: "shows" }, "shows");
 
-    await expect(queue.liveJob(SCAN, 'shows')).resolves.toBe(waiting);
+    await expect(queue.liveJob(SCAN, "shows")).resolves.toBe(waiting);
 
     await queue.startWorking();
 
@@ -582,50 +582,50 @@ describe('createJobQueue', () => {
     await vi.waitFor(() => {
       expect(queue.listRunning()).toHaveLength(2);
     });
-    await expect(queue.liveJob(SCAN, 'shows')).resolves.toBe(waiting);
-    await expect(queue.liveJob(SCAN, 'films')).resolves.toBeNull();
+    await expect(queue.liveJob(SCAN, "shows")).resolves.toBe(waiting);
+    await expect(queue.liveJob(SCAN, "films")).resolves.toBeNull();
     await expect(queue.liveJob(CHECK_DISK)).resolves.toBe(housekeeping);
 
     gate.open();
   });
 
-  it('counts the jobs about one subject that are waiting or running, and nothing finished', async () => {
+  it("counts the jobs about one subject that are waiting or running, and nothing finished", async () => {
     const gate = aGate();
     const queue = aQueue({ handlers: { [SCAN]: () => gate.passed } });
 
-    await queue.enqueue(SCAN, { subject: 'plugin:trakt' });
-    await queue.enqueue(SCAN, { subject: 'plugin:trakt' });
-    await queue.enqueue(SCAN, { subject: 'plugin:anilist' });
+    await queue.enqueue(SCAN, { subject: "plugin:trakt" });
+    await queue.enqueue(SCAN, { subject: "plugin:trakt" });
+    await queue.enqueue(SCAN, { subject: "plugin:anilist" });
 
-    await expect(queue.countWaiting(SCAN, 'plugin:trakt')).resolves.toBe(2);
-    await expect(queue.countWaiting(CHECK_DISK, 'plugin:trakt')).resolves.toBe(0);
+    await expect(queue.countWaiting(SCAN, "plugin:trakt")).resolves.toBe(2);
+    await expect(queue.countWaiting(CHECK_DISK, "plugin:trakt")).resolves.toBe(0);
 
     await queue.startWorking();
     gate.open();
 
     await vi.waitFor(async () => {
-      await expect(queue.countWaiting(SCAN, 'plugin:trakt')).resolves.toBe(0);
+      await expect(queue.countWaiting(SCAN, "plugin:trakt")).resolves.toBe(0);
     });
   });
 
-  it('runs one job per subject at a time where its kind says so, letting other subjects by', async () => {
+  it("runs one job per subject at a time where its kind says so, letting other subjects by", async () => {
     const gate = aGate();
     const started: string[] = [];
     const queue = aQueue({
       perKind: { [SCAN]: { atOnce: 3, onePerSubject: true } },
       handlers: {
         [SCAN]: (_jobId, payload) => {
-          started.push(JSON.stringify(payload['subject']));
+          started.push(JSON.stringify(payload["subject"]));
 
           return gate.passed;
         },
       },
     });
 
-    await queue.enqueue(SCAN, { subject: 'plugin:busy' });
-    await queue.enqueue(SCAN, { subject: 'plugin:busy' });
-    await queue.enqueue(SCAN, { subject: 'plugin:busy' });
-    await queue.enqueue(SCAN, { subject: 'plugin:other' });
+    await queue.enqueue(SCAN, { subject: "plugin:busy" });
+    await queue.enqueue(SCAN, { subject: "plugin:busy" });
+    await queue.enqueue(SCAN, { subject: "plugin:busy" });
+    await queue.enqueue(SCAN, { subject: "plugin:other" });
     await queue.startWorking();
 
     await vi.waitFor(() => {
@@ -643,14 +643,14 @@ describe('createJobQueue', () => {
     });
   });
 
-  it('tells a handler which attempt this is', async () => {
+  it("tells a handler which attempt this is", async () => {
     const attempts: number[] = [];
     const queue = aQueue({
       handlers: {
         [CHECK_DISK]: (_jobId, _payload, run) => {
           attempts.push(run.attempt);
 
-          return attempts.length === 1 ? Promise.reject(new Error('once')) : Promise.resolve();
+          return attempts.length === 1 ? Promise.reject(new Error("once")) : Promise.resolve();
         },
       },
     });
@@ -660,41 +660,41 @@ describe('createJobQueue', () => {
     const id = await queue.enqueue(CHECK_DISK, {});
 
     await vi.waitFor(async () => {
-      expect(await rowOf(id)).toMatchObject({ state: 'queued', attempts: 1 });
+      expect(await rowOf(id)).toMatchObject({ state: "queued", attempts: 1 });
     });
     await db
       .update(queuedJob)
       .set({ runAfter: new Date(0) })
-      .where(eq(queuedJob.id, id ?? ''));
+      .where(eq(queuedJob.id, id ?? ""));
     await vi.waitFor(() => {
       expect(attempts).toEqual([1, 2]);
     });
   });
 
-  it('keeps one schedule per key, and forgets it when told to', async () => {
+  it("keeps one schedule per key, and forgets it when told to", async () => {
     const queue = aQueue({ handlers: { [CHECK_DISK]: () => Promise.resolve() } });
 
-    await queue.setSchedule(CHECK_DISK, 'default', '0 * * * *', 'UTC');
-    await queue.setSchedule(CHECK_DISK, 'default', '*/15 * * * *', 'Europe/London');
+    await queue.setSchedule(CHECK_DISK, "default", "0 * * * *", "UTC");
+    await queue.setSchedule(CHECK_DISK, "default", "*/15 * * * *", "Europe/London");
 
     await expect(queue.listSchedules()).resolves.toEqual([
-      { queueName: CHECK_DISK, key: 'default', cron: '*/15 * * * *', timezone: 'Europe/London' },
+      { queueName: CHECK_DISK, key: "default", cron: "*/15 * * * *", timezone: "Europe/London" },
     ]);
 
-    await queue.clearSchedule(CHECK_DISK, 'default');
+    await queue.clearSchedule(CHECK_DISK, "default");
 
     await expect(queue.listSchedules()).resolves.toEqual([]);
   });
 
-  it('sends the job for a schedule whose moment has come, and moves it on to the next', async () => {
+  it("sends the job for a schedule whose moment has come, and moves it on to the next", async () => {
     const handler = vi.fn(() => Promise.resolve());
     const queue = aQueue({ handlers: { [CHECK_DISK]: handler } });
 
     await db.insert(jobSchedule).values({
       queueName: CHECK_DISK,
-      key: 'default',
-      cron: '*/15 * * * *',
-      timezone: 'UTC',
+      key: "default",
+      cron: "*/15 * * * *",
+      timezone: "UTC",
       nextRunAt: new Date(Date.now() - 1000),
     });
 
@@ -710,43 +710,43 @@ describe('createJobQueue', () => {
     expect(handler).toHaveBeenCalledTimes(1);
   });
 
-  it('takes up again what the last server left running, unless it had used every try', async () => {
+  it("takes up again what the last server left running, unless it had used every try", async () => {
     const handler = vi.fn(() => Promise.resolve());
     const queue = aQueue({ handlers: { [SCAN]: handler } });
-    const left = { kind: SCAN, payload: {}, state: 'running', runAfter: new Date(0) };
+    const left = { kind: SCAN, payload: {}, state: "running", runAfter: new Date(0) };
 
     await db.insert(queuedJob).values([
-      { ...left, id: 'interrupted', attempts: 1, retryLimit: 2 },
-      { ...left, id: 'worn-out', attempts: 3, retryLimit: 2 },
+      { ...left, id: "interrupted", attempts: 1, retryLimit: 2 },
+      { ...left, id: "worn-out", attempts: 3, retryLimit: 2 },
     ]);
 
     await queue.startWorking();
 
     await vi.waitFor(() => {
-      expect(handler).toHaveBeenCalledWith('interrupted', {}, expect.anything());
+      expect(handler).toHaveBeenCalledWith("interrupted", {}, expect.anything());
     });
-    expect(handler).not.toHaveBeenCalledWith('worn-out', {}, expect.anything());
-    expect((await rowOf('worn-out'))?.state).toBe('failed');
+    expect(handler).not.toHaveBeenCalledWith("worn-out", {}, expect.anything());
+    expect((await rowOf("worn-out"))?.state).toBe("failed");
   });
 
-  it('forgets jobs that ended more than a week ago', async () => {
+  it("forgets jobs that ended more than a week ago", async () => {
     const queue = aQueue({ handlers: { [SCAN]: () => Promise.resolve() } });
     const ended = {
       kind: SCAN,
       payload: {},
-      state: 'completed',
+      state: "completed",
       retryLimit: 2,
       runAfter: new Date(0),
     };
 
     await db.insert(queuedJob).values([
-      { ...ended, id: 'old', finishedAt: new Date(Date.now() - 8 * 86_400_000) },
-      { ...ended, id: 'recent', finishedAt: new Date(Date.now() - 86_400_000) },
+      { ...ended, id: "old", finishedAt: new Date(Date.now() - 8 * 86_400_000) },
+      { ...ended, id: "recent", finishedAt: new Date(Date.now() - 86_400_000) },
     ]);
 
     await queue.startWorking();
 
-    expect(await rowOf('old')).toBeUndefined();
-    expect(await rowOf('recent')).toBeDefined();
+    expect(await rowOf("old")).toBeUndefined();
+    expect(await rowOf("recent")).toBeDefined();
   });
 });

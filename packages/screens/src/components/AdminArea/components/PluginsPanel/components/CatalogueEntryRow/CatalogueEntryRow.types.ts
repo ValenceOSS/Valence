@@ -1,7 +1,7 @@
-import type { CatalogueListing } from '@ValenceContracts/schemas/Plugin';
+import type { CatalogueListing } from "@ValenceContracts/schemas/Plugin";
 
 type CatalogueEntryRowProps = {
-  entry: CatalogueListing['plugins'][number];
+  entry: CatalogueListing["plugins"][number];
   isBusy: boolean;
   onInstall: () => void;
 };

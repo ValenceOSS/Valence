@@ -1,4 +1,4 @@
-import type { ShareService } from './ShareService';
+import type { ShareService } from "./ShareService";
 
 type GuestAtTheDoor = {
   shareId: string;
@@ -19,9 +19,9 @@ type GuestAtTheDoor = {
  */
 const guestAtTheDoor = async (
   token: string | undefined,
-  shares: Pick<ShareService, 'resolve'>,
+  shares: Pick<ShareService, "resolve">,
 ): Promise<GuestAtTheDoor | null> => {
-  if (token === undefined || token === '') {
+  if (token === undefined || token === "") {
     return null;
   }
 

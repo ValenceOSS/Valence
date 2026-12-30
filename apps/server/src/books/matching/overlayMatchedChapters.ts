@@ -1,5 +1,5 @@
-import { lastsAsLong } from '@ValenceServer/chapters/lastsAsLong';
-import type { MatchedChapter } from './MatchedChapter';
+import { lastsAsLong } from "@ValenceServer/chapters/lastsAsLong";
+import type { MatchedChapter } from "./MatchedChapter";
 
 const TOLERANCE_SECONDS = 2;
 

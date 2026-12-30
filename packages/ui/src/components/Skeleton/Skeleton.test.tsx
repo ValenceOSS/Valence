@@ -1,42 +1,42 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { Skeleton } from './Skeleton';
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { Skeleton } from "./Skeleton";
 
-describe('Skeleton', () => {
-  it('says nothing to a screen reader by default', () => {
+describe("Skeleton", () => {
+  it("says nothing to a screen reader by default", () => {
     const { container } = render(<Skeleton />);
 
-    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+    expect(container.firstElementChild).toHaveAttribute("aria-hidden", "true");
   });
 
-  it('says what is coming when it is the one thing standing in for it', () => {
+  it("says what is coming when it is the one thing standing in for it", () => {
     render(<Skeleton label="Loading the cast" />);
 
-    expect(screen.getByRole('status', { name: 'Loading the cast' })).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Loading the cast" })).toBeInTheDocument();
   });
 
-  it('holds the shape it was given, so nothing moves when content lands', () => {
+  it("holds the shape it was given, so nothing moves when content lands", () => {
     const { container } = render(<Skeleton className="h-16 w-16" />);
 
-    expect(container.firstElementChild).toHaveClass('h-16', 'w-16');
+    expect(container.firstElementChild).toHaveClass("h-16", "w-16");
   });
 
-  it('rounds its corners like a card unless told otherwise', () => {
+  it("rounds its corners like a card unless told otherwise", () => {
     const { container } = render(<Skeleton />);
 
-    expect(container.firstElementChild).toHaveClass('rounded-lg');
+    expect(container.firstElementChild).toHaveClass("rounded-lg");
   });
 
   it.each([
-    ['soft', 'rounded-md'],
-    ['round', 'rounded-full'],
-  ] as const)('holds a %s shape', (shape, corners) => {
+    ["soft", "rounded-md"],
+    ["round", "rounded-full"],
+  ] as const)("holds a %s shape", (shape, corners) => {
     const { container } = render(<Skeleton shape={shape} />);
 
     expect(container.firstElementChild).toHaveClass(corners);
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(Skeleton.displayName).toBe('Skeleton');
+  it("sets a display name so devtools can identify it", () => {
+    expect(Skeleton.displayName).toBe("Skeleton");
   });
 });

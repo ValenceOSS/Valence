@@ -1,30 +1,30 @@
-import { beforeAll, describe, expect, it } from 'vitest';
-import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
-import { library, series } from '#dialect/Schema';
-import { namedExactly } from './namedExactly';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { beforeAll, describe, expect, it } from "vitest";
+import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { library, series } from "#dialect/Schema";
+import { namedExactly } from "./namedExactly";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 let db: AnyValenceDatabase;
 
 beforeAll(async () => {
   db = await aMigratedDatabase();
-  await db.insert(library).values({ id: 'shows', name: 'Shows', kind: 'shows', path: '/shows' });
+  await db.insert(library).values({ id: "shows", name: "Shows", kind: "shows", path: "/shows" });
   await db.insert(series).values(
-    ['S.W.A.T.', 'Swat 2', '?', 'What?'].map((title, at) => ({
+    ["S.W.A.T.", "Swat 2", "?", "What?"].map((title, at) => ({
       id: `s${at}`,
-      libraryId: 'shows',
+      libraryId: "shows",
       key: `${at}`,
       title,
     })),
   );
 }, 60_000);
 
-describe('namedExactly', () => {
+describe("namedExactly", () => {
   it.each([
-    ['swat', ['S.W.A.T.']],
-    ['s w a t', ['S.W.A.T.']],
-    ['?', ['?']],
-    ['swa', []],
+    ["swat", ["S.W.A.T."]],
+    ["s w a t", ["S.W.A.T."]],
+    ["?", ["?"]],
+    ["swa", []],
   ])('finds only what is called "%s"', async (typed, expected) => {
     const found = await db
       .select({ name: series.title })

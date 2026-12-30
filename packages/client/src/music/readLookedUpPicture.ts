@@ -1,4 +1,4 @@
-type LookedUpPicture = 'ready' | 'looking' | 'missing';
+type LookedUpPicture = "ready" | "looking" | "missing";
 
 type LookedUpAsking = {
   headers?: Readonly<Record<string, string>>;
@@ -24,31 +24,31 @@ const readLookedUpPicture = async (
   { headers = {}, isPictureWanted = true }: LookedUpAsking = {},
 ): Promise<LookedUpPicture> => {
   const answer = await fetch(src, {
-    method: isPictureWanted ? 'GET' : 'HEAD',
+    method: isPictureWanted ? "GET" : "HEAD",
     headers: {
       ...headers,
-      prefer: isPictureWanted ? 'respond-async' : 'respond-async, return=minimal',
+      prefer: isPictureWanted ? "respond-async" : "respond-async, return=minimal",
     },
-    credentials: 'same-origin',
+    credentials: "same-origin",
   }).catch(() => null);
 
   if (answer === null) {
-    return isPictureWanted ? 'looking' : 'ready';
+    return isPictureWanted ? "looking" : "ready";
   }
 
   if (answer.status === 404 || answer.status === 410) {
-    return 'missing';
+    return "missing";
   }
 
   if (!answer.ok || answer.status === 202) {
-    return 'looking';
+    return "looking";
   }
 
   if (isPictureWanted) {
     await answer.arrayBuffer().catch(() => undefined);
   }
 
-  return 'ready';
+  return "ready";
 };
 
 export type { LookedUpAsking, LookedUpPicture };

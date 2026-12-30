@@ -1,11 +1,11 @@
-import { notify } from '@ValenceUI/notify';
-import { setAccountAvatar, setAccountPhoto } from '@ValenceClient/admin/fetchAccounts';
-import { FaceEditor } from '@ValenceScreens/components/FaceEditor/FaceEditor';
-import { accountAvatarUrl } from '@ValenceContracts/schemas/Household';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
-import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import type { FaceChoice } from '@ValenceScreens/components/FaceEditor/FaceEditor.types';
-import type { KeptAccountFaceEditorProps } from './KeptAccountFaceEditor.types';
+import { notify } from "@ValenceUI/notify";
+import { setAccountAvatar, setAccountPhoto } from "@ValenceClient/admin/fetchAccounts";
+import { FaceEditor } from "@ValenceScreens/components/FaceEditor/FaceEditor";
+import { accountAvatarUrl } from "@ValenceContracts/schemas/Household";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
+import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
+import type { FaceChoice } from "@ValenceScreens/components/FaceEditor/FaceEditor.types";
+import type { KeptAccountFaceEditorProps } from "./KeptAccountFaceEditor.types";
 
 /**
  * The picture editor somebody uses for their own profile, opened by an administrator on another
@@ -26,7 +26,7 @@ const KeptAccountFaceEditor = ({
   onKept,
 }: KeptAccountFaceEditorProps) => {
   const { face } = account;
-  const avatar = face?.avatar ?? { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED };
+  const avatar = face?.avatar ?? { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED };
   const updatedAt = face?.updatedAt ?? account.createdAt;
 
   const keep = async (choice: FaceChoice) => {
@@ -38,7 +38,7 @@ const KeptAccountFaceEditor = ({
         : await setAccountPhoto(
             account.id,
             choice.photo,
-            choice.avatar.kind === 'photo' ? choice.avatar.frame : null,
+            choice.avatar.kind === "photo" ? choice.avatar.frame : null,
           );
     const refused =
       refusedPhoto ??
@@ -73,6 +73,6 @@ const KeptAccountFaceEditor = ({
   );
 };
 
-KeptAccountFaceEditor.displayName = 'KeptAccountFaceEditor';
+KeptAccountFaceEditor.displayName = "KeptAccountFaceEditor";
 
 export { KeptAccountFaceEditor };

@@ -1,4 +1,4 @@
-import type { WebhookStore } from './WebhookStore';
+import type { WebhookStore } from "./WebhookStore";
 
 type QueueWebhookRedeliveryOptions = {
   subscriptions: WebhookStore;

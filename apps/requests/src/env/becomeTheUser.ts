@@ -6,7 +6,7 @@ type ProcessLike = {
   env: Record<string, string | undefined>;
 };
 
-type Becoming = 'became' | 'stayedRoot' | 'alreadyNotRoot';
+type Becoming = "became" | "stayedRoot" | "alreadyNotRoot";
 
 /**
  * Stops being root before the service does anything else, so that the files it puts in a library
@@ -31,19 +31,19 @@ const becomeTheUser = (
     setuid === undefined ||
     getuid() !== 0
   ) {
-    return 'alreadyNotRoot';
+    return "alreadyNotRoot";
   }
 
   if (uid === 0) {
-    return 'stayedRoot';
+    return "stayedRoot";
   }
 
   setgroups([gid]);
   setgid(gid);
   setuid(uid);
-  running.env.HOME = '/tmp';
+  running.env.HOME = "/tmp";
 
-  return 'became';
+  return "became";
 };
 
 export { becomeTheUser };

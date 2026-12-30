@@ -13,15 +13,15 @@ const VERSION_SUFFIX =
  */
 const normaliseSongName = (name: string): string =>
   name
-    .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
-    .replace(VERSION_TAGS, '')
-    .replace(VERSION_SUFFIX, '')
-    .replace(/\s+(?:feat\.?|ft\.?|featuring)\s+.*$/iu, '')
-    .replace(/&/gu, ' and ')
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .replace(VERSION_TAGS, "")
+    .replace(VERSION_SUFFIX, "")
+    .replace(/\s+(?:feat\.?|ft\.?|featuring)\s+.*$/iu, "")
+    .replace(/&/gu, " and ")
     .toLowerCase()
-    .replace(/^the\s+/u, '')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/^the\s+/u, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
 export { normaliseSongName };

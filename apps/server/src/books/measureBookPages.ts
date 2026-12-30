@@ -1,6 +1,6 @@
-import { readdir, stat } from 'node:fs/promises';
-import { join } from 'node:path';
-import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
+import { readdir, stat } from "node:fs/promises";
+import { join } from "node:path";
+import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
 
 const AT_ONCE = 32;
 

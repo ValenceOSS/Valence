@@ -1,8 +1,8 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { CheckboxGroup } from '@ValenceLabs/core/components/CheckboxGroup/CheckboxGroup';
-import { t } from '@ValenceI18n/t';
-import type { LibraryPickerProps } from './LibraryPicker.types';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { CheckboxGroup } from "@ValenceLabs/core/components/CheckboxGroup/CheckboxGroup";
+import { t } from "@ValenceI18n/t";
+import type { LibraryPickerProps } from "./LibraryPicker.types";
 
 /**
  * The libraries a piece of work can be pointed at, as tiles that each tick on and off, with how many
@@ -20,7 +20,7 @@ const LibraryPicker = ({ libraries, chosen, onChange }: LibraryPickerProps) => {
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center justify-between gap-3">
         <span className="text-xs font-medium text-muted">
-          {t('screens.adminArea.libraryPicker.chosenOfCount', {
+          {t("screens.adminArea.libraryPicker.chosenOfCount", {
             chosen: count.toString(),
             count: libraries.length.toString(),
           })}
@@ -33,7 +33,7 @@ const LibraryPicker = ({ libraries, chosen, onChange }: LibraryPickerProps) => {
             onChange(new Set(isEvery ? [] : libraries.map((library) => library.id)));
           }}
         >
-          {isEvery ? t('common.clear') : t('screens.adminArea.libraryPicker.selectAll')}
+          {isEvery ? t("common.clear") : t("screens.adminArea.libraryPicker.selectAll")}
         </Button>
       </div>
 
@@ -53,8 +53,8 @@ const LibraryPicker = ({ libraries, chosen, onChange }: LibraryPickerProps) => {
             label={library.name}
             description={
               library.itemCount === 1
-                ? t('common.n1Item')
-                : t('common.count.items', { count: library.itemCount })
+                ? t("common.n1Item")
+                : t("common.count.items", { count: library.itemCount })
             }
           />
         ))}
@@ -63,6 +63,6 @@ const LibraryPicker = ({ libraries, chosen, onChange }: LibraryPickerProps) => {
   );
 };
 
-LibraryPicker.displayName = 'LibraryPicker';
+LibraryPicker.displayName = "LibraryPicker";
 
 export { LibraryPicker };

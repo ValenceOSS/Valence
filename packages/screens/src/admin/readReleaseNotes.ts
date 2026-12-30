@@ -5,10 +5,10 @@ type ReleasePoint = {
   author: string | null;
 };
 
-type GroupedKind = 'added' | 'fixed' | 'other';
+type GroupedKind = "added" | "fixed" | "other";
 
 type ReleaseSection =
-  | { kind: 'written'; heading: string; points: ReleasePoint[] }
+  | { kind: "written"; heading: string; points: ReleasePoint[] }
   | { kind: GroupedKind; points: ReleasePoint[] };
 
 const LINK = /\[([^\]]*)\]\([^)]*\)/g;
@@ -27,20 +27,20 @@ const BOLD_SCOPE = /^\*\*([^*]+):\*\*\s+(.+)$/;
 const FIRST_CONTRIBUTION = /^@[\w-]+ made their first contribution/;
 
 const KIND_OF_TYPE: Record<string, GroupedKind> = {
-  feat: 'added',
-  fix: 'fixed',
-  perf: 'fixed',
-  revert: 'fixed',
-  refactor: 'other',
-  docs: 'other',
-  style: 'other',
-  chore: 'other',
-  build: 'other',
-  ci: 'other',
-  test: 'other',
+  feat: "added",
+  fix: "fixed",
+  perf: "fixed",
+  revert: "fixed",
+  refactor: "other",
+  docs: "other",
+  style: "other",
+  chore: "other",
+  build: "other",
+  ci: "other",
+  test: "other",
 };
 
-const GROUPED_ORDER: readonly GroupedKind[] = ['added', 'fixed', 'other'];
+const GROUPED_ORDER: readonly GroupedKind[] = ["added", "fixed", "other"];
 
 /**
  * Reads one point of a release's notes into what it says, the part of Valence it is about, the pull
@@ -53,7 +53,7 @@ const GROUPED_ORDER: readonly GroupedKind[] = ['added', 'fixed', 'other'];
 const readPoint = (line: string): { point: ReleasePoint; kind: GroupedKind | null } => {
   let text = line;
   let author: string | null = null;
-  let pull: ReleasePoint['pull'] = null;
+  let pull: ReleasePoint["pull"] = null;
   let scope: string | null = null;
   let kind: GroupedKind | null = null;
 
@@ -61,17 +61,17 @@ const readPoint = (line: string): { point: ReleasePoint; kind: GroupedKind | nul
 
   if (written !== null) {
     author = written[1] ?? null;
-    pull = { number: written[3] ?? '', url: written[2] ?? '' };
+    pull = { number: written[3] ?? "", url: written[2] ?? "" };
     text = text.slice(0, written.index);
   }
 
   const linked = LINKED_PULL.exec(text);
 
   if (pull === null && linked !== null) {
-    pull = { number: linked[1] ?? '', url: linked[2] ?? '' };
+    pull = { number: linked[1] ?? "", url: linked[2] ?? "" };
   }
 
-  text = text.replace(REFERENCES, '').trim();
+  text = text.replace(REFERENCES, "").trim();
 
   const conventional = CONVENTIONAL.exec(text);
   const type = conventional?.[1];
@@ -79,19 +79,19 @@ const readPoint = (line: string): { point: ReleasePoint; kind: GroupedKind | nul
   if (conventional !== null && type !== undefined && type in KIND_OF_TYPE) {
     kind = KIND_OF_TYPE[type] ?? null;
     scope = conventional[2] ?? null;
-    text = conventional[3] ?? '';
+    text = conventional[3] ?? "";
   }
 
   const bold = BOLD_SCOPE.exec(text);
 
   if (bold !== null) {
     scope = bold[1] ?? null;
-    text = bold[2] ?? '';
+    text = bold[2] ?? "";
   }
 
   text = text
-    .replace(LINK, '$1')
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(LINK, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
     .trim();
 
   return {
@@ -99,9 +99,9 @@ const readPoint = (line: string): { point: ReleasePoint; kind: GroupedKind | nul
       text: text.charAt(0).toUpperCase() + text.slice(1),
       scope:
         scope
-          ?.split(',')
+          ?.split(",")
           .map((part) => part.trim())
-          .join(', ') ?? null,
+          .join(", ") ?? null,
       pull,
       author,
     },
@@ -127,22 +127,22 @@ const readPoint = (line: string): { point: ReleasePoint; kind: GroupedKind | nul
  * @returns Whether it is that announcement.
  */
 const isReleaseAnnouncement = (point: { text: string; author: string | null }): boolean =>
-  point.author?.endsWith('[bot]') === true &&
-  /(?:^|:\s+)release\s+v?\d/iu.test(point.text.replace(/^`[^`]*`\s*/u, ''));
+  point.author?.endsWith("[bot]") === true &&
+  /(?:^|:\s+)release\s+v?\d/iu.test(point.text.replace(/^`[^`]*`\s*/u, ""));
 
 const readReleaseNotes = (notes: string): ReleaseSection[] => {
   const written: ReleaseSection[] = [];
   const grouped = new Map<GroupedKind, ReleasePoint[]>();
   let current: ReleaseSection | null = null;
 
-  for (const raw of notes.split('\n')) {
+  for (const raw of notes.split("\n")) {
     const line = raw.trim();
     const heading = /^#{3,}\s+(.+)$/.exec(line);
 
     if (heading !== null) {
       current = {
-        kind: 'written',
-        heading: (heading[1] ?? '').replace(LINK, '$1').trim(),
+        kind: "written",
+        heading: (heading[1] ?? "").replace(LINK, "$1").trim(),
         points: [],
       };
       written.push(current);
@@ -158,18 +158,18 @@ const readReleaseNotes = (notes: string): ReleaseSection[] => {
 
     const bullet = /^[*-]\s+(.+)$/.exec(line);
 
-    if (bullet === null || FIRST_CONTRIBUTION.test(bullet[1] ?? '')) {
+    if (bullet === null || FIRST_CONTRIBUTION.test(bullet[1] ?? "")) {
       continue;
     }
 
-    const { point, kind } = readPoint(bullet[1] ?? '');
+    const { point, kind } = readPoint(bullet[1] ?? "");
 
     if (isReleaseAnnouncement(point)) {
       continue;
     }
 
     if (current === null) {
-      const into = kind ?? 'other';
+      const into = kind ?? "other";
 
       grouped.set(into, [...(grouped.get(into) ?? []), point]);
     } else {

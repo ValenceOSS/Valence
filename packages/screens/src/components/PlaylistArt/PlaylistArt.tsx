@@ -1,10 +1,10 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
-import { EditorsArtwork } from '@ValenceScreens/components/EditorsArtwork/EditorsArtwork';
-import { PlaylistCover } from '@ValenceScreens/components/PlaylistCover/PlaylistCover';
-import { CoverLanding } from '@ValenceScreens/components/CoverLanding/CoverLanding';
-import { useEditorsPlaylistOf } from '@ValenceScreens/music/useEditorsPlaylistOf';
-import type { PlaylistArtProps } from './PlaylistArt.types';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { playlistArtworkUrl } from "@ValenceClient/music/fetchPlaylists";
+import { EditorsArtwork } from "@ValenceScreens/components/EditorsArtwork/EditorsArtwork";
+import { PlaylistCover } from "@ValenceScreens/components/PlaylistCover/PlaylistCover";
+import { CoverLanding } from "@ValenceScreens/components/CoverLanding/CoverLanding";
+import { useEditorsPlaylistOf } from "@ValenceScreens/music/useEditorsPlaylistOf";
+import type { PlaylistArtProps } from "./PlaylistArt.types";
 
 /**
  * A playlist's picture, the same wherever it is drawn: one that follows an editors' playlist still
@@ -25,7 +25,7 @@ const PlaylistArt = ({ playlist, className, travels = false }: PlaylistArtProps)
         {...(className === undefined ? {} : { className })}
       />
     ) : (
-      <span className={cn('block aspect-square shrink-0 overflow-hidden rounded-tile', className)}>
+      <span className={cn("block aspect-square shrink-0 overflow-hidden rounded-tile", className)}>
         <EditorsArtwork playlist={editors} />
       </span>
     );
@@ -43,6 +43,6 @@ const PlaylistArt = ({ playlist, className, travels = false }: PlaylistArtProps)
   );
 };
 
-PlaylistArt.displayName = 'PlaylistArt';
+PlaylistArt.displayName = "PlaylistArt";
 
 export { PlaylistArt };

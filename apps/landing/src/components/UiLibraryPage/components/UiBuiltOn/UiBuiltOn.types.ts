@@ -1,4 +1,4 @@
-import type { UiComponentDoc } from 'virtual:ui-catalogue';
+import type { UiComponentDoc } from "virtual:ui-catalogue";
 
 type UiBuiltOnProps = {
   doc: UiComponentDoc;

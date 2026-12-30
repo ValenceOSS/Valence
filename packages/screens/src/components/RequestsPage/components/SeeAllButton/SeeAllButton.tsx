@@ -1,6 +1,6 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import type { SeeAllButtonProps } from './SeeAllButton.types';
-import { t } from '@ValenceI18n/t';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import type { SeeAllButtonProps } from "./SeeAllButton.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The button beside a shelf's title that shows the whole list the shelf was taken from.
@@ -15,15 +15,15 @@ const SeeAllButton = ({ of, onOpen }: SeeAllButtonProps) => (
     {...(of === undefined
       ? {}
       : {
-          'aria-label': t('screens.requestsPage.titleShelf.seeAllOfTitle', {
+          "aria-label": t("screens.requestsPage.titleShelf.seeAllOfTitle", {
             title: of.toLowerCase(),
           }),
         })}
     onClick={onOpen}
   >
-    {t('common.seeAll')}
+    {t("common.seeAll")}
   </Button>
 );
-SeeAllButton.displayName = 'SeeAllButton';
+SeeAllButton.displayName = "SeeAllButton";
 
 export { SeeAllButton };

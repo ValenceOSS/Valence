@@ -1,5 +1,5 @@
 /* oxlint-disable valence/no-hard-coded-strings -- stands in for somebody in tests */
-import type { ValenceAuth } from './Auth';
+import type { ValenceAuth } from "./Auth";
 
 type RequestableApp = {
   request: (input: string | Request, init?: RequestInit) => Response | Promise<Response>;
@@ -14,12 +14,12 @@ type RoleGranting = {
   assignRole: (userId: string, roleId: string) => Promise<void>;
 };
 
-const TEST_ORIGIN = 'http://localhost:8420';
+const TEST_ORIGIN = "http://localhost:8420";
 
 const TEST_CREDENTIALS = {
-  name: 'Marques',
-  email: 'marques@valence.local',
-  password: 'a-long-enough-password',
+  name: "Marques",
+  email: "marques@valence.local",
+  password: "a-long-enough-password",
 };
 
 type Credentials = { name: string; email: string; password: string; username?: string };
@@ -53,16 +53,16 @@ const signUpForTest = async (
     );
 
   if (!isMade) {
-    return '';
+    return "";
   }
 
   const response = await app.request(`${TEST_ORIGIN}/api/auth/sign-in/email`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', origin: TEST_ORIGIN },
+    method: "POST",
+    headers: { "content-type": "application/json", origin: TEST_ORIGIN },
     body: JSON.stringify({ email: credentials.email, password: credentials.password }),
   });
 
-  return response.headers.getSetCookie()[0]?.split(';')[0] ?? '';
+  return response.headers.getSetCookie()[0]?.split(";")[0] ?? "";
 };
 
 /**
@@ -94,24 +94,24 @@ const signedInApp = (
         const account = options.store?.user[0];
 
         if (options.isAdministrator === true && account !== undefined) {
-          account.role = 'admin';
+          account.role = "admin";
 
           await makeAdministrator(options.permissions, account.id);
           await options.settings?.write({ ownerAccountId: account.id });
         }
       }
 
-      if (typeof input !== 'string') {
+      if (typeof input !== "string") {
         const carried = new Headers(input.headers);
 
-        carried.set('cookie', cookie);
+        carried.set("cookie", cookie);
 
         return app.request(new Request(input, { headers: carried }));
       }
 
       const headers = new Headers(init.headers);
 
-      headers.set('cookie', cookie);
+      headers.set("cookie", cookie);
 
       return app.request(input, { ...init, headers });
     },
@@ -134,7 +134,7 @@ const makeAdministrator = async (
   }
 
   const administrator = (await permissions.listRoles()).find(
-    (candidate) => candidate.name === 'Administrator',
+    (candidate) => candidate.name === "Administrator",
   );
 
   if (administrator !== undefined) {

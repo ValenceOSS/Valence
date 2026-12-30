@@ -1,8 +1,8 @@
-import { Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Shuffle as ShuffleIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import type { PlayAndShuffleProps } from './PlayAndShuffle.types';
+import { Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { Shuffle as ShuffleIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import type { PlayAndShuffleProps } from "./PlayAndShuffle.types";
 
 /**
  * The two ways to start a list of tracks at the head of an album, a playlist, a mix or the liked
@@ -58,6 +58,6 @@ const PlayAndShuffle = ({
   );
 };
 
-PlayAndShuffle.displayName = 'PlayAndShuffle';
+PlayAndShuffle.displayName = "PlayAndShuffle";
 
 export { PlayAndShuffle };

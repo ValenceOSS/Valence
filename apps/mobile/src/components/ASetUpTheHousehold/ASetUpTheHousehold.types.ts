@@ -1,4 +1,4 @@
-import type { Household } from '@ValenceContracts/schemas/Household';
+import type { Household } from "@ValenceContracts/schemas/Household";
 
 type ASetUpTheHouseholdProps = {
   household: Household;

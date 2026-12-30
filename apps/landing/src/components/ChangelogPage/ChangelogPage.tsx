@@ -1,9 +1,9 @@
-import { motion } from 'motion/react';
-import { groupVariants } from '@ValenceUI/animations/reveal';
-import { ChangelogSummary } from '@ValenceLanding/components/ChangelogPage/components/ChangelogSummary/ChangelogSummary';
-import { LandingPageHero } from '@ValenceLanding/components/LandingPageHero/LandingPageHero';
-import { PageBody } from '@ValenceLanding/components/PageBody/PageBody';
-import { CHANGELOG } from '@ValenceLanding/content/changelog/CHANGELOG';
+import { motion } from "motion/react";
+import { groupVariants } from "@ValenceUI/animations/reveal";
+import { ChangelogSummary } from "@ValenceLanding/components/ChangelogPage/components/ChangelogSummary/ChangelogSummary";
+import { LandingPageHero } from "@ValenceLanding/components/LandingPageHero/LandingPageHero";
+import { PageBody } from "@ValenceLanding/components/PageBody/PageBody";
+import { CHANGELOG } from "@ValenceLanding/content/changelog/CHANGELOG";
 
 /**
  * Every release Valence has shipped, newest first, each written up by hand and leading to a page of
@@ -34,6 +34,6 @@ const ChangelogPage = () => (
   </>
 );
 
-ChangelogPage.displayName = 'ChangelogPage';
+ChangelogPage.displayName = "ChangelogPage";
 
 export { ChangelogPage };

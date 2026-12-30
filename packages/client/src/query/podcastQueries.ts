@@ -1,14 +1,14 @@
-import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
+import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import {
   fetchMyPodcasts,
   fetchPodcast,
   fetchTopPodcasts,
   searchPodcasts,
-} from '@ValenceClient/podcasts/fetchPodcasts';
+} from "@ValenceClient/podcasts/fetchPodcasts";
 
-import type { PodcastGenre } from '@ValenceContracts/schemas/PodcastGenre';
+import type { PodcastGenre } from "@ValenceContracts/schemas/PodcastGenre";
 
-const PODCASTS = ['podcasts'] as const;
+const PODCASTS = ["podcasts"] as const;
 
 const DIRECTORY_KEPT_MS = 30 * 60_000;
 
@@ -17,7 +17,7 @@ const DIRECTORY_KEPT_MS = 30 * 60_000;
  *
  * @returns The query.
  */
-const mine = () => queryOptions({ queryKey: [...PODCASTS, 'mine'], queryFn: fetchMyPodcasts });
+const mine = () => queryOptions({ queryKey: [...PODCASTS, "mine"], queryFn: fetchMyPodcasts });
 
 /**
  * Podcasts in the directory by name.
@@ -27,9 +27,9 @@ const mine = () => queryOptions({ queryKey: [...PODCASTS, 'mine'], queryFn: fetc
  */
 const search = (query: string) =>
   queryOptions({
-    queryKey: [...PODCASTS, 'search', query],
+    queryKey: [...PODCASTS, "search", query],
     queryFn: () => searchPodcasts(query),
-    enabled: query.trim() !== '',
+    enabled: query.trim() !== "",
     staleTime: DIRECTORY_KEPT_MS,
   });
 
@@ -42,7 +42,7 @@ const search = (query: string) =>
  */
 const top = (genre: PodcastGenre | null = null) =>
   infiniteQueryOptions({
-    queryKey: [...PODCASTS, 'top', genre ?? 'every'],
+    queryKey: [...PODCASTS, "top", genre ?? "every"],
     queryFn: ({ pageParam }) => fetchTopPodcasts(pageParam, genre),
     initialPageParam: 0,
     getNextPageParam: (last, all) => (last.hasMore ? all.length : undefined),
@@ -56,7 +56,7 @@ const top = (genre: PodcastGenre | null = null) =>
  * @returns The query.
  */
 const show = (key: string) =>
-  queryOptions({ queryKey: [...PODCASTS, 'show', key], queryFn: () => fetchPodcast(key) });
+  queryOptions({ queryKey: [...PODCASTS, "show", key], queryFn: () => fetchPodcast(key) });
 
 const podcastQueries = { key: PODCASTS, mine, search, top, show };
 

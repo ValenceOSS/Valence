@@ -1,7 +1,7 @@
-import { hasWord } from '@ValenceRequests/profiles/hasWord';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
-import type { ParsedRelease } from '@ValenceContracts/schemas/ParsedRelease';
-import type { FormatCondition } from '@ValenceContracts/schemas/QualityProfile';
+import { hasWord } from "@ValenceRequests/profiles/hasWord";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
+import type { ParsedRelease } from "@ValenceContracts/schemas/ParsedRelease";
+import type { FormatCondition } from "@ValenceContracts/schemas/QualityProfile";
 
 const GIGABYTE = 1024 ** 3;
 
@@ -40,27 +40,27 @@ const isWithin = (sizeBytes: number | null, range: string): boolean => {
  */
 const matchesCondition = (
   condition: FormatCondition,
-  release: Pick<Release, 'title' | 'sizeBytes'>,
+  release: Pick<Release, "title" | "sizeBytes">,
   parsed: ParsedRelease,
 ): boolean => {
   const value = condition.value.trim().toLowerCase();
   const isMet = ((): boolean => {
     switch (condition.kind) {
-      case 'words':
+      case "words":
         return hasWord(release.title, condition.value.trim());
-      case 'group':
+      case "group":
         return parsed.group?.toLowerCase() === value;
-      case 'codec':
+      case "codec":
         return parsed.codec === value;
-      case 'hdr':
+      case "hdr":
         return parsed.hdr.some((format) => format.toLowerCase() === value);
-      case 'source':
+      case "source":
         return parsed.source === value;
-      case 'resolution':
+      case "resolution":
         return parsed.resolution === value;
-      case 'language':
+      case "language":
         return parsed.languages.includes(value);
-      case 'size':
+      case "size":
         return isWithin(release.sizeBytes, value);
     }
   })();

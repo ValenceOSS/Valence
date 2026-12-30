@@ -1,13 +1,13 @@
 const COLUMNS = {
   narrow: {
     album:
-      'grid-cols-[2rem_minmax(0,1fr)_1.5rem_3rem_2rem] md:grid-cols-[2rem_minmax(0,1.4fr)_minmax(0,1fr)_1.5rem_3rem_2rem]',
-    plain: 'grid-cols-[2rem_minmax(0,1fr)_1.5rem_3rem_2rem]',
+      "grid-cols-[2rem_minmax(0,1fr)_1.5rem_3rem_2rem] md:grid-cols-[2rem_minmax(0,1.4fr)_minmax(0,1fr)_1.5rem_3rem_2rem]",
+    plain: "grid-cols-[2rem_minmax(0,1fr)_1.5rem_3rem_2rem]",
   },
   asking: {
     album:
-      'grid-cols-[2rem_minmax(0,1fr)_6rem_3rem_2rem] md:grid-cols-[2rem_minmax(0,1.4fr)_minmax(0,1fr)_6rem_3rem_2rem]',
-    plain: 'grid-cols-[2rem_minmax(0,1fr)_6rem_3rem_2rem]',
+      "grid-cols-[2rem_minmax(0,1fr)_6rem_3rem_2rem] md:grid-cols-[2rem_minmax(0,1.4fr)_minmax(0,1fr)_6rem_3rem_2rem]",
+    plain: "grid-cols-[2rem_minmax(0,1fr)_6rem_3rem_2rem]",
   },
 } as const;
 
@@ -23,6 +23,6 @@ const COLUMNS = {
  * @returns The grid's classes.
  */
 const trackRowColumns = (showsAlbum: boolean, hasRequests = false): string =>
-  COLUMNS[hasRequests ? 'asking' : 'narrow'][showsAlbum ? 'album' : 'plain'];
+  COLUMNS[hasRequests ? "asking" : "narrow"][showsAlbum ? "album" : "plain"];
 
 export { trackRowColumns };

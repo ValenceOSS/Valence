@@ -1,5 +1,5 @@
-import { Alert } from 'react-native';
-import { t } from '@ValenceI18n/t';
+import { Alert } from "react-native";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks somebody to confirm a press a plugin marked as needing it, in the system's own alert, with
@@ -11,11 +11,11 @@ import { t } from '@ValenceI18n/t';
 const askBeforeActing = (question: string): Promise<boolean> =>
   new Promise((settle) => {
     Alert.alert(
-      t('common.areYouSure'),
+      t("common.areYouSure"),
       question,
       [
-        { text: t('common.cancel'), style: 'cancel', onPress: () => settle(false) },
-        { text: t('common.continue'), onPress: () => settle(true) },
+        { text: t("common.cancel"), style: "cancel", onPress: () => settle(false) },
+        { text: t("common.continue"), onPress: () => settle(true) },
       ],
       { cancelable: true, onDismiss: () => settle(false) },
     );

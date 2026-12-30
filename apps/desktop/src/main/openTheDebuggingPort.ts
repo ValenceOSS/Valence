@@ -1,4 +1,4 @@
-import { app } from 'electron';
+import { app } from "electron";
 
 const LOWEST_PORT = 1024;
 
@@ -13,7 +13,7 @@ const HIGHEST_PORT = 65535;
  * @returns Whether a port was opened.
  */
 const openTheDebuggingPort = (
-  asked: string | undefined = process.env['VALENCE_DEBUG_PORT'],
+  asked: string | undefined = process.env["VALENCE_DEBUG_PORT"],
 ): boolean => {
   const port = Number(asked);
 
@@ -21,7 +21,7 @@ const openTheDebuggingPort = (
     return false;
   }
 
-  app.commandLine.appendSwitch('remote-debugging-port', port.toString());
+  app.commandLine.appendSwitch("remote-debugging-port", port.toString());
 
   return true;
 };

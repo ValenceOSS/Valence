@@ -1,10 +1,10 @@
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import type { ChooseQualityDialogProps } from './ChooseQualityDialog.types';
-import { t } from '@ValenceI18n/t';
+import { Button } from "@ValenceUI/Button";
+import { Dialog } from "@ValenceUI/Dialog";
+import { DialogContent } from "@ValenceUI/DialogContent";
+import { DialogFooter } from "@ValenceUI/DialogFooter";
+import { DialogTitle } from "@ValenceUI/DialogTitle";
+import type { ChooseQualityDialogProps } from "./ChooseQualityDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks which quality to look for, once somebody has said they want something.
@@ -36,13 +36,13 @@ const ChooseQualityDialog = ({
   onClose,
 }: ChooseQualityDialogProps) => (
   <Dialog
-    label={t('screens.askableDialog.chooseQualityDialog.whichQualityForTitle', { title })}
+    label={t("screens.askableDialog.chooseQualityDialog.whichQualityForTitle", { title })}
     isOpen={isOpen}
     onClose={onClose}
   >
     <DialogTitle
-      title={t('common.requestTitle', { title })}
-      detail={t('screens.askableDialog.chooseQualityDialog.wellFetchTheBestReleaseThat')}
+      title={t("common.requestTitle", { title })}
+      detail={t("screens.askableDialog.chooseQualityDialog.wellFetchTheBestReleaseThat")}
     />
 
     <DialogContent>
@@ -68,6 +68,6 @@ const ChooseQualityDialog = ({
   </Dialog>
 );
 
-ChooseQualityDialog.displayName = 'ChooseQualityDialog';
+ChooseQualityDialog.displayName = "ChooseQualityDialog";
 
 export { ChooseQualityDialog };

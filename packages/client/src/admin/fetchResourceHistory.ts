@@ -1,9 +1,9 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { ResourceSampleHistorySchema } from '@ValenceContracts/schemas/ResourceSample';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { ResourceSampleHistorySchema } from "@ValenceContracts/schemas/ResourceSample";
 import type {
   ResourceSampleRange,
   ResourceSampleRecord,
-} from '@ValenceContracts/schemas/ResourceSample';
+} from "@ValenceContracts/schemas/ResourceSample";
 
 /**
  * Reads a range of the server's load history, so the load card can show more than the last minute it

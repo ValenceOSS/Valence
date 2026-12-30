@@ -1,27 +1,27 @@
-const RELEASES = 'https://github.com/ValenceOSS/valence-ffmpeg/releases/download';
+const RELEASES = "https://github.com/ValenceOSS/valence-ffmpeg/releases/download";
 
-const SUITE = 'bookworm';
+const SUITE = "bookworm";
 
 const DEBIAN_ARCHITECTURES: Record<string, string> = {
-  x64: 'amd64',
-  arm64: 'arm64',
+  x64: "amd64",
+  arm64: "arm64",
 };
 
 const MAC_TARGETS: Record<string, string> = {
-  arm64: 'macarm64',
-  x64: 'mac64',
+  arm64: "macarm64",
+  x64: "mac64",
 };
 
 const WINDOWS_TARGETS: Record<string, string> = {
-  x64: 'win64',
-  arm64: 'winarm64',
+  x64: "win64",
+  arm64: "winarm64",
 };
 
 type FfmpegDownload =
-  | { kind: 'tarball'; url: string; fileName: string }
-  | { kind: 'zip'; url: string; fileName: string }
-  | { kind: 'deb'; url: string; fileName: string }
-  | { kind: 'unsupported'; message: string };
+  | { kind: "tarball"; url: string; fileName: string }
+  | { kind: "zip"; url: string; fileName: string }
+  | { kind: "deb"; url: string; fileName: string }
+  | { kind: "unsupported"; message: string };
 
 type PlanFfmpegDownloadOptions = {
   platform: string;
@@ -53,57 +53,57 @@ const planFfmpegDownload = ({
   arch,
   version,
 }: PlanFfmpegDownloadOptions): FfmpegDownload => {
-  if (platform === 'darwin') {
+  if (platform === "darwin") {
     const target = MAC_TARGETS[arch];
 
     if (target === undefined) {
       return {
-        kind: 'unsupported',
+        kind: "unsupported",
         message: `valence-ffmpeg publishes Apple silicon and Intel for macOS, and this machine is ${arch}.`,
       };
     }
 
     const fileName = `valence-ffmpeg_${version}_portable_${target}-gpl.tar.xz`;
 
-    return { kind: 'tarball', url: `${RELEASES}/v${version}/${fileName}`, fileName };
+    return { kind: "tarball", url: `${RELEASES}/v${version}/${fileName}`, fileName };
   }
 
-  if (platform === 'linux') {
+  if (platform === "linux") {
     const debianArch = DEBIAN_ARCHITECTURES[arch];
 
     if (debianArch === undefined) {
       return {
-        kind: 'unsupported',
+        kind: "unsupported",
         message: `valence-ffmpeg publishes amd64 and arm64 for Linux, and this machine is ${arch}.`,
       };
     }
 
     const fileName = `valence-ffmpeg_${version}-${SUITE}_${debianArch}.deb`;
 
-    return { kind: 'deb', url: `${RELEASES}/v${version}/${fileName}`, fileName };
+    return { kind: "deb", url: `${RELEASES}/v${version}/${fileName}`, fileName };
   }
 
-  if (platform === 'win32') {
+  if (platform === "win32") {
     const target = WINDOWS_TARGETS[arch];
 
     if (target === undefined) {
       return {
-        kind: 'unsupported',
+        kind: "unsupported",
         message: `valence-ffmpeg publishes x64 and ARM64 for Windows, and this machine is ${arch}.`,
       };
     }
 
     const fileName = `valence-ffmpeg_${version}_portable_${target}-clang-gpl.zip`;
 
-    return { kind: 'zip', url: `${RELEASES}/v${version}/${fileName}`, fileName };
+    return { kind: "zip", url: `${RELEASES}/v${version}/${fileName}`, fileName };
   }
 
   return {
-    kind: 'unsupported',
+    kind: "unsupported",
     message: [
       `valence-ffmpeg publishes Linux, macOS and Windows builds, and this machine is ${platform}.`,
-      'Run Valence in the container, which carries the build already.',
-    ].join('\n'),
+      "Run Valence in the container, which carries the build already.",
+    ].join("\n"),
   };
 };
 

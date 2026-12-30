@@ -1,18 +1,18 @@
 /* oxlint-disable valence/no-hard-coded-strings -- the credit Apple's charts give a compilation, matched against what they send */
-import { artistPictureUrl } from '@ValenceServer/requests/musicBrainz/artistPictureUrl';
-import { leadArtistOf } from '@ValenceServer/requests/apple/leadArtistOf';
-import { readAppleChart } from '@ValenceServer/requests/apple/readAppleChart';
-import { APPLE_ID_PREFIX } from '@ValenceServer/requests/apple/APPLE_ID_PREFIX';
-import type { MusicCharts } from '@ValenceServer/requests/catalogue/MusicCharts';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { artistPictureUrl } from "@ValenceServer/requests/musicBrainz/artistPictureUrl";
+import { leadArtistOf } from "@ValenceServer/requests/apple/leadArtistOf";
+import { readAppleChart } from "@ValenceServer/requests/apple/readAppleChart";
+import { APPLE_ID_PREFIX } from "@ValenceServer/requests/apple/APPLE_ID_PREFIX";
+import type { MusicCharts } from "@ValenceServer/requests/catalogue/MusicCharts";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const MOST_ARTISTS = 50;
 
 const LONGEST_ID = 64;
 
-const COMPILATIONS = 'Various Artists';
+const COMPILATIONS = "Various Artists";
 
-const BIG_ARTWORK = '600x600bb';
+const BIG_ARTWORK = "600x600bb";
 
 /**
  * Reads what is played most in a country now, from Apple Music's public charts, which need no key:
@@ -31,8 +31,8 @@ const readAppleCharts = async (
 ): Promise<MusicCharts> => {
   const place = country.toLowerCase();
   const [albums, songs] = await Promise.all([
-    readAppleChart(web, place, genre, 'albums'),
-    readAppleChart(web, place, genre, 'songs'),
+    readAppleChart(web, place, genre, "albums"),
+    readAppleChart(web, place, genre, "songs"),
   ]);
   const artists = [
     ...new Map(

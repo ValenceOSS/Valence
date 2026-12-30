@@ -1,7 +1,7 @@
-import { execFile, spawn } from 'node:child_process';
-import { access, mkdir, stat } from 'node:fs/promises';
-import { dirname } from 'node:path';
-import type { MountMachinery } from './MountMachinery';
+import { execFile, spawn } from "node:child_process";
+import { access, mkdir, stat } from "node:fs/promises";
+import { dirname } from "node:path";
+import type { MountMachinery } from "./MountMachinery";
 
 const MOST_SAID = 8000;
 
@@ -13,7 +13,7 @@ const MOST_SAID = 8000;
  */
 const unmount = (target: string): Promise<void> =>
   new Promise((resolve) => {
-    execFile('fusermount3', ['-uz', target], () => {
+    execFile("fusermount3", ["-uz", target], () => {
       resolve();
     });
   });
@@ -26,7 +26,7 @@ const unmount = (target: string): Promise<void> =>
  */
 const createRcloneMachinery = (rclone: string): MountMachinery => ({
   hasFuse: () =>
-    access('/dev/fuse').then(
+    access("/dev/fuse").then(
       () => true,
       () => false,
     ),
@@ -38,7 +38,7 @@ const createRcloneMachinery = (rclone: string): MountMachinery => ({
         args,
         { env: { ...process.env, ...env }, timeout: withinMs },
         (error, out, said) => {
-          resolve({ ok: error === null, out, said: said || (error?.message ?? '') });
+          resolve({ ok: error === null, out, said: said || (error?.message ?? "") });
         },
       );
     }),
@@ -46,25 +46,25 @@ const createRcloneMachinery = (rclone: string): MountMachinery => ({
   start: (args, env) => {
     const child = spawn(rclone, args, {
       env: { ...process.env, ...env },
-      stdio: ['ignore', 'ignore', 'pipe'],
+      stdio: ["ignore", "ignore", "pipe"],
     });
-    let said = '';
+    let said = "";
 
-    child.stderr.on('data', (chunk: Buffer) => {
+    child.stderr.on("data", (chunk: Buffer) => {
       said = (said + chunk.toString()).slice(-MOST_SAID);
     });
 
     return {
       onExit: (listener) => {
-        child.on('error', (failure) => {
+        child.on("error", (failure) => {
           listener(failure.message);
         });
-        child.on('exit', () => {
+        child.on("exit", () => {
           listener(said);
         });
       },
       stop: () => {
-        child.kill('SIGTERM');
+        child.kill("SIGTERM");
       },
     };
   },

@@ -1,18 +1,18 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
-import { FormattedNumberDemo } from './FormattedNumberDemo';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it } from "vitest";
+import { FormattedNumberDemo } from "./FormattedNumberDemo";
 
-describe('FormattedNumberDemo', () => {
-  it('steps the count', async () => {
+describe("FormattedNumberDemo", () => {
+  it("steps the count", async () => {
     render(<FormattedNumberDemo />);
 
-    await userEvent.click(screen.getByRole('button', { name: 'One more' }));
+    await userEvent.click(screen.getByRole("button", { name: "One more" }));
 
-    expect(screen.getByRole('button', { name: 'One fewer' })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "One fewer" })).toBeInTheDocument();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(FormattedNumberDemo.displayName).toBe('FormattedNumberDemo');
+  it("sets a display name so devtools can identify it", () => {
+    expect(FormattedNumberDemo.displayName).toBe("FormattedNumberDemo");
   });
 });

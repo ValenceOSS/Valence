@@ -14,22 +14,22 @@ class NoBoxes implements DOMRectList {
   }
 }
 
-if (typeof Range !== 'undefined') {
-  Object.defineProperty(Range.prototype, 'getClientRects', {
+if (typeof Range !== "undefined") {
+  Object.defineProperty(Range.prototype, "getClientRects", {
     configurable: true,
     writable: true,
     value: () => new NoBoxes(),
   });
 
-  Object.defineProperty(Range.prototype, 'getBoundingClientRect', {
+  Object.defineProperty(Range.prototype, "getBoundingClientRect", {
     configurable: true,
     writable: true,
-    value: () => document.createElement('span').getBoundingClientRect(),
+    value: () => document.createElement("span").getBoundingClientRect(),
   });
 }
 
-if (typeof Document !== 'undefined') {
-  Object.defineProperty(Document.prototype, 'elementFromPoint', {
+if (typeof Document !== "undefined") {
+  Object.defineProperty(Document.prototype, "elementFromPoint", {
     configurable: true,
     writable: true,
     value: () => null,

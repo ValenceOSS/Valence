@@ -1,13 +1,13 @@
-import { queryOptions } from '@tanstack/react-query';
-import { fetchProfiles } from '@ValenceClient/profiles/fetchProfiles';
-import { fetchEveryone } from '@ValenceClient/profiles/fetchEveryone';
-import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
-import { fetchProfileLibraries } from '@ValenceClient/profiles/fetchProfileLibraries';
-import { fetchProfileTitles } from '@ValenceClient/profiles/fetchProfileTitles';
-import { fetchProfilePlugins } from '@ValenceClient/profiles/fetchProfilePlugins';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import { queryOptions } from "@tanstack/react-query";
+import { fetchProfiles } from "@ValenceClient/profiles/fetchProfiles";
+import { fetchEveryone } from "@ValenceClient/profiles/fetchEveryone";
+import { fetchProfileList } from "@ValenceClient/profiles/fetchProfileList";
+import { fetchProfileLibraries } from "@ValenceClient/profiles/fetchProfileLibraries";
+import { fetchProfileTitles } from "@ValenceClient/profiles/fetchProfileTitles";
+import { fetchProfilePlugins } from "@ValenceClient/profiles/fetchProfilePlugins";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
-const PROFILES = ['profiles'] as const;
+const PROFILES = ["profiles"] as const;
 
 /**
  * The faces on this account, which is what the picker draws and what the settings edit.
@@ -16,7 +16,7 @@ const PROFILES = ['profiles'] as const;
  */
 const all = () =>
   queryOptions({
-    queryKey: [...PROFILES, 'all'],
+    queryKey: [...PROFILES, "all"],
     queryFn: () => fetchProfiles(),
   });
 
@@ -29,7 +29,7 @@ const all = () =>
  */
 const list = (accountId?: string) =>
   queryOptions({
-    queryKey: [...PROFILES, 'list', accountId ?? 'mine'],
+    queryKey: [...PROFILES, "list", accountId ?? "mine"],
     queryFn: () => fetchProfileList(accountId),
   });
 
@@ -42,7 +42,7 @@ const list = (accountId?: string) =>
  */
 const watching = () =>
   queryOptions({
-    queryKey: [...PROFILES, 'watching'],
+    queryKey: [...PROFILES, "watching"],
     queryFn: async (): Promise<ViewerProfile | null> => {
       const list = await fetchProfileList();
 
@@ -61,7 +61,7 @@ const watching = () =>
  */
 const libraries = (profileId: string, accountId?: string) =>
   queryOptions({
-    queryKey: [...PROFILES, 'libraries', profileId, accountId ?? 'mine'],
+    queryKey: [...PROFILES, "libraries", profileId, accountId ?? "mine"],
     queryFn: () => fetchProfileLibraries(profileId, accountId),
   });
 
@@ -74,7 +74,7 @@ const libraries = (profileId: string, accountId?: string) =>
  */
 const titles = (profileId: string, accountId?: string) =>
   queryOptions({
-    queryKey: [...PROFILES, 'titles', profileId, accountId ?? 'mine'],
+    queryKey: [...PROFILES, "titles", profileId, accountId ?? "mine"],
     queryFn: () => fetchProfileTitles(profileId, accountId),
   });
 
@@ -87,7 +87,7 @@ const titles = (profileId: string, accountId?: string) =>
  */
 const plugins = (profileId: string, accountId?: string) =>
   queryOptions({
-    queryKey: [...PROFILES, 'plugins', profileId, accountId ?? 'mine'],
+    queryKey: [...PROFILES, "plugins", profileId, accountId ?? "mine"],
     queryFn: () => fetchProfilePlugins(profileId, accountId),
   });
 
@@ -99,7 +99,7 @@ const plugins = (profileId: string, accountId?: string) =>
  */
 const everyone = () =>
   queryOptions({
-    queryKey: [...PROFILES, 'everyone'],
+    queryKey: [...PROFILES, "everyone"],
     queryFn: () => fetchEveryone(),
   });
 

@@ -1,6 +1,6 @@
-import type { Happening } from '@ValenceLabs/screens/admin/Happening.types';
-import type { Reading } from '@ValenceLabs/screens/admin/Reading.types';
-import type { SetupStep } from '@ValenceLabs/screens/admin/SetupStep.types';
+import type { Happening } from "@ValenceLabs/screens/admin/Happening.types";
+import type { Reading } from "@ValenceLabs/screens/admin/Reading.types";
+import type { SetupStep } from "@ValenceLabs/screens/admin/SetupStep.types";
 
 type AdminScreenProps = {
   name: string;

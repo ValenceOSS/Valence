@@ -1,18 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
-import { ListOrdered } from '@keyline-icons/react';
-import { ListOrdered as ListOrderedFilled } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { chapterAt } from '@ValenceClient/playback/chapterAt';
-import { nameOfChapter } from '@ValenceClient/playback/nameOfChapter';
-import { describeLength } from '@ValenceClient/books/describeLength';
-import { PLAYER_MENU_OFFSET } from '@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET';
-import type { ChapterMenuProps } from './ChapterMenu.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useRef, useState } from "react";
+import { ListOrdered } from "@keyline-icons/react";
+import { ListOrdered as ListOrderedFilled } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { chapterAt } from "@ValenceClient/playback/chapterAt";
+import { nameOfChapter } from "@ValenceClient/playback/nameOfChapter";
+import { describeLength } from "@ValenceClient/books/describeLength";
+import { PLAYER_MENU_OFFSET } from "@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET";
+import type { ChapterMenuProps } from "./ChapterMenu.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Lists the chapters a film's file marks. Every row has a small frame from where the chapter
@@ -40,7 +40,7 @@ const ChapterMenu = ({
 
   useEffect(() => {
     if (isOpen) {
-      playingRef.current?.scrollIntoView({ block: 'nearest' });
+      playingRef.current?.scrollIntoView({ block: "nearest" });
     }
   }, [isOpen]);
 
@@ -57,8 +57,8 @@ const ChapterMenu = ({
 
   return (
     <Popover
-      label={t('common.chapters')}
-      title={t('common.chapters')}
+      label={t("common.chapters")}
+      title={t("common.chapters")}
       open={isOpen}
       onOpenChange={show}
       side="top"
@@ -71,7 +71,7 @@ const ChapterMenu = ({
           size="lg"
           shape="pill"
           icon={isOpen ? ListOrderedFilled : ListOrdered}
-          label={t('common.chapters')}
+          label={t("common.chapters")}
           pressed={isOpen}
           disabled={isDisabled}
         />
@@ -100,7 +100,7 @@ const ChapterMenu = ({
                   variant="ghost"
                   tooltip={false}
                   aria-label={nameOfChapter(chapter, number)}
-                  aria-current={isPlaying ? 'true' : undefined}
+                  aria-current={isPlaying ? "true" : undefined}
                   pressed={isPlaying}
                   onClick={() => {
                     show(false);
@@ -119,8 +119,8 @@ const ChapterMenu = ({
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span
                       className={cn(
-                        'truncate text-sm',
-                        isPlaying ? 'font-semibold' : 'font-medium',
+                        "truncate text-sm",
+                        isPlaying ? "font-semibold" : "font-medium",
                       )}
                     >
                       {nameOfChapter(chapter, number)}
@@ -154,6 +154,6 @@ const ChapterMenu = ({
   );
 };
 
-ChapterMenu.displayName = 'ChapterMenu';
+ChapterMenu.displayName = "ChapterMenu";
 
 export { ChapterMenu };

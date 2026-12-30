@@ -1,7 +1,7 @@
-import { TitleRuleSchema } from '@ValenceContracts/schemas/SmartRules';
-import { ruleOfDraft } from './ruleOfDraft';
-import type { TitleRule } from '@ValenceContracts/schemas/SmartRules';
-import type { RuleDraft } from './SmartDraft';
+import { TitleRuleSchema } from "@ValenceContracts/schemas/SmartRules";
+import { ruleOfDraft } from "./ruleOfDraft";
+import type { TitleRule } from "@ValenceContracts/schemas/SmartRules";
+import type { RuleDraft } from "./SmartDraft";
 
 /**
  * The film and programme rule a draft says, where it is complete and a smart collection may hold it.

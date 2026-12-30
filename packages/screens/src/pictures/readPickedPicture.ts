@@ -1,11 +1,11 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 const ACCEPTED: ReadonlySet<string> = new Set([
-  'image/jpeg',
-  'image/png',
-  'image/webp',
-  'image/avif',
-  'image/gif',
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/avif",
+  "image/gif",
 ]);
 
 const EDITING_EDGE = 1600;
@@ -28,25 +28,25 @@ const readPickedPicture = async (
   limits: { mostBytes: number; mostPixelsAnEdge: number },
 ): Promise<{ refusal: string } | { picture: File; preview: File }> => {
   if (!ACCEPTED.has(file.type)) {
-    return { refusal: t('server.profiles.describePictureFault.aPictureHasToBeA') };
+    return { refusal: t("server.profiles.describePictureFault.aPictureHasToBeA") };
   }
 
   if (file.size > limits.mostBytes) {
     return {
-      refusal: t('server.profiles.describePictureFault.aPictureHasToBeMegabytes', {
+      refusal: t("server.profiles.describePictureFault.aPictureHasToBeMegabytes", {
         megabytes: (limits.mostBytes / (1024 * 1024)).toString(),
       }),
     };
   }
 
-  if (typeof createImageBitmap === 'undefined') {
+  if (typeof createImageBitmap === "undefined") {
     return { picture: file, preview: file };
   }
 
   const bitmap = await createImageBitmap(file).catch(() => null);
 
   if (bitmap === null) {
-    return { refusal: t('server.profiles.describePictureFault.thatFileCouldNotBeRead') };
+    return { refusal: t("server.profiles.describePictureFault.thatFileCouldNotBeRead") };
   }
 
   const { width, height } = bitmap;
@@ -56,28 +56,28 @@ const readPickedPicture = async (
     bitmap.close();
 
     return {
-      refusal: t('server.profiles.describePictureFault.aPictureHasToBeEdge', {
+      refusal: t("server.profiles.describePictureFault.aPictureHasToBeEdge", {
         edge: limits.mostPixelsAnEdge.toString(),
       }),
     };
   }
 
-  if (file.type === 'image/gif' || longest <= EDITING_EDGE) {
+  if (file.type === "image/gif" || longest <= EDITING_EDGE) {
     bitmap.close();
 
     return { picture: file, preview: file };
   }
 
   const scale = EDITING_EDGE / longest;
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
 
   canvas.width = Math.round(width * scale);
   canvas.height = Math.round(height * scale);
-  canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
 
   const smaller = await new Promise<Blob | null>((resolve) => {
-    canvas.toBlob(resolve, 'image/webp', EDITING_QUALITY);
+    canvas.toBlob(resolve, "image/webp", EDITING_QUALITY);
   });
 
   return {

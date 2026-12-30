@@ -1,4 +1,4 @@
-import type { Favourite, FavouriteBook } from '@ValenceContracts/schemas/Favourite';
+import type { Favourite, FavouriteBook } from "@ValenceContracts/schemas/Favourite";
 
 type FavouriteService = {
   list: (profileId: string) => Promise<Favourite[]>;

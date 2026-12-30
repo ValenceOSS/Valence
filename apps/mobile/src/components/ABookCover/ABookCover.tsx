@@ -1,23 +1,23 @@
-import { BookOpen } from '@keyline-icons/react-native';
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ABookCoverProps } from './ABookCover.types';
+import { BookOpen } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ABookCoverProps } from "./ABookCover.types";
 
 const styles = StyleSheet.create({
   bookShaped: { aspectRatio: 2 / 3 },
   cover: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 10,
-    justifyContent: 'center',
-    overflow: 'hidden',
+    justifyContent: "center",
+    overflow: "hidden",
   },
-  fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
   lifted: {
     borderRadius: 10,
     elevation: 12,
-    shadowColor: '#000000',
+    shadowColor: "#000000",
     shadowOffset: { height: 14, width: 0 },
     shadowOpacity: 0.45,
     shadowRadius: 22,
@@ -61,6 +61,6 @@ const ABookCover = ({ title, cover, wide, isSquare }: ABookCoverProps) => {
   );
 };
 
-ABookCover.displayName = 'ABookCover';
+ABookCover.displayName = "ABookCover";
 
 export { ABookCover };

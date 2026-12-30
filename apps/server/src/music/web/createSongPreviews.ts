@@ -1,12 +1,12 @@
-import { z } from 'zod';
-import { marksAnotherVersion } from '@ValenceCore/releases/marksAnotherVersion';
-import { splitArtists } from '@ValenceServer/music/splitArtists';
-import { webNameKey } from '@ValenceServer/music/web/webNameKey';
-import { readDeezerPreviewLink } from '@ValenceServer/music/web/deezer/readDeezerPreviewLink';
-import { rememberFor } from '@ValenceServer/smart/rememberFor';
-import type { AnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { SongFound } from '@ValenceServer/music/web/SongFoundSchema';
+import { z } from "zod";
+import { marksAnotherVersion } from "@ValenceCore/releases/marksAnotherVersion";
+import { splitArtists } from "@ValenceServer/music/splitArtists";
+import { webNameKey } from "@ValenceServer/music/web/webNameKey";
+import { readDeezerPreviewLink } from "@ValenceServer/music/web/deezer/readDeezerPreviewLink";
+import { rememberFor } from "@ValenceServer/smart/rememberFor";
+import type { AnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { SongFound } from "@ValenceServer/music/web/SongFoundSchema";
 
 type NamedSong = { title: string; artist: string; album: string | null };
 
@@ -30,12 +30,12 @@ const ResultsSchema = z.object({
     .array(
       z.object({
         id: z.number().int().positive(),
-        title: z.string().catch(''),
-        title_short: z.string().catch(''),
+        title: z.string().catch(""),
+        title_short: z.string().catch(""),
         duration: z.number().nonnegative().nullable().catch(null),
-        preview: z.string().catch(''),
-        artist: z.object({ name: z.string().catch('') }).catch({ name: '' }),
-        album: z.object({ title: z.string().catch('') }).catch({ title: '' }),
+        preview: z.string().catch(""),
+        artist: z.object({ name: z.string().catch("") }).catch({ name: "" }),
+        album: z.object({ title: z.string().catch("") }).catch({ title: "" }),
       }),
     )
     .catch([]),
@@ -52,9 +52,9 @@ const BRACKETED = /\s*[([][^)\]]*[)\]]/gu;
 
 const MOST_LENGTHS_HELD = 20_000;
 
-const titleKey = (title: string): string => webNameKey(title.replace(FEATURING, ''));
+const titleKey = (title: string): string => webNameKey(title.replace(FEATURING, ""));
 
-const bareTitleKey = (title: string): string => webNameKey(title.replace(BRACKETED, ''));
+const bareTitleKey = (title: string): string => webNameKey(title.replace(BRACKETED, ""));
 
 const isAnotherVersion = (title: string): boolean =>
   (title.match(BRACKETED) ?? []).some(marksAnotherVersion);
@@ -99,13 +99,13 @@ const createSongPreviews = ({
     const title = titleKey(song.title);
     const bare = bareTitleKey(song.title);
     const artist = webNameKey(song.artist);
-    const first = webNameKey(splitArtists([song.artist], 'ampersandsAndCommas')[0] ?? song.artist);
+    const first = webNameKey(splitArtists([song.artist], "ampersandsAndCommas")[0] ?? song.artist);
     const byTheArtist = read.data.data.filter(
       (one) =>
-        one.preview !== '' &&
+        one.preview !== "" &&
         ([artist, first].includes(webNameKey(one.artist.name)) ||
           webNameKey(
-            splitArtists([one.artist.name], 'ampersandsAndCommas')[0] ?? one.artist.name,
+            splitArtists([one.artist.name], "ampersandsAndCommas")[0] ?? one.artist.name,
           ) === first),
     );
     const exactly = byTheArtist.filter(
@@ -122,7 +122,7 @@ const createSongPreviews = ({
     const onTheRecord =
       song.album === null
         ? undefined
-        : matching.find((one) => webNameKey(one.album.title) === webNameKey(song.album ?? ''));
+        : matching.find((one) => webNameKey(one.album.title) === webNameKey(song.album ?? ""));
     const best = onTheRecord ?? matching[0];
 
     return best === undefined ? null : { trackId: best.id, seconds: best.duration };
@@ -152,7 +152,7 @@ const createSongPreviews = ({
     knows: (song) => kept.holds(keyOf(song)),
     find: (song) => findThrough(song, web),
     linkOf: (trackId) =>
-      links.get('links', trackId.toString(), () => readDeezerPreviewLink(web, trackId)),
+      links.get("links", trackId.toString(), () => readDeezerPreviewLink(web, trackId)),
     lengthOf: (song) => lengths.get(keyOf(song)) ?? null,
     warm: (songs) => {
       for (const song of songs) {

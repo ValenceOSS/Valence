@@ -1,16 +1,16 @@
-import { NO_TLS } from '@ValenceDatabase/NO_TLS';
-import type { DatabaseTls } from '@ValenceDatabase/DatabaseTls';
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { applyMigrations } from '#dialect/applyMigrations';
-import { createMissedMigrationApplier } from '#dialect/createMissedMigrationApplier';
-import { readAppliedStamps } from '#dialect/readAppliedStamps';
-import type { ValenceDatabase } from '#dialect/ValenceDatabase';
-import { createSnapshotBeforeMigrating } from '@ValenceServer/db/createSnapshotBeforeMigrating';
-import { findNewerMigrations } from '@ValenceServer/db/findNewerMigrations';
-import { findPendingMigrations } from '@ValenceServer/db/findPendingMigrations';
-import { migrateToLatest } from '@ValenceServer/db/migrateToLatest';
-import type { MigrationPlan } from '@ValenceServer/db/planMigration';
+import { NO_TLS } from "@ValenceDatabase/NO_TLS";
+import type { DatabaseTls } from "@ValenceDatabase/DatabaseTls";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { applyMigrations } from "#dialect/applyMigrations";
+import { createMissedMigrationApplier } from "#dialect/createMissedMigrationApplier";
+import { readAppliedStamps } from "#dialect/readAppliedStamps";
+import type { ValenceDatabase } from "#dialect/ValenceDatabase";
+import { createSnapshotBeforeMigrating } from "@ValenceServer/db/createSnapshotBeforeMigrating";
+import { findNewerMigrations } from "@ValenceServer/db/findNewerMigrations";
+import { findPendingMigrations } from "@ValenceServer/db/findPendingMigrations";
+import { migrateToLatest } from "@ValenceServer/db/migrateToLatest";
+import type { MigrationPlan } from "@ValenceServer/db/planMigration";
 
 type MigrateDatabaseOptions = {
   db: ValenceDatabase;
@@ -19,7 +19,7 @@ type MigrateDatabaseOptions = {
   migrations: string;
   backups: { folder: string; keep: number; isEnabled: boolean };
   isAllowed: boolean;
-  say: (level: 'info' | 'error', line: string) => void;
+  say: (level: "info" | "error", line: string) => void;
 };
 
 /**
@@ -44,7 +44,7 @@ const migrateDatabase = ({
   isAllowed,
   say,
 }: MigrateDatabaseOptions): Promise<MigrationPlan> => {
-  const readJournal = () => readFile(join(migrations, 'meta', '_journal.json'), 'utf8');
+  const readJournal = () => readFile(join(migrations, "meta", "_journal.json"), "utf8");
   const readAppliedAt = () => readAppliedStamps(db);
 
   return migrateToLatest({

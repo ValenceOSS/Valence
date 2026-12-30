@@ -1,5 +1,5 @@
 const popSpring = {
-  type: 'spring',
+  type: "spring",
   stiffness: 420,
   damping: 18,
 } as const;

@@ -1,4 +1,4 @@
-import { isIP } from 'node:net';
+import { isIP } from "node:net";
 
 type ClientAddress = {
   headers: Headers;
@@ -6,7 +6,7 @@ type ClientAddress = {
   isTrustedProxy: (address: string) => boolean;
 };
 
-const IPV4_IN_IPV6 = '::ffff:';
+const IPV4_IN_IPV6 = "::ffff:";
 
 /**
  * Writes an IPv4 address an IPv6 socket reported in its mapped form the way it is usually written.
@@ -52,13 +52,13 @@ const clientAddressOf = ({
     return socket;
   }
 
-  const chain = (headers.get('x-forwarded-for') ?? '')
-    .split(',')
+  const chain = (headers.get("x-forwarded-for") ?? "")
+    .split(",")
     .map((hop) => unmapped(hop.trim()))
-    .filter((hop) => hop !== '');
+    .filter((hop) => hop !== "");
 
   if (chain.length === 0) {
-    const real = unmapped((headers.get('x-real-ip') ?? '').trim());
+    const real = unmapped((headers.get("x-real-ip") ?? "").trim());
 
     return isIP(real) === 0 ? socket : real;
   }

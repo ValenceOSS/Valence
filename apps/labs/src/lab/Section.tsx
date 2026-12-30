@@ -1,5 +1,5 @@
-import { type ReactNode } from 'react';
-import '@ValenceLabsSite/styles/demo.css';
+import { type ReactNode } from "react";
+import "@ValenceLabsSite/styles/demo.css";
 
 const Section = ({
   title,
@@ -16,6 +16,6 @@ const Section = ({
     <div className="demos">{children}</div>
   </section>
 );
-Section.displayName = 'Section';
+Section.displayName = "Section";
 
 export { Section };

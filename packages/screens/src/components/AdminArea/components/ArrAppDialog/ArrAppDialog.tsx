@@ -1,41 +1,41 @@
-import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
-import { t } from '@ValenceI18n/t';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { arrAppFormSchema } from './arrAppFormSchema';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { addArrApp, changeArrApp, tryArrApp } from '@ValenceClient/requests/fetchArrApps';
-import { ARR_APP_KINDS } from '@ValenceContracts/schemas/ArrApp';
-import { ARR_APP_NAMES } from '@ValenceScreens/components/AdminArea/ARR_APP_NAMES';
-import { TryItButton } from '@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton';
-import { USUAL_ADDRESSES, arrAppFormFor, choosingArrKind } from './readArrAppForm';
-import type { TryVerdict } from '@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types';
-import type { ArrAppForm } from './readArrAppForm';
-import type { ArrAppDialogProps } from './ArrAppDialog.types';
+import { translateMessageIfAny } from "@ValenceI18n/translateMessageIfAny";
+import { t } from "@ValenceI18n/t";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useZodForm } from "@ValenceClient/forms/useZodForm";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { arrAppFormSchema } from "./arrAppFormSchema";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { addArrApp, changeArrApp, tryArrApp } from "@ValenceClient/requests/fetchArrApps";
+import { ARR_APP_KINDS } from "@ValenceContracts/schemas/ArrApp";
+import { ARR_APP_NAMES } from "@ValenceScreens/components/AdminArea/ARR_APP_NAMES";
+import { TryItButton } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton";
+import { USUAL_ADDRESSES, arrAppFormFor, choosingArrKind } from "./readArrAppForm";
+import type { TryVerdict } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types";
+import type { ArrAppForm } from "./readArrAppForm";
+import type { ArrAppDialogProps } from "./ArrAppDialog.types";
 
 const KINDS = ARR_APP_KINDS.map((kind) => ({ id: kind, label: ARR_APP_NAMES[kind] }));
 
 const ARR_APP_FORM_KEYS = [
-  'kind',
-  'name',
-  'url',
-  'apiKey',
-  'remotePath',
-  'localPath',
-  'isEnabled',
+  "kind",
+  "name",
+  "url",
+  "apiKey",
+  "remotePath",
+  "localPath",
+  "isEnabled",
 ] as const;
 
 /**
@@ -75,13 +75,13 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
       : changeArrApp(app.id, draft));
 
     if (value === null) {
-      return refusal?.message ?? t('common.thatCouldNotBeSaved');
+      return refusal?.message ?? t("common.thatCouldNotBeSaved");
     }
 
     worked(
       app === null
-        ? t('common.addedName', { name: value.name })
-        : t('common.savedName', { name: value.name }),
+        ? t("common.addedName", { name: value.name })
+        : t("common.savedName", { name: value.name }),
     );
     onSaved(value);
     onClose();
@@ -150,14 +150,14 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
           return;
         }
 
-        setVerdict(value?.isWorking === true ? 'working' : 'failing');
+        setVerdict(value?.isWorking === true ? "working" : "failing");
         setVersion(value?.version ?? null);
         setProblem(
           value === null
-            ? (refusal?.message ?? t('common.itCouldNotBeTried'))
+            ? (refusal?.message ?? t("common.itCouldNotBeTried"))
             : value.isWorking
               ? null
-              : (translateMessageIfAny(value.problem) ?? t('common.itDidNotAnswer')),
+              : (translateMessageIfAny(value.problem) ?? t("common.itDidNotAnswer")),
         );
       })
       .finally(() => {
@@ -171,8 +171,8 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
 
   const title =
     app === null
-      ? t('screens.adminArea.arrAppDialog.connectAnApp')
-      : t('common.changeName', { name: app.name });
+      ? t("screens.adminArea.arrAppDialog.connectAnApp")
+      : t("common.changeName", { name: app.name });
 
   return (
     <Dialog
@@ -184,10 +184,10 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
         }
       }}
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
+      <DialogHeader compact close closeLabel={t("common.close")}>
         <DialogTitle>{title}</DialogTitle>
         <DialogSubtitle>
-          {t('screens.adminArea.arrAppDialog.keepTheAppsYouAlreadyRun')}
+          {t("screens.adminArea.arrAppDialog.keepTheAppsYouAlreadyRun")}
         </DialogSubtitle>
       </DialogHeader>
 
@@ -202,7 +202,7 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
             <div className="flex flex-col gap-4">
               {app === null ? (
                 <ToggleGroup
-                  label={t('screens.adminArea.arrAppDialog.app')}
+                  label={t("screens.adminArea.arrAppDialog.app")}
                   size="sm"
                   value={values.kind}
                   onValueChange={(next) => {
@@ -221,15 +221,15 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
                 </ToggleGroup>
               ) : null}
 
-              <Field label={t('common.name')} error={form.text('name').error}>
-                <Input {...form.text('name')} placeholder={ARR_APP_NAMES[values.kind]} required />
+              <Field label={t("common.name")} error={form.text("name").error}>
+                <Input {...form.text("name")} placeholder={ARR_APP_NAMES[values.kind]} required />
               </Field>
 
               <Switch
                 label={
-                  values.kind === 'prowlarr'
-                    ? t('screens.adminArea.arrAppDialog.keepItsIndexersInStep')
-                    : t('screens.adminArea.arrAppDialog.handItRequests')
+                  values.kind === "prowlarr"
+                    ? t("screens.adminArea.arrAppDialog.keepItsIndexersInStep")
+                    : t("screens.adminArea.arrAppDialog.handItRequests")
                 }
                 checked={values.isEnabled}
                 onCheckedChange={() => {
@@ -238,58 +238,58 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
               />
             </div>
 
-            <Section title={t('common.connection')}>
+            <Section title={t("common.connection")}>
               <div className="flex flex-col gap-4">
                 <Field
-                  label={t('common.address')}
-                  error={form.text('url').error}
-                  description={t('screens.adminArea.arrAppDialog.whereTheRequestsServiceReachesIt')}
+                  label={t("common.address")}
+                  error={form.text("url").error}
+                  description={t("screens.adminArea.arrAppDialog.whereTheRequestsServiceReachesIt")}
                 >
                   <Input
                     type="url"
-                    {...form.text('url')}
+                    {...form.text("url")}
                     placeholder={USUAL_ADDRESSES[values.kind]}
                     required
                   />
                 </Field>
 
                 <Field
-                  label={t('common.aPIKey')}
-                  error={form.text('apiKey').error}
+                  label={t("common.aPIKey")}
+                  error={form.text("apiKey").error}
                   description={
                     app?.hasApiKey === true
-                      ? t('screens.adminArea.indexerDialog.aKeyIsKeptTypeA')
-                      : t('screens.adminArea.arrAppDialog.itIsUnderSettingsGeneral')
+                      ? t("screens.adminArea.indexerDialog.aKeyIsKeptTypeA")
+                      : t("screens.adminArea.arrAppDialog.itIsUnderSettingsGeneral")
                   }
                 >
-                  <Input type="password" {...form.text('apiKey')} autoComplete="off" />
+                  <Input type="password" {...form.text("apiKey")} autoComplete="off" />
                 </Field>
               </div>
             </Section>
 
-            {values.kind === 'prowlarr' ? null : (
-              <Section title={t('screens.adminArea.arrAppDialog.whereItsLibraryIs')}>
+            {values.kind === "prowlarr" ? null : (
+              <Section title={t("screens.adminArea.arrAppDialog.whereItsLibraryIs")}>
                 <div
                   role="group"
-                  aria-label={t('screens.adminArea.arrAppDialog.mapItsFoldersOntoValences')}
+                  aria-label={t("screens.adminArea.arrAppDialog.mapItsFoldersOntoValences")}
                   className="flex flex-col gap-3"
                 >
                   <p className="font-body text-sm text-muted">
-                    {t('screens.adminArea.arrAppDialog.onlyWhereTheAppAndValence')}
+                    {t("screens.adminArea.arrAppDialog.onlyWhereTheAppAndValence")}
                   </p>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <Field
-                      label={t('screens.adminArea.arrAppDialog.asTheAppSeesIt')}
-                      error={form.text('remotePath').error}
+                      label={t("screens.adminArea.arrAppDialog.asTheAppSeesIt")}
+                      error={form.text("remotePath").error}
                     >
-                      <Input {...form.text('remotePath')} placeholder="/movies" />
+                      <Input {...form.text("remotePath")} placeholder="/movies" />
                     </Field>
 
                     <Field
-                      label={t('screens.adminArea.downloadClientDialog.asValenceSeesIt')}
-                      error={form.text('localPath').error}
+                      label={t("screens.adminArea.downloadClientDialog.asValenceSeesIt")}
+                      error={form.text("localPath").error}
                     >
-                      <Input {...form.text('localPath')} placeholder="/media/Films" />
+                      <Input {...form.text("localPath")} placeholder="/media/Films" />
                     </Field>
                   </div>
                 </div>
@@ -297,20 +297,20 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
             )}
 
             <p role="status" className="sr-only">
-              {verdict !== 'working'
-                ? ''
+              {verdict !== "working"
+                ? ""
                 : version === null
-                  ? t('screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking')
-                  : t('screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion', { version })}
+                  ? t("screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking")
+                  : t("screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion", { version })}
             </p>
           </div>
         </DialogContent>
 
         <DialogFooter
           note={problem ?? form.problem ?? undefined}
-          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t("common.cancel"), onChoose: onClose }}
           confirm={{
-            label: app === null ? t('common.connect') : t('common.save'),
+            label: app === null ? t("common.connect") : t("common.save"),
             submit: true,
             loading: form.isSubmitting,
             disabled: isTrying,
@@ -323,6 +323,6 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
   );
 };
 
-ArrAppDialog.displayName = 'ArrAppDialog';
+ArrAppDialog.displayName = "ArrAppDialog";
 
 export { ArrAppDialog };

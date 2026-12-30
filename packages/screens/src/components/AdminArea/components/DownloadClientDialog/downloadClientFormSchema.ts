@@ -1,15 +1,15 @@
-import { z } from 'zod';
-import { isWebAddress } from '@ValenceCore/functions/isWebAddress';
-import { readWholeNumber } from '@ValenceCore/functions/readWholeNumber';
+import { z } from "zod";
+import { isWebAddress } from "@ValenceCore/functions/isWebAddress";
+import { readWholeNumber } from "@ValenceCore/functions/readWholeNumber";
 import {
   DOWNLOAD_CATEGORY_KINDS,
   DownloadClientKindSchema,
   DownloadClientPluginSchema,
-} from '@ValenceContracts/schemas/DownloadClient';
-import { ClientGiveUpRulesSchema } from '@ValenceContracts/schemas/GiveUpRules';
-import { giveUpRulesOf } from './giveUpRulesOf';
-import type { DownloadClientDraft } from '@ValenceContracts/schemas/DownloadClient';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/DownloadClient";
+import { ClientGiveUpRulesSchema } from "@ValenceContracts/schemas/GiveUpRules";
+import { giveUpRulesOf } from "./giveUpRulesOf";
+import type { DownloadClientDraft } from "@ValenceContracts/schemas/DownloadClient";
+import { t } from "@ValenceI18n/t";
 
 const CategoryFieldSchema = z.string().trim();
 
@@ -21,7 +21,7 @@ const downloadClientFormSchema = z
       .string()
       .trim()
       .min(1, {
-        error: t('screens.downloadClientDialog.readDownloadClientForm.giveTheClientAName'),
+        error: t("screens.downloadClientDialog.readDownloadClientForm.giveTheClientAName"),
       }),
     url: z.string().trim(),
     username: z.string().trim(),
@@ -39,7 +39,7 @@ const downloadClientFormSchema = z
           DOWNLOAD_CATEGORY_KINDS.every((kind) => /^[\w .-]+$/.test(categories[kind])),
         {
           error: t(
-            'screens.downloadClientDialog.readDownloadClientForm.aCategoryIsLettersNumbersSpaces',
+            "screens.downloadClientDialog.readDownloadClientForm.aCategoryIsLettersNumbersSpaces",
           ),
         },
       )
@@ -48,54 +48,54 @@ const downloadClientFormSchema = z
           new Set(DOWNLOAD_CATEGORY_KINDS.map((kind) => categories[kind].toLowerCase())).size ===
           DOWNLOAD_CATEGORY_KINDS.length,
         {
-          error: t('contracts.schemas.downloadClient.eachKindNeedsACategoryOf'),
+          error: t("contracts.schemas.downloadClient.eachKindNeedsACategoryOf"),
         },
       ),
     remotePath: z.string().trim(),
     localPath: z.string().trim(),
     priority: z.string().refine((priority) => readWholeNumber(priority, 1, 50) !== null, {
-      error: t('common.priorityIsAWholeNumberFrom'),
+      error: t("common.priorityIsAWholeNumberFrom"),
     }),
     isEnabled: z.boolean(),
     giveUpRules: ClientGiveUpRulesSchema,
   })
-  .refine((form) => form.kind === 'plugin' || form.kind === 'direct' || isWebAddress(form.url), {
-    error: t('common.theAddressNeedsToBeA'),
-    path: ['url'],
+  .refine((form) => form.kind === "plugin" || form.kind === "direct" || isWebAddress(form.url), {
+    error: t("common.theAddressNeedsToBeA"),
+    path: ["url"],
   })
-  .refine((form) => form.kind !== 'plugin' || form.plugin !== null, {
-    error: t('contracts.schemas.downloadClient.chooseWhichPluginSendsTheDownloads'),
-    path: ['plugin'],
+  .refine((form) => form.kind !== "plugin" || form.plugin !== null, {
+    error: t("contracts.schemas.downloadClient.chooseWhichPluginSendsTheDownloads"),
+    path: ["plugin"],
   })
-  .refine((form) => (form.kind !== 'plugin' && form.kind !== 'direct') || form.localPath !== '', {
-    error: t('contracts.schemas.downloadClient.enterTheFolderThisClientSaves'),
-    path: ['localPath'],
+  .refine((form) => (form.kind !== "plugin" && form.kind !== "direct") || form.localPath !== "", {
+    error: t("contracts.schemas.downloadClient.enterTheFolderThisClientSaves"),
+    path: ["localPath"],
   })
   .refine(
     (form) =>
-      form.kind === 'plugin' ||
-      form.kind === 'direct' ||
-      (form.remotePath === '') === (form.localPath === ''),
+      form.kind === "plugin" ||
+      form.kind === "direct" ||
+      (form.remotePath === "") === (form.localPath === ""),
     {
-      error: t('screens.downloadClientDialog.readDownloadClientForm.sayWhereTheDownloadsFolderIs'),
-      path: ['localPath'],
+      error: t("screens.downloadClientDialog.readDownloadClientForm.sayWhereTheDownloadsFolderIs"),
+      path: ["localPath"],
     },
   )
   .transform((form): DownloadClientDraft => {
-    const isSabnzbd = form.kind === 'sabnzbd';
-    const isPlugin = form.kind === 'plugin';
-    const keepsFilesHere = isPlugin || form.kind === 'direct';
+    const isSabnzbd = form.kind === "sabnzbd";
+    const isPlugin = form.kind === "plugin";
+    const keepsFilesHere = isPlugin || form.kind === "direct";
 
     return {
       kind: form.kind,
       plugin: isPlugin ? form.plugin : null,
       name: form.name,
-      url: keepsFilesHere ? '' : form.url,
-      username: isSabnzbd || keepsFilesHere ? '' : form.username,
-      password: isSabnzbd || keepsFilesHere ? '' : form.password,
-      apiKey: isSabnzbd ? form.apiKey : '',
+      url: keepsFilesHere ? "" : form.url,
+      username: isSabnzbd || keepsFilesHere ? "" : form.username,
+      password: isSabnzbd || keepsFilesHere ? "" : form.password,
+      apiKey: isSabnzbd ? form.apiKey : "",
       categories: form.categories,
-      remotePath: keepsFilesHere ? '' : form.remotePath,
+      remotePath: keepsFilesHere ? "" : form.remotePath,
       localPath: form.localPath,
       priority: readWholeNumber(form.priority, 1, 50) ?? 1,
       isEnabled: form.isEnabled,

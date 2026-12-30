@@ -2,47 +2,47 @@ type FakeProgramme = { title: string; description: string };
 
 const SCHEDULES: Record<string, readonly FakeProgramme[]> = {
   News: [
-    { title: 'The Briefing', description: 'The headlines, with weather and travel.' },
-    { title: 'Business Hour', description: 'Markets, money and the day’s company news.' },
-    { title: 'World Desk', description: 'Reports from correspondents around the world.' },
-    { title: 'News in Depth', description: 'The day’s main stories, at length.' },
+    { title: "The Briefing", description: "The headlines, with weather and travel." },
+    { title: "Business Hour", description: "Markets, money and the day’s company news." },
+    { title: "World Desk", description: "Reports from correspondents around the world." },
+    { title: "News in Depth", description: "The day’s main stories, at length." },
   ],
   Sport: [
-    { title: 'Sports Desk', description: 'Results, reaction and what’s coming up.' },
-    { title: 'Five-a-Side Weekly', description: 'Goals and highlights from the amateur leagues.' },
-    { title: 'Racing Roundup', description: 'The week on the track, race by race.' },
+    { title: "Sports Desk", description: "Results, reaction and what’s coming up." },
+    { title: "Five-a-Side Weekly", description: "Goals and highlights from the amateur leagues." },
+    { title: "Racing Roundup", description: "The week on the track, race by race." },
   ],
   Entertainment: [
-    { title: 'Kitchen Duel', description: 'Two home cooks, one hour, one winner.' },
-    { title: 'Quiz Night', description: 'Four teams take on the general knowledge rounds.' },
-    { title: 'Weekend Live', description: 'Guests, music and games from the studio.' },
+    { title: "Kitchen Duel", description: "Two home cooks, one hour, one winner." },
+    { title: "Quiz Night", description: "Four teams take on the general knowledge rounds." },
+    { title: "Weekend Live", description: "Guests, music and games from the studio." },
   ],
   Kids: [
-    { title: 'Paint Pals', description: 'Pip and Moss turn a rainy day into a gallery.' },
-    { title: 'Robot Garden', description: 'Bolt learns why the tomatoes need the sun.' },
-    { title: 'Story Time', description: 'A bedtime story, read aloud.' },
+    { title: "Paint Pals", description: "Pip and Moss turn a rainy day into a gallery." },
+    { title: "Robot Garden", description: "Bolt learns why the tomatoes need the sun." },
+    { title: "Story Time", description: "A bedtime story, read aloud." },
   ],
   Films: [
-    { title: 'Afternoon Matinee', description: 'A classic from the archive.' },
-    { title: 'The Late Film', description: 'A thriller to stay up for.' },
+    { title: "Afternoon Matinee", description: "A classic from the archive." },
+    { title: "The Late Film", description: "A thriller to stay up for." },
   ],
   Music: [
-    { title: 'Chart Countdown', description: 'This week’s top forty, video by video.' },
-    { title: 'Live Sessions', description: 'A set recorded in the studio.' },
+    { title: "Chart Countdown", description: "This week’s top forty, video by video." },
+    { title: "Live Sessions", description: "A set recorded in the studio." },
   ],
   Documentaries: [
-    { title: 'Rivers of the North', description: 'Following one river from the hills to the sea.' },
-    { title: 'Clockwork Cities', description: 'How a city keeps running through the night.' },
-    { title: 'Night Skies', description: 'What to look for above you this month.' },
+    { title: "Rivers of the North", description: "Following one river from the hills to the sea." },
+    { title: "Clockwork Cities", description: "How a city keeps running through the night." },
+    { title: "Night Skies", description: "What to look for above you this month." },
   ],
   Adult: [
-    { title: 'Late Lounge', description: 'After-hours programming.' },
-    { title: 'After Dark', description: 'After-hours programming.' },
+    { title: "Late Lounge", description: "After-hours programming." },
+    { title: "After Dark", description: "After-hours programming." },
   ],
 };
 
 const ANYTHING: readonly FakeProgramme[] = [
-  { title: 'Feature Presentation', description: 'Tonight’s main programme.' },
+  { title: "Feature Presentation", description: "Tonight’s main programme." },
 ];
 
 /**
@@ -58,7 +58,7 @@ const fakeProgrammeAt = (channelName: string, hour: number): FakeProgramme => {
   const kind = Object.keys(SCHEDULES).find((one) => channelName.includes(one));
   const schedule = kind === undefined ? ANYTHING : (SCHEDULES[kind] ?? ANYTHING);
 
-  return schedule[hour % schedule.length] ?? { title: channelName, description: '' };
+  return schedule[hour % schedule.length] ?? { title: channelName, description: "" };
 };
 
 export type { FakeProgramme };

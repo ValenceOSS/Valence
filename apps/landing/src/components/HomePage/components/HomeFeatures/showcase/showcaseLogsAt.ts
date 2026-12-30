@@ -1,5 +1,5 @@
-import type { LogRecord } from '@ValenceContracts/schemas/Log';
-import { SHOWCASE_LOG_LINES } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_LOG_LINES';
+import type { LogRecord } from "@ValenceContracts/schemas/Log";
+import { SHOWCASE_LOG_LINES } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_LOG_LINES";
 
 /**
  * The landing's still server's log, its lines a few minutes apart and the latest a moment ago.

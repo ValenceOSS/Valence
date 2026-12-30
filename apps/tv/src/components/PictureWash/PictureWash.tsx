@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
-import { Image } from 'expo-image';
-import { usePictureLights } from '@ValenceTv/native/usePictureLights';
-import { onTheServer } from '@ValenceTv/platform/theServersOrigin';
-import { signedHeadersFor } from '@ValenceTv/platform/theSessionToken';
-import { WashLayer } from './components/WashLayer/WashLayer';
-import type { PictureLight } from '@ValenceTv/native/PictureLight';
-import type { PictureWashProps } from './PictureWash.types';
+import { useState } from "react";
+import { Platform, StyleSheet, View } from "react-native";
+import { Image } from "expo-image";
+import { usePictureLights } from "@ValenceTv/native/usePictureLights";
+import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
+import { signedHeadersFor } from "@ValenceTv/platform/theSessionToken";
+import { WashLayer } from "./components/WashLayer/WashLayer";
+import type { PictureLight } from "@ValenceTv/native/PictureLight";
+import type { PictureWashProps } from "./PictureWash.types";
 
 const CROSSFADES_MS = 900;
 
@@ -27,7 +27,7 @@ const CROSSFADES_MS = 900;
 const PictureWash = ({ path, blur, style }: PictureWashProps) => {
   const url = onTheServer(path);
   const headers = signedHeadersFor(path);
-  const lights = usePictureLights(Platform.OS === 'android' ? url : null, headers);
+  const lights = usePictureLights(Platform.OS === "android" ? url : null, headers);
   const [layers, setLayers] = useState<{ under: PictureLight[] | null; over: PictureLight[] }>({
     under: null,
     over: [],
@@ -37,13 +37,13 @@ const PictureWash = ({ path, blur, style }: PictureWashProps) => {
     setLayers({ under: layers.over.length > 0 ? layers.over : null, over: lights });
   }
 
-  if (Platform.OS === 'android') {
+  if (Platform.OS === "android") {
     return (
       <View style={[StyleSheet.absoluteFill, style]}>
         {layers.under === null ? null : <WashLayer lights={layers.under} isArriving={false} />}
         {layers.over.length === 0 ? null : (
           <WashLayer
-            key={layers.over.map((light) => light.colour).join('|')}
+            key={layers.over.map((light) => light.colour).join("|")}
             lights={layers.over}
             isArriving
           />
@@ -60,12 +60,12 @@ const PictureWash = ({ path, blur, style }: PictureWashProps) => {
         contentFit="cover"
         blurRadius={blur}
         cachePolicy="memory-disk"
-        transition={{ duration: CROSSFADES_MS, effect: 'cross-dissolve' }}
+        transition={{ duration: CROSSFADES_MS, effect: "cross-dissolve" }}
       />
     </View>
   );
 };
 
-PictureWash.displayName = 'PictureWash';
+PictureWash.displayName = "PictureWash";
 
 export { PictureWash };

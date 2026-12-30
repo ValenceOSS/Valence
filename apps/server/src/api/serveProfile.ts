@@ -1,17 +1,17 @@
-import { promoteProfileRoute } from '@ValenceServer/routes/ProfileRoute';
+import { promoteProfileRoute } from "@ValenceServer/routes/ProfileRoute";
 import {
   askForMoreTimeRoute,
   chooseProfileRoute,
   forgetChosenProfileRoute,
   ownProfileRoutes,
   ownScreenTimeRoute,
-} from '@ValenceServer/routes/ProfileManagementRoute';
-import type { ProfileManager } from '@ValenceServer/profiles/management/ProfileManager';
-import type { Acting } from '@ValenceServer/profiles/acting/Acting';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
-import { deviceOfRequest } from '@ValenceServer/devices/deviceOfRequest';
+} from "@ValenceServer/routes/ProfileManagementRoute";
+import type { ProfileManager } from "@ValenceServer/profiles/management/ProfileManager";
+import type { Acting } from "@ValenceServer/profiles/acting/Acting";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
+import { deviceOfRequest } from "@ValenceServer/devices/deviceOfRequest";
 
 /**
  * Who is managing the profiles on their own account: its owner, or a profile acting for itself.
@@ -23,7 +23,7 @@ const managerOf = (acting: Acting): ProfileManager | null =>
   acting.profile === null
     ? null
     : {
-        kind: acting.profile.isOwner ? 'owner' : 'self',
+        kind: acting.profile.isOwner ? "owner" : "self",
         accountId: acting.account.id,
         profileId: acting.profile.id,
       };
@@ -57,13 +57,13 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
     const acting = await readActing(headers);
 
     if (acting === null || management === undefined) {
-      return { refusal: refuse('error.common.nobodyIsSignedIn'), status: 401 } as const;
+      return { refusal: refuse("error.common.nobodyIsSignedIn"), status: 401 } as const;
     }
 
     const manager = managerOf(acting);
 
     if (manager === null) {
-      return { refusal: refuse('error.profiles.chooseWhoIsWatching'), status: 403 } as const;
+      return { refusal: refuse("error.profiles.chooseWhoIsWatching"), status: 403 } as const;
     }
 
     return { acting, manager, management } as const;
@@ -73,7 +73,7 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
     const acting = await readActing(context.req.raw.headers);
 
     if (acting === null || management === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     return context.json(await management.list(acting.account.id, acting.profile?.id ?? null), 200);
@@ -83,20 +83,20 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
     const acting = await readActing(context.req.raw.headers);
 
     if (acting === null || management === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     const answer = await management.choose(
       acting,
-      context.req.valid('param').profileId,
-      context.req.valid('json'),
+      context.req.valid("param").profileId,
+      context.req.valid("json"),
       {
         device: deviceOfRequest(context.req.raw.headers),
         address: callerOf?.(context) ?? null,
       },
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.json(answer.body, 200)
       : context.json(answer.body, answer.status);
   });
@@ -105,7 +105,7 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
     const acting = await readActing(context.req.raw.headers);
 
     if (acting === null || management === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     await management.forget(acting);
@@ -116,18 +116,18 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.create, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
-    const { name, colour, avatar } = context.req.valid('json');
+    const { name, colour, avatar } = context.req.valid("json");
     const answer = await asked.management.create(asked.manager, {
       name,
       colour,
       ...(avatar === undefined ? {} : { avatar }),
     });
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.json(answer.body, 201)
       : context.json(answer.body, answer.status);
   });
@@ -135,7 +135,7 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.update, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
@@ -152,11 +152,11 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
       showsOnScreen,
       language,
       look,
-    } = context.req.valid('json');
+    } = context.req.valid("json");
 
     const answer = await asked.management.update(
       asked.manager,
-      context.req.valid('param').profileId,
+      context.req.valid("param").profileId,
       {
         name,
         colour,
@@ -173,7 +173,7 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
       },
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -181,16 +181,16 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.remove, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
     const answer = await asked.management.remove(
       asked.manager,
-      context.req.valid('param').profileId,
+      context.req.valid("param").profileId,
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -198,18 +198,18 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.pin, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
-    const { profileId } = context.req.valid('param');
+    const { profileId } = context.req.valid("param");
     const answer = await asked.management.setPin(
       asked.manager,
       profileId,
-      context.req.valid('json').pin,
+      context.req.valid("json").pin,
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -217,17 +217,17 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.mayRequest, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
     const answer = await asked.management.setControls(
       asked.manager,
-      context.req.valid('param').profileId,
-      { mayRequest: context.req.valid('json').mayRequest },
+      context.req.valid("param").profileId,
+      { mayRequest: context.req.valid("json").mayRequest },
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -235,17 +235,17 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.controls, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
     const answer = await asked.management.setControls(
       asked.manager,
-      context.req.valid('param').profileId,
-      context.req.valid('json'),
+      context.req.valid("param").profileId,
+      context.req.valid("json"),
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -253,16 +253,16 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.owner, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
     const answer = await asked.management.handOver(
       asked.manager,
-      context.req.valid('param').profileId,
+      context.req.valid("param").profileId,
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -270,16 +270,16 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.libraries, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
     const answer = await asked.management.libraries(
       asked.manager,
-      context.req.valid('param').profileId,
+      context.req.valid("param").profileId,
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.json(answer.body, 200)
       : context.json(answer.body, answer.status);
   });
@@ -287,16 +287,16 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.allowLibrary, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
-    const { profileId, libraryId } = context.req.valid('param');
+    const { profileId, libraryId } = context.req.valid("param");
     const answer = await asked.management.limitLibrary(asked.manager, profileId, libraryId, {
-      kind: 'allow',
+      kind: "allow",
     });
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -304,16 +304,16 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.refuseLibrary, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
-    const { profileId, libraryId } = context.req.valid('param');
+    const { profileId, libraryId } = context.req.valid("param");
     const answer = await asked.management.limitLibrary(asked.manager, profileId, libraryId, {
-      kind: 'refuse',
+      kind: "refuse",
     });
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -321,17 +321,17 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.setCeiling, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
-    const { profileId, libraryId } = context.req.valid('param');
+    const { profileId, libraryId } = context.req.valid("param");
     const answer = await asked.management.limitLibrary(asked.manager, profileId, libraryId, {
-      kind: 'ceiling',
-      ...context.req.valid('json'),
+      kind: "ceiling",
+      ...context.req.valid("json"),
     });
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -339,16 +339,16 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.clearCeiling, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
-    const { profileId, libraryId } = context.req.valid('param');
+    const { profileId, libraryId } = context.req.valid("param");
     const answer = await asked.management.limitLibrary(asked.manager, profileId, libraryId, {
-      kind: 'noCeiling',
+      kind: "noCeiling",
     });
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -356,16 +356,16 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.titles, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
     const answer = await asked.management.titles(
       asked.manager,
-      context.req.valid('param').profileId,
+      context.req.valid("param").profileId,
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.json(answer.body, 200)
       : context.json(answer.body, answer.status);
   });
@@ -373,17 +373,17 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.nameTitle, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
     const answer = await asked.management.nameTitle(
       asked.manager,
-      context.req.valid('param').profileId,
-      context.req.valid('json'),
+      context.req.valid("param").profileId,
+      context.req.valid("json"),
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -391,17 +391,17 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.forgetTitle, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
-    const { profileId, kind, subjectId } = context.req.valid('param');
+    const { profileId, kind, subjectId } = context.req.valid("param");
     const answer = await asked.management.forgetTitle(asked.manager, profileId, {
       kind,
       subjectId,
     });
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -409,16 +409,16 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.plugins, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
     const answer = await asked.management.plugins(
       asked.manager,
-      context.req.valid('param').profileId,
+      context.req.valid("param").profileId,
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.json(answer.body, 200)
       : context.json(answer.body, answer.status);
   });
@@ -426,19 +426,19 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.allowPlugin, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
-    const { profileId, pluginId } = context.req.valid('param');
+    const { profileId, pluginId } = context.req.valid("param");
     const answer = await asked.management.allowPlugin(
       asked.manager,
       profileId,
       pluginId,
-      context.req.valid('json').isAllowed,
+      context.req.valid("json").isAllowed,
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -446,16 +446,16 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.screenTime, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
     const answer = await asked.management.screenTime(
       asked.manager,
-      context.req.valid('param').profileId,
+      context.req.valid("param").profileId,
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.json(answer.body, 200)
       : context.json(answer.body, answer.status);
   });
@@ -463,17 +463,17 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.setScreenTime, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
     const answer = await asked.management.setScreenTime(
       asked.manager,
-      context.req.valid('param').profileId,
-      context.req.valid('json'),
+      context.req.valid("param").profileId,
+      context.req.valid("json"),
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -481,17 +481,17 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.clearScreenTime, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
     const answer = await asked.management.setScreenTime(
       asked.manager,
-      context.req.valid('param').profileId,
+      context.req.valid("param").profileId,
       null,
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -499,17 +499,17 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(ownProfileRoutes.giveMoreTime, async (context) => {
     const asked = await asManager(context.req.raw.headers);
 
-    if ('refusal' in asked) {
+    if ("refusal" in asked) {
       return context.json(asked.refusal, asked.status);
     }
 
     const answer = await asked.management.giveMoreTime(
       asked.manager,
-      context.req.valid('param').profileId,
-      context.req.valid('json'),
+      context.req.valid("param").profileId,
+      context.req.valid("json"),
     );
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : context.json(answer.body, answer.status);
   });
@@ -518,17 +518,17 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
     const acting = await readActing(context.req.raw.headers);
 
     if (acting === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     if (acting.profile === null) {
-      return context.json(refuse('error.profiles.chooseWhoIsWatching'), 403);
+      return context.json(refuse("error.profiles.chooseWhoIsWatching"), 403);
     }
 
     return context.json(
       screenTimeClock === undefined
         ? {
-            state: 'free' as const,
+            state: "free" as const,
             allowanceSeconds: null,
             usedSeconds: 0,
             leftSeconds: null,
@@ -545,16 +545,16 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
     const acting = await readActing(context.req.raw.headers);
 
     if (acting === null || management === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     if (acting.profile === null) {
-      return context.json(refuse('error.profiles.chooseWhoIsWatching'), 403);
+      return context.json(refuse("error.profiles.chooseWhoIsWatching"), 403);
     }
 
-    const answer = await management.askForMoreTime(acting, context.req.valid('json'));
+    const answer = await management.askForMoreTime(acting, context.req.valid("json"));
 
-    return answer.kind === 'done'
+    return answer.kind === "done"
       ? context.body(null, 204)
       : answer.status === 400 || answer.status === 403
         ? context.json(answer.body, 403)
@@ -564,23 +564,23 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(promoteProfileRoute, async (context) => {
     const actor = await readActor(context.req.raw.headers);
 
-    if (actor === null || !actor.permissions.has('account.manage')) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (actor === null || !actor.permissions.has("account.manage")) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     if (profiles === undefined || promoteProfile === undefined) {
-      return context.json(refuse('error.common.noSuchProfile'), 404);
+      return context.json(refuse("error.common.noSuchProfile"), 404);
     }
 
-    const { profileId } = context.req.valid('param');
+    const { profileId } = context.req.valid("param");
     const standing = await profiles.standingOf(profileId);
 
     if (standing === null) {
-      return context.json(refuse('error.common.noSuchProfile'), 404);
+      return context.json(refuse("error.common.noSuchProfile"), 404);
     }
 
     if (standing.isOwner) {
-      return context.json(refuse('error.profiles.theOwnerProfileStaysOnItsAccount'), 403);
+      return context.json(refuse("error.profiles.theOwnerProfileStaysOnItsAccount"), 403);
     }
 
     const refusal = await refusalOver(actor, standing.userId);
@@ -589,20 +589,20 @@ const serveProfile = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(refusal, 403);
     }
 
-    const { email, password } = context.req.valid('json');
+    const { email, password } = context.req.valid("json");
 
     const outcome = await promoteProfile({ profileId, email, password });
 
-    if (outcome.kind === 'failed') {
-      return context.json(refuse('error.common.theAccountCouldNotBeMade'), 500);
+    if (outcome.kind === "failed") {
+      return context.json(refuse("error.common.theAccountCouldNotBeMade"), 500);
     }
 
-    if (outcome.kind === 'taken') {
-      return context.json(refuse('error.profile.thatAddressAlreadyHasAnAccount'), 409);
+    if (outcome.kind === "taken") {
+      return context.json(refuse("error.profile.thatAddressAlreadyHasAnAccount"), 409);
     }
 
-    if (outcome.kind === 'missing') {
-      return context.json(refuse('error.common.noSuchProfile'), 404);
+    if (outcome.kind === "missing") {
+      return context.json(refuse("error.common.noSuchProfile"), 404);
     }
 
     return context.json(outcome.profile, 200);

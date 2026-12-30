@@ -1,26 +1,26 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import type { Transition } from 'motion/react';
-import { WordReveal } from '@ValenceLabs/core/components/WordReveal/WordReveal';
-import { BrandLogo } from '@ValenceScreens/components/BrandLogo/BrandLogo';
-import { StackingMark } from '@ValenceLabs/core/components/StackingMark/StackingMark';
-import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
-import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
-import type { BrandMarkProps } from './BrandMark.types';
-import { useQuery } from '@tanstack/react-query';
-import { appearanceQueries } from '@ValenceClient/query/appearanceQueries';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import type { Transition } from "motion/react";
+import { WordReveal } from "@ValenceLabs/core/components/WordReveal/WordReveal";
+import { BrandLogo } from "@ValenceScreens/components/BrandLogo/BrandLogo";
+import { StackingMark } from "@ValenceLabs/core/components/StackingMark/StackingMark";
+import { liquidSpring } from "@ValenceLabs/core/animations/liquidSpring";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
+import type { BrandMarkProps } from "./BrandMark.types";
+import { useQuery } from "@tanstack/react-query";
+import { appearanceQueries } from "@ValenceClient/query/appearanceQueries";
+import { t } from "@ValenceI18n/t";
 
 const LOOKS = {
   md: {
     mark: 28,
-    cap: 'h-[0.875rem]',
-    word: 'ps-[0.25em] pe-[0.08em] text-xl font-wordmark font-[800] tracking-[-0.045em]',
+    cap: "h-[0.875rem]",
+    word: "ps-[0.25em] pe-[0.08em] text-xl font-wordmark font-[800] tracking-[-0.045em]",
   },
   sm: {
     mark: 24,
-    cap: 'h-[0.7rem]',
-    word: 'ps-[0.25em] pe-[0.08em] text-base font-wordmark font-[800] tracking-[-0.045em]',
+    cap: "h-[0.7rem]",
+    word: "ps-[0.25em] pe-[0.08em] text-base font-wordmark font-[800] tracking-[-0.045em]",
   },
 } as const;
 
@@ -31,7 +31,7 @@ const DIMS_IN_FLIGHT = { opacity: [1, 0.4, 1] };
 const BRIGHTENS: Transition = {
   duration: 0.65,
   times: [0, 0.25, 1],
-  ease: 'easeInOut',
+  ease: "easeInOut",
 };
 
 /**
@@ -51,14 +51,14 @@ const BRIGHTENS: Transition = {
  * @param marksPlace - The name the mark travels under, shared with the screen it flies from.
  * @param size - How large the mark and name are drawn: the bar's, or the smaller one a sidebar wants.
  */
-const BrandMark = ({ hasMark, marksPlace, size = 'md' }: BrandMarkProps) => {
+const BrandMark = ({ hasMark, marksPlace, size = "md" }: BrandMarkProps) => {
   const look = LOOKS[size];
   const isStill = useReducedMotionConfig() === true;
   const [hasLanded, setHasLanded] = useState(isStill);
   const [isHandedOver] = useState(!hasMark);
   const isFlyingRef = useRef(false);
   const brand = useQuery(appearanceQueries.appearance()).data?.brand;
-  const word = brand?.name ?? t('common.valence');
+  const word = brand?.name ?? t("common.valence");
   const mark =
     (brand?.logo ?? null) === null ? (
       <StackingMark isStacked={isHandedOver} className={look.cap} />
@@ -135,6 +135,6 @@ const BrandMark = ({ hasMark, marksPlace, size = 'md' }: BrandMarkProps) => {
   );
 };
 
-BrandMark.displayName = 'BrandMark';
+BrandMark.displayName = "BrandMark";
 
 export { BrandMark };

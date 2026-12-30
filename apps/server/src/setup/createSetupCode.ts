@@ -1,6 +1,6 @@
-import { randomInt, timingSafeEqual } from 'node:crypto';
+import { randomInt, timingSafeEqual } from "node:crypto";
 
-const ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
 const GROUPS = 4;
 
@@ -16,14 +16,14 @@ const GROUP_LENGTH = 4;
  */
 const createSetupCode = () => {
   const code = Array.from({ length: GROUPS }, () =>
-    Array.from({ length: GROUP_LENGTH }, () => ALPHABET[randomInt(ALPHABET.length)]).join(''),
-  ).join('-');
-  const expected = Buffer.from(code.replaceAll('-', ''));
+    Array.from({ length: GROUP_LENGTH }, () => ALPHABET[randomInt(ALPHABET.length)]).join(""),
+  ).join("-");
+  const expected = Buffer.from(code.replaceAll("-", ""));
 
   return {
     code,
     matches: (typed: string): boolean => {
-      const given = Buffer.from(typed.toUpperCase().replaceAll(/[\s-]/gu, ''));
+      const given = Buffer.from(typed.toUpperCase().replaceAll(/[\s-]/gu, ""));
 
       return given.length === expected.length && timingSafeEqual(given, expected);
     },

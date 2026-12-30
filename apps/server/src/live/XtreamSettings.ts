@@ -1,4 +1,4 @@
-import type { XtreamAccount, XtreamStreamFormat } from '@ValenceContracts/schemas/LiveTv';
+import type { XtreamAccount, XtreamStreamFormat } from "@ValenceContracts/schemas/LiveTv";
 
 type XtreamSettings = {
   username: string;

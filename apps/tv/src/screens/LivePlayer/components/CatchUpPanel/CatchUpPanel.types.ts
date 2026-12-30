@@ -1,4 +1,4 @@
-import type { LiveRecording } from '@ValenceContracts/schemas/LiveTv';
+import type { LiveRecording } from "@ValenceContracts/schemas/LiveTv";
 
 type CatchUpPanelProps = {
   channelId: string;

@@ -1,7 +1,7 @@
-import { MediaImportLibrariesSchema } from '@ValenceContracts/schemas/MediaImport';
-import type { MediaImportLibraries, PathMapping } from '@ValenceContracts/schemas/MediaImport';
-import { sendToServer } from '@ValenceClient/admin/sendToServer';
-import type { Answer } from '@ValenceClient/admin/sendToServer';
+import { MediaImportLibrariesSchema } from "@ValenceContracts/schemas/MediaImport";
+import type { MediaImportLibraries, PathMapping } from "@ValenceContracts/schemas/MediaImport";
+import { sendToServer } from "@ValenceClient/admin/sendToServer";
+import type { Answer } from "@ValenceClient/admin/sendToServer";
 
 /**
  * Says where a source's folders are as Valence sees them.
@@ -16,7 +16,7 @@ const saveImportMappings = (
 ): Promise<Answer<MediaImportLibraries>> =>
   sendToServer(
     `/api/admin/imports/${encodeURIComponent(sourceId)}/mappings`,
-    { method: 'PUT', body: { mappings } },
+    { method: "PUT", body: { mappings } },
     MediaImportLibrariesSchema,
   );
 

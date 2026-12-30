@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import type { Monitor } from '@ValenceClient/admin/fetchAdmin';
-import { memoryEnvelope } from './memoryEnvelope';
+import { describe, expect, it } from "vitest";
+import type { Monitor } from "@ValenceClient/admin/fetchAdmin";
+import { memoryEnvelope } from "./memoryEnvelope";
 
-const resources = (overrides: Partial<Monitor['resources']> = {}): Monitor['resources'] => ({
+const resources = (overrides: Partial<Monitor["resources"]> = {}): Monitor["resources"] => ({
   atMs: 0,
   systemCpuPercent: 0,
   systemMemoryUsedBytes: 8 * 1024 ** 3,
@@ -30,12 +30,12 @@ const resources = (overrides: Partial<Monitor['resources']> = {}): Monitor['reso
   ...overrides,
 });
 
-describe('memoryEnvelope', () => {
-  it('has nothing to say before the first reading', () => {
+describe("memoryEnvelope", () => {
+  it("has nothing to say before the first reading", () => {
     expect(memoryEnvelope(null)).toBeNull();
   });
 
-  it('measures against the machine where nothing narrower applies', () => {
+  it("measures against the machine where nothing narrower applies", () => {
     expect(memoryEnvelope(resources())).toEqual({
       usedBytes: 8 * 1024 ** 3,
       totalBytes: 16 * 1024 ** 3,
@@ -43,7 +43,7 @@ describe('memoryEnvelope', () => {
     });
   });
 
-  it('measures against the ceiling the deployment is held to', () => {
+  it("measures against the ceiling the deployment is held to", () => {
     expect(
       memoryEnvelope(
         resources({
@@ -53,7 +53,7 @@ describe('memoryEnvelope', () => {
     ).toEqual({ usedBytes: 3 * 1024 ** 3, totalBytes: 4 * 1024 ** 3, isLimited: true });
   });
 
-  it('measures against the machine where the deployment has no ceiling', () => {
+  it("measures against the machine where the deployment has no ceiling", () => {
     expect(
       memoryEnvelope(
         resources({ deploymentMemory: { usedBytes: 3 * 1024 ** 3, limitBytes: null } }),
@@ -61,11 +61,11 @@ describe('memoryEnvelope', () => {
     ).toEqual({ usedBytes: 8 * 1024 ** 3, totalBytes: 16 * 1024 ** 3, isLimited: false });
   });
 
-  it('does not divide by a machine with no memory', () => {
+  it("does not divide by a machine with no memory", () => {
     expect(memoryEnvelope(resources({ systemMemoryTotalBytes: 0 }))).toBeNull();
   });
 
-  it('refuses a ceiling of nothing rather than reporting everything as full', () => {
+  it("refuses a ceiling of nothing rather than reporting everything as full", () => {
     expect(
       memoryEnvelope(resources({ deploymentMemory: { usedBytes: 1, limitBytes: 0 } }))?.isLimited,
     ).toBe(false);

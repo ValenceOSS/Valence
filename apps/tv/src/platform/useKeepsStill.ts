@@ -1,4 +1,4 @@
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 
 /**
  * Whether this television keeps things still rather than moving them into place: where somebody

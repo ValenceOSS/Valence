@@ -1,5 +1,5 @@
 type MarkLayersProps = {
-  lit: 'top' | 'middle' | 'base';
+  lit: "top" | "middle" | "base";
   className?: string;
 };
 

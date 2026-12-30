@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const AiringSeasonSchema = z.object({
   seasonNumber: z.number().int(),

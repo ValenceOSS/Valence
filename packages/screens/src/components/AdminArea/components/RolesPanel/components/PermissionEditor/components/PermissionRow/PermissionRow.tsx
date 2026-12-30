@@ -1,5 +1,5 @@
-import { Switch } from '@ValenceUI/Switch';
-import type { PermissionRowProps } from './PermissionRow.types';
+import { Switch } from "@ValenceUI/Switch";
+import type { PermissionRowProps } from "./PermissionRow.types";
 
 /**
  * One permission a role can hold: what it is called, a sentence saying what it lets somebody do,
@@ -35,6 +35,6 @@ const PermissionRow = ({
   </li>
 );
 
-PermissionRow.displayName = 'PermissionRow';
+PermissionRow.displayName = "PermissionRow";
 
 export { PermissionRow };

@@ -1,4 +1,4 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 const HOUR = 3_600_000;
 
@@ -15,14 +15,14 @@ const describeLinkLife = (expiresAt: string, now: number): string => {
   const left = Date.parse(expiresAt) - now;
 
   if (Number.isNaN(left) || left <= 0) {
-    return t('screens.accountStanding.linkExpired');
+    return t("screens.accountStanding.linkExpired");
   }
 
   if (left >= DAY) {
-    return t('screens.describeLinkLife.linkWorksForDays', { count: Math.floor(left / DAY) });
+    return t("screens.describeLinkLife.linkWorksForDays", { count: Math.floor(left / DAY) });
   }
 
-  return t('screens.describeLinkLife.linkWorksForHours', {
+  return t("screens.describeLinkLife.linkWorksForHours", {
     count: Math.max(1, Math.floor(left / HOUR)),
   });
 };

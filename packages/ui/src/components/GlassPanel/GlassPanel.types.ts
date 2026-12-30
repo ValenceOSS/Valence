@@ -1,11 +1,11 @@
-import type { ElementType, HTMLAttributes, ReactNode } from 'react';
+import type { ElementType, HTMLAttributes, ReactNode } from "react";
 
-type GlassElevation = 'floating' | 'inset' | 'clear' | 'film';
+type GlassElevation = "floating" | "inset" | "clear" | "film";
 
-type GlassPanelProps = Omit<HTMLAttributes<HTMLElement>, 'className' | 'children'> & {
+type GlassPanelProps = Omit<HTMLAttributes<HTMLElement>, "className" | "children"> & {
   children: ReactNode;
   elevation?: GlassElevation;
-  radius?: 'default' | 'large';
+  radius?: "default" | "large";
   as?: ElementType;
   className?: string;
 };

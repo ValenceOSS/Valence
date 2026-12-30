@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const DiskUseSchema = z.object({
   mountPoint: z.string().min(1),

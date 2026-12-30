@@ -1,9 +1,9 @@
-import { MediaTile } from '@ValenceLabs/core/components/MediaTile/MediaTile';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import type { SeasonMateProps } from './SeasonMate.types';
-import { t } from '@ValenceI18n/t';
+import { MediaTile } from "@ValenceLabs/core/components/MediaTile/MediaTile";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import type { SeasonMateProps } from "./SeasonMate.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Another episode of the season being looked at, as a wide tile: its picture, how far into it somebody
@@ -33,24 +33,24 @@ const SeasonMate = ({ episode, watched, namesItsShow = false, onSelect }: Season
       title={number === null ? episode.title : `${number}. ${episode.title}`}
       subtitle={[
         show,
-        watched !== undefined && watched >= 1 ? `${runs} · ${t('common.watched')}` : runs,
+        watched !== undefined && watched >= 1 ? `${runs} · ${t("common.watched")}` : runs,
       ]
         .filter((part) => part !== null)
-        .join(' · ')}
+        .join(" · ")}
       label={
         number === null
           ? episode.title
-          : t('screens.mediaDetailDialog.seasonMate.episodeNumberTitle', {
+          : t("screens.mediaDetailDialog.seasonMate.episodeNumberTitle", {
               number,
               title: episode.title,
             })
       }
-      picture={episode.hasBackdrop ? artworkUrl(episode.id, 'backdrop', { size: 'medium' }) : null}
+      picture={episode.hasBackdrop ? artworkUrl(episode.id, "backdrop", { size: "medium" }) : null}
       {...(partWatched
         ? {
             meter: {
               value: watched,
-              label: t('ui.watchedBar.valueWatched', {
+              label: t("ui.watchedBar.valueWatched", {
                 value: Math.round(watched * 100).toString(),
               }),
             },
@@ -61,6 +61,6 @@ const SeasonMate = ({ episode, watched, namesItsShow = false, onSelect }: Season
   );
 };
 
-SeasonMate.displayName = 'SeasonMate';
+SeasonMate.displayName = "SeasonMate";
 
 export { SeasonMate };

@@ -1,7 +1,7 @@
-import { ContextMenu } from '@base-ui/react/context-menu';
-import type { ComponentProps } from 'react';
-import { useDropdown } from '@ValenceLabs/core/components/Dropdown/useDropdown';
-import { assignRef } from '@ValenceLabs/core/functions/assignRef';
+import { ContextMenu } from "@base-ui/react/context-menu";
+import type { ComponentProps } from "react";
+import { useDropdown } from "@ValenceLabs/core/components/Dropdown/useDropdown";
+import { assignRef } from "@ValenceLabs/core/functions/assignRef";
 
 type ContextMenuTriggerProps = ComponentProps<typeof ContextMenu.Trigger>;
 
@@ -16,7 +16,7 @@ const ContextMenuTrigger = ({
       {...props}
       ref={(el: HTMLElement | null) => assignRef(trigger, el)}
       onPointerDown={(e) => {
-        if (e.pointerType !== 'mouse') assignRef(point, { x: e.clientX, y: e.clientY });
+        if (e.pointerType !== "mouse") assignRef(point, { x: e.clientX, y: e.clientY });
         onPointerDown?.(e);
       }}
       onContextMenu={(e) => {
@@ -26,6 +26,6 @@ const ContextMenuTrigger = ({
     />
   );
 };
-ContextMenuTrigger.displayName = 'ContextMenuTrigger';
+ContextMenuTrigger.displayName = "ContextMenuTrigger";
 
 export { ContextMenuTrigger };

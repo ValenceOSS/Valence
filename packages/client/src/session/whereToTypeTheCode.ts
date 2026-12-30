@@ -8,6 +8,6 @@
  * @returns What to put on the screen.
  */
 const whereToTypeTheCode = (verificationUri: string): string =>
-  verificationUri.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  verificationUri.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 export { whereToTypeTheCode };

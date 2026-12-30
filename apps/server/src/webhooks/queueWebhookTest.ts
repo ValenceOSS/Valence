@@ -1,5 +1,5 @@
-import { stampWebhookEnvelope } from '@ValenceServer/events/stampWebhookEnvelope';
-import type { WebhookStore } from './WebhookStore';
+import { stampWebhookEnvelope } from "@ValenceServer/events/stampWebhookEnvelope";
+import type { WebhookStore } from "./WebhookStore";
 
 type QueueWebhookTestOptions = {
   subscriptions: WebhookStore;
@@ -25,7 +25,7 @@ const queueWebhookTest = async ({
     return false;
   }
 
-  await enqueue(subscriptionId, stampWebhookEnvelope({ event: 'webhook.test', data: {} }));
+  await enqueue(subscriptionId, stampWebhookEnvelope({ event: "webhook.test", data: {} }));
 
   return true;
 };

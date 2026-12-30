@@ -1,8 +1,8 @@
-import { StyleSheet, View } from 'react-native';
-import { SWATCH } from '@ValenceMobile/components/AColourSwatches/SWATCH';
-import { SWATCH_RING } from '@ValenceMobile/components/AColourSwatches/SWATCH_RING';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ASwatchRingProps } from './ASwatchRing.types';
+import { StyleSheet, View } from "react-native";
+import { SWATCH } from "@ValenceMobile/components/AColourSwatches/SWATCH";
+import { SWATCH_RING } from "@ValenceMobile/components/AColourSwatches/SWATCH_RING";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ASwatchRingProps } from "./ASwatchRing.types";
 
 const styles = StyleSheet.create({
   ring: {
@@ -22,12 +22,12 @@ const ASwatchRing = ({ isChosen, children }: ASwatchRingProps) => {
   const colours = useTheColours();
 
   return (
-    <View style={[styles.ring, { borderColor: isChosen ? colours.accent : 'transparent' }]}>
+    <View style={[styles.ring, { borderColor: isChosen ? colours.accent : "transparent" }]}>
       {children}
     </View>
   );
 };
 
-ASwatchRing.displayName = 'ASwatchRing';
+ASwatchRing.displayName = "ASwatchRing";
 
 export { ASwatchRing };

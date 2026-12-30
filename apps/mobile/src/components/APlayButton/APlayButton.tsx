@@ -1,16 +1,16 @@
-import { ChevronDown, RotateCcw, Shuffle } from '@keyline-icons/react-native';
-import { Play } from '@keyline-icons/react-native/fill';
-import { StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
-import { WIDEST_BUTTON } from '@ValenceMobile/theme/WIDEST_BUTTON';
-import type { APlayButtonProps } from './APlayButton.types';
-import { t } from '@ValenceI18n/t';
+import { ChevronDown, RotateCcw, Shuffle } from "@keyline-icons/react-native";
+import { Play } from "@keyline-icons/react-native/fill";
+import { StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import { WIDEST_BUTTON } from "@ValenceMobile/theme/WIDEST_BUTTON";
+import type { APlayButtonProps } from "./APlayButton.types";
+import { t } from "@ValenceI18n/t";
 
 const TALL = 52;
 
@@ -20,41 +20,41 @@ const JOIN = 4;
 
 const TRACK = 40;
 
-const ON_ARTWORK = '#ffffff';
+const ON_ARTWORK = "#ffffff";
 
-const INK_ON_ARTWORK = '#000000';
+const INK_ON_ARTWORK = "#000000";
 
 const styles = StyleSheet.create({
   again: {
-    alignItems: 'center',
+    alignItems: "center",
     borderBottomLeftRadius: JOIN,
-    borderCurve: 'continuous',
+    borderCurve: "continuous",
     borderBottomRightRadius: CORNER,
     borderTopLeftRadius: JOIN,
     borderTopRightRadius: CORNER,
     height: TALL,
-    justifyContent: 'center',
+    justifyContent: "center",
     width: TALL + 4,
   },
   button: {
-    alignItems: 'center',
-    alignSelf: 'stretch',
-    borderCurve: 'continuous',
+    alignItems: "center",
+    alignSelf: "stretch",
+    borderCurve: "continuous",
     borderRadius: CORNER,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 10,
     height: TALL,
-    justifyContent: 'center',
+    justifyContent: "center",
     paddingHorizontal: 20,
   },
   joined: { borderBottomRightRadius: JOIN, borderTopRightRadius: JOIN },
   main: { flex: 1 },
   said: { fontFamily: FONTS.sans.bold, fontSize: 17 },
-  split: { flexDirection: 'row', gap: 3 },
-  fromTheLeft: { alignSelf: 'flex-start' },
-  widest: { alignSelf: 'center', maxWidth: WIDEST_BUTTON / DRAWN_LARGER, width: '100%' },
-  track: { borderRadius: 2, height: 4, overflow: 'hidden', width: TRACK },
-  watched: { height: '100%' },
+  split: { flexDirection: "row", gap: 3 },
+  fromTheLeft: { alignSelf: "flex-start" },
+  widest: { alignSelf: "center", maxWidth: WIDEST_BUTTON / DRAWN_LARGER, width: "100%" },
+  track: { borderRadius: 2, height: 4, overflow: "hidden", width: TRACK },
+  watched: { height: "100%" },
 });
 
 /**
@@ -111,12 +111,12 @@ const APlayButton = ({
     given ??
     (onStartAgain === undefined
       ? undefined
-      : { icon: RotateCcw, label: t('common.startAgain'), onPress: onStartAgain });
+      : { icon: RotateCcw, label: t("common.startAgain"), onPress: onStartAgain });
   const asides = [
     ...(aside === undefined ? [] : [aside]),
     ...(onShuffle === undefined
       ? []
-      : [{ icon: Shuffle, label: t('common.shuffleEpisodes'), onPress: onShuffle }]),
+      : [{ icon: Shuffle, label: t("common.shuffleEpisodes"), onPress: onShuffle }]),
   ];
   const play = (
     <Button
@@ -183,6 +183,6 @@ const APlayButton = ({
   );
 };
 
-APlayButton.displayName = 'APlayButton';
+APlayButton.displayName = "APlayButton";
 
 export { APlayButton };

@@ -223,8 +223,8 @@ binaries. Same principle, same enforcement.
 in an import specifier.
 
 ```ts
-import Button from '@ValenceUI/Button'; // correct
-import Button from '../../ui/Button/Button'; // banned
+import Button from "@ValenceUI/Button"; // correct
+import Button from "../../ui/Button/Button"; // banned
 ```
 
 Same-directory relative imports (`./Button.types`) are permitted, because a
@@ -308,7 +308,7 @@ export { Button }
 Consumption — **import what is used, and nothing else**:
 
 ```tsx
-import { Button } from '@ValenceUI/Button';
+import { Button } from "@ValenceUI/Button";
 
 const MediaCard = (props: MediaCardProps) => {
   return <Button variant="primary">Play</Button>;
@@ -490,6 +490,12 @@ is promoted to a top-level component under rule 2.
 
 Types shared across components live in `packages/contracts`.
 
+### Quotes
+
+Strings take double quotes everywhere: code, tests, styles and YAML. A string that holds a double quote
+keeps single quotes rather than escaping it. `oxfmt` writes them, `pnpm format:check` fails on anything
+else, and a script that reads our source accepts either.
+
 ---
 
 ## 8. Types
@@ -657,9 +663,9 @@ An icon that is not the colour of the text around it is given a `tone` (`strong`
 it sits. oxlint fails the build on a text colour in an icon's `className`.
 
 ```tsx
-import { Icon } from '@ValenceUI/Icon';
-import { Home as HomeIcon } from '@keyline-icons/react';
-import { Home as HomeFilledIcon } from '@keyline-icons/react/fill';
+import { Icon } from "@ValenceUI/Icon";
+import { Home as HomeIcon } from "@keyline-icons/react";
+import { Home as HomeFilledIcon } from "@keyline-icons/react/fill";
 
 <Icon of={HomeIcon} whenActive={HomeFilledIcon} isActive={isCurrent} size={18} />;
 ```
@@ -746,6 +752,13 @@ functions/formatDuration.test.ts
 - Components use Vitest + React Testing Library. Query by role and accessible
   name, not by test id or class. If a component is hard to query by role, that is
   usually an accessibility defect in the component, not a testing problem.
+- Match a name or text in full, as a string: `getByRole("link", { name: "Get a free key (opens in a new
+tab)" })`. A pattern that starts with `^` checks only how the name begins and hides the rest of what a
+  screen reader says, so oxlint's `valence/no-anchored-names` rejects one in a query, in an assertion on
+  a name, text or sentence, and when it is handed to a helper in the same file. Two cases take a pattern
+  without the `^`: words that change from run to run, such as a date or a time, and a check that
+  something is absent, where a pattern still fails if the name's other words change. A pattern for a
+  value nobody reads, such as an id or a URL, may start with `^`.
 - Coverage thresholds are enforced in CI and are not lowered to make a build
   pass. Raising them is a PR of its own.
 - `apps/mobile`, `apps/tv` and `packages/native` are tested with `jest-expo` rather than Vitest,

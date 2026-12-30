@@ -1,7 +1,7 @@
-import { songKeyOf } from '@ValenceServer/requests/catalogue/songKeyOf';
-import type { SongFacts } from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicQuality } from '@ValenceContracts/schemas/ParsedRelease';
-import type { CatalogueLookup } from '@ValenceServer/requests/catalogue/CatalogueLookup';
+import { songKeyOf } from "@ValenceServer/requests/catalogue/songKeyOf";
+import type { SongFacts } from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicQuality } from "@ValenceContracts/schemas/ParsedRelease";
+import type { CatalogueLookup } from "@ValenceServer/requests/catalogue/CatalogueLookup";
 
 /**
  * Where the libraries hold a song: on its album, by its MusicBrainz release group, as a track of its
@@ -14,9 +14,9 @@ import type { CatalogueLookup } from '@ValenceServer/requests/catalogue/Catalogu
  * @returns The album holding it and the song's quality, or nothing where none does.
  */
 const heldSongIn = async (
-  lookup: Pick<CatalogueLookup, 'songs'>,
+  lookup: Pick<CatalogueLookup, "songs">,
   title: string,
-  song: Pick<SongFacts, 'albumMusicBrainzId'> | null | undefined,
+  song: Pick<SongFacts, "albumMusicBrainzId"> | null | undefined,
   albumId: string | null = null,
 ): Promise<{ albumId: string; quality: MusicQuality } | undefined> =>
   song === null || song === undefined

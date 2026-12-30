@@ -7,25 +7,25 @@ import {
   makeDirectoryAsync,
   readAsStringAsync,
   writeAsStringAsync,
-} from 'expo-file-system/legacy';
-import { AppState } from 'react-native';
-import { HeldFileListSchema } from '@ValenceContracts/schemas/HeldFile';
-import { KEPT_TRICKPLAY_INDEX } from '@ValenceClient/downloads/KEPT_TRICKPLAY_INDEX';
-import { keptTrickplayFrom } from '@ValenceClient/downloads/keptTrickplayFrom';
-import { trickplayToKeep } from '@ValenceClient/downloads/trickplayToKeep';
-import { HELD_RESUMES } from '@ValenceMobile/platform/HELD_RESUMES';
-import { heldStillOf } from '@ValenceMobile/platform/heldStillOf';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
-import type { DownloadResumable } from 'expo-file-system/legacy';
-import type { DeviceStore, HeldFiles } from '@ValenceClient/platform/Platform.types';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import { t } from '@ValenceI18n/t';
+} from "expo-file-system/legacy";
+import { AppState } from "react-native";
+import { HeldFileListSchema } from "@ValenceContracts/schemas/HeldFile";
+import { KEPT_TRICKPLAY_INDEX } from "@ValenceClient/downloads/KEPT_TRICKPLAY_INDEX";
+import { keptTrickplayFrom } from "@ValenceClient/downloads/keptTrickplayFrom";
+import { trickplayToKeep } from "@ValenceClient/downloads/trickplayToKeep";
+import { HELD_RESUMES } from "@ValenceMobile/platform/HELD_RESUMES";
+import { heldStillOf } from "@ValenceMobile/platform/heldStillOf";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
+import type { DownloadResumable } from "expo-file-system/legacy";
+import type { DeviceStore, HeldFiles } from "@ValenceClient/platform/Platform.types";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
+import { t } from "@ValenceI18n/t";
 
-const INDEX = 'valence.held';
+const INDEX = "valence.held";
 
-const FOLDER = `${documentDirectory ?? ''}held/`;
+const FOLDER = `${documentDirectory ?? ""}held/`;
 
 const SAVE_PROGRESS_AT_MOST_EVERY = 1000;
 
@@ -97,8 +97,8 @@ const thePhonesHeldFiles = (
     run();
   },
   whenLeaving: (run: () => void) => void = (run) => {
-    AppState.addEventListener('change', (state) => {
-      if (state === 'background') {
+    AppState.addEventListener("change", (state) => {
+      if (state === "background") {
         run();
       }
     });
@@ -148,7 +148,7 @@ const thePhonesHeldFiles = (
     }
 
     const fetched = await downloadAsync(
-      onThisServer(artworkUrl(row.mediaId, 'backdrop', { size: 'small' })),
+      onThisServer(artworkUrl(row.mediaId, "backdrop", { size: "small" })),
       heldStillOf(row.downloadId),
       cookie === null ? {} : { headers: { Cookie: cookie } },
     ).catch(() => null);
@@ -182,7 +182,7 @@ const thePhonesHeldFiles = (
       }
 
       if (!rows.some((one) => one.downloadId === row.downloadId)) {
-        throw new Error('It was forgotten while its thumbnails were fetched.');
+        throw new Error("It was forgotten while its thumbnails were fetched.");
       }
 
       change(row.downloadId, { hasTrickplay: true });
@@ -247,7 +247,7 @@ const thePhonesHeldFiles = (
 
     const now = rows.find((one) => one.downloadId === row.downloadId);
 
-    if (now === undefined || now.state === 'paused') {
+    if (now === undefined || now.state === "paused") {
       return;
     }
 
@@ -259,9 +259,9 @@ const thePhonesHeldFiles = (
       }
 
       change(row.downloadId, {
-        state: 'failed',
+        state: "failed",
         bytesPerSecond: null,
-        failure: t('phone.platform.thePhonesHeldFiles.theFileCouldNotBeFetched'),
+        failure: t("phone.platform.thePhonesHeldFiles.theFileCouldNotBeFetched"),
       });
 
       return;
@@ -273,16 +273,16 @@ const thePhonesHeldFiles = (
     if (size === null || (now.ofBytes !== null && size !== now.ofBytes)) {
       store.forget(`${HELD_RESUMES}${row.downloadId}`);
       change(row.downloadId, {
-        state: 'failed',
+        state: "failed",
         bytesPerSecond: null,
-        failure: t('phone.platform.thePhonesHeldFiles.theFileArrivedIncomplete'),
+        failure: t("phone.platform.thePhonesHeldFiles.theFileArrivedIncomplete"),
       });
 
       return;
     }
 
     store.forget(`${HELD_RESUMES}${row.downloadId}`);
-    change(row.downloadId, { state: 'here', bytesPerSecond: null, failure: null });
+    change(row.downloadId, { state: "here", bytesPerSecond: null, failure: null });
     await fetchThePoster(now, cookie);
     await fetchTheStill(now, cookie);
     await fetchTheTrickplay(now, cookie);
@@ -298,7 +298,7 @@ const thePhonesHeldFiles = (
 
       const row = rows.find((one) => one.downloadId === downloadId);
 
-      if (paused !== null && row?.state === 'fetching') {
+      if (paused !== null && row?.state === "fetching") {
         void fetchTheFilm(row);
       }
     }
@@ -308,15 +308,15 @@ const thePhonesHeldFiles = (
     void keepAPlaceToResumeFrom();
   });
 
-  const leftFetching = rows.filter((row) => row.state === 'fetching').map((row) => row.downloadId);
-  const leftWithoutThumbnails = rows.filter((row) => row.state === 'here' && !row.hasTrickplay);
+  const leftFetching = rows.filter((row) => row.state === "fetching").map((row) => row.downloadId);
+  const leftWithoutThumbnails = rows.filter((row) => row.state === "here" && !row.hasTrickplay);
   const leftWithoutStills = rows.filter(
-    (row) => row.state === 'here' && row.seriesId !== null && !row.hasStill,
+    (row) => row.state === "here" && row.seriesId !== null && !row.hasStill,
   );
 
   if (leftWithoutThumbnails.length + leftWithoutStills.length > 0) {
     whenSettled(() => {
-      void theCookiesThisPhoneHolds(onThisServer('/api/playback')).then(async (cookie) => {
+      void theCookiesThisPhoneHolds(onThisServer("/api/playback")).then(async (cookie) => {
         for (const row of leftWithoutThumbnails) {
           await fetchTheTrickplay(row, cookie);
         }
@@ -333,7 +333,7 @@ const thePhonesHeldFiles = (
       for (const row of rows) {
         if (
           leftFetching.includes(row.downloadId) &&
-          row.state === 'fetching' &&
+          row.state === "fetching" &&
           !alreadyStarted.has(row.downloadId)
         ) {
           void fetchTheFilm(row);
@@ -346,7 +346,7 @@ const thePhonesHeldFiles = (
     all: async () => {
       const gone = await Promise.all(
         rows.map(async (row) =>
-          row.state !== 'here' ||
+          row.state !== "here" ||
           (await getInfoAsync(filmOf(row.downloadId)).catch(() => ({ exists: false }))).exists
             ? null
             : row.downloadId,
@@ -369,7 +369,7 @@ const thePhonesHeldFiles = (
 
       const row: HeldFile = {
         ...what,
-        state: 'fetching',
+        state: "fetching",
         bytes: 0,
         bytesPerSecond: null,
         failure: null,
@@ -409,7 +409,7 @@ const thePhonesHeldFiles = (
       if (isPaused) {
         const transfer = transfers.get(downloadId);
 
-        change(downloadId, { state: 'paused', bytesPerSecond: null });
+        change(downloadId, { state: "paused", bytesPerSecond: null });
 
         const paused = await transfer?.pauseAsync().catch(() => null);
 
@@ -420,8 +420,8 @@ const thePhonesHeldFiles = (
         return;
       }
 
-      change(downloadId, { state: 'fetching', failure: null });
-      await fetchTheFilm({ ...row, state: 'fetching', failure: null });
+      change(downloadId, { state: "fetching", failure: null });
+      await fetchTheFilm({ ...row, state: "fetching", failure: null });
     },
 
     sourceFor: filmOf,

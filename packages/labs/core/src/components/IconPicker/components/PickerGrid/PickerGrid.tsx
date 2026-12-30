@@ -1,18 +1,18 @@
-import { Search } from '@keyline-icons/react';
-import { EmojiPicker } from 'frimousse';
-import { useState } from 'react';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { iconData } from './iconData';
-import { PickerCell } from '@ValenceLabs/core/components/IconPicker/components/PickerCell/PickerCell';
-import { PickerGroupName } from '@ValenceLabs/core/components/IconPicker/components/PickerGroupName/PickerGroupName';
-import { PickerLook } from '@ValenceLabs/core/components/IconPicker/PickerLook';
-import { SkinToneButton } from '@ValenceLabs/core/components/IconPicker/components/SkinToneButton/SkinToneButton';
+import { Search } from "@keyline-icons/react";
+import { EmojiPicker } from "frimousse";
+import { useState } from "react";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { iconData } from "./iconData";
+import { PickerCell } from "@ValenceLabs/core/components/IconPicker/components/PickerCell/PickerCell";
+import { PickerGroupName } from "@ValenceLabs/core/components/IconPicker/components/PickerGroupName/PickerGroupName";
+import { PickerLook } from "@ValenceLabs/core/components/IconPicker/PickerLook";
+import { SkinToneButton } from "@ValenceLabs/core/components/IconPicker/components/SkinToneButton/SkinToneButton";
 
 const PARTS = { Emoji: PickerCell, CategoryHeader: PickerGroupName };
 
 type PickerGridProps = {
-  kind: 'icons' | 'emoji';
+  kind: "icons" | "emoji";
   colour: string;
   chosen: string | null;
   onPick: (value: string) => void;
@@ -20,15 +20,15 @@ type PickerGridProps = {
 
 /** The picker's grid of icons or emoji in named groups, found by searching with our Input, walked with the arrow keys and chosen with Enter, with the emoji's skin tone chosen beside the search. */
 const PickerGrid = ({ kind, colour, chosen, onPick }: PickerGridProps) => {
-  const [query, setQuery] = useState('');
-  const noun = kind === 'icons' ? 'icons' : 'emoji';
+  const [query, setQuery] = useState("");
+  const noun = kind === "icons" ? "icons" : "emoji";
   return (
     <PickerLook value={{ kind, colour, chosen }}>
       <EmojiPicker.Root
         key={kind}
         className="flex min-h-0 flex-col gap-2.5"
         columns={8}
-        {...(kind === 'icons' ? { resolveEmojiData: iconData } : {})}
+        {...(kind === "icons" ? { resolveEmojiData: iconData } : {})}
         onEmojiSelect={({ emoji }) => onPick(emoji)}
       >
         <EmojiPicker.Search
@@ -49,12 +49,12 @@ const PickerGrid = ({ kind, colour, chosen, onPick }: PickerGridProps) => {
             onValueChange={setQuery}
             frimousse-search=""
           />
-          {kind === 'emoji' ? <SkinToneButton /> : null}
+          {kind === "emoji" ? <SkinToneButton /> : null}
         </div>
         <EmojiPicker.Viewport
           className="v-ip-emoji-grid -mx-1 px-1 min-h-24 flex-none h-[min(260px,calc(var(--available-height,600px)-160px))] max-h-none overflow-y-auto overscroll-contain [scrollbar-width:thin] [outline:0] rounded-[12px] focus-visible:[box-shadow:inset_0_0_0_2px_var(--color-ring)] [&_[frimousse-row]]:gap-0.5 [&_[frimousse-row]]:pb-0.5"
           tabIndex={0}
-          aria-label={kind === 'icons' ? 'Icons' : 'Emoji'}
+          aria-label={kind === "icons" ? "Icons" : "Emoji"}
         >
           <EmojiPicker.Loading className="grid min-h-[120px] place-items-center [margin:12px_0] text-center text-[length:var(--text-sm)] text-muted">
             <Spinner label={`Loading ${noun}`} size="sm" />
@@ -68,6 +68,6 @@ const PickerGrid = ({ kind, colour, chosen, onPick }: PickerGridProps) => {
     </PickerLook>
   );
 };
-PickerGrid.displayName = 'PickerGrid';
+PickerGrid.displayName = "PickerGrid";
 
 export { PickerGrid };

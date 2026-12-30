@@ -1,15 +1,15 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { SettingChoice } from './SettingChoice';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { SettingChoice } from "./SettingChoice";
 
 const OPTIONS = [
-  { id: 'one', label: 'One at a time' },
-  { id: 'two', label: 'Two at a time' },
+  { id: "one", label: "One at a time" },
+  { id: "two", label: "Two at a time" },
 ];
 
-describe('SettingChoice', () => {
-  it('shows what is chosen, and says what is chosen next', async () => {
+describe("SettingChoice", () => {
+  it("shows what is chosen, and says what is chosen next", async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
 
@@ -22,22 +22,22 @@ describe('SettingChoice', () => {
       />,
     );
 
-    const trigger = screen.getByRole('combobox', { name: 'Files at once' });
+    const trigger = screen.getByRole("combobox", { name: "Files at once" });
 
-    expect(trigger).toHaveTextContent('One at a time');
+    expect(trigger).toHaveTextContent("One at a time");
 
     await user.click(trigger);
-    await user.click(await screen.findByRole('option', { name: 'Two at a time' }));
+    await user.click(await screen.findByRole("option", { name: "Two at a time" }));
 
-    expect(onSelect).toHaveBeenCalledWith('two');
+    expect(onSelect).toHaveBeenCalledWith("two");
   });
 
-  it('fills the width it is given where asked, and keeps to a short answer’s width otherwise', () => {
+  it("fills the width it is given where asked, and keeps to a short answer’s width otherwise", () => {
     const { container, rerender } = render(
       <SettingChoice label="Files at once" options={OPTIONS} selectedId="2" onSelect={vi.fn()} />,
     );
 
-    expect(container.firstElementChild).toHaveClass('w-56');
+    expect(container.firstElementChild).toHaveClass("w-56");
 
     rerender(
       <SettingChoice
@@ -49,10 +49,10 @@ describe('SettingChoice', () => {
       />,
     );
 
-    expect(container.firstElementChild).toHaveClass('w-full');
+    expect(container.firstElementChild).toHaveClass("w-full");
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(SettingChoice.displayName).toBe('SettingChoice');
+  it("sets a display name so devtools can identify it", () => {
+    expect(SettingChoice.displayName).toBe("SettingChoice");
   });
 });

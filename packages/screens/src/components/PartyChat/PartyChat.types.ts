@@ -1,4 +1,4 @@
-import type { PartyChatLine } from '@ValenceContracts/schemas/WatchParty';
+import type { PartyChatLine } from "@ValenceContracts/schemas/WatchParty";
 
 type PartyChatProps = {
   lines: readonly PartyChatLine[];

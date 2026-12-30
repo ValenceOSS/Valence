@@ -1,5 +1,5 @@
-import { HardwareTestReportSchema } from '@ValenceContracts/schemas/HardwareTestReport';
-import type { HardwareTestReport } from '@ValenceContracts/schemas/HardwareTestReport';
+import { HardwareTestReportSchema } from "@ValenceContracts/schemas/HardwareTestReport";
+import type { HardwareTestReport } from "@ValenceContracts/schemas/HardwareTestReport";
 
 /**
  * Tries a hardware acceleration setting on a short real transcode, so an administrator can see it is
@@ -9,9 +9,9 @@ import type { HardwareTestReport } from '@ValenceContracts/schemas/HardwareTestR
  * @returns What the hardware did, or null where the test could not be run.
  */
 const testHardware = async (accel: string): Promise<HardwareTestReport | null> => {
-  const response = await fetch('/api/admin/hardware/test', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/hardware/test", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ accel }),
   }).catch(() => null);
 

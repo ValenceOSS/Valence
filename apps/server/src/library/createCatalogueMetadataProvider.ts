@@ -1,22 +1,22 @@
-import { placeInEpisodeOrder } from './placeInEpisodeOrder';
-import { namesOfJobs } from './namesOfJobs';
-import { wait } from '@ValenceCore/functions/wait';
-import { readContentAdvice } from '@ValenceServer/library/readContentAdvice';
-import { CATALOGUE_IMAGES } from '@ValenceServer/images/CATALOGUE_IMAGES';
-import { z } from 'zod';
-import { createAnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
-import { nameOfSource } from '@ValenceServer/sources/nameOfSource';
-import { reportStatus } from '@ValenceServer/sources/reportStatus';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
-import { CAST_STORED } from '@ValenceContracts/schemas/Person';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { episodeNumbersOf } from '@ValenceCore/functions/episodeNumbersOf';
-import { parseName } from './naming/parseName';
-import { nameOfFile } from './nameOfFile';
-import { artworkOptionsOf } from '@ValenceServer/library/artworkOptionsOf';
-import { pickLogo } from './pickLogo';
-import { createCatalogueGate } from './createCatalogueGate';
+import { placeInEpisodeOrder } from "./placeInEpisodeOrder";
+import { namesOfJobs } from "./namesOfJobs";
+import { wait } from "@ValenceCore/functions/wait";
+import { readContentAdvice } from "@ValenceServer/library/readContentAdvice";
+import { CATALOGUE_IMAGES } from "@ValenceServer/images/CATALOGUE_IMAGES";
+import { z } from "zod";
+import { createAnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
+import { nameOfSource } from "@ValenceServer/sources/nameOfSource";
+import { reportStatus } from "@ValenceServer/sources/reportStatus";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
+import { CAST_STORED } from "@ValenceContracts/schemas/Person";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import { episodeNumbersOf } from "@ValenceCore/functions/episodeNumbersOf";
+import { parseName } from "./naming/parseName";
+import { nameOfFile } from "./nameOfFile";
+import { artworkOptionsOf } from "@ValenceServer/library/artworkOptionsOf";
+import { pickLogo } from "./pickLogo";
+import { createCatalogueGate } from "./createCatalogueGate";
 import type {
   CastMember,
   CatalogueList,
@@ -26,15 +26,15 @@ import type {
   Metadata,
   MetadataProvider,
   SeriesReach,
-} from './MetadataProvider';
-import { releaseFactsOf } from '@ValenceServer/library/releaseFactsOf';
-import { discoverParameters } from '@ValenceServer/library/discoverParameters';
-import { readCertifications } from '@ValenceServer/library/readCertifications';
-import { readRequestCatalogue } from '@ValenceServer/library/readRequestCatalogue';
-import { t } from '@ValenceI18n/t';
-import { likenessIn } from '@ValenceServer/likeness/likenessIn';
+} from "./MetadataProvider";
+import { releaseFactsOf } from "@ValenceServer/library/releaseFactsOf";
+import { discoverParameters } from "@ValenceServer/library/discoverParameters";
+import { readCertifications } from "@ValenceServer/library/readCertifications";
+import { readRequestCatalogue } from "@ValenceServer/library/readRequestCatalogue";
+import { t } from "@ValenceI18n/t";
+import { likenessIn } from "@ValenceServer/likeness/likenessIn";
 
-const DEFAULT_BASE_URL = 'https://api.themoviedb.org/3';
+const DEFAULT_BASE_URL = "https://api.themoviedb.org/3";
 
 /**
  * Decides which kind of credential an operator pasted, since the catalogue takes both an older key
@@ -44,7 +44,7 @@ const DEFAULT_BASE_URL = 'https://api.themoviedb.org/3';
  * @param key - What the operator configured.
  * @returns Whether it is the newer kind.
  */
-const isAccessToken = (key: string): boolean => key.split('.').length === 3 && key.startsWith('ey');
+const isAccessToken = (key: string): boolean => key.split(".").length === 3 && key.startsWith("ey");
 
 const DEFAULT_IMAGE_BASE_URL = CATALOGUE_IMAGES;
 
@@ -121,10 +121,10 @@ const FEWEST_EPISODES_OF_THEIR_WORK = 3;
 
 const MOST_OF_A_PERSONS_TIMELINE = 300;
 
-const GENDERS: Readonly<Record<number, 'female' | 'male' | 'nonBinary'>> = {
-  1: 'female',
-  2: 'male',
-  3: 'nonBinary',
+const GENDERS: Readonly<Record<number, "female" | "male" | "nonBinary">> = {
+  1: "female",
+  2: "male",
+  3: "nonBinary",
 };
 
 const IN_LATIN_LETTERS = /^[\p{Script=Latin}\s.'-]+$/u;
@@ -169,10 +169,10 @@ const CompanyResponseSchema = z.object({
 
 const CATALOGUE_ANSWER_LIVES_FOR_MS = 6 * 60 * 60 * 1000;
 
-const LIST_PATHS: Readonly<Record<CatalogueList, Record<'tv' | 'movie', string>>> = {
-  trending: { movie: '/trending/movie/week', tv: '/trending/tv/week' },
-  popular: { movie: '/movie/popular', tv: '/tv/popular' },
-  upcoming: { movie: '/movie/upcoming', tv: '/tv/on_the_air' },
+const LIST_PATHS: Readonly<Record<CatalogueList, Record<"tv" | "movie", string>>> = {
+  trending: { movie: "/trending/movie/week", tv: "/trending/tv/week" },
+  popular: { movie: "/movie/popular", tv: "/tv/popular" },
+  upcoming: { movie: "/movie/upcoming", tv: "/tv/on_the_air" },
 };
 
 const GenreListSchema = z.object({
@@ -181,7 +181,7 @@ const GenreListSchema = z.object({
 
 const STUDIO_IDS = [2, 420, 174, 33, 4, 5, 127928, 3, 1, 521, 10342, 41077] as const;
 
-const STUDIO_LOGO = 'w300';
+const STUDIO_LOGO = "w300";
 
 const CAST_DESCRIBED = 12;
 
@@ -244,7 +244,7 @@ const EpisodeGroupListSchema = z.object({
     .array(
       z.object({
         id: z.string(),
-        name: z.string().catch(''),
+        name: z.string().catch(""),
         type: z.number().int().catch(0),
       }),
     )
@@ -255,7 +255,7 @@ const EpisodeGroupSchema = z.object({
   groups: z
     .array(
       z.object({
-        name: z.string().catch(''),
+        name: z.string().catch(""),
         order: z.number().int().catch(0),
         episodes: z
           .array(
@@ -283,7 +283,7 @@ const MOST_EPISODE_GROUPS = 10;
  * @param job - The job, as the catalogue names it.
  * @returns Whether it is.
  */
-const DIRECTING = (job: string): boolean => job === 'Director';
+const DIRECTING = (job: string): boolean => job === "Director";
 
 /**
  * Whether a catalogue's crew job is writing, for the screen or the book it came from.
@@ -292,14 +292,14 @@ const DIRECTING = (job: string): boolean => job === 'Director';
  * @returns Whether it is.
  */
 const WRITING = (job: string): boolean =>
-  job === 'Writer' ||
-  job === 'Screenplay' ||
-  job === 'Story' ||
-  job === 'Teleplay' ||
-  job === 'Novel' ||
-  job === 'Author';
+  job === "Writer" ||
+  job === "Screenplay" ||
+  job === "Story" ||
+  job === "Teleplay" ||
+  job === "Novel" ||
+  job === "Author";
 
-const APPENDED = 'credits,release_dates,content_ratings,external_ids,keywords,recommendations';
+const APPENDED = "credits,release_dates,content_ratings,external_ids,keywords,recommendations";
 
 const APPENDED_WITH_VIDEOS = `${APPENDED},videos`;
 
@@ -477,9 +477,9 @@ const readYear = (date: string | undefined): number | null => {
  */
 const normalizeTitle = (value: string): string =>
   value
-    .normalize('NFKC')
+    .normalize("NFKC")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
 const TITLE_EXACT = 8;
@@ -504,13 +504,13 @@ const SEASON_CHECKS = 5;
  * @returns The score.
  */
 const scoreTitle = (wanted: string, title: string | undefined): number => {
-  const found = normalizeTitle(title ?? '');
+  const found = normalizeTitle(title ?? "");
 
   if (found === wanted) {
     return TITLE_EXACT;
   }
 
-  return found.length > wanted.length && found.startsWith(wanted) && found[wanted.length] === ' '
+  return found.length > wanted.length && found.startsWith(wanted) && found[wanted.length] === " "
     ? TITLE_WHOLE_WORDS_BEFORE
     : 0;
 };
@@ -546,7 +546,7 @@ const titlesAgree = (wanted: string, titles: (string | undefined)[]): boolean =>
   const normalised = normalizeTitle(wanted);
 
   return (
-    normalised === '' ||
+    normalised === "" ||
     titles.some(
       (title) =>
         title !== undefined &&
@@ -580,7 +580,7 @@ const bestMatches = (
   const scored = candidates.map((entry) => ({
     entry,
     score:
-      (normalised === ''
+      (normalised === ""
         ? 0
         : Math.max(
             scoreTitle(normalised, entry.title ?? entry.name),
@@ -612,7 +612,7 @@ const titledMatches = (
 ): SearchResult[] => {
   const normalised = normalizeTitle(wanted);
 
-  if (normalised === '') {
+  if (normalised === "") {
     return [];
   }
 
@@ -655,7 +655,7 @@ const reachesEpisode = (
  * @param name - The name to search for.
  * @returns The search.
  */
-const searchNameOf = (name: string): string => name.replace(/[^\p{L}\p{N}\p{M}·]+/gu, ' ').trim();
+const searchNameOf = (name: string): string => name.replace(/[^\p{L}\p{N}\p{M}·]+/gu, " ").trim();
 
 /**
  * Settles a tie by how long the film runs.
@@ -697,7 +697,7 @@ const closestToRuntime = (
  * @returns The full address, or null where the catalogue gave no image.
  */
 const imageUrl = (base: string, path: string | null | undefined, size: string): string | null =>
-  path === null || path === undefined || path === '' ? null : `${base}/${size}${path}`;
+  path === null || path === undefined || path === "" ? null : `${base}/${size}${path}`;
 
 /**
  * A title the catalogue listed, as offered to choose from: its catalogue id, title, year, synopsis
@@ -711,7 +711,7 @@ const imageUrl = (base: string, path: string | null | undefined, size: string): 
  */
 const matchOf = (
   entry: SearchResult,
-  kind: 'tv' | 'movie',
+  kind: "tv" | "movie",
   fallback: string,
   base: string,
 ): CatalogueMatch => ({
@@ -719,8 +719,8 @@ const matchOf = (
   kind,
   title: entry.title ?? entry.name ?? fallback,
   year: readYear(entry.release_date ?? entry.first_air_date),
-  overview: entry.overview === undefined || entry.overview === '' ? null : entry.overview,
-  posterUrl: imageUrl(base, entry.poster_path, 'w342'),
+  overview: entry.overview === undefined || entry.overview === "" ? null : entry.overview,
+  posterUrl: imageUrl(base, entry.poster_path, "w342"),
 });
 
 /**
@@ -743,10 +743,10 @@ const matchOf = (
  * @returns The YouTube identifier of the trailer, or null.
  */
 const youTubeTrailerIn = (
-  detail: Pick<z.infer<typeof DetailResponseSchema>, 'videos'>,
+  detail: Pick<z.infer<typeof DetailResponseSchema>, "videos">,
 ): string | null => {
   const filmed = (detail.videos?.results ?? []).filter(
-    (video) => video.site === 'YouTube' && video.type === 'Trailer',
+    (video) => video.site === "YouTube" && video.type === "Trailer",
   );
 
   return (filmed.find((video) => video.official === true) ?? filmed[0])?.key ?? null;
@@ -786,8 +786,8 @@ const createCatalogueMetadataProvider = ({
   const readKey = async (): Promise<string | null> => {
     const key = await readApiKey();
 
-    if (key === null || key === '') {
-      troubleWatch.report({ source: nameOfSource(baseUrl), reason: 'keyMissing' });
+    if (key === null || key === "") {
+      troubleWatch.report({ source: nameOfSource(baseUrl), reason: "keyMissing" });
     }
 
     return key;
@@ -811,7 +811,7 @@ const createCatalogueMetadataProvider = ({
           ),
         );
       } catch (error) {
-        troubleWatch.report({ source, reason: 'unreachable' });
+        troubleWatch.report({ source, reason: "unreachable" });
 
         throw error;
       }
@@ -826,7 +826,7 @@ const createCatalogueMetadataProvider = ({
 
       if (!isWorthRetrying(response.status) || attempt === RETRIES) {
         onProblem?.(
-          t('server.library.catalogueMetadataProvider.theCatalogueAnsweredStatusForPath', {
+          t("server.library.catalogueMetadataProvider.theCatalogueAnsweredStatusForPath", {
             status: response.status.toString(),
             path,
           }),
@@ -895,9 +895,9 @@ const createCatalogueMetadataProvider = ({
     externalId: string,
     isSeries: boolean,
     key: string,
-    language = 'en',
+    language = "en",
   ): Promise<string | null> => {
-    const path = `/${isSeries ? 'tv' : 'movie'}/${externalId}/images`;
+    const path = `/${isSeries ? "tv" : "movie"}/${externalId}/images`;
 
     /**
      * Asks the catalogue for logos twice: first in the language the library prefers, then without a
@@ -915,7 +915,7 @@ const createCatalogueMetadataProvider = ({
 
     const spoken = language.slice(0, 2);
     const found = await readLogos({
-      include_image_language: spoken === 'en' ? 'en,null' : `${spoken},en,null`,
+      include_image_language: spoken === "en" ? "en,null" : `${spoken},en,null`,
     });
     const logos = found.length > 0 ? found : await readLogos({});
 
@@ -945,7 +945,7 @@ const createCatalogueMetadataProvider = ({
   }: CatalogueSearching): Promise<CataloguePaged> => {
     const key = await readKey();
 
-    if (key === null || key === '') {
+    if (key === null || key === "") {
       return { matches: [], hasMore: false };
     }
 
@@ -968,7 +968,7 @@ const createCatalogueMetadataProvider = ({
   };
 
   return {
-    name: 'catalogue',
+    name: "catalogue",
 
     forgetAnswers: () => {
       said.clear();
@@ -1016,14 +1016,14 @@ const createCatalogueMetadataProvider = ({
         request(
           path,
           key,
-          facts.language === undefined || path.startsWith('/search') || path.startsWith('/find')
+          facts.language === undefined || path.startsWith("/search") || path.startsWith("/find")
             ? query
             : { ...query, language: facts.language },
         );
 
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
@@ -1034,7 +1034,7 @@ const createCatalogueMetadataProvider = ({
       const airDate = facts.episode?.airDate ?? null;
       const seriesTitle = facts.episode?.seriesTitle ?? null;
       const isEpisode = episodeNumber !== null || seriesTitle !== null || airDate !== null;
-      const kind = isEpisode ? 'tv' : 'movie';
+      const kind = isEpisode ? "tv" : "movie";
       const given = isEpisode ? seriesTitle : (facts.title ?? null);
       const isAlreadyRead = isEpisode
         ? facts.episode?.seriesYear !== undefined
@@ -1044,7 +1044,7 @@ const createCatalogueMetadataProvider = ({
           ? { name: given, year: null }
           : parseName(
               isEpisode
-                ? (seriesTitle ?? facts.title ?? '')
+                ? (seriesTitle ?? facts.title ?? "")
                 : (facts.title ?? nameOfFile(facts.path)),
             );
       const searchTitle = wanted.name;
@@ -1128,11 +1128,11 @@ const createCatalogueMetadataProvider = ({
           detail.credits?.cast.slice(0, CAST_STORED).map((member) => ({
             personId: member.id ?? null,
             name: member.name,
-            role: member.character ?? '',
-            imageUrl: imageUrl(imageBaseUrl, member.profile_path, 'w185'),
+            role: member.character ?? "",
+            imageUrl: imageUrl(imageBaseUrl, member.profile_path, "w185"),
           })) ?? [];
 
-        const poster = imageUrl(imageBaseUrl, detail.poster_path, 'w500');
+        const poster = imageUrl(imageBaseUrl, detail.poster_path, "w500");
 
         const borrowed = facts.borrowed ?? [];
         const source =
@@ -1175,7 +1175,7 @@ const createCatalogueMetadataProvider = ({
             : null,
           pickTheLogo(detail.id.toString(), isEpisode, key, facts.language).catch(() => null),
         ]);
-        const logo = lettering === null ? null : imageUrl(imageBaseUrl, lettering, 'original');
+        const logo = lettering === null ? null : imageUrl(imageBaseUrl, lettering, "original");
 
         const dated =
           isEpisode && episodeNumber === null && airDate !== null
@@ -1191,16 +1191,16 @@ const createCatalogueMetadataProvider = ({
               : [dated.episode];
         const episode = covered[0] ?? null;
         const joined = (said: (string | undefined)[]): string | null => {
-          const kept = said.filter((one): one is string => one !== undefined && one !== '');
+          const kept = said.filter((one): one is string => one !== undefined && one !== "");
 
-          return kept.length === 0 ? null : kept.join(' / ');
+          return kept.length === 0 ? null : kept.join(" / ");
         };
 
         const knownEpisodeTitle = facts.episode?.episodeTitle ?? null;
         const catalogueEpisodeName = joined(covered.map((one) => one.name));
 
-        const still = episode === null ? null : imageUrl(imageBaseUrl, episode.still_path, 'w780');
-        const backdrop = still ?? imageUrl(imageBaseUrl, detail.backdrop_path, 'w1280');
+        const still = episode === null ? null : imageUrl(imageBaseUrl, episode.still_path, "w780");
+        const backdrop = still ?? imageUrl(imageBaseUrl, detail.backdrop_path, "w1280");
 
         const certificates = readCertifications(detail);
         const advice = readContentAdvice(detail);
@@ -1230,8 +1230,8 @@ const createCatalogueMetadataProvider = ({
           .map((member) => ({
             personId: member.id ?? null,
             name: member.name,
-            role: member.character ?? '',
-            imageUrl: imageUrl(imageBaseUrl, member.profile_path, 'w185'),
+            role: member.character ?? "",
+            imageUrl: imageUrl(imageBaseUrl, member.profile_path, "w185"),
           }));
 
         return {
@@ -1239,13 +1239,13 @@ const createCatalogueMetadataProvider = ({
           ...(isEpisode ? { seriesTitle: seriesName } : {}),
           year: readYear(detail.release_date ?? detail.first_air_date),
           externalId: detail.id.toString(),
-          ...(originalTitle === undefined || originalTitle === '' ? {} : { originalTitle }),
+          ...(originalTitle === undefined || originalTitle === "" ? {} : { originalTitle }),
           ...(studios.length === 0 ? {} : { studios }),
           ...(networks.length === 0 ? {} : { networks }),
           ...(tvdbId === null ? {} : { tvdbId: tvdbId.toString() }),
           ...(episode?.id === undefined ? {} : { catalogueEpisodeId: episode.id.toString() }),
-          ...(overview === undefined || overview === '' ? {} : { overview }),
-          ...(detail.tagline === undefined || detail.tagline === ''
+          ...(overview === undefined || overview === "" ? {} : { overview }),
+          ...(detail.tagline === undefined || detail.tagline === ""
             ? {}
             : { tagline: detail.tagline }),
           ...(detail.genres.length === 0
@@ -1274,7 +1274,7 @@ const createCatalogueMetadataProvider = ({
           ...(writers.length === 0 ? {} : { writers }),
           ...(creators.length === 0 ? {} : { creators }),
           ...(countries.length === 0 ? {} : { countries }),
-          ...(detail.original_language === undefined || detail.original_language === ''
+          ...(detail.original_language === undefined || detail.original_language === ""
             ? {}
             : { originalLanguage: detail.original_language }),
           ...(detail.vote_average === undefined ? {} : { rating: detail.vote_average }),
@@ -1302,7 +1302,7 @@ const createCatalogueMetadataProvider = ({
        */
       const describeById = async (
         id: string,
-        asKind: 'tv' | 'movie',
+        asKind: "tv" | "movie",
         mustAgree = false,
       ): Promise<Metadata | null> => {
         const detail = DetailResponseSchema.safeParse(
@@ -1334,7 +1334,7 @@ const createCatalogueMetadataProvider = ({
        */
       const findById = async (
         id: string,
-        source: 'imdb_id' | 'tvdb_id',
+        source: "imdb_id" | "tvdb_id",
       ): Promise<string | null> => {
         const found = FindResponseSchema.safeParse(
           await inLanguage(`/find/${id}`, key, { external_source: source }),
@@ -1350,7 +1350,7 @@ const createCatalogueMetadataProvider = ({
 
       const known = facts.knownExternalId ?? null;
 
-      if (known !== null && known !== '') {
+      if (known !== null && known !== "") {
         const described = await describeById(known, facts.knownExternalKind ?? kind);
 
         if (described !== null) {
@@ -1361,15 +1361,15 @@ const createCatalogueMetadataProvider = ({
       const named = facts.ids ?? { tmdb: null, imdb: null, tvdb: null };
       const fromNames =
         named.tmdb ??
-        (named.imdb === null ? null : await findById(named.imdb, 'imdb_id')) ??
-        (named.tvdb === null ? null : await findById(named.tvdb, 'tvdb_id'));
+        (named.imdb === null ? null : await findById(named.imdb, "imdb_id")) ??
+        (named.tvdb === null ? null : await findById(named.tvdb, "tvdb_id"));
       const remembered = facts.rememberedExternalId ?? null;
 
       for (const [id, mustAgree] of [
         [fromNames, false],
         [remembered, true],
       ] as const) {
-        if (id !== null && id !== '') {
+        if (id !== null && id !== "") {
           const described = await describeById(id, kind, mustAgree);
 
           if (described !== null) {
@@ -1385,7 +1385,7 @@ const createCatalogueMetadataProvider = ({
        * @returns What the catalogue offered, or nothing where it would not answer.
        */
       const search = async (withYear: boolean): Promise<SearchResult[] | null> => {
-        const searched = await inLanguage(isEpisode ? '/search/tv' : '/search/movie', key, {
+        const searched = await inLanguage(isEpisode ? "/search/tv" : "/search/movie", key, {
           query: searchNameOf(searchTitle),
           ...(withYear && searchYear !== null
             ? isEpisode
@@ -1492,7 +1492,7 @@ const createCatalogueMetadataProvider = ({
       }
 
       const detailed = await inLanguage(
-        `${isEpisode ? '/tv' : '/movie'}/${first.id.toString()}`,
+        `${isEpisode ? "/tv" : "/movie"}/${first.id.toString()}`,
         key,
         { append_to_response: appended },
       );
@@ -1513,13 +1513,13 @@ const createCatalogueMetadataProvider = ({
     readPerson: async (personId) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
       const found = PersonResponseSchema.safeParse(
         await request(`/person/${personId.toString()}`, key, {
-          append_to_response: 'external_ids,images',
+          append_to_response: "external_ids,images",
         }),
       );
 
@@ -1532,20 +1532,20 @@ const createCatalogueMetadataProvider = ({
       return {
         id: said.id,
         name: said.name,
-        portraitUrl: imageUrl(imageBaseUrl, said.profile_path, 'w300'),
+        portraitUrl: imageUrl(imageBaseUrl, said.profile_path, "w300"),
         portraits: [
           ...new Set(
             [
               said.profile_path,
               ...(said.images?.profiles ?? []).map((one) => one.file_path),
             ].flatMap((path) => {
-              const url = imageUrl(imageBaseUrl, path, 'w500');
+              const url = imageUrl(imageBaseUrl, path, "w500");
 
               return url === null ? [] : [url];
             }),
           ),
         ].slice(0, MOST_PORTRAITS),
-        biography: said.biography === undefined || said.biography === '' ? null : said.biography,
+        biography: said.biography === undefined || said.biography === "" ? null : said.biography,
         bornOn: said.birthday ?? null,
         bornIn: said.place_of_birth ?? null,
         diedOn: said.deathday ?? null,
@@ -1564,7 +1564,7 @@ const createCatalogueMetadataProvider = ({
       const key = await readKey();
       const nothing = { titles: [], timeline: [] };
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return nothing;
       }
 
@@ -1578,22 +1578,22 @@ const createCatalogueMetadataProvider = ({
 
       const theirs = [...found.data.cast, ...found.data.crew].filter(
         (entry) =>
-          (entry.media_type === 'movie' || entry.media_type === 'tv') &&
+          (entry.media_type === "movie" || entry.media_type === "tv") &&
           !entry.genre_ids.some((genre) => NOT_THEIR_WORK_GENRES.has(genre)),
       );
       const firstOfEach = [
         ...new Map(
           [...theirs]
             .reverse()
-            .map((entry) => [`${entry.media_type ?? ''}:${entry.id.toString()}`, entry]),
+            .map((entry) => [`${entry.media_type ?? ""}:${entry.id.toString()}`, entry]),
         ).values(),
       ];
       const kindOf = (entry: { media_type?: string | undefined }) =>
-        entry.media_type === 'tv' ? ('tv' as const) : ('movie' as const);
+        entry.media_type === "tv" ? ("tv" as const) : ("movie" as const);
       const dateOf = (entry: {
         release_date?: string | undefined;
         first_air_date?: string | undefined;
-      }) => entry.release_date ?? entry.first_air_date ?? '';
+      }) => entry.release_date ?? entry.first_air_date ?? "";
 
       return {
         titles: firstOfEach
@@ -1606,14 +1606,14 @@ const createCatalogueMetadataProvider = ({
           )
           .sort((one, other) => (other.popularity ?? 0) - (one.popularity ?? 0))
           .slice(0, MOST_OF_A_PERSONS_WORK)
-          .map((entry) => matchOf(entry, kindOf(entry), '', imageBaseUrl)),
+          .map((entry) => matchOf(entry, kindOf(entry), "", imageBaseUrl)),
         timeline: firstOfEach
           .sort((one, other) => dateOf(other).localeCompare(dateOf(one)))
           .slice(0, MOST_OF_A_PERSONS_TIMELINE)
           .map((entry) => ({
-            ...matchOf(entry, kindOf(entry), '', imageBaseUrl),
+            ...matchOf(entry, kindOf(entry), "", imageBaseUrl),
             role:
-              entry.character === undefined || entry.character === null || entry.character === ''
+              entry.character === undefined || entry.character === null || entry.character === ""
                 ? (entry.job ?? null)
                 : entry.character,
             episodeCount: entry.episode_count ?? null,
@@ -1624,7 +1624,7 @@ const createCatalogueMetadataProvider = ({
     readSimilarTitles: async (externalId, kind) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return [];
       }
 
@@ -1635,31 +1635,31 @@ const createCatalogueMetadataProvider = ({
       return found.success
         ? found.data.results
             .filter((entry) => entry.poster_path !== null && entry.poster_path !== undefined)
-            .map((entry) => matchOf(entry, kind, '', imageBaseUrl))
+            .map((entry) => matchOf(entry, kind, "", imageBaseUrl))
         : [];
     },
 
     readLogoUrl: async ({ externalId, isSeries }) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
       const chosen = await pickTheLogo(externalId, isSeries, key);
 
-      return chosen === null ? null : imageUrl(imageBaseUrl, chosen, 'original');
+      return chosen === null ? null : imageUrl(imageBaseUrl, chosen, "original");
     },
 
     readLikeness: async (externalId, kind) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
       const appended = (await readWantsTrailers()) ? APPENDED_WITH_VIDEOS : APPENDED;
-      const answer = await request(`/${kind === 'series' ? 'tv' : 'movie'}/${externalId}`, key, {
+      const answer = await request(`/${kind === "series" ? "tv" : "movie"}/${externalId}`, key, {
         append_to_response: appended,
       });
 
@@ -1669,7 +1669,7 @@ const createCatalogueMetadataProvider = ({
     readOwnArtwork: async ({ externalId, isSeries }) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
@@ -1678,7 +1678,7 @@ const createCatalogueMetadataProvider = ({
         poster_path: true,
         backdrop_path: true,
       }).safeParse(
-        await request(`/${isSeries ? 'tv' : 'movie'}/${externalId}`, key, {
+        await request(`/${isSeries ? "tv" : "movie"}/${externalId}`, key, {
           append_to_response: appended,
         }),
       );
@@ -1696,21 +1696,21 @@ const createCatalogueMetadataProvider = ({
       };
 
       return {
-        poster: picture(detail.data.poster_path, 'w500', 'w342'),
-        backdrop: picture(detail.data.backdrop_path, 'w1280', 'w780'),
-        logo: picture(logo, 'original', 'w500'),
+        poster: picture(detail.data.poster_path, "w500", "w342"),
+        backdrop: picture(detail.data.backdrop_path, "w1280", "w780"),
+        logo: picture(logo, "original", "w500"),
       };
     },
 
     readArtworkOptions: async ({ externalId, isSeries }) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
       const images = ImagesResponseSchema.safeParse(
-        await request(`/${isSeries ? 'tv' : 'movie'}/${externalId}/images`, key, {}),
+        await request(`/${isSeries ? "tv" : "movie"}/${externalId}/images`, key, {}),
       );
 
       if (!images.success) {
@@ -1718,16 +1718,16 @@ const createCatalogueMetadataProvider = ({
       }
 
       return {
-        poster: artworkOptionsOf(images.data.posters, 'poster', imageBaseUrl),
-        backdrop: artworkOptionsOf(images.data.backdrops, 'backdrop', imageBaseUrl),
-        logo: artworkOptionsOf(images.data.logos, 'logo', imageBaseUrl),
+        poster: artworkOptionsOf(images.data.posters, "poster", imageBaseUrl),
+        backdrop: artworkOptionsOf(images.data.backdrops, "backdrop", imageBaseUrl),
+        logo: artworkOptionsOf(images.data.logos, "logo", imageBaseUrl),
       };
     },
 
     readPartArtwork: async ({ externalId, season, episode }) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
@@ -1746,8 +1746,8 @@ const createCatalogueMetadataProvider = ({
       }
 
       return episode === null
-        ? artworkOptionsOf(images.data.posters, 'poster', imageBaseUrl)
-        : artworkOptionsOf(images.data.stills, 'backdrop', imageBaseUrl);
+        ? artworkOptionsOf(images.data.posters, "poster", imageBaseUrl)
+        : artworkOptionsOf(images.data.stills, "backdrop", imageBaseUrl);
     },
 
     search: async (query, kind) => (await searchPages({ query, kind, page: 1 })).matches,
@@ -1757,15 +1757,15 @@ const createCatalogueMetadataProvider = ({
     findByImdbId: async (imdbId, kind) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
       const found = FindResponseSchema.safeParse(
-        await request(`/find/${imdbId}`, key, { external_source: 'imdb_id' }),
+        await request(`/find/${imdbId}`, key, { external_source: "imdb_id" }),
       );
       const results = found.success
-        ? kind === 'tv'
+        ? kind === "tv"
           ? found.data.tv_results
           : found.data.movie_results
         : [];
@@ -1776,25 +1776,25 @@ const createCatalogueMetadataProvider = ({
     searchPeople: async (name) => {
       const key = await readKey();
 
-      if (key === null || key === '' || name.trim() === '') {
+      if (key === null || key === "" || name.trim() === "") {
         return [];
       }
 
       const found = PeopleResponseSchema.safeParse(
-        await request('/search/person', key, { query: name.trim(), include_adult: 'false' }),
+        await request("/search/person", key, { query: name.trim(), include_adult: "false" }),
       );
 
       return found.success
         ? found.data.results.slice(0, MOST_PEOPLE_FOUND).map((person) => ({
             personId: person.id,
             name: person.name,
-            imageUrl: imageUrl(imageBaseUrl, person.profile_path, 'w185'),
+            imageUrl: imageUrl(imageBaseUrl, person.profile_path, "w185"),
             knownFor:
               person.known_for
                 .map((work) => work.title ?? work.name)
                 .filter((work) => work !== undefined)
                 .slice(0, 2)
-                .join(', ') || null,
+                .join(", ") || null,
           }))
         : [];
     },
@@ -1802,15 +1802,15 @@ const createCatalogueMetadataProvider = ({
     findByTvdbId: async (tvdbId, kind) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
       const found = FindResponseSchema.safeParse(
-        await request(`/find/${tvdbId}`, key, { external_source: 'tvdb_id' }),
+        await request(`/find/${tvdbId}`, key, { external_source: "tvdb_id" }),
       );
       const results = found.success
-        ? kind === 'tv'
+        ? kind === "tv"
           ? found.data.tv_results
           : found.data.movie_results
         : [];
@@ -1821,7 +1821,7 @@ const createCatalogueMetadataProvider = ({
     browse: async ({ list, kind, page, studio, filters = {} }) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return { matches: [], hasMore: false };
       }
 
@@ -1851,7 +1851,7 @@ const createCatalogueMetadataProvider = ({
       }
 
       return {
-        matches: results.data.results.map((entry) => matchOf(entry, kind, '', imageBaseUrl)),
+        matches: results.data.results.map((entry) => matchOf(entry, kind, "", imageBaseUrl)),
         hasMore: page < results.data.total_pages,
       };
     },
@@ -1859,7 +1859,7 @@ const createCatalogueMetadataProvider = ({
     genres: async (kind) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return [];
       }
 
@@ -1873,7 +1873,7 @@ const createCatalogueMetadataProvider = ({
     studios: async () => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return [];
       }
 
@@ -1902,14 +1902,14 @@ const createCatalogueMetadataProvider = ({
     describeTitle: async (externalId, kind) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
       const wantsTrailers = await readWantsTrailers();
       const answer = await request(`/${kind}/${externalId}`, key, {
-        append_to_response: `credits,external_ids,${kind === 'movie' ? 'release_dates' : 'content_ratings'}${
-          wantsTrailers ? ',videos' : ''
+        append_to_response: `credits,external_ids,${kind === "movie" ? "release_dates" : "content_ratings"}${
+          wantsTrailers ? ",videos" : ""
         }`,
       });
       const detail = TitleResponseSchema.safeParse(answer);
@@ -1924,18 +1924,18 @@ const createCatalogueMetadataProvider = ({
       const released = releaseFactsOf(found, null);
 
       return {
-        title: found.title ?? found.name ?? '',
+        title: found.title ?? found.name ?? "",
         year: readYear(found.release_date ?? found.first_air_date),
-        overview: found.overview === undefined || found.overview === '' ? null : found.overview,
-        posterUrl: imageUrl(imageBaseUrl, found.poster_path, 'w342'),
-        backdropUrl: imageUrl(imageBaseUrl, found.backdrop_path, 'w1280'),
+        overview: found.overview === undefined || found.overview === "" ? null : found.overview,
+        posterUrl: imageUrl(imageBaseUrl, found.poster_path, "w342"),
+        backdropUrl: imageUrl(imageBaseUrl, found.backdrop_path, "w1280"),
         genres: found.genres.map((genre) => genre.name),
         runtimeMinutes: runtime > 0 ? runtime : null,
         cast: (found.credits?.cast ?? []).slice(0, CAST_DESCRIBED).map((member) => ({
           personId: member.id ?? null,
           name: member.name,
-          role: member.character === undefined || member.character === '' ? null : member.character,
-          photoUrl: imageUrl(imageBaseUrl, member.profile_path, 'w185'),
+          role: member.character === undefined || member.character === "" ? null : member.character,
+          photoUrl: imageUrl(imageBaseUrl, member.profile_path, "w185"),
         })),
         trailerKey:
           wantsTrailers && filmed.success ? youTubeTrailerIn({ videos: filmed.data.videos }) : null,
@@ -1943,7 +1943,7 @@ const createCatalogueMetadataProvider = ({
           found.vote_average === undefined || found.vote_average <= 0 ? null : found.vote_average,
         certifications: readCertifications(found),
         originalTitle: found.original_title ?? found.original_name ?? null,
-        tagline: found.tagline === undefined || found.tagline === '' ? null : found.tagline,
+        tagline: found.tagline === undefined || found.tagline === "" ? null : found.tagline,
         releaseDate: released.releaseDate ?? null,
         status: released.status ?? null,
         studios: found.production_companies.map((company) => company.name),
@@ -1966,16 +1966,16 @@ const createCatalogueMetadataProvider = ({
     describeForRequest: async (externalId, kind) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
       const detail = await request(`/${kind}/${externalId}`, key, {
         append_to_response:
-          kind === 'movie' ? 'release_dates,alternative_titles' : 'alternative_titles,external_ids',
+          kind === "movie" ? "release_dates,alternative_titles" : "alternative_titles,external_ids",
       });
       const listed =
-        kind === 'movie'
+        kind === "movie"
           ? { seasons: [] }
           : (DetailResponseSchema.pick({ seasons: true }).safeParse(detail).data ?? {
               seasons: [],
@@ -1986,13 +1986,13 @@ const createCatalogueMetadataProvider = ({
         ),
       );
 
-      return readRequestCatalogue(detail, seasons, (path) => imageUrl(imageBaseUrl, path, 'w342'));
+      return readRequestCatalogue(detail, seasons, (path) => imageUrl(imageBaseUrl, path, "w342"));
     },
 
     readEpisodeGroups: async (externalId) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return [];
       }
 
@@ -2036,12 +2036,12 @@ const createCatalogueMetadataProvider = ({
     seriesOfTvdbId: async (tvdbId) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
       const found = FindResponseSchema.safeParse(
-        await request(`/find/${tvdbId.toString()}`, key, { external_source: 'tvdb_id' }),
+        await request(`/find/${tvdbId.toString()}`, key, { external_source: "tvdb_id" }),
       );
 
       return found.success ? (found.data.tv_results[0]?.id ?? null) : null;
@@ -2050,7 +2050,7 @@ const createCatalogueMetadataProvider = ({
     describeNextEpisode: async (externalId) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
@@ -2060,14 +2060,14 @@ const createCatalogueMetadataProvider = ({
       return next === null ||
         next.air_date === undefined ||
         next.air_date === null ||
-        next.air_date === ''
+        next.air_date === ""
         ? null
         : {
             seasonNumber: next.season_number,
             episodeNumber: next.episode_number,
             title:
-              next.name === undefined || next.name === ''
-                ? t('server.library.catalogueMetadataProvider.episodeEpisodeNumber', {
+              next.name === undefined || next.name === ""
+                ? t("server.library.catalogueMetadataProvider.episodeEpisodeNumber", {
                     episode_number: next.episode_number.toString(),
                   })
                 : next.name,
@@ -2078,7 +2078,7 @@ const createCatalogueMetadataProvider = ({
     describeAiringSeason: async (externalId) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
@@ -2100,19 +2100,19 @@ const createCatalogueMetadataProvider = ({
         : {
             seasonNumber: marker.season_number,
             episodes: listed.data.episodes.flatMap((episode) =>
-              episode.air_date === undefined || episode.air_date === null || episode.air_date === ''
+              episode.air_date === undefined || episode.air_date === null || episode.air_date === ""
                 ? []
                 : [
                     {
                       episodeNumber: episode.episode_number,
                       title:
-                        episode.name === undefined || episode.name === ''
-                          ? t('server.library.catalogueMetadataProvider.episodeEpisodeNumber', {
+                        episode.name === undefined || episode.name === ""
+                          ? t("server.library.catalogueMetadataProvider.episodeEpisodeNumber", {
                               episode_number: episode.episode_number.toString(),
                             })
                           : episode.name,
                       airDate: episode.air_date,
-                      stillUrl: imageUrl(imageBaseUrl, episode.still_path, 'w780'),
+                      stillUrl: imageUrl(imageBaseUrl, episode.still_path, "w780"),
                     },
                   ],
             ),
@@ -2122,22 +2122,22 @@ const createCatalogueMetadataProvider = ({
     describeSeries: async (externalId, order, borrowed = []) => {
       const key = await readKey();
 
-      if (key === null || key === '') {
+      if (key === null || key === "") {
         return null;
       }
 
-      const episodesOf = (listed: z.infer<typeof SeasonResponseSchema>['episodes']) =>
+      const episodesOf = (listed: z.infer<typeof SeasonResponseSchema>["episodes"]) =>
         listed.map((episode) => ({
           episodeNumber: episode.episode_number,
           title:
-            episode.name === undefined || episode.name === ''
-              ? t('server.library.catalogueMetadataProvider.episodeEpisodeNumber', {
+            episode.name === undefined || episode.name === ""
+              ? t("server.library.catalogueMetadataProvider.episodeEpisodeNumber", {
                   episode_number: episode.episode_number.toString(),
                 })
               : episode.name,
-          stillUrl: imageUrl(imageBaseUrl, episode.still_path, 'w780'),
+          stillUrl: imageUrl(imageBaseUrl, episode.still_path, "w780"),
           overview:
-            episode.overview === undefined || episode.overview === '' ? null : episode.overview,
+            episode.overview === undefined || episode.overview === "" ? null : episode.overview,
           airDate: episode.air_date ?? null,
         }));
 
@@ -2152,7 +2152,7 @@ const createCatalogueMetadataProvider = ({
         imageUrl(
           imageBaseUrl,
           detail.data.seasons.find((season) => season.season_number === seasonNumber)?.poster_path,
-          'w342',
+          "w342",
         );
       const grouped =
         order === undefined
@@ -2171,21 +2171,21 @@ const createCatalogueMetadataProvider = ({
                 return {
                   seasonNumber: group.order,
                   episodeCount: episodes.length,
-                  name: group.name === '' ? null : group.name,
+                  name: group.name === "" ? null : group.name,
                   overview: null,
                   posterUrl: posterOf(episodes[0]?.season_number ?? group.order),
                   airDate: episodes[0]?.air_date ?? null,
                   episodes: episodes.map((episode, at) => ({
                     episodeNumber: at + 1,
                     title:
-                      episode.name === undefined || episode.name === ''
-                        ? t('server.library.catalogueMetadataProvider.episodeEpisodeNumber', {
+                      episode.name === undefined || episode.name === ""
+                        ? t("server.library.catalogueMetadataProvider.episodeEpisodeNumber", {
                             episode_number: (at + 1).toString(),
                           })
                         : episode.name,
-                    stillUrl: imageUrl(imageBaseUrl, episode.still_path, 'w780'),
+                    stillUrl: imageUrl(imageBaseUrl, episode.still_path, "w780"),
                     overview:
-                      episode.overview === undefined || episode.overview === ''
+                      episode.overview === undefined || episode.overview === ""
                         ? null
                         : episode.overview,
                     airDate: episode.air_date ?? null,
@@ -2203,10 +2203,10 @@ const createCatalogueMetadataProvider = ({
             return {
               seasonNumber: season.season_number,
               episodeCount: season.episode_count,
-              name: season.name === undefined || season.name === '' ? null : season.name,
+              name: season.name === undefined || season.name === "" ? null : season.name,
               overview:
-                season.overview === undefined || season.overview === '' ? null : season.overview,
-              posterUrl: imageUrl(imageBaseUrl, season.poster_path, 'w342'),
+                season.overview === undefined || season.overview === "" ? null : season.overview,
+              posterUrl: imageUrl(imageBaseUrl, season.poster_path, "w342"),
               airDate: season.air_date ?? null,
               episodes: listed.success ? episodesOf(listed.data.episodes) : [],
             };
@@ -2230,10 +2230,10 @@ const createCatalogueMetadataProvider = ({
                     episodeCount: listed.data.episodes.length,
                     name: null,
                     overview:
-                      listed.data.overview === undefined || listed.data.overview === ''
+                      listed.data.overview === undefined || listed.data.overview === ""
                         ? null
                         : listed.data.overview,
-                    posterUrl: imageUrl(imageBaseUrl, listed.data.poster_path, 'w342'),
+                    posterUrl: imageUrl(imageBaseUrl, listed.data.poster_path, "w342"),
                     airDate: listed.data.air_date ?? null,
                     episodes: episodesOf(listed.data.episodes),
                   },
@@ -2251,9 +2251,9 @@ const createCatalogueMetadataProvider = ({
           ...fromElsewhere,
         ].toSorted((left, right) => left.seasonNumber - right.seasonNumber),
         status:
-          detail.data.status === undefined || detail.data.status === '' ? null : detail.data.status,
+          detail.data.status === undefined || detail.data.status === "" ? null : detail.data.status,
         overview:
-          detail.data.overview === undefined || detail.data.overview === ''
+          detail.data.overview === undefined || detail.data.overview === ""
             ? null
             : detail.data.overview,
       };

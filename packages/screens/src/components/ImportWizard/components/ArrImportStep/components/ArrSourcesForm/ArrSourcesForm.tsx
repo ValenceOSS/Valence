@@ -1,27 +1,27 @@
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Bin as BinFilledIcon } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { TextField } from '@ValenceUI/TextField';
-import { ARR_IMPORT_SOURCE_NAMES } from '@ValenceContracts/constants/ARR_IMPORT_SOURCE_NAMES';
-import { ARR_IMPORT_SOURCE_KINDS } from '@ValenceContracts/schemas/ArrImport';
-import type { ArrSourcesFormProps } from './ArrSourcesForm.types';
-import { t } from '@ValenceI18n/t';
+import { Plus as PlusIcon } from "@keyline-icons/react";
+import { Bin as BinFilledIcon } from "@keyline-icons/react/fill";
+import { ActionMenu } from "@ValenceUI/ActionMenu";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { SegmentedRow } from "@ValenceUI/SegmentedRow";
+import { TextField } from "@ValenceUI/TextField";
+import { ARR_IMPORT_SOURCE_NAMES } from "@ValenceContracts/constants/ARR_IMPORT_SOURCE_NAMES";
+import { ARR_IMPORT_SOURCE_KINDS } from "@ValenceContracts/schemas/ArrImport";
+import type { ArrSourcesFormProps } from "./ArrSourcesForm.types";
+import { t } from "@ValenceI18n/t";
 
 const USUAL_ADDRESSES = {
-  radarr: 'http://radarr:7878',
-  sonarr: 'http://sonarr:8989',
-  lidarr: 'http://lidarr:8686',
-  prowlarr: 'http://prowlarr:9696',
-  overseerr: 'http://overseerr:5055',
-  jellyseerr: 'http://jellyseerr:5055',
+  radarr: "http://radarr:7878",
+  sonarr: "http://sonarr:8989",
+  lidarr: "http://lidarr:8686",
+  prowlarr: "http://prowlarr:9696",
+  overseerr: "http://overseerr:5055",
+  jellyseerr: "http://jellyseerr:5055",
 } as const;
 
 const SEERR_KINDS = [
-  { id: 'overseerr', label: ARR_IMPORT_SOURCE_NAMES.overseerr },
-  { id: 'jellyseerr', label: ARR_IMPORT_SOURCE_NAMES.jellyseerr },
+  { id: "overseerr", label: ARR_IMPORT_SOURCE_NAMES.overseerr },
+  { id: "jellyseerr", label: ARR_IMPORT_SOURCE_NAMES.jellyseerr },
 ] as const;
 
 /**
@@ -39,7 +39,7 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
   <div className="flex flex-col gap-4">
     {rows.map((row, index) => {
       const name = ARR_IMPORT_SOURCE_NAMES[row.kind];
-      const isSeerr = row.kind === 'overseerr' || row.kind === 'jellyseerr';
+      const isSeerr = row.kind === "overseerr" || row.kind === "jellyseerr";
       const isExtra = rows.findIndex((other) => other.kind === row.kind) !== index;
 
       return (
@@ -47,12 +47,12 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
           <div className="flex flex-wrap items-center justify-between gap-2">
             {isSeerr ? (
               <SegmentedRow
-                label={t('screens.importWizard.arrImportStep.whichRequestApp')}
+                label={t("screens.importWizard.arrImportStep.whichRequestApp")}
                 size="xs"
                 items={SEERR_KINDS}
                 value={row.kind}
                 onSelect={(kind) => {
-                  onChange(row.id, { kind: kind === 'jellyseerr' ? 'jellyseerr' : 'overseerr' });
+                  onChange(row.id, { kind: kind === "jellyseerr" ? "jellyseerr" : "overseerr" });
                 }}
               />
             ) : (
@@ -69,14 +69,14 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
                 }}
               >
                 <Icon of={BinFilledIcon} size={14} />
-                {t('common.forgetName', { name })}
+                {t("common.forgetName", { name })}
               </Button>
             ) : null}
           </div>
 
           <div className="grid gap-2 sm:grid-cols-2">
             <TextField
-              label={t('screens.importWizard.arrImportStep.nameAddress', { name })}
+              label={t("screens.importWizard.arrImportStep.nameAddress", { name })}
               type="url"
               autoComplete="url"
               size="sm"
@@ -88,7 +88,7 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
               }}
             />
             <TextField
-              label={t('screens.importWizard.arrImportStep.nameApiKey', { name })}
+              label={t("screens.importWizard.arrImportStep.nameApiKey", { name })}
               type="password"
               size="sm"
               autoComplete="new-password"
@@ -104,17 +104,17 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
     })}
 
     <ActionMenu
-      label={t('screens.importWizard.arrImportStep.addAnotherApp')}
+      label={t("screens.importWizard.arrImportStep.addAnotherApp")}
       isDisabled={isDisabled}
       trigger={
         <span className="flex items-center gap-1.5 text-sm">
           <Icon of={PlusIcon} size={14} />
-          {t('screens.importWizard.arrImportStep.addAnotherApp')}
+          {t("screens.importWizard.arrImportStep.addAnotherApp")}
         </span>
       }
       groups={[
         {
-          items: ARR_IMPORT_SOURCE_KINDS.filter((kind) => kind !== 'jellyseerr').map((kind) => ({
+          items: ARR_IMPORT_SOURCE_KINDS.filter((kind) => kind !== "jellyseerr").map((kind) => ({
             id: kind,
             label: ARR_IMPORT_SOURCE_NAMES[kind],
             onChoose: () => {
@@ -127,6 +127,6 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
   </div>
 );
 
-ArrSourcesForm.displayName = 'ArrSourcesForm';
+ArrSourcesForm.displayName = "ArrSourcesForm";
 
 export { ArrSourcesForm };

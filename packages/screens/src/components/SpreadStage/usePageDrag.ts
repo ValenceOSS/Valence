@@ -1,8 +1,8 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
-import { PAGE_TURN } from '@ValenceCore/tokens/PAGE_TURN';
-import { isPageSwipe } from '@ValenceCore/functions/isPageSwipe';
-import type { MotionValue } from 'motion/react';
-import type { MouseEvent, PointerEvent, WheelEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { PAGE_TURN } from "@ValenceCore/tokens/PAGE_TURN";
+import { isPageSwipe } from "@ValenceCore/functions/isPageSwipe";
+import type { MotionValue } from "motion/react";
+import type { MouseEvent, PointerEvent, WheelEvent } from "react";
 
 const SAMPLED_FOR_MS = 100;
 
@@ -78,7 +78,7 @@ const recent = (samples: readonly Sample[], at: number): Sample[] =>
 const pressOf = (
   event: Pick<
     globalThis.PointerEvent,
-    'pointerId' | 'isPrimary' | 'pointerType' | 'button' | 'clientX' | 'clientY' | 'timeStamp'
+    "pointerId" | "isPrimary" | "pointerType" | "button" | "clientX" | "clientY" | "timeStamp"
   >,
   element: HTMLElement,
 ): Press => ({
@@ -185,7 +185,7 @@ const usePageDrag = ({
     if (
       !isOn ||
       !press.isPrimary ||
-      (press.pointerType === 'mouse' && (!isMouseAllowed || press.button !== 0))
+      (press.pointerType === "mouse" && (!isMouseAllowed || press.button !== 0))
     ) {
       return;
     }
@@ -349,20 +349,20 @@ const usePageDrag = ({
       });
     };
 
-    element.addEventListener('pointerdown', pressed);
-    element.addEventListener('pointermove', moved);
-    element.addEventListener('pointerup', lifted);
-    element.addEventListener('pointercancel', cancelled);
-    element.addEventListener('click', clicked, { capture: true });
-    element.addEventListener('wheel', wheeled, { passive: true });
+    element.addEventListener("pointerdown", pressed);
+    element.addEventListener("pointermove", moved);
+    element.addEventListener("pointerup", lifted);
+    element.addEventListener("pointercancel", cancelled);
+    element.addEventListener("click", clicked, { capture: true });
+    element.addEventListener("wheel", wheeled, { passive: true });
 
     return () => {
-      element.removeEventListener('pointerdown', pressed);
-      element.removeEventListener('pointermove', moved);
-      element.removeEventListener('pointerup', lifted);
-      element.removeEventListener('pointercancel', cancelled);
-      element.removeEventListener('click', clicked, { capture: true });
-      element.removeEventListener('wheel', wheeled);
+      element.removeEventListener("pointerdown", pressed);
+      element.removeEventListener("pointermove", moved);
+      element.removeEventListener("pointerup", lifted);
+      element.removeEventListener("pointercancel", cancelled);
+      element.removeEventListener("click", clicked, { capture: true });
+      element.removeEventListener("wheel", wheeled);
     };
   }, [isOnSurface, surface]);
 

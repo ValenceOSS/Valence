@@ -1,33 +1,33 @@
-import { sourceOfMix } from '@ValenceScreens/music/sourceOfMix';
-import { SpacedTime } from '@ValenceLabs/core/components/SpacedTime/SpacedTime';
-import { useEffect, useRef, useState } from 'react';
-import { Download as DownloadIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { useMixFaces } from '@ValenceScreens/music/useMixFaces';
-import { MixAlbumsDialog } from './components/MixAlbumsDialog/MixAlbumsDialog';
-import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
-import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
-import type { MixAlbum } from './components/MixAlbumsDialog/MixAlbumsDialog.types';
-import { PlayAndShuffle } from '@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle';
-import { useQuery } from '@tanstack/react-query';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
-import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
-import { MixArtwork } from '@ValenceScreens/components/MixArtwork/MixArtwork';
-import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader';
-import { TrackList } from '@ValenceScreens/components/TrackList/TrackList';
-import { MissingSongDialog } from '@ValenceScreens/components/MissingSongDialog/MissingSongDialog';
-import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { useSuggestionBlocks } from '@ValenceClient/music/useSuggestionBlocks';
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
-import type { TrackListMissingSong } from '@ValenceScreens/components/TrackList/TrackList.types';
-import type { MixViewProps } from './MixView.types';
-import { t } from '@ValenceI18n/t';
+import { sourceOfMix } from "@ValenceScreens/music/sourceOfMix";
+import { SpacedTime } from "@ValenceLabs/core/components/SpacedTime/SpacedTime";
+import { useEffect, useRef, useState } from "react";
+import { Download as DownloadIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { useMixFaces } from "@ValenceScreens/music/useMixFaces";
+import { MixAlbumsDialog } from "./components/MixAlbumsDialog/MixAlbumsDialog";
+import { useStopsPreviewsOnLeaving } from "@ValenceClient/music/useStopsPreviewsOnLeaving";
+import { useOpenByName } from "@ValenceScreens/music/useOpenByName";
+import type { MixAlbum } from "./components/MixAlbumsDialog/MixAlbumsDialog.types";
+import { PlayAndShuffle } from "@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle";
+import { useQuery } from "@tanstack/react-query";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { useLightTheMusic } from "@ValenceScreens/music/useLightTheMusic";
+import { MUSIC_LANES } from "@ValenceScreens/music/musicLanes";
+import { MixArtwork } from "@ValenceScreens/components/MixArtwork/MixArtwork";
+import { MusicHeader } from "@ValenceScreens/components/MusicHeader/MusicHeader";
+import { TrackList } from "@ValenceScreens/components/TrackList/TrackList";
+import { MissingSongDialog } from "@ValenceScreens/components/MissingSongDialog/MissingSongDialog";
+import { useMayRequestMusic } from "@ValenceClient/requests/useMayRequestMusic";
+import { useSuggestionBlocks } from "@ValenceClient/music/useSuggestionBlocks";
+import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
+import type { TrackListMissingSong } from "@ValenceScreens/components/TrackList/TrackList.types";
+import type { MixViewProps } from "./MixView.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One of the mixes Valence made for this profile today, drawn as a playlist is: a cover of the
@@ -66,13 +66,13 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
     seconds: song.seconds ?? null,
     isRequested: song.isRequested === true,
     onArtist: () => {
-      openByName({ kind: 'artist', artist: song.artist });
+      openByName({ kind: "artist", artist: song.artist });
     },
     ...(song.album === null
       ? {}
       : {
           onAlbum: () => {
-            openByName({ kind: 'album', album: song.album ?? '', artist: song.artist });
+            openByName({ kind: "album", album: song.album ?? "", artist: song.artist });
           },
         }),
     onBlock: () => {
@@ -144,9 +144,9 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
       askForMissing();
     }
   });
-  const title = mix?.title ?? '';
-  const isStation = mix?.kind === 'station' || mix?.kind === 'radio';
-  const source = sourceOfMix({ id: mixId, kind: mix?.kind ?? 'daily', title });
+  const title = mix?.title ?? "";
+  const isStation = mix?.kind === "station" || mix?.kind === "radio";
+  const source = sourceOfMix({ id: mixId, kind: mix?.kind ?? "daily", title });
   const total = tracks.reduce((sum, track) => sum + track.durationSeconds, 0);
 
   const heading =
@@ -157,7 +157,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
   if (asked.isError) {
     return (
       <ErrorState
-        title={t('error.music.thereIsNoSuchMixToday')}
+        title={t("error.music.thereIsNoSuchMixToday")}
         tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
@@ -169,22 +169,22 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
   return (
     <article className="flex flex-col">
       <MusicHeader
-        eyebrow={t('common.mixByValence')}
+        eyebrow={t("common.mixByValence")}
         title={title}
         backdrop={heading}
         faces={isStation ? stationFaces.map((face) => ({ src: face.src, label: face.name })) : []}
         artwork={
           mix === undefined ? undefined : (
-            <MixArtwork mix={mix} number={Number(mixId.replace('daily-', '')) || 1} />
+            <MixArtwork mix={mix} number={Number(mixId.replace("daily-", "")) || 1} />
           )
         }
         details={
           <span>
-            {mix?.detail} · {t('common.count.songs', { count: tracks.length })} ·{' '}
+            {mix?.detail} · {t("common.count.songs", { count: tracks.length })} ·{" "}
             <SpacedTime time={formatDuration(total)} />
             {missing.length === 0
               ? null
-              : ` · ${t('common.count.songsNotInYourLibrary', { count: missing.length })}`}
+              : ` · ${t("common.count.songsNotInYourLibrary", { count: missing.length })}`}
           </span>
         }
         actions={
@@ -196,21 +196,21 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
               className="w-full"
               onClick={askForMissing}
             >
-              {t('common.request')}
+              {t("common.request")}
             </Button>
           ) : (
             <>
               <PlayAndShuffle
                 tracks={tracks}
                 source={source}
-                playLabel={t('common.play')}
-                shuffleLabel={t('common.shuffle')}
+                playLabel={t("common.play")}
+                shuffleLabel={t("common.shuffle")}
               />
               {mayAskForMissing ? (
                 <Button
                   variant="ghost"
                   size="lg"
-                  label={t('screens.musicPage.mixView.requestTheMissingSongs')}
+                  label={t("screens.musicPage.mixView.requestTheMissingSongs")}
                   onClick={askForMissing}
                   icon={DownloadIcon}
                 />
@@ -222,7 +222,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
 
       <div className={`pb-3 ${MUSIC_LANES.tracks}`}>
         {asked.isPending ? (
-          <Skeleton label={t('common.madeForYou')} className="h-40 w-full" />
+          <Skeleton label={t("common.madeForYou")} className="h-40 w-full" />
         ) : (
           <TrackList
             hasHeading
@@ -243,7 +243,7 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
           key: missing[at]?.key ?? song.title,
           song: { title: song.title, artist: song.artist, album: song.album, releaseId: null },
           coverUrl: song.coverUrl,
-          albumKey: song.album === null ? '' : `${song.artist}\n${song.album}`,
+          albumKey: song.album === null ? "" : `${song.artist}\n${song.album}`,
         }))}
         isOpen={isChoosingAlbum}
         onClose={() => {
@@ -261,6 +261,6 @@ const MixView = ({ mixId, isRequestingMissing = false }: MixViewProps) => {
   );
 };
 
-MixView.displayName = 'MixView';
+MixView.displayName = "MixView";
 
 export { MixView };

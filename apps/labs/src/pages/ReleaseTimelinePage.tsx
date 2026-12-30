@@ -1,31 +1,31 @@
-import { useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { ReleaseTimeline } from '@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline';
-import type { TimelineRow } from '@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline.types';
+import { useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { ReleaseTimeline } from "@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline";
+import type { TimelineRow } from "@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline.types";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-const AVAILABLE = { label: 'Available', tone: 'success' } as const;
+const AVAILABLE = { label: "Available", tone: "success" } as const;
 
-const DOWNLOADING = { label: 'Downloading', tone: 'working' } as const;
+const DOWNLOADING = { label: "Downloading", tone: "working" } as const;
 
-const WANTED = { label: 'Wanted', tone: 'info' } as const;
+const WANTED = { label: "Wanted", tone: "info" } as const;
 
-const NOT_OUT = { label: 'Not out yet', tone: 'quiet' } as const;
+const NOT_OUT = { label: "Not out yet", tone: "quiet" } as const;
 
 const poster = (name: string) => `/art/${name}-poster-w640.webp`;
 
 const SHOWS = [
-  { title: 'Severance', season: 2, first: 4, from: -15, every: 7, count: 7, state: DOWNLOADING },
-  { title: 'Slow Horses', season: 5, first: 3, from: -12, every: 7, count: 4, state: AVAILABLE },
-  { title: 'The Bear', season: 4, first: 7, from: -6, every: 1, count: 4, state: NOT_OUT },
-  { title: 'Shōgun', season: 2, first: 1, from: 3, every: 7, count: 10, state: NOT_OUT },
-  { title: 'Andor', season: 2, first: 7, from: -2, every: 7, count: 6, state: WANTED },
-  { title: 'Silo', season: 3, first: 1, from: 10, every: 7, count: 8, state: NOT_OUT },
-  { title: 'The Last of Us', season: 3, first: 1, from: 24, every: 7, count: 7, state: NOT_OUT },
+  { title: "Severance", season: 2, first: 4, from: -15, every: 7, count: 7, state: DOWNLOADING },
+  { title: "Slow Horses", season: 5, first: 3, from: -12, every: 7, count: 4, state: AVAILABLE },
+  { title: "The Bear", season: 4, first: 7, from: -6, every: 1, count: 4, state: NOT_OUT },
+  { title: "Shōgun", season: 2, first: 1, from: 3, every: 7, count: 10, state: NOT_OUT },
+  { title: "Andor", season: 2, first: 7, from: -2, every: 7, count: 6, state: WANTED },
+  { title: "Silo", season: 3, first: 1, from: 10, every: 7, count: 8, state: NOT_OUT },
+  { title: "The Last of Us", season: 3, first: 1, from: 24, every: 7, count: 7, state: NOT_OUT },
   {
-    title: 'Only Murders in the Building',
+    title: "Only Murders in the Building",
     season: 5,
     first: 8,
     from: -20,
@@ -36,34 +36,34 @@ const SHOWS = [
 ] as const;
 
 const FILMS = [
-  { title: 'Arrival', detail: 'Film · Director’s cut', at: -4, art: 'arrival', state: AVAILABLE },
+  { title: "Arrival", detail: "Film · Director’s cut", at: -4, art: "arrival", state: AVAILABLE },
   {
-    title: 'Interstellar',
-    detail: 'Film · IMAX edition',
+    title: "Interstellar",
+    detail: "Film · IMAX edition",
     at: 0,
-    art: 'interstellar',
+    art: "interstellar",
     state: DOWNLOADING,
   },
   {
-    title: 'Blade Runner 2049',
-    detail: 'Film · Asked for by Sam',
+    title: "Blade Runner 2049",
+    detail: "Film · Asked for by Sam",
     at: 2,
-    art: 'blade-runner-2049',
+    art: "blade-runner-2049",
     state: WANTED,
   },
   {
-    title: 'Dune: Part Three',
-    detail: 'Film · Asked for by you',
+    title: "Dune: Part Three",
+    detail: "Film · Asked for by you",
     at: 9,
-    art: 'dune-part-two',
+    art: "dune-part-two",
     state: WANTED,
   },
-  { title: 'Parasite', detail: 'Film · Black and white', at: 16, art: 'parasite', state: NOT_OUT },
+  { title: "Parasite", detail: "Film · Black and white", at: 16, art: "parasite", state: NOT_OUT },
   {
-    title: 'The Dark Knight',
-    detail: 'Film · Asked for by Alex',
+    title: "The Dark Knight",
+    detail: "Film · Asked for by Alex",
     at: 31,
-    art: 'the-dark-knight',
+    art: "the-dark-knight",
     state: WANTED,
   },
 ] as const;
@@ -86,7 +86,7 @@ const dayFrom = (today: number, days: number): string =>
  * @returns The number.
  */
 const episodeOf = (season: number, episode: number): string =>
-  `S${season.toString().padStart(2, '0')}E${episode.toString().padStart(2, '0')}`;
+  `S${season.toString().padStart(2, "0")}E${episode.toString().padStart(2, "0")}`;
 
 /**
  * The lab's shows and films, laid out around today.
@@ -106,7 +106,7 @@ const rowsAround = (now: number): TimelineRow[] =>
       return {
         id: show.title,
         title: show.title,
-        detail: `${releases[0]?.label ?? ''} – ${releases[releases.length - 1]?.label ?? ''}`,
+        detail: `${releases[0]?.label ?? ""} – ${releases[releases.length - 1]?.label ?? ""}`,
         state: show.state,
         releases,
       };
@@ -117,10 +117,10 @@ const rowsAround = (now: number): TimelineRow[] =>
       detail: film.detail,
       poster: poster(film.art),
       state: film.state,
-      releases: [{ id: film.title, date: dayFrom(now, film.at), label: 'Film' }],
+      releases: [{ id: film.title, date: dayFrom(now, film.at), label: "Film" }],
     })),
   ].sort((one, other) =>
-    (one.releases[0]?.date ?? '').localeCompare(other.releases[0]?.date ?? ''),
+    (one.releases[0]?.date ?? "").localeCompare(other.releases[0]?.date ?? ""),
   );
 
 /**
@@ -149,7 +149,7 @@ const Timeline = ({ isEmpty = false }: { isEmpty?: boolean }) => {
     </div>
   );
 };
-Timeline.displayName = 'Timeline';
+Timeline.displayName = "Timeline";
 
 const ReleaseTimelinePage = () => (
   <Section
@@ -164,6 +164,6 @@ const ReleaseTimelinePage = () => (
     </Demo>
   </Section>
 );
-ReleaseTimelinePage.displayName = 'ReleaseTimelinePage';
+ReleaseTimelinePage.displayName = "ReleaseTimelinePage";
 
 export { ReleaseTimelinePage };

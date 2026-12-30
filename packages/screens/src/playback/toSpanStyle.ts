@@ -1,20 +1,20 @@
-import type { CSSProperties } from 'react';
-import type { SubtitleSpan } from '@ValenceClient/playback/fetchSubtitleCues';
-import { t } from '@ValenceI18n/t';
+import type { CSSProperties } from "react";
+import type { SubtitleSpan } from "@ValenceClient/playback/fetchSubtitleCues";
+import { t } from "@ValenceI18n/t";
 
 const KNOWN_FONTS: Record<string, string> = {
-  arial: t('screens.playback.toSpanStyle.arialHelveticaSansSerif'),
-  helvetica: t('screens.playback.toSpanStyle.helveticaArialSansSerif'),
-  impact: t('screens.playback.toSpanStyle.impactHaettenschweilerSansSerif'),
-  verdana: t('screens.playback.toSpanStyle.verdanaGenevaSansSerif'),
-  tahoma: t('screens.playback.toSpanStyle.tahomaGenevaSansSerif'),
-  georgia: t('common.georgiaTimesNewRomanSerif'),
-  times: t('screens.playback.toSpanStyle.timesNewRomanTimesSerif'),
-  'times new roman': t('screens.playback.toSpanStyle.timesNewRomanTimesSerif'),
-  courier: t('screens.playback.toSpanStyle.courierNewCourierMonospace'),
-  'courier new': t('screens.playback.toSpanStyle.courierNewCourierMonospace'),
-  'comic sans ms': t('screens.playback.toSpanStyle.comicSansMSCursive'),
-  'trebuchet ms': '"Trebuchet MS", Helvetica, sans-serif',
+  arial: t("screens.playback.toSpanStyle.arialHelveticaSansSerif"),
+  helvetica: t("screens.playback.toSpanStyle.helveticaArialSansSerif"),
+  impact: t("screens.playback.toSpanStyle.impactHaettenschweilerSansSerif"),
+  verdana: t("screens.playback.toSpanStyle.verdanaGenevaSansSerif"),
+  tahoma: t("screens.playback.toSpanStyle.tahomaGenevaSansSerif"),
+  georgia: t("common.georgiaTimesNewRomanSerif"),
+  times: t("screens.playback.toSpanStyle.timesNewRomanTimesSerif"),
+  "times new roman": t("screens.playback.toSpanStyle.timesNewRomanTimesSerif"),
+  courier: t("screens.playback.toSpanStyle.courierNewCourierMonospace"),
+  "courier new": t("screens.playback.toSpanStyle.courierNewCourierMonospace"),
+  "comic sans ms": t("screens.playback.toSpanStyle.comicSansMSCursive"),
+  "trebuchet ms": '"Trebuchet MS", Helvetica, sans-serif',
 };
 
 const SMALLEST = 0.01;
@@ -37,7 +37,7 @@ const LARGEST = 0.5;
  * @returns The properties that draw it.
  */
 const toSpanStyle = (span: SubtitleSpan): CSSProperties => {
-  const face = KNOWN_FONTS[(span.fontFamily ?? '').trim().toLowerCase()];
+  const face = KNOWN_FONTS[(span.fontFamily ?? "").trim().toLowerCase()];
   const height =
     span.fontHeight === null ? null : Math.min(Math.max(span.fontHeight, SMALLEST), LARGEST);
 
@@ -47,15 +47,15 @@ const toSpanStyle = (span: SubtitleSpan): CSSProperties => {
     ...(span.colour === null ? {} : { color: span.colour }),
     ...(span.opacity === null ? {} : { opacity: Math.min(Math.max(span.opacity, 0), 1) }),
     fontWeight: span.isBold ? 700 : 400,
-    fontStyle: span.isItalic ? 'italic' : 'normal',
+    fontStyle: span.isItalic ? "italic" : "normal",
     ...(span.isUnderlined || span.isStruckThrough
       ? {
           textDecorationLine: [
-            span.isUnderlined ? 'underline' : '',
-            span.isStruckThrough ? 'line-through' : '',
+            span.isUnderlined ? "underline" : "",
+            span.isStruckThrough ? "line-through" : "",
           ]
-            .filter((one) => one !== '')
-            .join(' '),
+            .filter((one) => one !== "")
+            .join(" "),
         }
       : {}),
   };

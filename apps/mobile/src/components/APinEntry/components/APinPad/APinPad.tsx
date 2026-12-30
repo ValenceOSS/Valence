@@ -1,14 +1,14 @@
-import { ClipboardPaste, Delete } from '@keyline-icons/react-native';
-import { StyleSheet, Text, View } from 'react-native';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { t } from '@ValenceI18n/t';
-import { APinKey } from './components/APinKey/APinKey';
-import { PIN_KEY_SIDE } from './components/APinKey/PIN_KEY_SIDE';
-import { useIsShortScreen } from '@ValenceMobile/hooks/useIsShortScreen';
-import type { APinPadProps } from './APinPad.types';
-import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
+import { ClipboardPaste, Delete } from "@keyline-icons/react-native";
+import { StyleSheet, Text, View } from "react-native";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { t } from "@ValenceI18n/t";
+import { APinKey } from "./components/APinKey/APinKey";
+import { PIN_KEY_SIDE } from "./components/APinKey/PIN_KEY_SIDE";
+import { useIsShortScreen } from "@ValenceMobile/hooks/useIsShortScreen";
+import type { APinPadProps } from "./APinPad.types";
+import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
 
 const SHORT_KEY_SIDE = 56;
 
@@ -23,10 +23,10 @@ const ROWS = [
 const styles = StyleSheet.create({
   digit: { fontFamily: FONTS.sans.medium, fontSize: 30, letterSpacing: -0.5 },
   shortDigit: { fontSize: 26 },
-  corner: { fontFamily: FONTS.sans.medium, fontSize: 12, lineHeight: 15, textAlign: 'center' },
-  pad: { alignItems: 'center', gap: 12 },
+  corner: { fontFamily: FONTS.sans.medium, fontSize: 12, lineHeight: 15, textAlign: "center" },
+  pad: { alignItems: "center", gap: 12 },
   shortPad: { gap: 8 },
-  row: { flexDirection: 'row', gap: 26 },
+  row: { flexDirection: "row", gap: 26 },
 });
 
 /**
@@ -103,7 +103,7 @@ const APinPad = ({ onDigit, onDelete, onClear, isDisabled, onPaste, corner }: AP
           <View style={{ height: side, width: side }} />
         ) : (
           <APinKey
-            label={t('common.paste')}
+            label={t("common.paste")}
             tone="plain"
             side={side}
             isDisabled={isDisabled}
@@ -116,13 +116,13 @@ const APinPad = ({ onDigit, onDelete, onClear, isDisabled, onPaste, corner }: AP
         {digitKey(0)}
 
         <APinKey
-          label={t('common.delete')}
+          label={t("common.delete")}
           tone="plain"
           side={side}
           isDisabled={isDisabled}
           onPress={onDelete}
           onLongPress={onClear}
-          heldLabel={t('common.clear')}
+          heldLabel={t("common.clear")}
         >
           <Icon of={Delete} size={28} colour={colours.text} />
         </APinKey>
@@ -131,6 +131,6 @@ const APinPad = ({ onDigit, onDelete, onClear, isDisabled, onPaste, corner }: AP
   );
 };
 
-APinPad.displayName = 'APinPad';
+APinPad.displayName = "APinPad";
 
 export { APinPad };

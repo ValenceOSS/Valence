@@ -1,3 +1,3 @@
-type ValenceSite = 'landing' | 'docs' | 'metrics';
+type ValenceSite = "landing" | "docs" | "metrics";
 
 export type { ValenceSite };

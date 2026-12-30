@@ -1,6 +1,6 @@
-import { isTheDesktopClient } from '@ValenceScreens/desktop/theDesktopShell';
+import { isTheDesktopClient } from "@ValenceScreens/desktop/theDesktopShell";
 
-const SERVICE_WORKER_PATH = '/push-worker.js';
+const SERVICE_WORKER_PATH = "/push-worker.js";
 
 /**
  * Turns the server's public key into the byte array the push API insists on, since the key travels
@@ -10,8 +10,8 @@ const SERVICE_WORKER_PATH = '/push-worker.js';
  * @returns The same key as bytes.
  */
 const toApplicationServerKey = (base64Url: string): ArrayBuffer => {
-  const padded = base64Url.padEnd(base64Url.length + ((4 - (base64Url.length % 4)) % 4), '=');
-  const binary = atob(padded.replace(/-/g, '+').replace(/_/g, '/'));
+  const padded = base64Url.padEnd(base64Url.length + ((4 - (base64Url.length % 4)) % 4), "=");
+  const binary = atob(padded.replace(/-/g, "+").replace(/_/g, "/"));
   const bytes = new Uint8Array(binary.length);
 
   for (let at = 0; at < binary.length; at += 1) {
@@ -30,12 +30,12 @@ const toApplicationServerKey = (base64Url: string): ArrayBuffer => {
  */
 const toBase64Url = (buffer: ArrayBuffer | null): string => {
   if (buffer === null) {
-    return '';
+    return "";
   }
 
   const binary = String.fromCharCode(...new Uint8Array(buffer));
 
-  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 };
 
 /**
@@ -51,9 +51,9 @@ const toBase64Url = (buffer: ArrayBuffer | null): string => {
  */
 const canReceivePush = (): boolean =>
   !isTheDesktopClient() &&
-  'serviceWorker' in navigator &&
-  'PushManager' in window &&
-  'Notification' in window;
+  "serviceWorker" in navigator &&
+  "PushManager" in window &&
+  "Notification" in window;
 
 /**
  * Asks this browser to accept push messages and tells the server where to knock, so a notification
@@ -64,11 +64,11 @@ const canReceivePush = (): boolean =>
  * @returns Whether it worked, and why not where it did not.
  */
 const subscribeToPush = async (publicKey: string): Promise<boolean> => {
-  if (!canReceivePush() || publicKey === '') {
+  if (!canReceivePush() || publicKey === "") {
     return false;
   }
 
-  if ((await Notification.requestPermission()) !== 'granted') {
+  if ((await Notification.requestPermission()) !== "granted") {
     return false;
   }
 
@@ -78,14 +78,14 @@ const subscribeToPush = async (publicKey: string): Promise<boolean> => {
     applicationServerKey: toApplicationServerKey(publicKey),
   });
 
-  const response = await fetch('/api/notifications/push', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/notifications/push", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({
       endpoint: subscription.endpoint,
-      p256dh: toBase64Url(subscription.getKey('p256dh')),
-      auth: toBase64Url(subscription.getKey('auth')),
+      p256dh: toBase64Url(subscription.getKey("p256dh")),
+      auth: toBase64Url(subscription.getKey("auth")),
     }),
   }).catch(() => null);
 
@@ -108,10 +108,10 @@ const unsubscribeFromPush = async (): Promise<void> => {
     return;
   }
 
-  await fetch('/api/notifications/push', {
-    method: 'DELETE',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  await fetch("/api/notifications/push", {
+    method: "DELETE",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ endpoint: subscription.endpoint }),
   }).catch(() => null);
 

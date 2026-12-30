@@ -1,6 +1,6 @@
 type WallTitle = {
   key: string;
-  kind: 'film' | 'show';
+  kind: "film" | "show";
   id: string;
   title: string;
   year: number | null;

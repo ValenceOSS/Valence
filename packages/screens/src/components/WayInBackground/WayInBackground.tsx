@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
-import type { CSSProperties } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { DotField } from '@ValenceLabs/core/components/DotField/DotField';
-import { useSiteTheme } from '@ValenceLabs/core/functions/useSiteTheme';
-import { glowOfLights } from '@ValenceCore/functions/glowOfLights';
-import { useUnderTheWindowBar } from '@ValenceScreens/desktop/useUnderTheWindowBar';
-import type { WayInBackgroundProps } from './WayInBackground.types';
+import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { DotField } from "@ValenceLabs/core/components/DotField/DotField";
+import { useSiteTheme } from "@ValenceLabs/core/functions/useSiteTheme";
+import { glowOfLights } from "@ValenceCore/functions/glowOfLights";
+import { useUnderTheWindowBar } from "@ValenceScreens/desktop/useUnderTheWindowBar";
+import type { WayInBackgroundProps } from "./WayInBackground.types";
 
-const VALENCE_BLUE = 'var(--color-accent)';
+const VALENCE_BLUE = "var(--color-accent)";
 
 /**
  * The ground behind the way in, lit as a profile is: the household's own picture where it has set
@@ -32,10 +32,10 @@ const VALENCE_BLUE = 'var(--color-accent)';
 const WayInBackground = ({
   splashscreen = null,
   lights = [],
-  look = 'title',
+  look = "title",
 }: WayInBackgroundProps) => {
   const [hasGround, setHasGround] = useState(false);
-  const isLight = useSiteTheme() === 'light';
+  const isLight = useSiteTheme() === "light";
   const isStill = useReducedMotionConfig() === true;
   const glow =
     glowOfLights(
@@ -44,14 +44,14 @@ const WayInBackground = ({
         ...(light.weight === undefined ? {} : { weight: light.weight }),
       })),
     ) ?? VALENCE_BLUE;
-  const strong = isLight ? '55%' : '90%';
-  const soft = isLight ? '25%' : '45%';
-  const ground: CSSProperties & Record<'--way-in-glow', string> = {
-    '--way-in-glow': glow,
+  const strong = isLight ? "55%" : "90%";
+  const soft = isLight ? "25%" : "45%";
+  const ground: CSSProperties & Record<"--way-in-glow", string> = {
+    "--way-in-glow": glow,
     backgroundImage: [
       `radial-gradient(circle at 82% 0%, color-mix(in oklab, var(--way-in-glow) ${strong}, transparent) 0%, color-mix(in oklab, var(--way-in-glow) ${soft}, transparent) 32%, transparent 70%)`,
-      `radial-gradient(circle at 8% 30%, color-mix(in oklab, var(--way-in-glow) ${isLight ? '12%' : '22%'}, transparent) 0%, transparent 55%)`,
-    ].join(', '),
+      `radial-gradient(circle at 8% 30%, color-mix(in oklab, var(--way-in-glow) ${isLight ? "12%" : "22%"}, transparent) 0%, transparent 55%)`,
+    ].join(", "),
   };
 
   useUnderTheWindowBar();
@@ -67,19 +67,19 @@ const WayInBackground = ({
   }, []);
 
   const frame = cn(
-    'pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-surface',
-    'transition-opacity duration-[1200ms] ease-out motion-reduce:transition-none',
-    hasGround ? 'opacity-100' : 'opacity-0',
+    "pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-surface",
+    "transition-opacity duration-[1200ms] ease-out motion-reduce:transition-none",
+    hasGround ? "opacity-100" : "opacity-0",
   );
   const vignette =
-    'absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_45%,transparent_40%,var(--color-surface)_100%)]';
+    "absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_45%,transparent_40%,var(--color-surface)_100%)]";
 
-  if (look === 'spotlight') {
+  if (look === "spotlight") {
     const beamOf = (colour: string, strength: string, floor: string) => ({
       backgroundImage: [
         `radial-gradient(42% 75% at 50% -12%, color-mix(in oklab, ${colour} ${strength}, transparent) 0%, transparent 100%)`,
         `radial-gradient(38% 14% at 50% 80%, color-mix(in oklab, ${colour} ${floor}, transparent) 0%, transparent 100%)`,
-      ].join(', '),
+      ].join(", "),
     });
 
     return (
@@ -90,7 +90,7 @@ const WayInBackground = ({
             <div className="absolute inset-0 bg-surface/70" />
           </>
         )}
-        <div className="absolute inset-0" style={beamOf('var(--color-text)', '13%', '6%')} />
+        <div className="absolute inset-0" style={beamOf("var(--color-text)", "13%", "6%")} />
         <AnimatePresence>
           {lights.length === 0 ? null : (
             <motion.div
@@ -98,14 +98,14 @@ const WayInBackground = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: isStill ? 0 : 0.7, ease: 'easeInOut' }}
+              transition={{ duration: isStill ? 0 : 0.7, ease: "easeInOut" }}
               className="absolute inset-0"
-              style={beamOf(glow, '45%', '22%')}
+              style={beamOf(glow, "45%", "22%")}
             />
           )}
         </AnimatePresence>
         <DotField
-          className={cn('inset-x-0 top-0 h-[70%]', isLight ? 'opacity-[0.06]' : 'opacity-10')}
+          className={cn("inset-x-0 top-0 h-[70%]", isLight ? "opacity-[0.06]" : "opacity-10")}
         />
         <div className={vignette} />
       </div>
@@ -116,9 +116,9 @@ const WayInBackground = ({
     <div
       aria-hidden
       className={cn(
-        'pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-surface',
-        'transition-opacity duration-[1200ms] ease-out motion-reduce:transition-none',
-        hasGround ? 'opacity-100' : 'opacity-0',
+        "pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-surface",
+        "transition-opacity duration-[1200ms] ease-out motion-reduce:transition-none",
+        hasGround ? "opacity-100" : "opacity-0",
       )}
     >
       {splashscreen === null ? null : (
@@ -126,16 +126,16 @@ const WayInBackground = ({
           <motion.img
             src={splashscreen}
             alt=""
-            initial={{ scale: 1.08, x: '-1.5%' }}
+            initial={{ scale: 1.08, x: "-1.5%" }}
             {...(isStill
               ? {}
               : {
-                  animate: { scale: 1.16, x: '1.5%' },
+                  animate: { scale: 1.16, x: "1.5%" },
                   transition: {
                     duration: 48,
-                    ease: 'easeInOut',
+                    ease: "easeInOut",
                     repeat: Infinity,
-                    repeatType: 'mirror',
+                    repeatType: "mirror",
                   },
                 })}
             className="absolute inset-0 size-full object-cover"
@@ -146,15 +146,15 @@ const WayInBackground = ({
 
       <div
         className={cn(
-          'absolute inset-0 transition-[--way-in-glow] duration-700 ease-out motion-reduce:transition-none',
-          splashscreen === null ? '' : 'opacity-60',
+          "absolute inset-0 transition-[--way-in-glow] duration-700 ease-out motion-reduce:transition-none",
+          splashscreen === null ? "" : "opacity-60",
         )}
         style={ground}
       />
 
       {splashscreen !== null ? null : (
         <DotField
-          className={cn('inset-x-0 top-0 h-[70%]', isLight ? 'opacity-[0.12]' : 'opacity-20')}
+          className={cn("inset-x-0 top-0 h-[70%]", isLight ? "opacity-[0.12]" : "opacity-20")}
         />
       )}
 
@@ -165,6 +165,6 @@ const WayInBackground = ({
   );
 };
 
-WayInBackground.displayName = 'WayInBackground';
+WayInBackground.displayName = "WayInBackground";
 
 export { WayInBackground };

@@ -1,4 +1,4 @@
-import type { PlacedDevice } from '@ValenceContracts/schemas/TranscodeDevice';
+import type { PlacedDevice } from "@ValenceContracts/schemas/TranscodeDevice";
 
 /**
  * How busy one graphics device is, as a percentage: what it reports where it can, or else how

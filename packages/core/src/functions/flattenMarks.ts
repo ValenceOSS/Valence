@@ -1,6 +1,6 @@
-import type { Mark, MarkRun, MarkStyle } from '@ValenceCore/functions/readMarks.types';
+import type { Mark, MarkRun, MarkStyle } from "@ValenceCore/functions/readMarks.types";
 
-const STYLES: readonly MarkStyle[] = ['bold', 'italic', 'underline', 'strike', 'spoiler', 'code'];
+const STYLES: readonly MarkStyle[] = ["bold", "italic", "underline", "strike", "spoiler", "code"];
 
 /**
  * Whether two runs carry the same formatting, so they can be told as one.
@@ -27,12 +27,12 @@ const flattenMarks = (marks: readonly Mark[]): MarkRun[] => {
 
   const lay = (inside: readonly Mark[], styles: ReadonlySet<MarkStyle>, href: string | null) => {
     for (const mark of inside) {
-      if (mark.kind === 'text' || mark.kind === 'code') {
-        const worn = mark.kind === 'code' ? new Set([...styles, 'code' as const]) : styles;
+      if (mark.kind === "text" || mark.kind === "code") {
+        const worn = mark.kind === "code" ? new Set([...styles, "code" as const]) : styles;
         const run = { text: mark.text, styles: STYLES.filter((style) => worn.has(style)), href };
         const last = runs.at(-1);
 
-        if (run.text === '') {
+        if (run.text === "") {
           continue;
         }
 
@@ -41,7 +41,7 @@ const flattenMarks = (marks: readonly Mark[]): MarkRun[] => {
         } else {
           runs.push(run);
         }
-      } else if (mark.kind === 'link') {
+      } else if (mark.kind === "link") {
         lay(mark.marks, styles, mark.href);
       } else {
         lay(mark.marks, new Set([...styles, mark.kind]), href);

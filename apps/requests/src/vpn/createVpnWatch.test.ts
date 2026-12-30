@@ -1,7 +1,7 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { RequestsVpn } from '@ValenceContracts/schemas/Requests';
-import { createVpnWatch } from './createVpnWatch';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { RequestsVpn } from "@ValenceContracts/schemas/Requests";
+import { createVpnWatch } from "./createVpnWatch";
 
 /**
  * A VPN that is up or down, as asked.
@@ -9,10 +9,10 @@ import { createVpnWatch } from './createVpnWatch';
 const aVpn = (isUp: boolean): RequestsVpn => ({
   isConfigured: true,
   isUp,
-  publicAddress: isUp ? '203.0.113.7' : null,
+  publicAddress: isUp ? "203.0.113.7" : null,
   country: null,
-  checkedAt: '2026-09-19T12:00:00.000Z',
-  problem: isUp ? null : verbatimMessage('The tunnel is stopped'),
+  checkedAt: "2026-09-19T12:00:00.000Z",
+  problem: isUp ? null : verbatimMessage("The tunnel is stopped"),
   problemCode: null,
 });
 
@@ -24,14 +24,14 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('createVpnWatch', () => {
-  it('knows nothing before it has asked', () => {
+describe("createVpnWatch", () => {
+  it("knows nothing before it has asked", () => {
     const watch = createVpnWatch({ read: () => Promise.resolve(aVpn(true)), everyMs: 1000 });
 
     expect(watch.current().checkedAt).toBeNull();
   });
 
-  it('asks as soon as it starts, and keeps the answer', async () => {
+  it("asks as soon as it starts, and keeps the answer", async () => {
     const watch = createVpnWatch({ read: () => Promise.resolve(aVpn(true)), everyMs: 1000 });
 
     await watch.start();
@@ -41,7 +41,7 @@ describe('createVpnWatch', () => {
     watch.stop();
   });
 
-  it('keeps asking, and says when the tunnel drops', async () => {
+  it("keeps asking, and says when the tunnel drops", async () => {
     const answers = [aVpn(true), aVpn(false)];
     const onChange = vi.fn();
     const watch = createVpnWatch({
@@ -60,7 +60,7 @@ describe('createVpnWatch', () => {
     watch.stop();
   });
 
-  it('says nothing when the answer has not changed', async () => {
+  it("says nothing when the answer has not changed", async () => {
     const onChange = vi.fn();
     const watch = createVpnWatch({
       read: () => Promise.resolve(aVpn(true)),
@@ -76,7 +76,7 @@ describe('createVpnWatch', () => {
     watch.stop();
   });
 
-  it('stops asking once stopped, and can be stopped twice', async () => {
+  it("stops asking once stopped, and can be stopped twice", async () => {
     const read = vi.fn(() => Promise.resolve(aVpn(true)));
     const watch = createVpnWatch({ read, everyMs: 1000 });
 
@@ -88,7 +88,7 @@ describe('createVpnWatch', () => {
     expect(read).toHaveBeenCalledTimes(1);
   });
 
-  it('asks again on demand', async () => {
+  it("asks again on demand", async () => {
     const read = vi.fn(() => Promise.resolve(aVpn(true)));
     const watch = createVpnWatch({ read, everyMs: 1000 });
 

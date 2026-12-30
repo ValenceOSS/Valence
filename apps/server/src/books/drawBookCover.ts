@@ -1,5 +1,5 @@
-import sharp from 'sharp';
-import type { BookPageBytes } from './BookFile';
+import sharp from "sharp";
+import type { BookPageBytes } from "./BookFile";
 
 const WEBP_QUALITY = 82;
 
@@ -23,7 +23,7 @@ const drawBookCover = async (
     .toBuffer()
     .catch(() => null);
 
-  return drawn === null ? null : { bytes: new Uint8Array(drawn), contentType: 'image/webp' };
+  return drawn === null ? null : { bytes: new Uint8Array(drawn), contentType: "image/webp" };
 };
 
 export { drawBookCover };

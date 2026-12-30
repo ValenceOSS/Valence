@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const SimilarSchema = z.object({
   similarartists: z.object({ artist: z.array(z.object({ name: z.string() })).catch([]) }),
@@ -23,11 +23,11 @@ const readLastFmSimilarArtists = async (
   const read = SimilarSchema.safeParse(
     await web.json(
       `https://ws.audioscrobbler.com/2.0/?${new URLSearchParams({
-        method: 'artist.getsimilar',
+        method: "artist.getsimilar",
         artist: name,
         api_key: key,
-        format: 'json',
-        autocorrect: '1',
+        format: "json",
+        autocorrect: "1",
         limit: limit.toString(),
       }).toString()}`,
     ),

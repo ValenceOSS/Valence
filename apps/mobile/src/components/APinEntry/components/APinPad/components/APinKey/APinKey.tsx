@@ -1,16 +1,16 @@
-import * as Haptics from 'expo-haptics';
-import { StyleSheet, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { APinKeyProps } from './APinKey.types';
+import * as Haptics from "expo-haptics";
+import { StyleSheet, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { APinKeyProps } from "./APinKey.types";
 
 const LIT_BY = 0.1;
 
 const styles = StyleSheet.create({
   key: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
 
@@ -57,7 +57,7 @@ const APinKey = ({
         style={[
           styles.key,
           { borderRadius: side / 2, height: side, width: side },
-          tone === 'digit' && { backgroundColor: withAlpha(colours.text, LIT_BY) },
+          tone === "digit" && { backgroundColor: withAlpha(colours.text, LIT_BY) },
         ]}
       >
         {children}
@@ -66,6 +66,6 @@ const APinKey = ({
   );
 };
 
-APinKey.displayName = 'APinKey';
+APinKey.displayName = "APinKey";
 
 export { APinKey };

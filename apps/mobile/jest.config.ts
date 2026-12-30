@@ -1,18 +1,18 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { z } from 'zod';
-import theExpoPreset from 'jest-expo/jest-preset.js';
-import type { Config } from 'jest';
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { z } from "zod";
+import theExpoPreset from "jest-expo/jest-preset.js";
+import type { Config } from "jest";
 
-const ROOT = join(import.meta.dirname, '..', '..');
+const ROOT = join(import.meta.dirname, "..", "..");
 
 const PUBLISHED_AS_MODULES = [
-  'better-auth',
-  '@better-auth',
-  '@better-fetch',
-  'nanostores',
-  'jose',
-  '@keyline-icons',
+  "better-auth",
+  "@better-auth",
+  "@better-fetch",
+  "nanostores",
+  "jose",
+  "@keyline-icons",
 ];
 
 const TypeScriptPathsSchema = z.object({
@@ -22,11 +22,11 @@ const TypeScriptPathsSchema = z.object({
 const ExpoPresetSchema = z.object({ transformIgnorePatterns: z.array(z.string()).default([]) });
 
 const AS_METRO_COMPILES_IT = {
-  presets: ['babel-preset-expo'],
-  caller: { name: 'babel-jest', supportsReactCompiler: true },
+  presets: ["babel-preset-expo"],
+  caller: { name: "babel-jest", supportsReactCompiler: true },
 };
 
-const AS_METRO_LEAVES_IT = { presets: ['babel-preset-expo'] };
+const AS_METRO_LEAVES_IT = { presets: ["babel-preset-expo"] };
 
 /**
  * The workspace aliases, as Jest wants them.
@@ -40,13 +40,13 @@ const AS_METRO_LEAVES_IT = { presets: ['babel-preset-expo'] };
  */
 const theWorkspaceAliases = (): Record<string, string> => {
   const read = TypeScriptPathsSchema.parse(
-    JSON.parse(readFileSync(join(ROOT, 'tsconfig.paths.json'), 'utf8')),
+    JSON.parse(readFileSync(join(ROOT, "tsconfig.paths.json"), "utf8")),
   );
 
   return Object.fromEntries(
     Object.entries(read.compilerOptions.paths).map(([alias, [target]]) => [
-      `^${alias.replace('/*', '')}/(.*)$`,
-      `<rootDir>/../../${(target ?? '').replace('./', '').replace('/*', '')}/$1`,
+      `^${alias.replace("/*", "")}/(.*)$`,
+      `<rootDir>/../../${(target ?? "").replace("./", "").replace("/*", "")}/$1`,
     ]),
   );
 };
@@ -64,41 +64,41 @@ const theWorkspaceAliases = (): Record<string, string> => {
  */
 const whatNeedsCompiling = (): string[] =>
   ExpoPresetSchema.parse(theExpoPreset).transformIgnorePatterns.map((pattern) =>
-    pattern.includes('.pnpm')
-      ? pattern.replace('(?!(.pnpm', `(?!(.pnpm|${PUBLISHED_AS_MODULES.join('|')}`)
+    pattern.includes(".pnpm")
+      ? pattern.replace("(?!(.pnpm", `(?!(.pnpm|${PUBLISHED_AS_MODULES.join("|")}`)
       : pattern,
   );
 
 const config: Config = {
-  preset: 'jest-expo',
-  moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'mjs', 'json', 'node'],
+  preset: "jest-expo",
+  moduleFileExtensions: ["ts", "tsx", "js", "jsx", "mjs", "json", "node"],
   transform: {
-    '/node_modules/.+\\.(m?js|[jt]sx?)$': ['babel-jest', AS_METRO_LEAVES_IT],
-    '^.+\\.[jt]sx?$': ['babel-jest', AS_METRO_COMPILES_IT],
-    '^.+\\.mjs$': ['babel-jest', AS_METRO_COMPILES_IT],
+    "/node_modules/.+\\.(m?js|[jt]sx?)$": ["babel-jest", AS_METRO_LEAVES_IT],
+    "^.+\\.[jt]sx?$": ["babel-jest", AS_METRO_COMPILES_IT],
+    "^.+\\.mjs$": ["babel-jest", AS_METRO_COMPILES_IT],
   },
   moduleNameMapper: {
-    '^react-native/asset-registry$': '<rootDir>/node_modules/react-native/src/asset-registry.js',
-    '^react$': '<rootDir>/node_modules/react',
-    '^react/(.*)$': '<rootDir>/node_modules/react/$1',
-    '^react-native$': '<rootDir>/node_modules/react-native',
-    '^@tanstack/react-query$': '<rootDir>/node_modules/@tanstack/react-query',
+    "^react-native/asset-registry$": "<rootDir>/node_modules/react-native/src/asset-registry.js",
+    "^react$": "<rootDir>/node_modules/react",
+    "^react/(.*)$": "<rootDir>/node_modules/react/$1",
+    "^react-native$": "<rootDir>/node_modules/react-native",
+    "^@tanstack/react-query$": "<rootDir>/node_modules/@tanstack/react-query",
     ...theWorkspaceAliases(),
   },
   transformIgnorePatterns: whatNeedsCompiling(),
-  resolver: '<rootDir>/jest.resolver.ts',
-  setupFiles: ['<rootDir>/jest.setup.ts'],
-  setupFilesAfterEnv: ['<rootDir>/jest.beforeEach.ts'],
-  roots: ['<rootDir>', '<rootDir>/../../packages/native/src'],
+  resolver: "<rootDir>/jest.resolver.ts",
+  setupFiles: ["<rootDir>/jest.setup.ts"],
+  setupFilesAfterEnv: ["<rootDir>/jest.beforeEach.ts"],
+  roots: ["<rootDir>", "<rootDir>/../../packages/native/src"],
   testMatch: [
-    '<rootDir>/src/**/*.test.ts',
-    '<rootDir>/src/**/*.test.tsx',
-    '<rootDir>/../../packages/native/src/**/*.test.ts',
-    '<rootDir>/../../packages/native/src/**/*.test.tsx',
+    "<rootDir>/src/**/*.test.ts",
+    "<rootDir>/src/**/*.test.tsx",
+    "<rootDir>/../../packages/native/src/**/*.test.ts",
+    "<rootDir>/../../packages/native/src/**/*.test.tsx",
   ],
   testTimeout: 20_000,
-  cacheDirectory: '<rootDir>/.jest-cache',
-  coverageReporters: ['text', 'json-summary'],
+  cacheDirectory: "<rootDir>/.jest-cache",
+  coverageReporters: ["text", "json-summary"],
 };
 
 export default config;

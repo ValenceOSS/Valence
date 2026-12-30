@@ -1,6 +1,6 @@
-import type { expect } from 'vitest';
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
+import type { expect } from "vitest";
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
 
 type Tester = Parameters<typeof expect.addEqualityTesters>[0][number];
 

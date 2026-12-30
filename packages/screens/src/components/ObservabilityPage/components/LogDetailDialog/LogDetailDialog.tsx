@@ -1,12 +1,12 @@
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { describeLogDay, describeLogTime } from '@ValenceClient/admin/describeLogTime';
-import type { ReactNode } from 'react';
-import type { LogDetailDialogProps } from './LogDetailDialog.types';
-import { t } from '@ValenceI18n/t';
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { describeLogDay, describeLogTime } from "@ValenceClient/admin/describeLogTime";
+import type { ReactNode } from "react";
+import type { LogDetailDialogProps } from "./LogDetailDialog.types";
+import { t } from "@ValenceI18n/t";
 
 type RowProps = {
   name: string;
@@ -27,7 +27,7 @@ const Row = ({ name, children }: RowProps) => (
   </div>
 );
 
-Row.displayName = 'Row';
+Row.displayName = "Row";
 
 /**
  * Everything known about one log record.
@@ -52,7 +52,7 @@ const LogDetailDialog = ({ record, isOpen, onClose, onOpenJob }: LogDetailDialog
 
   return (
     <Dialog
-      label={t('screens.observabilityPage.logDetailDialog.logRecord')}
+      label={t("screens.observabilityPage.logDetailDialog.logRecord")}
       open={isOpen && record !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -60,32 +60,32 @@ const LogDetailDialog = ({ record, isOpen, onClose, onOpenJob }: LogDetailDialog
         }
       }}
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
-        <DialogTitle>{t('screens.observabilityPage.logDetailDialog.logRecord')}</DialogTitle>
+      <DialogHeader compact close closeLabel={t("common.close")}>
+        <DialogTitle>{t("screens.observabilityPage.logDetailDialog.logRecord")}</DialogTitle>
       </DialogHeader>
 
       <DialogContent>
         {record !== null && (
           <div className="flex flex-col gap-4">
             <dl className="flex flex-col divide-y divide-line">
-              <Row name={t('screens.observabilityPage.jobHistory.when')}>
-                {t('common.dayAtTime', {
+              <Row name={t("screens.observabilityPage.jobHistory.when")}>
+                {t("common.dayAtTime", {
                   day: describeLogDay(record.atMs),
                   time: describeLogTime(record.atMs),
                 })}
               </Row>
-              <Row name={t('screens.logDetailDialog.level')}>{record.level}</Row>
-              <Row name={t('common.source')}>{record.source}</Row>
+              <Row name={t("screens.logDetailDialog.level")}>{record.level}</Row>
+              <Row name={t("common.source")}>{record.source}</Row>
 
               {record.count > 1 && (
-                <Row name={t('screens.logDetailDialog.happened')}>
-                  {t('common.count.times', { count: record.count })}
+                <Row name={t("screens.logDetailDialog.happened")}>
+                  {t("common.count.times", { count: record.count })}
                 </Row>
               )}
 
               {said.map(([name, value]) => (
                 <Row key={name} name={name}>
-                  {name === 'jobId' && onOpenJob !== undefined ? (
+                  {name === "jobId" && onOpenJob !== undefined ? (
                     <Button
                       variant="link"
                       size="xs"
@@ -118,6 +118,6 @@ const LogDetailDialog = ({ record, isOpen, onClose, onOpenJob }: LogDetailDialog
   );
 };
 
-LogDetailDialog.displayName = 'LogDetailDialog';
+LogDetailDialog.displayName = "LogDetailDialog";
 
 export { LogDetailDialog };

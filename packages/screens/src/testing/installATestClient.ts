@@ -1,6 +1,6 @@
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import type { Platform } from '@ValenceClient/platform/Platform.types';
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import type { Platform } from "@ValenceClient/platform/Platform.types";
 
 /**
  * Tells the application it is running on a client, before anything asks it what kind.

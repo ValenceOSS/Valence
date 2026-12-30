@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import type { DeezerSong } from '@ValenceServer/music/web/deezer/DeezerSong';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import type { DeezerSong } from "@ValenceServer/music/web/deezer/DeezerSong";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const FoundSchema = z.object({
   data: z.array(z.object({ id: z.number().int().positive() })).catch([]),

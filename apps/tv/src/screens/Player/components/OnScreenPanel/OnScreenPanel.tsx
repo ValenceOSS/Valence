@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { MusicNote } from '@keyline-icons/react-native';
-import { ActionRow } from '@ValenceTv/components/ActionRow/ActionRow';
-import { CastPortrait } from '@ValenceTv/components/CastRow/components/CastPortrait/CastPortrait';
-import { SidePanel } from '@ValenceTv/components/SidePanel/SidePanel';
-import type { OnScreenPanelProps } from './OnScreenPanel.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { MusicNote } from "@keyline-icons/react-native";
+import { ActionRow } from "@ValenceTv/components/ActionRow/ActionRow";
+import { CastPortrait } from "@ValenceTv/components/CastRow/components/CastPortrait/CastPortrait";
+import { SidePanel } from "@ValenceTv/components/SidePanel/SidePanel";
+import type { OnScreenPanelProps } from "./OnScreenPanel.types";
+import { t } from "@ValenceI18n/t";
 
 const FACE = { width: 64, height: 96 };
 
@@ -22,7 +22,7 @@ const OnScreenPanel = ({ now, onOpenPerson, onOpenAlbum, onClose }: OnScreenPane
   const [{ people, song }] = useState(now);
 
   return (
-    <SidePanel title={t('common.whosOnScreen')}>
+    <SidePanel title={t("common.whosOnScreen")}>
       {song === null ? null : (
         <ActionRow
           label={song.title}
@@ -43,7 +43,7 @@ const OnScreenPanel = ({ now, onOpenPerson, onOpenAlbum, onClose }: OnScreenPane
         <ActionRow
           key={person.personId}
           label={person.name}
-          {...(person.role === '' ? {} : { note: person.role })}
+          {...(person.role === "" ? {} : { note: person.role })}
           face={<CastPortrait imageUrl={person.imageUrl} size={FACE} />}
           hasPreferredFocus={at === 0}
           onPress={() => {
@@ -54,8 +54,8 @@ const OnScreenPanel = ({ now, onOpenPerson, onOpenAlbum, onClose }: OnScreenPane
 
       {people.length === 0 && song === null ? (
         <ActionRow
-          label={t('common.close')}
-          note={t('common.whosOnScreen.nobodyInThisScene')}
+          label={t("common.close")}
+          note={t("common.whosOnScreen.nobodyInThisScene")}
           hasPreferredFocus
           onPress={onClose}
         />
@@ -64,6 +64,6 @@ const OnScreenPanel = ({ now, onOpenPerson, onOpenAlbum, onClose }: OnScreenPane
   );
 };
 
-OnScreenPanel.displayName = 'OnScreenPanel';
+OnScreenPanel.displayName = "OnScreenPanel";
 
 export { OnScreenPanel };

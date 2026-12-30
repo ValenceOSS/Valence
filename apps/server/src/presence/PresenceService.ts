@@ -1,15 +1,15 @@
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
-import type { DeviceIdentity } from '@ValenceContracts/schemas/DeviceIdentity';
-import { nameTheDevice } from '@ValenceCore/functions/nameTheDevice';
-import { describePlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
-import type { PlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
-import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
-import type { TranscodeReuse } from '@ValenceContracts/schemas/TranscodeReuse';
-import type { PlaybackHardware } from '@ValenceContracts/schemas/PlaybackHardware';
-import type { MusicCommand } from '@ValenceContracts/schemas/MusicRemote';
-import type { VideoCommand } from '@ValenceContracts/schemas/VideoRemote';
-import type { BookCommand } from '@ValenceContracts/schemas/BookRemote';
-import { settleBuffer } from './settleBuffer';
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
+import type { DeviceIdentity } from "@ValenceContracts/schemas/DeviceIdentity";
+import { nameTheDevice } from "@ValenceCore/functions/nameTheDevice";
+import { describePlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
+import type { PlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
+import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
+import type { TranscodeReuse } from "@ValenceContracts/schemas/TranscodeReuse";
+import type { PlaybackHardware } from "@ValenceContracts/schemas/PlaybackHardware";
+import type { MusicCommand } from "@ValenceContracts/schemas/MusicRemote";
+import type { VideoCommand } from "@ValenceContracts/schemas/VideoRemote";
+import type { BookCommand } from "@ValenceContracts/schemas/BookRemote";
+import { settleBuffer } from "./settleBuffer";
 
 type PresencePlayback = {
   mediaId: string;
@@ -19,7 +19,7 @@ type PresencePlayback = {
   episodeNumber: number | null;
   hasPoster: boolean;
   hasBackdrop: boolean;
-  mode: 'direct' | 'transcode';
+  mode: "direct" | "transcode";
   plan: PlaybackPlan;
   reuse: TranscodeReuse | null;
   transcoderSessionId: string | null;
@@ -77,17 +77,17 @@ type PresenceViewing = {
 };
 
 type PresenceControlEvent =
-  | { kind: 'stopped'; reason: string }
-  | { kind: 'paused'; reason: string }
-  | { kind: 'resumed' }
-  | { kind: 'message'; text: string }
-  | { kind: 'music'; command: MusicCommand; fromClientId: string; fromLabel: string }
-  | { kind: 'video'; command: VideoCommand; fromClientId: string; fromLabel: string }
-  | { kind: 'book'; command: BookCommand };
+  | { kind: "stopped"; reason: string }
+  | { kind: "paused"; reason: string }
+  | { kind: "resumed" }
+  | { kind: "message"; text: string }
+  | { kind: "music"; command: MusicCommand; fromClientId: string; fromLabel: string }
+  | { kind: "video"; command: VideoCommand; fromClientId: string; fromLabel: string }
+  | { kind: "book"; command: BookCommand };
 
 type PresenceStartPlaybackInput = Omit<
   PresencePlayback,
-  'isPlaying' | 'pausedByAdmin' | 'startedAt' | 'health' | 'hardware'
+  "isPlaying" | "pausedByAdmin" | "startedAt" | "health" | "hardware"
 > & { hardware?: PlaybackHardware | null };
 
 type PresenceWatchers = {
@@ -195,7 +195,7 @@ const createPresenceService = (
     fromServer: entry.fromServer,
     deviceLabel: entry.deviceLabel,
     clientLabel: entry.clientLabel,
-    clientKind: entry.clientKind ?? 'browser',
+    clientKind: entry.clientKind ?? "browser",
     mediaId: playback.mediaId,
     mode: describePlaybackMode(playback.plan),
     positionSeconds: playback.health?.positionSeconds ?? null,
@@ -370,7 +370,7 @@ const createPresenceService = (
           playback.isPlaying,
           playback.health?.positionSeconds,
           playback.health?.bufferedAheadSeconds,
-        ].join(':');
+        ].join(":");
       const wasSaying = saying();
       const wasPlaying = playback.isPlaying;
       const at = now();
@@ -473,7 +473,7 @@ const createPresenceService = (
         return false;
       }
 
-      connection.send({ kind: 'message', text });
+      connection.send({ kind: "message", text });
 
       return true;
     },
@@ -497,7 +497,7 @@ const createPresenceService = (
         watchers.onPlaybackPaused?.(viewing(connection.entry, playback));
       }
 
-      connection.send({ kind: 'paused', reason });
+      connection.send({ kind: "paused", reason });
       announce();
 
       return true;
@@ -525,7 +525,7 @@ const createPresenceService = (
         }
       }
 
-      connection.send({ kind: 'resumed' });
+      connection.send({ kind: "resumed" });
       announce();
 
       return true;
@@ -539,7 +539,7 @@ const createPresenceService = (
       }
 
       endPlayback(connection);
-      connection.send({ kind: 'stopped', reason });
+      connection.send({ kind: "stopped", reason });
       announce();
 
       return true;

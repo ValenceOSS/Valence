@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { saveControlsConnectedApps } from '@ValenceClient/admin/fetchAdmin';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { failureOfAnswer } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { saveControlsConnectedApps } from "@ValenceClient/admin/fetchAdmin";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { failureOfAnswer } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Whether Valence works the connected apps libraries hand their requests to, from a title's page,
@@ -24,15 +24,15 @@ const ConnectedAppsControl = () => {
     <List inset>
       <ListRow
         title={t(
-          'screens.adminArea.arrAppsPanel.connectedAppsControl.controlConnectedAppsFromValence',
+          "screens.adminArea.arrAppsPanel.connectedAppsControl.controlConnectedAppsFromValence",
         )}
         description={t(
-          'screens.adminArea.arrAppsPanel.connectedAppsControl.letsYouSearchAConnectedApps',
+          "screens.adminArea.arrAppsPanel.connectedAppsControl.letsYouSearchAConnectedApps",
         )}
       >
         <Switch
           label={t(
-            'screens.adminArea.arrAppsPanel.connectedAppsControl.controlConnectedAppsFromValence',
+            "screens.adminArea.arrAppsPanel.connectedAppsControl.controlConnectedAppsFromValence",
           )}
           hideLabel
           checked={isOn}
@@ -47,12 +47,12 @@ const ConnectedAppsControl = () => {
               .then((saved) => {
                 tellOutcome(
                   t(
-                    'screens.adminArea.arrAppsPanel.connectedAppsControl.connectedAppsSettingSaved',
+                    "screens.adminArea.arrAppsPanel.connectedAppsControl.connectedAppsSettingSaved",
                   ),
                   failureOfAnswer(
                     saved,
                     t(
-                      'screens.adminArea.arrAppsPanel.connectedAppsControl.theConnectedAppsSettingCouldNot',
+                      "screens.adminArea.arrAppsPanel.connectedAppsControl.theConnectedAppsSettingCouldNot",
                     ),
                   ),
                 );
@@ -72,6 +72,6 @@ const ConnectedAppsControl = () => {
   );
 };
 
-ConnectedAppsControl.displayName = 'ConnectedAppsControl';
+ConnectedAppsControl.displayName = "ConnectedAppsControl";
 
 export { ConnectedAppsControl };

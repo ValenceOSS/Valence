@@ -1,10 +1,10 @@
-import { randomUUID } from 'node:crypto';
-import { createWriteStream } from 'node:fs';
-import { access, mkdir, rename, rm, stat, statfs, truncate, writeFile } from 'node:fs/promises';
-import { basename, dirname, join } from 'node:path';
-import { Readable, Transform } from 'node:stream';
-import { pipeline } from 'node:stream/promises';
-import type { UploadDisk, UploadRefusal, UploadResult } from '@ValenceServer/uploads/UploadDisk';
+import { randomUUID } from "node:crypto";
+import { createWriteStream } from "node:fs";
+import { access, mkdir, rename, rm, stat, statfs, truncate, writeFile } from "node:fs/promises";
+import { basename, dirname, join } from "node:path";
+import { Readable, Transform } from "node:stream";
+import { pipeline } from "node:stream/promises";
+import type { UploadDisk, UploadRefusal, UploadResult } from "@ValenceServer/uploads/UploadDisk";
 
 /**
  * Reads the code a filesystem error carries, such as `EROFS`, where it carries one.
@@ -13,7 +13,7 @@ import type { UploadDisk, UploadRefusal, UploadResult } from '@ValenceServer/upl
  * @returns The code, or nothing.
  */
 const codeOf = (error: Error): string | null =>
-  'code' in error && typeof error.code === 'string' ? error.code : null;
+  "code" in error && typeof error.code === "string" ? error.code : null;
 
 /**
  * Whether something is already at a path.
@@ -37,11 +37,11 @@ const isThere = async (path: string): Promise<boolean> =>
 const refusalOf = (error: Error | null): UploadRefusal => {
   const code = error === null ? null : codeOf(error);
 
-  if (code === 'EROFS') {
-    return { kind: 'readOnly' };
+  if (code === "EROFS") {
+    return { kind: "readOnly" };
   }
 
-  return code === 'EACCES' || code === 'EPERM' ? { kind: 'denied' } : { kind: 'failed' };
+  return code === "EACCES" || code === "EPERM" ? { kind: "denied" } : { kind: "failed" };
 };
 
 /**
@@ -61,7 +61,7 @@ const limitedTo = (most: number) => {
 
         if (seen > most) {
           passed = seen;
-          callback(new Error('more bytes arrived than were allowed'));
+          callback(new Error("more bytes arrived than were allowed"));
 
           return;
         }
@@ -113,7 +113,7 @@ const createUploadDisk = (
 
     try {
       if (await isThere(destination)) {
-        return { kind: 'exists' };
+        return { kind: "exists" };
       }
 
       await mkdir(dirname(destination), { recursive: true });
@@ -123,18 +123,18 @@ const createUploadDisk = (
       await pipeline(
         Readable.fromWeb(body),
         limit.stream,
-        createWriteStream(partial, { flags: 'wx' }),
+        createWriteStream(partial, { flags: "wx" }),
       );
 
       if (await isThere(destination)) {
         await rm(partial, { force: true });
 
-        return { kind: 'exists' };
+        return { kind: "exists" };
       }
 
       await rename(partial, destination);
 
-      return { kind: 'written', bytes: (await stat(destination)).size };
+      return { kind: "written", bytes: (await stat(destination)).size };
     } catch (error) {
       await rm(partial, { force: true }).catch(() => undefined);
 
@@ -145,13 +145,13 @@ const createUploadDisk = (
   begin: async (destination, staging) => {
     try {
       if (await isThere(destination)) {
-        return { kind: 'exists' };
+        return { kind: "exists" };
       }
 
       await mkdir(dirname(destination), { recursive: true });
-      await writeFile(staging, new Uint8Array(), { flag: 'wx' });
+      await writeFile(staging, new Uint8Array(), { flag: "wx" });
 
-      return { kind: 'begun' };
+      return { kind: "begun" };
     } catch (error) {
       return refusalOf(error instanceof Error ? error : null);
     }
@@ -161,16 +161,16 @@ const createUploadDisk = (
     const limit = limitedTo(most);
 
     try {
-      const into = createWriteStream(staging, { flags: 'r+', start: offset });
+      const into = createWriteStream(staging, { flags: "r+", start: offset });
 
       await pipeline(Readable.fromWeb(body), limit.stream, into);
 
-      return { kind: 'written', bytes: into.bytesWritten };
+      return { kind: "written", bytes: into.bytesWritten };
     } catch (error) {
       const passedAt = limit.passedAt();
 
       if (passedAt !== null) {
-        return { kind: 'written', bytes: passedAt };
+        return { kind: "written", bytes: passedAt };
       }
 
       return refusalOf(error instanceof Error ? error : null);
@@ -180,13 +180,13 @@ const createUploadDisk = (
   finish: async (staging, destination, bytes) => {
     try {
       if (await isThere(destination)) {
-        return { kind: 'exists' };
+        return { kind: "exists" };
       }
 
       await truncate(staging, bytes);
       await rename(staging, destination);
 
-      return { kind: 'written', bytes: (await stat(destination)).size };
+      return { kind: "written", bytes: (await stat(destination)).size };
     } catch (error) {
       return refusalOf(error instanceof Error ? error : null);
     }

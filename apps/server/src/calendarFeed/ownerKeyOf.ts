@@ -1,4 +1,4 @@
-import type { CalendarFeedOwner } from '@ValenceServer/calendarFeed/CalendarFeedOwner';
+import type { CalendarFeedOwner } from "@ValenceServer/calendarFeed/CalendarFeedOwner";
 
 /**
  * The one value a calendar link's owner is known by, so the database can hold each person to a

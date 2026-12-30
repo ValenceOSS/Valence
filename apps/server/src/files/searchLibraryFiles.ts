@@ -1,13 +1,13 @@
-import { resolve } from 'node:path';
-import { findByName } from '@ValenceServer/folders/findByName';
-import { libraryOf } from '@ValenceServer/files/libraryOf';
-import { staysInsideLibrary } from '@ValenceServer/files/staysInsideLibrary';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import type { LibraryFileSearch } from '@ValenceContracts/schemas/LibraryFiles';
-import type { FolderDisk } from '@ValenceServer/folders/FolderDisk';
-import type { EntryDescription, ListedEntry } from '@ValenceServer/files/describeLibraryEntries';
+import { resolve } from "node:path";
+import { findByName } from "@ValenceServer/folders/findByName";
+import { libraryOf } from "@ValenceServer/files/libraryOf";
+import { staysInsideLibrary } from "@ValenceServer/files/staysInsideLibrary";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import type { LibraryFileSearch } from "@ValenceContracts/schemas/LibraryFiles";
+import type { FolderDisk } from "@ValenceServer/folders/FolderDisk";
+import type { EntryDescription, ListedEntry } from "@ValenceServer/files/describeLibraryEntries";
 
-type LibraryFileSearchAnswer = { kind: 'found'; search: LibraryFileSearch } | { kind: 'outside' };
+type LibraryFileSearchAnswer = { kind: "found"; search: LibraryFileSearch } | { kind: "outside" };
 
 /**
  * Finds the files and folders whose names hold some words, a few levels below a folder inside a
@@ -28,13 +28,13 @@ const searchLibraryFiles = async (
   within: string | undefined,
   describe: (entries: readonly ListedEntry[]) => Promise<Record<string, EntryDescription>>,
 ): Promise<LibraryFileSearchAnswer> => {
-  const isEverywhere = within === undefined || within.trim() === '';
+  const isEverywhere = within === undefined || within.trim() === "";
 
   if (!isEverywhere) {
     const library = libraryOf(libraries, within);
 
     if (library === null || !(await staysInsideLibrary(library, within))) {
-      return { kind: 'outside' };
+      return { kind: "outside" };
     }
   }
 
@@ -47,7 +47,7 @@ const searchLibraryFiles = async (
   const known = await describe(found);
 
   return {
-    kind: 'found',
+    kind: "found",
     search: {
       entries: found.map((one) => ({
         ...one,

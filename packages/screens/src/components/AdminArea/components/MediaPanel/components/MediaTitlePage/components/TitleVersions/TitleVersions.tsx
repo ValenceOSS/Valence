@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { useQueryClient } from '@tanstack/react-query';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { chooseVersion } from '@ValenceClient/admin/chooseVersion';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { VersionRow } from './components/VersionRow/VersionRow';
-import type { VersionChoiceRequest } from '@ValenceContracts/schemas/VersionChoice';
-import type { TitleVersionsProps } from './TitleVersions.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { useQueryClient } from "@tanstack/react-query";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { chooseVersion } from "@ValenceClient/admin/chooseVersion";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { VersionRow } from "./components/VersionRow/VersionRow";
+import type { VersionChoiceRequest } from "@ValenceContracts/schemas/VersionChoice";
+import type { TitleVersionsProps } from "./TitleVersions.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A film's versions on its Files tab, such as a theatrical and an extended cut: what each is
@@ -36,17 +36,17 @@ const TitleVersions = ({ versions, paths, onSplit }: TitleVersionsProps) => {
       return;
     }
 
-    worked(t('screens.adminArea.titleDetails.saved'));
+    worked(t("screens.adminArea.titleDetails.saved"));
     await cache.invalidateQueries({ queryKey: adminQueries.key });
     await cache.invalidateQueries({ queryKey: libraryQueries.key });
   };
 
   return (
-    <Card title={t('screens.adminArea.titleVersions.versions')}>
+    <Card title={t("screens.adminArea.titleVersions.versions")}>
       <div className="@container flex flex-col gap-1">
         <ul className="flex flex-col divide-y divide-line">
           {versions.map((version, at) => {
-            const path = paths[version.lead.id] ?? '';
+            const path = paths[version.lead.id] ?? "";
 
             return (
               <VersionRow
@@ -73,13 +73,13 @@ const TitleVersions = ({ versions, paths, onSplit }: TitleVersionsProps) => {
           })}
         </ul>
         <p className="font-body text-xs text-muted">
-          {t('screens.adminArea.titleVersions.namesAndTheDefaultAreKept')}
+          {t("screens.adminArea.titleVersions.namesAndTheDefaultAreKept")}
         </p>
       </div>
     </Card>
   );
 };
 
-TitleVersions.displayName = 'TitleVersions';
+TitleVersions.displayName = "TitleVersions";
 
 export { TitleVersions };

@@ -1,8 +1,8 @@
-import { requestsViewsFor } from '@ValenceScreens/requests/requestsViewsFor';
-import { requestsViewShown } from '@ValenceScreens/requests/requestsViewShown';
-import type { TabNavChoices } from '@ValenceLabs/core/components/Tabs/Tabs.types';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import { t } from '@ValenceI18n/t';
+import { requestsViewsFor } from "@ValenceScreens/requests/requestsViewsFor";
+import { requestsViewShown } from "@ValenceScreens/requests/requestsViewShown";
+import type { TabNavChoices } from "@ValenceLabs/core/components/Tabs/Tabs.types";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The choice between the Requests views — Discover, Movies, Shows, Music, Books and your own
@@ -19,11 +19,11 @@ const requestsChoicesFor = (
   onSelect: (requestsView: string | null) => void,
   kinds: ReadonlySet<MediaRequestKind>,
 ): TabNavChoices => ({
-  label: t('screens.requests.requestsChoicesFor.whatToDiscover'),
+  label: t("screens.requests.requestsChoicesFor.whatToDiscover"),
   options: requestsViewsFor(kinds).map((view) => ({ value: view.id, label: view.label })),
   value: requestsViewShown(requestsView),
   onValueChange: (id: string) => {
-    onSelect(id === 'discover' ? null : id);
+    onSelect(id === "discover" ? null : id);
   },
 });
 

@@ -1,17 +1,17 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { extname, join } from 'node:path';
-import { PICTURE_FOLDERS } from './PICTURE_FOLDERS';
-import { processFace } from './processFace';
-import { MOVING_FACE_TYPES } from './MOVING_FACE_TYPES';
-import { cropPicture } from './cropPicture';
-import { CROPS } from './CROPS';
-import { framedNameOf } from './framedNameOf';
-import { processedNameOf } from './processedNameOf';
-import { isThere } from './isThere';
-import { moveFile } from './moveFile';
-import sharp from 'sharp';
-import type { PictureTone } from '@ValenceCore/pictures/PictureTone';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { extname, join } from "node:path";
+import { PICTURE_FOLDERS } from "./PICTURE_FOLDERS";
+import { processFace } from "./processFace";
+import { MOVING_FACE_TYPES } from "./MOVING_FACE_TYPES";
+import { cropPicture } from "./cropPicture";
+import { CROPS } from "./CROPS";
+import { framedNameOf } from "./framedNameOf";
+import { processedNameOf } from "./processedNameOf";
+import { isThere } from "./isThere";
+import { moveFile } from "./moveFile";
+import sharp from "sharp";
+import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 
 /**
  * Whether a framed face is to be made again from its original: it cannot be read, or it was kept

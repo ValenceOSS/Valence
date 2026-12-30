@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import type { RefObject } from 'react';
+import { useCallback, useEffect, useState } from "react";
+import type { RefObject } from "react";
 
 /**
  * Lets an element be taken to fill the whole screen and put back, and says whether it is so now
@@ -21,10 +21,10 @@ const useFullscreen = (
       );
     };
 
-    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener("fullscreenchange", sync);
 
     return () => {
-      document.removeEventListener('fullscreenchange', sync);
+      document.removeEventListener("fullscreenchange", sync);
     };
   }, [target]);
 

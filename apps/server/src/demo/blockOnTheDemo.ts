@@ -1,10 +1,10 @@
-import { createMiddleware } from 'hono/factory';
-import { refuse } from '@ValenceI18n/refuse';
-import { DEMO_BLOCKS } from '@ValenceServer/demo/DEMO_BLOCKS';
-import { DEMO_FIXED_PROFILE_FIELDS } from '@ValenceServer/demo/DEMO_FIXED_PROFILE_FIELDS';
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { Hono } from 'hono';
+import { createMiddleware } from "hono/factory";
+import { refuse } from "@ValenceI18n/refuse";
+import { DEMO_BLOCKS } from "@ValenceServer/demo/DEMO_BLOCKS";
+import { DEMO_FIXED_PROFILE_FIELDS } from "@ValenceServer/demo/DEMO_FIXED_PROFILE_FIELDS";
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { Hono } from "hono";
 
 /**
  * Turns a shared demo account away from everything that would spoil the demo for the next visitor:
@@ -18,12 +18,12 @@ import type { Hono } from 'hono';
  * @param isOnTheDemo - Whether a request comes from a demo account.
  */
 const blockOnTheDemo = (
-  app: Pick<Hono, 'on'>,
+  app: Pick<Hono, "on">,
   isOnTheDemo: (headers: Headers) => Promise<boolean>,
 ): void => {
   const block = createMiddleware(async (context, next) => {
     if (await isOnTheDemo(context.req.raw.headers)) {
-      return context.json(refuse('error.account.theDemoAccountCannotDoThat'), 403);
+      return context.json(refuse("error.account.theDemoAccountCannotDoThat"), 403);
     }
 
     await next();
@@ -41,7 +41,7 @@ const blockOnTheDemo = (
       Object.keys(asked.data).some((field) => DEMO_FIXED_PROFILE_FIELDS.includes(field)) &&
       (await isOnTheDemo(context.req.raw.headers))
     ) {
-      return context.json(refuse('error.account.theDemoAccountCannotDoThat'), 403);
+      return context.json(refuse("error.account.theDemoAccountCannotDoThat"), 403);
     }
 
     await next();
@@ -53,7 +53,7 @@ const blockOnTheDemo = (
     app.on(method, path, block);
   }
 
-  app.on('PATCH', '/api/profiles/:profileId', keepTheProfileAsItIs);
+  app.on("PATCH", "/api/profiles/:profileId", keepTheProfileAsItIs);
 };
 
 export { blockOnTheDemo };

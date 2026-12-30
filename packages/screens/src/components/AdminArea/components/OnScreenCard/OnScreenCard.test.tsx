@@ -1,8 +1,8 @@
-import { screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { OnScreenCard } from './OnScreenCard';
+import { screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
+import { OnScreenCard } from "./OnScreenCard";
 
 const settings = vi.hoisted(() => ({ findsFaces: false, findsSongs: true }));
 
@@ -10,7 +10,7 @@ const saveOnScreenFinding = vi.hoisted(() =>
   vi.fn<(finding: Partial<typeof settings>) => Promise<boolean>>(),
 );
 
-vi.mock('@ValenceClient/admin/fetchAdmin', () => ({
+vi.mock("@ValenceClient/admin/fetchAdmin", () => ({
   fetchAdminOverview: () => Promise.resolve({ settings: { ...settings } }),
   saveOnScreenFinding,
 }));
@@ -25,16 +25,16 @@ beforeEach(() => {
   });
 });
 
-describe('OnScreenCard', () => {
-  it('turns finding the cast on without touching songs', async () => {
+describe("OnScreenCard", () => {
+  it("turns finding the cast on without touching songs", async () => {
     renderInAnAddress(<OnScreenCard />);
 
-    const cast = screen.getByRole('switch', { name: 'Recognise the cast' });
+    const cast = screen.getByRole("switch", { name: "Recognise the cast" });
 
     await waitFor(() => {
-      expect(screen.getByRole('switch', { name: 'Recognise songs' })).toHaveAttribute(
-        'aria-checked',
-        'true',
+      expect(screen.getByRole("switch", { name: "Recognise songs" })).toHaveAttribute(
+        "aria-checked",
+        "true",
       );
     });
     await userEvent.click(cast);
@@ -43,24 +43,24 @@ describe('OnScreenCard', () => {
     await waitFor(() => {
       expect(cast).toBeEnabled();
     });
-    expect(cast).toHaveAttribute('aria-checked', 'true');
+    expect(cast).toHaveAttribute("aria-checked", "true");
   });
 
-  it('turns back where it could not be saved', async () => {
+  it("turns back where it could not be saved", async () => {
     saveOnScreenFinding.mockResolvedValue(false);
 
     renderInAnAddress(<OnScreenCard />);
 
-    const songs = screen.getByRole('switch', { name: 'Recognise songs' });
+    const songs = screen.getByRole("switch", { name: "Recognise songs" });
 
     await waitFor(() => {
-      expect(songs).toHaveAttribute('aria-checked', 'true');
+      expect(songs).toHaveAttribute("aria-checked", "true");
     });
     await userEvent.click(songs);
 
     await waitFor(() => {
       expect(songs).toBeEnabled();
     });
-    expect(songs).toHaveAttribute('aria-checked', 'true');
+    expect(songs).toHaveAttribute("aria-checked", "true");
   });
 });

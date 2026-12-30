@@ -1,7 +1,7 @@
-import type { View } from 'react-native';
-import type { Spot } from '@ValenceTv/components/Flight/Flight.types';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { Tab } from '@ValenceTv/navigation/Tab';
+import type { View } from "react-native";
+import type { Spot } from "@ValenceTv/components/Flight/Flight.types";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { Tab } from "@ValenceTv/navigation/Tab";
 
 type TopBarProps = {
   current: Tab;

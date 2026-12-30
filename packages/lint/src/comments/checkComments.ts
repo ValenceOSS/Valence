@@ -1,14 +1,14 @@
-import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
-import { findProseComments } from './findProseComments';
-import type { Language, ProseComment } from './findProseComments';
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { findProseComments } from "./findProseComments";
+import type { Language, ProseComment } from "./findProseComments";
 
-const ROOT = join(import.meta.dirname, '..', '..', '..', '..');
+const ROOT = join(import.meta.dirname, "..", "..", "..", "..");
 
 const LANGUAGES: Record<string, Language> = {
-  '.rs': 'rust',
-  '.css': 'css',
+  ".rs": "rust",
+  ".css": "css",
 };
 
 /**
@@ -17,13 +17,13 @@ const LANGUAGES: Record<string, Language> = {
  * @returns Every such file that is still on disk, as paths.
  */
 const filesToCheck = (): string[] =>
-  execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], {
+  execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "-z"], {
     cwd: ROOT,
-    encoding: 'utf8',
+    encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
   })
-    .split('\0')
-    .filter((file) => file !== '')
+    .split("\0")
+    .filter((file) => file !== "")
     .map((file) => join(ROOT, file))
     .filter((path) => existsSync(path));
 
@@ -40,7 +40,7 @@ const languageOf = (path: string): Language | null => {
   return extension === undefined ? null : (LANGUAGES[extension] ?? null);
 };
 
-const isFixing = process.argv.includes('--fix');
+const isFixing = process.argv.includes("--fix");
 
 /**
  * Rewrites a file with its prose comments removed. Cuts are made back to front so that the line
@@ -52,17 +52,17 @@ const isFixing = process.argv.includes('--fix');
  * @returns The file without them.
  */
 const withoutComments = (source: string, comments: ProseComment[]): string => {
-  const lines = source.split('\n');
+  const lines = source.split("\n");
 
   for (const comment of [...comments].reverse()) {
-    const opening = lines[comment.line - 1] ?? '';
+    const opening = lines[comment.line - 1] ?? "";
     const kept = opening.slice(0, comment.column).trimEnd();
-    const isAlone = kept === '';
+    const isAlone = kept === "";
 
     lines.splice(comment.line - 1, comment.endLine - comment.line + 1, ...(isAlone ? [] : [kept]));
   }
 
-  return lines.join('\n');
+  return lines.join("\n");
 };
 
 let count = 0;
@@ -74,7 +74,7 @@ for (const path of filesToCheck()) {
     continue;
   }
 
-  const source = readFileSync(path, 'utf8');
+  const source = readFileSync(path, "utf8");
   const comments = findProseComments(source, language);
 
   if (comments.length === 0) {

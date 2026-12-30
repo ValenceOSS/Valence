@@ -1,33 +1,33 @@
-@import '@valence/ui/src/styles/valence.css';
-@import '@valence/ui/src/styles/showcase.css';
-@import '@valence/ui/src/styles/site.css';
-@source '../../../../packages/screens/src';
+@import "@valence/ui/src/styles/valence.css";
+@import "@valence/ui/src/styles/showcase.css";
+@import "@valence/ui/src/styles/site.css";
+@source "../../../../packages/screens/src";
 
 @font-face {
-  font-family: 'Outfit';
-  src: url('../fonts/Outfit-Variable.woff2') format('woff2');
+  font-family: "Outfit";
+  src: url("../fonts/Outfit-Variable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 @theme {
-  --font-sans: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --color-phone-edge: #0b0b0d;
   --color-phone-glass: #16233f;
   --color-phone-floor: #0a0d16;
 }
 
 .landing-app-face {
-  --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Clash Grotesk', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Clash Grotesk", "Satoshi", ui-sans-serif, system-ui, sans-serif;
   font-family: var(--font-body);
 }
 
-.landing-app-face [class*='bg-[var(--frame-panel)]'] {
+.landing-app-face [class*="bg-[var(--frame-panel)]"] {
   border-color: transparent;
 }
 
@@ -48,16 +48,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion='full']) .valence-band-run {
+  :root:not([data-motion="full"]) .valence-band-run {
     animation: none;
   }
 }
 
-:root[data-motion='reduced'] .valence-band-run {
+:root[data-motion="reduced"] .valence-band-run {
   animation: none;
 }
 
-:root[data-graphics='software'] * {
+:root[data-graphics="software"] * {
   backdrop-filter: none !important;
 }
 
@@ -79,7 +79,7 @@
   --surface-active: color-mix(in oklab, var(--color-text) 12%, transparent);
 }
 
-:root[data-theme='dark'] .landing-nav-page-surface {
+:root[data-theme="dark"] .landing-nav-page-surface {
   --surface-hover: color-mix(in oklab, white 10%, transparent);
   --surface-active: color-mix(in oklab, white 20%, transparent);
 }
@@ -92,7 +92,7 @@ body {
 @custom-variant acted (&:where([data-acted] *));
 
 @property --color-pink {
-  syntax: '<color>';
+  syntax: "<color>";
   inherits: true;
   initial-value: oklch(0.66 0.21 5);
 }
@@ -132,22 +132,22 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion='full']) .valence-iso__plane,
-  :root:not([data-motion='full']) .valence-iso__plane > * {
+  :root:not([data-motion="full"]) .valence-iso__plane,
+  :root:not([data-motion="full"]) .valence-iso__plane > * {
     transition: none;
   }
 
-  :root:not([data-motion='full']) .group:is(:hover, :focus-within) .valence-iso__plane {
+  :root:not([data-motion="full"]) .group:is(:hover, :focus-within) .valence-iso__plane {
     transform: scale(0.95);
   }
 }
 
-:root[data-motion='reduced'] .valence-iso__plane,
-:root[data-motion='reduced'] .valence-iso__plane > * {
+:root[data-motion="reduced"] .valence-iso__plane,
+:root[data-motion="reduced"] .valence-iso__plane > * {
   transition: none;
 }
 
-:root[data-motion='reduced'] .group:is(:hover, :focus-within) .valence-iso__plane {
+:root[data-motion="reduced"] .group:is(:hover, :focus-within) .valence-iso__plane {
   transform: scale(0.95);
 }
 
@@ -156,7 +156,7 @@ body {
   overflow-x: clip;
 }
 
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   --card-face: #1a1a1a;
   --card-face-line: #272727;
   --card-title: #ebebeb;
@@ -166,7 +166,7 @@ body {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:not([data-theme="light"]) {
     --card-face: #1a1a1a;
     --card-face-line: #272727;
     --card-title: #ebebeb;
@@ -185,7 +185,7 @@ body {
   overflow-x: clip;
 }
 
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   --card-face: #1a1a1a;
   --card-face-line: #272727;
   --card-title: #ebebeb;
@@ -195,7 +195,7 @@ body {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:not([data-theme="light"]) {
     --card-face: #1a1a1a;
     --card-face-line: #272727;
     --card-title: #ebebeb;
@@ -209,7 +209,7 @@ h3 {
   font-family: var(--font-display);
 }
 
-:root[data-theme='dark'] header {
+:root[data-theme="dark"] header {
   --color-surface-raised: #121212;
   --color-border: #272727;
   --color-text-muted: #a3a3a3;
@@ -218,7 +218,7 @@ h3 {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) header {
+  :root:not([data-theme="light"]) header {
     --color-surface-raised: #121212;
     --color-border: #272727;
     --color-text-muted: #a3a3a3;

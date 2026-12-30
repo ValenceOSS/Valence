@@ -1,5 +1,5 @@
-import { JobStatsSchema } from '@ValenceContracts/schemas/JobRun';
-import type { JobStats } from '@ValenceContracts/schemas/JobRun';
+import { JobStatsSchema } from "@ValenceContracts/schemas/JobRun";
+import type { JobStats } from "@ValenceContracts/schemas/JobRun";
 
 /**
  * Reads how each kind of job has gone since a moment: how many runs, how they ended, how long the
@@ -9,9 +9,9 @@ import type { JobStats } from '@ValenceContracts/schemas/JobRun';
  * @returns The summary, with no kinds where the server could not say.
  */
 const fetchJobStats = async (sinceMs?: number): Promise<JobStats> => {
-  const asked = sinceMs === undefined ? '' : `?sinceMs=${sinceMs.toString()}`;
+  const asked = sinceMs === undefined ? "" : `?sinceMs=${sinceMs.toString()}`;
   const response = await fetch(`/api/admin/jobs/stats${asked}`, {
-    credentials: 'same-origin',
+    credentials: "same-origin",
   }).catch(() => null);
   const nothing: JobStats = { sinceMs: sinceMs ?? 0, kinds: [] };
 

@@ -1,10 +1,10 @@
-import { chaptersForRecording } from '@ValenceServer/books/matching/chaptersForRecording';
-import { pickConfidentMatch } from '@ValenceServer/books/matching/pickConfidentMatch';
-import { scoredSubjectOf } from '@ValenceServer/books/matching/scoredSubjectOf';
-import { findSayingWhy } from '@ValenceServer/sources/findSayingWhy';
-import type { AudiobookCatalogue } from '@ValenceServer/books/matching/AudiobookCatalogue';
-import type { BookMatchSubject } from '@ValenceServer/books/matching/BookMatchSubject';
-import type { MatchedChapter } from '@ValenceServer/books/matching/MatchedChapter';
+import { chaptersForRecording } from "@ValenceServer/books/matching/chaptersForRecording";
+import { pickConfidentMatch } from "@ValenceServer/books/matching/pickConfidentMatch";
+import { scoredSubjectOf } from "@ValenceServer/books/matching/scoredSubjectOf";
+import { findSayingWhy } from "@ValenceServer/sources/findSayingWhy";
+import type { AudiobookCatalogue } from "@ValenceServer/books/matching/AudiobookCatalogue";
+import type { BookMatchSubject } from "@ValenceServer/books/matching/BookMatchSubject";
+import type { MatchedChapter } from "@ValenceServer/books/matching/MatchedChapter";
 
 /**
  * Looks an audiobook up on Audible for its chapter list: by the Audible id its files name, or by its
@@ -23,10 +23,10 @@ const findOnlineChapters = async (
   const { asin } = subject;
   const author = subject.book.authors?.[0];
   const { found, refusal } = await findSayingWhy(async () => {
-    const named = asin === null ? null : await catalogue.find('audible', asin);
+    const named = asin === null ? null : await catalogue.find("audible", asin);
     const recordings =
       named === null
-        ? await catalogue.search('audible', {
+        ? await catalogue.search("audible", {
             title: subject.book.title,
             ...(author === undefined ? {} : { author }),
           })

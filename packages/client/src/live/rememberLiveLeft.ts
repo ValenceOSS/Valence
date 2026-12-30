@@ -1,5 +1,5 @@
-import { LIVE_LEFT } from '@ValenceClient/live/LIVE_LEFT';
-import type { LiveLeaving } from '@ValenceContracts/schemas/LiveTv';
+import { LIVE_LEFT } from "@ValenceClient/live/LIVE_LEFT";
+import type { LiveLeaving } from "@ValenceContracts/schemas/LiveTv";
 
 /**
  * Remembers the channel or programme a player was showing as it closed, so the next player opened

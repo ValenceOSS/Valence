@@ -1,51 +1,51 @@
-import { Star } from '@keyline-icons/react-native';
-import { History, Star as StarFilled } from '@keyline-icons/react-native/fill';
-import { memo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
-import { liveChannelLogoUrl } from '@ValenceClient/live/liveChannelLogoUrl';
-import { liveClockTime } from '@ValenceClient/live/liveClockTime';
-import type { AChannelRowProps } from './AChannelRow.types';
-import { t } from '@ValenceI18n/t';
+import { Star } from "@keyline-icons/react-native";
+import { History, Star as StarFilled } from "@keyline-icons/react-native/fill";
+import { memo, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
+import { liveChannelLogoUrl } from "@ValenceClient/live/liveChannelLogoUrl";
+import { liveClockTime } from "@ValenceClient/live/liveClockTime";
+import type { AChannelRowProps } from "./AChannelRow.types";
+import { t } from "@ValenceI18n/t";
 
 const LOGO = 56;
 
 const styles = StyleSheet.create({
-  bar: { borderRadius: 2, height: 3, overflow: 'hidden' },
-  barFilled: { height: '100%' },
-  dot: { borderRadius: 5, bottom: -2, height: 10, position: 'absolute', right: -2, width: 10 },
+  bar: { borderRadius: 2, height: 3, overflow: "hidden" },
+  barFilled: { height: "100%" },
+  dot: { borderRadius: 5, bottom: -2, height: 10, position: "absolute", right: -2, width: 10 },
   logo: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 12,
     height: LOGO,
-    justifyContent: 'center',
+    justifyContent: "center",
     width: LOGO,
   },
   logoPicture: { height: LOGO - 14, width: LOGO - 14 },
   middle: { flex: 1, gap: 3 },
   name: { flexShrink: 1, fontFamily: FONTS.sans.bold, fontSize: 16 },
-  nameLine: { alignItems: 'center', flexDirection: 'row', gap: 6 },
+  nameLine: { alignItems: "center", flexDirection: "row", gap: 6 },
   next: { fontFamily: FONTS.sans.medium, fontSize: 12 },
   onNow: { fontFamily: FONTS.sans.medium, fontSize: 14 },
   card: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 18,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 4,
     paddingLeft: 12,
     paddingRight: 6,
     paddingVertical: 12,
   },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 14 },
+  row: { alignItems: "center", flexDirection: "row", gap: 14 },
   star: { padding: 10 },
 });
 
@@ -91,7 +91,7 @@ const OneChannel = ({
   const askWhatToDo = () => {
     const choices = [
       {
-        label: t('screens.liveTvPage.watchName', { name }),
+        label: t("screens.liveTvPage.watchName", { name }),
         run: () => {
           onWatch(channel.id);
         },
@@ -99,7 +99,7 @@ const OneChannel = ({
       ...(canCatchUp
         ? [
             {
-              label: t('screens.liveTvPage.catchUp'),
+              label: t("screens.liveTvPage.catchUp"),
               run: () => {
                 onCatchUp(channel.id);
               },
@@ -108,8 +108,8 @@ const OneChannel = ({
         : []),
       {
         label: channel.isFavourite
-          ? t('screens.liveTvPage.stopKeepingName', { name })
-          : t('screens.liveTvPage.keepName', { name }),
+          ? t("screens.liveTvPage.stopKeepingName", { name })
+          : t("screens.liveTvPage.keepName", { name }),
         run: () => {
           onToggleFavourite(channel);
         },
@@ -119,7 +119,7 @@ const OneChannel = ({
     showActionSheet(
       {
         title: name,
-        options: [...choices.map((choice) => choice.label), t('common.cancel')],
+        options: [...choices.map((choice) => choice.label), t("common.cancel")],
         cancelButtonIndex: choices.length,
       },
       (picked) => {
@@ -128,9 +128,9 @@ const OneChannel = ({
     );
   };
   const health =
-    channel.health === 'onAir'
-      ? '#3fb950'
-      : channel.health === null || channel.health === 'offAir'
+    channel.health === "onAir"
+      ? "#3fb950"
+      : channel.health === null || channel.health === "offAir"
         ? withAlpha(colours.textMuted, 0.6)
         : colours.danger;
 
@@ -138,14 +138,14 @@ const OneChannel = ({
     <View
       style={[
         styles.card,
-        { backgroundColor: colours.surface === theColours.dark.surface ? '#1c1c1e' : '#ffffff' },
+        { backgroundColor: colours.surface === theColours.dark.surface ? "#1c1c1e" : "#ffffff" },
       ]}
     >
       <View style={styles.middle}>
         <Button
           tone="bare"
           isWide
-          label={t('screens.liveTvPage.watchName', { name })}
+          label={t("screens.liveTvPage.watchName", { name })}
           onPress={() => {
             onWatch(channel.id);
           }}
@@ -185,7 +185,7 @@ const OneChannel = ({
 
               <Text style={[styles.onNow, { color: colours.text }]} numberOfLines={1}>
                 {onNow === null
-                  ? t('screens.liveTvPage.liveNowNoGuide')
+                  ? t("screens.liveTvPage.liveNowNoGuide")
                   : `${onNow.title} · ${liveClockTime(onNow.startsAt)} – ${liveClockTime(onNow.endsAt)}`}
               </Text>
 
@@ -202,7 +202,7 @@ const OneChannel = ({
 
               {upNext === null ? null : (
                 <Text style={[styles.next, { color: colours.textMuted }]} numberOfLines={1}>
-                  {t('screens.liveTvPage.nextTimeTitle', {
+                  {t("screens.liveTvPage.nextTimeTitle", {
                     time: liveClockTime(upNext.startsAt),
                     title: upNext.title,
                   })}
@@ -218,8 +218,8 @@ const OneChannel = ({
         isChosen={channel.isFavourite}
         label={
           channel.isFavourite
-            ? t('screens.liveTvPage.stopKeepingName', { name })
-            : t('screens.liveTvPage.keepName', { name })
+            ? t("screens.liveTvPage.stopKeepingName", { name })
+            : t("screens.liveTvPage.keepName", { name })
         }
         onPress={() => {
           onToggleFavourite(channel);
@@ -239,6 +239,6 @@ const OneChannel = ({
 
 const AChannelRow = memo(OneChannel);
 
-AChannelRow.displayName = 'AChannelRow';
+AChannelRow.displayName = "AChannelRow";
 
 export { AChannelRow };

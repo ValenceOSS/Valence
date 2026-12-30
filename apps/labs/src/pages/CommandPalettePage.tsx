@@ -8,41 +8,41 @@ import {
   Settings,
   Tv,
   Users,
-} from '@keyline-icons/react';
-import { useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { CommandPalette } from '@ValenceLabs/core/components/CommandPalette/CommandPalette';
-import type { CommandPaletteGroup } from '@ValenceLabs/core/components/CommandPalette/CommandPalette.types';
+} from "@keyline-icons/react";
+import { useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { CommandPalette } from "@ValenceLabs/core/components/CommandPalette/CommandPalette";
+import type { CommandPaletteGroup } from "@ValenceLabs/core/components/CommandPalette/CommandPalette.types";
 
 const GROUPS: readonly CommandPaletteGroup[] = [
   {
-    heading: 'Go to',
+    heading: "Go to",
     items: [
-      { id: 'films', label: 'Films', detail: '1,284 titles', icon: Film, shortcut: ['G', 'F'] },
-      { id: 'shows', label: 'Shows', detail: '312 series', icon: Tv, shortcut: ['G', 'S'] },
-      { id: 'people', label: 'People', detail: 'Who can use this server', icon: Users },
-      { id: 'servers', label: 'Servers', detail: 'Home, Cabin, Mum’s server', icon: Server },
-      { id: 'settings', label: 'Settings', icon: Settings, shortcut: ['mod', ','] },
+      { id: "films", label: "Films", detail: "1,284 titles", icon: Film, shortcut: ["G", "F"] },
+      { id: "shows", label: "Shows", detail: "312 series", icon: Tv, shortcut: ["G", "S"] },
+      { id: "people", label: "People", detail: "Who can use this server", icon: Users },
+      { id: "servers", label: "Servers", detail: "Home, Cabin, Mum’s server", icon: Server },
+      { id: "settings", label: "Settings", icon: Settings, shortcut: ["mod", ","] },
     ],
   },
   {
-    heading: 'Titles',
+    heading: "Titles",
     items: [
-      { id: 'arrival', label: 'Arrival', detail: '2016 · Denis Villeneuve', icon: Film },
-      { id: 'dune-2', label: 'Dune: Part Two', detail: '2024 · Denis Villeneuve', icon: Film },
-      { id: 'severance', label: 'Severance', detail: 'Series · 3 seasons', icon: Tv },
-      { id: 'sicario', label: 'Sicario', detail: '2015 · Denis Villeneuve', icon: Film },
+      { id: "arrival", label: "Arrival", detail: "2016 · Denis Villeneuve", icon: Film },
+      { id: "dune-2", label: "Dune: Part Two", detail: "2024 · Denis Villeneuve", icon: Film },
+      { id: "severance", label: "Severance", detail: "Series · 3 seasons", icon: Tv },
+      { id: "sicario", label: "Sicario", detail: "2015 · Denis Villeneuve", icon: Film },
     ],
   },
   {
-    heading: 'Do',
+    heading: "Do",
     items: [
-      { id: 'add-library', label: 'Add a library', icon: Plus },
-      { id: 'downloads', label: 'Show downloads', icon: Download },
-      { id: 'theme', label: 'Switch to light mode', icon: Moon, shortcut: ['mod', 'shift', 'L'] },
+      { id: "add-library", label: "Add a library", icon: Plus },
+      { id: "downloads", label: "Show downloads", icon: Download },
+      { id: "theme", label: "Switch to light mode", icon: Moon, shortcut: ["mod", "shift", "L"] },
     ],
   },
 ];
@@ -57,7 +57,7 @@ const Palette = () => {
         Search
       </Button>
       <span className="cp-chosen">
-        {name === undefined ? 'Nothing chosen yet' : `Chose ${name}`}
+        {name === undefined ? "Nothing chosen yet" : `Chose ${name}`}
       </span>
       <CommandPalette
         label="Search Valence"
@@ -70,7 +70,7 @@ const Palette = () => {
     </Row>
   );
 };
-Palette.displayName = 'Palette';
+Palette.displayName = "Palette";
 
 const CommandPalettePage = () => (
   <Section
@@ -82,6 +82,6 @@ const CommandPalettePage = () => (
     </Demo>
   </Section>
 );
-CommandPalettePage.displayName = 'CommandPalettePage';
+CommandPalettePage.displayName = "CommandPalettePage";
 
 export { CommandPalettePage };

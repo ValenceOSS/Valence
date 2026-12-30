@@ -1,5 +1,5 @@
-import { openByName } from '@ValenceMobile/music/openByName';
-import type { WaysToOpen } from '@ValenceMobile/music/openByName';
+import { openByName } from "@ValenceMobile/music/openByName";
+import type { WaysToOpen } from "@ValenceMobile/music/openByName";
 
 /**
  * The ways a song somebody does not have opens its artist and its album, found by their names, or
@@ -14,7 +14,7 @@ const namedLinks = (
   {
     onAskAbout,
     ...ways
-  }: Omit<WaysToOpen, 'onAskAbout'> & { onAskAbout: WaysToOpen['onAskAbout'] | undefined },
+  }: Omit<WaysToOpen, "onAskAbout"> & { onAskAbout: WaysToOpen["onAskAbout"] | undefined },
 ): { onArtist?: () => void; onAlbum?: () => void } => {
   if (onAskAbout === undefined) {
     return {};
@@ -25,13 +25,13 @@ const namedLinks = (
 
   return {
     onArtist: () => {
-      void openByName({ kind: 'artist', artist: song.artist }, all);
+      void openByName({ kind: "artist", artist: song.artist }, all);
     },
     ...(album === null
       ? {}
       : {
           onAlbum: () => {
-            void openByName({ kind: 'album', album, artist: song.artist }, all);
+            void openByName({ kind: "album", album, artist: song.artist }, all);
           },
         }),
   };

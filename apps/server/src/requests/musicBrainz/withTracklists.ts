@@ -1,7 +1,7 @@
-import type { CatalogueAlbum } from '@ValenceContracts/schemas/MediaRequest';
-import type { Tracklist } from '@ValenceServer/requests/musicBrainz/readTracklists';
+import type { CatalogueAlbum } from "@ValenceContracts/schemas/MediaRequest";
+import type { Tracklist } from "@ValenceServer/requests/musicBrainz/readTracklists";
 
-const HOLDING_SINGLES = new Set<CatalogueAlbum['type']>(['album', 'ep', 'mixtape']);
+const HOLDING_SINGLES = new Set<CatalogueAlbum["type"]>(["album", "ep", "mixtape"]);
 
 /**
  * An artist's albums with how many tracks the standard edition of each has, and each single marked
@@ -30,7 +30,7 @@ const withTracklists = (
       : {
           ...album,
           trackCount: tracklist.trackCount > 0 ? tracklist.trackCount : null,
-          ...(album.type === 'single'
+          ...(album.type === "single"
             ? {
                 isOnAnAlbum:
                   tracklist.recordings.length > 0 &&

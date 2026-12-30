@@ -1,5 +1,5 @@
-import { createAudiobookPlayer } from '@ValenceClient/books/createAudiobookPlayer';
-import type { AudiobookPlayer, ListeningAudio } from '@ValenceClient/books/createAudiobookPlayer';
+import { createAudiobookPlayer } from "@ValenceClient/books/createAudiobookPlayer";
+import type { AudiobookPlayer, ListeningAudio } from "@ValenceClient/books/createAudiobookPlayer";
 
 type FakeAudio<Spy> = ListeningAudio & { pause: Spy; fire: (type: string) => void };
 
@@ -16,7 +16,7 @@ const aFakeAudiobookPlayerWith = <Spy extends () => void>(
 ): { player: AudiobookPlayer; audio: FakeAudio<Spy>; save: Spy } => {
   const listeners = new Map<string, Array<() => void>>();
   const audio: FakeAudio<Spy> = {
-    src: '',
+    src: "",
     currentTime: 0,
     duration: 0,
     playbackRate: 1,

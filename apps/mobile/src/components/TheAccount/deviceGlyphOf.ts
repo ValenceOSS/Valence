@@ -1,6 +1,6 @@
-import { Gamepad, Globe, Monitor, Smartphone, Tablet, Tv } from '@keyline-icons/react-native';
-import type { DeviceForm, DeviceIdentity } from '@ValenceContracts/schemas/DeviceIdentity';
-import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
+import { Gamepad, Globe, Monitor, Smartphone, Tablet, Tv } from "@keyline-icons/react-native";
+import type { DeviceForm, DeviceIdentity } from "@ValenceContracts/schemas/DeviceIdentity";
+import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
 
 const GLYPH_OF_FORM: Readonly<Record<DeviceForm, AGlyph>> = {
   phone: Smartphone,

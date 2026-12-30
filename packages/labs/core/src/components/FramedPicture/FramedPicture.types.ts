@@ -1,5 +1,5 @@
-import type { PictureFrame } from '@ValenceCore/pictures/PictureFrame';
-import type { PictureTone } from '@ValenceCore/pictures/PictureTone';
+import type { PictureFrame } from "@ValenceCore/pictures/PictureFrame";
+import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
 
 type FramedPictureProps = {
   src: string;

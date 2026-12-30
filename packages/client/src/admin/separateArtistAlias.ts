@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { sendSayingWhy } from '@ValenceClient/admin/sendSayingWhy';
+import { z } from "zod";
+import { sendSayingWhy } from "@ValenceClient/admin/sendSayingWhy";
 
 const SeparatedSchema = z.object({ jobId: z.string().nullable() });
 
@@ -19,8 +19,8 @@ const separateArtistAlias = (
     [
       `/api/admin/music/artists/${encodeURIComponent(artistId)}/aliases`,
       new URLSearchParams({ name }).toString(),
-    ].join('?'),
-    'DELETE',
+    ].join("?"),
+    "DELETE",
     SeparatedSchema,
   );
 

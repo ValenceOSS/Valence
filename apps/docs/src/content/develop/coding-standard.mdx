@@ -55,7 +55,7 @@ Extraction must not create a dependency cycle. If it would, the shared thing bel
 ### Aliases, not parent imports
 
 ```ts
-import { Button } from '@ValenceUI/Button';
+import { Button } from "@ValenceUI/Button";
 ```
 
 Relative parent imports are banned in any form (`../`, `../../`). Same-directory imports such as `./Button.types` are fine. The package aliases are `@ValenceUI/*`, `@ValenceScreens/*`, `@ValenceClient/*`, `@ValenceContracts/*`, `@ValenceCore/*`, `@ValenceSDK/*`, `@ValenceDatabase/*`, `@ValenceI18n/*` and `@ValenceNative/*`; the asset aliases are `@ValenceBrands/*`, `@ValenceRatings/*`, `@ValenceDoodles/*` and `@ValenceDiscordArt/*`; and each app has its own, listed in [Repository layout](/develop/repository-layout). The one other form is `#dialect/*` inside `apps/server`, `apps/requests` and `packages/database`: a package subpath import that resolves to the Postgres folder, or the MySQL one under the `mysql` condition. The `no-restricted-imports` rule in `oxlint.config.ts` bans the `../*` pattern.
@@ -73,7 +73,7 @@ const Button = (props: ButtonProps) => {
   return <BaseButton className={styles(props)}>{props.children}</BaseButton>;
 };
 
-Button.displayName = 'Button';
+Button.displayName = "Button";
 
 export { Button };
 ```

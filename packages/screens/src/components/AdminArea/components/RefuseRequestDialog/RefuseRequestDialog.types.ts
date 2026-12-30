@@ -1,4 +1,4 @@
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 type RefuseRequestDialogProps = {
   howMany?: number;

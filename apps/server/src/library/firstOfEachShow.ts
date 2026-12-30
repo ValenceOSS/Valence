@@ -1,8 +1,8 @@
-import { eq, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { mediaItem } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { qualified } from '@ValenceDatabase/qualified';
+import { eq, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { mediaItem } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { qualified } from "@ValenceDatabase/qualified";
 
 /**
  * The items that stand for their programme in a listing, one for each programme, the episode that
@@ -27,17 +27,17 @@ const firstOfEachShow = (
   const show = sql`coalesce(${qualified(mediaItem.seriesId)}, ${qualified(mediaItem.seriesTitle)}, ${qualified(mediaItem.id)})`;
   const ranked = db
     .select({
-      id: sql<string>`${qualified(mediaItem.id)}`.as('ranked_id'),
+      id: sql<string>`${qualified(mediaItem.id)}`.as("ranked_id"),
       place:
         sql<number>`row_number() over (partition by ${show} order by ${sql.join([...ordering], sql`, `)})`.as(
-          'place',
+          "place",
         ),
     })
     .from(mediaItem)
     .where(filters)
-    .as('ranked');
+    .as("ranked");
 
-  return db.select({ id: ranked.id }).from(ranked).where(eq(ranked.place, 1)).as('firsts');
+  return db.select({ id: ranked.id }).from(ranked).where(eq(ranked.place, 1)).as("firsts");
 };
 
 export { firstOfEachShow };

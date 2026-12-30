@@ -1,5 +1,5 @@
-import type { Indexer, IndexerKind, IndexerSettings } from '@ValenceContracts/schemas/Indexer';
-import type { IndexerStart } from '@ValenceScreens/components/AdminArea/IndexerStart';
+import type { Indexer, IndexerKind, IndexerSettings } from "@ValenceContracts/schemas/Indexer";
+import type { IndexerStart } from "@ValenceScreens/components/AdminArea/IndexerStart";
 
 type IndexerForm = {
   kind: IndexerKind;
@@ -13,27 +13,27 @@ type IndexerForm = {
   categories: number[];
   definitionId: string | null;
   settings: IndexerSettings;
-  removesWhenDone: 'tracker' | 'always' | 'never';
+  removesWhenDone: "tracker" | "always" | "never";
   seedSeconds: string;
   seedRatio: string;
   libraryIds: string[];
 };
 
 const A_NEW_INDEXER: IndexerForm = {
-  kind: 'torznab',
-  name: '',
-  url: '',
-  apiKey: '',
-  priority: '25',
-  requestsPerMinute: '',
-  timeoutSeconds: '30',
+  kind: "torznab",
+  name: "",
+  url: "",
+  apiKey: "",
+  priority: "25",
+  requestsPerMinute: "",
+  timeoutSeconds: "30",
   isEnabled: true,
   categories: [],
   definitionId: null,
   settings: {},
-  removesWhenDone: 'tracker',
-  seedSeconds: '',
-  seedRatio: '',
+  removesWhenDone: "tracker",
+  seedSeconds: "",
+  seedRatio: "",
   libraryIds: [],
 };
 
@@ -50,10 +50,10 @@ const formFor = (indexer: Indexer | null, start: IndexerStart | null = null): In
   if (indexer === null) {
     return start === null
       ? A_NEW_INDEXER
-      : start.kind === 'cardigann'
+      : start.kind === "cardigann"
         ? {
             ...A_NEW_INDEXER,
-            kind: 'cardigann',
+            kind: "cardigann",
             name: start.name,
             definitionId: start.definitionId,
           }
@@ -64,18 +64,18 @@ const formFor = (indexer: Indexer | null, start: IndexerStart | null = null): In
     kind: indexer.kind,
     name: indexer.name,
     url: indexer.url,
-    apiKey: '',
+    apiKey: "",
     priority: indexer.priority.toString(),
-    requestsPerMinute: indexer.requestsPerMinute?.toString() ?? '',
+    requestsPerMinute: indexer.requestsPerMinute?.toString() ?? "",
     timeoutSeconds: indexer.timeoutSeconds.toString(),
     isEnabled: indexer.isEnabled,
     categories: indexer.categories,
     definitionId: indexer.definitionId,
     settings: indexer.settings,
     removesWhenDone:
-      indexer.removesWhenDone === null ? 'tracker' : indexer.removesWhenDone ? 'always' : 'never',
-    seedSeconds: indexer.seedSeconds?.toString() ?? '',
-    seedRatio: indexer.seedRatio?.toString() ?? '',
+      indexer.removesWhenDone === null ? "tracker" : indexer.removesWhenDone ? "always" : "never",
+    seedSeconds: indexer.seedSeconds?.toString() ?? "",
+    seedRatio: indexer.seedRatio?.toString() ?? "",
     libraryIds: indexer.libraryIds,
   };
 };

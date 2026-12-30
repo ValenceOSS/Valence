@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { t } from '@ValenceI18n/t';
-import { gatherNotices } from '@ValenceClient/notifications/gatherNotices';
-import type { Notice } from '@ValenceClient/notifications/gatherNotices';
+import { z } from "zod";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import { t } from "@ValenceI18n/t";
+import { gatherNotices } from "@ValenceClient/notifications/gatherNotices";
+import type { Notice } from "@ValenceClient/notifications/gatherNotices";
 
 type PushMessage = {
   data: { json: () => JsonValue } | null;
@@ -38,20 +38,20 @@ declare const registration: {
 };
 
 declare const clients: {
-  matchAll: (options: { type: 'window'; includeUncontrolled: boolean }) => Promise<OpenWindow[]>;
+  matchAll: (options: { type: "window"; includeUncontrolled: boolean }) => Promise<OpenWindow[]>;
   openWindow: (url: string) => Promise<void>;
 };
 
-declare function addEventListener(kind: 'push', listen: (event: PushMessage) => void): void;
+declare function addEventListener(kind: "push", listen: (event: PushMessage) => void): void;
 
 declare function addEventListener(
-  kind: 'notificationclick',
+  kind: "notificationclick",
   listen: (event: NotificationClick) => void,
 ): void;
 
 const PushContentSchema = z.object({
-  title: z.string().default(t('common.valence')),
-  body: z.string().default(t('common.somethingNewToWatch')),
+  title: z.string().default(t("common.valence")),
+  body: z.string().default(t("common.somethingNewToWatch")),
   link: z.string().nullish(),
 });
 
@@ -73,10 +73,10 @@ const readContent = (event: PushMessage) => {
   return read.success ? read.data : PushContentSchema.parse({});
 };
 
-addEventListener('push', (event) => {
+addEventListener("push", (event) => {
   const { title, body, link } = readContent(event);
 
-  const tag = 'valence-media-added';
+  const tag = "valence-media-added";
 
   event.waitUntil(
     registration.getNotifications({ tag }).then(async ([showing]) => {
@@ -85,16 +85,16 @@ addEventListener('push', (event) => {
           ? null
           : {
               notices: showing.data?.notices ?? [
-                { title: showing.title, body: showing.body, link: showing.data?.link ?? '/' },
+                { title: showing.title, body: showing.body, link: showing.data?.link ?? "/" },
               ],
               firstShownAt: showing.data?.firstShownAt ?? 0,
             };
-      const shown = gatherNotices(earlier, { title, body, link: link ?? '/' }, Date.now());
+      const shown = gatherNotices(earlier, { title, body, link: link ?? "/" }, Date.now());
 
       await registration.showNotification(shown.title, {
         body: shown.body,
-        icon: '/icon-192.png',
-        badge: '/icon-192.png',
+        icon: "/icon-192.png",
+        badge: "/icon-192.png",
         data: { link: shown.link, notices: shown.notices, firstShownAt: shown.firstShownAt },
         tag,
         renotify: shown.renotify,
@@ -103,13 +103,13 @@ addEventListener('push', (event) => {
   );
 });
 
-addEventListener('notificationclick', (event) => {
+addEventListener("notificationclick", (event) => {
   event.notification.close();
 
-  const link = event.notification.data.link ?? '/';
+  const link = event.notification.data.link ?? "/";
 
   event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (windows) => {
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then(async (windows) => {
       const open = windows[0];
 
       if (open === undefined) {

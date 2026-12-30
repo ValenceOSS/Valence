@@ -1,32 +1,32 @@
-import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink';
-import { createHash } from 'node:crypto';
-import { load } from 'cheerio';
-import { applyFilters } from '@ValenceRequests/cardigann/applyFilters';
-import { buildMagnet } from '@ValenceRequests/cardigann/buildMagnet';
-import { interpretField } from '@ValenceRequests/cardigann/interpretField';
-import { JsonNodeSchema } from '@ValenceRequests/cardigann/JsonNodeSchema';
-import { readHtmlSelector } from '@ValenceRequests/cardigann/readHtmlSelector';
-import { readJsonPath } from '@ValenceRequests/cardigann/readJsonPath';
-import { readJsonSelector } from '@ValenceRequests/cardigann/readJsonSelector';
-import { renderTemplate } from '@ValenceRequests/cardigann/renderTemplate';
-import { selectJson } from '@ValenceRequests/cardigann/selectJson';
-import { readAnyDate } from '@ValenceRequests/cardigann/readAnyDate';
-import { isJsonList } from '@ValenceRequests/cardigann/isJsonList';
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import type { Cheerio, CheerioAPI } from 'cheerio';
-import type { AnyNode } from 'domhandler';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
+import { isSingleMagnetLink } from "@ValenceRequests/indexers/isSingleMagnetLink";
+import { createHash } from "node:crypto";
+import { load } from "cheerio";
+import { applyFilters } from "@ValenceRequests/cardigann/applyFilters";
+import { buildMagnet } from "@ValenceRequests/cardigann/buildMagnet";
+import { interpretField } from "@ValenceRequests/cardigann/interpretField";
+import { JsonNodeSchema } from "@ValenceRequests/cardigann/JsonNodeSchema";
+import { readHtmlSelector } from "@ValenceRequests/cardigann/readHtmlSelector";
+import { readJsonPath } from "@ValenceRequests/cardigann/readJsonPath";
+import { readJsonSelector } from "@ValenceRequests/cardigann/readJsonSelector";
+import { renderTemplate } from "@ValenceRequests/cardigann/renderTemplate";
+import { selectJson } from "@ValenceRequests/cardigann/selectJson";
+import { readAnyDate } from "@ValenceRequests/cardigann/readAnyDate";
+import { isJsonList } from "@ValenceRequests/cardigann/isJsonList";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import type { Cheerio, CheerioAPI } from "cheerio";
+import type { AnyNode } from "domhandler";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
 import type {
   CardigannDefinition,
   CardigannSelector,
-} from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
-import type { CategoryMap } from '@ValenceRequests/cardigann/createCategoryMap';
-import type { FilterContext } from '@ValenceRequests/cardigann/FilterContext';
-import type { JsonNode } from '@ValenceRequests/cardigann/JsonNode';
-import type { ReleaseDraft } from '@ValenceRequests/cardigann/ReleaseDraft';
-import type { SearchRequest } from '@ValenceRequests/cardigann/buildSearchRequests';
-import type { TemplateValue } from '@ValenceRequests/cardigann/TemplateVariables';
-import { toMessage } from '@ValenceI18n/toMessage';
+} from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
+import type { CategoryMap } from "@ValenceRequests/cardigann/createCategoryMap";
+import type { FilterContext } from "@ValenceRequests/cardigann/FilterContext";
+import type { JsonNode } from "@ValenceRequests/cardigann/JsonNode";
+import type { ReleaseDraft } from "@ValenceRequests/cardigann/ReleaseDraft";
+import type { SearchRequest } from "@ValenceRequests/cardigann/buildSearchRequests";
+import type { TemplateValue } from "@ValenceRequests/cardigann/TemplateVariables";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 type ReadSearchResultsOptions = {
   definition: CardigannDefinition;
@@ -44,21 +44,21 @@ type FieldReader = (
 ) => string | null;
 
 const IGNORED_WHEN_MISSING = new Set([
-  'imdb',
-  'imdbid',
-  'tmdbid',
-  'rageid',
-  'tvdbid',
-  'tvmazeid',
-  'traktid',
-  'doubanid',
-  'poster',
-  'banner',
-  'description',
-  'genre',
+  "imdb",
+  "imdbid",
+  "tmdbid",
+  "rageid",
+  "tvdbid",
+  "tvmazeid",
+  "traktid",
+  "doubanid",
+  "poster",
+  "banner",
+  "description",
+  "genre",
 ]);
 
-const COMMON_WORDS = new Set(['and', 'the', 'an', 'of']);
+const COMMON_WORDS = new Set(["and", "the", "an", "of"]);
 
 /**
  * A release with nothing read into it yet.
@@ -66,8 +66,8 @@ const COMMON_WORDS = new Set(['and', 'the', 'an', 'of']);
  * @returns The draft.
  */
 const aDraft = (): ReleaseDraft => ({
-  title: '',
-  description: '',
+  title: "",
+  description: "",
   downloadUrl: null,
   magnetUrl: null,
   infoUrl: null,
@@ -103,9 +103,9 @@ const readRow = (options: ReadSearchResultsOptions, read: FieldReader): ReleaseD
   };
 
   for (const [key, block] of options.definition.search.fields) {
-    const [name = key, ...modifiers] = key.split('|');
+    const [name = key, ...modifiers] = key.split("|");
     const isOptional =
-      IGNORED_WHEN_MISSING.has(key) || modifiers.includes('optional') || block.optional;
+      IGNORED_WHEN_MISSING.has(key) || modifiers.includes("optional") || block.optional;
     const filterContext: FilterContext = {
       variables,
       encoding: options.definition.encoding,
@@ -115,11 +115,11 @@ const readRow = (options: ReadSearchResultsOptions, read: FieldReader): ReleaseD
     try {
       let value = read(block, filterContext, !isOptional);
 
-      if (isOptional && (value === null || value.trim() === '')) {
+      if (isOptional && (value === null || value.trim() === "")) {
         const fallback =
-          block.default === undefined ? '' : renderTemplate(block.default, variables);
+          block.default === undefined ? "" : renderTemplate(block.default, variables);
 
-        if (fallback.trim() === '') {
+        if (fallback.trim() === "") {
           variables[`.Result.${name}`] = null;
           continue;
         }
@@ -127,7 +127,7 @@ const readRow = (options: ReadSearchResultsOptions, read: FieldReader): ReleaseD
         value = fallback;
       }
 
-      variables[`.Result.${name}`] = interpretField(name, value ?? '', draft, modifiers, context);
+      variables[`.Result.${name}`] = interpretField(name, value ?? "", draft, modifiers, context);
     } catch {
       if (!isOptional) {
         return null;
@@ -150,27 +150,27 @@ const readRow = (options: ReadSearchResultsOptions, read: FieldReader): ReleaseD
  * @returns The release, or null.
  */
 const finish = (draft: ReleaseDraft, options: ReadSearchResultsOptions): Release | null => {
-  const title = draft.title.replace(/\s+/g, ' ').trim();
-  const hashFromMagnet = /xt=urn:btih:([^&\s]+)/i.exec(draft.magnetUrl ?? '')?.[1] ?? null;
+  const title = draft.title.replace(/\s+/g, " ").trim();
+  const hashFromMagnet = /xt=urn:btih:([^&\s]+)/i.exec(draft.magnetUrl ?? "")?.[1] ?? null;
   const infoHash = draft.infoHash ?? hashFromMagnet;
   const magnetUrl =
     (draft.magnetUrl !== null && isSingleMagnetLink(draft.magnetUrl) ? draft.magnetUrl : null) ??
-    (infoHash !== null && options.definition.type !== 'private'
+    (infoHash !== null && options.definition.type !== "private"
       ? buildMagnet(infoHash, title)
       : null);
 
-  if (title === '' || (draft.downloadUrl === null && magnetUrl === null)) {
+  if (title === "" || (draft.downloadUrl === null && magnetUrl === null)) {
     return null;
   }
 
   const identity = draft.downloadUrl ?? magnetUrl ?? draft.infoUrl ?? title;
 
   return {
-    id: createHash('sha1').update(`${options.indexer.id}:${identity}`).digest('hex'),
+    id: createHash("sha1").update(`${options.indexer.id}:${identity}`).digest("hex"),
     title,
     indexerId: options.indexer.id,
     indexerName: options.indexer.name,
-    protocol: 'torrent',
+    protocol: "torrent",
     sizeBytes: draft.sizeBytes,
     seeders: draft.seeders,
     leechers: draft.leechers,
@@ -208,7 +208,7 @@ const matchingEveryWord = (
 
   return releases.filter((release) =>
     terms.every((term) =>
-      `${release.title} ${descriptions.get(release.id) ?? ''}`.toLowerCase().includes(term),
+      `${release.title} ${descriptions.get(release.id) ?? ""}`.toLowerCase().includes(term),
     ),
   );
 };
@@ -228,12 +228,12 @@ const readMarkup = (options: ReadSearchResultsOptions): ReleaseDraft[] => {
     nowMs: options.nowMs,
   };
   const body = applyFilters(options.body, search.preprocessingfilters, context);
-  const isXml = options.request.path.response?.type === 'xml';
+  const isXml = options.request.path.response?.type === "xml";
   const $: CheerioAPI = load(body, { xml: isXml });
   let rows: Cheerio<AnyNode>[] = [];
 
   try {
-    rows = $(renderTemplate(search.rows.selector ?? '', options.request.variables))
+    rows = $(renderTemplate(search.rows.selector ?? "", options.request.variables))
       .toArray()
       .map((row) => $(row));
   } catch {
@@ -303,7 +303,7 @@ const readJson = (options: ReadSearchResultsOptions): ReleaseDraft[] => {
 
   if (
     noResults !== undefined &&
-    (noResults === '' ? options.body.trim() === '' : options.body.includes(noResults))
+    (noResults === "" ? options.body.trim() === "" : options.body.includes(noResults))
   ) {
     return [];
   }
@@ -314,7 +314,7 @@ const readJson = (options: ReadSearchResultsOptions): ReleaseDraft[] => {
     root = JsonNodeSchema.parse(JSON.parse(options.body));
   } catch {
     throw new IndexerFailure(
-      toMessage('requests.cardigann.readSearchResults.theSiteAnsweredASearchWith'),
+      toMessage("requests.cardigann.readSearchResults.theSiteAnsweredASearchWith"),
     );
   }
 
@@ -325,17 +325,17 @@ const readJson = (options: ReadSearchResultsOptions): ReleaseDraft[] => {
   };
 
   if (search.rows.count !== undefined) {
-    const count = Number(readJsonSelector(root, search.rows.count, context, false) ?? 'NaN');
+    const count = Number(readJsonSelector(root, search.rows.count, context, false) ?? "NaN");
 
     if (Number.isInteger(count) && count < 1) {
       return [];
     }
   }
 
-  const selector = renderTemplate(search.rows.selector ?? '', options.request.variables);
+  const selector = renderTemplate(search.rows.selector ?? "", options.request.variables);
   const conditionAt = selector.search(/:(has|not|contains)\(/);
   const path = conditionAt === -1 ? selector : selector.slice(0, conditionAt);
-  const conditions = conditionAt === -1 ? '' : selector.slice(conditionAt);
+  const conditions = conditionAt === -1 ? "" : selector.slice(conditionAt);
   const list = readJsonPath(root, path);
 
   if (!isJsonList(list)) {
@@ -344,12 +344,12 @@ const readJson = (options: ReadSearchResultsOptions): ReleaseDraft[] => {
     }
 
     throw new IndexerFailure(
-      toMessage('requests.cardigann.readSearchResults.theSiteAnsweredASearchWithout'),
+      toMessage("requests.cardigann.readSearchResults.theSiteAnsweredASearchWithout"),
     );
   }
 
   return list.flatMap((row: JsonNode) => {
-    if (conditions !== '' && selectJson(row, conditions) === undefined) {
+    if (conditions !== "" && selectJson(row, conditions) === undefined) {
       return [];
     }
 
@@ -366,7 +366,7 @@ const readJson = (options: ReadSearchResultsOptions): ReleaseDraft[] => {
     return entries.flatMap((entry) => {
       const draft = readRow(options, (block, filterContext, isRequired) =>
         readJsonSelector(
-          block.selector?.startsWith('..') === true ? row : entry,
+          block.selector?.startsWith("..") === true ? row : entry,
           block,
           filterContext,
           isRequired,
@@ -389,7 +389,7 @@ const readJson = (options: ReadSearchResultsOptions): ReleaseDraft[] => {
  */
 const readSearchResults = (options: ReadSearchResultsOptions): Release[] => {
   const drafts =
-    options.request.path.response?.type === 'json' ? readJson(options) : readMarkup(options);
+    options.request.path.response?.type === "json" ? readJson(options) : readMarkup(options);
   const descriptions = new Map<string, string>();
   const finished = drafts.flatMap((draft) => {
     const release = finish(draft, options);
@@ -402,13 +402,13 @@ const readSearchResults = (options: ReadSearchResultsOptions): Release[] => {
 
     return [release];
   });
-  const words = String(options.request.variables['.Query.Q'] ?? '');
-  const isIdSearch = options.request.variables['.Query.IsIdSearch'] === 'True';
+  const words = String(options.request.variables[".Query.Q"] ?? "");
+  const isIdSearch = options.request.variables[".Query.IsIdSearch"] === "True";
   const isStrict = options.definition.search.rows.filters.some(
-    (filter) => filter.name === 'andmatch',
+    (filter) => filter.name === "andmatch",
   );
 
-  return isStrict && words.trim() !== '' && !isIdSearch
+  return isStrict && words.trim() !== "" && !isIdSearch
     ? matchingEveryWord(finished, descriptions, words)
     : finished;
 };

@@ -1,4 +1,4 @@
-import type { PathMapping } from '@ValenceContracts/schemas/MediaImport';
+import type { PathMapping } from "@ValenceContracts/schemas/MediaImport";
 
 type PathMappingsProps = {
   sourceName: string;

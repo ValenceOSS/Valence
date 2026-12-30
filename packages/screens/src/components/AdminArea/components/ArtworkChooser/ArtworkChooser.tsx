@@ -1,73 +1,73 @@
-import { useState } from 'react';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
-import { FramePictureDialog } from '@ValenceScreens/components/FramePictureDialog/FramePictureDialog';
-import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { artworkRevisions } from '@ValenceClient/library/artworkRevisions';
-import { chooseArtwork } from '@ValenceClient/library/chooseArtwork';
-import { fetchArtworkChoices } from '@ValenceClient/library/fetchArtworkChoices';
-import { ownArtworkUrl } from '@ValenceClient/library/ownArtworkUrl';
-import { uploadArtwork } from '@ValenceClient/library/uploadArtwork';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { ArtworkTile } from '@ValenceScreens/components/AdminArea/components/ArtworkPicker/components/ArtworkTile/ArtworkTile';
-import { ARTWORK_ORDERS } from './ARTWORK_ORDERS';
-import { orderArtwork } from './orderArtwork';
-import type { ArtworkKind } from '@ValenceContracts/schemas/ArtworkChoice';
-import type { ArtworkChooserProps } from './ArtworkChooser.types';
-import { t } from '@ValenceI18n/t';
-import type { StringKey } from '@ValenceI18n/StringKey';
+import { useState } from "react";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { PICTURE_LIMITS } from "@ValenceContracts/constants/PICTURE_LIMITS";
+import { FramePictureDialog } from "@ValenceScreens/components/FramePictureDialog/FramePictureDialog";
+import { PICTURE_ASPECTS } from "@ValenceContracts/constants/PICTURE_ASPECTS";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { FileInput } from "@ValenceLabs/core/components/FileInput/FileInput";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { artworkRevisions } from "@ValenceClient/library/artworkRevisions";
+import { chooseArtwork } from "@ValenceClient/library/chooseArtwork";
+import { fetchArtworkChoices } from "@ValenceClient/library/fetchArtworkChoices";
+import { ownArtworkUrl } from "@ValenceClient/library/ownArtworkUrl";
+import { uploadArtwork } from "@ValenceClient/library/uploadArtwork";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { ArtworkTile } from "@ValenceScreens/components/AdminArea/components/ArtworkPicker/components/ArtworkTile/ArtworkTile";
+import { ARTWORK_ORDERS } from "./ARTWORK_ORDERS";
+import { orderArtwork } from "./orderArtwork";
+import type { ArtworkKind } from "@ValenceContracts/schemas/ArtworkChoice";
+import type { ArtworkChooserProps } from "./ArtworkChooser.types";
+import { t } from "@ValenceI18n/t";
+import type { StringKey } from "@ValenceI18n/StringKey";
 
 const KINDS = [
-  { id: 'poster', label: t('screens.adminArea.artworkPicker.poster') },
-  { id: 'backdrop', label: t('screens.adminArea.artworkPicker.backdrop') },
-  { id: 'logo', label: t('screens.adminArea.artworkPicker.logo') },
+  { id: "poster", label: t("screens.adminArea.artworkPicker.poster") },
+  { id: "backdrop", label: t("screens.adminArea.artworkPicker.backdrop") },
+  { id: "logo", label: t("screens.adminArea.artworkPicker.logo") },
 ] as const;
 
 const ORDERS = [
-  { id: 'catalogue', label: t('screens.adminArea.artworkChooser.asTheCatalogueRanksThem') },
-  { id: 'votes', label: t('screens.adminArea.artworkChooser.mostVotesFirst') },
-  { id: 'largest', label: t('screens.adminArea.artworkChooser.largestFirst') },
-  { id: 'bare', label: t('screens.adminArea.artworkChooser.noLetteringFirst') },
+  { id: "catalogue", label: t("screens.adminArea.artworkChooser.asTheCatalogueRanksThem") },
+  { id: "votes", label: t("screens.adminArea.artworkChooser.mostVotesFirst") },
+  { id: "largest", label: t("screens.adminArea.artworkChooser.largestFirst") },
+  { id: "bare", label: t("screens.adminArea.artworkChooser.noLetteringFirst") },
 ];
 
 const COLUMNS = {
-  poster: 'grid-cols-[repeat(auto-fill,minmax(8rem,1fr))]',
-  backdrop: 'grid-cols-[repeat(auto-fill,minmax(13rem,1fr))]',
-  logo: 'grid-cols-[repeat(auto-fill,minmax(13rem,1fr))]',
+  poster: "grid-cols-[repeat(auto-fill,minmax(8rem,1fr))]",
+  backdrop: "grid-cols-[repeat(auto-fill,minmax(13rem,1fr))]",
+  logo: "grid-cols-[repeat(auto-fill,minmax(13rem,1fr))]",
 } as const;
 
 const WORDS = {
   poster: {
-    own: 'screens.adminArea.artworkPicker.useTheCataloguesOwnPoster',
-    numbered: 'screens.adminArea.artworkPicker.usePosterNumberLanguage',
-    none: 'screens.adminArea.artworkPicker.theCatalogueHasNoPosters',
+    own: "screens.adminArea.artworkPicker.useTheCataloguesOwnPoster",
+    numbered: "screens.adminArea.artworkPicker.usePosterNumberLanguage",
+    none: "screens.adminArea.artworkPicker.theCatalogueHasNoPosters",
   },
   backdrop: {
-    own: 'screens.adminArea.artworkPicker.useTheCataloguesOwnBackdrop',
-    numbered: 'screens.adminArea.artworkPicker.useBackdropNumberLanguage',
-    none: 'screens.adminArea.artworkPicker.theCatalogueHasNoBackdrops',
+    own: "screens.adminArea.artworkPicker.useTheCataloguesOwnBackdrop",
+    numbered: "screens.adminArea.artworkPicker.useBackdropNumberLanguage",
+    none: "screens.adminArea.artworkPicker.theCatalogueHasNoBackdrops",
   },
   logo: {
-    own: 'screens.adminArea.artworkPicker.useTheCataloguesOwnLogo',
-    numbered: 'screens.adminArea.artworkPicker.useLogoNumberLanguage',
-    none: 'screens.adminArea.artworkPicker.theCatalogueHasNoLogos',
+    own: "screens.adminArea.artworkPicker.useTheCataloguesOwnLogo",
+    numbered: "screens.adminArea.artworkPicker.useLogoNumberLanguage",
+    none: "screens.adminArea.artworkPicker.theCatalogueHasNoLogos",
   },
-} as const satisfies Record<ArtworkKind, Record<'own' | 'numbered' | 'none', StringKey>>;
+} as const satisfies Record<ArtworkKind, Record<"own" | "numbered" | "none", StringKey>>;
 
 const UPLOADED = /^valence-upload:/u;
 
-const LANGUAGES = new Intl.DisplayNames(['en'], { type: 'language' });
+const LANGUAGES = new Intl.DisplayNames(["en"], { type: "language" });
 
 /**
  * Names the language a picture's lettering is in, for the note on its tile.
@@ -77,7 +77,7 @@ const LANGUAGES = new Intl.DisplayNames(['en'], { type: 'language' });
  */
 const languageOf = (language: string | null): string => {
   if (language === null) {
-    return t('screens.adminArea.artworkPicker.noText');
+    return t("screens.adminArea.artworkPicker.noText");
   }
 
   try {
@@ -103,14 +103,14 @@ const languageOf = (language: string | null): string => {
 const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
   const cache = useQueryClient();
   const [kind, setKind] = useState<ArtworkKind>(
-    part === undefined || part.episode === null ? 'poster' : 'backdrop',
+    part === undefined || part.episode === null ? "poster" : "backdrop",
   );
-  const [order, setOrder] = useState<(typeof ARTWORK_ORDERS)[number]>('catalogue');
+  const [order, setOrder] = useState<(typeof ARTWORK_ORDERS)[number]>("catalogue");
   const [busy, setBusy] = useState<string | null>(null);
   const [framing, setFraming] = useState<File | null>(null);
   const { mediaId } = subject;
   const choices = useQuery({
-    queryKey: ['artwork-choices', mediaId, part ?? null],
+    queryKey: ["artwork-choices", mediaId, part ?? null],
     queryFn: () => fetchArtworkChoices(mediaId, part),
     staleTime: 60_000,
   });
@@ -123,7 +123,7 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
    */
   const changed = async (said: string, jobId: string | null) => {
     artworkRevisions.bump([mediaId, ...subject.mediaIds]);
-    await cache.invalidateQueries({ queryKey: ['artwork-choices', mediaId, part ?? null] });
+    await cache.invalidateQueries({ queryKey: ["artwork-choices", mediaId, part ?? null] });
     await cache.invalidateQueries({ queryKey: libraryQueries.key });
     worked(said);
     onChanged(jobId);
@@ -136,7 +136,7 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
 
     setBusy(null);
 
-    if ('problem' in outcome) {
+    if ("problem" in outcome) {
       failed(outcome.problem);
 
       return;
@@ -144,30 +144,30 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
 
     await changed(
       url === null
-        ? t('screens.adminArea.artworkPicker.backToTheCataloguesOwnPicture')
-        : t('screens.adminArea.artworkPicker.chosen'),
+        ? t("screens.adminArea.artworkPicker.backToTheCataloguesOwnPicture")
+        : t("screens.adminArea.artworkPicker.chosen"),
       outcome.jobId,
     );
   };
 
   const upload = async (file: File, frame: PhotoFrame | null = null) => {
-    setBusy('upload');
+    setBusy("upload");
 
     const outcome = await uploadArtwork(mediaId, kind, file, frame);
 
     setBusy(null);
 
-    if ('problem' in outcome) {
+    if ("problem" in outcome) {
       failed(outcome.problem);
 
       return;
     }
 
-    await changed(t('screens.adminArea.artworkChooser.uploadedAndChosen'), outcome.jobId);
+    await changed(t("screens.adminArea.artworkChooser.uploadedAndChosen"), outcome.jobId);
   };
 
   const read = choices.data;
-  const readOk = read === undefined || 'problem' in read ? null : read;
+  const readOk = read === undefined || "problem" in read ? null : read;
   const offered = orderArtwork(readOk?.options[kind] ?? [], order);
   const onDisk = readOk?.onDisk ?? [];
   const chosen = readOk?.chosen[kind] ?? null;
@@ -176,12 +176,12 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
   const chosenOption = offered.find(({ option }) => option.url === chosen);
   const inUse =
     chosen === null
-      ? t('screens.adminArea.artworkChooser.inUseTheCataloguesPick')
+      ? t("screens.adminArea.artworkChooser.inUseTheCataloguesPick")
       : UPLOADED.test(chosen)
-        ? t('screens.adminArea.artworkChooser.inUseAnUploadedPicture')
+        ? t("screens.adminArea.artworkChooser.inUseAnUploadedPicture")
         : chosenOnDisk === undefined
-          ? t('screens.adminArea.artworkChooser.inUseOneFromTheCatalogue')
-          : t('screens.adminArea.artworkChooser.inUseNameFromTheDisk', {
+          ? t("screens.adminArea.artworkChooser.inUseOneFromTheCatalogue")
+          : t("screens.adminArea.artworkChooser.inUseNameFromTheDisk", {
               name: chosenOnDisk.name,
             });
 
@@ -189,12 +189,12 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <ToggleGroup
-          label={t('screens.adminArea.artworkPicker.whichPicture')}
+          label={t("screens.adminArea.artworkPicker.whichPicture")}
           value={kind}
           onValueChange={(next) => {
-            if (next !== '') {
+            if (next !== "") {
               ((next) => {
-                setKind(next === 'backdrop' ? 'backdrop' : next === 'logo' ? 'logo' : 'poster');
+                setKind(next === "backdrop" ? "backdrop" : next === "logo" ? "logo" : "poster");
               })(next);
             }
           }}
@@ -202,8 +202,8 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
           {(part === undefined
             ? KINDS
             : part.episode === null
-              ? [{ id: 'poster', label: t('screens.adminArea.artworkChooser.seasonPoster') }]
-              : [{ id: 'backdrop', label: t('screens.adminArea.artworkChooser.episodeStill') }]
+              ? [{ id: "poster", label: t("screens.adminArea.artworkChooser.seasonPoster") }]
+              : [{ id: "backdrop", label: t("screens.adminArea.artworkChooser.episodeStill") }]
           ).map((item) => (
             <Toggle key={item.id} value={item.id}>
               {item.label}
@@ -211,14 +211,14 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
           ))}
         </ToggleGroup>
         <div className="flex flex-wrap items-end gap-2">
-          <Field label={t('common.order')} hideLabel>
+          <Field label={t("common.order")} hideLabel>
             <Select
               size="sm"
               value={order}
               onValueChange={(id) => {
                 if (id !== null) {
                   ((next) => {
-                    setOrder(ARTWORK_ORDERS.find((one) => one === next) ?? 'catalogue');
+                    setOrder(ARTWORK_ORDERS.find((one) => one === next) ?? "catalogue");
                   })(id);
                 }
               }}
@@ -232,11 +232,11 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
           </Field>
           {part === undefined ? (
             <FileInput
-              aria-label={t('screens.adminArea.artworkChooser.uploadAPicture')}
+              aria-label={t("screens.adminArea.artworkChooser.uploadAPicture")}
               accept="image/jpeg,image/png,image/webp"
               variant="secondary"
               size="sm"
-              loading={busy === 'upload'}
+              loading={busy === "upload"}
               value={[]}
               onFilesChange={(files) => {
                 const file = files[0];
@@ -245,20 +245,20 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
                   return;
                 }
 
-                if (kind === 'logo') {
+                if (kind === "logo") {
                   void upload(file);
                 } else {
                   setFraming(file);
                 }
               }}
             >
-              {t('screens.adminArea.artworkChooser.uploadAPicture')}
+              {t("screens.adminArea.artworkChooser.uploadAPicture")}
             </FileInput>
           ) : null}
           <FramePictureDialog
             file={framing}
             limits={PICTURE_LIMITS.artwork}
-            aspect={kind === 'backdrop' ? PICTURE_ASPECTS.backdrop : PICTURE_ASPECTS.poster}
+            aspect={kind === "backdrop" ? PICTURE_ASPECTS.backdrop : PICTURE_ASPECTS.poster}
             onClose={() => {
               setFraming(null);
             }}
@@ -273,13 +273,13 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
       {choices.isPending ? (
         <Spinner
           center="area"
-          label={t('screens.adminArea.artworkPicker.askingTheCatalogueWhatItHas')}
+          label={t("screens.adminArea.artworkPicker.askingTheCatalogueWhatItHas")}
         />
       ) : readOk === null ? (
         <p className="font-body text-sm text-muted">
-          {read !== undefined && 'problem' in read
+          {read !== undefined && "problem" in read
             ? read.problem
-            : t('error.library.catalogueCouldNotBeAsked')}
+            : t("error.library.catalogueCouldNotBeAsked")}
         </p>
       ) : (
         <>
@@ -289,12 +289,12 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
               <Button
                 variant="ghost"
                 size="sm"
-                loading={busy === 'automatic'}
+                loading={busy === "automatic"}
                 onClick={() => {
-                  void choose(null, 'automatic');
+                  void choose(null, "automatic");
                 }}
               >
-                {t('screens.adminArea.artworkChooser.goBackToTheCataloguesPick')}
+                {t("screens.adminArea.artworkChooser.goBackToTheCataloguesPick")}
               </Button>
             )}
           </div>
@@ -305,11 +305,11 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
                 kind={kind}
                 label={t(WORDS[kind].own)}
                 previewUrl={byDefault}
-                note={t('screens.artworkPicker.artworkTile.theCataloguesPick')}
+                note={t("screens.artworkPicker.artworkTile.theCataloguesPick")}
                 isChosen={chosen === null}
-                isBusy={busy === 'automatic'}
+                isBusy={busy === "automatic"}
                 onChoose={() => {
-                  void choose(null, 'automatic');
+                  void choose(null, "automatic");
                 }}
               />
             </li>
@@ -325,7 +325,7 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
                   }
                   note={
                     UPLOADED.test(chosen)
-                      ? t('screens.adminArea.artworkChooser.uploaded')
+                      ? t("screens.adminArea.artworkChooser.uploaded")
                       : (chosenOnDisk?.name ?? languageOf(chosenOption?.option.language ?? null))
                   }
                   isChosen
@@ -339,14 +339,14 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
           {onDisk.length === 0 ? null : (
             <section className="flex flex-col gap-2">
               <h3 className="font-body text-sm font-medium text-muted">
-                {t('screens.adminArea.artworkChooser.besideItsFiles')}
+                {t("screens.adminArea.artworkChooser.besideItsFiles")}
               </h3>
               <ul className={`grid gap-3 ${COLUMNS[kind]}`}>
                 {onDisk.map((one) => (
                   <li key={one.url} className="flex flex-col gap-1">
                     <ArtworkTile
                       kind={kind}
-                      label={t('screens.adminArea.artworkChooser.useNameFromTheDisk', {
+                      label={t("screens.adminArea.artworkChooser.useNameFromTheDisk", {
                         name: one.name,
                       })}
                       previewUrl={ownArtworkUrl(mediaId, one.url)}
@@ -365,7 +365,7 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
 
           <section className="flex flex-col gap-2">
             <h3 className="font-body text-sm font-medium text-muted">
-              {t('screens.adminArea.artworkChooser.fromTheCatalogue')}
+              {t("screens.adminArea.artworkChooser.fromTheCatalogue")}
             </h3>
             {offered.length === 0 ? (
               <p className="font-body text-sm text-muted">{t(WORDS[kind].none)}</p>
@@ -388,14 +388,14 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
                       }}
                     />
                     <span className="font-body text-xs tabular-nums text-muted">
-                      {t('screens.adminArea.artworkChooser.pictureSize', {
+                      {t("screens.adminArea.artworkChooser.pictureSize", {
                         width: option.width.toString(),
                         height: option.height.toString(),
                       })}
-                      {' · '}
-                      {option.source === 'fanart'
-                        ? t('screens.adminArea.artworkChooser.fromFanartTv')
-                        : t('common.count.votes', { count: option.votes })}
+                      {" · "}
+                      {option.source === "fanart"
+                        ? t("screens.adminArea.artworkChooser.fromFanartTv")
+                        : t("common.count.votes", { count: option.votes })}
                     </span>
                   </li>
                 ))}
@@ -408,6 +408,6 @@ const ArtworkChooser = ({ subject, onChanged, part }: ArtworkChooserProps) => {
   );
 };
 
-ArtworkChooser.displayName = 'ArtworkChooser';
+ArtworkChooser.displayName = "ArtworkChooser";
 
 export { ArtworkChooser };

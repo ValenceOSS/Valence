@@ -1,27 +1,27 @@
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { ATitleHead } from '@ValenceMobile/components/ATitleHead/ATitleHead';
-import { ABookCover } from '@ValenceMobile/components/ABookCover/ABookCover';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ABookHeadProps } from './ABookHead.types';
+import { StyleSheet, View, useWindowDimensions } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { ATitleHead } from "@ValenceMobile/components/ATitleHead/ATitleHead";
+import { ABookCover } from "@ValenceMobile/components/ABookCover/ABookCover";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ABookHeadProps } from "./ABookHead.types";
 
 const COVER_WIDTH = 0.46;
 
 const COVER_AT_MOST_OF_THE_HEIGHT = 0.28;
 
 const styles = StyleSheet.create({
-  fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
   middle: {
-    alignItems: 'center',
+    alignItems: "center",
     bottom: 0,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: 0,
     paddingTop: 36,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
-  whole: { height: '100%', width: '100%' },
+  whole: { height: "100%", width: "100%" },
 });
 
 /**
@@ -58,6 +58,6 @@ const ABookHead = ({ title, cover, isSquare, ground }: ABookHeadProps) => {
   );
 };
 
-ABookHead.displayName = 'ABookHead';
+ABookHead.displayName = "ABookHead";
 
 export { ABookHead };

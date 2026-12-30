@@ -1,4 +1,4 @@
-import type { EpisodeOnTheWay } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { EpisodeOnTheWay } from "@ValenceContracts/schemas/CatalogueTitle";
 
 /**
  * How far one episode of a series is on its way, where somebody asked for it.
@@ -12,7 +12,7 @@ const episodeOnTheWayOf = (
   onTheWay: readonly EpisodeOnTheWay[],
   season: number | null,
   episode: number,
-): EpisodeOnTheWay['state'] | null =>
+): EpisodeOnTheWay["state"] | null =>
   season === null
     ? null
     : (onTheWay.find((one) => one.season === season && one.episode === episode)?.state ?? null);

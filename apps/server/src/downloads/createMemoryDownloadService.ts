@@ -1,8 +1,8 @@
 /* oxlint-disable valence/no-hard-coded-strings -- stands in for a download in tests */
-import { randomUUID } from 'node:crypto';
-import { theEpisodesAskedFor } from './theEpisodesAskedFor';
-import type { Download, DownloadQuality, Holding } from '@ValenceContracts/schemas/Download';
-import type { DownloadOffer, DownloadService } from './DownloadService';
+import { randomUUID } from "node:crypto";
+import { theEpisodesAskedFor } from "./theEpisodesAskedFor";
+import type { Download, DownloadQuality, Holding } from "@ValenceContracts/schemas/Download";
+import type { DownloadOffer, DownloadService } from "./DownloadService";
 
 type MemoryState = {
   downloads: Record<string, Download[]>;
@@ -50,7 +50,7 @@ const createMemoryDownloadService = (
         title: mediaId,
         quality,
         audioLanguages,
-        state: 'preparing',
+        state: "preparing",
         progress: 0,
         bytesPerSecond: null,
         sizeBytes: null,
@@ -76,7 +76,7 @@ const createMemoryDownloadService = (
 
     pause: (profileId, id) => {
       state.downloads[profileId] = (state.downloads[profileId] ?? []).map((one) =>
-        one.id === id && one.state !== 'ready' ? { ...one, state: 'paused' } : one,
+        one.id === id && one.state !== "ready" ? { ...one, state: "paused" } : one,
       );
 
       return Promise.resolve();
@@ -84,7 +84,7 @@ const createMemoryDownloadService = (
 
     resume: (profileId, id) => {
       state.downloads[profileId] = (state.downloads[profileId] ?? []).map((one) =>
-        one.id === id && one.state === 'paused' ? { ...one, state: 'queued' } : one,
+        one.id === id && one.state === "paused" ? { ...one, state: "queued" } : one,
       );
 
       return Promise.resolve();
@@ -96,7 +96,7 @@ const createMemoryDownloadService = (
 
     readFile: (profileId, id) => {
       const ready = (state.downloads[profileId] ?? []).find(
-        (one) => one.id === id && one.state === 'ready',
+        (one) => one.id === id && one.state === "ready",
       );
 
       return Promise.resolve(
@@ -105,7 +105,7 @@ const createMemoryDownloadService = (
           : {
               file: {
                 body: new Blob([`the film ${ready.mediaId}`]).stream(),
-                contentType: 'video/mp4',
+                contentType: "video/mp4",
                 status: 200,
                 contentRange: null,
                 contentLength: null,
@@ -136,7 +136,7 @@ const createMemoryDownloadService = (
       for (const [profileId, downloads] of Object.entries(state.downloads)) {
         const kept = downloads.filter(
           (one) =>
-            !((one.state === 'ready' || one.state === 'failed') && new Date(one.askedAt) < cutoff),
+            !((one.state === "ready" || one.state === "failed") && new Date(one.askedAt) < cutoff),
         );
 
         cleared += downloads.length - kept.length;

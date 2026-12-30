@@ -1,7 +1,7 @@
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
-type BrowseKind = 'shows' | 'films' | 'new' | 'favourites';
+type BrowseKind = "shows" | "films" | "new" | "favourites";
 
 type BrowseAreaProps = {
   kind: BrowseKind;

@@ -1,6 +1,6 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { useFramesHaveSettled } from './useFramesHaveSettled';
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useFramesHaveSettled } from "./useFramesHaveSettled";
 
 let next: FrameRequestCallback | null = null;
 
@@ -19,13 +19,13 @@ const drawAt = (at: number) => {
 };
 
 beforeEach(() => {
-  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-  vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
     next = callback;
 
     return 1;
   });
-  vi.stubGlobal('cancelAnimationFrame', () => {
+  vi.stubGlobal("cancelAnimationFrame", () => {
     next = null;
   });
 });
@@ -35,8 +35,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('useFramesHaveSettled', () => {
-  it('waits through a busy frame, then for three quick ones in a row', () => {
+describe("useFramesHaveSettled", () => {
+  it("waits through a busy frame, then for three quick ones in a row", () => {
     const { result } = renderHook(() => useFramesHaveSettled(true));
 
     [0, 8, 16, 96, 104, 112].forEach(drawAt);
@@ -46,7 +46,7 @@ describe('useFramesHaveSettled', () => {
     expect(result.current).toBe(true);
   });
 
-  it('counts a 60Hz screen as quick', () => {
+  it("counts a 60Hz screen as quick", () => {
     const { result } = renderHook(() => useFramesHaveSettled(true));
 
     [0, 17, 34, 51].forEach(drawAt);
@@ -55,7 +55,7 @@ describe('useFramesHaveSettled', () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it('does not wait for ever on a device that never draws quickly', () => {
+  it("does not wait for ever on a device that never draws quickly", () => {
     const { result } = renderHook(() => useFramesHaveSettled(true));
 
     [0, 100, 200, 300].forEach(drawAt);
@@ -68,7 +68,7 @@ describe('useFramesHaveSettled', () => {
     expect(next).toBeNull();
   });
 
-  it('starts again where what arrived is taken back', () => {
+  it("starts again where what arrived is taken back", () => {
     const { result, rerender } = renderHook(({ has }) => useFramesHaveSettled(has), {
       initialProps: { has: true },
     });

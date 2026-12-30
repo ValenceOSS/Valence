@@ -1,11 +1,11 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { keepADownload } from './keepADownload';
-import type { Progress } from './keepADownload';
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { keepADownload } from "./keepADownload";
+import type { Progress } from "./keepADownload";
 
-let folder = '';
+let folder = "";
 
 const streamOf = (chunks: string[], pauseFor = 0): ReadableStream<Uint8Array> =>
   new ReadableStream<Uint8Array>({
@@ -36,38 +36,38 @@ const answering = (
 };
 
 beforeEach(async () => {
-  folder = await mkdtemp(join(tmpdir(), 'valence-held-'));
+  folder = await mkdtemp(join(tmpdir(), "valence-held-"));
 });
 
 afterEach(async () => {
   await rm(folder, { recursive: true, force: true });
 });
 
-describe('keepADownload', () => {
-  it('puts the file on the disk and says it finished', async () => {
-    const onto = join(folder, 'film.mp4');
+describe("keepADownload", () => {
+  it("puts the file on the disk and says it finished", async () => {
+    const onto = join(folder, "film.mp4");
 
     const outcome = await keepADownload({
-      from: 'https://valence.test/api/downloads/one/file',
+      from: "https://valence.test/api/downloads/one/file",
       onto,
       already: 0,
       fetching: answering(
-        new Response(streamOf(['hello ', 'world']), { headers: { 'content-length': '11' } }),
+        new Response(streamOf(["hello ", "world"]), { headers: { "content-length": "11" } }),
       ),
       report: () => {},
     }).finished;
 
     expect(outcome).toEqual({ bytes: 11, isComplete: true, failure: null });
-    await expect(readFile(onto, 'utf8')).resolves.toBe('hello world');
+    await expect(readFile(onto, "utf8")).resolves.toBe("hello world");
   });
 
-  it('does not call a file finished when fewer bytes came than the server promised', async () => {
+  it("does not call a file finished when fewer bytes came than the server promised", async () => {
     const outcome = await keepADownload({
-      from: 'https://valence.test/api/downloads/one/file',
-      onto: join(folder, 'film.mp4'),
+      from: "https://valence.test/api/downloads/one/file",
+      onto: join(folder, "film.mp4"),
       already: 0,
       fetching: answering(
-        new Response(streamOf(['hello']), { headers: { 'content-length': '11' } }),
+        new Response(streamOf(["hello"]), { headers: { "content-length": "11" } }),
       ),
       report: () => {},
     }).finished;
@@ -75,45 +75,45 @@ describe('keepADownload', () => {
     expect(outcome).toEqual({
       bytes: 5,
       isComplete: false,
-      failure: 'The download is incomplete: the server sent 5 of 11 bytes.',
+      failure: "The download is incomplete: the server sent 5 of 11 bytes.",
     });
   });
 
-  it('asks for the rest of a file it already has some of', async () => {
-    const onto = join(folder, 'film.mp4');
+  it("asks for the rest of a file it already has some of", async () => {
+    const onto = join(folder, "film.mp4");
     const seen: { asked?: RequestInit } = {};
 
-    await writeFile(onto, 'hello ');
+    await writeFile(onto, "hello ");
 
     await keepADownload({
-      from: 'https://valence.test/api/downloads/one/file',
+      from: "https://valence.test/api/downloads/one/file",
       onto,
       already: 6,
       fetching: answering(
-        new Response(streamOf(['world']), {
+        new Response(streamOf(["world"]), {
           status: 206,
-          headers: { 'content-range': 'bytes 6-10/11' },
+          headers: { "content-range": "bytes 6-10/11" },
         }),
         seen,
       ),
       report: () => {},
     }).finished;
 
-    expect(seen.asked?.headers).toEqual({ range: 'bytes=6-' });
-    await expect(readFile(onto, 'utf8')).resolves.toBe('hello world');
+    expect(seen.asked?.headers).toEqual({ range: "bytes=6-" });
+    await expect(readFile(onto, "utf8")).resolves.toBe("hello world");
   });
 
-  it('reads the whole length from a partial answer rather than the length of the piece', async () => {
+  it("reads the whole length from a partial answer rather than the length of the piece", async () => {
     const told: Progress[] = [];
 
     await keepADownload({
-      from: 'https://valence.test/api/downloads/one/file',
-      onto: join(folder, 'film.mp4'),
+      from: "https://valence.test/api/downloads/one/file",
+      onto: join(folder, "film.mp4"),
       already: 6,
       fetching: answering(
-        new Response(streamOf(['world'], 2), {
+        new Response(streamOf(["world"], 2), {
           status: 206,
-          headers: { 'content-range': 'bytes 6-10/11' },
+          headers: { "content-range": "bytes 6-10/11" },
         }),
       ),
       report: (progress) => told.push(progress),
@@ -122,15 +122,15 @@ describe('keepADownload', () => {
     expect(told.every((progress) => progress.ofBytes === 11)).toBe(true);
   });
 
-  it('adds what is on the disk to the length where the server did not state the whole', async () => {
+  it("adds what is on the disk to the length where the server did not state the whole", async () => {
     const told: Progress[] = [];
 
     await keepADownload({
-      from: 'https://valence.test/api/downloads/one/file',
-      onto: join(folder, 'film.mp4'),
+      from: "https://valence.test/api/downloads/one/file",
+      onto: join(folder, "film.mp4"),
       already: 6,
       fetching: answering(
-        new Response(streamOf(['world'], 2), { status: 206, headers: { 'content-length': '5' } }),
+        new Response(streamOf(["world"], 2), { status: 206, headers: { "content-length": "5" } }),
       ),
       report: (progress) => told.push(progress),
     }).finished;
@@ -138,49 +138,49 @@ describe('keepADownload', () => {
     expect(told.every((progress) => progress.ofBytes === 11)).toBe(true);
   });
 
-  it('starts the file again where the server ignored the range and sent everything', async () => {
-    const onto = join(folder, 'film.mp4');
+  it("starts the file again where the server ignored the range and sent everything", async () => {
+    const onto = join(folder, "film.mp4");
 
-    await writeFile(onto, 'hello ');
+    await writeFile(onto, "hello ");
 
     const outcome = await keepADownload({
-      from: 'https://valence.test/api/downloads/one/file',
+      from: "https://valence.test/api/downloads/one/file",
       onto,
       already: 6,
       fetching: answering(
-        new Response(streamOf(['hello world']), { headers: { 'content-length': '11' } }),
+        new Response(streamOf(["hello world"]), { headers: { "content-length": "11" } }),
       ),
       report: () => {},
     }).finished;
 
     expect(outcome.bytes).toBe(11);
-    await expect(readFile(onto, 'utf8')).resolves.toBe('hello world');
+    await expect(readFile(onto, "utf8")).resolves.toBe("hello world");
   });
 
-  it('says what went wrong where the server refused', async () => {
+  it("says what went wrong where the server refused", async () => {
     const outcome = await keepADownload({
-      from: 'https://valence.test/api/downloads/one/file',
-      onto: join(folder, 'film.mp4'),
+      from: "https://valence.test/api/downloads/one/file",
+      onto: join(folder, "film.mp4"),
       already: 0,
-      fetching: answering(new Response('no', { status: 404 })),
+      fetching: answering(new Response("no", { status: 404 })),
       report: () => {},
     }).finished;
 
     expect(outcome).toEqual({
       bytes: 0,
       isComplete: false,
-      failure: 'The server responded with 404.',
+      failure: "The server responded with 404.",
     });
   });
 
-  it('treats being stopped as unfinished rather than as failed', async () => {
+  it("treats being stopped as unfinished rather than as failed", async () => {
     const fetching = keepADownload({
-      from: 'https://valence.test/api/downloads/one/file',
-      onto: join(folder, 'film.mp4'),
+      from: "https://valence.test/api/downloads/one/file",
+      onto: join(folder, "film.mp4"),
       already: 0,
       fetching: answering(
-        new Response(streamOf(['a', 'b', 'c', 'd', 'e'], 20), {
-          headers: { 'content-length': '5' },
+        new Response(streamOf(["a", "b", "c", "d", "e"], 20), {
+          headers: { "content-length": "5" },
         }),
       ),
       report: () => {},
@@ -195,16 +195,16 @@ describe('keepADownload', () => {
     expect([outcome.isComplete, outcome.failure]).toEqual([false, null]);
   });
 
-  it('keeps what it managed to fetch, because that is where the next attempt starts', async () => {
-    const onto = join(folder, 'film.mp4');
+  it("keeps what it managed to fetch, because that is where the next attempt starts", async () => {
+    const onto = join(folder, "film.mp4");
 
     const fetching = keepADownload({
-      from: 'https://valence.test/api/downloads/one/file',
+      from: "https://valence.test/api/downloads/one/file",
       onto,
       already: 0,
       fetching: answering(
-        new Response(streamOf(['a', 'b', 'c', 'd', 'e'], 20), {
-          headers: { 'content-length': '5' },
+        new Response(streamOf(["a", "b", "c", "d", "e"], 20), {
+          headers: { "content-length": "5" },
         }),
       ),
       report: () => {},
@@ -217,6 +217,6 @@ describe('keepADownload', () => {
     const outcome = await fetching.finished;
 
     expect(outcome.bytes).toBeGreaterThan(0);
-    await expect(readFile(onto, 'utf8')).resolves.toHaveLength(outcome.bytes);
+    await expect(readFile(onto, "utf8")).resolves.toHaveLength(outcome.bytes);
   });
 });

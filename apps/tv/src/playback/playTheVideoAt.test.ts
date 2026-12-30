@@ -1,7 +1,7 @@
-import { playTheVideoAt } from '@ValenceTv/playback/playTheVideoAt';
+import { playTheVideoAt } from "@ValenceTv/playback/playTheVideoAt";
 
-describe('playTheVideoAt', () => {
-  it('tells the player how fast to play', () => {
+describe("playTheVideoAt", () => {
+  it("tells the player how fast to play", () => {
     const player = { playbackRate: 1 };
 
     playTheVideoAt(player, 1.5);

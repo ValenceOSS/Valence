@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import { BookChapterSchema, BookSchema } from '@ValenceContracts/schemas/Book';
-import { HeldStateSchema } from '@ValenceContracts/schemas/HeldFile';
-import { AudioQualitySchema, MusicTrackSchema } from '@ValenceContracts/schemas/Music';
+import { z } from "zod";
+import { BookChapterSchema, BookSchema } from "@ValenceContracts/schemas/Book";
+import { HeldStateSchema } from "@ValenceContracts/schemas/HeldFile";
+import { AudioQualitySchema, MusicTrackSchema } from "@ValenceContracts/schemas/Music";
 
-const KEPT_LISTENING_KINDS = ['album', 'playlist', 'liked', 'audiobook'] as const;
+const KEPT_LISTENING_KINDS = ["album", "playlist", "liked", "audiobook"] as const;
 
 const KeptListeningKindSchema = z.enum(KEPT_LISTENING_KINDS);
 
@@ -24,7 +24,7 @@ const KeptListeningSchema = z.object({
 
 const KeptListeningFileSchema = z.object({
   name: z.string().regex(/^[a-z0-9][a-z0-9.-]*$/u),
-  from: z.string().startsWith('/api/'),
+  from: z.string().startsWith("/api/"),
   state: HeldStateSchema,
   bytes: z.number().int().nonnegative().default(0),
   ofBytes: z.number().int().nonnegative().nullable().default(null),

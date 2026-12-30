@@ -6,7 +6,7 @@
  * @returns The body, or null for the window.
  */
 const thePageScroller = (): HTMLElement | null =>
-  typeof document !== 'undefined' && document.documentElement.dataset['valenceScroller'] === 'body'
+  typeof document !== "undefined" && document.documentElement.dataset["valenceScroller"] === "body"
     ? document.body
     : null;
 

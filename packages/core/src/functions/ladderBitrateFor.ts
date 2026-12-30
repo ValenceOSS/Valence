@@ -1,6 +1,6 @@
-import { audioKbpsOf } from '@ValenceCore/functions/audioKbpsOf';
-import { downscaleShare, efficiencyOf } from '@ValenceCore/functions/encodeBitrateFor';
-import type { MediaItem, VideoCodec } from '@ValenceContracts/schemas/MediaItem';
+import { audioKbpsOf } from "@ValenceCore/functions/audioKbpsOf";
+import { downscaleShare, efficiencyOf } from "@ValenceCore/functions/encodeBitrateFor";
+import type { MediaItem, VideoCodec } from "@ValenceContracts/schemas/MediaItem";
 
 const LOWEST_KBPS = 100;
 

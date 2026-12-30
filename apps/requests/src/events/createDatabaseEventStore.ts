@@ -1,10 +1,10 @@
-import { insertForNewId } from '@ValenceDatabase/insertForNewId';
-import { asc, eq, inArray } from 'drizzle-orm';
-import { ServiceEventSchema } from '@ValenceContracts/schemas/DownloadQueue';
-import { serviceEvent } from '#dialect/Schema';
-import type { ServiceEvent } from '@ValenceContracts/schemas/DownloadQueue';
-import type { RequestsDatabase } from '#dialect/RequestsDatabase';
-import type { EventStore } from '@ValenceRequests/events/EventStore';
+import { insertForNewId } from "@ValenceDatabase/insertForNewId";
+import { asc, eq, inArray } from "drizzle-orm";
+import { ServiceEventSchema } from "@ValenceContracts/schemas/DownloadQueue";
+import { serviceEvent } from "#dialect/Schema";
+import type { ServiceEvent } from "@ValenceContracts/schemas/DownloadQueue";
+import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import type { EventStore } from "@ValenceRequests/events/EventStore";
 
 type ServiceEventRow = typeof serviceEvent.$inferSelect;
 
@@ -51,7 +51,7 @@ const createDatabaseEventStore = (db: RequestsDatabase): EventStore => ({
     const event = row === undefined ? null : asEvent(row);
 
     if (event === null) {
-      throw new Error('The event was not kept');
+      throw new Error("The event was not kept");
     }
 
     return event;

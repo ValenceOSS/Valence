@@ -1,14 +1,14 @@
-import { OpenAPIHono } from '@hono/zod-openapi';
-import { describe, expect, it, vi } from 'vitest';
-import { createMemorySettingsStore } from '@ValenceServer/settings/createMemorySettingsStore';
-import { ServerSettingsSchema } from '@ValenceServer/settings/ServerSettings';
-import { GifPageSchema } from '@ValenceContracts/schemas/Gif';
-import { serveGifs } from './serveGifs';
+import { OpenAPIHono } from "@hono/zod-openapi";
+import { describe, expect, it, vi } from "vitest";
+import { createMemorySettingsStore } from "@ValenceServer/settings/createMemorySettingsStore";
+import { ServerSettingsSchema } from "@ValenceServer/settings/ServerSettings";
+import { GifPageSchema } from "@ValenceContracts/schemas/Gif";
+import { serveGifs } from "./serveGifs";
 
 const SIZE = {
-  gif: { url: 'https://static.klipy.com/a.gif', width: 640, height: 480 },
-  webp: { url: 'https://static.klipy.com/a.webp' },
-  jpg: { url: 'https://static.klipy.com/a.jpg' },
+  gif: { url: "https://static.klipy.com/a.gif", width: 640, height: 480 },
+  webp: { url: "https://static.klipy.com/a.webp" },
+  jpg: { url: "https://static.klipy.com/a.jpg" },
 };
 
 /**
@@ -23,17 +23,17 @@ const aServer = (klipyKey: string, signedIn = true) => {
   const fetchImpl = vi.fn((url: string) =>
     Promise.resolve(
       Response.json(
-        url.includes('/categories')
+        url.includes("/categories")
           ? {
               data: {
                 categories: [
-                  { category: 'hi', query: 'hi', preview_url: 'https://static.klipy.com/h.gif' },
+                  { category: "hi", query: "hi", preview_url: "https://static.klipy.com/h.gif" },
                 ],
               },
             }
           : {
               data: {
-                data: [{ slug: 'wave', title: 'Wave', file: { sm: SIZE, md: SIZE } }],
+                data: [{ slug: "wave", title: "Wave", file: { sm: SIZE, md: SIZE } }],
                 has_next: false,
               },
             },
@@ -52,7 +52,7 @@ const aServer = (klipyKey: string, signedIn = true) => {
           klipyKey,
         }),
       ),
-      readProfileId: () => Promise.resolve(signedIn ? 'p1' : null),
+      readProfileId: () => Promise.resolve(signedIn ? "p1" : null),
     },
     fetchImpl,
   );
@@ -60,36 +60,36 @@ const aServer = (klipyKey: string, signedIn = true) => {
   return { app, fetchImpl };
 };
 
-describe('serveGifs', () => {
-  it('says GIFs are off without asking KLIPY while no key was given', async () => {
-    const { app, fetchImpl } = aServer('');
-    const answer = await app.request('/api/gifs/categories');
+describe("serveGifs", () => {
+  it("says GIFs are off without asking KLIPY while no key was given", async () => {
+    const { app, fetchImpl } = aServer("");
+    const answer = await app.request("/api/gifs/categories");
 
     expect(await answer.json()).toEqual({ isOn: false, categories: [] });
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
-  it('offers KLIPY’s categories once a key was given', async () => {
-    const answer = await aServer('key').app.request('/api/gifs/categories');
+  it("offers KLIPY’s categories once a key was given", async () => {
+    const answer = await aServer("key").app.request("/api/gifs/categories");
 
     expect(await answer.json()).toEqual({
       isOn: true,
-      categories: [{ name: 'hi', query: 'hi', preview: 'https://static.klipy.com/h.gif' }],
+      categories: [{ name: "hi", query: "hi", preview: "https://static.klipy.com/h.gif" }],
     });
   });
 
-  it('searches for the profile asking, keeping the key on the server', async () => {
-    const answer = await aServer('key').app.request('/api/gifs?q=wave&page=1');
+  it("searches for the profile asking, keeping the key on the server", async () => {
+    const answer = await aServer("key").app.request("/api/gifs?q=wave&page=1");
     const body = GifPageSchema.parse(await answer.json());
 
     expect(answer.status).toBe(200);
     expect(body.gifs).toHaveLength(1);
-    expect(JSON.stringify(body)).not.toContain('key/');
+    expect(JSON.stringify(body)).not.toContain("key/");
   });
 
-  it('refuses a search while GIFs are off, and anybody not signed in', async () => {
-    expect((await aServer('').app.request('/api/gifs?q=wave')).status).toBe(503);
-    expect((await aServer('key', false).app.request('/api/gifs')).status).toBe(401);
-    expect((await aServer('key', false).app.request('/api/gifs/categories')).status).toBe(401);
+  it("refuses a search while GIFs are off, and anybody not signed in", async () => {
+    expect((await aServer("").app.request("/api/gifs?q=wave")).status).toBe(503);
+    expect((await aServer("key", false).app.request("/api/gifs")).status).toBe(401);
+    expect((await aServer("key", false).app.request("/api/gifs/categories")).status).toBe(401);
   });
 });

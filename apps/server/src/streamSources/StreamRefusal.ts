@@ -1,6 +1,6 @@
-import { MessageError } from '@ValenceI18n/MessageError';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
+import { MessageError } from "@ValenceI18n/MessageError";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { PlaybackProblem } from "@ValenceContracts/schemas/PlaybackProblem";
 
 class StreamRefusal extends MessageError {
   readonly problem: PlaybackProblem;
@@ -13,7 +13,7 @@ class StreamRefusal extends MessageError {
    */
   constructor(said: Message, problem: PlaybackProblem) {
     super(said);
-    this.name = 'StreamRefusal';
+    this.name = "StreamRefusal";
     this.problem = problem;
   }
 }

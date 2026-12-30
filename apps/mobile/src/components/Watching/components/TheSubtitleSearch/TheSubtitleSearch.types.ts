@@ -1,4 +1,4 @@
-import type { SubtitleTrack } from '@ValenceClient/playback/fetchSubtitles';
+import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
 
 type TheSubtitleSearchProps = {
   mediaId: string;

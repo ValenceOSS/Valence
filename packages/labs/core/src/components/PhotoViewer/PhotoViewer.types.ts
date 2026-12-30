@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { Photo } from '@ValenceLabs/core/components/PhotoTile/PhotoTile.types';
+import type { ReactNode } from "react";
+import type { Photo } from "@ValenceLabs/core/components/PhotoTile/PhotoTile.types";
 
 type Zoom = { scale: number; x: number; y: number };
 

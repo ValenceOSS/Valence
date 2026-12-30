@@ -1,5 +1,5 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { EmailKind, EmailSend } from '@ValenceContracts/schemas/EmailSend';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { EmailKind, EmailSend } from "@ValenceContracts/schemas/EmailSend";
 
 type EmailSendRecord = {
   kind: EmailKind;

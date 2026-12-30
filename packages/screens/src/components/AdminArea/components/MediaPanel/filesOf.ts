@@ -1,6 +1,6 @@
-import { isOneFile } from './isOneFile';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { MediaTitle } from './MediaTitle.types';
+import { isOneFile } from "./isOneFile";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { MediaTitle } from "./MediaTitle.types";
 
 /**
  * Every file a row stands for: the file itself, every episode of a series or season, or each

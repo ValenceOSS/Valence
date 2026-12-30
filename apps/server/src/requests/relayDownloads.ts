@@ -1,9 +1,9 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
+import type { Message } from "@ValenceI18n/MessageSchema";
 import type {
   ServiceEvent,
   DownloadQueue,
   DownloadStreamFrame,
-} from '@ValenceContracts/schemas/DownloadQueue';
+} from "@ValenceContracts/schemas/DownloadQueue";
 
 const REMEMBERED = 1000;
 
@@ -66,7 +66,7 @@ const relayDownloads = async ({
         onConnected();
       }
 
-      if (frame.kind === 'queue') {
+      if (frame.kind === "queue") {
         onQueue(frame.queue);
 
         return;

@@ -1,6 +1,6 @@
-import { cn } from '@ValenceUI/cn';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import type { SidebarCountProps } from './SidebarCount.types';
+import { cn } from "@ValenceUI/cn";
+import { FormattedNumber } from "@ValenceUI/FormattedNumber";
+import type { SidebarCountProps } from "./SidebarCount.types";
 
 const MOST_SHOWN = 99;
 
@@ -19,17 +19,17 @@ const SidebarCount = ({ count, isUrgent = false, isDot = false }: SidebarCountPr
     <span
       aria-hidden
       className={cn(
-        'absolute top-1.5 end-1.5 z-10 size-2 rounded-full ring-2 ring-[var(--frame-back)]',
-        isUrgent ? 'bg-danger' : 'bg-text-muted',
+        "absolute top-1.5 end-1.5 z-10 size-2 rounded-full ring-2 ring-[var(--frame-back)]",
+        isUrgent ? "bg-danger" : "bg-text-muted",
       )}
     />
   ) : (
     <span
       aria-hidden
       className={cn(
-        'relative z-10 ms-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5',
-        'bg-[var(--surface-active)] text-[0.6875rem] font-semibold tabular-nums',
-        isUrgent ? 'text-danger' : 'text-text',
+        "relative z-10 ms-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5",
+        "bg-[var(--surface-active)] text-[0.6875rem] font-semibold tabular-nums",
+        isUrgent ? "text-danger" : "text-text",
       )}
     >
       {count > MOST_SHOWN ? (
@@ -40,6 +40,6 @@ const SidebarCount = ({ count, isUrgent = false, isDot = false }: SidebarCountPr
     </span>
   );
 
-SidebarCount.displayName = 'SidebarCount';
+SidebarCount.displayName = "SidebarCount";
 
 export { SidebarCount };

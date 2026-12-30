@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { aKeptListening } from '@ValenceClient/testing/aKeptListening';
-import { aTrack } from '@ValenceClient/testing/aTrack';
-import type { KeptListeningFile } from '@ValenceContracts/schemas/KeptListening';
-import { standingOfKeptListening } from './standingOfKeptListening';
+import { describe, expect, it } from "vitest";
+import { aKeptListening } from "@ValenceClient/testing/aKeptListening";
+import { aTrack } from "@ValenceClient/testing/aTrack";
+import type { KeptListeningFile } from "@ValenceContracts/schemas/KeptListening";
+import { standingOfKeptListening } from "./standingOfKeptListening";
 
 const ALBUM = aKeptListening();
 
@@ -24,11 +24,11 @@ const PLAYS_ANYTHING = () => true;
  */
 const aFile = (
   name: string,
-  state: KeptListeningFile['state'],
+  state: KeptListeningFile["state"],
   over: Partial<KeptListeningFile> = {},
 ): KeptListeningFile => ({
   name,
-  from: '/api/music/tracks',
+  from: "/api/music/tracks",
   state,
   bytes: 100,
   ofBytes: 100,
@@ -45,10 +45,10 @@ const aFile = (
 const standingWith = (files: KeptListeningFile[]) =>
   standingOfKeptListening({ kept: [ALBUM], files }, ALBUM, PLAYS_ANYTHING);
 
-describe('standingOfKeptListening', () => {
-  it('has it all once every song is here, without waiting on the artwork', () => {
-    expect(standingWith([aFile(ART, 'fetching'), aFile(ONE, 'here'), aFile(TWO, 'here')])).toEqual({
-      state: 'here',
+describe("standingOfKeptListening", () => {
+  it("has it all once every song is here, without waiting on the artwork", () => {
+    expect(standingWith([aFile(ART, "fetching"), aFile(ONE, "here"), aFile(TWO, "here")])).toEqual({
+      state: "here",
       filesHere: 2,
       filesInAll: 2,
       bytes: 200,
@@ -56,44 +56,44 @@ describe('standingOfKeptListening', () => {
     });
   });
 
-  it('is fetching while any song is on its way, even beside one that failed', () => {
+  it("is fetching while any song is on its way, even beside one that failed", () => {
     expect(
       standingWith([
-        aFile(ONE, 'failed', { failure: 'There is no room left' }),
-        aFile(TWO, 'fetching', { bytes: 30 }),
+        aFile(ONE, "failed", { failure: "There is no room left" }),
+        aFile(TWO, "fetching", { bytes: 30 }),
       ]),
     ).toEqual({
-      state: 'fetching',
+      state: "fetching",
       filesHere: 0,
       filesInAll: 2,
       bytes: 130,
-      failure: 'There is no room left',
+      failure: "There is no room left",
     });
   });
 
-  it('has failed where a song failed and nothing is on its way', () => {
+  it("has failed where a song failed and nothing is on its way", () => {
     expect(
-      standingWith([aFile(ONE, 'here'), aFile(TWO, 'failed', { failure: 'Gone' })]),
-    ).toMatchObject({ state: 'failed', filesHere: 1, failure: 'Gone' });
+      standingWith([aFile(ONE, "here"), aFile(TWO, "failed", { failure: "Gone" })]),
+    ).toMatchObject({ state: "failed", filesHere: 1, failure: "Gone" });
   });
 
-  it('is paused where nothing is on its way and nothing failed', () => {
-    expect(standingWith([aFile(ONE, 'here'), aFile(TWO, 'paused')]).state).toBe('paused');
+  it("is paused where nothing is on its way and nothing failed", () => {
+    expect(standingWith([aFile(ONE, "here"), aFile(TWO, "paused")]).state).toBe("paused");
   });
 
-  it('is paused where its files are not on the shelf at all', () => {
-    expect(standingWith([])).toMatchObject({ state: 'paused', filesHere: 0, bytes: 0 });
+  it("is paused where its files are not on the shelf at all", () => {
+    expect(standingWith([])).toMatchObject({ state: "paused", filesHere: 0, bytes: 0 });
   });
 
-  it('counts the songs at the quality this device keeps them at', () => {
+  it("counts the songs at the quality this device keeps them at", () => {
     const high = `track-${aTrack(1).id}-high.m4a`;
 
     expect(
       standingOfKeptListening(
-        { kept: [ALBUM], files: [aFile(high, 'here'), aFile(ONE, 'here')] },
+        { kept: [ALBUM], files: [aFile(high, "here"), aFile(ONE, "here")] },
         { ...ALBUM, tracks: [aTrack(1)] },
         () => false,
       ),
-    ).toMatchObject({ state: 'here', filesHere: 1, filesInAll: 1, bytes: 100 });
+    ).toMatchObject({ state: "here", filesHere: 1, filesInAll: 1, bytes: 100 });
   });
 });

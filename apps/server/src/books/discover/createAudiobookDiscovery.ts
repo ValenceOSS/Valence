@@ -2,13 +2,13 @@ import type {
   AudiobookDiscovery,
   AudiobookShelf,
   DiscoveredAudiobook,
-} from '@ValenceContracts/schemas/AudiobookDiscovery';
-import type { AudiobookPreferences } from '@ValenceContracts/schemas/AudiobookPreferences';
-import type { Book, BookListening } from '@ValenceContracts/schemas/Book';
-import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
-import type { AudibleBook } from './AudibleBook';
-import { bookKeyOf } from './bookKeyOf';
-import { createBookMatcher } from './createBookMatcher';
+} from "@ValenceContracts/schemas/AudiobookDiscovery";
+import type { AudiobookPreferences } from "@ValenceContracts/schemas/AudiobookPreferences";
+import type { Book, BookListening } from "@ValenceContracts/schemas/Book";
+import type { OpenLibraryBook } from "@ValenceServer/requests/openLibrary/OpenLibraryBook";
+import type { AudibleBook } from "./AudibleBook";
+import { bookKeyOf } from "./bookKeyOf";
+import { createBookMatcher } from "./createBookMatcher";
 
 type AudiobookDiscoveryOptions = {
   owned: () => Promise<Book[]>;
@@ -125,10 +125,10 @@ const createAudiobookDiscovery = async ({
     new Set(
       preferences.hidden.filter((one) => one.kind === kind).map((one) => one.key.toLowerCase()),
     );
-  const hiddenBooks = hiddenOf('book');
-  const hiddenAuthors = hiddenOf('author');
-  const hiddenNarrators = hiddenOf('narrator');
-  const hiddenGenres = hiddenOf('genre');
+  const hiddenBooks = hiddenOf("book");
+  const hiddenAuthors = hiddenOf("author");
+  const hiddenNarrators = hiddenOf("narrator");
+  const hiddenGenres = hiddenOf("genre");
   const isHidden = (book: AudibleBook) =>
     hiddenBooks.has(book.asin.toLowerCase()) ||
     book.authors.some((name) => hiddenAuthors.has(name.toLowerCase())) ||
@@ -196,7 +196,7 @@ const createAudiobookDiscovery = async ({
   };
 
   const followedSeries = preferences.follows
-    .filter((one) => one.kind === 'series')
+    .filter((one) => one.kind === "series")
     .map((one) => one.key);
   const heardSeries = found.flatMap(({ listening, audible }) =>
     audible?.series === null || audible === null || isAbandoned(listening)
@@ -272,7 +272,7 @@ const createAudiobookDiscovery = async ({
     .filter((name) => !hiddenNarrators.has(name.toLowerCase()))
     .slice(0, NAMES_FOLLOWED);
   const followedAuthors = preferences.follows
-    .filter((one) => one.kind === 'author')
+    .filter((one) => one.kind === "author")
     .map((one) => one.key);
   const authors = [
     ...new Set([
@@ -311,7 +311,7 @@ const createAudiobookDiscovery = async ({
         const fallback = (await openLibraryByAuthor(name)).filter(
           (book) =>
             ownedId(book.title, book.author) === undefined &&
-            isSameName(book.author ?? '', name) &&
+            isSameName(book.author ?? "", name) &&
             !hiddenBooks.has(`ol:${book.openLibraryId.toString()}`),
         );
 
@@ -341,7 +341,7 @@ const createAudiobookDiscovery = async ({
   );
 
   const shelf = (
-    kind: AudiobookShelf['kind'],
+    kind: AudiobookShelf["kind"],
     about: string | null,
     books: readonly DiscoveredAudiobook[],
   ): AudiobookShelf[] =>
@@ -349,22 +349,22 @@ const createAudiobookDiscovery = async ({
 
   return {
     shelves: [
-      ...shelf('nextInSeries', null, next.map(itemOf)),
+      ...shelf("nextInSeries", null, next.map(itemOf)),
       ...shelf(
-        'upcoming',
+        "upcoming",
         null,
         upcoming
-          .toSorted((one, other) => (one.releaseDate ?? '').localeCompare(other.releaseDate ?? ''))
+          .toSorted((one, other) => (one.releaseDate ?? "").localeCompare(other.releaseDate ?? ""))
           .map(itemOf),
       ),
       ...likeFinished.flatMap(({ about, books }) =>
-        shelf('becauseYouFinished', about, books.map(itemOf)),
+        shelf("becauseYouFinished", about, books.map(itemOf)),
       ),
-      ...shelf('similarSeries', null, fresh(likeSeries).map(itemOf)),
-      ...readBy.flatMap(({ about, books }) => shelf('narrator', about, books.map(itemOf))),
-      ...writtenBy.flatMap(({ about, books }) => shelf('author', about, books)),
+      ...shelf("similarSeries", null, fresh(likeSeries).map(itemOf)),
+      ...readBy.flatMap(({ about, books }) => shelf("narrator", about, books.map(itemOf))),
+      ...writtenBy.flatMap(({ about, books }) => shelf("author", about, books)),
       ...shelf(
-        'trending',
+        "trending",
         null,
         (popularInGenres.length >= ENOUGH_IN_GENRE ? popularInGenres : popularFresh).map(itemOf),
       ),

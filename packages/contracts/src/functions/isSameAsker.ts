@@ -1,4 +1,4 @@
-import type { Requester } from '@ValenceContracts/schemas/MediaRequest';
+import type { Requester } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Whether two askers are the same person: the same profile on the same account. An asker recorded
@@ -9,8 +9,8 @@ import type { Requester } from '@ValenceContracts/schemas/MediaRequest';
  * @returns Whether they are the same.
  */
 const isSameAsker = (
-  one: Pick<Requester, 'id' | 'askingProfile'>,
-  other: Pick<Requester, 'id' | 'askingProfile'>,
+  one: Pick<Requester, "id" | "askingProfile">,
+  other: Pick<Requester, "id" | "askingProfile">,
 ): boolean => {
   if (one.id !== other.id) {
     return false;

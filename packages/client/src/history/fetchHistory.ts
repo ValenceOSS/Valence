@@ -1,10 +1,10 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { t } from '@ValenceI18n/t';
-import { ViewingListSchema, ForgottenSchema } from '@ValenceContracts/schemas/Viewing';
-import type { Viewing } from '@ValenceContracts/schemas/Viewing';
-import { HistorySummarySchema } from '@ValenceContracts/schemas/HistorySummary';
-import type { HistorySummary, HistorySummaryRange } from '@ValenceContracts/schemas/HistorySummary';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { t } from "@ValenceI18n/t";
+import { ViewingListSchema, ForgottenSchema } from "@ValenceContracts/schemas/Viewing";
+import type { Viewing } from "@ValenceContracts/schemas/Viewing";
+import { HistorySummarySchema } from "@ValenceContracts/schemas/HistorySummary";
+import type { HistorySummary, HistorySummaryRange } from "@ValenceContracts/schemas/HistorySummary";
 
 const A_PAGE = 30;
 
@@ -40,7 +40,7 @@ const fetchHistorySummary = (range: HistorySummaryRange): Promise<HistorySummary
  * @param viewingId - The viewing to forget.
  */
 const forgetViewing = async (viewingId: string): Promise<boolean> => {
-  const response = await fetch(`/api/history/${viewingId}`, { method: 'DELETE' }).catch(() => null);
+  const response = await fetch(`/api/history/${viewingId}`, { method: "DELETE" }).catch(() => null);
 
   return response !== null && response.ok;
 };
@@ -51,9 +51,9 @@ const forgetViewing = async (viewingId: string): Promise<boolean> => {
  */
 const forgetHistory = async (): Promise<number> => {
   const answer = await changeOnServer(
-    '/api/history',
-    { method: 'DELETE' },
-    t('client.history.fetchHistory.yourHistoryCouldNotBeCleared'),
+    "/api/history",
+    { method: "DELETE" },
+    t("client.history.fetchHistory.yourHistoryCouldNotBeCleared"),
   );
 
   return ForgottenSchema.parse(answer).forgotten;

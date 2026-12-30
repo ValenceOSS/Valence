@@ -1,17 +1,17 @@
-import { SETTINGS_FOLD_WITHIN_MS } from '@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS';
-import type { RecordAudit } from '@ValenceServer/audit/RecordAudit';
+import { SETTINGS_FOLD_WITHIN_MS } from "@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS";
+import type { RecordAudit } from "@ValenceServer/audit/RecordAudit";
 import {
   readEmailRoute,
   saveEmailRoute,
   sendTestEmailRoute,
-} from '@ValenceServer/routes/EmailRoute';
-import { refuse } from '@ValenceI18n/refuse';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
-import type { EmailService } from './EmailService';
+} from "@ValenceServer/routes/EmailRoute";
+import { refuse } from "@ValenceI18n/refuse";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
+import type { EmailService } from "./EmailService";
 
-const MAY_NOT = refuse('common.thatIsForAdministrators');
+const MAY_NOT = refuse("common.thatIsForAdministrators");
 
 type EmailRouteOptions = {
   recordAudit?: RecordAudit;
@@ -31,7 +31,7 @@ const registerEmailRoutes = (
   { email, requires, recordAudit }: EmailRouteOptions,
 ): void => {
   app.openapi(readEmailRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
       return context.json(MAY_NOT, 403);
     }
 
@@ -39,17 +39,17 @@ const registerEmailRoutes = (
   });
 
   app.openapi(saveEmailRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
       return context.json(MAY_NOT, 403);
     }
 
-    const saved = await email.change(context.req.valid('json'));
+    const saved = await email.change(context.req.valid("json"));
 
     await recordAudit?.(
       context,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'email' },
+      { settings: "email" },
       {
         foldWithinMs: SETTINGS_FOLD_WITHIN_MS,
       },
@@ -59,13 +59,13 @@ const registerEmailRoutes = (
   });
 
   app.openapi(sendTestEmailRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
       return context.json(MAY_NOT, 403);
     }
 
-    const outcome = await email.sendTest(context.req.valid('json').to);
+    const outcome = await email.sendTest(context.req.valid("json").to);
 
-    if (outcome.kind === 'sent') {
+    if (outcome.kind === "sent") {
       return context.json({ sent: true, problem: null }, 200);
     }
 
@@ -73,9 +73,9 @@ const registerEmailRoutes = (
       {
         sent: false,
         problem:
-          outcome.kind === 'failed'
+          outcome.kind === "failed"
             ? outcome.problem
-            : toMessage('server.email.createEmailService.thereIsNoMailServer'),
+            : toMessage("server.email.createEmailService.thereIsNoMailServer"),
       },
       200,
     );

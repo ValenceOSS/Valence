@@ -10,9 +10,9 @@ const registered: { done: Promise<void> | null } = { done: null };
  */
 const registerCodecExtensions = (): Promise<void> => {
   registered.done ??= Promise.all([
-    import('@mediabunny/ac3'),
-    import('@mediabunny/dts'),
-    import('@mediabunny/flac-encoder'),
+    import("@mediabunny/ac3"),
+    import("@mediabunny/dts"),
+    import("@mediabunny/flac-encoder"),
   ]).then(([ac3, dts, flac]) => {
     ac3.registerAc3Decoder();
     dts.registerDtsDecoder();

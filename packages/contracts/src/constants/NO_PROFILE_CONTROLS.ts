@@ -1,4 +1,4 @@
-import type { ProfileControls } from '@ValenceContracts/schemas/ProfileControls';
+import type { ProfileControls } from "@ValenceContracts/schemas/ProfileControls";
 
 const NO_PROFILE_CONTROLS = {
   isKids: false,

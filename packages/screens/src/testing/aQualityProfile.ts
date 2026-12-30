@@ -1,4 +1,4 @@
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 
 /**
  * A profile for HD films that nobody in particular is named on, with anything a test cares about
@@ -8,10 +8,10 @@ import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
  * @returns The profile, as the server shows it.
  */
 const aQualityProfile = (overrides: Partial<QualityProfile> = {}): QualityProfile => ({
-  id: '6ba7b810-9dad-11d1-80b4-00c04fd430c8',
-  name: 'HD',
-  kind: 'video',
-  qualities: ['bluray-1080p', 'webdl-1080p', 'bluray-720p', 'webdl-720p'],
+  id: "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+  name: "HD",
+  kind: "video",
+  qualities: ["bluray-1080p", "webdl-1080p", "bluray-720p", "webdl-720p"],
   musicQualities: [],
   smallestMb: null,
   largestMb: null,
@@ -23,19 +23,19 @@ const aQualityProfile = (overrides: Partial<QualityProfile> = {}): QualityProfil
   minFormatScore: 0,
   upgradeUntilFormatScore: null,
   isUpgrading: false,
-  releaseWait: 'digital',
+  releaseWait: "digital",
   cutoff: null,
   upgradeUntilMusicQuality: null,
   libraryIds: [],
   preferredLanguage: null,
-  animeAudio: 'subbed',
+  animeAudio: "subbed",
   isDefault: false,
   isFallback: false,
   roleIds: [],
   accountIds: [],
   position: 0,
-  createdAt: '2026-09-19T00:00:00.000Z',
-  updatedAt: '2026-09-19T00:00:00.000Z',
+  createdAt: "2026-09-19T00:00:00.000Z",
+  updatedAt: "2026-09-19T00:00:00.000Z",
   ...overrides,
 });
 

@@ -1,9 +1,9 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { PathMapping } from '@ValenceContracts/schemas/MediaImport';
-import { matchSourceItem } from './matchSourceItem';
-import type { ItemMatch } from './matchSourceItem';
-import type { ValenceIndex } from './readValenceIndex';
-import type { SourceItem, SourceLibrary, SourceReader } from './SourceReader';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { PathMapping } from "@ValenceContracts/schemas/MediaImport";
+import { matchSourceItem } from "./matchSourceItem";
+import type { ItemMatch } from "./matchSourceItem";
+import type { ValenceIndex } from "./readValenceIndex";
+import type { SourceItem, SourceLibrary, SourceReader } from "./SourceReader";
 
 type SourceCatalogue = {
   libraries: SourceLibrary[];
@@ -21,7 +21,7 @@ type CatalogueReading = {
   onLibrary: (done: number, total: number, name: string) => void;
 };
 
-const MATCHED_KINDS = new Set(['movie', 'series', 'episode', 'track']);
+const MATCHED_KINDS = new Set(["movie", "series", "episode", "track"]);
 
 /**
  * Reads everything a source's libraries hold and finds each film, programme, episode and track in
@@ -52,7 +52,7 @@ const readSourceCatalogue = async ({
   const lookedUp = new Map<string, string>();
   const tvdbIds = new Set(
     items
-      .filter((item) => item.kind === 'series' && item.ids.tmdb === null && item.ids.tvdb !== null)
+      .filter((item) => item.kind === "series" && item.ids.tmdb === null && item.ids.tvdb !== null)
       .flatMap((item) => (item.ids.tvdb === null ? [] : [item.ids.tvdb])),
   );
 
@@ -66,7 +66,7 @@ const readSourceCatalogue = async ({
   }
 
   const matches = new Map<string, ItemMatch>();
-  const unmatched: SourceCatalogue['unmatched'] = [];
+  const unmatched: SourceCatalogue["unmatched"] = [];
 
   for (const item of items) {
     if (!MATCHED_KINDS.has(item.kind)) {
@@ -77,7 +77,7 @@ const readSourceCatalogue = async ({
 
     matches.set(item.id, match);
 
-    if (match.kind === 'unmatched') {
+    if (match.kind === "unmatched") {
       unmatched.push({ item, reason: match.reason });
     }
   }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 
 /**
  * Keeps what a dialog last showed while it is leaving, because a caller that clears its own state

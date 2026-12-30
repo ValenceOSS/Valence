@@ -1,4 +1,4 @@
-import { pageCovers } from '@ValenceLabs/core/functions/pageCovers';
+import { pageCovers } from "@ValenceLabs/core/functions/pageCovers";
 
 /**
  * Asks to be told whenever the page becomes covered or uncovered.

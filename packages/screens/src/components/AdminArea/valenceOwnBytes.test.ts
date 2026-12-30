@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { valenceOwnBytes } from './valenceOwnBytes';
+import { describe, expect, it } from "vitest";
+import { valenceOwnBytes } from "./valenceOwnBytes";
 
 const CACHE = {
   previews: { count: 1, bytes: 100 },
@@ -8,8 +8,8 @@ const CACHE = {
   atMs: 0,
 };
 
-describe('valenceOwnBytes', () => {
-  it('adds up everything Valence keeps of its own: caches, artwork and book pages', () => {
+describe("valenceOwnBytes", () => {
+  it("adds up everything Valence keeps of its own: caches, artwork and book pages", () => {
     expect(
       valenceOwnBytes(
         CACHE,
@@ -19,7 +19,7 @@ describe('valenceOwnBytes', () => {
     ).toBe(54_123);
   });
 
-  it('counts nothing for what has not been counted yet', () => {
+  it("counts nothing for what has not been counted yet", () => {
     expect(valenceOwnBytes(null, null, null)).toBe(0);
   });
 });

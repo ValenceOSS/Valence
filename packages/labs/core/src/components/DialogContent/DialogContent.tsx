@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { reduced } from '@ValenceLabs/core/animations/reduced';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
 
 const FADE_DISTANCE = 96;
 
@@ -10,16 +10,16 @@ const DialogContent = ({ children, step }: { children: ReactNode; step?: number 
   const body = useRef<HTMLDivElement>(null);
   const was = useRef<{ step: number | undefined; height: number }>({ step, height: 0 });
   const [shownStep, setShownStep] = useState(step);
-  const [heading, setHeading] = useState<'back' | 'forward'>('forward');
+  const [heading, setHeading] = useState<"back" | "forward">("forward");
   if (step !== shownStep) {
     setShownStep(step);
     setHeading(
-      step !== undefined && shownStep !== undefined && step < shownStep ? 'back' : 'forward',
+      step !== undefined && shownStep !== undefined && step < shownStep ? "back" : "forward",
     );
   }
   useLayoutEffect(() => {
     const el = body.current;
-    const dialog = el?.closest<HTMLElement>('.v-dialog');
+    const dialog = el?.closest<HTMLElement>(".v-dialog");
     if (el === null || dialog === null || dialog === undefined) return;
     const before = was.current;
     const now = dialog.getBoundingClientRect().height;
@@ -27,7 +27,7 @@ const DialogContent = ({ children, step }: { children: ReactNode; step?: number 
     if (before.step === step || before.height === 0 || reduced()) return;
     dialog.animate([{ height: `${before.height}px` }, { height: `${now}px` }], {
       duration: 280,
-      easing: 'cubic-bezier(.23,1,.32,1)',
+      easing: "cubic-bezier(.23,1,.32,1)",
     });
   }, [step]);
   useEffect(() => {
@@ -36,16 +36,16 @@ const DialogContent = ({ children, step }: { children: ReactNode; step?: number 
     if (el === null || veil === null) return;
     const measure = () => {
       const left = el.scrollHeight - el.scrollTop - el.clientHeight;
-      veil.style.setProperty('opacity', String(Math.min(Math.max(left, 0) / FADE_DISTANCE, 1)));
+      veil.style.setProperty("opacity", String(Math.min(Math.max(left, 0) / FADE_DISTANCE, 1)));
     };
     const sizes = new ResizeObserver(measure);
     sizes.observe(el);
     [...el.children].forEach((child) => sizes.observe(child));
-    el.addEventListener('scroll', measure, { passive: true });
+    el.addEventListener("scroll", measure, { passive: true });
     measure();
     return () => {
       sizes.disconnect();
-      el.removeEventListener('scroll', measure);
+      el.removeEventListener("scroll", measure);
     };
   }, []);
   return (
@@ -73,6 +73,6 @@ const DialogContent = ({ children, step }: { children: ReactNode; step?: number 
     </div>
   );
 };
-DialogContent.displayName = 'DialogContent';
+DialogContent.displayName = "DialogContent";
 
 export { DialogContent };

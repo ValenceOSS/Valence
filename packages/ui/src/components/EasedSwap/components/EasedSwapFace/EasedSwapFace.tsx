@@ -1,6 +1,6 @@
-import { motion, useIsPresent, useReducedMotionConfig } from 'motion/react';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import type { EasedSwapFaceProps } from './EasedSwapFace.types';
+import { motion, useIsPresent, useReducedMotionConfig } from "motion/react";
+import { revealTransition } from "@ValenceUI/animations/reveal";
+import type { EasedSwapFaceProps } from "./EasedSwapFace.types";
 
 /**
  * One of the things an eased swap shows, fading in as it arrives and out as it goes; once it is on
@@ -28,6 +28,6 @@ const EasedSwapFace = ({ children, ref }: EasedSwapFaceProps) => {
   );
 };
 
-EasedSwapFace.displayName = 'EasedSwapFace';
+EasedSwapFace.displayName = "EasedSwapFace";
 
 export { EasedSwapFace };

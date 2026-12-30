@@ -1,5 +1,5 @@
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import { t } from '@ValenceI18n/t';
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What a file being kept is encoded for.
@@ -22,13 +22,13 @@ import { t } from '@ValenceI18n/t';
  */
 const keepingProfile = (): DeviceProfile => ({
   schemaVersion: 1,
-  name: t('server.downloads.keepingProfile.aFileToKeep'),
-  directPlayProfiles: [{ container: 'mp4', videoCodecs: ['h264'], audioCodecs: ['aac', 'mp3'] }],
+  name: t("server.downloads.keepingProfile.aFileToKeep"),
+  directPlayProfiles: [{ container: "mp4", videoCodecs: ["h264"], audioCodecs: ["aac", "mp3"] }],
   transcodingProfiles: [
-    { container: 'mp4', videoCodec: 'h264', audioCodec: 'aac', protocol: 'http' },
+    { container: "mp4", videoCodec: "h264", audioCodec: "aac", protocol: "http" },
   ],
-  supportedSubtitleFormats: ['srt', 'webvtt', 'ass', 'ssa'],
-  supportedVideoRanges: ['SDR'],
+  supportedSubtitleFormats: ["srt", "webvtt", "ass", "ssa"],
+  supportedVideoRanges: ["SDR"],
   maxVideoLevels: {},
   tenBitVideoCodecs: [],
   unsupportedAudioProfiles: [],

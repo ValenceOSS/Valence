@@ -1,6 +1,6 @@
-import type { Library } from '@ValenceContracts/schemas/Library';
+import type { Library } from "@ValenceContracts/schemas/Library";
 
-type UploadStatus = 'waiting' | 'uploading' | 'done' | 'failed';
+type UploadStatus = "waiting" | "uploading" | "done" | "failed";
 
 type QueuedUpload = {
   id: string;

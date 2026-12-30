@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 /**
  * Draws a column's header or cell by calling its render function, so a column rebuilt on every
@@ -11,6 +11,6 @@ import type { ReactNode } from 'react';
 const drawnCell = <Props extends object>(
   template: string | ((props: Props) => ReactNode) | undefined,
   props: Props,
-): ReactNode => (typeof template === 'function' ? template(props) : (template ?? null));
+): ReactNode => (typeof template === "function" ? template(props) : (template ?? null));
 
 export { drawnCell };

@@ -1,4 +1,4 @@
-import type { HeldFiles } from '@ValenceClient/platform/Platform.types';
+import type { HeldFiles } from "@ValenceClient/platform/Platform.types";
 
 /**
  * What a client that cannot keep a file answers when asked what it is holding.
@@ -18,8 +18,8 @@ const noFilesAreKept = (): HeldFiles => ({
   keep: () => Promise.resolve(),
   drop: () => Promise.resolve(),
   pause: () => Promise.resolve(),
-  sourceFor: () => '',
-  posterFor: () => '',
+  sourceFor: () => "",
+  posterFor: () => "",
   trickplayFor: () => Promise.resolve(null),
   whenChanged: () => () => {},
 });

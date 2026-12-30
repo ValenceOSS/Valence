@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { describeCourSpan } from './describeCourSpan';
+import { describe, expect, it } from "vitest";
+import { describeCourSpan } from "./describeCourSpan";
 
-describe('describeCourSpan', () => {
-  it('says the season and episodes a cour covers, and its numbers from the first', () => {
+describe("describeCourSpan", () => {
+  it("says the season and episodes a cour covers, and its numbers from the first", () => {
     expect(
       describeCourSpan({
         seasons: [1],
@@ -11,10 +11,10 @@ describe('describeCourSpan', () => {
         firstAbsolute: 13,
         lastAbsolute: 24,
       }),
-    ).toBe('S1 · E13–E24 · #13–24');
+    ).toBe("S1 · E13–E24 · #13–24");
   });
 
-  it('says a span across seasons', () => {
+  it("says a span across seasons", () => {
     expect(
       describeCourSpan({
         seasons: [1, 2],
@@ -23,6 +23,6 @@ describe('describeCourSpan', () => {
         firstAbsolute: null,
         lastAbsolute: null,
       }),
-    ).toBe('S1 E23 – S2 E10');
+    ).toBe("S1 E23 – S2 E10");
   });
 });

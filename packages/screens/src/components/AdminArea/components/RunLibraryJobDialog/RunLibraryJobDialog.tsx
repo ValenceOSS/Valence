@@ -1,14 +1,14 @@
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { t } from '@ValenceI18n/t';
-import { useState } from 'react';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { LibraryPicker } from '@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker';
-import type { RunLibraryJobDialogProps } from './RunLibraryJobDialog.types';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { useState } from "react";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { LibraryPicker } from "@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker";
+import type { RunLibraryJobDialogProps } from "./RunLibraryJobDialog.types";
 
 /**
  * Asks which libraries a library job should run against before it starts, every one of them ticked
@@ -43,8 +43,8 @@ const RunLibraryJobDialog = ({
     <Dialog
       label={
         definition === null
-          ? t('screens.adminArea.runLibraryJobDialog.runThisJob')
-          : t('common.runLabel', { label: translateMessage(definition.label) })
+          ? t("screens.adminArea.runLibraryJobDialog.runThisJob")
+          : t("common.runLabel", { label: translateMessage(definition.label) })
       }
       open={definition !== null}
       onOpenChange={(open) => {
@@ -55,17 +55,17 @@ const RunLibraryJobDialog = ({
     >
       {definition === null ? null : (
         <>
-          <DialogHeader close closeLabel={t('common.close')}>
+          <DialogHeader close closeLabel={t("common.close")}>
             <DialogTitle>
               {definition.destructive
-                ? t('screens.adminArea.runLibraryJobDialog.actionQuestion', {
+                ? t("screens.adminArea.runLibraryJobDialog.actionQuestion", {
                     action: translateMessage(definition.label),
                   })
                 : translateMessage(definition.label)}
             </DialogTitle>
             <DialogSubtitle>
               {definition.destructive
-                ? t('common.descriptionThisCannotBeUndone', {
+                ? t("common.descriptionThisCannotBeUndone", {
                     description: translateMessage(definition.description),
                   })
                 : translateMessage(definition.description)}
@@ -77,21 +77,21 @@ const RunLibraryJobDialog = ({
           </DialogContent>
 
           <DialogFooter
-            dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+            dismiss={{ label: t("common.cancel"), onChoose: onClose }}
             confirm={{
               label:
                 picked.length === libraries.length
                   ? definition.destructive
-                    ? t('screens.adminArea.runLibraryJobDialog.actionOnEveryLibrary', {
+                    ? t("screens.adminArea.runLibraryJobDialog.actionOnEveryLibrary", {
                         action: translateMessage(definition.label),
                       })
-                    : t('screens.adminArea.runLibraryJobDialog.runOnEveryLibrary')
+                    : t("screens.adminArea.runLibraryJobDialog.runOnEveryLibrary")
                   : definition.destructive
-                    ? t('screens.adminArea.runLibraryJobDialog.actionOnCountLibraries', {
+                    ? t("screens.adminArea.runLibraryJobDialog.actionOnCountLibraries", {
                         action: translateMessage(definition.label),
                         count: picked.length,
                       })
-                    : t('screens.adminArea.runLibraryJobDialog.runOnCountLibraries', {
+                    : t("screens.adminArea.runLibraryJobDialog.runOnCountLibraries", {
                         count: picked.length,
                       }),
               onChoose: () => {
@@ -107,6 +107,6 @@ const RunLibraryJobDialog = ({
   );
 };
 
-RunLibraryJobDialog.displayName = 'RunLibraryJobDialog';
+RunLibraryJobDialog.displayName = "RunLibraryJobDialog";
 
 export { RunLibraryJobDialog };

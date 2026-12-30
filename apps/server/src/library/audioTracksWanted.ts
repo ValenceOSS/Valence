@@ -28,7 +28,7 @@ const audioTracksWanted = (audio: {
   const codecs: AudioTrackWanted[] =
     audio.codecs.length === 0
       ? [{}]
-      : audio.codecs.map((codec) => (codec === 'atmos' ? { isAtmos: true } : { codec }));
+      : audio.codecs.map((codec) => (codec === "atmos" ? { isAtmos: true } : { codec }));
   const channels: AudioTrackWanted[] =
     audio.channels.length === 0 ? [{}] : audio.channels.map((count) => ({ channels: count }));
 

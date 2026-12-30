@@ -1,6 +1,6 @@
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
-import { CREDITS_BOUNDS } from './SegmentProvider';
-import { kindOfChapter } from './kindOfChapter';
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
+import { CREDITS_BOUNDS } from "./SegmentProvider";
+import { kindOfChapter } from "./kindOfChapter";
 
 type ChapterCredits = { startSeconds: number; endSeconds: number; isSettled: boolean };
 
@@ -27,7 +27,7 @@ const creditsFromChapters = (
       continue;
     }
 
-    if (kindOfChapter(chapter.title, chapter.startSeconds, durationSeconds) !== 'credits') {
+    if (kindOfChapter(chapter.title, chapter.startSeconds, durationSeconds) !== "credits") {
       continue;
     }
 
@@ -41,7 +41,7 @@ const creditsFromChapters = (
       chapters
         .slice(index + 1)
         .find(
-          (later) => kindOfChapter(later.title, later.startSeconds, durationSeconds) === 'preview',
+          (later) => kindOfChapter(later.title, later.startSeconds, durationSeconds) === "preview",
         )?.startSeconds ?? durationSeconds;
 
     return {

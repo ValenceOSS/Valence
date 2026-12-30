@@ -13,13 +13,13 @@ const THE_OTHER_SIDE_BELOW = 20;
 const sideStripOf = (room: {
   left: number;
   right: number;
-}): { side: 'left' | 'right'; breadth: number } | null => {
+}): { side: "left" | "right"; breadth: number } | null => {
   if (room.right >= A_STRIP_FROM && room.left < THE_OTHER_SIDE_BELOW) {
-    return { side: 'right', breadth: room.right };
+    return { side: "right", breadth: room.right };
   }
 
   if (room.left >= A_STRIP_FROM && room.right < THE_OTHER_SIDE_BELOW) {
-    return { side: 'left', breadth: room.left };
+    return { side: "left", breadth: room.left };
   }
 
   return null;

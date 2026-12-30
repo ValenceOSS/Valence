@@ -1,7 +1,7 @@
-import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
-import { placeOfVideoQuality } from '@ValenceRequests/profiles/placeOfVideoQuality';
-import { formatScoreOf } from '@ValenceRequests/profiles/formatScoreOf';
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
+import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
+import { placeOfVideoQuality } from "@ValenceRequests/profiles/placeOfVideoQuality";
+import { formatScoreOf } from "@ValenceRequests/profiles/formatScoreOf";
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 
 /**
  * Whether what was fetched for a film or episode is short of what its profile would go on
@@ -14,7 +14,7 @@ import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
  * @returns Whether a better release should still be fetched.
  */
 const wantsUpgrade = (profile: QualityProfile, releaseTitle: string): boolean => {
-  if (!profile.isUpgrading || profile.kind !== 'video') {
+  if (!profile.isUpgrading || profile.kind !== "video") {
     return false;
   }
 

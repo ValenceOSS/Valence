@@ -1,4 +1,4 @@
-import iconv from 'iconv-lite';
+import iconv from "iconv-lite";
 
 /**
  * Decodes text taken from a URL, reading the escaped bytes in the site's own character set.
@@ -8,7 +8,7 @@ import iconv from 'iconv-lite';
  * @returns The decoded text.
  */
 const decodeUrlText = (text: string, encoding: string): string => {
-  const charset = iconv.encodingExists(encoding) ? encoding : 'utf8';
+  const charset = iconv.encodingExists(encoding) ? encoding : "utf8";
   const bytes: number[] = [];
 
   for (let at = 0; at < text.length; at += 1) {
@@ -18,7 +18,7 @@ const decodeUrlText = (text: string, encoding: string): string => {
       bytes.push(Number.parseInt(escaped, 16));
       at += 2;
     } else {
-      bytes.push(...iconv.encode(text[at] === '+' ? ' ' : (text[at] ?? ''), charset));
+      bytes.push(...iconv.encode(text[at] === "+" ? " " : (text[at] ?? ""), charset));
     }
   }
 

@@ -1,5 +1,5 @@
-import type { NewShare } from '@ValenceContracts/schemas/Share';
-import type { ShareChoice, ShareSubject } from './newShareFor.types';
+import type { NewShare } from "@ValenceContracts/schemas/Share";
+import type { ShareChoice, ShareSubject } from "./newShareFor.types";
 
 const HOURS_IN_A_DAY = 24;
 
@@ -21,23 +21,23 @@ const MILLISECONDS_IN_AN_HOUR = 3_600_000;
  */
 const newShareFor = (subject: ShareSubject, choice: ShareChoice, now: number): NewShare => {
   const asked: NewShare =
-    subject.kind === 'book'
-      ? { kind: 'book', bookId: subject.book.id }
-      : subject.kind === 'series'
-        ? { kind: 'series', seriesId: subject.seriesId }
+    subject.kind === "book"
+      ? { kind: "book", bookId: subject.book.id }
+      : subject.kind === "series"
+        ? { kind: "series", seriesId: subject.seriesId }
         : choice.isWholeProgramme && subject.media.seriesId !== null
-          ? { kind: 'series', seriesId: subject.media.seriesId }
-          : { kind: 'item', mediaId: subject.media.id };
+          ? { kind: "series", seriesId: subject.media.seriesId }
+          : { kind: "item", mediaId: subject.media.id };
 
   return {
     ...asked,
     expiresAt:
-      choice.lasts === 'forever'
+      choice.lasts === "forever"
         ? null
         : new Date(
             now + Number(choice.lasts) * HOURS_IN_A_DAY * MILLISECONDS_IN_AN_HOUR,
           ).toISOString(),
-    viewCap: choice.cap === 'any' ? null : Number(choice.cap),
+    viewCap: choice.cap === "any" ? null : Number(choice.cap),
   };
 };
 

@@ -1,8 +1,8 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Hardcover's own query language and role names, read by Hardcover rather than by people */
-import { z } from 'zod';
-import { plainTextOf } from '@ValenceCore/functions/plainTextOf';
-import { askHardcover } from '@ValenceServer/books/discover/askHardcover';
-import type { AudiobookFound } from './AudiobookFound';
+import { z } from "zod";
+import { plainTextOf } from "@ValenceCore/functions/plainTextOf";
+import { askHardcover } from "@ValenceServer/books/discover/askHardcover";
+import type { AudiobookFound } from "./AudiobookFound";
 
 const MOST_BOOKS = 8;
 
@@ -107,15 +107,15 @@ const EditionsSchema = z.object({
  */
 const creditedAs = (
   contributions: z.infer<typeof ContributionsSchema>,
-  role: 'author' | 'narrator',
+  role: "author" | "narrator",
 ): string[] =>
   contributions
     .filter((one) =>
-      role === 'narrator'
-        ? one.contribution?.toLowerCase() === 'narrator'
+      role === "narrator"
+        ? one.contribution?.toLowerCase() === "narrator"
         : one.contribution === null ||
           one.contribution === undefined ||
-          one.contribution.toLowerCase() === 'author',
+          one.contribution.toLowerCase() === "author",
     )
     .flatMap((one) => (one.author === null ? [] : [one.author.name]));
 
@@ -132,16 +132,16 @@ const foundOf = (
   edition: z.infer<typeof EditionSchema>,
 ): AudiobookFound => {
   const series = book.featured_book_series?.series ?? null;
-  const authors = creditedAs(edition.contributions, 'author');
+  const authors = creditedAs(edition.contributions, "author");
 
   return {
-    source: 'hardcover',
+    source: "hardcover",
     id: edition.id.toString(),
     asin: edition.asin ?? null,
     title: edition.title ?? book.title,
     subtitle: edition.subtitle ?? book.subtitle ?? null,
-    authors: authors.length > 0 ? authors : creditedAs(book.contributions, 'author'),
-    narrators: creditedAs(edition.contributions, 'narrator'),
+    authors: authors.length > 0 ? authors : creditedAs(book.contributions, "author"),
+    narrators: creditedAs(edition.contributions, "narrator"),
     series:
       series === null
         ? null
@@ -197,9 +197,9 @@ const readHardcoverMatches = async (
       : [];
   }
 
-  const query = ask.query?.trim() ?? '';
+  const query = ask.query?.trim() ?? "";
 
-  if (query === '') {
+  if (query === "") {
     return [];
   }
 

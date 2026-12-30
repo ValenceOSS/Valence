@@ -9,7 +9,7 @@
  */
 const isDdosGuardChallenge = (status: number, server: string | null, body: string): boolean =>
   (status === 403 || status === 503) &&
-  (server ?? '').toLowerCase().includes('ddos-guard') &&
+  (server ?? "").toLowerCase().includes("ddos-guard") &&
   /<title>DDoS-Guard|ddos-guard\.net|ddg_/i.test(body);
 
 export { isDdosGuardChallenge };

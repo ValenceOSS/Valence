@@ -1,5 +1,5 @@
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { Spot } from '@ValenceTv/components/Flight/Flight.types';
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { Spot } from "@ValenceTv/components/Flight/Flight.types";
 
 type ChooseProfileProps = {
   profiles: readonly ViewerProfile[];

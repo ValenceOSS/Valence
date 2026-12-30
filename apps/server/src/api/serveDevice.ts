@@ -1,19 +1,19 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 import {
   listDevicesRoute,
   endDeviceRoute,
   endOtherDevicesRoute,
   renameDeviceRoute,
   askingDeviceRoute,
-} from '@ValenceServer/routes/DeviceRoute';
-import { nameTheClient } from '@ValenceCore/functions/nameTheClient';
-import { nameTheDevice } from '@ValenceCore/functions/nameTheDevice';
-import { readSessionOnce } from '@ValenceServer/auth/readSessionOnce';
-import { readDevicesOf } from '@ValenceServer/devices/readDevicesOf';
-import { shownDevice } from '@ValenceServer/devices/shownDevice';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/DeviceRoute";
+import { nameTheClient } from "@ValenceCore/functions/nameTheClient";
+import { nameTheDevice } from "@ValenceCore/functions/nameTheDevice";
+import { readSessionOnce } from "@ValenceServer/auth/readSessionOnce";
+import { readDevicesOf } from "@ValenceServer/devices/readDevicesOf";
+import { shownDevice } from "@ValenceServer/devices/shownDevice";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
 
 /**
  * Registers the device endpoints.
@@ -90,7 +90,7 @@ const serveDevice = (app: OpenAPIHono, context: AppContext): void => {
       await deviceNotes.end(userId, sessionIds);
     }
 
-    await endWhatSignInsHeld({ sessionIds }, t('server.account.thisDeviceWasSignedOutElsewhere'));
+    await endWhatSignInsHeld({ sessionIds }, t("server.account.thisDeviceWasSignedOutElsewhere"));
   };
 
   app.openapi(listDevicesRoute, async (context) => {
@@ -98,7 +98,7 @@ const serveDevice = (app: OpenAPIHono, context: AppContext): void => {
     const read = await devicesOfWhoeverAsks(headers);
 
     if (read === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     const held = (await isOnTheDemo(headers))
@@ -113,10 +113,10 @@ const serveDevice = (app: OpenAPIHono, context: AppContext): void => {
     const read = await devicesOfWhoeverAsks(headers);
 
     if (read === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const asked = context.req.valid('param').id;
+    const asked = context.req.valid("param").id;
     const device = read.devices.find((one) => one.sessionIds.includes(asked));
 
     if (device !== undefined) {
@@ -130,18 +130,18 @@ const serveDevice = (app: OpenAPIHono, context: AppContext): void => {
     const read = await devicesOfWhoeverAsks(context.req.raw.headers);
 
     if (read === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const asked = context.req.valid('param').id;
+    const asked = context.req.valid("param").id;
     const device = read.devices.find((one) => one.sessionIds.includes(asked));
 
     if (device === undefined || deviceNotes === undefined) {
-      return context.json(refuse('error.device.noSuchDevice'), 404);
+      return context.json(refuse("error.device.noSuchDevice"), 404);
     }
 
-    const given = context.req.valid('json').name;
-    const name = given === null || given === '' ? null : given;
+    const given = context.req.valid("json").name;
+    const name = given === null || given === "" ? null : given;
     const userId = read.session.user.id;
 
     await deviceNotes.rename(userId, device.key, name);
@@ -155,13 +155,13 @@ const serveDevice = (app: OpenAPIHono, context: AppContext): void => {
     const session = await readSessionOnce(auth, context.req.raw.headers);
 
     if (session === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const asking = askingDevices?.read(context.req.valid('param').userCode) ?? null;
+    const asking = askingDevices?.read(context.req.valid("param").userCode) ?? null;
 
     if (asking === null) {
-      return context.json(refuse('error.device.noSuchDevice'), 404);
+      return context.json(refuse("error.device.noSuchDevice"), 404);
     }
 
     return context.json(
@@ -180,7 +180,7 @@ const serveDevice = (app: OpenAPIHono, context: AppContext): void => {
     const read = await devicesOfWhoeverAsks(headers);
 
     if (read === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     const thisSignIn = read.session.session.id;
@@ -194,19 +194,19 @@ const serveDevice = (app: OpenAPIHono, context: AppContext): void => {
     return context.body(null, 204);
   });
 
-  app.get('/api/admin/monitor', async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.monitor'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.get("/api/admin/monitor", async (context) => {
+    if (!(await requires(context.req.raw.headers, "server.monitor"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     const reading = await monitor?.().catch(() => null);
 
     if (reading === null || reading === undefined) {
-      return context.json(refuse('error.device.theMediaServiceDidNotAnswer'), 503);
+      return context.json(refuse("error.device.theMediaServiceDidNotAnswer"), 503);
     }
 
     return new Response(JSON.stringify(reading), {
-      headers: { 'content-type': 'application/json' },
+      headers: { "content-type": "application/json" },
     });
   });
 };

@@ -1,23 +1,23 @@
-import { useState } from 'react';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { useQueryClient } from '@tanstack/react-query';
-import { refreshTitle } from '@ValenceClient/admin/refreshTitle';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { labelOfField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField';
-import { fieldsToRefresh } from './fieldsToRefresh';
-import type { RefreshMode } from '@ValenceClient/admin/refreshTitle';
-import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
-import type { RefreshTitleDialogProps } from './RefreshTitleDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { useQueryClient } from "@tanstack/react-query";
+import { refreshTitle } from "@ValenceClient/admin/refreshTitle";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { labelOfField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField";
+import { fieldsToRefresh } from "./fieldsToRefresh";
+import type { RefreshMode } from "@ValenceClient/admin/refreshTitle";
+import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
+import type { RefreshTitleDialogProps } from "./RefreshTitleDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks the catalogue again about one title, in whichever of four ways is wanted: its details,
@@ -43,8 +43,8 @@ const RefreshTitleDialog = ({
 }: RefreshTitleDialogProps) => {
   const queries = useQueryClient();
   const offered = fieldsToRefresh(kind);
-  const [mode, setMode] = useState<RefreshMode>('details');
-  const [ticked, setTicked] = useState<ReadonlySet<TitleField>>(new Set(['rating']));
+  const [mode, setMode] = useState<RefreshMode>("details");
+  const [ticked, setTicked] = useState<ReadonlySet<TitleField>>(new Set(["rating"]));
   const [isSending, setIsSending] = useState(false);
 
   const refresh = async () => {
@@ -53,23 +53,23 @@ const RefreshTitleDialog = ({
     const answer = await refreshTitle(
       mediaId,
       mode,
-      mode === 'fields' ? offered.filter((field) => ticked.has(field)) : [],
+      mode === "fields" ? offered.filter((field) => ticked.has(field)) : [],
     );
 
     setIsSending(false);
 
-    if (answer.kind === 'refused') {
+    if (answer.kind === "refused") {
       failed(answer.reason);
 
       return;
     }
 
-    worked(t('screens.adminArea.refreshTitleDialog.askedTmdbAgain'));
+    worked(t("screens.adminArea.refreshTitleDialog.askedTmdbAgain"));
     void queries.invalidateQueries({
-      queryKey: adminQueries.titleMetadata(mediaId, 'title').queryKey,
+      queryKey: adminQueries.titleMetadata(mediaId, "title").queryKey,
     });
     void queries.invalidateQueries({
-      queryKey: adminQueries.titleHistory(mediaId, 'title').queryKey,
+      queryKey: adminQueries.titleHistory(mediaId, "title").queryKey,
     });
     onStarted(answer.jobId);
     onClose();
@@ -77,7 +77,7 @@ const RefreshTitleDialog = ({
 
   return (
     <Dialog
-      label={t('screens.adminArea.refreshTitleDialog.refreshName', { name })}
+      label={t("screens.adminArea.refreshTitleDialog.refreshName", { name })}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -85,23 +85,23 @@ const RefreshTitleDialog = ({
         }
       }}
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
-        <DialogTitle>{t('screens.adminArea.refreshTitleDialog.refreshName', { name })}</DialogTitle>
+      <DialogHeader compact close closeLabel={t("common.close")}>
+        <DialogTitle>{t("screens.adminArea.refreshTitleDialog.refreshName", { name })}</DialogTitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-5">
           <RadioGroup
-            label={t('screens.adminArea.refreshTitleDialog.whatToAskAgain')}
+            label={t("screens.adminArea.refreshTitleDialog.whatToAskAgain")}
             look="rows"
             value={mode}
             onValueChange={(id) => {
               if (
-                id === 'details' ||
-                id === 'fields' ||
-                id === 'matchAgain' ||
-                id === 'artwork' ||
-                id === 'files'
+                id === "details" ||
+                id === "fields" ||
+                id === "matchAgain" ||
+                id === "artwork" ||
+                id === "files"
               ) {
                 setMode(id);
               }
@@ -109,39 +109,39 @@ const RefreshTitleDialog = ({
           >
             <Radio
               value="details"
-              label={t('screens.adminArea.refreshTitleDialog.updateDetails')}
-              description={t('screens.adminArea.refreshTitleDialog.updateDetailsDetail')}
+              label={t("screens.adminArea.refreshTitleDialog.updateDetails")}
+              description={t("screens.adminArea.refreshTitleDialog.updateDetailsDetail")}
             />
             <Radio
               value="fields"
-              label={t('screens.adminArea.refreshTitleDialog.updateSomeFields')}
-              description={t('screens.adminArea.refreshTitleDialog.updateSomeFieldsDetail')}
+              label={t("screens.adminArea.refreshTitleDialog.updateSomeFields")}
+              description={t("screens.adminArea.refreshTitleDialog.updateSomeFieldsDetail")}
               disabled={!isMatched}
               {...(isMatched
                 ? {}
-                : { aside: t('screens.adminArea.refreshTitleDialog.onlyAMatchedTitle') })}
+                : { aside: t("screens.adminArea.refreshTitleDialog.onlyAMatchedTitle") })}
             />
             <Radio
               value="matchAgain"
-              label={t('screens.adminArea.refreshTitleDialog.matchAgain')}
-              description={t('screens.adminArea.refreshTitleDialog.matchAgainDetail')}
+              label={t("screens.adminArea.refreshTitleDialog.matchAgain")}
+              description={t("screens.adminArea.refreshTitleDialog.matchAgainDetail")}
             />
             <Radio
               value="files"
-              label={t('screens.adminArea.refreshTitleDialog.readTheFilesAgain')}
-              description={t('screens.adminArea.refreshTitleDialog.readTheFilesAgainDetail')}
+              label={t("screens.adminArea.refreshTitleDialog.readTheFilesAgain")}
+              description={t("screens.adminArea.refreshTitleDialog.readTheFilesAgainDetail")}
             />
             <Radio
               value="artwork"
-              label={t('screens.adminArea.refreshTitleDialog.fetchArtwork')}
-              description={t('screens.adminArea.refreshTitleDialog.fetchArtworkDetail')}
+              label={t("screens.adminArea.refreshTitleDialog.fetchArtwork")}
+              description={t("screens.adminArea.refreshTitleDialog.fetchArtworkDetail")}
             />
           </RadioGroup>
 
-          {mode === 'fields' ? (
+          {mode === "fields" ? (
             <fieldset className="flex flex-col gap-3">
               <legend className="mb-3 text-sm font-medium text-text">
-                {t('screens.adminArea.refreshTitleDialog.fieldsToUpdate')}
+                {t("screens.adminArea.refreshTitleDialog.fieldsToUpdate")}
               </legend>
               <div className="grid gap-3 sm:grid-cols-3">
                 {offered.map((field) => (
@@ -171,20 +171,20 @@ const RefreshTitleDialog = ({
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
-          label: t('screens.adminArea.refreshTitleDialog.refresh'),
+          label: t("screens.adminArea.refreshTitleDialog.refresh"),
           onChoose: () => {
             void refresh();
           },
           loading: isSending,
-          disabled: mode === 'fields' && !offered.some((field) => ticked.has(field)),
+          disabled: mode === "fields" && !offered.some((field) => ticked.has(field)),
         }}
       />
     </Dialog>
   );
 };
 
-RefreshTitleDialog.displayName = 'RefreshTitleDialog';
+RefreshTitleDialog.displayName = "RefreshTitleDialog";
 
 export { RefreshTitleDialog };

@@ -1,11 +1,11 @@
-import { Heart as HeartFilledIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { MixArtwork } from '@ValenceScreens/components/MixArtwork/MixArtwork';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { PlaylistArt } from '@ValenceScreens/components/PlaylistArt/PlaylistArt';
-import { recentlyPlayedEntryOf } from '@ValenceScreens/music/recentlyPlayedEntryOf';
-import type { RecentlyPlayedArtworkProps } from './RecentlyPlayedArtwork.types';
+import { Heart as HeartFilledIcon } from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { MixArtwork } from "@ValenceScreens/components/MixArtwork/MixArtwork";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { PlaylistArt } from "@ValenceScreens/components/PlaylistArt/PlaylistArt";
+import { recentlyPlayedEntryOf } from "@ValenceScreens/music/recentlyPlayedEntryOf";
+import type { RecentlyPlayedArtworkProps } from "./RecentlyPlayedArtwork.types";
 
 /**
  * The picture of a place music was played from lately: an album's cover, an artist's photo in a
@@ -19,13 +19,13 @@ import type { RecentlyPlayedArtworkProps } from './RecentlyPlayedArtwork.types';
 const RecentlyPlayedArtwork = ({ item, isTile = false, className }: RecentlyPlayedArtworkProps) => {
   const entry = recentlyPlayedEntryOf(item);
 
-  if (item.kind === 'playlist') {
+  if (item.kind === "playlist") {
     return (
       <PlaylistArt playlist={item.playlist} {...(className === undefined ? {} : { className })} />
     );
   }
 
-  if (item.kind === 'mix' && isTile) {
+  if (item.kind === "mix" && isTile) {
     return <MixArtwork mix={item.mix} />;
   }
 
@@ -35,8 +35,8 @@ const RecentlyPlayedArtwork = ({ item, isTile = false, className }: RecentlyPlay
         role="img"
         aria-label={entry.name}
         className={cn(
-          'flex items-center justify-center bg-raised text-muted',
-          isTile ? 'aspect-square w-full rounded-tile' : '',
+          "flex items-center justify-center bg-raised text-muted",
+          isTile ? "aspect-square w-full rounded-tile" : "",
           className,
         )}
       >
@@ -55,6 +55,6 @@ const RecentlyPlayedArtwork = ({ item, isTile = false, className }: RecentlyPlay
   );
 };
 
-RecentlyPlayedArtwork.displayName = 'RecentlyPlayedArtwork';
+RecentlyPlayedArtwork.displayName = "RecentlyPlayedArtwork";
 
 export { RecentlyPlayedArtwork };

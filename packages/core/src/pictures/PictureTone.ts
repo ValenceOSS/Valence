@@ -1,4 +1,4 @@
-import type { PhotoFilterLook } from '@ValenceContracts/constants/PHOTO_FILTER_LOOKS';
+import type { PhotoFilterLook } from "@ValenceContracts/constants/PHOTO_FILTER_LOOKS";
 
 type PictureTone = PhotoFilterLook;
 

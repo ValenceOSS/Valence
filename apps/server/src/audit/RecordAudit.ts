@@ -1,6 +1,6 @@
-import type { Context } from 'hono';
-import type { AuditAction } from '@ValenceContracts/schemas/Audit';
-import type { AuditRecording } from '@ValenceServer/audit/AuditService';
+import type { Context } from "hono";
+import type { AuditAction } from "@ValenceContracts/schemas/Audit";
+import type { AuditRecording } from "@ValenceServer/audit/AuditService";
 
 type RecordAudit = (
   asked: Context,

@@ -1,8 +1,8 @@
-import { ACarried } from '@ValenceMobile/components/ACarried/ACarried';
-import { TheMark } from '@ValenceMobile/components/TheMark/TheMark';
-import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
-import type { ACarriedMarkProps } from './ACarriedMark.types';
-import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
+import { ACarried } from "@ValenceMobile/components/ACarried/ACarried";
+import { TheMark } from "@ValenceMobile/components/TheMark/TheMark";
+import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
+import type { ACarriedMarkProps } from "./ACarriedMark.types";
+import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
 
 /**
  * The server's mark where a screen shows it, carried there from wherever the screen before had it,
@@ -21,6 +21,6 @@ const ACarriedMark = ({ high = 28, isWaiting = false }: ACarriedMarkProps) => {
   );
 };
 
-ACarriedMark.displayName = 'ACarriedMark';
+ACarriedMark.displayName = "ACarriedMark";
 
 export { ACarriedMark };

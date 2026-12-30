@@ -1,12 +1,12 @@
-import { DitherGradient } from '@ValenceUI/DitherGradient';
-import { cn } from '@ValenceUI/cn';
-import { DesktopShot } from '@ValenceLanding/components/HomePage/components/DesktopShot/DesktopShot';
-import { FeatureStill } from '@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/components/FeatureStill/FeatureStill';
-import { HOME_FEATURES } from '@ValenceLanding/components/HomePage/components/HomeFeatures/HOME_FEATURES';
-import type { FeatureStageProps } from './FeatureStage.types';
+import { DitherGradient } from "@ValenceUI/DitherGradient";
+import { cn } from "@ValenceUI/cn";
+import { DesktopShot } from "@ValenceLanding/components/HomePage/components/DesktopShot/DesktopShot";
+import { FeatureStill } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/components/FeatureStill/FeatureStill";
+import { HOME_FEATURES } from "@ValenceLanding/components/HomePage/components/HomeFeatures/HOME_FEATURES";
+import type { FeatureStageProps } from "./FeatureStage.types";
 
 const FADES =
-  'absolute inset-0 size-full transition-opacity duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none';
+  "absolute inset-0 size-full transition-opacity duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none";
 
 /**
  * One Mac window on dithered colours, holding a picture of the app open on a kind of thing Valence
@@ -27,7 +27,7 @@ const FeatureStage = ({ shown, isAlone = false }: FeatureStageProps) => {
           isShown
           isFrozen
           stops={feature.stops}
-          className={cn(FADES, feature.id === shown.id ? 'opacity-100' : 'opacity-0')}
+          className={cn(FADES, feature.id === shown.id ? "opacity-100" : "opacity-0")}
         />
       ))}
       <div className="absolute inset-x-[5%] top-[6%]">
@@ -36,7 +36,7 @@ const FeatureStage = ({ shown, isAlone = false }: FeatureStageProps) => {
             <div
               key={feature.id}
               aria-hidden={feature.id !== shown.id}
-              className={cn(FADES, feature.id === shown.id ? 'opacity-100' : 'opacity-0')}
+              className={cn(FADES, feature.id === shown.id ? "opacity-100" : "opacity-0")}
             >
               <FeatureStill shown={feature} />
             </div>
@@ -47,6 +47,6 @@ const FeatureStage = ({ shown, isAlone = false }: FeatureStageProps) => {
   );
 };
 
-FeatureStage.displayName = 'FeatureStage';
+FeatureStage.displayName = "FeatureStage";
 
 export { FeatureStage };

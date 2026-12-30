@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { playlistTreeOf } from './playlistTreeOf';
-import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
+import { describe, expect, it } from "vitest";
+import { playlistTreeOf } from "./playlistTreeOf";
+import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
 
 const aPlaylist = (id: string, name: string): PlaylistSummary => ({
   id,
@@ -20,22 +20,22 @@ const aPlaylist = (id: string, name: string): PlaylistSummary => ({
   isPreview: false,
   isSmart: false,
   rules: null,
-  updatedAt: '2026-01-01T00:00:00.000Z',
+  updatedAt: "2026-01-01T00:00:00.000Z",
 });
 
-const GYM = aPlaylist('00000000-0000-4000-8000-0000000000a1', 'Gym');
-const RUNS = aPlaylist('00000000-0000-4000-8000-0000000000a2', 'Runs');
-const CHILL = aPlaylist('00000000-0000-4000-8000-0000000000a3', 'Chill');
+const GYM = aPlaylist("00000000-0000-4000-8000-0000000000a1", "Gym");
+const RUNS = aPlaylist("00000000-0000-4000-8000-0000000000a2", "Runs");
+const CHILL = aPlaylist("00000000-0000-4000-8000-0000000000a3", "Chill");
 
-const MOVING = { id: '00000000-0000-4000-8000-0000000000f1', parentId: null, name: 'Moving' };
+const MOVING = { id: "00000000-0000-4000-8000-0000000000f1", parentId: null, name: "Moving" };
 const CARDIO = {
-  id: '00000000-0000-4000-8000-0000000000f2',
+  id: "00000000-0000-4000-8000-0000000000f2",
   parentId: MOVING.id,
-  name: 'Cardio',
+  name: "Cardio",
 };
 
-describe('playlistTreeOf', () => {
-  it('files playlists in folders within folders, counting all the way down, and the rest at the top', () => {
+describe("playlistTreeOf", () => {
+  it("files playlists in folders within folders, counting all the way down, and the rest at the top", () => {
     const tree = playlistTreeOf([GYM, RUNS, CHILL], {
       folders: [MOVING, CARDIO],
       filed: [
@@ -49,7 +49,7 @@ describe('playlistTreeOf', () => {
     expect(tree.folders[0]?.folders[0]).toMatchObject({ folder: CARDIO, playlists: [RUNS] });
   });
 
-  it('puts a playlist filed in a folder that is gone back at the top', () => {
+  it("puts a playlist filed in a folder that is gone back at the top", () => {
     expect(
       playlistTreeOf([GYM], {
         folders: [],
@@ -58,15 +58,15 @@ describe('playlistTreeOf', () => {
     ).toEqual([GYM]);
   });
 
-  it('sorts folders by name', () => {
+  it("sorts folders by name", () => {
     const tree = playlistTreeOf([], {
       folders: [
-        { ...MOVING, name: 'Zzz' },
-        { ...CARDIO, parentId: null, name: 'Aaa' },
+        { ...MOVING, name: "Zzz" },
+        { ...CARDIO, parentId: null, name: "Aaa" },
       ],
       filed: [],
     });
 
-    expect(tree.folders.map((one) => one.folder.name)).toEqual(['Aaa', 'Zzz']);
+    expect(tree.folders.map((one) => one.folder.name)).toEqual(["Aaa", "Zzz"]);
   });
 });

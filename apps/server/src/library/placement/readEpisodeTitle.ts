@@ -1,5 +1,5 @@
-import { cleanString } from '@ValenceServer/library/naming/cleanString';
-import { tidyName } from '@ValenceServer/library/naming/tidyName';
+import { cleanString } from "@ValenceServer/library/naming/cleanString";
+import { tidyName } from "@ValenceServer/library/naming/tidyName";
 
 const MARKER =
   /(?:s\d{1,4}[\s._-]*e\d{1,4}(?:[\s._-]*-?[\s._-]*e?\d{1,4}(?![\dp]))*|\b\d{1,4}x\d{1,4}(?:[\s._-]*-[\s._-]*(?:\d{1,4}x)?\d{1,4})*)/iu;
@@ -19,10 +19,10 @@ const readEpisodeTitle = (stem: string): string | null => {
     return null;
   }
 
-  const after = cleaned.slice(marker.index + marker[0].length).replace(/^[\s._\-–—]+/u, '');
-  const title = tidyName(after).replace(/^-\s*|\s*-$/gu, '');
+  const after = cleaned.slice(marker.index + marker[0].length).replace(/^[\s._\-–—]+/u, "");
+  const title = tidyName(after).replace(/^-\s*|\s*-$/gu, "");
 
-  return title === '' ? null : title;
+  return title === "" ? null : title;
 };
 
 export { readEpisodeTitle };

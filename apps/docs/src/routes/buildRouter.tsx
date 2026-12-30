@@ -1,9 +1,9 @@
-import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
-import { ApiReferencePage } from '@ValenceDocs/components/ApiReferencePage/ApiReferencePage';
-import { DocPageRoute } from '@ValenceDocs/components/DocPageRoute/DocPageRoute';
-import { DocsHome } from '@ValenceDocs/components/DocsHome/DocsHome';
-import { DocsNotFound } from '@ValenceDocs/components/DocsNotFound/DocsNotFound';
-import { DocsShell } from '@ValenceDocs/components/DocsShell/DocsShell';
+import { createRootRoute, createRoute, createRouter } from "@tanstack/react-router";
+import { ApiReferencePage } from "@ValenceDocs/components/ApiReferencePage/ApiReferencePage";
+import { DocPageRoute } from "@ValenceDocs/components/DocPageRoute/DocPageRoute";
+import { DocsHome } from "@ValenceDocs/components/DocsHome/DocsHome";
+import { DocsNotFound } from "@ValenceDocs/components/DocsNotFound/DocsNotFound";
+import { DocsShell } from "@ValenceDocs/components/DocsShell/DocsShell";
 
 /**
  * Builds the router for the documentation: the front page, the API reference and one address for
@@ -15,15 +15,15 @@ import { DocsShell } from '@ValenceDocs/components/DocsShell/DocsShell';
 const buildRouter = () => {
   const root = createRootRoute({ component: DocsShell, notFoundComponent: DocsNotFound });
 
-  const home = createRoute({ getParentRoute: () => root, path: '/', component: DocsHome });
+  const home = createRoute({ getParentRoute: () => root, path: "/", component: DocsHome });
 
   const api = createRoute({
     getParentRoute: () => root,
-    path: '/api',
+    path: "/api",
     component: ApiReferencePage,
   });
 
-  const page = createRoute({ getParentRoute: () => root, path: '$', component: DocPageRoute });
+  const page = createRoute({ getParentRoute: () => root, path: "$", component: DocPageRoute });
 
   return createRouter({
     routeTree: root.addChildren([home, api, page]),
@@ -32,7 +32,7 @@ const buildRouter = () => {
   });
 };
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface Register {
     router: ReturnType<typeof buildRouter>;
   }

@@ -1,8 +1,8 @@
-import { View } from 'react-native';
-import { serverAvatarOf } from '@ValenceClient/linking/serverAvatarOf';
-import { serverPictureUrl } from '@ValenceClient/linking/serverPictureUrl';
-import { AFace } from '@ValenceMobile/components/AFace/AFace';
-import type { AServerFaceProps } from './AServerFace.types';
+import { View } from "react-native";
+import { serverAvatarOf } from "@ValenceClient/linking/serverAvatarOf";
+import { serverPictureUrl } from "@ValenceClient/linking/serverPictureUrl";
+import { AFace } from "@ValenceMobile/components/AFace/AFace";
+import type { AServerFaceProps } from "./AServerFace.types";
 
 /**
  * What a server is shown by, this one or one linked to it, in a small circle: the picture its admin
@@ -18,11 +18,11 @@ const AServerFace = ({ serverId, name, colour, pictureAt, side }: AServerFacePro
   const picture = serverPictureUrl(serverId, pictureAt);
 
   return (
-    <View style={{ borderRadius: side / 2, height: side, overflow: 'hidden', width: side }}>
+    <View style={{ borderRadius: side / 2, height: side, overflow: "hidden", width: side }}>
       <AFace
         profile={{
-          id: serverId ?? 'identity',
-          updatedAt: pictureAt ?? '',
+          id: serverId ?? "identity",
+          updatedAt: pictureAt ?? "",
           avatar: serverAvatarOf(picture !== null),
           name,
           colour,
@@ -36,6 +36,6 @@ const AServerFace = ({ serverId, name, colour, pictureAt, side }: AServerFacePro
   );
 };
 
-AServerFace.displayName = 'AServerFace';
+AServerFace.displayName = "AServerFace";
 
 export { AServerFace };

@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useMotionValue, useReducedMotionConfig } from 'motion/react';
-import { Cursor as CursorIcon, CursorClick as CursorClickIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { hasFinePointer } from '@ValenceUI/hasFinePointer';
-import { POINTER_LOOK } from '@ValenceLanding/components/SiteCursor/POINTER_LOOK';
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion, useMotionValue, useReducedMotionConfig } from "motion/react";
+import { Cursor as CursorIcon, CursorClick as CursorClickIcon } from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceUI/Icon";
+import { cn } from "@ValenceUI/cn";
+import { hasFinePointer } from "@ValenceUI/hasFinePointer";
+import { POINTER_LOOK } from "@ValenceLanding/components/SiteCursor/POINTER_LOOK";
 
-const HIDES_THE_SYSTEM_POINTER = 'valence-cursor-none';
+const HIDES_THE_SYSTEM_POINTER = "valence-cursor-none";
 
 /**
  * The page's own pointer, drawn in place of the system one wherever a mouse is used: the same arrow
@@ -31,7 +31,7 @@ const SiteCursor = () => {
     const root = document.documentElement;
 
     const follow = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') {
+      if (event.pointerType !== "mouse") {
         return;
       }
 
@@ -55,25 +55,25 @@ const SiteCursor = () => {
     };
 
     const tabAway = () => {
-      if (document.visibilityState === 'hidden') {
+      if (document.visibilityState === "hidden") {
         setIsShown(false);
       }
     };
 
     root.classList.add(HIDES_THE_SYSTEM_POINTER);
-    window.addEventListener('pointermove', follow, { passive: true });
-    window.addEventListener('pointerout', leave, { passive: true });
-    window.addEventListener('pointerdown', press, { passive: true });
-    window.addEventListener('pointerup', release, { passive: true });
-    document.addEventListener('visibilitychange', tabAway);
+    window.addEventListener("pointermove", follow, { passive: true });
+    window.addEventListener("pointerout", leave, { passive: true });
+    window.addEventListener("pointerdown", press, { passive: true });
+    window.addEventListener("pointerup", release, { passive: true });
+    document.addEventListener("visibilitychange", tabAway);
 
     return () => {
       root.classList.remove(HIDES_THE_SYSTEM_POINTER);
-      window.removeEventListener('pointermove', follow);
-      window.removeEventListener('pointerout', leave);
-      window.removeEventListener('pointerdown', press);
-      window.removeEventListener('pointerup', release);
-      document.removeEventListener('visibilitychange', tabAway);
+      window.removeEventListener("pointermove", follow);
+      window.removeEventListener("pointerout", leave);
+      window.removeEventListener("pointerdown", press);
+      window.removeEventListener("pointerup", release);
+      document.removeEventListener("visibilitychange", tabAway);
     };
   }, [x, y]);
 
@@ -86,9 +86,9 @@ const SiteCursor = () => {
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: isPressing ? 0.88 : 1, opacity: 1 }}
           exit={{ scale: 0, opacity: 0 }}
-          transition={isStill ? { duration: 0 } : { type: 'spring', stiffness: 600, damping: 30 }}
+          transition={isStill ? { duration: 0 } : { type: "spring", stiffness: 600, damping: 30 }}
           className={cn(
-            'pointer-events-none fixed left-0 top-0 z-[1000] origin-top-left',
+            "pointer-events-none fixed left-0 top-0 z-[1000] origin-top-left",
             POINTER_LOOK,
           )}
         >
@@ -100,6 +100,6 @@ const SiteCursor = () => {
   );
 };
 
-SiteCursor.displayName = 'SiteCursor';
+SiteCursor.displayName = "SiteCursor";
 
 export { SiteCursor };

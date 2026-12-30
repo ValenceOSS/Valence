@@ -1,8 +1,8 @@
-import { MoveLeft, MoveRight } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
-import type { PaginationProps } from '@ValenceLabs/core/components/Pagination/Pagination.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
+import { MoveLeft, MoveRight } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import type { PaginationProps } from "@ValenceLabs/core/components/Pagination/Pagination.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
 
 /** A summary of what's showing beside buttons for the page before and the page after, as under a table. */
 const PaginationArrows = ({
@@ -11,14 +11,14 @@ const PaginationArrows = ({
   page,
   onPageChange,
   summary,
-  previousLabel = 'Previous page',
-  nextLabel = 'Next page',
+  previousLabel = "Previous page",
+  nextLabel = "Next page",
   className,
 }: PaginationProps) => (
   <nav
     aria-label={label}
     className={cn(
-      'v-pager flex items-center justify-between gap-4 [&_.v-btn-group]:ms-auto rtl:[&_.v-btn-group_.v-ic]:[scale:-1_1] [&_.v-btn-group>.v-btn[data-icon-only]]:w-(--h)! [&_.v-btn-group>.v-btn[data-icon-only]]:min-w-0!',
+      "v-pager flex items-center justify-between gap-4 [&_.v-btn-group]:ms-auto rtl:[&_.v-btn-group_.v-ic]:[scale:-1_1] [&_.v-btn-group>.v-btn[data-icon-only]]:w-(--h)! [&_.v-btn-group>.v-btn[data-icon-only]]:min-w-0!",
       className,
     )}
   >
@@ -49,6 +49,6 @@ const PaginationArrows = ({
     </ButtonGroup>
   </nav>
 );
-PaginationArrows.displayName = 'PaginationArrows';
+PaginationArrows.displayName = "PaginationArrows";
 
 export { PaginationArrows };

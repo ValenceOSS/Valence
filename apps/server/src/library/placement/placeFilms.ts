@@ -1,20 +1,20 @@
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { EXTRA_FOLDERS } from '@ValenceServer/library/naming/EXTRA_FOLDERS';
-import { cleanDateTime } from '@ValenceServer/library/naming/cleanDateTime';
-import { discFolderOf } from '@ValenceServer/library/naming/discFolderOf';
-import { isEligibleForMultiVersion } from '@ValenceServer/library/naming/isEligibleForMultiVersion';
-import { parseName } from '@ValenceServer/library/naming/parseName';
-import { spaceOutName } from '@ValenceServer/library/naming/spaceOutName';
-import { readAttribute } from '@ValenceServer/library/naming/readAttribute';
-import { readExtraKind } from '@ValenceServer/library/naming/readExtraKind';
-import { NOT_AN_EPISODE } from './NOT_AN_EPISODE';
-import { NO_IDS } from './NO_IDS';
-import { inVersionOrder } from './inVersionOrder';
-import { isOrdinaryPath } from './isOrdinaryPath';
-import { labelOfVersion } from './labelOfVersion';
-import { pathParts } from './pathParts';
-import { stacksIn } from './stacksIn';
-import type { Placement } from './Placement.types';
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import { EXTRA_FOLDERS } from "@ValenceServer/library/naming/EXTRA_FOLDERS";
+import { cleanDateTime } from "@ValenceServer/library/naming/cleanDateTime";
+import { discFolderOf } from "@ValenceServer/library/naming/discFolderOf";
+import { isEligibleForMultiVersion } from "@ValenceServer/library/naming/isEligibleForMultiVersion";
+import { parseName } from "@ValenceServer/library/naming/parseName";
+import { spaceOutName } from "@ValenceServer/library/naming/spaceOutName";
+import { readAttribute } from "@ValenceServer/library/naming/readAttribute";
+import { readExtraKind } from "@ValenceServer/library/naming/readExtraKind";
+import { NOT_AN_EPISODE } from "./NOT_AN_EPISODE";
+import { NO_IDS } from "./NO_IDS";
+import { inVersionOrder } from "./inVersionOrder";
+import { isOrdinaryPath } from "./isOrdinaryPath";
+import { labelOfVersion } from "./labelOfVersion";
+import { pathParts } from "./pathParts";
+import { stacksIn } from "./stacksIn";
+import type { Placement } from "./Placement.types";
 
 const SAMPLE = /[-._]sample\d*\.[^.]+$/iu;
 
@@ -45,7 +45,7 @@ const readFolder = (
   root: string,
   holdsOthers: boolean,
 ): Folder => {
-  const folderName = folder.slice(folder.lastIndexOf('/') + 1);
+  const folderName = folder.slice(folder.lastIndexOf("/") + 1);
   const years = new Set(plain.map((path) => cleanDateTime(pathParts(path).stem).year ?? -1));
   const areVersions =
     folder !== root &&
@@ -63,7 +63,7 @@ const readFolder = (
   }
 
   const ordered = inVersionOrder(plain);
-  const primary = ordered.find((path) => pathParts(path).stem === folderName) ?? ordered[0] ?? '';
+  const primary = ordered.find((path) => pathParts(path).stem === folderName) ?? ordered[0] ?? "";
 
   return {
     films: [primary],
@@ -93,7 +93,7 @@ const placeFilms = (
   root: string,
   unjoined: ReadonlySet<string> = new Set(),
 ): Map<string, Placement> => {
-  const base = root.replace(/\/+$/, '');
+  const base = root.replace(/\/+$/, "");
   const placed = new Map<string, Placement>();
   const ordinary = paths.filter(
     (path) => isOrdinaryPath(path, base) && !SAMPLE.test(pathParts(path).fileName),
@@ -114,8 +114,8 @@ const placeFilms = (
     addToGroup(byFolder, folder, path);
 
     for (let above = folder; above.startsWith(`${base}/`);) {
-      const parent = above.slice(0, above.lastIndexOf('/'));
-      const child = above.slice(above.lastIndexOf('/') + 1).toLowerCase();
+      const parent = above.slice(0, above.lastIndexOf("/"));
+      const child = above.slice(above.lastIndexOf("/") + 1).toLowerCase();
 
       if (!EXTRA_FOLDERS.has(child)) {
         holdsOthers.add(parent);
@@ -137,7 +137,7 @@ const placeFilms = (
     const { fileName } = pathParts(path);
     const stack = stacks.get(path);
     const stem = stack?.name ?? pathParts(path).stem;
-    const folderName = folder.slice(folder.lastIndexOf('/') + 1);
+    const folderName = folder.slice(folder.lastIndexOf("/") + 1);
     const isDisc = discFolderOf(path) !== null;
     const fromFile = parseName(stem);
     const fromFolder = parseName(folderName);
@@ -145,7 +145,7 @@ const placeFilms = (
 
     return {
       isIgnored: false,
-      title: spaceOutName(named.name === '' ? stem : named.name),
+      title: spaceOutName(named.name === "" ? stem : named.name),
       year: isDisc
         ? fromFolder.year
         : namesFilm
@@ -154,12 +154,12 @@ const placeFilms = (
       episode: NOT_AN_EPISODE,
       ids: {
         tmdb:
-          (namesFilm || isDisc ? readAttribute(folderName, 'tmdbid') : null) ??
-          readAttribute(fileName, 'tmdbid'),
+          (namesFilm || isDisc ? readAttribute(folderName, "tmdbid") : null) ??
+          readAttribute(fileName, "tmdbid"),
         tvdb:
-          (namesFilm || isDisc ? readAttribute(folderName, 'tvdbid') : null) ??
-          readAttribute(fileName, 'tvdbid'),
-        imdb: readAttribute(path, 'imdbid'),
+          (namesFilm || isDisc ? readAttribute(folderName, "tvdbid") : null) ??
+          readAttribute(fileName, "tvdbid"),
+        imdb: readAttribute(path, "imdbid"),
       },
       nfoPaths: [
         ...(namesFilm || isDisc ? [`${folder}/movie.nfo`] : []),
@@ -172,7 +172,7 @@ const placeFilms = (
   };
 
   for (const [folder, read] of folders) {
-    const folderName = folder.slice(folder.lastIndexOf('/') + 1);
+    const folderName = folder.slice(folder.lastIndexOf("/") + 1);
 
     for (const film of read.films) {
       placed.set(film, describeFilm(film, folder, read.namesFilm));
@@ -197,13 +197,13 @@ const placeFilms = (
     }
 
     const { folder, stem } = pathParts(path);
-    const folderName = folder.slice(folder.lastIndexOf('/') + 1).toLowerCase();
+    const folderName = folder.slice(folder.lastIndexOf("/") + 1).toLowerCase();
     const isInExtrasFolder = EXTRA_FOLDERS.has(folderName) && folder !== base;
-    const ownerFolder = isInExtrasFolder ? folder.slice(0, folder.lastIndexOf('/')) : folder;
+    const ownerFolder = isInExtrasFolder ? folder.slice(0, folder.lastIndexOf("/")) : folder;
     const owners = folders.get(ownerFolder)?.films ?? [];
     const named = stem
-      .replace(/[0-9]+$/, '')
-      .replace(EXTRA_SUFFIX, '')
+      .replace(/[0-9]+$/, "")
+      .replace(EXTRA_SUFFIX, "")
       .toLowerCase();
     const owner =
       owners.length === 1
@@ -213,7 +213,7 @@ const placeFilms = (
 
     placed.set(path, {
       isIgnored: false,
-      title: spaceOutName(fromName.name === '' ? stem : fromName.name),
+      title: spaceOutName(fromName.name === "" ? stem : fromName.name),
       year: fromName.year,
       episode: NOT_AN_EPISODE,
       ids: NO_IDS,

@@ -87,7 +87,7 @@ A theme that is hard to read is refused, not applied. For each scheme, Valence m
 The message says which pair failed and by how much, for example `text on surface is 3.20:1, and needs at least 4.5:1`. `readabilityProblemsOf` and `contrastRatio` in `@ValenceSDK/theme/` are the same functions Valence uses, so you can check a theme before you pack it.
 
 ```ts
-import { readabilityProblemsOf } from '@ValenceSDK/theme/readabilityProblemsOf';
+import { readabilityProblemsOf } from "@ValenceSDK/theme/readabilityProblemsOf";
 
 console.log(readabilityProblemsOf(theme.dark));
 ```

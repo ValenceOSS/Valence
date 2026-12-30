@@ -1,4 +1,4 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
 import {
   LyricsSchema,
   MusicAlbumDetailSchema,
@@ -6,12 +6,12 @@ import {
   MusicArtistDetailSchema,
   MusicArtistListSchema,
   MusicTrackListSchema,
-} from '@ValenceContracts/schemas/Music';
-import { MusicSearchReadSchema } from '@ValenceContracts/schemas/MusicSearch';
-import { RequestFailed } from '@ValenceClient/query/RequestFailed';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { ArtistStorySchema } from '@ValenceContracts/schemas/ArtistStory';
-import type { ArtistStory } from '@ValenceContracts/schemas/ArtistStory';
+} from "@ValenceContracts/schemas/Music";
+import { MusicSearchReadSchema } from "@ValenceContracts/schemas/MusicSearch";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { ArtistStorySchema } from "@ValenceContracts/schemas/ArtistStory";
+import type { ArtistStory } from "@ValenceContracts/schemas/ArtistStory";
 import type {
   AudioQuality,
   Lyrics,
@@ -20,15 +20,15 @@ import type {
   MusicArtist,
   MusicArtistDetail,
   MusicTrack,
-} from '@ValenceContracts/schemas/Music';
-import type { MusicSearchResult } from '@ValenceContracts/schemas/MusicSearch';
-import { inGroupsOf } from '@ValenceCore/functions/inGroupsOf';
-import type { ARTWORK_WIDTHS } from '@ValenceContracts/constants/ARTWORK_WIDTHS';
-import { MOST_IDS_IN_AN_ADDRESS } from '@ValenceClient/query/MOST_IDS_IN_AN_ADDRESS';
+} from "@ValenceContracts/schemas/Music";
+import type { MusicSearchResult } from "@ValenceContracts/schemas/MusicSearch";
+import { inGroupsOf } from "@ValenceCore/functions/inGroupsOf";
+import type { ARTWORK_WIDTHS } from "@ValenceContracts/constants/ARTWORK_WIDTHS";
+import { MOST_IDS_IN_AN_ADDRESS } from "@ValenceClient/query/MOST_IDS_IN_AN_ADDRESS";
 
-type AlbumOrder = 'recent' | 'title' | 'year' | 'played';
+type AlbumOrder = "recent" | "title" | "year" | "played";
 
-type ArtistOrder = 'title' | 'recent';
+type ArtistOrder = "title" | "recent";
 
 const PICKS_FROM = 1000;
 
@@ -43,7 +43,7 @@ const PICKS_FROM = 1000;
  * @returns The albums.
  */
 const fetchAlbums = async (
-  order: AlbumOrder = 'recent',
+  order: AlbumOrder = "recent",
   limit?: number,
   offset?: number,
   onlyCompilations = false,
@@ -51,15 +51,15 @@ const fetchAlbums = async (
   const query = new URLSearchParams({ order });
 
   if (onlyCompilations) {
-    query.set('compilations', 'true');
+    query.set("compilations", "true");
   }
 
   if (limit !== undefined) {
-    query.set('limit', limit.toString());
+    query.set("limit", limit.toString());
   }
 
   if (offset !== undefined) {
-    query.set('offset', offset.toString());
+    query.set("offset", offset.toString());
   }
 
   return (await readFromServer(`/api/music/albums?${query.toString()}`, MusicAlbumListSchema))
@@ -79,31 +79,31 @@ const fetchArtists = async (
   onlyFavourites = false,
   limit?: number,
   offset?: number,
-  order: ArtistOrder = 'title',
+  order: ArtistOrder = "title",
 ): Promise<MusicArtist[]> => {
   const query = new URLSearchParams();
 
-  if (order !== 'title') {
-    query.set('order', order);
+  if (order !== "title") {
+    query.set("order", order);
   }
 
   if (onlyFavourites) {
-    query.set('favourites', 'true');
+    query.set("favourites", "true");
   }
 
   if (limit !== undefined) {
-    query.set('limit', limit.toString());
+    query.set("limit", limit.toString());
   }
 
   if (offset !== undefined) {
-    query.set('offset', offset.toString());
+    query.set("offset", offset.toString());
   }
 
   const asked = query.toString();
 
   return (
     await readFromServer(
-      `/api/music/artists${asked === '' ? '' : `?${asked}`}`,
+      `/api/music/artists${asked === "" ? "" : `?${asked}`}`,
       MusicArtistListSchema,
     )
   ).artists;
@@ -139,7 +139,7 @@ const fetchTracks = async (ids: readonly string[]): Promise<MusicTrack[]> => {
   const groups = await Promise.all(
     inGroupsOf(ids, MOST_IDS_IN_AN_ADDRESS).map(
       async (group) =>
-        (await readFromServer(`/api/music/tracks?ids=${group.join(',')}`, MusicTrackListSchema))
+        (await readFromServer(`/api/music/tracks?ids=${group.join(",")}`, MusicTrackListSchema))
           .tracks,
     ),
   );
@@ -153,7 +153,7 @@ const fetchTracks = async (ids: readonly string[]): Promise<MusicTrack[]> => {
  * @returns The songs.
  */
 const fetchLiked = async (): Promise<MusicTrack[]> =>
-  (await readFromServer('/api/music/liked', MusicTrackListSchema)).tracks;
+  (await readFromServer("/api/music/liked", MusicTrackListSchema)).tracks;
 
 /**
  * Searches songs, albums, artists and playlists.
@@ -191,8 +191,8 @@ const fetchLyrics = async (trackId: string): Promise<Lyrics | null> => {
  */
 const setArtistFollowed = async (artistId: string, isFollowed: boolean): Promise<boolean> => {
   const response = await fetch(`/api/music/artists/${artistId}/favourite`, {
-    method: isFollowed ? 'PUT' : 'DELETE',
-    credentials: 'same-origin',
+    method: isFollowed ? "PUT" : "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -210,10 +210,10 @@ const fetchPicks = async (ids: readonly string[]): Promise<MusicTrack[]> => {
     return [];
   }
 
-  const response = await fetch('/api/music/picks', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/music/picks", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ trackIds: ids.slice(0, PICKS_FROM) }),
   }).catch(() => null);
 
@@ -255,7 +255,7 @@ const trackStreamUrl = (trackId: string, quality: AudioQuality): string =>
  * @returns The address.
  */
 const albumArtworkUrl = (albumId: string, size?: keyof typeof ARTWORK_WIDTHS): string =>
-  `/api/music/albums/${albumId}/artwork${size === undefined ? '' : `?size=${size}`}`;
+  `/api/music/albums/${albumId}/artwork${size === undefined ? "" : `?size=${size}`}`;
 
 /**
  * Where an artist's picture is read from.

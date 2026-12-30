@@ -1,5 +1,5 @@
-import { WORD_FIELDS } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/WORD_FIELDS';
-import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
+import { WORD_FIELDS } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/WORD_FIELDS";
+import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
 
 const TYPING_SETTLES_MS = 700;
 

@@ -1,5 +1,5 @@
-import type { SignedInDevice } from '@ValenceContracts/schemas/SignedInDevice';
-import type { HeldDevice } from '@ValenceServer/devices/groupIntoDevices';
+import type { SignedInDevice } from "@ValenceContracts/schemas/SignedInDevice";
+import type { HeldDevice } from "@ValenceServer/devices/groupIntoDevices";
 
 /**
  * A device as the devices list shows it, without the server's own handles on the sign-ins behind it.

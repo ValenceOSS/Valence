@@ -1,4 +1,4 @@
-import { SETTINGS_FOLD_WITHIN_MS } from '@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS';
+import { SETTINGS_FOLD_WITHIN_MS } from "@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS";
 import {
   readBookChapterTitlesRoute,
   readChapterSetupRoute,
@@ -6,19 +6,19 @@ import {
   saveBookChapterTitlesRoute,
   saveChapterSetupRoute,
   saveMediaChapterTitlesRoute,
-} from '@ValenceServer/routes/ChapterTitlesRoute';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { ChapterSetup } from '@ValenceContracts/schemas/ChapterSettings';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/ChapterTitlesRoute";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { ChapterSetup } from "@ValenceContracts/schemas/ChapterSettings";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
 
-const NOT_FOR_YOU = refuse('common.thatIsForAdministrators');
+const NOT_FOR_YOU = refuse("common.thatIsForAdministrators");
 
-const NO_SUCH_BOOK = refuse('error.common.noSuchBook');
+const NO_SUCH_BOOK = refuse("error.common.noSuchBook");
 
-const NO_SUCH_MEDIA = refuse('error.common.noSuchMediaItem');
+const NO_SUCH_MEDIA = refuse("error.common.noSuchMediaItem");
 
-const OUT_OF_ORDER = refuse('error.chapters.theChapterTimesAreOutOfOrder');
+const OUT_OF_ORDER = refuse("error.chapters.theChapterTimesAreOutOfOrder");
 
 /**
  * Registers the endpoints chapter titles are edited through: an administrator's settings for how they
@@ -30,7 +30,7 @@ const OUT_OF_ORDER = refuse('error.chapters.theChapterTimesAreOutOfOrder');
 const serveChapterTitles = (app: OpenAPIHono, context: AppContext): void => {
   const { settings, requires, recordAudit, canListenForChapters, chapterTitles, onChaptersWanted } =
     context;
-  const mayEdit = (headers: Headers): Promise<boolean> => requires(headers, 'media.override');
+  const mayEdit = (headers: Headers): Promise<boolean> => requires(headers, "media.override");
 
   const describeSetup = async (): Promise<ChapterSetup> => ({
     ...(await settings.read()).chapters,
@@ -38,22 +38,22 @@ const serveChapterTitles = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(readChapterSetupRoute, async (asked) =>
-    (await requires(asked.req.raw.headers, 'server.settings'))
+    (await requires(asked.req.raw.headers, "server.settings"))
       ? asked.json(await describeSetup(), 200)
       : asked.json(NOT_FOR_YOU, 403),
   );
 
   app.openapi(saveChapterSetupRoute, async (asked) => {
-    if (!(await requires(asked.req.raw.headers, 'server.settings'))) {
+    if (!(await requires(asked.req.raw.headers, "server.settings"))) {
       return asked.json(NOT_FOR_YOU, 403);
     }
 
-    await settings.write({ chapters: asked.req.valid('json') });
+    await settings.write({ chapters: asked.req.valid("json") });
     await recordAudit(
       asked,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'chapters' },
+      { settings: "chapters" },
       { foldWithinMs: SETTINGS_FOLD_WITHIN_MS },
     );
     onChaptersWanted();
@@ -66,7 +66,7 @@ const serveChapterTitles = (app: OpenAPIHono, context: AppContext): void => {
       return asked.json(NOT_FOR_YOU, 404);
     }
 
-    const titles = await chapterTitles.ofBook(asked.req.valid('param').bookId);
+    const titles = await chapterTitles.ofBook(asked.req.valid("param").bookId);
 
     return titles === null ? asked.json(NO_SUCH_BOOK, 404) : asked.json(titles, 200);
   });
@@ -77,19 +77,19 @@ const serveChapterTitles = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const saved = await chapterTitles.saveBook(
-      asked.req.valid('param').bookId,
-      asked.req.valid('json'),
+      asked.req.valid("param").bookId,
+      asked.req.valid("json"),
     );
 
-    if (saved === 'outOfOrder') {
+    if (saved === "outOfOrder") {
       return asked.json(OUT_OF_ORDER, 409);
     }
 
-    if (saved === 'unknown') {
+    if (saved === "unknown") {
       return asked.json(NO_SUCH_BOOK, 404);
     }
 
-    if (saved.use === 'found' && saved.foundBy === null) {
+    if (saved.use === "found" && saved.foundBy === null) {
       onChaptersWanted();
     }
 
@@ -101,7 +101,7 @@ const serveChapterTitles = (app: OpenAPIHono, context: AppContext): void => {
       return asked.json(NOT_FOR_YOU, 404);
     }
 
-    const titles = await chapterTitles.ofMedia(asked.req.valid('param').mediaId);
+    const titles = await chapterTitles.ofMedia(asked.req.valid("param").mediaId);
 
     return titles === null ? asked.json(NO_SUCH_MEDIA, 404) : asked.json(titles, 200);
   });
@@ -112,19 +112,19 @@ const serveChapterTitles = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const saved = await chapterTitles.saveMedia(
-      asked.req.valid('param').mediaId,
-      asked.req.valid('json'),
+      asked.req.valid("param").mediaId,
+      asked.req.valid("json"),
     );
 
-    if (saved === 'outOfOrder') {
+    if (saved === "outOfOrder") {
       return asked.json(OUT_OF_ORDER, 409);
     }
 
-    if (saved === 'unknown') {
+    if (saved === "unknown") {
       return asked.json(NO_SUCH_MEDIA, 404);
     }
 
-    if (saved.use === 'found' && saved.foundBy === null) {
+    if (saved.use === "found" && saved.foundBy === null) {
       onChaptersWanted();
     }
 

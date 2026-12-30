@@ -1,4 +1,4 @@
-import type { DownloadClient } from '@ValenceContracts/schemas/DownloadClient';
+import type { DownloadClient } from "@ValenceContracts/schemas/DownloadClient";
 
 type DownloadClientDialogProps = {
   isOpen: boolean;

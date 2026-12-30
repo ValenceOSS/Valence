@@ -1,28 +1,28 @@
-import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { ChevronLeft, KeyRound, Smartphone } from '@keyline-icons/react-native';
-import { signInAsProfile } from '@ValenceClient/profiles/fetchEveryone';
-import { verifyBackupCode, verifyTotp } from '@ValenceClient/session/auth';
-import { askForPasswordReset } from '@ValenceClient/session/askForPasswordReset';
-import { useCanResetPassword } from '@ValenceClient/about/useCanResetPassword';
-import { theServersOrigin } from '@ValenceTv/platform/theServersOrigin';
-import { Face } from '@ValenceTv/components/Face/Face';
-import { Rising } from '@ValenceTv/components/Rising/Rising';
-import { PhoneSignIn } from '@ValenceTv/components/PhoneSignIn/PhoneSignIn';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { TextField } from '@ValenceTv/components/TextField/TextField';
-import { holdTheSession } from '@ValenceTv/session/holdTheSession';
-import { useReportSpot } from '@ValenceTv/layout/useReportSpot';
-import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
-import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { EnterPasswordProps } from './EnterPassword.types';
-import { useIsDemoServer } from '@ValenceClient/about/useIsDemoServer';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useEffect, useRef, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { ChevronLeft, KeyRound, Smartphone } from "@keyline-icons/react-native";
+import { signInAsProfile } from "@ValenceClient/profiles/fetchEveryone";
+import { verifyBackupCode, verifyTotp } from "@ValenceClient/session/auth";
+import { askForPasswordReset } from "@ValenceClient/session/askForPasswordReset";
+import { useCanResetPassword } from "@ValenceClient/about/useCanResetPassword";
+import { theServersOrigin } from "@ValenceTv/platform/theServersOrigin";
+import { Face } from "@ValenceTv/components/Face/Face";
+import { Rising } from "@ValenceTv/components/Rising/Rising";
+import { PhoneSignIn } from "@ValenceTv/components/PhoneSignIn/PhoneSignIn";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { TextField } from "@ValenceTv/components/TextField/TextField";
+import { holdTheSession } from "@ValenceTv/session/holdTheSession";
+import { useReportSpot } from "@ValenceTv/layout/useReportSpot";
+import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
+import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { EnterPasswordProps } from "./EnterPassword.types";
+import { useIsDemoServer } from "@ValenceClient/about/useIsDemoServer";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
-const RESET_PAGE = '/reset-password';
+const RESET_PAGE = "/reset-password";
 
 /**
  * Signs in the face that was picked, two ways side by side: its password on the left — and then the
@@ -53,11 +53,11 @@ const EnterPassword = ({
   const hasWalkedIn = useRef(false);
   const { ref: holdFace, onLayout: faceLaidOut, whereNow: whereFaceIs } = useReportSpot(onFaceAt);
   const { ref: holdMark, onLayout: markLaidOut, whereNow: whereMarkIs } = useReportSpot(onMarkAt);
-  const [password, setPassword] = useState('');
-  const [code, setCode] = useState('');
+  const [password, setPassword] = useState("");
+  const [code, setCode] = useState("");
   const [needsCode, setNeedsCode] = useState(false);
   const [isTotp, setIsTotp] = useState(true);
-  const [reset, setReset] = useState<'idle' | 'asking' | 'sent' | 'failed'>('idle');
+  const [reset, setReset] = useState<"idle" | "asking" | "sent" | "failed">("idle");
   const [problem, setProblem] = useState<string | null>(null);
   const [isAsking, setIsAsking] = useState(false);
 
@@ -73,7 +73,7 @@ const EnterPassword = ({
     const [faceAt, markAt] = await Promise.all([whereFaceIs(), whereMarkIs()]);
 
     if (!(await onSignedIn({ face: faceAt, mark: markAt }))) {
-      setProblem(t('common.couldNotReachTheServerCheck'));
+      setProblem(t("common.couldNotReachTheServerCheck"));
       setIsAsking(false);
     }
   };
@@ -83,13 +83,13 @@ const EnterPassword = ({
       .then(([faceAt, markAt]) => onSignedIn({ face: faceAt, mark: markAt }))
       .then((isRead) => {
         if (!isRead) {
-          setProblem(t('common.couldNotReachTheServerCheck'));
+          setProblem(t("common.couldNotReachTheServerCheck"));
         }
       });
   };
 
   const signIn = async () => {
-    if (password === '' || isAsking) {
+    if (password === "" || isAsking) {
       return;
     }
 
@@ -98,14 +98,14 @@ const EnterPassword = ({
 
     const answer = await signInAsProfile(profile.id, password);
 
-    if (answer.kind === 'needsCode') {
+    if (answer.kind === "needsCode") {
       setNeedsCode(true);
       setIsAsking(false);
 
       return;
     }
 
-    await settle(answer.kind === 'signedIn', answer.kind === 'refused' ? answer.reason : '');
+    await settle(answer.kind === "signedIn", answer.kind === "refused" ? answer.reason : "");
   };
 
   const latestSettle = useRef(settle);
@@ -121,10 +121,10 @@ const EnterPassword = ({
 
     hasWalkedIn.current = true;
     setIsAsking(true);
-    void signInAsProfile(profile.id, '').then((answer) =>
+    void signInAsProfile(profile.id, "").then((answer) =>
       latestSettle.current(
-        answer.kind === 'signedIn',
-        answer.kind === 'refused' ? answer.reason : '',
+        answer.kind === "signedIn",
+        answer.kind === "refused" ? answer.reason : "",
       ),
     );
   }, [isDemoServer, profile.id]);
@@ -132,7 +132,7 @@ const EnterPassword = ({
   const confirmCode = async () => {
     const said = code.trim();
 
-    if (said === '' || isAsking) {
+    if (said === "" || isAsking) {
       return;
     }
 
@@ -142,7 +142,7 @@ const EnterPassword = ({
     const accepted = await (isTotp ? verifyTotp(said) : verifyBackupCode(said)).catch(() => null);
 
     if (accepted === null) {
-      setProblem(t('common.couldNotReachTheServerCheck'));
+      setProblem(t("common.couldNotReachTheServerCheck"));
       setIsAsking(false);
 
       return;
@@ -150,7 +150,7 @@ const EnterPassword = ({
 
     await settle(
       accepted,
-      isTotp ? t('common.thatCodeIsNotValidTry') : t('common.thatBackupCodeIsNotValid'),
+      isTotp ? t("common.thatCodeIsNotValidTry") : t("common.thatBackupCodeIsNotValid"),
     );
   };
 
@@ -158,19 +158,19 @@ const EnterPassword = ({
     const server = theServersOrigin();
 
     if (server === null) {
-      setReset('failed');
+      setReset("failed");
 
       return;
     }
 
-    setReset('asking');
+    setReset("asking");
 
     const isTaken = await askForPasswordReset(
       { profileId: profile.id },
       new URL(RESET_PAGE, server).toString(),
     );
 
-    setReset(isTaken ? 'sent' : 'failed');
+    setReset(isTaken ? "sent" : "failed");
   };
 
   return (
@@ -205,25 +205,25 @@ const EnterPassword = ({
                 <>
                   <Text style={styles.note}>
                     {isTotp
-                      ? t('common.enterTheCurrentCodeFromYour')
-                      : t('common.enterOneOfTheBackupCodes')}
+                      ? t("common.enterTheCurrentCodeFromYour")
+                      : t("common.enterOneOfTheBackupCodes")}
                   </Text>
                   <TextField
-                    key={isTotp ? 'code' : 'backup'}
-                    label={isTotp ? t('common.authenticatorCode') : t('common.backupCode')}
+                    key={isTotp ? "code" : "backup"}
+                    label={isTotp ? t("common.authenticatorCode") : t("common.backupCode")}
                     value={code}
                     onChange={setCode}
                     onSubmit={() => {
                       void confirmCode();
                     }}
-                    keyboardType={isTotp ? 'number-pad' : 'default'}
+                    keyboardType={isTotp ? "number-pad" : "default"}
                     hasPreferredFocus
                   />
                 </>
               ) : (
                 <TextField
                   key="password"
-                  label={t('common.password')}
+                  label={t("common.password")}
                   value={password}
                   onChange={setPassword}
                   onSubmit={() => {
@@ -239,14 +239,14 @@ const EnterPassword = ({
               <Button
                 label={
                   isAsking
-                    ? t('tv.enterPassword.signingIn')
+                    ? t("tv.enterPassword.signingIn")
                     : needsCode
-                      ? t('common.continue')
-                      : t('screens.profileGate.signIn')
+                      ? t("common.continue")
+                      : t("screens.profileGate.signIn")
                 }
                 variant="secondary"
                 isWide
-                isDisabled={isAsking || (needsCode ? code.trim() === '' : password === '')}
+                isDisabled={isAsking || (needsCode ? code.trim() === "" : password === "")}
                 onPress={() => {
                   void (needsCode ? confirmCode() : signIn());
                 }}
@@ -256,8 +256,8 @@ const EnterPassword = ({
                 <Button
                   label={
                     isTotp
-                      ? t('common.useABackupCodeInstead')
-                      : t('common.useMyAuthenticatorAppInstead')
+                      ? t("common.useABackupCodeInstead")
+                      : t("common.useMyAuthenticatorAppInstead")
                   }
                   icon={isTotp ? KeyRound : Smartphone}
                   isIconAfter
@@ -265,30 +265,30 @@ const EnterPassword = ({
                   variant="soft"
                   onPress={() => {
                     setIsTotp((was) => !was);
-                    setCode('');
+                    setCode("");
                     setProblem(null);
                   }}
                 />
               ) : !canReset ? (
-                <Text style={styles.note}>{t('common.askYourServerAdminForANewPassword')}</Text>
-              ) : reset === 'sent' ? (
+                <Text style={styles.note}>{t("common.askYourServerAdminForANewPassword")}</Text>
+              ) : reset === "sent" ? (
                 <Text style={styles.note}>
-                  {t('phone.askForThePassword.aLinkIsOnItsWay', { name: profile.name })}
+                  {t("phone.askForThePassword.aLinkIsOnItsWay", { name: profile.name })}
                 </Text>
               ) : (
                 <Button
-                  label={t('common.forgotYourPassword')}
+                  label={t("common.forgotYourPassword")}
                   isPill
                   variant="soft"
-                  isLoading={reset === 'asking'}
+                  isLoading={reset === "asking"}
                   onPress={() => {
                     void askForAReset();
                   }}
                 />
               )}
 
-              {reset === 'failed' && !needsCode ? (
-                <Text style={styles.problem}>{t('error.common.thatCouldNotBeDone')}</Text>
+              {reset === "failed" && !needsCode ? (
+                <Text style={styles.problem}>{t("error.common.thatCouldNotBeDone")}</Text>
               ) : null}
             </View>
           </Rising>
@@ -297,14 +297,14 @@ const EnterPassword = ({
         <Rising after={ARRIVES_AFTER_MS} turn={2} stretches>
           <View style={styles.between}>
             <View style={styles.rule} />
-            <Text style={styles.or}>{t('tv.enterPassword.or')}</Text>
+            <Text style={styles.or}>{t("tv.enterPassword.or")}</Text>
             <View style={styles.rule} />
           </View>
         </Rising>
 
         <Rising after={ARRIVES_AFTER_MS} turn={3}>
           <View style={styles.side}>
-            <Text style={styles.heading}>{t('common.signInWithYourPhone')}</Text>
+            <Text style={styles.heading}>{t("common.signInWithYourPhone")}</Text>
             <PhoneSignIn onSignedIn={inByPhone} isStacked />
           </View>
         </Rising>
@@ -312,7 +312,7 @@ const EnterPassword = ({
 
       <Rising after={ARRIVES_AFTER_MS} turn={4}>
         <Button
-          label={t('common.somebodyElse')}
+          label={t("common.somebodyElse")}
           icon={ChevronLeft}
           isIconAfter
           isPill
@@ -324,7 +324,7 @@ const EnterPassword = ({
   );
 };
 
-EnterPassword.displayName = 'EnterPassword';
+EnterPassword.displayName = "EnterPassword";
 
 const MARK = { width: 76, height: 56 };
 
@@ -332,17 +332,17 @@ const ARRIVES_AFTER_MS = 100;
 
 const styles = StyleSheet.create({
   hidden: { opacity: 0 },
-  mark: { position: 'absolute', top: tokens.space.xl, alignSelf: 'center' },
+  mark: { position: "absolute", top: tokens.space.xl, alignSelf: "center" },
   screen: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     gap: tokens.space.md,
   },
-  choices: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.xl },
-  side: { width: 700, alignItems: 'center', gap: tokens.space.md },
-  between: { flex: 1, alignItems: 'center', gap: tokens.space.sm },
-  rule: { flex: 1, width: 2, backgroundColor: 'rgba(255,255,255,0.15)' },
+  choices: { flexDirection: "row", alignItems: "center", gap: tokens.space.xl },
+  side: { width: 700, alignItems: "center", gap: tokens.space.md },
+  between: { flex: 1, alignItems: "center", gap: tokens.space.sm },
+  rule: { flex: 1, width: 2, backgroundColor: "rgba(255,255,255,0.15)" },
   or: {
     fontFamily: FONT_FAMILIES.sans,
     ...OVER_THE_LIGHTS,
@@ -354,22 +354,22 @@ const styles = StyleSheet.create({
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
     lineHeight: lineFor(tokens.type.heading),
-    fontWeight: '700',
+    fontWeight: "700",
   },
   name: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
     lineHeight: lineFor(tokens.type.title),
-    fontWeight: '700',
+    fontWeight: "700",
   },
-  form: { alignSelf: 'stretch', gap: tokens.space.md, alignItems: 'center' },
+  form: { alignSelf: "stretch", gap: tokens.space.md, alignItems: "center" },
   note: {
     fontFamily: FONT_FAMILIES.sans,
     ...OVER_THE_LIGHTS,
     fontSize: tokens.type.small,
     lineHeight: lineFor(tokens.type.small),
-    textAlign: 'center',
+    textAlign: "center",
   },
   problem: {
     fontFamily: FONT_FAMILIES.sans,

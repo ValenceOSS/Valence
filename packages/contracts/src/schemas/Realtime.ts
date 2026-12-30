@@ -1,39 +1,39 @@
-import { z } from 'zod';
-import { DeviceHintsSchema } from './DeviceHints';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
-import { ClientKindSchema } from './ClientKind';
-import { JsonValueSchema } from './JsonValue';
+import { z } from "zod";
+import { DeviceHintsSchema } from "./DeviceHints";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { ClientKindSchema } from "./ClientKind";
+import { JsonValueSchema } from "./JsonValue";
 import {
   PARTY_CHAT_LIMIT,
   PartyCommandSchema,
   PartyKindSchema,
   PartyRoleSchema,
-} from './WatchParty';
-import type { GrantedPermission, Permission } from './Permission';
+} from "./WatchParty";
+import type { GrantedPermission, Permission } from "./Permission";
 
 const VIEWER_TOPICS = [
-  'media',
-  'notifications',
-  'profile',
-  'presence',
-  'playback',
-  'party',
-  'requests',
-  'keeping',
-  'plugins',
-  'announcement',
-  'watching',
-  'screenTime',
+  "media",
+  "notifications",
+  "profile",
+  "presence",
+  "playback",
+  "party",
+  "requests",
+  "keeping",
+  "plugins",
+  "announcement",
+  "watching",
+  "screenTime",
 ] as const;
 
 const ADMIN_TOPICS = [
-  'monitor',
-  'sessions',
-  'logs',
-  'jobs',
-  'downloads',
-  'audit',
-  'linking',
+  "monitor",
+  "sessions",
+  "logs",
+  "jobs",
+  "downloads",
+  "audit",
+  "linking",
 ] as const;
 
 const REALTIME_TOPICS = [...VIEWER_TOPICS, ...ADMIN_TOPICS] as const;
@@ -55,23 +55,23 @@ const PERMISSION_BY_TOPIC: Readonly<Record<RealtimeTopic, Permission | null>> = 
   announcement: null,
   watching: null,
   screenTime: null,
-  monitor: 'server.monitor',
-  sessions: 'streaming.view',
-  logs: 'server.monitor',
-  jobs: 'jobs.run',
-  downloads: 'requests.manage',
-  audit: 'server.monitor',
-  linking: 'server.links',
+  monitor: "server.monitor",
+  sessions: "streaming.view",
+  logs: "server.monitor",
+  jobs: "jobs.run",
+  downloads: "requests.manage",
+  audit: "server.monitor",
+  linking: "server.links",
 };
 
 const TopicListSchema = z.array(RealtimeTopicSchema).min(1).max(REALTIME_TOPICS.length);
 
-const SubscribeSchema = z.object({ kind: z.literal('subscribe'), topics: TopicListSchema });
+const SubscribeSchema = z.object({ kind: z.literal("subscribe"), topics: TopicListSchema });
 
-const UnsubscribeSchema = z.object({ kind: z.literal('unsubscribe'), topics: TopicListSchema });
+const UnsubscribeSchema = z.object({ kind: z.literal("unsubscribe"), topics: TopicListSchema });
 
 const IdentifySchema = z.object({
-  kind: z.literal('identify'),
+  kind: z.literal("identify"),
   profileId: z.string().uuid().nullable(),
   clientId: z.string().min(1).max(120).optional(),
   deviceLabel: z.string().min(1).max(120).optional(),
@@ -79,32 +79,32 @@ const IdentifySchema = z.object({
   device: DeviceHintsSchema.optional().catch(undefined),
 });
 
-const PongSchema = z.object({ kind: z.literal('pong') });
+const PongSchema = z.object({ kind: z.literal("pong") });
 
-const ClockAskSchema = z.object({ kind: z.literal('clockAsk'), sentAtMs: z.number().int() });
+const ClockAskSchema = z.object({ kind: z.literal("clockAsk"), sentAtMs: z.number().int() });
 
 const PartyOpenSchema = z.object({
-  kind: z.literal('partyOpen'),
+  kind: z.literal("partyOpen"),
   mediaId: z.string().min(1).max(128),
   partyKind: PartyKindSchema.optional(),
   isPlaying: z.boolean().optional(),
 });
 
 const PartyJoinSchema = z.object({
-  kind: z.literal('partyJoin'),
+  kind: z.literal("partyJoin"),
   partyId: z.string().min(1).max(128),
   password: z.string().min(1).max(200).optional(),
 });
 
-const PartyLeaveSchema = z.object({ kind: z.literal('partyLeave') });
+const PartyLeaveSchema = z.object({ kind: z.literal("partyLeave") });
 
 const PartyCommandMessageSchema = z.object({
-  kind: z.literal('partyCommand'),
+  kind: z.literal("partyCommand"),
   command: PartyCommandSchema,
 });
 
 const PartyReportSchema = z.object({
-  kind: z.literal('partyReport'),
+  kind: z.literal("partyReport"),
   positionSeconds: z.number().nonnegative(),
   bufferedAheadSeconds: z.number().nonnegative(),
   isWatching: z.boolean(),
@@ -112,39 +112,39 @@ const PartyReportSchema = z.object({
 });
 
 const PartySetRoleSchema = z.object({
-  kind: z.literal('partySetRole'),
+  kind: z.literal("partySetRole"),
   connectionId: z.string().min(1).max(128),
   role: PartyRoleSchema,
 });
 
 const PartyInviteSchema = z.object({
-  kind: z.literal('partyInvite'),
+  kind: z.literal("partyInvite"),
   profileId: z.string().min(1).max(128),
 });
 
 const PartyRemoveSchema = z.object({
-  kind: z.literal('partyRemove'),
+  kind: z.literal("partyRemove"),
   connectionId: z.string().min(1).max(128),
 });
 
 const PartySetPasswordSchema = z.object({
-  kind: z.literal('partySetPassword'),
+  kind: z.literal("partySetPassword"),
   password: z.string().min(1).max(200).nullable(),
 });
 
 const PartyLoosenSchema = z.object({
-  kind: z.literal('partyLoosen'),
+  kind: z.literal("partyLoosen"),
   everyoneMaySeek: z.boolean().optional(),
   everyoneMayPlayPause: z.boolean().optional(),
   chatIsOn: z.boolean().optional(),
 });
 
 const PartyChatSchema = z.object({
-  kind: z.literal('partyChat'),
+  kind: z.literal("partyChat"),
   text: z.string().trim().min(1).max(PARTY_CHAT_LIMIT),
 });
 
-const FromClientSchema = z.discriminatedUnion('kind', [
+const FromClientSchema = z.discriminatedUnion("kind", [
   SubscribeSchema,
   UnsubscribeSchema,
   IdentifySchema,
@@ -164,19 +164,19 @@ const FromClientSchema = z.discriminatedUnion('kind', [
 ]);
 
 const WelcomeSchema = z.object({
-  kind: z.literal('welcome'),
+  kind: z.literal("welcome"),
   connectionId: z.string().min(1),
   topics: z.array(RealtimeTopicSchema),
 });
 
 const SubscribedSchema = z.object({
-  kind: z.literal('subscribed'),
+  kind: z.literal("subscribed"),
   topics: z.array(RealtimeTopicSchema),
   refused: z.array(RealtimeTopicSchema),
 });
 
 const EventSchema = z.object({
-  kind: z.literal('event'),
+  kind: z.literal("event"),
   topic: RealtimeTopicSchema,
   atMs: z.number().int().nonnegative(),
   folded: z.number().int().nonnegative(),
@@ -184,27 +184,27 @@ const EventSchema = z.object({
 });
 
 const DroppedSchema = z.object({
-  kind: z.literal('dropped'),
+  kind: z.literal("dropped"),
   topics: z.array(RealtimeTopicSchema),
 });
 
-const PingSchema = z.object({ kind: z.literal('ping') });
+const PingSchema = z.object({ kind: z.literal("ping") });
 
 const ClockTellSchema = z.object({
-  kind: z.literal('clockTell'),
+  kind: z.literal("clockTell"),
   sentAtMs: z.number().int(),
   serverAtMs: z.number().int(),
 });
 
-const RefusedSchema = z.object({ kind: z.literal('refused'), why: MessageSchema });
+const RefusedSchema = z.object({ kind: z.literal("refused"), why: MessageSchema });
 
 const PartyNeedsPasswordSchema = z.object({
-  kind: z.literal('partyNeedsPassword'),
+  kind: z.literal("partyNeedsPassword"),
   partyId: z.string().min(1),
   wasWrong: z.boolean(),
 });
 
-const FromServerSchema = z.discriminatedUnion('kind', [
+const FromServerSchema = z.discriminatedUnion("kind", [
   WelcomeSchema,
   SubscribedSchema,
   EventSchema,

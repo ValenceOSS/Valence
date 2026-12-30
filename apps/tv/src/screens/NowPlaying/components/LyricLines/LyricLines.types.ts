@@ -1,4 +1,4 @@
-import type { Lyrics } from '@ValenceContracts/schemas/Music';
+import type { Lyrics } from "@ValenceContracts/schemas/Music";
 
 type LyricLinesProps = {
   lyrics: Lyrics;

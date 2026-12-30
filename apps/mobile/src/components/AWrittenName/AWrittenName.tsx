@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
-import type { AWrittenNameProps } from './AWrittenName.types';
+import { useEffect, useState } from "react";
+import { Animated, StyleSheet, View } from "react-native";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
+import type { AWrittenNameProps } from "./AWrittenName.types";
 
 const LETTER_AFTER = 45;
 
@@ -14,7 +14,7 @@ const RISE = 8;
 const WRITTEN = { once: false };
 
 const styles = StyleSheet.create({
-  name: { flexDirection: 'row' },
+  name: { flexDirection: "row" },
 });
 
 /**
@@ -79,6 +79,6 @@ const AWrittenName = ({ name }: AWrittenNameProps) => {
   );
 };
 
-AWrittenName.displayName = 'AWrittenName';
+AWrittenName.displayName = "AWrittenName";
 
 export { AWrittenName };

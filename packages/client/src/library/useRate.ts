@@ -1,9 +1,9 @@
-import { useCallback } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { setRating } from '@ValenceClient/library/fetchRatings';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { keyFor, keyOf } from '@ValenceClient/library/ratingKeys';
-import type { RatingSubject } from '@ValenceClient/library/fetchRatings';
+import { useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { setRating } from "@ValenceClient/library/fetchRatings";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { keyFor, keyOf } from "@ValenceClient/library/ratingKeys";
+import type { RatingSubject } from "@ValenceClient/library/fetchRatings";
 
 /**
  * The one gesture that changes a rating, and nothing else.
@@ -45,9 +45,9 @@ const useRate = (
           return [
             ...without,
             {
-              mediaId: 'mediaId' in subject ? subject.mediaId : null,
-              seriesId: 'seriesId' in subject ? subject.seriesId : null,
-              bookId: 'bookId' in subject ? subject.bookId : null,
+              mediaId: "mediaId" in subject ? subject.mediaId : null,
+              seriesId: "seriesId" in subject ? subject.seriesId : null,
+              bookId: "bookId" in subject ? subject.bookId : null,
               stars: given,
               ratedAt: new Date().toISOString(),
             },

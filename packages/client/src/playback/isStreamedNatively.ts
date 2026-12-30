@@ -1,9 +1,9 @@
-import { naturalAudioStreamIndex } from '@ValenceCore/functions/naturalAudioStreamIndex';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
+import { naturalAudioStreamIndex } from "@ValenceCore/functions/naturalAudioStreamIndex";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
 
-const STREAMED_IN = 'mp4';
+const STREAMED_IN = "mp4";
 
 /**
  * Whether the media element can play the stream a plan sends, judged by the codecs it claims to
@@ -20,20 +20,20 @@ const STREAMED_IN = 'mp4';
 const isStreamedNatively = (
   profile: DeviceProfile,
   plan: PlaybackPlan,
-  film: Pick<MediaItem, 'id' | 'videoCodec' | 'audioStreams'>,
+  film: Pick<MediaItem, "id" | "videoCodec" | "audioStreams">,
   askedTrack?: number,
 ): boolean => {
   if (plan.mediaId !== film.id) {
     return false;
   }
 
-  const videoCodec = plan.video.kind === 'transcode' ? plan.video.codec : film.videoCodec;
+  const videoCodec = plan.video.kind === "transcode" ? plan.video.codec : film.videoCodec;
   const heard =
-    plan.audio.kind === 'transcode'
+    plan.audio.kind === "transcode"
       ? null
       : (askedTrack ?? plan.audio.streamIndex ?? naturalAudioStreamIndex(film.audioStreams));
   const audioCodec =
-    plan.audio.kind === 'transcode'
+    plan.audio.kind === "transcode"
       ? plan.audio.codec
       : (film.audioStreams.find((stream) => stream.index === heard)?.codec ?? null);
 

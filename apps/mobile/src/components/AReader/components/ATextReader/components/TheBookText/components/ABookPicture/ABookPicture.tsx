@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import type { ABookPictureProps } from './ABookPicture.types';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import type { ABookPictureProps } from "./ABookPicture.types";
 
 const UNTIL_LOADED = 1.5;
 
 const styles = StyleSheet.create({
-  box: { justifyContent: 'center', width: '100%' },
-  picture: { alignSelf: 'center', maxWidth: '100%', width: '100%' },
+  box: { justifyContent: "center", width: "100%" },
+  picture: { alignSelf: "center", maxWidth: "100%", width: "100%" },
 });
 
 /**
@@ -55,6 +55,6 @@ const ABookPicture = ({ address, label, ratio, line }: ABookPictureProps) => {
   );
 };
 
-ABookPicture.displayName = 'ABookPicture';
+ABookPicture.displayName = "ABookPicture";
 
 export { ABookPicture };

@@ -1,11 +1,11 @@
-import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
-import type { TooltipProps } from './Tooltip.types';
-import { TooltipFace } from '@ValenceLabs/core/components/Tooltip/components/TooltipFace/TooltipFace';
-import { useTooltipGroup } from './useTooltipGroup';
-import { tooltipArrowStyles } from '@ValenceLabs/core/components/Tooltip/tooltipArrowStyles';
-import { tooltipPositionerStyles } from '@ValenceLabs/core/components/Tooltip/tooltipPositionerStyles';
-import { tooltipStyles } from '@ValenceLabs/core/components/Tooltip/tooltipStyles';
-import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
+import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
+import type { TooltipProps } from "./Tooltip.types";
+import { TooltipFace } from "@ValenceLabs/core/components/Tooltip/components/TooltipFace/TooltipFace";
+import { useTooltipGroup } from "./useTooltipGroup";
+import { tooltipArrowStyles } from "@ValenceLabs/core/components/Tooltip/tooltipArrowStyles";
+import { tooltipPositionerStyles } from "@ValenceLabs/core/components/Tooltip/tooltipPositionerStyles";
+import { tooltipStyles } from "@ValenceLabs/core/components/Tooltip/tooltipStyles";
+import { usePortalContainer } from "@ValenceLabs/core/functions/usePortalContainer";
 
 /** Names a control for the pointer that has stopped on it, in a chip of the page's colours turned over that grows from the edge nearest the control. */
 const Tooltip = ({
@@ -13,7 +13,7 @@ const Tooltip = ({
   detail,
   keys,
   children,
-  side = 'top',
+  side = "top",
   disabled = false,
   open,
   delay = 250,
@@ -56,6 +56,6 @@ const Tooltip = ({
     </BaseTooltip.Root>
   );
 };
-Tooltip.displayName = 'Tooltip';
+Tooltip.displayName = "Tooltip";
 
 export { Tooltip };

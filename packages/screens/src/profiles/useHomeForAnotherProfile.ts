@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
-import { HOME } from '@ValenceClient/navigation/readLocation';
-import type { Place } from '@ValenceClient/navigation/readLocation';
+import { useEffect, useRef } from "react";
+import { HOME } from "@ValenceClient/navigation/readLocation";
+import type { Place } from "@ValenceClient/navigation/readLocation";
 
 /**
  * Goes home as another profile takes over this tab, so nothing the last one had open — what they

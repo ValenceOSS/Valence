@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { segmentsLitAt } from '@ValenceCore/functions/segmentsLitAt';
-import { RingSegments } from './components/RingSegments/RingSegments';
-import type { MorphingRingProps } from './MorphingRing.types';
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { segmentsLitAt } from "@ValenceCore/functions/segmentsLitAt";
+import { RingSegments } from "./components/RingSegments/RingSegments";
+import type { MorphingRingProps } from "./MorphingRing.types";
 
 const SEGMENTS = 8;
 
@@ -115,7 +115,7 @@ const MorphingRing = ({
       aria-hidden
       className="relative block shrink-0"
       animate={{ rotate: isTurning ? ticks * (360 / SEGMENTS) : 0 }}
-      transition={{ duration: TICK_MILLISECONDS / 1000, ease: 'linear' }}
+      transition={{ duration: TICK_MILLISECONDS / 1000, ease: "linear" }}
       style={{ width: size, height: size }}
     >
       <RingSegments size={size} count={SEGMENTS} lit={lit} litFrom={litFrom} />
@@ -123,6 +123,6 @@ const MorphingRing = ({
   );
 };
 
-MorphingRing.displayName = 'MorphingRing';
+MorphingRing.displayName = "MorphingRing";
 
 export { MorphingRing };

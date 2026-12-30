@@ -39,16 +39,16 @@ The address needs no Valence session: a service calls it from its own servers. A
 ## Handle it
 
 ```ts
-import { definePlugin } from '@ValenceSDK/host/definePlugin';
+import { definePlugin } from "@ValenceSDK/host/definePlugin";
 
 definePlugin({
   webhooks: {
     github: async ({ valence }, request) => {
-      const secret = (await valence.settings.read())['githubSecret'];
-      const expected = `sha256=${await valence.crypto.hmac('sha256', String(secret), request.body)}`;
+      const secret = (await valence.settings.read())["githubSecret"];
+      const expected = `sha256=${await valence.crypto.hmac("sha256", String(secret), request.body)}`;
 
-      if (!(await valence.crypto.equal(expected, request.headers['x-hub-signature-256'] ?? ''))) {
-        valence.log.warn('A message was not signed with the shared secret');
+      if (!(await valence.crypto.equal(expected, request.headers["x-hub-signature-256"] ?? ""))) {
+        valence.log.warn("A message was not signed with the shared secret");
 
         return;
       }
@@ -105,7 +105,7 @@ The other way round, your plugin can tell whatever an administrator has hooked u
 Then send one, with a little detail:
 
 ```ts
-await valence.events.emit('imported', { playlist: 'Road trip', songs: 12 });
+await valence.events.emit("imported", { playlist: "Road trip", songs: 12 });
 ```
 
 Administrators receive it by ticking **Plugin reported** on a webhook in **Admin › Webhooks**. Each event arrives as `plugin.event`, naming your plugin, the event's `id` and `title`, and its detail: Discord, Slack and the other chat and notification services show the title with the detail under its labels, ntfy a line of text, and a generic receiver the whole envelope. An event you did not list, or more than 30 in a minute, fails instead of being sent.

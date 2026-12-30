@@ -6,22 +6,22 @@ import {
   ShieldCheck,
   ShieldOff,
   X,
-} from '@keyline-icons/react-native';
-import { setStringAsync } from 'expo-clipboard';
-import { useState } from 'react';
-import type { ReactNode } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Linking, StyleSheet, View } from 'react-native';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { disableTwoFactor, enableTwoFactor, verifyTotp } from '@ValenceClient/session/auth';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
-import { AStepCard } from '@ValenceMobile/components/AStepCard/AStepCard';
-import { APinEntry } from '@ValenceMobile/components/APinEntry/APinEntry';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { ABackupCodes } from './components/ABackupCodes/ABackupCodes';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react-native";
+import { setStringAsync } from "expo-clipboard";
+import { useState } from "react";
+import type { ReactNode } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Linking, StyleSheet, View } from "react-native";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { disableTwoFactor, enableTwoFactor, verifyTotp } from "@ValenceClient/session/auth";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
+import { AStepCard } from "@ValenceMobile/components/AStepCard/AStepCard";
+import { APinEntry } from "@ValenceMobile/components/APinEntry/APinEntry";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { ABackupCodes } from "./components/ABackupCodes/ABackupCodes";
+import { t } from "@ValenceI18n/t";
 
 const A_SECRET = /[?&]secret=([^&]+)/u;
 
@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
   entry: { paddingBottom: 20, paddingHorizontal: 16, paddingTop: 20 },
 });
 
-type AStep = 'resting' | 'password' | 'adding' | 'checking' | 'saving';
+type AStep = "resting" | "password" | "adding" | "checking" | "saving";
 
 /**
  * Two-factor authentication for this account, turned on in three short steps as phone apps
@@ -45,9 +45,9 @@ const TheTwoFactor = () => {
   const cache = useQueryClient();
   const who = useQuery(sessionQueries.who());
   const isOn = who.data?.twoFactorEnabled === true;
-  const [step, setStep] = useState<AStep>('resting');
-  const [password, setPassword] = useState('');
-  const [code, setCode] = useState('');
+  const [step, setStep] = useState<AStep>("resting");
+  const [password, setPassword] = useState("");
+  const [code, setCode] = useState("");
   const [wrongs, setWrongs] = useState(0);
   const [enrollment, setEnrollment] = useState<{ totpURI: string; backupCodes: string[] } | null>(
     null,
@@ -55,7 +55,7 @@ const TheTwoFactor = () => {
   const [refusal, setRefusal] = useState<string | null>(null);
   const [isWorking, setIsWorking] = useState(false);
   const [hasStepped, setHasStepped] = useState(false);
-  const [copied, setCopied] = useState<'key' | 'codes' | null>(null);
+  const [copied, setCopied] = useState<"key" | "codes" | null>(null);
 
   /**
    * Moves to another step of turning it on or off.
@@ -72,9 +72,9 @@ const TheTwoFactor = () => {
    * Goes back to the start, forgetting everything typed and made on the way.
    */
   const reset = () => {
-    goTo('resting');
-    setPassword('');
-    setCode('');
+    goTo("resting");
+    setPassword("");
+    setCode("");
     setWrongs(0);
     setEnrollment(null);
     setCopied(null);
@@ -93,7 +93,7 @@ const TheTwoFactor = () => {
       setIsWorking(false);
 
       if (!isOff) {
-        setRefusal(t('common.thatIsNotYourPassword'));
+        setRefusal(t("common.thatIsNotYourPassword"));
 
         return;
       }
@@ -109,13 +109,13 @@ const TheTwoFactor = () => {
     setIsWorking(false);
 
     if (enrolled === null) {
-      setRefusal(t('common.thatIsNotYourPassword'));
+      setRefusal(t("common.thatIsNotYourPassword"));
 
       return;
     }
 
     setEnrollment(enrolled);
-    goTo('adding');
+    goTo("adding");
   };
 
   /**
@@ -132,14 +132,14 @@ const TheTwoFactor = () => {
     setIsWorking(false);
 
     if (!isRight) {
-      setRefusal(t('phone.theAccount.theSecurity.thatCodeIsNotRightTry'));
+      setRefusal(t("phone.theAccount.theSecurity.thatCodeIsNotRightTry"));
       setWrongs((was) => was + 1);
-      setCode('');
+      setCode("");
 
       return;
     }
 
-    goTo('saving');
+    goTo("saving");
     await cache.invalidateQueries({ queryKey: sessionQueries.key });
   };
 
@@ -149,7 +149,7 @@ const TheTwoFactor = () => {
    * @param what - Which it is.
    * @param value - What is copied.
    */
-  const copy = (what: 'key' | 'codes', value: string) => {
+  const copy = (what: "key" | "codes", value: string) => {
     void setStringAsync(value).then(() => {
       setCopied(what);
     });
@@ -170,47 +170,47 @@ const TheTwoFactor = () => {
   );
 
   const secret =
-    enrollment === null ? null : decodeURIComponent(A_SECRET.exec(enrollment.totpURI)?.[1] ?? '');
-  const cancel = <AnAccountRow icon={X} says={t('common.cancel')} onPress={reset} />;
+    enrollment === null ? null : decodeURIComponent(A_SECRET.exec(enrollment.totpURI)?.[1] ?? "");
+  const cancel = <AnAccountRow icon={X} says={t("common.cancel")} onPress={reset} />;
 
   return (
     <>
-      {step === 'resting'
+      {step === "resting"
         ? stepped(
-            'resting',
+            "resting",
             0,
             <AGroup>
               <View style={styles.section}>
                 <Words tone="muted">
                   {isOn
-                    ? t('common.yourAccountAsksForACode')
-                    : t('common.aCodeFromAnAuthenticatorApp')}
+                    ? t("common.yourAccountAsksForACode")
+                    : t("common.aCodeFromAnAuthenticatorApp")}
                 </Words>
               </View>
               <AnAccountRow
                 icon={isOn ? ShieldOff : ShieldCheck}
-                says={isOn ? t('common.turnOff') : t('common.setUp')}
+                says={isOn ? t("common.turnOff") : t("common.setUp")}
                 isDestructive={isOn}
                 onPress={() => {
-                  goTo('password');
+                  goTo("password");
                 }}
               />
             </AGroup>,
           )
         : null}
 
-      {step === 'password'
+      {step === "password"
         ? stepped(
-            'password',
+            "password",
             0,
             <AGroup>
               <View style={styles.section}>
-                <Words tone="muted">{t('common.confirmItIsYouBeforeChanging')}</Words>
+                <Words tone="muted">{t("common.confirmItIsYouBeforeChanging")}</Words>
                 <TextField
-                  label={t('common.password')}
+                  label={t("common.password")}
                   value={password}
                   onValueChange={setPassword}
-                  placeholder={t('common.password')}
+                  placeholder={t("common.password")}
                   isSecret
                   onSubmit={() => {
                     void withThePassword();
@@ -220,9 +220,9 @@ const TheTwoFactor = () => {
               </View>
               <AnAccountRow
                 icon={ArrowRight}
-                says={t('common.continue')}
+                says={t("common.continue")}
                 isBusy={isWorking}
-                isDisabled={password === ''}
+                isDisabled={password === ""}
                 onPress={() => {
                   void withThePassword();
                 }}
@@ -232,38 +232,38 @@ const TheTwoFactor = () => {
           )
         : null}
 
-      {step === 'adding' && enrollment !== null
+      {step === "adding" && enrollment !== null
         ? stepped(
-            'adding',
+            "adding",
             0,
             <AGroup>
               <View style={styles.section}>
                 <Words tone="muted">
-                  {t('phone.theAccount.theSecurity.addValenceToYourAuthenticator')}
+                  {t("phone.theAccount.theSecurity.addValenceToYourAuthenticator")}
                 </Words>
               </View>
               <AnAccountRow
                 icon={KeyRound}
-                says={t('phone.theAccount.theSecurity.addToPasswords')}
+                says={t("phone.theAccount.theSecurity.addToPasswords")}
                 onPress={() => {
                   void Linking.openURL(enrollment.totpURI);
                 }}
               />
-              {secret === null || secret === '' ? null : (
+              {secret === null || secret === "" ? null : (
                 <AnAccountRow
                   icon={Copy}
-                  says={t('screens.twoFactorSetup.setupKey')}
-                  value={copied === 'key' ? t('common.copied') : t('common.copy')}
+                  says={t("screens.twoFactorSetup.setupKey")}
+                  value={copied === "key" ? t("common.copied") : t("common.copy")}
                   onPress={() => {
-                    copy('key', secret);
+                    copy("key", secret);
                   }}
                 />
               )}
               <AnAccountRow
                 icon={ArrowRight}
-                says={t('common.next')}
+                says={t("common.next")}
                 onPress={() => {
-                  goTo('checking');
+                  goTo("checking");
                 }}
               />
               {cancel}
@@ -271,19 +271,19 @@ const TheTwoFactor = () => {
           )
         : null}
 
-      {step === 'checking'
+      {step === "checking"
         ? stepped(
-            'checking',
+            "checking",
             0,
             <AGroup>
               <View style={styles.entry}>
                 <APinEntry
-                  label={t('common.enterTheCodeFromYourAuthenticator')}
+                  label={t("common.enterTheCodeFromYourAuthenticator")}
                   value={code}
                   onValueChange={(typed) => {
                     setCode(typed);
 
-                    if (typed !== '') {
+                    if (typed !== "") {
                       setRefusal(null);
                     }
                   }}
@@ -304,27 +304,27 @@ const TheTwoFactor = () => {
           )
         : null}
 
-      {step === 'saving' && enrollment !== null
+      {step === "saving" && enrollment !== null
         ? stepped(
-            'saving',
+            "saving",
             0,
             <AGroup>
               <View style={styles.section}>
-                <Words isStrong>{t('common.yourAccountAsksForACode')}</Words>
+                <Words isStrong>{t("common.yourAccountAsksForACode")}</Words>
                 <Words size="small" tone="muted">
-                  {t('common.saveTheseNowEachWorksOnce')}
+                  {t("common.saveTheseNowEachWorksOnce")}
                 </Words>
                 <ABackupCodes codes={enrollment.backupCodes} />
               </View>
               <AnAccountRow
                 icon={Copy}
-                says={t('common.copyToClipboard')}
-                value={copied === 'codes' ? t('common.copied') : t('common.copy')}
+                says={t("common.copyToClipboard")}
+                value={copied === "codes" ? t("common.copied") : t("common.copy")}
                 onPress={() => {
-                  copy('codes', enrollment.backupCodes.join('\n'));
+                  copy("codes", enrollment.backupCodes.join("\n"));
                 }}
               />
-              <AnAccountRow icon={Check} says={t('common.done')} onPress={reset} />
+              <AnAccountRow icon={Check} says={t("common.done")} onPress={reset} />
             </AGroup>,
           )
         : null}
@@ -332,6 +332,6 @@ const TheTwoFactor = () => {
   );
 };
 
-TheTwoFactor.displayName = 'TheTwoFactor';
+TheTwoFactor.displayName = "TheTwoFactor";
 
 export { TheTwoFactor };

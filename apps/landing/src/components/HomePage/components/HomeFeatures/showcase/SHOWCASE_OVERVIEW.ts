@@ -1,8 +1,8 @@
-import type { AdminOverview } from '@ValenceClient/admin/fetchAdmin';
+import type { AdminOverview } from "@ValenceClient/admin/fetchAdmin";
 
 const SHOWCASE_OVERVIEW: AdminOverview = {
   users: [
-    { id: 'usr_1', name: 'Marques', email: 'owner@valence.local', role: 'admin', createdAt: '' },
+    { id: "usr_1", name: "Marques", email: "owner@valence.local", role: "admin", createdAt: "" },
   ],
   settings: {
     hasCatalogueKey: true,
@@ -12,11 +12,11 @@ const SHOWCASE_OVERVIEW: AdminOverview = {
     cookieSecure: true,
     trustedOrigins: [],
     configuredOrigins: [],
-    hardwareAccel: 'vaapi',
+    hardwareAccel: "vaapi",
     spreadAcrossDevices: false,
     hardwareDevices: [],
-    whenDevicesFull: 'software',
-    previewQuality: 'high',
+    whenDevicesFull: "software",
+    previewQuality: "high",
     usesKeyframeThumbnails: false,
     showsProfilesBeforeSignIn: false,
     fetchesCatalogueTrailers: true,
@@ -24,12 +24,12 @@ const SHOWCASE_OVERVIEW: AdminOverview = {
     usesShortSegments: true,
     playsEpisodesGapless: true,
     fetchesMusicDetails: true,
-    requestReleaseTypes: ['album'],
+    requestReleaseTypes: ["album"],
     controlsConnectedApps: false,
     findsFaces: false,
     findsSongs: false,
-    roundness: 'default',
-    certificationRegion: 'GB',
+    roundness: "default",
+    certificationRegion: "GB",
     keepsDownloadsForDays: 14,
     hiddenAlerts: [],
     telemetryEnabled: true,
@@ -39,12 +39,12 @@ const SHOWCASE_OVERVIEW: AdminOverview = {
   },
   transcoder: {
     isReachable: true,
-    address: 'unix:/run/valence/transcoder.sock',
-    ffmpegVersion: '7.1',
+    address: "unix:/run/valence/transcoder.sock",
+    ffmpegVersion: "7.1",
     ffmpegSupported: true,
-    hardwareAccels: ['vaapi'],
+    hardwareAccels: ["vaapi"],
     concurrentRenders: 2,
-    toneMapping: 'unavailable',
+    toneMapping: "unavailable",
     hardwareToneMaps: [],
     unreadableLibraries: [],
     chains: [],

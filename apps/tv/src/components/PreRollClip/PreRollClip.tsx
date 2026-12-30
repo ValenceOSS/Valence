@@ -1,21 +1,21 @@
-import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { useEventListener } from 'expo';
-import { useVideoPlayer, VideoView } from 'expo-video';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
-import { onTheServer } from '@ValenceTv/platform/theServersOrigin';
-import { signedHeaders } from '@ValenceTv/platform/theSessionToken';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { PreRollClipProps } from './PreRollClip.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect } from "react";
+import { StyleSheet, View } from "react-native";
+import { useEventListener } from "expo";
+import { useVideoPlayer, VideoView } from "expo-video";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
+import { signedHeaders } from "@ValenceTv/platform/theSessionToken";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { PreRollClipProps } from "./PreRollClip.types";
+import { t } from "@ValenceI18n/t";
 
 const GIVES_UP_AFTER_MILLISECONDS = 6_000;
 
 const styles = StyleSheet.create({
   picture: { flex: 1 },
-  skip: { bottom: tokens.space.xl, position: 'absolute', right: tokens.space.xl },
-  whole: { backgroundColor: '#000000', flex: 1 },
+  skip: { bottom: tokens.space.xl, position: "absolute", right: tokens.space.xl },
+  whole: { backgroundColor: "#000000", flex: 1 },
 });
 
 /**
@@ -37,7 +37,7 @@ const PreRollClip = ({ address, onDone }: PreRollClipProps) => {
   useEffect(() => {
     const givesUp = setTimeout(onDone, GIVES_UP_AFTER_MILLISECONDS);
 
-    const started = player.addListener('playingChange', ({ isPlaying }) => {
+    const started = player.addListener("playingChange", ({ isPlaying }) => {
       if (isPlaying) {
         clearTimeout(givesUp);
       }
@@ -49,10 +49,10 @@ const PreRollClip = ({ address, onDone }: PreRollClipProps) => {
     };
   }, [player, onDone]);
 
-  useEventListener(player, 'playToEnd', onDone);
+  useEventListener(player, "playToEnd", onDone);
 
-  useEventListener(player, 'statusChange', ({ status }) => {
-    if (status === 'error') {
+  useEventListener(player, "statusChange", ({ status }) => {
+    if (status === "error") {
       onDone();
     }
   });
@@ -68,7 +68,7 @@ const PreRollClip = ({ address, onDone }: PreRollClipProps) => {
 
       <View style={styles.skip}>
         <Button
-          label={t('common.skip')}
+          label={t("common.skip")}
           variant="overlay"
           size="md"
           hasPreferredFocus
@@ -79,6 +79,6 @@ const PreRollClip = ({ address, onDone }: PreRollClipProps) => {
   );
 };
 
-PreRollClip.displayName = 'PreRollClip';
+PreRollClip.displayName = "PreRollClip";
 
 export { PreRollClip };

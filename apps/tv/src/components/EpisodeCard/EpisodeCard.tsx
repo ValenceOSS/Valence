@@ -1,15 +1,15 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { ProgressLine } from '@ValenceTv/components/ProgressLine/ProgressLine';
-import { joinFacts } from '@ValenceTv/library/joinFacts';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { EpisodeCardProps } from './EpisodeCard.types';
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
+import { joinFacts } from "@ValenceTv/library/joinFacts";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { EpisodeCardProps } from "./EpisodeCard.types";
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const WIDTH = 420;
 
@@ -53,7 +53,7 @@ const EpisodeCard = ({
         <View style={styles.still}>
           <Artwork
             path={
-              episode.hasBackdrop ? artworkUrl(episode.id, 'backdrop', { size: 'medium' }) : null
+              episode.hasBackdrop ? artworkUrl(episode.id, "backdrop", { size: "medium" }) : null
             }
             style={StyleSheet.absoluteFill}
           />
@@ -64,7 +64,7 @@ const EpisodeCard = ({
         </View>
 
         <Text numberOfLines={1} style={[styles.name, isFocused && styles.nameFocused]}>
-          {typeof episode.episodeNumber === 'number'
+          {typeof episode.episodeNumber === "number"
             ? `${describeEpisodeNumbers(episode.episodeNumber, episode.episodeNumberEnd)}. ${episode.title}`
             : episode.title}
         </Text>
@@ -72,7 +72,7 @@ const EpisodeCard = ({
         <Text style={styles.facts}>
           {joinFacts([
             formatDuration(episode.durationSeconds),
-            isWatched ? t('common.watched') : null,
+            isWatched ? t("common.watched") : null,
           ])}
         </Text>
 
@@ -86,7 +86,7 @@ const EpisodeCard = ({
   </Focusable>
 );
 
-EpisodeCard.displayName = 'EpisodeCard';
+EpisodeCard.displayName = "EpisodeCard";
 
 const styles = StyleSheet.create({
   card: { width: WIDTH, gap: tokens.space.xs },
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
     width: WIDTH,
     height: STILL_HEIGHT,
     borderRadius: tokens.radii.xl,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.raised,
     marginBottom: tokens.space.xs,
   },
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   nameFocused: { color: tokens.colours.text },
   facts: {

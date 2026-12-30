@@ -1,10 +1,10 @@
-import { MOST_RELEASE_NAME_CHARACTERS } from '@ValenceCore/releases/MOST_RELEASE_NAME_CHARACTERS';
-import { marksAnotherVersion } from '@ValenceCore/releases/marksAnotherVersion';
-import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
-import { albumsInRelease } from '@ValenceRequests/mediaRequests/albumsInRelease';
-import { isSameTitle } from '@ValenceRequests/mediaRequests/isSameTitle';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { MOST_RELEASE_NAME_CHARACTERS } from "@ValenceCore/releases/MOST_RELEASE_NAME_CHARACTERS";
+import { marksAnotherVersion } from "@ValenceCore/releases/marksAnotherVersion";
+import { reduceTitle } from "@ValenceCore/releases/reduceTitle";
+import { albumsInRelease } from "@ValenceRequests/mediaRequests/albumsInRelease";
+import { isSameTitle } from "@ValenceRequests/mediaRequests/isSameTitle";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
 const DASHES = /\s+-\s+|-/g;
 
@@ -23,11 +23,11 @@ const NOTES = /[([]([^()[\]]*)[)\]]/g;
  */
 const bareOf = (part: string): string => {
   const shorter = part
-    .replace(BRACKETED, (note) => (marksAnotherVersion(note) ? note : ''))
-    .replace(TRACK_NUMBER, '')
+    .replace(BRACKETED, (note) => (marksAnotherVersion(note) ? note : ""))
+    .replace(TRACK_NUMBER, "")
     .trim();
 
-  return shorter === part.trim() || shorter === '' ? shorter : bareOf(shorter);
+  return shorter === part.trim() || shorter === "" ? shorter : bareOf(shorter);
 };
 
 /**
@@ -65,8 +65,8 @@ const isAnotherRecordingOf = (part: string, song: string): boolean => {
  * @param isArtistChecked - Whether the release must name the artist.
  * @returns The song where the release holds it, and nothing otherwise.
  */
-const songInRelease = <Item extends Pick<RequestItemRecord, 'id' | 'title'>>(
-  request: Pick<MediaRequestRecord, 'title' | 'artistName' | 'aliases' | 'song'>,
+const songInRelease = <Item extends Pick<RequestItemRecord, "id" | "title">>(
+  request: Pick<MediaRequestRecord, "title" | "artistName" | "aliases" | "song">,
   items: readonly Item[],
   given: string,
   isArtistChecked = true,
@@ -82,7 +82,7 @@ const songInRelease = <Item extends Pick<RequestItemRecord, 'id' | 'title'>>(
   if (
     parts.some((part) => isAnotherRecordingOf(part, request.title)) ||
     [...title.matchAll(NOTES)].some(
-      ([, note = '']) =>
+      ([, note = ""]) =>
         marksAnotherVersion(note) && !reduceTitle(request.title).includes(reduceTitle(note)),
     )
   ) {

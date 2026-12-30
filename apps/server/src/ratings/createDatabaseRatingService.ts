@@ -1,10 +1,10 @@
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { randomUUID } from 'node:crypto';
-import { and, avg, count, desc, eq, inArray } from 'drizzle-orm';
-import { rating } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { HouseholdRating } from '@ValenceContracts/schemas/Rating';
-import type { RatingService, RatingSubject } from './RatingService';
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { randomUUID } from "node:crypto";
+import { and, avg, count, desc, eq, inArray } from "drizzle-orm";
+import { rating } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { HouseholdRating } from "@ValenceContracts/schemas/Rating";
+import type { RatingService, RatingSubject } from "./RatingService";
 
 const LIMIT = 1000;
 
@@ -18,9 +18,9 @@ const ROUNDING = 10;
  * @returns The condition matching only that subject's rows.
  */
 const matching = (subject: RatingSubject) =>
-  'mediaId' in subject
+  "mediaId" in subject
     ? eq(rating.mediaItemId, subject.mediaId)
-    : 'seriesId' in subject
+    : "seriesId" in subject
       ? eq(rating.seriesId, subject.seriesId)
       : eq(rating.bookId, subject.bookId);
 
@@ -80,9 +80,9 @@ const createDatabaseRatingService = (db: AnyValenceDatabase): RatingService => (
     await db.insert(rating).values({
       id: randomUUID(),
       profileId,
-      mediaItemId: 'mediaId' in subject ? subject.mediaId : null,
-      seriesId: 'seriesId' in subject ? subject.seriesId : null,
-      bookId: 'bookId' in subject ? subject.bookId : null,
+      mediaItemId: "mediaId" in subject ? subject.mediaId : null,
+      seriesId: "seriesId" in subject ? subject.seriesId : null,
+      bookId: "bookId" in subject ? subject.bookId : null,
       stars,
       ratedAt: new Date(),
       updatedAt: new Date(),

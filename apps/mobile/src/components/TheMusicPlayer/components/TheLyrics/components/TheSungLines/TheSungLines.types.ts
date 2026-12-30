@@ -1,4 +1,4 @@
-import type { LyricLine } from '@ValenceContracts/schemas/Music';
+import type { LyricLine } from "@ValenceContracts/schemas/Music";
 
 type TheSungLinesProps = {
   lines: readonly LyricLine[];

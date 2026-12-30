@@ -6,7 +6,7 @@ type Cue = {
 
 const A_TIME = /(?:(\d+):)?(\d{1,2}):(\d{2})[.,](\d{1,3})/;
 
-const AN_ARROW = '-->';
+const AN_ARROW = "-->";
 
 const A_TAG = /<[^>]*>/g;
 
@@ -31,7 +31,7 @@ const secondsOf = (stamp: string): number | null => {
     Number(hours ?? 0) * 3600 +
     Number(minutes) * 60 +
     Number(seconds) +
-    Number(`0.${fraction ?? '0'}`)
+    Number(`0.${fraction ?? "0"}`)
   );
 };
 
@@ -66,22 +66,22 @@ const parseWebVtt = (text: string): Cue[] => {
   let open: Cue | null = null;
 
   const close = (): void => {
-    if (open !== null && open.text !== '') {
+    if (open !== null && open.text !== "") {
       cues.push(open);
     }
 
     open = null;
   };
 
-  for (const block of text.replaceAll('\r\n', '\n').split(/\n{2,}/)) {
-    const lines = block.split('\n');
+  for (const block of text.replaceAll("\r\n", "\n").split(/\n{2,}/)) {
+    const lines = block.split("\n");
     const at = lines.findIndex((line) => line.includes(AN_ARROW));
 
     if (at === -1) {
-      const more = block.replaceAll(A_TAG, '').trim();
+      const more = block.replaceAll(A_TAG, "").trim();
 
-      if (open !== null && more !== '' && !NOT_WORDS.test(more)) {
-        open.text = open.text === '' ? more : `${open.text}\n${more}`;
+      if (open !== null && more !== "" && !NOT_WORDS.test(more)) {
+        open.text = open.text === "" ? more : `${open.text}\n${more}`;
       }
 
       continue;
@@ -102,8 +102,8 @@ const parseWebVtt = (text: string): Cue[] => {
       to,
       text: lines
         .slice(at + 1)
-        .join('\n')
-        .replaceAll(A_TAG, '')
+        .join("\n")
+        .replaceAll(A_TAG, "")
         .trim(),
     };
   }

@@ -12,6 +12,6 @@ const THE_SAME_VERSION = /\b(?:(?:\d{4}\s+)?remaster(?:ed)?|album|original)\s+ve
  * @returns Whether it is another version.
  */
 const marksAnotherVersion = (note: string): boolean =>
-  ANOTHER_VERSION.test(note.replace(THE_SAME_VERSION, ''));
+  ANOTHER_VERSION.test(note.replace(THE_SAME_VERSION, ""));
 
 export { marksAnotherVersion };

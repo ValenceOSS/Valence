@@ -1,5 +1,5 @@
-import { migrate } from 'drizzle-orm/mysql2/migrator';
-import type { ValenceDatabase } from '@ValenceServer/db/mysql/ValenceDatabase';
+import { migrate } from "drizzle-orm/mysql2/migrator";
+import type { ValenceDatabase } from "@ValenceServer/db/mysql/ValenceDatabase";
 
 /**
  * Runs the migrations drizzle finds pending, from the folder holding this dialect's.

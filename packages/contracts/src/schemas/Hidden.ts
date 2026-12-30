@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const HIDDEN_KINDS = ['item', 'series', 'library'] as const;
+const HIDDEN_KINDS = ["item", "series", "library"] as const;
 
 const HiddenKindSchema = z.enum(HIDDEN_KINDS);
 
@@ -32,7 +32,7 @@ type Hidden = z.infer<typeof HiddenSchema>;
  */
 const hiddenAddressOf = (subject: { kind: HiddenKind; subjectId: string }): string => {
   const root =
-    subject.kind === 'item' ? 'media' : subject.kind === 'series' ? 'series' : 'libraries';
+    subject.kind === "item" ? "media" : subject.kind === "series" ? "series" : "libraries";
 
   return `/api/${root}/${subject.subjectId}/hidden`;
 };

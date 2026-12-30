@@ -6,6 +6,6 @@
  * @returns The cover's address.
  */
 const chartCoverUrl = (country: string | null): string =>
-  `/api/music/editors/flags/${encodeURIComponent(country ?? 'GL')}`;
+  `/api/music/editors/flags/${encodeURIComponent(country ?? "GL")}`;
 
 export { chartCoverUrl };

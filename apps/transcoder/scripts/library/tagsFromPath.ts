@@ -1,4 +1,4 @@
-import { basename, extname, relative, sep } from 'node:path';
+import { basename, extname, relative, sep } from "node:path";
 
 type PathTags = {
   artist: string | null;
@@ -30,22 +30,22 @@ const tagsFromPath = (root: string, file: string): PathTags => {
   const own = basename(file, extname(file));
   const numbered = NUMBERED.exec(own)?.groups;
   const holder = folders.at(-1) ?? null;
-  const year = holder === null ? null : (YEAR.exec(holder)?.groups?.['year'] ?? null);
-  const narrator = holder === null ? null : (NARRATOR.exec(holder)?.groups?.['narrator'] ?? null);
+  const year = holder === null ? null : (YEAR.exec(holder)?.groups?.["year"] ?? null);
+  const narrator = holder === null ? null : (NARRATOR.exec(holder)?.groups?.["narrator"] ?? null);
   const album =
     holder === null
       ? null
       : holder
-          .replace(YEAR, '')
-          .replace(NARRATOR, '')
-          .replace(/^\d{1,3}\s*-\s*/u, '')
+          .replace(YEAR, "")
+          .replace(NARRATOR, "")
+          .replace(/^\d{1,3}\s*-\s*/u, "")
           .trim();
 
   return {
     artist: folders.length >= 2 ? (folders[0] ?? null) : null,
-    album: album === '' ? null : album,
-    title: numbered?.['rest']?.trim() ?? own,
-    track: numbered?.['number'] === undefined ? null : Number(numbered['number']),
+    album: album === "" ? null : album,
+    title: numbered?.["rest"]?.trim() ?? own,
+    track: numbered?.["number"] === undefined ? null : Number(numbered["number"]),
     year: year === null ? null : Number(year),
     narrator: narrator?.trim() ?? null,
   };

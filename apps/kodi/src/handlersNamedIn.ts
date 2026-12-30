@@ -12,7 +12,7 @@ const TOKEN = /\{\{([a-z][a-zA-Z0-9]*(?:\.[a-z0-9][a-zA-Z0-9]*)+)\}\}/gu;
  */
 const handlersNamedIn = (source: string, known: ReadonlySet<string>): string[] =>
   [...source.matchAll(QUOTED), ...source.matchAll(TOKEN)]
-    .map((match) => match[1] ?? '')
+    .map((match) => match[1] ?? "")
     .filter((handler) => known.has(handler));
 
 export { handlersNamedIn };

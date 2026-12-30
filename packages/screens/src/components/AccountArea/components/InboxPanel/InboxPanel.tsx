@@ -1,5 +1,5 @@
-import { NotificationList } from '@ValenceScreens/components/NotificationBell/components/NotificationList/NotificationList';
-import { useTheInbox } from '@ValenceScreens/notifications/useTheInbox';
+import { NotificationList } from "@ValenceScreens/components/NotificationBell/components/NotificationList/NotificationList";
+import { useTheInbox } from "@ValenceScreens/notifications/useTheInbox";
 
 /**
  * Somebody's notifications as a page of their account, the same inbox the bell holds: what has
@@ -22,6 +22,6 @@ const InboxPanel = () => {
   );
 };
 
-InboxPanel.displayName = 'InboxPanel';
+InboxPanel.displayName = "InboxPanel";
 
 export { InboxPanel };

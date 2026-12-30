@@ -1,14 +1,14 @@
-import type { LibraryFacets } from '@ValenceContracts/schemas/Library';
-import type { FilterOption } from '@ValenceClient/library/buildFilterOptions.types';
+import type { LibraryFacets } from "@ValenceContracts/schemas/Library";
+import type { FilterOption } from "@ValenceClient/library/buildFilterOptions.types";
 import {
   describeChannels,
   describeLanguage,
   readLanguage,
-} from '@ValenceCore/functions/describeTrack';
-import { describeAudioCodec } from '@ValenceClient/library/describeAudioCodec';
-import { t } from '@ValenceI18n/t';
-import { OCCASIONS } from '@ValenceContracts/constants/OCCASIONS';
-import { OCCASION_NAMES } from '@ValenceClient/library/OCCASION_NAMES';
+} from "@ValenceCore/functions/describeTrack";
+import { describeAudioCodec } from "@ValenceClient/library/describeAudioCodec";
+import { t } from "@ValenceI18n/t";
+import { OCCASIONS } from "@ValenceContracts/constants/OCCASIONS";
+import { OCCASION_NAMES } from "@ValenceClient/library/OCCASION_NAMES";
 
 const RATING_FLOORS = [6, 7, 8, 9];
 
@@ -33,7 +33,7 @@ const spellingsByLanguage = (spellings: readonly string[]): FilterOption[] => {
 
   return [...byCode.entries()]
     .map(([code, spelt]) => ({
-      value: spelt.join('+'),
+      value: spelt.join("+"),
       label: describeLanguage(code) ?? code.toUpperCase(),
     }))
     .sort((one, other) => one.label.localeCompare(other.label));
@@ -72,7 +72,7 @@ const buildFilterOptions = (
   genres: facets.genres.map((genre) => ({ value: genre, label: genre })),
   decades: facets.decades.map((decade) => ({
     value: decade.toString(),
-    label: t('client.library.buildFilterOptions.decadeS', { decade: decade.toString() }),
+    label: t("client.library.buildFilterOptions.decadeS", { decade: decade.toString() }),
   })),
   occasions: OCCASIONS.filter((occasion) => facets.occasions.includes(occasion)).map(
     (occasion) => ({ value: occasion, label: t(OCCASION_NAMES[occasion]) }),

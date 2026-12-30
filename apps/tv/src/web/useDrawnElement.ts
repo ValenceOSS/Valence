@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
-import type { View } from 'react-native';
+import { useCallback, useState } from "react";
+import type { View } from "react-native";
 
 /**
  * The page element a view is drawn as in a television's browser, for what React Native cannot say

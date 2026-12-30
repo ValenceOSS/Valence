@@ -1,4 +1,4 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 const AN_HOUR = 3600;
 
@@ -20,7 +20,7 @@ const howLongItRuns = (seconds: number): string => {
 
   return hours === 0
     ? `${minutes.toString()}m`
-    : t('common.hoursHMinutesM', { hours: hours.toString(), minutes: minutes.toString() });
+    : t("common.hoursHMinutesM", { hours: hours.toString(), minutes: minutes.toString() });
 };
 
 export { howLongItRuns };

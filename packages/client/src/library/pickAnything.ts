@@ -1,9 +1,9 @@
-import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
-import { fetchLibraries, fetchLibraryItems } from '@ValenceClient/library/fetchLibrary';
-import { fetchShows } from '@ValenceClient/library/fetchShows';
-import { fetchAlbums } from '@ValenceClient/music/fetchMusic';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { Surprise } from './pickAnything.types';
+import { isEpisodicKind } from "@ValenceContracts/functions/isEpisodicKind";
+import { fetchLibraries, fetchLibraryItems } from "@ValenceClient/library/fetchLibrary";
+import { fetchShows } from "@ValenceClient/library/fetchShows";
+import { fetchAlbums } from "@ValenceClient/music/fetchMusic";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { Surprise } from "./pickAnything.types";
 
 type Shelf = {
   total: number;
@@ -25,7 +25,7 @@ const shelfOfShows = async (libraryId: string): Promise<Shelf> => {
     at: (index) => {
       const found = shows[index];
 
-      return Promise.resolve(found === undefined ? null : { kind: 'show', showId: found.id });
+      return Promise.resolve(found === undefined ? null : { kind: "show", showId: found.id });
     },
   };
 };
@@ -48,7 +48,7 @@ const shelfOfItems = async (libraryId: string): Promise<Shelf> => {
       const page = await fetchLibraryItems(libraryId, { limit: 1, offset: index });
       const found = page.items[0];
 
-      return found === undefined ? null : { kind: 'item', item: found };
+      return found === undefined ? null : { kind: "item", item: found };
     },
   };
 };
@@ -67,7 +67,7 @@ const shelfOfAlbums = async (): Promise<Shelf> => {
     at: (index) => {
       const found = albums[index];
 
-      return Promise.resolve(found === undefined ? null : { kind: 'album', albumId: found.id });
+      return Promise.resolve(found === undefined ? null : { kind: "album", albumId: found.id });
     },
   };
 };
@@ -86,10 +86,10 @@ const pickAnything = async (only?: LibraryKind): Promise<Surprise | null> => {
     const libraries = await fetchLibraries();
     const wanted = only === undefined ? libraries : libraries.filter((one) => one.kind === only);
 
-    const hasMusic = wanted.some((entry) => entry.kind === 'music');
+    const hasMusic = wanted.some((entry) => entry.kind === "music");
     const shelves = await Promise.all([
       ...wanted
-        .filter((entry) => entry.kind !== 'music')
+        .filter((entry) => entry.kind !== "music")
         .map(async (entry) =>
           isEpisodicKind(entry.kind)
             ? shelfOfShows(entry.id).catch(() => ({ total: 0, at: () => Promise.resolve(null) }))

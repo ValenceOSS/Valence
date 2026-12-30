@@ -1,7 +1,7 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { PatternRenamePlanSchema } from '@ValenceContracts/schemas/PatternRename';
-import type { PatternRenamePlan } from '@ValenceContracts/schemas/PatternRename';
-import { t } from '@ValenceI18n/t';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { PatternRenamePlanSchema } from "@ValenceContracts/schemas/PatternRename";
+import type { PatternRenamePlan } from "@ValenceContracts/schemas/PatternRename";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks where each file would go under its library's naming pattern, changing nothing.
@@ -12,9 +12,9 @@ import { t } from '@ValenceI18n/t';
 const planPatternRenames = async (mediaIds: readonly string[]): Promise<PatternRenamePlan> =>
   PatternRenamePlanSchema.parse(
     await changeOnServer(
-      '/api/media/rename-plan',
-      { method: 'POST', json: { mediaIds: [...mediaIds] } },
-      t('common.theServerCouldNotBeReached'),
+      "/api/media/rename-plan",
+      { method: "POST", json: { mediaIds: [...mediaIds] } },
+      t("common.theServerCouldNotBeReached"),
     ),
   );
 

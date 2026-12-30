@@ -1,9 +1,9 @@
-import { SearchList as SearchListIcon } from '@keyline-icons/react';
-import { Search as SearchFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { nameSearchScope } from '@ValenceClient/requests/nameSearchScope';
-import type { SearchButtonsProps } from './SearchButtons.types';
-import { t } from '@ValenceI18n/t';
+import { SearchList as SearchListIcon } from "@keyline-icons/react";
+import { Search as SearchFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { nameSearchScope } from "@ValenceClient/requests/nameSearchScope";
+import type { SearchButtonsProps } from "./SearchButtons.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The two searches for one season or episode of a title, as a pair of quiet buttons: search for it
@@ -22,7 +22,7 @@ const SearchButtons = ({ scope, onSearch, onInteractiveSearch }: SearchButtonsPr
         <Button
           variant="ghost"
           size="sm"
-          label={t('screens.adminArea.titlePage.searchForName', { name })}
+          label={t("screens.adminArea.titlePage.searchForName", { name })}
           onClick={() => {
             onSearch(scope);
           }}
@@ -33,7 +33,7 @@ const SearchButtons = ({ scope, onSearch, onInteractiveSearch }: SearchButtonsPr
         <Button
           variant="ghost"
           size="sm"
-          label={t('screens.adminArea.titlePage.interactiveSearchForName', { name })}
+          label={t("screens.adminArea.titlePage.interactiveSearchForName", { name })}
           onClick={() => {
             onInteractiveSearch(scope);
           }}
@@ -44,6 +44,6 @@ const SearchButtons = ({ scope, onSearch, onInteractiveSearch }: SearchButtonsPr
   );
 };
 
-SearchButtons.displayName = 'SearchButtons';
+SearchButtons.displayName = "SearchButtons";
 
 export { SearchButtons };

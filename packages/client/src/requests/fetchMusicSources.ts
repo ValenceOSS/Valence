@@ -1,10 +1,10 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { sendToRequests } from '@ValenceClient/requests/sendToRequests';
-import { MusicSourcesAnswerSchema } from '@ValenceContracts/schemas/MusicSources';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
-import type { MusicSourcesAnswer } from '@ValenceContracts/schemas/MusicSources';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { sendToRequests } from "@ValenceClient/requests/sendToRequests";
+import { MusicSourcesAnswerSchema } from "@ValenceContracts/schemas/MusicSources";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
+import type { MusicSourcesAnswer } from "@ValenceContracts/schemas/MusicSources";
 
-const SOURCES = '/api/admin/requests/music-sources';
+const SOURCES = "/api/admin/requests/music-sources";
 
 /**
  * Reads the order the kinds of source are tried in for a song on its own, and for an album, and
@@ -25,7 +25,7 @@ const fetchMusicSources = (): Promise<MusicSourcesAnswer> =>
 const changeMusicSources = (sources: MusicSourcesAnswer): Promise<Sent<MusicSourcesAnswer>> =>
   sendToRequests(
     SOURCES,
-    'PUT',
+    "PUT",
     { songs: sources.songs, albums: sources.albums },
     async (response) => MusicSourcesAnswerSchema.parse(await response.json()),
   );

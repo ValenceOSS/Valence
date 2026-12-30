@@ -1,26 +1,26 @@
-import { StyleSheet } from 'react-native';
-import { FONTS } from '@ValenceNative/theme/FONTS';
+import { StyleSheet } from "react-native";
+import { FONTS } from "@ValenceNative/theme/FONTS";
 
-const TEXT = '#ffffff';
+const TEXT = "#ffffff";
 
-const QUIET = 'rgba(255, 255, 255, 0.62)';
+const QUIET = "rgba(255, 255, 255, 0.62)";
 
-const PLAYED = '#f5d589';
+const PLAYED = "#f5d589";
 
 const PLAYER_LOOK = {
   colours: {
     text: TEXT,
     quiet: QUIET,
     played: PLAYED,
-    rest: 'rgba(255, 255, 255, 0.28)',
-    ahead: 'rgba(255, 255, 255, 0.5)',
-    marked: 'rgba(255, 255, 255, 0.85)',
-    notch: 'rgba(0, 0, 0, 0.7)',
-    scrim: 'rgba(0, 0, 0, 0.5)',
-    panel: 'rgba(14, 14, 14, 0.96)',
-    chip: 'rgba(255, 255, 255, 0.14)',
-    chipChosen: 'rgba(255, 255, 255, 0.92)',
-    line: 'rgba(255, 255, 255, 0.16)',
+    rest: "rgba(255, 255, 255, 0.28)",
+    ahead: "rgba(255, 255, 255, 0.5)",
+    marked: "rgba(255, 255, 255, 0.85)",
+    notch: "rgba(0, 0, 0, 0.7)",
+    scrim: "rgba(0, 0, 0, 0.5)",
+    panel: "rgba(14, 14, 14, 0.96)",
+    chip: "rgba(255, 255, 255, 0.14)",
+    chipChosen: "rgba(255, 255, 255, 0.92)",
+    line: "rgba(255, 255, 255, 0.16)",
   },
   edge: 28,
   icon: 26,

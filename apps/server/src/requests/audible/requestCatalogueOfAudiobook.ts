@@ -1,6 +1,6 @@
-import { RequestCatalogueSchema } from '@ValenceContracts/schemas/MediaRequest';
-import type { RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
-import type { AudiobookFound } from '@ValenceServer/books/matching/AudiobookFound';
+import { RequestCatalogueSchema } from "@ValenceContracts/schemas/MediaRequest";
+import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
+import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";
 
 /**
  * What Audible says of one recording of a book, in the shape a request keeps of what was asked

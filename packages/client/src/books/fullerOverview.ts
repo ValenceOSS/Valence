@@ -1,4 +1,4 @@
-import { plainTextOf } from '@ValenceCore/functions/plainTextOf';
+import { plainTextOf } from "@ValenceCore/functions/plainTextOf";
 
 const CUT_SHORT = /(?:\.\.\.|…)\s*$/u;
 
@@ -8,7 +8,7 @@ const CUT_SHORT = /(?:\.\.\.|…)\s*$/u;
  * @param text - The description.
  * @returns Its words, one space apart.
  */
-const wordsOf = (text: string): string => plainTextOf(text).replace(/\s+/gu, ' ').trim();
+const wordsOf = (text: string): string => plainTextOf(text).replace(/\s+/gu, " ").trim();
 
 /**
  * What a book is about, from what the library keeps or, where that is only the first lines of what
@@ -30,10 +30,10 @@ const fullerOverview = (kept: string | null, known: string | null): string | nul
     return kept;
   }
 
-  const opening = wordsOf(kept).replace(CUT_SHORT, '').trim();
+  const opening = wordsOf(kept).replace(CUT_SHORT, "").trim();
   const whole = wordsOf(known);
 
-  return opening !== '' && whole.length > opening.length && whole.startsWith(opening)
+  return opening !== "" && whole.length > opening.length && whole.startsWith(opening)
     ? known
     : kept;
 };

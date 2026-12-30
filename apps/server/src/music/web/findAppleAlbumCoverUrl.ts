@@ -1,7 +1,7 @@
-import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
-import { appleArtworkAt } from './appleArtworkAt';
-import { findAppleAlbum } from './findAppleAlbum';
-import type { MusicWeb } from './createMusicWeb';
+import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
+import { appleArtworkAt } from "./appleArtworkAt";
+import { findAppleAlbum } from "./findAppleAlbum";
+import type { MusicWeb } from "./createMusicWeb";
 
 const COVER_EDGE = 1200;
 

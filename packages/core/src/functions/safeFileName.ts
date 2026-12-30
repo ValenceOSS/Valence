@@ -7,10 +7,10 @@
  */
 const safeFileName = (text: string): string =>
   text
-    .replace(/:\s*/g, ' - ')
-    .replace(/[<>"/\\|?*\p{Cc}]/gu, '')
-    .replace(/\s+/g, ' ')
+    .replace(/:\s*/g, " - ")
+    .replace(/[<>"/\\|?*\p{Cc}]/gu, "")
+    .replace(/\s+/g, " ")
     .trim()
-    .replace(/[. ]+$/, '');
+    .replace(/[. ]+$/, "");
 
 export { safeFileName };

@@ -1,8 +1,8 @@
-import type { Node } from '@tiptap/pm/model';
-import { writeMessageLines } from '@ValenceCore/functions/writeMessageLines';
-import type { MarkRun, MarkStyle, RunLine } from '@ValenceCore/functions/readMarks.types';
+import type { Node } from "@tiptap/pm/model";
+import { writeMessageLines } from "@ValenceCore/functions/writeMessageLines";
+import type { MarkRun, MarkStyle, RunLine } from "@ValenceCore/functions/readMarks.types";
 
-const STYLES: readonly MarkStyle[] = ['bold', 'italic', 'underline', 'strike', 'spoiler', 'code'];
+const STYLES: readonly MarkStyle[] = ["bold", "italic", "underline", "strike", "spoiler", "code"];
 
 /**
  * The words of one editor paragraph as runs, each carrying its styles and the link it sits in.
@@ -15,12 +15,12 @@ const runsOf = (paragraph: Node): MarkRun[] => {
 
   paragraph.forEach((child) => {
     const names = child.marks.map((mark) => mark.type.name);
-    const link = child.marks.find((mark) => mark.type.name === 'link');
+    const link = child.marks.find((mark) => mark.type.name === "link");
 
     runs.push({
-      text: child.text ?? '',
+      text: child.text ?? "",
       styles: STYLES.filter((style) => names.includes(style)),
-      href: typeof link?.attrs['href'] === 'string' ? link.attrs['href'] : null,
+      href: typeof link?.attrs["href"] === "string" ? link.attrs["href"] : null,
     });
   });
 
@@ -38,8 +38,8 @@ const runsOf = (paragraph: Node): MarkRun[] => {
 const fromEditorDocument = (doc: Node): string => {
   const lines: RunLine[] = [];
 
-  const walk = (node: Node, kind: RunLine['kind']) => {
-    if (node.type.name === 'paragraph') {
+  const walk = (node: Node, kind: RunLine["kind"]) => {
+    if (node.type.name === "paragraph") {
       lines.push({ kind, runs: runsOf(node) });
 
       return;
@@ -48,12 +48,12 @@ const fromEditorDocument = (doc: Node): string => {
     node.forEach((child) => {
       walk(
         child,
-        node.type.name === 'listItem' ? 'item' : node.type.name === 'blockquote' ? 'quote' : kind,
+        node.type.name === "listItem" ? "item" : node.type.name === "blockquote" ? "quote" : kind,
       );
     });
   };
 
-  walk(doc, 'line');
+  walk(doc, "line");
 
   return writeMessageLines(lines);
 };

@@ -1,32 +1,32 @@
-import { hasWatchedAnything } from '@ValenceClient/playback/hasWatchedAnything';
-import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { RESUMING } from '@ValenceClient/library/groupIntoRails';
-import { useAskToDismiss } from '@ValenceNative/library/useAskToDismiss';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
-import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { useHomeRows } from '@ValenceClient/library/useHomeRows';
-import { useKidsHomeRows } from '@ValenceClient/library/useKidsHomeRows';
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { pickFeatured } from '@ValenceClient/library/pickFeatured';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { Hero } from '@ValenceTv/components/Hero/Hero';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { Shelf } from '@ValenceTv/components/Shelf/Shelf';
-import { FavouritesShelf } from '@ValenceTv/components/FavouritesShelf/FavouritesShelf';
-import { useProgress } from '@ValenceTv/library/useProgress';
-import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
-import { putOnTheTopShelf } from '@ValenceTv/platform/putOnTheTopShelf';
-import { putOnWatchNext } from '@ValenceTv/platform/putOnWatchNext';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { UNDER_THE_BAR } from '@ValenceTv/theme/UNDER_THE_BAR';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { HomeProps } from './Home.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { hasWatchedAnything } from "@ValenceClient/playback/hasWatchedAnything";
+import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { RESUMING } from "@ValenceClient/library/groupIntoRails";
+import { useAskToDismiss } from "@ValenceNative/library/useAskToDismiss";
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
+import type { NativeScrollEvent, NativeSyntheticEvent } from "react-native";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { useHomeRows } from "@ValenceClient/library/useHomeRows";
+import { useKidsHomeRows } from "@ValenceClient/library/useKidsHomeRows";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { pickFeatured } from "@ValenceClient/library/pickFeatured";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { Hero } from "@ValenceTv/components/Hero/Hero";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { Shelf } from "@ValenceTv/components/Shelf/Shelf";
+import { FavouritesShelf } from "@ValenceTv/components/FavouritesShelf/FavouritesShelf";
+import { useProgress } from "@ValenceTv/library/useProgress";
+import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
+import { putOnTheTopShelf } from "@ValenceTv/platform/putOnTheTopShelf";
+import { putOnWatchNext } from "@ValenceTv/platform/putOnWatchNext";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { UNDER_THE_BAR } from "@ValenceTv/theme/UNDER_THE_BAR";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { HomeProps } from "./Home.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const HERO_SAMPLE = 40;
 
@@ -121,7 +121,7 @@ const HomePage = ({
   const askToDismiss = useAskToDismiss();
 
   const sample = useQuery({
-    ...libraryQueries.across(watchable, { search: '', limit: HERO_SAMPLE, forHome: true }),
+    ...libraryQueries.across(watchable, { search: "", limit: HERO_SAMPLE, forHome: true }),
     enabled: hasHero && watchable.length > 0,
     placeholderData: keepPreviousData,
   });
@@ -169,19 +169,19 @@ const HomePage = ({
     [askNearTheEnd],
   );
 
-  const arrivals = home.rails.find((rail) => rail.id === 'recent')?.items;
+  const arrivals = home.rails.find((rail) => rail.id === "recent")?.items;
   const resuming = home.rails.find((rail) => rail.id === RESUMING)?.items;
   const kidsShelf =
     home.isReading && home.rails.length === 0
       ? undefined
       : (resuming ?? home.rails[0]?.items ?? []);
   const topShelf = isKids ? kidsShelf : arrivals?.length === 0 ? undefined : arrivals;
-  const shelved = useRef('');
-  const nextUp = useRef('');
+  const shelved = useRef("");
+  const nextUp = useRef("");
 
   useEffect(() => {
     const ids = (topShelf ?? []).map((media) => media.id).join();
-    const shelf = `${isKids ? 'kids' : 'everyone'}:${ids}`;
+    const shelf = `${isKids ? "kids" : "everyone"}:${ids}`;
 
     if (topShelf !== undefined && shelf !== shelved.current) {
       shelved.current = shelf;
@@ -228,7 +228,7 @@ const HomePage = ({
   if (home.rails.length === 0 && !hasFavourites) {
     return (
       <View style={styles.waiting}>
-        <Text style={styles.empty}>{t('common.nothingToWatchYet')}</Text>
+        <Text style={styles.empty}>{t("common.nothingToWatchYet")}</Text>
       </View>
     );
   }
@@ -284,7 +284,7 @@ const HomePage = ({
                   progress={progress}
                   areEpisodes={playsEpisodes && !areProgrammes}
                   areProgrammes={areProgrammes}
-                  {...(isPosters ? { shape: 'poster' as const } : {})}
+                  {...(isPosters ? { shape: "poster" as const } : {})}
                   isRound={isRound}
                   isUrgent={at === 0}
                   onOpen={playsEpisodes && !isRound ? resume : onOpen}
@@ -317,12 +317,12 @@ const HomePage = ({
 
 const Home = memo(HomePage);
 
-Home.displayName = 'Home';
+Home.displayName = "Home";
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
   inside: { gap: tokens.space.sm, paddingBottom: tokens.space.xl },
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  waiting: { flex: 1, alignItems: "center", justifyContent: "center" },
   empty: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,

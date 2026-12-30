@@ -1,16 +1,16 @@
-import { isDirectPlay } from '@ValenceCore/functions/isDirectPlay';
-import { negotiatePlayback } from '@ValenceCore/functions/negotiatePlayback';
-import { languageToHear } from '@ValenceCore/functions/languageToHear';
-import { audioStreamInLanguage } from '@ValenceCore/functions/audioStreamInLanguage';
-import { audioStreamMatching } from '@ValenceCore/functions/audioStreamMatching';
-import type { SubtitleBurnIn } from '@ValenceCore/functions/negotiatePlayback';
-import { resolveQualityStep } from '@ValenceCore/functions/resolveQualityStep';
-import type { QualityClamp } from '@ValenceCore/functions/resolveQualityStep';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { AudioStream, MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import type { Converted } from '@ValenceContracts/schemas/Converted';
+import { isDirectPlay } from "@ValenceCore/functions/isDirectPlay";
+import { negotiatePlayback } from "@ValenceCore/functions/negotiatePlayback";
+import { languageToHear } from "@ValenceCore/functions/languageToHear";
+import { audioStreamInLanguage } from "@ValenceCore/functions/audioStreamInLanguage";
+import { audioStreamMatching } from "@ValenceCore/functions/audioStreamMatching";
+import type { SubtitleBurnIn } from "@ValenceCore/functions/negotiatePlayback";
+import { resolveQualityStep } from "@ValenceCore/functions/resolveQualityStep";
+import type { QualityClamp } from "@ValenceCore/functions/resolveQualityStep";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { AudioStream, MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import type { Converted } from "@ValenceContracts/schemas/Converted";
 
 type PlayableSource = {
   id: string;
@@ -29,7 +29,7 @@ type ChosenSource = {
 type ChooseSourceOptions = {
   sources: readonly PlayableSource[];
   profile: DeviceProfile;
-  requestedQuality?: QualityStepId | 'original';
+  requestedQuality?: QualityStepId | "original";
   preferredAudioLanguage?: string | null;
   askedAudioLanguage?: string | null;
   chosenAudioStream?: AudioStream | null;
@@ -52,14 +52,14 @@ const weigh = (
   source: PlayableSource,
   {
     profile,
-    requestedQuality = 'original',
+    requestedQuality = "original",
     preferredAudioLanguage = null,
     askedAudioLanguage = null,
     chosenAudioStream = null,
     chosenSubtitleStreamIndex = null,
     converted = null,
     subtitleBurnIn = null,
-  }: Omit<ChooseSourceOptions, 'sources' | 'pinnedSourceId' | 'neverSmaller'>,
+  }: Omit<ChooseSourceOptions, "sources" | "pinnedSourceId" | "neverSmaller">,
 ): ChosenSource => {
   const qualityClamp = resolveQualityStep(source.item, requestedQuality);
   const chosenSound =
@@ -186,7 +186,7 @@ const chooseSource = ({
   );
   const weighed = heard.length === 0 ? tallEnough : heard;
   const withoutEncoding = weighed.filter(
-    (candidate) => candidate.plan.video.kind === 'passthrough',
+    (candidate) => candidate.plan.video.kind === "passthrough",
   );
   const best = [...withoutEncoding].sort(betterFirst)[0];
 

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { pickActiveHeading } from '@ValenceDocs/components/DocPageView/components/OnThisPage/pickActiveHeading';
-import type { PageHeading } from '@ValenceDocs/components/DocPageView/components/DocContent/readHeadings';
+import { useEffect, useState } from "react";
+import { pickActiveHeading } from "@ValenceDocs/components/DocPageView/components/OnThisPage/pickActiveHeading";
+import type { PageHeading } from "@ValenceDocs/components/DocPageView/components/DocContent/readHeadings";
 
 const READING_LINE = 120;
 
@@ -33,12 +33,12 @@ const useActiveHeading = (headings: readonly PageHeading[]): string | null => {
     };
 
     update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
 
     return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
   }, [headings]);
 

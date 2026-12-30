@@ -1,4 +1,4 @@
-import type { Hidden } from '@ValenceContracts/schemas/Hidden';
+import type { Hidden } from "@ValenceContracts/schemas/Hidden";
 
 type HideableLibrary = {
   id: string;
@@ -22,7 +22,7 @@ const librariesToHide = (
 ): HideableLibrary[] => {
   const known = new Set(listed.map((library) => library.id));
   const gone = hidden
-    .filter((entry) => entry.kind === 'library' && !known.has(entry.subjectId))
+    .filter((entry) => entry.kind === "library" && !known.has(entry.subjectId))
     .map((entry) => ({ id: entry.subjectId, name: entry.title }));
 
   return [...listed.map(({ id, name }) => ({ id, name })), ...gone].sort((one, other) =>

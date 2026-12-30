@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
+import type { ReactNode } from "react";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
 
 type TypedStreamLimit = {
   bitrate: string;

@@ -1,7 +1,7 @@
-import { ARing } from '@ValenceMobile/components/ASpinner/components/ARing/ARing';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
-import type { ASpinnerProps } from './ASpinner.types';
+import { ARing } from "@ValenceMobile/components/ASpinner/components/ARing/ARing";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import type { ASpinnerProps } from "./ASpinner.types";
 
 const SIZE = 24;
 
@@ -19,6 +19,6 @@ const ASpinner = ({ colour, size = SIZE, ...rest }: ASpinnerProps) => {
   return <ARing colour={colour ?? colours.textMuted} size={size * DRAWN_LARGER} {...rest} />;
 };
 
-ASpinner.displayName = 'ASpinner';
+ASpinner.displayName = "ASpinner";
 
 export { ASpinner };

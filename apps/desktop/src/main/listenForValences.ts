@@ -1,9 +1,9 @@
-import { networkInterfaces } from 'node:os';
-import { Bonjour } from 'bonjour-service';
-import { VALENCE_SERVICE_TYPE } from '@ValenceContracts/constants/VALENCE_SERVICE_TYPE';
-import { isAValence } from '@ValenceDesktop/main/lookForAValence';
-import { nearbyValences } from '@ValenceClient/discovery/nearbyValences';
-import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
+import { networkInterfaces } from "node:os";
+import { Bonjour } from "bonjour-service";
+import { VALENCE_SERVICE_TYPE } from "@ValenceContracts/constants/VALENCE_SERVICE_TYPE";
+import { isAValence } from "@ValenceDesktop/main/lookForAValence";
+import { nearbyValences } from "@ValenceClient/discovery/nearbyValences";
+import type { NearbyValence } from "@ValenceContracts/schemas/NearbyValence";
 
 const AN_IPV4_ADDRESS = /^\d{1,3}(?:\.\d{1,3}){3}$/u;
 
@@ -54,7 +54,7 @@ const theseMachinesAddresses = (): ReadonlySet<string> =>
 const whereItAnswers = (service: Announced): string | null =>
   [service.referer?.address, ...(service.addresses ?? [])].find(
     (address): address is string =>
-      address !== undefined && AN_IPV4_ADDRESS.test(address) && !address.startsWith('169.254.'),
+      address !== undefined && AN_IPV4_ADDRESS.test(address) && !address.startsWith("169.254."),
   ) ?? null;
 
 /**
@@ -73,10 +73,10 @@ const browseForValences = (): Browsing => {
 
   return {
     whenUp: (listener) => {
-      browser.on('up', listener);
+      browser.on("up", listener);
     },
     whenDown: (listener) => {
-      browser.on('down', listener);
+      browser.on("down", listener);
     },
     stop: () => {
       browser.stop();

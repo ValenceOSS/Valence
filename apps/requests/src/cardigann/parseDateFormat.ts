@@ -1,34 +1,34 @@
 /* oxlint-disable valence/no-hard-coded-strings -- the month and day names a site writes its dates in, read rather than shown */
-import { MONTHS } from '@ValenceRequests/cardigann/MONTHS';
+import { MONTHS } from "@ValenceRequests/cardigann/MONTHS";
 
-type Part = { kind: 'literal'; text: string } | { kind: 'field'; letter: string; length: number };
+type Part = { kind: "literal"; text: string } | { kind: "field"; letter: string; length: number };
 
-const LETTERS = 'yMdHhmsfFtzK';
+const LETTERS = "yMdHhmsfFtzK";
 
 const GO_TO_DOTNET: readonly (readonly [string, string])[] = [
-  ['January', 'MMMM'],
-  ['Monday', 'dddd'],
-  ['2006', 'yyyy'],
-  ['-07:00', 'zzz'],
-  ['Z07:00', 'zzz'],
-  ['-0700', 'zzz'],
-  ['Jan', 'MMM'],
-  ['Mon', 'ddd'],
-  ['MST', ''],
-  ['06', 'yy'],
-  ['01', 'MM'],
-  ['02', 'dd'],
-  ['15', 'HH'],
-  ['03', 'hh'],
-  ['04', 'mm'],
-  ['05', 'ss'],
-  ['PM', 'tt'],
-  ['pm', 'tt'],
-  ['1', 'M'],
-  ['2', 'd'],
-  ['3', 'h'],
-  ['4', 'm'],
-  ['5', 's'],
+  ["January", "MMMM"],
+  ["Monday", "dddd"],
+  ["2006", "yyyy"],
+  ["-07:00", "zzz"],
+  ["Z07:00", "zzz"],
+  ["-0700", "zzz"],
+  ["Jan", "MMM"],
+  ["Mon", "ddd"],
+  ["MST", ""],
+  ["06", "yy"],
+  ["01", "MM"],
+  ["02", "dd"],
+  ["15", "HH"],
+  ["03", "hh"],
+  ["04", "mm"],
+  ["05", "ss"],
+  ["PM", "tt"],
+  ["pm", "tt"],
+  ["1", "M"],
+  ["2", "d"],
+  ["3", "h"],
+  ["4", "m"],
+  ["5", "s"],
 ];
 
 /**
@@ -38,16 +38,16 @@ const GO_TO_DOTNET: readonly (readonly [string, string])[] = [
  * @returns The .NET format.
  */
 const fromGoLayout = (layout: string): string => {
-  let format = '';
+  let format = "";
   let rest = layout;
 
-  while (rest !== '') {
+  while (rest !== "") {
     const fraction = /^[.,](0+|9+)(?!\d)/.exec(rest);
 
     if (fraction !== null) {
-      const digits = fraction[1] ?? '';
+      const digits = fraction[1] ?? "";
 
-      format += `${rest[0] ?? '.'}${(digits.startsWith('0') ? 'f' : 'F').repeat(digits.length)}`;
+      format += `${rest[0] ?? "."}${(digits.startsWith("0") ? "f" : "F").repeat(digits.length)}`;
       rest = rest.slice(fraction[0].length);
       continue;
     }
@@ -55,7 +55,7 @@ const fromGoLayout = (layout: string): string => {
     const match = GO_TO_DOTNET.find(([go]) => rest.startsWith(go));
 
     if (match === undefined) {
-      format += /[a-zA-Z]/.test(rest[0] ?? '') ? `'${rest[0] ?? ''}'` : (rest[0] ?? '');
+      format += /[a-zA-Z]/.test(rest[0] ?? "") ? `'${rest[0] ?? ""}'` : (rest[0] ?? "");
       rest = rest.slice(1);
     } else {
       format += match[1];
@@ -77,16 +77,16 @@ const partsOf = (format: string): Part[] => {
   let at = 0;
 
   while (at < format.length) {
-    const character = format[at] ?? '';
+    const character = format[at] ?? "";
 
     if (character === "'" || character === '"') {
       const end = format.indexOf(character, at + 1);
       const text = format.slice(at + 1, end === -1 ? undefined : end);
 
-      parts.push({ kind: 'literal', text });
+      parts.push({ kind: "literal", text });
       at = end === -1 ? format.length : end + 1;
-    } else if (character === '\\') {
-      parts.push({ kind: 'literal', text: format[at + 1] ?? '' });
+    } else if (character === "\\") {
+      parts.push({ kind: "literal", text: format[at + 1] ?? "" });
       at += 2;
     } else if (LETTERS.includes(character)) {
       let length = 1;
@@ -95,10 +95,10 @@ const partsOf = (format: string): Part[] => {
         length += 1;
       }
 
-      parts.push({ kind: 'field', letter: character, length });
+      parts.push({ kind: "field", letter: character, length });
       at += length;
     } else {
-      parts.push({ kind: 'literal', text: character });
+      parts.push({ kind: "literal", text: character });
       at += 1;
     }
   }
@@ -114,29 +114,29 @@ const partsOf = (format: string): Part[] => {
  */
 const patternFor = ({ letter, length }: { letter: string; length: number }): string => {
   switch (letter) {
-    case 'y':
-      return length === 2 ? '(\\d{2})' : length === 1 ? '(\\d{1,2})' : '(\\d{4})';
-    case 'M':
+    case "y":
+      return length === 2 ? "(\\d{2})" : length === 1 ? "(\\d{1,2})" : "(\\d{4})";
+    case "M":
       return length >= 3
-        ? '([A-Za-z\\u00C0-\\u024F]+\\.?)'
+        ? "([A-Za-z\\u00C0-\\u024F]+\\.?)"
         : length === 2
-          ? '(\\d{2})'
-          : '(\\d{1,2})';
-    case 'd':
-      return length >= 3 ? '([A-Za-z]+\\.?)' : length === 2 ? '(\\d{2})' : '(\\d{1,2})';
-    case 'H':
-    case 'h':
-    case 'm':
-    case 's':
-      return length === 2 ? '(\\d{2})' : '(\\d{1,2})';
-    case 'f':
+          ? "(\\d{2})"
+          : "(\\d{1,2})";
+    case "d":
+      return length >= 3 ? "([A-Za-z]+\\.?)" : length === 2 ? "(\\d{2})" : "(\\d{1,2})";
+    case "H":
+    case "h":
+    case "m":
+    case "s":
+      return length === 2 ? "(\\d{2})" : "(\\d{1,2})";
+    case "f":
       return `(\\d{${length.toString()}})`;
-    case 'F':
+    case "F":
       return `(\\d{0,${length.toString()}})`;
-    case 't':
-      return '([AaPp][Mm]?)';
+    case "t":
+      return "([AaPp][Mm]?)";
     default:
-      return '(Z|[+-]\\d{1,2}(?::?\\d{2})?)';
+      return "(Z|[+-]\\d{1,2}(?::?\\d{2})?)";
   }
 };
 
@@ -156,19 +156,19 @@ const patternFor = ({ letter, length }: { letter: string; length: number }): str
  * @returns The moment, or null where the text is not in that layout.
  */
 const parseDateFormat = (text: string, layout: string): Date | null => {
-  const isGo = !/[yHhdms]/.test(layout.replace(/Mon(day)?|January|MST|PM|pm/g, ''));
+  const isGo = !/[yHhdms]/.test(layout.replace(/Mon(day)?|January|MST|PM|pm/g, ""));
   const parts = partsOf(isGo ? fromGoLayout(layout) : layout);
-  const fields = parts.flatMap((part) => (part.kind === 'field' ? [part] : []));
+  const fields = parts.flatMap((part) => (part.kind === "field" ? [part] : []));
   const source = parts
     .map((part) =>
-      part.kind === 'literal'
-        ? part.text === ' '
-          ? '\\s+'
-          : part.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      part.kind === "literal"
+        ? part.text === " "
+          ? "\\s+"
+          : part.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
         : patternFor(part),
     )
-    .join('');
-  const match = new RegExp(`^${source}$`, 'i').exec(text.trim());
+    .join("");
+  const match = new RegExp(`^${source}$`, "i").exec(text.trim());
 
   if (match === null) {
     return null;
@@ -179,31 +179,31 @@ const parseDateFormat = (text: string, layout: string): Date | null => {
   fields.forEach((field, index) => {
     found[
       field.letter +
-        ((field.letter === 'M' || field.letter === 'd') && field.length >= 3 ? 'name' : '')
-    ] = match[index + 1] ?? '';
+        ((field.letter === "M" || field.letter === "d") && field.length >= 3 ? "name" : "")
+    ] = match[index + 1] ?? "";
   });
 
-  const monthName = found['Mname']?.toLowerCase().replace('.', '') ?? '';
+  const monthName = found["Mname"]?.toLowerCase().replace(".", "") ?? "";
   const month =
-    monthName === ''
-      ? Number(found['M'] ?? 1)
+    monthName === ""
+      ? Number(found["M"] ?? 1)
       : MONTHS.findIndex((name) => name.startsWith(monthName.slice(0, 3))) + 1;
-  const rawYear = found['y'] ?? new Date().getUTCFullYear().toString();
+  const rawYear = found["y"] ?? new Date().getUTCFullYear().toString();
   const year =
     rawYear.length <= 2 ? (Number(rawYear) < 50 ? 2000 : 1900) + Number(rawYear) : Number(rawYear);
-  const twelve = found['h'];
-  const meridiem = (found['t'] ?? '').toLowerCase();
+  const twelve = found["h"];
+  const meridiem = (found["t"] ?? "").toLowerCase();
   const hour =
     twelve === undefined
-      ? Number(found['H'] ?? 0)
-      : (Number(twelve) % 12) + (meridiem.startsWith('p') ? 12 : 0);
-  const fraction = found['f'] ?? found['F'] ?? '';
-  const zone = found['z'] ?? found['K'] ?? 'Z';
+      ? Number(found["H"] ?? 0)
+      : (Number(twelve) % 12) + (meridiem.startsWith("p") ? 12 : 0);
+  const fraction = found["f"] ?? found["F"] ?? "";
+  const zone = found["z"] ?? found["K"] ?? "Z";
   const offset = /^([+-])(\d{1,2}):?(\d{2})?$/.exec(zone);
   const offsetMinutes =
     offset === null
       ? 0
-      : (offset[1] === '-' ? -1 : 1) * (Number(offset[2]) * 60 + Number(offset[3] ?? 0));
+      : (offset[1] === "-" ? -1 : 1) * (Number(offset[2]) * 60 + Number(offset[3] ?? 0));
 
   if (month < 1 || month > 12) {
     return null;
@@ -213,11 +213,11 @@ const parseDateFormat = (text: string, layout: string): Date | null => {
     Date.UTC(
       year,
       month - 1,
-      Number(found['d'] ?? 1),
+      Number(found["d"] ?? 1),
       hour,
-      Number(found['m'] ?? 0),
-      Number(found['s'] ?? 0),
-      Math.round(Number(`0.${fraction || '0'}`) * 1000),
+      Number(found["m"] ?? 0),
+      Number(found["s"] ?? 0),
+      Math.round(Number(`0.${fraction || "0"}`) * 1000),
     ) -
       offsetMinutes * 60_000,
   );

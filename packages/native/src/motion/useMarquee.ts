@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { Animated, Easing } from 'react-native';
-import { usePrefersStillness } from './usePrefersStillness';
+import { useEffect, useState } from "react";
+import { Animated, Easing } from "react-native";
+import { usePrefersStillness } from "./usePrefersStillness";
 
 const POINTS_A_SECOND = 28;
 
@@ -30,7 +30,7 @@ type MarqueeOptions = {
  */
 const useMarquee = ({
   pointsASecond = POINTS_A_SECOND,
-  restartsWith = '',
+  restartsWith = "",
 }: MarqueeOptions = {}): Marquee => {
   const isStill = usePrefersStillness();
   const [room, setRoom] = useState(0);

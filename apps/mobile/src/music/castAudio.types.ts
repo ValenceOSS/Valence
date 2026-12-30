@@ -3,8 +3,8 @@ import type {
   MediaQueueItem,
   MediaSeekOptions,
   MediaStatus,
-} from 'react-native-google-cast';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
+} from "react-native-google-cast";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
 
 type CastClient = {
   onMediaStatusUpdated: (handler: (status: MediaStatus | null) => void) => { remove: () => void };

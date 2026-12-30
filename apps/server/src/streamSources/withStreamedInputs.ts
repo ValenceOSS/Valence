@@ -2,17 +2,17 @@ import type {
   MediaInput,
   SessionSpec,
   Transcoder,
-} from '@ValenceServer/transcoder/TranscoderClient';
-import { TranscoderError } from '@ValenceServer/transcoder/TranscoderClient';
-import type { DevHost } from '@ValenceCore/network/readDevHosts';
-import type { StreamedLinks } from './createStreamedLinks';
-import { readRemoteFile } from './readRemoteFile';
-import { readStreamedPath } from './readStreamedPath';
+} from "@ValenceServer/transcoder/TranscoderClient";
+import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
+import type { DevHost } from "@ValenceCore/network/readDevHosts";
+import type { StreamedLinks } from "./createStreamedLinks";
+import { readRemoteFile } from "./readRemoteFile";
+import { readStreamedPath } from "./readStreamedPath";
 
 type Streamed = {
   itemOfPath: (path: string) => Promise<string | null>;
   fileNameOf: (mediaItemId: string) => Promise<string | null>;
-  links: Pick<StreamedLinks, 'linkFor'>;
+  links: Pick<StreamedLinks, "linkFor">;
   devHosts?: ReadonlyMap<string, DevHost>;
   read?: typeof readRemoteFile;
 };
@@ -48,7 +48,7 @@ const withStreamedInputs = <Asked extends Transcoder>(
     const mediaItemId = await itemOfPath(path);
 
     if (mediaItemId === null) {
-      throw new TranscoderError('That streamed film is no longer known.', NOT_FOUND);
+      throw new TranscoderError("That streamed film is no longer known.", NOT_FOUND);
     }
 
     return mediaItemId;
@@ -61,7 +61,7 @@ const withStreamedInputs = <Asked extends Transcoder>(
    * @returns The remote input a streamed film is registered as, or the input as it was.
    */
   const relayed = async (input: MediaInput): Promise<MediaInput> => {
-    const mediaItemId = typeof input === 'string' ? await titleOf(input) : null;
+    const mediaItemId = typeof input === "string" ? await titleOf(input) : null;
 
     return mediaItemId === null ? input : { remote: (await links.linkFor(mediaItemId)).key };
   };
@@ -106,7 +106,7 @@ const withStreamedInputs = <Asked extends Transcoder>(
         devHosts,
       });
 
-      if (first !== 'expired') {
+      if (first !== "expired") {
         return first;
       }
 
@@ -114,7 +114,7 @@ const withStreamedInputs = <Asked extends Transcoder>(
         devHosts,
       });
 
-      return again === 'expired' ? null : again;
+      return again === "expired" ? null : again;
     },
   };
 };

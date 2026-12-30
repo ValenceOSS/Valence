@@ -1,22 +1,22 @@
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { LeftOutList } from './LeftOutList';
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { LeftOutList } from "./LeftOutList";
 
 const fetchLeftOutMock = vi.hoisted(() => vi.fn());
 const bringBackMock = vi.hoisted(() => vi.fn());
 
-vi.mock('@ValenceClient/library/fetchLeftOut', () => ({ fetchLeftOut: fetchLeftOutMock }));
-vi.mock('@ValenceClient/library/bringBack', () => ({ bringBack: bringBackMock }));
+vi.mock("@ValenceClient/library/fetchLeftOut", () => ({ fetchLeftOut: fetchLeftOutMock }));
+vi.mock("@ValenceClient/library/bringBack", () => ({ bringBack: bringBackMock }));
 
 const LEFT = {
-  id: 'start-1',
-  libraryId: 'library-1',
-  path: '/media/films/Broken (2019)/Broken.mkv',
+  id: "start-1",
+  libraryId: "library-1",
+  path: "/media/films/Broken (2019)/Broken.mkv",
   isFolder: false,
-  note: 'Stutters',
-  createdAt: '2026-10-03T12:00:00.000Z',
+  note: "Stutters",
+  createdAt: "2026-10-03T12:00:00.000Z",
   createdBy: null,
 };
 
@@ -31,21 +31,21 @@ beforeEach(() => {
   bringBackMock.mockReset();
 });
 
-describe('LeftOutList', () => {
-  it('lists what is left out from inside the library, with why', async () => {
+describe("LeftOutList", () => {
+  it("lists what is left out from inside the library, with why", async () => {
     fetchLeftOutMock.mockResolvedValue([
       LEFT,
-      { ...LEFT, id: 'start-2', path: '/media/films/Extras', isFolder: true, note: null },
+      { ...LEFT, id: "start-2", path: "/media/films/Extras", isFolder: true, note: null },
     ]);
     draw();
 
-    expect(await screen.findByText('Broken (2019)/Broken.mkv')).toBeInTheDocument();
-    expect(screen.getByText('Stutters')).toBeInTheDocument();
-    expect(screen.getByText('Extras')).toBeInTheDocument();
-    expect(screen.getByText('Folder')).toBeInTheDocument();
+    expect(await screen.findByText("Broken (2019)/Broken.mkv")).toBeInTheDocument();
+    expect(screen.getByText("Stutters")).toBeInTheDocument();
+    expect(screen.getByText("Extras")).toBeInTheDocument();
+    expect(screen.getByText("Folder")).toBeInTheDocument();
   });
 
-  it('brings one back when asked, and reads the list again', async () => {
+  it("brings one back when asked, and reads the list again", async () => {
     const user = userEvent.setup();
 
     fetchLeftOutMock.mockResolvedValueOnce([LEFT]).mockResolvedValue([]);
@@ -53,30 +53,30 @@ describe('LeftOutList', () => {
     draw();
 
     await user.click(
-      await screen.findByRole('button', { name: 'Include Broken (2019)/Broken.mkv again' }),
+      await screen.findByRole("button", { name: "Include Broken (2019)/Broken.mkv again" }),
     );
 
-    expect(bringBackMock).toHaveBeenCalledWith('library-1', 'start-1');
+    expect(bringBackMock).toHaveBeenCalledWith("library-1", "start-1");
     await waitFor(() => {
       expect(screen.getByText(/Nothing is excluded/)).toBeInTheDocument();
     });
   });
 
-  it('says nothing is left out, and where to leave something out from', async () => {
+  it("says nothing is left out, and where to leave something out from", async () => {
     fetchLeftOutMock.mockResolvedValue([]);
     draw();
 
     expect(await screen.findByText(/Exclude a title, file or folder from Media/)).toBeVisible();
   });
 
-  it('says the list could not be read rather than that it is empty', async () => {
-    fetchLeftOutMock.mockRejectedValue(new Error('offline'));
+  it("says the list could not be read rather than that it is empty", async () => {
+    fetchLeftOutMock.mockRejectedValue(new Error("offline"));
     draw();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Couldn’t load');
+    expect(await screen.findByRole("alert")).toHaveTextContent("Couldn’t load");
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(LeftOutList.displayName).toBe('LeftOutList');
+  it("sets a display name so devtools can identify it", () => {
+    expect(LeftOutList.displayName).toBe("LeftOutList");
   });
 });

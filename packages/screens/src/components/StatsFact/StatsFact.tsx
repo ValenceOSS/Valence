@@ -1,5 +1,5 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { StatsFactProps } from './StatsFact.types';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { StatsFactProps } from "./StatsFact.types";
 
 /**
  * One named fact in a statistics card. A fact with nothing to report is drawn as a quiet dash rather
@@ -14,18 +14,18 @@ const StatsFact = ({ name, value, isCode = false }: StatsFactProps) => (
   <>
     <dt className="text-[0.6875rem] leading-5 text-muted">{name}</dt>
     <dd
-      {...(isCode && typeof value === 'string' ? { title: value } : {})}
+      {...(isCode && typeof value === "string" ? { title: value } : {})}
       className={cn(
-        'min-w-0 text-end text-[0.75rem] leading-5 tabular-nums',
-        value === null ? 'text-muted' : 'font-medium text-text',
-        isCode ? 'truncate font-mono text-[0.6875rem] font-normal text-muted' : 'break-words',
+        "min-w-0 text-end text-[0.75rem] leading-5 tabular-nums",
+        value === null ? "text-muted" : "font-medium text-text",
+        isCode ? "truncate font-mono text-[0.6875rem] font-normal text-muted" : "break-words",
       )}
     >
-      {value ?? '—'}
+      {value ?? "—"}
     </dd>
   </>
 );
 
-StatsFact.displayName = 'StatsFact';
+StatsFact.displayName = "StatsFact";
 
 export { StatsFact };

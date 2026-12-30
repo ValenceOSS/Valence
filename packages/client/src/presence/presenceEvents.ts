@@ -1,4 +1,4 @@
-import type { PresenceEvent } from '@ValenceClient/presence/PresenceEventSchema';
+import type { PresenceEvent } from "@ValenceClient/presence/PresenceEventSchema";
 
 type PresenceEventListener = (event: PresenceEvent) => void;
 

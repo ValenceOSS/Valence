@@ -1,4 +1,4 @@
-import type { FederationActivity } from '@ValenceContracts/schemas/LinkSharing';
+import type { FederationActivity } from "@ValenceContracts/schemas/LinkSharing";
 
 /**
  * One entry of this server's record of a linked server's people, as that server is sent it: a
@@ -9,6 +9,6 @@ import type { FederationActivity } from '@ValenceContracts/schemas/LinkSharing';
  * @returns The entry as the linked server reads it.
  */
 const asALinkedServerReadsIt = (entry: FederationActivity): FederationActivity =>
-  entry.action === 'subtitles' ? { ...entry, action: 'media' } : entry;
+  entry.action === "subtitles" ? { ...entry, action: "media" } : entry;
 
 export { asALinkedServerReadsIt };

@@ -1,4 +1,4 @@
-import type { CastMember } from '@ValenceContracts/schemas/Library';
+import type { CastMember } from "@ValenceContracts/schemas/Library";
 
 type CastRowProps = {
   cast: readonly CastMember[];

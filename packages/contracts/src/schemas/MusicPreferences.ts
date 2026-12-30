@@ -1,28 +1,28 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const MUSIC_HOME_SECTIONS = [
-  'quickPicks',
-  'madeForYou',
-  'topMixes',
-  'recents',
-  'yourPlaylists',
-  'editorsPlaylists',
-  'releases',
-  'trendingArtists',
-  'popularAlbums',
-  'stations',
-  'favouriteStations',
-  'recentStations',
-  'popularStations',
+  "quickPicks",
+  "madeForYou",
+  "topMixes",
+  "recents",
+  "yourPlaylists",
+  "editorsPlaylists",
+  "releases",
+  "trendingArtists",
+  "popularAlbums",
+  "stations",
+  "favouriteStations",
+  "recentStations",
+  "popularStations",
 ] as const;
 
 const MUSIC_HEROES = [
-  'recentlyPlayed',
-  'followedReleases',
-  'trending',
-  'featuredMix',
-  'newest',
-  'off',
+  "recentlyPlayed",
+  "followedReleases",
+  "trending",
+  "featuredMix",
+  "newest",
+  "off",
 ] as const;
 
 const MusicHomeSectionSchema = z.enum(MUSIC_HOME_SECTIONS);

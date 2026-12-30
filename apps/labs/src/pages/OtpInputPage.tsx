@@ -1,21 +1,21 @@
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
-import { OtpInput } from '@ValenceLabs/core/components/OtpInput/OtpInput';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { FormActions } from "@ValenceLabs/core/components/Form/components/FormActions/FormActions";
+import { OtpInput } from "@ValenceLabs/core/components/OtpInput/OtpInput";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const SignInCode = () => {
-  const [code, setCode] = useState('');
-  const [state, setState] = useState<'idle' | 'checking' | 'wrong' | 'right'>('idle');
+  const [code, setCode] = useState("");
+  const [state, setState] = useState<"idle" | "checking" | "wrong" | "right">("idle");
   return (
     <Field
       label="Sign-in code"
       description="We sent a 6-digit code to your phone. Try 123456."
       error={
-        state === 'wrong' ? "That code isn't right. Check the message and try again." : undefined
+        state === "wrong" ? "That code isn't right. Check the message and try again." : undefined
       }
     >
       <OtpInput
@@ -23,23 +23,23 @@ const SignInCode = () => {
         value={code}
         onValueChange={(v) => {
           setCode(v);
-          if (state !== 'checking') setState('idle');
+          if (state !== "checking") setState("idle");
         }}
         onComplete={(v) => {
-          setState('checking');
-          window.setTimeout(() => setState(v === '123456' ? 'right' : 'wrong'), 700);
+          setState("checking");
+          window.setTimeout(() => setState(v === "123456" ? "right" : "wrong"), 700);
         }}
       />
       <p className="muted otp-status">
-        {state === 'checking' ? 'Checking…' : state === 'right' ? 'Signed in.' : ' '}
+        {state === "checking" ? "Checking…" : state === "right" ? "Signed in." : " "}
       </p>
     </Field>
   );
 };
-SignInCode.displayName = 'SignInCode';
+SignInCode.displayName = "SignInCode";
 
 const OtpInputPage = () => {
-  const [pin, setPin] = useState('');
+  const [pin, setPin] = useState("");
   const [sent, setSent] = useState<string | null>(null);
   return (
     <>
@@ -63,7 +63,7 @@ const OtpInputPage = () => {
         <Demo title="4 to 8 digits, hidden">
           <Field
             label="Profile PIN"
-            description={`${pin.length} digit${pin.length === 1 ? '' : 's'}. 4 to 8.`}
+            description={`${pin.length} digit${pin.length === 1 ? "" : "s"}. 4 to 8.`}
           >
             <OtpInput mask grow={{ min: 4, max: 8 }} value={pin} onValueChange={setPin} />
           </Field>
@@ -75,7 +75,7 @@ const OtpInputPage = () => {
       >
         <Demo title="Sizes" wide>
           <div className="in-stack">
-            {(['sm', 'md', 'lg', 'xl'] as const).map((s) => (
+            {(["sm", "md", "lg", "xl"] as const).map((s) => (
               <OtpInput
                 key={s}
                 size={s}
@@ -107,9 +107,9 @@ const OtpInputPage = () => {
               name="code"
               label="Recovery code"
               messages={{
-                valueMissing: 'Enter the 6-digit code.',
-                patternMismatch: 'Enter all 6 digits.',
-                tooShort: 'Enter all 6 digits.',
+                valueMissing: "Enter the 6-digit code.",
+                patternMismatch: "Enter all 6 digits.",
+                tooShort: "Enter all 6 digits.",
               }}
             >
               <OtpInput name="code" required groupSize={3} />
@@ -124,6 +124,6 @@ const OtpInputPage = () => {
     </>
   );
 };
-OtpInputPage.displayName = 'OtpInputPage';
+OtpInputPage.displayName = "OtpInputPage";
 
 export { OtpInputPage };

@@ -1,7 +1,7 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { WayInSchema } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { WayInMessage } from '@ValenceContracts/schemas/WayInMessage';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { WayInSchema } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { WayInMessage } from "@ValenceContracts/schemas/WayInMessage";
 
 type WayIn = {
   profiles: ViewerProfile[];
@@ -19,7 +19,7 @@ type WayIn = {
  * @returns The faces, where the picture is read from or nothing, and the message or nothing.
  */
 const fetchWayIn = async (): Promise<WayIn> => {
-  const answer = await readFromServer('/api/profiles/everyone', WayInSchema);
+  const answer = await readFromServer("/api/profiles/everyone", WayInSchema);
 
   return {
     profiles: answer.profiles,

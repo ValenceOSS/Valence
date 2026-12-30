@@ -1,24 +1,24 @@
-import { Radio as BaseRadio } from '@base-ui/react/radio';
-import { Check } from '@keyline-icons/react';
-import { useId } from 'react';
-import { useRadioLook } from '@ValenceLabs/core/components/RadioGroup/useRadioLook';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { RadioProps } from '@ValenceLabs/core/components/RadioGroup/RadioGroup.types';
-import { radioCardStyles } from './radioCardStyles';
-import { radioCheckStyles } from './radioCheckStyles';
-import { radioDotStyles } from './radioDotStyles';
-import { radioItemStyles } from './radioItemStyles';
-import { radioPictureStyles } from './radioPictureStyles';
-import { radioStyles } from './radioStyles';
-import { radioSwatchStyles } from './radioSwatchStyles';
+import { Radio as BaseRadio } from "@base-ui/react/radio";
+import { Check } from "@keyline-icons/react";
+import { useId } from "react";
+import { useRadioLook } from "@ValenceLabs/core/components/RadioGroup/useRadioLook";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { RadioProps } from "@ValenceLabs/core/components/RadioGroup/RadioGroup.types";
+import { radioCardStyles } from "./radioCardStyles";
+import { radioCheckStyles } from "./radioCheckStyles";
+import { radioDotStyles } from "./radioDotStyles";
+import { radioItemStyles } from "./radioItemStyles";
+import { radioPictureStyles } from "./radioPictureStyles";
+import { radioStyles } from "./radioStyles";
+import { radioSwatchStyles } from "./radioSwatchStyles";
 
 /** One option of a RadioGroup, drawn in the group's look. */
 const Radio = ({ value, label, description, aside, picture, colour, disabled }: RadioProps) => {
   const look = useRadioLook();
   const descId = useId();
   const labelId = useId();
-  const described = description === undefined ? {} : { 'aria-describedby': descId };
-  if (look === 'swatches') {
+  const described = description === undefined ? {} : { "aria-describedby": descId };
+  if (look === "swatches") {
     return (
       <BaseRadio.Root
         value={value}
@@ -40,7 +40,7 @@ const Radio = ({ value, label, description, aside, picture, colour, disabled }: 
       </BaseRadio.Root>
     );
   }
-  if (look === 'pictures') {
+  if (look === "pictures") {
     return (
       <BaseRadio.Root
         value={value}
@@ -75,7 +75,7 @@ const Radio = ({ value, label, description, aside, picture, colour, disabled }: 
       </BaseRadio.Root>
     );
   }
-  if (look === 'cards') {
+  if (look === "cards") {
     return (
       <BaseRadio.Root
         value={value}
@@ -104,7 +104,7 @@ const Radio = ({ value, label, description, aside, picture, colour, disabled }: 
       </BaseRadio.Root>
     );
   }
-  if (look === 'rows' || look === 'tiles') {
+  if (look === "rows" || look === "tiles") {
     return (
       <BaseRadio.Root
         value={value}
@@ -116,17 +116,17 @@ const Radio = ({ value, label, description, aside, picture, colour, disabled }: 
         {picture === undefined ? null : (
           <span
             className={cn(
-              'v-radio-picture grid flex-none [&>svg]:size-[22px]',
-              look === 'tiles'
-                ? 'items-center justify-items-start self-stretch'
-                : 'place-items-center',
+              "v-radio-picture grid flex-none [&>svg]:size-[22px]",
+              look === "tiles"
+                ? "items-center justify-items-start self-stretch"
+                : "place-items-center",
             )}
             aria-hidden="true"
           >
             {picture}
           </span>
         )}
-        <span className={cn('grid min-w-0 gap-0.5 text-start', look === 'rows' && 'flex-1')}>
+        <span className={cn("grid min-w-0 gap-0.5 text-start", look === "rows" && "flex-1")}>
           <span className="font-medium">{label}</span>
           {description === undefined ? null : (
             <span
@@ -140,8 +140,8 @@ const Radio = ({ value, label, description, aside, picture, colour, disabled }: 
         {aside === undefined ? null : (
           <span
             className={cn(
-              'text-[length:calc(var(--fs)*0.92)] text-muted tabular-nums',
-              look === 'tiles' && 'mt-auto',
+              "text-[length:calc(var(--fs)*0.92)] text-muted tabular-nums",
+              look === "tiles" && "mt-auto",
             )}
           >
             {aside}
@@ -183,6 +183,6 @@ const Radio = ({ value, label, description, aside, picture, colour, disabled }: 
     </label>
   );
 };
-Radio.displayName = 'Radio';
+Radio.displayName = "Radio";
 
 export { Radio };

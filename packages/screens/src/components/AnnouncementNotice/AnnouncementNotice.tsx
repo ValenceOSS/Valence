@@ -1,19 +1,19 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { MarkedText } from '@ValenceScreens/components/MarkedText/MarkedText';
-import type { AlertTone } from '@ValenceLabs/core/components/Alert/Alert.types';
-import type { AnnouncementSeverity } from '@ValenceContracts/schemas/Announcement';
-import type { AnnouncementNoticeProps } from './AnnouncementNotice.types';
-import { t } from '@ValenceI18n/t';
+import { useLayoutEffect, useRef, useState } from "react";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { MarkedText } from "@ValenceScreens/components/MarkedText/MarkedText";
+import type { AlertTone } from "@ValenceLabs/core/components/Alert/Alert.types";
+import type { AnnouncementSeverity } from "@ValenceContracts/schemas/Announcement";
+import type { AnnouncementNoticeProps } from "./AnnouncementNotice.types";
+import { t } from "@ValenceI18n/t";
 
 const CLAMP_REMS = 5.5;
 
 const TONES: Readonly<Record<AnnouncementSeverity, AlertTone>> = {
-  info: 'quiet',
-  warning: 'warning',
-  critical: 'error',
+  info: "quiet",
+  warning: "warning",
+  critical: "error",
 };
 
 /**
@@ -54,7 +54,7 @@ const AnnouncementNotice = ({
 
     measure();
 
-    if (!('ResizeObserver' in window)) {
+    if (!("ResizeObserver" in window)) {
       return undefined;
     }
 
@@ -70,23 +70,23 @@ const AnnouncementNotice = ({
   return (
     <div className="w-full">
       <Alert
-        title={t('screens.announcementBanner.announcement')}
+        title={t("screens.announcementBanner.announcement")}
         tone={TONES[severity]}
         {...(onDismiss === undefined
           ? {}
-          : { action: { label: t('common.dismiss'), onPress: onDismiss } })}
+          : { action: { label: t("common.dismiss"), onPress: onDismiss } })}
       >
         <span
-          className={cn('flex flex-col items-start break-words', isPlaceholder && 'text-muted')}
+          className={cn("flex flex-col items-start break-words", isPlaceholder && "text-muted")}
         >
           <span
             ref={body}
             className={cn(
-              '-my-1 block w-full overflow-hidden py-1',
-              isOpen ? '' : 'max-h-[5.5rem]',
+              "-my-1 block w-full overflow-hidden py-1",
+              isOpen ? "" : "max-h-[5.5rem]",
               isLong && !isOpen
-                ? '[mask-image:linear-gradient(to_bottom,black_55%,transparent)]'
-                : '',
+                ? "[mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+                : "",
             )}
           >
             <MarkedText text={text} />
@@ -100,7 +100,7 @@ const AnnouncementNotice = ({
                 setIsOpen((open) => !open);
               }}
             >
-              {isOpen ? t('screens.announcementNotice.showLess') : t('common.showMore')}
+              {isOpen ? t("screens.announcementNotice.showLess") : t("common.showMore")}
             </Button>
           ) : null}
         </span>
@@ -109,6 +109,6 @@ const AnnouncementNotice = ({
   );
 };
 
-AnnouncementNotice.displayName = 'AnnouncementNotice';
+AnnouncementNotice.displayName = "AnnouncementNotice";
 
 export { AnnouncementNotice };

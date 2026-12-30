@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import type { SubtitleCue } from '@ValenceClient/playback/fetchSubtitleCues';
+import { useEffect, useState } from "react";
+import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
 
 const MOST_AHEAD_SECONDS = 1;
 

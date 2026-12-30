@@ -1,4 +1,4 @@
-import type { Avatar, ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
+import type { Avatar, ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
 
 type FaceCircleProps = {
   name: string;
@@ -6,7 +6,7 @@ type FaceCircleProps = {
   avatar: Avatar;
   source: string;
   pending?: File | null;
-  shape?: 'circle' | 'tile';
+  shape?: "circle" | "tile";
   isLifted?: boolean;
   className?: string;
 };

@@ -1,27 +1,27 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ContextMenuRoot } from '@ValenceLabs/core/components/ContextMenuRoot/ContextMenuRoot';
-import { ContextMenuTrigger } from '@ValenceLabs/core/components/ContextMenuTrigger/ContextMenuTrigger';
-import { DropdownPopup } from '@ValenceLabs/core/components/DropdownPopup/DropdownPopup';
-import { GroupedMenuItems } from '@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { MusicTileProps } from './MusicTile.types';
-import { t } from '@ValenceI18n/t';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { Plus as PlusIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ContextMenuRoot } from "@ValenceLabs/core/components/ContextMenuRoot/ContextMenuRoot";
+import { ContextMenuTrigger } from "@ValenceLabs/core/components/ContextMenuTrigger/ContextMenuTrigger";
+import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/DropdownPopup";
+import { GroupedMenuItems } from "@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { MusicTileProps } from "./MusicTile.types";
+import { t } from "@ValenceI18n/t";
 
 const LIFTS = [
-  'transition-[translate,scale] duration-150 ease-(--ease-out)',
-  'pointer-fine:group-hover/tile:-translate-y-1 group-active/tile:scale-[0.98]',
-  'motion-reduce:transition-none motion-reduce:pointer-fine:group-hover/tile:translate-y-0',
-].join(' ');
+  "transition-[translate,scale] duration-150 ease-(--ease-out)",
+  "pointer-fine:group-hover/tile:-translate-y-1 group-active/tile:scale-[0.98]",
+  "motion-reduce:transition-none motion-reduce:pointer-fine:group-hover/tile:translate-y-0",
+].join(" ");
 
 const PLAY = [
-  'pointer-events-auto absolute end-2 bottom-2 shadow-[var(--shadow-raise)]',
-  'translate-y-1 opacity-0 transition-[opacity,translate] duration-150 ease-(--ease-out)',
-  'pointer-fine:group-hover/tile:translate-y-0 pointer-fine:group-hover/tile:opacity-100',
-  'focus-visible:translate-y-0 focus-visible:opacity-100 motion-reduce:transition-none',
-].join(' ');
+  "pointer-events-auto absolute end-2 bottom-2 shadow-[var(--shadow-raise)]",
+  "translate-y-1 opacity-0 transition-[opacity,translate] duration-150 ease-(--ease-out)",
+  "pointer-fine:group-hover/tile:translate-y-0 pointer-fine:group-hover/tile:opacity-100",
+  "focus-visible:translate-y-0 focus-visible:opacity-100 motion-reduce:transition-none",
+].join(" ");
 
 /**
  * One album, artist or playlist in a rail or a grid: its picture, what it is called, and a line
@@ -65,7 +65,7 @@ const MusicTile = ({
   onPointingAt,
   onPointingAway,
   menu,
-  shape = 'square',
+  shape = "square",
   badge,
 }: MusicTileProps) => {
   const tile = (
@@ -92,7 +92,7 @@ const MusicTile = ({
         onClick={onOpen}
       >
         <span
-          className={`relative block shadow-[var(--shadow-raise)] ${shape === 'round' ? 'rounded-full' : 'rounded-tile'} ${LIFTS}`}
+          className={`relative block shadow-[var(--shadow-raise)] ${shape === "round" ? "rounded-full" : "rounded-tile"} ${LIFTS}`}
         >
           {artwork}
 
@@ -103,7 +103,7 @@ const MusicTile = ({
           )}
         </span>
 
-        <span className={isCaptionShown ? 'flex min-w-0 flex-col gap-0.5' : 'sr-only'}>
+        <span className={isCaptionShown ? "flex min-w-0 flex-col gap-0.5" : "sr-only"}>
           {isTitleShown ? (
             <span className="truncate text-[0.9375rem] font-semibold tracking-[-0.01em] text-text">
               {title}
@@ -112,8 +112,8 @@ const MusicTile = ({
           <span
             className={
               isTitleShown
-                ? 'truncate text-[0.8125rem] text-muted'
-                : 'line-clamp-2 text-[0.875rem] leading-snug text-muted'
+                ? "truncate text-[0.8125rem] text-muted"
+                : "line-clamp-2 text-[0.875rem] leading-snug text-muted"
             }
           >
             {detail}
@@ -127,7 +127,7 @@ const MusicTile = ({
             shape="pill"
             size="lg"
             icon={PlusIcon}
-            label={t('common.requestTitle', { title })}
+            label={t("common.requestTitle", { title })}
             tooltip={false}
             className={PLAY}
             onClick={onRequest}
@@ -141,9 +141,9 @@ const MusicTile = ({
             shape="pill"
             size="lg"
             icon={isPlaying ? PauseFilledIcon : PlayFilledIcon}
-            label={isPlaying ? t('common.pauseTitle', { title }) : t('common.playTitle', { title })}
+            label={isPlaying ? t("common.pauseTitle", { title }) : t("common.playTitle", { title })}
             tooltip={false}
-            className={cn(PLAY, isPlaying ? 'translate-y-0 opacity-100' : '')}
+            className={cn(PLAY, isPlaying ? "translate-y-0 opacity-100" : "")}
             onClick={onPlay}
           />
         </span>
@@ -163,6 +163,6 @@ const MusicTile = ({
   );
 };
 
-MusicTile.displayName = 'MusicTile';
+MusicTile.displayName = "MusicTile";
 
 export { MusicTile };

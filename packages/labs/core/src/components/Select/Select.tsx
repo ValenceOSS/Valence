@@ -1,27 +1,27 @@
-import { Select as BaseSelect } from '@base-ui/react/select';
-import { useRowSize } from '@ValenceLabs/core/components/ListRow/useRowSize';
-import { ChevronsUpDown } from '@keyline-icons/react/fill';
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { closeMorph } from '@ValenceLabs/core/animations/closeMorph';
-import { openMorph } from '@ValenceLabs/core/animations/openMorph';
-import { overlaps } from '@ValenceLabs/core/animations/overlaps';
-import { steadyAnchor } from '@ValenceLabs/core/components/Dropdown/steadyAnchor';
-import { useHighlightPill } from '@ValenceLabs/core/components/Dropdown/useHighlightPill';
-import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/useInputGroup';
-import { optionsOf, type Option } from './optionsOf';
-import type { MultiSelectProps, SelectProps } from './Select.types';
-import '@ValenceLabs/core/components/Input/input.css';
-import '@ValenceLabs/core/components/Dropdown/dropdown.css';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { dropdownHighlightStyles } from '@ValenceLabs/core/components/Dropdown/dropdownHighlightStyles';
-import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
-import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
-import { inputStyles } from '@ValenceLabs/core/components/Input/inputStyles';
-import { inputIconStyles } from '@ValenceLabs/core/components/Input/inputIconStyles';
-import { selectChevStyles } from './selectChevStyles';
-import { selectPopupStyles } from './selectPopupStyles';
-import { selectTriggerStyles } from './selectTriggerStyles';
-import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
+import { Select as BaseSelect } from "@base-ui/react/select";
+import { useRowSize } from "@ValenceLabs/core/components/ListRow/useRowSize";
+import { ChevronsUpDown } from "@keyline-icons/react/fill";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { closeMorph } from "@ValenceLabs/core/animations/closeMorph";
+import { openMorph } from "@ValenceLabs/core/animations/openMorph";
+import { overlaps } from "@ValenceLabs/core/animations/overlaps";
+import { steadyAnchor } from "@ValenceLabs/core/components/Dropdown/steadyAnchor";
+import { useHighlightPill } from "@ValenceLabs/core/components/Dropdown/useHighlightPill";
+import { useInputGroup } from "@ValenceLabs/core/components/InputGroup/useInputGroup";
+import { optionsOf, type Option } from "./optionsOf";
+import type { MultiSelectProps, SelectProps } from "./Select.types";
+import "@ValenceLabs/core/components/Input/input.css";
+import "@ValenceLabs/core/components/Dropdown/dropdown.css";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { dropdownHighlightStyles } from "@ValenceLabs/core/components/Dropdown/dropdownHighlightStyles";
+import { dropdownPopupStyles } from "@ValenceLabs/core/components/Dropdown/dropdownPopupStyles";
+import { dropdownPositionerStyles } from "@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles";
+import { inputStyles } from "@ValenceLabs/core/components/Input/inputStyles";
+import { inputIconStyles } from "@ValenceLabs/core/components/Input/inputIconStyles";
+import { selectChevStyles } from "./selectChevStyles";
+import { selectPopupStyles } from "./selectPopupStyles";
+import { selectTriggerStyles } from "./selectTriggerStyles";
+import { usePortalContainer } from "@ValenceLabs/core/functions/usePortalContainer";
 
 const face = (option: Option | undefined, showDetail: boolean) =>
   option === undefined ? null : (
@@ -72,8 +72,8 @@ const Select = (props: SelectProps | MultiSelectProps) => {
     onOpenChange,
   } = props;
   const group = useInputGroup();
-  const size = useRowSize(sizeProp ?? group?.size ?? 'md');
-  const shape = shapeProp ?? group?.shape ?? 'rounded';
+  const size = useRowSize(sizeProp ?? group?.size ?? "md");
+  const shape = shapeProp ?? group?.shape ?? "rounded";
   const options = useMemo(() => optionsOf(children), [children]);
   const byValue = useMemo(() => new Map(options.map((o) => [o.value, o])), [options]);
   const items = useMemo(
@@ -94,14 +94,14 @@ const Select = (props: SelectProps | MultiSelectProps) => {
     if (open) {
       if (opened.current) return undefined;
       opened.current = true;
-      if (byPointer.current) el.setAttribute('data-pointer-open', '');
+      if (byPointer.current) el.setAttribute("data-pointer-open", "");
       byPointer.current = false;
-      el.style.setProperty('opacity', '0');
+      el.style.setProperty("opacity", "0");
       requestAnimationFrame(() => {
-        el.style.removeProperty('opacity');
+        el.style.removeProperty("opacity");
         if (!opened.current) return;
         if (!overlaps(el.getBoundingClientRect(), trigger.getBoundingClientRect()))
-          trigger.setAttribute('data-anchor', '');
+          trigger.setAttribute("data-anchor", "");
         openMorph(el, trigger);
       });
       return undefined;
@@ -109,14 +109,14 @@ const Select = (props: SelectProps | MultiSelectProps) => {
     if (!opened.current) return undefined;
     opened.current = false;
     closeMorph(el, trigger).finished.then(
-      () => trigger.removeAttribute('data-anchor'),
+      () => trigger.removeAttribute("data-anchor"),
       () => undefined,
     );
     return undefined;
   }, [open, el, trigger]);
   const handleOpen = (
     next: boolean,
-    details: Parameters<NonNullable<SelectProps['onOpenChange']>>[1],
+    details: Parameters<NonNullable<SelectProps["onOpenChange"]>>[1],
   ) => {
     if (next && props.readOnly) return;
     setInner(next);
@@ -124,10 +124,10 @@ const Select = (props: SelectProps | MultiSelectProps) => {
   };
   const look = {
     className: cn(inputStyles(), selectTriggerStyles(), className),
-    'data-size': size,
-    'data-shape': shape,
-    'data-shadow': shadow || undefined,
-    'aria-label': props['aria-label'],
+    "data-size": size,
+    "data-shape": shape,
+    "data-shadow": shadow || undefined,
+    "aria-label": props["aria-label"],
     ref: setTrigger,
     onPointerDown: () => {
       byPointer.current = true;
@@ -144,7 +144,7 @@ const Select = (props: SelectProps | MultiSelectProps) => {
         if (Array.isArray(v))
           return (
             <span className="truncate">
-              {v.map((x) => byValue.get(x)?.children ?? x).join(', ')}
+              {v.map((x) => byValue.get(x)?.children ?? x).join(", ")}
             </span>
           );
         return face(byValue.get(v), showDetail);
@@ -201,6 +201,6 @@ const Select = (props: SelectProps | MultiSelectProps) => {
     </BaseSelect.Root>
   );
 };
-Select.displayName = 'Select';
+Select.displayName = "Select";
 
 export { Select };

@@ -1,7 +1,7 @@
-import { createSourceReader } from './createSourceReader';
-import type { ImportServices } from './ImportServices';
-import type { StoredImportSource } from './ImportRecords';
-import type { SourceReader } from './SourceReader';
+import { createSourceReader } from "./createSourceReader";
+import type { ImportServices } from "./ImportServices";
+import type { StoredImportSource } from "./ImportRecords";
+import type { SourceReader } from "./SourceReader";
 
 /**
  * The reader for a source an administrator connected, with the tokens resolved for its people.
@@ -12,7 +12,7 @@ import type { SourceReader } from './SourceReader';
  * @returns The reader.
  */
 const readerOfSource = (
-  services: Pick<ImportServices, 'fetch' | 'readerFor'>,
+  services: Pick<ImportServices, "fetch" | "readerFor">,
   source: StoredImportSource,
   regions: readonly string[],
 ): SourceReader =>
@@ -22,7 +22,7 @@ const readerOfSource = (
       kind: source.kind,
       url: source.url,
       token: source.token,
-      clientId: source.details.clientId === '' ? source.id : source.details.clientId,
+      clientId: source.details.clientId === "" ? source.id : source.details.clientId,
       userTokens: source.details.userTokens,
     },
     services.fetch,

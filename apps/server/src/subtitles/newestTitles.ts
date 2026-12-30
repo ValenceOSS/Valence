@@ -1,7 +1,7 @@
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { and, desc, eq, inArray, isNull } from 'drizzle-orm';
-import { library, mediaItem } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { and, desc, eq, inArray, isNull } from "drizzle-orm";
+import { library, mediaItem } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 /**
  * The newest films and episodes, newest first, leaving out extras, music and books: the titles
@@ -19,7 +19,7 @@ const newestTitles = async (db: AnyValenceDatabase, limit: number): Promise<stri
       .innerJoin(library, eq(library.id, mediaItem.libraryId))
       .where(
         and(
-          inArray(library.kind, ['movies', 'shows']),
+          inArray(library.kind, ["movies", "shows"]),
           eq(library.isStreamed, false),
           isNull(mediaItem.extraKind),
           isStillThere(),

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const Scalar = z.union([z.string(), z.number(), z.boolean()]).transform(String);
 
@@ -38,7 +38,7 @@ const Inputs = z
   .record(z.string(), Scalar.nullable())
   .nullish()
   .transform((inputs) =>
-    Object.fromEntries(Object.entries(inputs ?? {}).map(([key, value]) => [key, value ?? ''])),
+    Object.fromEntries(Object.entries(inputs ?? {}).map(([key, value]) => [key, value ?? ""])),
   );
 
 const Headers = z
@@ -48,7 +48,7 @@ const Headers = z
     Object.fromEntries(
       Object.entries(headers ?? {}).map(([key, value]) => [
         key,
-        Array.isArray(value) ? (value[0] ?? '') : value,
+        Array.isArray(value) ? (value[0] ?? "") : value,
       ]),
     ),
   );
@@ -62,7 +62,7 @@ const ErrorSchema = z.object({
 const SettingSchema = z.object({
   name: z.string(),
   type: z.string(),
-  label: z.string().default(''),
+  label: z.string().default(""),
   default: Scalar.nullish(),
   defaults: z.array(Scalar).optional(),
   options: z.record(z.string(), Scalar).optional(),
@@ -79,30 +79,30 @@ const SearchPathSchema = z.object({
   path: z.string(),
   method: z.string().optional(),
   inputs: Inputs,
-  queryseparator: z.string().default('&'),
+  queryseparator: z.string().default("&"),
   categories: z.array(Scalar).optional(),
   inheritinputs: z.boolean().default(true),
   followredirect: z.boolean().default(false),
   response: z
-    .object({ type: z.string().default('html'), noResultsMessage: z.string().optional() })
+    .object({ type: z.string().default("html"), noResultsMessage: z.string().optional() })
     .optional(),
 });
 
 const RequestSchema = z.object({
-  path: z.string().default(''),
+  path: z.string().default(""),
   method: z.string().optional(),
   inputs: Inputs,
-  queryseparator: z.string().default('&'),
+  queryseparator: z.string().default("&"),
   pathselector: SelectorFieldSchema.optional(),
 });
 
 const CardigannDefinitionSchema = z.object({
   id: z.string(),
   name: z.string(),
-  description: z.string().default(''),
-  type: z.string().default('private'),
-  language: z.string().default('en-US'),
-  encoding: z.string().default('UTF-8'),
+  description: z.string().default(""),
+  type: z.string().default("private"),
+  language: z.string().default("en-US"),
+  encoding: z.string().default("UTF-8"),
   requestDelay: z.number().optional(),
   links: z.array(z.string()).min(1),
   legacylinks: z
@@ -118,15 +118,15 @@ const CardigannDefinitionSchema = z.object({
   caps: z.object({
     categories: z.record(z.string(), z.string()).optional(),
     categorymappings: z.array(CategoryMappingSchema).optional(),
-    modes: z.record(z.string(), z.array(z.string()).nullable()).default({ search: ['q'] }),
+    modes: z.record(z.string(), z.array(z.string()).nullable()).default({ search: ["q"] }),
     allowrawsearch: z.boolean().default(false),
   }),
   login: z
     .object({
-      path: z.string().default(''),
+      path: z.string().default(""),
       submitpath: z.string().optional(),
       cookies: z.array(z.string()).optional(),
-      method: z.string().default('post'),
+      method: z.string().default("post"),
       form: z.string().optional(),
       selectors: z.boolean().default(false),
       inputs: Inputs,

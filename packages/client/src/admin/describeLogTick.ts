@@ -1,4 +1,4 @@
-import { describeLogDay, describeLogTime } from './describeLogTime';
+import { describeLogDay, describeLogTime } from "./describeLogTime";
 
 const TWO_DAYS_MS = 2 * 86_400_000;
 

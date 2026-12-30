@@ -1,9 +1,9 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const PasskeyAttestationSchema = z.object({
   id: z.string().min(1),
   rawId: z.string().min(1),
-  type: z.literal('public-key'),
+  type: z.literal("public-key"),
   response: z.object({
     clientDataJSON: z.string().min(1),
     attestationObject: z.string().min(1),

@@ -1,9 +1,9 @@
-import { appleEditorialNotesIn } from './appleEditorialNotesIn';
-import { findAppleAlbum } from './findAppleAlbum';
-import { findAppleAlbumByBarcode } from './findAppleAlbumByBarcode';
-import type { AppleAlbumDetail } from './AppleAlbumDetailSchema';
-import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicWeb } from './createMusicWeb';
+import { appleEditorialNotesIn } from "./appleEditorialNotesIn";
+import { findAppleAlbum } from "./findAppleAlbum";
+import { findAppleAlbumByBarcode } from "./findAppleAlbumByBarcode";
+import type { AppleAlbumDetail } from "./AppleAlbumDetailSchema";
+import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicWeb } from "./createMusicWeb";
 
 /**
  * What Apple Music's editors wrote about an album, which no other catalogue says. The album is found in the iTunes catalogue, which needs no
@@ -32,7 +32,7 @@ const describeAppleAlbum = async (
     return null;
   }
 
-  const page = found.link === null ? null : await web.text(found.link.split('?')[0] ?? found.link);
+  const page = found.link === null ? null : await web.text(found.link.split("?")[0] ?? found.link);
 
   return { notes: page === null ? null : appleEditorialNotesIn(page) };
 };

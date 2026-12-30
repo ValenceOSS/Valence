@@ -1,4 +1,4 @@
-import { splitElapsed } from './splitElapsed';
+import { splitElapsed } from "./splitElapsed";
 
 /**
  * How long something took, in the largest units that still say it plainly — "850 ms", "1.4 s",
@@ -10,6 +10,6 @@ import { splitElapsed } from './splitElapsed';
 const describeElapsed = (ms: number): string =>
   splitElapsed(ms)
     .map((part) => `${part.value.toString()} ${part.unit}`)
-    .join(' ');
+    .join(" ");
 
 export { describeElapsed };

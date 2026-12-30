@@ -1,7 +1,7 @@
-import { NOTHING_ASKED } from '@ValenceClient/playback/NOTHING_ASKED';
-import { soundtrackAsked } from '@ValenceClient/playback/soundtrackAsked';
-import type { SoundtrackAsked } from '@ValenceClient/playback/soundtrackAsked';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
+import { NOTHING_ASKED } from "@ValenceClient/playback/NOTHING_ASKED";
+import { soundtrackAsked } from "@ValenceClient/playback/soundtrackAsked";
+import type { SoundtrackAsked } from "@ValenceClient/playback/soundtrackAsked";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 
 /**
  * What the television asks to hear, once it knows enough to say: nothing where it remembers no

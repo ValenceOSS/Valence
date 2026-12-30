@@ -1,4 +1,4 @@
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Whether a film, episode or album has come out, by the same rule the worker uses to promote it:
@@ -8,7 +8,7 @@ import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
  * @param today - Today, as a calendar day.
  * @returns Whether it is out.
  */
-const isOut = (item: MediaRequest['items'][number], today: string): boolean =>
+const isOut = (item: MediaRequest["items"][number], today: string): boolean =>
   item.airDate === null ? item.season === null : item.airDate <= today;
 
 /**
@@ -21,20 +21,20 @@ const isOut = (item: MediaRequest['items'][number], today: string): boolean =>
  * @returns Whether it is yet to come out.
  */
 const isYetToComeOut = (
-  request: Pick<MediaRequest, 'kind' | 'state' | 'items' | 'releaseDate'>,
+  request: Pick<MediaRequest, "kind" | "state" | "items" | "releaseDate">,
   today: string,
 ): boolean => {
-  if (request.state !== 'waiting' || request.kind === 'book') {
+  if (request.state !== "waiting" || request.kind === "book") {
     return false;
   }
 
-  if (request.kind === 'film') {
+  if (request.kind === "film") {
     return request.releaseDate !== null && request.releaseDate > today;
   }
 
   return (
     request.items.length > 0 &&
-    !request.items.some((item) => item.state === 'waiting' && isOut(item, today))
+    !request.items.some((item) => item.state === "waiting" && isOut(item, today))
   );
 };
 

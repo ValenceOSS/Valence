@@ -1,11 +1,11 @@
-import { estimateDownloadBytes } from '@ValenceCore/functions/estimateDownloadBytes';
-import { listAvailableQualitySteps } from '@ValenceCore/functions/listAvailableQualitySteps';
-import { negotiatePlayback } from '@ValenceCore/functions/negotiatePlayback';
-import { resolveQualityStep } from '@ValenceCore/functions/resolveQualityStep';
-import { savesEnough } from '@ValenceCore/functions/savesEnough';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
+import { estimateDownloadBytes } from "@ValenceCore/functions/estimateDownloadBytes";
+import { listAvailableQualitySteps } from "@ValenceCore/functions/listAvailableQualitySteps";
+import { negotiatePlayback } from "@ValenceCore/functions/negotiatePlayback";
+import { resolveQualityStep } from "@ValenceCore/functions/resolveQualityStep";
+import { savesEnough } from "@ValenceCore/functions/savesEnough";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
 
 const BYTES_PER_KILOBIT_SECOND = 125;
 

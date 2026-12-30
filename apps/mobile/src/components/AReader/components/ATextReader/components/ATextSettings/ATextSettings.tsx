@@ -1,7 +1,7 @@
-import { Picker, Section, Text, Toggle } from '@expo/ui/swift-ui';
-import { pickerStyle, tag } from '@expo/ui/swift-ui/modifiers';
-import type { ATextSettingsProps } from './ATextSettings.types';
-import { t } from '@ValenceI18n/t';
+import { Picker, Section, Text, Toggle } from "@expo/ui/swift-ui";
+import { pickerStyle, tag } from "@expo/ui/swift-ui/modifiers";
+import type { ATextSettingsProps } from "./ATextSettings.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The text reader's settings, as sections of the reader's sheet: whether the book turns as pages or
@@ -32,33 +32,33 @@ const ATextSettings = ({
   onMargin,
 }: ATextSettingsProps) => (
   <>
-    <Section title={t('phone.aReader.aReaderSheet.turningPages')}>
+    <Section title={t("phone.aReader.aReaderSheet.turningPages")}>
       <Picker
-        selection={isScrolling ? 'scroll' : 'pages'}
+        selection={isScrolling ? "scroll" : "pages"}
         onSelectionChange={(chosen) => {
-          onScrolling(chosen === 'scroll');
+          onScrolling(chosen === "scroll");
         }}
-        modifiers={[pickerStyle('segmented')]}
+        modifiers={[pickerStyle("segmented")]}
       >
-        <Text modifiers={[tag('pages')]}>{t('common.pages')}</Text>
-        <Text modifiers={[tag('scroll')]}>{t('common.scroll')}</Text>
+        <Text modifiers={[tag("pages")]}>{t("common.pages")}</Text>
+        <Text modifiers={[tag("scroll")]}>{t("common.scroll")}</Text>
       </Picker>
       {isScrolling ? null : (
         <Toggle
-          label={t('screens.pageReader.animateTurningPages')}
+          label={t("screens.pageReader.animateTurningPages")}
           isOn={isAnimated}
           onIsOnChange={onAnimated}
         />
       )}
     </Section>
 
-    <Section title={t('phone.aReader.aTextReader.lineSpacing')}>
+    <Section title={t("phone.aReader.aTextReader.lineSpacing")}>
       <Picker
         selection={spacing}
         onSelectionChange={(chosen) => {
           onSpacing(String(chosen));
         }}
-        modifiers={[pickerStyle('segmented')]}
+        modifiers={[pickerStyle("segmented")]}
       >
         {spacings.map((one) => (
           <Text key={one.id} modifiers={[tag(one.id)]}>
@@ -68,13 +68,13 @@ const ATextSettings = ({
       </Picker>
     </Section>
 
-    <Section title={t('common.margins')}>
+    <Section title={t("common.margins")}>
       <Picker
         selection={margin}
         onSelectionChange={(chosen) => {
           onMargin(String(chosen));
         }}
-        modifiers={[pickerStyle('segmented')]}
+        modifiers={[pickerStyle("segmented")]}
       >
         {margins.map((one) => (
           <Text key={one.id} modifiers={[tag(one.id)]}>
@@ -86,6 +86,6 @@ const ATextSettings = ({
   </>
 );
 
-ATextSettings.displayName = 'ATextSettings';
+ATextSettings.displayName = "ATextSettings";
 
 export { ATextSettings };

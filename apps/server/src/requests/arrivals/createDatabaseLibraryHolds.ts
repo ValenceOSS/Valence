@@ -1,10 +1,10 @@
-import { albumHasSomethingStillThere } from '@ValenceServer/visibility/albumHasSomethingStillThere';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { hasSomethingStillThere } from '@ValenceServer/visibility/hasSomethingStillThere';
-import { and, inArray } from 'drizzle-orm';
-import { mediaItem, musicAlbum, series } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { HeldKind } from '@ValenceServer/requests/arrivals/HeldKind';
+import { albumHasSomethingStillThere } from "@ValenceServer/visibility/albumHasSomethingStillThere";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { hasSomethingStillThere } from "@ValenceServer/visibility/hasSomethingStillThere";
+import { and, inArray } from "drizzle-orm";
+import { mediaItem, musicAlbum, series } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { HeldKind } from "@ValenceServer/requests/arrivals/HeldKind";
 
 /**
  * Which of some films, series or albums the libraries still hold, by the ids requests arrived as.
@@ -22,12 +22,12 @@ const createDatabaseLibraryHolds =
 
     const wanted = [...new Set(mediaIds)];
     const rows =
-      kind === 'film'
+      kind === "film"
         ? await db
             .select({ id: mediaItem.id })
             .from(mediaItem)
             .where(and(inArray(mediaItem.id, wanted), isStillThere()))
-        : kind === 'series'
+        : kind === "series"
           ? await db
               .select({ id: series.id })
               .from(series)

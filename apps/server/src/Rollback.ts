@@ -1,10 +1,10 @@
-import { DIALECT } from '#dialect/DIALECT';
-import { databaseConnectionOf } from '@ValenceDatabase/databaseConnectionOf';
-import { checkDialect } from '@ValenceDatabase/checkDialect';
-import { parseArgs } from 'node:util';
-import { listSnapshots } from '@ValenceServer/db/listSnapshots';
-import { restoreSnapshot } from '#dialect/restoreSnapshot';
-import { readEnv } from '@ValenceServer/env/Env';
+import { DIALECT } from "#dialect/DIALECT";
+import { databaseConnectionOf } from "@ValenceDatabase/databaseConnectionOf";
+import { checkDialect } from "@ValenceDatabase/checkDialect";
+import { parseArgs } from "node:util";
+import { listSnapshots } from "@ValenceServer/db/listSnapshots";
+import { restoreSnapshot } from "#dialect/restoreSnapshot";
+import { readEnv } from "@ValenceServer/env/Env";
 
 /**
  * Lists the snapshots taken before each upgrade, or puts one back.
@@ -22,7 +22,7 @@ const run = async (): Promise<void> => {
   checkDialect(env.DATABASE_URL, DIALECT);
 
   const { values, positionals } = parseArgs({
-    options: { list: { type: 'boolean' }, restore: { type: 'boolean' } },
+    options: { list: { type: "boolean" }, restore: { type: "boolean" } },
     allowPositionals: true,
   });
   const names = await listSnapshots({ folder: env.BACKUP_DIR });
@@ -35,7 +35,7 @@ const run = async (): Promise<void> => {
 
   if (values.restore !== true) {
     process.stdout.write(
-      `Snapshots in ${env.BACKUP_DIR}, newest first:\n${names.map((name) => `  ${name}`).join('\n')}\n\nRestore the newest with \`Rollback.js --restore\`, or one of these with \`Rollback.js --restore <name>\`. Valence must be stopped first, and everything written since that snapshot is lost.\n`,
+      `Snapshots in ${env.BACKUP_DIR}, newest first:\n${names.map((name) => `  ${name}`).join("\n")}\n\nRestore the newest with \`Rollback.js --restore\`, or one of these with \`Rollback.js --restore <name>\`. Valence must be stopped first, and everything written since that snapshot is lost.\n`,
     );
 
     return;
@@ -55,7 +55,7 @@ const run = async (): Promise<void> => {
     name: chosen,
   });
   process.stdout.write(
-    'Restored. Start the release that was running when it was taken; starting a newer one applies its migrations again.\n',
+    "Restored. Start the release that was running when it was taken; starting a newer one applies its migrations again.\n",
   );
 };
 
@@ -63,7 +63,7 @@ try {
   await run();
 } catch (problem) {
   process.stderr.write(
-    `The rollback did not complete: ${problem instanceof Error ? problem.message : 'no reason given'}\n`,
+    `The rollback did not complete: ${problem instanceof Error ? problem.message : "no reason given"}\n`,
   );
   process.exitCode = 1;
 }

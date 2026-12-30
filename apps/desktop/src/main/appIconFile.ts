@@ -7,8 +7,8 @@
  * @returns The icon's file, inside the app.
  */
 const appIconFile = (chosen: string | null, isSystemDark: boolean): string =>
-  chosen === 'dark' || (chosen !== 'light' && isSystemDark)
-    ? 'build/icon-win-dark.png'
-    : 'build/icon-win.png';
+  chosen === "dark" || (chosen !== "light" && isSystemDark)
+    ? "build/icon-win-dark.png"
+    : "build/icon-win.png";
 
 export { appIconFile };

@@ -1,9 +1,9 @@
-import { useLayoutEffect, useRef, type RefObject } from 'react';
-import { reduced } from '@ValenceLabs/core/animations/reduced';
+import { useLayoutEffect, useRef, type RefObject } from "react";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
 
 type Box = { x: number; y: number; w: number; h: number };
 
-const EASE = 'cubic-bezier(.34,1.36,.64,1)';
+const EASE = "cubic-bezier(.34,1.36,.64,1)";
 
 const boxOf = (el: HTMLElement, frame: HTMLElement): Box => {
   const f = frame.getBoundingClientRect();
@@ -48,7 +48,7 @@ const useGlide = (frame: RefObject<HTMLElement | null>, key: string) => {
           width: `${was.w}px`,
           height: `${was.h}px`,
         },
-        { translate: '0 0', width: `${now.w}px`, height: `${now.h}px` },
+        { translate: "0 0", width: `${now.w}px`, height: `${now.h}px` },
       ],
       { duration: 300, easing: EASE },
     );

@@ -1,7 +1,7 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { BackupListSchema, BackupSchema } from '@ValenceContracts/schemas/Backup';
-import type { Backup, BackupList } from '@ValenceContracts/schemas/Backup';
-import { sendToServer } from './sendToServer';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { BackupListSchema, BackupSchema } from "@ValenceContracts/schemas/Backup";
+import type { Backup, BackupList } from "@ValenceContracts/schemas/Backup";
+import { sendToServer } from "./sendToServer";
 
 /**
  * Reads the copies of the database in the server's backup folder, newest first.
@@ -9,7 +9,7 @@ import { sendToServer } from './sendToServer';
  * @returns The copies, and how one is put back.
  */
 const fetchBackups = (): Promise<BackupList> =>
-  readFromServer('/api/admin/backups', BackupListSchema);
+  readFromServer("/api/admin/backups", BackupListSchema);
 
 /**
  * Copies the whole database into the backup folder now.
@@ -17,7 +17,7 @@ const fetchBackups = (): Promise<BackupList> =>
  * @returns The copy, or why none could be taken.
  */
 const takeBackup = () =>
-  sendToServer<Backup>('/api/admin/backups', { method: 'POST' }, BackupSchema);
+  sendToServer<Backup>("/api/admin/backups", { method: "POST" }, BackupSchema);
 
 /**
  * Deletes one copy from the backup folder.
@@ -27,8 +27,8 @@ const takeBackup = () =>
  */
 const removeBackup = async (name: string): Promise<boolean> => {
   const response = await fetch(`/api/admin/backups/${encodeURIComponent(name)}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;

@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from "react-native";
 import {
   RotateCcw,
   RotateCw,
@@ -6,17 +6,17 @@ import {
   Shuffle,
   SkipForward,
   UserSearch,
-} from '@keyline-icons/react-native';
-import { Pause, Play } from '@keyline-icons/react-native/fill';
-import { Badges } from '@ValenceTv/components/Badges/Badges';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { OnScreenStrip } from '@ValenceTv/screens/Player/components/OnScreenStrip/OnScreenStrip';
-import { Scrubber } from '@ValenceTv/screens/Player/components/Scrubber/Scrubber';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { PlayerControlsProps } from './PlayerControls.types';
-import { t } from '@ValenceI18n/t';
-import { Shade } from '@ValenceTv/components/Shade/Shade';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+} from "@keyline-icons/react-native";
+import { Pause, Play } from "@keyline-icons/react-native/fill";
+import { Badges } from "@ValenceTv/components/Badges/Badges";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { OnScreenStrip } from "@ValenceTv/screens/Player/components/OnScreenStrip/OnScreenStrip";
+import { Scrubber } from "@ValenceTv/screens/Player/components/Scrubber/Scrubber";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { PlayerControlsProps } from "./PlayerControls.types";
+import { t } from "@ValenceI18n/t";
+import { Shade } from "@ValenceTv/components/Shade/Shade";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const SKIPS_BY = 10;
 
@@ -83,7 +83,7 @@ const PlayerControls = ({
 }: PlayerControlsProps) => (
   <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
     <Shade
-      colors={['rgba(0,0,0,0.7)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.9)']}
+      colors={["rgba(0,0,0,0.7)", "rgba(0,0,0,0)", "rgba(0,0,0,0)", "rgba(0,0,0,0.9)"]}
       locations={[0, 0.28, 0.5, 1]}
       flat="rgba(0,0,0,0.45)"
       style={StyleSheet.absoluteFill}
@@ -130,7 +130,7 @@ const PlayerControls = ({
 
       <View style={styles.buttons}>
         <Button
-          label={isPlaying ? t('common.pause') : t('common.play')}
+          label={isPlaying ? t("common.pause") : t("common.play")}
           icon={isPlaying ? Pause : Play}
           variant="overlay"
           size="md"
@@ -141,7 +141,7 @@ const PlayerControls = ({
           }}
         />
         <Button
-          label={t('tv.player.playerControls.sKIPSBYS', { SKIPS_BY: SKIPS_BY.toString() })}
+          label={t("tv.player.playerControls.sKIPSBYS", { SKIPS_BY: SKIPS_BY.toString() })}
           icon={RotateCcw}
           variant="overlay"
           size="md"
@@ -151,7 +151,7 @@ const PlayerControls = ({
           }}
         />
         <Button
-          label={t('tv.player.playerControls.sKIPSBYS', { SKIPS_BY: SKIPS_BY.toString() })}
+          label={t("tv.player.playerControls.sKIPSBYS", { SKIPS_BY: SKIPS_BY.toString() })}
           icon={RotateCw}
           variant="overlay"
           size="md"
@@ -165,7 +165,7 @@ const PlayerControls = ({
 
         {onScreen === null ? null : (
           <Button
-            label={t('common.whosOnScreen')}
+            label={t("common.whosOnScreen")}
             icon={UserSearch}
             variant="overlay"
             size="md"
@@ -173,7 +173,7 @@ const PlayerControls = ({
           />
         )}
         <Button
-          label={t('common.settings')}
+          label={t("common.settings")}
           icon={Settings}
           variant="overlay"
           size="md"
@@ -181,9 +181,9 @@ const PlayerControls = ({
         />
         {shuffle === null ? null : (
           <Button
-            label={shuffle.isOn ? t('common.stopShuffling') : t('common.shuffleEpisodes')}
+            label={shuffle.isOn ? t("common.stopShuffling") : t("common.shuffleEpisodes")}
             icon={Shuffle}
-            variant={shuffle.isOn ? 'soft' : 'overlay'}
+            variant={shuffle.isOn ? "soft" : "overlay"}
             size="md"
             onPress={() => {
               onTouched();
@@ -193,7 +193,7 @@ const PlayerControls = ({
         )}
         {onNext === null ? null : (
           <Button
-            label={t('tv.player.playerControls.nextEpisode')}
+            label={t("tv.player.playerControls.nextEpisode")}
             icon={SkipForward}
             variant="overlay"
             size="md"
@@ -205,23 +205,23 @@ const PlayerControls = ({
   </View>
 );
 
-PlayerControls.displayName = 'PlayerControls';
+PlayerControls.displayName = "PlayerControls";
 
 const styles = StyleSheet.create({
   top: { paddingHorizontal: tokens.space.edge, paddingTop: tokens.space.xl, gap: 6 },
-  titleLine: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.md },
+  titleLine: { flexDirection: "row", alignItems: "center", gap: tokens.space.md },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
-    fontWeight: '700',
+    fontWeight: "700",
     flexShrink: 1,
   },
   year: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   subtitle: {
     fontFamily: FONT_FAMILIES.sans,
@@ -229,13 +229,13 @@ const styles = StyleSheet.create({
     fontSize: tokens.type.body,
   },
   bottom: {
-    position: 'absolute',
+    position: "absolute",
     left: tokens.space.edge,
     right: tokens.space.edge,
     bottom: tokens.space.xl,
     gap: tokens.space.md,
   },
-  buttons: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.sm },
+  buttons: { flexDirection: "row", alignItems: "center", gap: tokens.space.sm },
   spring: { flex: 1 },
 });
 

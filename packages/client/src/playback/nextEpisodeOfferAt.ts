@@ -1,4 +1,4 @@
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 
 type NextEpisodeOffer = {
   secondsLeft: number;
@@ -32,7 +32,7 @@ const OFFERED_BEFORE_THE_END: readonly { runsFor: number; seconds: number }[] = 
 const offeredFrom = (segments: readonly MediaSegment[], durationSeconds: number): number | null => {
   const credits = segments.find(
     (segment) =>
-      segment.kind === 'credits' &&
+      segment.kind === "credits" &&
       segment.endSeconds >= durationSeconds - CREDITS_RUN_TO_THE_END_WITHIN,
   );
   const before = OFFERED_BEFORE_THE_END.find((step) => durationSeconds >= step.runsFor);

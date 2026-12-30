@@ -1,4 +1,4 @@
-import type { Job } from '@ValenceClient/admin/fetchAdmin';
+import type { Job } from "@ValenceClient/admin/fetchAdmin";
 
 type RunningProgress = {
   label: string;

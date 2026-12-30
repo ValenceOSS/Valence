@@ -1,7 +1,7 @@
-import { useLayoutEffect, useRef } from 'react';
-import { LiveTvPage } from '@ValenceScreens/components/LiveTvPage/LiveTvPage';
-import { SHOWCASE_TUNING } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_TUNING';
-import { showcaseStillAt } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/showcaseStillAt';
+import { useLayoutEffect, useRef } from "react";
+import { LiveTvPage } from "@ValenceScreens/components/LiveTvPage/LiveTvPage";
+import { SHOWCASE_TUNING } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_TUNING";
+import { showcaseStillAt } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/showcaseStillAt";
 
 const HAVE_ENOUGH_DATA = 4;
 
@@ -17,16 +17,16 @@ const LiveFeature = () => {
     const showStill = () => {
       const still = showcaseStillAt(Date.now());
 
-      page.current?.querySelectorAll('video').forEach((video) => {
+      page.current?.querySelectorAll("video").forEach((video) => {
         if (still !== null) {
           video.poster = still;
         }
 
-        Object.defineProperty(video, 'readyState', {
+        Object.defineProperty(video, "readyState", {
           configurable: true,
           value: HAVE_ENOUGH_DATA,
         });
-        video.dispatchEvent(new Event('playing'));
+        video.dispatchEvent(new Event("playing"));
       });
     };
 
@@ -44,6 +44,6 @@ const LiveFeature = () => {
   );
 };
 
-LiveFeature.displayName = 'LiveFeature';
+LiveFeature.displayName = "LiveFeature";
 
 export { LiveFeature };

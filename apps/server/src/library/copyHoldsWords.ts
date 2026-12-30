@@ -1,11 +1,11 @@
-import { and, like, or } from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
-import { isWrittenWithoutSpaces } from '@ValenceCore/functions/isWrittenWithoutSpaces';
-import { SEARCH_PUNCTUATION } from '@ValenceCore/functions/SEARCH_PUNCTUATION';
-import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
+import { and, like, or } from "drizzle-orm";
+import type { Column, SQL } from "drizzle-orm";
+import { isWrittenWithoutSpaces } from "@ValenceCore/functions/isWrittenWithoutSpaces";
+import { SEARCH_PUNCTUATION } from "@ValenceCore/functions/SEARCH_PUNCTUATION";
+import { searchFormsOf } from "@ValenceCore/functions/searchFormsOf";
+import { likeLiterally } from "@ValenceDatabase/likeLiterally";
 
-const EDGES = [' ', SEARCH_PUNCTUATION.between];
+const EDGES = [" ", SEARCH_PUNCTUATION.between];
 
 /**
  * The condition that some text holds what was typed as words of its own, as `holdsWords` tells it,
@@ -20,10 +20,10 @@ const EDGES = [' ', SEARCH_PUNCTUATION.between];
 const copyHoldsWords = (
   copy: Column | SQL,
   search: string,
-  ending: 'whole' | 'started',
+  ending: "whole" | "started",
 ): SQL | undefined => {
   const { parted, joined } = searchFormsOf(search);
-  const afters = ending === 'whole' ? EDGES : [''];
+  const afters = ending === "whole" ? EDGES : [""];
 
   return or(
     ...[...new Set([parted, joined])].map((form) => {

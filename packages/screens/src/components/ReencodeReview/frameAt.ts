@@ -1,4 +1,4 @@
-import type { ReviewSide } from '@ValenceContracts/schemas/Reencode';
+import type { ReviewSide } from "@ValenceContracts/schemas/Reencode";
 
 const WIDTH = 960;
 

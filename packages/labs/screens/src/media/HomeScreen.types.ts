@@ -1,6 +1,6 @@
-import type { ReactNode, Ref } from 'react';
-import type { Film } from '@ValenceLabs/screens/media/Film.types';
-import type { Profile } from '@ValenceLabs/screens/media/Profile.types';
+import type { ReactNode, Ref } from "react";
+import type { Film } from "@ValenceLabs/screens/media/Film.types";
+import type { Profile } from "@ValenceLabs/screens/media/Profile.types";
 
 type HomeScreenProps = {
   featured: readonly [Film, ...Film[]];

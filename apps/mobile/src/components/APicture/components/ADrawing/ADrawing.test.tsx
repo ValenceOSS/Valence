@@ -1,15 +1,15 @@
-import { render, waitFor } from '@testing-library/react-native';
-import { DRAWINGS } from '@ValenceClient/profiles/DRAWINGS';
-import { ADrawing } from './ADrawing';
+import { render, waitFor } from "@testing-library/react-native";
+import { DRAWINGS } from "@ValenceClient/profiles/DRAWINGS";
+import { ADrawing } from "./ADrawing";
 
 const SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1"/></svg>';
 
 const answering = (ok: boolean) =>
   jest
-    .spyOn(global, 'fetch')
+    .spyOn(global, "fetch")
     .mockResolvedValue(
-      new Response(ok ? SVG : 'gone', { status: ok ? 200 : 404, statusText: ok ? 'OK' : 'Gone' }),
+      new Response(ok ? SVG : "gone", { status: ok ? 200 : 404, statusText: ok ? "OK" : "Gone" }),
     );
 
 afterEach(() => {
@@ -17,8 +17,8 @@ afterEach(() => {
   DRAWINGS.clear();
 });
 
-describe('ADrawing', () => {
-  it('reads the drawing, says so, and keeps it for next time', async () => {
+describe("ADrawing", () => {
+  it("reads the drawing, says so, and keeps it for next time", async () => {
     answering(true);
     const onLoad = jest.fn();
 
@@ -29,11 +29,11 @@ describe('ADrawing', () => {
     await waitFor(() => {
       expect(onLoad).toHaveBeenCalled();
     });
-    expect(DRAWINGS.get('http://one.local/face.svg')).toBe(SVG);
+    expect(DRAWINGS.get("http://one.local/face.svg")).toBe(SVG);
   });
 
-  it('draws a kept drawing at once without asking for it again', async () => {
-    DRAWINGS.set('http://one.local/kept.svg', SVG);
+  it("draws a kept drawing at once without asking for it again", async () => {
+    DRAWINGS.set("http://one.local/kept.svg", SVG);
     const asked = answering(true);
     const onLoad = jest.fn();
 
@@ -45,7 +45,7 @@ describe('ADrawing', () => {
     expect(asked).not.toHaveBeenCalled();
   });
 
-  it('says so where the drawing cannot be had', async () => {
+  it("says so where the drawing cannot be had", async () => {
     answering(false);
     const onMissing = jest.fn();
 
@@ -56,7 +56,7 @@ describe('ADrawing', () => {
     });
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(ADrawing.displayName).toBe('ADrawing');
+  it("sets a display name so devtools can identify it", () => {
+    expect(ADrawing.displayName).toBe("ADrawing");
   });
 });

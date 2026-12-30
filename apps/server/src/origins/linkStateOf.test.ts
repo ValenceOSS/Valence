@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { linkStateOf } from '@ValenceServer/origins/linkStateOf';
+import { describe, expect, it } from "vitest";
+import { linkStateOf } from "@ValenceServer/origins/linkStateOf";
 
 /**
  * Reads a file as having some links, the way `stat` does.
@@ -13,17 +13,17 @@ const aFileWith =
   () =>
     Promise.resolve({ nlink, isFile: () => isFile });
 
-describe('linkStateOf', () => {
-  it('says a file sharing its data with another name is linked', async () => {
-    expect(await linkStateOf('/films/Heat.mkv', aFileWith(2))).toBe('linked');
+describe("linkStateOf", () => {
+  it("says a file sharing its data with another name is linked", async () => {
+    expect(await linkStateOf("/films/Heat.mkv", aFileWith(2))).toBe("linked");
   });
 
-  it('says a file with one name stands alone', async () => {
-    expect(await linkStateOf('/films/Heat.mkv', aFileWith(1))).toBe('alone');
+  it("says a file with one name stands alone", async () => {
+    expect(await linkStateOf("/films/Heat.mkv", aFileWith(1))).toBe("alone");
   });
 
-  it('says nothing of a folder, or of a file it could not read', async () => {
-    expect(await linkStateOf('/films', aFileWith(3, false))).toBeNull();
-    expect(await linkStateOf('/gone.mkv', () => Promise.reject(new Error('ENOENT')))).toBeNull();
+  it("says nothing of a folder, or of a file it could not read", async () => {
+    expect(await linkStateOf("/films", aFileWith(3, false))).toBeNull();
+    expect(await linkStateOf("/gone.mkv", () => Promise.reject(new Error("ENOENT")))).toBeNull();
   });
 });

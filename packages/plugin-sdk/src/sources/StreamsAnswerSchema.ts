@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { StreamSchema } from './StreamSchema';
-import { MOST_CANDIDATES } from './StreamsAskSchema';
+import { z } from "zod";
+import { StreamSchema } from "./StreamSchema";
+import { MOST_CANDIDATES } from "./StreamsAskSchema";
 
 const StreamsAnswerSchema = z.object({
   streams: z
@@ -8,7 +8,7 @@ const StreamsAnswerSchema = z.object({
     .max(MOST_CANDIDATES)
     .refine(
       (streams) => new Set(streams.map((stream) => stream.key)).size === streams.length,
-      'Each stream has a key of its own',
+      "Each stream has a key of its own",
     ),
 });
 

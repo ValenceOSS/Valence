@@ -1,4 +1,4 @@
-import type { ScanResult } from '@ValenceContracts/schemas/Library';
+import type { ScanResult } from "@ValenceContracts/schemas/Library";
 
 type ScanPhaseWork = {
   scan: () => Promise<ScanResult | null>;
@@ -12,7 +12,7 @@ type ScanPhaseOptions = {
   onRead: () => Promise<void>;
 };
 
-const PHASES = ['scan', 'lookUp'] as const;
+const PHASES = ["scan", "lookUp"] as const;
 
 /**
  * Reads a library, and no more than that.
@@ -56,7 +56,7 @@ const runScanPhases = async ({
       return;
     }
 
-    if (phase !== 'scan') {
+    if (phase !== "scan") {
       await work[phase]();
 
       continue;

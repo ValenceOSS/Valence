@@ -1,5 +1,5 @@
-import type { CatalogueSearch } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { DiscoverKind } from '@ValenceScreens/components/RequestsPage/components/DiscoverResults/DiscoverResults.types';
+import type { CatalogueSearch } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { DiscoverKind } from "@ValenceScreens/components/RequestsPage/components/DiscoverResults/DiscoverResults.types";
 
 type RequestableResultsProps = {
   query: string;

@@ -1,31 +1,31 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { t } from '@ValenceI18n/t';
-import { randomUUID } from 'node:crypto';
-import { isImageSubtitle } from '@ValenceCore/functions/isImageSubtitle';
-import { selectAudioStream } from '@ValenceCore/functions/describeTrack';
-import { and, desc, eq, inArray, lt } from 'drizzle-orm';
-import { chooseSource } from '@ValenceCore/functions/chooseSource';
-import { compareToOriginal } from '@ValenceCore/functions/compareToOriginal';
-import { describeQualityMeaning } from '@ValenceCore/functions/describeQualityMeaning';
-import { estimateDownloadBytes } from '@ValenceCore/functions/estimateDownloadBytes';
-import { listAvailableQualitySteps } from '@ValenceCore/functions/listAvailableQualitySteps';
-import { originalLabel } from '@ValenceCore/functions/originalLabel';
-import { planToSessionSpec } from '@ValenceCore/functions/planToSessionSpec';
-import { savesEnough } from '@ValenceCore/functions/savesEnough';
-import { sourcesOf } from '@ValenceCore/functions/sourcesOf';
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import { DownloadQualitySchema, DownloadStateSchema } from '@ValenceContracts/schemas/Download';
-import { downloadHolding, mediaItem, preparedDownload, viewerProfile } from '#dialect/Schema';
-import { theEpisodesAskedFor } from './theEpisodesAskedFor';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
-import type { Download, DownloadQuality, Holding } from '@ValenceContracts/schemas/Download';
-import type { DownloadOffer, DownloadService, FollowedDownload } from './DownloadService';
-import type { MediaForDownload } from './MediaForDownload';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { t } from "@ValenceI18n/t";
+import { randomUUID } from "node:crypto";
+import { isImageSubtitle } from "@ValenceCore/functions/isImageSubtitle";
+import { selectAudioStream } from "@ValenceCore/functions/describeTrack";
+import { and, desc, eq, inArray, lt } from "drizzle-orm";
+import { chooseSource } from "@ValenceCore/functions/chooseSource";
+import { compareToOriginal } from "@ValenceCore/functions/compareToOriginal";
+import { describeQualityMeaning } from "@ValenceCore/functions/describeQualityMeaning";
+import { estimateDownloadBytes } from "@ValenceCore/functions/estimateDownloadBytes";
+import { listAvailableQualitySteps } from "@ValenceCore/functions/listAvailableQualitySteps";
+import { originalLabel } from "@ValenceCore/functions/originalLabel";
+import { planToSessionSpec } from "@ValenceCore/functions/planToSessionSpec";
+import { savesEnough } from "@ValenceCore/functions/savesEnough";
+import { sourcesOf } from "@ValenceCore/functions/sourcesOf";
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import { DownloadQualitySchema, DownloadStateSchema } from "@ValenceContracts/schemas/Download";
+import { downloadHolding, mediaItem, preparedDownload, viewerProfile } from "#dialect/Schema";
+import { theEpisodesAskedFor } from "./theEpisodesAskedFor";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
+import type { Download, DownloadQuality, Holding } from "@ValenceContracts/schemas/Download";
+import type { DownloadOffer, DownloadService, FollowedDownload } from "./DownloadService";
+import type { MediaForDownload } from "./MediaForDownload";
 
-const DOWNLOAD_NAME = 'download.mp4';
+const DOWNLOAD_NAME = "download.mp4";
 
 const SEGMENT_SECONDS = 4;
 
@@ -41,16 +41,16 @@ const SEGMENT_SECONDS = 4;
  * @returns The rung, or the original where it is not one.
  */
 const qualityOf = (stored: string): DownloadQuality =>
-  DownloadQualitySchema.safeParse(stored).data ?? 'original';
+  DownloadQualitySchema.safeParse(stored).data ?? "original";
 
 type CreateDownloadServiceOptions = {
   db: AnyValenceDatabase;
   media: MediaForDownload;
   transcoder: Pick<
     Transcoder,
-    'requestDownload' | 'readDownloadFile' | 'forgetDownload' | 'stopDownload'
+    "requestDownload" | "readDownloadFile" | "forgetDownload" | "stopDownload"
   >;
-  capabilities: () => Promise<Parameters<typeof planToSessionSpec>[0]['capabilities']>;
+  capabilities: () => Promise<Parameters<typeof planToSessionSpec>[0]["capabilities"]>;
   forcedAccel?: () => Promise<string>;
 };
 
@@ -73,7 +73,7 @@ const asDownload = (
   title,
   quality: qualityOf(row.quality),
   audioLanguages: row.audioLanguages,
-  state: DownloadStateSchema.safeParse(row.state).data ?? 'preparing',
+  state: DownloadStateSchema.safeParse(row.state).data ?? "preparing",
   progress: row.progress / 100,
   bytesPerSecond: row.bytesPerSecond,
   secondsLeft: row.secondsLeft,
@@ -111,7 +111,7 @@ const createDownloadService = ({
    * @returns The file to make it from and what is done to it, or null where none will do.
    */
   const planToKeep = (
-    found: NonNullable<Awaited<ReturnType<MediaForDownload['findForPlayback']>>>,
+    found: NonNullable<Awaited<ReturnType<MediaForDownload["findForPlayback"]>>>,
     quality: DownloadQuality,
   ) =>
     chooseSource({
@@ -167,10 +167,10 @@ const createDownloadService = ({
       ...(forcedAccel === undefined ? {} : { forcedAccel: await forcedAccel() }),
       startSeconds: 0,
       segmentSeconds: SEGMENT_SECONDS,
-      container: 'fmp4',
+      container: "fmp4",
     });
 
-    if (spec.kind !== 'ok') {
+    if (spec.kind !== "ok") {
       return null;
     }
 
@@ -180,7 +180,7 @@ const createDownloadService = ({
         ? natural === undefined
           ? []
           : [natural]
-        : source.audioStreams.filter((stream) => audioLanguages.includes(stream.language ?? ''));
+        : source.audioStreams.filter((stream) => audioLanguages.includes(stream.language ?? ""));
 
     return {
       title: found.item.title,
@@ -207,7 +207,7 @@ const createDownloadService = ({
   const describe = async (row: typeof preparedDownload.$inferSelect): Promise<Download> =>
     asDownload(
       row,
-      (await media.titleOf(row.mediaItemId)) ?? t('common.something'),
+      (await media.titleOf(row.mediaItemId)) ?? t("common.something"),
       await media.seriesOf(row.mediaItemId),
     );
 
@@ -225,12 +225,12 @@ const createDownloadService = ({
     }
 
     if (bytes > originalBytes) {
-      return t('server.downloads.downloadService.biggerThanTheOriginal');
+      return t("server.downloads.downloadService.biggerThanTheOriginal");
     }
 
     return savesEnough(bytes, originalBytes)
       ? compareToOriginal(bytes, originalBytes)
-      : t('common.aboutTheSameSizeAsThe');
+      : t("common.aboutTheSameSizeAsThe");
   };
 
   /**
@@ -241,7 +241,7 @@ const createDownloadService = ({
    * @returns The size in bytes, or nothing where it cannot be worked out.
    */
   const sizeOfADownload = (
-    found: NonNullable<Awaited<ReturnType<MediaForDownload['findForPlayback']>>>,
+    found: NonNullable<Awaited<ReturnType<MediaForDownload["findForPlayback"]>>>,
     quality: DownloadQuality,
   ): number | null => {
     const chosen = planToKeep(found, quality);
@@ -266,15 +266,15 @@ const createDownloadService = ({
       }
 
       const { item } = found;
-      const asIs = planToKeep(found, 'original')?.plan;
+      const asIs = planToKeep(found, "original")?.plan;
 
       const original = {
-        quality: 'original' as const,
+        quality: "original" as const,
         label: originalLabel(item),
-        meaning: describeQualityMeaning('original'),
+        meaning: describeQualityMeaning("original"),
         bytes: found.sizeBytes > 0 ? found.sizeBytes : null,
         comparison: null,
-        wouldTranscode: asIs?.video.kind === 'transcode' || asIs?.audio.kind === 'transcode',
+        wouldTranscode: asIs?.video.kind === "transcode" || asIs?.audio.kind === "transcode",
         savesSpace: true,
       };
 
@@ -329,10 +329,10 @@ const createDownloadService = ({
             }, 0);
 
           const bytes = totalOf(option.quality);
-          const originals = totalOf('original');
+          const originals = totalOf("original");
 
           const isComparable =
-            option.quality !== 'original' && bytes !== null && originals !== null;
+            option.quality !== "original" && bytes !== null && originals !== null;
 
           return {
             ...option,
@@ -355,12 +355,12 @@ const createDownloadService = ({
         transcoder.requestDownload(asked.request).catch((problem: Error) => problem.message);
       const first = await tryIt();
       const file =
-        typeof first !== 'string' && (first.failure ?? null) !== null ? await tryIt() : first;
+        typeof first !== "string" && (first.failure ?? null) !== null ? await tryIt() : first;
 
-      const refused = typeof file === 'string';
+      const refused = typeof file === "string";
       const refusal =
-        typeof file === 'string'
-          ? toMessage('server.downloads.downloadService.theMediaServiceWouldNotStart', {
+        typeof file === "string"
+          ? toMessage("server.downloads.downloadService.theMediaServiceWouldNotStart", {
               reason: verbatimMessage(file),
             })
           : null;
@@ -386,12 +386,12 @@ const createDownloadService = ({
             ...(clientId === null ? {} : { askedFromClientId: clientId }),
             ...(refused
               ? {
-                  state: 'failed',
+                  state: "failed",
                   failure: refusal,
                 }
               : {
                   renditionId: file.id,
-                  state: file.isReady ? 'ready' : 'preparing',
+                  state: file.isReady ? "ready" : "preparing",
                   progress: file.progress,
                   bytesPerSecond: file.bytesPerSecond ?? null,
                   secondsLeft: file.isReady ? null : (file.secondsLeft ?? null),
@@ -422,8 +422,8 @@ const createDownloadService = ({
         quality,
         audioLanguages,
         askedFromClientId: clientId,
-        renditionId: refused ? '' : file.id,
-        state: refused ? 'failed' : file.isReady ? 'ready' : 'preparing',
+        renditionId: refused ? "" : file.id,
+        state: refused ? "failed" : file.isReady ? "ready" : "preparing",
         progress: refused ? 0 : file.progress,
         bytesPerSecond: refused || file.isReady ? null : (file.bytesPerSecond ?? null),
         secondsLeft: refused || file.isReady ? null : (file.secondsLeft ?? null),
@@ -467,7 +467,7 @@ const createDownloadService = ({
 
       const row = rows[0];
 
-      if (row === undefined || row.state === 'ready') {
+      if (row === undefined || row.state === "ready") {
         return;
       }
 
@@ -475,7 +475,7 @@ const createDownloadService = ({
 
       await db
         .update(preparedDownload)
-        .set({ state: 'paused', bytesPerSecond: null, secondsLeft: null })
+        .set({ state: "paused", bytesPerSecond: null, secondsLeft: null })
         .where(eq(preparedDownload.id, id));
     },
 
@@ -488,13 +488,13 @@ const createDownloadService = ({
 
       const row = rows[0];
 
-      if (row === undefined || row.state !== 'paused') {
+      if (row === undefined || row.state !== "paused") {
         return;
       }
 
       await db
         .update(preparedDownload)
-        .set({ state: 'queued', failure: null })
+        .set({ state: "queued", failure: null })
         .where(eq(preparedDownload.id, id));
 
       await service.ask(
@@ -531,7 +531,7 @@ const createDownloadService = ({
         .select({ row: preparedDownload, accountId: viewerProfile.userId })
         .from(preparedDownload)
         .innerJoin(viewerProfile, eq(viewerProfile.id, preparedDownload.profileId))
-        .where(inArray(preparedDownload.state, ['queued', 'preparing']));
+        .where(inArray(preparedDownload.state, ["queued", "preparing"]));
       const followed: FollowedDownload[] = [];
 
       for (const { row, accountId } of rows) {
@@ -547,22 +547,22 @@ const createDownloadService = ({
         const change =
           asked === null || file === null
             ? {
-                state: 'failed',
-                failure: toMessage('server.downloads.downloadService.itIsNoLongerInThe'),
+                state: "failed",
+                failure: toMessage("server.downloads.downloadService.itIsNoLongerInThe"),
                 bytesPerSecond: null,
                 secondsLeft: null,
               }
             : problem !== null
               ? {
-                  state: 'failed',
+                  state: "failed",
                   failure: toMessage(
-                    'server.downloads.downloadService.theMediaServiceCouldNotPrepare',
+                    "server.downloads.downloadService.theMediaServiceCouldNotPrepare",
                   ),
                   bytesPerSecond: null,
                   secondsLeft: null,
                 }
               : {
-                  state: file.isReady ? 'ready' : 'preparing',
+                  state: file.isReady ? "ready" : "preparing",
                   progress: file.progress,
                   bytesPerSecond: file.isReady ? null : (file.bytesPerSecond ?? null),
                   secondsLeft: file.isReady ? null : (file.secondsLeft ?? null),
@@ -572,7 +572,7 @@ const createDownloadService = ({
 
         const isTheSame =
           change.state === row.state &&
-          ('progress' in change ? change.progress === row.progress : true) &&
+          ("progress" in change ? change.progress === row.progress : true) &&
           change.bytesPerSecond === row.bytesPerSecond &&
           change.secondsLeft === row.secondsLeft;
 
@@ -593,7 +593,7 @@ const createDownloadService = ({
             profileId: row.profileId,
             accountId,
             download: await describe(updated),
-            isNowReady: updated.state === 'ready',
+            isNowReady: updated.state === "ready",
             problem: problem === null ? null : verbatimMessage(problem),
           });
         }
@@ -613,13 +613,13 @@ const createDownloadService = ({
           and(
             eq(preparedDownload.profileId, profileId),
             eq(preparedDownload.id, id),
-            eq(preparedDownload.state, 'ready'),
+            eq(preparedDownload.state, "ready"),
           ),
         )
         .limit(1);
       const row = rows[0];
 
-      if (row === undefined || row.renditionId === '') {
+      if (row === undefined || row.renditionId === "") {
         return null;
       }
 
@@ -629,7 +629,7 @@ const createDownloadService = ({
 
       return file === null
         ? null
-        : { file, title: (await media.titleOf(row.mediaItemId)) ?? t('common.download') };
+        : { file, title: (await media.titleOf(row.mediaItemId)) ?? t("common.download") };
     },
 
     forget: async (profileId, id) => {
@@ -653,7 +653,7 @@ const createDownloadService = ({
         .where(eq(preparedDownload.renditionId, row.renditionId))
         .limit(1);
 
-      if (others.length === 0 && row.renditionId !== '') {
+      if (others.length === 0 && row.renditionId !== "") {
         await transcoder.forgetDownload(row.renditionId).catch(() => false);
       }
     },
@@ -665,11 +665,11 @@ const createDownloadService = ({
           .from(preparedDownload)
           .where(
             and(
-              inArray(preparedDownload.state, ['ready', 'failed']),
+              inArray(preparedDownload.state, ["ready", "failed"]),
               lt(preparedDownload.askedAt, cutoff),
             ),
           )
-          .for('update');
+          .for("update");
 
         if (found.length > 0) {
           await tx.delete(preparedDownload).where(
@@ -685,7 +685,7 @@ const createDownloadService = ({
 
       const renditions = [
         ...new Set(
-          cleared.map((row) => row.renditionId).filter((renditionId) => renditionId !== ''),
+          cleared.map((row) => row.renditionId).filter((renditionId) => renditionId !== ""),
         ),
       ];
       const stillWanted =

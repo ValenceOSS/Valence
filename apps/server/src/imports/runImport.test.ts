@@ -1,5 +1,5 @@
-import { and, eq } from 'drizzle-orm';
-import { describe, expect, it } from 'vitest';
+import { and, eq } from "drizzle-orm";
+import { describe, expect, it } from "vitest";
 import {
   favourite,
   favouriteArtist,
@@ -9,19 +9,19 @@ import {
   viewerProfile,
   watchHistory,
   watchProgress,
-} from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { aHousehold } from '@ValenceServer/testing/aHousehold';
-import { aLibraryToImportInto } from './aLibraryToImportInto';
-import { aSourceToImport } from './aSourceToImport';
-import { planImport } from './planImport';
-import { runImport } from './runImport';
-import { someImportServices } from './someImportServices';
-import type { ImportServices } from './ImportServices';
+} from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { aHousehold } from "@ValenceServer/testing/aHousehold";
+import { aLibraryToImportInto } from "./aLibraryToImportInto";
+import { aSourceToImport } from "./aSourceToImport";
+import { planImport } from "./planImport";
+import { runImport } from "./runImport";
+import { someImportServices } from "./someImportServices";
+import type { ImportServices } from "./ImportServices";
 
 const MAPPINGS = [
-  { from: '/data/tv', to: '/media/tv' },
-  { from: '/data/movies', to: '/films' },
+  { from: "/data/tv", to: "/media/tv" },
+  { from: "/data/movies", to: "/films" },
 ];
 
 /**
@@ -32,25 +32,25 @@ const MAPPINGS = [
  */
 const aPlannedRun = async (services: ImportServices) => {
   const source = await services.store.addSource({
-    kind: 'jellyfin',
-    name: 'Den',
-    url: 'http://den',
-    token: 'key',
+    kind: "jellyfin",
+    name: "Den",
+    url: "http://den",
+    token: "key",
     details: {
-      serverId: 'den',
-      version: '12.1.0',
-      clientId: 'c',
+      serverId: "den",
+      version: "12.1.0",
+      clientId: "c",
       userTokens: {},
       pathMappings: MAPPINGS,
     },
   });
   const run = await services.store.addRun(source.id, {
     skipUserIds: [],
-    meUserId: 'u-pat',
-    by: 'account',
+    meUserId: "u-pat",
+    by: "account",
   });
 
-  await planImport(services, run.id, 'plan-job');
+  await planImport(services, run.id, "plan-job");
 
   return run;
 };
@@ -86,19 +86,19 @@ const profileOf = async (db: AnyValenceDatabase, userId: string): Promise<string
     .where(eq(viewerProfile.userId, userId))
     .limit(1);
 
-  return found?.id ?? '';
+  return found?.id ?? "";
 };
 
-describe('runImport', { timeout: 60_000 }, () => {
-  it('brings the people across: you as yourself, the others as new accounts, the disabled banned', async () => {
+describe("runImport", { timeout: 60_000 }, () => {
+  it("brings the people across: you as yourself, the others as new accounts, the disabled banned", async () => {
     const { db } = await aLibraryToImportInto(await aHousehold());
     const { services, asked } = someImportServices(db);
     const run = await aPlannedRun(services);
 
-    expect(await runImport(services, run.id, 'job')).toBe('completed');
+    expect(await runImport(services, run.id, "job")).toBe("completed");
 
-    const sam = await accountNamed(db, 'Sam');
-    const old = await accountNamed(db, 'Old Lodger');
+    const sam = await accountNamed(db, "Sam");
+    const old = await accountNamed(db, "Old Lodger");
     const finished = await services.store.findRun(run.id);
     const outcomes = Object.fromEntries(
       (finished?.report?.people ?? []).map((person) => [
@@ -108,53 +108,53 @@ describe('runImport', { timeout: 60_000 }, () => {
     );
 
     expect(outcomes).toEqual({
-      'u-pat': ['you', 'account'],
-      'u-sam': ['created', sam.id],
-      'u-old': ['created', old.id],
-      'u-ash': [null, null],
+      "u-pat": ["you", "account"],
+      "u-sam": ["created", sam.id],
+      "u-old": ["created", old.id],
+      "u-ash": [null, null],
     });
-    expect(sam.username).toBe('sam');
+    expect(sam.username).toBe("sam");
     expect(old).toMatchObject({
-      email: 'old@example.test',
+      email: "old@example.test",
       banned: true,
-      banReason: 'Disabled on Den before it was imported.',
+      banReason: "Disabled on Den before it was imported.",
     });
     expect(asked.administrators).toEqual([]);
-    expect(await services.store.links(run.sourceId, 'account')).toEqual(
+    expect(await services.store.links(run.sourceId, "account")).toEqual(
       new Map([
-        ['u-pat', 'account'],
-        ['u-sam', sam.id],
-        ['u-old', old.id],
+        ["u-pat", "account"],
+        ["u-sam", sam.id],
+        ["u-old", old.id],
       ]),
     );
-    expect(finished).toMatchObject({ state: 'completed', cursor: { phase: 'done' }, jobId: 'job' });
+    expect(finished).toMatchObject({ state: "completed", cursor: { phase: "done" }, jobId: "job" });
   });
 
-  it('sets what each person may see, with their age ceiling, as the old server had it, refusing every library it did not allow', async () => {
+  it("sets what each person may see, with their age ceiling, as the old server had it, refusing every library it did not allow", async () => {
     const { db } = await aLibraryToImportInto(await aHousehold());
     const { services, asked } = someImportServices(db);
     const run = await aPlannedRun(services);
 
-    await runImport(services, run.id, 'job');
+    await runImport(services, run.id, "job");
 
-    const sam = await accountNamed(db, 'Sam');
+    const sam = await accountNamed(db, "Sam");
 
     expect(asked.refused.toSorted()).toEqual([
-      [sam.id, 'music'],
-      [sam.id, 'shows'],
+      [sam.id, "music"],
+      [sam.id, "shows"],
     ]);
-    expect(asked.allowed.filter(([who]) => who === sam.id)).toEqual([[sam.id, 'films']]);
-    expect(asked.ceilings).toEqual([[sam.id, 'films', 13, false]]);
+    expect(asked.allowed.filter(([who]) => who === sam.id)).toEqual([[sam.id, "films"]]);
+    expect(asked.ceilings).toEqual([[sam.id, "films", 13, false]]);
   });
 
-  it('brings watching across with its own dates: finished, stopped part way, every play, kept and rated', async () => {
+  it("brings watching across with its own dates: finished, stopped part way, every play, kept and rated", async () => {
     const { db } = await aLibraryToImportInto(await aHousehold());
     const { services } = someImportServices(db);
     const run = await aPlannedRun(services);
 
-    await runImport(services, run.id, 'job');
+    await runImport(services, run.id, "job");
 
-    const pat = await profileOf(db, 'account');
+    const pat = await profileOf(db, "account");
     const progress = await db.select().from(watchProgress).where(eq(watchProgress.profileId, pat));
     const plays = await db.select().from(watchHistory).where(eq(watchHistory.profileId, pat));
 
@@ -166,43 +166,43 @@ describe('runImport', { timeout: 60_000 }, () => {
         ]),
       ),
     ).toEqual({
-      heat: [10200, true, '2026-03-04T21:00:00.000Z'],
-      'wire-101': [3720, true, '2026-04-01T20:00:00.000Z'],
-      'wire-102': [1200, false, '2026-04-02T20:30:00.000Z'],
+      heat: [10200, true, "2026-03-04T21:00:00.000Z"],
+      "wire-101": [3720, true, "2026-04-01T20:00:00.000Z"],
+      "wire-102": [1200, false, "2026-04-02T20:30:00.000Z"],
     });
     expect(plays).toHaveLength(4);
-    expect(plays.every((play) => play.importedFrom === 'jellyfin' && play.importKey !== null)).toBe(
+    expect(plays.every((play) => play.importedFrom === "jellyfin" && play.importKey !== null)).toBe(
       true,
     );
     expect(
       (await db.select().from(favourite).where(eq(favourite.profileId, pat))).map(
         (row) => row.mediaItemId,
       ),
-    ).toEqual(['heat']);
+    ).toEqual(["heat"]);
     expect(
       (await db.select().from(favouriteArtist).where(eq(favouriteArtist.profileId, pat))).map(
         (row) => row.artistId,
       ),
-    ).toEqual(['massive']);
+    ).toEqual(["massive"]);
     expect(
       (await db.select().from(rating).where(eq(rating.profileId, pat)))
         .map((row) => [row.mediaItemId ?? row.seriesId, row.stars])
         .sort(),
     ).toEqual([
-      ['heat', 5],
-      ['wire', 5],
+      ["heat", 5],
+      ["wire", 5],
     ]);
   });
 
-  it('builds collections and playlists from what matched, and brings markers across', async () => {
+  it("builds collections and playlists from what matched, and brings markers across", async () => {
     const { db } = await aLibraryToImportInto(await aHousehold());
     const { services, asked } = someImportServices(db);
     const run = await aPlannedRun(services);
 
-    await runImport(services, run.id, 'job');
+    await runImport(services, run.id, "job");
 
     expect([...asked.collections.values()]).toEqual([
-      { name: 'Heat Collection', entries: [{ mediaItemId: 'heat' }, { seriesId: 'wire' }] },
+      { name: "Heat Collection", entries: [{ mediaItemId: "heat" }, { seriesId: "wire" }] },
     ]);
     expect(
       [...asked.playlists.values()].map((playlist) => [
@@ -211,7 +211,7 @@ describe('runImport', { timeout: 60_000 }, () => {
         playlist.isShared,
         playlist.entries.map((entry) => entry.mediaItemId),
       ]),
-    ).toEqual([['account', 'Sunday', true, ['wire-101', 'heat']]]);
+    ).toEqual([["account", "Sunday", true, ["wire-101", "heat"]]]);
     expect(
       await db
         .select({
@@ -220,8 +220,8 @@ describe('runImport', { timeout: 60_000 }, () => {
           start: mediaSegment.startSeconds,
         })
         .from(mediaSegment)
-        .where(eq(mediaSegment.mediaItemId, 'wire-101')),
-    ).toEqual([{ kind: 'intro', source: 'imported', start: 30 }]);
+        .where(eq(mediaSegment.mediaItemId, "wire-101")),
+    ).toEqual([{ kind: "intro", source: "imported", start: 30 }]);
     expect((await services.store.findRun(run.id))?.report?.written).toMatchObject({
       people: 3,
       watched: 2,
@@ -233,16 +233,16 @@ describe('runImport', { timeout: 60_000 }, () => {
     });
   });
 
-  it('changes rather than repeats when run again', async () => {
+  it("changes rather than repeats when run again", async () => {
     const { db } = await aLibraryToImportInto(await aHousehold());
     const { services, asked } = someImportServices(db);
     const run = await aPlannedRun(services);
 
-    await runImport(services, run.id, 'job');
+    await runImport(services, run.id, "job");
     await services.store.changeRun(run.id, { cursor: null });
-    await runImport(services, run.id, 'job-again');
+    await runImport(services, run.id, "job-again");
 
-    const pat = await profileOf(db, 'account');
+    const pat = await profileOf(db, "account");
 
     expect(await db.select().from(user)).toHaveLength(3);
     expect(
@@ -253,40 +253,40 @@ describe('runImport', { timeout: 60_000 }, () => {
     expect([...asked.playlists.values()][0]?.entries).toHaveLength(2);
     expect(
       (await services.store.findRun(run.id))?.report?.people.find(
-        (person) => person.sourceUserId === 'u-sam',
+        (person) => person.sourceUserId === "u-sam",
       )?.outcome,
-    ).toBe('linked');
+    ).toBe("linked");
   });
 
-  it('carries on from where it had got to after a restart', async () => {
+  it("carries on from where it had got to after a restart", async () => {
     const { db } = await aLibraryToImportInto(await aHousehold());
     const { services } = someImportServices(db);
     const run = await aPlannedRun(services);
 
-    await runImport(services, run.id, 'job');
+    await runImport(services, run.id, "job");
     await db.delete(mediaSegment);
-    await services.store.changeRun(run.id, { cursor: { phase: 'markers', index: 0 } });
+    await services.store.changeRun(run.id, { cursor: { phase: "markers", index: 0 } });
 
-    expect(await runImport(services, run.id, 'restarted')).toBe('completed');
+    expect(await runImport(services, run.id, "restarted")).toBe("completed");
     expect(await db.select().from(user)).toHaveLength(3);
     expect(await db.select().from(mediaSegment)).toHaveLength(1);
   });
 
-  it('stops when cancelled, saying so', async () => {
+  it("stops when cancelled, saying so", async () => {
     const { db } = await aLibraryToImportInto(await aHousehold());
     const { services, asked } = someImportServices(db);
     const run = await aPlannedRun(services);
 
-    asked.cancelled.add('job');
+    asked.cancelled.add("job");
 
-    expect(await runImport(services, run.id, 'job')).toBe('cancelled');
-    expect((await services.store.findRun(run.id))?.state).toBe('cancelled');
+    expect(await runImport(services, run.id, "job")).toBe("cancelled");
+    expect((await services.store.findRun(run.id))?.state).toBe("cancelled");
     expect(await db.select().from(watchHistory)).toHaveLength(0);
   });
 
-  it('records what could not be done and carries on', async () => {
+  it("records what could not be done and carries on", async () => {
     const { db } = await aLibraryToImportInto(await aHousehold());
-    const reader = aSourceToImport({ markers: () => Promise.reject(new Error('down')) });
+    const reader = aSourceToImport({ markers: () => Promise.reject(new Error("down")) });
     const { services, asked } = someImportServices(db, reader, {
       playlists: {
         ...someImportServices(db).services.playlists,
@@ -295,27 +295,27 @@ describe('runImport', { timeout: 60_000 }, () => {
     });
     const run = await aPlannedRun(services);
 
-    expect(await runImport(services, run.id, 'job')).toBe('completed');
+    expect(await runImport(services, run.id, "job")).toBe("completed");
     expect(asked.issues.map((issue) => issue.reason.code).sort()).toEqual([
-      'common.thatPlaylistCouldNotBeMade',
-      'server.imports.runImport.itsMarkersCouldNotBeRead',
-      'server.imports.runImport.itsMarkersCouldNotBeRead',
-      'server.imports.runImport.itsMarkersCouldNotBeRead',
+      "common.thatPlaylistCouldNotBeMade",
+      "server.imports.runImport.itsMarkersCouldNotBeRead",
+      "server.imports.runImport.itsMarkersCouldNotBeRead",
+      "server.imports.runImport.itsMarkersCouldNotBeRead",
     ]);
   });
 
-  it('leaves collections alone where they cannot be built, and runs nothing that was not planned', async () => {
+  it("leaves collections alone where they cannot be built, and runs nothing that was not planned", async () => {
     const { db } = await aLibraryToImportInto(await aHousehold());
     const { services } = someImportServices(db, aSourceToImport(), { collections: null });
     const run = await aPlannedRun(services);
 
-    expect(await runImport(services, run.id, 'job')).toBe('completed');
-    expect(await runImport(services, 'missing', 'job')).toBe('missing');
+    expect(await runImport(services, run.id, "job")).toBe("completed");
+    expect(await runImport(services, "missing", "job")).toBe("missing");
     expect(
       await db
         .select()
         .from(watchProgress)
-        .where(and(eq(watchProgress.mediaItemId, 'heat'), eq(watchProgress.isFinished, false))),
+        .where(and(eq(watchProgress.mediaItemId, "heat"), eq(watchProgress.isFinished, false))),
     ).toHaveLength(1);
   });
 });

@@ -1,17 +1,17 @@
-import { AgeRating } from '@ValenceLabs/core/components/AgeRating/AgeRating';
-import type { AgeRatingSystem } from '@ValenceLabs/core/components/AgeRating/AgeRating.types';
-import { ageRatingOf } from '@ValenceCore/functions/ageRatingOf';
-import type { TitleRatingProps } from './TitleRating.types';
+import { AgeRating } from "@ValenceLabs/core/components/AgeRating/AgeRating";
+import type { AgeRatingSystem } from "@ValenceLabs/core/components/AgeRating/AgeRating.types";
+import { ageRatingOf } from "@ValenceCore/functions/ageRatingOf";
+import type { TitleRatingProps } from "./TitleRating.types";
 
 const SYSTEMS: Readonly<Record<string, AgeRatingSystem>> = {
-  bbfc: 'bbfc',
-  mpa: 'mpa',
-  tv: 'tv',
-  ifco: 'ifco',
-  acb: 'acb',
-  fsk: 'fsk',
-  kijkwijzer: 'kijkwijzer',
-  icaa: 'icaa',
+  bbfc: "bbfc",
+  mpa: "mpa",
+  tv: "tv",
+  ifco: "ifco",
+  acb: "acb",
+  fsk: "fsk",
+  kijkwijzer: "kijkwijzer",
+  icaa: "icaa",
 };
 
 /**
@@ -23,14 +23,14 @@ const SYSTEMS: Readonly<Record<string, AgeRatingSystem>> = {
  * @param size - How tall it stands.
  * @param className - Extra classes for the caller's own layout.
  */
-const TitleRating = ({ certification, region, size = 'sm', className }: TitleRatingProps) => {
+const TitleRating = ({ certification, region, size = "sm", className }: TitleRatingProps) => {
   const rating = ageRatingOf(region, certification);
-  const [board = '', ...mark] = rating.picture?.split('-') ?? [];
+  const [board = "", ...mark] = rating.picture?.split("-") ?? [];
   const system = SYSTEMS[board] ?? null;
 
   return (
     <AgeRating
-      rating={system === null ? rating.said : mark.join('-')}
+      rating={system === null ? rating.said : mark.join("-")}
       system={system}
       label={rating.label}
       size={size}
@@ -39,6 +39,6 @@ const TitleRating = ({ certification, region, size = 'sm', className }: TitleRat
   );
 };
 
-TitleRating.displayName = 'TitleRating';
+TitleRating.displayName = "TitleRating";
 
 export { TitleRating };

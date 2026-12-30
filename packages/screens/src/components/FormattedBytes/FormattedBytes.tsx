@@ -1,6 +1,6 @@
-import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
-import { sizeOfBytes } from '@ValenceCore/functions/sizeOfBytes';
-import type { FormattedBytesProps } from './FormattedBytes.types';
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { sizeOfBytes } from "@ValenceCore/functions/sizeOfBytes";
+import type { FormattedBytesProps } from "./FormattedBytes.types";
 
 /**
  * A size written the way every other size in Valence is — `1.4 GB`, `356 MB` — with its digits set
@@ -11,7 +11,7 @@ import type { FormattedBytesProps } from './FormattedBytes.types';
  * @param suffix - Text written straight after the unit, such as ` free`.
  * @param className - Extra classes for the caller's own layout.
  */
-const FormattedBytes = ({ bytes, prefix, suffix = '', className }: FormattedBytesProps) => {
+const FormattedBytes = ({ bytes, prefix, suffix = "", className }: FormattedBytesProps) => {
   const { value, unit, decimals } = sizeOfBytes(bytes);
 
   return (
@@ -25,6 +25,6 @@ const FormattedBytes = ({ bytes, prefix, suffix = '', className }: FormattedByte
   );
 };
 
-FormattedBytes.displayName = 'FormattedBytes';
+FormattedBytes.displayName = "FormattedBytes";
 
 export { FormattedBytes };

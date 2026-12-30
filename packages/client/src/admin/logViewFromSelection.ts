@@ -1,5 +1,5 @@
-import { parseLogSearch } from './parseLogSearch';
-import type { LogView } from './logView.types';
+import { parseLogSearch } from "./parseLogSearch";
+import type { LogView } from "./logView.types";
 
 /**
  * A view with its filters replaced by the ones named, as a menu or a row of chips hands them back.
@@ -10,7 +10,7 @@ import type { LogView } from './logView.types';
  * @returns The view with those filters.
  */
 const logViewFromSelection = (view: LogView, selected: ReadonlySet<string>): LogView => {
-  const parsed = parseLogSearch([...selected].join(' '));
+  const parsed = parseLogSearch([...selected].join(" "));
 
   return {
     ...view,

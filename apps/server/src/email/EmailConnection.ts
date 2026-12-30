@@ -1,4 +1,4 @@
-import type { EmailSecurity } from '@ValenceContracts/schemas/EmailSettings';
+import type { EmailSecurity } from "@ValenceContracts/schemas/EmailSettings";
 
 type SmtpServer = {
   host: string;

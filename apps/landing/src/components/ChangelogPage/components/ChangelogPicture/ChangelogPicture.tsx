@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import type { ChangelogPictureProps } from './ChangelogPicture.types';
+import { useState } from "react";
+import type { ChangelogPictureProps } from "./ChangelogPicture.types";
 
 /**
  * A picture of what changed, on a soft rounded surface without a frame, and left
@@ -20,7 +20,7 @@ const ChangelogPicture = ({ picture, isEager = false }: ChangelogPictureProps) =
       <img
         src={picture.src}
         alt={picture.alt}
-        loading={isEager ? 'eager' : 'lazy'}
+        loading={isEager ? "eager" : "lazy"}
         className="block w-full"
         onError={() => {
           setIsMissing(true);
@@ -30,6 +30,6 @@ const ChangelogPicture = ({ picture, isEager = false }: ChangelogPictureProps) =
   );
 };
 
-ChangelogPicture.displayName = 'ChangelogPicture';
+ChangelogPicture.displayName = "ChangelogPicture";
 
 export { ChangelogPicture };

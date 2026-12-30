@@ -1,14 +1,14 @@
-import type { UpdateCheckResult } from 'electron-updater';
-import type { DesktopUpdate } from '@ValenceContracts/schemas/DesktopUpdate';
+import type { UpdateCheckResult } from "electron-updater";
+import type { DesktopUpdate } from "@ValenceContracts/schemas/DesktopUpdate";
 
 type Updater = {
   checkForUpdates: () => Promise<UpdateCheckResult | null>;
   downloadUpdate: () => Promise<string[]>;
   quitAndInstall: (isSilent?: boolean, isForceRunAfter?: boolean) => void;
-  on(event: 'update-available', listener: (info: { version: string }) => void): void;
-  on(event: 'download-progress', listener: (progress: { percent: number }) => void): void;
-  on(event: 'update-downloaded', listener: (info: { version: string }) => void): void;
-  on(event: 'error', listener: (error: Error) => void): void;
+  on(event: "update-available", listener: (info: { version: string }) => void): void;
+  on(event: "download-progress", listener: (progress: { percent: number }) => void): void;
+  on(event: "update-downloaded", listener: (info: { version: string }) => void): void;
+  on(event: "error", listener: (error: Error) => void): void;
 };
 
 type FollowTheUpdatesNeeds = {
@@ -58,7 +58,7 @@ const followTheUpdates = ({
   beforeInstalling,
   log,
 }: FollowTheUpdatesNeeds): FollowedUpdates => {
-  let update: DesktopUpdate = { kind: 'none' };
+  let update: DesktopUpdate = { kind: "none" };
   let timer: ReturnType<typeof setTimeout> | null = null;
   let stopped = false;
   let isChecking = false;
@@ -69,31 +69,31 @@ const followTheUpdates = ({
     onChange(next);
   };
 
-  updater.on('update-available', (info) => {
-    if (update.kind === 'downloading') {
+  updater.on("update-available", (info) => {
+    if (update.kind === "downloading") {
       return;
     }
 
-    if (update.kind !== 'none' && update.version === info.version) {
+    if (update.kind !== "none" && update.version === info.version) {
       return;
     }
 
-    become({ kind: 'available', version: info.version });
+    become({ kind: "available", version: info.version });
   });
 
-  updater.on('download-progress', (progress) => {
-    if (update.kind !== 'downloading') {
+  updater.on("download-progress", (progress) => {
+    if (update.kind !== "downloading") {
       return;
     }
 
     const percent = Math.min(100, Math.max(0, Math.floor(progress.percent)));
 
     if (percent !== update.percent) {
-      become({ kind: 'downloading', version: update.version, percent });
+      become({ kind: "downloading", version: update.version, percent });
     }
   });
 
-  updater.on('update-downloaded', (info) => {
+  updater.on("update-downloaded", (info) => {
     log(`Downloaded ${info.version}, restarting to install it`);
     isInstalling = true;
 
@@ -108,18 +108,18 @@ const followTheUpdates = ({
     updater.quitAndInstall(true, true);
   });
 
-  updater.on('error', (error) => {
+  updater.on("error", (error) => {
     log(`Failed: ${error.message}`);
 
-    if (isInstalling && update.kind === 'downloading') {
+    if (isInstalling && update.kind === "downloading") {
       isInstalling = false;
-      become({ kind: 'failed', version: update.version });
+      become({ kind: "failed", version: update.version });
     }
   });
 
   const checkOnce = (): void => {
     const asking =
-      update.kind === 'downloading' ? Promise.resolve(null) : updater.checkForUpdates();
+      update.kind === "downloading" ? Promise.resolve(null) : updater.checkForUpdates();
 
     isChecking = true;
 
@@ -152,7 +152,7 @@ const followTheUpdates = ({
       checkOnce();
     },
     download: () => {
-      if (update.kind !== 'available' && update.kind !== 'failed') {
+      if (update.kind !== "available" && update.kind !== "failed") {
         return;
       }
 
@@ -160,11 +160,11 @@ const followTheUpdates = ({
 
       log(`Asked to download ${version}`);
       isInstalling = false;
-      become({ kind: 'downloading', version, percent: 0 });
+      become({ kind: "downloading", version, percent: 0 });
 
       void updater.downloadUpdate().catch(() => {
-        if (update.kind === 'downloading') {
-          become({ kind: 'failed', version });
+        if (update.kind === "downloading") {
+          become({ kind: "failed", version });
         }
       });
     },

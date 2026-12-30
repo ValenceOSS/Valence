@@ -1,15 +1,15 @@
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { PlaybackProblemSchema } from '@ValenceContracts/schemas/PlaybackProblem';
-import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
-import { StreamPlayedSchema } from '@ValenceContracts/schemas/StreamOffer';
-import type { StreamPlayed } from '@ValenceContracts/schemas/StreamOffer';
-import { t } from '@ValenceI18n/t';
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { PlaybackProblemSchema } from "@ValenceContracts/schemas/PlaybackProblem";
+import type { PlaybackProblem } from "@ValenceContracts/schemas/PlaybackProblem";
+import { StreamPlayedSchema } from "@ValenceContracts/schemas/StreamOffer";
+import type { StreamPlayed } from "@ValenceContracts/schemas/StreamOffer";
+import { t } from "@ValenceI18n/t";
 
 type StreamPlayAnswer =
   | StreamPlayed
   | {
-      kind: 'refused';
+      kind: "refused";
       message: string;
       problem: PlaybackProblem | null;
       isGone: boolean;
@@ -36,18 +36,18 @@ const FORBIDDEN = 403;
  *   viewer may not play it at all, which no other stream of it would change.
  */
 const playStream = async (streamId: string): Promise<StreamPlayAnswer> => {
-  const response = await fetch('/api/streams/play', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json', accept: 'application/json' },
+  const response = await fetch("/api/streams/play", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json", accept: "application/json" },
     body: JSON.stringify({ streamId }),
   }).catch(() => null);
 
   if (response === null) {
     return {
-      kind: 'refused',
-      message: t('common.theServerCouldNotBeReached'),
-      problem: 'unreachable',
+      kind: "refused",
+      message: t("common.theServerCouldNotBeReached"),
+      problem: "unreachable",
       isGone: false,
       isForbidden: false,
     };
@@ -69,10 +69,10 @@ const playStream = async (streamId: string): Promise<StreamPlayAnswer> => {
   const refused = RefusedSchema.safeParse(body);
 
   return {
-    kind: 'refused',
+    kind: "refused",
     message: refused.success
       ? refused.data.error
-      : t('client.admin.readRefusal.thatCouldNotBeDoneTry'),
+      : t("client.admin.readRefusal.thatCouldNotBeDoneTry"),
     problem: refused.success ? (refused.data.problem ?? null) : null,
     isGone: response.status === GONE,
     isForbidden: response.status === UNAUTHORISED || response.status === FORBIDDEN,

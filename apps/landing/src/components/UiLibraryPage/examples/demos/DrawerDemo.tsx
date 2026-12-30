@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Drawer } from '@ValenceUI/Drawer';
+import { useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { Drawer } from "@ValenceUI/Drawer";
 
 /**
  * A button that slides a real drawer in from the edge, with something to read and a way to close it.
@@ -43,6 +43,6 @@ const DrawerDemo = () => {
   );
 };
 
-DrawerDemo.displayName = 'DrawerDemo';
+DrawerDemo.displayName = "DrawerDemo";
 
 export { DrawerDemo };

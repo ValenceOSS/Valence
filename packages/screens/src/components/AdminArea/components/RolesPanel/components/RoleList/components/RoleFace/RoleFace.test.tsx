@@ -1,10 +1,10 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { RoleFace } from './RoleFace';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { RoleFace } from "./RoleFace";
 
-describe('RoleFace', () => {
-  it('names the role and counts who holds it', () => {
+describe("RoleFace", () => {
+  it("names the role and counts who holds it", () => {
     render(
       <RoleFace
         name="Member"
@@ -18,10 +18,10 @@ describe('RoleFace', () => {
       />,
     );
 
-    const face = screen.getByRole('button', { name: /Member/ });
+    const face = screen.getByRole("button", { name: /Member/ });
 
-    expect(face).toHaveTextContent('3 members');
-    expect(face).not.toHaveAttribute('aria-current');
+    expect(face).toHaveTextContent("3 members");
+    expect(face).not.toHaveAttribute("aria-current");
   });
 
   it('counts one holder without saying "1 members"', () => {
@@ -38,10 +38,10 @@ describe('RoleFace', () => {
       />,
     );
 
-    expect(screen.getByText('1 member')).toBeInTheDocument();
+    expect(screen.getByText("1 member")).toBeInTheDocument();
   });
 
-  it('counts nobody for a role not saved yet', () => {
+  it("counts nobody for a role not saved yet", () => {
     render(
       <RoleFace
         name="New role"
@@ -55,10 +55,10 @@ describe('RoleFace', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: 'New role' })).not.toHaveTextContent(/member/);
+    expect(screen.getByRole("button", { name: "New role" })).not.toHaveTextContent(/member/);
   });
 
-  it('marks the role open beside the list', () => {
+  it("marks the role open beside the list", () => {
     render(
       <RoleFace
         name="Member"
@@ -72,10 +72,10 @@ describe('RoleFace', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: /Member/ })).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole("button", { name: /Member/ })).toHaveAttribute("aria-current", "true");
   });
 
-  it('is told when it is pressed', async () => {
+  it("is told when it is pressed", async () => {
     const onChoose = vi.fn();
 
     render(
@@ -91,12 +91,12 @@ describe('RoleFace', () => {
       />,
     );
 
-    await userEvent.click(screen.getByRole('button', { name: /Member/ }));
+    await userEvent.click(screen.getByRole("button", { name: /Member/ }));
 
     expect(onChoose).toHaveBeenCalledTimes(1);
   });
 
-  it('draws what leads it inside the face, and its menu beside the face', () => {
+  it("draws what leads it inside the face, and its menu beside the face", () => {
     render(
       <RoleFace
         name="Administrator"
@@ -110,15 +110,15 @@ describe('RoleFace', () => {
       />,
     );
 
-    const face = screen.getByRole('button', { name: /Administrator/ });
+    const face = screen.getByRole("button", { name: /Administrator/ });
 
-    expect(face).toContainElement(screen.getByRole('img', { name: 'Above your role' }));
+    expect(face).toContainElement(screen.getByRole("img", { name: "Above your role" }));
     expect(face).not.toContainElement(
-      screen.getByRole('group', { name: 'Actions for Administrator' }),
+      screen.getByRole("group", { name: "Actions for Administrator" }),
     );
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(RoleFace.displayName).toBe('RoleFace');
+  it("sets a display name so devtools can identify it", () => {
+    expect(RoleFace.displayName).toBe("RoleFace");
   });
 });

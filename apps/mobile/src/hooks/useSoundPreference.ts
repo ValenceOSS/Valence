@@ -1,5 +1,5 @@
-import { useCallback, useSyncExternalStore } from 'react';
-import { readSoundPreference, saveSoundPreference } from '@ValenceClient/playback/soundPreference';
+import { useCallback, useSyncExternalStore } from "react";
+import { readSoundPreference, saveSoundPreference } from "@ValenceClient/playback/soundPreference";
 
 const listeners = new Set<() => void>();
 
@@ -11,7 +11,7 @@ let isMuted: boolean | null = null;
  * @returns Whether they are.
  */
 const isMutedNow = (): boolean => {
-  isMuted ??= readSoundPreference() === 'muted';
+  isMuted ??= readSoundPreference() === "muted";
 
   return isMuted;
 };
@@ -42,7 +42,7 @@ const useSoundPreference = (): { isMuted: boolean; toggle: () => void } => {
 
   const toggle = useCallback(() => {
     isMuted = !isMutedNow();
-    saveSoundPreference(isMuted ? 'muted' : 'audible');
+    saveSoundPreference(isMuted ? "muted" : "audible");
     listeners.forEach((listener) => {
       listener();
     });

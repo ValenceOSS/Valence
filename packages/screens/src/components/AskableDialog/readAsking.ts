@@ -1,7 +1,7 @@
-import { MediaRequestKindSchema } from '@ValenceContracts/schemas/MediaRequest';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import { MediaRequestKindSchema } from "@ValenceContracts/schemas/MediaRequest";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
-const MORE = ':more';
+const MORE = ":more";
 
 const SEASON = /:more:(\d+)$/u;
 
@@ -25,11 +25,11 @@ const readAsking = (
   const asked = seasonAt === null ? asking : asking.slice(0, seasonAt.index + MORE.length);
   const isMore = asked.endsWith(MORE);
   const named = isMore ? asked.slice(0, -MORE.length) : asked;
-  const split = named.indexOf(':');
+  const split = named.indexOf(":");
   const kind = MediaRequestKindSchema.safeParse(named.slice(0, split));
   const id = named.slice(split + 1);
 
-  if (split === -1 || !kind.success || id === '') {
+  if (split === -1 || !kind.success || id === "") {
     return null;
   }
 

@@ -1,4 +1,4 @@
-import type { WallActions } from '@ValenceScreens/components/PosterWall/PosterWall.types';
+import type { WallActions } from "@ValenceScreens/components/PosterWall/PosterWall.types";
 
 type WallFieldProps = WallActions;
 

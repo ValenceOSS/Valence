@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type MetricsSectionProps = {
   id: string;
   title: string;
   description?: string;
-  ground?: 'back' | 'features';
+  ground?: "back" | "features";
   children: ReactNode;
 };
 

@@ -1,20 +1,20 @@
-import { withFrameQuery } from '@ValenceContracts/functions/withFrameQuery';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
+import { withFrameQuery } from "@ValenceContracts/functions/withFrameQuery";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
 import {
   PlaylistDetailReadSchema,
   PlaylistListReadSchema,
   PlaylistSummaryReadSchema,
-} from '@ValenceContracts/schemas/Playlist';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
+} from "@ValenceContracts/schemas/Playlist";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
 import type {
   CreatePlaylist,
   PlaylistDetail,
   PlaylistSummary,
   UpdatePlaylist,
-} from '@ValenceContracts/schemas/Playlist';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/Playlist";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Sends a change to the playlists and reads back whether it was taken.
@@ -27,8 +27,8 @@ import { t } from '@ValenceI18n/t';
 const change = (path: string, method: string, body?: object): Promise<Response | null> =>
   fetch(path, {
     method,
-    credentials: 'same-origin',
-    headers: body === undefined ? {} : { 'content-type': 'application/json' },
+    credentials: "same-origin",
+    headers: body === undefined ? {} : { "content-type": "application/json" },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   }).catch(() => null);
 
@@ -38,7 +38,7 @@ const change = (path: string, method: string, body?: object): Promise<Response |
  * @returns The playlists, most recently changed first.
  */
 const fetchPlaylists = async (): Promise<PlaylistSummary[]> =>
-  (await readFromServer('/api/playlists', PlaylistListReadSchema)).playlists;
+  (await readFromServer("/api/playlists", PlaylistListReadSchema)).playlists;
 
 /**
  * Reads a playlist, less anything this profile may not see.
@@ -56,7 +56,7 @@ const fetchPlaylist = (playlistId: string): Promise<PlaylistDetail> =>
  * @returns The playlist, or nothing where it could not be made.
  */
 const createPlaylist = async (input: CreatePlaylist): Promise<PlaylistSummary | null> => {
-  const response = await change('/api/playlists', 'POST', input);
+  const response = await change("/api/playlists", "POST", input);
 
   if (response === null || !response.ok) {
     return null;
@@ -75,7 +75,7 @@ const createPlaylist = async (input: CreatePlaylist): Promise<PlaylistSummary | 
  * @returns Whether it was changed.
  */
 const updatePlaylist = async (playlistId: string, patch: UpdatePlaylist): Promise<boolean> =>
-  (await change(`/api/playlists/${playlistId}`, 'PATCH', patch))?.ok === true;
+  (await change(`/api/playlists/${playlistId}`, "PATCH", patch))?.ok === true;
 
 /**
  * Deletes one of this profile's playlists.
@@ -84,7 +84,7 @@ const updatePlaylist = async (playlistId: string, patch: UpdatePlaylist): Promis
  * @returns Whether it was deleted.
  */
 const removePlaylist = async (playlistId: string): Promise<boolean> =>
-  (await change(`/api/playlists/${playlistId}`, 'DELETE'))?.ok === true;
+  (await change(`/api/playlists/${playlistId}`, "DELETE"))?.ok === true;
 
 /**
  * Adds to the end of one of this profile's playlists.
@@ -97,7 +97,7 @@ const addToPlaylist = async (
   playlistId: string,
   mediaItemIds: readonly string[],
 ): Promise<boolean> =>
-  (await change(`/api/playlists/${playlistId}/entries`, 'POST', { mediaItemIds }))?.ok === true;
+  (await change(`/api/playlists/${playlistId}/entries`, "POST", { mediaItemIds }))?.ok === true;
 
 /**
  * Moves an entry to just after another, or to the top.
@@ -112,7 +112,7 @@ const moveInPlaylist = async (
   entryId: string,
   afterEntryId: string | null,
 ): Promise<boolean> =>
-  (await change(`/api/playlists/${playlistId}/entries/${entryId}`, 'PATCH', { afterEntryId }))
+  (await change(`/api/playlists/${playlistId}/entries/${entryId}`, "PATCH", { afterEntryId }))
     ?.ok === true;
 
 /**
@@ -123,7 +123,7 @@ const moveInPlaylist = async (
  * @returns Whether it was taken out.
  */
 const dropFromPlaylist = async (playlistId: string, entryId: string): Promise<boolean> =>
-  (await change(`/api/playlists/${playlistId}/entries/${entryId}`, 'DELETE'))?.ok === true;
+  (await change(`/api/playlists/${playlistId}/entries/${entryId}`, "DELETE"))?.ok === true;
 
 /**
  * Links an entry of one of this profile's playlists, a song the library was not found to hold, to a
@@ -139,7 +139,7 @@ const linkPlaylistEntry = async (
   entryId: string,
   trackId: string,
 ): Promise<boolean> =>
-  (await change(`/api/playlists/${playlistId}/entries/${entryId}/link`, 'PUT', { trackId }))?.ok ===
+  (await change(`/api/playlists/${playlistId}/entries/${entryId}/link`, "PUT", { trackId }))?.ok ===
   true;
 
 /**
@@ -151,7 +151,7 @@ const linkPlaylistEntry = async (
  * @returns Whether it was unlinked.
  */
 const unlinkPlaylistEntry = async (playlistId: string, entryId: string): Promise<boolean> =>
-  (await change(`/api/playlists/${playlistId}/entries/${entryId}/link`, 'DELETE'))?.ok === true;
+  (await change(`/api/playlists/${playlistId}/entries/${entryId}/link`, "DELETE"))?.ok === true;
 
 /**
  * Where a playlist's own cover is read from, versioned by when the playlist last changed so a new
@@ -179,14 +179,14 @@ const savePlaylistArtwork = async (
   frame: PhotoFrame | null = null,
 ): Promise<string | null> => {
   const response = await fetch(withFrameQuery(`/api/playlists/${playlistId}/artwork`, frame), {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': picture.type },
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": picture.type },
     body: picture,
   }).catch(() => null);
 
   if (response === null) {
-    return t('common.thatPictureCouldNotBeSent');
+    return t("common.thatPictureCouldNotBeSent");
   }
 
   if (response.ok) {
@@ -195,7 +195,7 @@ const savePlaylistArtwork = async (
 
   const said = RefusalSchema.safeParse(await response.json().catch(() => null));
 
-  return said.success ? said.data.error : t('common.thatPictureCouldNotBeUsed');
+  return said.success ? said.data.error : t("common.thatPictureCouldNotBeUsed");
 };
 
 /**
@@ -205,7 +205,7 @@ const savePlaylistArtwork = async (
  * @returns Whether it was taken away.
  */
 const dropPlaylistArtwork = async (playlistId: string): Promise<boolean> =>
-  (await change(`/api/playlists/${playlistId}/artwork`, 'DELETE'))?.ok === true;
+  (await change(`/api/playlists/${playlistId}/artwork`, "DELETE"))?.ok === true;
 
 export {
   addToPlaylist,

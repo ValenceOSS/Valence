@@ -1,14 +1,14 @@
-import { z } from 'zod';
+import { z } from "zod";
 import {
   AudioStreamSchema,
   ContainerSchema,
   SubtitleStreamSchema,
   VideoCodecSchema,
   VideoRangeSchema,
-} from './MediaItem';
-import { QualityStepIdSchema } from './QualityStep';
+} from "./MediaItem";
+import { QualityStepIdSchema } from "./QualityStep";
 
-const RENDITION_KINDS = ['pinned'] as const;
+const RENDITION_KINDS = ["pinned"] as const;
 
 const RenditionKindSchema = z.enum(RENDITION_KINDS);
 
@@ -17,7 +17,7 @@ const RenditionSchema = z.object({
   mediaItemId: z.string().uuid(),
   kind: RenditionKindSchema,
   label: z.string().min(1),
-  fileName: z.string().default(''),
+  fileName: z.string().default(""),
   quality: QualityStepIdSchema.nullable(),
   sizeBytes: z.number().nonnegative(),
   container: ContainerSchema,
@@ -37,7 +37,7 @@ const RenditionSchema = z.object({
   videoRotationDegrees: z.number().int().nullish(),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
-  audioStreams: z.array(AudioStreamSchema).describe('Every audio track. A silent video has none.'),
+  audioStreams: z.array(AudioStreamSchema).describe("Every audio track. A silent video has none."),
   subtitleStreams: z.array(SubtitleStreamSchema),
   createdAt: z.string().datetime(),
 });

@@ -1,4 +1,4 @@
-import { useTheChosenAppearance } from '@ValenceMobile/theme/useTheChosenAppearance';
+import { useTheChosenAppearance } from "@ValenceMobile/theme/useTheChosenAppearance";
 
 /**
  * Keeps what the system draws for the app in the appearance somebody chose, from the moment the
@@ -10,6 +10,6 @@ const TheChosenAppearance = () => {
   return null;
 };
 
-TheChosenAppearance.displayName = 'TheChosenAppearance';
+TheChosenAppearance.displayName = "TheChosenAppearance";
 
 export { TheChosenAppearance };

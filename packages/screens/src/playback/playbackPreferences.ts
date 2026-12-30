@@ -1,8 +1,8 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const STORAGE_KEY = 'valence.playback';
+const STORAGE_KEY = "valence.playback";
 
-const SUBTITLES_OFF = 'off';
+const SUBTITLES_OFF = "off";
 
 const PreferencesSchema = z.object({
   volume: z.number().min(0).max(1).default(1),
@@ -13,7 +13,7 @@ const PreferencesSchema = z.object({
   showsRemaining: z.boolean().default(false),
   directPlaysMore: z.boolean().default(true),
   hdrBrightness: z.number().min(0.5).max(3).default(1),
-  streamingFormat: z.enum(['hls', 'dash']).default('hls'),
+  streamingFormat: z.enum(["hls", "dash"]).default("hls"),
   connections: z.number().int().min(1).max(4).default(3),
 });
 
@@ -28,7 +28,7 @@ const DEFAULTS: PlaybackPreferences = {
   showsRemaining: false,
   directPlaysMore: true,
   hdrBrightness: 1,
-  streamingFormat: 'hls',
+  streamingFormat: "hls",
   connections: 3,
 };
 

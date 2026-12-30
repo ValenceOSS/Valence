@@ -1,6 +1,6 @@
-import { Link } from '@ValenceUI/Link';
-import { whereTo } from '@ValenceUI/SiteNav/whereTo';
-import type { NavLinkProps } from './NavLink.types';
+import { Link } from "@ValenceUI/Link";
+import { whereTo } from "@ValenceUI/SiteNav/whereTo";
+import type { NavLinkProps } from "./NavLink.types";
 
 /**
  * A link in the bar: through the site's own link where the place is on the site the bar is on,
@@ -43,6 +43,6 @@ const NavLink = ({
   );
 };
 
-NavLink.displayName = 'NavLink';
+NavLink.displayName = "NavLink";
 
 export { NavLink };

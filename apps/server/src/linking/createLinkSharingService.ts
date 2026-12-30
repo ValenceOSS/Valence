@@ -1,23 +1,23 @@
-import { createBriefVerdicts } from '@ValenceServer/linking/content/createBriefVerdicts';
-import { MINUTE_MS } from '@ValenceCore/tokens/MINUTE_MS';
-import { createRateLimiter } from './createRateLimiter';
-import { federationReachOf } from './federationReachOf';
-import { FEDERATION_PATH } from './FEDERATION_PATH';
-import { peerMayReach } from './peerMayReach';
-import { signAsPerson } from './signAsPerson';
+import { createBriefVerdicts } from "@ValenceServer/linking/content/createBriefVerdicts";
+import { MINUTE_MS } from "@ValenceCore/tokens/MINUTE_MS";
+import { createRateLimiter } from "./createRateLimiter";
+import { federationReachOf } from "./federationReachOf";
+import { FEDERATION_PATH } from "./FEDERATION_PATH";
+import { peerMayReach } from "./peerMayReach";
+import { signAsPerson } from "./signAsPerson";
 import type {
   FederationAction,
   FederationOutcome,
   SharedLibrary,
-} from '@ValenceContracts/schemas/LinkSharing';
-import type { LinkService } from './LinkService';
-import type { Admission, LinkSharingService } from './LinkSharingService';
-import type { LinkSharingStore } from './LinkSharingStore';
-import type { LinkStore } from './LinkStore';
-import type { PeerClient } from './createPeerClient';
-import type { PeerItem } from './PeerItem';
-import type { PeerSubject } from './FederationReach';
-import type { ClaimedTitle, PeerClaims } from './createPeerClaims';
+} from "@ValenceContracts/schemas/LinkSharing";
+import type { LinkService } from "./LinkService";
+import type { Admission, LinkSharingService } from "./LinkSharingService";
+import type { LinkSharingStore } from "./LinkSharingStore";
+import type { LinkStore } from "./LinkStore";
+import type { PeerClient } from "./createPeerClient";
+import type { PeerItem } from "./PeerItem";
+import type { PeerSubject } from "./FederationReach";
+import type { ClaimedTitle, PeerClaims } from "./createPeerClaims";
 
 const MOST_FROM_A_SERVER = 1200;
 
@@ -119,26 +119,26 @@ const createLinkSharingService = ({
 
   const refused = (
     status: 401 | 403 | 429,
-    code: Extract<Admission, { kind: 'refused' }>['code'],
-  ): Admission => ({ kind: 'refused', status, code });
+    code: Extract<Admission, { kind: "refused" }>["code"],
+  ): Admission => ({ kind: "refused", status, code });
 
   const sharingVerdicts = createBriefVerdicts(SHARING_VERDICT_LASTS_MS);
 
   const linkedServer = async (id: string) => {
     const server = await links.readServer(id);
 
-    return server?.state === 'linked' ? server : null;
+    return server?.state === "linked" ? server : null;
   };
 
   return {
     admit: async ({ method, path, authorization }) => {
       const reach = federationReachOf(method, path);
 
-      if (reach.kind === 'pairing' || reach.kind === 'ticket') {
-        return { kind: 'pairing' };
+      if (reach.kind === "pairing" || reach.kind === "ticket") {
+        return { kind: "pairing" };
       }
 
-      const token = BEARER.exec(authorization ?? '')?.[1];
+      const token = BEARER.exec(authorization ?? "")?.[1];
       const signer =
         token === undefined
           ? null
@@ -148,8 +148,8 @@ const createLinkSharingService = ({
             });
       const server = signer === null ? null : await links.readServerByFingerprint(signer.from);
 
-      if (server?.state !== 'linked' || signer === null) {
-        return refused(401, 'error.linking.notSignedByALinkedServer');
+      if (server?.state !== "linked" || signer === null) {
+        return refused(401, "error.linking.notSignedByALinkedServer");
       }
 
       const at = now();
@@ -158,18 +158,18 @@ const createLinkSharingService = ({
         await links.changeServer(server.id, { lastSeenAt: at });
       }
 
-      if (reach.kind === 'refused') {
+      if (reach.kind === "refused") {
         warn(
           `linking: ${server.name} asked for ${method} ${path}, which is not open to a linked server`,
         );
 
-        return refused(403, 'error.linking.thatIsNotSharedWithYourServer');
+        return refused(403, "error.linking.thatIsNotSharedWithYourServer");
       }
 
       const claimed =
-        reach.kind === 'claimed' ? claims.claimedBy(reach.claim, reach.id, server.id) : null;
+        reach.kind === "claimed" ? claims.claimedBy(reach.claim, reach.id, server.id) : null;
       const heartbeatFor =
-        reach.kind === 'claimed' && reach.isAHeartbeat && claimed !== null
+        reach.kind === "claimed" && reach.isAHeartbeat && claimed !== null
           ? `${server.id}:${reach.id}`
           : null;
       const isWithinItsRate =
@@ -199,7 +199,7 @@ const createLinkSharingService = ({
         knownPeople.set(server.id, known);
       }
 
-      const subject = reach.kind === 'subject' ? await subjectOf(reach.subject) : null;
+      const subject = reach.kind === "subject" ? await subjectOf(reach.subject) : null;
       const title: ClaimedTitle =
         subject !== null
           ? { mediaId: subject.id, title: subject.title }
@@ -222,67 +222,67 @@ const createLinkSharingService = ({
         !hasRoom ||
         (person !== null && heartbeatFor === null && !personMayAsk(`${server.id}:${person.id}`))
       ) {
-        await record(reach.action, 'tooMany');
+        await record(reach.action, "tooMany");
         warn(`linking: ${server.name} is asking too often, and was slowed down`);
 
-        return refused(429, 'error.linking.yourServerIsAskingTooOften');
+        return refused(429, "error.linking.yourServerIsAskingTooOften");
       }
 
       if (person !== null && person.blockedAt !== null) {
-        await record(reach.action, 'blocked');
+        await record(reach.action, "blocked");
 
-        return refused(403, 'error.linking.thisPersonMayNotWatchFromHere');
+        return refused(403, "error.linking.thisPersonMayNotWatchFromHere");
       }
 
       if (
-        reach.action === 'activity' &&
+        reach.action === "activity" &&
         (await sharing.readSharing(server.id))?.showsActivity !== true
       ) {
-        await record(reach.action, 'notShared');
+        await record(reach.action, "notShared");
 
-        return refused(403, 'error.linking.thatServerDoesNotShowItsRecord');
+        return refused(403, "error.linking.thatServerDoesNotShowItsRecord");
       }
 
       const shared = await sharing.readSharing(server.id);
 
-      if (reach.kind === 'catalogue' && shared?.libraryIds.includes(reach.libraryId) !== true) {
-        await record(reach.action, 'notShared');
+      if (reach.kind === "catalogue" && shared?.libraryIds.includes(reach.libraryId) !== true) {
+        await record(reach.action, "notShared");
 
-        return refused(403, 'error.linking.thatIsNotSharedWithYourServer');
+        return refused(403, "error.linking.thatIsNotSharedWithYourServer");
       }
 
-      if (reach.action === 'subtitles' && shared?.findsTheirSubtitles !== true) {
-        await record(reach.action, 'notShared');
+      if (reach.action === "subtitles" && shared?.findsTheirSubtitles !== true) {
+        await record(reach.action, "notShared");
 
-        return refused(403, 'error.linking.yourServerMayNotFindSubtitlesHere');
+        return refused(403, "error.linking.yourServerMayNotFindSubtitlesHere");
       }
 
-      if (reach.kind === 'subject') {
+      if (reach.kind === "subject") {
         const outcome =
-          subject === null || shared === null ? 'notShared' : peerMayReach(shared, subject);
+          subject === null || shared === null ? "notShared" : peerMayReach(shared, subject);
 
-        if (outcome !== 'allowed') {
+        if (outcome !== "allowed") {
           await record(reach.action, outcome);
 
-          return refused(403, 'error.linking.thatIsNotSharedWithYourServer');
+          return refused(403, "error.linking.thatIsNotSharedWithYourServer");
         }
       }
 
-      if (reach.kind === 'claimed' && claimed === null) {
-        await record(reach.action, 'notShared');
+      if (reach.kind === "claimed" && claimed === null) {
+        await record(reach.action, "notShared");
 
-        return refused(403, 'error.linking.thatIsNotSharedWithYourServer');
+        return refused(403, "error.linking.thatIsNotSharedWithYourServer");
       }
 
-      await record(reach.action, 'allowed');
+      await record(reach.action, "allowed");
 
       return {
-        kind: 'admitted',
+        kind: "admitted",
         serverId: server.id,
         personId: person?.id ?? null,
         action: reach.action,
-        inner: reach.kind === 'subject' || reach.kind === 'claimed' ? reach.inner : null,
-        libraryId: reach.kind === 'catalogue' ? reach.libraryId : null,
+        inner: reach.kind === "subject" || reach.kind === "claimed" ? reach.inner : null,
+        libraryId: reach.kind === "catalogue" ? reach.libraryId : null,
         title,
         serverName: server.name,
         personName: person?.name ?? null,
@@ -290,14 +290,14 @@ const createLinkSharingService = ({
       };
     },
 
-    subjectOfTitle: (mediaId) => subjectOf({ kind: 'item', id: mediaId }),
+    subjectOfTitle: (mediaId) => subjectOf({ kind: "item", id: mediaId }),
 
     stillReaches: async ({ serverId, isWhole, subjectId }) => {
-      if ((await links.readServer(serverId))?.state !== 'linked') {
+      if ((await links.readServer(serverId))?.state !== "linked") {
         return false;
       }
 
-      const claimed = isWhole ? null : claims.claimedBy('session', subjectId, serverId);
+      const claimed = isWhole ? null : claims.claimedBy("session", subjectId, serverId);
 
       if (!isWhole && claimed === null) {
         return false;
@@ -312,10 +312,10 @@ const createLinkSharingService = ({
       return sharingVerdicts.judge(`${serverId}:${mediaId}`, async () => {
         const [shared, subject] = await Promise.all([
           sharing.readSharing(serverId),
-          subjectOf({ kind: 'item', id: mediaId }),
+          subjectOf({ kind: "item", id: mediaId }),
         ]);
 
-        return shared !== null && subject !== null && peerMayReach(shared, subject) === 'allowed';
+        return shared !== null && subject !== null && peerMayReach(shared, subject) === "allowed";
       });
     },
 
@@ -347,7 +347,7 @@ const createLinkSharingService = ({
         const known = new Set((await libraries()).map((library) => library.id));
 
         if (change.libraryIds.some((libraryId) => !known.has(libraryId))) {
-          return { kind: 'noSuchLibrary' };
+          return { kind: "noSuchLibrary" };
         }
       }
 
@@ -355,7 +355,7 @@ const createLinkSharingService = ({
 
       sharingVerdicts.forget();
 
-      return changed === null ? { kind: 'noSuchServer' } : { kind: 'changed', sharing: changed };
+      return changed === null ? { kind: "noSuchServer" } : { kind: "changed", sharing: changed };
     },
 
     people: async (id) => ((await links.readServer(id)) === null ? null : sharing.listPeople(id)),
@@ -372,10 +372,10 @@ const createLinkSharingService = ({
         return null;
       }
 
-      const signed = await linking.signFor(id, undefined, { method: 'GET', route: '/libraries' });
+      const signed = await linking.signFor(id, undefined, { method: "GET", route: "/libraries" });
       const answered = signed === null ? null : await peers.libraries(signed.address, signed.token);
 
-      if (answered?.kind !== 'answered') {
+      if (answered?.kind !== "answered") {
         return { isReachable: false, libraries: [] };
       }
 
@@ -405,14 +405,14 @@ const createLinkSharingService = ({
         return null;
       }
 
-      const signed = await linking.signFor(id, undefined, { method: 'GET', route: '/activity' });
+      const signed = await linking.signFor(id, undefined, { method: "GET", route: "/activity" });
       const answered = signed === null ? null : await peers.activity(signed.address, signed.token);
 
-      if (answered?.kind === 'answered') {
-        return { standing: 'shown', entries: answered.answer };
+      if (answered?.kind === "answered") {
+        return { standing: "shown", entries: answered.answer };
       }
 
-      return { standing: answered?.kind === 'refused' ? 'notShown' : 'unreachable', entries: [] };
+      return { standing: answered?.kind === "refused" ? "notShown" : "unreachable", entries: [] };
     },
 
     askAs: async (id, person, asking) =>

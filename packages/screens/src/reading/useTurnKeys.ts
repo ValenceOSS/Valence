@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 type TurnKeys = {
   isRightToLeft: boolean;
@@ -19,33 +19,33 @@ type TurnKeys = {
 const useTurnKeys = ({ isRightToLeft, forward, back, onClose }: TurnKeys): void => {
   useEffect(() => {
     const pressed = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         onClose();
 
         return;
       }
 
-      if (event.key === 'ArrowLeft') {
+      if (event.key === "ArrowLeft") {
         (isRightToLeft ? forward : back)();
       }
 
-      if (event.key === 'ArrowRight') {
+      if (event.key === "ArrowRight") {
         (isRightToLeft ? back : forward)();
       }
 
-      if (event.key === 'ArrowDown' || event.key === ' ' || event.key === 'PageDown') {
+      if (event.key === "ArrowDown" || event.key === " " || event.key === "PageDown") {
         forward();
       }
 
-      if (event.key === 'ArrowUp' || event.key === 'PageUp') {
+      if (event.key === "ArrowUp" || event.key === "PageUp") {
         back();
       }
     };
 
-    window.addEventListener('keydown', pressed);
+    window.addEventListener("keydown", pressed);
 
     return () => {
-      window.removeEventListener('keydown', pressed);
+      window.removeEventListener("keydown", pressed);
     };
   }, [back, forward, isRightToLeft, onClose]);
 };

@@ -1,6 +1,6 @@
-import { readdir, stat } from 'node:fs/promises';
-import { join } from 'node:path';
-import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
+import { readdir, stat } from "node:fs/promises";
+import { join } from "node:path";
+import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
 
 const AT_ONCE = 32;
 
@@ -21,7 +21,7 @@ const measureArtwork = async (directory: string): Promise<{ count: number; bytes
   });
 
   return {
-    count: names.filter((name, at) => sizes[at] !== null && !name.endsWith('.type')).length,
+    count: names.filter((name, at) => sizes[at] !== null && !name.endsWith(".type")).length,
     bytes: sizes.reduce((total: number, size) => total + (size ?? 0), 0),
   };
 };

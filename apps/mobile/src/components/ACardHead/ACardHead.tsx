@@ -1,23 +1,23 @@
-import { useState } from 'react';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useState } from "react";
+import { StyleSheet, View, useWindowDimensions } from "react-native";
 import Animated, {
   Extrapolation,
   interpolate,
   useAnimatedStyle,
   useSharedValue,
-} from 'react-native-reanimated';
-import { ACardGlow } from '@ValenceMobile/components/ACardGlow/ACardGlow';
-import { AGlassRing } from '@ValenceMobile/components/AGlassRing/AGlassRing';
-import { RING_WIDTH } from '@ValenceMobile/components/AGlassRing/RING_WIDTH';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { ARising } from '@ValenceMobile/components/ARising/ARising';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { useIsShortScreen } from '@ValenceMobile/hooks/useIsShortScreen';
-import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
-import type { ACardHeadProps } from './ACardHead.types';
+} from "react-native-reanimated";
+import { ACardGlow } from "@ValenceMobile/components/ACardGlow/ACardGlow";
+import { AGlassRing } from "@ValenceMobile/components/AGlassRing/AGlassRing";
+import { RING_WIDTH } from "@ValenceMobile/components/AGlassRing/RING_WIDTH";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { ARising } from "@ValenceMobile/components/ARising/ARising";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { useIsShortScreen } from "@ValenceMobile/hooks/useIsShortScreen";
+import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
+import type { ACardHeadProps } from "./ACardHead.types";
 
 const SIDE = 112;
 
@@ -40,11 +40,11 @@ const RING_RAISED = 12;
 const NAME_TOP = 12;
 
 const styles = StyleSheet.create({
-  head: { alignItems: 'center', gap: 6, paddingBottom: 10, paddingTop: HEAD_TOP },
-  aside: { left: 0, position: 'absolute', right: 0, top: NAME_TOP },
+  head: { alignItems: "center", gap: 6, paddingBottom: 10, paddingTop: HEAD_TOP },
+  aside: { left: 0, position: "absolute", right: 0, top: NAME_TOP },
   raised: { marginTop: -RING_RAISED },
-  named: { alignItems: 'center', gap: 4, paddingTop: NAME_TOP },
-  saying: { alignItems: 'center', gap: 4 },
+  named: { alignItems: "center", gap: 4, paddingTop: NAME_TOP },
+  saying: { alignItems: "center", gap: 4 },
 });
 
 /**
@@ -95,7 +95,7 @@ const ACardHead = ({
   const larger = useHowLargeToDraw();
   const side = sideAsked ?? (isShort ? SHORT_SIDE : SIDE) * larger;
   const tuckedSide = ARROW_SIDE * larger;
-  const nameSize = isShort ? 'title' : 'display';
+  const nameSize = isShort ? "title" : "display";
   const untucked = useSharedValue(0);
   const away = tucked ?? untucked;
   const ringBox = side + RING_WIDTH * 2;
@@ -205,6 +205,6 @@ const ACardHead = ({
   );
 };
 
-ACardHead.displayName = 'ACardHead';
+ACardHead.displayName = "ACardHead";
 
 export { ACardHead };

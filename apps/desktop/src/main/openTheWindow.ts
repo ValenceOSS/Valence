@@ -1,11 +1,11 @@
-import { app, BrowserWindow, shell } from 'electron';
-import { join } from 'node:path';
-import { answerAboutTheFrame } from '@ValenceDesktop/main/answerAboutTheFrame';
-import { aServerPageFor } from '@ValenceDesktop/main/aServerPageFor';
-import { opensOutside } from '@ValenceDesktop/main/opensOutside';
-import { staysInTheApplication } from '@ValenceDesktop/main/staysInTheApplication';
-import { theServerAddress } from '@ValenceDesktop/main/theServerAddress';
-import { theNativeModule } from '@ValenceDesktop/main/theNativeModule';
+import { app, BrowserWindow, shell } from "electron";
+import { join } from "node:path";
+import { answerAboutTheFrame } from "@ValenceDesktop/main/answerAboutTheFrame";
+import { aServerPageFor } from "@ValenceDesktop/main/aServerPageFor";
+import { opensOutside } from "@ValenceDesktop/main/opensOutside";
+import { staysInTheApplication } from "@ValenceDesktop/main/staysInTheApplication";
+import { theServerAddress } from "@ValenceDesktop/main/theServerAddress";
+import { theNativeModule } from "@ValenceDesktop/main/theNativeModule";
 
 const WIDTH = 1280;
 
@@ -15,7 +15,7 @@ const MINIMUM_WIDTH = 880;
 
 const MINIMUM_HEIGHT = 560;
 
-const IS_MAC = process.platform === 'darwin';
+const IS_MAC = process.platform === "darwin";
 
 /**
  * Opens the one window this client is, and puts the application in it.
@@ -60,27 +60,27 @@ const openTheWindow = (): BrowserWindow => {
   const window = new BrowserWindow({
     icon: join(
       app.getAppPath(),
-      process.platform === 'win32' ? 'build/icon-win.png' : 'build/icon.png',
+      process.platform === "win32" ? "build/icon-win.png" : "build/icon.png",
     ),
     width: WIDTH,
     height: HEIGHT,
     minWidth: MINIMUM_WIDTH,
     minHeight: MINIMUM_HEIGHT,
     show: false,
-    titleBarStyle: IS_MAC ? 'hiddenInset' : 'hidden',
-    ...(IS_MAC ? { vibrancy: 'hud' as const } : {}),
-    backgroundColor: '#000000',
+    titleBarStyle: IS_MAC ? "hiddenInset" : "hidden",
+    ...(IS_MAC ? { vibrancy: "hud" as const } : {}),
+    backgroundColor: "#000000",
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,
       devTools: !app.isPackaged,
-      preload: join(app.getAppPath(), 'dist-preload/Preload.cjs'),
+      preload: join(app.getAppPath(), "dist-preload/Preload.cjs"),
     },
   });
 
   if (IS_MAC) {
-    window.setBackgroundColor('#00000000');
+    window.setBackgroundColor("#00000000");
     theNativeModule().hideTheTitleBarLine?.(window.getNativeWindowHandle());
   }
 
@@ -91,10 +91,10 @@ const openTheWindow = (): BrowserWindow => {
       void shell.openExternal(url);
     }
 
-    return { action: 'deny' };
+    return { action: "deny" };
   });
 
-  window.webContents.on('will-navigate', (event, url) => {
+  window.webContents.on("will-navigate", (event, url) => {
     const page = aServerPageFor(url, theServerAddress());
 
     if (page !== null) {
@@ -113,7 +113,7 @@ const openTheWindow = (): BrowserWindow => {
     }
   });
 
-  window.once('ready-to-show', () => {
+  window.once("ready-to-show", () => {
     window.show();
   });
 

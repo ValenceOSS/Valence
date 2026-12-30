@@ -1,5 +1,5 @@
-import type { RefusalBody } from '@ValenceI18n/RefusalBody';
-import { PluginRefusalError } from '@ValenceServer/plugins/broker/PluginRefusalError';
+import type { RefusalBody } from "@ValenceI18n/RefusalBody";
+import { PluginRefusalError } from "@ValenceServer/plugins/broker/PluginRefusalError";
 
 /**
  * Why no request can be made just now, where a refusal means the requests service wasn't heard or
@@ -13,7 +13,7 @@ import { PluginRefusalError } from '@ValenceServer/plugins/broker/PluginRefusalE
 const whyRequestsCannotBeMadeNow = (refusal: { status: number } & RefusalBody): Error | null =>
   refusal.status === 502
     ? new PluginRefusalError(
-        'The requests service couldn’t take the request just now. Ask again later.',
+        "The requests service couldn’t take the request just now. Ask again later.",
       )
     : null;
 

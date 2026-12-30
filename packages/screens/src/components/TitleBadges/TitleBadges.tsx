@@ -1,9 +1,9 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { TitleRating } from '@ValenceScreens/components/TitleRating/TitleRating';
-import { qualityBadges } from '@ValenceClient/library/qualityBadges';
-import { sayContains } from '@ValenceClient/library/sayContains';
-import type { TitleBadgesProps } from './TitleBadges.types';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { TitleRating } from "@ValenceScreens/components/TitleRating/TitleRating";
+import { qualityBadges } from "@ValenceClient/library/qualityBadges";
+import { sayContains } from "@ValenceClient/library/sayContains";
+import type { TitleBadgesProps } from "./TitleBadges.types";
 
 /**
  * What a title is certified as and how it looks and sounds, in one row beneath its facts — its
@@ -30,10 +30,10 @@ const TitleBadges = ({ detail, isBrief = false, className }: TitleBadgesProps) =
   }
 
   const row =
-    (certification === null || certification === '' || region === null) &&
+    (certification === null || certification === "" || region === null) &&
     badges.length === 0 ? null : (
-      <span className={cn('flex items-center gap-2', isBrief ? 'flex-nowrap' : 'flex-wrap')}>
-        {certification === null || certification === '' || region === null ? null : (
+      <span className={cn("flex items-center gap-2", isBrief ? "flex-nowrap" : "flex-wrap")}>
+        {certification === null || certification === "" || region === null ? null : (
           <TitleRating certification={certification} region={region} />
         )}
 
@@ -46,13 +46,13 @@ const TitleBadges = ({ detail, isBrief = false, className }: TitleBadgesProps) =
     );
 
   return (
-    <span className={cn('flex flex-col items-start gap-2', className)}>
+    <span className={cn("flex flex-col items-start gap-2", className)}>
       {row}
       {contains === null ? null : <span className="text-xs text-muted">{contains}</span>}
     </span>
   );
 };
 
-TitleBadges.displayName = 'TitleBadges';
+TitleBadges.displayName = "TitleBadges";
 
 export { TitleBadges };

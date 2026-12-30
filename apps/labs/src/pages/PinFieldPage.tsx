@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { PinField } from '@ValenceLabs/core/components/PinField/PinField';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { PinField } from "@ValenceLabs/core/components/PinField/PinField";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
-const RIGHT_PIN = '2468';
+const RIGHT_PIN = "2468";
 
 const SwitchingProfile = () => {
-  const [typed, setTyped] = useState('');
+  const [typed, setTyped] = useState("");
   const [wrongs, setWrongs] = useState(0);
-  const [state, setState] = useState<'typing' | 'checking' | 'wrong' | 'in'>('typing');
+  const [state, setState] = useState<"typing" | "checking" | "wrong" | "in">("typing");
   return (
     <div className="flex flex-col items-center gap-3">
       <PinField
@@ -17,33 +17,33 @@ const SwitchingProfile = () => {
         description="Try 2468."
         value={typed}
         wrongs={wrongs}
-        disabled={state === 'checking'}
-        error={state === 'wrong' ? "That PIN isn't right." : undefined}
+        disabled={state === "checking"}
+        error={state === "wrong" ? "That PIN isn't right." : undefined}
         onValueChange={(next) => {
           setTyped(next);
-          if (state === 'wrong') setState('typing');
+          if (state === "wrong") setState("typing");
         }}
         onComplete={(pin) => {
-          setState('checking');
+          setState("checking");
           window.setTimeout(() => {
             if (pin === RIGHT_PIN) {
-              setState('in');
+              setState("in");
               return;
             }
-            setTyped('');
+            setTyped("");
             setWrongs((was) => was + 1);
-            setState('wrong');
+            setState("wrong");
           }, 500);
         }}
       />
-      {state === 'in' ? (
+      {state === "in" ? (
         <Button
           variant="secondary"
           size="sm"
           shape="pill"
           onClick={() => {
-            setTyped('');
-            setState('typing');
+            setTyped("");
+            setState("typing");
           }}
         >
           Watching as Sam. Lock again
@@ -52,10 +52,10 @@ const SwitchingProfile = () => {
     </div>
   );
 };
-SwitchingProfile.displayName = 'SwitchingProfile';
+SwitchingProfile.displayName = "SwitchingProfile";
 
 const ChoosingAPin = () => {
-  const [typed, setTyped] = useState('');
+  const [typed, setTyped] = useState("");
   const [first, setFirst] = useState<string | null>(null);
   const [misses, setMisses] = useState(0);
   const [kept, setKept] = useState(false);
@@ -63,14 +63,14 @@ const ChoosingAPin = () => {
     <p className="text-sm text-muted">PIN kept. Your password manager may offer to save it.</p>
   ) : (
     <PinField
-      label={first === null ? 'New PIN' : 'Type the PIN again'}
+      label={first === null ? "New PIN" : "Type the PIN again"}
       value={typed}
       choosing
       wrongs={misses}
       error={misses > 0 && first === null ? "Those PINs don't match." : undefined}
       onValueChange={setTyped}
       onComplete={(pin) => {
-        setTyped('');
+        setTyped("");
         if (first === null) {
           setFirst(pin);
           return;
@@ -85,10 +85,10 @@ const ChoosingAPin = () => {
     />
   );
 };
-ChoosingAPin.displayName = 'ChoosingAPin';
+ChoosingAPin.displayName = "ChoosingAPin";
 
 const PinFieldPage = () => {
-  const [owner, setOwner] = useState('');
+  const [owner, setOwner] = useState("");
   return (
     <>
       <Section
@@ -118,6 +118,6 @@ const PinFieldPage = () => {
     </>
   );
 };
-PinFieldPage.displayName = 'PinFieldPage';
+PinFieldPage.displayName = "PinFieldPage";
 
 export { PinFieldPage };

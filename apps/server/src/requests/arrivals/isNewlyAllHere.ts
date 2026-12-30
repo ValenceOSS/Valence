@@ -1,5 +1,5 @@
-import { isAllHere } from '@ValenceServer/requests/arrivals/isAllHere';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import { isAllHere } from "@ValenceServer/requests/arrivals/isAllHere";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Whether something arriving is what made a request whole, and so the moment to tell whoever asked:
@@ -12,9 +12,9 @@ import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
  * @returns Whether to say it is ready.
  */
 const isNewlyAllHere = (
-  before: Pick<MediaRequest, 'kind' | 'items'> | null,
-  after: Pick<MediaRequest, 'kind' | 'items'>,
+  before: Pick<MediaRequest, "kind" | "items"> | null,
+  after: Pick<MediaRequest, "kind" | "items">,
 ): boolean =>
-  isAllHere(after) && (after.kind !== 'series' || before === null || !isAllHere(before));
+  isAllHere(after) && (after.kind !== "series" || before === null || !isAllHere(before));
 
 export { isNewlyAllHere };

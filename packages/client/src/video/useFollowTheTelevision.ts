@@ -1,12 +1,12 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import {
   controlDevice,
   isDismissed,
   noteWhoIsWatching,
   onControlledDevice,
   readControlledDevice,
-} from '@ValenceClient/video/controlledDevice';
-import { useVideoDevices } from '@ValenceClient/video/useVideoDevices';
+} from "@ValenceClient/video/controlledDevice";
+import { useVideoDevices } from "@ValenceClient/video/useVideoDevices";
 
 const FRESH_FOR_MS = 45_000;
 
@@ -36,7 +36,7 @@ const useFollowTheTelevision = (isBusy: boolean): void => {
 
   useEffect(() => {
     const now = Date.now();
-    const televisions = devices.filter((device) => device.kind === 'tv');
+    const televisions = devices.filter((device) => device.kind === "tv");
     const watchingNow = new Set(
       televisions
         .filter(

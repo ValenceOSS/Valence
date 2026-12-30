@@ -1,5 +1,5 @@
-import { findYear } from './findYear';
-import { bookFormatOf } from './openBookFile';
+import { findYear } from "./findYear";
+import { bookFormatOf } from "./openBookFile";
 
 const BRACKETED = /[([{][^)\]}]*[)\]}]/g;
 
@@ -30,14 +30,14 @@ const TRAILING = /[\s._\-–—:]+$/;
  */
 const readBookTitleFromPath = (name: string): { title: string; year: number | null } => {
   const withoutExtension =
-    bookFormatOf(name) === null ? name : name.slice(0, name.lastIndexOf('.'));
+    bookFormatOf(name) === null ? name : name.slice(0, name.lastIndexOf("."));
   const found = findYear(withoutExtension);
-  const withoutBrackets = withoutExtension.replaceAll(BRACKETED, ' ');
-  const withoutNumbering = withoutBrackets.replace(CHAPTER_MARKER, ' ');
-  const tidied = withoutNumbering.replaceAll(SEPARATORS, ' ').replace(TRAILING, '').trim();
+  const withoutBrackets = withoutExtension.replaceAll(BRACKETED, " ");
+  const withoutNumbering = withoutBrackets.replace(CHAPTER_MARKER, " ");
+  const tidied = withoutNumbering.replaceAll(SEPARATORS, " ").replace(TRAILING, "").trim();
 
   return {
-    title: tidied === '' ? withoutExtension.trim() : tidied,
+    title: tidied === "" ? withoutExtension.trim() : tidied,
     year: found?.year ?? null,
   };
 };

@@ -186,7 +186,7 @@
   display: block;
 }
 .mx-still::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -215,13 +215,13 @@
   gap: 14px;
   padding-block-end: 4px;
 }
-.mx-rail[data-kind='still'] {
+.mx-rail[data-kind="still"] {
   grid-auto-columns: 260px;
 }
-.mx-rail[data-kind='poster'] {
+.mx-rail[data-kind="poster"] {
   grid-auto-columns: 158px;
 }
-.mx-rail[data-kind='person'] {
+.mx-rail[data-kind="person"] {
   grid-auto-columns: 104px;
 }
 .mx-shelves {
@@ -254,7 +254,7 @@
   animation: fade 0.6s var(--ease-out) both;
 }
 .mx-hero::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -414,7 +414,7 @@
   object-position: 50% 30%;
 }
 .mx-art-hero::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -503,7 +503,7 @@
   color: var(--color-muted);
 }
 .mx-detail-side > p > span[data-label]::after {
-  content: ':';
+  content: ":";
 }
 .mx-detail-shelves {
   display: grid;

@@ -1,4 +1,4 @@
-import type { RequestDownload } from '@ValenceClient/requests/downloadsOfRequest';
+import type { RequestDownload } from "@ValenceClient/requests/downloadsOfRequest";
 
 type DownloadRowProps = {
   download: RequestDownload;

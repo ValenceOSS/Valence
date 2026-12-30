@@ -1,7 +1,7 @@
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { AskerPicker } from '@ValenceScreens/components/AdminArea/components/AskerPicker/AskerPicker';
-import type { IndexerChoiceCardProps } from './IndexerChoiceCard.types';
-import { t } from '@ValenceI18n/t';
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { AskerPicker } from "@ValenceScreens/components/AdminArea/components/AskerPicker/AskerPicker";
+import type { IndexerChoiceCardProps } from "./IndexerChoiceCard.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Which indexers a title is searched on, on its title page: whichever its library uses, or only the
@@ -21,24 +21,24 @@ const IndexerChoiceCard = ({
   onChange,
   isBusy,
 }: IndexerChoiceCardProps) => (
-  <Card title={t('common.indexers')}>
+  <Card title={t("common.indexers")}>
     <div className="flex flex-col gap-3">
       <p className="text-sm text-muted">
-        {t('screens.adminArea.titlePage.indexerChoiceCard.searchedOnWhicheverItsLibraryUses')}
+        {t("screens.adminArea.titlePage.indexerChoiceCard.searchedOnWhicheverItsLibraryUses")}
       </p>
 
       <AskerPicker
-        legend={t('common.indexers')}
-        everyLabel={t('screens.adminArea.titlePage.indexerChoiceCard.asItsLibraryChooses')}
+        legend={t("common.indexers")}
+        everyLabel={t("screens.adminArea.titlePage.indexerChoiceCard.asItsLibraryChooses")}
         askers={indexers.map((indexer) => ({
           id: indexer.id,
           name: indexer.name,
           detail:
             indexer.libraryIds.length === 0
-              ? t('common.everyLibrary2')
+              ? t("common.everyLibrary2")
               : indexer.libraryIds.includes(libraryId)
-                ? t('screens.adminArea.titlePage.indexerChoiceCard.usedForThisLibrary')
-                : t('screens.adminArea.titlePage.indexerChoiceCard.notUsedForThisLibrary'),
+                ? t("screens.adminArea.titlePage.indexerChoiceCard.usedForThisLibrary")
+                : t("screens.adminArea.titlePage.indexerChoiceCard.notUsedForThisLibrary"),
         }))}
         chosen={new Set(chosen ?? [])}
         isDisabled={isBusy}
@@ -50,6 +50,6 @@ const IndexerChoiceCard = ({
   </Card>
 );
 
-IndexerChoiceCard.displayName = 'IndexerChoiceCard';
+IndexerChoiceCard.displayName = "IndexerChoiceCard";
 
 export { IndexerChoiceCard };

@@ -1,9 +1,9 @@
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { WEBHOOK_EVENT_LABELS } from '@ValenceContracts/schemas/Webhook';
-import { webhookNoticeFor } from './webhookNoticeFor';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { WebhookPayload } from '@ValenceContracts/schemas/Webhook';
-import type { WebhookBrand } from './WebhookBrand';
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { WEBHOOK_EVENT_LABELS } from "@ValenceContracts/schemas/Webhook";
+import { webhookNoticeFor } from "./webhookNoticeFor";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { WebhookPayload } from "@ValenceContracts/schemas/Webhook";
+import type { WebhookBrand } from "./WebhookBrand";
 
 /**
  * Everything a Custom webhook's template can name for one event: the same headline, line and detail
@@ -16,7 +16,7 @@ import type { WebhookBrand } from './WebhookBrand';
  */
 const customValuesFor = (payload: WebhookPayload, brand: WebhookBrand): JsonValue => {
   const notice = webhookNoticeFor(payload, brand.name);
-  const lead = notice.lead.map((part) => (typeof part === 'string' ? part : part.strong)).join('');
+  const lead = notice.lead.map((part) => (typeof part === "string" ? part : part.strong)).join("");
 
   return {
     event: payload.event,
@@ -24,10 +24,10 @@ const customValuesFor = (payload: WebhookPayload, brand: WebhookBrand): JsonValu
     id: payload.id,
     occurredAt: payload.occurredAt,
     title: notice.title,
-    summary: lead === '' ? notice.context.join(' · ') : lead,
+    summary: lead === "" ? notice.context.join(" · ") : lead,
     body: [notice.body, ...notice.details.map((detail) => detail.text)]
-      .filter((part) => part !== '')
-      .join('\n\n'),
+      .filter((part) => part !== "")
+      .join("\n\n"),
     poster: notice.posterUrl,
     link: notice.link?.url ?? null,
     urgent: notice.isUrgent,

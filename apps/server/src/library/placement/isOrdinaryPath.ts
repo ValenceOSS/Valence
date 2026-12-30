@@ -1,4 +1,4 @@
-import { isIgnoredPath } from '@ValenceServer/library/naming/isIgnoredPath';
+import { isIgnoredPath } from "@ValenceServer/library/naming/isIgnoredPath";
 
 /**
  * Whether a file is one a library reads, judged from the library's top folder down, so a library

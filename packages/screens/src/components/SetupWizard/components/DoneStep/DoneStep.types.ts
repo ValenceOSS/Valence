@@ -1,4 +1,4 @@
-import type { ImportedFrom } from '@ValenceScreens/components/SetupWizard/SetupWizard.types';
+import type { ImportedFrom } from "@ValenceScreens/components/SetupWizard/SetupWizard.types";
 
 type DoneStepProps = {
   username: string | null;
