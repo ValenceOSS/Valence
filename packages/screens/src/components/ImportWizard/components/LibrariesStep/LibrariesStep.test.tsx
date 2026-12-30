@@ -129,7 +129,7 @@ const chooseFor = async (index: number, option: string) => {
   await userEvent.click(
     (await screen.findAllByRole('combobox', { name: 'Import into' }))[index] ?? document.body,
   );
-  await userEvent.click(await screen.findByRole('option', { name: new RegExp(`^${option}`) }));
+  await userEvent.click(await screen.findByRole('option', { name: new RegExp(option) }));
 };
 
 beforeEach(() => {
@@ -239,9 +239,9 @@ describe('LibrariesStep', () => {
       (await screen.findAllByRole('combobox', { name: 'Import into' }))[1] ?? document.body,
     );
 
-    expect(screen.queryByRole('option', { name: /^Our films/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: /Our films/ })).not.toBeInTheDocument();
 
-    await userEvent.click(await screen.findByRole('option', { name: /^Our shows/ }));
+    await userEvent.click(await screen.findByRole('option', { name: 'Our shows' }));
 
     expect(linkImportLibrary).toHaveBeenCalledWith('den', {
       sourceLibraryId: 'tv',

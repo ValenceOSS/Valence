@@ -34,7 +34,7 @@ describe('CastGrid', () => {
     rowOf(1100, 2400);
     render(<CastGrid members={members} />);
 
-    expect(screen.getAllByText(/^Player /)).toHaveLength(14);
+    expect(screen.getAllByText(/Player /)).toHaveLength(14);
   });
 
   it('keeps the last face in the document, where a swapped page would drop it', () => {

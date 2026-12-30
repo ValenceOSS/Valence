@@ -133,7 +133,7 @@ const rowOf = (library: string) =>
  * @param label - The choice's label.
  * @returns A pattern for its name.
  */
-const choice = (label: string) => new RegExp(`^${label}`, 'u');
+const choice = (label: string) => new RegExp(label, 'u');
 
 const draw = (profile: ViewerProfile | null = KID, accountId?: string) => {
   const onClose = vi.fn();

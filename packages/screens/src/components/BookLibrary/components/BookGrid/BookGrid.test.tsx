@@ -101,7 +101,7 @@ describe('BookGrid', () => {
   it('puts no place on a book in no series', () => {
     renderInAnAddress(<BookGrid books={[BOOK]} label="Books" onOpen={vi.fn()} />);
 
-    expect(screen.queryByText(/^#/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/#/)).not.toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

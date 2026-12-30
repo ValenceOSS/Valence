@@ -70,7 +70,9 @@ describe('ClearLibraryPartsDialog', () => {
     open([MOVIES]);
 
     expect(screen.getByRole('button', { name: 'Clear' })).toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: /^Descriptions/ })).not.toBeChecked();
+    expect(
+      screen.getByRole('checkbox', { name: 'DescriptionsOverviews, taglines, genres and ratings' }),
+    ).not.toBeChecked();
     expect(screen.getByRole('button', { name: 'Clear 0 parts' })).toBeDisabled();
   });
 
@@ -79,8 +81,14 @@ describe('ClearLibraryPartsDialog', () => {
 
     open([MOVIES], onClear);
 
-    await userEvent.click(screen.getByRole('checkbox', { name: /^Trailers/ }));
-    await userEvent.click(screen.getByRole('checkbox', { name: /^Logos/ }));
+    await userEvent.click(
+      screen.getByRole('checkbox', {
+        name: 'TrailersTrailers from the metadata provider, not local trailer files',
+      }),
+    );
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: 'LogosThe title logo artwork for each title' }),
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Clear 2 parts' }));
 
     expect(onClear).toHaveBeenCalledWith(
@@ -93,13 +101,21 @@ describe('ClearLibraryPartsDialog', () => {
   it('offers only what the ticked libraries have', async () => {
     open([MOVIES, MUSIC]);
 
-    expect(screen.getByRole('checkbox', { name: /^Trailers/ })).toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: /^Lyrics/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('checkbox', {
+        name: 'TrailersTrailers from the metadata provider, not local trailer files',
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('checkbox', { name: 'LyricsLyrics from tags, lyric files and the web' }),
+    ).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('checkbox', { name: /^Movies/ }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Movies10 items' }));
 
-    expect(screen.queryByRole('checkbox', { name: /^Trailers/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: /^Lyrics/ })).toBeInTheDocument();
+    expect(screen.queryByRole('checkbox', { name: /Trailers/ })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('checkbox', { name: 'LyricsLyrics from tags, lyric files and the web' }),
+    ).toBeInTheDocument();
   });
 
   it('stops clearing a part once no ticked library has it', async () => {
@@ -107,9 +123,13 @@ describe('ClearLibraryPartsDialog', () => {
 
     open([MOVIES, MUSIC], onClear);
 
-    await userEvent.click(screen.getByRole('checkbox', { name: /^Cast/ }));
-    await userEvent.click(screen.getByRole('checkbox', { name: /^Lyrics/ }));
-    await userEvent.click(screen.getByRole('checkbox', { name: /^Movies/ }));
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: 'CastCast of each film and episode, and their roles' }),
+    );
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: 'LyricsLyrics from tags, lyric files and the web' }),
+    );
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Movies10 items' }));
     await userEvent.click(screen.getByRole('button', { name: 'Clear 1 part' }));
 
     expect(onClear).toHaveBeenCalledWith('library.clearParts', ['lib-music'], ['lyrics']);
@@ -132,11 +152,15 @@ describe('ClearLibraryPartsDialog', () => {
   it('warns when getting a part back means reading every file again', async () => {
     open([MOVIES]);
 
-    await userEvent.click(screen.getByRole('checkbox', { name: /^Logos/ }));
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: 'LogosThe title logo artwork for each title' }),
+    );
 
     expect(screen.queryByRole('note')).not.toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('checkbox', { name: /^Descriptions/ }));
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: 'DescriptionsOverviews, taglines, genres and ratings' }),
+    );
 
     expect(screen.getByRole('note')).toHaveTextContent(/rescanning every file/);
   });
@@ -144,8 +168,12 @@ describe('ClearLibraryPartsDialog', () => {
   it('lets a part be ticked and cleared again', async () => {
     open([MOVIES]);
 
-    await userEvent.click(screen.getByRole('checkbox', { name: /^Cast/ }));
-    await userEvent.click(screen.getByRole('checkbox', { name: /^Cast/ }));
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: 'CastCast of each film and episode, and their roles' }),
+    );
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: 'CastCast of each film and episode, and their roles' }),
+    );
 
     expect(screen.getByRole('button', { name: 'Clear 0 parts' })).toBeDisabled();
   });
@@ -171,7 +199,9 @@ describe('ClearLibraryPartsDialog', () => {
   it('forgets what was ticked when opened again', async () => {
     const { rerender } = open([MOVIES]);
 
-    await userEvent.click(screen.getByRole('checkbox', { name: /^Cast/ }));
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: 'CastCast of each film and episode, and their roles' }),
+    );
 
     rerender(
       <ClearLibraryPartsDialog
@@ -190,7 +220,9 @@ describe('ClearLibraryPartsDialog', () => {
       />,
     );
 
-    expect(screen.getByRole('checkbox', { name: /^Cast/ })).not.toBeChecked();
+    expect(
+      screen.getByRole('checkbox', { name: 'CastCast of each film and episode, and their roles' }),
+    ).not.toBeChecked();
   });
 
   it('sets a display name so devtools can identify it', () => {

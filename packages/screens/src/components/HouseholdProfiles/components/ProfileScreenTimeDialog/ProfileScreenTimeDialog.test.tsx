@@ -304,7 +304,7 @@ describe('ProfileScreenTimeDialog', () => {
     );
     draw();
 
-    expect(await screen.findByText(/^20 min used · bedtime until /u)).toBeInTheDocument();
+    expect(await screen.findByText(/20 min used · bedtime until /u)).toBeInTheDocument();
     expect(screen.queryByText(/min left/u)).not.toBeInTheDocument();
   });
 
@@ -368,7 +368,7 @@ describe('ProfileScreenTimeDialog', () => {
       ),
     ).toBeInTheDocument();
     expect(screen.queryByRole('switch')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /^Give .* more$/u })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Give .* more$/u })).not.toBeInTheDocument();
   });
 
   it('says why a change was refused', async () => {

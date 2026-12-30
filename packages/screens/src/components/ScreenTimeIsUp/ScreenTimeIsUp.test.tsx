@@ -57,7 +57,7 @@ describe('ScreenTimeIsUp', () => {
     draw(standing({ state: 'bedtime', bedtime: { from: 19 * 60, until: 7 * 60 } }));
 
     expect(screen.getByRole('heading', { name: 'It’s bedtime' })).toBeInTheDocument();
-    expect(screen.getByText(/^Bedtime ends at /u)).toBeInTheDocument();
+    expect(screen.getByText(/Bedtime ends at /u)).toBeInTheDocument();
   });
 
   it('gives more time once the owner’s PIN is typed in full', async () => {

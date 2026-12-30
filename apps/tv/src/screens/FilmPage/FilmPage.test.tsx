@@ -314,7 +314,7 @@ describe('FilmPage', () => {
       onPlay,
     );
 
-    await userEvent.press(drawn.getByRole('button', { name: /^Choose version/ }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Choose version, Original' }));
     await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: "Director's Cut" }));
     await userEvent.press(drawn.getByRole('button', { name: 'Play' }));
@@ -335,7 +335,7 @@ describe('FilmPage', () => {
     };
     const drawn = await drawFilm(aCacheHolding({ film: { ...ARRIVAL, versions: [directors] } }));
 
-    await userEvent.press(drawn.getByRole('button', { name: /^Choose version/ }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Choose version, Original' }));
     await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: "Director's Cut" }));
     await userEvent.press(drawn.getByRole('button', { name: 'Hide' }));
@@ -352,7 +352,7 @@ describe('FilmPage', () => {
   it('offers no version choice or trailer where the library holds neither', async () => {
     const drawn = await drawFilm(aCacheHolding({}));
 
-    expect(drawn.queryByRole('button', { name: /^Choose version/ })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /Choose version/ })).toBeNull();
     expect(drawn.queryByRole('button', { name: 'Trailer' })).toBeNull();
   });
 

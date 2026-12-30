@@ -62,8 +62,8 @@ describe('PlaylistFolderView', () => {
     renderInAnAddress(<PlaylistFolderView folderId={MOVING.id} />);
 
     expect(await screen.findByRole('heading', { name: 'Moving' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Cardio/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Gym/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'CardioCardio0 playlists' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'GymGym3 items' })).toBeInTheDocument();
   });
 
   it('shows the way back up, and says when a folder holds nothing', async () => {
@@ -71,7 +71,11 @@ describe('PlaylistFolderView', () => {
 
     renderInAnAddress(<PlaylistFolderView folderId={CARDIO.id} />);
 
-    expect(await screen.findByText(/^Nothing in this folder yet/u)).toBeInTheDocument();
+    expect(
+      await screen.findByText(
+        'Nothing in this folder yet. Move a playlist here from its menu, or drag one onto the folder in the sidebar.',
+      ),
+    ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Playlists' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Moving' })).toBeInTheDocument();
 

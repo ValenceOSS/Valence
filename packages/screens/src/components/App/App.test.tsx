@@ -592,7 +592,7 @@ describe('App routing', () => {
     await actor.click(within(rail).getByRole('link', { name: /Arrival/ }));
     await screen.findByRole('dialog', { name: 'Arrival' });
 
-    await actor.click(screen.getByRole('button', { name: /^Close$/ }));
+    await actor.click(screen.getByRole('button', { name: 'Close' }));
 
     await waitFor(() => {
       expect(screen.queryByRole('dialog', { name: 'Arrival' })).not.toBeInTheDocument();

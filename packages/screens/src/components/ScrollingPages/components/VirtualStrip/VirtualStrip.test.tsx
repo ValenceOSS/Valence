@@ -32,7 +32,7 @@ describe('VirtualStrip', () => {
     );
 
     expect(screen.queryByText('Page 150')).not.toBeInTheDocument();
-    expect(screen.getAllByText(/^Page \d+$/).length).toBeLessThan(20);
+    expect(screen.getAllByText(/Page \d+$/).length).toBeLessThan(20);
   });
 
   it('keeps room for every one, so the scrollbar says how much there is', () => {

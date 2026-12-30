@@ -243,7 +243,7 @@ describe('BookDialog', () => {
     serve([], { ...A_BOOK, layout: 'audio', hasText: false, hasAudio: true });
     open();
 
-    expect((await screen.findAllByText(/^Audiobook\b/u)).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('Audiobook · 1813')).length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: 'Read' })).toBeDisabled();
   });
 
@@ -306,7 +306,7 @@ describe('BookDialog', () => {
     serve([], { ...A_BOOK, hasText: true, hasAudio: true });
     open();
 
-    expect((await screen.findAllByText(/^Ebook and audiobook\b/u)).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('Ebook and audiobook · 1813')).length).toBeGreaterThan(0);
   });
 
   it('offers to download an audiobook to listen to offline', async () => {

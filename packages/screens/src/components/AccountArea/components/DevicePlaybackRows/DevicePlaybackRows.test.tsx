@@ -77,7 +77,7 @@ describe('DevicePlaybackRows', () => {
   it('holds the switch off, and says why, where this browser’s player cannot work', async () => {
     render(<DevicePlaybackRows />);
 
-    expect(await screen.findByText(/^Not supported in this browser/)).toBeInTheDocument();
+    expect(await screen.findByText('Not supported in this browser')).toBeInTheDocument();
     expect(screen.getByText(/WebGPU/)).toBeInTheDocument();
 
     const plays = screen.getByRole('switch', { name: 'Direct play more video codecs' });

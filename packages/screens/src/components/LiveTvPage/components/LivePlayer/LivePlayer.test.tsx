@@ -177,7 +177,7 @@ describe('LivePlayer', () => {
     });
 
     container.querySelector('video')?.dispatchEvent(new Event('playing'));
-    fireEvent.click(await screen.findByRole('button', { name: /^Forward \d+ seconds$/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Forward 10 seconds' }));
 
     await waitFor(() => {
       expect(watchLiveRecording).toHaveBeenCalledTimes(2);

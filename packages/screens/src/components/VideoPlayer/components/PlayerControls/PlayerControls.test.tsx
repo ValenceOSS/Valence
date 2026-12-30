@@ -500,7 +500,9 @@ describe('PlayerControls', () => {
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
 
-    expect(await screen.findByRole('menuitem', { name: /^Quality/ })).toHaveTextContent('Original');
+    expect(await screen.findByRole('menuitem', { name: 'QualityOriginal' })).toHaveTextContent(
+      'Original',
+    );
   });
 
   it('offers every available step alongside Original', async () => {
@@ -508,7 +510,7 @@ describe('PlayerControls', () => {
     draw({ availableQualitySteps: ['720p', '480p'] });
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
-    await user.click(await screen.findByRole('menuitem', { name: /^Quality/ }));
+    await user.click(await screen.findByRole('menuitem', { name: 'QualityOriginal' }));
 
     expect(await screen.findByRole('menuitemradio', { name: 'Original' })).toBeChecked();
     expect(screen.getByRole('menuitemradio', { name: /720p/ })).toBeInTheDocument();
@@ -520,7 +522,7 @@ describe('PlayerControls', () => {
     draw({ availableQualitySteps: ['720p'], originalLabel: 'Original (1080p)' });
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
-    await user.click(await screen.findByRole('menuitem', { name: /^Quality/ }));
+    await user.click(await screen.findByRole('menuitem', { name: 'QualityOriginal (1080p)' }));
 
     expect(await screen.findByRole('menuitemradio', { name: 'Original (1080p)' })).toBeChecked();
   });
@@ -533,7 +535,7 @@ describe('PlayerControls', () => {
     });
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
-    await user.click(await screen.findByRole('menuitem', { name: /^Quality/ }));
+    await user.click(await screen.findByRole('menuitem', { name: 'QualityOriginal' }));
 
     expect(await screen.findByRole('menuitemradio', { name: /480p/ })).toHaveTextContent(
       '656 kbps',
@@ -546,7 +548,7 @@ describe('PlayerControls', () => {
     draw({ availableQualitySteps: ['720p', '480p'], qualityStepsSavingNothing: ['720p'] });
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
-    await user.click(await screen.findByRole('menuitem', { name: /^Quality/ }));
+    await user.click(await screen.findByRole('menuitem', { name: 'QualityOriginal' }));
 
     const noSmaller = await screen.findByRole('menuitemradio', { name: /720p/ });
 
@@ -560,7 +562,7 @@ describe('PlayerControls', () => {
     const props = draw({ availableQualitySteps: ['720p', '480p'] });
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
-    await user.click(await screen.findByRole('menuitem', { name: /^Quality/ }));
+    await user.click(await screen.findByRole('menuitem', { name: 'QualityOriginal' }));
     fireEvent.click(await screen.findByRole('menuitemradio', { name: /720p/ }));
 
     expect(props.onQualityChange).toHaveBeenCalledWith('720p');
@@ -576,10 +578,10 @@ describe('PlayerControls', () => {
     });
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
-    await user.click(await screen.findByRole('menuitem', { name: /^Quality/ }));
+    await user.click(await screen.findByRole('menuitem', { name: 'QualityAuto' }));
 
     expect(
-      await screen.findByRole('menuitemradio', { name: /^4K.*Above your limit/ }),
+      await screen.findByRole('menuitemradio', { name: '4KAbove your limit' }),
     ).toHaveAttribute('aria-disabled', 'true');
     expect(screen.getByRole('menuitemradio', { name: /1080p/ })).toHaveAttribute(
       'aria-disabled',
@@ -587,7 +589,7 @@ describe('PlayerControls', () => {
     );
     expect(screen.getByRole('menuitemradio', { name: /720p/ })).toBeEnabled();
     expect(screen.getByRole('menuitemradio', { name: /480p/ })).toBeEnabled();
-    expect(screen.getByRole('menuitemradio', { name: /^Auto/ })).toBeEnabled();
+    expect(screen.getByRole('menuitemradio', { name: 'Auto4K' })).toBeEnabled();
 
     fireEvent.click(screen.getByRole('menuitemradio', { name: /1080p/ }));
 
@@ -599,7 +601,7 @@ describe('PlayerControls', () => {
     draw({ availableQualitySteps: ['2160p', '1080p'], originalStep: '2160p', qualityLimit: null });
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
-    await user.click(await screen.findByRole('menuitem', { name: /^Quality/ }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Quality4K' }));
 
     expect(await screen.findByRole('menuitemradio', { name: '4K' })).toBeEnabled();
     expect(screen.getByRole('menuitemradio', { name: /1080p/ })).toBeEnabled();
@@ -610,7 +612,7 @@ describe('PlayerControls', () => {
     const props = draw({ availableQualitySteps: ['720p'], selectedQuality: '720p' });
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));
-    await user.click(await screen.findByRole('menuitem', { name: /^Quality/ }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Quality720p' }));
     fireEvent.click(await screen.findByRole('menuitemradio', { name: 'Original' }));
 
     expect(props.onQualityChange).toHaveBeenCalledWith('original');
@@ -692,7 +694,7 @@ describe('PlayerControls', () => {
     it('offers nothing after the last episode', () => {
       draw({ episodes: SEASON, playingId: 'media-2', onSelectEpisode: vi.fn() });
 
-      expect(screen.queryByRole('button', { name: /^Next episode/ })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /Next episode/ })).not.toBeInTheDocument();
     });
 
     it('offers the episode it is given after the last of the season, as at a season’s end', async () => {
@@ -710,7 +712,7 @@ describe('PlayerControls', () => {
     it('offers nothing for a film', () => {
       draw({ episodes: [], playingId: 'media-1', onSelectEpisode: vi.fn() });
 
-      expect(screen.queryByRole('button', { name: /^Next episode/ })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /Next episode/ })).not.toBeInTheDocument();
     });
   });
 

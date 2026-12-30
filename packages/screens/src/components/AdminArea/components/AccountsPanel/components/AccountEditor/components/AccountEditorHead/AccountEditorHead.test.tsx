@@ -44,7 +44,7 @@ describe('AccountEditorHead', () => {
 
     expect(screen.getByText('Ada')).toBeInTheDocument();
     expect(screen.getByText('Active')).toBeInTheDocument();
-    expect(screen.getByText(/^Watching since .*2026$/)).toBeInTheDocument();
+    expect(screen.getByText('Watching since March 2026')).toBeInTheDocument();
   });
 
   it('draws the first letter of a name with no face of its own', () => {

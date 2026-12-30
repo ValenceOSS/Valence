@@ -51,7 +51,7 @@ describe('CatchUpPanel', () => {
     expect(drawn.getByText('Catch up')).toBeOnTheScreen();
     expect(drawn.queryByLabelText('Back to live')).toBeNull();
 
-    await fireEvent.press(drawn.getByLabelText(/^Breakfast, /));
+    await fireEvent.press(drawn.getByLabelText(/Breakfast, /));
 
     expect(drawn.onPlay).toHaveBeenCalledWith(BREAKFAST);
   });

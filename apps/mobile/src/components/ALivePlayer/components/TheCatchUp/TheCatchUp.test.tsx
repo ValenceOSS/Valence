@@ -70,7 +70,7 @@ describe('TheCatchUp', () => {
       description: null,
     };
     const drawn = await drawPanel([elevenses, BREAKFAST]);
-    const [first, second] = drawn.getAllByLabelText(/^(Breakfast|Elevenses)$/u);
+    const [first, second] = drawn.getAllByLabelText(/(Breakfast|Elevenses)$/u);
 
     expect(first).toHaveAccessibleName('Breakfast');
     expect(second).toHaveAccessibleName('Elevenses');

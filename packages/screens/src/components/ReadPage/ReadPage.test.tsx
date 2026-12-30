@@ -240,7 +240,7 @@ describe('ReadPage', () => {
 
     const bookmarks = await screen.findByRole('region', { name: 'Bookmarks' });
 
-    await userEvent.click(await within(bookmarks).findByRole('button', { name: /^Page 6/ }));
+    await userEvent.click(await within(bookmarks).findByRole('button', { name: 'Page 6Two' }));
 
     expect(await screen.findByRole('img', { name: 'Page 6' })).toBeInTheDocument();
     expect(document.querySelector('header')).toHaveTextContent('Two');

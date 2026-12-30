@@ -82,6 +82,6 @@ describe('LinkPanel', () => {
 
     await user.click(screen.getByRole('button', { name: 'Remove link' }));
 
-    expect(screen.getByRole('status', { name: 'Written' })).toHaveTextContent(/^the docs$/u);
+    expect(screen.getByRole('status', { name: 'Written' }).textContent).toBe('the docs');
   });
 });

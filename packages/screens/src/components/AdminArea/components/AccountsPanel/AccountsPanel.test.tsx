@@ -175,7 +175,7 @@ const MEMBER = {
 /**
  * Opens a row's action menu and chooses one of the things in it.
  */
-const choose = async (user: ReturnType<typeof userEvent.setup>, name: string, action: RegExp) => {
+const choose = async (user: ReturnType<typeof userEvent.setup>, name: string, action: string) => {
   await user.click(await screen.findByRole('button', { name: `Actions for ${name}` }));
   await user.click(await screen.findByRole('menuitem', { name: action }));
 };
@@ -186,7 +186,7 @@ const choose = async (user: ReturnType<typeof userEvent.setup>, name: string, ac
 const confirm = async (
   user: ReturnType<typeof userEvent.setup>,
   name: string,
-  action: RegExp,
+  action: string,
   answer: string,
 ) => {
   await choose(user, name, action);
@@ -353,7 +353,7 @@ describe('AccountsPanel', () => {
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
-      await confirm(user, 'Dan', /^Ban$/, 'Ban');
+      await confirm(user, 'Dan', 'Ban', 'Ban');
 
       expect(accountMocks.banAccount).toHaveBeenCalledWith('usr_1', expect.any(String));
     });
@@ -375,7 +375,7 @@ describe('AccountsPanel', () => {
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
-      await choose(user, 'Dan', /Unban/);
+      await choose(user, 'Dan', 'Unban');
 
       expect(accountMocks.unbanAccount).toHaveBeenCalledWith('usr_1');
       expect(accountMocks.banAccount).not.toHaveBeenCalled();
@@ -389,7 +389,7 @@ describe('AccountsPanel', () => {
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
-      await confirm(user, 'Dan', /^Ban$/, 'Ban');
+      await confirm(user, 'Dan', 'Ban', 'Ban');
 
       expect(await screen.findByRole('alert')).toHaveTextContent(
         'That would leave no administrators',
@@ -405,7 +405,7 @@ describe('AccountsPanel', () => {
       await user.click(await screen.findByRole('button', { name: 'Actions for Dan' }));
 
       expect(await screen.findByRole('menuitem', { name: /Edit account/ })).toBeInTheDocument();
-      expect(screen.queryByRole('menuitem', { name: /^Ban/ })).not.toBeInTheDocument();
+      expect(screen.queryByRole('menuitem', { name: /Ban/ })).not.toBeInTheDocument();
       expect(screen.queryByRole('menuitem', { name: /Delete account/ })).not.toBeInTheDocument();
     });
 
@@ -418,13 +418,13 @@ describe('AccountsPanel', () => {
       await user.click(await screen.findByRole('button', { name: 'Actions for Dan' }));
 
       expect(await screen.findByRole('menuitem', { name: /Edit account/ })).toBeInTheDocument();
-      expect(screen.queryByRole('menuitem', { name: /^Ban/ })).not.toBeInTheDocument();
+      expect(screen.queryByRole('menuitem', { name: /Ban/ })).not.toBeInTheDocument();
       expect(screen.queryByRole('menuitem', { name: /Delete account/ })).not.toBeInTheDocument();
 
       await user.keyboard('{Escape}');
       await user.click(await screen.findByRole('button', { name: 'Actions for Sam' }));
 
-      expect(await screen.findByRole('menuitem', { name: /^Ban/ })).toBeInTheDocument();
+      expect(await screen.findByRole('menuitem', { name: 'Ban' })).toBeInTheDocument();
       expect(screen.getByRole('menuitem', { name: /Delete account/ })).toBeInTheDocument();
     });
 
@@ -438,7 +438,7 @@ describe('AccountsPanel', () => {
       await user.click(await screen.findByRole('button', { name: 'Actions for Dan' }));
 
       expect(await screen.findByRole('menuitem', { name: /Edit account/ })).toBeInTheDocument();
-      expect(screen.queryByRole('menuitem', { name: /^(Ban|Unban)/ })).not.toBeInTheDocument();
+      expect(screen.queryByRole('menuitem', { name: /(Ban|Unban)/ })).not.toBeInTheDocument();
     });
 
     it('tells the editor whether the account it opened is out of reach', async () => {
@@ -592,7 +592,7 @@ describe('AccountsPanel', () => {
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
-      await choose(user, 'Dan', /Send a setup link/);
+      await choose(user, 'Dan', 'Send a setup link');
 
       expect(linkMocks.issueSetupLink).toHaveBeenCalledWith('usr_1', 7);
     });
@@ -604,7 +604,7 @@ describe('AccountsPanel', () => {
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
-      await choose(user, 'Dan', /Send by email/);
+      await choose(user, 'Dan', 'Send by email');
 
       expect(linkMocks.emailSetupLink).toHaveBeenCalledWith('usr_1', { lifetimeDays: 7 });
 
@@ -619,7 +619,7 @@ describe('AccountsPanel', () => {
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
-      await confirm(user, 'Dan', /Delete account/, 'Delete account');
+      await confirm(user, 'Dan', 'Delete account', 'Delete account');
 
       expect(accountMocks.removeAccount).toHaveBeenCalledWith('usr_1');
     });
@@ -632,7 +632,7 @@ describe('AccountsPanel', () => {
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
-      await confirm(user, 'Dan', /Delete account/, 'Delete account');
+      await confirm(user, 'Dan', 'Delete account', 'Delete account');
 
       expect(await screen.findByRole('alert')).toHaveTextContent('your own account');
     });
@@ -644,14 +644,14 @@ describe('AccountsPanel', () => {
 
       await screen.findByText('@dan · dan@valence.local');
 
-      expect(screen.queryByRole('region', { name: /^Editing/ })).not.toBeInTheDocument();
+      expect(screen.queryByRole('region', { name: /Editing/ })).not.toBeInTheDocument();
     });
 
     it('opens the account chosen from its menu, on its profile page', async () => {
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<AccountsPanel />);
 
-      await choose(user, 'Dan', /Edit account/);
+      await choose(user, 'Dan', 'Edit account');
 
       const editor = await screen.findByRole('region', { name: 'Editing Dan' });
 

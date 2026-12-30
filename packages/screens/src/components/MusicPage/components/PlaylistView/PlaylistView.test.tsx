@@ -334,7 +334,7 @@ describe('PlaylistView', () => {
     const rows = within(list).getAllByRole('listitem');
 
     expect(
-      rows.map((row) => within(row).queryByText(/^(Track \d|Low Tide)$/u)?.textContent),
+      rows.map((row) => within(row).queryByText(/(Track \d|Low Tide)$/u)?.textContent),
     ).toEqual(['Track 1', 'Low Tide', 'Track 2']);
     expect(screen.getByText('· 1 song not in your library')).toBeInTheDocument();
     expect(screen.getByText('· 3 songs')).toBeInTheDocument();

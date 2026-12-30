@@ -61,9 +61,7 @@ describe('MenuTiles', () => {
 
     await user.click(screen.getByRole('button', { name: 'Account' }));
 
-    expect(
-      await screen.findByRole('menuitem', { name: /^Mia\s?Child profile$/u }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('menuitem', { name: 'MiaChild profile' })).toBeInTheDocument();
   });
 
   it('stands the face in force a little larger, and no other', async () => {

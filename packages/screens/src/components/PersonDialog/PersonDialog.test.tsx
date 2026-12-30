@@ -151,7 +151,7 @@ describe('PersonDialog', () => {
     draw();
 
     await screen.findByRole('heading', { name: 'Amy Adams' });
-    expect(screen.queryByText(/^as /)).not.toBeInTheDocument();
+    expect(screen.queryByText(/as /)).not.toBeInTheDocument();
   });
 
   it('writes a birth date the way somebody says it', async () => {

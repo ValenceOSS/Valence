@@ -82,7 +82,7 @@ describe('HistoryPage', () => {
     const onBelow = jest.fn();
     const drawn = await drawPage(aCache([ARRIVAL]), { onTop, onBelow });
 
-    await fireEvent(drawn.getByLabelText(/^Arrival, /u), 'focus');
+    await fireEvent(drawn.getByLabelText(/Arrival, /u), 'focus');
 
     expect(onTop).toHaveBeenCalledTimes(1);
 

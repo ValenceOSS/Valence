@@ -151,7 +151,7 @@ describe('FileStreams', () => {
     draw();
 
     expect(await screen.findByText('Video')).toBeInTheDocument();
-    expect(screen.queryByText(/^Audio/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Audio/)).not.toBeInTheDocument();
     expect(screen.queryByText('Subtitles')).not.toBeInTheDocument();
   });
 

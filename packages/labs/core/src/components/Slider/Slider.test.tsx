@@ -59,7 +59,7 @@ describe('Slider', () => {
     fireEvent.pointerMove(control, { clientX: 500 });
     expect(screen.getByText('at 100')).toBeInTheDocument();
     fireEvent.pointerLeave(control);
-    expect(screen.queryByText(/^at /u)).not.toBeInTheDocument();
+    expect(screen.queryByText(/at /u)).not.toBeInTheDocument();
   });
 
   it('marks itself as previewing while the pointer shows a time, so the handle stops saying its own', () => {
@@ -92,12 +92,12 @@ describe('Slider', () => {
       <Slider aria-label="Seek" max={100} renderPreview={(v) => <span>at {v}</span>} />,
     );
     fireEvent.pointerMove(controlOf('Seek'), { clientX: 50 });
-    expect(screen.queryByText(/^at /u)).not.toBeInTheDocument();
+    expect(screen.queryByText(/at /u)).not.toBeInTheDocument();
     rerender(
       <Slider aria-label="Seek" max={100} disabled renderPreview={(v) => <span>at {v}</span>} />,
     );
     fireEvent.pointerMove(controlOf('Seek'), { clientX: 50 });
-    expect(screen.queryByText(/^at /u)).not.toBeInTheDocument();
+    expect(screen.queryByText(/at /u)).not.toBeInTheDocument();
   });
 
   it('stretches its handle when moved quickly and settles once let go', () => {

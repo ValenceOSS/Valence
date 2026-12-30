@@ -66,7 +66,7 @@ describe('WatchPage', () => {
   it('holds the wordmark up until it knows what it is playing', () => {
     renderInAShell(<WatchPage />, { title: 'Living Room' });
 
-    expect(screen.getByRole('status', { name: /^Loading/i })).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Loading' })).toBeInTheDocument();
   });
 
   it('starts where the server says this viewer got to', () => {

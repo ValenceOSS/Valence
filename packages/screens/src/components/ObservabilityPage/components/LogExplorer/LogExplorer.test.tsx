@@ -174,7 +174,7 @@ describe('LogExplorer', () => {
     render(draw());
 
     await waitFor(() => {
-      expect(screen.getByText(/^Showing/)).toHaveTextContent('Showing 1 of 1,204');
+      expect(screen.getByText(/Showing/)).toHaveTextContent('Showing 1 of 1,204');
     });
   });
 
@@ -342,7 +342,7 @@ describe('LogExplorer', () => {
   it('narrows to a source when its row in the top sources is pressed', async () => {
     render(draw());
 
-    await userEvent.click(await screen.findByRole('button', { name: /^jobs\s*10/ }));
+    await userEvent.click(await screen.findByRole('button', { name: 'jobs10 33%' }));
 
     await waitFor(() => {
       expect(lastLogQuery()?.sources).toStrictEqual(['jobs']);
@@ -443,7 +443,7 @@ describe('LogExplorer', () => {
       expect(lastLogQuery()).toMatchObject({ sinceMs: 1000, untilMs: 3000 });
     });
 
-    await userEvent.click(await screen.findByRole('button', { name: /^Zoomed to/ }));
+    await userEvent.click(await screen.findByRole('button', { name: /Zoomed to/ }));
 
     await waitFor(() => {
       expect(lastLogQuery()?.untilMs).toBeNull();
@@ -567,7 +567,7 @@ describe('LogExplorer', () => {
         </ObservabilitySearchHost>
       </QueryClientProvider>,
     );
-    await userEvent.click(await screen.findByRole('button', { name: /^jobs\s*10/ }));
+    await userEvent.click(await screen.findByRole('button', { name: 'jobs10 33%' }));
 
     expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ q: 'source:jobs' }));
   });

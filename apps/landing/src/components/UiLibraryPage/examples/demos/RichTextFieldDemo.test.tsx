@@ -16,7 +16,7 @@ describe('RichTextFieldDemo', () => {
     await user.click(screen.getByRole('textbox', { name: 'Announcement' }));
     await user.keyboard('{Control>}a{/Control}Back soon');
 
-    expect(sent).toHaveTextContent(/^Back soon$/u);
+    expect(sent.textContent).toBe('Back soon');
   });
 
   it('sets a display name so devtools can identify it', () => {

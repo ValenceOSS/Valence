@@ -138,7 +138,7 @@ describe('BookLibrary', () => {
 
     const grid = await screen.findByLabelText('All books');
     const order = within(grid)
-      .getAllByText(/^(Alpha|Beta)$/)
+      .getAllByText(/(Alpha|Beta)$/)
       .map((title) => title.textContent);
 
     expect(order).toEqual(['Beta', 'Alpha']);

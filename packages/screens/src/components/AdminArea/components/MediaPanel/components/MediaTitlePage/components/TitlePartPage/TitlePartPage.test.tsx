@@ -71,7 +71,7 @@ describe('TitlePartPage', () => {
     const { onPrevious, onNext } = drawn();
     const user = userEvent.setup();
 
-    await user.click(screen.getByRole('button', { name: /^Next/u }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
     await user.keyboard('k');
 
     expect(onNext).toHaveBeenCalledTimes(1);
@@ -81,7 +81,7 @@ describe('TitlePartPage', () => {
   it('offers no stepping where there is nothing either side', () => {
     drawn({ onPrevious: undefined, onNext: undefined });
 
-    expect(screen.queryByRole('button', { name: /^Next/u })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Next/u })).not.toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

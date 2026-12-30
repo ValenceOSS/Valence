@@ -12,7 +12,7 @@ describe('BrowserPlayerStatus', () => {
   it('says it is supported here, and nothing more', () => {
     const { container } = render(<BrowserPlayerStatus player={{ state: 'ready' }} />);
 
-    expect(container).toHaveTextContent(/^Supported in this browser$/u);
+    expect(container.textContent).toBe('Supported in this browser');
   });
 
   it('says it is partly supported here, and why not more', () => {

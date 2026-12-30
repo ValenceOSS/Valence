@@ -796,7 +796,7 @@ describe('AdminArea', () => {
       renderInAnAddress(<TheAdmin panel="requests" />);
 
       expect(await screen.findByText('Requests service')).toBeInTheDocument();
-      expect(await screen.findByText(/^Online/u)).toBeInTheDocument();
+      expect(await screen.findByText('Online')).toBeInTheDocument();
     });
 
     it('opens on the indexers where the address names them', async () => {
@@ -973,7 +973,9 @@ describe('AdminArea', () => {
 
     await openTheBell(actor);
     await actor.click(
-      await screen.findByRole('button', { name: /^2 jobs failed in the last 24 hours/ }),
+      await screen.findByRole('button', {
+        name: '2 jobs failed in the last 24 hoursno such encoder',
+      }),
     );
 
     expect(onPanel).toHaveBeenLastCalledWith('jobs', {
@@ -1237,7 +1239,7 @@ describe('AdminArea', () => {
     const actor = userEvent.setup({ delay: null });
     renderInAnAddress(<TheAdmin panel="activity" />);
 
-    await actor.click(await screen.findByRole('button', { name: /^Actions for/ }));
+    await actor.click(await screen.findByRole('button', { name: 'Actions for Dan' }));
     await actor.click(await screen.findByRole('menuitem', { name: /Stop/ }));
 
     await waitFor(() => {
@@ -1804,7 +1806,7 @@ describe('steering somebody else’s stream', () => {
   it('pauses a stream, and says which tab it paused', async () => {
     const actor = await onTheSessionsTab();
 
-    await actor.click(await screen.findByRole('button', { name: /^Actions for/ }));
+    await actor.click(await screen.findByRole('button', { name: 'Actions for Dan' }));
     await actor.click(await screen.findByRole('menuitem', { name: 'Pause' }));
 
     await waitFor(() => {
@@ -1821,7 +1823,7 @@ describe('steering somebody else’s stream', () => {
       playback: { ...WATCHING.playback!, isPlaying: false, pausedByAdmin: true },
     });
 
-    await actor.click(await screen.findByRole('button', { name: /^Actions for/ }));
+    await actor.click(await screen.findByRole('button', { name: 'Actions for Dan' }));
     await actor.click(await screen.findByRole('menuitem', { name: 'Play' }));
 
     await waitFor(() => {
@@ -1835,7 +1837,7 @@ describe('steering somebody else’s stream', () => {
   it('stops a stream outright', async () => {
     const actor = await onTheSessionsTab();
 
-    await actor.click(await screen.findByRole('button', { name: /^Actions for/ }));
+    await actor.click(await screen.findByRole('button', { name: 'Actions for Dan' }));
     await actor.click(await screen.findByRole('menuitem', { name: 'Stop' }));
 
     await waitFor(() => {

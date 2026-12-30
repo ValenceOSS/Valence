@@ -344,7 +344,7 @@ describe('what each client and server offers', () => {
     draw();
 
     expect(
-      await within(theList()).findByRole('button', { name: /^Notifications.*3/u }),
+      await within(theList()).findByRole('button', { name: 'Notifications, 3 waiting' }),
     ).toBeInTheDocument();
   });
 

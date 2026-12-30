@@ -48,21 +48,21 @@ describe('SharingCard', () => {
   it('offers only this server’s own libraries, marking those that are shared', async () => {
     renderInAnAddress(<SharingCard server={FILMS} thisServer="Anime" />);
 
-    expect(await screen.findByRole('checkbox', { name: /^Films/u })).toHaveAttribute(
+    expect(await screen.findByRole('checkbox', { name: 'Films0 items' })).toHaveAttribute(
       'aria-checked',
       'true',
     );
-    expect(screen.getByRole('checkbox', { name: /^Anime/u })).toHaveAttribute(
+    expect(screen.getByRole('checkbox', { name: 'Anime0 items' })).toHaveAttribute(
       'aria-checked',
       'false',
     );
-    expect(screen.queryByRole('checkbox', { name: /^Cinema/u })).toBeNull();
+    expect(screen.queryByRole('checkbox', { name: /Cinema/u })).toBeNull();
   });
 
   it('shares a library, and stops sharing one', async () => {
     renderInAnAddress(<SharingCard server={FILMS} thisServer="Anime" />);
 
-    await userEvent.click(await screen.findByRole('checkbox', { name: /^Anime/u }));
+    await userEvent.click(await screen.findByRole('checkbox', { name: 'Anime0 items' }));
 
     await waitFor(() => {
       expect(changeLinkSharing).toHaveBeenLastCalledWith(FILMS.id, {
@@ -70,7 +70,7 @@ describe('SharingCard', () => {
       });
     });
 
-    await userEvent.click(screen.getByRole('checkbox', { name: /^Films/u }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Films0 items' }));
 
     await waitFor(() => {
       expect(changeLinkSharing).toHaveBeenLastCalledWith(FILMS.id, { libraryIds: [] });

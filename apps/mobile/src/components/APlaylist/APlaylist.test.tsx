@@ -91,7 +91,7 @@ describe('APlaylist', () => {
     expect(drawn.getByText('Mara Quill · Not in your library')).toBeTruthy();
     expect(drawn.getByText(/1 song not in your library/u)).toBeTruthy();
 
-    expect(drawn.getAllByText(/^(Track \d|Low Tide)$/u)).toEqual([
+    expect(drawn.getAllByText(/(Track \d|Low Tide)$/u)).toEqual([
       drawn.getByText('Track 1'),
       drawn.getByText('Low Tide'),
       drawn.getByText('Track 2'),
@@ -172,7 +172,9 @@ describe('APlaylist', () => {
       { wrapper: CacheScope },
     );
 
-    expect(await drawn.findByText(/^Smart playlist · /u)).toBeTruthy();
+    expect(
+      await drawn.findByText('Smart playlist · 0 songs · 10m · Fills itself from its rules'),
+    ).toBeTruthy();
     expect(drawn.getByText(/Fills itself from its rules/)).toBeTruthy();
     expect(
       drawn.getByText('No song keeps its rules yet. Change them to let more in.'),

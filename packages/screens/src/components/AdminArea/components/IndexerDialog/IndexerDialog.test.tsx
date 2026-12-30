@@ -701,7 +701,7 @@ describe('IndexerDialog', () => {
       await waitFor(() => {
         expect(tryIndexer.mock.calls.at(-1)?.[0].settings?.['CAPTCHA']).toBe('x7k2');
       });
-      expect(await screen.findByText(/^Connected\./)).toBeInTheDocument();
+      expect(await screen.findByText('Connected. Can search movie.')).toBeInTheDocument();
     });
 
     it('says so when the site’s definition has left the catalogue', async () => {

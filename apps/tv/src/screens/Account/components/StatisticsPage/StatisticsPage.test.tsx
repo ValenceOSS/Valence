@@ -92,7 +92,7 @@ describe('StatisticsPage', () => {
     const onTop = jest.fn();
     const drawn = await drawPage(aCache(ALL_TIME), onTop);
 
-    await fireEvent(drawn.getByRole('button', { name: /^How far back to look/u }), 'focus');
+    await fireEvent(drawn.getByRole('button', { name: 'How far back to look, All time' }), 'focus');
 
     expect(onTop).toHaveBeenCalledTimes(1);
   });
@@ -100,7 +100,7 @@ describe('StatisticsPage', () => {
   it('looks back as far as is chosen, handing the remote back to the row', async () => {
     const drawn = await drawPage(aCache(ALL_TIME));
 
-    await userEvent.press(drawn.getByRole('button', { name: /^How far back to look/u }));
+    await userEvent.press(drawn.getByRole('button', { name: 'How far back to look, All time' }));
     await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: 'Last 7 days' }));
 
@@ -113,7 +113,7 @@ describe('StatisticsPage', () => {
   it('closes the list without changing how far back it looks', async () => {
     const drawn = await drawPage(aCache(ALL_TIME));
 
-    await userEvent.press(drawn.getByRole('button', { name: /^How far back to look/u }));
+    await userEvent.press(drawn.getByRole('button', { name: 'How far back to look, All time' }));
     await layOutTheRoom(drawn);
     await userEvent.press(drawn.getByRole('button', { name: 'Close' }));
 

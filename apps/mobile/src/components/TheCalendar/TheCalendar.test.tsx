@@ -127,7 +127,7 @@ describe('TheCalendar', () => {
     const onOpen = jest.fn();
     const drawn = await drawCalendar(onOpen);
 
-    await userEvent.press(await drawn.findByRole('button', { name: /^A Show,/ }));
+    await userEvent.press(await drawn.findByRole('button', { name: 'A Show, S2 E5 · Fifth' }));
 
     await waitFor(() => {
       expect(onOpen).toHaveBeenCalledWith({ kind: 'series', seriesId: 'series-1' });

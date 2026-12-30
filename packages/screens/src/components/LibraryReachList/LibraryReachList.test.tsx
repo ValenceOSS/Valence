@@ -168,7 +168,7 @@ describe('LibraryReachList', () => {
 
     await actor.click(
       await screen.findByRole('menuitemradio', {
-        name: new RegExp(`^${t('screens.adminArea.ageChoices.upTo12')}`, 'u'),
+        name: new RegExp(t('screens.adminArea.ageChoices.upTo12'), 'u'),
       }),
     );
 
@@ -184,7 +184,7 @@ describe('LibraryReachList', () => {
 
     await actor.click(
       await screen.findByRole('menuitemradio', {
-        name: new RegExp(`^${t('common.noCeiling')}`, 'u'),
+        name: new RegExp(t('common.noCeiling'), 'u'),
       }),
     );
 
@@ -200,7 +200,7 @@ describe('LibraryReachList', () => {
 
     await actor.click(
       await screen.findByRole('menuitemradio', {
-        name: new RegExp(`^${t('screens.libraryReachList.noAccess')}`, 'u'),
+        name: new RegExp(t('screens.libraryReachList.noAccess'), 'u'),
       }),
     );
 
@@ -231,7 +231,7 @@ describe('LibraryReachList', () => {
 
     await openFilms();
     await screen.findByRole('menuitemradio', {
-      name: new RegExp(`^${t('screens.libraryReachList.noAccess')}`, 'u'),
+      name: new RegExp(t('screens.libraryReachList.noAccess'), 'u'),
     });
 
     expect(screen.queryByRole('menuitemcheckbox')).not.toBeInTheDocument();

@@ -240,18 +240,18 @@ describe('Account', () => {
   it('builds a page as the remote lands on its row, keeping the one it left out of sight', async () => {
     const drawn = await drawAccount(aCache({ mayRequest: false }));
 
-    expect(drawn.queryByRole('button', { name: /^How far back to look/u })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /How far back to look/u })).toBeNull();
 
     await fireEvent(drawn.getByRole('button', { name: 'Statistics' }), 'focus');
 
-    expect(drawn.getByRole('button', { name: /^How far back to look/u })).toBeTruthy();
+    expect(drawn.getByRole('button', { name: 'How far back to look, All time' })).toBeTruthy();
     expect(drawn.queryByText(NOTHING_WATCHED)).toBeNull();
     expect(drawn.getByText(NOTHING_WATCHED, { includeHiddenElements: true })).toBeTruthy();
 
     await fireEvent(drawn.getByRole('button', { name: 'History' }), 'focus');
 
     expect(drawn.getByText(NOTHING_WATCHED)).toBeTruthy();
-    expect(drawn.queryByRole('button', { name: /^How far back to look/u })).toBeNull();
+    expect(drawn.queryByRole('button', { name: 'How far back to look, All time' })).toBeNull();
   });
 
   it('says when somebody wants their whole watch history', async () => {
@@ -309,7 +309,7 @@ describe('Account', () => {
     const drawn = await drawAccount(aCache({ mayRequest: false }), { onCoverTheBar });
 
     await fireEvent(drawn.getByRole('button', { name: 'Appearance' }), 'focus');
-    await userEvent.press(drawn.getByRole('button', { name: /^Language, /u }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Language, Same as this device' }));
     await layOutTheRoom(drawn);
 
     expect(drawn.getByRole('button', { name: 'English' })).toBeTruthy();
@@ -319,7 +319,7 @@ describe('Account', () => {
 
     expect(drawn.queryByRole('button', { name: 'English' })).toBeNull();
     expect(onCoverTheBar).toHaveBeenLastCalledWith(false);
-    expect(mockFocused).toHaveBeenCalledWith(expect.stringMatching(/^Language, /u));
+    expect(mockFocused).toHaveBeenCalledWith('Language, Same as this device');
   });
 
   it('takes Menu back to a page’s row while the remote is in the page, and only then', async () => {
@@ -330,13 +330,19 @@ describe('Account', () => {
 
     expect(menu.listening).toHaveLength(0);
 
-    await fireEvent(drawn.getByRole('button', { name: /^How far back to look/u }), 'focusCapture');
+    await fireEvent(
+      drawn.getByRole('button', { name: 'How far back to look, All time' }),
+      'focusCapture',
+    );
     await pressMenu();
 
     expect(mockFocused).toHaveBeenLastCalledWith('Statistics');
 
     now.mockReturnValue(2_000);
-    await fireEvent(drawn.getByRole('button', { name: /^How far back to look/u }), 'blurCapture');
+    await fireEvent(
+      drawn.getByRole('button', { name: 'How far back to look, All time' }),
+      'blurCapture',
+    );
     await aFrameGoesBy();
 
     expect(menu.listening).toHaveLength(0);
@@ -345,7 +351,7 @@ describe('Account', () => {
   it('keeps the remote in the page while it moves from row to row inside it', async () => {
     const now = jest.spyOn(Date, 'now').mockReturnValue(1_000);
     const drawn = await drawAccount(aCache({ mayRequest: false }));
-    const row = () => drawn.getByRole('button', { name: /^How far back to look/u });
+    const row = () => drawn.getByRole('button', { name: 'How far back to look, All time' });
 
     await fireEvent(drawn.getByRole('button', { name: 'Statistics' }), 'focus');
     await fireEvent(row(), 'focusCapture');
@@ -447,7 +453,11 @@ describe('Account', () => {
 
     await fireEvent(drawn.getByRole('button', { name: 'Playback' }), 'focus');
 
-    expect(drawn.getByRole('button', { name: /^Ask if you’re still watching/u })).toBeTruthy();
+    expect(
+      drawn.getByRole('button', {
+        name: 'Ask if you’re still watching, How many episodes play in a row before Valence checks you’re there, 4 episodes',
+      }),
+    ).toBeTruthy();
   });
 
   it('offers no preferences to a profile the owner keeps from changing its settings', async () => {
@@ -468,7 +478,7 @@ describe('Account', () => {
 
     await fireEvent(drawn.getByRole('button', { name: 'Appearance' }), 'focus');
 
-    expect(drawn.getByRole('button', { name: /^Language, /u })).toBeTruthy();
+    expect(drawn.getByRole('button', { name: 'Language, Same as this device' })).toBeTruthy();
 
     await act(() => {
       cache.setQueryData(profileQueries.watching().queryKey, KEPT_FROM_SETTINGS);
@@ -476,7 +486,10 @@ describe('Account', () => {
 
     await waitFor(() => {
       expect(
-        drawn.queryByRole('button', { name: /^Language, /u, includeHiddenElements: true }),
+        drawn.queryByRole('button', {
+          name: 'Language, Same as this device',
+          includeHiddenElements: true,
+        }),
       ).toBeNull();
     });
     expect(drawn.getByText(NOTHING_WATCHED)).toBeTruthy();

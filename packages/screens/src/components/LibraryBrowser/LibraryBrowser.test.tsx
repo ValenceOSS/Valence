@@ -837,7 +837,7 @@ describe('LibraryBrowser', () => {
 
       const featured = await screen.findByRole('region', { name: 'Featured' });
 
-      await actor.click(within(featured).getByRole('button', { name: /^play$/i }));
+      await actor.click(within(featured).getByRole('button', { name: 'Play' }));
 
       await waitFor(() => {
         expect(onWatch).toHaveBeenCalledWith(expect.objectContaining({ id: firstEpisode.id }), 0);

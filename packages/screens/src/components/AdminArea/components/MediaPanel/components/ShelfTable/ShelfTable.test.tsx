@@ -162,7 +162,7 @@ describe('ShelfTable', () => {
     expect(
       screen.getByText('Not in the library. Valence isn’t allowed to open this folder.'),
     ).toBeInTheDocument();
-    expect(screen.getByText(/^Failed /u)).toBeInTheDocument();
+    expect(screen.getByText(/Failed /u)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /\/books\/Locked/ }));
 

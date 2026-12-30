@@ -31,7 +31,7 @@ describe('PlayerControls', () => {
   it('shows what is playing, its year, its age rating and the episode', async () => {
     const drawn = await draw().drawn;
 
-    expect(drawn.getByText(/^Severance/u)).toBeTruthy();
+    expect(drawn.getByText('Severance 2022')).toBeTruthy();
     expect(drawn.getByText(/2022/u)).toBeTruthy();
     expect(drawn.getByText('K-16')).toBeTruthy();
     expect(drawn.getByText('S1: E2 · Half Loop')).toBeTruthy();

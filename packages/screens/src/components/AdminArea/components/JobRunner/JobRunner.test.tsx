@@ -176,7 +176,9 @@ describe('JobRunner', () => {
     expect(screen.getByText('Manual only')).toBeInTheDocument();
 
     await press(user, 'Run Clear and refresh');
-    await user.click(screen.getByRole('checkbox', { name: /^Cast/ }));
+    await user.click(
+      screen.getByRole('checkbox', { name: 'CastCast of each film and episode, and their roles' }),
+    );
     await user.click(screen.getByRole('button', { name: 'Clear 1 part' }));
 
     expect(onRun).toHaveBeenCalledWith('library.clearParts', ['lib-movies'], ['cast']);

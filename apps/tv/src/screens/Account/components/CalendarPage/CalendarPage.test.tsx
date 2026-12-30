@@ -54,7 +54,7 @@ const drawPage = (cache: QueryClient, told: Told = {}) =>
     </QueryClientProvider>,
   );
 
-const card = (after: number) => ({ name: new RegExp(`^Show ${after.toString()}\\b`, 'u') });
+const card = (after: number) => ({ name: new RegExp(`Show ${after.toString()}\\b`, 'u') });
 
 beforeEach(() => {
   jest.spyOn(global, 'fetch').mockImplementation(() => new Promise(() => undefined));

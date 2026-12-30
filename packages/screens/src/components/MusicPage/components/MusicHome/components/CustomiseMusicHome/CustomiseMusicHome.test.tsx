@@ -62,8 +62,8 @@ describe('CustomiseMusicHome', () => {
     const shown = await screen.findByRole('table', { name: 'Sections' });
     const hidden = await screen.findByRole('table', { name: 'Hidden' });
 
-    expect(within(shown).getAllByRole('button', { name: /^Move / }).length).toBeGreaterThan(1);
-    expect(within(hidden).queryByRole('button', { name: /^Move / })).not.toBeInTheDocument();
+    expect(within(shown).getAllByRole('button', { name: /Move / }).length).toBeGreaterThan(1);
+    expect(within(hidden).queryByRole('button', { name: /Move / })).not.toBeInTheDocument();
   });
 
   it('puts everything back as it was at first', async () => {

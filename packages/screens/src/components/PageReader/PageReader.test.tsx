@@ -77,7 +77,7 @@ const markOn = (pageNumber: number, id = `mark-${pageNumber.toString()}`): Bookm
   createdAt: '2026-11-11T00:00:00.000Z',
 });
 
-const shown = (): string => screen.getByRole('img', { name: /^Page/ }).getAttribute('alt') ?? '';
+const shown = (): string => screen.getByRole('img', { name: /Page/ }).getAttribute('alt') ?? '';
 
 beforeEach(() => {
   Object.defineProperty(HTMLElement.prototype, 'offsetHeight', { configurable: true, value: 800 });
@@ -273,7 +273,7 @@ describe('PageReader', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Scroll' }));
 
     expect(screen.getByRole('img', { name: 'Page 1' })).toBeInTheDocument();
-    expect(screen.getAllByRole('img', { name: /^Page \d+$/ }).length).toBeLessThanOrEqual(10);
+    expect(screen.getAllByRole('img', { name: /Page \d+$/ }).length).toBeLessThanOrEqual(10);
     expect(held.get('valence.reader')).toContain('"isScrolling":true');
   });
 

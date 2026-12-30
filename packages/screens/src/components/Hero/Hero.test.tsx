@@ -359,7 +359,7 @@ describe('Hero', () => {
     frames(500);
 
     expect(screen.getByRole('heading', { name: 'Arrival' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /^Show / })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Show / })).not.toBeInTheDocument();
   });
 
   it('jumps straight to an item on request', async () => {

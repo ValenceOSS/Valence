@@ -109,7 +109,7 @@ describe('Books', () => {
       listening: [aListening()],
     });
 
-    expect(drawn.getAllByText(/^(Continue listening|Book series|All audiobooks)$/u)).toEqual([
+    expect(drawn.getAllByText(/(Continue listening|Book series|All audiobooks)$/u)).toEqual([
       drawn.getByText('Continue listening'),
       drawn.getByText('Book series'),
       drawn.getByText('All audiobooks'),

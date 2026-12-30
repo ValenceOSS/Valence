@@ -346,7 +346,7 @@ describe('LibrarySettingsDialog', () => {
     await user.click(trigger);
 
     expect(await screen.findByRole('option', { name: /TMDB’s default/ })).toBeInTheDocument();
-    expect(screen.queryByRole('option', { name: /^English/ })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('option', { name: /English/ })).toHaveLength(1);
   });
 
   it('offers nothing to save until something is changed, and again once it is changed back', async () => {

@@ -69,7 +69,7 @@ describe('KeptTile', () => {
     expect(
       screen.getByRole('progressbar', { name: 'Downloading The Third Man' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^The Third Man/u })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'The Third ManDownloading — 0%.' })).toBeDisabled();
 
     await userEvent.click(screen.getByRole('button', { name: 'More for The Third Man' }));
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Pause download' }));

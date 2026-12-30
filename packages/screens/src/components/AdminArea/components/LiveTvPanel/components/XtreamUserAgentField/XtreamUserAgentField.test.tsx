@@ -28,7 +28,9 @@ describe('XtreamUserAgentField', () => {
     expect(screen.getByRole('combobox', { name: 'User agent' })).toHaveTextContent('Valence/1.4.0');
 
     await userEvent.click(screen.getByRole('combobox', { name: 'User agent' }));
-    await userEvent.click(await screen.findByRole('option', { name: /^VLC/u }));
+    await userEvent.click(
+      await screen.findByRole('option', { name: 'VLC VLC/3.0.24 LibVLC/3.0.24' }),
+    );
 
     expect(onChange).toHaveBeenLastCalledWith(XTREAM_USER_AGENTS.vlc);
   });
@@ -37,7 +39,7 @@ describe('XtreamUserAgentField', () => {
     const { onChange } = drawn(null);
 
     await userEvent.click(screen.getByRole('combobox', { name: 'User agent' }));
-    await userEvent.click(await screen.findByRole('option', { name: /^Custom/u }));
+    await userEvent.click(await screen.findByRole('option', { name: 'Custom' }));
 
     expect(onChange).toHaveBeenLastCalledWith(null);
 

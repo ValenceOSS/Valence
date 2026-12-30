@@ -42,8 +42,8 @@ describe('AlbumTracks', () => {
     expect(screen.getByText('Disc 1')).toBeInTheDocument();
     expect(screen.getByText('Disc 2')).toBeInTheDocument();
     expect(
-      within(screen.getAllByRole('list')[1] ?? document.body).getByRole('listitem'),
-    ).toHaveTextContent(/^1Hey YouPink Floyd · Not in your library$/);
+      within(screen.getAllByRole('list')[1] ?? document.body).getByRole('listitem').textContent,
+    ).toBe('1Hey YouPink Floyd · Not in your library');
   });
 
   it('names who the album is by under each song with a word that it is not in the library, and opens them when their name is pressed', async () => {

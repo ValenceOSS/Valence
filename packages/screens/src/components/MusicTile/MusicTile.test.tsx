@@ -23,10 +23,10 @@ describe('MusicTile', () => {
       </>,
     );
 
-    await userEvent.hover(screen.getByRole('button', { name: /^Even In Arcadia/ }));
+    await userEvent.hover(screen.getByRole('button', { name: 'Even In ArcadiaSleep Token' }));
     expect(onPointingAt).toHaveBeenCalledTimes(1);
 
-    await userEvent.unhover(screen.getByRole('button', { name: /^Even In Arcadia/ }));
+    await userEvent.unhover(screen.getByRole('button', { name: 'Even In ArcadiaSleep Token' }));
     expect(onPointingAway).toHaveBeenCalledTimes(1);
 
     await userEvent.tab();

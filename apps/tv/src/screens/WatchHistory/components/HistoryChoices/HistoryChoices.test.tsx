@@ -84,10 +84,10 @@ describe('HistoryChoices', () => {
       progress: new Map([[EPISODE, at(EPISODE, 754)]]),
     });
 
-    expect(drawn.queryByRole('button', { name: /^Play the next episode/u })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /Play the next episode/u })).toBeNull();
     expect(mockFind).not.toHaveBeenCalled();
 
-    await userEvent.press(drawn.getByRole('button', { name: /^Resume from / }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Resume from 12:34' }));
 
     expect(props.onPlay).toHaveBeenCalledWith(EPISODE, 754);
     expect(props.onClose).toHaveBeenCalled();
@@ -116,7 +116,7 @@ describe('HistoryChoices', () => {
     });
     await layOutTheRoom(drawn);
 
-    expect(drawn.queryByRole('button', { name: /^Resume from / })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /Resume from / })).toBeNull();
 
     await userEvent.press(drawn.getByRole('button', { name: 'Play the next episode, S1: E3' }));
 
@@ -142,7 +142,7 @@ describe('HistoryChoices', () => {
     await layOutTheRoom(drawn);
 
     expect(drawn.getByRole('button', { name: 'Go to the show' })).toBeTruthy();
-    expect(drawn.queryByRole('button', { name: /^Play the next episode/u })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /Play the next episode/u })).toBeNull();
   });
 
   it('goes to the programme’s page for an episode, and the film’s for a film', async () => {

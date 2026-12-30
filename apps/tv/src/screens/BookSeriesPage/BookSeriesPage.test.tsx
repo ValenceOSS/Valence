@@ -86,7 +86,7 @@ describe('BookSeriesPage', () => {
 
     expect(drawn.getByText('Red Rising Saga')).toBeTruthy();
     expect(drawn.getByText('Pierce Brown   ·   2 books')).toBeTruthy();
-    expect(drawn.getAllByText(/^(Red Rising|Golden Son)$/u)).toEqual([
+    expect(drawn.getAllByText(/(Red Rising|Golden Son)$/u)).toEqual([
       drawn.getByText('Red Rising'),
       drawn.getByText('Golden Son'),
     ]);

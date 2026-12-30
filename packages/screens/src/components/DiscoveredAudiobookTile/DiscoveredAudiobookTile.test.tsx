@@ -81,7 +81,7 @@ describe('DiscoveredAudiobookTile', () => {
       />,
     );
 
-    expect(screen.getByText(/^Out /)).toBeInTheDocument();
+    expect(screen.getByText(/Out /)).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: /Mistborn/ }));
 

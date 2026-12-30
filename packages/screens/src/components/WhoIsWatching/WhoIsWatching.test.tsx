@@ -369,7 +369,7 @@ describe('WhoIsWatching', () => {
       );
 
       expect(screen.getByRole('button', { name: /Sam/ })).toHaveAccessibleName(
-        /^Sam(?!.*PIN setup required.*PIN setup required).*PIN setup required/u,
+        'SamPIN setup required',
       );
     });
 

@@ -110,7 +110,7 @@ describe('TheWayIn', () => {
     );
 
     await waitFor(() => {
-      expect(drawn.getByText(/^Can’t reach /)).toBeTruthy();
+      expect(drawn.getByText('Can’t reach http://192.168.1.36:8420')).toBeTruthy();
     });
   });
 
@@ -280,7 +280,7 @@ describe('TheWayIn', () => {
     );
 
     await waitFor(() => {
-      expect(drawn.getByText(/^Can’t reach /)).toBeTruthy();
+      expect(drawn.getByText('Can’t reach http://192.168.1.36:8420')).toBeTruthy();
     });
     expect(drawn.queryByRole('button', { name: 'Watch downloads' })).toBeNull();
   });

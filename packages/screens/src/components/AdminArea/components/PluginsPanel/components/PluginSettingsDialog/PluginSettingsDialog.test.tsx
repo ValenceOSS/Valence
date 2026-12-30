@@ -125,10 +125,9 @@ describe('PluginSettingsDialog', () => {
     );
 
     expect(screen.getByText('Create an app with the redirect address.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^example\.com\/apps/u })).toHaveAttribute(
-      'href',
-      'https://example.com/apps',
-    );
+    expect(
+      screen.getByRole('link', { name: 'example.com/apps(opens in a new tab)' }),
+    ).toHaveAttribute('href', 'https://example.com/apps');
     expect(screen.getAllByRole('link')).toHaveLength(1);
   });
 

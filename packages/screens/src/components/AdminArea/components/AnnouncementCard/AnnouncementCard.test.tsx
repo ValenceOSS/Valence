@@ -89,7 +89,7 @@ describe('AnnouncementCard', () => {
     await user.keyboard('{Control>}a{/Control}');
     await user.click(
       within(screen.getByRole('toolbar', { name: 'Formatting' })).getByRole('button', {
-        name: /^Bold/,
+        name: /Bold/,
       }),
     );
 
@@ -121,7 +121,7 @@ describe('AnnouncementCard', () => {
 
     renderInAnAddress(<AnnouncementCard />);
     await user.click(screen.getByRole('textbox', { name: 'Message' }));
-    await user.click(screen.getByRole('button', { name: /^List/ }));
+    await user.click(screen.getByRole('button', { name: 'List (-)' }));
 
     const preview = screen.getByRole('region', { name: 'Preview' });
 

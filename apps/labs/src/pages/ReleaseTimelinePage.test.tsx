@@ -10,7 +10,9 @@ describe('ReleaseTimelinePage', () => {
 
   it('says which show was opened', () => {
     render(<ReleaseTimelinePage />);
-    fireEvent.click(screen.getByRole('button', { name: /^Arrival, Film/ }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Arrival, Film · Director’s cut, Available' }),
+    );
     expect(screen.getByText('Opened Arrival')).toBeInTheDocument();
   });
 

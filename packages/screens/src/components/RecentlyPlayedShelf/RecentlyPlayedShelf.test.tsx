@@ -38,11 +38,19 @@ describe('RecentlyPlayedShelf', () => {
       <RecentlyPlayedShelf heading="Recently played" items={someRecentlyPlayed()} />,
     );
 
-    expect(screen.getByRole('button', { name: /^Pure Heroine/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Radiohead/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Road trip/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Daily Mix 1/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Liked Songs/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Pure HeroinePure HeroinePure HeroineLorde' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'RadioheadRadioheadRadioheadArtist' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Road tripRoad tripPlaylist' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Daily Mix 1Daily Mix 1Lorde, Radiohead and more' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Liked SongsLiked SongsPlaylist' }),
+    ).toBeInTheDocument();
   });
 
   it('plays a mix straight from the shelf, saying it came from that mix', async () => {

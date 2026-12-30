@@ -62,7 +62,7 @@ describe('CatalogueTile', () => {
         onAsk={() => {}}
       />,
     );
-    expect(screen.getByRole('button', { name: /^Dune, 2021, / })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Dune, 2021, Downloading' })).toBeInTheDocument();
   });
 
   it('carries a line of its own where it is given one', () => {

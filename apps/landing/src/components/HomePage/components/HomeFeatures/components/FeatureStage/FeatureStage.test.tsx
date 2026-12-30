@@ -13,7 +13,9 @@ describe('FeatureStage', () => {
   it('holds only the picture of the kind it is alone with', () => {
     render(<FeatureStage shown={library} isAlone />);
 
-    expect(screen.getAllByRole('img', { hidden: true, name: /^Valence open on/u })).toHaveLength(1);
+    expect(
+      screen.getAllByRole('img', { hidden: true, name: 'Valence open on Films and shows' }),
+    ).toHaveLength(1);
   });
 
   it('holds every picture at once, and tells of only the one shown', () => {
@@ -22,13 +24,13 @@ describe('FeatureStage', () => {
     expect(container.querySelectorAll('img[alt^="Valence open on"]')).toHaveLength(
       HOME_FEATURES.length,
     );
-    expect(screen.getByRole('img', { name: /^Valence open on/u })).toHaveAccessibleName(
+    expect(screen.getByRole('img', { name: /Valence open on/u })).toHaveAccessibleName(
       `Valence open on ${library.title}`,
     );
 
     rerender(<FeatureStage shown={next} />);
 
-    expect(screen.getByRole('img', { name: /^Valence open on/u })).toHaveAccessibleName(
+    expect(screen.getByRole('img', { name: /Valence open on/u })).toHaveAccessibleName(
       `Valence open on ${next.title}`,
     );
   });

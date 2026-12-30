@@ -150,7 +150,7 @@ describe('PodcastsView', () => {
     renderInAnAddress(<PodcastsView />);
 
     expect(
-      await screen.findByText(/^The top podcasts could not be read from Apple\./u),
+      await screen.findByText('The top podcasts could not be read from Apple.'),
     ).toBeInTheDocument();
   });
 

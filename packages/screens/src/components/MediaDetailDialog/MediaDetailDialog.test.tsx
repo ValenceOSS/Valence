@@ -1098,7 +1098,7 @@ describe('a film held as more than one cut of itself', () => {
       expect(screen.getByRole('button', { name: 'Which edition to play' })).toBeInTheDocument();
     });
 
-    await userEvent.setup().click(screen.getByRole('button', { name: /^Play$/ }));
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Play' }));
 
     expect(onPlay).toHaveBeenCalledWith(expect.objectContaining({ id: 'media-1' }), 0);
   });
@@ -1120,7 +1120,7 @@ describe('a film held as more than one cut of itself', () => {
 
     expect(onPlay).not.toHaveBeenCalled();
 
-    await actor.click(screen.getByRole('button', { name: /^Play B&W$/ }));
+    await actor.click(screen.getByRole('button', { name: 'Play B&W' }));
 
     expect(onPlay).toHaveBeenCalledWith(expect.objectContaining({ id: 'version-1' }), 0);
   });
@@ -1244,7 +1244,7 @@ describe('a title from a linked server', () => {
     });
 
     await actor.keyboard('{Escape}');
-    await actor.click(screen.getByRole('button', { name: /^Resume from 10:00/u }));
+    await actor.click(screen.getByRole('button', { name: 'Resume from 10:00' }));
 
     expect(onPlay).toHaveBeenCalledWith(expect.objectContaining({ id: 'theirs-1' }), 600);
   });
@@ -1261,7 +1261,7 @@ describe('a title from a linked server', () => {
     const actor = userEvent.setup();
 
     await screen.findByRole('button', { name: 'Which edition to play' });
-    await actor.click(screen.getByRole('button', { name: /^Resume from 10:00/u }));
+    await actor.click(screen.getByRole('button', { name: 'Resume from 10:00' }));
 
     expect(onPlay).toHaveBeenCalledWith(expect.objectContaining({ id: 'media-1' }), 600);
   });
@@ -1282,7 +1282,7 @@ describe('a title from a linked server', () => {
     });
 
     await actor.keyboard('{Escape}');
-    await actor.click(screen.getByRole('button', { name: /^Play/u }));
+    await actor.click(screen.getByRole('button', { name: 'Play 4K · Films' }));
 
     expect(onPlay).toHaveBeenCalledWith(expect.objectContaining({ id: 'theirs-1' }), 0);
   });
@@ -1297,8 +1297,10 @@ describe('a title from a linked server', () => {
     const actor = userEvent.setup();
 
     await actor.click(await screen.findByRole('button', { name: 'Which edition to play' }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: /^(?!.*4K)/u }));
-    await actor.click(screen.getByRole('button', { name: /^Play/u }));
+    await actor.click(
+      await screen.findByRole('menuitemradio', { name: 'Original · 1080p · HDR10 · 2:00:00' }),
+    );
+    await actor.click(screen.getByRole('button', { name: 'Play' }));
 
     expect(onPlay).toHaveBeenCalledWith(expect.objectContaining({ id: 'media-1' }), 0);
   });

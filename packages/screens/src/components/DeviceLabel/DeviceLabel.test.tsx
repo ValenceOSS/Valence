@@ -128,13 +128,13 @@ describe('DeviceLabel', () => {
     const tips = await restOn('Valence for iOS');
 
     expect(tips).toHaveLength(1);
-    expect(tips[0]).toHaveTextContent(/^Valence for iOS$/u);
+    expect(tips[0]?.textContent).toBe('Valence for iOS');
   });
 
   it('names only the device where its client is not known', () => {
     const { container } = render(<DeviceLabel device="Living room TV" />);
 
-    expect(container).toHaveTextContent(/^Living room TV$/u);
+    expect(container.textContent).toBe('Living room TV');
   });
 
   it('draws the system’s mark beside the device and Valence’s beside its app', () => {

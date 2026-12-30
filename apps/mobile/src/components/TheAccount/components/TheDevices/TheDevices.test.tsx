@@ -42,7 +42,7 @@ describe('TheDevices', () => {
     expect(await drawn.findByText('Living room')).toBeTruthy();
     expect(drawn.getByText('This phone')).toBeTruthy();
 
-    const [first] = drawn.getAllByText(/^(This iPhone|Living room)$/u);
+    const [first] = drawn.getAllByText(/(This iPhone|Living room)$/u);
 
     expect(first).toHaveTextContent('This iPhone');
 

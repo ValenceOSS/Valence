@@ -26,7 +26,7 @@ describe('AnOpenedHeadline', () => {
     );
 
     expect(drawn.getByText('4K')).toBeTruthy();
-    expect(drawn.queryByLabelText(/^Rated /)).toBeNull();
+    expect(drawn.queryByLabelText(/Rated /)).toBeNull();
     expect(drawn.getAllByText(/./)).toHaveLength(1);
   });
 

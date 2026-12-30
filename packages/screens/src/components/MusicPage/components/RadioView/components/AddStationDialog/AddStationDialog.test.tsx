@@ -72,7 +72,9 @@ describe('AddStationDialog', () => {
     await userEvent.type(screen.getByLabelText('Stream address'), 'https://example.test/mine', {
       delay: null,
     });
-    await userEvent.type(screen.getByLabelText(/^Genres/), 'jazz, , late', { delay: null });
+    await userEvent.type(screen.getByLabelText('Genres (optional)'), 'jazz, , late', {
+      delay: null,
+    });
     await userEvent.click(add);
 
     expect(addOwnStation).toHaveBeenCalledWith({

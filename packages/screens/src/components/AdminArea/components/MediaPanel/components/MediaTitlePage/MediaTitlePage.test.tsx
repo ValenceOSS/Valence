@@ -164,7 +164,7 @@ describe('MediaTitlePage', () => {
         onBack={vi.fn()}
       />,
     );
-    await user.click(screen.getByRole('button', { name: /^More for /u }));
+    await user.click(screen.getByRole('button', { name: 'More for Film' }));
 
     expect(await screen.findByRole('menuitem', { name: 'Show in Folders' })).toBeInTheDocument();
     expect(screen.queryByRole('menuitem', { name: 'Rebuild previews' })).not.toBeInTheDocument();
@@ -174,7 +174,7 @@ describe('MediaTitlePage', () => {
     const user = userEvent.setup();
 
     drawn(titleOf({ id: 'film', externalId: '603' }));
-    await user.click(screen.getByRole('button', { name: /^More for /u }));
+    await user.click(screen.getByRole('button', { name: 'More for Arrival' }));
 
     expect(await screen.findByRole('menuitem', { name: 'Unmatch' })).toBeInTheDocument();
     expect(screen.queryByRole('menuitem', { name: 'Open folder' })).not.toBeInTheDocument();
@@ -185,7 +185,7 @@ describe('MediaTitlePage', () => {
 
     unmatch.mockResolvedValue({ kind: 'reached', count: 1, jobId: null });
     drawn(titleOf({ id: 'film', externalId: '603' }));
-    await user.click(screen.getByRole('button', { name: /^More for /u }));
+    await user.click(screen.getByRole('button', { name: 'More for Arrival' }));
     await user.click(await screen.findByRole('menuitem', { name: 'Unmatch' }));
 
     expect(unmatch).not.toHaveBeenCalled();
@@ -351,7 +351,7 @@ describe('MediaTitlePage', () => {
       'The FirstS01E01',
     );
 
-    await user.click(screen.getByRole('button', { name: /^Next/u }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
 
     expect(onTitlePlace).toHaveBeenLastCalledWith({
       tab: 'details',

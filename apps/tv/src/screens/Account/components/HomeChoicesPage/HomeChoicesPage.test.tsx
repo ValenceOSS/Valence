@@ -205,7 +205,7 @@ describe('HomeChoicesPage', () => {
     mockChoices.now = choicesWith({ preferences: null, isUnreadable: true, readAgain });
     const drawn = await drawPage(onTop);
 
-    expect(drawn.queryByRole('button', { name: /^Libraries/u })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /Libraries/u })).toBeNull();
 
     const readItAgain = drawn.getByRole('button', { name: 'Couldn’t load that., Try again' });
 
@@ -230,7 +230,7 @@ describe('HomeChoicesPage', () => {
     jest.mocked(useServerHas).mockReturnValue(false);
     const drawn = await drawPage();
 
-    expect(drawn.queryByRole('button', { name: /^Seasonal rows/u })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /Seasonal rows/u })).toBeNull();
   });
 
   it('sets a display name so devtools can identify it', () => {

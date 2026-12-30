@@ -301,10 +301,10 @@ describe('AShow', () => {
     );
 
     await waitFor(() => {
-      expect(drawn.getByLabelText(/^(Play|Resume) Good News About Hell/)).toBeTruthy();
+      expect(drawn.getByLabelText('Resume Good News About Hell from 15:00')).toBeTruthy();
     });
 
-    await userEvent.press(drawn.getByLabelText(/^(Play|Resume) Good News About Hell/));
+    await userEvent.press(drawn.getByLabelText('Resume Good News About Hell from 15:00'));
 
     expect(onWatch).toHaveBeenCalledWith(PILOT, 900);
   });
@@ -327,10 +327,10 @@ describe('AShow', () => {
     );
 
     await waitFor(() => {
-      expect(drawn.getByLabelText(/^(Play|Resume) Good News About Hell/)).toBeTruthy();
+      expect(drawn.getByLabelText('Play Good News About Hell')).toBeTruthy();
     });
 
-    await userEvent.press(drawn.getByLabelText(/^(Play|Resume) Good News About Hell/));
+    await userEvent.press(drawn.getByLabelText('Play Good News About Hell'));
 
     expect(onWatch).toHaveBeenCalledWith(PILOT, 0);
   });
@@ -420,7 +420,7 @@ describe('AShow', () => {
     );
 
     await waitFor(() => {
-      expect(drawn.getAllByLabelText(/^Play/).length).toBeGreaterThan(0);
+      expect(drawn.getAllByLabelText(/Play/).length).toBeGreaterThan(0);
     });
 
     expect(drawn.queryByLabelText('Shuffle episodes')).toBeNull();

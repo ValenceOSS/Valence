@@ -110,7 +110,7 @@ describe('DownloadOptions', () => {
       />,
     );
 
-    expect(screen.getAllByText(/^about /u).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/about /u).length).toBeGreaterThan(0);
   });
 
   it('shuts a size above the viewer’s limit and says why', () => {

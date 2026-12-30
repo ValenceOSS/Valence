@@ -133,7 +133,7 @@ describe('FollowAllDialog', () => {
     expect(
       screen.getByText('Every title in the libraries is already followed.'),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /^Follow/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Follow/ })).not.toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

@@ -94,7 +94,11 @@ describe('SubtitleSearch', () => {
 
     const drawn = await render(<SubtitleSearch mediaId="m1" tracks={[]} onFound={onFound} />);
 
-    await userEvent.press(drawn.getByRole('button', { name: /^Arrival/ }));
+    await userEvent.press(
+      drawn.getByRole('button', {
+        name: 'Arrival.2016.2160p.WEB, 61% match · Same source · SDH · SubDL',
+      }),
+    );
 
     await waitFor(() => {
       expect(onFound).toHaveBeenCalledWith([FRESH], FRESH);
@@ -107,7 +111,9 @@ describe('SubtitleSearch', () => {
     const drawn = await render(<SubtitleSearch mediaId="m1" tracks={[]} onFound={jest.fn()} />);
 
     expect(drawn.getByRole('button', { name: 'Arrival.2016.2160p.WEB, In progress' })).toBeTruthy();
-    await userEvent.press(drawn.getByRole('button', { name: /^Arrival/ }));
+    await userEvent.press(
+      drawn.getByRole('button', { name: 'Arrival.2016.2160p.WEB, In progress' }),
+    );
     expect(mockSearch.take).not.toHaveBeenCalled();
   });
 

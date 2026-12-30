@@ -39,7 +39,7 @@ describe('FeaturesTable', () => {
     for (const group of FEATURE_GROUPS) {
       expect(
         screen.getByRole('button', {
-          name: new RegExp(`^${group.title}\\s*${group.features.length.toString()}$`, 'u'),
+          name: `${group.title}${group.features.length.toString()}`,
         }),
       ).toBeInTheDocument();
     }

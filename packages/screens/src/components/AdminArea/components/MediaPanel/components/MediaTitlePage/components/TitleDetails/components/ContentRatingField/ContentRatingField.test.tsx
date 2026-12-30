@@ -17,7 +17,7 @@ describe('ContentRatingField', () => {
     );
 
     await user.click(screen.getByRole('combobox', { name: 'United Kingdom' }));
-    await user.click(await screen.findByRole('option', { name: /^15/u }));
+    await user.click(await screen.findByRole('option', { name: '15 For 15 and over' }));
 
     expect(onRatingsChange).toHaveBeenCalledWith({ GB: '15', US: 'PG-13' });
   });

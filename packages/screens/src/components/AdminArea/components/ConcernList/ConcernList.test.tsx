@@ -45,7 +45,9 @@ describe('ConcernList', () => {
       />,
     );
 
-    expect(screen.getAllByRole('link', { name: /^How to fix this/ })).toHaveLength(1);
+    expect(
+      screen.getAllByRole('link', { name: 'How to fix this(opens in a new tab)' }),
+    ).toHaveLength(1);
   });
 
   it('opens the panel that explains one', async () => {
@@ -68,7 +70,11 @@ describe('ConcernList', () => {
       />,
     );
 
-    await user.click(screen.getByRole('button', { name: /^Films has never been scanned/ }));
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Films has never been scannedIt holds nothing until it is.',
+      }),
+    );
 
     expect(onOpenPanel).toHaveBeenCalledWith('libraries', undefined);
   });
@@ -92,7 +98,11 @@ describe('ConcernList', () => {
       />,
     );
 
-    await user.click(screen.getByRole('button', { name: /^3 jobs failed/ }));
+    await user.click(
+      screen.getByRole('button', {
+        name: '3 jobs failed in the last 24 hoursAnything that needs transcoding won’t play until it’s reachable again.',
+      }),
+    );
 
     expect(onOpenPanel).toHaveBeenCalledWith('jobs', {
       view: 'jobs',

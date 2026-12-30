@@ -37,7 +37,7 @@ describe('SourcedField', () => {
     const { onLock } = drawn(FROM_TMDB);
 
     expect(screen.queryByText('TMDB')).not.toBeInTheDocument();
-    expect(screen.queryByText(/^TMDB:/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/TMDB:/)).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'More for Title' }));
     await user.click(await screen.findByRole('menuitem', { name: 'Lock' }));
@@ -76,6 +76,6 @@ describe('SourcedField', () => {
     drawn({ ...FROM_TMDB, source: 'locked' });
 
     expect(screen.getByRole('img', { name: 'Locked' })).toBeInTheDocument();
-    expect(screen.queryByText(/^TMDB:/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/TMDB:/)).not.toBeInTheDocument();
   });
 });

@@ -173,8 +173,8 @@ describe('BookShelf', () => {
     it('heads each shelf with its library, since "In library" would not say which', async () => {
       renderInAnAddress(<BookShelf arrangement={aBookArrangement()} onOpen={vi.fn()} />);
 
-      expect(await screen.findByRole('heading', { name: /^Novels\s*1$/ })).toBeInTheDocument();
-      expect(await screen.findByRole('heading', { name: /^Manga\s*1$/ })).toBeInTheDocument();
+      expect(await screen.findByRole('heading', { name: 'Novels1' })).toBeInTheDocument();
+      expect(await screen.findByRole('heading', { name: 'Manga1' })).toBeInTheDocument();
     });
 
     it('heads nothing where only one library holds anything to read', async () => {

@@ -52,7 +52,7 @@ describe('SeasonChooser', () => {
 
     expect((await screen.findAllByText('Season 1'))[0]).toBeInTheDocument();
     expect(within(rowOf('Season 1')).getByText(/9 episodes · 2022/)).toBeInTheDocument();
-    expect(within(rowOf('Specials')).getByText(/^2 episodes · Not requested$/)).toBeInTheDocument();
+    expect(within(rowOf('Specials')).getByText('2 episodes · Not requested')).toBeInTheDocument();
   });
 
   it("names an anime's cours by their own names", async () => {

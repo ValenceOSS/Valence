@@ -40,7 +40,7 @@ describe('RequestCard', () => {
       />,
     );
 
-    expect(drawn.getByText(/^Downloading.* · 50%$/)).toBeTruthy();
+    expect(drawn.getByText('Downloading · 50%')).toBeTruthy();
   });
 
   it('says it is in the library once it is available', async () => {

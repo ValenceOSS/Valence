@@ -37,8 +37,8 @@ describe('CalendarDayShelf', () => {
     const cards = drawn.getAllByRole('button');
 
     expect(cards).toHaveLength(2);
-    expect(cards[0]).toHaveAccessibleName(/^One Show/);
-    expect(cards[1]).toHaveAccessibleName(/^Two Show/);
+    expect(cards[0]).toHaveAccessibleName('One Show · S2 E5 · Fifth · Not out yet');
+    expect(cards[1]).toHaveAccessibleName('Two Show · S2 E5 · Fifth · Not out yet');
   });
 
   it('says which entry the remote rests on and which is chosen', async () => {
@@ -53,8 +53,13 @@ describe('CalendarDayShelf', () => {
       />,
     );
 
-    await fireEvent(drawn.getByRole('button', { name: /^Two Show/ }), 'focus');
-    await userEvent.press(drawn.getByRole('button', { name: /^Two Show/ }));
+    await fireEvent(
+      drawn.getByRole('button', { name: 'Two Show · S2 E5 · Fifth · Not out yet' }),
+      'focus',
+    );
+    await userEvent.press(
+      drawn.getByRole('button', { name: 'Two Show · S2 E5 · Fifth · Not out yet' }),
+    );
 
     expect(onFocus).toHaveBeenCalledWith(TWO);
     expect(onOpen).toHaveBeenCalledWith(TWO);

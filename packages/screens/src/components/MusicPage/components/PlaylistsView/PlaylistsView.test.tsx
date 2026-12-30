@@ -45,8 +45,12 @@ describe('PlaylistsView', () => {
 
     const yours = await screen.findByRole('region', { name: 'Playlists' });
 
-    expect(within(yours).getByRole('button', { name: /^Liked Songs/ })).toBeInTheDocument();
-    expect(within(yours).getByRole('button', { name: /^Sunday morning/ })).toBeInTheDocument();
+    expect(
+      within(yours).getByRole('button', { name: 'Liked SongsLiked SongsAll your liked songs' }),
+    ).toBeInTheDocument();
+    expect(
+      within(yours).getByRole('button', { name: 'Sunday morningSunday morning0 items' }),
+    ).toBeInTheDocument();
   });
 
   it('shows folders before the playlists, keeping a filed playlist in its folder', async () => {
@@ -67,8 +71,10 @@ describe('PlaylistsView', () => {
 
     const yours = await screen.findByRole('region', { name: 'Playlists' });
 
-    expect(await within(yours).findByRole('button', { name: /^Workouts/ })).toBeInTheDocument();
-    expect(within(yours).queryByRole('button', { name: /^Gym/ })).not.toBeInTheDocument();
+    expect(
+      await within(yours).findByRole('button', { name: 'WorkoutsWorkouts1 playlist' }),
+    ).toBeInTheDocument();
+    expect(within(yours).queryByRole('button', { name: /Gym/ })).not.toBeInTheDocument();
     expect(within(yours).getByText('1 playlist')).toBeInTheDocument();
   });
 
@@ -90,14 +96,12 @@ describe('PlaylistsView', () => {
 
     const yours = await screen.findByRole('region', { name: 'Playlists' });
 
-    await within(yours).findByRole('button', { name: /^Workouts/ });
+    await within(yours).findByRole('button', { name: 'WorkoutsWorkouts1 playlist' });
     await userEvent.type(screen.getByRole('searchbox', { name: 'Search playlists' }), 'gym');
 
-    expect(await within(yours).findByRole('button', { name: /^Gym/ })).toBeInTheDocument();
-    expect(
-      within(yours).queryByRole('button', { name: /^Sunday morning/ }),
-    ).not.toBeInTheDocument();
-    expect(within(yours).queryByRole('button', { name: /^Liked Songs/ })).not.toBeInTheDocument();
+    expect(await within(yours).findByRole('button', { name: 'GymGym0 items' })).toBeInTheDocument();
+    expect(within(yours).queryByRole('button', { name: /Sunday morning/ })).not.toBeInTheDocument();
+    expect(within(yours).queryByRole('button', { name: /Liked Songs/ })).not.toBeInTheDocument();
   });
 
   it('makes a new folder', async () => {

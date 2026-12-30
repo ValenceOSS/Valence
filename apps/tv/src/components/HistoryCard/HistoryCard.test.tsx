@@ -30,7 +30,7 @@ describe('HistoryCard', () => {
     );
 
     expect(drawn.getByText('Severance')).toBeTruthy();
-    expect(drawn.getByText(/^Half Loop · .+ · Finished$/u)).toBeTruthy();
+    expect(drawn.getByText(/Half Loop · .+ · Finished$/u)).toBeTruthy();
   });
 
   it('names a film by itself', async () => {

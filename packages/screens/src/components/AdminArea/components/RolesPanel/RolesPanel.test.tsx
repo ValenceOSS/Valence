@@ -127,7 +127,7 @@ const waitForOpen = async (name: string) => {
  * @param name - The role's name.
  */
 const choose = async (user: ReturnType<typeof userEvent.setup>, name: string) => {
-  await user.click(await screen.findByRole('button', { name: new RegExp(`^${name}`) }));
+  await user.click(await screen.findByRole('button', { name: new RegExp(`${name}\\d+ member`) }));
 };
 
 /**
@@ -249,7 +249,10 @@ describe('RolesPanel', () => {
     await waitForOpen('Member');
 
     expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('Member');
-    expect(screen.getByRole('button', { name: /^Member/ })).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('button', { name: 'Member2 members' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
   });
 
   describe('saving a role', () => {

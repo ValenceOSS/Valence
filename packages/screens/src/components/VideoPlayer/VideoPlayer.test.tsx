@@ -1581,7 +1581,7 @@ describe('VideoPlayer', () => {
     await screen.findByLabelText('Arrival');
 
     expect(screen.getByRole('button', { name: 'Show time remaining' })).toHaveTextContent(
-      /^0:00\s\/ 2:00:00$/,
+      '0:00 / 2:00:00',
     );
   });
 
@@ -2158,7 +2158,7 @@ describe('VideoPlayer', () => {
     fireEvent.timeUpdate(element);
 
     expect(await screen.findByRole('button', { name: 'Show time remaining' })).toHaveTextContent(
-      /^1:00:12\s/,
+      '1:00:12 / 2:00:00',
     );
   });
 
@@ -4664,7 +4664,7 @@ describe('in a window of our own', () => {
 
     await screen.findByLabelText('Arrival');
 
-    expect(screen.queryByRole('button', { name: /^cast/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /cast/i })).not.toBeInTheDocument();
     expect(loadCastSenderMock).not.toHaveBeenCalled();
   });
 });

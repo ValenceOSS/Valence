@@ -244,7 +244,9 @@ describe('ObservabilityPage', () => {
     );
 
     expect(screen.getByText('1 running').parentElement).toHaveTextContent('1 running · 3 waiting');
-    expect(screen.getByRole('button', { name: /^Pause/ })).toHaveTextContent('2 at a time');
+    expect(screen.getByRole('button', { name: 'Pause· 2 at a time' })).toHaveTextContent(
+      '2 at a time',
+    );
     expect(screen.getByRole('button', { name: 'Concurrent jobs' })).toBeInTheDocument();
   });
 
@@ -254,7 +256,7 @@ describe('ObservabilityPage', () => {
     renderPage(<ObservabilityPage {...props} monitor={reading([job()])} />);
     await user.click(screen.getByRole('tab', { name: 'Health' }));
 
-    expect(screen.getByRole('button', { name: /^Pause/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pause· 2 at a time' })).toBeInTheDocument();
   });
 
   it('changes how many jobs run at once from beside the pause', async () => {
@@ -271,7 +273,7 @@ describe('ObservabilityPage', () => {
   it('offers to pause the queue, and asks for it', async () => {
     renderPage(<ObservabilityPage {...props} monitor={reading([job()])} />);
 
-    await userEvent.setup().click(screen.getByRole('button', { name: /^Pause/ }));
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Pause· 2 at a time' }));
 
     expect(setQueuePaused).toHaveBeenCalledWith(true);
   });
@@ -281,7 +283,7 @@ describe('ObservabilityPage', () => {
 
     expect(screen.getByText('Paused')).toBeInTheDocument();
 
-    await userEvent.setup().click(screen.getByRole('button', { name: /^Resume/ }));
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Resume· 2 at a time' }));
 
     expect(setQueuePaused).toHaveBeenCalledWith(false);
   });

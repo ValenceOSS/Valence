@@ -69,7 +69,7 @@ describe('ACatchUpSheet', () => {
     expect(drawn.getByText('Today')).toBeOnTheScreen();
     expect(drawn.getByText('Yesterday')).toBeOnTheScreen();
 
-    const [first, second] = drawn.getAllByLabelText(/^(World Desk|The Briefing)$/u);
+    const [first, second] = drawn.getAllByLabelText(/(World Desk|The Briefing)$/u);
 
     expect(first).toHaveAccessibleName('World Desk');
     expect(second).toHaveAccessibleName('The Briefing');

@@ -82,7 +82,9 @@ describe('MusicHome', () => {
 
     const yours = await screen.findByRole('region', { name: 'Your playlists' });
 
-    expect(within(yours).getByRole('button', { name: /^Sunday morning/ })).toBeInTheDocument();
+    expect(
+      within(yours).getByRole('button', { name: 'Sunday morningSunday morning0 items' }),
+    ).toBeInTheDocument();
   });
 
   it('puts the mixes of the genres and decades played among your top mixes', async () => {
@@ -111,7 +113,9 @@ describe('MusicHome', () => {
 
     const made = await screen.findByRole('region', { name: 'Top mixes from your library' });
 
-    expect(within(made).getByRole('button', { name: /^Rock Mix/ })).toBeInTheDocument();
+    expect(
+      within(made).getByRole('button', { name: 'Rock MixRock from your library' }),
+    ).toBeInTheDocument();
   });
 
   it('leaves out the sections the profile hid, and leads with nothing where it turned that off', async () => {

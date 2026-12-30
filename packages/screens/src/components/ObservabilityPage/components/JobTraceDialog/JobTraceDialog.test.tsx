@@ -144,10 +144,10 @@ describe('JobTraceDialog', () => {
 
     expect(await screen.findByText('Line a')).toBeInTheDocument();
 
-    await user.click(await screen.findByRole('button', { name: /^Info/ }));
+    await user.click(await screen.findByRole('button', { name: 'Info1' }));
 
     expect(screen.queryByText('Line a')).not.toBeInTheDocument();
-    expect(screen.getByText(/^Could/)).toBeInTheDocument();
+    expect(screen.getByText('Could not read it')).toBeInTheDocument();
   });
 
   it('reads what it logged in order, each line with how long after the start', async () => {

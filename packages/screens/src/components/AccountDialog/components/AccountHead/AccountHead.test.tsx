@@ -45,7 +45,7 @@ describe('AccountHead', () => {
   it('says since when the profile has been watching', async () => {
     draw();
 
-    expect(await screen.findByText(/^Watching since .*2026$/)).toBeInTheDocument();
+    expect(await screen.findByText('Watching since March 2026')).toBeInTheDocument();
   });
 
   it('offers no face to press until the profile is read', () => {

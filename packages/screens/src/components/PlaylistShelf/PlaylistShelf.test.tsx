@@ -111,12 +111,14 @@ describe('PlaylistShelf', () => {
 
     expect(screen.getByText('2 playlists')).toBeInTheDocument();
 
-    fireEvent.contextMenu(screen.getByRole('button', { name: /^Sunday morning/ }));
+    fireEvent.contextMenu(
+      screen.getByRole('button', { name: 'Sunday morningSunday morningBy Sam · 1 item' }),
+    );
 
     expect(await screen.findByRole('menuitem', { name: /Move somewhere/ })).toBeInTheDocument();
 
     await userEvent.keyboard('{Escape}');
-    await userEvent.click(screen.getByRole('button', { name: /^Moving/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'MovingMoving2 playlists' }));
 
     expect(window.location.search).toContain('folder');
   });

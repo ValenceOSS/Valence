@@ -126,7 +126,7 @@ describe('TheMusicPlayer', () => {
       disabled: true,
     });
 
-    await userEvent.press(drawn.getByRole('button', { name: /^(Play|Pause)$/u }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Play' }));
 
     expect(send).toHaveBeenCalledWith(expect.objectContaining({ kind: 'play' }));
   });
@@ -195,7 +195,7 @@ describe('TheMusicPlayer', () => {
 
     await userEvent.press(drawn.getByRole('button', { name: 'Queue' }));
 
-    expect(drawn.queryByRole('button', { name: /^(Play|Pause)$/u })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /(Play|Pause)$/u })).toBeNull();
     expect(drawn.queryByRole('button', { name: 'Shuffle' })).toBeNull();
     expect(drawn.queryByRole('button', { name: 'Repeat all' })).toBeNull();
     expect(drawn.getByRole('button', { name: 'Lyrics' })).toBeTruthy();
@@ -204,7 +204,7 @@ describe('TheMusicPlayer', () => {
 
     await userEvent.press(drawn.getByRole('button', { name: 'Show the cover' }));
 
-    expect(drawn.getByRole('button', { name: /^(Play|Pause)$/u })).toBeTruthy();
+    expect(drawn.getByRole('button', { name: 'Play' })).toBeTruthy();
   });
 
   it('keeps the play button beside the queue on a screen that is not short', async () => {
@@ -216,7 +216,7 @@ describe('TheMusicPlayer', () => {
 
     await userEvent.press(drawn.getByRole('button', { name: 'Queue' }));
 
-    expect(drawn.getByRole('button', { name: /^(Play|Pause)$/u })).toBeTruthy();
+    expect(drawn.getByRole('button', { name: 'Play' })).toBeTruthy();
   });
 
   it('stands the queue beside the player from the start and draws the round buttons once when held wide', async () => {

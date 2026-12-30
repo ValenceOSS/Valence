@@ -85,7 +85,7 @@ describe('WebhookEventsCard', () => {
     drawn(['job.failed'], false);
 
     expect(screen.queryByRole('button', { name: 'Problems and requests' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /^Requests/u })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Requests/u })).not.toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

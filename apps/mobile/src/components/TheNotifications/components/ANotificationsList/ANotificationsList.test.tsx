@@ -74,7 +74,7 @@ describe('ANotificationsList', () => {
     );
 
     await userEvent.press(
-      await drawn.findByRole('button', { name: /^Sam asked you to a watch party/u }),
+      await drawn.findByRole('button', { name: 'Sam asked you to a watch party' }),
     );
 
     expect(onJoin).toHaveBeenCalled();

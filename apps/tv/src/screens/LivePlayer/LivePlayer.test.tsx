@@ -191,7 +191,7 @@ describe('LivePlayer', () => {
 
     expect(drawn.getByText('Film Four')).toBeOnTheScreen();
     expect(drawn.getByText('Arrival')).toBeOnTheScreen();
-    expect(drawn.getByText(/^Next at .*: Dune$/)).toBeOnTheScreen();
+    expect(drawn.getByText(/Next at .*: Dune$/)).toBeOnTheScreen();
   });
 
   it('changes channel with up and down, favourites first, starting the stream once it rests', async () => {
@@ -423,7 +423,7 @@ describe('LivePlayer', () => {
 
       const drawn = await drawPlayer(ARCHIVED.id, jest.fn(), jest.fn(), [ARCHIVED, NEWS]);
 
-      expect(await drawn.findByText(/^Tuning in to /u)).toBeOnTheScreen();
+      expect(await drawn.findByText('Tuning in to Catch-Up One…')).toBeOnTheScreen();
     });
 
     it('plays an earlier programme from its start, naming the channel it left', async () => {
@@ -433,7 +433,7 @@ describe('LivePlayer', () => {
         expect(mockWatch).toHaveBeenCalledWith(ARCHIVED.id);
       });
       await press('right');
-      await fireEvent.press(await drawn.findByLabelText(/^The Morning Show, /));
+      await fireEvent.press(await drawn.findByLabelText(/The Morning Show, /));
 
       await waitFor(() => {
         expect(mockWatchRecording).toHaveBeenCalledWith(ARCHIVED.id, EARLIER, {
@@ -452,7 +452,7 @@ describe('LivePlayer', () => {
         expect(mockWatch).toHaveBeenCalledWith(ARCHIVED.id);
       });
       await press('right');
-      await fireEvent.press(await drawn.findByLabelText(/^The Morning Show, /));
+      await fireEvent.press(await drawn.findByLabelText(/The Morning Show, /));
       await waitFor(() => {
         expect(mockWatchRecording).toHaveBeenCalledTimes(1);
       });
@@ -486,7 +486,7 @@ describe('LivePlayer', () => {
         expect(mockWatch).toHaveBeenCalledWith(ARCHIVED.id);
       });
       await press('right');
-      await fireEvent.press(await drawn.findByLabelText(/^The Morning Show, /));
+      await fireEvent.press(await drawn.findByLabelText(/The Morning Show, /));
       await waitFor(() => {
         expect(mockVideo.current.replaceAsync).toHaveBeenLastCalledWith(
           expect.objectContaining({

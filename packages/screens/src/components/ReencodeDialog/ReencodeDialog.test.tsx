@@ -479,7 +479,7 @@ describe('ReencodeDialog', () => {
     render(<ReencodeDialog {...props} onStart={onStart} estimate={estimate()} />);
 
     await userEvent.click(theFilm());
-    await userEvent.click(screen.getByRole('button', { name: /^Re-encode 1$/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Re-encode 1' }));
 
     expect(screen.getByText(/lost for good/)).toBeVisible();
     expect(onStart).not.toHaveBeenCalled();

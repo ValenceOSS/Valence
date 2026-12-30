@@ -29,7 +29,7 @@ jest.mock('@ValenceClient/profiles/useProfileChange', () => ({
   useProfileChange: () => mockChange,
 }));
 
-const STILL_WATCHING = /^Ask if you’re still watching, /u;
+const STILL_WATCHING = /Ask if you’re still watching, /u;
 
 const aCache = (profile: ViewerProfile | null): QueryClient => {
   const cache = new QueryClient({
@@ -73,10 +73,16 @@ describe('PlaybackPage', () => {
 
     expect(drawn.getByText('Playback')).toBeTruthy();
     expect(
-      drawn.getByRole('button', { name: /^Skip intros automatically, .*, On$/u }),
+      drawn.getByRole('button', {
+        name: 'Skip intros automatically, Jump past intros without pressing Skip, On',
+      }),
     ).toBeTruthy();
     expect(drawn.getByRole('button', { name: /, 4 episodes$/u })).toBeTruthy();
-    expect(drawn.getByRole('button', { name: /^Prefer the best version, .*, Off$/u })).toBeTruthy();
+    expect(
+      drawn.getByRole('button', {
+        name: 'Prefer the best version, Play a linked server’s better copy when there is one, Off',
+      }),
+    ).toBeTruthy();
   });
 
   it('draws nothing until it knows who is watching', async () => {
@@ -88,8 +94,16 @@ describe('PlaybackPage', () => {
   it('turns a setting over the moment it is pressed', async () => {
     const drawn = await drawPage(aViewerProfile());
 
-    await userEvent.press(drawn.getByRole('button', { name: /^Skip intros automatically/u }));
-    await userEvent.press(drawn.getByRole('button', { name: /^Prefer the best version/u }));
+    await userEvent.press(
+      drawn.getByRole('button', {
+        name: 'Skip intros automatically, Jump past intros without pressing Skip, Off',
+      }),
+    );
+    await userEvent.press(
+      drawn.getByRole('button', {
+        name: 'Prefer the best version, Play a linked server’s better copy when there is one, Off',
+      }),
+    );
 
     expect(mockChange).toHaveBeenCalledWith({ skipsIntros: true });
     expect(mockChange).toHaveBeenCalledWith({ prefersBestCopy: true });
@@ -100,7 +114,11 @@ describe('PlaybackPage', () => {
     mockChange.mockImplementation(() => Promise.resolve(false));
     const drawn = await drawPage(aViewerProfile());
 
-    await userEvent.press(drawn.getByRole('button', { name: /^Skip intros automatically/u }));
+    await userEvent.press(
+      drawn.getByRole('button', {
+        name: 'Skip intros automatically, Jump past intros without pressing Skip, Off',
+      }),
+    );
     await act(async () => {
       await Promise.resolve();
     });
@@ -140,8 +158,8 @@ describe('PlaybackPage', () => {
     const onTop = jest.fn();
     const drawn = await drawPage(aViewerProfile(), onTop);
 
-    expect(drawn.queryByRole('button', { name: /^Skip intros automatically/u })).toBeNull();
-    expect(drawn.queryByRole('button', { name: /^Prefer the best version/u })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /Skip intros automatically/u })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /Prefer the best version/u })).toBeNull();
 
     await fireEvent(drawn.getByRole('button', { name: STILL_WATCHING }), 'focus');
 
@@ -153,9 +171,19 @@ describe('PlaybackPage', () => {
     const onBelow = jest.fn();
     const drawn = await drawPage(aViewerProfile(), onTop, onBelow);
 
-    await fireEvent(drawn.getByRole('button', { name: /^Skip intros automatically/u }), 'focus');
+    await fireEvent(
+      drawn.getByRole('button', {
+        name: 'Skip intros automatically, Jump past intros without pressing Skip, Off',
+      }),
+      'focus',
+    );
     await fireEvent(drawn.getByRole('button', { name: STILL_WATCHING }), 'focus');
-    await fireEvent(drawn.getByRole('button', { name: /^Prefer the best version/u }), 'focus');
+    await fireEvent(
+      drawn.getByRole('button', {
+        name: 'Prefer the best version, Play a linked server’s better copy when there is one, Off',
+      }),
+      'focus',
+    );
 
     expect(onTop).toHaveBeenCalledTimes(1);
     expect(onBelow).toHaveBeenCalledTimes(2);

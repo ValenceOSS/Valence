@@ -1732,7 +1732,7 @@ describe('Watching', () => {
     expect(watchParty.send).toHaveBeenCalledWith({ kind: 'seek', atSeconds: 110 });
     expect(theFakePlayer.currentTime).toBe(100);
 
-    await userEvent.press(drawn.getByLabelText(/^(Play|Pause)$/u));
+    await userEvent.press(drawn.getByLabelText('Pause'));
 
     expect(watchParty.send).toHaveBeenCalledWith({ kind: 'pause', atSeconds: 100 });
   });
@@ -2240,7 +2240,7 @@ describe('Watching', () => {
       await userEvent.press(await drawn.findByLabelText('Settings'));
 
       expect(fetchMyPermissions).toHaveBeenCalled();
-      expect(await drawn.findByRole('button', { name: /^Playback speed/u })).toBeTruthy();
+      expect(await drawn.findByRole('button', { name: 'Playback speed' })).toBeTruthy();
       expect(drawn.queryByRole('button', { name: 'Subtitles' })).toBeNull();
     });
 

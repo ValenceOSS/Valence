@@ -36,13 +36,15 @@ describe('AChooseSourceSheet', () => {
     expect(drawn.getByText('4K')).toBeTruthy();
     expect(drawn.getByText('1080p')).toBeTruthy();
     expect(drawn.getByText('Best match')).toBeTruthy();
-    expect(drawn.getAllByRole('button', { name: /^Play / })).toHaveLength(2);
+    expect(drawn.getAllByRole('button', { name: /Play / })).toHaveLength(2);
   });
 
   it('plays the stream pressed', async () => {
     const { drawn, onChoose } = await drawIt();
 
-    await userEvent.press(drawn.getByRole('button', { name: /^Play 4K/ }));
+    await userEvent.press(
+      drawn.getByRole('button', { name: 'Play 4K · 7.5 GB · Instant from Example files' }),
+    );
 
     expect(onChoose).toHaveBeenCalledWith('uhd');
   });
@@ -52,7 +54,7 @@ describe('AChooseSourceSheet', () => {
 
     await userEvent.press(drawn.getByRole('button', { name: /first/ }));
 
-    expect(drawn.getAllByRole('button', { name: /^Play / })).toHaveLength(3);
+    expect(drawn.getAllByRole('button', { name: /Play / })).toHaveLength(3);
   });
 
   it('asks again where no source has the film', async () => {

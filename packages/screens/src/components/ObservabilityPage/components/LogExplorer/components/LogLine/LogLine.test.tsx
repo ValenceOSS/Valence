@@ -68,7 +68,7 @@ describe('LogLine', () => {
     draw({ hasTime: false, record: { ...RECORD, count: 1 } });
 
     expect(document.querySelector('time')).toBeNull();
-    expect(screen.queryByText(/^×/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/×/)).not.toBeInTheDocument();
   });
 
   it('opens and closes when pressed, saying whether it is open', async () => {
@@ -87,7 +87,7 @@ describe('LogLine', () => {
 
     expect(screen.getByText('at readFile()')).toBeInTheDocument();
     expect(screen.getByRole('list', { name: 'Source' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Filter log by Job job-abcdef123/ })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Filter log by Job job-abcdef123' })).toBeVisible();
   });
 
   it('shows neither while closed', () => {
@@ -144,7 +144,7 @@ describe('LogLine', () => {
     expect(screen.getByRole('menuitem', { name: 'Only scanner' })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'Job job-abcd…' })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'Job type Scan for changes' })).toBeInTheDocument();
-    expect(screen.queryByRole('menuitem', { name: /^Media/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('menuitem', { name: /Media/ })).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('menuitem', { name: 'Only scanner' }));
 

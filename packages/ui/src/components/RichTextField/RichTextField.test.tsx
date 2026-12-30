@@ -120,7 +120,7 @@ describe('RichTextField', () => {
     await user.click(screen.getByRole('button', { name: 'Bold' }));
     await user.click(screen.getByRole('button', { name: 'Undo' }));
 
-    expect(screen.getByRole('status', { name: 'Written' })).toHaveTextContent(/^Films$/u);
+    expect(screen.getByRole('status', { name: 'Written' }).textContent).toBe('Films');
 
     await user.click(screen.getByRole('button', { name: 'Redo' }));
 

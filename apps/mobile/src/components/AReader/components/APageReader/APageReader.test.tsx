@@ -232,7 +232,7 @@ describe('APageReader', () => {
     await fireEvent(theCurl(), 'turn', { nativeEvent: { page: 2 } });
 
     expect(onPage).toHaveBeenLastCalledWith(2, true);
-    expect(screen.queryByText(/^Read on/)).toBeNull();
+    expect(screen.queryByText(/Read on/)).toBeNull();
   });
 
   it('hides the bars on a tap in the middle of the page, and brings them back on another', async () => {

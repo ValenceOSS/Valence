@@ -251,7 +251,7 @@ describe('FolderView', () => {
     draw();
     await openFilms(actor);
 
-    await actor.click(screen.getByRole('button', { name: /^Name/ }));
+    await actor.click(screen.getByRole('button', { name: 'Name' }));
 
     expect(filesInOrder()).toEqual(['Blade Runner.mkv', 'Arrival.mkv']);
 

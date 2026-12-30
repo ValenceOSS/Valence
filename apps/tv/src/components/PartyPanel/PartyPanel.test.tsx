@@ -73,9 +73,9 @@ describe('PartyPanel', () => {
       />,
     );
 
-    await userEvent.press(drawn.getByRole('button', { name: /^Make co-host/u }));
-    await userEvent.press(drawn.getByRole('button', { name: /^Remove Jo from the party/u }));
-    await userEvent.press(drawn.getByRole('button', { name: /^Everyone can scrub/u }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Make co-host' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Remove Jo from the party' }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Everyone can scrub, On' }));
 
     expect(watchParty.setRole).toHaveBeenCalledWith('them', 'coHost');
     expect(watchParty.remove).toHaveBeenCalledWith('them');
@@ -97,10 +97,10 @@ describe('PartyPanel', () => {
       />,
     );
 
-    await userEvent.press(drawn.getByRole('button', { name: /^Invite Kim/u }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Invite Kim' }));
 
     expect(watchParty.ask).toHaveBeenCalledWith('kim');
-    expect(drawn.queryByRole('button', { name: /^Invite Jo/u })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /Invite Jo/u })).toBeNull();
   });
 
   it('heads the people from each linked server with where they are from', async () => {
@@ -119,7 +119,7 @@ describe('PartyPanel', () => {
     );
 
     expect(drawn.getByText('Members from KKONAW')).toBeTruthy();
-    expect(drawn.getByRole('button', { name: /^Invite Nino/u })).toBeTruthy();
+    expect(drawn.getByRole('button', { name: 'Invite Nino' })).toBeTruthy();
   });
 
   it('asks for the password a party wants before it can be joined', async () => {
@@ -145,7 +145,7 @@ describe('PartyPanel', () => {
     }
 
     await fireEvent.changeText(typing, 'popcorn');
-    await userEvent.press(drawn.getByRole('button', { name: /^Join/u }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Join' }));
 
     expect(watchParty.join).toHaveBeenCalledWith('p-9', 'popcorn');
   });
@@ -163,7 +163,7 @@ describe('PartyPanel', () => {
       />,
     );
 
-    await userEvent.press(drawn.getByRole('button', { name: /^Leave/u }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Leave' }));
 
     expect(watchParty.leave).toHaveBeenCalled();
     expect(onLeave).toHaveBeenCalled();
@@ -215,7 +215,7 @@ describe('PartyPanel', () => {
       />,
     );
 
-    expect(drawn.getByText(/^\d+ in the party$/u)).toBeTruthy();
+    expect(drawn.getByText('1 in the party')).toBeTruthy();
     expect(drawn.getByText('Host · Listening')).toBeTruthy();
   });
 

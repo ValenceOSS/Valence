@@ -68,7 +68,7 @@ describe('LadderTable', () => {
 
     render(<LadderTable rungs={[rung('a'), rung('b')]} {...on} />);
 
-    const removes = screen.getAllByRole('button', { name: /^Remove the/ });
+    const removes = screen.getAllByRole('button', { name: 'Remove the 1080p rung' });
 
     await user.click(removes[1] ?? removes[0] ?? document.body);
 
@@ -78,7 +78,7 @@ describe('LadderTable', () => {
   it('never removes the last rung', () => {
     render(<LadderTable rungs={[rung('a')]} {...handlers()} />);
 
-    expect(screen.getByRole('button', { name: /^Remove the/ })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Remove the 1080p rung' })).toBeDisabled();
   });
 
   it('offers the usual limit for the quality first, and goes back to it', async () => {
@@ -88,7 +88,7 @@ describe('LadderTable', () => {
     render(<LadderTable rungs={[rung('a', { bitrate: '1000' })]} {...on} />);
 
     await user.click(screen.getByRole('combobox', { name: /Bitrate ceiling/ }));
-    await user.click(await screen.findByRole('option', { name: /^Automatic/ }));
+    await user.click(await screen.findByRole('option', { name: 'Automatic (4.5 Mb/s)' }));
 
     expect(on.onBitrateChange).toHaveBeenCalledWith('a', '');
   });

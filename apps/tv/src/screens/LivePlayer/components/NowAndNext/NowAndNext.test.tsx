@@ -70,7 +70,7 @@ describe('NowAndNext', () => {
 
     expect(drawn.getByText('Breakfast')).toBeOnTheScreen();
     expect(drawn.queryByText('Arrival')).toBeNull();
-    expect(drawn.queryByText(/^Next at /)).toBeNull();
+    expect(drawn.queryByText(/Next at /)).toBeNull();
     expect(
       drawn.getByText(new RegExp(`${liveClockTime(recording.startsAt)} – `)),
     ).toBeOnTheScreen();

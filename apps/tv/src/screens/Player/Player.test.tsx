@@ -798,7 +798,7 @@ describe('Player', () => {
     it('show what is playing, its year, its rating and the episode', async () => {
       const { drawn } = await draw();
 
-      expect(drawn.getByText(/^Severance/u)).toBeTruthy();
+      expect(drawn.getByText('Severance 2022')).toBeTruthy();
       expect(drawn.getByText(/2022/u)).toBeTruthy();
       expect(drawn.getByRole('image', { name: /15/u })).toBeTruthy();
       expect(drawn.getByText('S1: E2 · Half Loop')).toBeTruthy();
@@ -1157,7 +1157,7 @@ describe('Player', () => {
       const { drawn, redrawIn } = await draw({ watchParty });
 
       await userEvent.press(drawn.getByRole('button', { name: 'Settings' }));
-      await userEvent.press(drawn.getByRole('button', { name: /^Watch party,/ }));
+      await userEvent.press(drawn.getByRole('button', { name: 'Watch party, 1 in the party' }));
 
       expect(drawn.getByRole('button', { name: 'Leave' })).toBeTruthy();
 
@@ -1227,7 +1227,7 @@ describe('Player', () => {
 
       await userEvent.press(drawn.getByRole('button', { name: 'Settings' }));
       await userEvent.press(drawn.getByRole('button', { name: 'Episodes, S1: E2' }));
-      await userEvent.press(drawn.getByRole('button', { name: /^S1: E2/ }));
+      await userEvent.press(drawn.getByRole('button', { name: 'S1: E2, Half Loop' }));
 
       expect(onNext).not.toHaveBeenCalled();
       expect(drawn.queryByRole('button', { name: 'S1: E3, In Perpetuity' })).toBeNull();
@@ -1238,7 +1238,7 @@ describe('Player', () => {
 
       await userEvent.press(drawn.getByRole('button', { name: 'Settings' }));
 
-      expect(drawn.queryByRole('button', { name: /^Episodes/ })).toBeNull();
+      expect(drawn.queryByRole('button', { name: /Episodes/ })).toBeNull();
     });
 
     it('closes the settings, and steps back to them from a choice', async () => {
@@ -1410,11 +1410,11 @@ describe('Player', () => {
       await userEvent.press(drawn.getByRole('button', { name: 'Settings' }));
       await userEvent.press(drawn.getByRole('button', { name: 'Quality, Original' }));
 
-      expect(drawn.queryByRole('button', { name: /^4K/ })).toBeNull();
-      expect(drawn.queryByRole('button', { name: /^1440p/ })).toBeNull();
-      expect(drawn.getByRole('button', { name: /^1080p, / })).toBeTruthy();
+      expect(drawn.queryByRole('button', { name: /4K/ })).toBeNull();
+      expect(drawn.queryByRole('button', { name: /1440p/ })).toBeNull();
+      expect(drawn.getByRole('button', { name: '1080p, up to 4.5 Mbps · ~1.7 GB' })).toBeTruthy();
 
-      await userEvent.press(drawn.getByRole('button', { name: /^720p, / }));
+      await userEvent.press(drawn.getByRole('button', { name: '720p, up to 2.5 Mbps · ~938 MB' }));
 
       expect(platformInUse().store.read('valence.qualityPreference')).toBe('720p');
       expect(mockSession.asked.at(-1)).toEqual({
@@ -1543,8 +1543,8 @@ describe('Player', () => {
 
       await userEvent.press(drawn.getByRole('button', { name: 'Settings' }));
 
-      expect(drawn.queryByRole('button', { name: /^Subtitle timing/ })).toBeNull();
-      expect(drawn.queryByRole('button', { name: /^Caption settings/ })).toBeNull();
+      expect(drawn.queryByRole('button', { name: /Subtitle timing/ })).toBeNull();
+      expect(drawn.queryByRole('button', { name: /Caption settings/ })).toBeNull();
     });
 
     it('start on forced subtitles in the language being spoken', async () => {

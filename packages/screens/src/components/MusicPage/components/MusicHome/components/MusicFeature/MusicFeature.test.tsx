@@ -62,7 +62,7 @@ describe('MusicFeature', () => {
 
     renderInAnAddress(<MusicFeature slides={[NEWEST_FEATURED]} player={player} />);
 
-    await userEvent.click(screen.getByRole('button', { name: /^Open / }));
+    await userEvent.click(screen.getByRole('button', { name: 'Open Even In Arcadia' }));
 
     expect(window.location.search).toContain('listen=');
   });

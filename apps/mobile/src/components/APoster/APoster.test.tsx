@@ -160,6 +160,6 @@ describe('APoster', () => {
   it('marks nothing on a title of this server’s own', async () => {
     const drawn = await render(<APoster {...asDrawn(aTitle())} />);
 
-    expect(drawn.queryByLabelText(/^From /u)).toBeNull();
+    expect(drawn.queryByLabelText(/From /u)).toBeNull();
   });
 });

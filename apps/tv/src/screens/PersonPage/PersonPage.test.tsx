@@ -64,7 +64,7 @@ const aCache = (biography: string | null, portraitUrl: string | null = null): Qu
  */
 const measuredAt = async (
   drawn: Awaited<ReturnType<typeof render>>,
-  text: RegExp,
+  text: string,
   height: number,
 ): Promise<void> => {
   const measured = drawn.getAllByText(text, { includeHiddenElements: true }).at(-1);
@@ -137,7 +137,7 @@ describe('PersonPage', () => {
       </QueryClientProvider>,
     );
 
-    await measuredAt(drawn, /^An American actress/u, 34);
+    await measuredAt(drawn, 'An American actress.', 34);
 
     expect(drawn.queryByRole('button', { name: 'Read more' })).toBeNull();
   });
@@ -151,7 +151,7 @@ describe('PersonPage', () => {
 
     expect(drawn.queryByText('About Amy Adams')).toBeNull();
 
-    await measuredAt(drawn, /^An American actress/u, 400);
+    await measuredAt(drawn, 'An American actress. She sings too.', 400);
     await userEvent.press(drawn.getByRole('button', { name: 'Read more' }));
 
     expect(drawn.getByText('About Amy Adams')).toBeTruthy();

@@ -114,7 +114,7 @@ describe('ListeningRow', () => {
 
     renderInAnAddress(<ListeningRow row="madeForYou" />);
 
-    expect(await screen.findByText(/^Made for .+: daily-1$/u)).toBeInTheDocument();
+    expect(await screen.findByText('Made for Dan: daily-1')).toBeInTheDocument();
   });
 
   it('shelves what was played lately, what is new, and the radio', async () => {

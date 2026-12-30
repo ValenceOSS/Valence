@@ -36,7 +36,7 @@ describe('Choice', () => {
     render(<Choice label="Codec" options={options} value="hevc" onSelect={onSelect} />);
 
     await userEvent.click(screen.getByRole('combobox', { name: 'Codec' }));
-    await userEvent.click(await screen.findByRole('option', { name: /^H\.264/ }));
+    await userEvent.click(await screen.findByRole('option', { name: 'H.264' }));
 
     expect(onSelect).toHaveBeenCalledWith('h264');
   });
@@ -46,7 +46,7 @@ describe('Choice', () => {
 
     await userEvent.click(screen.getByRole('combobox', { name: 'Codec' }));
 
-    expect(await screen.findByRole('option', { name: /^HEVC/ })).toHaveAttribute(
+    expect(await screen.findByRole('option', { name: 'HEVC' })).toHaveAttribute(
       'aria-selected',
       'true',
     );
@@ -64,7 +64,7 @@ describe('Choice', () => {
     render(<Choice label="Codec" options={options} value="hevc" onSelect={onSelect} />);
 
     await userEvent.click(screen.getByRole('combobox', { name: 'Codec' }));
-    await userEvent.click(await screen.findByRole('option', { name: /^HEVC/ }));
+    await userEvent.click(await screen.findByRole('option', { name: 'HEVC' }));
 
     expect(onSelect).not.toHaveBeenCalledWith('h264');
     expect(screen.getByRole('combobox', { name: 'Codec' })).toHaveTextContent('HEVC');

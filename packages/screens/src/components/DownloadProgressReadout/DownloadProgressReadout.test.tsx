@@ -26,7 +26,7 @@ describe('DownloadProgressReadout', () => {
       />,
     );
 
-    expect(container).toHaveTextContent(/^50%$/);
+    expect(container.textContent).toBe('50%');
   });
 
   it('says when the download client has paused it', () => {
@@ -42,7 +42,7 @@ describe('DownloadProgressReadout', () => {
       />,
     );
 
-    expect(container).toHaveTextContent(/^50% · Paused$/);
+    expect(container.textContent).toBe('50% · Paused');
   });
 
   it('sets a display name so devtools can identify it', () => {

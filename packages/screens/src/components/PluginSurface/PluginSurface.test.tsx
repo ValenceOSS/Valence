@@ -69,7 +69,7 @@ describe('PluginSurface', () => {
       'src',
       '/api/plugins/anilist/assets/logo.png',
     );
-    expect(screen.getByRole('link', { name: /^Open AniList/u })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Open AniList(opens in a new tab)' })).toHaveAttribute(
       'rel',
       'noopener noreferrer',
     );

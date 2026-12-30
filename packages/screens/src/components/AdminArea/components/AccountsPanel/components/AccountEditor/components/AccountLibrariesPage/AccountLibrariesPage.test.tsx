@@ -65,7 +65,7 @@ const menuFor = (library: string) =>
  * @param library - The library's name.
  * @param choice - The start of the choice's name.
  */
-const pick = async (user: ReturnType<typeof userEvent.setup>, library: string, choice: RegExp) => {
+const pick = async (user: ReturnType<typeof userEvent.setup>, library: string, choice: string) => {
   await user.click(await menuFor(library));
   await user.click(await screen.findByRole('menuitemradio', { name: choice }));
 };
@@ -89,7 +89,7 @@ describe('AccountLibrariesPage', () => {
     const user = userEvent.setup();
     const { onChanged } = draw();
 
-    await pick(user, 'Films', /^No access/u);
+    await pick(user, 'Films', 'No accessNothing in this library');
 
     expect(setLibraryAccess).toHaveBeenCalledWith('usr-1', FILMS.id, false);
     expect(setCeiling).not.toHaveBeenCalled();
@@ -103,7 +103,7 @@ describe('AccountLibrariesPage', () => {
 
     draw();
 
-    await pick(user, 'Shows', /^No age limit/u);
+    await pick(user, 'Shows', 'No age limitAnything in this library');
 
     expect(setLibraryAccess).toHaveBeenCalledWith('usr-1', SHOWS.id, true);
   });
@@ -120,7 +120,7 @@ describe('AccountLibrariesPage', () => {
     const user = userEvent.setup();
     const { onChanged } = draw();
 
-    await pick(user, 'Films', /^No access/u);
+    await pick(user, 'Films', 'No accessNothing in this library');
 
     const moved = await menuFor('Films');
 
@@ -142,11 +142,11 @@ describe('AccountLibrariesPage', () => {
 
     draw();
 
-    await pick(user, 'Films', /^No access/u);
+    await pick(user, 'Films', 'No accessNothing in this library');
 
     expect(await menuFor('Shows')).toBeEnabled();
 
-    await pick(user, 'Shows', /^No age limit/u);
+    await pick(user, 'Shows', 'No age limitAnything in this library');
 
     expect(setLibraryAccess).toHaveBeenLastCalledWith('usr-1', SHOWS.id, true);
   });
@@ -160,7 +160,7 @@ describe('AccountLibrariesPage', () => {
 
     draw();
 
-    await pick(user, 'Films', /^No access/u);
+    await pick(user, 'Films', 'No accessNothing in this library');
 
     await waitFor(() => {
       expect(notify.failed).toHaveBeenCalledWith(
@@ -180,7 +180,7 @@ describe('AccountLibrariesPage', () => {
 
     draw();
 
-    await pick(user, 'Films', /^Up to 12/u);
+    await pick(user, 'Films', 'Up to 1212, 12A and below');
 
     expect(setCeiling).toHaveBeenCalledWith('usr-1', FILMS.id, {
       maximumAge: 12,
@@ -194,7 +194,7 @@ describe('AccountLibrariesPage', () => {
 
     draw();
 
-    await pick(user, 'Shows', /^Up to 12/u);
+    await pick(user, 'Shows', 'Up to 1212, 12A and below');
 
     await waitFor(() => {
       expect(setCeiling).toHaveBeenCalledWith('usr-1', SHOWS.id, {
@@ -212,7 +212,7 @@ describe('AccountLibrariesPage', () => {
 
     draw();
 
-    await pick(user, 'Films', /^No age limit/u);
+    await pick(user, 'Films', 'No age limitAnything in this library');
 
     expect(setCeiling).toHaveBeenCalledWith('usr-1', FILMS.id, null);
   });

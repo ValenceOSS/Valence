@@ -76,7 +76,7 @@ describe('TheShares', () => {
 
     await drawn.findByText('Arrival');
     const words = drawn
-      .getAllByText(/^(Live|Ended|Arrival|Gone)$/u)
+      .getAllByText(/(Live|Ended|Arrival|Gone)$/u)
       .map((found) => String(found.props.children));
 
     expect(words.indexOf('Ended')).toBeGreaterThan(words.indexOf('Arrival'));

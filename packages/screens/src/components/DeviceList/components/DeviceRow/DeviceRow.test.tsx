@@ -21,7 +21,7 @@ describe('DeviceRow', () => {
   it('says when the device was last active and when it signed in', () => {
     render(<DeviceRow device={DEVICE} onRename={NOBODY} onEnd={NOBODY} />);
 
-    expect(screen.getByText(/^Last active/)).toBeInTheDocument();
+    expect(screen.getByText(/Last active/)).toBeInTheDocument();
     expect(screen.getByText(/· Signed in/)).toBeInTheDocument();
   });
 
@@ -31,7 +31,7 @@ describe('DeviceRow', () => {
     );
 
     expect(screen.getByText('Active now')).toBeInTheDocument();
-    expect(screen.queryByText(/^Last active/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Last active/)).not.toBeInTheDocument();
   });
 
   it('renames or signs out the device on request', async () => {
@@ -52,7 +52,7 @@ describe('DeviceRow', () => {
       <DeviceRow device={{ ...DEVICE, isCurrent: true }} onRename={vi.fn()} onEnd={vi.fn()} />,
     );
 
-    expect(screen.queryByRole('button', { name: /^Sign out/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Sign out/ })).not.toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

@@ -137,7 +137,7 @@ describe('SessionStatsDialog', () => {
   it('shows a dash for what a device reaches Valence through where the server does not say', () => {
     shown(watching());
 
-    expect(factIn(card('Viewer'), 'Browser or app')).toHaveTextContent(/^—$/u);
+    expect(factIn(card('Viewer'), 'Browser or app')?.textContent).toBe('—');
   });
 
   it('gives the user agent the device sent in full, where it sent one', () => {
@@ -170,7 +170,7 @@ describe('SessionStatsDialog', () => {
   it('shows a dash for the graphics device where the stream was not placed on one', () => {
     shown(watching());
 
-    expect(factIn(card('Session'), 'Graphics device')).toHaveTextContent(/^—$/u);
+    expect(factIn(card('Session'), 'Graphics device')?.textContent).toBe('—');
   });
 
   it('says when a stream was paused by an admin, not just that it is paused', () => {
@@ -182,7 +182,7 @@ describe('SessionStatsDialog', () => {
   it('says a stream the viewer paused is paused', () => {
     shown(watching({ isPlaying: false }));
 
-    expect(factIn(glance(), 'Status')).toHaveTextContent(/^Paused$/u);
+    expect(factIn(glance(), 'Status')?.textContent).toBe('Paused');
   });
 
   it('says a transcode is being made now where nothing was reused', () => {
@@ -228,7 +228,7 @@ describe('SessionStatsDialog', () => {
     shown(watching());
 
     expect(factIn(card('Plan'), 'Video')).toHaveTextContent('1920×1080 · 8000 kbps');
-    expect(factIn(card('Plan'), 'Audio')).toHaveTextContent(/^passthrough$/u);
+    expect(factIn(card('Plan'), 'Audio')?.textContent).toBe('passthrough');
   });
 
   it('gives the bitrate sound is encoded to where it is converted too', () => {
@@ -255,8 +255,8 @@ describe('SessionStatsDialog', () => {
     shown(watching());
 
     expect(factIn(card('Playback'), 'Position')).toHaveTextContent('Not reported yet');
-    expect(factIn(glance(), 'Position')).toHaveTextContent(/^—$/u);
-    expect(factIn(glance(), 'Buffered ahead')).toHaveTextContent(/^—$/u);
+    expect(factIn(glance(), 'Position')?.textContent).toBe('—');
+    expect(factIn(glance(), 'Buffered ahead')?.textContent).toBe('—');
   });
 
   it('shows where the player is, its buffer and the picture size it last reported', () => {
@@ -274,7 +274,7 @@ describe('SessionStatsDialog', () => {
     shown(watching({ health: { ...HEALTH, presentedWidth: 0, presentedHeight: 0 } }));
 
     expect(factIn(card('Playback'), 'Drawn at')).toHaveTextContent('Nothing decoded yet');
-    expect(factIn(glance(), 'Picture')).toHaveTextContent(/^—$/u);
+    expect(factIn(glance(), 'Picture')?.textContent).toBe('—');
   });
 
   it('names the media and the tab, for looking them up', () => {

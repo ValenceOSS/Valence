@@ -42,7 +42,9 @@ describe('AlbumsView', () => {
     renderInAnAddress(<AlbumsView />);
 
     expect(await screen.findByRole('region', { name: 'Albums' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Even In Arcadia/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Even In ArcadiaEven In Arcadia2025 · Sleep Token' }),
+    ).toBeInTheDocument();
   });
 
   it('puts them in another order when asked', async () => {

@@ -92,7 +92,11 @@ describe('TheSubtitleSearch', () => {
 
     const drawn = await drawIt(onFound);
 
-    await userEvent.press(drawn.getByRole('button', { name: /^Arrival\.2016\.1080p\.BluRay/ }));
+    await userEvent.press(
+      drawn.getByRole('button', {
+        name: 'Arrival.2016.1080p.BluRay, 92% match · Made for this file · OpenSubtitles',
+      }),
+    );
 
     expect(mockSearch.take).toHaveBeenCalledWith(FOUND);
     await waitFor(() => {
@@ -107,7 +111,11 @@ describe('TheSubtitleSearch', () => {
 
     const drawn = await drawIt(onFound);
 
-    await userEvent.press(drawn.getByRole('button', { name: /^Arrival/ }));
+    await userEvent.press(
+      drawn.getByRole('button', {
+        name: 'Arrival.2016.1080p.BluRay, 92% match · Made for this file · OpenSubtitles',
+      }),
+    );
 
     await waitFor(() => {
       expect(mockSearch.take).toHaveBeenCalled();
@@ -120,7 +128,11 @@ describe('TheSubtitleSearch', () => {
 
     const drawn = await drawIt();
 
-    expect(drawn.getByRole('button', { name: /^Arrival/ })).toBeDisabled();
+    expect(
+      drawn.getByRole('button', {
+        name: 'Arrival.2016.1080p.BluRay, 92% match · Made for this file · OpenSubtitles',
+      }),
+    ).toBeDisabled();
   });
 
   it('says why the last one could not be kept', async () => {

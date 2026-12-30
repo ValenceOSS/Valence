@@ -269,7 +269,7 @@ describe('a viewer’s history', () => {
 
     renderInAShell(<HistoryPanel now={NOW} />);
 
-    await screen.findByRole('button', { name: /^Continue reading/u });
+    await screen.findByRole('button', { name: 'Continue reading79% watched' });
 
     expect(screen.getByRole('button', { name: /79% watched/u })).toBeInTheDocument();
   });
@@ -282,8 +282,10 @@ describe('a viewer’s history', () => {
 
     renderInAShell(<HistoryPanel now={NOW} />);
 
-    expect(await screen.findByRole('button', { name: /^Continue reading/u })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Read$/u })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: 'Continue reading34% watched' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Read' })).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'Start again' })).toHaveLength(1);
   });
 

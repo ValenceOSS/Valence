@@ -133,7 +133,7 @@ describe('FixMatchDialog', () => {
     opened();
 
     expect(await screen.findByText('Showing 1 of 134')).toBeInTheDocument();
-    expect(screen.getByText(/^\d+%$/u)).toBeInTheDocument();
+    expect(screen.getByText('40%')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Show more' }));
 

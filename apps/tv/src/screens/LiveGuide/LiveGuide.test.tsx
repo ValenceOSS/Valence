@@ -196,7 +196,7 @@ describe('LiveGuide', () => {
     await drawGuide(null, jest.fn(), false, { channelId: QUIET.id });
 
     await waitFor(() => {
-      expect(mockFocused).toHaveBeenCalledWith(expect.stringMatching(/^Quiet Hours, /));
+      expect(mockFocused).toHaveBeenCalledWith(expect.stringMatching(/Quiet Hours, /));
     });
   });
 
@@ -231,7 +231,7 @@ describe('LiveGuide', () => {
     expect(await drawn.findByText('News 24 – Catch up')).toBeOnTheScreen();
     expect(drawn.getByText('The headlines, with weather and travel.')).toBeOnTheScreen();
 
-    await fireEvent.press(drawn.getByLabelText(/^The Briefing, /));
+    await fireEvent.press(drawn.getByLabelText(/The Briefing, /));
 
     expect(drawn.onWatch).toHaveBeenCalledWith(NEWS.id, earlier);
   });

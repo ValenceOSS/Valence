@@ -153,7 +153,7 @@ describe('SessionCard', () => {
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
 
-    await actor.click(screen.getByRole('button', { name: /^Close$/ }));
+    await actor.click(screen.getByRole('button', { name: 'Close' }));
 
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

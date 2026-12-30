@@ -105,7 +105,9 @@ describe('WatchHistory', () => {
   it('says what it is for where nothing has been watched', async () => {
     const { drawn } = await drawWith([[]]);
 
-    expect(drawn.getByText(/^What you watch shows up here/u)).toBeTruthy();
+    expect(
+      drawn.getByText('What you watch shows up here, so you can pick up where you left off.'),
+    ).toBeTruthy();
     expect(drawn.queryByRole('button', { name: 'Clear all history' })).toBeNull();
   });
 
@@ -114,8 +116,8 @@ describe('WatchHistory', () => {
 
     expect(drawn.getByText('Watch history')).toBeTruthy();
     expect(drawn.getAllByText('Severance')).toHaveLength(1);
-    expect(drawn.getByText(/^Hide and Seek · /u)).toBeTruthy();
-    expect(drawn.queryByText(/^Half Loop · /u)).toBeNull();
+    expect(drawn.getByText(/Hide and Seek · /u)).toBeTruthy();
+    expect(drawn.queryByText(/Half Loop · /u)).toBeNull();
     expect(drawn.getByText('Arrival')).toBeTruthy();
   });
 
@@ -126,7 +128,7 @@ describe('WatchHistory', () => {
       `/api/media/${HIDE_AND_SEEK.mediaItemId}/image/backdrop?of=title&size=medium`,
     );
 
-    await fireEvent(drawn.getByLabelText(/^Arrival, /u), 'focus');
+    await fireEvent(drawn.getByLabelText(/Arrival, /u), 'focus');
 
     expect(props.onMood).toHaveBeenLastCalledWith(
       `/api/media/${ARRIVAL.mediaItemId}/image/backdrop?of=title&size=medium`,
@@ -160,10 +162,10 @@ describe('WatchHistory', () => {
 
     await userEvent.press(drawn.getByText('Severance'));
     await layOutTheRoom(drawn);
-    await userEvent.press(drawn.getByRole('button', { name: /^Resume from / }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Resume from 25:00' }));
 
     expect(props.onPlay).toHaveBeenCalledWith(HIDE_AND_SEEK.mediaItemId, 1500);
-    expect(drawn.queryByRole('button', { name: /^Resume from / })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /Resume from / })).toBeNull();
   });
 
   it('takes the whole programme off the history, asking a server that can to forget it all', async () => {

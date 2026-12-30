@@ -52,7 +52,7 @@ describe('EmailCard', () => {
   it('links to how to set it up from the i in its corner', async () => {
     renderInAnAddress(<EmailCard />);
 
-    await userEvent.hover(await screen.findByRole('button', { name: /^About/u }));
+    await userEvent.hover(await screen.findByRole('button', { name: 'About Email' }));
 
     expect(await screen.findByRole('link', { name: 'How to set up email' })).toHaveAttribute(
       'href',

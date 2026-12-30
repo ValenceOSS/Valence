@@ -99,15 +99,15 @@ describe('YourHistory', () => {
     ]);
 
     expect(drawn.getAllByText('Severance')).toHaveLength(1);
-    expect(drawn.getByText(/^Hide and Seek · /u)).toBeTruthy();
-    expect(drawn.queryByText(/^Half Loop · /u)).toBeNull();
+    expect(drawn.getByText(/Hide and Seek · /u)).toBeTruthy();
+    expect(drawn.queryByText(/Half Loop · /u)).toBeNull();
   });
 
   it('says when the remote comes onto the list', async () => {
     const onFocus = jest.fn();
     const drawn = await drawWith([aViewing('2', 'Half Loop', 'Severance')], jest.fn(), onFocus);
 
-    await fireEvent(drawn.getByLabelText(/^Severance, /u), 'focus');
+    await fireEvent(drawn.getByLabelText(/Severance, /u), 'focus');
 
     expect(onFocus).toHaveBeenCalled();
   });

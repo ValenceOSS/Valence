@@ -92,7 +92,7 @@ describe('PodcastView', () => {
 
     renderInAnAddress(<PodcastView showKey="itunes:1" />);
 
-    expect(await screen.findByText(/^Talk\. Talk\./u)).toBeInTheDocument();
+    expect(await screen.findByText('Talk. '.repeat(60).trim())).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Show more' })).not.toBeInTheDocument();
   });
 
@@ -144,7 +144,7 @@ describe('PodcastView', () => {
     renderInAnAddress(<PodcastView showKey="nope" />);
 
     expect(
-      await screen.findByText(/^That podcast couldn’t be read\. Its feed may be down\./u),
+      await screen.findByText('That podcast couldn’t be read. Its feed may be down.'),
     ).toBeInTheDocument();
   });
 

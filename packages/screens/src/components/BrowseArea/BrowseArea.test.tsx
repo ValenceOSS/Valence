@@ -476,7 +476,7 @@ describe('how a page of the library is laid out', () => {
     await vi.waitFor(
       () => {
         expect(
-          screen.getAllByText(/^(Long Running|Already Over)$/).map((title) => title.textContent),
+          screen.getAllByText(/(Long Running|Already Over)$/).map((title) => title.textContent),
         ).toEqual(['Long Running', 'Already Over']);
       },
       { timeout: 5_000 },
@@ -510,7 +510,7 @@ describe('how a page of the library is laid out', () => {
 
     await screen.findByRole('button', { name: /Arrival/ });
 
-    expect(screen.queryByRole('button', { name: /^Filter/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Filter/ })).not.toBeInTheDocument();
   });
 
   it('names the page at its top, without a banner saying it again', async () => {

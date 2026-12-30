@@ -35,7 +35,7 @@ const draw = (overrides: Partial<Parameters<typeof NotificationBell>[0]> = {}) =
 };
 
 const open = async (user: ReturnType<typeof userEvent.setup>) => {
-  await user.click(screen.getByRole('button', { name: /^Notifications/u }));
+  await user.click(screen.getByRole('button', { name: /Notifications/u }));
 };
 
 describe('NotificationBell', () => {

@@ -102,7 +102,7 @@ describe('MediaCard', () => {
   it('does not announce the poster twice', () => {
     render(<MediaCard title="Arrival" subtitle="2016" imageUrl="/poster.jpg" onSelect={vi.fn()} />);
 
-    expect(screen.getByRole('button', { name: /^Arrival\s*2016$/u })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Arrival2016' })).toBeInTheDocument();
   });
 
   it('draws no play mark over the artwork, since a card no longer plays when it is rested on', () => {

@@ -328,7 +328,7 @@ describe('AskPage', () => {
     await userEvent.press(drawn.getByRole('button', { name: 'Season 1 · 10 episodes' }));
     await userEvent.press(drawn.getByRole('button', { name: 'Season 2 · 10 episodes' }));
 
-    expect(drawn.queryByRole('button', { name: /^Request/ })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /Request/ })).toBeNull();
   });
 
   it('offers no request for a film where no library takes films', async () => {
@@ -507,7 +507,7 @@ describe('AskPage, for a film a source plays', () => {
     expect(drawn.getByRole('button', { name: /Sources/ })).toBeTruthy();
     expect(drawn.getByRole('button', { name: /Request/ })).toBeTruthy();
 
-    await userEvent.press(drawn.getByRole('button', { name: /^Play/ }));
+    await userEvent.press(drawn.getByRole('button', { name: 'Play' }));
 
     await waitFor(() => {
       expect(onPlay).toHaveBeenCalledWith('streamed-1');
@@ -533,7 +533,11 @@ describe('AskPage, for a film a source plays', () => {
     expect(drawn.getByRole('button', { name: /Request/ })).toBeTruthy();
 
     await userEvent.press(drawn.getByRole('button', { name: /Sources/ }));
-    await userEvent.press(await drawn.findByRole('button', { name: /^4K/ }));
+    await userEvent.press(
+      await drawn.findByRole('button', {
+        name: '4K · 7.5 GB · Instant, Example files · Film.1999.1080p.BluRay.x264',
+      }),
+    );
 
     await waitFor(() => {
       expect(onPlay).toHaveBeenCalledWith('streamed-1');
@@ -545,6 +549,6 @@ describe('AskPage, for a film a source plays', () => {
     const drawn = await drawStreamable();
 
     expect(drawn.getByRole('button', { name: /Request/ })).toBeTruthy();
-    expect(drawn.queryByRole('button', { name: /^Play/ })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /Play/ })).toBeNull();
   });
 });

@@ -387,7 +387,7 @@ describe('IndexersPanel', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       '1 of 2 responded. Prowlarr: its answer could not be read',
     );
-    expect(screen.queryByLabelText(/^Testing /)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/Testing /)).not.toBeInTheDocument();
   });
 
   it('marks only the indexers being tested as testing, not those waiting their turn', async () => {

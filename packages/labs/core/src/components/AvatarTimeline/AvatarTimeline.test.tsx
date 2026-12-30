@@ -106,7 +106,7 @@ describe('AvatarTimeline', () => {
     render(timeline(crowd(4)));
 
     expect(screen.getByRole('img', { name: 'Person 3, at 10:00' })).toBeInTheDocument();
-    expect(screen.queryByText(/^\+/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/\+/)).not.toBeInTheDocument();
   });
 
   it('reads groups and counts out in the words it is given', () => {

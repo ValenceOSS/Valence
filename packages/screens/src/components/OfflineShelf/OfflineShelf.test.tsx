@@ -76,7 +76,9 @@ describe('OfflineShelf', () => {
   it('offers something that is here', () => {
     draw([aFile()]);
 
-    expect(screen.getByRole('button', { name: /^The Third Man/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'The Third ManOriginal · 1.0 GB' }),
+    ).toBeInTheDocument();
   });
 
   it('plays the one that was pressed', async () => {
@@ -84,7 +86,7 @@ describe('OfflineShelf', () => {
 
     draw([aFile()], { onWatch });
 
-    await userEvent.click(screen.getByRole('button', { name: /^The Third Man/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'The Third ManOriginal · 1.0 GB' }));
 
     expect(onWatch).toHaveBeenCalledWith(expect.objectContaining({ title: 'The Third Man' }));
   });
@@ -96,7 +98,7 @@ describe('OfflineShelf', () => {
 
     expect(screen.getByText(/Downloading — 50%/)).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: /^The Third Man/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'The Third ManDownloading — 50%.' }));
 
     expect(onWatch).not.toHaveBeenCalled();
   });
@@ -106,7 +108,11 @@ describe('OfflineShelf', () => {
 
     draw([aFile({ state: 'paused', bytes: 10 })], { onWatch });
 
-    await userEvent.click(screen.getByRole('button', { name: /^The Third Man/ }));
+    await userEvent.click(
+      screen.getByRole('button', {
+        name: 'The Third ManPaused at 0%. What’s downloaded so far is saved.',
+      }),
+    );
 
     expect(onWatch).not.toHaveBeenCalled();
   });

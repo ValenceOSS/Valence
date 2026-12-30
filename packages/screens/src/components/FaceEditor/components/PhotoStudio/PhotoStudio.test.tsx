@@ -77,7 +77,7 @@ describe('PhotoStudio', () => {
 
     expect(
       screen.getAllByRole('radio', {
-        name: /^(Original|Greyscale|Noir|Warm|Cool|Vivid|Faded|Retro|Sunset|Neon|Blueprint|Psychedelic|Inverted)$/u,
+        name: /(Original|Greyscale|Noir|Warm|Cool|Vivid|Faded|Retro|Sunset|Neon|Blueprint|Psychedelic|Inverted)$/u,
       }),
     ).toHaveLength(13);
     expect(onFilter).toHaveBeenCalledWith('psychedelic');

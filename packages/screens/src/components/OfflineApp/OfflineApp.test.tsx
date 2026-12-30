@@ -133,7 +133,9 @@ describe('OfflineApp', () => {
 
     renderInAnAddress(<OfflineApp title="Valence" />);
 
-    await userEvent.click(await screen.findByRole('button', { name: /^The Third Man/ }));
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'The Third ManOriginal · 1.0 GB' }),
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Stop playing The Third Man' }));
 
     expect(screen.getByRole('heading', { name: 'On this device' })).toBeInTheDocument();

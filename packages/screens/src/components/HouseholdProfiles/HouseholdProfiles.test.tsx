@@ -177,9 +177,9 @@ describe('HouseholdProfiles', () => {
       const row = within((await screen.findByText('Dan')).closest('.v-list-row') ?? document.body);
 
       expect(row.getByRole('button', { name: 'Rename Dan' })).toBeEnabled();
-      expect(row.getByRole('button', { name: /^PIN for / })).toBeEnabled();
-      expect(row.getByRole('button', { name: /^Parental controls for / })).toBeDisabled();
-      expect(row.getByRole('button', { name: /^Remove / })).toBeDisabled();
+      expect(row.getByRole('button', { name: 'PIN for Dan' })).toBeEnabled();
+      expect(row.getByRole('button', { name: 'Parental controls for Dan' })).toBeDisabled();
+      expect(row.getByRole('button', { name: 'Remove Dan' })).toBeDisabled();
 
       await openTheMenuOf(actor, 'Dan');
 

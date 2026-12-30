@@ -432,6 +432,7 @@ export default defineConfig({
     {
       files: TESTS,
       rules: {
+        'valence/no-anchored-names': 'error',
         'valence/no-raw-colours': 'off',
         'valence/no-hard-coded-strings': 'off',
         'typescript/no-unnecessary-condition': 'off',

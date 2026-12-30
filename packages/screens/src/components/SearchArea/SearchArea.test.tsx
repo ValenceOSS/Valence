@@ -254,7 +254,7 @@ describe('SearchArea', () => {
     });
 
     expect(screen.getAllByText('Arrival').length).toBeGreaterThan(0);
-    expect(screen.getByLabelText(/^Searching/)).toBeInTheDocument();
+    expect(screen.getByLabelText('Searching')).toBeInTheDocument();
 
     answer.give({ items: [item('b', 'Arrakis')], total: 1 });
 

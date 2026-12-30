@@ -60,7 +60,9 @@ describe('ReaderBookmarks', () => {
   it('goes to the bookmark chosen', async () => {
     const { onOpen } = draw([A_PAGE, A_PLACE]);
 
-    await userEvent.click(screen.getByRole('button', { name: /^37%/ }));
+    await userEvent.click(
+      screen.getByRole('button', { name: '37%It is a truth universally acknowledged.' }),
+    );
 
     expect(onOpen).toHaveBeenCalledWith('mark-place');
   });

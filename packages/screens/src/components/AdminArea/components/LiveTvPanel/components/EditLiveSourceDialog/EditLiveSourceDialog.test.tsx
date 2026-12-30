@@ -170,7 +170,9 @@ describe('EditLiveSourceDialog', () => {
     await userEvent.click(screen.getByRole('combobox', { name: 'User agent' }));
     expect(await screen.findByText(XTREAM_USER_AGENTS.vlc)).toBeInTheDocument();
 
-    await userEvent.click(await screen.findByRole('option', { name: /^VLC/u }));
+    await userEvent.click(
+      await screen.findByRole('option', { name: 'VLC VLC/3.0.24 LibVLC/3.0.24' }),
+    );
 
     expect(screen.getByRole('combobox', { name: 'User agent' })).toHaveTextContent(
       XTREAM_USER_AGENTS.vlc,
@@ -194,7 +196,7 @@ describe('EditLiveSourceDialog', () => {
     expect(screen.queryByLabelText('User agent to send')).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('combobox', { name: 'User agent' }));
-    await userEvent.click(await screen.findByRole('option', { name: /^Custom/u }));
+    await userEvent.click(await screen.findByRole('option', { name: 'Custom' }));
     await userEvent.type(screen.getByLabelText('User agent to send'), 'SomePlayer/1.0', {
       delay: null,
     });
@@ -212,7 +214,7 @@ describe('EditLiveSourceDialog', () => {
     expect(screen.getByLabelText('User agent to send')).toHaveValue('SomePlayer/1.0');
 
     await userEvent.click(screen.getByRole('combobox', { name: 'User agent' }));
-    await userEvent.click(await screen.findByRole('option', { name: /^Valence/u }));
+    await userEvent.click(await screen.findByRole('option', { name: 'Valence Valence/1.4.0' }));
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {

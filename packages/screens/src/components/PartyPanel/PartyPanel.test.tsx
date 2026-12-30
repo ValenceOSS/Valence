@@ -213,8 +213,8 @@ describe('PartyPanel', () => {
   it('says which role each holds', () => {
     render(<PartyPanel party={party()} meConnectionId="dan" />);
 
-    expect(screen.getByText(/^Host/)).toBeInTheDocument();
-    expect(screen.getByText(/^Guest/)).toBeInTheDocument();
+    expect(screen.getByText('Host · Sync leader')).toBeInTheDocument();
+    expect(screen.getByText('Guest')).toBeInTheDocument();
   });
 
   it('lets the host promote somebody', async () => {

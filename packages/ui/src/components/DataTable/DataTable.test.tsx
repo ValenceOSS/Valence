@@ -553,7 +553,7 @@ describe('DataTable', () => {
     await user.keyboard('{ArrowDown}');
 
     expect(onReorder).not.toHaveBeenCalled();
-    expect(screen.queryByText(/^Moved to/u)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Moved to/u)).not.toBeInTheDocument();
   });
 
   it('draws a handle to move each row by only where rows can be reordered', () => {
@@ -561,7 +561,7 @@ describe('DataTable', () => {
       <DataTable label="Libraries" columns={COLUMNS} rows={ROWS} getRowId={(row) => row.name} />,
     );
 
-    expect(screen.queryByRole('button', { name: /^Move/u })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Move/u })).not.toBeInTheDocument();
 
     rerender(
       <DataTable

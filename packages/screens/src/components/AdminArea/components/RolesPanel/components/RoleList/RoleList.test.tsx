@@ -98,14 +98,19 @@ describe('RoleList', () => {
   it('marks the role that is open', () => {
     draw({ chosenId: HELPER.id });
 
-    expect(screen.getByRole('button', { name: /^Helper/ })).toHaveAttribute('aria-current', 'true');
-    expect(screen.getByRole('button', { name: /^Member/ })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('button', { name: 'Helper0 members' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: 'Member5 members' })).not.toHaveAttribute(
+      'aria-current',
+    );
   });
 
   it('is told which role was pressed', async () => {
     const props = draw();
 
-    await userEvent.click(screen.getByRole('button', { name: /^Member/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Member5 members' }));
 
     expect(props.onChoose).toHaveBeenCalledWith(MEMBER.id);
   });

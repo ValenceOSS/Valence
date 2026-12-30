@@ -41,8 +41,10 @@ describe('ArtistDiscography', () => {
 
     expect(screen.getByRole('region', { name: /Full discography/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Owned Album/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Missing Album/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /^An EP/ })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Missing AlbumMissing AlbumAlbum' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /An EP/ })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Owned Album/ })).toHaveTextContent(
       'In your library',
     );
@@ -54,7 +56,7 @@ describe('ArtistDiscography', () => {
     try {
       renderInAnAddress(<ArtistDiscography releases={RELEASES} />);
 
-      const missing = screen.getByRole('button', { name: /^Missing Album/ });
+      const missing = screen.getByRole('button', { name: 'Missing AlbumMissing AlbumAlbum' });
 
       fireEvent.pointerEnter(missing);
       act(() => {
@@ -92,7 +94,9 @@ describe('ArtistDiscography', () => {
     try {
       renderInAnAddress(<ArtistDiscography releases={RELEASES} />);
 
-      fireEvent.pointerEnter(screen.getByRole('button', { name: /^Missing Album/ }));
+      fireEvent.pointerEnter(
+        screen.getByRole('button', { name: 'Missing AlbumMissing AlbumAlbum' }),
+      );
       act(() => {
         vi.advanceTimersByTime(300);
       });
@@ -121,7 +125,7 @@ describe('ArtistDiscography', () => {
   it('opens an album in the library, and asks for one that is not', async () => {
     renderInAnAddress(<ArtistDiscography releases={RELEASES} />);
 
-    await userEvent.click(screen.getByRole('button', { name: /^Missing Album/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Missing AlbumMissing AlbumAlbum' }));
 
     expect(window.location.search).toContain('ask=');
 
@@ -139,7 +143,7 @@ describe('ArtistDiscography', () => {
   it('shows every release where there are no albums', () => {
     renderInAnAddress(<ArtistDiscography releases={[aRelease('03', 'An EP', { type: 'ep' })]} />);
 
-    expect(screen.getByRole('button', { name: /^An EP/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'An EPAn EP2020 · EP' })).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

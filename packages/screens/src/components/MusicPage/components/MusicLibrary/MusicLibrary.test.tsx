@@ -98,13 +98,15 @@ describe('MusicLibrary', () => {
     expect(screen.getByRole('button', { name: /Liked Songs/ })).toBeInTheDocument();
     expect(await screen.findByRole('button', { name: /Artist$/ })).toBeInTheDocument();
     expect(await screen.findByRole('button', { name: /Even In Arcadia/ })).toBeInTheDocument();
-    expect(await screen.findByRole('button', { name: /^Gym/ })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'GymGymPlaylist' })).toBeInTheDocument();
   });
 
   it('opens what can be done to an entry where it is right-clicked', async () => {
     renderInAnAddress(<MusicLibrary />);
 
-    fireEvent.contextMenu(await screen.findByRole('button', { name: /^Sunday morning/ }));
+    fireEvent.contextMenu(
+      await screen.findByRole('button', { name: 'Sunday morningSunday morningPlaylist · Dan' }),
+    );
 
     expect(await screen.findByRole('menuitem', { name: 'Play' })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'Add to queue' })).toBeInTheDocument();
@@ -178,12 +180,14 @@ describe('MusicLibrary', () => {
     vi.stubGlobal('fetch', answers);
     renderInAnAddress(<MusicLibrary />);
 
-    expect(await screen.findByRole('button', { name: /^Workouts/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /^Gym/ })).not.toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: 'WorkoutsWorkouts1 playlist' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Gym/ })).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Show what’s in Workouts' }));
 
-    expect(await screen.findByRole('button', { name: /^Gym/ })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'GymGymPlaylist · Dan' })).toBeInTheDocument();
 
     const dragged = new Map<string, string>();
     const dataTransfer = {
@@ -195,8 +199,12 @@ describe('MusicLibrary', () => {
       effectAllowed: 'all',
       dropEffect: 'none',
     };
-    const sunday = screen.getByRole('button', { name: /^Sunday morning/ }).closest('li');
-    const workouts = screen.getByRole('button', { name: /^Workouts/ }).closest('li');
+    const sunday = screen
+      .getByRole('button', { name: 'Sunday morningSunday morningPlaylist · Dan' })
+      .closest('li');
+    const workouts = screen
+      .getByRole('button', { name: 'WorkoutsWorkouts1 playlist' })
+      .closest('li');
 
     if (sunday === null || workouts === null) {
       throw new Error('The rows are not there to drag between.');

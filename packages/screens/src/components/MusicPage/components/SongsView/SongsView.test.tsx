@@ -45,7 +45,7 @@ describe('SongsView', () => {
 
     renderInAnAddress(<SongsView />);
 
-    expect(await screen.findByText(/^2 songs ·/)).toHaveTextContent('2 songs · 1:00:00');
+    expect(await screen.findByText('2 songs ·')).toHaveTextContent('2 songs · 1:00:00');
 
     await userEvent.click(screen.getByRole('button', { name: 'Play' }));
 
@@ -98,7 +98,7 @@ describe('SongsView', () => {
 
     renderInAnAddress(<SongsView />);
 
-    expect(await screen.findByText(/^The songs could not be read\./u)).toBeInTheDocument();
+    expect(await screen.findByText('The songs could not be read.')).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

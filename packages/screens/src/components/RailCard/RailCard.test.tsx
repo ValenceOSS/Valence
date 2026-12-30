@@ -212,7 +212,7 @@ describe('RailCard', () => {
     renderInAnAddress(<RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />);
     await flush();
 
-    expect(screen.queryByRole('img', { name: /^From / })).not.toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: /From / })).not.toBeInTheDocument();
   });
 
   it('never takes a linked library whose server it cannot name for this server’s own', async () => {

@@ -349,7 +349,7 @@ describe('DownloadClientDialog', () => {
     await choose(user, 'qBittorrent');
     await fillIn(user);
     await user.click(screen.getByRole('button', { name: 'Test' }));
-    await screen.findByText(/^Connected/);
+    await screen.findByText('Connected. The client is running v5.0.1.');
     await turnTo(user, 'Categories');
     await user.type(screen.getByRole('textbox', { name: 'Books' }), 's');
 

@@ -33,7 +33,7 @@ describe('TheSongs', () => {
 
     const drawn = await drawing();
 
-    expect(await drawn.findByText(/^3 songs · /u)).toBeTruthy();
+    expect(await drawn.findByText('3 songs · 10:00')).toBeTruthy();
 
     await waitFor(() => {
       expect(fetchSongs).toHaveBeenCalledWith(expect.anything(), 2, expect.any(Number));

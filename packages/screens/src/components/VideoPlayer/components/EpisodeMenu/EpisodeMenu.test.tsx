@@ -66,7 +66,7 @@ describe('EpisodeMenu', () => {
 
     await open(actor);
 
-    const rows = within(panel()).getAllByRole('button', { name: /^Episode 1\.\d/u });
+    const rows = within(panel()).getAllByRole('button', { name: /Episode 1\.\d/u });
 
     expect(rows).toHaveLength(FIRST.length);
     expect(within(panel()).getByRole('button', { name: /Episode 1\.2/u })).toHaveAttribute(

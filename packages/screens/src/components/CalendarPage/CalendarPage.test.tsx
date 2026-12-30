@@ -134,7 +134,9 @@ describe('CalendarPage', () => {
     const user = userEvent.setup();
 
     renderInAnAddress(<CalendarPage />);
-    await user.click(await screen.findByRole('button', { name: /^A Show, / }));
+    await user.click(
+      await screen.findByRole('button', { name: 'A Show, S2 E5 · Fifth, Not out yet' }),
+    );
 
     expect(new URLSearchParams(window.location.search).get('show')).toBe('series-1');
   });
@@ -143,7 +145,7 @@ describe('CalendarPage', () => {
     const user = userEvent.setup();
 
     renderInAnAddress(<CalendarPage />);
-    await user.click(await screen.findByRole('button', { name: /^A Film, / }));
+    await user.click(await screen.findByRole('button', { name: 'A Film, In cinemas, Missing' }));
 
     expect(new URLSearchParams(window.location.search).get('ask')).toBe('film:7');
   });
@@ -161,7 +163,9 @@ describe('CalendarPage', () => {
       }),
     ]);
     renderInAnAddress(<CalendarPage />);
-    await user.click(await screen.findByRole('button', { name: /^A Held Film, / }));
+    await user.click(
+      await screen.findByRole('button', { name: 'A Held Film, To buy or rent, Not out yet' }),
+    );
 
     expect(new URLSearchParams(window.location.search).get('item')).toBe('film-1');
   });

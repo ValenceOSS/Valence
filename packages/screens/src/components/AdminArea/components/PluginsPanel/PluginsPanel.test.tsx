@@ -79,7 +79,7 @@ beforeEach(() => {
  * Switches to the plugins in the catalogue not yet installed.
  */
 const openAvailable = async () => {
-  await userEvent.click(await screen.findByRole('tab', { name: /^Available/u }));
+  await userEvent.click(await screen.findByRole('tab', { name: /Available/u }));
 };
 
 /**
@@ -111,7 +111,7 @@ describe('PluginsPanel', () => {
     await openAvailable();
     await userEvent.click(await screen.findByRole('button', { name: 'Install' }));
 
-    expect(await screen.findByRole('dialog', { name: /^Install /u })).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: 'Install AniList?' })).toBeInTheDocument();
     expect(previewCataloguePlugin).toHaveBeenCalledWith('music-import');
   });
 
@@ -272,7 +272,7 @@ describe('PluginsPanel', () => {
     });
 
     await userEvent.click(
-      within(await screen.findByRole('dialog', { name: /^Install /u })).getByRole('button', {
+      within(await screen.findByRole('dialog', { name: 'Install AniList?' })).getByRole('button', {
         name: 'Cancel',
       }),
     );

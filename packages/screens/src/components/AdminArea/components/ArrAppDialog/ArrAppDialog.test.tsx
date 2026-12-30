@@ -107,7 +107,7 @@ describe('ArrAppDialog', () => {
     const user = userEvent.setup({ delay: null });
     const { onSaved } = open(KEPT);
 
-    await user.click(screen.getByRole('button', { name: /^Test/ }));
+    await user.click(screen.getByRole('button', { name: 'Test' }));
 
     await waitFor(() => {
       expect(tryArrApp).toHaveBeenCalledWith(expect.objectContaining({ apiKey: '' }), KEPT.id);
@@ -138,7 +138,7 @@ describe('ArrAppDialog', () => {
     const handlers = { onClose: vi.fn(), onSaved: vi.fn() };
     const { rerender } = renderInAnAddress(<ArrAppDialog isOpen app={KEPT} {...handlers} />);
 
-    await user.click(screen.getByRole('button', { name: /^Test/ }));
+    await user.click(screen.getByRole('button', { name: 'Test' }));
     rerender(
       <ArrAppDialog
         isOpen
@@ -152,7 +152,7 @@ describe('ArrAppDialog', () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: /^Test/ })).toBeEnabled();
+      expect(screen.getByRole('button', { name: 'Test' })).toBeEnabled();
     });
     expect(screen.queryByText('Connected. The client is running 5.14.')).toBeNull();
   });
@@ -170,7 +170,7 @@ describe('ArrAppDialog', () => {
     const handlers = { onClose: vi.fn(), onSaved: vi.fn() };
     const { rerender } = renderInAnAddress(<ArrAppDialog isOpen app={KEPT} {...handlers} />);
 
-    await user.click(screen.getByRole('button', { name: /^Test/ }));
+    await user.click(screen.getByRole('button', { name: 'Test' }));
     rerender(<ArrAppDialog isOpen={false} app={KEPT} {...handlers} />);
     rerender(<ArrAppDialog isOpen app={KEPT} {...handlers} />);
     answer({
@@ -179,7 +179,7 @@ describe('ArrAppDialog', () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: /^Test/ })).toBeEnabled();
+      expect(screen.getByRole('button', { name: 'Test' })).toBeEnabled();
     });
     expect(screen.queryByText('Connected. The client is running 5.14.')).toBeNull();
   });
@@ -199,7 +199,7 @@ describe('ArrAppDialog', () => {
     changeArrApp.mockResolvedValue({ value: null, refusal: { message: 'Not now.' } });
     open(KEPT);
 
-    await user.click(screen.getByRole('button', { name: /^Test/ }));
+    await user.click(screen.getByRole('button', { name: 'Test' }));
 
     expect(await screen.findByText('Films rejected its API key')).toBeInTheDocument();
 

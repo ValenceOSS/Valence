@@ -200,7 +200,7 @@ describe('LibrariesPanel', () => {
       />,
     );
 
-    expect(screen.getByText(/^Anime/)).toBeInTheDocument();
+    expect(screen.getByText('Anime')).toBeInTheDocument();
     expect(screen.queryByText('shows')).not.toBeInTheDocument();
   });
 

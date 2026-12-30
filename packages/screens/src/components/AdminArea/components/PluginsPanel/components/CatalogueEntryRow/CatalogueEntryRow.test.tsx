@@ -30,7 +30,10 @@ describe('CatalogueEntryRow', () => {
     );
 
     expect(screen.getByText('Theme')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^Source/u })).toHaveAttribute('href', ENTRY.sourceUrl);
+    expect(screen.getByRole('link', { name: 'Source(opens in a new tab)' })).toHaveAttribute(
+      'href',
+      ENTRY.sourceUrl,
+    );
 
     await userEvent.click(screen.getByRole('button', { name: 'Install' }));
 

@@ -51,7 +51,7 @@ describe('MusicChartView', () => {
 
     renderInAnAddress(<MusicChartView chart="album" />);
 
-    expect(await screen.findByText(/^That chart couldn’t be loaded/u)).toBeInTheDocument();
+    expect(await screen.findByText('That chart couldn’t be loaded')).toBeInTheDocument();
   });
 
   it('sets a display name so devtools can identify it', () => {

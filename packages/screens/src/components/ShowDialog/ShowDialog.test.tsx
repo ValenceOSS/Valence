@@ -336,7 +336,7 @@ describe('ShowDialog', () => {
       <ShowDialog show={summary} onClose={vi.fn()} onPlay={vi.fn()} onRequestMore={vi.fn()} />,
     );
 
-    await screen.findByText(/^Not in any library/u);
+    await screen.findByText(/Not in any library/u);
 
     expect(screen.queryByRole('button', { name: 'Request the rest' })).not.toBeInTheDocument();
   });
@@ -739,7 +739,7 @@ describe('ShowDialog', () => {
 
     await screen.findByRole('button', { name: /Play Episode 1/ });
 
-    expect(screen.queryByText(/^Next:/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Next:/)).not.toBeInTheDocument();
   });
 
   it('dates the episodes it holds and the ones it lacks from the catalogue', async () => {

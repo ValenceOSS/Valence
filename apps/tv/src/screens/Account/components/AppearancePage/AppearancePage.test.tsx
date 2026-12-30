@@ -80,7 +80,7 @@ describe('AppearancePage', () => {
     const drawn = await drawPage({ onTop });
 
     expect(drawn.getByText('Appearance')).toBeTruthy();
-    expect(drawn.queryByRole('button', { name: /^Theme, /u })).toBeNull();
+    expect(drawn.queryByRole('button', { name: /Theme, /u })).toBeNull();
 
     await fireEvent(drawn.getByRole('button', { name: 'Language, English' }), 'focus');
 

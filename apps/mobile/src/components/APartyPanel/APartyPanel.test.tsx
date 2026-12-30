@@ -229,7 +229,7 @@ describe('APartyPanel', () => {
       { wrapper: CacheScope },
     );
 
-    expect(drawn.getByText(/^\d+ in the party$/u)).toBeTruthy();
+    expect(drawn.getByText('1 in the party')).toBeTruthy();
 
     await userEvent.press(drawn.getByLabelText('Share invite link'));
 
@@ -325,7 +325,7 @@ describe('APartyPanel', () => {
       { wrapper: CacheScope },
     );
 
-    expect(drawn.getByText(/^Jo\s+popcorn\?$/u)).toBeTruthy();
+    expect(drawn.getByText('Jo popcorn?')).toBeTruthy();
 
     await userEvent.type(drawn.getByLabelText('Say something'), 'yes');
     await userEvent.press(drawn.getByText('Send'));

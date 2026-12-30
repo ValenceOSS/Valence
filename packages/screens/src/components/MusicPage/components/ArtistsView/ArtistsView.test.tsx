@@ -23,7 +23,9 @@ describe('ArtistsView', () => {
     renderInAnAddress(<ArtistsView />);
 
     expect(await screen.findByRole('region', { name: 'Artists' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Sleep Token/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Sleep TokenSleep TokenArtist' }),
+    ).toBeInTheDocument();
   });
 
   it('puts the artists A to Z, or those whose music was added latest first', async () => {

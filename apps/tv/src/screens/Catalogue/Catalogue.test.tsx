@@ -100,11 +100,10 @@ afterEach(() => {
 
 const posters = (drawn: Awaited<ReturnType<typeof drawCatalogue>>, names: readonly string[]) => {
   const every = drawn.getAllByRole('button');
-  const at = (name: string) =>
-    every.indexOf(drawn.getByRole('button', { name: new RegExp(`^${name}`) }));
+  const at = (name: string) => every.indexOf(drawn.getByRole('button', { name: new RegExp(name) }));
 
   return names
-    .filter((name) => drawn.queryByRole('button', { name: new RegExp(`^${name}`) }) !== null)
+    .filter((name) => drawn.queryByRole('button', { name: new RegExp(name) }) !== null)
     .sort((left, right) => at(left) - at(right));
 };
 
