@@ -214,10 +214,14 @@ describe("what the server says it is working on", () => {
 describe("the session gate standing in front of every route", () => {
   const OPEN = [
     "GET /api/about",
+    "GET /api/artwork/{file}",
+    "GET /api/calendar/feed/{file}",
     "GET /api/federation/v1/pair/{pairingId}",
     "GET /api/federation/v1/server",
     "GET /api/health",
+    "GET /api/playback/cast/{ticket}/{name}",
     "GET /api/plugins/oauth/callback",
+    "GET /api/plugins/{id}/accounts/{provider}/connect",
     "GET /api/setup-links/{token}",
     "GET /api/setup/status",
     "GET /api/share/{token}",
@@ -225,9 +229,20 @@ describe("the session gate standing in front of every route", () => {
     "POST /api/federation/v1/unlink",
     "POST /api/password-reset",
     "POST /api/phone/exchange",
+    "POST /api/plugins/{id}/hooks/{hook}/{secret}",
     "POST /api/setup",
     "POST /api/setup-links/{token}",
   ];
+
+  const A_TICKET = "t".repeat(43);
+
+  const WELL_FORMED: Readonly<Record<string, string>> = {
+    "/api/artwork/{file}": `/api/artwork/${"a".repeat(32)}-w300.webp`,
+    "/api/calendar/feed/{file}": `/api/calendar/feed/${A_TICKET}.ics`,
+    "/api/playback/cast/{ticket}/{name}": `/api/playback/cast/${A_TICKET}/index.m3u8`,
+    "/api/plugins/{id}/accounts/{provider}/connect": "/api/plugins/a-plugin/accounts/trakt/connect",
+    "/api/plugins/{id}/hooks/{hook}/{secret}": `/api/plugins/a-plugin/hooks/a-hook/${A_TICKET}`,
+  };
 
   it("answers 401 to somebody signed out everywhere but the routes that must be open", async () => {
     const document = z
@@ -240,7 +255,7 @@ describe("the session gate standing in front of every route", () => {
 
     for (const { method, path } of routes) {
       const response = await app.request(
-        `${TEST_ORIGIN}${path.replace(/\{[^}]+\}/gu, "00000000-0000-4000-8000-000000000001")}`,
+        `${TEST_ORIGIN}${WELL_FORMED[path] ?? path.replace(/\{[^}]+\}/gu, "00000000-0000-4000-8000-000000000001")}`,
         {
           method,
           headers: { origin: TEST_ORIGIN, "content-type": "application/json" },

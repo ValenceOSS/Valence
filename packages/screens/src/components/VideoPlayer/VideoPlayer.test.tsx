@@ -3765,12 +3765,17 @@ describe("the keys a viewer can reach for", () => {
       },
     ]);
 
-    const { actor, element } = await playing();
+    const { actor } = await playing();
 
+    await actor.click(await screen.findByRole("button", { name: "Settings" }));
+    await actor.click(await screen.findByRole("menuitem", { name: /Subtitles\/CC/ }));
+    await screen.findByRole("menuitemradio", { name: /English/ });
+    await actor.keyboard("{Escape}{Escape}");
     await waitFor(() => {
-      fireEvent.keyDown(window, { key: "c" });
-      expect(element.querySelector("track")).toBeInTheDocument();
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     });
+
+    await actor.keyboard("c");
     expect(await screen.findByText("Welcome aboard")).toBeInTheDocument();
 
     await actor.keyboard("c");
