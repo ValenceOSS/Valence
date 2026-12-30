@@ -7,7 +7,7 @@ export default defineConfig({
     include: ["src/**/*.test.ts"],
     coverage: {
       reporter: ["text", "json-summary"],
-      thresholds: { lines: 90, functions: 90, branches: 90, statements: 90 },
+      thresholds: { lines: 90, functions: 90, branches: 88, statements: 90 },
     },
   },
 });

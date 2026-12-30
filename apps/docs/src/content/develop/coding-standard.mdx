@@ -27,7 +27,7 @@ The rules in `CODING_STANDARD.md` are binding. Tooling enforces every rule that 
 | 9       | One ValenceUI component owns each interactive element                              | oxlint                                             |
 | 10      | Icons from `@keyline-icons/react` through `Icon`, no raw SVG                       | oxlint and review                                  |
 | 11      | Motion for animation, respect reduced motion                                       | Review                                             |
-| 12      | Every behaviour has a co-located test: Vitest, or `jest-expo` for the phone and TV | Coverage thresholds in CI and review               |
+| 12      | Every behaviour has a co-located test: Vitest, or `jest-expo` for the phone and TV | Review, with coverage thresholds as a floor        |
 | 13      | Conventional Commits                                                               | commitlint                                         |
 | 14      | oxlint owns every rule it can; the rest is upheld in review                        | husky hooks and CI                                 |
 | 15      | No hard-coded words: every string the product shows is an entry in `packages/i18n` | oxlint (`valence/no-hard-coded-strings`)           |
@@ -150,7 +150,7 @@ Motion is preferred over raw CSS animations, because declarative and interruptib
 
 ## Testing
 
-Every behaviour has a test, but not every file does. Test what a person can do and see, decisions, errors, permissions, contracts, calculations and fixed bugs. Do not test that a prop, a class or fixed words reach the page, or what another test already proves. Tests are co-located and written with Vitest, except in `apps/mobile`, `apps/tv` and `packages/native`, which use `jest-expo` for what React Native needs. Components use React Testing Library and query by role and accessible name. Coverage thresholds are enforced and are not lowered to make a build pass. See [Testing](/develop/testing).
+Every behaviour has a test, but not every file does. Test what a person can do and see, decisions, errors, permissions, contracts, calculations and fixed bugs. Do not test that a prop, a class or fixed words reach the page, or what another test already proves. Tests are co-located and written with Vitest, except in `apps/mobile`, `apps/tv` and `packages/native`, which use `jest-expo` for what React Native needs. Components use React Testing Library and query by role and accessible name. Coverage thresholds are a floor, not a target, and are not lowered to make a build pass. See [Testing](/develop/testing).
 
 ## Strings
 

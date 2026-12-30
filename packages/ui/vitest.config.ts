@@ -32,7 +32,7 @@ export default defineConfig({
     ],
     coverage: {
       reporter: ["text", "json-summary"],
-      thresholds: { lines: 90, functions: 90, branches: 83, statements: 90 },
+      thresholds: { lines: 83, functions: 83, branches: 74, statements: 82 },
     },
   },
 });

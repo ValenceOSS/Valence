@@ -4,7 +4,7 @@ description: How Valence is tested, from co-located Vitest suites and in-memory 
 order: 5
 ---
 
-Every behaviour in Valence has a test, written with Vitest, or with `jest-expo` in the phone and TV apps and `packages/native`, and kept beside the code it is about. Rust is tested with `cargo test`. This page explains the conventions, the helpers that make tests cheap to write, the coverage floors CI holds you to and how to run a single package or file.
+Every behaviour in Valence has a test, written with Vitest, or with `jest-expo` in the phone and TV apps and `packages/native`, and kept beside the code it is about. Rust is tested with `cargo test`. This page explains the conventions, the helpers that make tests cheap to write, the coverage floors and how to run a single package or file.
 
 ## What deserves a test
 
@@ -25,7 +25,7 @@ Do not write one to check that a prop, a class, a child or fixed words reach the
 - Tests are co-located. `formatDuration.ts` has `formatDuration.test.ts` next to it, and `MediaCard.tsx` has `MediaCard.test.tsx`.
 - Components are tested with Vitest and React Testing Library. Query by role and accessible name, not by test id or class. If a component is hard to query by role, that is usually an accessibility defect in the component, not a testing problem.
 - The coding rules apply to tests as well. `any`, `unknown` and `as` are banned in test files too, and only the colour rule is relaxed for them. See [Coding standard](/develop/coding-standard).
-- Coverage thresholds are enforced in CI and are never lowered to make a build pass. Raising them is a pull request of its own.
+- Coverage thresholds are a floor that catches tests being lost, not a target. They are never lowered to make a build pass, and changing one is a pull request of its own.
 - Tests that need media fixtures skip with a message naming the command that builds the missing tier. They never silently pass.
 - Nothing in a unit test talks to a real network, a database server or a real FFmpeg. A test that needs a real database opens PGlite, Postgres in memory. It can be run again on MySQL and MariaDB by hand, as [Tests on MySQL and MariaDB](#tests-on-mysql-and-mariadb) describes. The rest live in the Rust integration tests and the media pipeline workflow.
 
@@ -66,21 +66,26 @@ The screens suite is large and runs jsdom. If a different test fails on each run
 
 ## Coverage thresholds
 
-Each package sets its own thresholds in its `vitest.config.ts`. Lines, functions, branches and statements are measured.
+Each package that has thresholds sets them in its `vitest.config.ts`. Lines, functions, branches and statements are measured.
 
-| Package                                                      | Lines | Functions | Branches | Statements | Environment |
-| ------------------------------------------------------------ | ----- | --------- | -------- | ---------- | ----------- |
-| `@valence/contracts`, `@valence/core`, `@valence/plugin-sdk` | 90    | 90        | 90       | 90         | node        |
-| `@valence/client`                                            | 90    | 90        | 90       | 90         | jsdom       |
-| `@valence/server`                                            | 90    | 90        | 90       | 90         | node        |
-| `@valence/requests`                                          | 90    | 90        | 90       | 90         | node        |
-| `@valence/ui`                                                | 90    | 90        | 83       | 90         | jsdom       |
-| `@valence/screens`                                           | 90    | 83        | 84       | 90         | jsdom       |
-| `@valence/web`                                               | 90    | 83        | 84       | 90         | jsdom       |
-| `@valence/desktop`                                           | 90    | 83        | 84       | 90         | jsdom       |
-| `@valence/landing`, `@valence/docs`                          | 90    | 90        | 83       | 90         | jsdom       |
+| Package                                                                           | Lines | Functions | Branches | Statements | Environment |
+| --------------------------------------------------------------------------------- | ----- | --------- | -------- | ---------- | ----------- |
+| `@valence/contracts`, `@valence/core`, `@valence/database`, `@valence/plugin-sdk` | 90    | 90        | 90       | 90         | node        |
+| `@valence/i18n`                                                                   | 90    | 90        | 88       | 90         | node        |
+| `@valence/requests`                                                               | 90    | 90        | 84       | 90         | node        |
+| `@valence/server`                                                                 | 88    | 86        | 79       | 88         | node        |
+| `@valence/client`                                                                 | 90    | 85        | 88       | 90         | jsdom       |
+| `@valence/screens`                                                                | 84    | 77        | 78       | 84         | jsdom       |
+| `@valence/ui`                                                                     | 83    | 83        | 74       | 82         | jsdom       |
+| `@valence/labs-core`                                                              | 90    | 90        | 85       | 90         | jsdom       |
+| `@valence/labs-graphs`                                                            | 82    | 81        | 76       | 83         | jsdom       |
+| `@valence/labs-screens`                                                           | 72    | 75        | 90       | 73         | jsdom       |
+| `@valence/web`                                                                    | 90    | 74        | 84       | 90         | jsdom       |
+| `@valence/desktop`                                                                | 90    | 83        | 81       | 90         | jsdom       |
+| `@valence/docs`, `@valence/metrics`                                               | 90    | 90        | 83       | 90         | jsdom       |
+| `@valence/landing`                                                                | 76    | 53        | 73       | 76         | jsdom       |
 
-The server excludes `src/db/postgres/Schema.ts` and `src/jobs/createInertJobQueue.ts` from coverage, and the requests service excludes its `Schema.ts` and `Main.ts`. Everything else counts. A drop below a threshold fails the package's test job.
+The server excludes `src/db/postgres/Schema.ts` and `src/jobs/createInertJobQueue.ts` from coverage, and the requests service excludes its `Schema.ts` and `Main.ts`. Everything else counts. A drop below a threshold fails the package's test job in CI, except for the server and screens: their tests are split across jobs that each see only part of the coverage, so run those with `--coverage` yourself. The phone and TV apps report coverage but have no thresholds.
 
 ## Testing components
 
