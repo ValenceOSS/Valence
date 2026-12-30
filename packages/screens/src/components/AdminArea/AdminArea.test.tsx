@@ -54,6 +54,8 @@ const OVERVIEW: AdminOverview = {
     fetchesMusicDetails: false,
     requestReleaseTypes: ['album'],
     controlsConnectedApps: false,
+    findsFaces: false,
+    findsSongs: false,
     certificationRegion: 'GB',
     keepsDownloadsForDays: 14,
     hiddenAlerts: [],

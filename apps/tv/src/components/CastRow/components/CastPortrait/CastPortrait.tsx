@@ -8,6 +8,8 @@ import type { CastPortraitProps } from './CastPortrait.types';
 
 const FIGURE = 72;
 
+const MOST_OF_IT = 0.7;
+
 /**
  * Somebody's photograph in a cast, loaded as every other picture on the television is, and kept in
  * memory once it has been; where the catalogue has none, or it will not load, the figure the web
@@ -24,7 +26,11 @@ const CastPortrait = ({ imageUrl, size }: CastPortraitProps) => {
     <View style={[styles.portrait, size]}>
       {isMissing ? (
         <View style={styles.figure} accessibilityElementsHidden importantForAccessibility="no">
-          <Icon of={User} size={FIGURE} colour={tokens.colours.muted} />
+          <Icon
+            of={User}
+            size={Math.min(FIGURE, Math.round(size.width * MOST_OF_IT))}
+            colour={tokens.colours.muted}
+          />
         </View>
       ) : (
         <Artwork

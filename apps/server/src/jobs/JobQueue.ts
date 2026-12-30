@@ -181,6 +181,7 @@ const FETCH_SUBTITLES_JOB = 'library.fetchSubtitles';
 
 const WRITE_SUBTITLES_JOB = 'library.writeSubtitles';
 
+const FIND_ON_SCREEN_JOB = 'library.findOnScreen';
 const FIND_CHAPTERS_JOB = 'library.findChapters';
 
 const IMPORT_PLAN_JOB = 'import.plan';
@@ -322,6 +323,7 @@ export {
   PRE_TRANSCODE_JOB,
   FETCH_SUBTITLES_JOB,
   WRITE_SUBTITLES_JOB,
+  FIND_ON_SCREEN_JOB,
   FIND_CHAPTERS_JOB,
   IMPORT_PLAN_JOB,
   IMPORT_RUN_JOB,

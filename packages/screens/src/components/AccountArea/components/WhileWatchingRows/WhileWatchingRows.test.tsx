@@ -66,6 +66,7 @@ beforeEach(() => {
       askStillWatchingAfter: 4,
       prefersBestCopy: false,
       skipsIntros: false,
+      showsOnScreen: true,
     }),
   );
 });

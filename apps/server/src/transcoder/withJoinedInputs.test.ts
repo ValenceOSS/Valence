@@ -122,10 +122,28 @@ describe('withJoinedInputs', () => {
     });
   });
 
+  it('looks for faces and songs through every part', async () => {
+    const findFaces = vi.fn(() => Promise.resolve([]));
+    const findSongs = vi.fn(() => Promise.resolve([]));
+    const transcoder = withJoinedInputs(
+      aTranscoder({ findFaces, findSongs }),
+      partsOf,
+      partsOfMany,
+    );
+
+    await transcoder.findFaces?.({ inputPath: FIRST, everySeconds: 4, people: [] });
+    await transcoder.findSongs?.({ inputPath: FIRST, songs: [] });
+
+    expect(findFaces).toHaveBeenCalledWith({ inputPath: PARTS, everySeconds: 4, people: [] });
+    expect(findSongs).toHaveBeenCalledWith({ inputPath: PARTS, songs: [] });
+  });
+
   it('leaves a transcoder that cannot read credits or pictures as it was', () => {
     const transcoder = withJoinedInputs(aTranscoder(), partsOf, partsOfMany);
 
     expect(transcoder.creditFrames).toBeUndefined();
+    expect(transcoder.findFaces).toBeUndefined();
+    expect(transcoder.findSongs).toBeUndefined();
     expect(transcoder.readPictureSubtitle).toBeUndefined();
   });
 });

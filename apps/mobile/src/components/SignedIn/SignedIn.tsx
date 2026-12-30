@@ -1087,6 +1087,14 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
           stopWatchingIt();
         }}
         onEnded={whenItEnds}
+        onLookAtPerson={(personId) => {
+          stopWatchingIt();
+          open({ kind: 'person', personId });
+        }}
+        onAlbum={(albumId) => {
+          stopWatchingIt();
+          toAlbum(albumId);
+        }}
         onPartyMovesTo={(mediaId) => {
           setWatching({ mediaId, startSeconds: 0 });
         }}

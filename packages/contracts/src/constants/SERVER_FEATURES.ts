@@ -27,6 +27,7 @@ const SERVER_FEATURES = [
   'profiles.parentalControls',
   'profiles.childPlugins',
   'chapters.titles',
+  'playback.onScreen',
 ] as const;
 
 export { SERVER_FEATURES };

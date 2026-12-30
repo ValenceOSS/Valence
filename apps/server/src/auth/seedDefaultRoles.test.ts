@@ -46,6 +46,8 @@ const emptySettings = () =>
     playsEpisodesGapless: true,
     requestReleaseTypes: ['album'],
     controlsConnectedApps: false,
+    findsFaces: false,
+    findsSongs: false,
     fetchesMusicDetails: false,
     audioDbKey: '',
     omdbKey: '',

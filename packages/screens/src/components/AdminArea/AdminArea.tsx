@@ -19,6 +19,7 @@ import { AnnouncementCard } from './components/AnnouncementCard/AnnouncementCard
 import { EmailCard } from './components/EmailCard/EmailCard';
 import { LiveTvPanel } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/LiveTvPanel';
 import { StoragePanel } from '@ValenceScreens/components/AdminArea/components/StoragePanel/StoragePanel';
+import { OnScreenCard } from './components/OnScreenCard/OnScreenCard';
 import { SubtitlesCard } from '@ValenceScreens/components/AdminArea/components/SubtitlesCard/SubtitlesCard';
 import { WatchHistoryCard } from '@ValenceScreens/components/AdminArea/components/WatchHistoryCard/WatchHistoryCard';
 import { ActivityPanel } from './components/ActivityPanel/ActivityPanel';
@@ -1317,6 +1318,8 @@ const AdminArea = ({
               <EncodingSettings overview={overview} devices={devices} />
 
               <PreTranscodingCard libraries={libraries} />
+
+              <OnScreenCard />
 
               <EncodingPanel
                 isUnreachable={askedReencodes.isLoadingError}

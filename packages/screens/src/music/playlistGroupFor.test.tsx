@@ -133,6 +133,25 @@ describe('playlistGroupFor', () => {
     });
   });
 
+  it('says so on another toaster where it is told which', async () => {
+    vi.mocked(addToPlaylist).mockResolvedValueOnce(true);
+
+    choose(
+      playlistGroupFor(
+        'The Black Parade',
+        () => Promise.resolve(['t1']),
+        { mine: [MINE], changed: vi.fn() },
+        vi.fn(),
+        'player',
+      ),
+      `playlist-${MINE.id}`,
+    );
+
+    await waitFor(() => {
+      expect(notify.worked).toHaveBeenCalledWith('Added to Sunday morning', { where: 'player' });
+    });
+  });
+
   it('adds nothing when there is nothing to add', async () => {
     choose(
       playlistGroupFor(

@@ -19,6 +19,7 @@ import { t } from '@ValenceI18n/t';
 const WhileWatchingRows = () => {
   const profile = useQuery(profileQueries.watching()).data ?? null;
   const keep = useProfileSetting();
+  const canShowOnScreen = useServerHas('playback.onScreen') === true;
   const canSkipIntros = useServerHas('playback.skipsIntros') === true;
   const hasLinkedServers = useHasLinkedServers();
 
@@ -79,6 +80,23 @@ const WhileWatchingRows = () => {
             disabled={profile === null}
             onCheckedChange={() => {
               keep({ skipsIntros: !(profile?.skipsIntros ?? false) });
+            }}
+          />
+        </ListRow>
+      ) : null}
+
+      {canShowOnScreen ? (
+        <ListRow
+          title={t('common.whosOnScreen')}
+          description={t('common.whosOnScreen.showWhenPaused')}
+        >
+          <Switch
+            label={t('common.whosOnScreen')}
+            hideLabel
+            checked={profile?.showsOnScreen ?? true}
+            disabled={profile === null}
+            onCheckedChange={() => {
+              keep({ showsOnScreen: !(profile?.showsOnScreen ?? true) });
             }}
           />
         </ListRow>

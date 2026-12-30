@@ -26,6 +26,8 @@ const SHOWCASE_OVERVIEW: AdminOverview = {
     fetchesMusicDetails: true,
     requestReleaseTypes: ['album'],
     controlsConnectedApps: false,
+    findsFaces: false,
+    findsSongs: false,
     roundness: 'default',
     certificationRegion: 'GB',
     keepsDownloadsForDays: 14,

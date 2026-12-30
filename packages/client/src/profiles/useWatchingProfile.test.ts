@@ -25,6 +25,7 @@ const aProfile = (id: string): ViewerProfile => ({
   prefersBestCopy: false,
   showsSeasonalRows: true,
   skipsIntros: false,
+  showsOnScreen: true,
   language: null,
   isOwner: id === 'dan',
   hasPin: false,

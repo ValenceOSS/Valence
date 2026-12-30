@@ -122,6 +122,8 @@ const createMemoryAuth = (
     playsEpisodesGapless: true,
     requestReleaseTypes: [...DEFAULT_RELEASE_TYPES],
     controlsConnectedApps: false,
+    findsFaces: false,
+    findsSongs: false,
     fetchesMusicDetails: false,
     audioDbKey: '',
     omdbKey: '',

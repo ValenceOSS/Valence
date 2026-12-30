@@ -28,6 +28,8 @@ import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
  * @param startSeconds - Where this account had got to, used outside a party.
  * @param onLeave - Told they have left the film.
  * @param onNext - Told to play the next episode outside a watch party.
+ * @param onOpenPerson - Told whose page to open, once any party has been left for it.
+ * @param onOpenAlbum - Told which album to open, once any party has been left for it.
  * @param onPartyMovesTo - Told the party has moved on to another title, to watch it with them.
  */
 const PlayingTogether = ({
@@ -38,6 +40,8 @@ const PlayingTogether = ({
   onLeave,
   onNext,
   onPartyMovesTo,
+  onOpenPerson,
+  onOpenAlbum,
   ...rest
 }: PlayingTogetherProps) => {
   const filmParty = watchParty.party?.kind === 'watch' ? watchParty.party : null;
@@ -69,11 +73,13 @@ const PlayingTogether = ({
       invitedTo === null &&
       partyMediaId === null,
   );
-  const leave = () => {
+  const leaveTheParty = () => {
     if (invitedTo !== null || watchParty.party?.kind === 'watch') {
       watchParty.leave();
     }
-
+  };
+  const leave = () => {
+    leaveTheParty();
     onLeave();
   };
 
@@ -106,6 +112,22 @@ const PlayingTogether = ({
       mediaId={mediaId}
       startSeconds={beginning.atSeconds}
       onLeave={leave}
+      {...(onOpenPerson === undefined
+        ? {}
+        : {
+            onOpenPerson: (personId: number, atSeconds: number) => {
+              leaveTheParty();
+              onOpenPerson(personId, atSeconds);
+            },
+          })}
+      {...(onOpenAlbum === undefined
+        ? {}
+        : {
+            onOpenAlbum: (albumId: string, atSeconds: number) => {
+              leaveTheParty();
+              onOpenAlbum(albumId, atSeconds);
+            },
+          })}
       {...(moveOn === undefined ? {} : { onNext: moveOn })}
       watchParty={watchParty}
     />

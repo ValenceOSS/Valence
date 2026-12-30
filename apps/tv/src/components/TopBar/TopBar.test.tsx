@@ -20,6 +20,7 @@ const ADA: ViewerProfile = {
   prefersBestCopy: false,
   showsSeasonalRows: true,
   skipsIntros: false,
+  showsOnScreen: true,
   language: null,
   isOwner: true,
   hasPin: false,

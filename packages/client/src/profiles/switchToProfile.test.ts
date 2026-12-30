@@ -28,6 +28,7 @@ const OPEN: ViewerProfile = {
   prefersBestCopy: false,
   showsSeasonalRows: true,
   skipsIntros: false,
+  showsOnScreen: true,
   language: null,
   isOwner: false,
   hasPin: false,

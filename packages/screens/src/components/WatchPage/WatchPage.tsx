@@ -20,6 +20,8 @@ import { useShuffledNext } from '@ValenceClient/playback/useShuffledNext';
 import { useShowEpisodes } from '@ValenceScreens/library/useShowEpisodes';
 import { watchedFraction, hasWatchedToTheEnd } from '@ValenceContracts/schemas/WatchProgress';
 import { STILL_WATCHING_OFF } from '@ValenceContracts/schemas/StillWatching';
+import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
+import { writeMusicView } from '@ValenceClient/music/musicView';
 import { usePlace } from '@ValenceScreens/navigation/usePlace';
 import { useShell } from '@ValenceClient/shell/useShell';
 import { useQuietMusic } from '@ValenceScreens/music/useQuietMusic';
@@ -57,6 +59,7 @@ const WatchPage = () => {
     watchParty,
     household,
     watcher,
+    setStartOverride,
   } = useShell();
 
   const { place, go, replace } = usePlace();
@@ -144,6 +147,18 @@ const WatchPage = () => {
 
     go({ playing: null, party: null, inspecting: id });
   };
+  const leaveFor = (next: Parameters<typeof go>[0], atSeconds: number) => {
+    if (filmParty !== null) {
+      watchParty.leave();
+    }
+
+    if (playing !== null) {
+      setStartOverride({ mediaId: playing.id, seconds: Math.floor(atSeconds) });
+    }
+
+    replace({ party: null });
+    go({ ...NOTHING_OPEN, party: null, ...next });
+  };
   const found = playing === null ? undefined : progress.get(playing.id);
   const startAt =
     playing !== null && startOverride?.mediaId === playing.id
@@ -230,6 +245,17 @@ const WatchPage = () => {
         startSeconds={beginning.kind === 'wait' ? 0 : beginning.atSeconds}
         partyNotice={watchParty.notice}
         isImmersive
+        onScreen={{
+          onOpenPerson: (person, atSeconds) => {
+            leaveFor({ person }, atSeconds);
+          },
+          onOpenAlbum: (id, atSeconds) => {
+            leaveFor(
+              { section: 'music', listen: writeMusicView({ kind: 'album', id }) },
+              atSeconds,
+            );
+          },
+        }}
         {...(mayJoinParties
           ? {
               renderPartyMenu: ({

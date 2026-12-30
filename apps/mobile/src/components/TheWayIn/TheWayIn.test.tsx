@@ -26,6 +26,7 @@ const A_FACE: WayIn['profiles'][number] = {
   prefersBestCopy: false,
   showsSeasonalRows: true,
   skipsIntros: false,
+  showsOnScreen: true,
   language: null,
   isOwner: true,
   hasPin: false,

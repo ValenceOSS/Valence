@@ -56,6 +56,9 @@ import { theTvsProfile } from '@ValenceTv/playback/theTvsProfile';
 import { useRemoteControlled } from '@ValenceTv/playback/useRemoteControlled';
 import { useStreamReadings } from '@ValenceTv/playback/useStreamReadings';
 import { useRemoteVolume } from '@ValenceTv/playback/useRemoteVolume';
+import { onScreenAt } from '@ValenceClient/playback/onScreenAt';
+import { useOnScreen } from '@ValenceClient/playback/useOnScreen';
+import { OnScreenPanel } from '@ValenceTv/screens/Player/components/OnScreenPanel/OnScreenPanel';
 import { PlayerControls } from '@ValenceTv/screens/Player/components/PlayerControls/PlayerControls';
 import { SubtitleLine } from '@ValenceTv/screens/Player/components/SubtitleLine/SubtitleLine';
 import { SettingsMenu } from '@ValenceTv/screens/Player/components/SettingsMenu/SettingsMenu';
@@ -211,6 +214,9 @@ const qualityLabelOf = (quality: QualityPreference): string =>
  *   the next to be heard in too, and the episodes played in the shuffle where it is shuffling.
  *   Without it nothing is offered to follow on, for a guest in a watch party, who waits for the
  *   party to move on.
+ * @param onOpenPerson - Told whose page to open from who is on screen, and where the film had got to,
+ *   to come back to; who is on screen is not offered without it.
+ * @param onOpenAlbum - Told which album to open from the song playing, and where the film had got to.
  * @param watchParty - The watch party this television holds. Where it is watching this, the film is
  * kept in step with the room — Play/Pause, skipping and scrubbing go to the room rather than
  * straight to the player, and what the others did is said over the picture — and the party is
@@ -230,6 +236,8 @@ const Player = ({
   onLeave,
   onNext,
   watchParty,
+  onOpenPerson,
+  onOpenAlbum,
 }: PlayerProps) => {
   const cache = useQueryClient();
   const mayFindSubtitles = useMayFindSubtitles();
@@ -342,6 +350,7 @@ const Player = ({
     | 'quality'
     | 'speed'
     | 'episodes'
+    | 'onScreen'
     | 'timing'
     | 'captions'
     | 'party'
@@ -852,6 +861,16 @@ const Player = ({
     skippedIntro === null ? skippableAt(segments.data ?? NO_SEGMENTS, position) : null;
   const runsFor = detail.data?.durationSeconds ?? 0;
   const length = runsFor > 0 ? runsFor : duration;
+  const foundOnScreen = useOnScreen(mediaId, onOpenPerson !== undefined);
+  const onScreenNow = foundOnScreen === null ? null : onScreenAt(foundOnScreen, position);
+  const isPausedOnAScene =
+    onScreenNow !== null &&
+    (onScreenNow.people.length > 0 || onScreenNow.song !== null) &&
+    session.kind === 'ready' &&
+    status === 'readyToPlay' &&
+    !isPlaying &&
+    !isReconnecting &&
+    !hasEnded;
   const nextOffer =
     following === null
       ? null
@@ -974,7 +993,7 @@ const Player = ({
       ? () => {
           watchParty.stopAsking();
         }
-      : menu === 'settings'
+      : menu === 'settings' || menu === 'onScreen'
         ? closeMenu
         : menu?.startsWith('caption:') === true
           ? () => {
@@ -1320,6 +1339,7 @@ const Player = ({
           position={position - subtitleOffset}
           isPlaying={isPlaying}
           isLifted={isShowing}
+          isOverCast={isShowing && isPausedOnAScene}
           captionStyle={captions.style}
         />
       )}
@@ -1369,6 +1389,17 @@ const Player = ({
           onSettings={() => {
             setMenu('settings');
           }}
+          onScreen={
+            onScreenNow === null
+              ? null
+              : {
+                  now: onScreenNow,
+                  isPausedOnIt: isPausedOnAScene,
+                  onOpen: () => {
+                    setMenu('onScreen');
+                  },
+                }
+          }
           position={position}
           duration={length}
           isPlaying={isPlaying}
@@ -1557,6 +1588,19 @@ const Player = ({
           isPlaying={isPlaying}
           people={household}
           onLeave={closeMenu}
+        />
+      ) : null}
+
+      {menu === 'onScreen' && onScreenNow !== null ? (
+        <OnScreenPanel
+          now={onScreenNow}
+          onOpenPerson={(personId) => {
+            onOpenPerson?.(personId, position);
+          }}
+          onOpenAlbum={(albumId) => {
+            onOpenAlbum?.(albumId, position);
+          }}
+          onClose={closeMenu}
         />
       ) : null}
 

@@ -50,6 +50,7 @@ const aProfile = (change: Partial<ViewerProfile> = {}): ViewerProfile => ({
   prefersBestCopy: false,
   showsSeasonalRows: true,
   skipsIntros: false,
+  showsOnScreen: true,
   language: null,
   isOwner: true,
   hasPin: false,

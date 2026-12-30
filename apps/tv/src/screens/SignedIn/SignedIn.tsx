@@ -85,6 +85,7 @@ import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
 import type { MediaSummary } from '@ValenceContracts/schemas/Library';
 import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
 import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
+import { leavingTheFilmFor } from '@ValenceTv/navigation/leavingTheFilmFor';
 import type { Place } from '@ValenceTv/navigation/Place';
 import type { Tab } from '@ValenceTv/navigation/Tab';
 import type { MusicItem } from '@ValenceTv/music/MusicItem';
@@ -1134,6 +1135,20 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
               onLeave={back}
               onNext={playNext}
               onPartyMovesTo={followTheParty}
+              onOpenPerson={(personId, atSeconds) => {
+                setOpened((was) =>
+                  leavingTheFilmFor(was, { kind: 'person', personId, mood: null }, atSeconds),
+                );
+              }}
+              onOpenAlbum={(id, atSeconds) => {
+                setOpened((was) =>
+                  leavingTheFilmFor(
+                    was,
+                    { kind: 'music', view: { kind: 'album', id }, mood: null },
+                    atSeconds,
+                  ),
+                );
+              }}
             />
           </View>
         ) : null}

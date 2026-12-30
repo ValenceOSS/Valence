@@ -72,7 +72,7 @@ const withJoinedInputs = <Asked extends Transcoder>(
     );
   };
 
-  const { creditFrames, readPictureSubtitle, generateSubtitle } = transcoder;
+  const { creditFrames, findFaces, findSongs, readPictureSubtitle, generateSubtitle } = transcoder;
 
   return {
     ...transcoder,
@@ -104,6 +104,12 @@ const withJoinedInputs = <Asked extends Transcoder>(
     ...(creditFrames === undefined
       ? {}
       : { creditFrames: async (request) => creditFrames(await joinedRequest(request)) }),
+    ...(findFaces === undefined
+      ? {}
+      : { findFaces: async (request) => findFaces(await joinedRequest(request)) }),
+    ...(findSongs === undefined
+      ? {}
+      : { findSongs: async (request) => findSongs(await joinedRequest(request)) }),
     ...(readPictureSubtitle === undefined
       ? {}
       : {

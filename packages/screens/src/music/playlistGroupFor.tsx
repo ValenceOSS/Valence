@@ -20,6 +20,7 @@ const MOST_AT_ONCE = 500;
  * @param songIds - Reads the songs to add, only once a playlist is chosen.
  * @param playlists - This profile's playlists.
  * @param open - Opens a page of the music section.
+ * @param where - The toaster to say how it went in, where that is not the page's own.
  * @returns The group.
  */
 const playlistGroupFor = (
@@ -27,11 +28,13 @@ const playlistGroupFor = (
   songIds: () => Promise<string[]>,
   playlists: MyPlaylists,
   open: (view: MusicView) => void,
+  where?: string,
 ): MenuGroup => {
+  const told = where === undefined ? [] : [{ where }];
   const withSongs = (then: (ids: string[]) => void) => {
     void songIds().then((ids) => {
       if (ids.length === 0) {
-        failed(t('common.thereIsNothingInNameTo', { name }));
+        failed(t('common.thereIsNothingInNameTo', { name }), ...told);
 
         return;
       }
@@ -53,7 +56,7 @@ const playlistGroupFor = (
               playlists.changed();
 
               if (made === null) {
-                failed(t('common.thatPlaylistCouldNotBeMade'));
+                failed(t('common.thatPlaylistCouldNotBeMade'), ...told);
 
                 return;
               }
@@ -73,9 +76,12 @@ const playlistGroupFor = (
               playlists.changed();
 
               if (isAdded) {
-                worked(t('screens.music.playlistGroupFor.addedToName', { name: playlist.name }));
+                worked(
+                  t('screens.music.playlistGroupFor.addedToName', { name: playlist.name }),
+                  ...told,
+                );
               } else {
-                failed(t('common.thatCouldNotBeAddedTo', { name: playlist.name }));
+                failed(t('common.thatCouldNotBeAddedTo', { name: playlist.name }), ...told);
               }
             });
           });

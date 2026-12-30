@@ -209,6 +209,27 @@ const CreditFramesSchema = z.object({
   ),
 });
 
+const FaceSightingsSchema = z.object({
+  sightings: z.array(
+    z.object({
+      personId: z.string(),
+      seconds: z.number().nonnegative(),
+      likeness: z.number(),
+    }),
+  ),
+});
+
+const HeardSongsSchema = z.object({
+  heard: z.array(
+    z.object({
+      songId: z.string(),
+      startSeconds: z.number().nonnegative(),
+      endSeconds: z.number().nonnegative(),
+      landmarks: z.number().int().nonnegative(),
+    }),
+  ),
+});
+
 const SubtitleTrackSchema = z.object({ content: z.string() });
 
 const SpokenSchema = z.object({ text: z.string() });
@@ -335,6 +356,26 @@ type CreditFramesRequest = {
   correlationId?: string;
 };
 type CreditFrame = z.infer<typeof CreditFramesSchema>['frames'][number];
+
+type FindFacesRequest = {
+  inputPath: MediaInput;
+  everySeconds: number;
+  people: readonly { id: string; photo: string }[];
+  correlationId?: string;
+};
+
+type FaceSighting = z.infer<typeof FaceSightingsSchema>['sightings'][number];
+
+type SoughtSong = { id: string } & ({ path: string } | { clip: string });
+
+type FindSongsRequest = {
+  inputPath: MediaInput;
+  audioStreamIndex?: number;
+  songs: readonly SoughtSong[];
+  correlationId?: string;
+};
+
+type HeardSong = z.infer<typeof HeardSongsSchema>['heard'][number];
 type TrickplayIndex = z.infer<typeof TrickplayIndexSchema>;
 
 type TrickplayRequest = {
@@ -480,6 +521,8 @@ type Transcoder = {
     signal?: AbortSignal,
   ) => Promise<KeyframesAhead>;
   creditFrames?: (request: CreditFramesRequest) => Promise<CreditFrame[]>;
+  findFaces?: (request: FindFacesRequest) => Promise<FaceSighting[]>;
+  findSongs?: (request: FindSongsRequest) => Promise<HeardSong[]>;
   readSubtitle: (request: {
     inputPath: MediaInput;
     streamIndex: number;
@@ -1156,6 +1199,12 @@ const createTranscoderClient = ({
     creditFrames: async (request) =>
       CreditFramesSchema.parse(await (await postRender('/credit-frames', request)).json()).frames,
 
+    findFaces: async (request) =>
+      FaceSightingsSchema.parse(await (await postRender('/faces', request)).json()).sightings,
+
+    findSongs: async (request) =>
+      HeardSongsSchema.parse(await (await postRender('/songs', request)).json()).heard,
+
     readFrame: async (request) => (await postJson('/frame', request)).arrayBuffer(),
 
     requestPreview: async (request) =>
@@ -1325,6 +1374,11 @@ export type {
   FingerprintRequest,
   CreditFrame,
   CreditFramesRequest,
+  FaceSighting,
+  FindFacesRequest,
+  FindSongsRequest,
+  HeardSong,
+  SoughtSong,
   TranscoderFile,
   TranscoderStreamedFile,
   PreviewSweepSubject,

@@ -110,6 +110,7 @@ const ViewerProfileSchema = z.object({
   prefersBestCopy: z.boolean().default(false),
   showsSeasonalRows: z.boolean().default(true),
   skipsIntros: z.boolean().default(false),
+  showsOnScreen: z.boolean().default(true),
   language: SpokenLanguageSchema.nullable().default(null),
   isOwner: z.boolean().default(false),
   hasPin: z.boolean().default(false),
@@ -134,6 +135,7 @@ const ViewerProfileRequestSchema = z.object({
   prefersBestCopy: z.boolean().optional(),
   showsSeasonalRows: z.boolean().optional(),
   skipsIntros: z.boolean().optional(),
+  showsOnScreen: z.boolean().optional(),
   language: SpokenLanguageSchema.nullable().optional(),
   look: ProfileLookSchema.optional(),
 });
