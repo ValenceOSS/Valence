@@ -918,6 +918,9 @@ importers:
       hono:
         specifier: 4.13.18
         version: 4.13.18
+      i18next:
+        specifier: 27.2.17
+        version: 27.2.17(typescript@7.0.2)
       iconv-lite:
         specifier: 0.7.3
         version: 0.7.3
@@ -1021,6 +1024,9 @@ importers:
       hono:
         specifier: 4.13.18
         version: 4.13.18
+      i18next:
+        specifier: 27.2.17
+        version: 27.2.17(typescript@7.0.2)
       jose:
         specifier: 6.2.8
         version: 6.2.8

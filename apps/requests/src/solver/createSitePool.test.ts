@@ -327,4 +327,48 @@ describe('createSitePool', () => {
 
     expect(open).toHaveBeenCalledTimes(3);
   });
+
+  it('closes the browser when the only site it was open for failed', async () => {
+    const { pool, retire, fireTimers } = aPool();
+
+    await expect(
+      pool.use('site:a', async (agent) => {
+        await pool.forget('site:a', agent);
+        throw new Error('no');
+      }),
+    ).rejects.toThrow('no');
+
+    expect(retire).not.toHaveBeenCalled();
+
+    await fireTimers();
+
+    expect(retire).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the browser when another site is asked for after one failed', async () => {
+    const { pool, retire, fireTimers } = aPool();
+    let finish = (): void => {};
+
+    await pool
+      .use('site:a', async (agent) => {
+        await pool.forget('site:a', agent);
+        throw new Error('no');
+      })
+      .catch(() => {});
+
+    const asking = pool.use(
+      'site:b',
+      () =>
+        new Promise<void>((resolve) => {
+          finish = resolve;
+        }),
+    );
+
+    await fireTimers();
+
+    expect(retire).not.toHaveBeenCalled();
+
+    finish();
+    await asking;
+  });
 });

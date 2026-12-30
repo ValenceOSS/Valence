@@ -36,12 +36,9 @@ const unrefTimer: Timer = (run, ms) => {
 };
 
 /**
- * Keeps an agent for each site being asked for, so that a site's second request starts where its
- * first left off. Only so many are kept: the one used longest ago makes room for a new one, and one
- * left alone long enough closes. Once the last one has closed the browser is retired, so a service
- * with nothing to get past holds no browser at all; and once the browser has been up long enough
- * and nothing is working, everything closes and it is retired too, so that a slow leak in it never
- * becomes a crash.
+ * Keeps an agent for each site being asked for, up to a limit, closing one left alone long enough
+ * and retiring the browser once it has none left, whether they went idle or failed, or once it has
+ * been up too long and nothing is working.
  *
  * @param open - Opens a new agent.
  * @param most - How many agents may be kept.
@@ -65,6 +62,7 @@ const createSitePool = <A extends Agent>({
   const doomed = new Set<A>();
   let working = 0;
   let clock = 0;
+  let stopWaiting = (): void => {};
 
   const drop = async (key: string): Promise<void> => {
     const entry = entries.get(key);
@@ -152,6 +150,20 @@ const createSitePool = <A extends Agent>({
     }, idleMs);
   };
 
+  const retireIfLeftEmpty = (): void => {
+    stopWaiting();
+
+    if (working > 0 || entries.size > 0) {
+      return;
+    }
+
+    stopWaiting = timer(() => {
+      if (working === 0 && entries.size === 0) {
+        void retire();
+      }
+    }, idleMs);
+  };
+
   const retireIfDue = async (): Promise<void> => {
     if (working > 0 || upFor() < restartMs) {
       return;
@@ -162,6 +174,7 @@ const createSitePool = <A extends Agent>({
   };
 
   const use = async <T>(key: string, task: (agent: A) => Promise<T>): Promise<T> => {
+    stopWaiting();
     await retireIfDue();
     working += 1;
 
@@ -189,6 +202,7 @@ const createSitePool = <A extends Agent>({
       }
 
       idleAfter(key);
+      retireIfLeftEmpty();
     }
   };
 
@@ -223,6 +237,7 @@ const createSitePool = <A extends Agent>({
   const size = (): number => entries.size;
 
   const closeAll = async (): Promise<void> => {
+    stopWaiting();
     await Promise.all([...entries.keys()].map(drop));
     await retire();
   };
