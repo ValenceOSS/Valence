@@ -86,6 +86,6 @@ describe("fakeXtreamArguments", () => {
   it("answers --help with the usage", () => {
     const refused = fakeXtreamArguments(["--help"]);
 
-    expect(refused.kind === "refused" && refused.message).toMatch(/^Usage: pnpm xtream:fake/u);
+    expect(refused.kind === "refused" && refused.message).toMatch(/Usage: pnpm xtream:fake/u);
   });
 });

@@ -90,7 +90,7 @@ describe("describeIndexerState", () => {
     };
 
     expect(describeIndexerState(paused, Date.parse("2026-12-24T12:00:30.000Z")).detail).toMatch(
-      /^Timed out\. Searches skip it until .+\.$/u,
+      /Timed out\. Searches skip it until .+\.$/u,
     );
     expect(describeIndexerState(paused, Date.parse("2026-12-24T12:01:00.000Z")).detail).toBe(
       "Timed out",
@@ -110,7 +110,7 @@ describe("describeIndexerState", () => {
 
     expect(described.label).toBe("Resting");
     expect(described.detail).toMatch(
-      /^Resting after 5 failures in a row: Timed out\. Searches skip it until .+\.$/u,
+      /Resting after 5 failures in a row: Timed out\. Searches skip it until .+\.$/u,
     );
   });
 

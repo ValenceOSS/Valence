@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readComponentDocs } from "./readComponentDocs";
 
 const COMPONENT = `
-import type { ChipProps } from './Chip.types';
+import type { ChipProps } from "./Chip.types";
 
 /**
  * A small label for a thing, drawn in one of a few tones.
@@ -19,7 +19,7 @@ export { Chip };
 `;
 
 const TYPES = `
-import type { ReactNode, HTMLAttributes } from 'react';
+import type { ReactNode, HTMLAttributes } from "react";
 
 type ChipTone = 'quiet' | 'loud';
 

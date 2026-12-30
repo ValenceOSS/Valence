@@ -81,7 +81,7 @@ describe("describeRequestsSolver", () => {
     );
 
     expect(described).toMatchObject({ label: "Online", tone: "success" });
-    expect(described.detail).toMatch(/^site\.example last failed .+: Timed out\.$/u);
+    expect(described.detail).toMatch(/site\.example last failed .+: Timed out\.$/u);
     expect(described.help).not.toBeUndefined();
   });
 
@@ -133,7 +133,7 @@ describe("describeRequestsSolver", () => {
           problem: verbatimMessage("Timed out"),
         }),
       ).detail,
-    ).toMatch(/^Last failed .+: Timed out\.$/u);
+    ).toMatch(/Last failed .+: Timed out\.$/u);
   });
 
   it("is online once a site gets through, however long after a failure an older service still holds", () => {

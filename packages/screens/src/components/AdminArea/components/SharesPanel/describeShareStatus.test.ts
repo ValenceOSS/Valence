@@ -14,7 +14,7 @@ describe("describeShareStatus", () => {
   it("says when a link expired", () => {
     expect(
       describeShareStatus(anAdminShare({ expiresAt: "2026-11-01T12:00:00.000Z" }), NOW),
-    ).toMatch(/^Expired /u);
+    ).toMatch(/Expired /u);
   });
 
   it("says a link opened as often as it allows is used up", () => {

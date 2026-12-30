@@ -4,6 +4,12 @@ import type { ESTree } from "@oxlint/plugins";
 const READS_A_NAME =
   /^(?:(?:get|query|find)(?:All)?By(?:Role|Text|LabelText|AltText|Title|PlaceholderText|DisplayValue|HintText|TestId)|toHave(?:TextContent|AccessibleName|AccessibleDescription|AccessibleErrorMessage|DisplayValue))$/u;
 
+const COMPARES_TEXT = /^(?:toMatch|stringMatching)$/u;
+
+const CHARACTER_CLASS = /\[(?:\\.|[^\]\\])*\]/gu;
+
+const READS_AS_WORDS = /^\^\(?[\p{L}\d](?!\S*\\\().*?[\p{L}\d][,.:]? /u;
+
 /**
  * Reads the name a call is made by, whether or not it is called on something.
  *
@@ -19,6 +25,18 @@ const nameOf = (callee: ESTree.Expression | ESTree.Super): string | null => {
     ? callee.property.name
     : null;
 };
+
+/**
+ * Whether a pattern anchored to the start is for words a person reads, rather than an id, an
+ * address or a style: it opens with a letter or digit and has a word followed by a space.
+ *
+ * @param node - The pattern.
+ * @returns Whether it matches a sentence or a label.
+ */
+const isWords = (node: ESTree.Node): boolean =>
+  node.type === "Literal" &&
+  "regex" in node &&
+  READS_AS_WORDS.test(node.regex.pattern.replace(CHARACTER_CLASS, ""));
 
 /**
  * Whether an expression is a pattern that must match from the start: a regex literal, or a `RegExp`
@@ -67,39 +85,67 @@ const noAnchoredNames = defineRule({
   },
   create: (context) => {
     const anchoredConstants = new Set<string>();
+    const anchoredHelpers = new Set<string>();
+    const helpers = new Set<string>();
     const lookedUp: ESTree.Node[] = [];
+    const handedOver: { helper: string; node: ESTree.Node }[] = [];
+
+    const isAnchoredHere = (node: ESTree.Node): boolean =>
+      isAnchored(node) ||
+      (node.type === "Identifier" && anchoredConstants.has(node.name)) ||
+      (node.type === "CallExpression" && anchoredHelpers.has(nameOf(node.callee) ?? ""));
 
     return {
-      VariableDeclarator: (node) => {
-        if (node.id.type === "Identifier" && node.init !== null && isAnchored(node.init)) {
-          anchoredConstants.add(node.id.name);
+      FunctionDeclaration: (node) => {
+        if (node.id !== null) {
+          helpers.add(node.id.name);
         }
       },
-      CallExpression: (node) => {
-        if (!READS_A_NAME.test(nameOf(node.callee) ?? "")) {
+      VariableDeclarator: (node) => {
+        if (node.id.type !== "Identifier" || node.init === null) {
           return;
         }
 
-        for (const argument of node.arguments) {
-          if (argument.type === "ObjectExpression") {
-            lookedUp.push(
-              ...argument.properties.flatMap((property) =>
-                property.type === "Property" ? [property.value] : [],
-              ),
-            );
-          } else {
-            lookedUp.push(argument);
+        if (isAnchored(node.init)) {
+          anchoredConstants.add(node.id.name);
+        }
+
+        if (
+          node.init.type === "ArrowFunctionExpression" ||
+          node.init.type === "FunctionExpression"
+        ) {
+          helpers.add(node.id.name);
+
+          if (node.init.body !== null && isAnchored(node.init.body)) {
+            anchoredHelpers.add(node.id.name);
           }
         }
       },
+      CallExpression: (node) => {
+        const name = nameOf(node.callee) ?? "";
+        const given = node.arguments.flatMap<ESTree.Node>((argument) =>
+          argument.type === "ObjectExpression"
+            ? argument.properties.flatMap((property) =>
+                property.type === "Property" ? [property.value] : [],
+              )
+            : [argument],
+        );
+
+        if (READS_A_NAME.test(name)) {
+          lookedUp.push(...given);
+        } else if (COMPARES_TEXT.test(name)) {
+          lookedUp.push(...given.filter(isWords));
+        } else if (node.callee.type === "Identifier") {
+          handedOver.push(...given.map((one) => ({ helper: name, node: one })));
+        }
+      },
       "Program:exit": () => {
-        for (const node of lookedUp) {
-          if (
-            isAnchored(node) ||
-            (node.type === "Identifier" && anchoredConstants.has(node.name))
-          ) {
-            context.report({ node, messageId: "anchored" });
-          }
+        const passedToAHelper = handedOver.flatMap(({ helper, node }) =>
+          helpers.has(helper) ? [node] : [],
+        );
+
+        for (const node of [...lookedUp, ...passedToAHelper].filter(isAnchoredHere)) {
+          context.report({ node, messageId: "anchored" });
         }
       },
     };

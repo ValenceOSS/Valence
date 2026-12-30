@@ -98,7 +98,7 @@ describe("announceOnTheNetwork", () => {
     expect(heard.published).toHaveLength(1);
     expect(heard.published[0]?.type).toBe("valence");
     expect(heard.published[0]?.port).toBe(8420);
-    expect(heard.published[0]?.name).toMatch(/^Valence on /u);
+    expect(heard.published[0]?.name).toMatch(/Valence on /u);
   });
 
   it("says what went wrong rather than taking the server down when the socket fails", () => {

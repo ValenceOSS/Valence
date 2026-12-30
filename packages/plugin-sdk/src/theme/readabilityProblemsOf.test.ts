@@ -11,8 +11,8 @@ describe("readabilityProblemsOf", () => {
     const problems = readabilityProblemsOf(aTheme({ text: "#1a1a1a" }));
 
     expect(problems).toHaveLength(2);
-    expect(problems[0]).toMatch(/^text on surface is 1\.\d\d:1, and needs at least 4\.5:1$/u);
-    expect(problems[1]).toMatch(/^text on surfaceRaised is 1\.\d\d:1, and needs at least 4\.5:1$/u);
+    expect(problems[0]).toMatch(/text on surface is 1\.\d\d:1, and needs at least 4\.5:1$/u);
+    expect(problems[1]).toMatch(/text on surfaceRaised is 1\.\d\d:1, and needs at least 4\.5:1$/u);
   });
 
   it("checks the accent’s own ink and muted text at their own thresholds", () => {

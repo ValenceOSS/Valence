@@ -38,7 +38,7 @@ describe("chooseADownloadQuality", () => {
 
     await expect(chooseADownloadQuality(OFFER, "Download Arrival")).resolves.toBe("720p");
     expect(asking.mock.calls[0]?.[0].options).toEqual([
-      expect.stringMatching(/^Original · \d/u),
+      expect.stringMatching(/Original · \d/u),
       "720p",
       "Cancel",
     ]);
@@ -77,7 +77,7 @@ describe("chooseADownloadQuality", () => {
     await chooseADownloadQuality(limited, "Download Arrival");
 
     expect(asking.mock.lastCall?.[0].options).toEqual([
-      expect.stringMatching(/^Original · \d.* · Above your limit$/u),
+      expect.stringMatching(/Original · \d.* · Above your limit$/u),
       "720p",
       "Cancel",
     ]);

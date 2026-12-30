@@ -1054,7 +1054,7 @@ describe("createRequestWorker", () => {
       await worker.tick();
 
       expect(printed).toContainEqual(
-        expect.stringMatching(/^Dune: sent Dune\.2021\..* to qBittorrent\.$/),
+        expect.stringMatching(/Dune: sent Dune\.2021\..* to qBittorrent\.$/),
       );
     });
 

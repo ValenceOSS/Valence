@@ -132,7 +132,7 @@ describe("LiveGuide", () => {
     const drawn = await drawGuide();
     const cells = drawn.getAllByRole("button");
 
-    expect(cells[0]?.props.accessibilityLabel).toMatch(/^Film Four, /);
+    expect(cells[0]?.props.accessibilityLabel).toMatch(/Film Four, /);
     expect(drawn.getByText("15")).toBeOnTheScreen();
   });
 
@@ -162,7 +162,7 @@ describe("LiveGuide", () => {
       );
     });
     await waitFor(() => {
-      expect(drawn.getAllByRole("button")[0]?.props.accessibilityLabel).toMatch(/^News 24, /);
+      expect(drawn.getAllByRole("button")[0]?.props.accessibilityLabel).toMatch(/News 24, /);
     });
   });
 

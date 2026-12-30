@@ -4,7 +4,7 @@ import { describeBirthLine } from "./describeBirthLine";
 describe("describeBirthLine", () => {
   it("says when and where somebody was born", () => {
     expect(describeBirthLine({ bornOn: "1974-08-19", bornIn: "Hope, Arkansas" })).toMatch(
-      /^Born .*1974 · Hope, Arkansas$/u,
+      /Born .*1974 · Hope, Arkansas$/u,
     );
   });
 

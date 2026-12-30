@@ -59,7 +59,7 @@ describe("withTheSession", () => {
   it("names the television, so the devices signed in list it by name", () => {
     rememberServerAddress("http://valence.local:3000");
 
-    expect(withTheSession({}).get("user-agent")).toMatch(/^Valence \(.+\)$/u);
+    expect(withTheSession({}).get("user-agent")).toMatch(/Valence \(.+\)$/u);
   });
 
   it("says which television the request comes from", () => {

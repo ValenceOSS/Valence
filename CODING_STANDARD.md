@@ -754,11 +754,11 @@ functions/formatDuration.test.ts
   usually an accessibility defect in the component, not a testing problem.
 - Match a name or text in full, as a string: `getByRole("link", { name: "Get a free key (opens in a new
 tab)" })`. A pattern that starts with `^` checks only how the name begins and hides the rest of what a
-  screen reader says, so oxlint's `valence/no-anchored-names` rejects one in a query, `toHaveTextContent`
-  or `toHaveAccessibleName`. Two cases take a pattern without the `^`: a name that changes from run to
-  run, such as one holding a date or a time, and a check that something is absent, where a pattern
-  still fails if the name's other words change. A pattern for a value nobody reads, such as an id or a
-  URL, may start with `^`.
+  screen reader says, so oxlint's `valence/no-anchored-names` rejects one in a query, in an assertion on
+  a name, text or sentence, and when it is handed to a helper in the same file. Two cases take a pattern
+  without the `^`: words that change from run to run, such as a date or a time, and a check that
+  something is absent, where a pattern still fails if the name's other words change. A pattern for a
+  value nobody reads, such as an id or a URL, may start with `^`.
 - Coverage thresholds are enforced in CI and are not lowered to make a build
   pass. Raising them is a PR of its own.
 - `apps/mobile`, `apps/tv` and `packages/native` are tested with `jest-expo` rather than Vitest,

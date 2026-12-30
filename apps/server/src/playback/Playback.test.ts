@@ -458,7 +458,7 @@ describe("noting what a player put right by itself", () => {
     expect(response.status).toBe(204);
     expect(infos).toHaveLength(1);
     expect(infos[0]?.source).toBe("playback");
-    expect(infos[0]?.message).toMatch(/^Playback recovered by itself at 27:49 for /u);
+    expect(infos[0]?.message).toMatch(/Playback recovered by itself at 27:49 for /u);
     expect(infos[0]?.aside).toStrictEqual({
       context: { mediaId: MEDIA_ID, sessionId: "session-1" },
     });
@@ -480,7 +480,7 @@ describe("noting what a player put right by itself", () => {
 
     expect(infos).toHaveLength(1);
     expect(infos[0]?.message).toMatch(
-      /^Watch party p-1 moved .+ from 0:00 to 23:44, after drifting$/u,
+      /Watch party p-1 moved .+ from 0:00 to 23:44, after drifting$/u,
     );
   });
 
@@ -635,7 +635,7 @@ describe("playback sessions", () => {
     expect(infos).toHaveLength(1);
     expect(infos[0]?.source).toBe("playback");
     expect(infos[0]?.message).toMatch(
-      /^Playback started at 27:49 \(Transcode\) for .+: recovering from a failure$/u,
+      /Playback started at 27:49 \(Transcode\) for .+: recovering from a failure$/u,
     );
     expect(infos[0]?.aside).toStrictEqual({
       context: { mediaId: MEDIA_ID, sessionId: body.sessionId },

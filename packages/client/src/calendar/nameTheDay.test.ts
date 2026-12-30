@@ -9,6 +9,6 @@ describe("nameTheDay", () => {
 
   it("names any other day by its weekday and date, with the year only where it is not this one", () => {
     expect(nameTheDay("2026-10-08", "2026-10-02", "en-GB")).toBe("Thursday 8 October");
-    expect(nameTheDay("2027-01-05", "2026-10-02", "en-GB")).toMatch(/^Tuesday.*5 January 2027$/);
+    expect(nameTheDay("2027-01-05", "2026-10-02", "en-GB")).toMatch(/Tuesday.*5 January 2027$/);
   });
 });

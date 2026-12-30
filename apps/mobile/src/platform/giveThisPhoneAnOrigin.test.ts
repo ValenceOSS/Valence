@@ -58,7 +58,7 @@ describe("giveThisPhoneAnOrigin", () => {
 
     await globalThis.fetch("/api/profiles");
 
-    expect(new Headers(asked[0]?.init?.headers).get("user-agent")).toMatch(/^Valence \(.+\)$/u);
+    expect(new Headers(asked[0]?.init?.headers).get("user-agent")).toMatch(/Valence \(.+\)$/u);
   });
 
   it("says which device the request comes from", async () => {

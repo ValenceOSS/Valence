@@ -22,7 +22,7 @@ const share = (overrides: Partial<Share> = {}): Share => ({
 
 describe("untilWhen", () => {
   it("says when a link with an end date runs out", () => {
-    expect(untilWhen(share({ expiresAt: "2099-03-04T15:30:00.000Z" }))).toMatch(/^Expires .*2099/);
+    expect(untilWhen(share({ expiresAt: "2099-03-04T15:30:00.000Z" }))).toMatch(/Expires .*2099/);
   });
 
   it("says a link with nothing to end it lasts until it is withdrawn", () => {
@@ -41,6 +41,6 @@ describe("untilWhen", () => {
       untilWhen(
         share({ viewCap: 1, views: 1, isSpent: true, expiresAt: "2099-03-04T15:30:00.000Z" }),
       ),
-    ).toMatch(/^Anyone who opened it can still watch until .*2099/);
+    ).toMatch(/Anyone who opened it can still watch until .*2099/);
   });
 });

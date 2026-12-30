@@ -11,7 +11,9 @@ describe("describeHiding", () => {
   it("says a programme goes whole", () => {
     expect(
       describeHiding({ kind: "series", subjectId: "s-1", title: "Severance" }, false).detail,
-    ).toMatch(/^Every episode is hidden/u);
+    ).toBe(
+      "Every episode is hidden from your rows, search results and the randomiser. You can unhide it from Hidden on your profile at any time.",
+    );
   });
 
   it("says only you lose it, where the account is shared", () => {

@@ -900,7 +900,7 @@ describe("ShowDialog", () => {
 
     await user.click(await screen.findByRole("button", { name: "Shuffle episodes" }));
 
-    expect(onShuffle.mock.calls[0]?.[0].title).toMatch(/^Episode [123]$/u);
+    expect(onShuffle.mock.calls[0]?.[0].title).toMatch(/Episode [123]$/u);
   });
 
   it("offers no shuffle for a programme of specials alone, since a shuffle skips them", async () => {
@@ -935,7 +935,7 @@ describe("ShowDialog", () => {
     await user.click(await screen.findByRole("button", { name: "Play from" }));
     await user.click(await screen.findByRole("menuitem", { name: /Shuffle episodes/ }));
 
-    expect(onShuffle.mock.calls[0]?.[0].title).toMatch(/^Episode [123]$/u);
+    expect(onShuffle.mock.calls[0]?.[0].title).toMatch(/Episode [123]$/u);
   });
 
   it("closes when asked", async () => {

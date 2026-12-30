@@ -702,7 +702,9 @@ describe("collectConcerns", () => {
         detail: "Music is looked up on musicbrainz.org, at its usual pace, until it answers again.",
         panel: "settings",
       });
-      expect(concernFor(false, false)?.detail).toMatch(/^Music pages can't look anything up/u);
+      expect(concernFor(false, false)?.detail).toBe(
+        "Music pages can't look anything up until it answers again, because musicbrainz.org may not be asked instead.",
+      );
       expect(concernFor(true, true)).toBeUndefined();
       expect(concernFor(true, null)).toBeUndefined();
     });

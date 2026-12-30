@@ -29,7 +29,7 @@ describe("describeDownloadLine", () => {
 
   it("says first that a download has stalled", () => {
     expect(describeDownloadLine(aProgress({ state: "stalled", sizeBytes: 120_000_000 }))).toMatch(
-      /^Stalled · \S+ \S+$/,
+      /Stalled · \S+ \S+$/,
     );
   });
 
