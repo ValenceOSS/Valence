@@ -43,6 +43,9 @@ const unrefTimer: Timer = (run, ms) => {
  * and nothing is working, everything closes and it is retired too, so that a slow leak in it never
  * becomes a crash.
  *
+ * A site whose request failed is not kept, so a browser left with no site at all is retired after the
+ * same wait as a site left alone.
+ *
  * @param open - Opens a new agent.
  * @param most - How many agents may be kept.
  * @param idleMs - How long an agent may sit unused.
@@ -65,6 +68,7 @@ const createSitePool = <A extends Agent>({
   const doomed = new Set<A>();
   let working = 0;
   let clock = 0;
+  let stopWaiting = (): void => {};
 
   const drop = async (key: string): Promise<void> => {
     const entry = entries.get(key);
@@ -152,6 +156,20 @@ const createSitePool = <A extends Agent>({
     }, idleMs);
   };
 
+  const retireIfLeftEmpty = (): void => {
+    stopWaiting();
+
+    if (working > 0 || entries.size > 0) {
+      return;
+    }
+
+    stopWaiting = timer(() => {
+      if (working === 0 && entries.size === 0) {
+        void retire();
+      }
+    }, idleMs);
+  };
+
   const retireIfDue = async (): Promise<void> => {
     if (working > 0 || upFor() < restartMs) {
       return;
@@ -162,6 +180,7 @@ const createSitePool = <A extends Agent>({
   };
 
   const use = async <T>(key: string, task: (agent: A) => Promise<T>): Promise<T> => {
+    stopWaiting();
     await retireIfDue();
     working += 1;
 
@@ -189,6 +208,7 @@ const createSitePool = <A extends Agent>({
       }
 
       idleAfter(key);
+      retireIfLeftEmpty();
     }
   };
 
@@ -223,6 +243,7 @@ const createSitePool = <A extends Agent>({
   const size = (): number => entries.size;
 
   const closeAll = async (): Promise<void> => {
+    stopWaiting();
     await Promise.all([...entries.keys()].map(drop));
     await retire();
   };
