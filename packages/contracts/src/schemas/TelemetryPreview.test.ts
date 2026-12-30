@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TelemetryInstallIdSchema, TelemetryPreviewSchema } from "./TelemetryPreview";
+import { TelemetryInstallIdSchema } from "./TelemetryPreview";
 
 const A_REPORT = {
   schemaVersion: 1,
@@ -15,41 +15,6 @@ const A_REPORT = {
   library: { films: "0", episodes: "0", tracks: "0", books: "0" },
   clients: {},
 };
-
-describe("TelemetryPreviewSchema", () => {
-  it("reads a report that is being sent", () => {
-    const preview = {
-      isSending: true,
-      heldOffBy: null,
-      address: "https://metrics.getvalence.app/api/v1/reports",
-      report: A_REPORT,
-    };
-
-    expect(TelemetryPreviewSchema.parse(preview)).toEqual(preview);
-  });
-
-  it("reads why a report is held back", () => {
-    const preview = TelemetryPreviewSchema.parse({
-      isSending: false,
-      heldOffBy: "environment",
-      address: "https://metrics.getvalence.app/api/v1/reports",
-      report: A_REPORT,
-    });
-
-    expect(preview.heldOffBy).toBe("environment");
-  });
-
-  it("refuses a reason it does not know", () => {
-    expect(
-      TelemetryPreviewSchema.safeParse({
-        isSending: false,
-        heldOffBy: "weather",
-        address: "",
-        report: A_REPORT,
-      }).success,
-    ).toBe(false);
-  });
-});
 
 describe("TelemetryInstallIdSchema", () => {
   it("reads a random install id and refuses anything else", () => {

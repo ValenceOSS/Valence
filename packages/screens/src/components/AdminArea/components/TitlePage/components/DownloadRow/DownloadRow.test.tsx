@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
 import { DownloadRow } from "./DownloadRow";
@@ -38,34 +37,5 @@ describe("DownloadRow", () => {
     expect(screen.getByText("↓ 3.0 MB/s")).toBeInTheDocument();
     expect(screen.getByText("↑ 1.0 KB/s")).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: /Show.S04/ })).toBeInTheDocument();
-  });
-
-  it("is stopped from its cross", async () => {
-    const onStop = vi.fn();
-
-    render(
-      <ul>
-        <DownloadRow download={{ ...DOWNLOAD, queued: null }} onStop={onStop} />
-      </ul>,
-    );
-    await userEvent.setup().click(screen.getByRole("button", { name: "Stop download…" }));
-
-    expect(onStop).toHaveBeenCalledWith(expect.objectContaining({ downloadId: "d1" }));
-    expect(screen.getByText("0%")).toBeInTheDocument();
-  });
-
-  it("says a release was picked by hand", () => {
-    render(
-      <DownloadRow
-        download={{ ...DOWNLOAD, items: [aRequestItem({ id: "a", isPickedByHand: true })] }}
-        onStop={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByText("Picked by hand")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DownloadRow.displayName).toBe("DownloadRow");
   });
 });

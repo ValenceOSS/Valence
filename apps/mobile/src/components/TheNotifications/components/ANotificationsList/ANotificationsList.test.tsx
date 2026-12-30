@@ -106,8 +106,4 @@ describe("ANotificationsList", () => {
 
     expect(await drawn.findByText("No new notifications")).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ANotificationsList.displayName).toBe("ANotificationsList");
-  });
 });

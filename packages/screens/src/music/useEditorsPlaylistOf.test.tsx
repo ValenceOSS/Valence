@@ -35,10 +35,4 @@ describe("useEditorsPlaylistOf", () => {
       expect(result.current?.id).toBe("apple:pl.1");
     });
   });
-
-  it("finds nothing for a playlist a profile made", () => {
-    const { result } = renderHook(() => useEditorsPlaylistOf(null), { wrapper });
-
-    expect(result.current).toBeNull();
-  });
 });

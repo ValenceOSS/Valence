@@ -227,8 +227,4 @@ describe("TheAudioHome", () => {
 
     expect(await drawn.findByText("No music yet")).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheAudioHome.displayName).toBe("TheAudioHome");
-  });
 });

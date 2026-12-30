@@ -76,8 +76,4 @@ describe("DevicesPanel", () => {
     expect(iconFor("Living room TV")).toBe(TvIcon);
     expect(iconFor("MacBook Pro")).toBe(LaptopIcon);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DevicesPanel.displayName).toBe("DevicesPanel");
-  });
 });

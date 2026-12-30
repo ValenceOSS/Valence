@@ -58,13 +58,6 @@ describe("BackgroundJobs", () => {
     expect(screen.queryByText("fingerprint")).not.toBeInTheDocument();
   });
 
-  it("calls the seek-bar strip scrub previews", () => {
-    render(<BackgroundJobs monitor={monitor([job({ kind: "thumbnails" })])} />);
-
-    expect(screen.getByText("Generating scrub previews")).toBeInTheDocument();
-    expect(screen.queryByText("thumbnails")).not.toBeInTheDocument();
-  });
-
   it("says why a stopped task stopped, without painting it as a failure", () => {
     render(
       <BackgroundJobs
@@ -83,12 +76,6 @@ describe("BackgroundJobs", () => {
     expect(reason).toHaveClass("text-text-muted");
     expect(reason).not.toHaveClass("text-danger");
     expect(screen.getByText("Stopped")).toBeInTheDocument();
-  });
-
-  it("names the file being worked on, which is how somebody finds it", () => {
-    render(<BackgroundJobs monitor={monitor([job()])} />);
-
-    expect(screen.getByText("Ted S01E01.mkv")).toBeInTheDocument();
   });
 
   it("shows an unfamiliar kind rather than an empty cell", () => {
@@ -117,23 +104,5 @@ describe("BackgroundJobs", () => {
     expect(screen.queryByText("Comparing episode audio")).not.toBeInTheDocument();
     expect(screen.getByText("Couldn’t load the queue from the server.")).toBeInTheDocument();
     expect(screen.queryByText("Loading the queue…")).not.toBeInTheDocument();
-  });
-
-  it("paints each state in the colour that state means, not one borrowed from another", () => {
-    render(
-      <BackgroundJobs
-        monitor={monitor([
-          job({ id: 1, state: "queued", startedAtMs: null, finishedAtMs: null }),
-          job({ id: 2, state: "running", startedAtMs: 0, finishedAtMs: null }),
-          job({ id: 3, state: "finished", startedAtMs: 0, finishedAtMs: 1_000 }),
-          job({ id: 4, state: "failed", startedAtMs: 0, finishedAtMs: 2_000 }),
-        ])}
-      />,
-    );
-
-    expect(screen.getByText("Queued")).toHaveClass("bg-busy/15");
-    expect(screen.getAllByText("Running")[0]?.parentElement).toHaveClass("bg-busy/15");
-    expect(screen.getByText("Done")).toHaveClass("bg-success/15");
-    expect(screen.getByText("Failed")).toHaveClass("bg-danger/15");
   });
 });

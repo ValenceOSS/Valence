@@ -1,4 +1,4 @@
-import { render, userEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
 import { AnEpisode } from "./AnEpisode";
 import type { AnEpisodeProps } from "./AnEpisode.types";
@@ -43,15 +43,6 @@ describe("AnEpisode", () => {
     expect(drawn.getByText("44:00 · Aired 11 Jan 2024")).toBeTruthy();
   });
 
-  it("plays it in one press, since they have already chosen", async () => {
-    const onWatch = jest.fn();
-    const drawn = await anEpisode({ onWatch });
-
-    await userEvent.press(drawn.getByLabelText("Play Pilot"));
-
-    expect(onWatch).toHaveBeenCalled();
-  });
-
   it("says how far in somebody is, and offers to carry on from there", async () => {
     const drawn = await anEpisode({ watched: 0.25, resumeSeconds: 660 });
 
@@ -65,15 +56,6 @@ describe("AnEpisode", () => {
 
     expect(drawn.getByLabelText("Watched")).toBeTruthy();
     expect(drawn.queryByRole("progressbar")).toBeNull();
-  });
-
-  it("opens its own page from the button beside it", async () => {
-    const onLookAt = jest.fn();
-    const drawn = await anEpisode({ onLookAt });
-
-    await userEvent.press(drawn.getByLabelText("About Pilot"));
-
-    expect(onLookAt).toHaveBeenCalled();
   });
 
   it("manages an episode nobody numbered", async () => {

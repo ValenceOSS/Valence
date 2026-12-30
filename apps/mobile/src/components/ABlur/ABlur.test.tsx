@@ -7,10 +7,4 @@ describe("ABlur", () => {
 
     expect(drawn.toJSON()).toMatchObject({ props: { pointerEvents: "none", isOn: true } });
   });
-
-  it("is on unless it is told otherwise, and can be light or dark", async () => {
-    const drawn = await render(<ABlur isDark={false} />);
-
-    expect(drawn.toJSON()).toMatchObject({ props: { isOn: true, isDark: false } });
-  });
 });

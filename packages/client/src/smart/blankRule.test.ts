@@ -28,8 +28,4 @@ describe("blankRule", () => {
     expect(titleRuleOf(blankRule("released", "k"))).toBeNull();
     expect(titleRuleOf(blankRule("library", "k"))).toBeNull();
   });
-
-  it("keeps the key it was given", () => {
-    expect(blankRule("liked", "mine").key).toBe("mine");
-  });
 });

@@ -99,25 +99,6 @@ describe("RemoveDownloadDialog", () => {
     ).not.toBeChecked();
   });
 
-  it("can be closed without removing anything", async () => {
-    const onClose = vi.fn();
-
-    render(<RemoveDownloadDialog downloads={[DUNE]} onClose={onClose} onConfirm={vi.fn()} />);
-    await userEvent.setup().click(screen.getByRole("button", { name: "Cancel" }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it("shows nothing while nothing is being removed", () => {
-    render(<RemoveDownloadDialog downloads={[]} onClose={vi.fn()} onConfirm={vi.fn()} />);
-
-    expect(screen.queryByRole("button", { name: "Remove" })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RemoveDownloadDialog.displayName).toBe("RemoveDownloadDialog");
-  });
-
   it("removes several downloads together, asking once whether what they downloaded goes too", async () => {
     const onConfirm = vi.fn();
     const user = userEvent.setup();

@@ -12,10 +12,6 @@ describe("keyFor", () => {
     expect(keyFor({ seriesId: AN_ID })).toBe(`series:${AN_ID}`);
   });
 
-  it("keeps an item and a programme apart where they share an identifier", () => {
-    expect(keyFor({ mediaId: AN_ID })).not.toBe(keyFor({ seriesId: AN_ID }));
-  });
-
   it("keeps a book apart from both", () => {
     expect(keyFor({ bookId: AN_ID })).not.toBe(keyFor({ mediaId: AN_ID }));
     expect(keyFor({ bookId: AN_ID })).not.toBe(keyFor({ seriesId: AN_ID }));

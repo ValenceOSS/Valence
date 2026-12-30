@@ -63,12 +63,6 @@ beforeEach(() => {
 });
 
 describe("PlaylistShelf", () => {
-  it("draws nothing where there are no playlists", () => {
-    const { container } = renderInAnAddress(<PlaylistShelf heading="Playlists" playlists={[]} />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
   it("says whose somebody else’s playlist is", () => {
     expect(describePlaylist(PLAYLIST)).toBe("By Sam · 1 item");
     expect(describePlaylist({ ...PLAYLIST, isMine: true, entryCount: 4 })).toBe("4 items");
@@ -121,9 +115,5 @@ describe("PlaylistShelf", () => {
     await userEvent.click(screen.getByRole("button", { name: "MovingMoving2 playlists" }));
 
     expect(window.location.search).toContain("folder");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PlaylistShelf.displayName).toBe("PlaylistShelf");
   });
 });

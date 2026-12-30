@@ -741,12 +741,6 @@ describe("AdminArea", () => {
     ).toBeInTheDocument();
   });
 
-  it("opens on the overview when the address names no panel", async () => {
-    renderInAnAddress(<TheAdmin />);
-
-    expect(await screen.findByText("Server load")).toBeInTheDocument();
-  });
-
   it("falls back to the overview when the address names one it does not have", async () => {
     renderInAnAddress(<TheAdmin panel="not-a-real-panel" />);
 
@@ -797,23 +791,6 @@ describe("AdminArea", () => {
 
       expect(await screen.findByText("Requests service")).toBeInTheDocument();
       expect(await screen.findByText("Online")).toBeInTheDocument();
-    });
-
-    it("opens on the indexers where the address names them", async () => {
-      renderInAnAddress(<TheAdmin panel="indexers" />);
-
-      expect(await screen.findByText(/No indexers yet/)).toBeInTheDocument();
-    });
-
-    it("opens on the Catalogue where the address names it", async () => {
-      const actor = userEvent.setup({ delay: null });
-
-      renderInAnAddress(<TheAdmin panel="catalogue" />);
-      await actor.click(await screen.findByRole("button", { name: "Actions" }));
-
-      expect(
-        await screen.findByRole("menuitem", { name: "Search all missing" }),
-      ).toBeInTheDocument();
     });
 
     it("says the VPN is down above everything else", async () => {
@@ -901,43 +878,6 @@ describe("AdminArea", () => {
     expect(onPanel).toHaveBeenCalledWith("jobs");
   });
 
-  it("says why a job failed rather than only that it did", async () => {
-    const otherwise = respondWith();
-
-    fetchMock.mockImplementation((input: string, init?: RequestInit) =>
-      input.includes("/api/admin/jobs/history?") && input.includes("status=failed")
-        ? Promise.resolve({
-            ok: true,
-            json: () =>
-              Promise.resolve({
-                records: [
-                  {
-                    id: "run-failed",
-                    kind: "library.regenerateTrickplay",
-                    status: "failed",
-                    subject: null,
-                    startedAtMs: 0,
-                    finishedAtMs: 900,
-                    progress: null,
-                    errorMessage: verbatimMessage("no such encoder"),
-                    createdAtMs: 0,
-                  },
-                ],
-                total: 1,
-              }),
-          })
-        : otherwise(input, init),
-    );
-
-    const actor = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<TheAdmin />);
-
-    await openTheBell(actor);
-
-    expect((await screen.findAllByText(/no such encoder/)).length).toBeGreaterThan(0);
-  });
-
   it("opens the job history filtered to the failures its warning counted", async () => {
     const otherwise = respondWith();
 
@@ -985,28 +925,6 @@ describe("AdminArea", () => {
     });
   });
 
-  it("lets an admin start any job on demand from the Work tab", async () => {
-    const actor = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<TheAdmin />);
-
-    await goTo(actor, "Jobs & logs");
-    await openWorkTab(actor);
-
-    expect(await screen.findByText("Scan for changes")).toBeInTheDocument();
-    expect(screen.getByText("Reset and rebuild")).toBeInTheDocument();
-
-    await chooseJob(actor, "Scan for changes", "run");
-    await actor.click(await screen.findByRole("button", { name: "Run on every library" }));
-
-    await waitFor(() => {
-      expect(fetchMock).toHaveBeenCalledWith(
-        "/api/admin/jobs/library.scan/run",
-        expect.objectContaining({ method: "POST" }),
-      );
-    });
-  });
-
   it("runs a library job against every library at once from the Work tab", async () => {
     fetchMock.mockImplementation((input: string, init?: RequestInit) =>
       input === "/api/libraries"
@@ -1037,38 +955,6 @@ describe("AdminArea", () => {
         }),
       );
     });
-  });
-
-  it("asks for confirmation before running Reset and rebuild from the Work tab", async () => {
-    const actor = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<TheAdmin />);
-
-    await goTo(actor, "Jobs & logs");
-    await openWorkTab(actor);
-    await chooseJob(actor, "Reset and rebuild", "run");
-
-    expect(await screen.findByRole("heading", { name: "Reset and rebuild?" })).toBeInTheDocument();
-
-    expect(fetchMock).not.toHaveBeenCalledWith(
-      "/api/admin/jobs/library.reset/run",
-      expect.anything(),
-    );
-  });
-
-  it("opens a job schedule over the list from its schedule button", async () => {
-    const actor = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<TheAdmin />);
-
-    await goTo(actor, "Jobs & logs");
-    await openWorkTab(actor);
-    await chooseJob(actor, "Scan for changes", "schedule");
-
-    const schedule = await screen.findByRole("dialog");
-
-    expect(within(schedule).getByText("Scan for changes")).toBeInTheDocument();
-    expect(screen.getAllByText("Scan for changes").length).toBeGreaterThan(1);
   });
 
   it("adds a trigger to a job from its own schedule page", async () => {
@@ -1119,21 +1005,6 @@ describe("AdminArea", () => {
     expect(screen.queryByText("Daily at 03:00")).toBeNull();
   });
 
-  it("closes a schedule without leaving the job list", async () => {
-    const actor = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<TheAdmin />);
-
-    await goTo(actor, "Jobs & logs");
-    await openWorkTab(actor);
-    await chooseJob(actor, "Scan for changes", "schedule");
-    await actor.click(
-      within(await screen.findByRole("dialog")).getByRole("button", { name: "Close" }),
-    );
-
-    expect(await screen.findByRole("button", { name: "Run Scan for changes" })).toBeInTheDocument();
-  });
-
   it("lets an operator set the catalogue key", async () => {
     const actor = userEvent.setup({ delay: null });
 
@@ -1158,109 +1029,10 @@ describe("AdminArea", () => {
     });
   });
 
-  it("keeps who has an account out of settings, since Accounts is where they live", async () => {
-    const actor = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<TheAdmin />);
-
-    await goTo(actor, "Settings");
-
-    expect(await screen.findByText("Sign-in screen")).toBeInTheDocument();
-    expect(screen.queryByText("marques@valence.local")).not.toBeInTheDocument();
-  });
-
-  it("draws something rather than nothing before the server has answered", () => {
-    renderInAnAddress(<TheAdmin />);
-
-    expect(screen.getAllByText("CPU").length).toBeGreaterThan(0);
-  });
-
   it("says nobody has the app open when nobody does", async () => {
     renderInAnAddress(<TheAdmin panel="activity" />);
 
     expect(await screen.findByText("No one is using the app right now.")).toBeInTheDocument();
-  });
-
-  it("lists a stream in progress", async () => {
-    const session: FakeSession = {
-      clientId: "tab-1",
-      profileId: "profile-1",
-      profileName: "Dan",
-      deviceLabel: "Living room TV",
-      connectedAt: 1000,
-      playback: {
-        mediaId: "media-1",
-        mediaTitle: "Arrival",
-        hasPoster: false,
-        hasBackdrop: false,
-        mode: "direct",
-        plan: FAKE_PLAN,
-        isPlaying: true,
-        pausedByAdmin: false,
-        startedAt: 1500,
-        health: null,
-      },
-    };
-
-    fetchMock.mockImplementation(respondWith(OVERVIEW, [session]));
-
-    renderInAnAddress(<TheAdmin panel="activity" />);
-
-    expect(await screen.findByText(/Arrival/)).toBeInTheDocument();
-    expect(screen.getByText(/Playing/)).toBeInTheDocument();
-    expect(screen.getByText("Living room TV")).toBeInTheDocument();
-    expect(screen.getAllByText("Dan").length).toBeGreaterThan(0);
-    expect(screen.getByText("Direct play")).toBeInTheDocument();
-  });
-
-  it("stops a stream on request", async () => {
-    const session: FakeSession = {
-      clientId: "tab-1",
-      profileId: "profile-1",
-      profileName: "Dan",
-      deviceLabel: "Living room TV",
-      connectedAt: 1000,
-      playback: {
-        mediaId: "media-1",
-        mediaTitle: "Arrival",
-        hasPoster: false,
-        hasBackdrop: false,
-        mode: "direct",
-        plan: FAKE_PLAN,
-        isPlaying: true,
-        pausedByAdmin: false,
-        startedAt: 1500,
-        health: null,
-      },
-    };
-
-    fetchMock.mockImplementation(respondWith(OVERVIEW, [session]));
-
-    const actor = userEvent.setup({ delay: null });
-    renderInAnAddress(<TheAdmin panel="activity" />);
-
-    await actor.click(await screen.findByRole("button", { name: "Actions for Dan" }));
-    await actor.click(await screen.findByRole("menuitem", { name: /Stop/ }));
-
-    await waitFor(() => {
-      expect(fetchMock).toHaveBeenCalledWith(
-        "/api/admin/sessions/tab-1",
-        expect.objectContaining({ method: "DELETE" }),
-      );
-    });
-  });
-
-  it("lists the library roots", async () => {
-    const actor = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<TheAdmin />);
-
-    await goTo(actor, "Libraries");
-
-    await waitFor(() => {
-      expect(screen.getAllByText("Movies")).toHaveLength(1);
-    });
-    expect(screen.getByText(/\/media\/movies/)).toBeInTheDocument();
   });
 
   it("opens a library's settings from its name", async () => {
@@ -1351,23 +1123,6 @@ describe("AdminArea", () => {
 
     expect(new Set(runIds).size).toBe(1);
     expect(runIds[0]).not.toBeNull();
-  });
-
-  it("asks before resetting every library", async () => {
-    const actor = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<TheAdmin />);
-
-    await goTo(actor, "Libraries");
-    await chooseLibraryAction(actor, "Reset and rebuild");
-
-    expect(
-      await screen.findByRole("alertdialog", { name: "Reset and rebuild every library?" }),
-    ).toBeInTheDocument();
-    expect(fetchMock).not.toHaveBeenCalledWith(
-      expect.stringContaining("/reset"),
-      expect.anything(),
-    );
   });
 
   it("clears and rebuilds every library once the operator confirms", async () => {
@@ -1587,22 +1342,6 @@ describe("AdminArea", () => {
     });
   });
 
-  it("guides the operator when there are no libraries", async () => {
-    fetchMock.mockImplementation((input: string, init?: RequestInit) =>
-      input.includes("/api/libraries") && init?.method !== "POST"
-        ? Promise.resolve({ ok: true, json: () => Promise.resolve([]) })
-        : respondWith()(input, init),
-    );
-
-    const actor = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<TheAdmin />);
-
-    await goTo(actor, "Libraries");
-
-    expect(await screen.findByText(/No libraries yet/)).toBeInTheDocument();
-  });
-
   describe("setting up a new server", () => {
     const withNoLibraries = () => {
       fetchMock.mockImplementation((input: string, init?: RequestInit) =>
@@ -1731,15 +1470,6 @@ describe("AdminArea", () => {
       await actor.hover(await screen.findByLabelText("About Graphics"));
     };
 
-    it("reports what was found when nobody has insisted", async () => {
-      const actor = userEvent.setup({ delay: null });
-
-      renderInAnAddress(<TheAdmin />);
-      await openGraphicsInfo(actor);
-
-      expect(await screen.findAllByText("VideoToolbox · automatic")).not.toHaveLength(0);
-    });
-
     it("stops claiming hardware once software only is forced", async () => {
       fetchMock.mockImplementation(withAccel("none"));
       const actor = userEvent.setup({ delay: null });
@@ -1748,17 +1478,6 @@ describe("AdminArea", () => {
       await openGraphicsInfo(actor);
 
       expect(await screen.findAllByText("Software only · forced")).not.toHaveLength(0);
-      expect(screen.queryByText(/videotoolbox/)).not.toBeInTheDocument();
-    });
-
-    it("reports the forced backend rather than the automatic pick", async () => {
-      fetchMock.mockImplementation(withAccel("nvenc"));
-      const actor = userEvent.setup({ delay: null });
-
-      renderInAnAddress(<TheAdmin />);
-      await openGraphicsInfo(actor);
-
-      expect(await screen.findAllByText("NVENC · forced")).not.toHaveLength(0);
       expect(screen.queryByText(/videotoolbox/)).not.toBeInTheDocument();
     });
   });

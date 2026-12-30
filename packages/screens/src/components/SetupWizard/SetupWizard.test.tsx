@@ -224,16 +224,6 @@ beforeEach(() => {
 });
 
 describe("SetupWizard", () => {
-  it("starts on the welcome, with every step listed beside it", () => {
-    renderWizard();
-
-    expect(screen.getByRole("heading", { name: "Set up Valence" })).toBeInTheDocument();
-    expect(currentStep()).toHaveTextContent("Welcome");
-    expect(screen.getByRole("navigation", { name: "Set up Valence" })).toHaveTextContent(
-      "Import from another server",
-    );
-  });
-
   it("walks from the welcome to the account and back again", async () => {
     renderWizard();
 

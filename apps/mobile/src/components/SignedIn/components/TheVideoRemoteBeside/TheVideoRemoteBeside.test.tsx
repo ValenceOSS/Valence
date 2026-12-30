@@ -20,12 +20,6 @@ afterEach(() => {
 });
 
 describe("TheVideoRemoteBeside", () => {
-  it("sits across the tabs from the player, as wide as it is", async () => {
-    await render(<TheVideoRemoteBeside beside={BESIDE} onOpen={jest.fn()} />);
-
-    expect(theDrawnRoot()).toHaveStyle({ left: 1194 - 40 - 320, width: 320 });
-  });
-
   it("sits level with the tabs once it knows how tall it is", async () => {
     await render(<TheVideoRemoteBeside beside={BESIDE} onOpen={jest.fn()} />);
 
@@ -36,13 +30,5 @@ describe("TheVideoRemoteBeside", () => {
     });
 
     expect(theDrawnRoot()).toHaveStyle({ bottom: 20 });
-  });
-
-  it("draws the whole remote bar, beside the tabs, opening the remote", async () => {
-    const onOpen = jest.fn();
-
-    await render(<TheVideoRemoteBeside beside={BESIDE} onOpen={onOpen} />);
-
-    expect(jest.mocked(AVideoRemoteBar).mock.lastCall?.[0]).toEqual({ onOpen, isBeside: true });
   });
 });

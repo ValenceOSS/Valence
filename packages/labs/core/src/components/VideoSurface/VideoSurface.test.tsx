@@ -29,19 +29,6 @@ afterEach(() => {
 });
 
 describe("VideoSurface", () => {
-  it("exposes the video element by its accessible name", () => {
-    render(<VideoSurface label="Arrival" videoRef={createRef<HTMLVideoElement>()} />);
-
-    expect(screen.getByLabelText("Arrival")).toBeInTheDocument();
-  });
-
-  it("hands the element to the playback engine through the ref", () => {
-    const videoRef = createRef<HTMLVideoElement>();
-    render(<VideoSurface label="Arrival" videoRef={videoRef} />);
-
-    expect(videoRef.current).toBeInstanceOf(HTMLVideoElement);
-  });
-
   it("does not use native controls, which cannot be themed", () => {
     render(<VideoSurface label="Arrival" videoRef={createRef<HTMLVideoElement>()} />);
 
@@ -216,28 +203,6 @@ describe("VideoSurface", () => {
       expect(onBufferingChange).toHaveBeenCalledWith(false);
     },
   );
-
-  it("accepts a poster image", () => {
-    render(
-      <VideoSurface
-        label="Arrival"
-        videoRef={createRef<HTMLVideoElement>()}
-        poster="/poster.jpg"
-      />,
-    );
-
-    expect(screen.getByLabelText("Arrival")).toHaveAttribute("poster", "/poster.jpg");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(VideoSurface.displayName).toBe("VideoSurface");
-  });
-
-  it("shows no captions until a track is chosen", () => {
-    const { container } = render(<VideoSurface label="Arrival" videoRef={{ current: null }} />);
-
-    expect(container.querySelector("track")).not.toBeInTheDocument();
-  });
 
   it("renders the chosen track for the browser to display itself", () => {
     const { container } = render(

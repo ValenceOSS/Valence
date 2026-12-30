@@ -16,15 +16,6 @@ const renderIt = (drawing: ReactElement) =>
   });
 
 describe("ARequest", () => {
-  it("names what was asked for, and when it is from", async () => {
-    const drawn = await renderIt(
-      <ARequest request={aMediaRequest()} progress={[]} me={null} faces={[]} onAsk={jest.fn()} />,
-    );
-
-    expect(drawn.getByText("Dune")).toBeTruthy();
-    expect(drawn.getByText("2021")).toBeTruthy();
-  });
-
   it("says who asked, and says so plainly where it was you", async () => {
     const drawn = await renderIt(
       <ARequest

@@ -54,23 +54,6 @@ const openMenu = async () => {
 };
 
 describe("LogLine", () => {
-  it("says when, how serious, where from, what and how often, in one line", () => {
-    draw();
-
-    expect(screen.getByText("Error")).toBeInTheDocument();
-    expect(screen.getByText("scanner")).toBeInTheDocument();
-    expect(screen.getByText("Could not read /films/a.mkv")).toBeInTheDocument();
-    expect(screen.getByText("×40")).toBeInTheDocument();
-    expect(document.querySelector("time")).toHaveTextContent(/\d\d:03:09/);
-  });
-
-  it("leaves out the time where it was turned off, and the count of a line seen once", () => {
-    draw({ hasTime: false, record: { ...RECORD, count: 1 } });
-
-    expect(document.querySelector("time")).toBeNull();
-    expect(screen.queryByText(/×/)).not.toBeInTheDocument();
-  });
-
   it("opens and closes when pressed, saying whether it is open", async () => {
     const { onToggle } = draw();
     const line = screen.getByRole("button", { name: /Could not read/ });
@@ -82,39 +65,12 @@ describe("LogLine", () => {
     expect(onToggle).toHaveBeenCalled();
   });
 
-  it("shows the detail and where the line came from once open", () => {
-    draw({ isExpanded: true });
-
-    expect(screen.getByText("at readFile()")).toBeInTheDocument();
-    expect(screen.getByRole("list", { name: "Source" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Filter log by Job job-abcdef123" })).toBeVisible();
-  });
-
-  it("shows neither while closed", () => {
-    draw();
-
-    expect(screen.queryByText("at readFile()")).not.toBeInTheDocument();
-    expect(screen.queryByRole("list", { name: "Source" })).not.toBeInTheDocument();
-  });
-
   it("narrows the log to an identifier pressed in the open line", async () => {
     const { onFilter } = draw({ isExpanded: true });
 
     await userEvent.click(screen.getByRole("button", { name: /Filter log by Library lib-1/ }));
 
     expect(onFilter).toHaveBeenCalledWith("library:lib-1");
-  });
-
-  it("cuts a long message to a line unless wrapping is on or the line is open", () => {
-    draw();
-
-    expect(screen.getByText("Could not read /films/a.mkv")).toHaveClass("truncate");
-  });
-
-  it("wraps a long message where the explorer wraps", () => {
-    draw({ isWrapped: true });
-
-    expect(screen.getByText("Could not read /films/a.mkv")).toHaveClass("whitespace-pre-wrap");
   });
 
   it("opens the record in full from its menu", async () => {
@@ -151,15 +107,6 @@ describe("LogLine", () => {
     expect(onFilter).toHaveBeenCalledWith("source:scanner");
   });
 
-  it("traces the job the line belongs to", async () => {
-    const { onTrace } = draw();
-
-    await openMenu();
-    await userEvent.click(await screen.findByRole("menuitem", { name: "Trace this job" }));
-
-    expect(onTrace).toHaveBeenCalledWith("job-abcdef123");
-  });
-
   it("offers no trace for a line that belongs to no job", async () => {
     draw({ record: { ...RECORD, context: { ...RECORD.context, jobId: null } } });
 
@@ -167,9 +114,5 @@ describe("LogLine", () => {
     await screen.findByRole("menuitem", { name: "Copy log line" });
 
     expect(screen.queryByRole("menuitem", { name: "Trace this job" })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LogLine.displayName).toBe("LogLine");
   });
 });

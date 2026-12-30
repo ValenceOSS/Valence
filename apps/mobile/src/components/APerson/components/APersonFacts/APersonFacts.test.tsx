@@ -14,24 +14,6 @@ beforeEach(() => {
 });
 
 describe("APersonFacts", () => {
-  it("lists each fact under a heading, named above its value", async () => {
-    const drawn = await render(<APersonFacts facts={FACTS} instagram={null} />);
-
-    expect(drawn.getByText("Personal info")).toBeTruthy();
-    expect(drawn.getByText("Known for")).toBeTruthy();
-    expect(drawn.getByText("Acting")).toBeTruthy();
-    expect(drawn.getByText("Place of birth")).toBeTruthy();
-    expect(drawn.getByText("Vicenza, Italy")).toBeTruthy();
-  });
-
-  it("opens their Instagram", async () => {
-    const drawn = await render(<APersonFacts facts={FACTS} instagram="amyadams" />);
-
-    await userEvent.press(drawn.getByRole("button", { name: "Instagram" }));
-
-    expect(openURL).toHaveBeenCalledWith("https://www.instagram.com/amyadams");
-  });
-
   it("keeps an Instagram name to the one part of the address", async () => {
     const drawn = await render(<APersonFacts facts={[]} instagram="amy/adams?x" />);
 

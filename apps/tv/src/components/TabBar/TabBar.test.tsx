@@ -19,14 +19,6 @@ const pillOf = (drawn: Drawn) =>
   );
 
 describe("TabBar", () => {
-  it("lays out a tab for each part", async () => {
-    const drawn = await render(<TabBar tabs={TABS} current="home" onChoose={jest.fn()} />);
-
-    expect(drawn.getByRole("button", { name: "Home" })).toBeOnTheScreen();
-    expect(drawn.getByRole("button", { name: "Films" })).toBeOnTheScreen();
-    expect(drawn.getByRole("button", { name: "Shows" })).toBeOnTheScreen();
-  });
-
   it("opens a part as the remote lands on its tab", async () => {
     const onChoose = jest.fn();
     const drawn = await render(<TabBar tabs={TABS} current="home" onChoose={onChoose} />);
@@ -131,15 +123,5 @@ describe("TabBar", () => {
 
     jest.useRealTimers();
     jest.restoreAllMocks();
-  });
-
-  it("writes the tab the remote is on in dark ink", async () => {
-    const drawn = await render(<TabBar tabs={TABS} current="home" onChoose={jest.fn()} />);
-
-    await fireEvent(drawn.getByRole("button", { name: "Shows" }), "focus");
-
-    expect(drawn.getByText("Shows")).toHaveStyle({ color: "#000000" });
-    expect(drawn.getByText("Home")).toHaveStyle({ color: "#fafafa" });
-    expect(drawn.getByText("Films")).toHaveStyle({ color: "#a0a0a0" });
   });
 });

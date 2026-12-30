@@ -4,14 +4,6 @@ import { describe, expect, it } from "vitest";
 import { HomeCompare } from "./HomeCompare";
 
 describe("HomeCompare", () => {
-  it("heads a column with each server", () => {
-    render(<HomeCompare />);
-
-    for (const name of ["Valence", "Plex", "Jellyfin", "Emby", "Silo"]) {
-      expect(screen.getByRole("columnheader", { name: new RegExp(name, "u") })).toBeInTheDocument();
-    }
-  });
-
   it("says in words what each mark means, for a screen with nothing to hover with", () => {
     render(<HomeCompare />);
 
@@ -37,9 +29,5 @@ describe("HomeCompare", () => {
     await userEvent.click(heading);
 
     expect(heading).toHaveAttribute("aria-expanded", "true");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(HomeCompare.displayName).toBe("HomeCompare");
   });
 });

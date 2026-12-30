@@ -156,8 +156,4 @@ describe("AnnouncementCard", () => {
       expect(postAnnouncement).toHaveBeenCalledWith(null);
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AnnouncementCard.displayName).toBe("AnnouncementCard");
-  });
 });

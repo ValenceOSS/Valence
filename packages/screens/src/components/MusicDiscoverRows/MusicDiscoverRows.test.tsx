@@ -83,8 +83,4 @@ describe("MusicDiscoverRows", () => {
     });
     expect(container).toBeEmptyDOMElement();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MusicDiscoverRows.displayName).toBe("MusicDiscoverRows");
-  });
 });

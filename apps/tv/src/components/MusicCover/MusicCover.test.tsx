@@ -24,20 +24,6 @@ const picturesIn = (drawn: Drawn): string[] =>
   );
 
 describe("MusicCover", () => {
-  it("shows the cover it is given", async () => {
-    const drawn = await render(
-      <MusicCover kind="album" art="/api/music/albums/1/artwork" size={260} />,
-    );
-
-    expect(picturesIn(drawn)).toEqual(["/api/music/albums/1/artwork"]);
-  });
-
-  it("shows a quiet note where there is no cover", async () => {
-    const drawn = await render(<MusicCover kind="album" art={null} size={260} />);
-
-    expect(picturesIn(drawn)).toEqual([]);
-  });
-
   it("gives up the cover for the note once it will not load", async () => {
     const drawn = await render(
       <MusicCover kind="album" art="/api/music/albums/1/artwork" size={260} />,
@@ -51,14 +37,6 @@ describe("MusicCover", () => {
     }
 
     expect(picturesIn(drawn)).toEqual([]);
-  });
-
-  it("draws an artist round", async () => {
-    const drawn = await render(
-      <MusicCover kind="artist" art="/api/music/artists/1/image" size={200} />,
-    );
-
-    expect(drawn.root).toHaveStyle({ width: 200, height: 200, borderRadius: 100 });
   });
 
   it("draws liked songs as a heart on violet rather than any cover", async () => {

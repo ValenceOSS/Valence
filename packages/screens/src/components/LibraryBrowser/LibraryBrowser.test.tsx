@@ -216,13 +216,6 @@ afterEach(() => {
 });
 
 describe("LibraryBrowser", () => {
-  it("shows a spinner while loading", () => {
-    fetchLibrariesMock.mockReturnValue(new Promise(() => undefined));
-    draw(<LibraryBrowser onPlay={vi.fn()} />);
-
-    expect(screen.getByRole("status", { name: "Loading your library" })).toBeInTheDocument();
-  });
-
   it("opens on what was added most recently, even where there is only one thing", async () => {
     draw(<LibraryBrowser onPlay={vi.fn()} />);
 
@@ -282,14 +275,6 @@ describe("LibraryBrowser", () => {
     await screen.findByRole("region", { name: "Recently added" });
 
     expect(screen.queryByRole("region", { name: "Collections" })).not.toBeInTheDocument();
-  });
-
-  it("does not count the library at somebody, since nobody asked", async () => {
-    draw(<LibraryBrowser onPlay={vi.fn()} />);
-
-    await screen.findByRole("region", { name: "Recently added" });
-
-    expect(screen.queryByText(/\d+ items?$/)).not.toBeInTheDocument();
   });
 
   it("plays the item that was chosen", async () => {
@@ -528,13 +513,6 @@ describe("LibraryBrowser", () => {
     });
   });
 
-  it("guides the operator when there are no libraries", async () => {
-    fetchLibrariesMock.mockResolvedValue([]);
-    draw(<LibraryBrowser onPlay={vi.fn()} />);
-
-    expect(await screen.findByRole("heading", { name: "No libraries yet" })).toBeInTheDocument();
-  });
-
   it("offers to add one to somebody who can, rather than only describing the task", async () => {
     fetchLibrariesMock.mockResolvedValue([]);
 
@@ -643,12 +621,6 @@ describe("LibraryBrowser", () => {
 
   describe("the hero", () => {
     const heat: MediaSummary = { ...arrival, id: "heat-1", title: "Heat", libraryId: shows.id };
-
-    it("opens with a featured item when asked for one", async () => {
-      draw(<LibraryBrowser hasHero onPlay={vi.fn()} />);
-
-      expect(await screen.findByRole("region", { name: "Featured" })).toBeInTheDocument();
-    });
 
     it("is not drawn where somebody came looking for something specific", async () => {
       draw(<LibraryBrowser onPlay={vi.fn()} />);
@@ -1076,9 +1048,5 @@ describe("LibraryBrowser", () => {
 
       expect(screen.queryByRole("region", { name: "Featured" })).not.toBeInTheDocument();
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LibraryBrowser.displayName).toBe("LibraryBrowser");
   });
 });

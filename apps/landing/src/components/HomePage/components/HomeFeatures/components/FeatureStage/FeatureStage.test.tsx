@@ -34,8 +34,4 @@ describe("FeatureStage", () => {
       `Valence open on ${next.title}`,
     );
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FeatureStage.displayName).toBe("FeatureStage");
-  });
 });

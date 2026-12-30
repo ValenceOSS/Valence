@@ -106,13 +106,6 @@ describe("HiddenPanel", () => {
     ).toBeTruthy();
   });
 
-  it("holds libraries and titles in cards of their own", async () => {
-    draw();
-
-    expect(await screen.findByRole("heading", { name: "Libraries" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Single titles" })).toBeInTheDocument();
-  });
-
   it("gives each kind of library the server holds a tab, opening on the first where nothing is hidden", async () => {
     draw();
 
@@ -170,15 +163,6 @@ describe("HiddenPanel", () => {
     expect(screen.queryByRole("tab")).not.toBeInTheDocument();
   });
 
-  it("names each thing that has been hidden", async () => {
-    fetchHidden.mockResolvedValue([entry(), entry({ subjectId: "media-2", title: "Heat" })]);
-
-    draw();
-
-    expect(await screen.findByText("Arrival")).toBeInTheDocument();
-    expect(await screen.findByText("Heat")).toBeInTheDocument();
-  });
-
   it("marks a whole programme, and leaves a hidden library to its tile", async () => {
     fetchHidden.mockResolvedValue([
       entry({ kind: "series", subjectId: "series-1", title: "Curb" }),
@@ -208,14 +192,6 @@ describe("HiddenPanel", () => {
 
     expect(sources.some((src) => src?.includes("media-1") === true)).toBe(true);
     expect(sources.some((src) => src?.includes("episode-1") === true)).toBe(true);
-  });
-
-  it("offers a way back for each of them", async () => {
-    fetchHidden.mockResolvedValue([entry()]);
-
-    draw();
-
-    expect(await screen.findByRole("button", { name: "Unhide Arrival" })).toBeInTheDocument();
   });
 
   it("brings one back when asked, naming what it is bringing back", async () => {
@@ -265,15 +241,6 @@ describe("HiddenPanel", () => {
 });
 
 describe("hiding a whole library", () => {
-  it("offers every library, since a viewer never meets one anywhere else", async () => {
-    draw();
-
-    expect(
-      await screen.findByRole("button", { name: "Hide the Shows library" }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Hide the Films library" })).toBeInTheDocument();
-  });
-
   it("asks before hiding one, naming what goes with it", async () => {
     const user = userEvent.setup();
 

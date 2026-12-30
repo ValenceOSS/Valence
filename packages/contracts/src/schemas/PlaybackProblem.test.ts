@@ -41,18 +41,6 @@ describe("PLAYBACK_PROBLEMS", () => {
 });
 
 describe("PlaybackProblemReportSchema", () => {
-  it("reads a report of a problem from a player", () => {
-    expect(
-      PlaybackProblemReportSchema.parse({
-        problem: "damaged",
-        mediaId: "media-1",
-        sessionId: "abc",
-        positionSeconds: 12.4,
-        details: "This file is damaged",
-      }),
-    ).toMatchObject({ problem: "damaged", positionSeconds: 12.4 });
-  });
-
   it("refuses details too long to be what a player copied", () => {
     expect(
       PlaybackProblemReportSchema.safeParse({

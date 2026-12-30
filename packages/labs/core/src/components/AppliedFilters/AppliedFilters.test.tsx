@@ -29,8 +29,4 @@ describe("AppliedFilters", () => {
     );
     expect(container).toBeEmptyDOMElement();
   });
-
-  it("has a display name", () => {
-    expect(AppliedFilters.displayName).toBe("AppliedFilters");
-  });
 });

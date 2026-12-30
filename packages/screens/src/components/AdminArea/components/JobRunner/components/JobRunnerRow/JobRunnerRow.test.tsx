@@ -59,19 +59,6 @@ describe("JobRunnerRow", () => {
     expect(screen.getByText("in 4m 07s")).toBeInTheDocument();
   });
 
-  it("runs the job from its Run button, and opens its schedule from the schedule", async () => {
-    const user = userEvent.setup();
-    const props = draw();
-
-    await user.click(screen.getByRole("button", { name: "Run Scan for changes" }));
-    await user.click(
-      screen.getByRole("button", { name: "Edit the schedule for Scan for changes" }),
-    );
-
-    expect(props.onRun).toHaveBeenCalledWith(SCAN);
-    expect(props.onOpenSchedule).toHaveBeenCalledWith("library.scan");
-  });
-
   it("says a job that cannot be scheduled is run by hand only", () => {
     draw({ definition: { ...SCAN, schedulable: false } });
 
@@ -120,9 +107,5 @@ describe("JobRunnerRow", () => {
 
     expect(onRun).toHaveBeenCalledWith(SCAN);
     expect(onOpenSchedule).toHaveBeenCalledWith("library.scan");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(JobRunnerRow.displayName).toBe("JobRunnerRow");
   });
 });

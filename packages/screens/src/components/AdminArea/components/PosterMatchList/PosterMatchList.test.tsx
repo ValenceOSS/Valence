@@ -29,24 +29,4 @@ describe("PosterMatchList", () => {
 
     expect(onChoose).toHaveBeenCalledWith("ol:1");
   });
-
-  it("draws a cover only for a match that has one", () => {
-    const { container } = render(
-      <PosterMatchList
-        matches={[BOOK, { ...BOOK, id: "ol:2", posterUrl: null }]}
-        onChoose={vi.fn()}
-      />,
-    );
-
-    expect(container.querySelectorAll("img")).toHaveLength(1);
-  });
-
-  it("shows the one being acted on as busy", () => {
-    render(<PosterMatchList matches={[BOOK]} busyId="ol:1" onChoose={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: /Red Rising/ })).toHaveAttribute(
-      "aria-disabled",
-      "true",
-    );
-  });
 });

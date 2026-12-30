@@ -46,17 +46,6 @@ describe("notifyHousehold", () => {
     expect(send).not.toHaveBeenCalled();
   });
 
-  it("pushes to somebody who asked", async () => {
-    const send = landing();
-
-    await store.writePreference("alice", { event: "media.added", inApp: true, push: true });
-    await store.addPushEndpoint("alice", { endpoint: "https://push/1", p256dh: "k", auth: "a" });
-
-    await notifyHousehold({ store, ...news, vapid: keys, send });
-
-    expect(send).toHaveBeenCalledTimes(1);
-  });
-
   it("drops a browser whose address no longer leads to the public internet, without pushing at it", async () => {
     const send = landing();
 

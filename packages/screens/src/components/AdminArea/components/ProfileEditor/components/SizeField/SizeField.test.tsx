@@ -68,15 +68,6 @@ describe("SizeField", () => {
     expect(screen.getByRole("combobox", { name: "Unit for Smallest" })).toHaveTextContent("GB/h");
   });
 
-  it("joins the size and its unit as one answer", () => {
-    render(<SizeField label="Smallest" megabytes={750} onChange={vi.fn()} />);
-
-    const joined = screen.getByRole("spinbutton", { name: "Smallest" }).closest(".v-input-group");
-
-    expect(joined).not.toBeNull();
-    expect(joined).toContainElement(screen.getByRole("combobox", { name: "Unit for Smallest" }));
-  });
-
   it("shows the same size in the unit chosen, and takes what is typed in it", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
@@ -94,9 +85,5 @@ describe("SizeField", () => {
     await user.tab();
 
     expect(onChange).toHaveBeenCalledWith(900);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SizeField.displayName).toBe("SizeField");
   });
 });

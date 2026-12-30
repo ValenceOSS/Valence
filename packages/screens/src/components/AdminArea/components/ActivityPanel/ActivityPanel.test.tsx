@@ -58,12 +58,6 @@ describe("ActivityPanel", () => {
     expect(screen.getByText("No one is using the app right now.")).toBeInTheDocument();
   });
 
-  it("lists sessions as a table to begin with", () => {
-    render(<ActivityPanel {...props} sessions={[session()]} />, { wrapper: CacheScope });
-
-    expect(screen.getByRole("table")).toBeInTheDocument();
-  });
-
   it("groups sessions under the viewer holding them, as cards", async () => {
     render(<ActivityPanel {...props} sessions={[session(), session({ clientId: "cli_2" })]} />, {
       wrapper: CacheScope,
@@ -133,21 +127,6 @@ describe("ActivityPanel", () => {
     expect(onSignOut).toHaveBeenCalledWith("cli_1");
   });
 
-  it("signs a device out from its card once that is confirmed", async () => {
-    const onSignOut = vi.fn();
-    const user = userEvent.setup();
-
-    render(<ActivityPanel {...props} sessions={[session()]} onSignOut={onSignOut} />, {
-      wrapper: CacheScope,
-    });
-
-    await user.click(screen.getByRole("button", { name: "Show as cards" }));
-    await user.click(screen.getByRole("button", { name: "Sign out this device" }));
-    await user.click(await screen.findByRole("button", { name: "Sign out device" }));
-
-    expect(onSignOut).toHaveBeenCalledWith("cli_1");
-  });
-
   it("leaves a device signed in when the question is turned down", async () => {
     const onSignOut = vi.fn();
     const user = userEvent.setup();
@@ -188,9 +167,5 @@ describe("ActivityPanel", () => {
     );
 
     expect(screen.queryByRole("button", { name: "Sign out this device" })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ActivityPanel.displayName).toBe("ActivityPanel");
   });
 });

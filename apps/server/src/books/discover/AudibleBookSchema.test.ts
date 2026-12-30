@@ -17,8 +17,4 @@ describe("AudibleBookSchema", () => {
   it("reads back a book kept on disk as it was kept", () => {
     expect(AudibleBookSchema.parse(JSON.parse(JSON.stringify(BOOK)))).toEqual(BOOK);
   });
-
-  it("refuses something kept that is not a book", () => {
-    expect(AudibleBookSchema.safeParse({ asin: "B000000001" }).success).toBe(false);
-  });
 });

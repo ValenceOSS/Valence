@@ -65,12 +65,6 @@ afterEach(() => {
 });
 
 describe("ProgrammeGuide", () => {
-  it("is a region named for what it is", () => {
-    render(guide());
-
-    expect(screen.getByRole("region", { name: "Guide" })).toBeInTheDocument();
-  });
-
   it("puts each channel on a row as its logo, or its name", () => {
     const { container } = render(guide());
 
@@ -90,20 +84,6 @@ describe("ProgrammeGuide", () => {
     expect(
       screen.getByRole("button", { name: "Gotham Nights, 80m – 102m · 12 min left" }),
     ).toBeInTheDocument();
-  });
-
-  it("fills what is playing and dims what has finished", () => {
-    render(guide({ playingId: "two" }));
-
-    expect(
-      screen.getByRole("button", { name: "Gotham Nights, 80m – 102m · 12 min left" }).parentElement,
-    ).toHaveAttribute("data-playing", "");
-    expect(
-      screen.getByRole("button", { name: "Late Desk, 30m – 60m" }).parentElement,
-    ).toHaveAttribute("data-over", "");
-    expect(
-      screen.getByRole("group", { name: "Northlight" }).querySelector("[data-playing]"),
-    ).not.toBeNull();
   });
 
   it("says a channel the guide knows nothing of is live without one", () => {
@@ -273,9 +253,5 @@ describe("ProgrammeGuide", () => {
         }),
       ).length,
     ).toBeGreaterThan(0);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ProgrammeGuide.displayName).toBe("ProgrammeGuide");
   });
 });

@@ -3,12 +3,6 @@ import { describe, expect, it } from "vitest";
 import { DitherSparkline } from "./DitherSparkline";
 
 describe("DitherSparkline", () => {
-  it("is a picture named by what it shows", () => {
-    render(<DitherSparkline label="Processor lately" points={[1, 3, 2]} />);
-
-    expect(screen.getByRole("img", { name: "Processor lately" })).toBeInTheDocument();
-  });
-
   it("draws a second line when given one", () => {
     render(<DitherSparkline label="Network lately" points={[1, 3, 2]} secondPoints={[2, 1, 2]} />);
 

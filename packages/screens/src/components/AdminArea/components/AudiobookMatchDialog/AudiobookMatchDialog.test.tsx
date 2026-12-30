@@ -294,8 +294,4 @@ describe("AudiobookMatchDialog", () => {
       screen.queryByRole("button", { name: /Use metadata from files/ }),
     ).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AudiobookMatchDialog.displayName).toBe("AudiobookMatchDialog");
-  });
 });

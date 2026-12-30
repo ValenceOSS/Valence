@@ -18,16 +18,8 @@ describe("thePhonesProfile", () => {
     expect(played?.audioCodecs).toContain("aac");
   });
 
-  it("claims no av1, since only the newest phones have it and this cannot tell which it is", () => {
-    expect(thePhonesProfile().directPlayProfiles[0]?.videoCodecs).not.toContain("av1");
-  });
-
   it("asks for every channel it can decode, so headphones have something to place", () => {
     expect(thePhonesProfile().maxAudioChannels).toBe(8);
-  });
-
-  it("does not ask the server to fold the sound down, which iOS does better and later", () => {
-    expect(thePhonesProfile().maxAudioChannels).toBeGreaterThan(2);
   });
 
   it("asks for surround it cannot play, such as DTS, in Dolby Digital Plus", () => {

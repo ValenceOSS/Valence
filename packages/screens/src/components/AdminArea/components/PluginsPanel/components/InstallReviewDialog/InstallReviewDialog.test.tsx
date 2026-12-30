@@ -86,20 +86,6 @@ describe("InstallReviewDialog", () => {
     });
   });
 
-  it("says when a plugin asks for nothing", () => {
-    const preview = anInstallPreview();
-
-    renderInAnAddress(
-      <InstallReviewDialog
-        preview={{ ...preview, plugin: { ...preview.plugin, permissions: [] } }}
-        onClose={vi.fn()}
-        onInstalled={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByText(/No permissions beyond showing its own pages/u)).toBeInTheDocument();
-  });
-
   it("says what a plugin adds: its download clients and its sources", () => {
     const preview = anInstallPreview();
 
@@ -142,13 +128,5 @@ describe("InstallReviewDialog", () => {
     );
 
     expect(screen.getByText(title)).toBeInTheDocument();
-  });
-
-  it("says nothing of what a plugin adds where it adds neither", () => {
-    renderInAnAddress(
-      <InstallReviewDialog preview={anInstallPreview()} onClose={vi.fn()} onInstalled={vi.fn()} />,
-    );
-
-    expect(screen.queryByRole("heading", { name: "It adds" })).not.toBeInTheDocument();
   });
 });

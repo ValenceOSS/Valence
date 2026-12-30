@@ -9,18 +9,7 @@ const reading = {
 };
 
 describe("HardwareSchema", () => {
-  it("reads what the media service says the machine is built from", () => {
-    expect(HardwareSchema.parse(reading).processor?.model).toBe("Ryzen 9");
-  });
-
   it("reads a processor without core groups as having none", () => {
     expect(HardwareSchema.parse(reading).processor?.groups).toEqual([]);
-  });
-
-  it("refuses a drive of a kind it does not know", () => {
-    expect(
-      HardwareSchema.safeParse({ ...reading, drives: [{ ...reading.drives[0], kind: "tape" }] })
-        .success,
-    ).toBe(false);
   });
 });

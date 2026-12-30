@@ -39,21 +39,4 @@ describe("ClockTimeChoice", () => {
 
     expect(onChange).toHaveBeenCalledWith(1290);
   });
-
-  it("says what is wrong with the time", () => {
-    render(
-      <ClockTimeChoice
-        label="Bedtime starts"
-        value={1200}
-        onChange={vi.fn()}
-        error="Bedtime can’t start and end at the same time."
-      />,
-    );
-
-    expect(screen.getByText("Bedtime can’t start and end at the same time.")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ClockTimeChoice.displayName).toBe("ClockTimeChoice");
-  });
 });

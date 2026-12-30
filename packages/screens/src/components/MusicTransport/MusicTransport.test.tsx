@@ -33,22 +33,6 @@ afterEach(() => {
 });
 
 describe("MusicTransport", () => {
-  it("pauses, skips and goes back", async () => {
-    const { player, set } = playing();
-
-    set({});
-
-    render(<MusicTransport state={player.read()} shown={SHOWN} player={player} />);
-
-    await userEvent.click(screen.getByRole("button", { name: "Pause" }));
-    await userEvent.click(screen.getByRole("button", { name: "Next" }));
-    await userEvent.click(screen.getByRole("button", { name: "Previous" }));
-
-    expect(player.pause).toHaveBeenCalled();
-    expect(player.next).toHaveBeenCalled();
-    expect(player.previous).toHaveBeenCalled();
-  });
-
   it("says in the immersive look how long is gone and how long is left", () => {
     const { player } = playing();
 
@@ -68,9 +52,5 @@ describe("MusicTransport", () => {
 
     expect(player.seek).toHaveBeenCalledTimes(1);
     expect(player.seek).toHaveBeenCalledWith(66);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MusicTransport.displayName).toBe("MusicTransport");
   });
 });

@@ -16,10 +16,4 @@ describe("MediaNewsSchema", () => {
       expect(MediaNewsSchema.safeParse(news).success).toBe(true);
     }
   });
-
-  it("reads nothing from news that names no title", () => {
-    expect(MediaNewsSchema.safeParse({ added: 4 }).success).toBe(false);
-    expect(MediaNewsSchema.safeParse({ event: "artwork", mediaIds: [] }).success).toBe(false);
-    expect(MediaNewsSchema.safeParse(null).success).toBe(false);
-  });
 });

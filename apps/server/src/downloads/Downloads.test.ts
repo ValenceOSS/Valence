@@ -158,34 +158,6 @@ const ask = async (app: ReturnType<typeof build>["app"], cookie: string, quality
   });
 
 describe("downloads over HTTP", () => {
-  it("tells somebody who is not signed in nothing about anybody", async () => {
-    const { app } = build();
-
-    expect((await app.request(`${BASE}/api/downloads`)).status).toBe(401);
-  });
-
-  it("will not prepare anything for nobody", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/media/${MEDIA_ID}/downloads`, {
-      method: "POST",
-      headers: { "content-type": "application/json", origin: BASE },
-      body: JSON.stringify({ quality: "1080p" }),
-    });
-
-    expect(response.status).toBe(401);
-  });
-
-  it("hands no file to somebody who is not signed in", async () => {
-    const { app } = build();
-
-    const response = await app.request(
-      `${BASE}/api/downloads/3fa85f64-5717-4562-b3fc-2c963f66afa6/file`,
-    );
-
-    expect(response.status).toBe(401);
-  });
-
   it("says there is nothing to fetch where nothing is ready under that name", async () => {
     const { app, signUp } = build();
     const cookie = await signUp();
@@ -382,17 +354,6 @@ describe("downloads over HTTP", () => {
     });
 
     expect(Object.values(downloads.state.downloads).flat()[0]?.state).toBe("queued");
-  });
-
-  it("will not pause or resume for nobody", async () => {
-    const { app } = build();
-
-    const paused = await app.request(
-      `${BASE}/api/downloads/00000000-0000-4000-8000-00000000000a/pause`,
-      { method: "POST", headers: { origin: BASE } },
-    );
-
-    expect(paused.status).toBe(401);
   });
 
   it("records what a device says it is holding, and what it has let go", async () => {

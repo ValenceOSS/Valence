@@ -44,10 +44,6 @@ describe("chosenMotion", () => {
 });
 
 describe("readMotion", () => {
-  it("takes an answer a control handed back", () => {
-    expect(readMotion("reduced")).toBe("reduced");
-  });
-
   it("reads anything it does not know as following the machine", () => {
     expect(readMotion("slightly")).toBe("system");
   });

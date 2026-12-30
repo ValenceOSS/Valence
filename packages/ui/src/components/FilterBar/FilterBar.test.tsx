@@ -93,23 +93,6 @@ describe("FilterBar", () => {
     expect(onChange).toHaveBeenCalledWith(new Set(["genre:Drama", "decade:1990"]));
   });
 
-  it("sets the choices beside the filters at the end of the row where it fits", () => {
-    measuring(400, 800);
-
-    render(
-      <FilterBar
-        label="Filter films"
-        groups={GROUPS}
-        selected={new Set()}
-        onChange={vi.fn()}
-        menus={[{ label: "Sort films", trigger: "Title", groups: [SORT] }]}
-      />,
-    );
-
-    expect(screen.getByRole("button", { name: /Genre/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Sort films" })).toBeInTheDocument();
-  });
-
   it("folds the choices beside the filters into the same one where it does not", async () => {
     measuring(800, 400);
     const onSelect = vi.fn();
@@ -134,9 +117,5 @@ describe("FilterBar", () => {
     await userEvent.click(await screen.findByRole("menuitemradio", { name: "Year" }));
 
     expect(onSelect).toHaveBeenCalledWith("year");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FilterBar.displayName).toBe("FilterBar");
   });
 });

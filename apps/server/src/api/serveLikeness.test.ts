@@ -100,12 +100,6 @@ describe("GET /api/media/{id}/like-this", () => {
 
     expect(response.status).toBe(404);
   });
-
-  it("tells somebody not signed in nothing", async () => {
-    expect((await appOf({}, false).request(`${BASE}/api/media/${MEDIA_ID}/like-this`)).status).toBe(
-      401,
-    );
-  });
 });
 
 describe("GET /api/because-you-watched", () => {
@@ -127,10 +121,6 @@ describe("GET /api/because-you-watched", () => {
   it("refuses more rows than it will suggest, and rows too short to draw", async () => {
     expect((await appOf({}).request(`${BASE}/api/because-you-watched?rows=50`)).status).toBe(400);
     expect((await appOf({}).request(`${BASE}/api/because-you-watched?limit=2`)).status).toBe(400);
-  });
-
-  it("tells somebody not signed in nothing", async () => {
-    expect((await appOf({}, false).request(`${BASE}/api/because-you-watched`)).status).toBe(401);
   });
 });
 
@@ -155,11 +145,5 @@ describe("GET /api/seasonal-films", () => {
     const response = await appOf({}).request(`${BASE}/api/seasonal-films?season=easter`);
 
     expect(response.status).toBe(400);
-  });
-
-  it("tells somebody not signed in nothing", async () => {
-    expect(
-      (await appOf({}, false).request(`${BASE}/api/seasonal-films?season=halloween`)).status,
-    ).toBe(401);
   });
 });

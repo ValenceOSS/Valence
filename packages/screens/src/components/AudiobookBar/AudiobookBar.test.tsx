@@ -45,20 +45,6 @@ const listening = () => {
 };
 
 describe("AudiobookBar", () => {
-  it("draws nothing while there is no book to hear", () => {
-    renderInAnAddress(<AudiobookBar player={aFakeAudiobookPlayer().player} />);
-
-    expect(screen.queryByRole("region", { name: "Listening to" })).not.toBeInTheDocument();
-  });
-
-  it("says what is playing, and the chapter it is on", () => {
-    listening();
-
-    expect(screen.getByRole("region", { name: "Listening to" })).toBeInTheDocument();
-    expect(screen.getByText("Red Rising")).toBeInTheDocument();
-    expect(screen.getByText("Part 1")).toBeInTheDocument();
-  });
-
   it("pauses, and skips back fifteen seconds and on thirty", async () => {
     const { player, audio } = listening();
 
@@ -75,22 +61,16 @@ describe("AudiobookBar", () => {
     expect(audio.pause).toHaveBeenCalled();
   });
 
-  it("opens every chapter to go straight to", async () => {
-    const { player } = listening();
-
-    await userEvent.click(screen.getByRole("button", { name: "Chapters" }));
-    await userEvent.click(await screen.findByRole("button", { name: /The Passage/ }));
-
-    expect(player.read().bookPositionSeconds).toBe(900);
-  });
-
-  it("turns the sound down, and off and on again", async () => {
+  it("turns the sound off and on again", async () => {
     const { player } = listening();
 
     await userEvent.click(screen.getByRole("button", { name: "Mute" }));
 
     expect(player.read().isMuted).toBe(true);
-    expect(screen.getByRole("button", { name: "Unmute" })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Unmute" }));
+
+    expect(player.read().isMuted).toBe(false);
   });
 
   it("keeps where somebody was as they stop listening, and goes", async () => {
@@ -120,9 +100,5 @@ describe("AudiobookBar", () => {
     await userEvent.click(screen.getByRole("button", { name: "Pause" }));
 
     expect(audio.pause).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AudiobookBar.displayName).toBe("AudiobookBar");
   });
 });

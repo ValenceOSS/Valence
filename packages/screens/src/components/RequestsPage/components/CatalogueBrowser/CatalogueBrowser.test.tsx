@@ -72,8 +72,4 @@ describe("CatalogueBrowser", () => {
 
     expect(await screen.findByRole("button", { name: /Filter series/ })).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CatalogueBrowser.displayName).toBe("CatalogueBrowser");
-  });
 });

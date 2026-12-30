@@ -34,24 +34,6 @@ afterEach(() => {
 });
 
 describe("SiteNav", () => {
-  it("is set light only where the page opens on the blues", () => {
-    const { rerender } = render(<SiteNav here="docs" InSiteLink={InSite} starCount={null} />);
-    const isSetLight = () =>
-      screen.getByText("Valence").closest('[class*="--color-text:var(--color-on-scrim)"]') !== null;
-
-    expect(isSetLight()).toBe(true);
-
-    rerender(<SiteNav here="docs" InSiteLink={InSite} starCount={null} isOverHero={false} />);
-
-    expect(isSetLight()).toBe(false);
-  });
-
-  it("names Valence", () => {
-    drawOn();
-
-    expect(screen.getByText("Valence")).toBeInTheDocument();
-  });
-
   it("shows how many people have starred the project, where it is known", () => {
     drawOn();
 
@@ -66,22 +48,6 @@ describe("SiteNav", () => {
     expect(screen.getByRole("button", { name: "View the source on GitHub" })).not.toHaveTextContent(
       /\d/,
     );
-  });
-
-  it("draws the banner and the tools it is handed", () => {
-    render(
-      <SiteNav
-        here="landing"
-        pathname="/"
-        InSiteLink={InSite}
-        starCount={null}
-        banner={<p>A new release</p>}
-        tools={<p>The band</p>}
-      />,
-    );
-
-    expect(screen.getByText("A new release")).toBeInTheDocument();
-    expect(screen.getByText("The band")).toBeInTheDocument();
   });
 
   it("reaches the main site’s pages by their addresses from a sister site", async () => {
@@ -128,28 +94,6 @@ describe("SiteNav", () => {
     );
     expect(screen.getByRole("link", { name: /Plugins/ })).toHaveAttribute("href", "/plugins");
     expect(screen.getByRole("link", { name: /Download/ })).toHaveAttribute("href", "/downloads");
-  });
-
-  it("opens grouped resource links from the desktop navigation", async () => {
-    const user = userEvent.setup();
-
-    drawOn();
-
-    await user.hover(screen.getByRole("button", { name: "Resources" }));
-
-    expect(await screen.findByRole("link", { name: /Documentation/ })).toHaveAttribute(
-      "href",
-      "https://docs.getvalence.app",
-    );
-    expect(screen.getByRole("link", { name: /API reference/ })).toHaveAttribute(
-      "href",
-      "https://docs.getvalence.app/api",
-    );
-    expect(
-      within(screen.getByRole("region", { name: "Resources" })).getByRole("link", {
-        name: /Changelog/,
-      }),
-    ).toHaveAttribute("href", "/changelog");
   });
 
   it("slides from one section to the next as the pointer moves along the bar", async () => {
@@ -377,9 +321,5 @@ describe("SiteNav", () => {
       "_blank",
       "noopener,noreferrer",
     );
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SiteNav.displayName).toBe("SiteNav");
   });
 });

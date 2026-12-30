@@ -93,8 +93,4 @@ describe("GuestReader", () => {
     expect(held.get(`valence.shared.${BOOK_ID}`)).toContain(`"chapterId":"${CHAPTER_ID}"`);
     expect(vi.mocked(fetch).mock.calls.every(([, init]) => init?.method !== "PUT")).toBe(true);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(GuestReader.displayName).toBe("GuestReader");
-  });
 });

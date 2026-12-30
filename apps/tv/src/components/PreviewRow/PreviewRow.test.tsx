@@ -58,8 +58,4 @@ describe("PreviewRow", () => {
     expect(drawn.getByText("Glue")).toBeTruthy();
     expect(drawn.queryByLabelText("Play a preview of Glue")).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PreviewRow.displayName).toBe("PreviewRow");
-  });
 });

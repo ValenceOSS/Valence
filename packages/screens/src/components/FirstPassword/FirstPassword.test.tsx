@@ -84,8 +84,4 @@ describe("FirstPassword", () => {
 
     expect(screen.queryByRole("button", { name: "Set up" })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FirstPassword.displayName).toBe("FirstPassword");
-  });
 });

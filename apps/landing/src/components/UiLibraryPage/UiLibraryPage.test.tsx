@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { renderWithRoutes } from "@ValenceLanding/testing/renderWithRoutes";
@@ -63,11 +63,18 @@ describe("UiLibraryPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("opens the list in a drawer on a phone", async () => {
+  it("opens the list in a drawer on a phone, and closes it once a component is chosen", async () => {
     await renderWithRoutes(UiLibraryPage, "/ui/button");
 
     await userEvent.click(await screen.findByRole("button", { name: "All components" }));
 
-    expect(await screen.findByRole("dialog", { name: "Components" })).toBeInTheDocument();
+    const drawer = await screen.findByRole("dialog", { name: "Components" });
+
+    await userEvent.click(within(drawer).getByRole("link", { name: "Badge" }));
+
+    expect(await screen.findByRole("heading", { level: 1, name: "Badge" })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog", { name: "Components" })).not.toBeInTheDocument();
+    });
   });
 });

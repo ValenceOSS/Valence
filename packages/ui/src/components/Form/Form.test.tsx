@@ -47,28 +47,4 @@ describe("Form", () => {
 
     expect(onSubmit).toHaveBeenCalledTimes(1);
   });
-
-  it("lays a dialog body and footer out as the dialog would where it holds them", () => {
-    render(
-      <Form label="Ban" onSubmit={vi.fn()} isDialog>
-        <span>Body</span>
-      </Form>,
-    );
-
-    expect(screen.getByRole("form", { name: "Ban" })).toHaveClass("flex-1", "min-h-0");
-  });
-
-  it("spaces its fields apart otherwise", () => {
-    render(
-      <Form label="Ban" onSubmit={vi.fn()}>
-        <span>Body</span>
-      </Form>,
-    );
-
-    expect(screen.getByRole("form", { name: "Ban" })).toHaveClass("gap-5");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(Form.displayName).toBe("Form");
-  });
 });

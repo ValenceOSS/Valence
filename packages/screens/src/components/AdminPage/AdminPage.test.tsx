@@ -137,10 +137,6 @@ describe("AdminPage", () => {
     expect(isSidebarReachable()).toBe(true);
   });
 
-  it("sets a display name so devtools can identify it", () => {
-    expect(AdminPage.displayName).toBe("AdminPage");
-  });
-
   it("opens the title, webhook and linked server the address names, each by its own name", () => {
     aWindow(true);
     searched.media = "media-1";

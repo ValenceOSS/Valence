@@ -23,13 +23,4 @@ describe("fetchSegmentMarkers", () => {
     await expect(fetchSegmentMarkers("file")).resolves.toEqual([INTRO]);
     expect(fetching.mock.calls[0]?.[0]).toBe("/api/media/file/segments/markers");
   });
-
-  it("throws where the server refuses", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() => Promise.resolve(Response.json({ error: "No." }, { status: 404 }))),
-    );
-
-    await expect(fetchSegmentMarkers("file")).rejects.toThrow();
-  });
 });

@@ -55,13 +55,6 @@ afterEach(() => {
 });
 
 describe("AccountPane", () => {
-  it("names the page above what is on it", async () => {
-    const drawn = await render(drawPane());
-
-    expect(drawn.getByText("Playback")).toBeTruthy();
-    expect(drawn.getByText("Skip intros")).toBeTruthy();
-  });
-
   it("hands the account the pane, for the remote to be sent into", async () => {
     const holds = jest.fn();
 
@@ -102,10 +95,6 @@ describe("AccountPane", () => {
 
     expect(held.press?.(PRESS)).toBe(true);
     expect(onCloseList).toHaveBeenCalledTimes(1);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AccountPane.displayName).toBe("AccountPane");
   });
 
   it("closes a list it has open once the page goes out of sight", async () => {

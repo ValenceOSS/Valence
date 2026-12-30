@@ -33,13 +33,6 @@ describe("useTheColours", () => {
     expect((await renderHook(() => useTheColours())).result.current).toBe(theColours.dark);
   });
 
-  it("reads the same preference the browser client writes", async () => {
-    jest.mocked(useColorScheme).mockReturnValue("dark");
-    chooseTheme("light");
-
-    expect((await renderHook(() => useTheColours())).result.current).toBe(theColours.light);
-  });
-
   it("draws in a plugin theme chosen on this phone, for the scheme it has colours for", async () => {
     jest.mocked(useColorScheme).mockReturnValue("dark");
     const theme = PluginThemeSchema.parse({

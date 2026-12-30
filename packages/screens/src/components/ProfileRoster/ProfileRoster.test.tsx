@@ -16,17 +16,6 @@ describe("ProfileRoster", () => {
     expect(screen.getByText("Adult · No requests")).toBeInTheDocument();
   });
 
-  it("says an ordinary profile is an adult, and nothing more", () => {
-    render(
-      <ProfileRoster
-        profiles={[aViewerProfile({ id: "sam", name: "Sam", isOwner: false, mayRequest: true })]}
-        onAdd={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByText("Adult")).toBeInTheDocument();
-  });
-
   it("marks a profile that needs a PIN before it can be used", () => {
     render(
       <ProfileRoster
@@ -56,26 +45,6 @@ describe("ProfileRoster", () => {
 
     expect(screen.getByText("Child")).toBeInTheDocument();
     expect(screen.getByText("Adult · Owner · PIN")).toBeInTheDocument();
-  });
-
-  it("draws what may be done to each profile at the end of its row", () => {
-    render(
-      <ProfileRoster
-        profiles={[OWNER, KID]}
-        menuFor={(profile) => <span>{`menu for ${profile.name}`}</span>}
-        onAdd={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByText("menu for Kid")).toBeInTheDocument();
-  });
-
-  it("offers a button to add somebody, and nothing to fill in until it is pressed", () => {
-    render(<ProfileRoster profiles={[OWNER]} mayMakeKids onAdd={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: "Add a profile" })).toBeInTheDocument();
-    expect(screen.queryByRole("textbox", { name: "Add a profile" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("group", { name: "Age group" })).not.toBeInTheDocument();
   });
 
   it("opens a name to fill in, ready to type, and puts it away again on Cancel", async () => {

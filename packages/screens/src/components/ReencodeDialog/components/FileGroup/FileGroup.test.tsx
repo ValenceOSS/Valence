@@ -74,30 +74,12 @@ describe("FileGroup", () => {
     expect(screen.queryByRole("checkbox", { name: /Grace/ })).toBeNull();
   });
 
-  it("opens to them", async () => {
-    render(<FileGroup {...props} group={programme} />);
-
-    await userEvent.click(screen.getByRole("button", { name: /Expand Pluribus/ }));
-
-    expect(screen.getByRole("checkbox", { name: /Grace/ })).toBeInTheDocument();
-  });
-
   it("names an episode by its number, so two called the same are told apart", async () => {
     render(<FileGroup {...props} group={programme} />);
 
     await userEvent.click(screen.getByRole("button", { name: /Expand Pluribus/ }));
 
     expect(screen.getByRole("checkbox", { name: /S1E2 · Grace/ })).toBeInTheDocument();
-  });
-
-  it("takes everything under it when the thing itself is ticked", async () => {
-    const onToggle = vi.fn();
-
-    render(<FileGroup {...props} group={programme} onToggle={onToggle} />);
-
-    await userEvent.click(screen.getByRole("checkbox", { name: /Pluribus/ }));
-
-    expect(onToggle).toHaveBeenCalledWith(programme.items, true);
   });
 
   it("says it is partly taken when only some of it is", () => {
@@ -123,16 +105,6 @@ describe("FileGroup", () => {
 
     expect(screen.queryByRole("button", { name: /is made of/ })).toBeNull();
     expect(screen.getByRole("checkbox", { name: /Azkaban/ })).toBeInTheDocument();
-  });
-
-  it("says why a file would be turned away, against the file it is about", () => {
-    render(
-      <FileGroup {...props} group={alone} refusalFor={() => "Somebody is watching it now."} />,
-    );
-
-    expect(screen.getByRole("checkbox", { name: /Azkaban/ })).toHaveAccessibleDescription(
-      /Somebody is watching it now/,
-    );
   });
 
   it("names the codec the way a person writes it", () => {

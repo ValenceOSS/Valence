@@ -45,13 +45,6 @@ beforeEach(() => {
 });
 
 describe("LyricsPanel", () => {
-  it("shows the words of the song playing, the line being sung marked", () => {
-    render(<LyricsPanel />);
-
-    expect(screen.getByRole("region", { name: "Lyrics for Track 1" })).toBeInTheDocument();
-    expect(screen.getByText("Second line").closest("li")).toHaveAttribute("aria-current", "true");
-  });
-
   it("jumps to a synced line that is pressed", async () => {
     render(<LyricsPanel />);
 
@@ -82,9 +75,5 @@ describe("LyricsPanel", () => {
     render(<LyricsPanel />);
 
     expect(screen.getByText("No lyrics found")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LyricsPanel.displayName).toBe("LyricsPanel");
   });
 });

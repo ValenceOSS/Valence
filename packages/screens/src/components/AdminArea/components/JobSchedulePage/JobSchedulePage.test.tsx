@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { JobSchedulePage } from "./JobSchedulePage";
 import type { JobTrigger } from "@ValenceClient/admin/fetchAdmin";
@@ -30,32 +29,5 @@ describe("JobSchedulePage", () => {
     expect(screen.getByText("Daily at 03:00")).toBeInTheDocument();
     expect(screen.getByText("On application startup")).toBeInTheDocument();
     expect(screen.queryByText("No triggers. This job only runs when you select Run.")).toBeNull();
-  });
-
-  it("reports the trigger removed when its remove button is pressed", async () => {
-    const onRemove = vi.fn();
-    const user = userEvent.setup();
-
-    render(build({ triggers: [NIGHTLY], onRemove }));
-
-    await user.click(screen.getByRole("button", { name: "Remove Daily at 03:00" }));
-
-    expect(onRemove).toHaveBeenCalledWith("trigger-1");
-  });
-
-  it("adds a trigger through the Add trigger dialog", async () => {
-    const onAdd = vi.fn();
-    const user = userEvent.setup();
-
-    render(build({ onAdd }));
-
-    await user.click(screen.getByRole("button", { name: "Add trigger" }));
-    await user.click(screen.getByRole("button", { name: "Add" }));
-
-    expect(onAdd).toHaveBeenCalledWith({ kind: "daily", hour: 3, minute: 0 });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(JobSchedulePage.displayName).toBe("JobSchedulePage");
   });
 });

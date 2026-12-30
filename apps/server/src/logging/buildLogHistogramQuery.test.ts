@@ -26,18 +26,6 @@ const queryFor = (filters: Partial<LogFilters>) => {
 };
 
 describe("buildLogHistogramQuery", () => {
-  it("counts events, so a record that repeated counts as often as it did", () => {
-    expect(queryFor({}).sql).toContain('sum("count")');
-  });
-
-  it("groups them by stretch of time and by level", () => {
-    const { sql } = queryFor({});
-
-    expect(sql).toContain("group by");
-    expect(sql).toContain('extract(epoch from "log_record"."at")');
-    expect(sql).toContain('"log_record"."level"');
-  });
-
   it("divides time by the width of a bar, the same way wherever it is written", () => {
     const { sql, params } = queryFor({});
 

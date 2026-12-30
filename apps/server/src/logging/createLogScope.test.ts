@@ -4,10 +4,6 @@ import { createLogScope } from "./createLogScope";
 const pause = () => new Promise((resolve) => setTimeout(resolve, 1));
 
 describe("createLogScope", () => {
-  it("knows nothing outside any work", () => {
-    expect(createLogScope().current()).toStrictEqual({});
-  });
-
   it("carries what the work is about while it runs", async () => {
     const scope = createLogScope();
 

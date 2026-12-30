@@ -21,12 +21,6 @@ describe("chosenOf", () => {
     expect(chosenOf(TRANSPARENCY)).toBe("system");
   });
 
-  it("answers what was kept", () => {
-    platformInUse().store.write(TRANSPARENCY.key, "reduced");
-
-    expect(chosenOf(TRANSPARENCY)).toBe("reduced");
-  });
-
   it("answers the fallback where what was kept is no longer an answer", () => {
     platformInUse().store.write(TRANSPARENCY.key, "murky");
 

@@ -30,17 +30,4 @@ describe("RailCardArt", () => {
 
     expect(screen.getByText("Heat")).toBeInTheDocument();
   });
-
-  it("shows how far through it somebody is", () => {
-    render(<RailCardArt title="Heat" watchedFraction={0.25} onSelect={vi.fn()} />);
-
-    expect(screen.getByRole("progressbar", { name: "Watched" })).toHaveAttribute(
-      "aria-valuenow",
-      "25",
-    );
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RailCardArt.displayName).toBe("RailCardArt");
-  });
 });

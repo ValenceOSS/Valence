@@ -98,8 +98,4 @@ describe("EditableList", () => {
 
     expect(screen.queryByText("No rules yet.")).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(EditableList.displayName).toBe("EditableList");
-  });
 });

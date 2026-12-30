@@ -100,8 +100,4 @@ describe("ScrollRail", () => {
 
     expect(thumb.parentElement).toHaveClass("h-1");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ScrollRail.displayName).toBe("ScrollRail");
-  });
 });

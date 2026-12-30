@@ -120,47 +120,6 @@ afterEach(() => {
 });
 
 describe("ProfileGate", () => {
-  it("opens on the wordmark before it asks anything", () => {
-    renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
-
-    expect(screen.queryByText("Who’s watching?")).not.toBeInTheDocument();
-  });
-
-  it("asks who is watching once the wordmark has moved aside", async () => {
-    renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
-
-    await arrive();
-
-    expect(screen.getByText("Who’s watching?")).toBeInTheDocument();
-  });
-
-  it("shows everybody who could sign in", async () => {
-    renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
-
-    await arrive();
-
-    expect(screen.getByRole("button", { name: /Marques/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Sam/ })).toBeInTheDocument();
-  });
-
-  it("draws the picture the household chose behind the faces", async () => {
-    serverWith(HOUSEHOLD, { ok: true }, "/api/splashscreen?v=a.jpg");
-
-    const { container } = renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
-
-    await arrive();
-
-    expect(container.querySelector('img[src="/api/splashscreen?v=a.jpg"]')).not.toBeNull();
-  });
-
-  it("keeps its own ground where no picture was chosen", async () => {
-    const { container } = renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
-
-    await arrive();
-
-    expect(container.querySelector('img[src^="/api/splashscreen"]')).toBeNull();
-  });
-
   describe("a server that does not show who lives here", () => {
     it("asks for a username or an address instead of a wall of faces", async () => {
       serverWith("refused");
@@ -172,16 +131,6 @@ describe("ProfileGate", () => {
       expect(screen.getByLabelText("Username or email")).toBeInTheDocument();
       expect(screen.getByLabelText("Password")).toBeInTheDocument();
       expect(screen.queryByText("Who’s watching?")).not.toBeInTheDocument();
-    });
-
-    it("does not sit on the spinner, which is what a refusal used to look like", async () => {
-      serverWith("refused");
-
-      renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
-
-      await arrive();
-
-      expect(screen.queryByText("Loading profiles")).not.toBeInTheDocument();
     });
 
     it("signs in with the address and password", async () => {
@@ -315,9 +264,8 @@ describe("ProfileGate", () => {
     await actor.type(screen.getByLabelText("Password"), "a password");
     await actor.click(screen.getByRole("button", { name: /Sign in/ }));
 
-    await waitFor(() => {
-      expect(screen.getByText("Marques")).toBeInTheDocument();
-    });
+    expect(await screen.findByLabelText("Authenticator code")).toBeInTheDocument();
+    expect(screen.getByText("Marques")).toBeInTheDocument();
   });
 
   it("says it was the password when it was, rather than failing silently", async () => {
@@ -561,14 +509,6 @@ describe("ProfileGate", () => {
       expect(screen.getByRole("button", { name: /Person 11/ })).toHaveFocus();
     });
   });
-
-  it("calls the instance whatever it is called", async () => {
-    renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} name="The Cinema" />);
-
-    await arrive();
-
-    expect(screen.getAllByText(/The Cinema/).length).toBeGreaterThan(0);
-  });
 });
 
 describe("signing in with a passkey instead of a password", () => {
@@ -585,12 +525,6 @@ describe("signing in with a passkey instead of a password", () => {
 
     return actor;
   };
-
-  it("offers a passkey when the browser has them", async () => {
-    await askedForAPassword();
-
-    expect(await screen.findByRole("button", { name: /Passkey/ })).toBeInTheDocument();
-  });
 
   it("offers nothing of the sort when the browser has none", async () => {
     const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
@@ -830,13 +764,6 @@ describe("shown inside the desktop client", () => {
 });
 
 describe("choosing a theme before signing in", () => {
-  it("offers the choice on the way in, where somebody first sees the colours", async () => {
-    renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);
-    await arrive();
-
-    expect(screen.getByRole("button", { name: "Theme: System" })).toBeInTheDocument();
-  });
-
   it("takes the theme somebody picks without making them sign in first", async () => {
     const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
     renderInAnAddress(<ProfileGate onSignedIn={vi.fn()} />);

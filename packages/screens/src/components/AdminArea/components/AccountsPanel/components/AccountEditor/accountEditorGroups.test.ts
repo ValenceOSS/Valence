@@ -21,20 +21,6 @@ describe("accountEditorGroups", () => {
     ]);
   });
 
-  it("heads the groups after the first as somebody’s own account does", () => {
-    expect(
-      accountEditorGroups({ manageAccounts: true, giveRoles: true }).map((group) => group.label),
-    ).toEqual([undefined, "Sign-in and devices", "Access"]);
-  });
-
-  it("names each page", () => {
-    expect(
-      accountEditorGroups({ manageAccounts: true, giveRoles: true }).flatMap((group) =>
-        group.items.map((item) => item.label),
-      ),
-    ).toEqual(["Profile", "Profiles", "Security", "Devices", "Libraries", "Roles", "Streaming"]);
-  });
-
   it("leaves out the devices for an administrator who may not manage accounts", () => {
     expect(pagesFor({ manageAccounts: false, giveRoles: true })).toEqual([
       ["profile"],
@@ -56,15 +42,5 @@ describe("accountEditorGroups", () => {
 
     expect(groups).toEqual([["profile"], ["profiles", "signIn"], ["libraries", "streaming"]]);
     expect(groups.every((pages) => pages.length > 0)).toBe(true);
-  });
-
-  it("gives every page an icon and a filled one for when it is chosen", () => {
-    for (const item of accountEditorGroups({ manageAccounts: true, giveRoles: true }).flatMap(
-      (group) => group.items,
-    )) {
-      expect(item.icon).toBeDefined();
-      expect(item.activeIcon).toBeDefined();
-      expect(item.activeIcon).not.toBe(item.icon);
-    }
   });
 });

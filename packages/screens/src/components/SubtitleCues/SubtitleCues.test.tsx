@@ -140,17 +140,6 @@ afterEach(() => {
 });
 
 describe("SubtitleCues", () => {
-  it("draws what is being said", async () => {
-    served(A_FILE);
-
-    render(
-      <SubtitleCues mediaId={MEDIA_ID} track={PLAIN} atSeconds={2} style={DEFAULT_CAPTION_STYLE} />,
-      { wrapper: CacheScope },
-    );
-
-    expect(await screen.findByText("Hello there")).toBeInTheDocument();
-  });
-
   it("draws nothing where nobody is speaking", async () => {
     served(A_FILE);
 
@@ -501,28 +490,6 @@ describe("SubtitleCues", () => {
     const line = (await screen.findByText("Episode 4")).closest("p");
 
     expect(line?.parentElement).toHaveStyle({ top: "18%" });
-  });
-
-  it("puts two lines meant for the top in the one row there", async () => {
-    servedCues([
-      signOf({ text: "Episode 4" }, { alignment: 8 }),
-      signOf({ text: "The Return" }, { alignment: 8 }),
-    ]);
-
-    render(
-      <SubtitleCues
-        mediaId={MEDIA_ID}
-        track={SCRIPT}
-        atSeconds={2}
-        style={DEFAULT_CAPTION_STYLE}
-      />,
-      { wrapper: CacheScope },
-    );
-
-    const first = (await screen.findByText("Episode 4")).closest("p");
-    const second = screen.getByText("The Return").closest("p");
-
-    expect(first?.parentElement).toBe(second?.parentElement);
   });
 
   it("centres a line meant for the middle of the picture", async () => {

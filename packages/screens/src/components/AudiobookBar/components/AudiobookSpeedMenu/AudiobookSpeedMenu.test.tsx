@@ -41,8 +41,4 @@ describe("AudiobookSpeedMenu", () => {
     expect(player.read().speed).toBe(1.5);
     expect(screen.getByRole("button", { name: "Speed" })).toHaveTextContent("1.5×");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AudiobookSpeedMenu.displayName).toBe("AudiobookSpeedMenu");
-  });
 });

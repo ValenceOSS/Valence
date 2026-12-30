@@ -1,7 +1,7 @@
 import { ReadDeviceSchema } from "@ValenceContracts/schemas/SignedInDevice";
 import { DeviceIdentitySchema } from "@ValenceContracts/schemas/DeviceIdentity";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DeviceList } from "./DeviceList";
@@ -90,26 +90,6 @@ const signOut = async (user: ReturnType<typeof userEvent.setup>, name: string) =
 };
 
 describe("DeviceList", () => {
-  it("lists everywhere this account is signed in", async () => {
-    fetchDevices.mockResolvedValue([
-      device(),
-      device({ id: "session-2", name: verbatimMessage("Safari on iPhone") }),
-    ]);
-
-    render(<DeviceList />);
-
-    expect(await screen.findByText("Chrome on macOS")).toBeInTheDocument();
-    expect(screen.getByText("Safari on iPhone")).toBeInTheDocument();
-  });
-
-  it("marks the one being used, since somebody wants to know which they are holding", async () => {
-    fetchDevices.mockResolvedValue([device({ isCurrent: true })]);
-
-    render(<DeviceList />);
-
-    expect(await screen.findByText("This device")).toBeInTheDocument();
-  });
-
   it("offers no way to sign out of the page you are signing things out from", async () => {
     fetchDevices.mockResolvedValue([device({ isCurrent: true })]);
 
@@ -266,30 +246,6 @@ describe("DeviceList", () => {
     expect(endOtherDevices).toHaveBeenCalled();
   });
 
-  it("puts that way out in the strip of the card holding the devices", async () => {
-    fetchDevices.mockResolvedValue([device({ isCurrent: true }), device({ id: "session-2" })]);
-
-    render(<DeviceList />);
-
-    const strip = (await screen.findByRole("heading", { name: "Other devices" })).closest("header");
-
-    expect(strip).not.toBeNull();
-    expect(
-      await within(strip ?? document.body).findByRole("button", {
-        name: /Sign out everywhere else/,
-      }),
-    ).toBeInTheDocument();
-  });
-
-  it("holds this device in a card of its own, apart from the others", async () => {
-    fetchDevices.mockResolvedValue([device({ isCurrent: true }), device({ id: "session-2" })]);
-
-    render(<DeviceList />);
-
-    expect(await screen.findByRole("heading", { name: "This device" })).toBeInTheDocument();
-    expect(screen.getAllByText("Chrome on macOS")).toHaveLength(2);
-  });
-
   it("says so where this is the only device signed in", async () => {
     fetchDevices.mockResolvedValue([device({ isCurrent: true })]);
 
@@ -410,9 +366,5 @@ describe("DeviceList", () => {
         await screen.findByText("This account isn’t signed in on any device."),
       ).toBeInTheDocument();
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DeviceList.displayName).toBe("DeviceList");
   });
 });

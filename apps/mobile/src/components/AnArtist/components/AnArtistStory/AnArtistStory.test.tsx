@@ -91,8 +91,4 @@ describe("AnArtistStory", () => {
     expect(await drawn.findByText("From Wikipedia")).toBeTruthy();
     expect(drawn.queryByText("More from Sleep Token")).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AnArtistStory.displayName).toBe("AnArtistStory");
-  });
 });

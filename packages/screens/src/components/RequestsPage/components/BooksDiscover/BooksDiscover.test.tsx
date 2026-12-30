@@ -130,8 +130,4 @@ describe("BooksDiscover", () => {
     expect(await screen.findByText("No books to request")).toBeInTheDocument();
     expect(screen.getByLabelText("Search for a book")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BooksDiscover.displayName).toBe("BooksDiscover");
-  });
 });

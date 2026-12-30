@@ -38,22 +38,6 @@ describe("ArtworkTile", () => {
     );
   });
 
-  it("stands for the catalogue’s own pick when it has no picture", () => {
-    render(
-      <ArtworkTile
-        kind="logo"
-        label="Use the default logo"
-        previewUrl={null}
-        note="Automatic"
-        isChosen={false}
-        isBusy={false}
-        onChoose={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByText("Catalogue default")).toBeInTheDocument();
-  });
-
   it("is told when it is chosen, and shows it is working", async () => {
     const onChoose = vi.fn();
 

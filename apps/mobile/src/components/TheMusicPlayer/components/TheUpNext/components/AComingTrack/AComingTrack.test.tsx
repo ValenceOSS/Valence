@@ -30,18 +30,4 @@ describe("AComingTrack", () => {
 
     expect(drawn.getByText("Smart shuffle")).toBeTruthy();
   });
-
-  it("marks nothing on a song somebody chose", async () => {
-    const drawn = await render(
-      <AComingTrack
-        track={aTrack(4)}
-        at={3}
-        isPick={false}
-        onPlay={jest.fn()}
-        onMenu={jest.fn()}
-      />,
-    );
-
-    expect(drawn.queryByText("Smart shuffle")).toBeNull();
-  });
 });

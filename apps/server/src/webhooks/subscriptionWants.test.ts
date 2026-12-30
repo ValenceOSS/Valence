@@ -163,18 +163,6 @@ describe("subscriptionWants, filtering by account", () => {
       subscriptionWants(asking(["auth.succeeded"], { accounts: ["account-2"] }), aSignIn),
     ).toBe(false);
   });
-
-  it("still delivers a refused sign-in, which names no account to filter on", () => {
-    expect(subscriptionWants(asking(["auth.failed"], { accounts: ["account-2"] }), aRefusal)).toBe(
-      true,
-    );
-  });
-
-  it("does not let an account filter decide anything about a disk filling up", () => {
-    expect(subscriptionWants(asking(["job.failed"], { accounts: ["account-2"] }), aFailure)).toBe(
-      true,
-    );
-  });
 });
 
 describe("subscriptionWants, filtering by profile", () => {

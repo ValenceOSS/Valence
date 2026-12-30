@@ -16,18 +16,4 @@ describe("AdminPageActions", () => {
 
     expect(screen.getByTestId("bar")).toContainElement(screen.getByText("Add a library"));
   });
-
-  it("draws nothing where there is no bar to put them in", () => {
-    render(
-      <AdminPageActions>
-        <span>Add a library</span>
-      </AdminPageActions>,
-    );
-
-    expect(screen.queryByText("Add a library")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AdminPageActions.displayName).toBe("AdminPageActions");
-  });
 });

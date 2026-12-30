@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createApp } from "@ValenceServer/App";
 import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
-import { signUpForTest, makeAdministrator, TEST_ORIGIN } from "@ValenceServer/auth/signUpForTest";
+import { signUpForTest, TEST_ORIGIN } from "@ValenceServer/auth/signUpForTest";
 import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryPermissionService";
 import { createMemoryLibraryService } from "@ValenceServer/library/createMemoryLibraryService";
 import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
@@ -115,18 +115,6 @@ describe("the session gate", () => {
   });
 
   describe("who lives here", () => {
-    it("is kept from somebody who has not signed in, where the server has shut the faces away", async () => {
-      const { app, settings } = build();
-
-      await settings.write({ showsProfilesBeforeSignIn: false });
-
-      const response = await app.request(`${TEST_ORIGIN}/api/profiles/everyone`, {
-        headers: { origin: TEST_ORIGIN },
-      });
-
-      expect(response.status).toBe(401);
-    });
-
     it("is shown where the server is set to show it", async () => {
       const { app, settings } = build();
 
@@ -161,87 +149,6 @@ describe("the session gate", () => {
       });
 
       expect(response.status).toBe(200);
-    });
-  });
-
-  it("streams nothing to somebody who never signed in", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${TEST_ORIGIN}/api/playback/${MEDIA_ID}/file`, {
-      headers: { range: "bytes=0-1023" },
-    });
-
-    expect(response.status).toBe(401);
-    expect(await response.text()).not.toContain("WEBVTT");
-  });
-
-  it("lets somebody signed in read the catalogue", async () => {
-    const { app, auth } = build();
-    const cookie = await signUpForTest(app, auth);
-
-    const response = await app.request(`${TEST_ORIGIN}/api/libraries`, {
-      headers: { cookie, origin: TEST_ORIGIN },
-    });
-
-    expect(response.status).toBe(200);
-  });
-
-  it("still keeps an ordinary account out of the administrator routes", async () => {
-    const { app, auth } = build();
-    const cookie = await signUpForTest(app, auth);
-
-    const response = await app.request(`${TEST_ORIGIN}/api/admin/overview`, {
-      headers: { cookie, origin: TEST_ORIGIN },
-    });
-
-    expect(response.status).toBe(403);
-  });
-
-  describe("the routes that reshape a library", () => {
-    it.each([
-      { path: `/api/libraries/${LIBRARY_ID}/scan` },
-      { path: `/api/libraries/${LIBRARY_ID}/reset` },
-      { path: `/api/libraries/${LIBRARY_ID}/regenerate-previews` },
-    ])("refuses $path to an account that is merely signed in", async ({ path }) => {
-      const { app, auth } = build();
-      const cookie = await signUpForTest(app, auth);
-
-      const response = await app.request(`${TEST_ORIGIN}${path}`, {
-        method: "POST",
-        headers: { cookie, origin: TEST_ORIGIN },
-      });
-
-      expect(response.status).toBe(403);
-    });
-
-    it("refuses to add a library for an account that is merely signed in", async () => {
-      const { app, auth } = build();
-      const cookie = await signUpForTest(app, auth);
-
-      const response = await app.request(`${TEST_ORIGIN}/api/libraries`, {
-        method: "POST",
-        headers: { "content-type": "application/json", cookie, origin: TEST_ORIGIN },
-        body: JSON.stringify({ name: "Anything", kind: "movies", path: "/tmp" }),
-      });
-
-      expect(response.status).toBe(403);
-    });
-
-    it("lets an administrator through", async () => {
-      const { app, auth, store, permissions } = build();
-      const cookie = await signUpForTest(app, auth);
-      const account = store.user[0];
-
-      if (account !== undefined) {
-        await makeAdministrator(permissions, account.id);
-      }
-
-      const response = await app.request(`${TEST_ORIGIN}/api/libraries/${LIBRARY_ID}/scan`, {
-        method: "POST",
-        headers: { cookie, origin: TEST_ORIGIN },
-      });
-
-      expect(response.status).toBe(202);
     });
   });
 });

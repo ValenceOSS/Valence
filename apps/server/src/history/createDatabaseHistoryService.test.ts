@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { library, mediaItem, series, watchHistory, watchTally } from "#dialect/Schema";
+import {
+  library,
+  libraryBlock,
+  mediaItem,
+  series,
+  watchHistory,
+  watchTally,
+} from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { createDatabaseHistoryService } from "./createDatabaseHistoryService";
@@ -225,5 +232,65 @@ describe("createDatabaseHistoryService", { timeout: STARTING_POSTGRES_MS }, () =
     await history.forgetAll("sam");
 
     expect(await db.select().from(watchTally)).toEqual([]);
+  });
+
+  it("leaves what the account may no longer reach out of the list and the summary, tally included", async () => {
+    const { db } = await aHousehold();
+    const history = createDatabaseHistoryService(db);
+    const seen = { secondsWatched: 600, isFinished: true };
+    const member = {
+      kind: "account",
+      accountId: "account",
+      profileId: "pat",
+      isAdministrator: false,
+    } as const;
+
+    await db.insert(library).values({ id: "telly", name: "Telly", kind: "shows", path: "/telly" });
+    await db.insert(mediaItem).values(aMediaItemRow("one", "telly"));
+    await history.record("pat", "film", { ...seen, at: EVENING });
+    await history.prune(LATER);
+    await history.record("pat", "film", { ...seen, at: NEXT_DAY });
+    await history.record("pat", "one", { ...seen, at: NEXT_DAY });
+
+    expect((await history.summarise(member, "pat", null)).secondsWatched).toBe(1800);
+
+    await db.insert(libraryBlock).values({ userId: "account", libraryId: "films" });
+
+    expect((await history.list(member, "pat")).map((one) => one.mediaItemId)).toEqual(["one"]);
+    expect((await history.summarise(member, "pat", null)).secondsWatched).toBe(600);
+  });
+
+  it("lists one profile’s viewings only, most recent first and a page at a time", async () => {
+    const { db, viewer } = await aHousehold();
+    const history = createDatabaseHistoryService(db);
+    const seen = { secondsWatched: 600, isFinished: false };
+
+    await db
+      .insert(mediaItem)
+      .values([aMediaItemRow("second", "films"), aMediaItemRow("third", "films")]);
+    await history.record("pat", "second", { ...seen, at: LATER });
+    await history.record("pat", "third", { ...seen, at: NEXT_DAY });
+    await history.record("pat", "film", { ...seen, at: EVENING });
+    await history.record("sam", "film", { ...seen, at: NEXT_DAY });
+
+    const first = await history.list(viewer, "pat", { limit: 2 });
+    const rest = await history.list(viewer, "pat", { limit: 2, offset: 2 });
+
+    expect(first.map((one) => one.mediaItemId)).toEqual(["third", "second"]);
+    expect(rest.map((one) => one.mediaItemId)).toEqual(["film"]);
+  });
+
+  it("forgets no viewing of another profile, whether asked for one or for all", async () => {
+    const { db, viewer } = await aHousehold();
+    const history = createDatabaseHistoryService(db);
+    const seen = { secondsWatched: 600, isFinished: false, at: EVENING };
+    const theirs = await history.record("sam", "film", seen);
+
+    await history.record("pat", "film", seen);
+
+    await expect(history.forget("pat", theirs?.id ?? "")).resolves.toBe(false);
+    await expect(history.forgetAll("pat")).resolves.toBe(1);
+    expect(await history.list(viewer, "pat")).toEqual([]);
+    expect((await history.list(viewer, "sam")).map((one) => one.id)).toEqual([theirs?.id]);
   });
 });

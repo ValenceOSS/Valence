@@ -1,5 +1,5 @@
 import { AccessibilityInfo } from "react-native";
-import { act, render, userEvent } from "@testing-library/react-native";
+import { act, render } from "@testing-library/react-native";
 import { ScreenTimeRunningLow } from "./ScreenTimeRunningLow";
 
 afterEach(() => {
@@ -7,12 +7,6 @@ afterEach(() => {
 });
 
 describe("ScreenTimeRunningLow", () => {
-  it("says five minutes of screen time are left", async () => {
-    const drawn = await render(<ScreenTimeRunningLow onGone={jest.fn()} />);
-
-    expect(drawn.getByText("Five minutes of screen time left")).toBeTruthy();
-  });
-
   it("says it aloud to a screen reader as it appears, once", async () => {
     const announced = jest
       .spyOn(AccessibilityInfo, "announceForAccessibility")
@@ -29,15 +23,6 @@ describe("ScreenTimeRunningLow", () => {
     expect(announced).toHaveBeenCalledTimes(saidSoFar);
 
     announced.mockRestore();
-  });
-
-  it("goes when it is dismissed", async () => {
-    const onGone = jest.fn();
-    const drawn = await render(<ScreenTimeRunningLow onGone={onGone} />);
-
-    await userEvent.press(drawn.getByLabelText("Dismiss"));
-
-    expect(onGone).toHaveBeenCalled();
   });
 
   it("goes by itself once it has been up long enough to read", async () => {

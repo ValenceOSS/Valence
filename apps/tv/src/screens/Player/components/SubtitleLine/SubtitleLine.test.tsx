@@ -251,22 +251,6 @@ describe("SubtitleLine", () => {
     expect(middle).toHaveStyle({ top: 0, bottom: 0, justifyContent: "center" });
   });
 
-  it("stacks the lines of a row in one column, so two said at once never sit on each other", async () => {
-    const drawn = await render(
-      <SubtitleLine
-        cues={CUES}
-        position={11.5}
-        isPlaying={false}
-        isLifted={false}
-        captionStyle={DEFAULT_CAPTION_STYLE}
-      />,
-    );
-
-    expect(drawn.getByText("Where are you going?").parent?.parent).toBe(
-      drawn.getByText("Home").parent?.parent,
-    );
-  });
-
   it("draws two different lines with the same times as two lines", async () => {
     const said = jest.spyOn(console, "error").mockImplementation(() => undefined);
 

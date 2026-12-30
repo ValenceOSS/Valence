@@ -38,13 +38,6 @@ describe("HistoryArrows", () => {
     expect(forward).toHaveClass("disabled:opacity-50");
   });
 
-  it("draws the two as halves of one shape", () => {
-    draw();
-
-    expect(screen.getByRole("button", { name: "Go back" })).toHaveClass("rounded-e-none");
-    expect(screen.getByRole("button", { name: "Go forward" })).toHaveClass("rounded-s-none");
-  });
-
   it("names the keys that do the same once the pointer rests on one", async () => {
     const user = userEvent.setup();
 
@@ -54,9 +47,5 @@ describe("HistoryArrows", () => {
 
     expect(await screen.findByText("]")).toBeInTheDocument();
     expect(screen.getByText("⌘")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(HistoryArrows.displayName).toBe("HistoryArrows");
   });
 });

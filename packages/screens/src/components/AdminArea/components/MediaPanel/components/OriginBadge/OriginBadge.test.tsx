@@ -8,10 +8,4 @@ describe("OriginBadge", () => {
 
     expect(screen.getByText("Linked to a download · qBittorrent")).toBeInTheDocument();
   });
-
-  it("says a file was found on the disk", () => {
-    render(<OriginBadge origin={{ source: "disk", via: null, link: "alone" }} />);
-
-    expect(screen.getByText("Found on disk")).toBeInTheDocument();
-  });
 });

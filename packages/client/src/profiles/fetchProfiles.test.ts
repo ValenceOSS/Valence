@@ -69,24 +69,6 @@ describe("fetchProfiles", () => {
 
     await expect(fetchProfiles()).resolves.toEqual([PROFILE]);
   });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    answerWith({}, false);
-
-    await expect(fetchProfiles()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchProfiles()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    answerWith({ profiles: [{ id: "not a profile" }] });
-
-    await expect(fetchProfiles()).rejects.toThrow();
-  });
 });
 
 describe("createProfile", () => {

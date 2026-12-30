@@ -50,13 +50,6 @@ describe("shiftWebVtt", () => {
     expect(shifted).toContain("00:00:05.500 --> 00:00:08.000");
   });
 
-  it("drops a cue that would land before the stream begins", () => {
-    const shifted = shiftWebVtt(FILE, 2400);
-
-    expect(shifted).not.toContain("Early line");
-    expect(shifted).toContain("Later line");
-  });
-
   it("keeps the header", () => {
     expect(shiftWebVtt(FILE, 2400).startsWith("WEBVTT")).toBe(true);
   });

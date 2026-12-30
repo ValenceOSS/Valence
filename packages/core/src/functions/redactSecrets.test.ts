@@ -122,10 +122,6 @@ describe("redactSecrets", () => {
     expect(line).not.toContain("abcdef0123456789");
     expect(line).not.toContain("zyxwvu9876543210");
   });
-
-  it("leaves an empty line alone", () => {
-    expect(redactSecrets("")).toBe("");
-  });
 });
 
 describe("a cookie set before the rename", () => {

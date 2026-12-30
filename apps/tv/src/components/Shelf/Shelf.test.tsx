@@ -27,8 +27,6 @@ const DUNE = aTitle(1, "Dune");
 
 const ARRIVAL = aTitle(2, "Arrival");
 
-const SourceSchema = z.array(z.object({ uri: z.string() }));
-
 const FillSchema = z.object({ backgroundColor: z.string(), flex: z.number() });
 
 const NO_PROGRESS: ReadonlyMap<string, WatchProgress> = new Map();
@@ -42,32 +40,7 @@ const progressShown = (drawn: Drawn): number[] =>
     return style.success && style.data.backgroundColor === "#ffffff" ? [style.data.flex] : [];
   });
 
-const WidthSchema = z.object({ width: z.number(), height: z.number() });
-
-const cardWidthsIn = (drawn: Drawn): number[] =>
-  (drawn.root?.queryAll((node) => node.type === "View") ?? []).flatMap((node) => {
-    const style = WidthSchema.safeParse(StyleSheet.flatten(node.props.style));
-
-    return style.success ? [style.data.width] : [];
-  });
-
 describe("Shelf", () => {
-  it("names the row and shows its titles", async () => {
-    const drawn = await render(
-      <Shelf
-        title="Recently added"
-        items={[DUNE, ARRIVAL]}
-        progress={NO_PROGRESS}
-        onOpen={jest.fn()}
-      />,
-      { wrapper: CacheScope },
-    );
-
-    expect(drawn.getByText("Recently added")).toBeOnTheScreen();
-    expect(drawn.getByRole("button", { name: "Dune" })).toBeOnTheScreen();
-    expect(drawn.getByRole("button", { name: "Arrival" })).toBeOnTheScreen();
-  });
-
   it("says which title was chosen", async () => {
     const onOpen = jest.fn();
     const drawn = await render(
@@ -147,28 +120,6 @@ describe("Shelf", () => {
     expect(progressShown(drawn)).toEqual([0.25]);
   });
 
-  it("names episodes for their programme and says which they are", async () => {
-    const episode = {
-      ...aTitle(3, "Pilot"),
-      seriesTitle: "Severance",
-      seasonNumber: 1,
-      episodeNumber: 1,
-    };
-    const drawn = await render(
-      <Shelf
-        title="Next up"
-        items={[episode]}
-        progress={NO_PROGRESS}
-        onOpen={jest.fn()}
-        areEpisodes
-      />,
-      { wrapper: CacheScope },
-    );
-
-    expect(drawn.getByRole("button", { name: "Severance" })).toBeOnTheScreen();
-    expect(drawn.getByText("S1 · E1  Pilot")).toBeOnTheScreen();
-  });
-
   it("draws again when it is handed different titles or a different name", async () => {
     const onOpen = jest.fn();
     const drawn = await render(
@@ -201,50 +152,5 @@ describe("Shelf", () => {
     );
 
     expect(drawn.getByRole("button", { name: "Dune" })).toBeOnTheScreen();
-  });
-
-  it("draws its cards at a shelf’s own size", async () => {
-    const drawn = await render(
-      <Shelf title="Recently added" items={[DUNE]} progress={NO_PROGRESS} onOpen={jest.fn()} />,
-      { wrapper: CacheScope },
-    );
-
-    expect(cardWidthsIn(drawn)).toContain(420);
-    expect(cardWidthsIn(drawn)).not.toContain(546);
-  });
-
-  it("draws its cards larger where it is asked to, as a kids’ front page does", async () => {
-    const drawn = await render(
-      <Shelf
-        title="Recently added"
-        items={[DUNE]}
-        progress={NO_PROGRESS}
-        onOpen={jest.fn()}
-        isLarge
-      />,
-      { wrapper: CacheScope },
-    );
-
-    expect(cardWidthsIn(drawn)).toContain(546);
-    expect(cardWidthsIn(drawn)).not.toContain(420);
-  });
-
-  it("draws each episode with its programme’s own picture where asked to", async () => {
-    const episode = { ...aTitle(3, "Pilot"), seriesTitle: "Severance", hasBackdrop: true };
-    const drawn = await render(
-      <Shelf
-        title="Continue watching"
-        items={[episode]}
-        progress={NO_PROGRESS}
-        onOpen={jest.fn()}
-        areProgrammes
-      />,
-      { wrapper: CacheScope },
-    );
-    const pictures = (
-      drawn.root?.queryAll((node) => node.type === "ViewManagerAdapter_ExpoImage") ?? []
-    ).flatMap((node) => SourceSchema.parse(node.props.source).map((source) => source.uri));
-
-    expect(pictures).toEqual([`/api/media/${episode.id}/image/backdrop?of=title&size=medium`]);
   });
 });

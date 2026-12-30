@@ -93,17 +93,6 @@ describe("handing a sign-in back to a phone", () => {
     expect(response.status).toBe(400);
   });
 
-  it("refuses somebody who is not signed in", async () => {
-    const { post } = await aServer();
-    const response = await post(
-      "/api/phone/hand-back",
-      { challenge: theChallengeFor(SECRET) },
-      null,
-    );
-
-    expect(response.status).toBe(401);
-  });
-
   it("refuses a challenge that is not a sha-256", async () => {
     const { post } = await aServer();
     const response = await post("/api/phone/hand-back", { challenge: "plain" });

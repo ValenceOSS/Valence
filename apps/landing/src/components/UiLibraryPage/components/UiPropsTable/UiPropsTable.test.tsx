@@ -37,26 +37,9 @@ describe("UiPropsTable", () => {
     expect(screen.getByText("'quiet'")).toBeInTheDocument();
   });
 
-  it("spells out the values a prop takes", () => {
-    render(<UiPropsTable doc={DOC} />);
-
-    expect(screen.getByText("quiet")).toBeInTheDocument();
-    expect(screen.getByText("loud")).toBeInTheDocument();
-  });
-
-  it("names what the props inherit", () => {
-    render(<UiPropsTable doc={DOC} />);
-
-    expect(screen.getByText("HTMLAttributes<HTMLSpanElement>")).toBeInTheDocument();
-  });
-
   it("says so when a component takes no props of its own", () => {
     render(<UiPropsTable doc={{ ...DOC, props: [], inherits: [] }} />);
 
     expect(screen.getByText("Chip takes no props of its own.")).toBeInTheDocument();
-  });
-
-  it("is named for people who cannot see it", () => {
-    expect(UiPropsTable.displayName).toBe("UiPropsTable");
   });
 });

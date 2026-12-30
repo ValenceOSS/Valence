@@ -47,8 +47,4 @@ describe("RadioRow", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Popular FM/ })).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RadioRow.displayName).toBe("RadioRow");
-  });
 });

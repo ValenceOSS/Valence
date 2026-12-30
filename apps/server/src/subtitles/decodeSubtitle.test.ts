@@ -41,10 +41,6 @@ describe("reading a subtitle file that need not be UTF-8", () => {
     expect(decoded).toEqual({ text: "Привет", charset: "utf-8", decidedBy: "utf8" });
   });
 
-  it("reads plain ASCII as UTF-8 rather than guessing from the language", () => {
-    expect(decodeSubtitle(encoded("Hello", "utf-8"), "ja").charset).toBe("utf-8");
-  });
-
   it("reads a Russian track that is not UTF-8 as the encoding Russian subtitles come in", () => {
     const decoded = decodeSubtitle(CYRILLIC_IN_WINDOWS_1251, "ru");
 

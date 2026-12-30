@@ -65,10 +65,4 @@ describe("fetchUpNext", () => {
 
     expect(artworkRevisions.of(AN_EPISODE.id)).toBe(42);
   });
-
-  it("fails where the server would not answer", async () => {
-    fetchMock.mockResolvedValue(said({}, false));
-
-    await expect(fetchUpNext()).rejects.toThrow();
-  });
 });

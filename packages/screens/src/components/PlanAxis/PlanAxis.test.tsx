@@ -10,19 +10,6 @@ const draw = (axis: Parameters<typeof PlanAxis>[0]) =>
   );
 
 describe("PlanAxis", () => {
-  it("shows what was decided with the reason underneath", () => {
-    draw({ name: "Video", kind: "transcode", reason: "Client does not support hevc" });
-
-    expect(screen.getByText("transcode")).toBeInTheDocument();
-    expect(screen.getByText("Client does not support hevc")).toBeInTheDocument();
-  });
-
-  it("shows the ceiling being encoded to beside the decision", () => {
-    draw({ name: "Audio", kind: "transcode", reason: null, ceiling: "192 kbps" });
-
-    expect(screen.getByText("192 kbps")).toBeInTheDocument();
-  });
-
   it("writes a burn-in as words", () => {
     draw({ name: "Subtitles", kind: "burnIn", reason: null });
 
@@ -33,9 +20,5 @@ describe("PlanAxis", () => {
     draw({ name: "Video", kind: null, reason: null });
 
     expect(screen.getByText("deciding")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PlanAxis.displayName).toBe("PlanAxis");
   });
 });

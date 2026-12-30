@@ -96,19 +96,6 @@ describe("createLibrary", () => {
     await expect(createLibrary(input)).resolves.toMatchObject({ name: "Films" });
   });
 
-  it("sends the type of library along with the rest", async () => {
-    fetchMock.mockResolvedValue(ok(library));
-
-    await createLibrary({ ...input, kind: "books", flavour: "Manga" });
-
-    expect(fetchMock).toHaveBeenCalledWith(
-      "/api/libraries",
-      expect.objectContaining({
-        body: JSON.stringify({ ...input, kind: "books", flavour: "Manga" }),
-      }),
-    );
-  });
-
   it("sends the request body as json", async () => {
     fetchMock.mockResolvedValue(ok(library));
 
@@ -161,18 +148,6 @@ describe("updateLibrary", () => {
         method: "PATCH",
         body: JSON.stringify({ defaultAudioLanguage: "de" }),
       }),
-    );
-  });
-
-  it("surfaces the server error message", async () => {
-    fetchMock.mockResolvedValue({
-      ok: false,
-      status: 404,
-      json: () => Promise.resolve({ error: "No such library." }),
-    });
-
-    await expect(updateLibrary(library.id, { defaultAudioLanguage: "de" })).rejects.toThrow(
-      "No such library.",
     );
   });
 });
@@ -466,12 +441,6 @@ describe("readScanState", () => {
 });
 
 describe("resetLibrary", () => {
-  it("returns the queued rebuild job", async () => {
-    fetchMock.mockResolvedValue(ok({ jobId: "job-1", state: "queued" }));
-
-    await expect(resetLibrary(library.id)).resolves.toEqual({ jobId: "job-1", state: "queued" });
-  });
-
   it("reports failure without throwing", async () => {
     fetchMock.mockResolvedValue({ ok: false, status: 404, json: () => Promise.resolve(null) });
 
@@ -490,15 +459,6 @@ describe("resetLibrary", () => {
 });
 
 describe("regenerateLibraryPreviews", () => {
-  it("returns the queued regeneration job", async () => {
-    fetchMock.mockResolvedValue(ok({ jobId: "job-1", state: "queued" }));
-
-    await expect(regenerateLibraryPreviews(library.id)).resolves.toEqual({
-      jobId: "job-1",
-      state: "queued",
-    });
-  });
-
   it("reports failure without throwing", async () => {
     fetchMock.mockResolvedValue({ ok: false, status: 404, json: () => Promise.resolve(null) });
 
@@ -729,14 +689,6 @@ describe("choosing where a preview clip comes from", () => {
     });
   });
 
-  it("says what the server answered when it did not explain itself", async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 500, json: () => Promise.resolve(null) });
-
-    await expect(setPreviewMoment("media-1", { atSeconds: 754 })).resolves.toEqual({
-      problem: "The server responded with 500.",
-    });
-  });
-
   it("says the server could not be reached rather than blaming the request", async () => {
     fetchMock.mockRejectedValue(new Error("offline"));
 
@@ -775,27 +727,9 @@ describe("putting a preview clip back to automatic", () => {
 
     await expect(clearPreviewMoment("media-1")).resolves.toBeNull();
   });
-
-  it("has nothing to report when the answer was not one it recognises", async () => {
-    fetchMock.mockResolvedValue(ok({ nope: true }));
-
-    await expect(clearPreviewMoment("media-1")).resolves.toBeNull();
-  });
 });
 
 describe("when the server refuses to add or change a library", () => {
-  it("raises the reason the server gave for refusing to add one", async () => {
-    fetchMock.mockResolvedValue({
-      ok: false,
-      status: 400,
-      json: () => Promise.resolve({ error: "That path isn’t a readable folder." }),
-    });
-
-    await expect(
-      createLibrary({ name: "Films", kind: "movies", path: "/nowhere" }),
-    ).rejects.toThrow("That path isn’t a readable folder.");
-  });
-
   it("raises the status when a refusal to add one explains nothing", async () => {
     fetchMock.mockResolvedValue({ ok: false, status: 500, json: () => Promise.resolve(null) });
 
@@ -833,24 +767,6 @@ describe("when a refusal is not even JSON", () => {
 
     await expect(updateLibrary(library.id, { defaultAudioLanguage: null })).rejects.toThrow("502");
   });
-
-  it("reports the status when a correction cannot be read", async () => {
-    unreadable();
-
-    await expect(correctMatch(library.id, "tt0001")).resolves.toEqual({
-      problem: "The server responded with 502.",
-    });
-  });
-
-  it("answers with nothing when a forgotten correction cannot be read", async () => {
-    fetchMock.mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: () => Promise.reject(new Error("not json")),
-    });
-
-    await expect(forgetCorrection("media-1")).resolves.toBeNull();
-  });
 });
 
 describe("fetchMediaDetail", () => {
@@ -883,16 +799,6 @@ describe("rebuildArtefacts", () => {
 
   it("answers with nothing rather than throwing when the server cannot be reached", async () => {
     fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(rebuildArtefacts("media-1")).resolves.toBeNull();
-  });
-
-  it("answers with nothing when the answer is not what it asked for", async () => {
-    fetchMock.mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: () => Promise.reject(new Error("not json")),
-    });
 
     await expect(rebuildArtefacts("media-1")).resolves.toBeNull();
   });

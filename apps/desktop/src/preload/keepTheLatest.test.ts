@@ -2,10 +2,6 @@ import { describe, expect, it, vi } from "vitest";
 import { keepTheLatest } from "./keepTheLatest";
 
 describe("keepTheLatest", () => {
-  it("knows what it started with", () => {
-    expect(keepTheLatest("none").now()).toBe("none");
-  });
-
   it("hands a late listener what was said before it joined", () => {
     const kept = keepTheLatest("none");
     const listener = vi.fn();

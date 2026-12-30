@@ -93,17 +93,6 @@ describe("TopBar", () => {
     expect(drawn.queryByRole("button", { name: "Shows" })).toBeNull();
   });
 
-  it("holds search, the parts there are and the face of whoever is watching", async () => {
-    const drawn = await render(<TopBar {...aBar()} />);
-
-    expect(drawn.getByRole("button", { name: "Search" })).toBeOnTheScreen();
-    expect(drawn.getByRole("button", { name: "Home" })).toBeOnTheScreen();
-    expect(drawn.getByRole("button", { name: "Films" })).toBeOnTheScreen();
-    expect(drawn.getByRole("button", { name: "Shows" })).toBeOnTheScreen();
-    expect(drawn.getByRole("button", { name: "Ada’s profile" })).toBeOnTheScreen();
-    expect(drawn.getByText("A")).toBeOnTheScreen();
-  });
-
   it("adds music only where there is music to listen to", async () => {
     const without = await render(<TopBar {...aBar()} />);
 

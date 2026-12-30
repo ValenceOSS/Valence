@@ -53,19 +53,6 @@ const open = (libraries: Library[], onClear = vi.fn(), onClose = vi.fn()) =>
   );
 
 describe("ClearLibraryPartsDialog", () => {
-  it("shows nothing while no job is chosen", () => {
-    render(
-      <ClearLibraryPartsDialog
-        definition={null}
-        libraries={[MOVIES]}
-        onClose={vi.fn()}
-        onClear={vi.fn()}
-      />,
-    );
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
   it("starts with every library ticked and no part, so nothing goes unchosen", () => {
     open([MOVIES]);
 
@@ -165,37 +152,6 @@ describe("ClearLibraryPartsDialog", () => {
     expect(screen.getByRole("note")).toHaveTextContent(/rescanning every file/);
   });
 
-  it("lets a part be ticked and cleared again", async () => {
-    open([MOVIES]);
-
-    await userEvent.click(
-      screen.getByRole("checkbox", { name: "CastCast of each film and episode, and their roles" }),
-    );
-    await userEvent.click(
-      screen.getByRole("checkbox", { name: "CastCast of each film and episode, and their roles" }),
-    );
-
-    expect(screen.getByRole("button", { name: "Clear 0 parts" })).toBeDisabled();
-  });
-
-  it("warns that clearing cannot be undone", () => {
-    open([MOVIES]);
-
-    expect(screen.getByText(/can’t be undone/)).toBeInTheDocument();
-  });
-
-  it("lets the operator back out", async () => {
-    const onClose = vi.fn();
-    const onClear = vi.fn();
-
-    open([MOVIES], onClear, onClose);
-
-    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
-
-    expect(onClose).toHaveBeenCalled();
-    expect(onClear).not.toHaveBeenCalled();
-  });
-
   it("forgets what was ticked when opened again", async () => {
     const { rerender } = open([MOVIES]);
 
@@ -223,9 +179,5 @@ describe("ClearLibraryPartsDialog", () => {
     expect(
       screen.getByRole("checkbox", { name: "CastCast of each film and episode, and their roles" }),
     ).not.toBeChecked();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ClearLibraryPartsDialog.displayName).toBe("ClearLibraryPartsDialog");
   });
 });

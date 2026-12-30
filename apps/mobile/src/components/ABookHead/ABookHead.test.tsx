@@ -28,23 +28,6 @@ afterEach(() => {
 });
 
 describe("ABookHead", () => {
-  it("draws the cover over a blur of itself", async () => {
-    await render(<ABookHead title="Dune" cover={COVER} isSquare={false} />, {
-      wrapper: CacheScope,
-    });
-
-    expect(theDrawnRoot().queryAll((one) => one.type === "Image")).toHaveLength(2);
-  });
-
-  it("draws the cover a share of the width of a phone held upright", async () => {
-    holdAWindowOf(400, 852);
-    await render(<ABookHead title="Dune" cover={COVER} isSquare={false} />, {
-      wrapper: CacheScope,
-    });
-
-    expect(theCover()).toHaveStyle({ width: 184 });
-  });
-
   it("keeps the cover to a share of the height on the wide inside of a folding phone", async () => {
     holdAWindowOf(871, 669);
     await render(<ABookHead title="Dune" cover={COVER} isSquare={false} />, {
@@ -61,9 +44,5 @@ describe("ABookHead", () => {
 
     expect(theDrawnRoot().queryAll((one) => one.type === "Image")).toHaveLength(0);
     expect(drawn.getByText("Dune")).toBeTruthy();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ABookHead.displayName).toBe("ABookHead");
   });
 });

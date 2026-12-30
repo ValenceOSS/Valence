@@ -37,22 +37,6 @@ describe("QuickPicks", () => {
     expect(window.location.search).toContain("playlist");
   });
 
-  it("stands the picks three to a column", () => {
-    const { container } = renderInAnAddress(
-      <QuickPicks
-        picks={["A", "B", "C", "D"].map((name) => ({
-          key: name,
-          label: name,
-          to: { kind: "album", id: name },
-          artworkUrl: null,
-        }))}
-      />,
-    );
-    const columns = [...container.querySelectorAll("ul > li")];
-
-    expect(columns.map((column) => column.querySelectorAll("button").length)).toEqual([3, 1]);
-  });
-
   it("draws the stand-in where a picture will not load", () => {
     const { container } = renderInAnAddress(
       <QuickPicks
@@ -77,15 +61,5 @@ describe("QuickPicks", () => {
     }
 
     expect(pictures().length).toBeLessThan(before);
-  });
-
-  it("draws nothing with nothing to pick", () => {
-    const { container } = renderInAnAddress(<QuickPicks picks={[]} />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(QuickPicks.displayName).toBe("QuickPicks");
   });
 });

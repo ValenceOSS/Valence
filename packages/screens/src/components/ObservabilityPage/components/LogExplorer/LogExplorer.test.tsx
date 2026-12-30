@@ -265,14 +265,6 @@ describe("LogExplorer", () => {
       expect(askedLogs).toHaveBeenCalledTimes(1);
     });
 
-    it("lists the lines in a box of their own that scrolls, level with the columns beside it", async () => {
-      render(draw());
-
-      const list = await screen.findByRole("list", { name: "Log lines" });
-
-      expect(list.parentElement).toHaveClass("overflow-y-auto", "max-h-[70svh]", "lg:absolute");
-    });
-
     it("says when everything has been read", async () => {
       render(draw());
 
@@ -623,17 +615,5 @@ describe("LogExplorer", () => {
       expect.stringMatching(/^valence-log-\d{4}-\d\d-\d\d\.txt$/),
       expect.stringContaining("Could not read file b"),
     );
-  });
-
-  it("draws no cards, being laid flat on the page", async () => {
-    const { container } = render(draw());
-
-    await screen.findByText("Could not read file a");
-
-    expect(container.querySelector(".valence-card-shell, .valence-card-face")).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LogExplorer.displayName).toBe("LogExplorer");
   });
 });

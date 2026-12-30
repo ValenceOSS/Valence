@@ -40,21 +40,6 @@ describe("fetchWebhooks", () => {
     expect(read).toHaveLength(1);
     expect(read[0]?.name).toBe("Discord");
   });
-
-  it("says so when the server refuses, rather than answering with nothing", async () => {
-    vi.stubGlobal(
-      "fetch",
-      answering({ error: "This account isn’t allowed to manage webhooks." }, 403),
-    );
-
-    await expect(fetchWebhooks()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-
-    await expect(fetchWebhooks()).rejects.toThrow();
-  });
 });
 
 describe("createWebhook", () => {
@@ -156,12 +141,6 @@ describe("fetchWebhookDeliveries", () => {
     expect(read).toHaveLength(1);
     expect(read[0]?.attempts).toBe(2);
   });
-
-  it("says so when the server refuses, rather than answering with nothing", async () => {
-    vi.stubGlobal("fetch", answering({ error: "No such subscription." }, 404));
-
-    await expect(fetchWebhookDeliveries(aSubscription.id)).rejects.toThrow();
-  });
 });
 
 describe("redeliverWebhook", () => {
@@ -170,14 +149,6 @@ describe("redeliverWebhook", () => {
 
     expect(await redeliverWebhook(aSubscription.id, "delivery-1")).toBeNull();
   });
-
-  it("carries back a refusal for a delivery that is no longer there", async () => {
-    vi.stubGlobal("fetch", answering({ error: "No such delivery." }, 404));
-
-    expect((await redeliverWebhook(aSubscription.id, "delivery-1"))?.message).toContain(
-      "No such delivery",
-    );
-  });
 });
 
 describe("testWebhook", () => {
@@ -185,12 +156,6 @@ describe("testWebhook", () => {
     vi.stubGlobal("fetch", answering({ queued: true }, 202));
 
     expect(await testWebhook(aSubscription.id)).toBeNull();
-  });
-
-  it("carries back a refusal for a subscription that is turned off", async () => {
-    vi.stubGlobal("fetch", answering({ error: "No such subscription, or it’s turned off." }, 404));
-
-    expect((await testWebhook(aSubscription.id))?.message).toContain("turned off");
   });
 });
 

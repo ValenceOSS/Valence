@@ -22,18 +22,6 @@ describe("describeSnapshotDrift", () => {
     );
   });
 
-  it("says what to run, since knowing the tree drifted is not knowing what to do about it", () => {
-    const said = describeSnapshotDrift(["meta/0050_snapshot.json"]);
-
-    expect(said).toContain("db:generate");
-  });
-
-  it("says to keep the hand-written SQL rather than what generate wrote", () => {
-    const said = describeSnapshotDrift(["meta/0050_snapshot.json"]);
-
-    expect(said).toContain("keeping your own SQL");
-  });
-
   it("does not mutate what it was given", () => {
     const produced = ["meta/0050_snapshot.json", "0050_wide_lizard.sql"];
 

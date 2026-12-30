@@ -7,13 +7,6 @@ import { WallpaperCard } from "./WallpaperCard";
 const TIDE = WALLPAPER_SET[0];
 
 describe("WallpaperCard", () => {
-  it("names the wallpaper and its look", () => {
-    render(<WallpaperCard wallpaper={TIDE} />);
-
-    expect(screen.getByText("Tide")).toBeInTheDocument();
-    expect(screen.getByText("Dark")).toBeInTheDocument();
-  });
-
   it("offers the mark alone in every size to begin with", () => {
     render(<WallpaperCard wallpaper={TIDE} />);
 

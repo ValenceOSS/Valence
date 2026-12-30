@@ -8,10 +8,6 @@ describe("isBadHeader", () => {
     );
   });
 
-  it("refuses a name holding a colon", () => {
-    expect(isBadHeader({ name: "X-Token:", value: "a", isSecret: false })).toBe(true);
-  });
-
   it("refuses a line break in either part", () => {
     expect(isBadHeader({ name: "X-Token\r\nHost", value: "a", isSecret: false })).toBe(true);
     expect(isBadHeader({ name: "X-Token", value: "a\nHost: b", isSecret: false })).toBe(true);

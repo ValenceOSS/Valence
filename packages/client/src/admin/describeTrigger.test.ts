@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeTrigger, toClock } from "./describeTrigger";
+import { describeTrigger } from "./describeTrigger";
 describe("describeTrigger", () => {
   it("says when a job runs at startup", () => {
     expect(describeTrigger({ kind: "startup" })).toBe("On application startup");
@@ -29,9 +29,5 @@ describe("describeTrigger", () => {
     expect(describeTrigger({ kind: "weekly", dayOfWeek: 6, hour: 23, minute: 5 })).toBe(
       "Saturday at 23:05",
     );
-  });
-
-  it("pads a clock time to two digits either side", () => {
-    expect(toClock(9, 5)).toBe("09:05");
   });
 });

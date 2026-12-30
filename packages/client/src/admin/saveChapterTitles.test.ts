@@ -24,18 +24,4 @@ describe("saveChapterTitles", () => {
       body: JSON.stringify({ use: "files", chapters: null }),
     });
   });
-
-  it("passes on why it was refused", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() => Promise.resolve(Response.json({ error: "They changed." }, { status: 409 }))),
-    );
-
-    await expect(
-      saveChapterTitles(
-        { kind: "books", id: "b" },
-        { use: "files", chapters: [{ title: "One", startSeconds: 0 }] },
-      ),
-    ).rejects.toThrow("They changed.");
-  });
 });

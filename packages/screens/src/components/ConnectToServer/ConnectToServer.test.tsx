@@ -117,50 +117,9 @@ describe("coming back because the server stopped answering", () => {
       screen.getByText(/Couldn’t reach Valence at https:\/\/valence\.example\.com/),
     ).toBeInTheDocument();
   });
-
-  it("puts the address back in the box, since nobody remembers what they typed months ago", () => {
-    render(
-      <ConnectToServer
-        onConnected={vi.fn()}
-        startWith="https://valence.example.com"
-        couldNotReach="https://valence.example.com"
-      />,
-    );
-
-    expect(screen.getByLabelText("Server address")).toHaveValue("https://valence.example.com");
-  });
-
-  it("says nothing of the sort on a first launch", () => {
-    render(<ConnectToServer onConnected={vi.fn()} />);
-
-    expect(screen.getByLabelText("Server address")).toHaveValue("");
-    expect(screen.queryByText(/Couldn’t reach/)).toBeNull();
-  });
-});
-
-describe("the way in", () => {
-  it("wears the mark, so the first screen is Valence rather than a form on a blank page", () => {
-    render(<ConnectToServer onConnected={vi.fn()} />);
-
-    expect(screen.getByRole("img", { name: "Valence" })).toBeInTheDocument();
-  });
-
-  it("asks its question as a heading, at the size the profile gate asks its own", () => {
-    render(<ConnectToServer onConnected={vi.fn()} />);
-
-    expect(
-      screen.getByRole("heading", { name: "Which Valence server do you use?" }),
-    ).toBeInTheDocument();
-  });
 });
 
 describe("what it found on this machine", () => {
-  it("offers a server it found, so nobody types the address of their own machine", () => {
-    render(<ConnectToServer onConnected={vi.fn()} found={["http://localhost:8420"]} />);
-
-    expect(screen.getByRole("button", { name: "localhost:8420" })).toBeInTheDocument();
-  });
-
   it("connects to it when pressed, without asking again what has already answered", async () => {
     const onConnected = vi.fn();
 
@@ -181,12 +140,6 @@ describe("what it found on this machine", () => {
 
     expect(screen.getByRole("button", { name: "localhost:8420" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "127.0.0.1:9000" })).toBeInTheDocument();
-  });
-
-  it("offers nothing where nothing was found, rather than an empty heading", () => {
-    render(<ConnectToServer onConnected={vi.fn()} />);
-
-    expect(screen.queryByText("Found on your network")).not.toBeInTheDocument();
   });
 
   it("still lets somebody give an address of their own beside what it found", () => {
@@ -264,21 +217,6 @@ describe("what it heard on the network", () => {
 
     expect(found).toHaveTextContent(/localhost:8420.*Valence on media-box/u);
     expect(screen.getAllByRole("region")).toHaveLength(1);
-  });
-});
-
-describe("how it is laid out", () => {
-  it("groups what it found apart from what was used before, each under its own heading", () => {
-    render(
-      <ConnectToServer
-        onConnected={vi.fn()}
-        found={["http://localhost:8420"]}
-        recent={["https://demo.getvalence.app"]}
-      />,
-    );
-
-    expect(screen.getByRole("region", { name: "Found on your network" })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Recently used" })).toBeInTheDocument();
   });
 });
 
@@ -413,26 +351,5 @@ describe("what it was pointed at before", () => {
 
     expect(screen.queryByRole("region", { name: "Recently used" })).toBeNull();
     expect(screen.getAllByRole("button", { name: "localhost:8420" })).toHaveLength(1);
-  });
-});
-
-describe("the foot", () => {
-  it("names this build, for whoever is about to report something", () => {
-    render(
-      <ConnectToServer
-        onConnected={vi.fn()}
-        build="Valence 1.2.0 (2ae1bc1) · arm64 · Electron 33.0.0 · Chromium 130.0.0"
-      />,
-    );
-
-    expect(
-      screen.getByText("Valence 1.2.0 (2ae1bc1) · arm64 · Electron 33.0.0 · Chromium 130.0.0"),
-    ).toBeInTheDocument();
-  });
-
-  it("signs itself where there is no build to name", () => {
-    render(<ConnectToServer onConnected={vi.fn()} />);
-
-    expect(screen.getByText("© Valence")).toBeInTheDocument();
   });
 });

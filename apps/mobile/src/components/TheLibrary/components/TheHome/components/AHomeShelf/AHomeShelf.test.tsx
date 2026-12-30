@@ -311,8 +311,4 @@ describe("AHomeShelf", () => {
 
     expect(onLookAtShow).toHaveBeenCalledWith(LIBRARY, "severance");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AHomeShelf.displayName).toBe("AHomeShelf");
-  });
 });

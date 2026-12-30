@@ -89,8 +89,4 @@ describe("NewCollectionButton", () => {
     expect(await screen.findByRole("dialog", { name: "New collection" })).toBeInTheDocument();
     expect(screen.queryByRole("switch", { name: "Smart collection" })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(NewCollectionButton.displayName).toBe("NewCollectionButton");
-  });
 });

@@ -11,13 +11,6 @@ const WATCHER: Viewer = {
 };
 
 describe("what a viewer is shown", () => {
-  it("asks both halves at once, which is the only place they are combined", () => {
-    const sql = narrowedForTest((db) => visibleToViewer(db, WATCHER));
-
-    expect(sql).toContain('"library_block"');
-    expect(sql).toContain('"hidden"');
-  });
-
   it("removes what they hid rather than keeping only it", () => {
     const sql = narrowedForTest((db) => visibleToViewer(db, WATCHER));
 

@@ -19,18 +19,6 @@ vi.mock("@ValenceLabs/core/components/VirtualGrid/VirtualGrid", async (original)
   };
 });
 
-/**
- * A window as wide as asked: a phone, or one with room.
- */
-const aWindow = (hasRoom: boolean) => {
-  vi.stubGlobal("matchMedia", (query: string) => ({
-    matches: hasRoom,
-    media: query,
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-  }));
-};
-
 afterEach(() => {
   vi.unstubAllGlobals();
   askedFor.length = 0;
@@ -66,20 +54,6 @@ const aGrid = (overrides: Partial<Parameters<typeof CatalogueGrid>[0]> = {}) => 
 };
 
 describe("CatalogueGrid", () => {
-  it("lets cards be narrower on a phone, so two fit across rather than one", () => {
-    aWindow(false);
-    aGrid();
-
-    expect(askedFor.at(-1)).toBe(130);
-  });
-
-  it("keeps the library pages’ card width where there is room", () => {
-    aWindow(true);
-    aGrid();
-
-    expect(askedFor.at(-1)).toBe(170);
-  });
-
   it("badges each title with where it stands, nobody follows included, and opens one", async () => {
     const { onOpen } = aGrid();
 
@@ -118,23 +92,6 @@ describe("CatalogueGrid", () => {
     expect(screen.getByRole("img", { name: "Downloading · 0 of 8" })).toBeInTheDocument();
   });
 
-  it("marks where each title stands without words, saying it in full only to be read out", () => {
-    aGrid({
-      entries: [
-        aCatalogueEntry({
-          key: "series:1",
-          title: "Arriving",
-          status: "downloading",
-          held: 3,
-          total: 10,
-        }),
-      ],
-    });
-
-    expect(screen.queryByText(/Downloading/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/3 of 10/)).not.toBeInTheDocument();
-  });
-
   it("shows how much of a title in the library is here where it is only some of it", () => {
     aGrid({
       entries: [
@@ -158,9 +115,5 @@ describe("CatalogueGrid", () => {
     expect(onChoose).toHaveBeenCalledWith("film:2", true);
     expect(onChoose).toHaveBeenCalledTimes(2);
     expect(onOpen).not.toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CatalogueGrid.displayName).toBe("CatalogueGrid");
   });
 });

@@ -63,8 +63,4 @@ describe("TheSeasonalRows", () => {
     });
     expect(drawn.queryByLabelText("Seasonal rows")).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheSeasonalRows.displayName).toBe("TheSeasonalRows");
-  });
 });

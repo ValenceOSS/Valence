@@ -53,8 +53,4 @@ describe("ContentRatingField", () => {
     expect(screen.getByLabelText("Germany")).toHaveValue("16");
     expect(screen.getByText("For 16 and over")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ContentRatingField.displayName).toBe("ContentRatingField");
-  });
 });

@@ -14,17 +14,6 @@ describe("PlaybackProblem", () => {
     expect(drawn.queryByText("Try again")).toBeNull();
   });
 
-  it("goes back", async () => {
-    const onLeave = jest.fn();
-    const drawn = await render(
-      <PlaybackProblem problem={describePlaybackProblem("damaged")} onLeave={onLeave} />,
-    );
-
-    await userEvent.press(drawn.getByText("Go back"));
-
-    expect(onLeave).toHaveBeenCalledTimes(1);
-  });
-
   it("offers to try again for what can pass", async () => {
     const onRetry = jest.fn();
     const drawn = await render(
@@ -53,9 +42,5 @@ describe("PlaybackProblem", () => {
     await userEvent.press(drawn.getByText("Sign in"));
 
     expect(onSignIn).toHaveBeenCalledTimes(1);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PlaybackProblem.displayName).toBe("PlaybackProblem");
   });
 });

@@ -130,12 +130,6 @@ describe("DefinitionSettingsFields", () => {
     expect(await screen.findByText("Find your key in your profile.")).toBeInTheDocument();
   });
 
-  it("sets a note about the whole site beneath the settings, in plain sight", () => {
-    draw();
-
-    expect(screen.getByText("Copy the cookie.")).toBeInTheDocument();
-  });
-
   it("says a kept secret is saved, rather than showing it", async () => {
     const user = userEvent.setup();
 
@@ -198,21 +192,5 @@ describe("DefinitionSettingsFields", () => {
     await user.hover(screen.getByRole("button", { name: "About Disable sorting" }));
 
     expect(await screen.findByText("The site stops sorting under load")).toBeInTheDocument();
-  });
-
-  it("sets the rows it is given first, in the same list", () => {
-    renderInAnAddress(
-      <DefinitionSettingsFields settings={SETTINGS} values={{}} secretsSet={[]} onChange={vi.fn()}>
-        <p>Leading row</p>
-      </DefinitionSettingsFields>,
-    );
-
-    expect(screen.getByText("Leading row").parentElement).toBe(
-      screen.getByRole("textbox", { name: /Username/ }).closest(".v-list"),
-    );
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DefinitionSettingsFields.displayName).toBe("DefinitionSettingsFields");
   });
 });

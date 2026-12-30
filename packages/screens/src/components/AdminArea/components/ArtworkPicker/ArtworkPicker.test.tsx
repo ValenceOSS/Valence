@@ -20,14 +20,4 @@ describe("ArtworkPicker", () => {
     expect(screen.getAllByText("A show").length).toBeGreaterThan(0);
     expect(await screen.findByText("Nothing to offer.")).toBeInTheDocument();
   });
-
-  it("draws nothing while closed", () => {
-    render(
-      <QueryClientProvider client={new QueryClient()}>
-        <ArtworkPicker subject={null} onClose={vi.fn()} onChanged={vi.fn()} />
-      </QueryClientProvider>,
-    );
-
-    expect(screen.queryByText("Nothing to offer.")).not.toBeInTheDocument();
-  });
 });

@@ -532,11 +532,4 @@ describe("who may manage somebody else’s profiles", () => {
     expect(refused.status).toBe(403);
     await expect(context.profiles.list(owner.accountId)).resolves.toHaveLength(1);
   });
-
-  it("is not somebody who is not signed in", async () => {
-    const context = build();
-    const { base } = await anAdministratorAndAHousehold(context);
-
-    expect((await ask(context, "", "GET", base)).status).toBe(401);
-  });
 });

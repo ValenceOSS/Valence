@@ -37,21 +37,6 @@ describe("Rising", () => {
     expect(drawn.getByText("Arrives").parent).toHaveStyle({ opacity: 0.02 });
   });
 
-  it("springs into place in its turn, after whatever came before it", async () => {
-    const { spring } = started();
-
-    await render(
-      <Rising turn={2} after={100}>
-        <Text>Arrives</Text>
-      </Rising>,
-    );
-
-    expect(spring).toHaveBeenCalledWith(
-      expect.any(Animated.Value),
-      expect.objectContaining({ toValue: 1, delay: 220 }),
-    );
-  });
-
   it("fades in where it belongs for somebody who has asked for less motion", async () => {
     mockIsStill = true;
     const { spring, timing } = started();
@@ -94,19 +79,5 @@ describe("Rising", () => {
     await drawn.unmount();
 
     expect(stop).toHaveBeenCalledTimes(1);
-  });
-
-  it("takes the full width of its column where asked", async () => {
-    const drawn = await render(
-      <Rising stretches isArrived>
-        <Text>Arrives</Text>
-      </Rising>,
-    );
-
-    expect(drawn.getByText("Arrives").parent).toHaveStyle({ alignSelf: "stretch" });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(Rising.displayName).toBe("Rising");
   });
 });

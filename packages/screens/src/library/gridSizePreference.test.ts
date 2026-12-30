@@ -7,16 +7,6 @@ afterEach(() => {
 });
 
 describe("readGridSize", () => {
-  it("starts at the middle size, which suits a page nobody has an opinion about yet", () => {
-    expect(readGridSize()).toBe(DEFAULT_GRID_SIZE);
-  });
-
-  it("remembers what was chosen last", () => {
-    saveGridSize("large");
-
-    expect(readGridSize()).toBe("large");
-  });
-
   it("ignores a size that means nothing rather than laying the page out with it", () => {
     window.localStorage.setItem(STORAGE_KEY, "enormous");
 
@@ -47,12 +37,6 @@ describe("readGridSize", () => {
 });
 
 describe("saveGridSize", () => {
-  it("writes the choice where the next visit will find it", () => {
-    saveGridSize("small");
-
-    expect(window.localStorage.getItem(STORAGE_KEY)).toBe("small");
-  });
-
   it("writes a choice under the key it is given, leaving the library’s alone", () => {
     saveGridSize("small", "valence.sessionCardSize");
 

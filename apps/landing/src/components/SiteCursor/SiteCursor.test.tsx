@@ -63,8 +63,4 @@ describe("SiteCursor", () => {
     expect(container.querySelector(".origin-top-left")).toBeNull();
     expect(document.body.querySelector(".origin-top-left")?.parentElement).toBe(document.body);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SiteCursor.displayName).toBe("SiteCursor");
-  });
 });

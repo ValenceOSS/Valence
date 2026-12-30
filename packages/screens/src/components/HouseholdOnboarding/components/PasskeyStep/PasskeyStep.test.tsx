@@ -117,8 +117,4 @@ describe("PasskeyStep", () => {
 
     expect(await screen.findByText("That account already has a password.")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PasskeyStep.displayName).toBe("PasskeyStep");
-  });
 });

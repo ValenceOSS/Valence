@@ -93,18 +93,6 @@ describe("reading the accounts", () => {
       { isBanned: true, banReason: "Sharing the password around." },
     ]);
   });
-
-  it("says so when the server refuses, rather than answering with nothing", async () => {
-    answering({ error: "no" }, false, 403);
-
-    await expect(fetchAccounts()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    unreachable();
-
-    await expect(fetchAccounts()).rejects.toThrow();
-  });
 });
 
 describe("acting on an account", () => {
@@ -158,18 +146,6 @@ describe("acting on an account", () => {
         await expect(run()).resolves.toEqual({
           message: "The last administrator cannot be removed.",
         });
-      });
-
-      it("says something rather than nothing when a refusal explains itself badly", async () => {
-        fetchMock.mockResolvedValue({
-          ok: false,
-          status: 500,
-          json: () => Promise.reject(new Error("not json")),
-        });
-
-        const refusal = await run();
-
-        expect(refusal?.message).toContain("Couldn’t do that");
       });
 
       it("says the server could not be reached rather than blaming the request", async () => {

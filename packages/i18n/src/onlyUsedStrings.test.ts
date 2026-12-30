@@ -49,8 +49,4 @@ describe("onlyUsedStrings", () => {
       plugin.generateBundle();
     }).toThrow("no placeholder to fill");
   });
-
-  it("runs only for a build", () => {
-    expect(onlyUsedStrings().apply).toBe("build");
-  });
 });

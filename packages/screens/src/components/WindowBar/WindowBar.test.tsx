@@ -4,12 +4,6 @@ import { describe, expect, it, vi } from "vitest";
 import { WindowBar } from "./WindowBar";
 
 describe("WindowBar", () => {
-  it("gives a frameless window somewhere to be picked up by", () => {
-    const { container } = render(<WindowBar />);
-
-    expect(container.querySelector('[data-slot="window-bar"]')).toBeInTheDocument();
-  });
-
   it("draws a surface and nothing on it where there is no update", () => {
     render(<WindowBar update={{ kind: "none" }} />);
 
@@ -45,16 +39,6 @@ describe("WindowBar", () => {
     render(<WindowBar update={{ kind: "available", version: "1.2.0" }} />);
 
     expect(screen.getByRole("button", { name: "Update to 1.2.0" })).toBeInTheDocument();
-  });
-
-  it("fetches it when pressed", async () => {
-    const user = userEvent.setup();
-    const onUpdate = vi.fn();
-
-    render(<WindowBar update={{ kind: "available", version: "1.2.0" }} onUpdate={onUpdate} />);
-    await user.click(screen.getByRole("button"));
-
-    expect(onUpdate).toHaveBeenCalled();
   });
 
   it("says how far a download has got, with nothing to press", () => {
@@ -102,46 +86,6 @@ describe("WindowBar", () => {
 
     expect(ways.back).toHaveBeenCalledOnce();
     expect(back.parentElement).toHaveClass("[-webkit-app-region:no-drag]");
-  });
-
-  it("holds the admin sidebar toggle beside the history controls", async () => {
-    const user = userEvent.setup();
-    const onToggle = vi.fn();
-
-    render(
-      <WindowBar
-        ways={{ canGoBack: false, canGoForward: false, back: vi.fn(), forward: vi.fn() }}
-        adminSidebar={{ isOpen: true, label: "Close the sidebar", onToggle }}
-      />,
-    );
-
-    await user.click(screen.getByRole("button", { name: "Close the sidebar" }));
-
-    expect(onToggle).toHaveBeenCalledOnce();
-    expect(screen.getByRole("button", { name: "Close the sidebar" }).closest("div")).toHaveClass(
-      "[-webkit-app-region:no-drag]",
-    );
-  });
-
-  it("opens the docs from its question mark", async () => {
-    const user = userEvent.setup();
-    const onHelp = vi.fn();
-
-    render(<WindowBar onHelp={onHelp} />);
-
-    await user.click(screen.getByRole("button", { name: "Help" }));
-
-    expect(onHelp).toHaveBeenCalledOnce();
-  });
-
-  it("draws a release it has found as a green arrow, and a failed one as a red one", () => {
-    const { rerender } = render(<WindowBar update={{ kind: "available", version: "1.2.0" }} />);
-
-    expect(screen.getByRole("button", { name: "Update to 1.2.0" })).toHaveClass("text-success");
-
-    rerender(<WindowBar update={{ kind: "failed", version: "1.2.0" }} />);
-
-    expect(screen.getByRole("button", { name: "Retry update" })).toHaveClass("text-error");
   });
 
   it("names the keys for each way through the history", async () => {

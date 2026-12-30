@@ -19,8 +19,4 @@ describe("SeeAllButton", () => {
     expect(screen.getByText("See all")).toBeInTheDocument();
     expect(opened).toHaveBeenCalledWith({ kind: "podcasts", chart: "1303" });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SeeAllButton.displayName).toBe("SeeAllButton");
-  });
 });

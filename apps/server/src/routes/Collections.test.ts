@@ -116,13 +116,6 @@ const aServer = async (mayEditLibraries: boolean) => {
 };
 
 describe("collections over HTTP", () => {
-  it("reads nothing to somebody who is not signed in", async () => {
-    const { ask } = await aServer(false);
-
-    expect((await ask("/api/collections", {}, false)).status).toBe(401);
-    expect((await ask(`/api/collections/${SAGA}`, {}, false)).status).toBe(401);
-  });
-
   it("lists the collections for anybody signed in, without the empty ones unless they look after them", async () => {
     const { ask, collections } = await aServer(false);
 

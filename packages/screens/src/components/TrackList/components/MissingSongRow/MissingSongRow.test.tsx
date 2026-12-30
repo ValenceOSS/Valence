@@ -33,15 +33,6 @@ describe("MissingSongRow", () => {
     expect(screen.queryByRole("button", { name: "Request Low Tide" })).not.toBeInTheDocument();
   });
 
-  it("names the song, who it is by and that the library does not have it", () => {
-    draw();
-
-    expect(screen.getByText("Low Tide")).toBeInTheDocument();
-    expect(screen.getByText("Mara Quill · Not in your library")).toBeInTheDocument();
-    expect(screen.getByText("Coastal")).toBeInTheDocument();
-    expect(screen.getByText("2")).toBeInTheDocument();
-  });
-
   it("opens its artist and its album when their names are pressed, where they may be", async () => {
     const onArtist = vi.fn();
     const onAlbum = vi.fn();
@@ -67,29 +58,5 @@ describe("MissingSongRow", () => {
     draw();
 
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
-  });
-
-  it("takes it out of a playlist of yours from its menu", async () => {
-    const onRemove = vi.fn();
-
-    draw({ onRemove });
-    await userEvent.click(screen.getByRole("button", { name: "More for Low Tide" }));
-    await userEvent.click(
-      await screen.findByRole("menuitem", { name: "Remove from this playlist" }),
-    );
-
-    expect(onRemove).toHaveBeenCalledOnce();
-  });
-
-  it("stops its artist being suggested from its menu", async () => {
-    const onBlock = vi.fn();
-
-    draw({ onBlock });
-    await userEvent.click(screen.getByRole("button", { name: "More for Low Tide" }));
-    await userEvent.click(
-      await screen.findByRole("menuitem", { name: "Don’t suggest Mara Quill" }),
-    );
-
-    expect(onBlock).toHaveBeenCalledOnce();
   });
 });

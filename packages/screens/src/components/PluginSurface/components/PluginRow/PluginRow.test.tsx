@@ -5,20 +5,6 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { PluginRow } from "./PluginRow";
 
 describe("PluginRow", () => {
-  it("is only a line of text where it has nothing to do", () => {
-    renderInAnAddress(
-      <PluginRow
-        pluginId="p"
-        row={{ type: "row", label: "Frieren", detail: "Ep 3" }}
-        onAct={vi.fn()}
-        isActing={false}
-      />,
-    );
-
-    expect(screen.getByText("Frieren")).toBeInTheDocument();
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
-  });
-
   it("is pressable, with its picture, where it has an action", async () => {
     const onAct = vi.fn();
 

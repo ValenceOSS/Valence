@@ -42,12 +42,6 @@ describe("decideWhatFollows", () => {
     ).toStrictEqual({ kind: "play", episode });
   });
 
-  it("asks instead of playing, so nothing is started for an empty room", () => {
-    const decided = decideWhatFollows({ following: episode, carriedOn: 4, askAfter: 4 });
-
-    expect(decided.kind).not.toBe("play");
-  });
-
   it("plays the first follow-on without asking, since somebody just chose the one before", () => {
     expect(decideWhatFollows({ following: episode, carriedOn: 0, askAfter: 1 })).toStrictEqual({
       kind: "play",

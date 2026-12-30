@@ -114,7 +114,7 @@ Conventions every component follows:
 - A named export and a `displayName`.
 - Props in a `.types.ts` beside it.
 - TSDoc on the component: one sentence, then `@param` lines for props whose meaning the name does not give.
-- A co-located `.test.tsx` that queries by role and accessible name.
+- A co-located `.test.tsx` for what it does, such as a keyboard press, focus or a state it announces, querying by role and accessible name. A component with no behaviour of its own needs none.
 - Motion respects reduced motion. Enter and exit animation goes through the shared recipes in `animations/motion.ts` (`POPUP_MOTION` and `PRESS_MOTION`), which switch off under `motion-reduce`.
 - A boolean prop starts with `is` or `has`, and a label for a control is a `label` prop, so it is announced and doubles as a tooltip.
 

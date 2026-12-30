@@ -15,14 +15,6 @@ describe("withBazarrScores", () => {
     });
   });
 
-  it("gives a minimum below a close match Bazarr’s default for its kind", () => {
-    expect(withBazarrScores({ filmMinimumScore: 40, episodeMinimumScore: 50 })).toEqual({
-      filmMinimumScore: 70,
-      episodeMinimumScore: 90,
-      scale: "bazarr",
-    });
-  });
-
   it("keeps everything else, and moves settings only once", () => {
     const moved = withBazarrScores({ languages: ["en"], filmMinimumScore: 60 });
 

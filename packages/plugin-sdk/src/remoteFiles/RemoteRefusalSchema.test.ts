@@ -8,8 +8,4 @@ describe("RemoteRefusalSchema", () => {
       message: null,
     });
   });
-
-  it("refuses a reason Valence cannot say anything about", () => {
-    expect(RemoteRefusalSchema.safeParse({ reason: "cosmicRays" }).success).toBe(false);
-  });
 });

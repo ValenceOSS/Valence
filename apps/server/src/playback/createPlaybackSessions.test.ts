@@ -2,13 +2,6 @@ import { describe, expect, it } from "vitest";
 import { createPlaybackSessions } from "./createPlaybackSessions";
 
 describe("createPlaybackSessions", () => {
-  it("holds nothing until somebody starts something", () => {
-    const sessions = createPlaybackSessions();
-
-    expect(sessions.isHeld("session-1")).toBe(false);
-    expect(sessions.isClaimedBy("session-1", "profile-1")).toBe(false);
-  });
-
   it("answers for the viewer who started a session", () => {
     const sessions = createPlaybackSessions();
 

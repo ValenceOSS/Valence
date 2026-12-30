@@ -14,14 +14,6 @@ const common = {
 };
 
 describe("PluginBlock", () => {
-  it("draws a text block in the tone asked for", () => {
-    renderInAnAddress(
-      <PluginBlock {...common} block={{ type: "text", text: "Failed", tone: "danger" }} />,
-    );
-
-    expect(screen.getByText("Failed")).toHaveClass("text-error");
-  });
-
   it("tells its caller when a select changes", async () => {
     const onField = vi.fn();
 

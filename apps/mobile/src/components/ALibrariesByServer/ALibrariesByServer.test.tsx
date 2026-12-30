@@ -85,8 +85,4 @@ describe("ALibrariesByServer", () => {
 
     expect(drawn.getByText("Linked server")).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ALibrariesByServer.displayName).toBe("ALibrariesByServer");
-  });
 });

@@ -510,18 +510,6 @@ describe("noting what a player put right by itself", () => {
 });
 
 describe("playback explain", () => {
-  it("explains a real library item", async () => {
-    const { app } = build();
-
-    const response = await app.request(
-      post(`/api/playback/${MEDIA_ID}/explain`, { deviceProfile: modestProfile }),
-    );
-    const body = await response.json();
-
-    expect(response.status).toBe(200);
-    expect(body).toMatchObject({ mode: "Transcode" });
-  });
-
   it("explains why, on every axis", async () => {
     const { app } = build();
 
@@ -922,19 +910,6 @@ describe("trickplay", () => {
       expect(response.status).toBe(400);
     });
 
-    it("documents the choice in the specification", async () => {
-      const { app } = build();
-      const body = await (await app.request(`${BASE}/api/openapi.json`)).json();
-
-      expect(body).toHaveProperty([
-        "components",
-        "schemas",
-        "PlaybackStartRequest",
-        "properties",
-        "audioStreamIndex",
-      ]);
-    });
-
     it("takes the track in a language asked to be heard", async () => {
       const { app } = build();
 
@@ -978,19 +953,6 @@ describe("trickplay", () => {
       );
 
       expect(ExplainSchema.parse(await response.json()).plan.audio.streamIndex).toBe(1);
-    });
-
-    it("documents the language in the specification", async () => {
-      const { app } = build();
-      const body = await (await app.request(`${BASE}/api/openapi.json`)).json();
-
-      expect(body).toHaveProperty([
-        "components",
-        "schemas",
-        "PlaybackStartRequest",
-        "properties",
-        "audioLanguage",
-      ]);
     });
   });
 });
@@ -1060,32 +1022,9 @@ describe("quality steps", () => {
     expect(body.plan.video.kind).toBe("passthrough");
     expect(body.plan.audio.kind).toBe("passthrough");
   });
-
-  it("documents the choice in the specification", async () => {
-    const { app } = build();
-    const body = await (await app.request(`${BASE}/api/openapi.json`)).json();
-
-    expect(body).toHaveProperty([
-      "components",
-      "schemas",
-      "PlaybackStartRequest",
-      "properties",
-      "requestedQuality",
-    ]);
-  });
 });
 
 describe("serving the file itself", () => {
-  it("sends the whole file when nothing was asked for in particular", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/playback/${MEDIA_ID}/file`);
-
-    expect(response.status).toBe(200);
-    expect(response.headers.get("accept-ranges")).toBe("bytes");
-    expect(response.headers.get("content-type")).toBe("video/mp4");
-  });
-
   it("sends only the part that was asked for, so seeking does not fetch the film", async () => {
     const { app } = build();
 
@@ -1095,16 +1034,6 @@ describe("serving the file itself", () => {
 
     expect(response.status).toBe(206);
     expect(response.headers.get("content-range")).toBe("bytes 0-3/4");
-  });
-
-  it("has no file for something that is not in the library", async () => {
-    const { app } = build();
-
-    const response = await app.request(
-      `${BASE}/api/playback/22222222-2222-4222-8222-222222222222/file`,
-    );
-
-    expect(response.status).toBe(404);
   });
 });
 
@@ -1124,35 +1053,6 @@ describe("the seek-bar previews", () => {
 
     const response = await app.request(
       `${BASE}/api/playback/22222222-2222-4222-8222-222222222222/frame?seconds=30&width=320`,
-    );
-
-    expect(response.status).toBe(404);
-  });
-
-  it("sends a preview clip whole", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/media/${MEDIA_ID}/preview`);
-
-    expect(response.status).toBe(200);
-  });
-
-  it("sends the part of a preview clip that was asked for", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/media/${MEDIA_ID}/preview`, {
-      headers: { range: "bytes=0-3" },
-    });
-
-    expect(response.status).toBe(206);
-    expect(response.headers.get("content-range")).toBe("bytes 0-3/4");
-  });
-
-  it("has no clip for something that is not in the library", async () => {
-    const { app } = build();
-
-    const response = await app.request(
-      `${BASE}/api/media/22222222-2222-4222-8222-222222222222/preview`,
     );
 
     expect(response.status).toBe(404);

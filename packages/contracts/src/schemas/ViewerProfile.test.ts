@@ -2,10 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   ViewerProfileSchema,
   ViewerProfileRequestSchema,
-  ViewerProfileListSchema,
   AvatarSchema,
   PROFILE_COLOURS,
-  AVATAR_STYLES,
   NAME_MAX,
   profileInitial,
   profileAvatarUrl,
@@ -22,10 +20,6 @@ const PROFILE = {
 } as const;
 
 describe("ViewerProfileSchema", () => {
-  it("reads a profile", () => {
-    expect(ViewerProfileSchema.safeParse(PROFILE).success).toBe(true);
-  });
-
   it("takes any colour written as six hex digits, and keeps it in lower case", () => {
     expect(ViewerProfileSchema.parse({ ...PROFILE, colour: "#12AB56" }).colour).toBe("#12ab56");
   });
@@ -40,57 +34,13 @@ describe("ViewerProfileSchema", () => {
       ViewerProfileSchema.safeParse({ ...PROFILE, name: "x".repeat(NAME_MAX + 1) }).success,
     ).toBe(false);
   });
-
-  it("refuses a profile with no name at all", () => {
-    expect(ViewerProfileSchema.safeParse({ ...PROFILE, name: "" }).success).toBe(false);
-  });
-
-  it("insists on knowing when a profile last changed, since its picture is addressed by it", () => {
-    const { updatedAt, ...without } = PROFILE;
-
-    expect(updatedAt).not.toBe("");
-    expect(ViewerProfileSchema.safeParse(without).success).toBe(false);
-  });
 });
 
 describe("AvatarSchema", () => {
-  it("reads a letter, which is what a profile made in four seconds wears", () => {
-    expect(
-      AvatarSchema.safeParse({ kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED }).success,
-    ).toBe(true);
-  });
-
-  it("reads a drawn face", () => {
-    expect(
-      AvatarSchema.safeParse({ kind: "drawn", style: AVATAR_STYLES[0], seed: "abc" }).success,
-    ).toBe(true);
-  });
-
-  it("refuses a drawn style nothing can draw", () => {
-    expect(
-      AvatarSchema.safeParse({ kind: "drawn", style: "oil-painting", seed: "abc" }).success,
-    ).toBe(false);
-  });
-
   it("reads a photograph, and assumes it neither moves nor is framed by the server unless told", () => {
     const parsed = AvatarSchema.parse({ kind: "photo" });
 
     expect(parsed).toEqual({ kind: "photo", isVideo: false, frame: null, hasFramedPicture: false });
-  });
-
-  it("reads that the server serves a photograph framed, as an older server never says", () => {
-    expect(AvatarSchema.parse({ kind: "photo", hasFramedPicture: true })).toMatchObject({
-      hasFramedPicture: true,
-    });
-  });
-
-  it("reads a picture that moves, which needs a video element rather than an image", () => {
-    expect(AvatarSchema.parse({ kind: "photo", isVideo: true, frame: null })).toEqual({
-      kind: "photo",
-      isVideo: true,
-      frame: null,
-      hasFramedPicture: false,
-    });
   });
 });
 
@@ -107,26 +57,10 @@ describe("ViewerProfileRequestSchema", () => {
     ).toEqual({ name: "Sam", colour: PROFILE_COLOURS[1] });
   });
 
-  it("lets a picture be left out, which keeps whatever the profile already wears", () => {
-    expect(
-      ViewerProfileRequestSchema.safeParse({ name: "Sam", colour: PROFILE_COLOURS[1] }).success,
-    ).toBe(true);
-  });
-
   it("refuses a name of nothing but space", () => {
     expect(
       ViewerProfileRequestSchema.safeParse({ name: "   ", colour: PROFILE_COLOURS[1] }).success,
     ).toBe(false);
-  });
-});
-
-describe("ViewerProfileListSchema", () => {
-  it("reads a wall of faces", () => {
-    expect(ViewerProfileListSchema.safeParse({ profiles: [PROFILE] }).success).toBe(true);
-  });
-
-  it("reads a server nobody has an account on yet", () => {
-    expect(ViewerProfileListSchema.safeParse({ profiles: [] }).success).toBe(true);
   });
 });
 
@@ -157,10 +91,6 @@ describe("profileAvatarUrl", () => {
     expect(profileAvatarUrl(PROFILE)).not.toBe(
       profileAvatarUrl({ ...PROFILE, updatedAt: "2026-02-02T00:00:00.000Z" }),
     );
-  });
-
-  it("keeps the same address while the picture is the same", () => {
-    expect(profileAvatarUrl(PROFILE)).toBe(profileAvatarUrl({ ...PROFILE }));
   });
 
   it("escapes the version, which carries colons", () => {

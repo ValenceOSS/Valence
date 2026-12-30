@@ -121,8 +121,4 @@ describe("MusicBrainzServerRows", () => {
 
     expect(saved).toHaveBeenLastCalledWith({ address: "", fallsBack: false });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MusicBrainzServerRows.displayName).toBe("MusicBrainzServerRows");
-  });
 });

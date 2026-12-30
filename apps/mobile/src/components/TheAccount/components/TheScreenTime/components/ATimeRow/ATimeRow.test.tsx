@@ -56,14 +56,6 @@ describe("ATimeRow", () => {
     expect(drawn.getByText(CLASH)).toHaveStyle({ color: theColours.light.danger });
   });
 
-  it("says nothing is wrong where nothing is", async () => {
-    const drawn = await render(
-      <ATimeRow title={STARTS} minute={20 * 60} problem={null} onChange={jest.fn()} />,
-    );
-
-    expect(drawn.queryByText(CLASH)).toBeNull();
-  });
-
   describe("where the phone has no such picker", () => {
     const was = Platform.OS;
     const earlier = t("phone.theScreenTime.fieldEarlier", { field: STARTS });
@@ -119,17 +111,5 @@ describe("ATimeRow", () => {
 
       expect(onChange).toHaveBeenLastCalledWith(0);
     });
-
-    it("still says what is wrong with the time", async () => {
-      const drawn = await render(
-        <ATimeRow title={STARTS} minute={20 * 60} problem={CLASH} onChange={jest.fn()} />,
-      );
-
-      expect(drawn.getByText(CLASH)).toHaveStyle({ color: theColours.light.danger });
-    });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ATimeRow.displayName).toBe("ATimeRow");
   });
 });

@@ -18,12 +18,6 @@ afterEach(() => {
 const draw = () => render(<BuildInfoFooter />, { wrapper: CacheScope });
 
 describe("BuildInfoFooter", () => {
-  it("draws nothing on a client with no build to report and no answer from a server", () => {
-    draw();
-
-    expect(screen.queryByText(/Electron/u)).not.toBeInTheDocument();
-  });
-
   it("names the version, commit, architecture and runtime this client was built with", () => {
     installATestClient({
       buildInfo: () => ({
@@ -61,9 +55,5 @@ describe("BuildInfoFooter", () => {
     await waitFor(() => {
       expect(screen.getByText(/Server f00cafe/u)).toBeInTheDocument();
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BuildInfoFooter.displayName).toBe("BuildInfoFooter");
   });
 });

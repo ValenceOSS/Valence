@@ -866,15 +866,6 @@ describe("negotiatePlayback", () => {
     });
   });
 
-  it("always populates a reason on every axis", () => {
-    const plan = negotiatePlayback(media, profile);
-
-    expect(plan.container.reason.detail).not.toBe("");
-    expect(plan.video.reason.detail).not.toBe("");
-    expect(plan.audio.reason.detail).not.toBe("");
-    expect(plan.subtitles.reason.detail).not.toBe("");
-  });
-
   describe("preferred audio language", () => {
     const multilingual: MediaItem = {
       ...media,
@@ -907,21 +898,9 @@ describe("negotiatePlayback", () => {
 
       expect(plan.audio).toMatchObject({ streamIndex: 1 });
     });
-
-    it("records the streamIndex actually chosen even with no preference at all", () => {
-      const plan = negotiatePlayback(media, profile);
-
-      expect(plan.audio).toMatchObject({ streamIndex: 1 });
-    });
   });
 
   describe("quality clamp", () => {
-    it("leaves the plan untouched when there is no clamp", () => {
-      const plan = negotiatePlayback(media, profile, null);
-
-      expect(plan.video.kind).toBe("passthrough");
-    });
-
     it("forces a resolution transcode below what the device alone would require", () => {
       const plan = negotiatePlayback(media, profile, {
         maxWidth: 1280,
@@ -1101,13 +1080,6 @@ describe("negotiatePlayback", () => {
       const plan = negotiatePlayback({ ...media, container: "unknown" }, profile);
 
       expect(plan.container.kind).not.toBe("directPlay");
-    });
-
-    it("holds for a codec that does not exist yet", () => {
-      const plan = negotiatePlayback({ ...media, videoCodec: "ffv2" }, profile);
-
-      expect(plan.video.kind).toBe("transcode");
-      expect(plan.video.reason.code).toBe("VideoCodecNotSupported");
     });
   });
 

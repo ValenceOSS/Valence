@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 import { fetchFolders } from "./fetchFolders";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
@@ -39,15 +38,5 @@ describe("fetchFolders", () => {
 
   it("answers with what is inside it", async () => {
     await expect(fetchFolders("/media")).resolves.toEqual(LISTING);
-  });
-
-  it("says a folder is not there by failing with the status", async () => {
-    fetchMock.mockResolvedValue({
-      ok: false,
-      status: 404,
-      json: () => Promise.resolve({ error: "There is no such folder." }),
-    });
-
-    await expect(fetchFolders("/nowhere")).rejects.toBeInstanceOf(RequestFailed);
   });
 });

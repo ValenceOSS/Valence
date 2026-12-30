@@ -39,15 +39,6 @@ describe("StationTile", () => {
     expect(container.querySelector('img[src="https://radio.test/gone.png"]')).toBeNull();
   });
 
-  it("marks a favourite", () => {
-    renderInAnAddress(
-      <StationTile station={aRadioStation({ isFavourite: true, country: null })} />,
-    );
-
-    expect(screen.getByText("jazz · smooth")).toBeInTheDocument();
-    expect(screen.getByLabelText("A favourite")).toBeInTheDocument();
-  });
-
   it("plays a station and keeps it as a favourite from its menu", async () => {
     renderInAnAddress(<StationTile station={aRadioStation()} />);
 
@@ -66,9 +57,5 @@ describe("StationTile", () => {
     await userEvent.click(await screen.findByRole("menuitem", { name: "Play" }));
 
     expect(play).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(StationTile.displayName).toBe("StationTile");
   });
 });

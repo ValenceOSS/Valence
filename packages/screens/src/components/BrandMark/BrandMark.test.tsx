@@ -44,19 +44,6 @@ describe("BrandMark", () => {
     expect(screen.getByText("Valence")).toHaveClass("sr-only");
   });
 
-  it("writes the word beside the mark, letter by letter", () => {
-    const { container } = render(<BrandMark hasMark marksPlace="valence-mark" />, {
-      wrapper: CacheScope,
-    });
-
-    const letters = [...container.querySelectorAll("span.inline-block")].filter(
-      (letter) => letter.textContent !== "",
-    );
-
-    expect(letters.map((letter) => letter.textContent).join("")).toBe("Valence");
-    expect(letters).toHaveLength("Valence".length);
-  });
-
   it("lets go of the place it travels under once it has landed, so a new page never sends it flying", async () => {
     const { container } = render(<BrandMark hasMark marksPlace="valence-mark" />, {
       wrapper: CacheScope,
@@ -86,14 +73,6 @@ describe("BrandMark", () => {
     vi.useRealTimers();
   });
 
-  it("keeps the mark hidden where it is still on its way from elsewhere", () => {
-    const { container } = render(<BrandMark hasMark={false} marksPlace="valence-mark" />, {
-      wrapper: CacheScope,
-    });
-
-    expect(container.querySelector("span.opacity-0")).not.toBeNull();
-  });
-
   it("arrives already stacked where a screen held over the app was seen stacking it", () => {
     const { container, rerender } = render(
       <BrandMark hasMark={false} marksPlace="valence-mark" />,
@@ -103,23 +82,6 @@ describe("BrandMark", () => {
     rerender(<BrandMark hasMark marksPlace="valence-mark" />);
 
     expect(container.innerHTML).not.toContain("v-stacking-drop");
-  });
-
-  it("writes the word large in the bar, and smaller where a sidebar asks", () => {
-    const { container, rerender } = render(<BrandMark hasMark marksPlace="valence-mark" />, {
-      wrapper: CacheScope,
-    });
-    const word = () => container.querySelector("span.whitespace-pre");
-
-    expect(word()).toHaveClass("text-xl");
-
-    rerender(<BrandMark hasMark marksPlace="valence-mark" size="sm" />);
-
-    expect(word()).toHaveClass("text-base");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BrandMark.displayName).toBe("BrandMark");
   });
 
   it("wears the server’s own name, where an administrator gave it one", async () => {

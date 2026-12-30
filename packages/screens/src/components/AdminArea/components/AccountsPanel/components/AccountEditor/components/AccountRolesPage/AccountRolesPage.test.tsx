@@ -69,14 +69,6 @@ beforeEach(() => {
 });
 
 describe("AccountRolesPage", () => {
-  it("draws a switch for every role on the server", async () => {
-    draw();
-
-    await heldRead();
-
-    expect(screen.getAllByRole("switch")).toHaveLength(2);
-  });
-
   it("marks the roles the account holds", async () => {
     draw();
 
@@ -180,9 +172,5 @@ describe("AccountRolesPage", () => {
 
     expect(screen.getByText("There are no roles yet.")).toBeInTheDocument();
     expect(screen.queryByRole("switch")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AccountRolesPage.displayName).toBe("AccountRolesPage");
   });
 });

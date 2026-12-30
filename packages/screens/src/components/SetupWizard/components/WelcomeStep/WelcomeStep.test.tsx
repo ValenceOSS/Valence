@@ -41,13 +41,6 @@ describe("WelcomeStep", () => {
     expect(onLanguageChange).toHaveBeenCalledWith("de");
   });
 
-  it("says what setting up is about to ask", () => {
-    welcome();
-
-    expect(screen.getByRole("heading", { name: "Set up Valence" })).toBeInTheDocument();
-    expect(screen.getByText(/No one has an account on this server yet/)).toBeInTheDocument();
-  });
-
   it("asks for the setup code, and says that only the latest works", async () => {
     const { onSetupCodeChange } = welcome();
 
@@ -55,15 +48,6 @@ describe("WelcomeStep", () => {
 
     expect(onSetupCodeChange).toHaveBeenCalledWith("K");
     expect(screen.getByText(/only the latest works/)).toBeInTheDocument();
-  });
-
-  it("gives the command that shows the code, ready to copy", () => {
-    welcome();
-
-    expect(screen.getByLabelText("Show the setup code")).toHaveValue(
-      "docker compose exec valence setup-code",
-    );
-    expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
   });
 
   it("goes on to the account only once a code is typed", () => {
@@ -87,11 +71,5 @@ describe("WelcomeStep", () => {
     expect(
       screen.getByText("That setup code doesn’t match the one in the server’s log."),
     ).toBeInTheDocument();
-  });
-
-  it("offers no way back, being the first step", () => {
-    welcome();
-
-    expect(screen.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
   });
 });

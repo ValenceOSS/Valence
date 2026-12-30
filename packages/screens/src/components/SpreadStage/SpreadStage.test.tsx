@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { SpreadStage } from "./SpreadStage";
 
 const SPREADS = [[0, 1], [2, 3], [4, 5], [6]];
@@ -56,20 +56,5 @@ describe("SpreadStage", () => {
     rerender(<SpreadStage {...props} isAnimated spreadAt={3} />);
 
     expect(screen.getByRole("img", { name: "Page 7" })).toBeInTheDocument();
-  });
-
-  it("asks the reader to draw each page it shows, whatever a page is", () => {
-    const renderPage = vi.fn(drawn);
-
-    render(<SpreadStage {...props} renderPage={renderPage} />);
-
-    expect(renderPage.mock.calls.map(([number, isShown]) => [number, isShown])).toEqual([
-      [0, true],
-      [1, true],
-    ]);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SpreadStage.displayName).toBe("SpreadStage");
   });
 });

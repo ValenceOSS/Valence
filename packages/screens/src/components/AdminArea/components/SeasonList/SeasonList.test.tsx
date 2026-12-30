@@ -183,8 +183,4 @@ describe("SeasonList", () => {
 
     expect(onOpenSeason).toHaveBeenCalledWith(1);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SeasonList.displayName).toBe("SeasonList");
-  });
 });

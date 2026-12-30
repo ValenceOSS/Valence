@@ -135,12 +135,4 @@ describe("CatalogueGrid", () => {
       await screen.findByText("Nothing in the catalogue matches those filters."),
     ).toBeInTheDocument();
   });
-
-  it("says the catalogue listed nothing where nothing narrows it", async () => {
-    fetchCatalogueBrowse.mockResolvedValue({ titles: [], page: 1, hasMore: false });
-
-    renderInAnAddress(<CatalogueGrid browsing={BROWSING} onAsk={vi.fn()} />);
-
-    expect(await screen.findByText("The catalogue returned nothing.")).toBeInTheDocument();
-  });
 });

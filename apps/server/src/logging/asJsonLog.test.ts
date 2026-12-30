@@ -45,8 +45,4 @@ describe("asJsonLog", () => {
   it("sends something the other end can read back as a record", () => {
     expect(LogRecordSchema.safeParse(asJsonLog(record)).success).toBe(true);
   });
-
-  it("keeps how many times it happened, so a flood reads as one line with a count", () => {
-    expect(asJsonLog({ ...record, count: 4000 })).toMatchObject({ count: 4000 });
-  });
 });

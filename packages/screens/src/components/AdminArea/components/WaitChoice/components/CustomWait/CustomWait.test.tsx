@@ -114,8 +114,4 @@ describe("CustomWait", () => {
   it("takes the focus as it appears only where asked", () => {
     expect(drawn(null, true).field).toHaveFocus();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CustomWait.displayName).toBe("CustomWait");
-  });
 });

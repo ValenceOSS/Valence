@@ -62,27 +62,6 @@ describe("SplitButton", () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it("stands as tall as a title’s Play button, its arrow too, at the play size", () => {
-    render(
-      <SplitButton
-        size="play"
-        onClick={vi.fn()}
-        choiceLabel="Which edition to play"
-        choiceName="Editions"
-        options={EDITIONS}
-        selectedId="bluray"
-        onSelect={vi.fn()}
-      >
-        Resume
-      </SplitButton>,
-    );
-
-    expect(screen.getByRole("button", { name: "Resume" })).toHaveClass("h-[3.25rem]");
-    expect(screen.getByRole("button", { name: "Which edition to play" })).toHaveClass(
-      "size-[3.25rem]",
-    );
-  });
-
   it("does a second action from its end where it has one instead of a choice", async () => {
     const onClick = vi.fn();
     const onShuffle = vi.fn();
@@ -101,21 +80,6 @@ describe("SplitButton", () => {
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
   });
 
-  it("gives its end a quieter tone of its own where asked, without the hairline", () => {
-    render(
-      <SplitButton
-        onClick={vi.fn()}
-        endTone="secondary"
-        then={{ label: "Shuffle", icon: null, onClick: vi.fn() }}
-      >
-        Play
-      </SplitButton>,
-    );
-
-    expect(screen.getByRole("button", { name: "Shuffle" })).toHaveClass("before:hidden");
-    expect(screen.getByRole("button", { name: "Shuffle" })).not.toHaveClass("text-on-white");
-  });
-
   it("can be pressed in neither part while it is disabled", () => {
     render(
       <SplitButton
@@ -129,9 +93,5 @@ describe("SplitButton", () => {
 
     expect(screen.getByRole("button", { name: "Play" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Shuffle" })).toBeDisabled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SplitButton.displayName).toBe("SplitButton");
   });
 });

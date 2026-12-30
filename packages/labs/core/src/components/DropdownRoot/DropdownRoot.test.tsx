@@ -21,16 +21,4 @@ describe("DropdownRoot", () => {
     expect(await screen.findByRole("menu")).toBeInTheDocument();
     expect(onOpenChange).toHaveBeenCalledWith(true, expect.anything());
   });
-
-  it("can start open", async () => {
-    render(
-      <DropdownRoot defaultOpen>
-        <DropdownTrigger>Options</DropdownTrigger>
-        <DropdownPopup>
-          <DropdownItem>Rename</DropdownItem>
-        </DropdownPopup>
-      </DropdownRoot>,
-    );
-    expect(await screen.findByRole("menuitem", { name: "Rename" })).toBeInTheDocument();
-  });
 });

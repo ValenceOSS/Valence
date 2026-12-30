@@ -21,8 +21,4 @@ describe("RemoveTitleDialog", () => {
     expect(onRemove).toHaveBeenNthCalledWith(1, false);
     expect(onRemove).toHaveBeenNthCalledWith(2, true);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RemoveTitleDialog.displayName).toBe("RemoveTitleDialog");
-  });
 });

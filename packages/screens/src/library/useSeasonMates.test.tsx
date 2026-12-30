@@ -90,10 +90,4 @@ describe("useSeasonMates", () => {
 
     expect(result.current).toEqual([]);
   });
-
-  it("has nothing where nothing is open", () => {
-    const { result } = renderHook(() => useSeasonMates(null, []), { wrapper });
-
-    expect(result.current).toEqual([]);
-  });
 });

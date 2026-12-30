@@ -13,10 +13,6 @@ const sqlFor = (query: Partial<LogQuery>) => {
 };
 
 describe("buildLogReadQuery", () => {
-  it("reads from the log record table", () => {
-    expect(sqlFor({}).sql).toContain('"log_record"');
-  });
-
   it("puts the newest record first unless asked for something else", () => {
     expect(sqlFor({}).sql).toContain('order by "log_record"."at" desc');
   });

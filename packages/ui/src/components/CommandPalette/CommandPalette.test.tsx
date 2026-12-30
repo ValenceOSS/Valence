@@ -31,20 +31,6 @@ describe("CommandPalette", () => {
     Element.prototype.scrollIntoView = () => undefined;
   });
 
-  it("lists the results under their headings", () => {
-    render(palette());
-
-    expect(screen.getByText("Install")).toBeInTheDocument();
-    expect(screen.getByText("Docker Compose")).toBeInTheDocument();
-    expect(screen.getByText("Run it with compose")).toBeInTheDocument();
-  });
-
-  it("shows nothing while closed", () => {
-    render(palette({ isOpen: false }));
-
-    expect(screen.queryByText("Docker Compose")).not.toBeInTheDocument();
-  });
-
   it("says what was typed", async () => {
     const onQueryChange = vi.fn();
     const user = userEvent.setup({ delay: null });

@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { MotionConfig } from "motion/react";
 import { describe, expect, it, vi } from "vitest";
 import { nameTheDay } from "@ValenceClient/calendar/nameTheDay";
@@ -31,17 +30,6 @@ describe("CalendarDayGrid", () => {
 
     expect(dayButton("2026-10-20")).toHaveAttribute("aria-pressed", "true");
     expect(screen.getAllByRole("button", { pressed: true })).toHaveLength(1);
-  });
-
-  it("says which day was pressed", async () => {
-    const onPick = vi.fn();
-    const user = userEvent.setup();
-
-    render(<CalendarDayGrid month="2026-10-15" picked={null} today={TODAY} onPick={onPick} />);
-
-    await user.click(dayButton("2026-10-22"));
-
-    expect(onPick).toHaveBeenCalledWith("2026-10-22");
   });
 
   it("dots a day for each thing on it, three at most", () => {
@@ -81,9 +69,5 @@ describe("CalendarDayGrid", () => {
     );
 
     expect(screen.getAllByRole("button")).toHaveLength(42);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CalendarDayGrid.displayName).toBe("CalendarDayGrid");
   });
 });

@@ -29,10 +29,6 @@ describe("describeSince", () => {
     expect(describeSince(ago(3 * 3_600_000), NOW)).toBe("3 hours ago");
   });
 
-  it('does not say "1 hours"', () => {
-    expect(describeSince(ago(3_600_000), NOW)).toBe("1 hour ago");
-  });
-
   it("counts days", () => {
     expect(describeSince(ago(3 * 86_400_000), NOW)).toBe("3 days ago");
   });

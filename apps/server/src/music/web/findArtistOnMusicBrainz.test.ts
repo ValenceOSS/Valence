@@ -18,16 +18,6 @@ describe("findArtistOnMusicBrainz", () => {
     expect(await findArtistOnMusicBrainz(web, "pink floyd")).toBe(PINK_FLOYD);
   });
 
-  it("takes nothing where MusicBrainz is not sure enough", async () => {
-    const web = aWebThatAnswers({
-      "musicbrainz.org/ws/2/artist/": {
-        artists: [{ id: PINK_FLOYD, name: "Pink Floyd", score: 40 }],
-      },
-    });
-
-    expect(await findArtistOnMusicBrainz(web, "Pink Floyd")).toBeNull();
-  });
-
   it("takes nothing where MusicBrainz does not answer", async () => {
     expect(await findArtistOnMusicBrainz(aWebThatAnswers({}), "Pink Floyd")).toBeNull();
   });

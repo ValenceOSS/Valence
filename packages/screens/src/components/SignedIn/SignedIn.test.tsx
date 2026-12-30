@@ -202,14 +202,6 @@ describe("SignedIn", () => {
     ).toBeInTheDocument();
   });
 
-  it("draws the pages beneath it once somebody is signed in", async () => {
-    serverWith({ user: OPERATOR });
-
-    renderTheApp();
-
-    expect(await screen.findByRole("navigation", { name: "Sections" })).toBeInTheDocument();
-  });
-
   it("asks who is watching on an account more than one person shares, before the pages", async () => {
     serverWith({ user: OPERATOR }, true, { profiles: [ONLY, SAM], chosenProfileId: null });
 

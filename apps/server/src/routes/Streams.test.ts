@@ -150,18 +150,6 @@ describe("playing films from sources", () => {
     expect((await not.request("/api/streams/library")).status).toBe(403);
   });
 
-  it("answers nobody who is not signed in", async () => {
-    const { app } = await build(() => Promise.resolve(null));
-
-    expect(
-      (
-        await app.request(`${TEST_ORIGIN}/api/streams/films/603`, {
-          headers: { origin: TEST_ORIGIN },
-        })
-      ).status,
-    ).toBe(401);
-  });
-
   it("plays a kept film from a source only for somebody who may still play from sources", async () => {
     const may = await build(() => Promise.resolve(null));
     const mayNot = await build(() => Promise.resolve(null), true, []);

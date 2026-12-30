@@ -678,16 +678,6 @@ describe("library routes", () => {
     expect(await response.json()).toMatchObject({ state: "queued" });
   });
 
-  it("queues an ordinary scan when force is not asked for", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/libraries/${LIBRARY_ID}/scan`, {
-      method: "POST",
-    });
-
-    expect(await response.json()).toMatchObject({ jobId: `job-${LIBRARY_ID}` });
-  });
-
   it("queues a forced scan when asked to reprobe everything", async () => {
     const { app } = build();
 
@@ -770,41 +760,6 @@ describe("library routes", () => {
     );
 
     expect(response.status).toBe(404);
-  });
-
-  it("adds a library", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/libraries`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ name: "Shows", kind: "shows", path: "/media/shows" }),
-    });
-
-    expect(response.status).toBe(201);
-    expect(await response.json()).toMatchObject({ name: "Shows", kind: "shows" });
-  });
-
-  it("rejects an unknown library kind", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/libraries`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ name: "Podcasts", kind: "podcasts", path: "/media/podcasts" }),
-    });
-
-    expect(response.status).toBe(400);
-  });
-
-  it("documents the library endpoints in the specification", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/openapi.json`);
-    const body = await response.json();
-
-    expect(body).toHaveProperty(["paths", "/api/libraries", "get"]);
-    expect(body).toHaveProperty(["paths", "/api/media/{id}", "get"]);
   });
 
   it("serves artwork from Valence rather than sending the browser to a catalogue", async () => {
@@ -1081,15 +1036,6 @@ describe("narrowing a library down", () => {
     const body = z.object({ items: z.array(MediaSummarySchema) }).parse(await response.json());
 
     expect(body.items.map((one) => one.title)).toEqual(["Heat"]);
-  });
-
-  it("offers nothing for a genre nothing carries", async () => {
-    const { app } = build([detail()]);
-
-    const response = await app.request(`${BASE}/api/libraries/${LIBRARY_ID}/items?genre=Western`);
-    const body = z.object({ items: z.array(MediaSummarySchema) }).parse(await response.json());
-
-    expect(body.items).toEqual([]);
   });
 });
 
@@ -1502,12 +1448,6 @@ describe("what comes next in each programme", () => {
         },
       ],
     });
-  });
-
-  it("tells somebody not signed in nothing", async () => {
-    const app = appOf(() => Promise.resolve([]), false);
-
-    expect((await app.request(`${BASE}/api/up-next`)).status).toBe(401);
   });
 });
 

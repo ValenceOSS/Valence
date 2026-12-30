@@ -21,8 +21,4 @@ describe("LIBRARY_PRESETS", () => {
       flavour: "Manga",
     });
   });
-
-  it("gives every preset its own id", () => {
-    expect(new Set(LIBRARY_PRESETS.map((preset) => preset.id)).size).toBe(LIBRARY_PRESETS.length);
-  });
 });

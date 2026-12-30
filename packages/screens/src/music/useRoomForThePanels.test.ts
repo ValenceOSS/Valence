@@ -35,12 +35,6 @@ describe("useRoomForThePanels", () => {
     expect(renderHook(() => useRoomForThePanels()).result.current).toBe(true);
   });
 
-  it("says there is not on a narrow page", () => {
-    stubWidth(false);
-
-    expect(renderHook(() => useRoomForThePanels()).result.current).toBe(false);
-  });
-
   it("follows the page as it is resized", () => {
     const width = stubWidth(true);
     const { result } = renderHook(() => useRoomForThePanels());

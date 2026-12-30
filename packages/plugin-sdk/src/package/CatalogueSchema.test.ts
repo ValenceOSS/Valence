@@ -20,16 +20,6 @@ const entry = {
 };
 
 describe("CatalogueSchema", () => {
-  it("reads a catalogue", () => {
-    expect(
-      CatalogueSchema.parse({
-        format: 1,
-        generatedAt: "2026-09-28T12:00:00.000Z",
-        plugins: [entry],
-      }).plugins,
-    ).toHaveLength(1);
-  });
-
   it("leaves out an entry with a malformed digest or an http package address", () => {
     expect(
       CatalogueSchema.parse({

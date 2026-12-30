@@ -95,8 +95,4 @@ describe("GetTheDesktopApp", () => {
 
     expect(screen.queryByRole("button", { name: "Get it" })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(GetTheDesktopApp.displayName).toBe("GetTheDesktopApp");
-  });
 });

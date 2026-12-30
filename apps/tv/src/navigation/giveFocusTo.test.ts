@@ -7,10 +7,4 @@ describe("giveFocusTo", () => {
 
     expect(requestTVFocus).toHaveBeenCalledTimes(1);
   });
-
-  it("leaves the remote where it is without a view", () => {
-    expect(() => {
-      giveFocusTo(null);
-    }).not.toThrow();
-  });
 });

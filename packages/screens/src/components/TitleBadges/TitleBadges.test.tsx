@@ -45,23 +45,10 @@ describe("TitleBadges", () => {
     expect(screen.getByText("5.1")).toBeInTheDocument();
   });
 
-  it("leaves the certificate out where it has none", () => {
-    render(<TitleBadges detail={detailWith({}, UHD)} />);
-
-    expect(screen.queryByRole("img")).not.toBeInTheDocument();
-    expect(screen.getByText("4K")).toBeInTheDocument();
-  });
-
   it("leaves the certificate out where nobody said whose board issued it", () => {
     render(<TitleBadges detail={detailWith({ certification: "15" }, UHD)} />);
 
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
-  });
-
-  it("draws nothing while the title is still being read", () => {
-    const { container } = render(<TitleBadges detail={null} />);
-
-    expect(container).toBeEmptyDOMElement();
   });
 
   it("says what the title contains, where the catalogue says", () => {

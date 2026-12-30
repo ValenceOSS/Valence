@@ -3,7 +3,6 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchPluginSurface } from "@ValenceClient/plugins/fetchPluginSurface";
-import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
 import { APluginPanel } from "./APluginPanel";
 
 jest.mock("@ValenceClient/plugins/fetchPluginSurface", () => ({ fetchPluginSurface: jest.fn() }));
@@ -22,17 +21,6 @@ const props = {
 };
 
 describe("APluginPanel", () => {
-  it("boxes what the plugin drew, under its title and the plugin’s name", async () => {
-    jest
-      .mocked(fetchPluginSurface)
-      .mockResolvedValue(SurfaceSchema.parse({ blocks: [{ type: "text", text: "8.4" }] }));
-    const drawn = await render(<APluginPanel {...props} />, { wrapper: CacheScope });
-
-    expect(await drawn.findByText("8.4")).toBeTruthy();
-    expect(drawn.getByText("Score")).toBeTruthy();
-    expect(drawn.getByText("From AniList")).toBeTruthy();
-  });
-
   it("leaves out a panel that cannot be read", async () => {
     jest.mocked(fetchPluginSurface).mockRejectedValue(new Error("Away"));
     const drawn = await render(<APluginPanel {...props} />, { wrapper: CacheScope });

@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { SegmentMarker } from "@ValenceContracts/schemas/SegmentMarker";
 import { SkipMarkerRow } from "./SkipMarkerRow";
@@ -50,15 +49,6 @@ describe("SkipMarkerRow", () => {
     expect(screen.getByText("Turned off, nothing is skipped")).toBeInTheDocument();
     expect(screen.getByText("Detection found 21:40 to 23:20")).toBeInTheDocument();
     expect(screen.getByText("From chapters")).toBeInTheDocument();
-  });
-
-  it("opens its editor", async () => {
-    const user = userEvent.setup();
-    const onEdit = aRow({ kind: "recap", detected: null, manual: null, isTurnedOff: false });
-
-    await user.click(screen.getByRole("button", { name: "Change Recap" }));
-
-    expect(onEdit).toHaveBeenCalled();
   });
 
   it("starts its editor from where the marker runs now", () => {

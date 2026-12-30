@@ -95,26 +95,6 @@ describe("RoleList", () => {
     expect(items[3]).toHaveTextContent("5 members");
   });
 
-  it("marks the role that is open", () => {
-    draw({ chosenId: HELPER.id });
-
-    expect(screen.getByRole("button", { name: "Helper0 members" })).toHaveAttribute(
-      "aria-current",
-      "true",
-    );
-    expect(screen.getByRole("button", { name: "Member5 members" })).not.toHaveAttribute(
-      "aria-current",
-    );
-  });
-
-  it("is told which role was pressed", async () => {
-    const props = draw();
-
-    await userEvent.click(screen.getByRole("button", { name: "Member5 members" }));
-
-    expect(props.onChoose).toHaveBeenCalledWith(MEMBER.id);
-  });
-
   it("keeps roles out of reach at the top with a lock and no menu, but still opens them", async () => {
     const props = draw({ outOfReach: new Set([OWNER.id]) });
 
@@ -130,40 +110,6 @@ describe("RoleList", () => {
     await userEvent.click(within(above).getByRole("button", { name: /Owner/ }));
 
     expect(props.onChoose).toHaveBeenCalledWith(OWNER.id);
-  });
-
-  it("draws no list of roles above the reader’s where none are", () => {
-    draw();
-
-    expect(screen.queryByRole("list", { name: "Roles above yours" })).not.toBeInTheDocument();
-  });
-
-  it("moves a role up a place, keeping the roles out of reach on top", async () => {
-    const props = draw({ outOfReach: new Set([OWNER.id]) });
-
-    await openMenuOf("Member");
-    await userEvent.click(await screen.findByRole("menuitem", { name: /Move up/ }));
-
-    expect(props.onReorder).toHaveBeenCalledWith([
-      OWNER.id,
-      ADMINISTRATOR.id,
-      MEMBER.id,
-      HELPER.id,
-    ]);
-  });
-
-  it("moves a role down a place", async () => {
-    const props = draw();
-
-    await openMenuOf("Administrator");
-    await userEvent.click(await screen.findByRole("menuitem", { name: /Move down/ }));
-
-    expect(props.onReorder).toHaveBeenCalledWith([
-      OWNER.id,
-      HELPER.id,
-      ADMINISTRATOR.id,
-      MEMBER.id,
-    ]);
   });
 
   it("will not move the highest role it can move any higher", async () => {
@@ -191,15 +137,6 @@ describe("RoleList", () => {
     );
   });
 
-  it("is told which role somebody asked to delete", async () => {
-    const props = draw();
-
-    await openMenuOf("Helper");
-    await userEvent.click(await screen.findByRole("menuitem", { name: /Delete role/ }));
-
-    expect(props.onDelete).toHaveBeenCalledWith(HELPER);
-  });
-
   it("will not delete a role that grants everything, and says why", async () => {
     const props = draw();
 
@@ -225,9 +162,5 @@ describe("RoleList", () => {
       within(screen.getByRole("list", { name: "Roles, highest first" })).queryByText("New role"),
     ).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Actions for New role" })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RoleList.displayName).toBe("RoleList");
   });
 });

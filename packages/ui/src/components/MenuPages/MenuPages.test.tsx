@@ -23,8 +23,4 @@ describe("MenuPages", () => {
       expect(screen.queryByText("Genre")).not.toBeInTheDocument();
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MenuPages.displayName).toBe("MenuPages");
-  });
 });

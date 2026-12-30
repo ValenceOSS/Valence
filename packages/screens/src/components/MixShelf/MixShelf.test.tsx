@@ -35,21 +35,6 @@ beforeEach(() => {
 });
 
 describe("MixShelf", () => {
-  it("draws nothing where no mixes have been made", () => {
-    const { container } = renderInAnAddress(<MixShelf heading="Made for you" mixes={[]} />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("shows each mix made for this profile under Made for you", () => {
-    renderInAnAddress(<MixShelf heading="Made for you" mixes={[MIX]} />);
-
-    expect(screen.getByRole("region", { name: "Made for you" })).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "2020s MixMusic from the 2020s" }),
-    ).toBeInTheDocument();
-  });
-
   it("plays a mix straight from the shelf, saying it came from that mix", async () => {
     renderInAnAddress(<MixShelf heading="Made for you" mixes={[MIX]} />);
 
@@ -74,19 +59,5 @@ describe("MixShelf", () => {
     renderInAnAddress(<MixShelf heading="Made for you" mixes={[MIX]} />);
 
     expect(screen.getByText("Music from the 2020s")).toBeInTheDocument();
-  });
-
-  it("says what the shelf is, with no tag beside its heading", () => {
-    renderInAnAddress(
-      <MixShelf heading="Made for you" about="Mixes of what you play" mixes={[MIX]} />,
-    );
-
-    expect(screen.queryByText("Beyond your library")).not.toBeInTheDocument();
-    expect(screen.getByText("Mixes of what you play")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Made for you" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MixShelf.displayName).toBe("MixShelf");
   });
 });

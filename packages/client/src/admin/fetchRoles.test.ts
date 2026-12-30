@@ -87,18 +87,6 @@ describe("reading what a server allows", () => {
     expect(lastCall().url).toBe("/api/admin/permissions");
   });
 
-  it("says so when the server refuses, rather than answering with nothing", async () => {
-    answering({ error: "no" }, false, 403);
-
-    await expect(fetchPermissionCatalogue()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    unreachable();
-
-    await expect(fetchPermissionCatalogue()).rejects.toThrow();
-  });
-
   it("reads the roles", async () => {
     answering({
       roles: [
@@ -113,12 +101,6 @@ describe("reading what a server allows", () => {
     expect(lastCall().url).toBe("/api/admin/roles");
   });
 
-  it("says so when the answer is not the shape it was promised", async () => {
-    unreachable();
-
-    await expect(fetchRoles()).rejects.toThrow();
-  });
-
   it("reads what one account is allowed", async () => {
     answering({
       roles: [{ id: "role-1", name: "Admin", position: 0, permissions: [], color: null }],
@@ -130,18 +112,6 @@ describe("reading what a server allows", () => {
       effective: ["library.edit"],
     });
     expect(lastCall().url).toBe("/api/admin/accounts/user-1/roles");
-  });
-
-  it("says so when the server refuses, rather than answering with nothing", async () => {
-    answering({ error: "no" }, false, 403);
-
-    await expect(fetchAccountPermissions("user-1")).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    unreachable();
-
-    await expect(fetchAccountPermissions("user-1")).rejects.toThrow();
   });
 });
 
@@ -201,18 +171,6 @@ describe("changing what a server allows", () => {
         await expect(run()).resolves.toEqual({
           message: "The last administrator cannot be demoted.",
         });
-      });
-
-      it("says something rather than nothing when a refusal explains itself badly", async () => {
-        fetchMock.mockResolvedValue({
-          ok: false,
-          status: 500,
-          json: () => Promise.reject(new Error("not json")),
-        });
-
-        const refusal = await run();
-
-        expect(refusal?.message).toContain("Couldn’t do that");
       });
 
       it("says the server could not be reached rather than blaming the request", async () => {

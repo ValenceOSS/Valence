@@ -30,17 +30,6 @@ describe("PhotoStudio", () => {
     );
   });
 
-  it("heads the zoom with its way back to the middle, above the filters", () => {
-    aStudio();
-
-    const zoom = screen.getByRole("slider", { name: "Zoom" });
-    const reset = screen.getByRole("button", { name: "Reset position" });
-    const original = screen.getByRole("radio", { name: "Original" });
-
-    expect(reset.compareDocumentPosition(zoom) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(zoom.compareDocumentPosition(original) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
   it("offers to put the picture back only once it has been moved or drawn nearer", () => {
     const { rerender } = aStudio();
 
@@ -81,21 +70,5 @@ describe("PhotoStudio", () => {
       }),
     ).toHaveLength(13);
     expect(onFilter).toHaveBeenCalledWith("psychedelic");
-  });
-
-  it("puts the picture back in the middle", async () => {
-    const onFrame = vi.fn();
-
-    aStudio({ frame: { zoom: 2, x: 0.5, y: -0.5 }, onFrame });
-
-    expect(screen.queryByRole("slider", { name: /position/u })).not.toBeInTheDocument();
-
-    await userEvent.click(screen.getByRole("button", { name: "Reset position" }));
-
-    expect(onFrame).toHaveBeenCalledWith(UNFRAMED);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PhotoStudio.displayName).toBe("PhotoStudio");
   });
 });

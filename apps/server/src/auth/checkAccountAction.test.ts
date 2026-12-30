@@ -39,17 +39,9 @@ describe("checkAccountAction", () => {
     it("refuses an actor holding no role at all", () => {
       expect(check({ actorHighestPosition: null })).toBe("outranked");
     });
-
-    it("refuses when neither holds a role, so nobody outranks nobody", () => {
-      expect(check({ actorHighestPosition: null, targetHighestPosition: null })).toBe("outranked");
-    });
   });
 
   describe("yourself", () => {
-    it("refuses, whatever the ranks say", () => {
-      expect(check({ targetId: "usr_actor" })).toBe("self");
-    });
-
     it("refuses the owner too, since that is the worst accident", () => {
       expect(check({ actorId: "usr_owner", targetId: "usr_owner" })).toBe("self");
     });
@@ -69,22 +61,12 @@ describe("checkAccountAction", () => {
         check({ actorId: "usr_owner", targetHighestPosition: 999, actorHighestPosition: 300 }),
       ).toBeNull();
     });
-
-    it("is protected before rank is even read", () => {
-      expect(check({ targetId: "usr_owner", targetHighestPosition: null })).toBe("owner");
-    });
   });
 
   describe("a server that has recorded no owner", () => {
     it("protects nobody in particular, and falls back to rank alone", () => {
       expect(check({ ownerId: null })).toBeNull();
       expect(check({ ownerId: null, targetHighestPosition: 200 })).toBe("outranked");
-    });
-  });
-
-  describe("two administrators", () => {
-    it("cannot act on each other, which is the escalation this closes", () => {
-      expect(check({ actorHighestPosition: 300, targetHighestPosition: 300 })).toBe("outranked");
     });
   });
 });

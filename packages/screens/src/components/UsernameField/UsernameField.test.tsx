@@ -59,10 +59,4 @@ describe("UsernameField", () => {
 
     expect(checks).not.toHaveBeenCalled();
   });
-
-  it("says when it may be left empty", () => {
-    render(<UsernameField value="" onValueChange={vi.fn()} isOptional />);
-
-    expect(screen.getByLabelText("Username (optional)")).toBeInTheDocument();
-  });
 });

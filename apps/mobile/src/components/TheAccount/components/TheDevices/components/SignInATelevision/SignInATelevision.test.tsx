@@ -26,12 +26,6 @@ beforeEach(() => {
 });
 
 describe("SignInATelevision", () => {
-  it("asks for the code on the television", async () => {
-    const drawn = await render(<SignInATelevision />, { wrapper: CacheScope });
-
-    expect(drawn.getByLabelText("Code shown on your TV")).toBeTruthy();
-  });
-
   it("signs the television in once somebody says it is theirs", async () => {
     jest.mocked(answerDeviceRequest).mockResolvedValue(true);
     const drawn = await render(<SignInATelevision startsWith="ABCD1234" />, {

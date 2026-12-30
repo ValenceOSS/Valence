@@ -36,10 +36,4 @@ describe("useMixFaces", () => {
 
     expect(screen.getByText("Muse https://example.test/muse.jpg")).toBeInTheDocument();
   });
-
-  it("draws nobody for a mix without artists", () => {
-    renderInAnAddress(<Faces faces={[]} />);
-
-    expect(screen.queryAllByRole("listitem")).toHaveLength(0);
-  });
 });

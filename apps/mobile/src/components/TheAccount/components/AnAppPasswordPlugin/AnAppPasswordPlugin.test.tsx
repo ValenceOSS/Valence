@@ -103,8 +103,4 @@ describe("AnAppPasswordPlugin", () => {
       expect(removeAppPassword).toHaveBeenCalledWith("subsonic", "p1");
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AnAppPasswordPlugin.displayName).toBe("AnAppPasswordPlugin");
-  });
 });

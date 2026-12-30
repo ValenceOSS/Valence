@@ -119,8 +119,4 @@ describe("LanguageRow", () => {
       expect(notify.failed).toHaveBeenCalledWith("Couldn’t save your changes.");
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LanguageRow.displayName).toBe("LanguageRow");
-  });
 });

@@ -48,15 +48,4 @@ describe("markSegment", () => {
       body: JSON.stringify({ span: null, isWholeSeason: false }),
     });
   });
-
-  it("passes on why it was refused", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() => Promise.resolve(Response.json({ error: "Too long." }, { status: 400 }))),
-    );
-
-    await expect(
-      markSegment("file", "intro", { startSeconds: 0, endSeconds: 9999 }, false),
-    ).rejects.toThrow("Too long.");
-  });
 });

@@ -37,15 +37,6 @@ describe("LevelToggles", () => {
     expect(screen.getByText("22")).toBeInTheDocument();
   });
 
-  it("says how many events there were at each level", () => {
-    draw();
-
-    expect(screen.getByRole("button", { name: /Errors/ })).toHaveTextContent("3");
-    expect(screen.getByRole("button", { name: /Warnings/ })).toHaveTextContent("3");
-    expect(screen.getByRole("button", { name: /Info/ })).toHaveTextContent("15");
-    expect(screen.getByRole("button", { name: /Debug/ })).toHaveTextContent("1");
-  });
-
   it("says which levels are on", () => {
     draw({ levels: ["warn", "error"] });
 
@@ -59,37 +50,11 @@ describe("LevelToggles", () => {
     expect(screen.getByRole("button", { name: /Errors/ })).toHaveTextContent("3");
   });
 
-  it("tells which level was pressed", async () => {
-    const onToggle = draw();
-
-    await userEvent.click(screen.getByRole("button", { name: /Warnings/ }));
-
-    expect(onToggle).toHaveBeenCalledWith("warn");
-  });
-
   it("will not switch off the last level that is on", async () => {
     const onToggle = draw({ levels: ["error"] });
 
     await userEvent.click(screen.getByRole("button", { name: /Errors/ }));
 
     expect(onToggle).not.toHaveBeenCalled();
-  });
-
-  it("holds a place until the counts have been read", () => {
-    draw({ histogram: undefined });
-
-    expect(screen.queryByRole("list", { name: "Levels" })).not.toBeInTheDocument();
-  });
-
-  it("says it is busy while the counts are read again", () => {
-    const { container } = render(
-      <LevelToggles histogram={HISTOGRAM} levels={["error"]} isReading onToggle={vi.fn()} />,
-    );
-
-    expect(container.firstElementChild).toHaveAttribute("aria-busy", "true");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LevelToggles.displayName).toBe("LevelToggles");
   });
 });

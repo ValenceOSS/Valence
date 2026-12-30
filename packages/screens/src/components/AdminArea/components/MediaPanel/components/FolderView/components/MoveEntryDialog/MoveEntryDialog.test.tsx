@@ -42,8 +42,4 @@ describe("MoveEntryDialog", () => {
     expect(fetchFoldersMock).toHaveBeenCalledWith("/media/films");
     expect(onMove).toHaveBeenCalledWith("/media/films");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MoveEntryDialog.displayName).toBe("MoveEntryDialog");
-  });
 });

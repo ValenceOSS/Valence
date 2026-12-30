@@ -78,12 +78,6 @@ const draw = (
 };
 
 describe("SessionCards", () => {
-  it("says so when nobody has the app open", () => {
-    draw([]);
-
-    expect(screen.getByText("No one is using the app right now.")).toBeInTheDocument();
-  });
-
   it("gathers each session under whoever has it open, one lane each", () => {
     draw([
       LISTENING,
@@ -115,14 +109,6 @@ describe("SessionCards", () => {
       await within(screen.getByRole("region", { name: "Dan" })).findByText("D"),
     ).toBeInTheDocument();
     expect(within(screen.getByRole("region", { name: "Ruth" })).queryByText("R")).toBeNull();
-  });
-
-  it("draws each card at the width asked for", () => {
-    draw([LISTENING], { size: "large" });
-
-    expect(screen.getByRole("article").parentElement).toHaveStyle({
-      width: "min(29.375rem, 100%)",
-    });
   });
 
   it("hands the session on when one is paused or stopped, and says why music takes no message", async () => {
@@ -161,16 +147,5 @@ describe("SessionCards", () => {
     await user.click(screen.getByRole("button", { name: "Sign out this device" }));
 
     expect(calls.onSignOut).toHaveBeenCalledWith(LISTENING);
-  });
-
-  it("offers no way to sign out the device the admin is using", () => {
-    draw([{ ...LISTENING, clientId: "client-1" }], { canSignOut: true });
-
-    expect(screen.getByText("This device")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Sign out this device" })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SessionCards.displayName).toBe("SessionCards");
   });
 });

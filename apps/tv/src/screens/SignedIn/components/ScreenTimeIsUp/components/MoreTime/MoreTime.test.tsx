@@ -3,7 +3,6 @@ import { act, render, userEvent, waitFor } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { askForMoreTime } from "@ValenceClient/screenTime/askForMoreTime";
 import { MoreTime } from "@ValenceTv/screens/SignedIn/components/ScreenTimeIsUp/components/MoreTime/MoreTime";
-import { tokens } from "@ValenceTv/theme/tokens";
 import { pressThePin } from "@ValenceTv/testing/pressThePin";
 
 jest.mock("@ValenceClient/screenTime/askForMoreTime", () => ({ askForMoreTime: jest.fn() }));
@@ -22,18 +21,6 @@ afterEach(() => {
 });
 
 describe("MoreTime", () => {
-  it("says the owner’s PIN is needed, and offers 15 minutes, 30, an hour or a length of its own", async () => {
-    const drawn = await draw();
-
-    expect(
-      drawn.getByText("Whoever owns the account can give more time with their PIN."),
-    ).toHaveStyle({ color: tokens.colours.muted });
-    expect(drawn.getByRole("button", { name: "15 min" })).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "30 min" })).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "1 h" })).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "Custom" })).toBeTruthy();
-  });
-
   it("asks for the owner’s PIN on a pad of digits", async () => {
     const drawn = await draw();
 

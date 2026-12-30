@@ -22,8 +22,4 @@ describe("MetricsDocument", () => {
     expect(markup).toContain("<p>The page</p>");
     expect(markup).toContain("235");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MetricsDocument.displayName).toBe("MetricsDocument");
-  });
 });

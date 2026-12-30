@@ -101,17 +101,6 @@ const turnTo = async (user: ReturnType<typeof userEvent.setup>, tab: string) => 
 };
 
 describe("DownloadClientDialog", () => {
-  it("asks which kind of client to add before anything else", async () => {
-    open();
-
-    for (const kind of ["qBittorrent", "Transmission", "SABnzbd", "NZBGet", "Direct downloads"]) {
-      expect(await screen.findByRole("button", { name: kind })).toBeInTheDocument();
-    }
-    expect(screen.getByRole("heading", { name: "Add a download client" })).toBeInTheDocument();
-    expect(screen.queryByRole("textbox", { name: "Address" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Add client" })).not.toBeInTheDocument();
-  });
-
   it("adds a qBittorrent client, named for what it is, with its login", async () => {
     const user = userEvent.setup({ delay: null });
     const { onSaved, onClose } = open();
@@ -466,10 +455,6 @@ describe("DownloadClientDialog", () => {
     expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("Other");
   });
 
-  it("sets a display name so devtools can identify it", () => {
-    expect(DownloadClientDialog.displayName).toBe("DownloadClientDialog");
-  });
-
   it("follows the Rules page until a rule is changed, keeping only what it changes", async () => {
     fetchGiveUpRules.mockResolvedValue({ ...GIVE_UP_DEFAULTS, stalledMinutes: 720 });
 
@@ -493,20 +478,6 @@ describe("DownloadClientDialog", () => {
         expect.objectContaining({ giveUpRules: { slowMinutes: null } }),
       );
     });
-  });
-
-  it("shows a Usenet client only the rule for being too slow", async () => {
-    const user = userEvent.setup({ delay: null });
-
-    open();
-
-    await choose(user, "SABnzbd");
-    await turnTo(user, "Rules");
-
-    expect(screen.getByText("Too slow")).toBeInTheDocument();
-    expect(screen.queryByText("Stalled")).not.toBeInTheDocument();
-    expect(screen.queryByText("Nothing to import")).not.toBeInTheDocument();
-    expect(screen.getByText(/so this client only has Too slow/)).toBeInTheDocument();
   });
 
   it("drops the torrent rules of a client that turns out to fetch something else", async () => {

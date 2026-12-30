@@ -71,8 +71,4 @@ describe("SplashMark", () => {
 
     expect(startedAt()).toBe(9000);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SplashMark.displayName).toBe("SplashMark");
-  });
 });

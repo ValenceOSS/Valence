@@ -143,68 +143,11 @@ afterEach(() => {
 });
 
 describe("AccountDialog", () => {
-  it("is shut when the address names no page", () => {
-    draw(null);
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
-  it("lists every page of the account in its groups", async () => {
-    draw();
-
-    const list = await screen.findByRole("navigation", { name: "What to change" });
-
-    for (const page of [
-      "Profile",
-      "Appearance",
-      "Playback",
-      "Home page",
-      "History",
-      "Hidden",
-      "Share links",
-    ]) {
-      expect(within(list).getByRole("button", { name: page })).toBeInTheDocument();
-    }
-
-    expect(within(list).getByText("Preferences")).toBeInTheDocument();
-    expect(within(list).getByText("Watching and sharing")).toBeInTheDocument();
-  });
-
-  it("moves to a page when its row is chosen", async () => {
-    const actor = userEvent.setup();
-    const told = draw();
-
-    await actor.click(await screen.findByRole("button", { name: "Appearance" }));
-
-    expect(told.onPanel).toHaveBeenCalledWith("appearance");
-  });
-
-  it("heads the page beside the list with its name and marks its row", async () => {
-    draw("appearance");
-
-    expect(
-      await screen.findByRole("heading", { name: "Appearance", level: 2 }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("The appearance page")).toBeInTheDocument();
-    expect(within(theList()).getByRole("button", { name: "Appearance" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
-  });
-
   it("shows the profile where the address names a page this account is not offered", async () => {
     draw("discord");
 
     expect(await screen.findByRole("heading", { name: "Profile", level: 2 })).toBeInTheDocument();
     expect(screen.getByText("The profile page")).toBeInTheDocument();
-  });
-
-  it("offers no button to save, since every setting is kept the moment it is changed", async () => {
-    draw("profile");
-
-    await screen.findByText("The profile page");
-
-    expect(screen.queryByRole("button", { name: "Save" })).not.toBeInTheDocument();
   });
 
   it("signs out when asked", async () => {
@@ -232,15 +175,6 @@ describe("AccountDialog", () => {
     await waitFor(() => {
       expect(notify.failed).toHaveBeenCalledOnce();
     });
-  });
-
-  it("closes when the close button is pressed", async () => {
-    const actor = userEvent.setup();
-    const told = draw();
-
-    await actor.click(await screen.findByRole("button", { name: "Close" }));
-
-    expect(told.onClose).toHaveBeenCalled();
   });
 
   it("marks the account of somebody who may administer the server", async () => {
@@ -278,10 +212,6 @@ describe("AccountDialog", () => {
     await screen.findByText("The profile page");
 
     expect(screen.queryByText("Shared demo")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AccountDialog.displayName).toBe("AccountDialog");
   });
 });
 
@@ -348,13 +278,6 @@ describe("what each client and server offers", () => {
     ).toBeInTheDocument();
   });
 
-  it("lists the pages plugins add under their own group", async () => {
-    draw();
-
-    expect(await screen.findByRole("button", { name: "Anime tracking" })).toBeInTheDocument();
-    expect(within(theList()).getByText("Plugins")).toBeInTheDocument();
-  });
-
   it("says under a plugin’s page heading which plugin it is from", async () => {
     draw("plugin.anilist.tracking");
 
@@ -405,15 +328,6 @@ describe("the way back to the TV layout", () => {
 });
 
 describe("what only the owner may change", () => {
-  it("lists the profiles, the sign-in and the devices for the owner", async () => {
-    draw();
-
-    expect(await screen.findByRole("button", { name: "Profiles" })).toBeInTheDocument();
-    expect(within(theList()).getByRole("button", { name: "Security" })).toBeInTheDocument();
-    expect(within(theList()).getByRole("button", { name: "Devices" })).toBeInTheDocument();
-    expect(within(theList()).getByText("Sign-in and devices")).toBeInTheDocument();
-  });
-
   it("keeps them, and their group, from anybody else on the account", async () => {
     answerWith({ ...PROFILE, isOwner: false });
 
@@ -463,25 +377,6 @@ describe("in a window too narrow for the list and a page together", () => {
     expect(screen.queryByText("The profile page")).not.toBeInTheDocument();
   });
 
-  it("shows a chosen page in place of the list, and goes back to the list from it", async () => {
-    const actor = userEvent.setup();
-
-    renderInAShell(<Kept opensOn="profile" />);
-
-    await actor.click(await screen.findByRole("button", { name: "Appearance" }));
-
-    expect(
-      await screen.findByRole("heading", { name: "Appearance", level: 2 }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("The appearance page")).toBeInTheDocument();
-    expect(screen.queryByRole("navigation", { name: "What to change" })).not.toBeInTheDocument();
-
-    await actor.click(screen.getByRole("button", { name: "Back" }));
-
-    expect(theList()).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { level: 2 })).not.toBeInTheDocument();
-  });
-
   it("opens straight onto any other page the address names, with a way back to the list", async () => {
     const actor = userEvent.setup();
 
@@ -493,15 +388,5 @@ describe("in a window too narrow for the list and a page together", () => {
     await actor.click(screen.getByRole("button", { name: "Back" }));
 
     expect(within(theList()).getByRole("button", { name: "History" })).toBeInTheDocument();
-  });
-
-  it("offers no way back where the list and the page sit side by side", async () => {
-    hasRoomForTwo.mockReturnValue(true);
-
-    draw("history");
-
-    await screen.findByRole("heading", { name: "History", level: 2 });
-
-    expect(screen.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
   });
 });

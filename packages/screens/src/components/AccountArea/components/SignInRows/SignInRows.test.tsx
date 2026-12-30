@@ -12,22 +12,10 @@ const USER: SessionUser = {
 };
 
 describe("SignInRows", () => {
-  it("shows the username and email the account signs in with, with nothing to change them", () => {
-    render(<SignInRows user={USER} />);
-
-    expect(screen.getByText("dan")).toBeInTheDocument();
-    expect(screen.getByText("dan@valence.local")).toBeInTheDocument();
-    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
-  });
-
   it("leaves out a detail the account does not have", () => {
     render(<SignInRows user={{ ...USER, email: null }} />);
 
     expect(screen.getByText("Username")).toBeInTheDocument();
     expect(screen.queryByText("Email")).not.toBeInTheDocument();
-  });
-
-  it("names itself for React DevTools", () => {
-    expect(SignInRows.displayName).toBe("SignInRows");
   });
 });

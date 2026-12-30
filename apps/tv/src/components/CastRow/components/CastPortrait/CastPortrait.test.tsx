@@ -50,8 +50,4 @@ describe("CastPortrait", () => {
     expect(drawn.queryByRole("image")).toBeNull();
     expect(theFigureIn(drawn)).toHaveLength(1);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CastPortrait.displayName).toBe("CastPortrait");
-  });
 });

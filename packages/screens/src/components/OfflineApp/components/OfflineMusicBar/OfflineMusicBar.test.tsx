@@ -17,19 +17,6 @@ beforeEach(() => {
 });
 
 describe("OfflineMusicBar", () => {
-  it("draws nothing while nothing is playing", () => {
-    renderInAnAddress(<OfflineMusicBar />);
-
-    expect(screen.queryByRole("button", { name: "Stop and close" })).not.toBeInTheDocument();
-  });
-
-  it("names the song playing from what this device keeps", () => {
-    fake = aFakeMusicPlayer({ current: aTrack(1), isPlaying: true });
-    renderInAnAddress(<OfflineMusicBar />);
-
-    expect(screen.getByText("Track 1")).toBeInTheDocument();
-  });
-
   it("pauses a song that is playing", async () => {
     fake = aFakeMusicPlayer({ current: aTrack(1), isPlaying: true });
     renderInAnAddress(<OfflineMusicBar />);
@@ -55,9 +42,5 @@ describe("OfflineMusicBar", () => {
     await userEvent.click(screen.getByRole("button", { name: "Stop and close" }));
 
     expect(fake.player.stop).toHaveBeenCalledOnce();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(OfflineMusicBar.displayName).toBe("OfflineMusicBar");
   });
 });

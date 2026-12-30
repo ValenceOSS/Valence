@@ -48,19 +48,6 @@ describe("BooksPage", () => {
     expect(order).toEqual(["reading", "shelf"]);
   });
 
-  it("names itself, as every other section does", () => {
-    renderInAShell(<BooksPage />);
-
-    expect(screen.getByRole("heading", { name: "Books", level: 1 })).toBeInTheDocument();
-  });
-
-  it("names the section at the top of the page, without a banner saying it again", () => {
-    renderInAShell(<BooksPage />);
-
-    expect(screen.getByRole("heading", { level: 1, name: "Books" })).not.toHaveClass("sr-only");
-    expect(screen.queryByText("Everything there is to read.")).not.toBeInTheDocument();
-  });
-
   it("offers an administrator somewhere to add a library of books", async () => {
     mayAdminister.mockReturnValue(true);
 
@@ -72,12 +59,6 @@ describe("BooksPage", () => {
   });
 
   it("offers that to nobody who could not act on it", () => {
-    renderInAShell(<BooksPage />);
-
-    expect(drawn.props?.onAddLibrary).toBeUndefined();
-  });
-
-  it("offers nothing while the server has not yet said what this account may do", () => {
     renderInAShell(<BooksPage />);
 
     expect(drawn.props?.onAddLibrary).toBeUndefined();

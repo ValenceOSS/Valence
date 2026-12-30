@@ -54,28 +54,10 @@ afterEach(() => {
 });
 
 describe("AFace", () => {
-  it("names whose face it is", async () => {
-    const drawn = await render(<AFace profile={aProfile()} />);
-
-    expect(drawn.getByText("Dan")).toBeTruthy();
-  });
-
   it("says under a face that it needs a PIN before it can be used", async () => {
     const drawn = await render(<AFace profile={{ ...aProfile(), needsAPin: true }} />);
 
     expect(drawn.getByText("PIN setup required")).toBeTruthy();
-  });
-
-  it("says nothing of a PIN under a face that needs none", async () => {
-    const drawn = await render(<AFace profile={aProfile()} />);
-
-    expect(drawn.queryByText("PIN setup required")).toBeNull();
-  });
-
-  it("marks a child profile over the edge of its picture, sized with it", async () => {
-    const drawn = await render(<AFace profile={aProfile({ isKids: true })} side={100} />);
-
-    expect(drawn.getByLabelText("Child profile").parent).toHaveStyle({ width: 36, left: 1 });
   });
 
   it("marks a PIN, and a face that needs one, only where a profile is being chosen", async () => {
@@ -105,34 +87,12 @@ describe("AFace", () => {
     expect(greyed).toBe(true);
   });
 
-  it("leaves a face that needs a PIN in colour where no profile is being chosen", async () => {
-    const drawn = await render(<AFace profile={{ ...aProfile(), needsAPin: true }} />);
-    const greyed = (drawn.root?.queryAll(() => true) ?? []).some(
-      (node) => GreyedSchema.safeParse(StyleSheet.flatten(node.props.style)).success,
-    );
-
-    expect(greyed).toBe(false);
-  });
-
-  it("marks no other profile", async () => {
-    const drawn = await render(<AFace profile={aProfile()} />);
-
-    expect(drawn.queryByLabelText("Child profile")).toBeNull();
-  });
-
   it("leaves the mark off a child’s face whose holder draws it itself", async () => {
     const drawn = await render(
       <AFace profile={aProfile({ isKids: true })} side={100} isUnmarked />,
     );
 
     expect(drawn.queryByLabelText("Child profile")).toBeNull();
-  });
-
-  it("draws at the size it is given, its letter scaled with it and no name beneath", async () => {
-    const drawn = await render(<AFace profile={aProfile()} side={180} />);
-
-    expect(drawn.getByText("D")).toHaveStyle({ fontSize: 64 });
-    expect(drawn.queryByText("Dan")).toBeNull();
   });
 
   it("reads a drawn face clear and paints its colour behind it, so a colour shows at once", async () => {
@@ -150,21 +110,6 @@ describe("AFace", () => {
     expect(drawn.getByText("D").parent).toHaveStyle({ backgroundColor: "#e8503a" });
 
     fetched.mockRestore();
-  });
-
-  it("paints a letter face’s gradient behind its letter", async () => {
-    const drawn = await render(
-      <AFace
-        profile={aProfile({
-          colour: "#ff7a59",
-          avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED, colourTo: "#e83a90" },
-        })}
-      />,
-    );
-
-    expect(drawn.getByText("D").parent).toHaveStyle({
-      experimental_backgroundImage: "linear-gradient(135deg, #ff7a59, #e83a90)",
-    });
   });
 
   it("falls back to the initial where there is no picture", async () => {

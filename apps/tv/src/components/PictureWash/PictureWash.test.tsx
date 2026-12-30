@@ -23,14 +23,6 @@ describe("PictureWash", () => {
     Platform.OS = was;
   });
 
-  it("blurs the picture itself on tvOS", async () => {
-    Platform.OS = "ios";
-
-    const drawn = await render(<PictureWash path="/api/media/1/image/backdrop" blur={90} />);
-
-    expect(theImages(drawn)[0]?.props.blurRadius).toBe(90);
-  });
-
   it("lights the page with the picture’s colours on Android, drawing no picture", async () => {
     Platform.OS = "android";
 
@@ -40,9 +32,5 @@ describe("PictureWash", () => {
     await waitFor(() => {
       expect(JSON.stringify(drawn.toJSON())).toContain("radial-gradient(ellipse 60% 45% at 8% 10%");
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PictureWash.displayName).toBe("PictureWash");
   });
 });

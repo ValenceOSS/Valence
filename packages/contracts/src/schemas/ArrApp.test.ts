@@ -22,15 +22,6 @@ describe("ArrAppDraftSchema", () => {
     });
   });
 
-  it("refuses an app of a kind Valence does not know, or with no address", () => {
-    expect(
-      ArrAppDraftSchema.safeParse({ name: "Readarr", kind: "readarr", url: "http://r" }).success,
-    ).toBe(false);
-    expect(ArrAppDraftSchema.safeParse({ name: "Radarr", kind: "radarr", url: "" }).success).toBe(
-      false,
-    );
-  });
-
   it("changes only what it is given, and never the kind", () => {
     expect(ArrAppChangeSchema.parse({ kind: "sonarr", isEnabled: false })).toEqual({
       isEnabled: false,

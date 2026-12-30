@@ -116,8 +116,4 @@ describe("DiscoverResults", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Couldn’t reach TMDB.");
     expect(screen.queryByText("Nothing in the catalogues matches “zzz”.")).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DiscoverResults.displayName).toBe("DiscoverResults");
-  });
 });

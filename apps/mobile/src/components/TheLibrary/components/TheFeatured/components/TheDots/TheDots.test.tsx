@@ -61,22 +61,9 @@ describe("TheDots", () => {
     timing.mockRestore();
   });
 
-  it("draws a dot for each title when more come", async () => {
-    const filled = new Animated.Value(0);
-    const drawn = await render(<TheDots count={2} at={0} filled={filled} />);
-
-    await drawn.rerender(<TheDots count={4} at={0} filled={filled} />);
-
-    expect(drawn.getAllByTestId("dot")).toHaveLength(4);
-  });
-
   it("draws nothing for a single title", async () => {
     const drawn = await render(<TheDots count={1} at={0} filled={new Animated.Value(0)} />);
 
     expect(drawn.toJSON()).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheDots.displayName).toBe("TheDots");
   });
 });

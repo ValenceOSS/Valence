@@ -17,9 +17,4 @@ describe("Input", () => {
     await userEvent.type(field, "80a80");
     expect(field).toHaveValue("8080");
   });
-
-  it("shows its unit", () => {
-    render(<Input aria-label="Bitrate" unit="Mbps" />);
-    expect(screen.getByText("Mbps")).toBeInTheDocument();
-  });
 });

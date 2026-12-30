@@ -1,7 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { BrandGlyph } from "@ValenceUI/BrandGlyph";
-import { DeviceIdentitySchema } from "@ValenceContracts/schemas/DeviceIdentity";
 import { anActiveSession } from "@ValenceScreens/testing/anActiveSession";
 import { aSessionPlayback } from "@ValenceScreens/testing/aSessionPlayback";
 import { SessionArtwork } from "./SessionArtwork";
@@ -48,29 +46,6 @@ describe("SessionArtwork", () => {
 
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
     expect(screen.getByText("Arrival")).toBeInTheDocument();
-  });
-
-  it("paints a film with no artwork in a gradient of its own colour, the same for the same title", () => {
-    const backgroundOf = (title: string): string => {
-      const { container, unmount } = render(
-        <SessionArtwork
-          session={anActiveSession({
-            playback: aSessionPlayback({ mediaTitle: title, hasBackdrop: false, hasPoster: false }),
-          })}
-        />,
-      );
-      const painted = [...container.querySelectorAll("span")].find((span) =>
-        span.style.backgroundImage.includes("linear-gradient"),
-      );
-      const background = painted?.style.backgroundImage ?? "";
-
-      unmount();
-
-      return background;
-    };
-
-    expect(backgroundOf("Arrival")).toContain("var(--mix-colour-");
-    expect(backgroundOf("Arrival")).toBe(backgroundOf("Arrival"));
   });
 
   it("tries the logo again for the next film on the same card, after one had none", () => {
@@ -207,36 +182,5 @@ describe("SessionArtwork", () => {
     expect(screen.getByText("Reading")).toBeInTheDocument();
     expect(screen.queryByText("Direct play")).not.toBeInTheDocument();
     expect(screen.getByRole("presentation").lastElementChild).toHaveStyle({ width: "42%" });
-  });
-
-  it("draws the system a tab with nothing playing runs on, beside what it reaches Valence through", () => {
-    const { container } = render(
-      <SessionArtwork
-        session={anActiveSession({
-          identity: DeviceIdentitySchema.parse({ app: "phone", system: "ios", form: "phone" }),
-          clientKind: "phone",
-        })}
-      />,
-    );
-    const marks = [...container.querySelectorAll<HTMLElement>('[style*="mask"]')].map(
-      (mark) => mark.style.maskImage,
-    );
-    const maskOf = (of: "apple" | "valence") => {
-      const drawn = render(<BrandGlyph of={of} />);
-      const mask = drawn.container.querySelector<HTMLElement>('[style*="mask"]')?.style.maskImage;
-
-      drawn.unmount();
-
-      return mask;
-    };
-
-    expect(screen.getByText("Nothing playing")).toBeInTheDocument();
-    expect(marks).toHaveLength(2);
-    expect(marks[0]).toBe(maskOf("apple"));
-    expect(marks[1]).toBe(maskOf("valence"));
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SessionArtwork.displayName).toBe("SessionArtwork");
   });
 });

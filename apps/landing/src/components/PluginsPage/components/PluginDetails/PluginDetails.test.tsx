@@ -35,8 +35,4 @@ describe("PluginDetails", () => {
 
     expect(screen.getByText("Asks for no permissions.")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PluginDetails.displayName).toBe("PluginDetails");
-  });
 });

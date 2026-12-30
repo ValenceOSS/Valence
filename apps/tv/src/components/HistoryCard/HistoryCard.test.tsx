@@ -1,4 +1,4 @@
-import { render, userEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { HistoryCard } from "./HistoryCard";
 import type { WatchedTitle } from "@ValenceClient/history/groupHistory";
 import type { Viewing } from "@ValenceContracts/schemas/Viewing";
@@ -62,35 +62,5 @@ describe("HistoryCard", () => {
     );
 
     expect(plain.queryByRole("progressbar")).toBeNull();
-  });
-
-  it("draws as wide as it is asked to", async () => {
-    const drawn = await render(
-      <HistoryCard
-        watched={titleOf(anEpisode)}
-        width={320}
-        onPress={jest.fn()}
-        onFocus={jest.fn()}
-      />,
-    );
-
-    expect(JSON.stringify(drawn.toJSON())).toContain('"width":320');
-    expect(JSON.stringify(drawn.toJSON())).toContain('"height":180');
-  });
-
-  it("says when it is chosen", async () => {
-    const onPress = jest.fn();
-    const watched = titleOf(anEpisode);
-    const drawn = await render(
-      <HistoryCard watched={watched} onPress={onPress} onFocus={jest.fn()} />,
-    );
-
-    await userEvent.press(drawn.getByText("Severance"));
-
-    expect(onPress).toHaveBeenCalledWith(watched);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(HistoryCard.displayName).toBe("HistoryCard");
   });
 });

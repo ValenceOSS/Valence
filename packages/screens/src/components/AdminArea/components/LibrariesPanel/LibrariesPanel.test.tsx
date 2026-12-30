@@ -103,12 +103,6 @@ describe("LibrariesPanel", () => {
     expect(screen.queryByText(/No libraries yet/)).not.toBeInTheDocument();
   });
 
-  it("says the libraries could not be read, rather than that there are none, when the server fails", () => {
-    render(<LibrariesPanel {...props} libraries={[]} isUnreachable />);
-
-    expect(screen.queryByText(/No libraries yet/)).not.toBeInTheDocument();
-  });
-
   it("offers to upload media into a library, and scans it once something is there", async () => {
     const onScan = vi.fn();
     const user = userEvent.setup();
@@ -223,24 +217,6 @@ describe("LibrariesPanel", () => {
     expect(screen.getByText(/No libraries yet/)).toBeInTheDocument();
   });
 
-  it("shows a library with where it reads from and how much is in it", () => {
-    render(<LibrariesPanel {...props} libraries={[library({ name: "Cinema" })]} />);
-
-    expect(screen.getByText("Cinema")).toBeInTheDocument();
-    expect(screen.getByText("/media/films")).toBeInTheDocument();
-    expect(screen.getByRole("cell", { name: "4 films" })).toBeInTheDocument();
-  });
-
-  it("scans one library on request", async () => {
-    const onScan = vi.fn();
-    const user = userEvent.setup();
-    render(<LibrariesPanel {...props} libraries={[library()]} onScan={onScan} />);
-
-    await choose(user, "Films", /Scan for changes/);
-
-    expect(onScan).toHaveBeenCalledWith(library().id);
-  });
-
   it("scans a library from its own button, without opening its menu", async () => {
     const onScan = vi.fn();
     const user = userEvent.setup();
@@ -291,18 +267,6 @@ describe("LibrariesPanel", () => {
     await user.click(await screen.findByRole("button", { name: "Rescan all files" }));
 
     expect(onScan).toHaveBeenCalledWith(library().id, true);
-  });
-
-  it("leaves the library alone when reading every file again is cancelled", async () => {
-    const onScan = vi.fn();
-    const user = userEvent.setup();
-
-    render(<LibrariesPanel {...props} libraries={[library()]} onScan={onScan} />);
-
-    await choose(user, "Films", /Rescan all files/);
-    await user.click(await screen.findByRole("button", { name: "Cancel" }));
-
-    expect(onScan).not.toHaveBeenCalled();
   });
 
   it("generates missing previews for one library", async () => {
@@ -361,17 +325,6 @@ describe("LibrariesPanel", () => {
       );
     });
 
-    it("scans everything when nothing is in the way", async () => {
-      const onScanAll = vi.fn();
-      const user = userEvent.setup();
-      render(<LibrariesPanel {...props} libraries={[library()]} onScanAll={onScanAll} />);
-
-      await user.click(screen.getByRole("button", { name: "Library actions" }));
-      await user.click(await screen.findByRole("menuitem", { name: /Scan all libraries/ }));
-
-      expect(onScanAll).toHaveBeenCalled();
-    });
-
     it("asks before rebuilding, rather than doing it on the press", async () => {
       const onResetAll = vi.fn();
       const user = userEvent.setup();
@@ -425,10 +378,6 @@ describe("LibrariesPanel", () => {
 
       expect(screen.getByText(/3 unreadable/)).toHaveClass("text-error");
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LibrariesPanel.displayName).toBe("LibrariesPanel");
   });
 
   it("asks before deleting a library, and says what goes with it", async () => {

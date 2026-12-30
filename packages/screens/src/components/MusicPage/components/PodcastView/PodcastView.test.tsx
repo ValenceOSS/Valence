@@ -147,8 +147,4 @@ describe("PodcastView", () => {
       await screen.findByText("That podcast couldn’t be read. Its feed may be down."),
     ).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PodcastView.displayName).toBe("PodcastView");
-  });
 });

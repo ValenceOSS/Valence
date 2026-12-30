@@ -13,12 +13,6 @@ beforeEach(() => {
 });
 
 describe("UseAPasskey", () => {
-  it("says what it was told to", async () => {
-    const drawn = await render(<UseAPasskey label="Sign in with a passkey" onIn={jest.fn()} />);
-
-    expect(drawn.getByRole("button", { name: "Sign in with a passkey" })).toBeTruthy();
-  });
-
   it("lets somebody in once the browser has signed them in", async () => {
     const onIn = jest.fn();
     const drawn = await render(<UseAPasskey label="Sign in with a passkey" onIn={onIn} />);

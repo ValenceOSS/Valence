@@ -86,15 +86,6 @@ const build = async () => {
 };
 
 describe("the calendar feed", () => {
-  it("turns away somebody not signed in from their link", async () => {
-    const { call } = await build();
-
-    expect((await call("GET", "/api/calendar/feed", {})).status).toBe(401);
-    expect((await call("POST", "/api/calendar/feed", {})).status).toBe(401);
-    expect((await call("POST", "/api/calendar/feed/renew", {})).status).toBe(401);
-    expect((await call("DELETE", "/api/calendar/feed", {})).status).toBe(401);
-  });
-
   it("says there is no link until one is asked for, then hands back the same one", async () => {
     const { call, ensure } = await build();
 

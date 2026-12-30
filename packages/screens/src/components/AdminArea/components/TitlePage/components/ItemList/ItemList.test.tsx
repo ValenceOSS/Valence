@@ -54,8 +54,4 @@ describe("ItemList", () => {
     expect(screen.getByText("12 of 14 tracks")).toBeInTheDocument();
     expect(screen.getByText(/You have it as MP3 320/)).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ItemList.displayName).toBe("ItemList");
-  });
 });

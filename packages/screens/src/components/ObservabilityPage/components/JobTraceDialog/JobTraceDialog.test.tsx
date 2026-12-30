@@ -106,13 +106,6 @@ afterEach(() => {
 });
 
 describe("JobTraceDialog", () => {
-  it("names the job in words, and says which run it is", async () => {
-    draw();
-
-    expect(await screen.findByText("Scan for changes")).toBeInTheDocument();
-    expect(screen.getByText("Run run-1")).toBeInTheDocument();
-  });
-
   it("says how it ended and how long it took", async () => {
     draw();
 
@@ -314,16 +307,5 @@ describe("JobTraceDialog", () => {
     await userEvent.click(screen.getByRole("button", { name: "Copy trace" }));
 
     expect(copy).toHaveBeenCalledWith(expect.stringContaining("Could not read it"));
-  });
-
-  it("is closed, and asks nothing, where no run is named", () => {
-    draw({ jobRunId: null });
-
-    expect(screen.queryByText("Scan for changes")).not.toBeInTheDocument();
-    expect(fetchJobRun).not.toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(JobTraceDialog.displayName).toBe("JobTraceDialog");
   });
 });

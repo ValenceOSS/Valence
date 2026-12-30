@@ -24,24 +24,6 @@ beforeEach(() => {
 });
 
 describe("TheStars", () => {
-  it("offers one to five stars", async () => {
-    const drawn = await render(<TheStars subject={{ mediaId: "arrival" }} />, {
-      wrapper: CacheScope,
-    });
-
-    expect(drawn.getByRole("button", { name: "1 star" })).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "5 stars" })).toBeTruthy();
-  });
-
-  it("heads your own stars and the household’s", async () => {
-    const drawn = await render(<TheStars subject={{ mediaId: "arrival" }} />, {
-      wrapper: CacheScope,
-    });
-
-    expect(await drawn.findByText(t("screens.ratingPanel.household"))).toBeTruthy();
-    expect(drawn.getByText(t("phone.theStars.personalRating"))).toBeTruthy();
-  });
-
   it("draws no headings in a line beside another rating, still saying which stars are yours", async () => {
     const drawn = await render(<TheStars subject={{ mediaId: "arrival" }} isInline />, {
       wrapper: CacheScope,

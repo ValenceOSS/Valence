@@ -19,11 +19,12 @@ describe("ASongProgress", () => {
 
     await render(<ASongProgress />, { wrapper: CacheScope });
 
-    expect(theDrawnRoot()).toHaveProp("accessibilityElementsHidden", true);
-    expect(theDrawnRoot().children).toHaveLength(1);
-  });
+    await act(() => {
+      thePhonesMusicPlayer().seek(
+        (thePhonesMusicPlayer().read().current?.durationSeconds ?? 0) / 4,
+      );
+    });
 
-  it("sets a display name so devtools can identify it", () => {
-    expect(ASongProgress.displayName).toBe("ASongProgress");
+    expect(theDrawnRoot().children[0]).toHaveStyle({ width: "25%" });
   });
 });

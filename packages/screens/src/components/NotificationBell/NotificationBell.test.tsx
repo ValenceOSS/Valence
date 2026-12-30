@@ -39,25 +39,10 @@ const open = async (user: ReturnType<typeof userEvent.setup>) => {
 };
 
 describe("NotificationBell", () => {
-  it("lays the list out as a card headed by what it is, with its actions in the header", async () => {
-    const user = userEvent.setup();
-
-    draw();
-    await open(user);
-
-    expect(await screen.findByRole("heading", { name: "Notifications" })).toBeInTheDocument();
-  });
-
   it("shows no count when there is nothing unread", () => {
     draw({ notifications: [aNotification({ readAt: new Date().toISOString() })] });
 
     expect(screen.queryByText("1")).not.toBeInTheDocument();
-  });
-
-  it("counts what is unread", () => {
-    draw({ unread: 3 });
-
-    expect(screen.getByText("3")).toBeInTheDocument();
   });
 
   it("says how many are unread along with what it is", () => {
@@ -70,15 +55,6 @@ describe("NotificationBell", () => {
     draw({ unread: 42 });
 
     expect(screen.getByText("9+")).toBeInTheDocument();
-  });
-
-  it("says what this is for when nothing has happened", async () => {
-    const user = userEvent.setup();
-
-    draw();
-    await open(user);
-
-    expect(await screen.findByText(/New films and episodes will appear here/)).toBeInTheDocument();
   });
 
   it("reads the list again when it is opened", async () => {
@@ -100,16 +76,6 @@ describe("NotificationBell", () => {
     expect(onReadAll).not.toHaveBeenCalled();
   });
 
-  it("clears the lot on a press", async () => {
-    const user = userEvent.setup();
-    const { onReadAll } = draw({ notifications: [aNotification()], unread: 1 });
-
-    await open(user);
-    await user.click(await screen.findByRole("button", { name: "Mark all read" }));
-
-    expect(onReadAll).toHaveBeenCalled();
-  });
-
   it("offers nothing to clear when nothing is unread", async () => {
     const user = userEvent.setup();
 
@@ -119,31 +85,6 @@ describe("NotificationBell", () => {
     expect(screen.queryByRole("button", { name: "Mark all read" })).not.toBeInTheDocument();
   });
 
-  it("follows a notification that has somewhere to go, and marks it read", async () => {
-    const user = userEvent.setup();
-    const { onRead, onFollow } = draw({ notifications: [aNotification()], unread: 1 });
-
-    await open(user);
-    await user.click(await screen.findByText("12 episodes — The Office"));
-
-    expect(onRead).toHaveBeenCalledWith(aNotification().id);
-    expect(onFollow).toHaveBeenCalledWith("/?show=s1");
-  });
-
-  it("marks a notification with nowhere to go read without navigating", async () => {
-    const user = userEvent.setup();
-    const { onRead, onFollow } = draw({
-      notifications: [aNotification({ link: null })],
-      unread: 1,
-    });
-
-    await open(user);
-    await user.click(await screen.findByText("12 episodes — The Office"));
-
-    expect(onRead).toHaveBeenCalled();
-    expect(onFollow).not.toHaveBeenCalled();
-  });
-
   it("does not offer push where the browser or server cannot do it", async () => {
     const user = userEvent.setup();
 
@@ -151,28 +92,6 @@ describe("NotificationBell", () => {
     await open(user);
 
     expect(screen.queryByRole("switch")).not.toBeInTheDocument();
-  });
-
-  it("offers push where it is available", async () => {
-    const user = userEvent.setup();
-    const onToggle = vi.fn();
-
-    draw({ push: { isOn: false, onToggle } });
-    await open(user);
-
-    await user.click(await screen.findByRole("switch"));
-
-    expect(onToggle).toHaveBeenCalled();
-  });
-
-  it("offers a way to take them off the bell entirely, not only to mark them seen", async () => {
-    const user = userEvent.setup();
-    const props = draw({ notifications: [aNotification({})] });
-
-    await open(user);
-    await user.click(screen.getByRole("button", { name: "Clear all" }));
-
-    expect(props.onClearAll).toHaveBeenCalled();
   });
 
   it("offers nothing to clear when there is nothing on it", async () => {

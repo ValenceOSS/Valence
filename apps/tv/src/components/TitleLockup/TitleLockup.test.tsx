@@ -47,13 +47,6 @@ describe("TitleLockup", () => {
     expect(drawn.queryByText("Dune")).toBeNull();
   });
 
-  it("sits the logo on what follows where it is asked to", async () => {
-    const drawn = await render(<TitleLockup mediaId={MEDIA_ID} name="Dune" hasLogo isSeated />);
-    const [logo] = pictureNodesIn(drawn);
-
-    expect(logo?.props.contentPosition).toEqual(expect.objectContaining({ left: 0, bottom: 0 }));
-  });
-
   it("falls back to words once the logo will not load", async () => {
     const drawn = await render(<TitleLockup mediaId={MEDIA_ID} name="Dune" hasLogo />);
     const [logo] = pictureNodesIn(drawn);

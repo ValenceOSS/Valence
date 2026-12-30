@@ -75,8 +75,4 @@ describe("BookFacts", () => {
     expect(await screen.findByText("Book")).toBeInTheDocument();
     expect(screen.queryByText("EPUB")).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BookFacts.displayName).toBe("BookFacts");
-  });
 });

@@ -129,18 +129,6 @@ describe("buildShowDetail", () => {
     expect(show?.seasons[0]?.episodes.map((one) => one.episodeNumber)).toEqual([1, 2]);
   });
 
-  it("puts a season nobody numbered after the ones somebody did", () => {
-    const show = buildShowDetail(
-      [
-        episode({ id: identified(1), seasonNumber: null }),
-        episode({ id: identified(2), seasonNumber: 1 }),
-      ],
-      "a-sign-of-affection",
-    );
-
-    expect(show?.seasons.map((season) => season.seasonNumber)).toEqual([1, null]);
-  });
-
   it("answers with nothing for a series the library does not hold", () => {
     expect(buildShowDetail([episode()], "something-else")).toBeNull();
   });
@@ -298,13 +286,6 @@ describe("a programme that has specials", () => {
     const show = buildShowDetail(held, "a-sign-of-affection");
 
     expect(show?.seasons.map((season) => season.seasonNumber)).toEqual([1, 0]);
-  });
-
-  it("offers the first episode of the first season to somebody who has watched none of it", () => {
-    const show = buildShowDetail(held, "a-sign-of-affection");
-    const first = show?.seasons.flatMap((season) => season.episodes)[0];
-
-    expect(first).toMatchObject({ seasonNumber: 1, episodeNumber: 1 });
   });
 
   it("does not take a special as the artwork standing for the whole programme", () => {

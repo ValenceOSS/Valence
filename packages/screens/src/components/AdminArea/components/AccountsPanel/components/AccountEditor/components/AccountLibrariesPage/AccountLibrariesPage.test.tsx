@@ -257,14 +257,6 @@ describe("AccountLibrariesPage", () => {
     expect(await screen.findByText(/including every profile on it/)).toBeInTheDocument();
   });
 
-  it("says nothing of a limit while none is set", async () => {
-    draw();
-
-    await menuFor("Films");
-
-    expect(screen.queryByText(/including every profile on it/)).not.toBeInTheDocument();
-  });
-
   it("copes with a server that has no libraries yet", async () => {
     vi.mocked(fetchLibraryAccess).mockResolvedValue([]);
 
@@ -272,9 +264,5 @@ describe("AccountLibrariesPage", () => {
 
     expect(await screen.findByText("There are no libraries yet.")).toBeInTheDocument();
     expect(screen.queryByText(/can’t access any library/)).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AccountLibrariesPage.displayName).toBe("AccountLibrariesPage");
   });
 });

@@ -36,13 +36,6 @@ afterEach(async () => {
 });
 
 describe("createFileSplashscreenStore", () => {
-  it("has nothing to show before a picture is chosen", async () => {
-    const store = createFileSplashscreenStore(directory, settings);
-
-    await expect(store.read()).resolves.toBeNull();
-    await expect(store.address()).resolves.toBeNull();
-  });
-
   it("keeps the upload as it came, names it in the settings, and hands out a cleaned copy", async () => {
     const store = createFileSplashscreenStore(directory, settings);
     const body = await aPicture();

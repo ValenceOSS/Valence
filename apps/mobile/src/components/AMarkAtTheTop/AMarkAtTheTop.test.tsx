@@ -35,13 +35,6 @@ beforeEach(() => {
 });
 
 describe("AMarkAtTheTop", () => {
-  it("draws Valence’s mark at the top, the same way below the clock on every step", async () => {
-    const drawn = await drawTheMarkAtTheTop();
-
-    expect(drawn.getByLabelText("Valence")).toBeTruthy();
-    expect(theDrawnRoot()).toHaveStyle({ position: "absolute", top: 79, opacity: 1 });
-  });
-
   it("lets touches through to the step beneath", async () => {
     await drawTheMarkAtTheTop();
 

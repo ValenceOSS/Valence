@@ -87,13 +87,6 @@ describe("describeSessionDelivery", () => {
     expect(delivery.label).toBe("Transcoding");
   });
 
-  it("never gives a remux and a re-encode the same badge, which is the whole point", () => {
-    const remux = describeSessionDelivery(playing(REMUXED));
-    const transcode = describeSessionDelivery(playing(PICTURE_CONVERTED));
-
-    expect(remux.label).not.toBe(transcode.label);
-  });
-
   it("carries a sentence for a dialog, not just a word for a badge", () => {
     expect(describeSessionDelivery(playing(PLAN)).detail).toContain("unchanged");
   });

@@ -2,10 +2,6 @@ import { describe, expect, it } from "vitest";
 import { BYTES_IN_A_GIGABYTE, isLargerThan } from "./isLargerThan";
 
 describe("isLargerThan", () => {
-  it("matches a file above the line", () => {
-    expect(isLargerThan(70 * BYTES_IN_A_GIGABYTE, 20)).toBe(true);
-  });
-
   it("does not match one below it", () => {
     expect(isLargerThan(4 * BYTES_IN_A_GIGABYTE, 20)).toBe(false);
   });

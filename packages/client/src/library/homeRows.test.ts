@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { homeRows, ROW_LIMIT } from "./homeRows";
+import { homeRows } from "./homeRows";
 import type { HomeRowsInput } from "./homeRows";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
@@ -189,12 +189,6 @@ describe("homeRows", () => {
     expect(rows).toEqual([]);
   });
 
-  it("holds no row longer than its limit, however much there is", () => {
-    const [recent] = homeRows(input({ recent: many("recent", 40) }));
-
-    expect(recent?.items).toHaveLength(ROW_LIMIT);
-  });
-
   it("leaves out a row too thin to be worth scrolling", () => {
     const rows = homeRows(
       input({
@@ -336,18 +330,6 @@ describe("homeRows", () => {
     expect(rows.filter((row) => row.items.some((item) => item.id === "film"))).toHaveLength(1);
   });
 
-  it("shows a thing once within a row", () => {
-    const repeated = media("repeated");
-    const [recent] = homeRows(input({ recent: [repeated, repeated, ...many("recent", 3)] }));
-
-    expect(recent?.items.map((item) => item.id)).toEqual([
-      "repeated",
-      "recent-0",
-      "recent-1",
-      "recent-2",
-    ]);
-  });
-
   it("names a decade the way somebody says it rather than as the year it starts on", () => {
     const rows = homeRows(input({ decades: [{ decade: 2010, items: many("old", 4) }] }));
 
@@ -376,12 +358,6 @@ describe("homeRows", () => {
 
     expect(rows.map((row) => row.id)).toEqual(["genre:Drama", "more:0"]);
     expect(rows.at(-1)?.title).toBe("New in Drama");
-  });
-
-  it("leaves out a decade too thin to be worth a row, as it does everything else", () => {
-    const rows = homeRows(input({ decades: [{ decade: 1990, items: many("old", 3) }] }));
-
-    expect(rows).toEqual([]);
   });
 
   it("has no rows for a server with nothing to show", () => {

@@ -165,10 +165,4 @@ describe("PluginSurface", () => {
     expect(screen.getByRole("region", { name: "Your lists" })).toHaveTextContent("AniList");
     expect(screen.getByText("Connect your lists.").closest("section")).toBeNull();
   });
-
-  it("shows what a progress bar is counting, not only how far it is", () => {
-    renderInAnAddress(<PluginSurface pluginId="anilist" surface={EVERY_BLOCK} onAct={vi.fn()} />);
-
-    expect(screen.getByText("Imported")).toBeInTheDocument();
-  });
 });

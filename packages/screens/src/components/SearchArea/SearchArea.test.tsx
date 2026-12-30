@@ -203,14 +203,6 @@ describe("SearchArea", () => {
     expect(screen.queryByText("Amy Adams")).not.toBeInTheDocument();
   });
 
-  it("offers somewhere to type", async () => {
-    renderInAnAddress(
-      <HeldSearchArea search="" onSearchChange={vi.fn()} onPlay={vi.fn()} onInspect={vi.fn()} />,
-    );
-
-    expect(await screen.findByRole("searchbox")).toBeInTheDocument();
-  });
-
   it("asks the server rather than sifting what happened to arrive", async () => {
     renderInAnAddress(
       <HeldSearchArea
@@ -289,14 +281,6 @@ describe("SearchArea", () => {
     expect(
       await screen.findByRole("menuitemcheckbox", { name: "Science fiction" }),
     ).toBeInTheDocument();
-  });
-
-  it("shows what it found", async () => {
-    renderInAnAddress(
-      <HeldSearchArea search="" onSearchChange={vi.fn()} onPlay={vi.fn()} onInspect={vi.fn()} />,
-    );
-
-    expect(await screen.findByRole("button", { name: /Arrival/ })).toBeInTheDocument();
   });
 
   it("says how to get back when nothing matches everything asked", async () => {
@@ -481,10 +465,6 @@ describe("SearchArea", () => {
 
     expect(screen.queryByRole("button", { name: "Rating" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Genre" })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SearchArea.displayName).toBe("SearchArea");
   });
 
   it("finds books by what was typed, beside films and shows", async () => {

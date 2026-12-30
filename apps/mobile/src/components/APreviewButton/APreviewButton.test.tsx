@@ -52,8 +52,4 @@ describe("APreviewButton", () => {
     expect(drawn.queryByLabelText("Play a preview of Glue")).toBeNull();
     expect(drawn.getByText("7")).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(APreviewButton.displayName).toBe("APreviewButton");
-  });
 });

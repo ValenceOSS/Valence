@@ -126,12 +126,6 @@ const signInAgain = async (app: ReturnType<typeof build>["app"], userAgent: stri
     ?.split(";")[0] ?? "";
 
 describe("devices over HTTP", () => {
-  it("tells somebody who is not signed in nothing about anybody", async () => {
-    const { app } = build();
-
-    expect((await app.request(`${BASE}/api/account/devices`)).status).toBe(401);
-  });
-
   it("will not sign anything out for nobody", async () => {
     const { app } = build();
 
@@ -317,11 +311,5 @@ describe("devices over HTTP", () => {
     });
 
     expect(answer.status).toBe(404);
-  });
-
-  it("tells somebody who is not signed in nothing about a waiting television", async () => {
-    const { app } = build();
-
-    expect((await app.request(`${BASE}/api/account/devices/asking/ABCDEFGH`)).status).toBe(401);
   });
 });

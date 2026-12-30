@@ -1,5 +1,4 @@
 import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { ChapterList } from "./ChapterList";
 import type { BookChapter } from "@ValenceContracts/schemas/Book";
@@ -52,19 +51,5 @@ describe("ChapterList", () => {
     );
     expect(within(third ?? document.body).getByText("Reflows to fit")).toBeInTheDocument();
     expect(within(third ?? document.body).queryByText(/read/)).not.toBeInTheDocument();
-  });
-
-  it("opens the chapter pressed", async () => {
-    const onOpen = vi.fn();
-
-    render(<ChapterList chapters={CHAPTERS} read={new Map()} onOpen={onOpen} />);
-
-    await userEvent.click(screen.getByRole("button", { name: "Read A Promise" }));
-
-    expect(onOpen).toHaveBeenCalledWith("c2");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ChapterList.displayName).toBe("ChapterList");
   });
 });

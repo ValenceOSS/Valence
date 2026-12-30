@@ -95,14 +95,6 @@ describe("DiscordSettings", () => {
     ).toHaveAttribute("aria-disabled", "true");
   });
 
-  it("shows the preview and every setting once the profile watching shows on Discord", async () => {
-    renderInAnAddress(<DiscordSettings />);
-
-    expect(await screen.findByText("Preview")).toBeInTheDocument();
-    expect(screen.getByText("Status")).toBeInTheDocument();
-    expect(screen.getByRole("switch", { name: "While paused" })).toBeInTheDocument();
-  });
-
   it("keeps turning it on the moment the switch is pressed", async () => {
     watching({ ...SHOWN, showsWhatIamWatching: false });
 
@@ -241,9 +233,5 @@ describe("DiscordSettings", () => {
     await waitFor(() => {
       expect(notify.failed).toHaveBeenCalledWith("Couldn’t save your changes.");
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DiscordSettings.displayName).toBe("DiscordSettings");
   });
 });

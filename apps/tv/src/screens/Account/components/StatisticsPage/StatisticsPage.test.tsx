@@ -120,8 +120,4 @@ describe("StatisticsPage", () => {
     expect(drawn.queryByRole("button", { name: "Last 7 days" })).toBeNull();
     expect(drawn.getByRole("button", { name: "How far back to look, All time" })).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(StatisticsPage.displayName).toBe("StatisticsPage");
-  });
 });

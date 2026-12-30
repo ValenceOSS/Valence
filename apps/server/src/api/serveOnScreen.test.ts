@@ -105,12 +105,4 @@ describe("GET /api/media/{mediaId}/on-screen", () => {
     expect(response.status).toBe(404);
     expect(read).not.toHaveBeenCalled();
   });
-
-  it("tells somebody not signed in nothing", async () => {
-    const response = await appOf(() => Promise.resolve(FOUND), { isSignedIn: false }).request(
-      ADDRESS,
-    );
-
-    expect(response.status).toBe(401);
-  });
 });

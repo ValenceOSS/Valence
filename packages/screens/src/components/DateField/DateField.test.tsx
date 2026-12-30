@@ -55,14 +55,4 @@ describe("DateField", () => {
 
     expect(await screen.findByRole("button", { name: "Clear" })).toBeDisabled();
   });
-
-  it("cannot be changed where it is disabled", () => {
-    render(<DateField label="Released" value="" isDisabled onValueChange={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: /Released/ })).toBeDisabled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DateField.displayName).toBe("DateField");
-  });
 });

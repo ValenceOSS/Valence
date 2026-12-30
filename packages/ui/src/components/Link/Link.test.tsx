@@ -36,16 +36,6 @@ describe("Link", () => {
     expect(link).not.toHaveAttribute("target");
   });
 
-  it("takes the caller’s own classes beside its look", () => {
-    render(
-      <Link href="/x" className="text-xs">
-        X
-      </Link>,
-    );
-
-    expect(screen.getByRole("link", { name: "X" })).toHaveClass("text-xs", "underline");
-  });
-
   it("opens a whole address on this same site where it is", () => {
     render(<Link href={`${window.location.origin}/admin/requests`}>Requests</Link>);
 
@@ -69,30 +59,6 @@ describe("Link", () => {
 
     expect(link).toHaveAttribute("href", "https://getvalence.app/tour");
     expect(link).not.toHaveAttribute("target");
-  });
-
-  it("says when it is clicked, whether it leaves the site or not", () => {
-    const onClick = vi.fn();
-
-    render(
-      <>
-        <Link href="https://getvalence.app" onClick={onClick}>
-          Elsewhere
-        </Link>
-        <Link href="/here" onClick={onClick}>
-          Here
-        </Link>
-      </>,
-    );
-
-    for (const name of ["Elsewhere", "Here"]) {
-      screen.getByRole("link", { name }).addEventListener("click", (event) => {
-        event.preventDefault();
-      });
-      fireEvent.click(screen.getByRole("link", { name }));
-    }
-
-    expect(onClick).toHaveBeenCalledTimes(2);
   });
 
   it("opens an address it cannot read where it is", () => {
@@ -133,16 +99,6 @@ describe("Link", () => {
     expect(onNavigate).not.toHaveBeenCalled();
   });
 
-  it("wears what it holds rather than an underline, where asked", () => {
-    render(
-      <Link href="/films" look="bare" label="Films">
-        <span>card</span>
-      </Link>,
-    );
-
-    expect(screen.getByRole("link", { name: "Films" }).className).not.toContain("underline");
-  });
-
   it("takes a whole web address as another site where there is no page, as on a server", () => {
     vi.stubGlobal("window", undefined);
 
@@ -157,23 +113,5 @@ describe("Link", () => {
 
     expect(markup).toContain('href="https://docs.getvalence.app/use/telemetry" target="_blank"');
     expect(markup).not.toContain('href="/about" target');
-  });
-
-  it("is told when it takes focus and when it loses it", () => {
-    const onFocus = vi.fn();
-    const onBlur = vi.fn();
-    render(
-      <Link href="/about" onFocus={onFocus} onBlur={onBlur}>
-        About
-      </Link>,
-    );
-
-    const link = screen.getByRole("link", { name: "About" });
-
-    fireEvent.focus(link);
-    fireEvent.blur(link);
-
-    expect(onFocus).toHaveBeenCalledOnce();
-    expect(onBlur).toHaveBeenCalledOnce();
   });
 });

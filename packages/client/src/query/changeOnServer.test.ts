@@ -64,6 +64,14 @@ describe("changeOnServer", () => {
     });
   });
 
+  it("lets a server that cannot be reached through as an error", async () => {
+    fetchMock.mockRejectedValue(new TypeError("Failed to fetch"));
+
+    await expect(changeOnServer("/api/thing", { method: "DELETE" }, "No.")).rejects.toThrow(
+      TypeError,
+    );
+  });
+
   it("throws with the server’s words, or the fallback where it gave none", async () => {
     fetchMock.mockResolvedValueOnce({
       ok: false,

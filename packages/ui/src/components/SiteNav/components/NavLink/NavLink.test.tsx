@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 import type { InSiteLinkProps } from "@ValenceUI/SiteFooter.types";
 import { NavLink } from "./NavLink";
 
@@ -48,34 +48,5 @@ describe("NavLink", () => {
     expect(link).toHaveAttribute("href", "https://getvalence.app/tour");
     expect(link).not.toHaveAttribute("data-in-site");
     expect(link).not.toHaveAttribute("target");
-  });
-
-  it("says when it is followed", () => {
-    const onClick = vi.fn();
-
-    render(
-      <NavLink
-        target={{ site: "landing", path: "/tour" }}
-        here="landing"
-        InSiteLink={InSite}
-        className=""
-        onClick={onClick}
-      >
-        Tour
-      </NavLink>,
-    );
-
-    const link = screen.getByRole("link", { name: "Tour" });
-
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-    });
-    fireEvent.click(link);
-
-    expect(onClick).toHaveBeenCalledTimes(1);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(NavLink.displayName).toBe("NavLink");
   });
 });

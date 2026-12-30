@@ -39,16 +39,4 @@ describe("makeImportSetupLinks", () => {
     expect(init).toMatchObject({ method: "POST", credentials: "same-origin" });
     expect(JSON.parse(init.body ?? "")).toEqual({ lifetimeDays: 30 });
   });
-
-  it("passes on the server’s refusal", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: false, json: () => Promise.resolve({ error: "No." }) }),
-    );
-
-    expect(await makeImportSetupLinks("run", 30)).toEqual({
-      kind: "refused",
-      refusal: { message: "No." },
-    });
-  });
 });

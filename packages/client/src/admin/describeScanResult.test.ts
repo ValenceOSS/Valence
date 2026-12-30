@@ -18,10 +18,6 @@ describe("describeScanResult", () => {
     expect(describeScanResult(aScan({ added: 4, updated: 1 }))).toBe("4 added 1 changed");
   });
 
-  it("says how many were removed", () => {
-    expect(describeScanResult(aScan({ removed: 214 }))).toBe("214 removed");
-  });
-
   it("says what went missing and what came back, even when nothing else changed", () => {
     expect(describeScanResult(aScan({ missing: 3 }))).toBe("3 missing");
     expect(describeScanResult(aScan({ returned: 1 }))).toBe("1 back");

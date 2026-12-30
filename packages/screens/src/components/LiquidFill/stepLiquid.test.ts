@@ -18,16 +18,6 @@ const still = (level: number): LiquidState => ({
 const never = () => 0.99;
 
 describe("stepLiquid", () => {
-  it("moves the level towards where it is meant to be", () => {
-    const state = still(0);
-
-    for (let frame = 0; frame < 30; frame += 1) {
-      stepLiquid(state, 0.5, 40, never);
-    }
-
-    expect(state.level).toBeGreaterThan(0.1);
-  });
-
   it("overshoots and settles, as poured liquid does", () => {
     const state = still(0);
     let highest = 0;

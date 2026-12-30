@@ -43,28 +43,12 @@ const drawn = (change: Partial<ComponentProps<typeof TitlePartPage>> = {}) => {
 };
 
 describe("TitlePartPage", () => {
-  it("names the episode in large type with its number, and shows the tab asked for", () => {
-    drawn();
-
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("The SecondS01E02");
-    expect(screen.getByText("1080p")).toBeInTheDocument();
-    expect(screen.getByText("The file")).toBeInTheDocument();
-  });
-
   it("goes back up the trail to the step pressed", async () => {
     const { onTrail } = drawn();
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Season 1" }));
 
     expect(onTrail).toHaveBeenCalledWith("season");
-  });
-
-  it("says which tab was chosen", async () => {
-    const { onTab } = drawn();
-
-    await userEvent.setup().click(screen.getByRole("tab", { name: "History" }));
-
-    expect(onTab).toHaveBeenCalledWith("history");
   });
 
   it("steps to the one before and after it, by button and by J and K", async () => {
@@ -76,15 +60,5 @@ describe("TitlePartPage", () => {
 
     expect(onNext).toHaveBeenCalledTimes(1);
     expect(onPrevious).toHaveBeenCalledTimes(1);
-  });
-
-  it("offers no stepping where there is nothing either side", () => {
-    drawn({ onPrevious: undefined, onNext: undefined });
-
-    expect(screen.queryByRole("button", { name: /Next/u })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TitlePartPage.displayName).toBe("TitlePartPage");
   });
 });

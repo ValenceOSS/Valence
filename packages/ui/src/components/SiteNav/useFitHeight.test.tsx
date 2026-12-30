@@ -43,18 +43,6 @@ describe("useFitHeight", () => {
     expect(screen.getByRole("status")).toHaveTextContent("241");
   });
 
-  it("measures nothing until something is attached", () => {
-    const Unattached = () => {
-      const { height } = useFitHeight();
-
-      return <output>{height === null ? "unmeasured" : height.toString()}</output>;
-    };
-
-    render(<Unattached />);
-
-    expect(screen.getByRole("status")).toHaveTextContent("unmeasured");
-  });
-
   it("measures again when the content changes size", () => {
     vi.stubGlobal(
       "ResizeObserver",

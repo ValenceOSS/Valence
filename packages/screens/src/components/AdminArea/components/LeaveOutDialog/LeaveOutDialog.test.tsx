@@ -83,14 +83,4 @@ describe("LeaveOutDialog", () => {
     expect(await screen.findByText("That isn’t inside this library.")).toBeInTheDocument();
     expect(onClose).not.toHaveBeenCalled();
   });
-
-  it("is shut while nothing is to be left out", () => {
-    open(null);
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LeaveOutDialog.displayName).toBe("LeaveOutDialog");
-  });
 });

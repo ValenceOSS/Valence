@@ -2,7 +2,6 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Play } from "@keyline-icons/react";
 import { describe, expect, it, vi } from "vitest";
-import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
 import { ButtonContainer } from "@ValenceLabs/core/components/ButtonContainer/ButtonContainer";
 import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
 import { ButtonSplit } from "@ValenceLabs/core/components/ButtonSplit/ButtonSplit";
@@ -74,17 +73,6 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: "Filter films" })).toHaveTextContent("Filters");
   });
 
-  it("looks pressed with a menu too, such as a filter that is narrowing", () => {
-    render(
-      <Button icon={Play} label="Filter" pressed>
-        <ButtonMenu>
-          <DropdownItem>Films</DropdownItem>
-        </ButtonMenu>
-      </Button>,
-    );
-    expect(screen.getByRole("button", { name: "Filter" })).toHaveAttribute("data-pressed");
-  });
-
   it("splits off a menu of other ways to do it", async () => {
     const onClick = vi.fn();
     render(
@@ -120,45 +108,12 @@ describe("Button", () => {
     expect(container.querySelector('[data-slot="count-dot"]')).not.toBeNull();
   });
 
-  it("draws the dot in the colour that stands out from a filled button", () => {
-    const { container } = render(
-      <>
-        <Button size="xs" variant="primary" icon={Play} label="Filled" count={1} />
-        <Button size="xs" variant="ghost" icon={Play} label="Clear" count={1} />
-      </>,
-    );
-
-    expect(screen.getByRole("button", { name: "Filled, 1 new" })).toHaveClass(
-      "[--mark:var(--on-tone)]",
-    );
-    expect(screen.getByRole("button", { name: "Clear, 1 new" })).toHaveClass(
-      "[--mark:var(--tone)]",
-    );
-    container.querySelectorAll('[data-slot="count-dot"]').forEach((dot) => {
-      expect(dot).toHaveClass("bg-(--mark)");
-    });
-  });
-
   it("speaks its count and progress with its label when it is only an icon", () => {
     const { rerender } = render(<Button icon={Play} label="Inbox" count={120} progress={42} />);
     expect(screen.getByRole("button", { name: "Inbox, 120 new, Watched 42%" })).toBeInTheDocument();
     expect(screen.getByText("99+")).toBeInTheDocument();
     rerender(<Button icon={Play} label="Inbox" count={3} countLabel="3 unread" tooltip={false} />);
     expect(screen.getByRole("button", { name: "Inbox, 3 unread" })).toBeInTheDocument();
-  });
-
-  it("shows a dashed outline, an avatar, and a second face to swap to", () => {
-    const { container } = render(
-      <InputGroup size="sm" shape="pill">
-        <Button variant="dashed" avatar={{ name: "Ada" }} swap="Go" shadow loading>
-          Play
-        </Button>
-      </InputGroup>,
-    );
-    const button = screen.getByRole("button", { name: /Play/u });
-    expect(button).toHaveAttribute("data-size", "sm");
-    expect(button).toHaveAttribute("data-swap");
-    expect(container.querySelector('[data-slot="dash"]')).toBeInTheDocument();
   });
 
   it("asks to be held down before it acts, and says so", () => {

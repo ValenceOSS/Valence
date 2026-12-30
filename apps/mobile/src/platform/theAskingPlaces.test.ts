@@ -1,10 +1,6 @@
 import { theAskingPlaces } from "./theAskingPlaces";
 
 describe("theAskingPlaces", () => {
-  it("is one set of places, shared by every asking sheet", () => {
-    expect(theAskingPlaces()).toBe(theAskingPlaces());
-  });
-
   it("draws the sheet in the newest place standing, and back in the last when it goes", () => {
     const places = theAskingPlaces();
     const leaveTheRoot = places.stand("root");

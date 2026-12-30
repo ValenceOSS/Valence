@@ -60,22 +60,6 @@ const draw = (changes: { isHeld?: boolean; isLocked?: boolean; heldRoles?: Role[
 };
 
 describe("MemberRow", () => {
-  it("shows the account by its initial, name and handle", () => {
-    draw();
-
-    expect(screen.getByText("A")).toBeInTheDocument();
-    expect(screen.getByText("Ada")).toBeInTheDocument();
-    expect(screen.getByText("@lovelace")).toBeInTheDocument();
-  });
-
-  it("names every role the account holds, in the order given", () => {
-    draw();
-
-    const row = screen.getByRole("listitem");
-
-    expect(row).toHaveTextContent(/Moderator.*Member/);
-  });
-
   it("says whether the account holds the role, and flips it when pressed", async () => {
     const onToggle = draw({ isHeld: true });
 
@@ -99,15 +83,5 @@ describe("MemberRow", () => {
     await userEvent.click(toggle);
 
     expect(onToggle).not.toHaveBeenCalled();
-  });
-
-  it("names no roles for an account that holds none", () => {
-    draw({ heldRoles: [] });
-
-    expect(screen.getByRole("listitem")).not.toHaveTextContent("Member");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MemberRow.displayName).toBe("MemberRow");
   });
 });

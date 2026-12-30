@@ -15,20 +15,6 @@ const concern = (over: Partial<Concern> = {}): Concern => ({
 });
 
 describe("ConcernList", () => {
-  it("draws nothing when nothing needs a person", () => {
-    const { container } = render(
-      <ConcernList concerns={[]} onOpenPanel={vi.fn()} onDismiss={vi.fn()} />,
-    );
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("reports what is wrong", () => {
-    render(<ConcernList concerns={[concern()]} onOpenPanel={vi.fn()} onDismiss={vi.fn()} />);
-
-    expect(screen.getByText("The media service is unreachable")).toBeInTheDocument();
-  });
-
   it("links to the docs about a concern that has somewhere to read, and only then", () => {
     render(
       <ConcernList
@@ -48,35 +34,6 @@ describe("ConcernList", () => {
     expect(
       screen.getAllByRole("link", { name: "How to fix this(opens in a new tab)" }),
     ).toHaveLength(1);
-  });
-
-  it("opens the panel that explains one", async () => {
-    const onOpenPanel = vi.fn<(panel: string) => void>();
-    const user = userEvent.setup();
-
-    render(
-      <ConcernList
-        concerns={[
-          concern({
-            id: "unscanned",
-            tone: "setup",
-            title: "Films has never been scanned",
-            detail: "It holds nothing until it is.",
-            panel: "libraries",
-          }),
-        ]}
-        onOpenPanel={onOpenPanel}
-        onDismiss={vi.fn()}
-      />,
-    );
-
-    await user.click(
-      screen.getByRole("button", {
-        name: "Films has never been scannedIt holds nothing until it is.",
-      }),
-    );
-
-    expect(onOpenPanel).toHaveBeenCalledWith("libraries", undefined);
   });
 
   it("opens the panel narrowed to exactly what the concern counted", async () => {

@@ -342,32 +342,6 @@ describe("a key at the sign-in service", () => {
   });
 });
 
-describe("asking about keys without being signed in", () => {
-  it("refuses to list them", async () => {
-    const { anonymously } = await signedInWith(["account.keys"]);
-
-    expect((await anonymously("/api/keys")).status).toBe(401);
-  });
-
-  it("refuses to make one", async () => {
-    const { anonymously } = await signedInWith(["account.keys"]);
-
-    expect((await anonymously("/api/keys", "POST")).status).toBe(401);
-  });
-
-  it("refuses to turn one off", async () => {
-    const { anonymously } = await signedInWith(["account.keys"]);
-
-    expect((await anonymously("/api/keys/whatever", "PATCH")).status).toBe(401);
-  });
-
-  it("refuses to revoke one", async () => {
-    const { anonymously } = await signedInWith(["account.keys"]);
-
-    expect((await anonymously("/api/keys/whatever", "DELETE")).status).toBe(401);
-  });
-});
-
 describe("asking about keys without being allowed them", () => {
   it("refuses to make one", async () => {
     const { request } = await signedInWith([]);

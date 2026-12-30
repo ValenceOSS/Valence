@@ -14,10 +14,6 @@ describe("announcesCompletion", () => {
     expect(announcesCompletion("library.fetchLogos")).toBe(true);
   });
 
-  it("says nothing about checking the transcoder, which happens every five minutes", () => {
-    expect(announcesCompletion("server.checkTranscoder")).toBe(false);
-  });
-
   it("says nothing about the rest of the upkeep either", () => {
     expect(announcesCompletion("server.checkDiskSpace")).toBe(false);
     expect(announcesCompletion("server.cleanupSessions")).toBe(false);
@@ -29,10 +25,6 @@ describe("announcesCompletion", () => {
     expect(announcesCompletion("library.readAgain")).toBe(false);
     expect(announcesCompletion("server.stallCanary")).toBe(false);
     expect(announcesCompletion("webhook.deliver")).toBe(false);
-  });
-
-  it("never announces something it could only name by its queue", () => {
-    expect(announcesCompletion("some.future.queue")).toBe(false);
   });
 
   it("answers for the queue a schedule fires on as well as the job itself", () => {

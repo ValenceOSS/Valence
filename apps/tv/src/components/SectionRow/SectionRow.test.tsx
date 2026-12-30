@@ -1,4 +1,4 @@
-import { fireEvent, render, userEvent } from "@testing-library/react-native";
+import { render, userEvent } from "@testing-library/react-native";
 import { SectionRow } from "@ValenceTv/components/SectionRow/SectionRow";
 
 const SECTIONS = [
@@ -17,20 +17,5 @@ describe("SectionRow", () => {
 
     expect(onChoose).toHaveBeenCalledWith("songs");
     expect(drawn.getByRole("button", { name: "Home" })).toBeTruthy();
-  });
-
-  it("says when a section is reached", async () => {
-    const onFocus = jest.fn();
-    const drawn = await render(
-      <SectionRow sections={SECTIONS} chosen="home" onChoose={jest.fn()} onFocus={onFocus} />,
-    );
-
-    await fireEvent(drawn.getByRole("button", { name: "Home" }), "focus");
-
-    expect(onFocus).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SectionRow.displayName).toBe("SectionRow");
   });
 });

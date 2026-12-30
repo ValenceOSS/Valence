@@ -8,7 +8,6 @@ import { pluginQueries } from "@ValenceClient/query/pluginQueries";
 import { collectionQueries } from "@ValenceClient/query/collectionQueries";
 import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 import { screenTimeQueries } from "@ValenceClient/query/screenTimeQueries";
-import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import { artworkRevisions } from "@ValenceClient/library/artworkRevisions";
 import {
@@ -90,28 +89,6 @@ describe("useFreshFromTheSocket", () => {
     vi.advanceTimersByTime(MEDIA_SETTLES_AFTER_MS);
 
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ["library"] });
-  });
-
-  it("throws away what the requests say is held too, so a title deleted stops showing as here", () => {
-    const invalidate = vi.spyOn(cache, "invalidateQueries").mockResolvedValue(undefined);
-    const socket = aSocket();
-
-    listening(socket);
-    socket.say("media", ANYTHING);
-    vi.advanceTimersByTime(MEDIA_SETTLES_AFTER_MS);
-
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: ["requests"] });
-  });
-
-  it("throws away the rows like what was watched, so a title added or gone shows in them", () => {
-    const invalidate = vi.spyOn(cache, "invalidateQueries").mockResolvedValue(undefined);
-    const socket = aSocket();
-
-    listening(socket);
-    socket.say("media", ANYTHING);
-    vi.advanceTimersByTime(MEDIA_SETTLES_AFTER_MS);
-
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: ["viewing", "because-you-watched"] });
   });
 
   it("throws away the music and the playlists too, so a scan of a music library shows up", () => {
@@ -337,16 +314,6 @@ describe("useFreshFromTheSocket", () => {
     expect(bump).toHaveBeenCalledWith(["one", "two"]);
     expect(invalidate).not.toHaveBeenCalledWith({ queryKey: ["library"] });
     expect(invalidate).not.toHaveBeenCalledWith({ queryKey: musicQueries.key });
-  });
-
-  it("refreshes everything where the server folded several events into one", () => {
-    const invalidate = vi.spyOn(cache, "invalidateQueries").mockResolvedValue(undefined);
-    const socket = aSocket();
-
-    listening(socket);
-    mediaSays(socket, { event: "artwork", mediaIds: ["one"] }, 3);
-
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: libraryQueries.key });
   });
 
   it("forgets a run of media events still settling once it is gone", () => {

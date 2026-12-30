@@ -30,14 +30,6 @@ describe("spatialiseEvenStereo", () => {
     expect(sayingItMay).toHaveBeenCalledWith(player);
   });
 
-  it("asks for the one piece of Swift that knows how", () => {
-    jest.mocked(requireOptionalNativeModule).mockReturnValue({ spatialiseEvenStereo: sayingItMay });
-
-    spatialiseEvenStereo(aPlayer());
-
-    expect(requireOptionalNativeModule).toHaveBeenCalledWith("ValenceSpatialAudio");
-  });
-
   it("says nothing was said where there is nothing loaded to say it about", () => {
     sayingItMay.mockReturnValue(false);
     jest.mocked(requireOptionalNativeModule).mockReturnValue({ spatialiseEvenStereo: sayingItMay });

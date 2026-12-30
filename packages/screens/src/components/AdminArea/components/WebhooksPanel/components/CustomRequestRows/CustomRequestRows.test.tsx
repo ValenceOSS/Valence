@@ -58,8 +58,4 @@ describe("CustomRequestRows", () => {
 
     expect(onChange).toHaveBeenCalledWith({ ...DEFAULT_CUSTOM_WEBHOOK, isSigned: false });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CustomRequestRows.displayName).toBe("CustomRequestRows");
-  });
 });

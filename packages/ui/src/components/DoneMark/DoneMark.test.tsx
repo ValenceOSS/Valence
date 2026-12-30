@@ -22,8 +22,4 @@ describe("DoneMark", () => {
     expect(container.querySelector('[role="status"]')).toBeNull();
     expect(container.querySelector(".valence-draw svg")).not.toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DoneMark.displayName).toBe("DoneMark");
-  });
 });

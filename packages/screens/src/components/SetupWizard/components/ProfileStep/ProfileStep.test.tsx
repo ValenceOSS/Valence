@@ -56,14 +56,6 @@ describe("ProfileStep", () => {
     expect(screen.getByRole("button", { name: "Continue" })).toBeEnabled();
   });
 
-  it("draws the same rows the account offers: name and face, language, and how this device looks", async () => {
-    renderStep();
-
-    expect(await screen.findByText("The name and the face")).toBeInTheDocument();
-    expect(screen.getByText("The language")).toBeInTheDocument();
-    expect(screen.getByText("How this device looks")).toBeInTheDocument();
-  });
-
   it("goes on without saving anything, since every row keeps its own change", async () => {
     const onContinue = vi.fn();
 
@@ -88,9 +80,5 @@ describe("ProfileStep", () => {
     await userEvent.click(screen.getByRole("button", { name: "Continue" }));
 
     expect(onContinue).toHaveBeenCalledOnce();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ProfileStep.displayName).toBe("ProfileStep");
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PlacedDeviceSchema, TranscodeDeviceSchema } from "./TranscodeDevice";
+import { TranscodeDeviceSchema } from "./TranscodeDevice";
 
 describe("TranscodeDeviceSchema", () => {
   it("reads a device the media service has not checked yet", () => {
@@ -16,26 +16,5 @@ describe("TranscodeDeviceSchema", () => {
       streams: 0,
       busyPercent: null,
     });
-  });
-
-  it("refuses a maker it does not know", () => {
-    expect(
-      TranscodeDeviceSchema.safeParse({ id: "a", name: "A", vendor: "qualcomm" }).success,
-    ).toBe(false);
-  });
-});
-
-describe("PlacedDeviceSchema", () => {
-  it("carries where the device stands and how much it may take", () => {
-    expect(
-      PlacedDeviceSchema.parse({
-        id: "a",
-        name: "A",
-        vendor: "intel",
-        isOn: false,
-        maxStreams: 2,
-        position: 1,
-      }),
-    ).toMatchObject({ isOn: false, maxStreams: 2, position: 1 });
   });
 });

@@ -400,8 +400,4 @@ describe("TitlePage", () => {
 
     expect(onBack).toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TitlePage.displayName).toBe("TitlePage");
-  });
 });

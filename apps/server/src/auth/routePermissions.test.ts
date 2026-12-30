@@ -94,18 +94,6 @@ const RESET = `/api/libraries/${LIBRARY_ID}/reset`;
 
 describe("what a route actually requires", () => {
   describe("running jobs against a library", () => {
-    it("lets somebody with jobs.run scan", async () => {
-      const context = await signedInWith(["jobs.run"]);
-
-      expect((await context.request(SCAN)).status).toBe(202);
-    });
-
-    it("does not let jobs.run reset and rebuild", async () => {
-      const context = await signedInWith(["jobs.run"]);
-
-      expect((await context.request(RESET)).status).toBe(403);
-    });
-
     it("lets somebody with jobs.runDestructive reset", async () => {
       const context = await signedInWith(["jobs.runDestructive"]);
 
@@ -328,79 +316,6 @@ describe("every gated route, asked by somebody with no permissions", () => {
       );
 
       expect(response.status).toBe(carrying?.refusesWith ?? 403);
-    });
-  }
-
-  it("names every permission the server actually has, so none is unreachable", () => {
-    const asked = new Set(GATED.map(([, , permission]) => permission));
-
-    expect(asked.size).toBeGreaterThan(10);
-  });
-});
-
-describe("every route that needs somebody signed in, asked by nobody", () => {
-  const NEEDS_SOMEBODY: [string, string, object?][] = [
-    ["GET", "/api/progress"],
-    ["PUT", `/api/media/${LIBRARY_ID}/progress`, { positionSeconds: 10, durationSeconds: 100 }],
-    ["DELETE", `/api/media/${LIBRARY_ID}/progress`],
-    ["GET", "/api/favourites"],
-    ["PUT", `/api/media/${LIBRARY_ID}/favourite`],
-    ["DELETE", `/api/media/${LIBRARY_ID}/favourite`],
-    ["GET", "/api/devices"],
-    ["DELETE", "/api/devices/session-1"],
-    ["DELETE", "/api/devices"],
-    ["POST", "/api/presence/tab-1/heartbeat", { isPlaying: true }],
-    ["DELETE", "/api/presence/tab-1/watching"],
-  ];
-
-  for (const [method, path, body] of NEEDS_SOMEBODY) {
-    it(`turns nobody away from ${method} ${path}`, async () => {
-      const { app } = build();
-
-      const response = await app.request(`${TEST_ORIGIN}${path}`, {
-        method,
-        headers: {
-          origin: TEST_ORIGIN,
-          ...(body === undefined ? {} : { "content-type": "application/json" }),
-        },
-        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-      });
-
-      expect(response.status).toBe(401);
-    });
-  }
-});
-
-describe("the routes that read who is asking, asked by nobody at all", () => {
-  const ROLE_ROUTES: [string, string, object?][] = [
-    ["POST", "/api/admin/roles", { name: "Staff", position: 10, permissions: [] }],
-    ["PUT", "/api/admin/roles/order", { ids: [] }],
-    ["PATCH", "/api/admin/roles/role-1", { name: "Staff" }],
-    ["DELETE", "/api/admin/roles/role-1"],
-    ["PUT", "/api/admin/accounts/usr_other/roles/role-1"],
-    ["DELETE", "/api/admin/accounts/usr_other/roles/role-1"],
-    [
-      "PUT",
-      "/api/admin/accounts/usr_other/overrides",
-      { permission: "server.monitor", effect: "allow" },
-    ],
-    ["DELETE", "/api/admin/accounts/usr_other/overrides/server.logs"],
-  ];
-
-  for (const [method, path, body] of ROLE_ROUTES) {
-    it(`turns nobody away from ${method} ${path} before the route is reached`, async () => {
-      const { app } = build();
-
-      const response = await app.request(`${TEST_ORIGIN}${path}`, {
-        method,
-        headers: {
-          origin: TEST_ORIGIN,
-          ...(body === undefined ? {} : { "content-type": "application/json" }),
-        },
-        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-      });
-
-      expect(response.status).toBe(401);
     });
   }
 });

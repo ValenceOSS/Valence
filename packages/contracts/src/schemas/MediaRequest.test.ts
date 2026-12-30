@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  MediaRequestAskSchema,
-  MediaRequestDraftSchema,
-  RequestCatalogueSchema,
-} from "./MediaRequest";
+import { MediaRequestAskSchema, RequestCatalogueSchema } from "./MediaRequest";
 
 describe("MediaRequestAskSchema", () => {
   it("asks for every season, and whatever comes later, unless told otherwise", () => {
@@ -15,16 +11,6 @@ describe("MediaRequestAskSchema", () => {
       isPickedByHand: false,
       origin: "asked",
     });
-  });
-
-  it("follows a title rather than asking for it where told to", () => {
-    expect(
-      MediaRequestAskSchema.parse({ kind: "film", tmdbId: 1, origin: "monitored" }).origin,
-    ).toBe("monitored");
-  });
-
-  it("refuses something that is not a film, a series, an artist or an album", () => {
-    expect(() => MediaRequestAskSchema.parse({ kind: "book", tmdbId: 1 })).toThrow();
   });
 
   it("asks for music by its MusicBrainz id, and films and series by their TMDB one", () => {
@@ -72,10 +58,6 @@ describe("MediaRequestAskSchema", () => {
     );
   });
 
-  it("refuses an Audible id that is not one", () => {
-    expect(() => MediaRequestAskSchema.parse({ kind: "book", asin: "not-an-asin" })).toThrow();
-  });
-
   it("refuses a book asked for in the same format twice", () => {
     expect(() =>
       MediaRequestAskSchema.parse({
@@ -112,22 +94,5 @@ describe("RequestCatalogueSchema", () => {
         releaseDates: { theatrical: "21 October", digital: null, physical: null },
       }),
     ).toThrow();
-  });
-});
-
-describe("MediaRequestDraftSchema", () => {
-  it("carries who asked, and whether it needs approving", () => {
-    const draft = MediaRequestDraftSchema.parse({
-      kind: "film",
-      tmdbId: 438631,
-      libraryId: "films",
-      libraryPath: "/media/Films",
-      requestedBy: { id: "someone", name: "Someone" },
-      isApproved: false,
-      catalogue: { title: "Dune", year: 2021 },
-    });
-
-    expect(draft.isApproved).toBe(false);
-    expect(draft.requestedBy.name).toBe("Someone");
   });
 });

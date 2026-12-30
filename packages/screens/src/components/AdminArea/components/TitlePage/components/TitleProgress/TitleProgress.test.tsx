@@ -27,30 +27,4 @@ describe("TitleProgress", () => {
     expect(screen.getByText("Failed").parentElement).toHaveTextContent("1Failed");
     expect(screen.queryByText("Missing")).not.toBeInTheDocument();
   });
-
-  it("lists each download with a way to stop it", () => {
-    render(
-      <TitleProgress
-        request={aMediaRequest({
-          items: [aRequestItem({ state: "downloading", downloadId: "d1" })],
-        })}
-        downloads={[
-          {
-            downloadId: "d1",
-            releaseTitle: "Film.2021.1080p",
-            items: [aRequestItem({ state: "downloading", downloadId: "d1" })],
-            queued: null,
-          },
-        ]}
-        onStop={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByText("Film.2021.1080p")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Stop download…" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TitleProgress.displayName).toBe("TitleProgress");
-  });
 });

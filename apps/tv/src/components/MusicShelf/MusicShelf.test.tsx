@@ -21,18 +21,6 @@ const ARTIST: MusicItem = {
 };
 
 describe("MusicShelf", () => {
-  it("names the row and shows what is on it", async () => {
-    const drawn = await render(
-      <MusicShelf title="Recently played" items={[ALBUM, ARTIST]} onOpen={jest.fn()} />,
-    );
-
-    expect(drawn.getByText("Recently played")).toBeOnTheScreen();
-    expect(
-      drawn.getByRole("button", { name: "Even In Arcadia, Sleep Token • Album" }),
-    ).toBeOnTheScreen();
-    expect(drawn.getByRole("button", { name: "Sleep Token, Artist" })).toBeOnTheScreen();
-  });
-
   it("says which was chosen", async () => {
     const onOpen = jest.fn();
     const drawn = await render(

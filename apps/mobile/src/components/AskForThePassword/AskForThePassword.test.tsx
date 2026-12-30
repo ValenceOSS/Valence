@@ -49,15 +49,6 @@ afterEach(() => {
 });
 
 describe("AskForThePassword", () => {
-  it("shows whose face is being signed in as", async () => {
-    const drawn = await render(
-      <AskForThePassword profile={A_FACE} onIn={jest.fn()} onBack={jest.fn()} />,
-      { wrapper: CacheScope },
-    );
-
-    expect(drawn.getByText("Dan")).toBeTruthy();
-  });
-
   it("signs in as the face that was picked", async () => {
     jest.mocked(signInAsProfile).mockResolvedValue({ kind: "signedIn" });
 
@@ -129,18 +120,6 @@ describe("AskForThePassword", () => {
       expect(drawn.getByText("No.")).toBeTruthy();
     });
     expect(onIn).not.toHaveBeenCalled();
-  });
-
-  it("offers a way back to the other faces", async () => {
-    const onBack = jest.fn();
-    const drawn = await render(
-      <AskForThePassword profile={A_FACE} onIn={jest.fn()} onBack={onBack} />,
-      { wrapper: CacheScope },
-    );
-
-    await userEvent.press(drawn.getByText("Someone else"));
-
-    expect(onBack).toHaveBeenCalled();
   });
 
   it("offers a passkey instead of the password", async () => {

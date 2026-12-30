@@ -1,4 +1,3 @@
-import { QueryClient } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
 import { pluginQueries } from "./pluginQueries";
 
@@ -29,14 +28,5 @@ describe("pluginQueries", () => {
     }
 
     expect(pluginQueries.surface(PLACE).queryKey).toEqual(["plugins", "surface", PLACE]);
-  });
-
-  it("reads each from the server", async () => {
-    const cache = new QueryClient();
-
-    await expect(cache.fetchQuery(pluginQueries.installed())).resolves.toEqual(["installed"]);
-    await expect(cache.fetchQuery(pluginQueries.catalogue())).resolves.toBe("catalogue");
-    await expect(cache.fetchQuery(pluginQueries.contributions())).resolves.toBe("contributions");
-    await expect(cache.fetchQuery(pluginQueries.surface(PLACE))).resolves.toBe("surface");
   });
 });

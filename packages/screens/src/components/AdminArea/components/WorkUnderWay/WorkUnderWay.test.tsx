@@ -47,14 +47,6 @@ const PROGRESS = new Map<string, ScanEntry>([
 ]);
 
 describe("WorkUnderWay", () => {
-  it("is not there while nothing is running", () => {
-    const { container } = render(
-      <WorkUnderWay working={[]} progress={new Map()} definitions={[SCAN]} libraries={[]} />,
-    );
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
   it("opens to say how much is running and waiting, and how far each job has got", async () => {
     render(
       <WorkUnderWay

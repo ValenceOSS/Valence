@@ -26,21 +26,6 @@ const timeline = (
 );
 
 describe("SharedTimeline", () => {
-  it("names the bar for assistive technology", () => {
-    render(timeline());
-
-    expect(
-      screen.getByRole("group", { name: "Each member’s position in the party" }),
-    ).toBeInTheDocument();
-  });
-
-  it("gives everybody a face that says who they are and where", () => {
-    render(timeline());
-
-    expect(screen.getByRole("img", { name: "Dan, at 10:00" })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Sam, at 20:00" })).toBeInTheDocument();
-  });
-
   it("places each face at the point they have reached", () => {
     render(timeline());
 
@@ -105,29 +90,6 @@ describe("SharedTimeline", () => {
     offsetWidth.mockRestore();
   });
 
-  it("shows the time along and the time in all", () => {
-    render(timeline());
-
-    expect(screen.getByText("20:00")).toBeInTheDocument();
-    expect(screen.getByText("40:00")).toBeInTheDocument();
-  });
-
-  it("shows a status between the two times", () => {
-    render(
-      <SharedTimeline
-        label="Each member’s position in the party"
-        durationSeconds={2400}
-        filledSeconds={1200}
-        people={[]}
-        elapsed="20:00"
-        total="40:00"
-        status={<span>In sync</span>}
-      />,
-    );
-
-    expect(screen.getByText("In sync")).toBeInTheDocument();
-  });
-
   it("fans out the group under the pointer, and gathers it again after", () => {
     render(timeline(TOGETHER));
 
@@ -156,9 +118,5 @@ describe("SharedTimeline", () => {
     fireEvent.pointerMove(strip ?? document.body, { clientX: 0, clientY: -200 });
 
     expect(strip).toHaveAttribute("data-fanned", "");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SharedTimeline.displayName).toBe("SharedTimeline");
   });
 });

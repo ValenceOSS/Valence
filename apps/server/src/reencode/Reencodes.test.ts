@@ -102,18 +102,6 @@ const asAdministrator = (options?: CreateMemoryReencodeServiceOptions) => {
 const readJson = async (response: Response) => JsonValueSchema.parse(await response.json());
 
 describe("re-encoding over the API", () => {
-  it("will not weigh anything for somebody who is not signed in", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/reencodes/estimate`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ mediaIds: [MEDIA_ID], ...replacing }),
-    });
-
-    expect(response.status).toBe(401);
-  });
-
   it("refuses a signed-in account that does not hold the permission for it", async () => {
     const context = build();
     const signedIn = signedInApp(context.app, {

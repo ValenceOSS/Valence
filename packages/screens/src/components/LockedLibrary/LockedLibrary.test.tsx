@@ -38,8 +38,4 @@ describe("LockedLibrary", () => {
       await screen.findByText("That isn’t the password or PIN for this library."),
     ).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LockedLibrary.displayName).toBe("LockedLibrary");
-  });
 });

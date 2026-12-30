@@ -21,10 +21,6 @@ const SAID = {
 };
 
 describe("whatIsPlaying", () => {
-  it("reads what a page said is playing", () => {
-    expect(whatIsPlaying(SAID)).toEqual(SAID);
-  });
-
   it("reads nothing as nothing, which is how a status clears", () => {
     expect(whatIsPlaying(null)).toBeNull();
   });
@@ -40,12 +36,6 @@ describe("whatIsPlaying", () => {
   it("refuses a shape it does not recognise rather than passing it on", () => {
     expect(whatIsPlaying({ title: "A Film" })).toBeNull();
     expect(whatIsPlaying("a string")).toBeNull();
-  });
-
-  it("reads an episode, which carries the series and the numbers", () => {
-    const episode = { ...SAID, series: "A Programme", season: 2, episode: 12, isSeries: true };
-
-    expect(whatIsPlaying(episode)).toMatchObject({ series: "A Programme", season: 2 });
   });
 
   it("reads somebody browsing, which is a state of its own and not an absence", () => {
@@ -81,29 +71,6 @@ describe("whatIsPlaying", () => {
 
     expect(read).not.toBeNull();
     expect(read?.kind === "watching" ? read.artwork : "x").toBeNull();
-  });
-
-  it("reads a watch party, which is what draws the group beside the time", () => {
-    const read = whatIsPlaying({ ...SAID, party: { id: "a-party", size: 3 } });
-
-    expect(read?.kind === "watching" ? read.party : null).toEqual({ id: "a-party", size: 3 });
-  });
-
-  it("reads a track, which carries who made it rather than a series", () => {
-    const track = {
-      kind: "listening",
-      title: "How Not To Drown",
-      artists: ["CHVRCHES", "Robert Smith"],
-      startedAt: 1_755_000_000_000,
-      endsAt: 1_755_000_331_000,
-      isPaused: false,
-      artwork: null,
-      artistPicture: null,
-      party: null,
-      look: LOOK,
-    };
-
-    expect(whatIsPlaying(track)).toEqual(track);
   });
 
   it("refuses more names on a track than anybody would list", () => {

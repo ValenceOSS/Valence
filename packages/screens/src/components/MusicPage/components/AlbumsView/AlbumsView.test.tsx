@@ -38,15 +38,6 @@ beforeEach(() => {
 });
 
 describe("AlbumsView", () => {
-  it("shows every album as a grid", async () => {
-    renderInAnAddress(<AlbumsView />);
-
-    expect(await screen.findByRole("region", { name: "Albums" })).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Even In ArcadiaEven In Arcadia2025 · Sleep Token" }),
-    ).toBeInTheDocument();
-  });
-
   it("puts them in another order when asked", async () => {
     renderInAnAddress(<AlbumsView />);
 
@@ -85,9 +76,5 @@ describe("AlbumsView", () => {
     renderInAnAddress(<AlbumsView />);
 
     expect(await screen.findByText(/Couldn’t load your albums/)).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AlbumsView.displayName).toBe("AlbumsView");
   });
 });

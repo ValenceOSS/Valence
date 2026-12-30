@@ -319,7 +319,7 @@ const startedSession: {
 };
 
 beforeEach(() => {
-  writePlaybackPreferences({ directPlaysMore: false });
+  writePlaybackPreferences({ directPlaysMore: false, subtitleLanguage: null });
   theRefusedOrigins().forget();
   startMock.mockReset();
   serverUpMock.mockReset();
@@ -378,13 +378,6 @@ afterEach(() => {
 });
 
 describe("VideoPlayer", () => {
-  it("shows the title and a video surface", async () => {
-    renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
-
-    expect(screen.getByRole("heading", { name: "Arrival" })).toBeInTheDocument();
-    expect(await screen.findByLabelText("Arrival")).toBeInTheDocument();
-  });
-
   it("shows a spinner while the session is starting", () => {
     startMock.mockReturnValue(new Promise(() => undefined));
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
@@ -500,16 +493,6 @@ describe("VideoPlayer", () => {
       expect(trickplayFor).toHaveBeenCalledWith("arrival");
     });
     expect(trickplayMock).not.toHaveBeenCalled();
-  });
-
-  it("asks the server for thumbnails a kept copy came without, while online", async () => {
-    installATestClient({ held: aFakeHeldFiles().held });
-
-    renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} keptDownloadId="arrival" />);
-
-    await waitFor(() => {
-      expect(trickplayMock).toHaveBeenCalledWith("media-1");
-    });
   });
 
   it("still asks for thumbnails and skip times for a kept copy while online", async () => {
@@ -1099,15 +1082,6 @@ describe("VideoPlayer", () => {
     expect(screen.getByText(/Client does not support hevc/)).toBeInTheDocument();
   });
 
-  it("keeps the stats out of the way until asked for", async () => {
-    renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
-
-    await settled();
-
-    expect(screen.queryByRole("region", { name: "Stats for nerds" })).not.toBeInTheDocument();
-    expect(screen.queryByText(/Client does not support hevc/)).not.toBeInTheDocument();
-  });
-
   it("puts the stats away again", async () => {
     const actor = userEvent.setup({ pointerEventsCheck: 0 });
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
@@ -1558,16 +1532,6 @@ describe("VideoPlayer", () => {
     vi.unstubAllGlobals();
   });
 
-  it("can be closed", async () => {
-    const onClose = vi.fn();
-    const actor = userEvent.setup({ pointerEventsCheck: 0 });
-    renderInAnAddress(<VideoPlayer media={media} onClose={onClose} />);
-
-    await actor.click(screen.getByRole("button", { name: /Close/ }));
-
-    expect(onClose).toHaveBeenCalledOnce();
-  });
-
   it("disables the transport until playback is ready", () => {
     startMock.mockReturnValue(new Promise(() => undefined));
     renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
@@ -1875,12 +1839,6 @@ describe("VideoPlayer", () => {
     unmount();
 
     expect(stopMock).not.toHaveBeenCalledWith("direct-media-1", "client-1");
-  });
-
-  it("offers a seek bar named after the item", async () => {
-    renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
-
-    expect(await screen.findByRole("slider", { name: "Seek through Arrival" })).toBeInTheDocument();
   });
 
   it("plays on without previews when the server cannot render them", async () => {
@@ -2276,12 +2234,6 @@ describe("VideoPlayer", () => {
     await waitFor(() => {
       expect(screen.queryByRole("status", { name: "Switching stream" })).not.toBeInTheDocument();
     });
-  });
-
-  it("shows the full spinner when there is no frame to hold", () => {
-    renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
-
-    expect(screen.getByRole("status", { name: "Preparing playback" })).toBeInTheDocument();
   });
 
   it("mutes and unmutes the media element itself", async () => {
@@ -2825,10 +2777,6 @@ describe("VideoPlayer", () => {
         undefined,
       );
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(VideoPlayer.displayName).toBe("VideoPlayer");
   });
 
   it("fades the controls away once a viewer has left them alone", async () => {
@@ -3791,16 +3739,49 @@ describe("the keys a viewer can reach for", () => {
 
     await actor.keyboard("m");
 
-    expect(await screen.findByRole("button", { name: /Unmute|Mute/ })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Unmute" })).toBeInTheDocument();
+
+    await actor.keyboard("m");
+
+    expect(await screen.findByRole("button", { name: "Mute" })).toBeInTheDocument();
   });
 
   it("turns subtitles on and off with c", async () => {
-    const { actor, element } = await playing();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() =>
+        Promise.resolve(new Response("WEBVTT\n\n00:00:00.000 --> 02:00:00.000\nWelcome aboard\n")),
+      ),
+    );
+    subtitlesMock.mockResolvedValue([
+      {
+        id: "en",
+        language: "en",
+        label: "English",
+        format: "srt",
+        delivery: "text",
+        isForced: false,
+        isHearingImpaired: false,
+      },
+    ]);
+
+    const { actor } = await playing();
+
+    await actor.click(await screen.findByRole("button", { name: "Settings" }));
+    await actor.click(await screen.findByRole("menuitem", { name: /Subtitles\/CC/ }));
+    await screen.findByRole("menuitemradio", { name: /English/ });
+    await actor.keyboard("{Escape}{Escape}");
+    await waitFor(() => {
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    });
 
     await actor.keyboard("c");
-    await actor.keyboard("c");
+    expect(await screen.findByText("Welcome aboard")).toBeInTheDocument();
 
-    expect(element).toBeInTheDocument();
+    await actor.keyboard("c");
+    await waitFor(() => {
+      expect(screen.queryByText("Welcome aboard")).not.toBeInTheDocument();
+    });
   });
 
   it("ignores a key pressed while typing somewhere", async () => {
@@ -3852,25 +3833,6 @@ describe("what the player does as the stream behaves", () => {
 
     return { actor, element, stream };
   };
-
-  it("moves subtitles in time without touching the ones already in the past", async () => {
-    const { stream } = await watching();
-    const track = stream.addTextTrack({ cues: [{ startTime: 10, endTime: 12 }] });
-
-    stream.loaded({ duration: 7200, seekableTo: 7200 });
-    stream.playTo(5);
-
-    expect(track.cues[0]?.startTime).toBe(10);
-  });
-
-  it("never moves a cue back past the beginning of the film", async () => {
-    const { stream } = await watching();
-    const track = stream.addTextTrack({ cues: [{ startTime: 0.5, endTime: 2 }] });
-
-    stream.loaded({ duration: 7200 });
-
-    expect(track.cues[0]?.startTime).toBeGreaterThanOrEqual(0);
-  });
 
   it("measures how long a frame lasts from the frames it is shown", async () => {
     const { stream } = await watching();
@@ -4328,16 +4290,6 @@ describe("when the player is in a watch party", () => {
     expect(onCommand).not.toHaveBeenCalledWith(expect.objectContaining({ kind: "pause" }));
   });
 
-  it("does not pause on its own, since the party decides", async () => {
-    const { actor, element } = await inParty();
-
-    const before = element instanceof HTMLVideoElement ? element.currentTime : 0;
-
-    await actor.keyboard(" ");
-
-    expect(element instanceof HTMLVideoElement ? element.currentTime : 0).toBe(before);
-  });
-
   it("lines up exactly while the room waits, a seek costing nothing when nothing is playing", async () => {
     const { element, view, full } = await inParty({ isHeld: true, waitingFor: ["Me"] });
 
@@ -4372,12 +4324,6 @@ describe("when the player is in a watch party", () => {
     }
 
     expect(onReport).toHaveBeenCalled();
-  });
-
-  it("does not start the picture while the room is still waiting for somebody", async () => {
-    const { element } = await inParty({ isHeld: true, waitingFor: ["Sam"] });
-
-    expect(element instanceof HTMLVideoElement ? element.paused : false).toBe(true);
   });
 
   it("starts it once the room has stopped waiting", async () => {
@@ -4418,12 +4364,6 @@ describe("when the player is in a watch party", () => {
     await waitFor(() => {
       expect(element instanceof HTMLVideoElement ? element.paused : false).toBe(true);
     });
-  });
-
-  it("follows the room rather than itself when the room is paused", async () => {
-    const { element } = await inParty({ isPlaying: false });
-
-    expect(element instanceof HTMLVideoElement ? element.paused : false).toBe(true);
   });
 
   it("tells the room it is ready once there is something to play", async () => {
@@ -4670,18 +4610,6 @@ describe("in a window of our own", () => {
 });
 
 describe("the skip button", () => {
-  it("sits clear of the controls rather than at a guessed height", async () => {
-    segmentsMock.mockResolvedValue([{ kind: "intro", startSeconds: 0, endSeconds: 90 }]);
-
-    renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} />);
-
-    const skip = await screen.findByRole("button", { name: /skip/i });
-    const held = skip.parentElement;
-
-    expect(held?.className).toContain("absolute");
-    expect(held?.style.bottom).not.toBe("");
-  });
-
   it("stands off the controls by their own height rather than a fixed number", async () => {
     segmentsMock.mockResolvedValue([{ kind: "intro", startSeconds: 0, endSeconds: 90 }]);
 

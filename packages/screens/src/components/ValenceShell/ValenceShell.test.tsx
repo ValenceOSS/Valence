@@ -195,18 +195,6 @@ afterEach(() => {
 beforeAll(loadEveryPage, 60_000);
 
 describe("ValenceShell", () => {
-  it("draws the dock every section sits inside", async () => {
-    renderTheApp();
-
-    expect(await screen.findByRole("navigation", { name: "Sections" })).toBeInTheDocument();
-  });
-
-  it("says what is waiting on the bell", async () => {
-    renderTheApp();
-
-    expect(await screen.findByRole("button", { name: /Notifications/ })).toBeInTheDocument();
-  });
-
   it("leaves the bell to the window bar in the desktop app, which holds the inbox there", async () => {
     document.documentElement.dataset["valenceDesktop"] = "true";
 

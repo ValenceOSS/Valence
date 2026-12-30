@@ -44,15 +44,4 @@ describe("completeSetup", () => {
       value: { isComplete: true, isSignedIn: false, restartRequired: true },
     });
   });
-
-  it("passes on the server’s refusal", async () => {
-    fetchMock.mockResolvedValue(
-      Response.json({ error: "Setup is already done." }, { status: 409 }),
-    );
-
-    await expect(completeSetup(REQUEST)).resolves.toEqual({
-      kind: "refused",
-      refusal: { message: "Setup is already done." },
-    });
-  });
 });

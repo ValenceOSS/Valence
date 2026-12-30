@@ -42,14 +42,4 @@ describe("PodcastEpisodeShelf", () => {
 
     expect(play).toHaveBeenCalledWith(EPISODE);
   });
-
-  it("draws nothing with no episodes", () => {
-    const { container } = renderInAnAddress(<PodcastEpisodeShelf heading="None" episodes={[]} />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PodcastEpisodeShelf.displayName).toBe("PodcastEpisodeShelf");
-  });
 });

@@ -36,15 +36,6 @@ const props = () => ({
 });
 
 describe("SeriesBookList", () => {
-  it("lists the books in order, with the formats asked for, and the companions apart", () => {
-    render(<SeriesBookList {...props()} />);
-
-    expect(screen.getByText("First")).toBeInTheDocument();
-    expect(screen.getByText("Second")).toBeInTheDocument();
-    expect(screen.getByText("Ebook")).toBeInTheDocument();
-    expect(screen.getByText("Also in this world")).toBeInTheDocument();
-  });
-
   it("fetches a companion too, and keeps one narrator, when switched on", async () => {
     const user = userEvent.setup();
     const given = props();
@@ -56,9 +47,5 @@ describe("SeriesBookList", () => {
 
     expect(given.onFollowCompanion).toHaveBeenCalledWith("B000000025", true);
     expect(given.onKeepsOneNarrator).toHaveBeenCalledWith(true);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SeriesBookList.displayName).toBe("SeriesBookList");
   });
 });

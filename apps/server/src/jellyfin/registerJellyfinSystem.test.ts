@@ -25,10 +25,4 @@ describe("registerJellyfinSystem", () => {
     expect(await (await ask("/QuickConnect/Enabled", { token: null })).json()).toBe(false);
     expect((await ask("/System/Info", { token: null })).status).toBe(401);
   });
-
-  it("answer an address it does not know with nothing", async () => {
-    const { ask } = aJellyfinServer();
-
-    expect((await ask("/LiveTv/Channels")).status).toBe(404);
-  });
 });

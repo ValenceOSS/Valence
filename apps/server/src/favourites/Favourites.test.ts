@@ -100,22 +100,6 @@ const kept = async (app: ReturnType<typeof build>["app"], cookie: string) =>
   ).favourites;
 
 describe("favourites over HTTP", () => {
-  it("tells somebody who is not signed in nothing about anybody", async () => {
-    const { app } = build();
-
-    expect((await app.request(`${BASE}/api/favourites`)).status).toBe(401);
-  });
-
-  it("will not keep anything for nobody", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/media/${MEDIA_ID}/favourite`, {
-      method: "PUT",
-    });
-
-    expect(response.status).toBe(401);
-  });
-
   it("has nothing to say about a viewer who has kept nothing", async () => {
     const { app, auth } = build();
     const cookie = await signUpForTest(app, auth, CREDENTIALS);

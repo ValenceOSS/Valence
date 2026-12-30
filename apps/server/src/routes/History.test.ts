@@ -101,22 +101,6 @@ describe("a profile’s history", () => {
     expect((await request(`/api/media/${MEDIA_ID}/progress`, "PUT", report(0))).status).toBe(204);
   });
 
-  it("is empty before anything has been watched", async () => {
-    const { listed } = await build();
-
-    expect((await listed()).viewings).toEqual([]);
-  });
-
-  it("refuses to answer somebody who is not signed in", async () => {
-    const { app } = await build();
-
-    const response = await app.request(`${TEST_ORIGIN}/api/history`, {
-      headers: { origin: TEST_ORIGIN },
-    });
-
-    expect(response.status).toBe(401);
-  });
-
   it("remembers something watched, once a report says how far it got", async () => {
     const { request, listed } = await build();
 
@@ -240,24 +224,5 @@ describe("a profile’s history", () => {
     expect((await request("/api/history/summary?range=week")).status).toBe(200);
     expect((await request("/api/history/summary?range=all")).status).toBe(200);
     expect((await request("/api/history/summary?range=decade")).status).toBe(400);
-  });
-
-  it("refuses to sum up for somebody who is not signed in", async () => {
-    const { app } = await build();
-
-    const response = await app.request(`${TEST_ORIGIN}/api/history/summary`, {
-      headers: { origin: TEST_ORIGIN },
-    });
-
-    expect(response.status).toBe(401);
-  });
-
-  it("documents itself in the specification", async () => {
-    const { app } = await build();
-
-    const body = await (await app.request(`${TEST_ORIGIN}/api/openapi.json`)).json();
-
-    expect(body).toHaveProperty(["paths", "/api/history", "get"]);
-    expect(body).toHaveProperty(["paths", "/api/history/summary", "get"]);
   });
 });

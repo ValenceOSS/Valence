@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { CALENDAR_STATES } from "@ValenceContracts/schemas/ReleaseCalendar";
 import { describeCalendarState } from "./describeCalendarState";
 
 describe("describeCalendarState", () => {
@@ -21,11 +20,5 @@ describe("describeCalendarState", () => {
       label: "Not in any library",
       tone: "quiet",
     });
-  });
-
-  it("has a badge for every state", () => {
-    for (const state of CALENDAR_STATES) {
-      expect(describeCalendarState(state).label).not.toBe("");
-    }
   });
 });

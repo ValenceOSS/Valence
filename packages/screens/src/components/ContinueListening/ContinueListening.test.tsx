@@ -62,8 +62,4 @@ describe("ContinueListening", () => {
 
     expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ title: "Red Rising" }));
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ContinueListening.displayName).toBe("ContinueListening");
-  });
 });

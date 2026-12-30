@@ -9,12 +9,6 @@ const SEGMENTS = [
 ];
 
 describe("DotBar", () => {
-  it("is read out as one picture by the label it is given", () => {
-    render(<DotBar segments={SEGMENTS} label="How the disk is used" />);
-
-    expect(screen.getByRole("img", { name: "How the disk is used" })).toBeInTheDocument();
-  });
-
   it("draws a block for each part with anything in it, as wide as its share", () => {
     render(<DotBar segments={SEGMENTS} label="Disk" />);
     const blocks = [...screen.getByRole("img").children];
@@ -22,14 +16,6 @@ describe("DotBar", () => {
     expect(blocks).toHaveLength(2);
     expect(blocks[0]).toHaveStyle({ flexBasis: "60%" });
     expect(blocks[1]).toHaveStyle({ flexBasis: "40%" });
-  });
-
-  it("dims every part but the lit one", () => {
-    render(<DotBar segments={SEGMENTS} label="Disk" litId="shows" />);
-    const [films, shows] = [...screen.getByRole("img").children];
-
-    expect(films).toHaveClass("opacity-40");
-    expect(shows).toHaveClass("opacity-100");
   });
 
   it("says which part the pointer is over, and nothing once it leaves", () => {
@@ -43,9 +29,5 @@ describe("DotBar", () => {
 
     expect(onPoint).toHaveBeenNthCalledWith(1, "shows");
     expect(onPoint).toHaveBeenNthCalledWith(2, null);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DotBar.displayName).toBe("DotBar");
   });
 });

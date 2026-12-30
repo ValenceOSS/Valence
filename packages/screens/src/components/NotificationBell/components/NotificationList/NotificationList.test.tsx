@@ -53,13 +53,6 @@ describe("NotificationList", () => {
     expect(screen.getByText("New")).toBeInTheDocument();
   });
 
-  it("leaves its heading to a page it fills", () => {
-    draw({ isPage: true });
-
-    expect(screen.queryByRole("heading", { name: "Notifications" })).not.toBeInTheDocument();
-    expect(screen.getByText("Something new to watch")).toBeInTheDocument();
-  });
-
   it("shows only what has not been read a tab away", async () => {
     const { user } = draw();
 
@@ -121,9 +114,5 @@ describe("NotificationList", () => {
     );
 
     expect(onToggle).toHaveBeenCalledTimes(1);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(NotificationList.displayName).toBe("NotificationList");
   });
 });

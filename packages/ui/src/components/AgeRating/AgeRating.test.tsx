@@ -20,16 +20,4 @@ describe("AgeRating", () => {
     expect(written.tagName).toBe("SPAN");
     expect(written).toHaveTextContent("16");
   });
-
-  it("stands larger when asked", () => {
-    render(<AgeRating certification="PG-13" region="US" size="md" />);
-
-    expect(screen.getByRole("img", { name: "Rated PG-13 by the MPA" })).toHaveClass("h-8");
-  });
-
-  it("takes the caller’s own classes", () => {
-    render(<AgeRating certification="16" region="IE" className="ms-2" />);
-
-    expect(screen.getByRole("img")).toHaveClass("ms-2");
-  });
 });

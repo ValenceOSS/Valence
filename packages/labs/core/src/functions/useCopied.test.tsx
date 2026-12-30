@@ -62,14 +62,4 @@ describe("useCopied", () => {
     expect(clearing).toHaveBeenCalled();
     clearing.mockRestore();
   });
-
-  it("has nothing to stop when it was never copied", () => {
-    const clearing = vi.spyOn(window, "clearTimeout");
-    const { unmount } = renderHook(() => useCopied());
-
-    unmount();
-
-    expect(clearing).not.toHaveBeenCalled();
-    clearing.mockRestore();
-  });
 });

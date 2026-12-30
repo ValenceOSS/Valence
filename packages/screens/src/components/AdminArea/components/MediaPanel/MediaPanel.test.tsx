@@ -337,16 +337,6 @@ const loaded = async () => {
 const NOWHERE = { tab: "details", season: null, episode: null, isSeasonPage: false };
 
 describe("MediaPanel", () => {
-  it("lists what the libraries hold", async () => {
-    served([item()]);
-
-    render(<MediaPanel {...props} />);
-
-    await loaded();
-
-    expect(screen.getByText("Parasite")).toBeInTheDocument();
-  });
-
   it("switches to its folders, which the address keeps where it is asked to", async () => {
     const user = userEvent.setup({ delay: null });
     const onView = vi.fn();
@@ -868,16 +858,6 @@ describe("MediaPanel", () => {
     );
   });
 
-  it("shows each title’s poster, and says where there is none", async () => {
-    served([item(), item({ id: "item-2", title: "Heat", hasPoster: false })]);
-
-    render(<MediaPanel {...props} />);
-
-    await loaded();
-
-    expect(screen.getByLabelText("No artwork")).toBeInTheDocument();
-  });
-
   it("narrows to what is unmatched: no match, or no poster", async () => {
     const user = userEvent.setup({ delay: null });
 
@@ -1360,23 +1340,6 @@ describe("MediaPanel", () => {
     expect(screen.queryByLabelText("Reading the libraries")).not.toBeInTheDocument();
   });
 
-  it("says beside its heading when what it shows from last time is being checked", async () => {
-    served([item()]);
-
-    render(
-      <MediaPanel
-        {...props}
-
-        freshness={{ isChecking: true, couldNotCheck: false }}
-      />,
-    );
-
-    await loaded();
-
-    expect(screen.getByText("Checking for changes")).toBeInTheDocument();
-    expect(screen.getByText("Parasite")).toBeInTheDocument();
-  });
-
   it("deletes every file of the titles selected, once asked", async () => {
     const onDelete = vi.fn().mockResolvedValue(true);
     const user = userEvent.setup({ delay: null });
@@ -1522,9 +1485,5 @@ describe("MediaPanel", () => {
     await waitFor(() => {
       expect(screen.queryByText("1 selected")).not.toBeInTheDocument();
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MediaPanel.displayName).toBe("MediaPanel");
   });
 });

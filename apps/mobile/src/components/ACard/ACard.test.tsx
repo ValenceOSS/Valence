@@ -228,8 +228,4 @@ describe("ACard", () => {
 
     expect(originOf).toHaveBeenCalledTimes(1);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ACard.displayName).toBe("ACard");
-  });
 });

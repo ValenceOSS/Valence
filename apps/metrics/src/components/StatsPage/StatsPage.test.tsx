@@ -21,8 +21,4 @@ describe("StatsPage", () => {
     expect(connection).toHaveBeenCalled();
     expect(screen.getByText("4,321")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(StatsPage.displayName).toBe("StatsPage");
-  });
 });

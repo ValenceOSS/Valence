@@ -53,8 +53,4 @@ describe("MusicChartView", () => {
 
     expect(await screen.findByText("That chart couldn’t be loaded")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MusicChartView.displayName).toBe("MusicChartView");
-  });
 });

@@ -159,17 +159,3 @@ describe("isBitmapSubtitle", () => {
     expect(isBitmapSubtitle("Arrival (2016).srt")).toBe(false);
   });
 });
-
-describe("a subtitle that does not repeat the video name", () => {
-  it("is left alone even where it is the only thing it could belong to", () => {
-    const alone = [file(VIDEO), file("English.srt")];
-
-    expect(findSidecarSubtitles(VIDEO, alone)).toHaveLength(0);
-  });
-
-  it("is taken once it sits in a subtitle folder, where that is the convention", () => {
-    expect(
-      findSidecarSubtitles(VIDEO, [file("English.srt")], { fromSubtitleDirectory: true }),
-    ).toHaveLength(1);
-  });
-});

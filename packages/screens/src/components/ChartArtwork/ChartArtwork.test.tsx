@@ -24,8 +24,4 @@ describe("ChartArtwork", () => {
 
     expect(container.innerHTML).toContain("/api/music/editors/flags/GL");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ChartArtwork.displayName).toBe("ChartArtwork");
-  });
 });

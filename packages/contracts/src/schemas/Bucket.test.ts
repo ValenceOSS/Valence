@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BucketChangeSchema, BucketListSchema } from "./Bucket";
+import { BucketChangeSchema } from "./Bucket";
 
 describe("BucketChangeSchema", () => {
   it("reads a change that leaves the secret out, keeping the one saved", () => {
@@ -28,29 +28,5 @@ describe("BucketChangeSchema", () => {
         accessKeyId: "key",
       }).success,
     ).toBe(false);
-  });
-});
-
-describe("BucketListSchema", () => {
-  it("reads why a mount failed", () => {
-    expect(
-      BucketListSchema.parse({
-        canMount: true,
-        buckets: [
-          {
-            id: "films",
-            name: "Films",
-            provider: "AWS",
-            endpoint: "",
-            region: "",
-            bucket: "media",
-            prefix: "",
-            accessKeyId: "key",
-            path: "/buckets/films",
-            status: { state: "failed", reason: "AccessDenied" },
-          },
-        ],
-      }).buckets[0]?.status,
-    ).toEqual({ state: "failed", reason: "AccessDenied" });
   });
 });

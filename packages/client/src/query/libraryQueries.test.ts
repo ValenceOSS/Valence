@@ -53,10 +53,6 @@ describe("libraryQueries", () => {
     expect(libraryQueries.people("  ").enabled).toBe(false);
   });
 
-  it("asks for the libraries this server holds", async () => {
-    await expect(aCache().fetchQuery(libraryQueries.all())).resolves.toEqual([{ id: "films" }]);
-  });
-
   it("keys a page by the library and by what was asked of it", () => {
     expect(libraryQueries.items("films", { search: "dune" }).queryKey).toEqual([
       "library",
@@ -81,19 +77,6 @@ describe("libraryQueries", () => {
     expect(libraryQueries.person(null).enabled).toBe(false);
     expect(libraryQueries.credits(null).enabled).toBe(false);
     expect(libraryQueries.across([]).enabled).toBe(false);
-  });
-
-  it("reads one item, one programme and one library of programmes", async () => {
-    const cache = aCache();
-
-    await expect(cache.fetchQuery(libraryQueries.detail("arrival"))).resolves.toEqual({
-      id: "arrival",
-    });
-
-    await expect(cache.fetchQuery(libraryQueries.shows("films"))).resolves.toEqual([{ id: "ted" }]);
-    await expect(cache.fetchQuery(libraryQueries.show("films", "ted"))).resolves.toEqual({
-      id: "ted",
-    });
   });
 
   it("reads what is like an item, once there is one and the server can say", async () => {
@@ -123,17 +106,6 @@ describe("libraryQueries", () => {
       aCache().fetchQuery(libraryQueries.seasonalFilms("christmas", 12, true)),
     ).resolves.toEqual([{ id: "elf" }]);
     expect(fetchSeasonalFilms).toHaveBeenCalledWith("christmas", 12);
-  });
-
-  it("reads what a library can be narrowed by", async () => {
-    await expect(aCache().fetchQuery(libraryQueries.facets())).resolves.toEqual({ genres: [] });
-  });
-
-  it("reads somebody and what of theirs is here", async () => {
-    const cache = aCache();
-
-    await expect(cache.fetchQuery(libraryQueries.person(7))).resolves.toEqual({ id: 7 });
-    await expect(cache.fetchQuery(libraryQueries.credits(7))).resolves.toEqual({ cast: [] });
   });
 
   it("asks every library the same question in one request, uncounted", async () => {

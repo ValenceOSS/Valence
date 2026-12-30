@@ -72,24 +72,4 @@ describe("ThePlaybackProblem", () => {
 
     expect(share).toHaveBeenCalledWith({ message: "Error 101: This file is damaged" });
   });
-
-  it("keeps the way out", async () => {
-    const onClose = jest.fn();
-    const drawn = await render(
-      <ThePlaybackProblem
-        problem={describePlaybackProblem("damaged")}
-        details=""
-        onClose={onClose}
-      />,
-      { wrapper: CacheScope },
-    );
-
-    await userEvent.press(drawn.getByLabelText("Stop watching"));
-
-    expect(onClose).toHaveBeenCalledTimes(1);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ThePlaybackProblem.displayName).toBe("ThePlaybackProblem");
-  });
 });

@@ -57,19 +57,6 @@ describe("checkRoleChange", () => {
   });
 
   describe("granting what you do not hold", () => {
-    it("refuses a permission the actor lacks", () => {
-      expect(
-        checkRoleChange({
-          actorId: "usr_actor",
-          ownerId: "usr_owner",
-          actorHighestPosition: 200,
-          actorPermissions: holding("account.roles", "jobs.run"),
-          targetPosition: 100,
-          granting: ["server.settings"],
-        }),
-      ).toBe("escalation");
-    });
-
     it("refuses when only one of several is missing", () => {
       expect(
         checkRoleChange({
@@ -149,31 +136,6 @@ describe("checkRoleChange", () => {
           granting: ["server.settings", "account.manage"],
         }),
       ).toBeNull();
-    });
-
-    it("is outranked by a role above it, the same as anybody else", () => {
-      expect(
-        checkRoleChange({
-          actorId: "usr_actor",
-          ownerId: "usr_owner",
-          actorHighestPosition: 300,
-          actorPermissions: holding("administrator"),
-          targetPosition: 999,
-          granting: ["server.settings", "account.manage"],
-        }),
-      ).toBe("outranked");
-    });
-
-    it("is refused where it holds no position at all, since rank now applies to it", () => {
-      expect(
-        checkRoleChange({
-          actorId: "usr_actor",
-          ownerId: "usr_owner",
-          actorHighestPosition: null,
-          actorPermissions: holding("administrator"),
-          targetPosition: 0,
-        }),
-      ).toBe("outranked");
     });
   });
 

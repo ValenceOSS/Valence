@@ -44,8 +44,4 @@ describe("LoadChart", () => {
     expect(screen.getByText("Network in")).toBeInTheDocument();
     expect(screen.getByText("Network out")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LoadChart.displayName).toBe("LoadChart");
-  });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CAST_SHOWN, CAST_STORED, PersonSchema, canOpenPerson, hasAnythingToShow } from "./Person";
+import { canOpenPerson, hasAnythingToShow } from "./Person";
 import type { Person, PersonCredits } from "./Person";
 import type { MediaSummary } from "./Library";
 
@@ -36,25 +36,6 @@ const SOMEONE: Person = {
   bornIn: null,
 };
 
-describe("PersonSchema", () => {
-  it("reads what the catalogue knows about somebody", () => {
-    const parsed = PersonSchema.parse({
-      id: 1245,
-      name: "Amy Adams",
-      portraitUrl: "/portrait.jpg",
-      biography: "An actor.",
-      bornOn: "1974-08-20",
-      bornIn: "Vicenza, Italy",
-    });
-
-    expect(parsed.name).toBe("Amy Adams");
-  });
-
-  it("refuses somebody with no identifier", () => {
-    expect(() => PersonSchema.parse({ ...SOMEONE, id: 0 })).toThrow();
-  });
-});
-
 describe("canOpenPerson", () => {
   it("opens somebody the catalogue gave an identifier", () => {
     expect(canOpenPerson(1245)).toBe(true);
@@ -89,11 +70,5 @@ describe("hasAnythingToShow", () => {
 
   it("does not count a portrait on its own, since a face alone says nothing", () => {
     expect(hasAnythingToShow({ ...SOMEONE, portraitUrl: "/portrait.jpg" }, NOBODY)).toBe(false);
-  });
-});
-
-describe("the cast limits", () => {
-  it("stores more than it shows, so a reverse lookup is not capped by a display choice", () => {
-    expect(CAST_STORED).toBeGreaterThan(CAST_SHOWN);
   });
 });

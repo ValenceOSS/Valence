@@ -11,8 +11,4 @@ describe("EmbeddedVideo", () => {
     expect(frame).toHaveAttribute("src", "https://example.test/live");
     expect(frame).toHaveAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(EmbeddedVideo.displayName).toBe("EmbeddedVideo");
-  });
 });

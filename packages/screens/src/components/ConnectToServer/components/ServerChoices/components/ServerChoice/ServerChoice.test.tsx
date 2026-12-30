@@ -40,26 +40,6 @@ describe("ServerChoice", () => {
     expect(screen.queryByRole("img", { name: "Valence" })).not.toBeInTheDocument();
   });
 
-  it("draws the picture behind the server’s sign-in screen behind its choice, hidden from reading", () => {
-    render(
-      <ServerChoice
-        choice={{
-          address: "http://localhost:8431",
-          label: "Xtream Test",
-          detail: "localhost:8431",
-          backdrop: "data:image/webp;base64,AA",
-        }}
-        onChoose={() => undefined}
-        isDisabled={false}
-      />,
-    );
-
-    const layer = screen.getByRole("button").querySelector("[data-backdrop]");
-
-    expect(layer).toHaveAttribute("aria-hidden", "true");
-    expect(screen.getByRole("button", { name: "Xtream Test, localhost:8431" })).toBeInTheDocument();
-  });
-
   it("draws no picture where it cannot be read", () => {
     render(
       <ServerChoice

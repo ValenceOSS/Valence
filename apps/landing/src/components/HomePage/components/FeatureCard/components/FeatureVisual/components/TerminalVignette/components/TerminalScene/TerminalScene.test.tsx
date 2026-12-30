@@ -22,18 +22,8 @@ const atFrame = (frame: number) =>
   );
 
 describe("TerminalScene", () => {
-  it("rests before the server finishes coming up", () => {
-    const { container } = atFrame(0);
-
-    expect(container.querySelector("[data-acted]")).toBeNull();
-  });
-
   it("is acted out while the server finishes, and only until it lets go", () => {
     expect(atFrame(58).container.querySelector("[data-acted]")).not.toBeNull();
     expect(atFrame(170).container.querySelector("[data-acted]")).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TerminalScene.displayName).toBe("TerminalScene");
   });
 });

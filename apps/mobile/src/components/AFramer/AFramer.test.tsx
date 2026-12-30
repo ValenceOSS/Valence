@@ -62,14 +62,4 @@ describe("AFramer", () => {
 
     expect(onFrame.mock.lastCall?.[0]).toMatchObject({ zoom: 1.25 });
   });
-
-  it("is drawn as round as asked", async () => {
-    await aFramer();
-
-    expect(screen.getByRole("adjustable")).toHaveStyle({
-      borderRadius: 50,
-      width: 100,
-      height: 100,
-    });
-  });
 });

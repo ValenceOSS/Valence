@@ -11,23 +11,4 @@ describe("PageHero", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Changelog")).toBeInTheDocument();
   });
-
-  it("says what the page is for and what to do next, with a picture beside them", () => {
-    render(
-      <PageHero
-        lead="Plugins"
-        description="Add to Valence."
-        actions={<button type="button">Write your own</button>}
-        aside={<img src="/x.png" alt="A plugin" />}
-      />,
-    );
-
-    expect(screen.getByText("Add to Valence.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Write your own" })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "A plugin" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PageHero.displayName).toBe("PageHero");
-  });
 });

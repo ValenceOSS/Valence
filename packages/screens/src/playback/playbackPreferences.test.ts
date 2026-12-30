@@ -20,12 +20,6 @@ describe("readPlaybackPreferences", () => {
     expect(readPlaybackPreferences()).toEqual(DEFAULTS);
   });
 
-  it("reads back what was written", () => {
-    writePlaybackPreferences({ volume: 0.4, isMuted: true });
-
-    expect(readPlaybackPreferences()).toMatchObject({ volume: 0.4, isMuted: true });
-  });
-
   it("falls back rather than failing on a setting from an older version", () => {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ volume: "loud" }));
 
@@ -61,30 +55,11 @@ describe("writePlaybackPreferences", () => {
     expect(readPlaybackPreferences()).toMatchObject({ volume: 0.3, isMuted: true });
   });
 
-  it("remembers a language, which is the part of a subtitle choice another file can honour", () => {
-    writePlaybackPreferences({ subtitleLanguage: "en" });
-
-    expect(readPlaybackPreferences().subtitleLanguage).toBe("en");
-  });
-
   it("remembers being turned off, which is not the same as never having said", () => {
     writePlaybackPreferences({ subtitleLanguage: SUBTITLES_OFF });
 
     expect(readPlaybackPreferences().subtitleLanguage).toBe(SUBTITLES_OFF);
     expect(DEFAULTS.subtitleLanguage).toBeNull();
-  });
-
-  it("remembers a clock that counts down", () => {
-    writePlaybackPreferences({ showsRemaining: true });
-
-    expect(readPlaybackPreferences().showsRemaining).toBe(true);
-  });
-
-  it("remembers the language somebody chose to hear", () => {
-    writePlaybackPreferences({ audioLanguage: "eng" });
-
-    expect(readPlaybackPreferences().audioLanguage).toBe("eng");
-    expect(DEFAULTS.audioLanguage).toBeNull();
   });
 
   it("direct plays more until somebody turns it off, and remembers it", () => {

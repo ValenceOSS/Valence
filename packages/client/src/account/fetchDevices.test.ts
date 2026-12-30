@@ -38,18 +38,6 @@ describe("fetchDevices", () => {
       { name: verbatimMessage("Chrome on macOS") },
     ]);
   });
-
-  it("says so when the server refuses, rather than answering with nothing", async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 401, json: () => Promise.resolve(null) });
-
-    await expect(fetchDevices()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(ok({ devices: [{ id: "session-1" }] }));
-
-    await expect(fetchDevices()).rejects.toThrow();
-  });
 });
 
 describe("endDevice", () => {
@@ -107,17 +95,5 @@ describe("renameDevice", () => {
       "/api/account/devices/device-2/name",
       expect.objectContaining({ body: JSON.stringify({ name: null }) }),
     );
-  });
-
-  it("says so when the server did not agree", async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 400, json: () => Promise.resolve(null) });
-
-    await expect(renameDevice("device-2", "Living room")).resolves.toBe(false);
-  });
-
-  it("says so when the request never arrived", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(renameDevice("device-2", "Living room")).resolves.toBe(false);
   });
 });

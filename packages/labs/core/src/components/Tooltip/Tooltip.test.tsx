@@ -14,13 +14,4 @@ describe("Tooltip", () => {
     await userEvent.hover(screen.getByRole("button"));
     expect(await screen.findByText("Play")).toBeInTheDocument();
   });
-
-  it("shows at once when held open", () => {
-    render(
-      <Tooltip label="Play" open>
-        <Button>▶</Button>
-      </Tooltip>,
-    );
-    expect(screen.getByText("Play")).toBeInTheDocument();
-  });
 });

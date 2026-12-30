@@ -2,7 +2,7 @@ import type { NotificationStore } from "./NotificationStore";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { phonePush, pushSubscription, user, viewerProfile } from "#dialect/Schema";
+import { notification, phonePush, pushSubscription, user, viewerProfile } from "#dialect/Schema";
 import { createDatabaseNotificationStore } from "./createDatabaseNotificationStore";
 
 const STARTING_POSTGRES_MS = 60_000;
@@ -143,6 +143,126 @@ describe("createDatabaseNotificationStore", () => {
       await store.removePhone("bob", phone.token);
 
       expect(await store.listPhones("bob")).toStrictEqual([]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "tells everybody in-app and by push until they choose, and honours either being turned off",
+    async () => {
+      const store = createDatabaseNotificationStore(await aDatabaseWithTwoAccounts());
+
+      expect((await store.listWanting(A_NOTE.event, "inApp")).sort()).toStrictEqual(["ann", "bob"]);
+      expect((await store.listWanting(A_NOTE.event, "push")).sort()).toStrictEqual(["ann", "bob"]);
+
+      await store.writePreference("ann", { event: A_NOTE.event, inApp: true, push: false });
+      await store.writePreference("bob", { event: A_NOTE.event, inApp: false, push: true });
+
+      expect(await store.listWanting(A_NOTE.event, "inApp")).toStrictEqual(["ann"]);
+      expect(await store.listWanting(A_NOTE.event, "push")).toStrictEqual(["bob"]);
+      expect((await store.listWanting("requests.available", "push")).sort()).toStrictEqual([
+        "ann",
+        "bob",
+      ]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "leaves another account’s notice alone, even when it is asked for by its id",
+    async () => {
+      const store = createDatabaseNotificationStore(await aDatabaseWithTwoAccounts());
+      const ann = { userId: "ann", profileId: null };
+      const bob = { userId: "bob", profileId: null };
+      const [hers] = await store.notify([ann], A_NOTE);
+
+      await store.notify([bob], A_NOTE);
+      await store.markRead(bob, hers?.id);
+      await store.clear(bob, hers?.id);
+
+      expect(await store.countUnread(ann)).toBe(1);
+      expect(await store.countUnread(bob)).toBe(1);
+
+      await store.markRead(bob);
+      await store.clear(bob);
+
+      expect(await store.list(bob, 10)).toStrictEqual([]);
+      expect(await store.list(ann, 10)).toMatchObject([{ id: hers?.id, readAt: null }]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "keeps a notice meant for one profile from the account’s other profiles",
+    async () => {
+      const db = await aDatabaseWithTwoAccounts();
+      const store = createDatabaseNotificationStore(db);
+      const parent = { userId: "ann", profileId: "parent" };
+      const child = { userId: "ann", profileId: "child" };
+
+      await db.insert(viewerProfile).values([
+        { id: "parent", userId: "ann", name: "Parent", colour: "#3ac47d", isOwner: true },
+        { id: "child", userId: "ann", name: "Child", colour: "#3ac47d" },
+      ]);
+
+      const [written] = await store.notify([child], A_NOTE);
+
+      for (const other of [parent, { userId: "ann", profileId: null }]) {
+        expect(await store.countUnread(other)).toBe(0);
+        expect(await store.list(other, 10)).toStrictEqual([]);
+
+        await store.markRead(other);
+        await store.markRead(other, written?.id);
+        await store.clear(other);
+        await store.clear(other, written?.id);
+      }
+
+      expect(await store.list(child, 10)).toMatchObject([{ id: written?.id, readAt: null }]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "lists the newest notices first, and forgets those older than ninety days",
+    async () => {
+      const db = await aDatabaseWithTwoAccounts();
+      const store = createDatabaseNotificationStore(db);
+      const ann = { userId: "ann", profileId: null };
+      const daysAgo = (days: number) => new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+
+      await db.insert(notification).values([
+        { ...A_NOTE, id: "last-week", userId: "ann", createdAt: daysAgo(7) },
+        { ...A_NOTE, id: "too-old", userId: "ann", createdAt: daysAgo(91) },
+        { ...A_NOTE, id: "yesterday", userId: "ann", createdAt: daysAgo(1) },
+        { ...A_NOTE, id: "nearly-too-old", userId: "ann", createdAt: daysAgo(89) },
+      ]);
+
+      expect(await store.countUnread(ann)).toBe(3);
+      expect((await store.list(ann, 10)).map((one) => one.id)).toStrictEqual([
+        "yesterday",
+        "last-week",
+        "nearly-too-old",
+      ]);
+      expect((await store.list(ann, 1)).map((one) => one.id)).toStrictEqual(["yesterday"]);
+      expect(await db.select().from(notification)).toHaveLength(3);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "forgets a browser only for the account it belongs to",
+    async () => {
+      const store = createDatabaseNotificationStore(await aDatabaseWithTwoAccounts());
+      const browser = { endpoint: "https://push.example.com/1", p256dh: "a", auth: "a" };
+
+      await store.addPushEndpoint("ann", browser);
+      await store.removePushEndpoint("bob", browser.endpoint);
+
+      expect(await store.listPushEndpoints("ann")).toStrictEqual([browser]);
+
+      await store.removePushEndpoint("ann", browser.endpoint);
+
+      expect(await store.listPushEndpoints("ann")).toStrictEqual([]);
     },
     STARTING_POSTGRES_MS,
   );

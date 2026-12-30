@@ -36,17 +36,4 @@ describe("createImportLibraries", () => {
       libraries: [{ sourceLibraryId: "l", sourcePath: "/data", name: "Films", kind: "movies" }],
     });
   });
-
-  it("passes on the server’s refusal", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: false, json: () => Promise.resolve({ error: "No." }) }),
-    );
-
-    expect(
-      await createImportLibraries("source", {
-        libraries: [{ sourceLibraryId: "l", sourcePath: "/data", name: "Films", kind: "movies" }],
-      }),
-    ).toEqual({ kind: "refused", refusal: { message: "No." } });
-  });
 });

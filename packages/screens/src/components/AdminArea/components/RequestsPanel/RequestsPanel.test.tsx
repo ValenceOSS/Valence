@@ -64,13 +64,6 @@ beforeEach(() => {
 });
 
 describe("RequestsPanel", () => {
-  it("says the service is answering, and which release it is", async () => {
-    renderInAnAddress(<RequestsPanel />);
-
-    expect((await screen.findAllByText("Online")).length).toBeGreaterThan(0);
-    expect(screen.getByText("0.4.0")).toBeInTheDocument();
-  });
-
   it("says the VPN is up, and where traffic leaves from", async () => {
     renderInAnAddress(<RequestsPanel />);
 
@@ -226,9 +219,5 @@ describe("RequestsPanel", () => {
 
     expect(indexers).not.toBeNull();
     expect(within(indexers ?? document.body).getByText("Working")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RequestsPanel.displayName).toBe("RequestsPanel");
   });
 });

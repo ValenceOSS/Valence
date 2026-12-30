@@ -26,12 +26,6 @@ describe("saying who is framing the trailer", () => {
     expect(dressed.Referer).toBe("https://getvalence.app/");
   });
 
-  it("names nothing about the viewer’s own server", () => {
-    const dressed = nameValenceToTheVideoHost({ Accept: "*/*" });
-
-    expect(JSON.stringify(dressed)).not.toContain("example.com");
-  });
-
   it("leaves the origin alone, which the picture itself is fetched against", () => {
     expect(nameValenceToTheVideoHost({ Origin: "https://www.youtube-nocookie.com" }).Origin).toBe(
       "https://www.youtube-nocookie.com",

@@ -12,7 +12,6 @@ import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
 import { aWatchPartyStateWith } from "@ValenceClient/testing/aWatchPartyStateWith";
 import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
 import { aFakeMusicPlayer } from "@ValenceTv/testing/aFakeMusicPlayer";
-import { tokens } from "@ValenceTv/theme/tokens";
 import type { MusicPlayer, MusicPlayerState } from "@ValenceClient/music/createMusicPlayer";
 import type { PlayQueue } from "@ValenceClient/music/playQueue";
 import type { Lyrics } from "@ValenceContracts/schemas/Music";
@@ -211,15 +210,6 @@ describe("NowPlaying", () => {
     expect(drawn.getByText("24-bit · 44.1 kHz")).toBeTruthy();
   });
 
-  it("marks how the song is heard with solid badges", async () => {
-    aPlayer({ current: SONG, queue: QUEUE });
-
-    const drawn = await draw();
-
-    expect(drawn.getByText("Lossless")).toHaveStyle({ color: tokens.colours.canvas });
-    expect(drawn.getByText("24-bit · 44.1 kHz")).toHaveStyle({ color: tokens.colours.canvas });
-  });
-
   it("calls a file finer than 48 kHz hi-res, as the phone does", async () => {
     const fine = { ...SONG, sampleRate: 96_000 };
 
@@ -271,22 +261,6 @@ describe("NowPlaying", () => {
     expect(player.cycleShuffle).toHaveBeenCalledTimes(1);
     expect(player.cycleRepeat).toHaveBeenCalledTimes(1);
     expect(player.previous).toHaveBeenCalledTimes(1);
-  });
-
-  it("goes back with the button at the top left", async () => {
-    aPlayer({ current: SONG, queue: QUEUE });
-
-    const onBack = jest.fn();
-    const drawn = await draw({}, jest.fn(), onBack);
-    const [back] = drawn.getAllByRole("button", { name: "Back" });
-
-    if (back === undefined) {
-      throw new Error("There was no Back button.");
-    }
-
-    await userEvent.press(back);
-
-    expect(onBack).toHaveBeenCalledTimes(1);
   });
 
   it("says what shuffle and repeat are set to, and holds them off for a list that keeps its order", async () => {

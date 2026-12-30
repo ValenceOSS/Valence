@@ -29,11 +29,4 @@ describe("theBrowserAudio", () => {
     expect(canPlay("audio/flac")).toBe(true);
     expect(canPlay("audio/x-unknown")).toBe(false);
   });
-
-  it("can line up the next song and fade into it", () => {
-    const { audio } = theBrowserAudio();
-
-    expect(audio.lineUp).toBeTypeOf("function");
-    expect(audio.crossfade).toBeTypeOf("function");
-  });
 });

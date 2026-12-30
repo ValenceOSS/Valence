@@ -50,18 +50,6 @@ beforeEach(() => {
 });
 
 describe("what a guest is shown", () => {
-  it("names what was shared with them", async () => {
-    opened();
-
-    expect(await screen.findByRole("heading", { name: "Arrival" })).toBeInTheDocument();
-  });
-
-  it("says which server it came from", async () => {
-    opened({ name: "The Attic" });
-
-    expect(await screen.findByText(/Shared with you on The Attic/)).toBeInTheDocument();
-  });
-
   it("offers to play it", async () => {
     const onPlay = vi.fn();
 
@@ -218,17 +206,6 @@ describe("a link that no longer works", () => {
       await screen.findByRole("heading", { name: "This share link has reached its usage limit." }),
     ).toBeInTheDocument();
     expect(screen.getByText(/maximum number of uses/)).toBeInTheDocument();
-  });
-
-  it("tells the three endings apart rather than calling them all withdrawn", async () => {
-    answers({ kind: "gone", reason: "x", ended: "spent" });
-
-    opened();
-
-    await screen.findByRole("heading", { name: "This share link has reached its usage limit." });
-
-    expect(screen.queryByText(/withdrawn/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/expired/)).not.toBeInTheDocument();
   });
 
   it("says something useful for a link that never existed", async () => {

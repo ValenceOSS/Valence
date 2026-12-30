@@ -18,14 +18,6 @@ beforeEach(() => {
 });
 
 describe("WhereIsYourValence", () => {
-  it("asks the one question a phone cannot answer itself", async () => {
-    const drawn = await render(<WhereIsYourValence onChosen={jest.fn()} />, {
-      wrapper: CacheScope,
-    });
-
-    expect(drawn.getByText("Connect to your server")).toBeTruthy();
-  });
-
   it("hands over the address that answered", async () => {
     jest.mocked(whicheverAnswers).mockResolvedValue("http://192.168.1.36:8420");
 
@@ -103,14 +95,6 @@ describe("WhereIsYourValence", () => {
     );
 
     expect(drawn.getByText("That server did not answer.")).toBeTruthy();
-  });
-
-  it("says nothing about a refusal that has not happened", async () => {
-    const drawn = await render(<WhereIsYourValence onChosen={jest.fn()} />, {
-      wrapper: CacheScope,
-    });
-
-    expect(drawn.queryByText(/did not answer/)).toBeNull();
   });
 
   it("offers a server used before by the name it was known by, with its address beneath", async () => {

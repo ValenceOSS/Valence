@@ -14,8 +14,4 @@ describe("LiveTvPage", () => {
     expect(await screen.findByText("This isn’t on a child profile.")).toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LiveTvPage.displayName).toBe("LiveTvPage");
-  });
 });

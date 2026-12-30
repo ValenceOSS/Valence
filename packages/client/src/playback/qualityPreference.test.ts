@@ -39,15 +39,6 @@ describe("readQualityPreference", () => {
 });
 
 describe("saveQualityPreference", () => {
-  it("writes the choice where this client keeps what belongs to the device", () => {
-    const platform = aFakePlatform();
-
-    installPlatform(platform);
-    saveQualityPreference("480p");
-
-    expect(platform.store.read(STORAGE_KEY)).toBe("480p");
-  });
-
   it("leaves a client that cannot remember to say so, rather than guarding it here", () => {
     installPlatform(
       aFakePlatform({

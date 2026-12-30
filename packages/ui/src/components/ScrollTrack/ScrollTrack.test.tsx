@@ -111,8 +111,4 @@ describe("ScrollTrack", () => {
 
     expect(box.scrollLeft).toBe(0);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ScrollTrack.displayName).toBe("ScrollTrack");
-  });
 });

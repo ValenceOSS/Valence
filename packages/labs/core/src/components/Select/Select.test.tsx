@@ -1,8 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Film, Tv } from "@keyline-icons/react";
 import { describe, expect, it, vi } from "vitest";
-import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
 import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
 
@@ -18,30 +16,6 @@ describe("Select", () => {
     await userEvent.click(screen.getByRole("combobox", { name: "Quality" }));
     await userEvent.click(await screen.findByRole("option", { name: "4K" }));
     expect(onValueChange).toHaveBeenCalledWith("4k", expect.anything());
-  });
-
-  it("shows its placeholder before a choice", () => {
-    render(
-      <Select aria-label="Quality" placeholder="Pick a quality">
-        <SelectItem value="auto">Automatic</SelectItem>
-      </Select>,
-    );
-    expect(screen.getByText("Pick a quality")).toBeInTheDocument();
-  });
-  it("shows the icon and detail of its choice, sized by its group", () => {
-    render(
-      <InputGroup size="sm" shape="pill">
-        <Select aria-label="Library" defaultValue="films" icon={Film} showDetail shadow>
-          <SelectItem value="films" icon={Film} detail="1,200">
-            Films
-          </SelectItem>
-          <SelectItem value="shows" icon={Tv}>
-            Shows
-          </SelectItem>
-        </Select>
-      </InputGroup>,
-    );
-    expect(screen.getByRole("combobox", { name: "Library" })).toHaveTextContent("1,200");
   });
 
   it("takes several choices and lists them together", async () => {

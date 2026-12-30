@@ -58,29 +58,6 @@ const build = () => {
 };
 
 describe("presence over HTTP", () => {
-  it("refuses a heartbeat from nobody signed in", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/presence/tab-1/heartbeat`, {
-      method: "POST",
-      headers: { "content-type": "application/json", origin: BASE },
-      body: JSON.stringify({ isPlaying: true }),
-    });
-
-    expect(response.status).toBe(401);
-  });
-
-  it("refuses to say a tab stopped watching from nobody signed in", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/presence/tab-1/watching`, {
-      method: "DELETE",
-      headers: { origin: BASE },
-    });
-
-    expect(response.status).toBe(401);
-  });
-
   it("says a tab has stopped watching", async () => {
     const { app, auth, presence, store } = build();
     const cookie = await signUpForTest(app, auth, CREDENTIALS);

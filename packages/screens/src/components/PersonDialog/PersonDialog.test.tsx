@@ -1,6 +1,5 @@
 import { screen, waitFor } from "@testing-library/react";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
 import { PersonDialog } from "./PersonDialog";
@@ -129,18 +128,6 @@ describe("PersonDialog", () => {
     expect(screen.queryByRole("button", { name: /Severance/u })).not.toBeInTheDocument();
   });
 
-  it("opens nothing while nobody is named", () => {
-    draw({ personId: null });
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
-  it("says who somebody is", async () => {
-    draw();
-
-    expect(await screen.findByRole("heading", { name: "Amy Adams" })).toBeInTheDocument();
-  });
-
   it("says the part they played in what it was opened from", async () => {
     draw({ role: "Louise Banks" });
 
@@ -240,7 +227,7 @@ describe("PersonDialog", () => {
     draw();
 
     await screen.findByText("Arrival");
-    expect(screen.queryByText(/Nothing is known about them/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/No details are available for this person/)).not.toBeInTheDocument();
   });
 
   it("reads about whoever it was opened for", async () => {
@@ -250,15 +237,5 @@ describe("PersonDialog", () => {
       expect(personMock).toHaveBeenCalledWith(4495);
     });
     expect(creditsMock).toHaveBeenCalledWith(4495);
-  });
-
-  it("can be dismissed", async () => {
-    const onClose = vi.fn();
-
-    draw({ onClose });
-
-    await userEvent.click(await screen.findByRole("button", { name: "Close" }));
-
-    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

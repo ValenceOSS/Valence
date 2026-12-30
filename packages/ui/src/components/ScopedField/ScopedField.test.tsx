@@ -9,25 +9,6 @@ const KINDS = [
 ];
 
 describe("ScopedField", () => {
-  it("takes what is typed, and shows the kind in force at its end", async () => {
-    const onValueChange = vi.fn();
-    const user = userEvent.setup({ delay: null });
-
-    render(
-      <ScopedField
-        label="Search"
-        value=""
-        onValueChange={onValueChange}
-        choices={[{ label: "Type", options: KINDS, value: "film", onChange: vi.fn() }]}
-      />,
-    );
-
-    await user.type(screen.getByRole("searchbox", { name: "Search" }), "d");
-
-    expect(onValueChange).toHaveBeenCalledWith("d");
-    expect(screen.getByRole("button", { name: "Type" })).toHaveTextContent("Films");
-  });
-
   it("says which kind was chosen from each choice at its end", async () => {
     const onKind = vi.fn();
     const onLanguage = vi.fn();
@@ -65,9 +46,5 @@ describe("ScopedField", () => {
 
     expect(screen.getByRole("searchbox", { name: "Search" })).not.toHaveClass("rounded-e-none");
     expect(screen.queryByRole("button")).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ScopedField.displayName).toBe("ScopedField");
   });
 });

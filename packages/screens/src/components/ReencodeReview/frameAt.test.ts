@@ -18,8 +18,4 @@ describe("frameAt", () => {
   it("never asks for a moment before the beginning", () => {
     expect(frameAt("abc", "encode", -5)).toContain("seconds=0");
   });
-
-  it("asks for a width worth comparing at", () => {
-    expect(frameAt("abc", "encode", 0)).toContain("width=960");
-  });
 });

@@ -52,8 +52,4 @@ describe("CoreMap", () => {
 
     expect(screen.queryByText("Cores")).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CoreMap.displayName).toBe("CoreMap");
-  });
 });

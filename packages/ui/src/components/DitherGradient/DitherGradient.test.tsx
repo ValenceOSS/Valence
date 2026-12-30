@@ -59,12 +59,6 @@ describe("DitherGradient", () => {
     }
   });
 
-  it("draws on a canvas hidden from assistive technology", () => {
-    const { container } = render(<DitherGradient isShown isFrozen />);
-
-    expect(container.querySelector("canvas")).toHaveAttribute("aria-hidden");
-  });
-
   it("draws about a dozen times a second while it is in sight", () => {
     render(<DitherGradient isShown />);
 
@@ -98,9 +92,5 @@ describe("DitherGradient", () => {
     see(true);
 
     expect(drawnOver(1000)).toBe(0);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DitherGradient.displayName).toBe("DitherGradient");
   });
 });

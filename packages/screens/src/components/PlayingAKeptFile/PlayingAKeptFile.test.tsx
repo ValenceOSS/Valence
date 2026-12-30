@@ -119,8 +119,4 @@ describe("PlayingAKeptFile", () => {
       expect(drawn.player?.startSeconds).toBe(3000);
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PlayingAKeptFile.displayName).toBe("PlayingAKeptFile");
-  });
 });

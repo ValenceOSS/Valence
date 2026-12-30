@@ -66,12 +66,6 @@ beforeEach(() => {
 });
 
 describe("BrowsePage", () => {
-  it("draws the page the address names", () => {
-    renderInAShell(<BrowsePage />);
-
-    expect(drawn.props?.kind).toBe("films");
-  });
-
   it("draws the programmes page, and the newest, and what is kept", () => {
     for (const section of ["shows", "new", "favourites"]) {
       window.history.replaceState(null, "", `/${section}`);

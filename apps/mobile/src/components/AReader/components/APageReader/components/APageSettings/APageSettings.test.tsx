@@ -98,19 +98,6 @@ describe("APageSettings", () => {
     ).toBeTruthy();
   });
 
-  it("sets the cover on its own, or not, as switched", async () => {
-    const onCoverAlone = jest.fn();
-
-    await render(theSettings({ onCoverAlone }));
-    await fireEvent(
-      theHostWith((one) => one.props.label === "Show cover as a single page"),
-      "isOnChange",
-      { nativeEvent: { isOn: false } },
-    );
-
-    expect(onCoverAlone).toHaveBeenCalledWith(false);
-  });
-
   it("offers to turn the page with a tap on either side, off until chosen", async () => {
     const onTapToTurn = jest.fn();
 

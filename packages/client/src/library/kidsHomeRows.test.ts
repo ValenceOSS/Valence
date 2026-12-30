@@ -226,14 +226,6 @@ describe("kidsHomeRows", () => {
     ).toEqual([]);
   });
 
-  it("holds no more of the best films than a row holds, each once", () => {
-    const best = many("film", 25);
-    const [rail] = kidsHomeRows(input({ films: [...best, ...best] }));
-
-    expect(rail?.id).toBe("kids-films");
-    expect(rail?.items).toHaveLength(20);
-  });
-
   it("marks no row as drawn from a genre somebody could keep off the page", () => {
     const rows = kidsHomeRows(input({ shows: many("show", 4), films: many("film", 4) }));
 

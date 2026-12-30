@@ -82,24 +82,12 @@ describe("what a guest may ask for", () => {
   it("lets a guest say its tab has stopped, and names the tab to be checked", () => {
     expect(asking("/api/presence/tab-1/watching")).toEqual({ kind: "needsTab", clientId: "tab-1" });
   });
-
-  it("hands the whole name to the check rather than the part that looked like an identifier", () => {
-    const asked = asking(`/api/playback/session/direct-${FILM}/heartbeat`);
-
-    expect(asked.kind === "needsSession" ? asked.sessionId : null).toBe(`direct-${FILM}`);
-  });
 });
 
 describe("what a guest may never ask for", () => {
   it("refuses the library", () => {
     expect(asking("/api/libraries").kind).toBe("refused");
     expect(asking("/api/libraries/2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f/items").kind).toBe(
-      "refused",
-    );
-  });
-
-  it("refuses search", () => {
-    expect(asking("/api/libraries/2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f/items?search=x").kind).toBe(
       "refused",
     );
   });

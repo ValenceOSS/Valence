@@ -55,8 +55,4 @@ describe("PluginsPage", () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Official plugins" })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PluginsPage.displayName).toBe("PluginsPage");
-  });
 });

@@ -79,18 +79,4 @@ describe("ACardLayer", () => {
       screen.getByText("card, goes back, covered, top 0", { includeHiddenElements: true }),
     ).toBeTruthy();
   });
-
-  it("slides a page arriving deeper into the card in from the right", async () => {
-    const parts = { ...aLayer(), swapping: makeMutable(0) };
-
-    await render(<ACardLayer {...LAID} {...parts} motion="arrivingForward" />);
-
-    let at = screen.getByText("card, goes back, on top, top 0").parent;
-
-    while (at !== null && at.props.pointerEvents === undefined) {
-      at = at.parent;
-    }
-
-    expect(at).toHaveStyle({ transform: [{ translateX: 400 }] });
-  });
 });

@@ -67,15 +67,6 @@ describe("RequestsPage", () => {
     expect(screen.queryByRole("tab")).not.toBeInTheDocument();
   });
 
-  it("shows Explore in place of a view of a kind no library takes requests for", async () => {
-    requestable.kinds = ["film"];
-    window.history.replaceState(null, "", "/requests?view=music");
-
-    renderInAShell(<RequestsPage />);
-
-    expect(await screen.findByRole("button", { name: "Walt Disney Pictures" })).toBeInTheDocument();
-  });
-
   it("shows what the catalogues found for the words the address names, and goes back to the shelves", async () => {
     window.history.replaceState(null, "", "/requests?view=find%3Adune");
 

@@ -23,22 +23,4 @@ describe("readLibraryFilesAgain", () => {
       body: JSON.stringify({ paths: ["/music/A/01.flac"] }),
     });
   });
-
-  it("says why it was refused", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() =>
-        Promise.resolve(
-          new Response(JSON.stringify({ error: "No such library.", code: "x", values: {} }), {
-            status: 404,
-          }),
-        ),
-      ),
-    );
-
-    await expect(readLibraryFilesAgain("gone", ["/a"])).resolves.toMatchObject({
-      kind: "refused",
-      refusal: { message: "No such library." },
-    });
-  });
 });

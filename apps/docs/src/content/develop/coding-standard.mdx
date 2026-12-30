@@ -14,24 +14,24 @@ The rules in `CODING_STANDARD.md` are binding. Tooling enforces every rule that 
 
 ## The rules at a glance
 
-| Section | Rule                                                                                            | Enforced by                                        |
-| ------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| 1       | TypeScript and Rust only, config included                                                       | Review                                             |
-| 2       | No duplication across modules                                                                   | Review                                             |
-| 3       | No `../` imports, use aliases                                                                   | oxlint                                             |
-| 4       | No `index.ts` or `index.tsx`, no barrels                                                        | Review                                             |
-| 5       | Named exports only, one member per file                                                         | oxlint (`import/no-default-export`) and review     |
-| 6       | No comments beyond the allowed few                                                              | oxlint (`valence/no-comments`) and `packages/lint` |
-| 7       | PascalCase and camelCase file naming, co-located types                                          | Review                                             |
-| 8       | No `any`, `unknown` or `as`                                                                     | oxlint                                             |
-| 9       | One ValenceUI component owns each interactive element                                           | oxlint                                             |
-| 10      | Icons from `@keyline-icons/react` through `Icon`, no raw SVG                                    | oxlint and review                                  |
-| 11      | Motion for animation, respect reduced motion                                                    | Review                                             |
-| 12      | Every function and component has a co-located test: Vitest, or `jest-expo` for the phone and TV | Coverage thresholds in CI and review               |
-| 13      | Conventional Commits                                                                            | commitlint                                         |
-| 14      | oxlint owns every rule it can; the rest is upheld in review                                     | husky hooks and CI                                 |
-| 15      | No hard-coded words: every string the product shows is an entry in `packages/i18n`              | oxlint (`valence/no-hard-coded-strings`)           |
-| 16      | A client checks a newer server feature by name before using it                                  | Review                                             |
+| Section | Rule                                                                               | Enforced by                                        |
+| ------- | ---------------------------------------------------------------------------------- | -------------------------------------------------- |
+| 1       | TypeScript and Rust only, config included                                          | Review                                             |
+| 2       | No duplication across modules                                                      | Review                                             |
+| 3       | No `../` imports, use aliases                                                      | oxlint                                             |
+| 4       | No `index.ts` or `index.tsx`, no barrels                                           | Review                                             |
+| 5       | Named exports only, one member per file                                            | oxlint (`import/no-default-export`) and review     |
+| 6       | No comments beyond the allowed few                                                 | oxlint (`valence/no-comments`) and `packages/lint` |
+| 7       | PascalCase and camelCase file naming, co-located types                             | Review                                             |
+| 8       | No `any`, `unknown` or `as`                                                        | oxlint                                             |
+| 9       | One ValenceUI component owns each interactive element                              | oxlint                                             |
+| 10      | Icons from `@keyline-icons/react` through `Icon`, no raw SVG                       | oxlint and review                                  |
+| 11      | Motion for animation, respect reduced motion                                       | Review                                             |
+| 12      | Every behaviour has a co-located test: Vitest, or `jest-expo` for the phone and TV | Coverage thresholds in CI and review               |
+| 13      | Conventional Commits                                                               | commitlint                                         |
+| 14      | oxlint owns every rule it can; the rest is upheld in review                        | husky hooks and CI                                 |
+| 15      | No hard-coded words: every string the product shows is an entry in `packages/i18n` | oxlint (`valence/no-hard-coded-strings`)           |
+| 16      | A client checks a newer server feature by name before using it                     | Review                                             |
 
 ## Languages
 
@@ -81,7 +81,7 @@ export { Button };
 - No default exports and no module objects. `import/no-default-export` is on in oxlint, with an exception for config files that tooling insists on reading a default from.
 - Type-only exports (`export type { ButtonProps }`) sit beside the value export.
 - One exported runtime member per file, named after the file. A constant that belongs to the member may be exported beside it where tests or callers need it.
-- Every component sets `displayName`.
+- Every component sets `displayName`, which `valence/display-name` checks.
 
 The reasoning: React Fast Refresh tracks a named component but not one buried in an object literal, so the old default-object form remounted whole subtrees on every edit and lost local state. `React.lazy` also works directly with a named export.
 
@@ -150,7 +150,7 @@ Motion is preferred over raw CSS animations, because declarative and interruptib
 
 ## Testing
 
-Every function and every component is tested, co-located: with Vitest, except in `apps/mobile`, `apps/tv` and `packages/native`, which use `jest-expo` for what React Native needs. Components use React Testing Library and query by role and accessible name. Coverage thresholds are enforced and are not lowered to make a build pass. See [Testing](/develop/testing).
+Every behaviour has a test, but not every file does. Test what a person can do and see, decisions, errors, permissions, contracts, calculations and fixed bugs. Do not test that a prop, a class or fixed words reach the page, or what another test already proves. Tests are co-located and written with Vitest, except in `apps/mobile`, `apps/tv` and `packages/native`, which use `jest-expo` for what React Native needs. Components use React Testing Library and query by role and accessible name. Coverage thresholds are enforced and are not lowered to make a build pass. See [Testing](/develop/testing).
 
 ## Strings
 

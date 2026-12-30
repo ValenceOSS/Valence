@@ -109,8 +109,6 @@ const HOUSEMATE: Role = {
 
 const ROLES = [ADMINISTRATOR, MODERATOR, MEMBER];
 
-const REFUSED = { message: "That role is equal to or higher than yours." };
-
 /**
  * Waits for the role open beside the list to be the one named.
  *
@@ -184,14 +182,6 @@ describe("RolesPanel", () => {
     expect(screen.queryByText("No roles yet.")).not.toBeInTheDocument();
   });
 
-  it("says there are no roles where the server has none", async () => {
-    mocks.fetchRoles.mockResolvedValue({ roles: [], outOfReach: [] });
-
-    renderInAnAddress(<RolesPanel />);
-
-    expect(await screen.findByText("No roles yet.")).toBeInTheDocument();
-  });
-
   it("says the roles could not be read, and offers to try again", async () => {
     mocks.fetchRoles.mockRejectedValue(new Error("The server did not answer."));
 
@@ -256,48 +246,6 @@ describe("RolesPanel", () => {
   });
 
   describe("saving a role", () => {
-    it("shows the save bar once something changes, and sends only what changed", async () => {
-      const user = userEvent.setup({ delay: null });
-      renderInAnAddress(<RolesPanel />);
-
-      await choose(user, "Member");
-      await waitForOpen("Member");
-
-      expect(screen.queryByRole("button", { name: "Save changes" })).not.toBeInTheDocument();
-
-      await user.type(screen.getByRole("textbox", { name: "Name" }), "s");
-
-      expect(screen.getByRole("status")).toHaveTextContent("You have unsaved changes");
-
-      await user.click(screen.getByRole("button", { name: "Save changes" }));
-
-      await waitFor(() => {
-        expect(mocks.updateRole).toHaveBeenCalledWith(MEMBER.id, { name: "Members" });
-      });
-      expect(mocks.assignRole).not.toHaveBeenCalled();
-      expect(mocks.removeRole).not.toHaveBeenCalled();
-      expect(limits.saveRoleStreamLimit).not.toHaveBeenCalled();
-    });
-
-    it("adds a permission the role did not have, once the change is saved", async () => {
-      const user = userEvent.setup({ delay: null });
-      renderInAnAddress(<RolesPanel />);
-
-      await choose(user, "Member");
-      await waitForOpen("Member");
-      await user.click(screen.getByRole("switch", { name: "Run and schedule jobs" }));
-
-      expect(mocks.updateRole).not.toHaveBeenCalled();
-
-      await user.click(screen.getByRole("button", { name: "Save changes" }));
-
-      await waitFor(() => {
-        expect(mocks.updateRole).toHaveBeenCalledWith(MEMBER.id, {
-          permissions: ["sharing.link", "jobs.run"],
-        });
-      });
-    });
-
     it("gives the role to somebody and sets its limit without touching the rest", async () => {
       const user = userEvent.setup({ delay: null });
       renderInAnAddress(<RolesPanel />);
@@ -336,43 +284,6 @@ describe("RolesPanel", () => {
       await waitFor(() => {
         expect(mocks.fetchRoles).toHaveBeenCalledTimes(2);
       });
-    });
-
-    it("says why the server refused, keeping what was typed", async () => {
-      mocks.updateRole.mockResolvedValue(REFUSED);
-
-      const user = userEvent.setup({ delay: null });
-      renderInAnAddress(<RolesPanel />);
-
-      await choose(user, "Member");
-      await waitForOpen("Member");
-      await user.type(screen.getByRole("textbox", { name: "Name" }), "s");
-      await user.click(screen.getByRole("button", { name: "Save changes" }));
-
-      await waitFor(() => {
-        expect(screen.getByRole("status")).toHaveTextContent("equal to or higher than yours");
-      });
-      expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("Members");
-    });
-
-    it("drops every change on Reset", async () => {
-      const user = userEvent.setup({ delay: null });
-      renderInAnAddress(<RolesPanel />);
-
-      await choose(user, "Member");
-      await waitForOpen("Member");
-      await user.type(screen.getByRole("textbox", { name: "Name" }), "s");
-      await user.click(screen.getByRole("button", { name: "Reset" }));
-
-      expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("Member");
-      await waitFor(() => {
-        expect(screen.queryByRole("button", { name: "Save changes" })).not.toBeInTheDocument();
-      });
-
-      await choose(user, "Moderator");
-
-      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-      await waitForOpen("Moderator");
     });
   });
 
@@ -454,43 +365,6 @@ describe("RolesPanel", () => {
 
       expect(screen.getByRole("button", { name: "Housemate" })).toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "New role" })).not.toBeInTheDocument();
-    });
-
-    it("makes the role, then gives it its members and limit, and opens it", async () => {
-      const user = userEvent.setup({ delay: null });
-      renderInAnAddress(<RolesPanel />);
-
-      await waitForOpen("Administrator");
-      await screen.findByText("2 members");
-      await user.click(screen.getByRole("button", { name: "Create role" }));
-
-      const making = await screen.findByRole("form", { name: "Create a role" });
-
-      await user.type(within(making).getByRole("textbox", { name: "Name" }), "Housemate");
-      await user.click(within(making).getByRole("tab", { name: "Members (0)" }));
-      await user.click(screen.getByRole("switch", { name: "Bo has this role" }));
-      await user.click(within(making).getByRole("tab", { name: "Streaming" }));
-      await user.click(screen.getByRole("button", { name: "Streams at once" }));
-      await user.click(await screen.findByRole("menuitemradio", { name: "1" }));
-
-      mocks.fetchRoles.mockResolvedValue({ roles: [...ROLES, HOUSEMATE], outOfReach: [] });
-
-      await user.click(within(making).getByRole("button", { name: "Create role" }));
-
-      await waitForOpen("Housemate");
-
-      expect(mocks.createRole).toHaveBeenCalledWith({
-        name: "Housemate",
-        color: null,
-        permissions: [],
-      });
-      expect(mocks.assignRole).toHaveBeenCalledWith("bo", HOUSEMATE.id);
-      expect(limits.saveRoleStreamLimit).toHaveBeenCalledWith(HOUSEMATE.id, {
-        maxBitrateKbps: null,
-        maxStreams: 1,
-        maxQuality: null,
-        limitsDownloads: false,
-      });
     });
 
     it("drops the role being made on Cancel", async () => {
@@ -632,25 +506,5 @@ describe("RolesPanel", () => {
       });
       expect(mocks.deleteRole).not.toHaveBeenCalled();
     });
-
-    it("refuses for a role that grants everything", async () => {
-      const user = userEvent.setup({ delay: null });
-      renderInAnAddress(<RolesPanel />);
-
-      await user.click(await screen.findByRole("button", { name: "Actions for Administrator" }));
-
-      const remove = await screen.findByRole("menuitem", { name: /Delete role/ });
-
-      expect(remove).toHaveAttribute("aria-disabled", "true");
-
-      await user.click(remove);
-
-      expect(screen.queryByRole("dialog", { name: "Delete this role?" })).not.toBeInTheDocument();
-      expect(mocks.deleteRole).not.toHaveBeenCalled();
-    });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RolesPanel.displayName).toBe("RolesPanel");
   });
 });

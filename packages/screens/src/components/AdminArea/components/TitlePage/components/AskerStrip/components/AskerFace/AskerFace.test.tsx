@@ -8,8 +8,4 @@ describe("AskerFace", () => {
 
     expect(screen.getByText("K")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AskerFace.displayName).toBe("AskerFace");
-  });
 });

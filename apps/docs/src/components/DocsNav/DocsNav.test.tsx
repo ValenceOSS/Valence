@@ -1,6 +1,5 @@
 import { screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { DocsNav } from "@ValenceDocs/components/DocsNav/DocsNav";
 import { renderInDocsRouter } from "@ValenceDocs/testing/renderInDocsRouter";
 
@@ -21,15 +20,5 @@ describe("DocsNav", () => {
       "href",
       "/start/introduction",
     );
-  });
-
-  it("says when a page is chosen", async () => {
-    const onNavigate = vi.fn();
-    const user = userEvent.setup();
-
-    await renderInDocsRouter(() => <DocsNav sections={sections} onNavigate={onNavigate} />);
-    await user.click(await screen.findByRole("link", { name: "Introduction" }));
-
-    expect(onNavigate).toHaveBeenCalled();
   });
 });

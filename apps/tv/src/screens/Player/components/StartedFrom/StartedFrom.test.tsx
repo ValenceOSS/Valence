@@ -10,12 +10,6 @@ afterEach(() => {
 });
 
 describe("StartedFrom", () => {
-  it("says which device started the film", async () => {
-    const drawn = await render(<StartedFrom label="Dan’s iPhone" />);
-
-    expect(drawn.getByText("Started from Dan’s iPhone")).toBeTruthy();
-  });
-
   it("goes away by itself once it has been read", async () => {
     const drawn = await render(<StartedFrom label="Dan’s iPhone" />);
 

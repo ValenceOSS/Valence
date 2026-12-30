@@ -34,14 +34,4 @@ describe("HearsTheRemote", () => {
 
     expect(mockRemote.size).toBe(0);
   });
-
-  it("draws nothing", async () => {
-    const drawn = await render(<HearsTheRemote onHeard={jest.fn()} />);
-
-    expect(drawn.toJSON()).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(HearsTheRemote.displayName).toBe("HearsTheRemote");
-  });
 });

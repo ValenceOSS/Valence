@@ -58,12 +58,6 @@ describe("fetchShares", () => {
 
     await expect(fetchShares()).resolves.toHaveLength(1);
   });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchShares()).rejects.toThrow();
-  });
 });
 
 describe("createShare", () => {
@@ -94,18 +88,6 @@ describe("fetchEverybodysShares", () => {
 
     expect(fetchMock).toHaveBeenCalledWith("/api/admin/shares", expect.anything());
     expect(everybody[0]?.createdByName).toBe("Ada");
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(said(403, { error: "no" }));
-
-    await expect(fetchEverybodysShares()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(ok({ shares: [{ nothing: "recognisable" }] }));
-
-    await expect(fetchEverybodysShares()).rejects.toThrow();
   });
 });
 

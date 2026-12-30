@@ -15,10 +15,6 @@ const sqlFor = (range: Parameters<typeof buildReadQuery>[1], nowMs: number): str
 };
 
 describe("reading a range of resource history", () => {
-  it("reads from the resource sample table", () => {
-    expect(sqlFor("24h", 1_000_000_000)).toContain('"resource_sample"');
-  });
-
   it("narrows to a day for the shortest range", () => {
     const { params } = (() => {
       const { db } = createDatabase(NOWHERE);

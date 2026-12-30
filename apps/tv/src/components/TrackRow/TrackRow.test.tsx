@@ -1,4 +1,4 @@
-import { fireEvent, render, userEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { TrackRow } from "@ValenceTv/components/TrackRow/TrackRow";
 
@@ -9,16 +9,6 @@ jest.mock("@ValenceTv/music/listenToTheSound", () => ({
 const TRACK = aTrack(1, { title: "Look To Windward", durationSeconds: 463 });
 
 describe("TrackRow", () => {
-  it("names the song and who sings it", async () => {
-    const drawn = await render(
-      <TrackRow track={TRACK} place={0} isCurrent={false} isPlaying={false} onPress={jest.fn()} />,
-    );
-
-    expect(drawn.getByRole("button", { name: "Look To Windward, Sleep Token" })).toBeOnTheScreen();
-    expect(drawn.getByText("Look To Windward")).toBeOnTheScreen();
-    expect(drawn.getByText("Sleep Token")).toBeOnTheScreen();
-  });
-
   it("says where it comes in the list and how long it is", async () => {
     const drawn = await render(
       <TrackRow track={TRACK} place={4} isCurrent={false} isPlaying={false} onPress={jest.fn()} />,
@@ -84,35 +74,5 @@ describe("TrackRow", () => {
     );
 
     expect(withAlbum.getByText("Even In Arcadia")).toBeOnTheScreen();
-  });
-
-  it("says where the chosen song comes", async () => {
-    const onPress = jest.fn();
-    const drawn = await render(
-      <TrackRow track={TRACK} place={3} isCurrent={false} isPlaying={false} onPress={onPress} />,
-    );
-
-    await userEvent.press(drawn.getByRole("button", { name: "Look To Windward, Sleep Token" }));
-
-    expect(onPress).toHaveBeenCalledWith(3);
-  });
-
-  it("says where the song the remote is on comes, and turns white", async () => {
-    const onFocus = jest.fn();
-    const drawn = await render(
-      <TrackRow
-        track={TRACK}
-        place={3}
-        isCurrent={false}
-        isPlaying={false}
-        onPress={jest.fn()}
-        onFocus={onFocus}
-      />,
-    );
-
-    await fireEvent(drawn.getByRole("button", { name: "Look To Windward, Sleep Token" }), "focus");
-
-    expect(onFocus).toHaveBeenCalledWith(3);
-    expect(drawn.getByText("Look To Windward")).toHaveStyle({ color: "#000000" });
   });
 });

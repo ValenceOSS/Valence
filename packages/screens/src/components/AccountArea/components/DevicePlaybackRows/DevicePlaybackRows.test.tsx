@@ -104,8 +104,4 @@ describe("DevicePlaybackRows", () => {
     expect(readPlaybackPreferences().directPlaysMore).toBe(false);
     expect(plays).not.toBeChecked();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DevicePlaybackRows.displayName).toBe("DevicePlaybackRows");
-  });
 });

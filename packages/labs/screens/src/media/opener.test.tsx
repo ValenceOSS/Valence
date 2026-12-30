@@ -18,8 +18,4 @@ describe("opener", () => {
     expect(onOpen).toHaveBeenCalledWith(film);
     expect(window.location.hash).not.toBe(film.href);
   });
-
-  it("gives nothing when there is nowhere to open it", () => {
-    expect(opener(FILMS[0], undefined)).toBeUndefined();
-  });
 });

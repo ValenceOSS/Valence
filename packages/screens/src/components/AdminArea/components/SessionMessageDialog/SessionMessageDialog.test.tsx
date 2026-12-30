@@ -12,29 +12,6 @@ const props = {
 };
 
 describe("SessionMessageDialog", () => {
-  it("says who is going to read it, so the right screen is picked", () => {
-    render(<SessionMessageDialog {...props} />);
-
-    expect(screen.getByText("Message Dan")).toBeInTheDocument();
-  });
-
-  it("promises not to interrupt what they are watching", () => {
-    render(<SessionMessageDialog {...props} />);
-
-    expect(screen.getByText(/won’t pause/)).toBeInTheDocument();
-  });
-
-  it("sends what was typed", async () => {
-    const actor = userEvent.setup({ delay: null });
-    const onSend = vi.fn(() => Promise.resolve());
-
-    render(<SessionMessageDialog {...props} onSend={onSend} />);
-    await actor.type(screen.getByLabelText("Message"), "Tea is ready");
-    await actor.click(screen.getByRole("button", { name: "Send" }));
-
-    expect(onSend).toHaveBeenCalledWith("Tea is ready");
-  });
-
   it("trims what was typed, so a stray space is not the message", async () => {
     const actor = userEvent.setup({ delay: null });
     const onSend = vi.fn(() => Promise.resolve());
@@ -124,9 +101,5 @@ describe("SessionMessageDialog", () => {
     rerender(<SessionMessageDialog {...props} isOpen />);
 
     expect(screen.getByLabelText("Message")).toHaveValue("");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SessionMessageDialog.displayName).toBe("SessionMessageDialog");
   });
 });

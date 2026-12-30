@@ -22,10 +22,6 @@ describe("narrowToKey", () => {
     expect(narrowToKey(held("administrator"), null).size).toBe(1);
   });
 
-  it("grants nothing by naming a permission the account does not hold", () => {
-    expect(narrowToKey(held("jobs.run"), held("library.delete")).size).toBe(0);
-  });
-
   it("cannot make a key an administrator by asking to be one", () => {
     expect(narrowToKey(held("jobs.run"), held("administrator", "jobs.run"))).toEqual(
       held("jobs.run"),

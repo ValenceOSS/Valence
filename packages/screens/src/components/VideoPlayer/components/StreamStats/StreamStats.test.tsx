@@ -1,6 +1,5 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { StreamStats } from "./StreamStats";
 import type { PlaybackHealth, StreamStatsProps } from "./StreamStats.types";
@@ -247,12 +246,6 @@ describe("StreamStats", () => {
     expect(screen.queryByText("Renderer")).not.toBeInTheDocument();
   });
 
-  it("names itself so it can be found and dismissed", () => {
-    draw();
-
-    expect(screen.getByRole("region", { name: "Stats for nerds" })).toBeInTheDocument();
-  });
-
   it("reports the session and how it is being delivered", () => {
     draw();
 
@@ -402,15 +395,6 @@ describe("StreamStats", () => {
     expect(screen.getByText(/cannot tone map/)).toBeInTheDocument();
   });
 
-  it("closes on request", async () => {
-    const user = userEvent.setup();
-    const props = draw();
-
-    await user.click(screen.getByRole("button", { name: "Close stats" }));
-
-    expect(props.onClose).toHaveBeenCalledTimes(1);
-  });
-
   it("lets whatever holds it be dragged by its head", () => {
     const onGrab = vi.fn();
 
@@ -429,17 +413,5 @@ describe("StreamStats", () => {
     fireEvent.pointerDown(screen.getByRole("button", { name: "Close stats" }));
 
     expect(onGrab).not.toHaveBeenCalled();
-  });
-
-  it("shows no handle where nothing can drag it", () => {
-    draw();
-
-    expect(screen.getByRole("heading", { name: "Stats for nerds" }).parentElement).not.toHaveClass(
-      "cursor-grab",
-    );
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(StreamStats.displayName).toBe("StreamStats");
   });
 });

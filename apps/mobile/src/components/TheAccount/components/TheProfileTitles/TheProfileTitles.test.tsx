@@ -311,8 +311,4 @@ describe("TheProfileTitles", () => {
     expect(await drawn.findByText("That title is gone.")).toBeTruthy();
     expect(drawn.getByLabelText(FIND)).toHaveDisplayValue("ar");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheProfileTitles.displayName).toBe("TheProfileTitles");
-  });
 });

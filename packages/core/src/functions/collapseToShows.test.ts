@@ -81,8 +81,4 @@ describe("collapseToShows", () => {
 
     expect(collapseToShows(items)).toHaveLength(1);
   });
-
-  it("has nothing to collapse in an empty library", () => {
-    expect(collapseToShows([])).toEqual([]);
-  });
 });

@@ -90,8 +90,4 @@ describe("EditableListRow", () => {
     expect(first).not.toHaveAttribute("data-fresh");
     expect(second).toHaveAttribute("data-fresh");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(EditableListRow.displayName).toBe("EditableListRow");
-  });
 });

@@ -34,41 +34,11 @@ const screenIs = (isWide: boolean) => {
   );
 };
 
-/**
- * Draws the details of what is chosen.
- *
- * @param selected - What is chosen.
- */
-const draw = (selected: readonly (typeof FILE)[]) =>
-  render(
-    <FileDetails
-      kind="movies"
-      where={{ name: "Films", path: "/films", holds: 1 }}
-      selected={selected}
-      shownPath={(path) => path}
-      onClear={vi.fn()}
-    />,
-    { wrapper: CacheScope },
-  );
-
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
 describe("FileDetails", () => {
-  it("says what the open folder holds while nothing is chosen", () => {
-    draw([]);
-
-    expect(screen.getByText(/Choose a file or folder to see more/)).toBeInTheDocument();
-  });
-
-  it("tells about the one thing chosen, and where it sits", () => {
-    draw([FILE]);
-
-    expect(screen.queryByText(/Choose a file or folder to see more/)).not.toBeInTheDocument();
-    expect(screen.getByText("Size")).toBeInTheDocument();
-  });
-
   it("says where a hard-linked file came from, and that it shares its space, on rows of their own", () => {
     screenIs(true);
     render(

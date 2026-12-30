@@ -79,8 +79,4 @@ describe("FilterSplit", () => {
 
     expect(onChange).toHaveBeenLastCalledWith(new Set(["genre:Drama"]));
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FilterSplit.displayName).toBe("FilterSplit");
-  });
 });

@@ -130,8 +130,4 @@ describe("PinField", () => {
 
     expect(screen.getByLabelText("PIN")).toHaveAttribute("autocomplete", "new-password");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PinField.displayName).toBe("PinField");
-  });
 });

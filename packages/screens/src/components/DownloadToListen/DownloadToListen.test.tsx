@@ -191,8 +191,4 @@ describe("DownloadToListen", () => {
     expect(await screen.findByRole("button", { name: "Download Liked songs" })).toBeInTheDocument();
     expect(fake.dropped).toHaveLength(2);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DownloadToListen.displayName).toBe("DownloadToListen");
-  });
 });

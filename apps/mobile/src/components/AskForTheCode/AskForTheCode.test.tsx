@@ -11,14 +11,6 @@ beforeEach(() => {
 });
 
 describe("AskForTheCode", () => {
-  it("asks for the authenticator code first", async () => {
-    const drawn = await render(<AskForTheCode onIn={jest.fn()} onBack={jest.fn()} />, {
-      wrapper: CacheScope,
-    });
-
-    expect(drawn.getByLabelText("Authenticator code")).toBeTruthy();
-  });
-
   it("lets them in once the code is accepted", async () => {
     const onIn = jest.fn();
     const drawn = await render(<AskForTheCode onIn={onIn} onBack={jest.fn()} />, {

@@ -117,8 +117,4 @@ describe("HistoryPage", () => {
     expect(drawn.queryByText("Arrival")).toBeNull();
     expect(drawn.getByRole("button", { name: "Watch history" })).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(HistoryPage.displayName).toBe("HistoryPage");
-  });
 });

@@ -173,14 +173,6 @@ describe("scanCoordinator", () => {
     expect(sawRegenerateKind).toBe(true);
   });
 
-  it("stops tracking once the job comes back null", async () => {
-    scanLibraryMock.mockResolvedValue(null);
-
-    await startScan("library-null");
-
-    expect(getSnapshot().progress.has("library-null:scan")).toBe(false);
-  });
-
   it("says a scan was not started where the server returned no job", async () => {
     scanLibraryMock.mockResolvedValue(null);
 

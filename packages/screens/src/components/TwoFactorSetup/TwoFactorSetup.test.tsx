@@ -30,12 +30,6 @@ const startEnrollment = async (actor: ReturnType<typeof userEvent.setup>) => {
 };
 
 describe("TwoFactorSetup when disabled", () => {
-  it("offers to set up two-factor", () => {
-    render(<TwoFactorSetup isEnabled={false} onChanged={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: "Set up" })).toBeInTheDocument();
-  });
-
   it("asks for the password before revealing a secret", async () => {
     const actor = userEvent.setup({ delay: null });
     render(<TwoFactorSetup isEnabled={false} onChanged={vi.fn()} />);
@@ -131,12 +125,6 @@ describe("TwoFactorSetup when disabled", () => {
 });
 
 describe("TwoFactorSetup when enabled", () => {
-  it("offers to turn two-factor off", () => {
-    render(<TwoFactorSetup isEnabled onChanged={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: "Turn off" })).toBeInTheDocument();
-  });
-
   it("requires the password to turn it off", async () => {
     const actor = userEvent.setup({ delay: null });
     render(<TwoFactorSetup isEnabled onChanged={vi.fn()} />);

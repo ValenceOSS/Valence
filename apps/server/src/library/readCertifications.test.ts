@@ -68,10 +68,6 @@ describe("collecting the certificates a catalogue holds", () => {
     expect(readCertifications({})).toEqual({});
   });
 
-  it("says nothing where both came back empty", () => {
-    expect(readCertifications({ release_dates: {}, content_ratings: {} })).toEqual({});
-  });
-
   it("names countries the same way whatever case they arrived in", () => {
     expect(
       readCertifications({ content_ratings: { results: [{ iso_3166_1: "gb", rating: "15" }] } }),

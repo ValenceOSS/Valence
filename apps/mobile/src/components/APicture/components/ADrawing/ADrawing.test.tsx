@@ -55,8 +55,4 @@ describe("ADrawing", () => {
       expect(onMissing).toHaveBeenCalled();
     });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ADrawing.displayName).toBe("ADrawing");
-  });
 });

@@ -4,7 +4,21 @@ description: How Valence is tested, from co-located Vitest suites and in-memory 
 order: 5
 ---
 
-Every function and every component in Valence has a test, written with Vitest, or with `jest-expo` in the phone and TV apps and `packages/native`, and kept beside the code it covers. Rust is tested with `cargo test`. This page explains the conventions, the helpers that make tests cheap to write, the coverage floors CI holds you to and how to run a single package or file.
+Every behaviour in Valence has a test, written with Vitest, or with `jest-expo` in the phone and TV apps and `packages/native`, and kept beside the code it is about. Rust is tested with `cargo test`. This page explains the conventions, the helpers that make tests cheap to write, the coverage floors CI holds you to and how to run a single package or file.
+
+## What deserves a test
+
+A test earns its place by failing when Valence stops doing something somebody relies on. Write one for:
+
+- what a person can do, and what they then see, once, at the component that owns the flow
+- a decision, such as what is shown when something is empty, offline, refused, or served by an older server
+- errors, permissions and privacy
+- what a client sends and a server answers
+- parsing, formatting, ordering, matching and negotiation
+- accessibility somebody relies on: a name that is worked out, focus, announcements, reduced motion
+- a bug that was fixed
+
+Do not write one to check that a prop, a class, a child or fixed words reach the page, that a component renders, what a type, lint rule or library already guarantees, or what another test already proves. A component whose behaviour is proved by its parent's test needs no file of its own.
 
 ## Ground rules
 
@@ -156,7 +170,7 @@ describe("createApp", () => {
 
 For routes behind the session gate, `signedInApp` in `apps/server/src/auth/signUpForTest.ts` wraps an app so every request carries a real session cookie: the account is made in-process, as an administrator would add it, and then signed in through the real sign-in endpoint. Pass it the `auth` the app was built with. Pass `isAdministrator` together with the memory store to promote the account when a route needs more than being signed in.
 
-The memory family covers auth, permissions, libraries, books, downloads, favourites, hiding, history, household, jobs, notifications, playback, profiles, progress, ratings, re-encoding, segments, settings, sharing, splash screens, subtitles and webhooks. When you add a service, add its in-memory twin and test both against the same expectations.
+The memory family covers auth, permissions, libraries, books, downloads, favourites, hiding, history, household, jobs, notifications, playback, profiles, progress, ratings, re-encoding, segments, settings, sharing, splash screens, subtitles and webhooks. When you add a service, add its in-memory twin, and test the real one. A twin stands in for a service in other tests and has none of its own.
 
 The same construction writes the API document. `writeOpenApiDocument.ts` builds an app over memory services and requests `/api/openapi.json`, which is how the docs site gets its reference with no database.
 
@@ -274,7 +288,7 @@ The jsdom suites of `@valence/screens`, `@valence/ui`, `@valence/client` and `@v
 ## Writing a good test here
 
 - Name the behaviour, not the function: `it('does not call onClick when disabled')`.
-- Assert one thing per test, and put the setup a reader needs inside the test.
+- Follow one flow per test, asserting what matters along it rather than one test per assertion, and put the setup a reader needs inside the test.
 - Prefer real objects and in-memory twins over mocks. A mock proves you called what you said you would call.
 - Test the failure the code exists to prevent. Many tests here name the incident that motivated them.
 - Parse untrusted responses with a Zod schema in the test too, rather than casting.

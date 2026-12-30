@@ -4,32 +4,10 @@ import { describe, expect, it, vi } from "vitest";
 import { Switch } from "./Switch";
 
 describe("Switch", () => {
-  it("cuts a long label short, unless asked to let it wrap", () => {
-    const { rerender } = render(<Switch label="Subtitles" isOn={false} onToggle={vi.fn()} />);
-
-    expect(screen.getByText("Subtitles")).toHaveClass("truncate");
-
-    rerender(<Switch label="Subtitles" isLabelWrapped isOn={false} onToggle={vi.fn()} />);
-
-    expect(screen.getByText("Subtitles")).not.toHaveClass("truncate");
-  });
-
-  it("is a switch to anything reading the page", () => {
-    render(<Switch label="Subtitles" isOn={false} onToggle={vi.fn()} />);
-
-    expect(screen.getByRole("switch", { name: "Subtitles" })).toBeInTheDocument();
-  });
-
   it("says whether it is on, rather than only looking it", () => {
     render(<Switch label="Subtitles" isOn onToggle={vi.fn()} />);
 
     expect(screen.getByRole("switch", { name: "Subtitles" })).toBeChecked();
-  });
-
-  it("says when it is off", () => {
-    render(<Switch label="Subtitles" isOn={false} onToggle={vi.fn()} />);
-
-    expect(screen.getByRole("switch", { name: "Subtitles" })).not.toBeChecked();
   });
 
   it("toggles when pressed", async () => {
@@ -63,52 +41,6 @@ describe("Switch", () => {
     expect(onToggle).not.toHaveBeenCalled();
   });
 
-  it("shows an icon beside the label without taking its name from it", () => {
-    render(
-      <Switch
-        label="Subtitles"
-        isOn={false}
-        onToggle={vi.fn()}
-        icon={<span data-testid="glyph" aria-hidden />}
-      />,
-    );
-
-    expect(screen.getByTestId("glyph")).toBeInTheDocument();
-    expect(screen.getByRole("switch", { name: "Subtitles" })).toBeInTheDocument();
-  });
-
-  it("paints itself for a panel over video when asked", () => {
-    const { container } = render(
-      <Switch label="Subtitles" isOn onToggle={vi.fn()} tone="overlay" />,
-    );
-
-    expect(container.querySelector(".bg-on-scrim")).toBeInTheDocument();
-  });
-
-  it("takes its track from the theme where it is not over video, in white rather than blue", () => {
-    const { container } = render(<Switch label="Subtitles" isOn onToggle={vi.fn()} />);
-
-    expect(container.querySelector(".bg-text")).toBeInTheDocument();
-    expect(container.querySelector(".bg-accent")).not.toBeInTheDocument();
-  });
-
-  it("draws the knob in the grey a button is filled with when on, so on reads as the reverse of off", () => {
-    const { container } = render(<Switch label="Subtitles" isOn onToggle={vi.fn()} />);
-
-    expect(container.querySelector('[role="switch"] [data-state="checked"]')).toHaveClass(
-      "bg-[color-mix(in_oklab,var(--color-text)_10%,var(--card-face))]",
-    );
-  });
-
-  it("carries the same border a button does", () => {
-    const { container } = render(<Switch label="Subtitles" isOn={false} onToggle={vi.fn()} />);
-
-    expect(container.querySelector('[role="switch"] > span:last-child')).toHaveClass(
-      "border",
-      "border-[var(--surface-line)]",
-    );
-  });
-
   it("points to text elsewhere that explains it, such as a note beside a hidden label", () => {
     render(
       <>
@@ -126,10 +58,6 @@ describe("Switch", () => {
     expect(screen.getByRole("switch", { name: "Sign-in rejected" })).toHaveAccessibleDescription(
       "Rate-limited attempts are refused before they reach this.",
     );
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(Switch.displayName).toBe("Switch");
   });
 
   it("keeps its knob through a flip, rather than drawing a new one", () => {

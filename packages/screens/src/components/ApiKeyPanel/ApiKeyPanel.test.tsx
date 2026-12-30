@@ -184,8 +184,4 @@ describe("ApiKeyPanel", () => {
 
     expect(await screen.findByText("60 per 60s")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ApiKeyPanel.displayName).toBe("ApiKeyPanel");
-  });
 });

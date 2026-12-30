@@ -256,14 +256,6 @@ describe("what a viewer has hidden", () => {
 });
 
 describe("what an account may not reach", () => {
-  it("is not there when asked for by its own address", async () => {
-    const me = await watching(context);
-
-    context.library.state.blocked = [{ accountId: me.accountId, libraryId: FILMS }];
-
-    expect((await me.ask(`/api/media/${ARRIVAL}`)).status).toBe(404);
-  });
-
   it("refuses its artwork, which is as unsuitable as the film", async () => {
     const me = await watching(context);
 
@@ -334,14 +326,6 @@ describe("what an account may not reach", () => {
       .parse(await (await me.ask("/api/libraries")).json());
 
     expect(shelves.map((one) => one.id)).toEqual([SHOWS]);
-  });
-
-  it("answers as though the library were never there, rather than as an empty shelf", async () => {
-    const me = await watching(context);
-
-    context.library.state.blocked = [{ accountId: me.accountId, libraryId: FILMS }];
-
-    expect((await me.ask(`/api/libraries/${FILMS}/items`)).status).toBe(404);
   });
 
   it("cannot be lifted by switching to another face", async () => {

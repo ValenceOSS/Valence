@@ -7,11 +7,6 @@ afterEach(() => {
 });
 
 describe("AvatarTimelinePage", () => {
-  it("draws its sections", () => {
-    render(<AvatarTimelinePage />);
-    expect(screen.getAllByRole("heading", { level: 2 }).length).toBeGreaterThan(0);
-  });
-
   it("moves the party along as it plays", () => {
     vi.useFakeTimers();
     render(<AvatarTimelinePage />);
@@ -20,10 +15,5 @@ describe("AvatarTimelinePage", () => {
       vi.advanceTimersByTime(1000);
     });
     expect(screen.getAllByText("40:13").length).toBeGreaterThan(0);
-  });
-
-  it("writes a time past the hour with hours", () => {
-    render(<AvatarTimelinePage />);
-    expect(screen.getAllByText("1:56:00").length).toBeGreaterThan(0);
   });
 });

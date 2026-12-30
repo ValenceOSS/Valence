@@ -25,26 +25,6 @@ afterEach(() => {
 });
 
 describe("NavBar", () => {
-  it("names itself, so a screen reader can skip to it", () => {
-    render(<NavBar {...props} />);
-
-    expect(screen.getByRole("navigation", { name: "Sections" })).toBeInTheDocument();
-  });
-
-  it("is one bar rather than two, so places and tools read as one navigation", () => {
-    render(
-      <NavBar
-        {...props}
-        actions={[{ id: "search", label: "Search", icon: null, onSelect: vi.fn() }]}
-      />,
-    );
-
-    const bar = screen.getByRole("navigation", { name: "Sections" });
-
-    expect(within(bar).getByRole("button", { name: "Home" })).toBeInTheDocument();
-    expect(within(bar).getByRole("button", { name: "Search" })).toBeInTheDocument();
-  });
-
   it("offers a choice of library beside a place that has more than one, and tells what is chosen", async () => {
     const onSelect = vi.fn();
     const user = userEvent.setup();
@@ -121,31 +101,6 @@ describe("NavBar", () => {
     expect(screen.queryByRole("button", { name: /Which/ })).not.toBeInTheDocument();
   });
 
-  it("gives the icon of the place somebody is on room to draw at any text size, so its stroke is not cut off", () => {
-    const { container } = render(
-      <NavBar
-        {...props}
-        items={[{ id: "home", label: "Home", icon: <svg data-testid="glyph" /> }]}
-      />,
-    );
-
-    expect(
-      container.querySelector('[data-testid="glyph"]')?.closest("span.overflow-hidden"),
-    ).toHaveClass("md:w-[1.375rem]", "md:px-0.5");
-  });
-
-  it("runs along the top of the window rather than floating at its foot", () => {
-    const { container } = render(<NavBar {...props} />);
-
-    expect(container.querySelector("header")).toHaveClass("fixed", "top-0", "inset-x-0");
-  });
-
-  it("is solid where the page does not say how far it has been scrolled", () => {
-    const { container } = render(<NavBar {...props} />);
-
-    expect(container.querySelector('[data-slot="nav-bar-fill"]')).toHaveStyle({ opacity: "1" });
-  });
-
   it("is clear at the top of a page, and painted in as far as the page says", () => {
     const { container: top } = render(<NavBar {...props} solidity={0} />);
     const { container: halfway } = render(<NavBar {...props} solidity={0.5} />);
@@ -179,15 +134,6 @@ describe("NavBar", () => {
     expect(elsewhere).not.toHaveAttribute("aria-current");
   });
 
-  it("stands a mark behind the place being stood on, and nowhere else", () => {
-    const { container } = render(<NavBar {...props} />);
-
-    const marks = container.querySelectorAll('[data-mark="nav-bar-places"]');
-
-    expect(marks).toHaveLength(1);
-    expect(marks[0]?.closest("button")).toBe(screen.getByRole("button", { name: "Home" }));
-  });
-
   it("carries the mark to whatever the pointer rests on, and back when it leaves", async () => {
     const actor = userEvent.setup();
     const { container } = render(<NavBar {...props} />);
@@ -205,42 +151,6 @@ describe("NavBar", () => {
     );
   });
 
-  it("floats the places in one capsule of glass, apart from the mark and the tools", () => {
-    render(
-      <NavBar
-        {...props}
-        actions={[{ id: "search", label: "Search", icon: <span />, onSelect: vi.fn() }]}
-      />,
-    );
-
-    const capsule = screen.getByRole("button", { name: "Home" }).closest(".backdrop-blur-2xl");
-
-    expect(capsule).toHaveClass("rounded-full");
-    expect(capsule).not.toContainElement(screen.getByRole("button", { name: "Search" }));
-  });
-
-  it("draws the pill solid, with the page’s colour on it, at rest and under the pointer", async () => {
-    const actor = userEvent.setup();
-    const { container } = render(<NavBar {...props} />);
-    const pill = () => container.querySelector('[data-mark="nav-bar-places"]');
-
-    expect(pill()).toHaveClass("bg-[var(--color-text)]");
-    expect(screen.getByRole("button", { name: "Home" })).toHaveClass("text-[var(--color-surface)]");
-
-    await actor.hover(screen.getByRole("button", { name: "Films" }));
-
-    expect(pill()).toHaveClass("bg-[var(--color-text)]");
-    expect(screen.getByRole("button", { name: "Films" })).toHaveClass(
-      "text-[var(--color-surface)]",
-    );
-  });
-
-  it("draws the mark in the same corner as the places it moves between", () => {
-    const { container } = render(<NavBar {...props} />);
-
-    expect(container.querySelector('[data-mark="nav-bar-places"]')).toHaveClass("rounded-full");
-  });
-
   it("goes where it is asked", async () => {
     const onSelect = vi.fn();
     const user = userEvent.setup();
@@ -250,46 +160,6 @@ describe("NavBar", () => {
     await user.click(screen.getByRole("button", { name: "Films" }));
 
     expect(onSelect).toHaveBeenCalledWith("films");
-  });
-
-  it("marks every tool as something whose open panel can hold it still", () => {
-    render(
-      <NavBar
-        {...props}
-        actions={[{ id: "search", label: "Search", icon: null, onSelect: vi.fn() }]}
-      />,
-    );
-
-    expect(screen.getByRole("button", { name: "Search" })).toHaveAttribute(
-      "data-highlight",
-      "search",
-    );
-  });
-
-  it("writes the places as words where there is room for them", () => {
-    render(<NavBar {...props} />);
-
-    expect(screen.getByRole("button", { name: "Home" })).toHaveTextContent("Home");
-    expect(screen.getByText("Films").parentElement).toHaveClass("hidden", "md:inline-flex");
-  });
-
-  it("draws each tool as a round button of one size, so a face sits in it as well as a glyph", () => {
-    render(
-      <NavBar
-        {...props}
-        actions={[{ id: "search", label: "Search", icon: null, onSelect: vi.fn() }]}
-      />,
-    );
-
-    expect(screen.getByRole("button", { name: "Search" })).toHaveClass("size-8.5", "rounded-full");
-  });
-
-  it("names every place for anybody who cannot see the icons", () => {
-    render(<NavBar {...props} />);
-
-    for (const label of ["Home", "Films"]) {
-      expect(screen.getByRole("button", { name: label })).toBeInTheDocument();
-    }
   });
 
   it("names a tool a pointer rests on, since a tool is only ever an icon", async () => {
@@ -351,44 +221,9 @@ describe("NavBar", () => {
 
     expect(screen.getByRole("button", { name: "Search" })).toHaveAttribute("aria-current", "page");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(NavBar.displayName).toBe("NavBar");
-  });
-
-  it("moves the mark without animating it when less motion was asked for", () => {
-    motion.isReduced = true;
-
-    render(<NavBar items={ITEMS} selectedId="home" onSelect={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: "Home" })).toBeInTheDocument();
-  });
 });
 
 describe("what the bar can carry besides places", () => {
-  it("shows a mark for the instance when it is given one", () => {
-    render(<NavBar {...props} brand={<span>Valence</span>} />);
-
-    expect(screen.getByText("Valence")).toBeInTheDocument();
-  });
-
-  it("carries no mark at all when it is not given one", () => {
-    render(<NavBar {...props} />);
-
-    expect(screen.queryByText("Valence")).not.toBeInTheDocument();
-  });
-
-  it("draws the icon a place carries", () => {
-    render(
-      <NavBar
-        {...props}
-        items={[{ id: "home", label: "Home", icon: <span data-testid="home-icon" /> }]}
-      />,
-    );
-
-    expect(screen.getByTestId("home-icon")).toBeInTheDocument();
-  });
-
   it("fills the icon in for the place being stood on", () => {
     render(
       <NavBar
@@ -419,26 +254,6 @@ describe("what the bar can carry besides places", () => {
     expect(screen.getByTestId("outline")).toBeInTheDocument();
   });
 
-  it("holds both drawings for a place whose mark fills as it is pointed at", () => {
-    render(
-      <NavBar
-        {...props}
-        items={[
-          {
-            id: "favourites",
-            label: "Favourites",
-            icon: <span data-testid="outline" />,
-            activeIcon: <span data-testid="filled" />,
-            gesture: "fill",
-          },
-        ]}
-      />,
-    );
-
-    expect(screen.getByTestId("outline")).toBeInTheDocument();
-    expect(screen.getByTestId("filled")).toBeInTheDocument();
-  });
-
   it("uncovers the filled drawing while a place is pointed at", async () => {
     const user = userEvent.setup();
 
@@ -466,25 +281,6 @@ describe("what the bar can carry besides places", () => {
     await waitFor(() => {
       expect(covering).toHaveStyle({ clipPath: "inset(0% 0% 0% 0%)" });
     });
-  });
-
-  it("shows a count on a tool that has something to say", () => {
-    render(
-      <NavBar
-        {...props}
-        actions={[
-          {
-            id: "search",
-            label: "Search",
-            icon: <span />,
-            badge: <span data-testid="count">3</span>,
-            onSelect: vi.fn(),
-          },
-        ]}
-      />,
-    );
-
-    expect(screen.getByTestId("count")).toBeInTheDocument();
   });
   it("holds an action still while its own panel is open", async () => {
     const user = userEvent.setup();
@@ -604,22 +400,6 @@ describe("the place being stood on", () => {
       gesture: "fill" as const,
     },
   ];
-
-  it("carries its icon beside its word, where every other place keeps to its word", () => {
-    render(<NavBar items={WITH_ICONS} selectedId="home" onSelect={vi.fn()} />);
-
-    expect(screen.getByTestId("home-icon-on").closest("span.z-10")).not.toHaveClass("md:w-0");
-    expect(screen.getByTestId("films-icon").closest("span.z-10")).toHaveClass("md:w-0");
-  });
-
-  it("closes an icon away rather than dropping it, so a place changing does not jump", () => {
-    render(<NavBar items={WITH_ICONS} selectedId="home" onSelect={vi.fn()} />);
-
-    const folded = screen.getByTestId("films-icon").closest("span.z-10");
-
-    expect(folded).toHaveClass("md:opacity-0", "overflow-hidden");
-    expect(folded).not.toHaveClass("md:hidden");
-  });
 
   it("holds its icon still, with nothing wiped over it when a pointer rests there", async () => {
     const actor = userEvent.setup();

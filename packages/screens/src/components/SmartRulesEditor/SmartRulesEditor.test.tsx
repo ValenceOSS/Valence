@@ -118,8 +118,4 @@ describe("SmartRulesEditor", () => {
       "Check the numbers in this rule, or remove it.",
     );
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SmartRulesEditor.displayName).toBe("SmartRulesEditor");
-  });
 });

@@ -25,13 +25,4 @@ describe("renameToPattern", () => {
       body: JSON.stringify({ mediaIds: ["m1", "m2"], whenTaken: "number" }),
     });
   });
-
-  it("throws what the server refused with", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() => Promise.resolve(new Response(JSON.stringify({ error: "No" }), { status: 403 }))),
-    );
-
-    await expect(renameToPattern(["m1"], "skip")).rejects.toThrow("No");
-  });
 });

@@ -26,18 +26,4 @@ describe("StudiosRail", () => {
 
     expect(onOpen).toHaveBeenCalledWith("420");
   });
-
-  it("shows each mark once, in its own colours on a white plate, whatever the theme", () => {
-    render(<StudiosRail studios={STUDIOS} onOpen={vi.fn()} />);
-
-    const marks = screen.getAllByRole("img", { name: "Walt Disney Pictures" });
-
-    expect(marks).toHaveLength(1);
-    expect(marks[0]).toHaveAttribute("src", "https://image/disney.png");
-    expect(marks[0]?.parentElement).toHaveClass("bg-cloud");
-  });
-
-  it("has a display name", () => {
-    expect(StudiosRail.displayName).toBe("StudiosRail");
-  });
 });

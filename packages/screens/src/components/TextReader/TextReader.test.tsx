@@ -157,14 +157,6 @@ afterEach(() => {
 });
 
 describe("TextReader", () => {
-  it("opens a book at its start", async () => {
-    open();
-
-    expect(
-      (await screen.findAllByText("It is a truth universally acknowledged."))[0],
-    ).toBeInTheDocument();
-  });
-
   it("opens where somebody left off, weighing the parts by how much they hold", async () => {
     open({ startAt: 0.5 });
 
@@ -262,10 +254,6 @@ describe("TextReader", () => {
     open();
 
     expect((await screen.findAllByText("Couldn’t open this book."))[0]).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TextReader.displayName).toBe("TextReader");
   });
   it("bookmarks the place showing, with the words that start there", async () => {
     const marks = aReaderMarks([markAt(0.5, "later")]);

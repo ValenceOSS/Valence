@@ -55,8 +55,4 @@ describe("AudiobookSleepMenu", () => {
 
     await waitFor(() => expect(player.read().sleep).toEqual({ kind: "off" }));
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AudiobookSleepMenu.displayName).toBe("AudiobookSleepMenu");
-  });
 });

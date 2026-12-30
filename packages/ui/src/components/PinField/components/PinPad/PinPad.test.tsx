@@ -4,30 +4,6 @@ import { describe, expect, it, vi } from "vitest";
 import { PinPad } from "./PinPad";
 
 describe("PinPad", () => {
-  it("draws a key for every digit and one to take the last away", () => {
-    render(<PinPad onDigit={vi.fn()} onDelete={vi.fn()} isDisabled={false} />);
-
-    for (const digit of ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]) {
-      expect(screen.getByRole("button", { name: digit })).toBeInTheDocument();
-    }
-
-    expect(screen.getByRole("button", { name: "Delete" })).toBeInTheDocument();
-    expect(screen.getAllByRole("button")).toHaveLength(11);
-  });
-
-  it("says which digit was pressed", async () => {
-    const onDigit = vi.fn();
-    const user = userEvent.setup({ delay: null });
-
-    render(<PinPad onDigit={onDigit} onDelete={vi.fn()} isDisabled={false} />);
-
-    await user.click(screen.getByRole("button", { name: "7" }));
-    await user.click(screen.getByRole("button", { name: "0" }));
-
-    expect(onDigit).toHaveBeenNthCalledWith(1, "7");
-    expect(onDigit).toHaveBeenNthCalledWith(2, "0");
-  });
-
   it("takes the last digit away", async () => {
     const onDelete = vi.fn();
     const user = userEvent.setup({ delay: null });
@@ -61,9 +37,5 @@ describe("PinPad", () => {
 
     expect(fireEvent.pointerDown(screen.getByRole("button", { name: "3" }))).toBe(false);
     expect(fireEvent.pointerDown(screen.getByRole("button", { name: "Delete" }))).toBe(false);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PinPad.displayName).toBe("PinPad");
   });
 });

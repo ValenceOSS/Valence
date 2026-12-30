@@ -102,16 +102,6 @@ afterEach(() => {
 });
 
 describe("ReadPage", () => {
-  it("opens a book whose text reflows in the text reader", async () => {
-    serve(A_BOOK, [A_CHAPTER]);
-
-    renderInAnAddress(<ReadPage />);
-
-    expect(
-      (await screen.findAllByText("It is a truth universally acknowledged.")).length,
-    ).toBeGreaterThan(0);
-  });
-
   it("says the book could not be opened where its place cannot be read, rather than waiting for ever", async () => {
     serve(A_BOOK, [A_CHAPTER]);
 
@@ -264,9 +254,5 @@ describe("ReadPage", () => {
       expect(document.querySelector("header")).toHaveTextContent("Two");
     });
     expect(screen.getByRole("img", { name: "Page 1" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ReadPage.displayName).toBe("ReadPage");
   });
 });

@@ -40,8 +40,4 @@ describe("EasedSwap", () => {
     expect(screen.getByText("Sam and Alex")).toBeInTheDocument();
     expect(document.querySelectorAll("[data-eased-swap-face]")).toHaveLength(1);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(EasedSwap.displayName).toBe("EasedSwap");
-  });
 });

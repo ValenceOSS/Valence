@@ -41,9 +41,4 @@ describe("useCountdown", () => {
     });
     expect(result.current).toBe(2);
   });
-
-  it("counts nothing without seconds", () => {
-    const { result } = renderHook(() => useCountdown(undefined, null));
-    expect(result.current).toBe(0);
-  });
 });

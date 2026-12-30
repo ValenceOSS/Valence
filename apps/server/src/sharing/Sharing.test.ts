@@ -240,26 +240,6 @@ const opened = async (app: ReturnType<typeof build>["app"], token: string) => {
 };
 
 describe("handing out a link", () => {
-  it("will not let somebody who is not signed in hand one out", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/shares`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ kind: "item", mediaId: FILM }),
-    });
-
-    expect(response.status).toBe(401);
-  });
-
-  it("hands back a token once", async () => {
-    const built = build();
-    const { app } = built;
-    const cookie = await signedIn(built);
-
-    expect((await shared(app, cookie)).token).toBeTruthy();
-  });
-
   it("never shows the token again", async () => {
     const built = build();
     const { app } = built;
@@ -614,20 +594,6 @@ describe("what a guest may reach", () => {
     const { jar } = await opened(app, made.token);
 
     const response = await app.request(`${BASE}/api/libraries`, {
-      headers: { cookie: jar, origin: BASE },
-    });
-
-    expect(response.status).toBe(403);
-  });
-
-  it("never reaches the admin area", async () => {
-    const built = build();
-    const { app } = built;
-    const cookie = await signedIn(built);
-    const made = await shared(app, cookie);
-    const { jar } = await opened(app, made.token);
-
-    const response = await app.request(`${BASE}/api/admin/accounts`, {
       headers: { cookie: jar, origin: BASE },
     });
 

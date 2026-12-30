@@ -3,14 +3,6 @@ import { invitationTo } from "./invitationTo";
 import { readLocation } from "@ValenceClient/navigation/readLocation";
 
 describe("invitationTo", () => {
-  it("names the party", () => {
-    expect(invitationTo("party-1", "a-film", "https://valence.local")).toContain("party-1");
-  });
-
-  it("names what the party is watching", () => {
-    expect(invitationTo("party-1", "a-film", "https://valence.local")).toContain("a-film");
-  });
-
   it("is absolute, since it is going somewhere else", () => {
     expect(invitationTo("party-1", "a-film", "https://valence.local")).toMatch(
       /^https:\/\/valence\.local\//,

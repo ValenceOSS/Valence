@@ -29,14 +29,4 @@ describe("FeedRow", () => {
     expect(row).toHaveAttribute("data-unread");
     expect(row).toHaveTextContent("New");
   });
-
-  it("leaves the mark off once it is read", () => {
-    render(<FeedRow title="Dune is here" unreadLabel="New" onPress={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: "Dune is here" })).not.toHaveAttribute("data-unread");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FeedRow.displayName).toBe("FeedRow");
-  });
 });

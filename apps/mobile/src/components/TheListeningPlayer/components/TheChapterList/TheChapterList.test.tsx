@@ -62,8 +62,4 @@ describe("TheChapterList", () => {
     expect(goingTo).toHaveBeenCalledWith(2);
     expect(mockFake.player.read().bookPositionSeconds).toBe(900);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheChapterList.displayName).toBe("TheChapterList");
-  });
 });

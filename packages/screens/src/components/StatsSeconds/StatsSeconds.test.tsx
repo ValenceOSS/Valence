@@ -8,8 +8,4 @@ describe("StatsSeconds", () => {
 
     expect(screen.getByText("12.3s")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(StatsSeconds.displayName).toBe("StatsSeconds");
-  });
 });

@@ -318,8 +318,4 @@ describe("ArtistView", () => {
     expect(screen.getByRole("region", { name: "Full discography" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Library only" })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ArtistView.displayName).toBe("ArtistView");
-  });
 });

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { t } from "@ValenceI18n/t";
 import { readRefusal } from "./readRefusal";
 
 describe("readRefusal", () => {
@@ -23,6 +24,12 @@ describe("readRefusal", () => {
     expect(await readRefusal(response)).toEqual({
       message: "That setup code doesn’t match.",
       code: "error.setup.thatSetupCodeIsNotRight",
+    });
+  });
+
+  it("says the app is newer than the server where the server does not know the address", async () => {
+    expect(await readRefusal(new Response("404 Not Found", { status: 404 }))).toStrictEqual({
+      message: t("client.query.thisAppIsNewerThanTheServer"),
     });
   });
 

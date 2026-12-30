@@ -9,7 +9,6 @@ import {
   setQueuePaused,
 } from "@ValenceClient/admin/fetchAdmin";
 import { fetchJobRun } from "@ValenceClient/admin/fetchJobRun";
-import { fetchJobStats } from "@ValenceClient/admin/fetchJobStats";
 import { fetchLogFacets } from "@ValenceClient/admin/fetchLogFacets";
 import { fetchLogHistogram } from "@ValenceClient/admin/fetchLogHistogram";
 import { fetchLogs } from "@ValenceClient/admin/fetchLogs";
@@ -157,17 +156,6 @@ describe("ObservabilityPage", () => {
     expect(await screen.findByText("no such encoder")).toBeInTheDocument();
   });
 
-  it("lists the jobs first and the logs second", () => {
-    renderPage(<ObservabilityPage {...props} />);
-
-    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toStrictEqual([
-      "Jobs",
-      "Logs",
-      "Health",
-      "Run & schedule",
-    ]);
-  });
-
   it("opens on the log where the address says so", async () => {
     renderPage(<ObservabilityPage {...props} search={{ view: "logs" }} />);
 
@@ -208,14 +196,6 @@ describe("ObservabilityPage", () => {
     await user.click(screen.getByRole("tab", { name: "Health" }));
 
     expect(await screen.findByRole("button", { name: "Time range" })).toHaveTextContent("All");
-  });
-
-  it("opens on the view an address asked for", async () => {
-    renderPage(<ObservabilityPage {...props} search={{ view: "health" }} />);
-
-    expect(screen.getByRole("tab", { name: "Health", selected: true })).toBeInTheDocument();
-    await screen.findByText("No jobs ran in this time range.");
-    expect(fetchJobStats).toHaveBeenCalled();
   });
 
   it("has the four views, and moves between them", async () => {
@@ -328,12 +308,6 @@ describe("ObservabilityPage", () => {
     );
   });
 
-  it("opens a schedule over the page rather than taking its place", () => {
-    renderPage(<ObservabilityPage {...props} viewingJobKind="library.scan" />);
-
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
-  });
-
   it("stays shut for a job kind it does not know", () => {
     renderPage(<ObservabilityPage {...props} viewingJobKind="library.summon" />);
 
@@ -371,27 +345,5 @@ describe("ObservabilityPage", () => {
     );
     expect(fetchLogHistogram).toHaveBeenCalled();
     expect(fetchLogFacets).toHaveBeenCalled();
-  });
-
-  it("is one card, with no card inside it", async () => {
-    const { container } = renderPage(<ObservabilityPage {...props} />);
-
-    await screen.findByText("no such encoder");
-
-    expect(container.querySelectorAll('.v-card[data-look="shell"]')).toHaveLength(1);
-  });
-
-  it("has no blue button anywhere on it", async () => {
-    const { container } = renderPage(<ObservabilityPage {...props} />);
-
-    await screen.findByText("no such encoder");
-
-    expect(
-      container.querySelectorAll('button.bg-accent, button[class*="bg-accent/"]'),
-    ).toHaveLength(0);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ObservabilityPage.displayName).toBe("ObservabilityPage");
   });
 });

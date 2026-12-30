@@ -84,8 +84,4 @@ describe("AudiobookDiscoverRows", () => {
 
     expect(screen.getByRole("status", { name: "Finding audiobooks for you" })).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AudiobookDiscoverRows.displayName).toBe("AudiobookDiscoverRows");
-  });
 });

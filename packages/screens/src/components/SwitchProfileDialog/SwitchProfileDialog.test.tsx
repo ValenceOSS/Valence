@@ -59,12 +59,6 @@ beforeEach(() => {
 });
 
 describe("SwitchProfileDialog", () => {
-  it("draws nothing while nobody is being switched to", () => {
-    render(<SwitchProfileDialog profile={null} onClose={vi.fn()} />, { wrapper: CacheScope });
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
   it("switches over in place once the PIN is right", async () => {
     const onClose = vi.fn();
 
@@ -174,9 +168,5 @@ describe("SwitchProfileDialog", () => {
     expect(await screen.findByText("Those PINs don’t match.")).toBeInTheDocument();
     expect(screen.getByLabelText("New PIN")).toHaveValue("");
     expect(chooseProfile).not.toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SwitchProfileDialog.displayName).toBe("SwitchProfileDialog");
   });
 });

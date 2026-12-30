@@ -19,29 +19,6 @@ describe("createDatabaseMaintenanceService", () => {
     expect(queued).toEqual({ jobId: "job-1", state: "queued" });
   });
 
-  it("queues whichever kind it is handed, rather than a list it has to be taught", async () => {
-    const enqueue = vi.fn(() => Promise.resolve("job-2"));
-    const maintenance = createDatabaseMaintenanceService({
-      jobs: createInertJobQueue({ enqueue }),
-    });
-
-    await maintenance.run("server.checkTranscoder");
-    await maintenance.run("server.pruneJobHistory");
-
-    expect(enqueue).toHaveBeenNthCalledWith(
-      1,
-      "server.checkTranscoder",
-      {},
-      "server.checkTranscoder",
-    );
-    expect(enqueue).toHaveBeenNthCalledWith(
-      2,
-      "server.pruneJobHistory",
-      {},
-      "server.pruneJobHistory",
-    );
-  });
-
   it("answers with the job already doing it rather than inventing an id", async () => {
     const maintenance = createDatabaseMaintenanceService({
       jobs: createInertJobQueue({

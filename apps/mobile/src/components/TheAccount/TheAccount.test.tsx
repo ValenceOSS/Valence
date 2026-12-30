@@ -117,13 +117,6 @@ describe("TheAccount", () => {
     expect(drawn.getByText("Requests")).toBeTruthy();
   });
 
-  it("calls the inbox notifications", async () => {
-    const drawn = await theAccount();
-
-    expect(await drawn.findByText("Notifications")).toBeTruthy();
-    expect(drawn.queryByText("Inbox")).toBeNull();
-  });
-
   it("leaves out what has been asked for where this account may not ask", async () => {
     const drawn = await theAccount();
 
@@ -267,9 +260,5 @@ describe("TheAccount", () => {
     });
 
     expect(drawn.queryByText(/shared demo account/)).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheAccount.displayName).toBe("TheAccount");
   });
 });

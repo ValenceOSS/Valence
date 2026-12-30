@@ -139,8 +139,4 @@ describe("AddStationDialog", () => {
 
     expect(notify.failed).toHaveBeenCalledWith("That file is too big to be a list of stations.");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AddStationDialog.displayName).toBe("AddStationDialog");
-  });
 });

@@ -37,8 +37,4 @@ describe("DownloadPoster", () => {
 
     expect(container.querySelector("img")).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DownloadPoster.displayName).toBe("DownloadPoster");
-  });
 });

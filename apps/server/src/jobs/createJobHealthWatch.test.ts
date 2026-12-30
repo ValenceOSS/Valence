@@ -133,12 +133,4 @@ describe("createJobHealthWatch", () => {
       },
     ]);
   });
-
-  it("has nothing to list while everything is working", () => {
-    const watch = createJobHealthWatch({ onStalled: vi.fn(), onWorking: vi.fn() });
-
-    watch.record(finished("library.scan", null));
-
-    expect(watch.stalled()).toEqual([]);
-  });
 });

@@ -67,25 +67,6 @@ describe("ActionMenu", () => {
     expect(screen.getByRole("menuitem", { name: "Alex" })).not.toHaveAttribute("aria-current");
   });
 
-  it("stays shut until it is asked for", () => {
-    render(<ActionMenu {...props} groups={[{ items: [] }]} />);
-
-    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
-  });
-
-  it("lists what can be done", async () => {
-    render(
-      <ActionMenu
-        {...props}
-        groups={[{ items: [{ id: "scan", label: "Run diagnostics", onChoose: vi.fn() }] }]}
-      />,
-    );
-
-    await open();
-
-    expect(await screen.findByRole("menuitem", { name: "Run diagnostics" })).toBeInTheDocument();
-  });
-
   it("does the thing that was chosen", async () => {
     const onChoose = vi.fn();
 
@@ -98,22 +79,6 @@ describe("ActionMenu", () => {
     await user.click(await screen.findByRole("menuitem", { name: "Scan" }));
 
     expect(onChoose).toHaveBeenCalled();
-  });
-
-  it("marks each row as somewhere the highlight can travel to", async () => {
-    render(
-      <ActionMenu
-        {...props}
-        groups={[{ items: [{ id: "scan", label: "Scan", onChoose: vi.fn() }] }]}
-      />,
-    );
-
-    await open();
-
-    expect(await screen.findByRole("menuitem", { name: "Scan" })).toHaveAttribute(
-      "data-highlight",
-      "scan",
-    );
   });
 
   it("says what needs explaining behind an information mark rather than as small print", async () => {
@@ -137,21 +102,6 @@ describe("ActionMenu", () => {
     expect(document.querySelector('[data-slot="menu-hint"]')).toBeInTheDocument();
   });
 
-  it("writes a destructive action in red rather than merely listing it last", async () => {
-    render(
-      <ActionMenu
-        {...props}
-        groups={[
-          { items: [{ id: "x", label: "Disconnect", isDestructive: true, onChoose: vi.fn() }] },
-        ]}
-      />,
-    );
-
-    await open();
-
-    expect(await screen.findByRole("menuitem", { name: "Disconnect" })).toHaveClass("text-danger");
-  });
-
   it("refuses an action that cannot be taken", async () => {
     const onChoose = vi.fn();
 
@@ -169,71 +119,10 @@ describe("ActionMenu", () => {
     expect(onChoose).not.toHaveBeenCalled();
   });
 
-  it("names a group of actions when the division needs explaining", async () => {
-    render(
-      <ActionMenu
-        {...props}
-        groups={[{ name: "Danger", items: [{ id: "x", label: "Delete", onChoose: vi.fn() }] }]}
-      />,
-    );
-
-    await open();
-
-    expect(await screen.findByText("Danger")).toBeInTheDocument();
-  });
-
   it("will not open when there is nothing to be done", () => {
     render(<ActionMenu {...props} isDisabled groups={[{ items: [] }]} />);
 
     expect(screen.getByRole("button", { name: "Actions" })).toBeDisabled();
-  });
-
-  it("stands smaller where it is one row's own action, not a page-level one", () => {
-    render(<ActionMenu {...props} size="sm" groups={[{ items: [] }]} />);
-
-    expect(screen.getByRole("button", { name: "Actions" })).toHaveClass("size-7");
-  });
-
-  it("draws a face as a circle that is not lit when pointed at, and a raised control with an edge", () => {
-    const { rerender } = render(<ActionMenu {...props} look="face" groups={[{ items: [] }]} />);
-
-    expect(screen.getByRole("button", { name: "Actions" })).toHaveClass(
-      "rounded-full",
-      "hover:bg-transparent",
-    );
-
-    rerender(<ActionMenu {...props} look="raised" groups={[{ items: [] }]} />);
-
-    expect(screen.getByRole("button", { name: "Actions" })).toHaveClass("border");
-  });
-
-  it("draws a solid dark control for a menu laid over artwork", () => {
-    render(<ActionMenu {...props} look="overlay" groups={[{ items: [] }]} />);
-
-    expect(screen.getByRole("button", { name: "Actions" })).toHaveClass(
-      "bg-overlay",
-      "text-on-scrim",
-    );
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ActionMenu.displayName).toBe("ActionMenu");
-  });
-
-  it("is opaque, so the rows behind it do not show through", async () => {
-    render(
-      <ActionMenu
-        {...props}
-        groups={[{ items: [{ id: "x", label: "Run now", onChoose: vi.fn() }] }]}
-      />,
-    );
-
-    await open();
-
-    const menu = await screen.findByRole("menu");
-
-    expect(menu).toHaveClass("valence-menu");
-    expect(menu).not.toHaveClass("valence-surface");
   });
 
   it("draws a group that holds a control of its own, under its name", async () => {

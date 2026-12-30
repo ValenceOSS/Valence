@@ -30,12 +30,6 @@ beforeEach(() => {
 });
 
 describe("theApplicationMenu", () => {
-  it("offers a way back to choosing a server, which no screen can offer once the server draws them", () => {
-    theApplicationMenu({ changeServer: vi.fn(), platform: "darwin" });
-
-    expect(built().some((item) => item.label === "Change server…")).toBe(true);
-  });
-
   it("asks for a different one when that is chosen", () => {
     const changeServer = vi.fn();
 

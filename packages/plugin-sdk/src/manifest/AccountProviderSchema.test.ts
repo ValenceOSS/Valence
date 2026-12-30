@@ -11,10 +11,6 @@ const provider = {
 };
 
 describe("AccountProviderSchema", () => {
-  it("accepts a provider with a client id setting", () => {
-    expect(AccountProviderSchema.parse(provider).id).toBe("spotify");
-  });
-
   it("takes S256 or plain PKCE, and nothing else", () => {
     expect(AccountProviderSchema.parse({ ...provider, pkce: "plain" }).pkce).toBe("plain");
     expect(AccountProviderSchema.parse(provider).pkce).toBeUndefined();

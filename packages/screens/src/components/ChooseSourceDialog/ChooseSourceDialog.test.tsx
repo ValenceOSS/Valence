@@ -93,10 +93,4 @@ describe("ChooseSourceDialog", () => {
     expect(screen.getByText("The source is still getting it ready.")).toBeInTheDocument();
     expect(screen.queryByText("Slow files didn’t respond in time.")).not.toBeInTheDocument();
   });
-
-  it("names the best match to a screen reader too", () => {
-    draw();
-
-    expect(screen.getByRole("button", { name: /Best match/ })).toBeInTheDocument();
-  });
 });

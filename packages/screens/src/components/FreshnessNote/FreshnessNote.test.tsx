@@ -11,12 +11,6 @@ afterEach(() => {
 });
 
 describe("FreshnessNote", () => {
-  it("says nothing while nothing is being checked", () => {
-    render(<FreshnessNote isChecking={false} couldNotCheck={false} />);
-
-    expect(screen.getByRole("status")).toBeEmptyDOMElement();
-  });
-
   it("says what is shown is being checked, with a spinner beside it", () => {
     render(<FreshnessNote isChecking couldNotCheck={false} />);
 
@@ -53,9 +47,5 @@ describe("FreshnessNote", () => {
 
     expect(screen.getByText("Couldn’t check for changes")).toBeInTheDocument();
     expect(screen.queryByText("Up to date")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FreshnessNote.displayName).toBe("FreshnessNote");
   });
 });

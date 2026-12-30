@@ -117,12 +117,6 @@ afterEach(() => {
 });
 
 describe("PageReader", () => {
-  it("opens on the first page of a chapter", () => {
-    draw();
-
-    expect(shown()).toBe("Page 1");
-  });
-
   it("opens where somebody left off", () => {
     draw({ startAtPage: 5 });
 
@@ -297,16 +291,6 @@ describe("PageReader", () => {
     expect(onChapterChange).toHaveBeenCalledWith("two");
   });
 
-  it("says at the top which book and which chapter, and along the bottom which page", () => {
-    draw();
-
-    const top = document.querySelector("header");
-
-    expect(top).toHaveTextContent("Rent-A-Girlfriend");
-    expect(top).toHaveTextContent("Volume 1");
-    expect(screen.getByRole("slider", { name: "Page" })).toBeInTheDocument();
-  });
-
   it("goes to another chapter chosen from the chapters", async () => {
     const onChapterChange = vi.fn();
 
@@ -330,12 +314,6 @@ describe("PageReader", () => {
     await userEvent.click(screen.getByRole("button", { name: "Two" }));
 
     expect(screen.getByRole("switch", { name: "Show cover as a single page" })).toBeInTheDocument();
-  });
-
-  it("offers no bookmark where the book keeps none", () => {
-    draw();
-
-    expect(screen.queryByRole("button", { name: "Bookmark this page" })).not.toBeInTheDocument();
   });
 
   it("bookmarks the page showing", async () => {

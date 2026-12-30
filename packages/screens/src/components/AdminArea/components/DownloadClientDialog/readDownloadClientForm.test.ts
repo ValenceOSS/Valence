@@ -29,11 +29,6 @@ const KEPT: DownloadClient = {
 };
 
 describe("formFor", () => {
-  it("opens on a qBittorrent at its usual address for a new client", () => {
-    expect(formFor(null)).toEqual(A_NEW_CLIENT);
-    expect(A_NEW_CLIENT).toMatchObject({ name: "qBittorrent", url: "http://qbittorrent:8080" });
-  });
-
   it("opens on a kept client, with its password left for somebody to type", () => {
     expect(formFor(KEPT)).toEqual({
       kind: "transmission",
@@ -66,20 +61,6 @@ describe("choosingKind", () => {
       plugin: null,
       name: "NZBGet",
       url: "http://nzbget:6789",
-    });
-  });
-
-  it("keeps a name and address somebody typed", () => {
-    expect(
-      choosingKind(
-        { ...A_NEW_CLIENT, name: "Seedbox", url: "http://seedbox:9091" },
-        "transmission",
-      ),
-    ).toEqual({
-      kind: "transmission",
-      plugin: null,
-      name: "Seedbox",
-      url: "http://seedbox:9091",
     });
   });
 

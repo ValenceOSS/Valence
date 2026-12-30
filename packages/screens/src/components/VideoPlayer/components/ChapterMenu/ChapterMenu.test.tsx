@@ -52,8 +52,4 @@ describe("ChapterMenu", () => {
 
     expect(screen.queryByRole("button", { name: "Chapters" })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ChapterMenu.displayName).toBe("ChapterMenu");
-  });
 });

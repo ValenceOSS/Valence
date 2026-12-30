@@ -31,8 +31,4 @@ describe("AQualitySheet", () => {
     expect(onClose).toHaveBeenCalled();
     choosing.mockRestore();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AQualitySheet.displayName).toBe("AQualitySheet");
-  });
 });

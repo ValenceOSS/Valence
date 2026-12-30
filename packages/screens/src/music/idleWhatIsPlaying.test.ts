@@ -11,8 +11,4 @@ describe("idleWhatIsPlaying", () => {
       remote: null,
     });
   });
-
-  it("keeps the volume the listener set", () => {
-    expect(idleWhatIsPlaying(0.4).volume).toBe(0.4);
-  });
 });

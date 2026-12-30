@@ -52,8 +52,4 @@ describe("TitleHistory", () => {
       await screen.findByText("Nothing has been changed on this title yet."),
     ).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TitleHistory.displayName).toBe("TitleHistory");
-  });
 });

@@ -55,8 +55,4 @@ describe("AGlassTabs", () => {
 
     expect(jest.mocked(setMinimized).mock.calls.map(([, next]) => next)).toEqual([1, 1, 0, 0]);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AGlassTabs.displayName).toBe("AGlassTabs");
-  });
 });

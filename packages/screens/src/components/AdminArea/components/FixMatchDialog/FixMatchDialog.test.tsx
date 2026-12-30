@@ -164,10 +164,6 @@ describe("FixMatchDialog", () => {
     expect(search).toHaveBeenLastCalledWith("A wrong film", "movie");
   });
 
-  it("sets a display name so devtools can identify it", () => {
-    expect(FixMatchDialog.displayName).toBe("FixMatchDialog");
-  });
-
   it("names the file being matched, so two films of one name can be told apart", async () => {
     filesOf.mockResolvedValue({ files: [FILM], paths: { [FILM.id]: "/films/A (2020)/A.mkv" } });
     search.mockResolvedValue({ matches: [], hasMore: false, total: 0 });

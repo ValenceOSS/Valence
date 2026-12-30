@@ -59,15 +59,6 @@ describe("WebhooksPanel", () => {
     expect(screen.getByText(/No webhooks yet/)).toBeInTheDocument();
   });
 
-  it("names each webhook, where it points and the service it posts to", () => {
-    draw({ webhooks: [aWebhook({ name: "Alerts" })] });
-
-    const row = screen.getByRole("row", { name: /Alerts/ });
-
-    expect(within(row).getByText("https://discord.com/api/webhooks/1/abc")).toBeInTheDocument();
-    expect(within(row).getByText("Discord")).toBeInTheDocument();
-  });
-
   it("says when one has never been used", () => {
     draw({ webhooks: [aWebhook()] });
 
@@ -194,9 +185,5 @@ describe("WebhooksPanel", () => {
     await user.click(screen.getByRole("button", { name: "I’ve copied it" }));
 
     expect(onDismissCreated).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(WebhooksPanel.displayName).toBe("WebhooksPanel");
   });
 });

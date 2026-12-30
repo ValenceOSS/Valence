@@ -25,18 +25,6 @@ afterEach(() => {
 });
 
 describe("CrashBoundary", () => {
-  it("draws the app while nothing goes wrong", async () => {
-    render(
-      withClient(
-        <CrashBoundary>
-          <Fragile breaks={false} />
-        </CrashBoundary>,
-      ),
-    );
-
-    expect(await screen.findByText("Drawn")).toBeInTheDocument();
-  });
-
   it("says on the splash screen that it stopped working, rather than a blank window", async () => {
     render(
       withClient(
@@ -48,9 +36,5 @@ describe("CrashBoundary", () => {
 
     expect(await screen.findByRole("alert")).toHaveTextContent("This page stopped working");
     expect(await screen.findByRole("button", { name: "Try again" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CrashBoundary.displayName).toBe("CrashBoundary");
   });
 });

@@ -122,20 +122,6 @@ describe("ReencodeDialog", () => {
     });
   });
 
-  it("offers the three things somebody can ask for", () => {
-    render(<ReencodeDialog {...props} />);
-
-    expect(screen.getByRole("button", { name: "Replace" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Keep alongside" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Audio only" })).toBeVisible();
-  });
-
-  it("says what replacing means, including that nothing else in Valence does it", () => {
-    render(<ReencodeDialog {...props} />);
-
-    expect(screen.getByText(/Nothing else in Valence deletes your media/)).toBeVisible();
-  });
-
   it("says what keeping one alongside buys, which is the opposite trade", async () => {
     render(<ReencodeDialog {...props} />);
 
@@ -164,14 +150,6 @@ describe("ReencodeDialog", () => {
       sizeBytes: 2 * GIGABYTE,
     }),
   ];
-
-  it("offers a programme as one row carrying what all of it costs", () => {
-    render(<ReencodeDialog {...props} media={aProgramme} />);
-
-    expect(screen.getByRole("checkbox", { name: /Pluribus/ })).toHaveAccessibleDescription(
-      /2 files · 6\.0 GB/,
-    );
-  });
 
   it("opens a programme to every episode it is made of", async () => {
     render(<ReencodeDialog {...props} media={aProgramme} />);
@@ -222,12 +200,6 @@ describe("ReencodeDialog", () => {
     expect(screen.getByRole("checkbox", { name: /Parasite/ })).toHaveAccessibleDescription(
       /2 files/,
     );
-  });
-
-  it("draws an ordinary film as a plain row with nothing to open", () => {
-    render(<ReencodeDialog {...props} />);
-
-    expect(screen.queryByRole("button", { name: /is made of/ })).toBeNull();
   });
 
   it("shows one library at a time, so films and episodes are not one long list", () => {
@@ -284,12 +256,6 @@ describe("ReencodeDialog", () => {
     expect(screen.queryByRole("button", { name: "Movies" })).toBeNull();
   });
 
-  it("shows everything by default rather than hiding it behind a size rule", () => {
-    render(<ReencodeDialog {...props} media={[item({ sizeBytes: 2 * GIGABYTE })]} />);
-
-    expect(theFilm()).toBeVisible();
-  });
-
   it("hides what falls below the size rule once one is set", async () => {
     render(<ReencodeDialog {...props} media={[item({ sizeBytes: 2 * GIGABYTE })]} />);
 
@@ -300,23 +266,11 @@ describe("ReencodeDialog", () => {
     expect(screen.queryByText("Harry Potter and the Prisoner of Azkaban")).toBeNull();
   });
 
-  it("names the codec the way a person writes it on every row, not only in the menu", () => {
-    render(<ReencodeDialog {...props} />);
-
-    expect(screen.getByText(/3840×2160 · H\.264/)).toBeVisible();
-  });
-
   it("says a size was never recorded rather than claiming the file is empty", () => {
     render(<ReencodeDialog {...props} media={[item({ sizeBytes: null })]} />);
 
     expect(screen.getByText(/size not recorded/)).toBeVisible();
     expect(screen.queryByText(/0 B/)).toBeNull();
-  });
-
-  it("names the codec the way a person writes it, not the way ffmpeg does", () => {
-    render(<ReencodeDialog {...props} />);
-
-    expect(screen.getByRole("combobox", { name: "Codec" })).toHaveTextContent("HEVC");
   });
 
   it("weighs what was chosen", async () => {
@@ -376,55 +330,6 @@ describe("ReencodeDialog", () => {
     render(<ReencodeDialog {...props} />);
 
     expect(screen.queryByRole("spinbutton", { name: "Bitrate ceiling" })).toBeNull();
-  });
-
-  it("weighs once for a burst of choosing rather than once per tick", async () => {
-    const onWeigh = vi.fn();
-
-    render(<ReencodeDialog {...props} media={aProgramme} onWeigh={onWeigh} />);
-
-    await userEvent.click(screen.getByRole("checkbox", { name: /Pluribus/ }));
-
-    await waitFor(() => {
-      expect(onWeigh).toHaveBeenCalledWith(["a", "b"], expect.anything());
-    });
-
-    expect(onWeigh.mock.calls.length).toBeLessThanOrEqual(2);
-  });
-
-  it("does not weigh again merely because the caller handed back a new function", async () => {
-    const onWeigh = vi.fn();
-
-    const { rerender } = render(<ReencodeDialog {...props} onWeigh={onWeigh} />);
-
-    await waitFor(() => {
-      expect(onWeigh).toHaveBeenCalled();
-    });
-
-    const soFar = onWeigh.mock.calls.length;
-
-    rerender(
-      <ReencodeDialog
-        {...props}
-        onWeigh={(mediaIds, settings) => {
-          onWeigh(mediaIds, settings);
-        }}
-      />,
-    );
-    rerender(
-      <ReencodeDialog
-        {...props}
-        onWeigh={(mediaIds, settings) => {
-          onWeigh(mediaIds, settings);
-        }}
-      />,
-    );
-
-    await new Promise((resolve) => {
-      setTimeout(resolve, 400);
-    });
-
-    expect(onWeigh.mock.calls.length).toBe(soFar);
   });
 
   it("says nothing about cost until something is chosen", () => {

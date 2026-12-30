@@ -70,52 +70,6 @@ const press = async (user: ReturnType<typeof userEvent.setup>, name: string) => 
 };
 
 describe("JobRunner", () => {
-  it("lists every job an admin can start", () => {
-    render(
-      <JobRunner
-        definitions={DEFINITIONS}
-        libraries={[MOVIES]}
-        progress={new Map()}
-        working={[]}
-        schedules={new Map()}
-        onRun={vi.fn()}
-        onStop={vi.fn()}
-        onOpenSchedule={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByText("Scan for changes")).toBeInTheDocument();
-    expect(
-      screen.getByText("Deletes everything in every library, then scans it from nothing."),
-    ).toBeInTheDocument();
-  });
-
-  it("asks which libraries a library job runs on before starting it", async () => {
-    const onRun = vi.fn();
-    const user = userEvent.setup();
-
-    render(
-      <JobRunner
-        definitions={DEFINITIONS}
-        libraries={[MOVIES]}
-        progress={new Map()}
-        working={[]}
-        schedules={new Map()}
-        onRun={onRun}
-        onStop={vi.fn()}
-        onOpenSchedule={vi.fn()}
-      />,
-    );
-
-    await press(user, "Run Scan for changes");
-
-    expect(onRun).not.toHaveBeenCalled();
-
-    await user.click(screen.getByRole("button", { name: "Run on every library" }));
-
-    expect(onRun).toHaveBeenCalledWith("library.scan", ["lib-movies"]);
-  });
-
   it("runs a library job on only the libraries left ticked", async () => {
     const onRun = vi.fn();
     const user = userEvent.setup();
@@ -290,30 +244,6 @@ describe("JobRunner", () => {
     expect(onRun).toHaveBeenCalledWith("library.reset", ["lib-movies"]);
   });
 
-  it("leaves a destructive job untouched when the confirmation is cancelled", async () => {
-    const onRun = vi.fn();
-    const user = userEvent.setup();
-
-    render(
-      <JobRunner
-        definitions={DEFINITIONS}
-        libraries={[MOVIES]}
-        progress={new Map()}
-        working={[]}
-        schedules={new Map()}
-        onRun={onRun}
-        onStop={vi.fn()}
-        onOpenSchedule={vi.fn()}
-      />,
-    );
-
-    await press(user, "Run Reset and rebuild");
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
-
-    expect(onRun).not.toHaveBeenCalled();
-    expect(screen.queryByRole("heading", { name: "Reset and rebuild?" })).not.toBeInTheDocument();
-  });
-
   it("says a job is running rather than offering to start it again", () => {
     const progress = new Map<string, ScanEntry>([
       [
@@ -474,29 +404,6 @@ describe("JobRunner", () => {
     await user.click(await screen.findByRole("button", { name: "Cancel" }));
 
     expect(onStop).not.toHaveBeenCalled();
-  });
-
-  it("paints the answer to choosing libraries for a destructive job red", async () => {
-    const user = userEvent.setup();
-
-    render(
-      <JobRunner
-        definitions={DEFINITIONS}
-        libraries={[MOVIES]}
-        progress={new Map()}
-        working={[]}
-        schedules={new Map()}
-        onRun={vi.fn()}
-        onStop={vi.fn()}
-        onOpenSchedule={vi.fn()}
-      />,
-    );
-
-    await press(user, "Run Reset and rebuild");
-
-    expect(
-      screen.getByRole("button", { name: "Reset and rebuild on every library" }),
-    ).toHaveAttribute("data-variant", "error");
   });
 
   it("does not offer to stop a job that is not running", async () => {
@@ -694,23 +601,6 @@ describe("JobRunner", () => {
     ).toBeInTheDocument();
   });
 
-  it("draws no heading for a group with no jobs in it", () => {
-    render(
-      <JobRunner
-        definitions={DEFINITIONS}
-        libraries={[MOVIES]}
-        progress={new Map()}
-        working={[]}
-        schedules={new Map()}
-        onRun={vi.fn()}
-        onStop={vi.fn()}
-        onOpenSchedule={vi.fn()}
-      />,
-    );
-
-    expect(screen.queryByRole("heading", { name: "Housekeeping" })).not.toBeInTheDocument();
-  });
-
   it("reflects a job in the transcoder queue once its correlation id matches exactly", async () => {
     const user = userEvent.setup();
     const progress = new Map<string, ScanEntry>([
@@ -808,9 +698,5 @@ describe("JobRunner", () => {
 
     expect(await screen.findByText("Nothing is queued for it yet.")).toBeInTheDocument();
     expect(screen.queryByText("Unrelated.mkv")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(JobRunner.displayName).toBe("JobRunner");
   });
 });

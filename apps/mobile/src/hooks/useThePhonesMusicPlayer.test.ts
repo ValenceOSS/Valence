@@ -14,12 +14,6 @@ beforeEach(() => {
 });
 
 describe("useThePhonesMusicPlayer", () => {
-  it("hands over the phone’s music player", async () => {
-    const { result } = await renderHook(() => useThePhonesMusicPlayer());
-
-    expect(result.current).toBe(mockPlayer);
-  });
-
   it("draws again with the next player once the last is let go", async () => {
     const first = mockPlayer;
     const { result } = await renderHook(() => useThePhonesMusicPlayer());

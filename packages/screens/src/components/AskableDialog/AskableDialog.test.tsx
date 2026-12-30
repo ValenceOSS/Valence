@@ -1019,10 +1019,6 @@ describe("AskableDialog", () => {
     );
   });
 
-  it("sets a display name so devtools can identify it", () => {
-    expect(AskableDialog.displayName).toBe("AskableDialog");
-  });
-
   it("opens a title a linked server has on its own page at once, as if it were here", async () => {
     fetchAskable.mockResolvedValue(
       aTitle({

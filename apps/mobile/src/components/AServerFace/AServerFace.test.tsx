@@ -61,21 +61,4 @@ describe("AServerFace", () => {
 
     expect(JSON.stringify(picture?.props.source)).toContain("/api/linked-servers/identity/picture");
   });
-
-  it("draws a round face at the size asked", async () => {
-    await render(
-      <AServerFace serverId={null} name="Home" colour="#3a8ee8" pictureAt={null} side={18} />,
-    );
-
-    expect(theDrawnRoot()).toHaveStyle({
-      width: 18,
-      height: 18,
-      borderRadius: 9,
-      overflow: "hidden",
-    });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AServerFace.displayName).toBe("AServerFace");
-  });
 });

@@ -1,4 +1,4 @@
-import { render, userEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import type { Share } from "@ValenceContracts/schemas/Share";
@@ -28,19 +28,6 @@ beforeEach(() => {
 });
 
 describe("AShareRow", () => {
-  it("says what it opens, how it stands and offers to revoke it", async () => {
-    const onWithdraw = jest.fn();
-    const drawn = await render(<AShareRow share={A_SHARE} now={NOW} onWithdraw={onWithdraw} />);
-
-    expect(drawn.getByText("Whole series")).toBeTruthy();
-    expect(drawn.getByText(/Not opened yet/u)).toBeTruthy();
-    expect(drawn.getByText("Live")).toBeTruthy();
-
-    await userEvent.press(drawn.getByText("Revoke"));
-
-    expect(onWithdraw).toHaveBeenCalledWith(A_SHARE);
-  });
-
   it("leaves out what would end a link that has already ended", async () => {
     const drawn = await render(
       <AShareRow share={{ ...A_SHARE, isRevoked: true }} now={NOW} onWithdraw={jest.fn()} />,
@@ -49,9 +36,5 @@ describe("AShareRow", () => {
     expect(drawn.getByText("Revoked")).toBeTruthy();
     expect(drawn.queryByText("Until revoked")).toBeNull();
     expect(drawn.queryByText("Revoke")).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AShareRow.displayName).toBe("AShareRow");
   });
 });

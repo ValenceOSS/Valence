@@ -7,8 +7,4 @@ describe("valenceStreamIndexOf", () => {
     expect(valenceStreamIndexOf(0)).toBeUndefined();
     expect(valenceStreamIndexOf(-1)).toBeUndefined();
   });
-
-  it("reads a stream as Valence’s index", () => {
-    expect(valenceStreamIndexOf(2)).toBe(1);
-  });
 });

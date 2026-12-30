@@ -19,9 +19,4 @@ describe("DatePicker", () => {
     await userEvent.click(await screen.findByRole("button", { name: /\b14 March 2026/u }));
     expect(onValueChange).toHaveBeenCalledWith(new Date(2026, 2, 14));
   });
-
-  it("says when nothing is picked", () => {
-    render(<DatePicker label="Release date" placeholder="Pick a date" />);
-    expect(screen.getByText("Pick a date")).toBeInTheDocument();
-  });
 });

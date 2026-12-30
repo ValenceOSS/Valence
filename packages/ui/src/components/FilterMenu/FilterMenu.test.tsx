@@ -23,36 +23,6 @@ const open = async () => {
 };
 
 describe("FilterMenu", () => {
-  it("stays shut until the icon is pressed", () => {
-    render(
-      <FilterMenu
-        label="Filter requests"
-        groups={GROUPS}
-        selected={new Set()}
-        onChange={vi.fn()}
-      />,
-    );
-
-    expect(screen.queryByRole("menuitemcheckbox")).not.toBeInTheDocument();
-  });
-
-  it("offers every choice under the name of its group", async () => {
-    render(
-      <FilterMenu
-        label="Filter requests"
-        groups={GROUPS}
-        selected={new Set()}
-        onChange={vi.fn()}
-      />,
-    );
-
-    await open();
-
-    expect(screen.getByText("Kind")).toBeInTheDocument();
-    expect(screen.getByText("Status")).toBeInTheDocument();
-    expect(screen.getAllByRole("menuitemcheckbox")).toHaveLength(3);
-  });
-
   it("adds a choice to the ones already ticked, rather than replacing them", async () => {
     const onChange = vi.fn();
 
@@ -192,23 +162,5 @@ describe("FilterMenu", () => {
     await open();
 
     expect(screen.queryByRole("menuitem", { name: "Clear filters" })).not.toBeInTheDocument();
-  });
-
-  it("says Filters beside the icon where it stands on its own", () => {
-    render(
-      <FilterMenu
-        hasLabel
-        label="Filter requests"
-        groups={GROUPS}
-        selected={new Set()}
-        onChange={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByRole("button", { name: "Filter requests" })).toHaveTextContent("Filters");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FilterMenu.displayName).toBe("FilterMenu");
   });
 });

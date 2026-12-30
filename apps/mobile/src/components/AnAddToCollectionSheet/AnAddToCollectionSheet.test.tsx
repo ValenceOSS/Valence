@@ -58,8 +58,4 @@ describe("AnAddToCollectionSheet", () => {
     expect(await drawn.findByText("Saga")).toBeTruthy();
     expect(drawn.queryByText("Unwatched")).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AnAddToCollectionSheet.displayName).toBe("AnAddToCollectionSheet");
-  });
 });

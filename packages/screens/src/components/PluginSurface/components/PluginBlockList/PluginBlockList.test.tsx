@@ -37,14 +37,4 @@ describe("PluginBlockList", () => {
     expect(first).not.toContainElement(screen.getByText("Between"));
     expect(first).not.toContainElement(screen.getByText("Alone"));
   });
-
-  it("draws the switch’s own label as the line’s text", () => {
-    draw();
-
-    expect(screen.getAllByText("Update my lists").length).toBeGreaterThan(0);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PluginBlockList.displayName).toBe("PluginBlockList");
-  });
 });

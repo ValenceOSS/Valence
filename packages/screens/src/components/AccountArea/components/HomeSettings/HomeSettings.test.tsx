@@ -117,16 +117,4 @@ describe("HomeSettings", () => {
 
     expect(screen.queryByText("libraries and genres")).not.toBeInTheDocument();
   });
-
-  it("offers the rows plugins add either way", async () => {
-    vi.mocked(useServerHas).mockReturnValue(false);
-
-    await drawn();
-
-    expect(screen.getByText("plugin rows")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(HomeSettings.displayName).toBe("HomeSettings");
-  });
 });

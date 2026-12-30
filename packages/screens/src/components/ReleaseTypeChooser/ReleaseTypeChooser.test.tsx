@@ -25,8 +25,4 @@ describe("ReleaseTypeChooser", () => {
 
     expect(onChange).toHaveBeenLastCalledWith([]);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ReleaseTypeChooser.displayName).toBe("ReleaseTypeChooser");
-  });
 });

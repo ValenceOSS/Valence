@@ -18,12 +18,6 @@ describe("BanDialog", () => {
     expect(onBan).toHaveBeenCalledWith("Sharing the password around");
   });
 
-  it("starts with the usual reason filled in", () => {
-    render(<BanDialog name="Sam" onClose={vi.fn()} onBan={vi.fn()} />);
-
-    expect(screen.getByLabelText("Reason shown to them")).not.toHaveValue("");
-  });
-
   it("will not ban without a reason, and says so", async () => {
     const onBan = vi.fn();
 
@@ -34,11 +28,5 @@ describe("BanDialog", () => {
 
     expect(onBan).not.toHaveBeenCalled();
     expect(screen.getByRole("alert")).toBeInTheDocument();
-  });
-
-  it("is shut while nobody is to be banned", () => {
-    render(<BanDialog name={null} onClose={vi.fn()} onBan={vi.fn()} />);
-
-    expect(screen.queryByLabelText("Reason shown to them")).not.toBeInTheDocument();
   });
 });

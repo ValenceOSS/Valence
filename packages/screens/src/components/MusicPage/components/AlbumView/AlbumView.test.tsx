@@ -46,15 +46,6 @@ beforeEach(() => {
 });
 
 describe("AlbumView", () => {
-  it("names the album, who it is by and when", async () => {
-    renderInAnAddress(<AlbumView albumId={ALBUM_ID} />);
-
-    expect(await screen.findByRole("heading", { name: "Even In Arcadia" })).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: "Sleep Token" }).length).toBeGreaterThan(0);
-    expect(screen.getByText("· 2025")).toBeInTheDocument();
-    expect(screen.getByText("· 2 songs")).toBeInTheDocument();
-  });
-
   it("opens the artist an album is by", async () => {
     renderInAnAddress(<AlbumView albumId={ALBUM_ID} />);
 
@@ -146,9 +137,5 @@ describe("AlbumView", () => {
     renderInAnAddress(<AlbumView albumId={ALBUM_ID} />);
 
     expect(await screen.findByRole("button", { name: /try again/i })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AlbumView.displayName).toBe("AlbumView");
   });
 });

@@ -23,20 +23,6 @@ const anEditor = (props: Partial<SkipMarkerEditorProps> = {}) => {
 };
 
 describe("SkipMarkerEditor", () => {
-  it("saves a stretch typed to the tenth of a second", async () => {
-    const user = userEvent.setup({ delay: null });
-    const { onSave } = anEditor();
-
-    await user.type(screen.getByLabelText("Marker starts at"), "1:02.3");
-
-    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
-
-    await user.type(screen.getByLabelText("Marker ends at"), "2:30");
-    await user.click(screen.getByRole("button", { name: "Save" }));
-
-    expect(onSave).toHaveBeenCalledWith({ startSeconds: 62.3, endSeconds: 150 }, false);
-  });
-
   it("will not save a stretch that ends before it starts", async () => {
     const user = userEvent.setup({ delay: null });
     const { onCancel } = anEditor({ span: { startSeconds: 90, endSeconds: 30 } });

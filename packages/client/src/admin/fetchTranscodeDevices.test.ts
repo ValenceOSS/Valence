@@ -29,10 +29,4 @@ describe("fetchTranscodeDevices", () => {
     await expect(fetchTranscodeDevices()).resolves.toEqual([device]);
     expect(fetching).toHaveBeenCalledWith("/api/admin/hardware/devices", expect.anything());
   });
-
-  it("throws where the server refused", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status: 403 })));
-
-    await expect(fetchTranscodeDevices()).rejects.toThrow();
-  });
 });

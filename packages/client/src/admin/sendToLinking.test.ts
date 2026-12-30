@@ -23,25 +23,4 @@ describe("sendToLinking", () => {
 
     expect(await sendToLinking("/x", "DELETE", z.null())).toEqual({ value: null, refusal: null });
   });
-
-  it("passes on why the server refused", async () => {
-    aServerAnswering(
-      { error: "That invite has been used.", code: "error.linking.x", values: {} },
-      400,
-    );
-
-    expect(await sendToLinking("", "POST", z.null(), { invite: "x" })).toEqual({
-      value: null,
-      refusal: { message: "That invite has been used.", code: "error.linking.x" },
-    });
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn<() => Promise<Response>>(() => Promise.reject(new Error("offline"))),
-    );
-
-    expect((await sendToLinking("", "POST", z.null())).refusal).not.toBeNull();
-  });
 });

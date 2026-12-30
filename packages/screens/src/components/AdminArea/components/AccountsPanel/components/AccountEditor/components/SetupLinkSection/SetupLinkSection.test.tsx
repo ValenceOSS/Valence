@@ -85,12 +85,6 @@ describe("SetupLinkSection", () => {
     expect(told.onChanged).toHaveBeenCalled();
   });
 
-  it("shows the link it holds to hand over", () => {
-    draw({ account: account(), held: LINK });
-
-    expect(screen.getByDisplayValue(LINK.url)).toBeInTheDocument();
-  });
-
   it("offers an account in use a link to choose a new password", () => {
     draw({ account: account({ canSignIn: true, setup: { state: "none", expiresAt: null } }) });
 

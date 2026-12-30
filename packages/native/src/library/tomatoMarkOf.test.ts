@@ -11,8 +11,4 @@ describe("tomatoMarkOf", () => {
   it("gives the green splat below 60%", () => {
     expect(tomatoMarkOf(59)).toEqual({ picture: rotten, label: "Rotten on Rotten Tomatoes" });
   });
-
-  it("tells the two apart", () => {
-    expect(fresh).not.toBe(rotten);
-  });
 });

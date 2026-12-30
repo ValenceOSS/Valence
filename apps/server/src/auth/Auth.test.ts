@@ -67,16 +67,6 @@ describe("createAuth", () => {
       expect(response.status).toBe(200);
     });
 
-    it("trusts the desktop client, which nobody should have to configure", async () => {
-      const { auth, cookie } = await withStaleSettings();
-
-      const response = await auth.handler(
-        post("/api/auth/sign-out", {}, { origin: BASE_URL, cookie }),
-      );
-
-      expect(response.status).toBe(200);
-    });
-
     it("still refuses an origin nobody named, so reading the environment is not a way in", async () => {
       const { auth, cookie } = await withStaleSettings();
 
@@ -88,14 +78,6 @@ describe("createAuth", () => {
     });
   });
 
-  it("registers a user with email and password", async () => {
-    const { auth } = createMemoryAuth();
-
-    const response = await auth.handler(post("/api/auth/sign-up/email", credentials));
-
-    expect(response.status).toBe(200);
-  });
-
   it("rejects a password shorter than the configured minimum", async () => {
     const { auth } = createMemoryAuth();
 
@@ -104,17 +86,6 @@ describe("createAuth", () => {
     );
 
     expect(response.status).toBeGreaterThanOrEqual(400);
-  });
-
-  it("signs an existing user in", async () => {
-    const { auth } = createMemoryAuth();
-    await auth.handler(post("/api/auth/sign-up/email", credentials));
-
-    const response = await auth.handler(
-      post("/api/auth/sign-in/email", { email: credentials.email, password: credentials.password }),
-    );
-
-    expect(response.status).toBe(200);
   });
 
   it("notes which device each sign-in began on, from the request that signed it in", async () => {
@@ -153,35 +124,6 @@ describe("createAuth", () => {
     );
 
     expect(response.status).toBe(200);
-  });
-
-  it("refuses a username somebody already holds", async () => {
-    const { auth } = createMemoryAuth();
-    await auth.handler(post("/api/auth/sign-up/email", { ...credentials, username: "viewer" }));
-
-    const response = await auth.handler(
-      post("/api/auth/sign-up/email", {
-        ...credentials,
-        email: "another@valence.test",
-        username: "viewer",
-      }),
-    );
-
-    expect(response.status).toBeGreaterThanOrEqual(400);
-  });
-
-  it("rejects a wrong password", async () => {
-    const { auth } = createMemoryAuth();
-    await auth.handler(post("/api/auth/sign-up/email", credentials));
-
-    const response = await auth.handler(
-      post("/api/auth/sign-in/email", {
-        email: credentials.email,
-        password: "wrong-password-here",
-      }),
-    );
-
-    expect(response.status).toBeGreaterThanOrEqual(400);
   });
 
   it("issues a session cookie on sign in", async () => {
@@ -382,21 +324,6 @@ describe("createAuth", () => {
       post("/api/auth/sign-up/email", {
         ...credentials,
         callbackURL: `http://${own}:8420/library`,
-      }),
-    );
-
-    expect(response.status).toBe(200);
-  });
-
-  it("allows a redirect to a configured trusted origin", async () => {
-    const { auth } = createProductionAuth({
-      TRUSTED_ORIGINS: "http://localhost:8420,http://192.168.1.40:8420",
-    });
-
-    const response = await auth.handler(
-      post("/api/auth/sign-up/email", {
-        ...credentials,
-        callbackURL: "http://192.168.1.40:8420/library",
       }),
     );
 

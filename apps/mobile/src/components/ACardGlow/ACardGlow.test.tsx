@@ -13,8 +13,6 @@ import { ACardGlow } from "./ACardGlow";
 
 jest.mock("@ValenceClient/profiles/fetchProfileList", () => ({ fetchProfileList: jest.fn() }));
 
-const PlacedSchema = z.object({ top: z.number() });
-
 const PaintedSchema = z.object({ experimental_backgroundImage: z.string() });
 
 /**
@@ -63,22 +61,5 @@ describe("ACardGlow", () => {
     await waitFor(() => {
       expect(isLitIn(theColours.light.accent)).toBe(true);
     });
-  });
-
-  it("reaches from above the top of the card’s head, taking no touches", async () => {
-    jest
-      .mocked(fetchProfileList)
-      .mockResolvedValue({ profiles: [aProfile()], chosenProfileId: null });
-
-    await render(<ACardGlow lit={0} headAt={200} />, { wrapper: CacheScope });
-
-    expect(theDrawnRoot()).toHaveProp("pointerEvents", "none");
-    expect(PlacedSchema.parse(StyleSheet.flatten(theDrawnRoot().props.style)).top).toBeLessThan(
-      200,
-    );
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ACardGlow.displayName).toBe("ACardGlow");
   });
 });

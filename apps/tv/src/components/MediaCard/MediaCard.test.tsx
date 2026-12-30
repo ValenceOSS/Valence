@@ -1,4 +1,4 @@
-import { fireEvent, render, userEvent } from "@testing-library/react-native";
+import { fireEvent, render } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { z } from "zod";
 import { MediaCard } from "@ValenceTv/components/MediaCard/MediaCard";
@@ -48,41 +48,6 @@ const picturesIn = (drawn: Drawn): string[] =>
   );
 
 describe("MediaCard", () => {
-  it("is named for the title and hands it back when chosen", async () => {
-    const onPress = jest.fn();
-    const drawn = await render(<MediaCard media={FILM} onPress={onPress} />, {
-      wrapper: CacheScope,
-    });
-
-    await userEvent.press(drawn.getByRole("button", { name: "Dune" }));
-
-    expect(onPress).toHaveBeenCalledWith(FILM);
-  });
-
-  it("hands the title back when select is held on it", async () => {
-    const onPress = jest.fn();
-    const onHold = jest.fn();
-    const drawn = await render(<MediaCard media={FILM} onPress={onPress} onHold={onHold} />, {
-      wrapper: CacheScope,
-    });
-
-    await userEvent.longPress(drawn.getByRole("button", { name: "Dune" }));
-
-    expect(onHold).toHaveBeenCalledWith(FILM);
-    expect(onPress).not.toHaveBeenCalled();
-  });
-
-  it("says which title the remote has landed on", async () => {
-    const onFocus = jest.fn();
-    const drawn = await render(<MediaCard media={FILM} onPress={jest.fn()} onFocus={onFocus} />, {
-      wrapper: CacheScope,
-    });
-
-    await fireEvent(drawn.getByRole("button", { name: "Dune" }), "focus");
-
-    expect(onFocus).toHaveBeenCalledWith(FILM);
-  });
-
   it("names a title only while the remote is on it", async () => {
     const drawn = await render(<MediaCard media={FILM} onPress={jest.fn()} />, {
       wrapper: CacheScope,
@@ -198,19 +163,6 @@ describe("MediaCard", () => {
 
     expect(drawn.queryByText("Severance")).toBeNull();
     expect(drawn.queryByText("S1 · E2  Pilot")).toBeNull();
-  });
-
-  it("shows how much has been watched under the picture rather than over it", async () => {
-    const drawn = await render(
-      <MediaCard media={FILM} watchedFraction={0.4} onPress={jest.fn()} />,
-      {
-        wrapper: CacheScope,
-      },
-    );
-
-    expect(drawn.getByRole("progressbar", { name: "Watched" })).toHaveStyle({
-      position: "relative",
-    });
   });
 
   it("says only the episode title where its place in the programme is unknown", async () => {

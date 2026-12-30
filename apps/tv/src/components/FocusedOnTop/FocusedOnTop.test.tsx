@@ -5,12 +5,6 @@ import { grownCards } from "@ValenceTv/focus/grownCards";
 import { HoldersAround } from "@ValenceTv/focus/HoldersAround";
 import { FocusedOnTop } from "@ValenceTv/components/FocusedOnTop/FocusedOnTop";
 
-const aCard = () => (
-  <FocusedOnTop style={{ width: 420 }}>
-    <Text>Arrival</Text>
-  </FocusedOnTop>
-);
-
 const AGrowingCard = () => {
   const holders = useContext(HoldersAround);
 
@@ -26,12 +20,6 @@ const AGrowingCard = () => {
 };
 
 describe("FocusedOnTop", () => {
-  it("sits among its neighbours while the remote is elsewhere", async () => {
-    const drawn = await render(aCard());
-
-    expect(drawn.getByText("Arrival").parent).not.toHaveStyle({ zIndex: 1 });
-  });
-
   it("draws above them once the card it holds has grown, and goes back as it shrinks", async () => {
     const drawn = await render(
       <FocusedOnTop style={{ width: 420 }}>
@@ -67,9 +55,5 @@ describe("FocusedOnTop", () => {
     }
 
     expect(onLayout).toHaveBeenCalledTimes(1);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FocusedOnTop.displayName).toBe("FocusedOnTop");
   });
 });

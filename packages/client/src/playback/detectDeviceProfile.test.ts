@@ -92,14 +92,6 @@ describe("detectDeviceProfile", () => {
     expect(profile.directPlayProfiles[0]?.audioCodecs).toEqual(["aac"]);
   });
 
-  it("takes any keyframe unless told otherwise", () => {
-    expect(build(supporting("avc1")).needsIdrKeyframes).toBe(false);
-  });
-
-  it("says when it needs IDR keyframes", () => {
-    expect(build(supporting("avc1"), { needsIdrKeyframes: true }).needsIdrKeyframes).toBe(true);
-  });
-
   it("claims only SDR by default", () => {
     expect(build(supporting("avc1")).supportedVideoRanges).toEqual(["SDR"]);
   });
@@ -137,10 +129,6 @@ describe("detectDeviceProfile", () => {
 
   it("claims webvtt subtitles only", () => {
     expect(build(supporting("avc1")).supportedSubtitleFormats).toEqual(["webvtt"]);
-  });
-
-  it("carries the client name through", () => {
-    expect(build(supporting("avc1"), { name: "Living room" }).name).toBe("Living room");
   });
 
   describe("the limits a browser can actually be asked about", () => {

@@ -38,8 +38,4 @@ describe("GroupedMenuItems", () => {
 
     expect(onChoose).toHaveBeenCalledOnce();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(GroupedMenuItems.displayName).toBe("GroupedMenuItems");
-  });
 });

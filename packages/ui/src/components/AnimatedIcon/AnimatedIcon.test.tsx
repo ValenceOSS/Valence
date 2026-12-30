@@ -20,25 +20,6 @@ afterEach(() => {
 });
 
 describe("AnimatedIcon", () => {
-  it("draws the icon it was given", () => {
-    render(<AnimatedIcon isPlaying={false} icon={<span data-testid="mark">mark</span>} />);
-
-    expect(screen.getByTestId("mark")).toBeInTheDocument();
-  });
-
-  it("holds the filled twin ready for the gestures that fill", () => {
-    render(
-      <AnimatedIcon
-        gesture="fill"
-        isPlaying
-        icon={<span data-testid="line">line</span>}
-        activeIcon={<span data-testid="filled">filled</span>}
-      />,
-    );
-
-    expect(screen.getByTestId("filled")).toBeInTheDocument();
-  });
-
   it("hides the filled twin from a reader, the icon underneath having said it", () => {
     render(
       <AnimatedIcon
@@ -147,9 +128,5 @@ describe("AnimatedIcon", () => {
     expect(screen.getByTestId("face").parentElement?.style.transform ?? "").not.toContain(
       "translate",
     );
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AnimatedIcon.displayName).toBe("AnimatedIcon");
   });
 });

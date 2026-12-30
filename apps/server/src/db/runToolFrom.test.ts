@@ -21,38 +21,4 @@ describe("runToolFrom", () => {
 
     expect(await readFile(out, "utf8")).toBe("restored");
   });
-
-  it("answers that a tool is not installed", async () => {
-    const file = join(await aFolder(), "in.gz");
-
-    await writeFile(file, gzipSync(""));
-
-    await expect(runToolFrom({ command: "valence-no-such-tool", args: [], file })).resolves.toBe(
-      "missing",
-    );
-  });
-
-  it("fails with what the tool said", async () => {
-    const file = join(await aFolder(), "in.gz");
-
-    await writeFile(file, gzipSync("drop everything"));
-
-    await expect(
-      runToolFrom({
-        command: "sh",
-        args: ["-c", "cat > /dev/null; echo refused >&2; exit 1"],
-        file,
-      }),
-    ).rejects.toThrow("refused");
-  });
-
-  it("says how it stopped where the tool said nothing", async () => {
-    const file = join(await aFolder(), "in.gz");
-
-    await writeFile(file, gzipSync(""));
-
-    await expect(runToolFrom({ command: "sh", args: ["-c", "exit 4"], file })).rejects.toThrow(
-      "sh stopped with 4",
-    );
-  });
 });

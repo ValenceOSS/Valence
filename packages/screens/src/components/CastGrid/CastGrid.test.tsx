@@ -37,13 +37,6 @@ describe("CastGrid", () => {
     expect(screen.getAllByText(/Player /)).toHaveLength(14);
   });
 
-  it("keeps the last face in the document, where a swapped page would drop it", () => {
-    rowOf(1100, 2400);
-    render(<CastGrid members={members} />);
-
-    expect(screen.getByText("Player 14")).toBeInTheDocument();
-  });
-
   it("offers arrows to turn by, since a mouse cannot scroll a row sideways", () => {
     rowOf(1100, 2400);
     render(<CastGrid members={members} />);
@@ -68,13 +61,6 @@ describe("CastGrid", () => {
     expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: "smooth" }));
   });
 
-  it("says how many there are in total, once there are more than one page of them", () => {
-    rowOf(1100, 2400);
-    render(<CastGrid members={members} />);
-
-    expect(screen.getByText("14")).toBeInTheDocument();
-  });
-
   it("offers nowhere to turn when everybody already fits", () => {
     rowOf(1100, 1100);
     render(<CastGrid members={members.slice(0, 4)} />);
@@ -93,44 +79,6 @@ describe("CastGrid", () => {
     expect(screen.getByText("A")).toBeInTheDocument();
   });
 
-  it("draws the photograph where there is one, rather than the figure", () => {
-    const { container } = render(
-      <CastGrid
-        members={[
-          {
-            personId: 1245,
-            name: "Amy Adams",
-            role: "Louise",
-            imageUrl: "http://localhost/amy.jpg",
-          },
-        ]}
-      />,
-    );
-
-    expect(container.querySelector("img")).toHaveAttribute("src", "http://localhost/amy.jpg");
-    expect(container.querySelector("svg")).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CastGrid.displayName).toBe("CastGrid");
-  });
-  it("opens a performer the catalogue gave an identifier", async () => {
-    const onOpenPerson = vi.fn();
-
-    render(
-      <CastGrid
-        members={[{ personId: 1245, name: "Amy Adams", role: "Louise", imageUrl: null }]}
-        onOpenPerson={onOpenPerson}
-      />,
-    );
-
-    await userEvent.click(screen.getByRole("button", { name: "About Amy Adams" }));
-
-    expect(onOpenPerson).toHaveBeenCalledWith(
-      expect.objectContaining({ personId: 1245, name: "Amy Adams" }),
-    );
-  });
-
   it("will not open a name the catalogue never matched", () => {
     const onOpenPerson = vi.fn();
 
@@ -144,13 +92,6 @@ describe("CastGrid", () => {
     expect(screen.queryByRole("button", { name: "About Amy Adams" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "About Amy Adams" })).not.toBeInTheDocument();
     expect(onOpenPerson).not.toHaveBeenCalled();
-  });
-
-  it("still names everybody when there is nowhere to open them", () => {
-    render(<CastGrid members={[{ name: "Amy Adams", role: "Louise", imageUrl: null }]} />);
-
-    expect(screen.getByText("Amy Adams")).toBeInTheDocument();
-    expect(screen.getByText("Louise")).toBeInTheDocument();
   });
 
   it("makes a performer who can be opened a link, which a plain click still opens here", async () => {

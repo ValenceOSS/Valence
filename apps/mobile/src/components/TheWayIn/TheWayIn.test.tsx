@@ -59,42 +59,6 @@ afterEach(() => {
 });
 
 describe("TheWayIn", () => {
-  it("asks who is watching", async () => {
-    answering({ profiles: [], splashscreen: null, message: null });
-
-    const drawn = await render(
-      around(
-        <TheWayIn
-          onPicked={jest.fn()}
-          onIn={jest.fn()}
-          onElsewhere={jest.fn()}
-          onDownloads={jest.fn()}
-        />,
-      ),
-    );
-
-    expect(drawn.getByText("Who’s watching?")).toBeTruthy();
-  });
-
-  it("draws a face for everybody who lives here", async () => {
-    answering({ profiles: [A_FACE], splashscreen: null, message: null });
-
-    const drawn = await render(
-      around(
-        <TheWayIn
-          onPicked={jest.fn()}
-          onIn={jest.fn()}
-          onElsewhere={jest.fn()}
-          onDownloads={jest.fn()}
-        />,
-      ),
-    );
-
-    await waitFor(() => {
-      expect(drawn.getByText("Dan")).toBeTruthy();
-    });
-  });
-
   it("says so where the server did not answer, rather than showing nobody", async () => {
     globalThis.fetch = jest.fn().mockRejectedValue(new Error("unreachable"));
 
@@ -195,24 +159,6 @@ describe("TheWayIn", () => {
     );
 
     expect(drawn.getByRole("button", { name: "Sign in with a passkey" })).toBeTruthy();
-  });
-
-  it("offers no passkey where the server is reached by an IP address", async () => {
-    answering({ profiles: [], splashscreen: null, message: null });
-
-    const drawn = await render(
-      around(
-        <TheWayIn
-          onPicked={jest.fn()}
-          onIn={jest.fn()}
-          onElsewhere={jest.fn()}
-          onDownloads={jest.fn()}
-        />,
-      ),
-    );
-
-    expect(drawn.queryByRole("button", { name: "Sign in with a passkey" })).toBeNull();
-    expect(drawn.getByRole("button", { name: "Change server" })).toBeTruthy();
   });
 
   it("offers the downloads where the server did not answer and the phone keeps only music", async () => {

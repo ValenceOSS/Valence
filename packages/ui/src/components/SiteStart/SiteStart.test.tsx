@@ -13,12 +13,6 @@ const InSite = ({ to, className, children }: InSiteLinkProps) => (
 );
 
 describe("SiteStart", () => {
-  it("asks whether the reader is ready to get started", () => {
-    render(<SiteStart here="landing" InSiteLink={InSite} />);
-
-    expect(screen.getByRole("heading", { name: "Ready to get started?" })).toBeInTheDocument();
-  });
-
   it("reaches the downloads through the main site’s own link on it", () => {
     render(<SiteStart here="landing" InSiteLink={InSite} />);
 
@@ -40,9 +34,5 @@ describe("SiteStart", () => {
       "href",
       "https://getvalence.app/downloads",
     );
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SiteStart.displayName).toBe("SiteStart");
   });
 });

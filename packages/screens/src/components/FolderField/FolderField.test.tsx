@@ -28,8 +28,4 @@ describe("FolderField", () => {
 
     expect(onValueChange).toHaveBeenCalledWith("/media/films");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FolderField.displayName).toBe("FolderField");
-  });
 });

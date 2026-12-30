@@ -16,14 +16,6 @@ beforeEach(() => {
 });
 
 describe("thePhonesMusicPlayer", () => {
-  it("is one player for the whole phone", () => {
-    expect(thePhonesMusicPlayer()).toBe(thePhonesMusicPlayer());
-  });
-
-  it("starts with nothing playing", () => {
-    expect(thePhonesMusicPlayer().read().current).toBeNull();
-  });
-
   it("puts the song on the lock screen, as the whole of what plays", () => {
     thePhonesMusicPlayer().play([aTrack(1)], 0);
 

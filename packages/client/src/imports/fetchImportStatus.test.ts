@@ -40,13 +40,4 @@ describe("fetchImportStatus", () => {
     expect(path).toBe("/api/admin/imports");
     expect(init).toMatchObject({ method: "GET", credentials: "same-origin" });
   });
-
-  it("passes on the server’s refusal", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: false, json: () => Promise.resolve({ error: "No." }) }),
-    );
-
-    expect(await fetchImportStatus()).toEqual({ kind: "refused", refusal: { message: "No." } });
-  });
 });

@@ -84,8 +84,4 @@ describe("RankedChoices", () => {
 
     expect(screen.getByRole("button", { name: "Add" })).toBeDisabled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RankedChoices.displayName).toBe("RankedChoices");
-  });
 });

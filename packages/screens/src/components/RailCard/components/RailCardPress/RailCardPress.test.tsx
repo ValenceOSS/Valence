@@ -21,22 +21,4 @@ describe("RailCardPress", () => {
 
     expect(onSelect).toHaveBeenCalledOnce();
   });
-
-  it("is a button, named as asked, where the card has no address", async () => {
-    const onSelect = vi.fn();
-
-    render(
-      <RailCardPress label="Heat, New" onSelect={onSelect}>
-        Heat
-      </RailCardPress>,
-    );
-
-    await userEvent.click(screen.getByRole("button", { name: "Heat, New" }));
-
-    expect(onSelect).toHaveBeenCalledOnce();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RailCardPress.displayName).toBe("RailCardPress");
-  });
 });

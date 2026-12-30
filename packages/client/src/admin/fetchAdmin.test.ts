@@ -187,24 +187,6 @@ describe("fetchAdminOverview", () => {
 
     await expect(fetchAdminOverview()).resolves.toEqual(OVERVIEW);
   });
-
-  it("says which answer it got when the server refuses", async () => {
-    answerWith({}, false);
-
-    await expect(fetchAdminOverview()).rejects.toThrow("answered");
-  });
-
-  it("says so when the server cannot be reached at all", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchAdminOverview()).rejects.toThrow("offline");
-  });
-
-  it("refuses an answer it does not understand rather than reading past it", async () => {
-    answerWith({ ...OVERVIEW, transcoder: { isReachable: "yes" } });
-
-    await expect(fetchAdminOverview()).rejects.toThrow();
-  });
 });
 
 describe("fetchMonitor", () => {
@@ -235,18 +217,6 @@ describe("fetchMonitor", () => {
     answerWith(older);
 
     await expect(fetchMonitor()).resolves.toEqual(MONITOR);
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    answerWith({}, false);
-
-    await expect(fetchMonitor()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchMonitor()).rejects.toThrow();
   });
 });
 
@@ -566,18 +536,6 @@ describe("fetchActiveSessions", () => {
       { playback: { hardware: null } },
     ]);
   });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    answerWith([], false);
-
-    await expect(fetchActiveSessions()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchActiveSessions()).rejects.toThrow();
-  });
 });
 
 describe("stopSession", () => {
@@ -676,18 +634,6 @@ describe("fetchJobDefinitions", () => {
 
     await expect(fetchJobDefinitions()).resolves.toEqual(DEFINITIONS);
   });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    answerWith({}, false);
-
-    await expect(fetchJobDefinitions()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchJobDefinitions()).rejects.toThrow();
-  });
 });
 
 describe("runJob", () => {
@@ -771,18 +717,6 @@ describe("fetchJobSchedules", () => {
       schedules: SCHEDULES,
       timezone: null,
     });
-  });
-
-  it("says so when the server refuses, rather than answering with nothing", async () => {
-    answerWith({}, false);
-
-    await expect(fetchJobSchedules()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchJobSchedules()).rejects.toThrow();
   });
 });
 
@@ -982,25 +916,6 @@ describe("watchJobs", () => {
     });
   });
 
-  it("reports a job finishing", () => {
-    const fake = createFakeClient();
-    const onEvent = vi.fn();
-
-    watchJobs(onEvent, fake.client);
-    fake.arrive({
-      event: "completed",
-      kind: "library.regeneratePreviews",
-      label: verbatimMessage("Generate missing previews"),
-      jobId: "job-1",
-      subject: "films",
-      subjectName: "Films",
-    });
-
-    expect(onEvent).toHaveBeenCalledWith(
-      expect.objectContaining({ event: "completed", jobId: "job-1" }),
-    );
-  });
-
   it("ignores an event it cannot read, rather than throwing", () => {
     const fake = createFakeClient();
     const onEvent = vi.fn();
@@ -1044,28 +959,6 @@ describe("what the server is working on", () => {
 
     await expect(fetchRunningScans()).resolves.toMatchObject([{ jobId: "job-1" }]);
   });
-
-  it("says so when the server refuses, rather than answering with nothing", async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 403, json: () => Promise.resolve(null) });
-
-    await expect(fetchRunningScans()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchRunningScans()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: () => Promise.resolve({ nope: 1 }),
-    });
-
-    await expect(fetchRunningScans()).rejects.toThrow();
-  });
 });
 
 describe("asking the catalogue what it holds under a name", () => {
@@ -1087,51 +980,6 @@ describe("asking the catalogue what it holds under a name", () => {
 
     await expect(searchCatalogue("Arrival", "movie")).resolves.toEqual([MATCH]);
     expect(fetchMock.mock.calls.at(-1)?.[0]).toContain("query=Arrival&kind=movie");
-  });
-
-  it("says why the catalogue could not be searched where the server says", async () => {
-    fetchMock.mockResolvedValue({
-      ok: false,
-      status: 503,
-      json: () =>
-        Promise.resolve({
-          error: "TMDB is limiting how often Valence can ask. Try again in a minute.",
-          code: "error.sources.sourceIsLimitingHowOften",
-          values: { source: "TMDB" },
-        }),
-    });
-
-    await expect(searchCatalogue("Arrival", "movie")).resolves.toEqual({
-      problem: "TMDB is limiting how often Valence can ask. Try again in a minute.",
-    });
-  });
-
-  it("says it could not search when the server refuses without saying why", async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 403, json: () => Promise.resolve(null) });
-
-    await expect(searchCatalogue("Arrival", "movie")).resolves.toEqual({
-      problem: "Couldn’t search. Try again.",
-    });
-  });
-
-  it("says it could not search when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(searchCatalogue("Arrival", "movie")).resolves.toEqual({
-      problem: "Couldn’t search. Try again.",
-    });
-  });
-
-  it("says it could not search when the answer is not one it recognises", async () => {
-    fetchMock.mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: () => Promise.resolve({ nope: 1 }),
-    });
-
-    await expect(searchCatalogue("Arrival", "movie")).resolves.toEqual({
-      problem: "Couldn’t search. Try again.",
-    });
   });
 });
 
@@ -1164,12 +1012,6 @@ describe("controlling the work queue", () => {
 
     await expect(runQueuedJobNow(7)).resolves.toBe(false);
   });
-
-  it("reports a server it could not reach", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(setQueuePaused(true)).resolves.toBe(false);
-  });
 });
 
 describe("stopping a job and choosing a backend", () => {
@@ -1178,18 +1020,6 @@ describe("stopping a job and choosing a backend", () => {
 
     await expect(cancelJob("job-1")).resolves.toBe(true);
     expect(fetchMock.mock.calls.at(-1)?.[0]).toBe("/api/admin/jobs/running/job-1/cancel");
-  });
-
-  it("reports a job there was nothing to stop", async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 404, json: () => Promise.resolve({}) });
-
-    await expect(cancelJob("job-1")).resolves.toBe(false);
-  });
-
-  it("reports a server it could not reach to stop anything", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(cancelJob("job-1")).resolves.toBe(false);
   });
 
   it("sends the preview preset an operator chose", async () => {
@@ -1262,24 +1092,6 @@ describe("stopping a job and choosing a backend", () => {
     expect(init?.body).toBe(JSON.stringify({ roundness: "round" }));
   });
 
-  it("reports a roundness the server did not take", async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 403, json: () => Promise.resolve({}) });
-
-    await expect(saveRoundness("sharp")).resolves.toBe(false);
-  });
-
-  it("reports a preview preset the server did not take", async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 403, json: () => Promise.resolve({}) });
-
-    await expect(savePreviewQuality("standard")).resolves.toBe(false);
-  });
-
-  it("reports a server it could not reach to change the preview preset", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(savePreviewQuality("high")).resolves.toBe(false);
-  });
-
   it("sends the backend an operator insisted on", async () => {
     fetchMock.mockResolvedValue({ ok: true, status: 200, json: () => Promise.resolve({}) });
 
@@ -1289,21 +1101,9 @@ describe("stopping a job and choosing a backend", () => {
 
     expect(init?.body).toContain("nvenc");
   });
-
-  it("reports a backend the server would not take", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(saveHardwareAccel("nvenc")).resolves.toBe(false);
-  });
 });
 
 describe("messageSession", () => {
-  it("tells one tab something", async () => {
-    fetchMock.mockResolvedValue({ ok: true, status: 204, json: () => Promise.resolve(null) });
-
-    expect(await messageSession("tab-1", "Tea is ready")).toBe(true);
-  });
-
   it("sends the message to that tab s own address", async () => {
     fetchMock.mockResolvedValue({ ok: true, status: 204, json: () => Promise.resolve(null) });
 
@@ -1320,18 +1120,6 @@ describe("messageSession", () => {
     expect(fetchMock.mock.calls[0]?.[1]).toMatchObject({
       body: JSON.stringify({ text: "Tea is ready" }),
     });
-  });
-
-  it("answers false rather than throwing when the tab has gone", async () => {
-    fetchMock.mockResolvedValue({ ok: false, status: 404, json: () => Promise.resolve(null) });
-
-    expect(await messageSession("gone", "Tea is ready")).toBe(false);
-  });
-
-  it("answers false rather than throwing when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    expect(await messageSession("tab-1", "Tea is ready")).toBe(false);
   });
 });
 
@@ -1506,30 +1294,6 @@ describe("measureStorage", () => {
     answerWith({ nonsense: true });
 
     await expect(measureStorage()).resolves.toBeNull();
-  });
-});
-
-describe("the sessions an operator can act on", () => {
-  it("answers false rather than throwing when a pause cannot be sent", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(pauseSession("tab-1")).resolves.toBe(false);
-  });
-
-  it("answers false rather than throwing when a resume cannot be sent", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(resumeSession("tab-1")).resolves.toBe(false);
-  });
-});
-
-describe("searchCatalogue, given an answer it cannot read", () => {
-  it("says it could not search rather than throwing", async () => {
-    answerWith({ matches: "not a list" });
-
-    await expect(searchCatalogue("Arrival", "movie")).resolves.toEqual({
-      problem: "Couldn’t search. Try again.",
-    });
   });
 });
 

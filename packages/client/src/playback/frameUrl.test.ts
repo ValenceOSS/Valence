@@ -8,10 +8,6 @@ describe("frameUrl", () => {
     );
   });
 
-  it("puts the moment in the address, so each frame is cached on its own", () => {
-    expect(frameUrl("abc", 30)).not.toBe(frameUrl("abc", 60));
-  });
-
   it("asks for whole seconds, since a fraction of one is not an address", () => {
     expect(frameUrl("abc", 30.7)).toContain("seconds=30");
   });

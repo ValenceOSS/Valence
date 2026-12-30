@@ -17,18 +17,6 @@ const aTitle = (id: string, title: string): CatalogueTitle => ({
 const TITLES = [aTitle("1", "Dune"), aTitle("2", "Arrival"), aTitle("3", "Sicario")];
 
 describe("CatalogueShelf", () => {
-  it("names the row and shows what is on it", async () => {
-    const drawn = await render(
-      <CatalogueShelf title="Trending" titles={TITLES} onOpen={jest.fn()} />,
-      { wrapper: CacheScope },
-    );
-
-    expect(drawn.getByText("Trending")).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "Dune" })).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "Arrival" })).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "Sicario" })).toBeTruthy();
-  });
-
   it("says which title was chosen", async () => {
     const onOpen = jest.fn();
     const drawn = await render(

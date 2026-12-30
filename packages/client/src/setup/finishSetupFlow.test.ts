@@ -27,10 +27,4 @@ describe("finishSetupFlow", () => {
 
     await expect(finishSetupFlow()).resolves.toBe(false);
   });
-
-  it("says no when the server answers with something else", async () => {
-    fetchMock.mockResolvedValue(Response.json({ isFlowOpen: true }));
-
-    await expect(finishSetupFlow()).resolves.toBe(false);
-  });
 });

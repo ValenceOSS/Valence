@@ -123,8 +123,4 @@ describe("ThisServerCard", () => {
 
     expect(screen.getByText("Not reachable from other servers")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ThisServerCard.displayName).toBe("ThisServerCard");
-  });
 });

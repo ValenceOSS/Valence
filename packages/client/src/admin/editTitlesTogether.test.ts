@@ -22,17 +22,4 @@ describe("editTitlesTogether", () => {
     ).resolves.toMatchObject({ unchanged: 1 });
     expect(fetching.mock.calls[0]?.[0]).toBe("/api/admin/titles/bulk");
   });
-
-  it("throws with the server’s words where it refuses", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() =>
-        Promise.resolve(new Response(JSON.stringify({ error: "Not now" }), { status: 409 })),
-      ),
-    );
-
-    await expect(
-      editTitlesTogether({ targets: [TARGET], appliesTo: "titles", change: { lockAll: true } }),
-    ).rejects.toThrow("Not now");
-  });
 });

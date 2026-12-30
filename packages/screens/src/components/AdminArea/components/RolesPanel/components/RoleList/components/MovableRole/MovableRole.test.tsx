@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Reorder } from "motion/react";
 import { describe, expect, it, vi } from "vitest";
@@ -40,14 +40,6 @@ const draw = (onPress = vi.fn(), onDragEnd = vi.fn()) =>
   );
 
 describe("MovableRole", () => {
-  it("stands as one item of the list of roles, holding its face", () => {
-    draw();
-
-    const item = within(screen.getByRole("list", { name: "Roles" })).getByRole("listitem");
-
-    expect(item).toContainElement(screen.getByRole("button", { name: "Member" }));
-  });
-
   it("lets a press that is not a drag through to its face", async () => {
     const onPress = vi.fn();
     const onDragEnd = vi.fn();
@@ -68,9 +60,5 @@ describe("MovableRole", () => {
     await userEvent.click(screen.getByRole("button", { name: "Actions for Member" }));
 
     expect(onDragEnd).not.toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MovableRole.displayName).toBe("MovableRole");
   });
 });

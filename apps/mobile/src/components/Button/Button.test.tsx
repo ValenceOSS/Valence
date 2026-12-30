@@ -4,12 +4,6 @@ import { Plus } from "@keyline-icons/react-native";
 import { Button } from "./Button";
 
 describe("Button", () => {
-  it("says what it does", async () => {
-    const drawn = await render(<Button onPress={jest.fn()}>Connect</Button>);
-
-    expect(drawn.getByText("Connect")).toBeTruthy();
-  });
-
   it("draws its icon after what it says, as the web does", async () => {
     const laidOut = JSON.stringify(
       (
@@ -22,15 +16,6 @@ describe("Button", () => {
     );
 
     expect(laidOut.indexOf("RNSVG")).toBeGreaterThan(laidOut.lastIndexOf("Add time"));
-  });
-
-  it("does it when pressed", async () => {
-    const onPress = jest.fn();
-    const drawn = await render(<Button onPress={onPress}>Connect</Button>);
-
-    await userEvent.press(drawn.getByText("Connect"));
-
-    expect(onPress).toHaveBeenCalled();
   });
 
   it("shows it is working over its words, keeping their room, so nobody presses twice", async () => {
@@ -76,38 +61,9 @@ describe("Button", () => {
 
     expect(onPress).not.toHaveBeenCalled();
   });
-
-  it("is a button to anything reading the screen aloud", async () => {
-    const drawn = await render(<Button onPress={jest.fn()}>Connect</Button>);
-
-    expect(drawn.getByRole("button")).toBeTruthy();
-  });
 });
 
 describe("a bare one", () => {
-  it("presses what it was given, rather than turning it into words", async () => {
-    const drawn = await render(
-      <Button tone="bare" label="Arrival" onPress={jest.fn()}>
-        <Text>Arrival</Text>
-      </Button>,
-    );
-
-    expect(drawn.getByText("Arrival")).toBeTruthy();
-  });
-
-  it("still takes a press", async () => {
-    const onPress = jest.fn();
-    const drawn = await render(
-      <Button tone="bare" label="Arrival" onPress={onPress}>
-        <Text>Arrival</Text>
-      </Button>,
-    );
-
-    await userEvent.press(drawn.getByLabelText("Arrival"));
-
-    expect(onPress).toHaveBeenCalled();
-  });
-
   it("says which one is picked, where it is one of several", async () => {
     const drawn = await render(
       <Button tone="bare" label="Arrival" isChosen onPress={jest.fn()}>

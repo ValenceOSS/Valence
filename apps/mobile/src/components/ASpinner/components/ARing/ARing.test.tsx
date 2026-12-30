@@ -13,12 +13,6 @@ afterEach(() => {
 });
 
 describe("ARing", () => {
-  it("is drawn the size it is asked for", async () => {
-    const drawn = await render(<ARing colour="#ffffff" size={50} label="Loading" />);
-
-    expect(drawn.getByLabelText("Loading")).toHaveStyle({ height: 50, width: 50 });
-  });
-
   it("turns on one animation the phone runs itself, rather than being drawn again each tick", async () => {
     const looping = jest.spyOn(Animated, "loop");
     const timing = jest.spyOn(Animated, "timing");

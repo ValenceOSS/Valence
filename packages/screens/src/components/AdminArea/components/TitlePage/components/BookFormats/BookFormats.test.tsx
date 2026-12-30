@@ -27,8 +27,4 @@ describe("BookFormats", () => {
     expect(screen.getByRole("img", { name: "12 parts, Available" })).toBeInTheDocument();
     expect(screen.getByText(/Ann Reader/)).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BookFormats.displayName).toBe("BookFormats");
-  });
 });

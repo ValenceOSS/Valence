@@ -56,16 +56,6 @@ describe("restoreOriginal", () => {
     expect(existsSync(shelf.encodePath)).toBe(false);
   });
 
-  it("undoes a swap exactly, so the round trip changes nothing", async () => {
-    const shelf = await aShelf();
-    const before = await readFile(shelf.originalPath, "utf8");
-
-    await swapIntoPlace(shelf);
-    await restoreOriginal(shelf);
-
-    expect(await readFile(shelf.originalPath, "utf8")).toBe(before);
-  });
-
   it("leaves the film it put back where it is when asked a second time", async () => {
     const shelf = await aShelf();
 

@@ -7,8 +7,4 @@ describe("escapedForMusicBrainz", () => {
       'AC\\/DC\\: \\"Back\\" \\(in Black\\)',
     );
   });
-
-  it("leaves ordinary words alone", () => {
-    expect(escapedForMusicBrainz("Sleep Token")).toBe("Sleep Token");
-  });
 });

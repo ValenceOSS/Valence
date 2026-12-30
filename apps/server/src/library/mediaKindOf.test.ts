@@ -19,10 +19,6 @@ describe("mediaKindOf", () => {
     expect(mediaKindOf({ seriesTitle: null }, "anime")).toBe("movie");
   });
 
-  it("still calls something with no series in a film library a film", () => {
-    expect(mediaKindOf({ seriesTitle: null }, "movies")).toBe("movie");
-  });
-
   it("calls anything in a books library a book, series or not", () => {
     expect(mediaKindOf({ seriesTitle: "Berserk" }, "books")).toBe("book");
   });

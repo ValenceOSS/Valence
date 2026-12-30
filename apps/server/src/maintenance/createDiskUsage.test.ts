@@ -19,11 +19,4 @@ describe("createDiskUsage", () => {
   it("says when it looked", async () => {
     expect((await createDiskUsage({ measure: counting(1) }).refresh()).atMs).toBeGreaterThan(0);
   });
-
-  it("gives back a way to stop counting", () => {
-    const stop = createDiskUsage({ measure: counting(1), everyMs: 10 }).watch();
-
-    expect(typeof stop).toBe("function");
-    stop();
-  });
 });

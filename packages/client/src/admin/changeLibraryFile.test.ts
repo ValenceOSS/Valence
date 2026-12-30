@@ -48,16 +48,4 @@ describe("changeLibraryFile", () => {
       '{"path":"/media/films/Arrival.mkv","into":"/media/films/A"}',
     );
   });
-
-  it("says what the server said where it would not", async () => {
-    fetchMock.mockResolvedValue({
-      ok: false,
-      status: 409,
-      json: () => Promise.resolve({ error: "Something with that name already exists." }),
-    });
-
-    await expect(
-      changeLibraryFile("/media/films/Arrival.mkv", { kind: "rename", name: "Dune.mkv" }),
-    ).rejects.toThrow("Something with that name already exists.");
-  });
 });

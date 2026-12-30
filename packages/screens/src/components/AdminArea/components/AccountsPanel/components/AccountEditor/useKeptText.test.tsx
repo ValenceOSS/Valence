@@ -30,12 +30,6 @@ beforeEach(() => {
 });
 
 describe("useKeptText", () => {
-  it("shows what the account holds", () => {
-    render(<Field saved="Dan" />);
-
-    expect(theField()).toHaveValue("Dan");
-  });
-
   it("keeps a new value when the field is left, and not with each letter typed", async () => {
     const user = userEvent.setup();
 

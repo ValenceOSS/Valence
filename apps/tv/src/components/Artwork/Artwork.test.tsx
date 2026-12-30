@@ -136,20 +136,6 @@ describe("Artwork", () => {
     );
   });
 
-  it("loads the picture filling the screen ahead of the rest", async () => {
-    await render(<Artwork path="/api/media/1/image/backdrop" isUrgent />);
-
-    expect(mockDrawnImage).toHaveBeenLastCalledWith(expect.objectContaining({ priority: "high" }));
-  });
-
-  it("dissolves a changed picture in where it is told how long to take", async () => {
-    await render(<Artwork path="/api/media/1/image/backdrop" crossfadeMs={600} />);
-
-    expect(mockDrawnImage).toHaveBeenLastCalledWith(
-      expect.objectContaining({ transition: { duration: 600, effect: "cross-dissolve" } }),
-    );
-  });
-
   it("knows each picture by where it is served otherwise", async () => {
     await render(<Artwork path="/api/media/1/image/poster" />);
 

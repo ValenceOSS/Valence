@@ -91,16 +91,4 @@ describe("TheWhileWatching", () => {
     expect(drawn.queryByLabelText("Prefer the best version")).toBeNull();
     expect(drawn.getByLabelText("Skip intros automatically")).toBeTruthy();
   });
-
-  it("leaves the seasonal rows to the home page", async () => {
-    const drawn = await render(<TheWhileWatching />, { wrapper: CacheScope });
-
-    await drawn.findByText("Ask if you’re still watching");
-
-    expect(drawn.queryByLabelText("Seasonal rows")).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheWhileWatching.displayName).toBe("TheWhileWatching");
-  });
 });

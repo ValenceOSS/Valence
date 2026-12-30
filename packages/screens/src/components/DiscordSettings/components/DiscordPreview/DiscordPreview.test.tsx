@@ -62,8 +62,4 @@ describe("DiscordPreview", () => {
 
     expect(pickAgain).toHaveBeenCalledOnce();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DiscordPreview.displayName).toBe("DiscordPreview");
-  });
 });

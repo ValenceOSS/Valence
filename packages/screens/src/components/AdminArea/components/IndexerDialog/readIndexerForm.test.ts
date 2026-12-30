@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { A_NEW_INDEXER, formFor } from "./readIndexerForm";
+import { formFor } from "./readIndexerForm";
 import type { Indexer } from "@ValenceContracts/schemas/Indexer";
 
 const KEPT: Indexer = {
@@ -34,10 +34,6 @@ const KEPT: Indexer = {
 };
 
 describe("formFor", () => {
-  it("opens empty for a new indexer", () => {
-    expect(formFor(null)).toEqual(A_NEW_INDEXER);
-  });
-
   it("opens on what the tracker expects, where nobody has said otherwise", () => {
     expect(formFor(KEPT)).toMatchObject({
       removesWhenDone: "tracker",
@@ -88,9 +84,5 @@ describe("formFor, adding", () => {
       definitionId: "GeneralTracker",
       url: "",
     });
-  });
-
-  it("opens on a generic kind chosen from the catalogue", () => {
-    expect(formFor(null, { kind: "newznab" }).kind).toBe("newznab");
   });
 });

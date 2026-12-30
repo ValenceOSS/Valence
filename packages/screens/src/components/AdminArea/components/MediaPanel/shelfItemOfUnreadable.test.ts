@@ -24,8 +24,4 @@ describe("shelfItemOfUnreadable", () => {
       unreadable: FILE,
     });
   });
-
-  it("keeps the shape of the shelf’s covers", () => {
-    expect(shelfItemOfUnreadable(FILE, "/books", true).isSquare).toBe(true);
-  });
 });

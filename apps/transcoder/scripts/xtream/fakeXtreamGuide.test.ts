@@ -46,10 +46,4 @@ describe("fakeXtreamGuide", () => {
     expect(guide.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<tv ')).toBe(true);
     expect(guide.endsWith("</tv>\n")).toBe(true);
   });
-
-  it("writes a piece per channel rather than the whole guide at once", () => {
-    const pieces = [...fakeXtreamGuide(fakeXtreamLineup(3, 1, "http://fake").streams, NOW)];
-
-    expect(pieces).toHaveLength(1 + 3 + 3 + 1);
-  });
 });

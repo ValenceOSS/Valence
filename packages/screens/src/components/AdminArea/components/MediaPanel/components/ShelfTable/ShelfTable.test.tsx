@@ -19,14 +19,6 @@ const album = (overrides: Partial<ShelfItem> = {}): ShelfItem => ({
 });
 
 describe("ShelfTable", () => {
-  it("lists each thing with its cover, year and a line about it", () => {
-    render(<ShelfTable label="Music" items={[album()]} toolbar={null} emptyMessage="None." />);
-
-    expect(screen.getByText("Blue")).toBeInTheDocument();
-    expect(screen.getByText("1971")).toBeInTheDocument();
-    expect(screen.getByText("Joni Mitchell · 10 tracks")).toBeInTheDocument();
-  });
-
   it("corrects a match from its menu, and offers no menu where nothing can be corrected", async () => {
     const onCorrect = vi.fn();
     const user = userEvent.setup();
@@ -50,25 +42,6 @@ describe("ShelfTable", () => {
     await user.click(await screen.findByRole("menuitem", { name: /Wrong match/ }));
 
     expect(onCorrect).toHaveBeenCalled();
-  });
-
-  it("opens the chapter titles of an audiobook from its menu", async () => {
-    const onEditChapters = vi.fn();
-    const user = userEvent.setup();
-
-    render(
-      <ShelfTable
-        label="Books"
-        items={[album({ onEditChapters })]}
-        toolbar={null}
-        emptyMessage="None."
-      />,
-    );
-
-    await user.click(screen.getByRole("button", { name: "Actions for Blue" }));
-    await user.click(await screen.findByRole("menuitem", { name: /Edit chapters/ }));
-
-    expect(onEditChapters).toHaveBeenCalled();
   });
 
   it("shows where each thing is, and opens its folder in Media’s folders", async () => {
@@ -114,16 +87,6 @@ describe("ShelfTable", () => {
     expect(screen.getByText("Matched")).toBeInTheDocument();
     expect(screen.getByText("Needs a look")).toBeInTheDocument();
     expect(screen.getByText("Unmatched")).toBeInTheDocument();
-  });
-
-  it("says so when there is nothing on the shelf", () => {
-    render(<ShelfTable label="Music" items={[]} toolbar={null} emptyMessage="Nothing yet." />);
-
-    expect(screen.getByText("Nothing yet.")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ShelfTable.displayName).toBe("ShelfTable");
   });
 
   it("marks something a scan could not read, saying why, with a way to its folder", async () => {

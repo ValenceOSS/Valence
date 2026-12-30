@@ -9,13 +9,6 @@ const OPTIONS = [
 ];
 
 describe("SelectField", () => {
-  it("says what it is above the choice, and shows the one taken", () => {
-    render(<SelectField label="Security" options={OPTIONS} value="tls" onSelect={vi.fn()} />);
-
-    expect(screen.getByText("Security")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Security" })).toHaveTextContent("TLS");
-  });
-
   it("shows its placeholder where nothing it offers is taken", () => {
     render(
       <SelectField
@@ -95,9 +88,5 @@ describe("SelectField", () => {
     );
 
     expect(screen.getByRole("button", { name: "Security" })).toHaveTextContent("TLSEncrypted");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SelectField.displayName).toBe("SelectField");
   });
 });

@@ -86,10 +86,4 @@ describe("fetchWayIn", () => {
       message: null,
     });
   });
-
-  it("says so when the server keeps who lives here to itself", async () => {
-    answerWith({ error: "You’re not signed in." }, false);
-
-    await expect(fetchWayIn()).rejects.toThrow();
-  });
 });

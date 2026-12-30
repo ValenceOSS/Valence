@@ -1,4 +1,3 @@
-import { Film as FilmIcon } from "@keyline-icons/react/fill";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -41,28 +40,6 @@ const openFilms = async () => {
 };
 
 describe("LibraryReachList", () => {
-  it("says there is nothing to decide where there are no libraries", () => {
-    render(<LibraryReachList shelves={[]} whose="Kit" onChange={vi.fn()} />);
-
-    expect(screen.getByText(t("common.thereAreNoLibrariesYet"))).toBeInTheDocument();
-  });
-
-  it("names each library and gives it one button that opens its menu, saying its reach", () => {
-    render(
-      <LibraryReachList
-        shelves={[LIMITED, { ...SHELF, id: "shows", name: "Shows" }]}
-        whose="Kit"
-        onChange={vi.fn()}
-      />,
-    );
-
-    const films = screen.getByRole("button", { name: rowName("Films") });
-
-    expect(screen.getAllByRole("button")).toHaveLength(2);
-    expect(screen.getByText("Films")).toBeInTheDocument();
-    expect(films).toHaveTextContent(describeCeiling(12));
-  });
-
   it("sets each linked server’s libraries apart under its name, after this server’s own", () => {
     const ours = { ...SHELF, id: "00000000-0000-4000-8000-0000000000a1", name: "Films" };
     const theirs = { ...SHELF, id: "00000000-0000-4000-8000-0000000000a2", name: "Shows" };
@@ -92,31 +69,6 @@ describe("LibraryReachList", () => {
     expect(within(here).getByText("Films")).toBeInTheDocument();
     expect(within(here).getByText("H")).toBeInTheDocument();
     expect(here.compareDocumentPosition(linked) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
-  it("puts no heading over this server’s libraries where none comes from elsewhere", () => {
-    render(<LibraryReachList shelves={[SHELF]} whose="Kit" onChange={vi.fn()} />);
-
-    expect(screen.queryByRole("region")).not.toBeInTheDocument();
-    expect(screen.queryByText(t("common.thisServer"))).not.toBeInTheDocument();
-  });
-
-  it("draws each library with its plain icon where it has one", () => {
-    const plain = render(<LibraryReachList shelves={[SHELF]} whose="Kit" onChange={vi.fn()} />);
-    const without = plain.container.querySelectorAll("svg").length;
-
-    plain.unmount();
-
-    const { container } = render(
-      <LibraryReachList
-        shelves={[SHELF]}
-        whose="Kit"
-        onChange={vi.fn()}
-        lookOf={() => ({ icon: FilmIcon, colour: "red" })}
-      />,
-    );
-
-    expect(container.querySelectorAll("svg")).toHaveLength(without + 1);
   });
 
   it("says what each library is set to on its row", () => {
@@ -237,19 +189,6 @@ describe("LibraryReachList", () => {
     expect(screen.queryByRole("menuitemcheckbox")).not.toBeInTheDocument();
   });
 
-  it("says what the caller has to say under a library’s name", () => {
-    render(
-      <LibraryReachList
-        shelves={[SHELF, { ...SHELF, id: "films-2" }]}
-        whose="Kit"
-        onChange={vi.fn()}
-        describe={(shelf) => (shelf.id === "films-2" ? "8 items" : null)}
-      />,
-    );
-
-    expect(screen.getByText("8 items")).toBeInTheDocument();
-  });
-
   it("offers only the ages it is given, after no access", async () => {
     render(
       <LibraryReachList
@@ -281,9 +220,5 @@ describe("LibraryReachList", () => {
     );
 
     expect(screen.getByRole("button", { name: rowName("Films") })).toBeDisabled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LibraryReachList.displayName).toBe("LibraryReachList");
   });
 });

@@ -23,13 +23,6 @@ const draw = (chosen: string[], onChange = vi.fn()) => {
 };
 
 describe("AskerPicker", () => {
-  it("shows who there is to choose, and what each of them is", () => {
-    draw([]);
-
-    expect(screen.getByRole("checkbox", { name: /Trusted/ })).toBeInTheDocument();
-    expect(screen.getByText("Three people")).toBeInTheDocument();
-  });
-
   it("reads as anybody while nobody is named", () => {
     draw([]);
 

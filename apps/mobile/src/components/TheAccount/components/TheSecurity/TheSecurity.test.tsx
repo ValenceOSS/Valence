@@ -73,8 +73,4 @@ describe("TheSecurity", () => {
     });
     expect(fetchApiKeys).toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheSecurity.displayName).toBe("TheSecurity");
-  });
 });

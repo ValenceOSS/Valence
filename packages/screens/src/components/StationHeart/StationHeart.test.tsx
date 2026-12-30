@@ -56,8 +56,4 @@ describe("StationHeart", () => {
 
     expect(favourite).toHaveBeenLastCalledWith(kept, false);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(StationHeart.displayName).toBe("StationHeart");
-  });
 });

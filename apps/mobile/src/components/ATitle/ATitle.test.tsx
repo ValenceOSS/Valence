@@ -109,28 +109,6 @@ beforeEach(() => {
 });
 
 describe("ATitle", () => {
-  it("names the title", async () => {
-    jest.mocked(fetchMediaDetail).mockResolvedValue(detailOf());
-
-    const drawn = await render(
-      around(
-        <ATitle
-          mediaId="one"
-          onWatch={jest.fn()}
-          onLookAt={jest.fn()}
-          onLookAtPerson={jest.fn()}
-          onLookAtShow={jest.fn()}
-          onBack={jest.fn()}
-          onToTheRemote={jest.fn()}
-        />,
-      ),
-    );
-
-    await waitFor(() => {
-      expect(drawn.getAllByText("Arrival").length).toBeGreaterThan(0);
-    });
-  });
-
   it("offers what is like a film", async () => {
     jest.mocked(fetchMediaDetail).mockResolvedValue(detailOf());
 
@@ -283,50 +261,6 @@ describe("ATitle", () => {
     }
   });
 
-  it("says how long it runs", async () => {
-    jest.mocked(fetchMediaDetail).mockResolvedValue(detailOf());
-
-    const drawn = await render(
-      around(
-        <ATitle
-          mediaId="one"
-          onWatch={jest.fn()}
-          onLookAt={jest.fn()}
-          onLookAtPerson={jest.fn()}
-          onLookAtShow={jest.fn()}
-          onBack={jest.fn()}
-          onToTheRemote={jest.fn()}
-        />,
-      ),
-    );
-
-    await waitFor(() => {
-      expect(drawn.getByText(/1h 56m/)).toBeTruthy();
-    });
-  });
-
-  it("says what it is about", async () => {
-    jest.mocked(fetchMediaDetail).mockResolvedValue(detailOf());
-
-    const drawn = await render(
-      around(
-        <ATitle
-          mediaId="one"
-          onWatch={jest.fn()}
-          onLookAt={jest.fn()}
-          onLookAtPerson={jest.fn()}
-          onLookAtShow={jest.fn()}
-          onBack={jest.fn()}
-          onToTheRemote={jest.fn()}
-        />,
-      ),
-    );
-
-    await waitFor(() => {
-      expect(drawn.getByText("Linguists meet a ship.")).toBeTruthy();
-    });
-  });
-
   it("offers to play it, and says which one", async () => {
     jest.mocked(fetchMediaDetail).mockResolvedValue(detailOf());
 
@@ -374,33 +308,6 @@ describe("ATitle", () => {
     await waitFor(() => {
       expect(drawn.getByText("Couldn’t load that title.")).toBeTruthy();
     });
-  });
-
-  it("offers a way back", async () => {
-    jest.mocked(fetchMediaDetail).mockResolvedValue(detailOf());
-
-    const onBack = jest.fn();
-    const drawn = await render(
-      around(
-        <ATitle
-          mediaId="one"
-          onWatch={jest.fn()}
-          onLookAt={jest.fn()}
-          onLookAtPerson={jest.fn()}
-          onLookAtShow={jest.fn()}
-          onBack={onBack}
-          onToTheRemote={jest.fn()}
-        />,
-      ),
-    );
-
-    await waitFor(() => {
-      expect(drawn.getByLabelText("Back")).toBeTruthy();
-    });
-
-    await userEvent.press(drawn.getByLabelText("Back"));
-
-    expect(onBack).toHaveBeenCalled();
   });
 
   it("offers to carry on where they got part way through", async () => {

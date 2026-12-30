@@ -2,11 +2,6 @@ import { act, render } from "@testing-library/react-native";
 import { Animated } from "react-native";
 import { PageDots } from "@ValenceTv/components/PageDots/PageDots";
 
-type Drawn = Awaited<ReturnType<typeof render>>;
-
-const dotsOf = (drawn: Drawn) =>
-  drawn.root?.children.flatMap((dot) => (typeof dot === "string" ? [] : [dot])) ?? [];
-
 const runsInJavaScript = Animated.timing;
 
 describe("PageDots", () => {
@@ -22,19 +17,6 @@ describe("PageDots", () => {
   afterEach(() => {
     jest.useRealTimers();
     jest.restoreAllMocks();
-  });
-
-  it("draws a dot for each turn, with the current one long and filling", async () => {
-    const drawn = await render(
-      <PageDots count={4} current={1} turnMs={8000} isRunning={false} onTurnDone={jest.fn()} />,
-    );
-    const [dots, filling] = dotsOf(drawn);
-    const parts = typeof dots === "string" ? [] : (dots?.children ?? []);
-
-    expect(drawn.root).toHaveStyle({ width: 3 * 20 + 56, height: 12 });
-    expect(parts).toHaveLength(4 * 3);
-    expect(dots).toHaveStyle({ opacity: 0.35 });
-    expect(filling).toHaveStyle({ left: 20, width: 56 });
   });
 
   it("says when the turn has run out", async () => {

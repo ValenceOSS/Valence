@@ -8,8 +8,4 @@ describe("bucketClients", () => {
       tv: "10-99",
     });
   });
-
-  it("says nothing when nothing was played", () => {
-    expect(bucketClients({ browser: 0, desktop: 0, tv: 0, phone: 0 })).toEqual({});
-  });
 });

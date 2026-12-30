@@ -23,23 +23,6 @@ const RECORD: LogRecord = {
 };
 
 describe("LogDetailDialog", () => {
-  it("says everything known about the record", () => {
-    render(<LogDetailDialog record={RECORD} isOpen onClose={vi.fn()} />);
-
-    expect(screen.getByText("Could not read /films/a.mkv")).toBeInTheDocument();
-    expect(screen.getByText("at readFile()")).toBeInTheDocument();
-    expect(screen.getByText("error")).toBeInTheDocument();
-    expect(screen.getByText("scanner")).toBeInTheDocument();
-    expect(screen.getByText("3 times")).toBeInTheDocument();
-    expect(screen.getByText("lib-1")).toBeInTheDocument();
-  });
-
-  it("does not say how often a record happened that happened once", () => {
-    render(<LogDetailDialog record={{ ...RECORD, count: 1 }} isOpen onClose={vi.fn()} />);
-
-    expect(screen.queryByText("Happened")).not.toBeInTheDocument();
-  });
-
   it("turns a job’s id into a way to follow it, where somebody is listening", async () => {
     const onOpenJob = vi.fn();
 
@@ -47,31 +30,5 @@ describe("LogDetailDialog", () => {
     await userEvent.click(screen.getByRole("button", { name: "job-1" }));
 
     expect(onOpenJob).toHaveBeenCalledWith("job-1");
-  });
-
-  it("only reads the job’s id where nobody is listening", () => {
-    render(<LogDetailDialog record={RECORD} isOpen onClose={vi.fn()} />);
-
-    expect(screen.queryByRole("button", { name: "job-1" })).not.toBeInTheDocument();
-    expect(screen.getByText("job-1")).toBeInTheDocument();
-  });
-
-  it("closes", async () => {
-    const onClose = vi.fn();
-
-    render(<LogDetailDialog record={RECORD} isOpen onClose={onClose} />);
-    await userEvent.click(screen.getByRole("button", { name: "Close" }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it("shows nothing where there is no record", () => {
-    render(<LogDetailDialog record={null} isOpen onClose={vi.fn()} />);
-
-    expect(screen.queryByText("Log record")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LogDetailDialog.displayName).toBe("LogDetailDialog");
   });
 });

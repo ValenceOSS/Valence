@@ -7,10 +7,6 @@ afterEach(() => {
 });
 
 describe("musicImmersive", () => {
-  it("is closed to begin with", () => {
-    expect(renderHook(() => useMusicImmersive()).result.current).toBe(false);
-  });
-
   it("opens and closes wherever it is read", () => {
     const { result } = renderHook(() => useMusicImmersive());
 

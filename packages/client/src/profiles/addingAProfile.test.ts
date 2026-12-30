@@ -7,12 +7,6 @@ afterEach(() => {
 });
 
 describe("addingAProfile", () => {
-  it("says nobody has asked to begin with", () => {
-    const { result } = renderHook(() => useAddingAProfile());
-
-    expect(result.current).toBe(false);
-  });
-
   it("follows somebody asking to add a profile, and the ask being answered", () => {
     const { result } = renderHook(() => useAddingAProfile());
 

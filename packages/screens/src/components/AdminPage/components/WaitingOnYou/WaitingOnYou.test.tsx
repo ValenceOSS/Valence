@@ -76,8 +76,4 @@ describe("WaitingOnYou", () => {
     expect(await screen.findByRole("button", { name: /Failed requests/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Requests to approve/ })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(WaitingOnYou.displayName).toBe("WaitingOnYou");
-  });
 });

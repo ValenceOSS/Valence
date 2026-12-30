@@ -10,6 +10,7 @@ import {
   bookChapter,
   favourite,
   library,
+  libraryBlock,
   rating,
   share,
   user,
@@ -26,6 +27,13 @@ vi.mock("./openBookFile", () => ({ openBookFile: vi.fn() }));
 const STARTING_POSTGRES_MS = 60_000;
 
 const SERVER = { kind: "server" } as const;
+
+const ADA = {
+  kind: "account",
+  accountId: "ada",
+  profileId: "reader",
+  isAdministrator: false,
+} as const;
 
 const DUNE: BookRow = {
   libraryId: "books",
@@ -1016,5 +1024,76 @@ describe("createDatabaseBookService", { timeout: STARTING_POSTGRES_MS }, () => {
       chapterId: first?.id,
       positionSeconds: 30,
     });
+  });
+
+  it("lets nobody reach a book in a library they were refused, nor a chapter through another book", async () => {
+    const { db, service } = await aShelf();
+    const dune = (await service.upsertBook(DUNE)) ?? "";
+    const emma = (await service.upsertBook({ ...DUNE, path: "/books/Emma", title: "Emma" })) ?? "";
+
+    await service.upsertChapter("books", chapterOf("/books/Dune/1.epub", 1));
+    await service.upsertChapter("books", {
+      ...chapterOf("/books/Emma/1.epub", 1),
+      bookPath: "/books/Emma",
+    });
+
+    const chapterId = (await service.read(dune))?.chapters[0]?.id ?? "";
+
+    await expect(service.canReach(ADA, dune, chapterId)).resolves.toBe(true);
+    await expect(service.canReach(ADA, emma, chapterId)).resolves.toBe(false);
+    await expect(service.canReach(null, emma, chapterId)).resolves.toBe(false);
+
+    await db.insert(libraryBlock).values({ userId: "ada", libraryId: "books" });
+
+    await expect(service.canReach(ADA, dune)).resolves.toBe(false);
+    await expect(service.canReach(ADA, dune, chapterId)).resolves.toBe(false);
+    await expect(service.canReach(null, dune, chapterId)).resolves.toBe(true);
+  });
+
+  it("leaves books somebody may no longer see out of what they are reading and listening to", async () => {
+    const { db, service } = await aShelf();
+
+    await db.insert(library).values({ id: "more", name: "More", kind: "books", path: "/more" });
+
+    const ids: string[] = [];
+
+    for (const libraryId of ["books", "more"]) {
+      const path = `/${libraryId}/Dune`;
+      const id = (await service.upsertBook({ ...DUNE, libraryId, path })) ?? "";
+
+      await service.upsertChapter(libraryId, {
+        ...chapterOf(`${path}/1.epub`, 1),
+        bookPath: path,
+      });
+      await service.upsertChapter(libraryId, {
+        ...chapterOf(`${path}/2.mp3`, 2, "mp3"),
+        bookPath: path,
+      });
+
+      const [text, audio] = (await service.read(id))?.chapters ?? [];
+
+      await service.saveProgress("reader", text?.id ?? "", {
+        pageNumber: 5,
+        fraction: null,
+        isFinished: false,
+      });
+      await service.saveListening("reader", id, {
+        chapterId: audio?.id ?? "",
+        positionSeconds: 30,
+        isFinished: false,
+      });
+      ids.push(id);
+    }
+
+    await expect(service.listReading(ADA, "reader", 10)).resolves.toHaveLength(2);
+    await expect(service.listListening(ADA, "reader", 10)).resolves.toHaveLength(2);
+
+    await db.insert(libraryBlock).values({ userId: "ada", libraryId: "books" });
+
+    const reading = await service.listReading(ADA, "reader", 10);
+    const listening = await service.listListening(ADA, "reader", 10);
+
+    expect(reading.map((one) => one.book.id)).toEqual([ids[1]]);
+    expect(listening.map((one) => one.book.id)).toEqual([ids[1]]);
   });
 });

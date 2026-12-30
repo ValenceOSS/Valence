@@ -3,12 +3,6 @@ import { describe, expect, it } from "vitest";
 import { useMountArrival } from "./useMountArrival";
 
 describe("useMountArrival", () => {
-  it("brings a block in from hidden to shown", () => {
-    const { result } = renderHook(() => useMountArrival());
-
-    expect(result.current()).toMatchObject({ initial: "hidden", animate: "shown" });
-  });
-
   it("puts blocks mounted together one behind another", () => {
     const { result: first } = renderHook(() => useMountArrival());
     const { result: second } = renderHook(() => useMountArrival());

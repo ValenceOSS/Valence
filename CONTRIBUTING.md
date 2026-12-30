@@ -112,7 +112,9 @@ Full detail in the standards document. The ones that most often surprise people:
 - **No `any`, `unknown`, or `as`.** Untrusted data enters through a Zod schema.
 - **No raw `<button>`, `<input>`, `<svg>`** and friends outside `packages/ui`.
   Icons come from Hugeicons' free stroke set, drawn through `@ValenceUI/Icon`.
-- **Every function and component ships with a co-located test.**
+- **Every behaviour ships with a test**, beside the code it is about. A file with
+  no behaviour of its own needs none, and a test that only checks a prop or a
+  class reached the page is not wanted.
 - **A client feature that needs a newer server checks for it.** Name it in
   `SERVER_FEATURES` and ask with `useServerHas`: the phone, television and
   desktop apps can be newer than the server they're connected to.

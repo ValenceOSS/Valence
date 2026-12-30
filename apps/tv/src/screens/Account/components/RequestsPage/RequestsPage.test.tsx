@@ -164,8 +164,4 @@ describe("RequestsPage", () => {
     expect(drawn.getByText("Requests")).toBeTruthy();
     expect(asked).not.toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RequestsPage.displayName).toBe("RequestsPage");
-  });
 });

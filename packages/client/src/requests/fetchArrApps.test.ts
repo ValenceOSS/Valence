@@ -108,13 +108,4 @@ describe("fetchArrApps", () => {
       `DELETE /api/admin/requests/arr-apps/${AN_APP.id}`,
     ]);
   });
-
-  it("says why an app was not connected", async () => {
-    answering({ error: "That isn’t a valid connected app." }, 400);
-
-    expect(await addArrApp(A_DRAFT)).toEqual({
-      value: null,
-      refusal: { message: "That isn’t a valid connected app." },
-    });
-  });
 });

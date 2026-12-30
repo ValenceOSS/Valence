@@ -51,20 +51,4 @@ describe("SplashScreenWithBrand", () => {
     expect(screen.getByRole("status", { name: "Loading Home Cinema" })).toBeInTheDocument();
     expect(screen.getByText("Home Cinema")).toBeInTheDocument();
   });
-
-  it("holds up the server’s own logo", () => {
-    const { container } = render(
-      <QueryClientProvider client={branded("https://example.com/logo.png")}>
-        <SplashScreenWithBrand />
-      </QueryClientProvider>,
-    );
-
-    expect(container.querySelector("img")).toHaveAttribute("src", "https://example.com/logo.png");
-  });
-
-  it("says what it is waiting for, where that is more particular than the app", () => {
-    render(<SplashScreenWithBrand label="Reading your library" />, { wrapper: CacheScope });
-
-    expect(screen.getByRole("status", { name: "Reading your library" })).toBeInTheDocument();
-  });
 });

@@ -5,20 +5,6 @@ import { PreviewCard } from "@ValenceLabs/core/components/PreviewCard/PreviewCar
 import { PreviewCardGroup } from "./PreviewCardGroup";
 
 describe("PreviewCardGroup", () => {
-  it("holds the cards that share one preview", () => {
-    render(
-      <PreviewCardGroup>
-        <PreviewCard detail="1995">
-          <span>Heat</span>
-        </PreviewCard>
-        <PreviewCard detail="2016">
-          <span>Arrival</span>
-        </PreviewCard>
-      </PreviewCardGroup>,
-    );
-    expect(screen.getByText("Heat")).toBeInTheDocument();
-    expect(screen.getByText("Arrival")).toBeInTheDocument();
-  });
   it("opens its one card over the card the pointer rests on, and closes it again", async () => {
     render(
       <PreviewCardGroup delay={0} list block side="bottom" align="start">

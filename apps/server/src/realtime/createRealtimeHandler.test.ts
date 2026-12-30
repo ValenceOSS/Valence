@@ -857,14 +857,6 @@ describe("a connection that is part of a watch party", () => {
     };
   };
 
-  it("answers a clock question with the time here, so a party can agree on one", async () => {
-    const world = withAParty();
-
-    await world.session.receive(JSON.stringify({ kind: "clockAsk", sentAtMs: 40 }));
-
-    expect(world.read().map((one) => one.kind)).toContain("clockTell");
-  });
-
   it("carries the moment the asker sent, so they can measure the round trip", async () => {
     const world = withAParty();
 
@@ -902,14 +894,6 @@ describe("a connection that is part of a watch party", () => {
     world.session.close();
 
     expect(world.parties.count()).toBe(0);
-  });
-
-  it("ignores a message of a kind it does not know", async () => {
-    const world = withAParty();
-
-    await world.session.receive(JSON.stringify({ kind: "somethingElse" }));
-
-    expect(world.read().filter((one) => one.kind !== "welcome")).toEqual([]);
   });
 });
 

@@ -47,13 +47,6 @@ const draw = (overrides: Partial<ChosenDownloadsBarProps> = {}) => {
 };
 
 describe("ChosenDownloadsBar", () => {
-  it("says how many downloads there are while none are ticked, and offers nothing to do", () => {
-    draw();
-
-    expect(screen.getByText("6 downloads")).toBeInTheDocument();
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
-  });
-
   it("pauses, removes and unticks the ones ticked", async () => {
     const handlers = draw({
       chosen: [aDownload("Xscape", "queued"), aDownload("Standards", "queued")],
@@ -84,9 +77,5 @@ describe("ChosenDownloadsBar", () => {
     draw({ chosen: [aDownload("Xscape", "queued")], isBusy: true });
 
     expect(screen.getByRole("button", { name: "Remove" })).toBeDisabled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ChosenDownloadsBar.displayName).toBe("ChosenDownloadsBar");
   });
 });

@@ -74,9 +74,4 @@ describe("useHoldToConfirm", () => {
     });
     expect(onConfirm).not.toHaveBeenCalled();
   });
-
-  it("does nothing without a hold", () => {
-    render(<Holder />);
-    expect(screen.getByRole("button")).not.toHaveAttribute("data-holding");
-  });
 });

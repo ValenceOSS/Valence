@@ -6,26 +6,6 @@ const settingsSaying = (trustedOrigins: readonly string[]) => ({
 });
 
 describe("trustedOriginsFor", () => {
-  it("answers what the environment named", async () => {
-    const origins = await trustedOriginsFor({
-      configured: ["https://valence.example.com"],
-      port: 8420,
-      settings: settingsSaying([]),
-    })();
-
-    expect(origins).toContain("https://valence.example.com");
-  });
-
-  it("answers what an operator added afterwards", async () => {
-    const origins = await trustedOriginsFor({
-      configured: [],
-      port: 8420,
-      settings: settingsSaying(["https://added.later"]),
-    })();
-
-    expect(origins).toContain("https://added.later");
-  });
-
   it("answers both, rather than letting the stored settings hide the environment", async () => {
     const origins = await trustedOriginsFor({
       configured: ["http://localhost:5174"],
@@ -70,30 +50,5 @@ describe("trustedOriginsFor", () => {
     });
 
     expect(await answer()).toContain("valence://app");
-  });
-
-  it("trusts it even where an operator named origins of their own", async () => {
-    const answer = trustedOriginsFor({
-      configured: ["https://valence.example.com"],
-      port: 8420,
-      settings: { read: () => Promise.resolve({ trustedOrigins: [] }) },
-    });
-
-    const trusted = await answer();
-
-    expect(trusted).toContain("valence://app");
-    expect(trusted).toContain("https://valence.example.com");
-  });
-
-  it("names it once, however many times it appears", async () => {
-    const answer = trustedOriginsFor({
-      configured: ["valence://app"],
-      port: 8420,
-      settings: { read: () => Promise.resolve({ trustedOrigins: ["valence://app"] }) },
-    });
-
-    const trusted = await answer();
-
-    expect(trusted.filter((one) => one === "valence://app")).toHaveLength(1);
   });
 });

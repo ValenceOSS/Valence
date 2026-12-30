@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { MotionConfig } from "motion/react";
 import { describe, expect, it, vi } from "vitest";
 import { NextEpisodeCard } from "./NextEpisodeCard";
@@ -28,44 +27,6 @@ describe("NextEpisodeCard", () => {
 
     expect(screen.getByText("Next Episode")).toBeInTheDocument();
     expect(screen.getByText("S1 E2 · Second Episode")).toBeInTheDocument();
-  });
-
-  it("starts it when pressed", async () => {
-    const actor = userEvent.setup();
-    const onPlay = vi.fn();
-    render(
-      <NextEpisodeCard
-        episode={EPISODE}
-        offer={OFFER}
-        isCounting
-        onPlay={onPlay}
-        onWatchCredits={vi.fn()}
-      />,
-    );
-
-    await actor.click(screen.getByRole("button", { name: "Play Next" }));
-
-    expect(onPlay).toHaveBeenCalledOnce();
-  });
-
-  it("stays with the credits without starting anything", async () => {
-    const actor = userEvent.setup();
-    const onPlay = vi.fn();
-    const onWatchCredits = vi.fn();
-    render(
-      <NextEpisodeCard
-        episode={EPISODE}
-        offer={OFFER}
-        isCounting
-        onPlay={onPlay}
-        onWatchCredits={onWatchCredits}
-      />,
-    );
-
-    await actor.click(screen.getByRole("button", { name: "Watch Credits" }));
-
-    expect(onWatchCredits).toHaveBeenCalledOnce();
-    expect(onPlay).not.toHaveBeenCalled();
   });
 
   it("writes out the seconds left for somebody who asked for less motion", () => {

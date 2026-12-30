@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { artworkAddresses } from "./artworkAddresses";
 import { fetchSeasonalFilms } from "./fetchSeasonalFilms";
 
 const fetchMock = vi.fn();
@@ -39,19 +38,5 @@ describe("fetchSeasonalFilms", () => {
       "/api/seasonal-films?season=christmas&limit=12",
       expect.anything(),
     );
-  });
-
-  it("notes where their pictures are served by name", async () => {
-    fetchMock.mockResolvedValue(said({ items: [{ ...A_FILM, artwork: { poster: "/named" } }] }));
-
-    await fetchSeasonalFilms("christmas", 12);
-
-    expect(artworkAddresses.of(A_FILM.id, "poster", 0)).toBe("/named");
-  });
-
-  it("fails where the server would not answer", async () => {
-    fetchMock.mockResolvedValue(said({}, false));
-
-    await expect(fetchSeasonalFilms("christmas", 12)).rejects.toThrow();
   });
 });

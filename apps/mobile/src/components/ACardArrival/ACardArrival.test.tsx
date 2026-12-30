@@ -4,16 +4,6 @@ import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
 import { ACardArrival } from "./ACardArrival";
 
 describe("ACardArrival", () => {
-  it("draws what is arriving", async () => {
-    const drawn = await render(
-      <ACardArrival at={0}>
-        <Text>Arrival</Text>
-      </ACardArrival>,
-    );
-
-    expect(drawn.getByText("Arrival")).toBeTruthy();
-  });
-
   it("starts out of sight, and says it has started arriving", async () => {
     const onArrived = jest.fn();
 
@@ -56,9 +46,5 @@ describe("ACardArrival", () => {
 
     expect(theDrawnRoot()).toHaveStyle({ opacity: 0 });
     expect(onArrived).toHaveBeenCalledTimes(1);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ACardArrival.displayName).toBe("ACardArrival");
   });
 });

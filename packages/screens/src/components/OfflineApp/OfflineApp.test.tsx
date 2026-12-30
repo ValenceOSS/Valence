@@ -65,18 +65,6 @@ afterEach(() => {
 });
 
 describe("OfflineApp", () => {
-  it("says which Valence this is, even with no server to ask", () => {
-    renderInAnAddress(<OfflineApp title="Kestrel" />);
-
-    expect(screen.getByText("Kestrel")).toBeInTheDocument();
-  });
-
-  it("says it is offline", () => {
-    renderInAnAddress(<OfflineApp title="Valence" />);
-
-    expect(screen.getByText("Offline")).toBeInTheDocument();
-  });
-
   it("says the server cannot be reached when that is why", () => {
     installATestClient({ reachability: outOfReach });
 
@@ -97,22 +85,6 @@ describe("OfflineApp", () => {
     renderInAnAddress(<OfflineApp title="Valence" />);
 
     expect(screen.queryByRole("button", { name: /online|Reconnect/ })).not.toBeInTheDocument();
-  });
-
-  it("offers the way back once the server is answering", () => {
-    renderInAnAddress(<OfflineApp title="Valence" />);
-
-    expect(screen.getByRole("button", { name: /Reconnect|Go back online/ })).toBeInTheDocument();
-  });
-
-  it("shows what is on the disk", async () => {
-    installATestClient({ held: aFakeHeldFiles([aFile()]).held });
-
-    renderInAnAddress(<OfflineApp title="Valence" />);
-
-    await waitFor(() => {
-      expect(screen.getByText("The Third Man")).toBeInTheDocument();
-    });
   });
 
   it("offers no search, no account and no admin, because none of them exist here", async () => {

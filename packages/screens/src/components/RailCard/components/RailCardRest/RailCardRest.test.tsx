@@ -1,5 +1,4 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { RailCardRest } from "./RailCardRest";
 
@@ -11,43 +10,6 @@ const MARK = (label: string) => ({
 });
 
 describe("RailCardRest", () => {
-  it("names the title beneath its picture and opens it when pressed", async () => {
-    const onSelect = vi.fn();
-
-    render(
-      <RailCardRest
-        title="Heat"
-        eyebrow="Pilot"
-        subtitle="1995"
-        shape="poster"
-        imageUrl="/heat.jpg"
-        onSelect={onSelect}
-      />,
-    );
-
-    expect(screen.getByText("Pilot")).toBeInTheDocument();
-    expect(screen.getByText("1995")).toBeInTheDocument();
-
-    await userEvent.click(screen.getByRole("button", { name: /Heat/u }));
-
-    expect(onSelect).toHaveBeenCalledOnce();
-  });
-
-  it("draws badges, whatever tone they are in", () => {
-    render(
-      <RailCardRest
-        title="Heat"
-        subtitle="1995"
-        shape="wide"
-        badges={["4K", { label: "In library", tone: "success" }]}
-        onSelect={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByText("4K")).toBeInTheDocument();
-    expect(screen.getByText("In library")).toBeInTheDocument();
-  });
-
   it("draws a mark for each server it comes from, folding the rest into a count", () => {
     render(
       <RailCardRest
@@ -126,9 +88,5 @@ describe("RailCardRest", () => {
     }
 
     expect(container.querySelector('img[src="/gone.jpg"]')).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RailCardRest.displayName).toBe("RailCardRest");
   });
 });

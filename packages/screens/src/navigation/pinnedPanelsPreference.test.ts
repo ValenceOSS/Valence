@@ -6,10 +6,6 @@ afterEach(() => {
 });
 
 describe("pinnedPanelsPreference", () => {
-  it("pins nothing at first", () => {
-    expect(readPinnedPanels()).toEqual([]);
-  });
-
   it("remembers the pages pinned, in order", () => {
     savePinnedPanels(["downloads", "activity"]);
 

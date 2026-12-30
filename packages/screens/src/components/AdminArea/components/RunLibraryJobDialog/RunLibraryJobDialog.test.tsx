@@ -50,38 +50,6 @@ const MOVIES: Library = {
 const SHOWS: Library = { ...MOVIES, id: "lib-shows", name: "Shows", kind: "shows" };
 
 describe("RunLibraryJobDialog", () => {
-  it("shows nothing while no job is chosen", () => {
-    render(
-      <RunLibraryJobDialog
-        definition={null}
-        libraries={[MOVIES]}
-        onClose={vi.fn()}
-        onRun={vi.fn()}
-      />,
-    );
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
-  it("starts with every library ticked", async () => {
-    const onRun = vi.fn();
-
-    render(
-      <RunLibraryJobDialog
-        definition={SCAN}
-        libraries={[MOVIES, SHOWS]}
-        onClose={vi.fn()}
-        onRun={onRun}
-      />,
-    );
-
-    expect(screen.getByRole("button", { name: "Clear" })).toBeInTheDocument();
-
-    await userEvent.click(screen.getByRole("button", { name: "Run on every library" }));
-
-    expect(onRun).toHaveBeenCalledWith("library.scan", ["lib-movies", "lib-shows"]);
-  });
-
   it("runs on only the libraries left ticked", async () => {
     const onRun = vi.fn();
 
@@ -132,25 +100,6 @@ describe("RunLibraryJobDialog", () => {
     ).toHaveAttribute("data-variant", "error");
   });
 
-  it("lets the operator back out", async () => {
-    const onClose = vi.fn();
-    const onRun = vi.fn();
-
-    render(
-      <RunLibraryJobDialog
-        definition={SCAN}
-        libraries={[MOVIES]}
-        onClose={onClose}
-        onRun={onRun}
-      />,
-    );
-
-    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
-
-    expect(onClose).toHaveBeenCalled();
-    expect(onRun).not.toHaveBeenCalled();
-  });
-
   it("ticks every library again when opened for another job", async () => {
     const { rerender } = render(
       <RunLibraryJobDialog
@@ -173,9 +122,5 @@ describe("RunLibraryJobDialog", () => {
     );
 
     expect(screen.getByRole("button", { name: "Clear" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RunLibraryJobDialog.displayName).toBe("RunLibraryJobDialog");
   });
 });

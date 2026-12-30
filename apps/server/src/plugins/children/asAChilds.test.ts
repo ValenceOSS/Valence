@@ -22,10 +22,4 @@ describe("asAChilds", () => {
       isChild: true,
     });
   });
-
-  it("adds neither where the event never had them", () => {
-    const { accountId: _account, client: _client, ...bare } = PAUSED;
-
-    expect(asAChilds(bare)).toEqual({ ...bare, isChild: true });
-  });
 });

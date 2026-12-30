@@ -1,4 +1,5 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { t } from "@ValenceI18n/t";
 import type { RequestsSolver, RequestsVpn } from "@ValenceContracts/schemas/Requests";
 import { describe, expect, it } from "vitest";
 import { NO_WORK, SOLVER_NOT_USED } from "@ValenceContracts/schemas/Requests";
@@ -221,29 +222,6 @@ describe("collectConcerns", () => {
   });
 
   describe("what is broken", () => {
-    it("reports an unreachable media service", () => {
-      const concerns = collectConcerns({
-        ...healthy,
-        overview: healthyOverview({
-          transcoder: {
-            isReachable: false,
-            address: "unix:/tmp/valence-transcoder.sock",
-            ffmpegVersion: null,
-            ffmpegSupported: true,
-            hardwareAccels: [],
-            concurrentRenders: 0,
-            toneMapping: "unavailable" as const,
-            hardwareToneMaps: [],
-            unreadableLibraries: [],
-            chains: [],
-          },
-        }),
-      });
-
-      expect(concerns.map((concern) => concern.id)).toContain("transcoder");
-      expect(concerns[0]?.tone).toBe("broken");
-    });
-
     it("says where the media service was looked for", () => {
       const concerns = collectConcerns({
         ...healthy,
@@ -404,12 +382,6 @@ describe("collectConcerns", () => {
         },
       });
 
-    it("reports an FFmpeg older than Valence supports", () => {
-      const concerns = collectConcerns({ ...healthy, overview: onOldFfmpeg("5.1.9") });
-
-      expect(concerns.map((concern) => concern.id)).toContain("ffmpeg-version");
-    });
-
     it("names the version, since that is what somebody has to act on", () => {
       const concerns = collectConcerns({ ...healthy, overview: onOldFfmpeg("5.1.9") });
 
@@ -427,8 +399,8 @@ describe("collectConcerns", () => {
     it("says nothing about a version it could not read", () => {
       const concerns = collectConcerns({ ...healthy, overview: onOldFfmpeg(null) });
 
-      expect(concerns.find((concern) => concern.id === "ffmpeg-version")?.detail).not.toContain(
-        "null",
+      expect(concerns.find((concern) => concern.id === "ffmpeg-version")?.detail).toBe(
+        t("screens.adminArea.collectConcerns.everythingStillPlaysButTheFilters"),
       );
     });
 

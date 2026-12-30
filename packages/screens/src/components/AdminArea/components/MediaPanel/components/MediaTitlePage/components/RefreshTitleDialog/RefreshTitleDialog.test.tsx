@@ -72,8 +72,4 @@ describe("RefreshTitleDialog", () => {
       screen.getByText("Only a title matched to TMDB has fields to ask for again."),
     ).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RefreshTitleDialog.displayName).toBe("RefreshTitleDialog");
-  });
 });

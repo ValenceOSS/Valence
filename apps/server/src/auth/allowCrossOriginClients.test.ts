@@ -45,13 +45,6 @@ describe("allowCrossOriginClients", () => {
     expect(response.status).toBe(200);
   });
 
-  it("leaves a same-origin request untouched", async () => {
-    const response = await askedFrom(null);
-
-    expect(response.headers.get("access-control-allow-origin")).toBeNull();
-    expect(response.status).toBe(200);
-  });
-
   it("answers a preflight before anything else looks at it", async () => {
     const response = await served().request("/api/health", {
       method: "OPTIONS",

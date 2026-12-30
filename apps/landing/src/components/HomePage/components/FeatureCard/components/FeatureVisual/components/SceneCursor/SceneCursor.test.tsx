@@ -45,13 +45,4 @@ describe("SceneCursor", () => {
     expect(halfway).toBeGreaterThan(10);
     expect(halfway).toBeLessThan(50);
   });
-
-  it("presses down where its path says so, and lets go after", () => {
-    expect(pointerAt(31)?.style.transform).toContain("0.88");
-    expect(pointerAt(45)?.style.transform).not.toContain("0.88");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SceneCursor.displayName).toBe("SceneCursor");
-  });
 });

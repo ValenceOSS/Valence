@@ -16,16 +16,6 @@ const answersWith = (brand: { name: string | null; logo: string | null }) => {
 };
 
 describe("TheMark", () => {
-  it("draws Valence’s deck, named for anybody who cannot see it", async () => {
-    const drawn = await render(
-      <QueryClientProvider client={answersWith({ name: null, logo: null })}>
-        <TheMark high={40} />
-      </QueryClientProvider>,
-    );
-
-    expect(drawn.getByLabelText("Valence")).toBeTruthy();
-  });
-
   it("draws the logo the server was given in place of Valence’s, named for the server", async () => {
     const drawn = await render(
       <QueryClientProvider client={answersWith({ name: "Home Cinema", logo: "/api/brand/logo" })}>

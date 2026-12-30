@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RENDITION_DIRECTORY, isInRenditionDirectory } from "./isInRenditionDirectory";
+import { isInRenditionDirectory } from "./isInRenditionDirectory";
 
 describe("isInRenditionDirectory", () => {
   it("knows a file in the folder at the top of a library", () => {
@@ -18,10 +18,6 @@ describe("isInRenditionDirectory", () => {
 
   it("does not mistake a film whose name merely contains the word", () => {
     expect(isInRenditionDirectory("/media/Films/The .valence Story/film.mkv")).toBe(false);
-  });
-
-  it("is named for the directory it looks for", () => {
-    expect(RENDITION_DIRECTORY).toBe(".valence");
   });
 
   it("knows one on a Windows path", () => {

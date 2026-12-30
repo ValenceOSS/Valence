@@ -35,14 +35,4 @@ describe("TitleLogo", () => {
 
     expect(onError).toHaveBeenCalledTimes(1);
   });
-
-  it("keeps the size and place its caller gives it", () => {
-    render(<TitleLogo src="/logo.png" alt="Arrival" className="max-h-[22svh]" />);
-
-    expect(screen.getByRole("img", { name: "Arrival" })).toHaveClass("max-h-[22svh]");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TitleLogo.displayName).toBe("TitleLogo");
-  });
 });

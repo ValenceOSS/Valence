@@ -16,18 +16,6 @@ describe("JobRunMix", () => {
     ).toBeInTheDocument();
   });
 
-  it("marks failures red only when there are some", () => {
-    const { rerender } = render(
-      <JobRunMix running={0} completed={2} withIssues={0} failed={0} stopped={0} />,
-    );
-
-    expect(screen.getByText("failed").previousElementSibling).not.toHaveClass("text-error");
-
-    rerender(<JobRunMix running={0} completed={2} withIssues={0} failed={2} stopped={0} />);
-
-    expect(screen.getByText("failed").previousElementSibling).toHaveClass("text-error");
-  });
-
   it("counts runs that finished with issues apart, in amber, and as having succeeded", () => {
     render(<JobRunMix running={0} completed={2} withIssues={1} failed={1} stopped={0} />);
 
@@ -41,12 +29,6 @@ describe("JobRunMix", () => {
     render(<JobRunMix running={2} completed={0} withIssues={0} failed={0} stopped={0} />);
 
     expect(screen.queryByText("succeeded")).not.toBeInTheDocument();
-  });
-
-  it("only tells the counts where they cannot be chosen", () => {
-    render(<JobRunMix running={0} completed={2} withIssues={1} failed={0} stopped={0} />);
-
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
   it("lists the runs a count counts once it is pressed, and says which are listed", async () => {

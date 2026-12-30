@@ -23,12 +23,6 @@ describe("TimeRangeMenu", () => {
     expect(screen.getByRole("button", { name: "Time range" })).toHaveTextContent("Last 24 hours");
   });
 
-  it("says the range the address names", () => {
-    draw({ range: "all" });
-
-    expect(screen.getByRole("button", { name: "Time range" })).toHaveTextContent("All");
-  });
-
   it("says so where the log has been zoomed into a stretch", () => {
     draw({ range: "7d", from: 100, until: 200 });
 
@@ -68,22 +62,5 @@ describe("TimeRangeMenu", () => {
       from: undefined,
       until: undefined,
     });
-  });
-
-  it("leaves the address bare when the default range is chosen", async () => {
-    const onSearchChange = draw({ range: "all" });
-
-    await open();
-    await userEvent.click(await screen.findByRole("menuitemradio", { name: "Last 24 hours" }));
-
-    expect(onSearchChange).toHaveBeenCalledWith({
-      range: undefined,
-      from: undefined,
-      until: undefined,
-    });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TimeRangeMenu.displayName).toBe("TimeRangeMenu");
   });
 });

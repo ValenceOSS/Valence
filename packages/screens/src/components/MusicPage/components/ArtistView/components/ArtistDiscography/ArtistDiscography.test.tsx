@@ -145,8 +145,4 @@ describe("ArtistDiscography", () => {
 
     expect(screen.getByRole("button", { name: "An EPAn EP2020 · EP" })).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ArtistDiscography.displayName).toBe("ArtistDiscography");
-  });
 });

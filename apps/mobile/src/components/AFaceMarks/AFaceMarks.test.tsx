@@ -38,8 +38,4 @@ describe("AFaceMarks", () => {
 
     expect(drawn.toJSON()).toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AFaceMarks.displayName).toBe("AFaceMarks");
-  });
 });

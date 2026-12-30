@@ -68,18 +68,6 @@ const choose = async (context: ReturnType<typeof build>, body?: Uint8Array) =>
   });
 
 describe("the picture behind the way in", () => {
-  it("names no picture on a server that has none", async () => {
-    const context = build();
-
-    await context.settings.write({ showsProfilesBeforeSignIn: true });
-
-    const body = WayInSchema.parse(
-      await (await context.app.request(`${TEST_ORIGIN}/api/profiles/everyone`)).json(),
-    );
-
-    expect(body.splashscreen).toBeNull();
-  });
-
   it("takes a picture from an administrator and says where it is read from", async () => {
     const context = build();
 

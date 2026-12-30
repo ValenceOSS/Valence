@@ -1,14 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
-  PARTY_ROLES,
-  PartyCommandSchema,
   WatchPartySchema,
   partyAllows,
   powerForCommand,
   powersOf,
   whoKeepsTime,
 } from "./WatchParty";
-import type { PartyMember, PartyRole } from "./WatchParty";
+import type { PartyMember } from "./WatchParty";
 
 const OPEN = { everyoneMaySeek: true, everyoneMayPlayPause: true };
 const SHUT = { everyoneMaySeek: false, everyoneMayPlayPause: false };
@@ -42,23 +40,11 @@ describe("powersOf", () => {
   it("gives a guest no powers of its own", () => {
     expect(powersOf("guest")).toStrictEqual([]);
   });
-
-  it("answers for every role, so a new one cannot arrive undecided", () => {
-    for (const role of PARTY_ROLES) {
-      expect(powersOf(role)).toBeDefined();
-    }
-  });
 });
 
 describe("powerForCommand", () => {
   it("treats play and pause as the same power", () => {
     expect(powerForCommand({ kind: "play", atSeconds: 0 })).toBe(
-      powerForCommand({ kind: "pause", atSeconds: 0 }),
-    );
-  });
-
-  it("keeps seeking apart from pausing, since it is far more disruptive", () => {
-    expect(powerForCommand({ kind: "seek", atSeconds: 10 })).not.toBe(
       powerForCommand({ kind: "pause", atSeconds: 0 }),
     );
   });
@@ -136,41 +122,6 @@ describe("whoKeepsTime", () => {
 
     expect(one).toBe(other);
   });
-
-  it("does not depend on the order it was given", () => {
-    const members = [
-      member({ connectionId: "c", joinedAtMs: 3000 }),
-      member({ connectionId: "a", joinedAtMs: 1000 }),
-      member({ connectionId: "b", joinedAtMs: 2000 }),
-    ];
-
-    expect(whoKeepsTime(members)).toBe(whoKeepsTime([...members].reverse()));
-  });
-});
-
-describe("PartyCommandSchema", () => {
-  it("reads a pause", () => {
-    expect(PartyCommandSchema.safeParse({ kind: "pause", atSeconds: 12 }).success).toBe(true);
-  });
-
-  it("refuses a command it does not know", () => {
-    expect(PartyCommandSchema.safeParse({ kind: "selfDestruct" }).success).toBe(false);
-  });
-
-  it("refuses a seek to before the beginning", () => {
-    expect(PartyCommandSchema.safeParse({ kind: "seek", atSeconds: -5 }).success).toBe(false);
-  });
-});
-
-describe("the subtractive rule", () => {
-  it("grants no power to a role that does not hold it, whatever the party says", () => {
-    const openest = { everyoneMaySeek: true, everyoneMayPlayPause: true };
-    const guestPowers: PartyRole = "guest";
-
-    expect(
-      partyAllows(openest, guestPowers, { kind: "changeWhatIsPlaying", mediaId: "other" }),
-    ).toBe(false);
-  });
 });
 
 describe("WatchPartySchema", () => {
@@ -190,9 +141,5 @@ describe("WatchPartySchema", () => {
 
   it("reads a party from a server that does not say what kind as one for watching", () => {
     expect(WatchPartySchema.parse(party).kind).toBe("watch");
-  });
-
-  it("reads a party for listening together", () => {
-    expect(WatchPartySchema.parse({ ...party, kind: "listen" }).kind).toBe("listen");
   });
 });

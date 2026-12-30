@@ -5,12 +5,6 @@ import { RecentEmails } from "./RecentEmails";
 const NOW = Date.parse("2026-10-02T12:00:00Z");
 
 describe("RecentEmails", () => {
-  it("says nothing has been sent yet", () => {
-    render(<RecentEmails sends={[]} now={NOW} />);
-
-    expect(screen.getByText("No emails sent yet.")).toBeInTheDocument();
-  });
-
   it("lists what went and what failed, with why", () => {
     render(
       <RecentEmails

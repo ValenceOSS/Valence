@@ -73,14 +73,6 @@ afterEach(() => {
 });
 
 describe("MoodBackground", () => {
-  it("lights the page as strongly as the theme says, a glow over black being a wash over white", () => {
-    const { container } = render(<MoodBackground lights={[{ color: "#ff0000" }]} />);
-
-    expect(container.querySelector('[data-slot="mood-orbs"]')).toHaveClass(
-      "opacity-[var(--bloom-strength)]",
-    );
-  });
-
   it("leaves the plain colour behind where the browser cannot draw shaders", () => {
     graphics.canDraw = false;
 
@@ -139,12 +131,6 @@ describe("MoodBackground", () => {
     expect(orbs()).toHaveLength(24);
   });
 
-  it("keeps the page under the light, so the foot of the screen is the page", () => {
-    const { container } = render(<MoodBackground lights={[{ color: "#112233" }]} />);
-
-    expect(container.querySelector(".valence-mood-fade")).not.toBeNull();
-  });
-
   it("lets the light wander where a screen is being waited on, faster when lively", () => {
     const { unmount } = render(<MoodBackground lights={[{ color: "#112233" }]} isDrifting />);
 
@@ -156,21 +142,11 @@ describe("MoodBackground", () => {
     expect(speed()).toBeGreaterThan(1);
   });
 
-  it("holds it still everywhere else", () => {
-    render(<MoodBackground lights={[{ color: "#112233" }]} />);
-
-    expect(speed()).toBe(0);
-  });
-
   it("stops the lights drifting for somebody who asked for less motion", () => {
     motion.isReduced = true;
 
     render(<MoodBackground lights={[{ color: "#112233" }]} isDrifting />);
 
     expect(speed()).toBe(0);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MoodBackground.displayName).toBe("MoodBackground");
   });
 });

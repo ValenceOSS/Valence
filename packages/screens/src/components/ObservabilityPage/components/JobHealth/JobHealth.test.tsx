@@ -136,16 +136,4 @@ describe("JobHealth", () => {
 
     expect(await screen.findByText("No jobs ran in this time range.")).toBeInTheDocument();
   });
-
-  it("draws no cards, being laid flat on the page", async () => {
-    const { container } = draw();
-
-    await screen.findByText("Scan for changes");
-
-    expect(container.querySelector(".valence-card-shell, .valence-card-face")).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(JobHealth.displayName).toBe("JobHealth");
-  });
 });

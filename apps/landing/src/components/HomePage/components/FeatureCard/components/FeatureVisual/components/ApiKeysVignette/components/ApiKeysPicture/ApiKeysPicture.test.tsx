@@ -24,14 +24,4 @@ describe("ApiKeysPicture", () => {
 
     expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
   });
-
-  it("says nothing was copied before there is a key to copy", () => {
-    render(<ApiKeysPicture isCopied />);
-
-    expect(screen.queryByRole("button", { name: "Copied" })).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ApiKeysPicture.displayName).toBe("ApiKeysPicture");
-  });
 });

@@ -24,8 +24,4 @@ describe("BookFormatChooser", () => {
     expect(screen.getByRole("checkbox", { name: "Audiobook" })).toBeChecked();
     expect(screen.queryByRole("checkbox", { name: "Ebook" })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BookFormatChooser.displayName).toBe("BookFormatChooser");
-  });
 });

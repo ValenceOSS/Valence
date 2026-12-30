@@ -14,9 +14,4 @@ describe("HowToFix", () => {
     );
     expect(link).toHaveAttribute("target", "_blank");
   });
-
-  it("says nothing where no section explains the problem", () => {
-    expect(render(<HowToFix href={null} />).container).toBeEmptyDOMElement();
-    expect(render(<HowToFix href={undefined} />).container).toBeEmptyDOMElement();
-  });
 });

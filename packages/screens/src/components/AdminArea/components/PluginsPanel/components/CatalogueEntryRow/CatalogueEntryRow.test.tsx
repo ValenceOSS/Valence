@@ -1,5 +1,4 @@
 import { screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { CatalogueEntryRow } from "./CatalogueEntryRow";
@@ -20,26 +19,6 @@ const ENTRY: CatalogueEntryRowProps["entry"] = {
 };
 
 describe("CatalogueEntryRow", () => {
-  it("offers to install a plugin not yet here", async () => {
-    const onInstall = vi.fn();
-
-    renderInAnAddress(
-      <ul>
-        <CatalogueEntryRow entry={ENTRY} isBusy={false} onInstall={onInstall} />
-      </ul>,
-    );
-
-    expect(screen.getByText("Theme")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Source(opens in a new tab)" })).toHaveAttribute(
-      "href",
-      ENTRY.sourceUrl,
-    );
-
-    await userEvent.click(screen.getByRole("button", { name: "Install" }));
-
-    expect(onInstall).toHaveBeenCalled();
-  });
-
   it("offers an update, says when it is already current, and when this server is too old", () => {
     const { rerender } = renderInAnAddress(
       <ul>

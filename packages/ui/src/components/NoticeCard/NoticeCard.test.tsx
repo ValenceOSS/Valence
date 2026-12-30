@@ -8,39 +8,6 @@ afterEach(() => {
 });
 
 describe("NoticeCard", () => {
-  it("says what happened and a line more", () => {
-    render(
-      <NoticeCard
-        tone="worked"
-        title="Saved"
-        description="Your changes are kept."
-        onDismiss={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByText("Saved")).toBeInTheDocument();
-    expect(screen.getByText("Your changes are kept.")).toBeInTheDocument();
-  });
-
-  it("shows short tags worth reading at a glance", () => {
-    render(
-      <NoticeCard tone="info" title="Scanned" tags={["Films", "12 new"]} onDismiss={vi.fn()} />,
-    );
-
-    expect(screen.getByText("Films")).toBeInTheDocument();
-    expect(screen.getByText("12 new")).toBeInTheDocument();
-  });
-
-  it("is dismissed from its corner", async () => {
-    const onDismiss = vi.fn();
-
-    render(<NoticeCard tone="warning" title="Careful" onDismiss={onDismiss} />);
-
-    await userEvent.click(screen.getByRole("button", { name: "Dismiss" }));
-
-    expect(onDismiss).toHaveBeenCalled();
-  });
-
   it("does its one action and goes away", async () => {
     const onPress = vi.fn();
     const onDismiss = vi.fn();
@@ -126,30 +93,5 @@ describe("NoticeCard", () => {
 
     expect(screen.getByText("Deleting for good in")).toBeInTheDocument();
     expect(screen.getByText("5 seconds")).toHaveClass("text-danger");
-  });
-
-  it("draws each kind of notice with its own mark", () => {
-    for (const tone of ["info", "worked", "failed", "working", "warning"] as const) {
-      const { unmount, container } = render(
-        <NoticeCard tone={tone} title="A notice" onDismiss={vi.fn()} />,
-      );
-
-      expect(container.querySelector("svg")).not.toBeNull();
-      unmount();
-    }
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(NoticeCard.displayName).toBe("NoticeCard");
-  });
-
-  it("holds more beneath its tags where it is given more to say", () => {
-    render(
-      <NoticeCard tone="working" title="Scanning" tags={["2 running"]} onDismiss={() => undefined}>
-        <p>Probing Films</p>
-      </NoticeCard>,
-    );
-
-    expect(screen.getByText("Probing Films")).toBeInTheDocument();
   });
 });

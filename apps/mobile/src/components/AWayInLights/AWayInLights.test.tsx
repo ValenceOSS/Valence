@@ -19,12 +19,6 @@ beforeEach(() => {
 });
 
 describe("AWayInLights", () => {
-  it("lights the house colours while nobody is picked", async () => {
-    await render(<AWayInLights profile={null} />);
-
-    expect(drawn()).toEqual({ lights: [] });
-  });
-
   it("lights the colour of whoever is picked, whatever their picture", async () => {
     await render(
       <AWayInLights
@@ -36,14 +30,5 @@ describe("AWayInLights", () => {
     );
 
     expect(drawn()).toEqual({ lights: ["#33aa55"] });
-  });
-
-  it("lays fine dots over the lights, fading as they go down the screen", async () => {
-    await render(<AWayInLights profile={null} />);
-
-    const dots = jest.mocked(ADotField).mock.calls.at(-1)?.[0];
-
-    expect(dots?.high).toBeGreaterThan(0);
-    expect(dots?.fadesOver).toBeLessThan(dots?.high ?? 0);
   });
 });

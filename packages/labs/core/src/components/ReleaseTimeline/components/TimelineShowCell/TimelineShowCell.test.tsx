@@ -20,13 +20,4 @@ describe("TimelineShowCell", () => {
     );
     expect(onPress).toHaveBeenCalledOnce();
   });
-
-  it("shows where it stands as a badge", () => {
-    render(<TimelineShowCell row={ROW} onPress={() => {}} />);
-    expect(screen.getByText("Wanted")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TimelineShowCell.displayName).toBe("TimelineShowCell");
-  });
 });

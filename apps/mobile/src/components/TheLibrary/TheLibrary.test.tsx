@@ -286,19 +286,6 @@ describe("TheLibrary", () => {
     expect(await drawn.findByText("Couldn’t load these.")).toBeTruthy();
   });
 
-  it("tells whoever is listening which title somebody wants to see", async () => {
-    jest.mocked(fetchLibraries).mockResolvedValue([aLibrary("one", "Films")]);
-    jest.mocked(fetchLibraryItems).mockResolvedValue({ items: [aTitle("Arrival")], total: 1 });
-
-    const onLookAt = jest.fn();
-    const drawn = await theLibrary({ onLookAt });
-
-    await userEvent.press(await drawn.findByText("Films"));
-    await userEvent.press(await drawn.findByLabelText("Arrival"));
-
-    expect(onLookAt).toHaveBeenCalledWith(aTitle("Arrival").id);
-  });
-
   it("shows how far through something a viewer already is", async () => {
     jest.mocked(fetchLibraries).mockResolvedValue([aLibrary("one", "Films")]);
     jest.mocked(fetchLibraryItems).mockResolvedValue({ items: [aTitle("Arrival")], total: 1 });

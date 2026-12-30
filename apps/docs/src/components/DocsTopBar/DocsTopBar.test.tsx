@@ -69,8 +69,4 @@ describe("DocsTopBar", () => {
 
     expect(screen.queryByRole("dialog", { name: "Documentation pages" })).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DocsTopBar.displayName).toBe("DocsTopBar");
-  });
 });

@@ -9,10 +9,6 @@ const data = [
 ];
 
 describe("BarChart", () => {
-  it("is a picture named by what it shows", () => {
-    render(<BarChart label="Plays this week" data={data} />);
-    expect(screen.getByRole("img", { name: "Plays this week" })).toBeInTheDocument();
-  });
   it("lights the bar under the pointer and tells its value", () => {
     const { container } = render(
       <BarChart label="Plays this week" data={data} format={(n) => `${n} plays`} />,

@@ -48,8 +48,4 @@ describe("SavedText", () => {
 
     expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("Alerts at night");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SavedText.displayName).toBe("SavedText");
-  });
 });

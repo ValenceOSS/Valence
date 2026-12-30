@@ -26,10 +26,4 @@ describe("fetchLogHistogram", () => {
       buckets: 24,
     });
   });
-
-  it("draws no bars where the server cannot be reached", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-
-    expect((await fetchLogHistogram({})).buckets).toStrictEqual([]);
-  });
 });

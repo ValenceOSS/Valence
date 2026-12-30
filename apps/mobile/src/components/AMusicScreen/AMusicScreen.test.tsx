@@ -11,36 +11,6 @@ beforeEach(() => {
 });
 
 describe("AMusicScreen", () => {
-  it("draws the cover edge to edge with its name, above the page", async () => {
-    const drawn = await render(
-      <AMusicScreen
-        title="Even In Arcadia"
-        artwork="http://one.local:8420/cover.jpg"
-        standIn={Record}
-        onBack={jest.fn()}
-      >
-        <Words>The tracks</Words>
-      </AMusicScreen>,
-      { wrapper: CacheScope },
-    );
-
-    expect(drawn.getAllByText("Even In Arcadia").length).toBeGreaterThan(0);
-    expect(drawn.getByText("The tracks")).toBeTruthy();
-    expect(JSON.stringify(drawn.toJSON())).toContain("http://one.local:8420/cover.jpg");
-  });
-
-  it("draws a mark for what it is where it has no cover", async () => {
-    const drawn = await render(
-      <AMusicScreen title="Liked songs" artwork={null} standIn={Record} onBack={jest.fn()}>
-        <Words>The tracks</Words>
-      </AMusicScreen>,
-      { wrapper: CacheScope },
-    );
-
-    expect(JSON.stringify(drawn.toJSON())).not.toContain("cover.jpg");
-    expect(drawn.getByText("The tracks")).toBeTruthy();
-  });
-
   it("draws its songs as rows beneath the head, and what follows them after", async () => {
     const drawn = await render(
       <AMusicScreen

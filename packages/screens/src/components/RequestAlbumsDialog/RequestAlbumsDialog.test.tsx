@@ -94,12 +94,6 @@ describe("RequestAlbumsDialog", () => {
     expect(screen.getByRole("button", { name: /Request 0 albums/ })).toBeDisabled();
   });
 
-  it("says it is looking while the albums are first being read", () => {
-    show(undefined);
-
-    expect(screen.getAllByRole("status").length).toBeGreaterThan(0);
-  });
-
   it("offers only the albums where the server cannot fetch a song on its own", () => {
     show([ALBUM]);
 
@@ -204,9 +198,5 @@ describe("RequestAlbumsDialog", () => {
       screen.queryByText("1 song can’t be found on its own. Request its album instead."),
     ).not.toBeInTheDocument();
     expect(screen.getByRole("switch", { name: "Request Evermore" })).toBeChecked();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(RequestAlbumsDialog.displayName).toBe("RequestAlbumsDialog");
   });
 });

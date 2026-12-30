@@ -186,8 +186,4 @@ describe("WelcomePage", () => {
     expect(giveFirstPassword).toHaveBeenCalledWith(PASSWORD);
     expect(navigate).toHaveBeenCalledWith({ to: "/" });
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(WelcomePage.displayName).toBe("WelcomePage");
-  });
 });

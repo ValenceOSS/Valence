@@ -17,8 +17,4 @@ describe("AGlow", () => {
 
     expect(drawn.toJSON()).not.toBeNull();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AGlow.displayName).toBe("AGlow");
-  });
 });

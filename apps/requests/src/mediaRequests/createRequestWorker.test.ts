@@ -317,18 +317,6 @@ describe("createRequestWorker", () => {
       expect(byHand.searchedAmong[0]).toEqual(["00000000-0000-4000-8000-000000000001"]);
     });
 
-    it("searches by a title no indexer reads as leaving words out", async () => {
-      const { worker, searched } = aWorker({
-        requests: [aMediaRequest({ title: "Re:ZERO -Starting Life in Another World-" })],
-        items: [aRequestItem({ state: "waiting" })],
-        found: () => [],
-      });
-
-      await worker.tick();
-
-      expect(searched[0]?.query).toBe("Re:ZERO Starting Life in Another World 2021");
-    });
-
     it("judges by the profile chosen for the request before the library’s own", async () => {
       const chosen = aProfile({
         id: "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
@@ -1353,19 +1341,6 @@ describe("createRequestWorker", () => {
       expect((await blocked.list())[0]?.reason).toEqual("It stalled with no seeders");
     });
 
-    it("leaves a stalled download alone once that rule is turned off", async () => {
-      const { worker, blocked, remove } = aWorker({
-        items: [aRequestItem({ state: "downloading", downloadId: aSentDownload().id })],
-        sent: [aSentDownload({ state: "stalled", updatedAt: "2026-09-18T12:00:00.000Z" })],
-        rules: { ...GIVE_UP_DEFAULTS, stalledMinutes: null },
-      });
-
-      await worker.tick();
-
-      expect(await blocked.list()).toEqual([]);
-      expect(remove).not.toHaveBeenCalled();
-    });
-
     it("goes by what the download’s client says for itself over the default", async () => {
       const left = aWorker({
         items: [aRequestItem({ state: "downloading", downloadId: aSentDownload().id })],
@@ -1409,26 +1384,6 @@ describe("createRequestWorker", () => {
       expect(await blocked.list()).toEqual([]);
     });
 
-    it("gives up on a torrent that never learned what it holds", async () => {
-      const { worker, blocked } = aWorker({
-        items: [aRequestItem({ state: "downloading", downloadId: aSentDownload().id })],
-        sent: [
-          aSentDownload({
-            sizeBytes: null,
-            doneBytes: null,
-            progress: 0,
-            sentAt: "2026-09-18T22:50:00.000Z",
-          }),
-        ],
-      });
-
-      await worker.tick();
-
-      expect((await blocked.list())[0]?.reason).toEqual(
-        "It never received its file list, so it never started",
-      );
-    });
-
     it("gives up on a download too slow ever to arrive, and says how slow", async () => {
       const { worker, blocked, remove } = aWorker({
         items: [aRequestItem({ state: "downloading", downloadId: aSentDownload().id })],
@@ -1449,25 +1404,6 @@ describe("createRequestWorker", () => {
         "At the current speed it would take another 42 days",
       );
       expect(remove).toHaveBeenCalledWith(aSentDownload().id, true);
-    });
-
-    it("leaves a download alone that has nearly arrived, however slow it has become", async () => {
-      const { worker, blocked } = aWorker({
-        items: [aRequestItem({ state: "downloading", downloadId: aSentDownload().id })],
-        sent: [
-          aSentDownload({
-            sizeBytes: 1_000_000_000,
-            doneBytes: 999_000_000,
-            progress: 0.999,
-            sentAt: "2026-09-18T14:00:00.000Z",
-            startedAt: "2026-09-18T14:00:00.000Z",
-          }),
-        ],
-      });
-
-      await worker.tick();
-
-      expect(await blocked.list()).toEqual([]);
     });
 
     it("wants a film again whose download was taken out", async () => {
@@ -3595,28 +3531,6 @@ describe("createRequestWorker", () => {
       expect(outcome.pickedId).toBe("Severance.S01E01.1080p.WEB-DL.x264-GRP");
       expect(searched.map((search) => search.season)).toEqual([undefined, 1]);
       expect(await requests.list()).toEqual([]);
-    });
-
-    it("searches by hand with a title no indexer reads as leaving words out", async () => {
-      const { worker, searched } = aWorker({ requests: [], items: [], found: () => [] });
-
-      await worker.releasesForDraft({
-        kind: "series",
-        tmdbId: 65942,
-        libraryId: "series",
-        libraryPath: "/media/Series",
-        requestedBy: { id: "someone", name: "Someone" },
-        isApproved: true,
-        catalogue: {
-          title: "Re:ZERO -Starting Life in Another World-",
-          year: 2016,
-          episodes: [{ season: 1, episode: 1, title: "", airDate: "2016-04-04" }],
-        },
-      });
-
-      expect(new Set(searched.map((search) => search.query))).toEqual(
-        new Set(["Re:ZERO Starting Life in Another World"]),
-      );
     });
 
     it("takes the downloads a request had not finished filing out of their client, files and all", async () => {

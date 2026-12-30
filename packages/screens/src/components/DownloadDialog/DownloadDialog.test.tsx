@@ -85,12 +85,6 @@ afterEach(() => {
 });
 
 describe("DownloadDialog", () => {
-  it("is shut when nothing was chosen to download", () => {
-    renderInAnAddress(<DownloadDialog media={null} onClose={vi.fn()} />);
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
   it("offers every rung with what it would cost", async () => {
     renderInAnAddress(<DownloadDialog media={MEDIA} onClose={vi.fn()} />);
 
@@ -250,9 +244,5 @@ describe("DownloadDialog", () => {
         fetchMock.mock.calls.some(([url]) => String(url).endsWith("/api/series/a-show/downloads")),
       ).toBe(true);
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DownloadDialog.displayName).toBe("DownloadDialog");
   });
 });

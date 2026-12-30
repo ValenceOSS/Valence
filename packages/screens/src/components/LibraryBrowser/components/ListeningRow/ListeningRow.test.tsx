@@ -140,8 +140,4 @@ describe("ListeningRow", () => {
 
     expect(screen.getByText("radio")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ListeningRow.displayName).toBe("ListeningRow");
-  });
 });

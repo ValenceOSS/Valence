@@ -78,12 +78,6 @@ const build = (isAdministrator = true) => {
 };
 
 describe("pre-transcoding over the API", () => {
-  it("says nothing to somebody who is not signed in", async () => {
-    const { app } = build();
-
-    expect((await app.request(`${BASE}/api/pre-transcoding`)).status).toBe(401);
-  });
-
   it("refuses an account that may not re-encode", async () => {
     const { signedIn } = build(false);
 

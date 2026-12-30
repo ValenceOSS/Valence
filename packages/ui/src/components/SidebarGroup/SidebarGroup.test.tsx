@@ -35,28 +35,6 @@ describe("SidebarGroup", () => {
     expect(screen.getByRole("button", { name: "Links" })).not.toHaveClass("text-danger");
   });
 
-  it("shows every destination with its icon, whether or not it is current", () => {
-    const { container } = render(group());
-
-    expect(screen.getByRole("button", { name: "Links" })).toBeInTheDocument();
-    expect(container.querySelectorAll("li svg")).toHaveLength(ITEMS.length);
-  });
-
-  it("draws the mark of the service a destination is for in place of its icon", () => {
-    const { container } = render(
-      group({ items: [{ id: "discord", label: "Discord", icon: HomeIcon, brand: "discord" }] }),
-    );
-
-    expect(container.querySelector("li svg")).toBeNull();
-    expect(container.querySelector('li [style*="mask-image"]')).not.toBeNull();
-  });
-
-  it("hangs the destinations of a labelled group from one line", () => {
-    const { container } = render(group());
-
-    expect(container.querySelector("ul")?.className).toContain("before:w-px");
-  });
-
   it("marks the current destination on the line, and no other", () => {
     render(group());
 
@@ -120,10 +98,6 @@ describe("SidebarGroup", () => {
 
     expect(screen.queryByRole("button", { expanded: true })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Sessions" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SidebarGroup.displayName).toBe("SidebarGroup");
   });
 
   it("makes a destination with an address a link, which a plain click still opens here", async () => {

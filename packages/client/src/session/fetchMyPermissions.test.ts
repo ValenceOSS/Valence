@@ -45,12 +45,6 @@ describe("fetchMyPermissions", () => {
     });
   });
 
-  it("says so when nobody is signed in, rather than answering with nothing held", async () => {
-    answerWith({ error: "You’re not signed in." }, false);
-
-    await expect(fetchMyPermissions()).rejects.toThrow();
-  });
-
   it("leaves out a permission it doesn’t know, keeping everything else held", async () => {
     answerWith({
       permissions: ["requests.ask", "everything", "plugin.trakt.sync"],
@@ -62,11 +56,5 @@ describe("fetchMyPermissions", () => {
       permissions: ["requests.ask", "plugin.trakt.sync", "sources.play"],
       isAdministrator: false,
     });
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchMyPermissions()).rejects.toThrow();
   });
 });

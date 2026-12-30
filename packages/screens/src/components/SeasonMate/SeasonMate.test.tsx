@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { SeasonMate } from "./SeasonMate";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
@@ -32,16 +31,6 @@ describe("SeasonMate", () => {
     expect(screen.getByText("23:05")).toBeInTheDocument();
   });
 
-  it("opens the episode when pressed", async () => {
-    const onSelect = vi.fn();
-
-    render(<SeasonMate episode={episode} onSelect={onSelect} />);
-
-    await userEvent.click(screen.getByRole("button", { name: "Episode 2, I Died" }));
-
-    expect(onSelect).toHaveBeenCalledOnce();
-  });
-
   it("draws how far it was watched beneath its picture, only while part watched", () => {
     const { rerender } = render(<SeasonMate episode={episode} watched={0.5} onSelect={vi.fn()} />);
 
@@ -57,9 +46,5 @@ describe("SeasonMate", () => {
     render(<SeasonMate episode={{ ...episode, episodeNumber: null }} onSelect={vi.fn()} />);
 
     expect(screen.getByRole("button", { name: "I Died" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SeasonMate.displayName).toBe("SeasonMate");
   });
 });

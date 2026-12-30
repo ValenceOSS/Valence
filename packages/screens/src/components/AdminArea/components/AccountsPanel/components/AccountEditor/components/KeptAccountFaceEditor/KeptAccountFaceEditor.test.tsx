@@ -2,7 +2,6 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { setAccountAvatar, setAccountPhoto } from "@ValenceClient/admin/fetchAccounts";
-import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 import type { Account } from "@ValenceContracts/schemas/Account";
 import type {
   FaceChoice,
@@ -133,21 +132,6 @@ describe("KeptAccountFaceEditor", () => {
     ).toBeInTheDocument();
   });
 
-  it("opens on the initial an account was given, in its colour", () => {
-    drawn(
-      anAccount({
-        face: {
-          name: "Ada",
-          colour: "#e8a33a",
-          avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
-          updatedAt: "2026-04-01T00:00:00.000Z",
-        },
-      }),
-    );
-
-    expect(screen.getByText("Ada, as initial on #e8a33a")).toBeInTheDocument();
-  });
-
   it("closes the moment a face is used", async () => {
     const told = drawn();
 
@@ -240,23 +224,5 @@ describe("KeptAccountFaceEditor", () => {
       expect(notify.failed).toHaveBeenCalledWith("The server could not be reached.");
     });
     expect(told.onKept).not.toHaveBeenCalled();
-  });
-
-  it("draws no editor while it is closed", () => {
-    render(
-      <KeptAccountFaceEditor
-        account={anAccount()}
-        isOpen={false}
-        onClose={vi.fn()}
-        onSending={vi.fn()}
-        onKept={vi.fn()}
-      />,
-    );
-
-    expect(screen.queryByRole("button", { name: "Use this face" })).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(KeptAccountFaceEditor.displayName).toBe("KeptAccountFaceEditor");
   });
 });

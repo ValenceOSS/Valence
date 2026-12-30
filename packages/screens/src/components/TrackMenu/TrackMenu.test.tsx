@@ -138,10 +138,6 @@ describe("TrackMenu", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("sets a display name so devtools can identify it", () => {
-    expect(TrackMenu.displayName).toBe("TrackMenu");
-  });
-
   it("moves a song within a playlist of yours", async () => {
     const onMoveUp = vi.fn();
     const onMoveDown = vi.fn();
@@ -165,13 +161,5 @@ describe("TrackMenu", () => {
 
     expect(fake.player.pause).toHaveBeenCalled();
     expect(readVideo()).toEqual({ title: "Track 1", videoKey: "abcdefghijk" });
-  });
-
-  it("offers no video for a song without one", async () => {
-    renderInAnAddress(<TrackMenu track={aTrack(1)} />);
-
-    await openMenu();
-
-    expect(screen.queryByRole("menuitem", { name: "Watch music video" })).not.toBeInTheDocument();
   });
 });

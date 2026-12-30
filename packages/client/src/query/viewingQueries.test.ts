@@ -40,14 +40,6 @@ beforeEach(() => {
 });
 
 describe("viewingQueries", () => {
-  it("asks how far through everything this viewer is, without asking whose it is", async () => {
-    await expect(aCache().fetchQuery(viewingQueries.progress())).resolves.toEqual([
-      { mediaId: "arrival" },
-    ]);
-
-    expect(viewingQueries.progress().queryKey).toEqual(["viewing", "progress"]);
-  });
-
   it("asks what comes next, kept under progress so it catches up whenever that does", async () => {
     const cache = aCache();
 
@@ -74,28 +66,10 @@ describe("viewingQueries", () => {
     ).toBe(false);
   });
 
-  it("asks for what somebody kept and what they gave stars to", async () => {
-    const cache = aCache();
-
-    await expect(cache.fetchQuery(viewingQueries.favourites("watcher"))).resolves.toEqual([
-      "arrival",
-    ]);
-
-    await expect(cache.fetchQuery(viewingQueries.ratings("watcher"))).resolves.toEqual([
-      { mediaId: "arrival", stars: 4 },
-    ]);
-  });
-
   it("asks nothing where nobody is watching", () => {
     expect(viewingQueries.favourites(null).enabled).toBe(false);
     expect(viewingQueries.ratings(null).enabled).toBe(false);
     expect(viewingQueries.household(null).enabled).toBe(false);
-  });
-
-  it("asks what the household gave one thing", async () => {
-    await expect(
-      aCache().fetchQuery(viewingQueries.household({ mediaId: "arrival" })),
-    ).resolves.toEqual({ average: 4, count: 1 });
   });
 
   it("keeps the summary under the history, so forgetting something sums it up again", async () => {

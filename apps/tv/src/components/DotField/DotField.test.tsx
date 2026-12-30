@@ -27,33 +27,9 @@ const rows = (drawn: RenderResult) =>
     });
 
 describe("DotField", () => {
-  it("draws dots solid down to where they start to fade, then a fainter row of dots at a time", async () => {
-    const drawn = await render(<DotField high={120} fadesOver={60} />);
-    const [solid, ...fading] = rows(drawn);
-
-    expect(solid).toEqual({ height: 60 });
-    expect(fading).toHaveLength(10);
-    expect(fading.every((row) => row.height === 6)).toBe(true);
-  });
-
-  it("fades each row a little more than the one above it, never to nothing", async () => {
-    const drawn = await render(<DotField high={120} fadesOver={60} />);
-    const shown = rows(drawn)
-      .slice(1)
-      .map((row) => row.opacity ?? 1);
-
-    expect(shown).toEqual([...shown].sort((left, right) => right - left));
-    expect(shown.at(-1)).toBeGreaterThan(0);
-    expect(shown[0]).toBeLessThan(1);
-  });
-
   it("fades over one row at least, however short the fade", async () => {
     const drawn = await render(<DotField high={10} fadesOver={0} />);
 
     expect(rows(drawn).slice(1)).toHaveLength(1);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DotField.displayName).toBe("DotField");
   });
 });

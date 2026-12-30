@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { DownloadOffer } from "@ValenceClient/downloads/fetchDownloads";
 import { DownloadOptions } from "./DownloadOptions";
@@ -52,23 +51,6 @@ describe("DownloadOptions", () => {
     expect(screen.getByText("about a 15th of the original")).toBeInTheDocument();
     expect(screen.getByText("Size unknown")).toBeInTheDocument();
     expect(screen.getAllByText("Converted")).toHaveLength(2);
-  });
-
-  it("tells which size was chosen", async () => {
-    const onChoose = vi.fn();
-
-    render(
-      <DownloadOptions
-        options={OPTIONS}
-        chosen="original"
-        onChoose={onChoose}
-        isOfASeries={false}
-        freeBytes={null}
-      />,
-    );
-    await userEvent.click(screen.getByText("1080p"));
-
-    expect(onChoose).toHaveBeenCalledWith("1080p");
   });
 
   it("says the chosen size fits in the room this device has", () => {
@@ -168,9 +150,5 @@ describe("DownloadOptions", () => {
     for (const option of screen.getAllByRole("radio")) {
       expect(option).toHaveAttribute("aria-checked", "false");
     }
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DownloadOptions.displayName).toBe("DownloadOptions");
   });
 });

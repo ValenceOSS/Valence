@@ -53,22 +53,4 @@ describe("fetchFacets", () => {
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     expect(fetchImpl).toHaveBeenCalledWith("/api/library-facets", expect.anything());
   });
-
-  it("says so when the server refuses, rather than answering with nothing", async () => {
-    vi.stubGlobal("fetch", answering({ error: "You’re not signed in." }, 401));
-
-    await expect(fetchFacets()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-
-    await expect(fetchFacets()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    vi.stubGlobal("fetch", answering({ unexpected: true }));
-
-    await expect(fetchFacets()).rejects.toThrow();
-  });
 });

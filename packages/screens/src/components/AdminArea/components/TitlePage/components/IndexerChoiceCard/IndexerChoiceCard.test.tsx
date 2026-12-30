@@ -66,8 +66,4 @@ describe("IndexerChoiceCard", () => {
       expect(box).toHaveAttribute("aria-disabled", "true");
     }
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(IndexerChoiceCard.displayName).toBe("IndexerChoiceCard");
-  });
 });

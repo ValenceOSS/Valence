@@ -34,16 +34,6 @@ const recorder = () => ({
 });
 
 describe("drawLiquid", () => {
-  it("draws a body behind, a body in front and a line along the surface", () => {
-    const context = recorder();
-
-    drawLiquid(context, state(0.5), "green", 40, 40);
-
-    expect(context.fill).toHaveBeenCalledTimes(2);
-    expect(context.stroke).toHaveBeenCalledTimes(1);
-    expect(context.fillStyle).toBe("green");
-  });
-
   it("draws nothing once the liquid has drained", () => {
     const context = recorder();
 

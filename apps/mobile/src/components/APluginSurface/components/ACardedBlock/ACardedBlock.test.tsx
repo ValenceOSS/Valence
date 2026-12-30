@@ -38,26 +38,6 @@ afterEach(() => {
 });
 
 describe("ACardedBlock", () => {
-  it("draws a heading as strong words", async () => {
-    const drawn = await render(
-      <ACardedBlock {...MAY} block={{ type: "heading", text: "Your account" }} />,
-    );
-
-    expect(drawn.getByText("Your account")).toBeTruthy();
-  });
-
-  it("draws a notice as its title over its words", async () => {
-    const drawn = await render(
-      <ACardedBlock
-        {...MAY}
-        block={{ type: "notice", tone: "warning", title: "Signed out", text: "Sign in again." }}
-      />,
-    );
-
-    expect(drawn.getByText("Signed out")).toBeTruthy();
-    expect(drawn.getByText("Sign in again.")).toBeTruthy();
-  });
-
   it("draws a button as a row, and carries out its action when pressed", async () => {
     const drawn = await render(
       <ACardedBlock {...MAY} block={{ type: "button", label: "Sync now", action: SYNC }} />,
@@ -66,14 +46,6 @@ describe("ACardedBlock", () => {
     await userEvent.press(drawn.getByRole("button", { name: "Sync now" }));
 
     expect(MAY.onAct).toHaveBeenCalledWith(SYNC);
-  });
-
-  it("draws a section’s title over each of its blocks", async () => {
-    const drawn = await render(<ACardedBlock {...MAY} block={TWO_BUTTONS} />);
-
-    expect(drawn.getByText("Your account")).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "Sync now" })).toBeTruthy();
-    expect(drawn.getByRole("button", { name: "Forget me" })).toBeTruthy();
   });
 
   it("spins only the button pressed, and every button waits for it", async () => {
@@ -129,23 +101,5 @@ describe("ACardedBlock", () => {
     await userEvent.press(drawn.getByRole("button", { name: "Open AniList" }));
 
     expect(opening).not.toHaveBeenCalled();
-  });
-
-  it("draws nothing for a divider", async () => {
-    const drawn = await render(<ACardedBlock {...MAY} block={{ type: "divider" }} />);
-
-    expect(drawn.toJSON()).toBeNull();
-  });
-
-  it("draws words as they are drawn outside a card", async () => {
-    const drawn = await render(
-      <ACardedBlock {...MAY} block={{ type: "text", text: "Connects your AniList account." }} />,
-    );
-
-    expect(drawn.getByText("Connects your AniList account.")).toBeTruthy();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ACardedBlock.displayName).toBe("ACardedBlock");
   });
 });

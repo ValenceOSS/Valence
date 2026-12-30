@@ -111,16 +111,6 @@ describe("traceJobs", () => {
     expect(given).toStrictEqual({ jobId: "job-1", payload: { libraryId: "library-1" } });
   });
 
-  it("keeps the same set of kinds", () => {
-    const scope = createLogScope();
-    const traced = traceJobs(
-      { scan: () => Promise.resolve(), prune: () => Promise.resolve() },
-      scope,
-    );
-
-    expect(Object.keys(traced).sort()).toStrictEqual(["prune", "scan"]);
-  });
-
   it("lets a failure through rather than swallowing it", async () => {
     const scope = createLogScope();
     const traced = traceJobs({ scan: () => Promise.reject(new Error("failed")) }, scope);

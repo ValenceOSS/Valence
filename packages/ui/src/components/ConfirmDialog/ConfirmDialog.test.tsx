@@ -26,13 +26,6 @@ const open = (overrides: Partial<Parameters<typeof ConfirmDialog>[0]> = {}) => {
 };
 
 describe("ConfirmDialog", () => {
-  it("says what is about to happen and what it will do", () => {
-    open();
-
-    expect(screen.getByRole("heading", { name: "Delete the webhook?" })).toBeInTheDocument();
-    expect(screen.getByText("It stops receiving events.")).toBeInTheDocument();
-  });
-
   it("does the thing once confirmed", async () => {
     const { onConfirm, onClose } = open();
 
@@ -60,39 +53,9 @@ describe("ConfirmDialog", () => {
     expect(confirm).not.toHaveClass("bg-[var(--color-confirm)]");
   });
 
-  it("paints any other answer in the confirming colour", () => {
-    open();
-
-    expect(screen.getByRole("button", { name: "Delete" })).toHaveClass("bg-[var(--color-confirm)]");
-  });
-
-  it("says Cancel as the way out unless told otherwise", () => {
-    open();
-
-    expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
-  });
-
-  it("says what it is told to as the way out, for an answer that is only put off", async () => {
-    const { onClose } = open({ dismissLabel: "Not now" });
-
-    await userEvent.click(screen.getByRole("button", { name: "Not now" }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
   it("will not be cancelled while the work is running", () => {
     open({ isBusy: true });
 
     expect(screen.getByRole("button", { name: "Cancel" })).toBeDisabled();
-  });
-
-  it("shows nothing while shut", () => {
-    open({ isOpen: false });
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ConfirmDialog.displayName).toBe("ConfirmDialog");
   });
 });

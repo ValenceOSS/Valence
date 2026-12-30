@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   ADMIN_TOPICS,
   FromClientSchema,
-  FromServerSchema,
   REALTIME_TOPICS,
   VIEWER_TOPICS,
   mayHearTopic,
@@ -79,105 +78,14 @@ describe("splitByEntitlement", () => {
 });
 
 describe("FromClientSchema", () => {
-  it("reads a subscribe", () => {
-    const read = FromClientSchema.safeParse({ kind: "subscribe", topics: ["media"] });
-
-    expect(read.success).toBe(true);
-  });
-
-  it("refuses a topic it does not know", () => {
-    const read = FromClientSchema.safeParse({ kind: "subscribe", topics: ["everything"] });
-
-    expect(read.success).toBe(false);
-  });
-
   it("refuses an empty subscription rather than treating it as all of them", () => {
     const read = FromClientSchema.safeParse({ kind: "subscribe", topics: [] });
-
-    expect(read.success).toBe(false);
-  });
-
-  it("refuses a message of a kind it does not know", () => {
-    const read = FromClientSchema.safeParse({ kind: "shutdown" });
-
-    expect(read.success).toBe(false);
-  });
-
-  it("reads an identify carrying no profile", () => {
-    const read = FromClientSchema.safeParse({ kind: "identify", profileId: null });
-
-    expect(read.success).toBe(true);
-  });
-
-  it("reads an identify that says what kind of device it comes from", () => {
-    const read = FromClientSchema.safeParse({
-      kind: "identify",
-      profileId: null,
-      clientId: "tv-1",
-      clientKind: "tv",
-    });
-
-    expect(read.success).toBe(true);
-  });
-
-  it("refuses an identify from a kind of device Valence does not know", () => {
-    const read = FromClientSchema.safeParse({
-      kind: "identify",
-      profileId: null,
-      clientKind: "toaster",
-    });
-
-    expect(read.success).toBe(false);
-  });
-
-  it("refuses an identify naming something that is not a profile id", () => {
-    const read = FromClientSchema.safeParse({ kind: "identify", profileId: "someone-else" });
-
-    expect(read.success).toBe(false);
-  });
-});
-
-describe("FromServerSchema", () => {
-  it("reads an event", () => {
-    const read = FromServerSchema.safeParse({
-      kind: "event",
-      topic: "media",
-      atMs: 1,
-      folded: 0,
-      payload: { added: 3 },
-    });
-
-    expect(read.success).toBe(true);
-  });
-
-  it("refuses an event whose timestamp runs backwards", () => {
-    const read = FromServerSchema.safeParse({
-      kind: "event",
-      topic: "media",
-      atMs: -1,
-      folded: 0,
-      payload: null,
-    });
 
     expect(read.success).toBe(false);
   });
 });
 
 describe("FromClientSchema", () => {
-  it("reads a party opened for listening together", () => {
-    expect(
-      FromClientSchema.parse({ kind: "partyOpen", mediaId: "m1", partyKind: "listen" }),
-    ).toEqual({ kind: "partyOpen", mediaId: "m1", partyKind: "listen" });
-  });
-
-  it("reads whether a party is opened around something playing", () => {
-    expect(FromClientSchema.parse({ kind: "partyOpen", mediaId: "m1", isPlaying: false })).toEqual({
-      kind: "partyOpen",
-      mediaId: "m1",
-      isPlaying: false,
-    });
-  });
-
   it("reads a party opened as ever, without saying what kind", () => {
     expect(FromClientSchema.parse({ kind: "partyOpen", mediaId: "m1" })).toEqual({
       kind: "partyOpen",

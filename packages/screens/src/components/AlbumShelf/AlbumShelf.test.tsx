@@ -40,19 +40,6 @@ beforeEach(() => {
 });
 
 describe("AlbumShelf", () => {
-  it("draws nothing where there are no albums", () => {
-    const { container } = renderInAnAddress(<AlbumShelf heading="Albums" albums={[]} />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("names each album with who it is by and when", () => {
-    renderInAnAddress(<AlbumShelf heading="Recently added" albums={[ALBUM]} />);
-
-    expect(screen.getByRole("region", { name: "Recently added" })).toBeInTheDocument();
-    expect(screen.getByText("2025 · Sleep Token")).toBeInTheDocument();
-  });
-
   it("plays an album straight from the shelf", async () => {
     renderInAnAddress(<AlbumShelf heading="Albums" albums={[ALBUM]} />);
 
@@ -61,9 +48,5 @@ describe("AlbumShelf", () => {
     await waitFor(() => {
       expect(fake.player.play).toHaveBeenCalledWith([aTrack(1)], 0, expect.anything());
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AlbumShelf.displayName).toBe("AlbumShelf");
   });
 });

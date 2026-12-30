@@ -30,8 +30,4 @@ describe("readAheadAtOnce", () => {
 
     expect(read).toEqual([1, 2, 3]);
   });
-
-  it("reads nothing from an empty list", async () => {
-    await expect(readAheadAtOnce([], 4, () => Promise.resolve())).resolves.toBeUndefined();
-  });
 });

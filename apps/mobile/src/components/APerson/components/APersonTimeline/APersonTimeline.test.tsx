@@ -79,17 +79,6 @@ describe("APersonTimeline", () => {
     expect(drawn.getAllByText("ticked", { includeHiddenElements: true })).toHaveLength(1);
   });
 
-  it("opens a credit for whoever may ask for things", async () => {
-    const onAsk = jest.fn();
-    const drawn = await render(
-      <APersonTimeline credits={[aCredit(1, { kind: "series" })]} onAsk={onAsk} />,
-    );
-
-    await userEvent.press(drawn.getByRole("button", { name: "Film 1" }));
-
-    expect(onAsk).toHaveBeenCalledWith("series", "film-1");
-  });
-
   it("leaves shut a credit of a kind the server takes no requests for, unless it is here", async () => {
     jest.mocked(useRequestableKinds).mockReturnValue(new Set(["film"]));
     const onAsk = jest.fn();

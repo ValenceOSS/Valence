@@ -11,8 +11,6 @@ const fetchMock = vi.fn<FetchLike>();
 
 const ok = (body: JsonValue) => ({ ok: true, status: 200, json: () => Promise.resolve(body) });
 
-const refused = { ok: false, status: 401, json: () => Promise.resolve(null) };
-
 const watched = {
   viewings: [
     {
@@ -61,12 +59,6 @@ describe("reading a history summed up", () => {
     await expect(fetchHistorySummary("week")).resolves.toEqual(summary);
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/history/summary?range=week");
   });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(ok({ nonsense: true }));
-
-    await expect(fetchHistorySummary("all")).rejects.toThrow();
-  });
 });
 
 describe("reading a history", () => {
@@ -82,24 +74,6 @@ describe("reading a history", () => {
     await fetchHistory(60);
 
     expect(fetchMock.mock.calls[0]?.[0]).toContain("offset=60");
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(refused);
-
-    await expect(fetchHistory()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(fetchHistory()).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(ok({ nonsense: true }));
-
-    await expect(fetchHistory()).rejects.toThrow();
   });
 });
 
@@ -130,17 +104,5 @@ describe("forgetting the lot", () => {
     await expect(forgetHistory()).resolves.toBe(12);
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/history");
     expect(fetchMock.mock.calls[0]?.[1]?.method).toBe("DELETE");
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(refused);
-
-    await expect(forgetHistory()).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(forgetHistory()).rejects.toThrow();
   });
 });

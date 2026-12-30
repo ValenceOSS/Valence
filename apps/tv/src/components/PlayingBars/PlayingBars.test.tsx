@@ -26,16 +26,6 @@ describe("PlayingBars", () => {
     mockListeners.clear();
   });
 
-  it("stands four bars together at the size it is given", async () => {
-    const drawn = await render(<PlayingBars isPlaying={false} colour="#ffffff" size={28} />);
-
-    expect(barsOf(drawn)).toHaveLength(4);
-    expect(drawn.root).toHaveStyle({ width: 28, height: 28 });
-    barsOf(drawn).forEach((bar) => {
-      expect(bar).toHaveStyle({ backgroundColor: "#ffffff", width: 4 });
-    });
-  });
-
   it("listens to the music only while it plays", async () => {
     const drawn = await render(<PlayingBars isPlaying={false} colour="#ffffff" />);
 

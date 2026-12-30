@@ -37,21 +37,6 @@ const QUESTION: AnimeQuestion = {
 };
 
 describe("AnimeQuestionCard", () => {
-  it("asks which episodes a release holds, its best guess marked", () => {
-    render(
-      <AnimeQuestionCard
-        question={QUESTION}
-        isBusy={false}
-        onAnswer={vi.fn()}
-        onDismiss={vi.fn()}
-      />,
-    );
-
-    expect(screen.getByText("Which episode is this?")).toBeInTheDocument();
-    expect(screen.getByText("[Group] Show S2 - 01 [1080p]")).toBeInTheDocument();
-    expect(screen.getByText("Best guess")).toBeInTheDocument();
-  });
-
   it("fetches it read the way chosen, remembering it for its release group unless told not to", async () => {
     const user = userEvent.setup();
     const onAnswer = vi.fn();
@@ -91,9 +76,5 @@ describe("AnimeQuestionCard", () => {
     await user.click(screen.getByRole("button", { name: "Don’t fetch it" }));
 
     expect(onDismiss).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AnimeQuestionCard.displayName).toBe("AnimeQuestionCard");
   });
 });

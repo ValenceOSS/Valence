@@ -26,10 +26,6 @@ beforeEach(() => {
 });
 
 describe("theTvsReach", () => {
-  it("starts out reachable", () => {
-    expect(theTvsReach().isReachable()).toBe(true);
-  });
-
   it("follows the system as the network comes and goes", () => {
     const reach = theTvsReach();
 

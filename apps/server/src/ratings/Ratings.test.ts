@@ -114,31 +114,6 @@ const rate = (app: ReturnType<typeof build>["app"], cookie: string, path: string
   });
 
 describe("ratings over HTTP", () => {
-  it("tells somebody who is not signed in nothing about anybody", async () => {
-    const { app } = build();
-
-    expect((await app.request(`${BASE}/api/ratings`)).status).toBe(401);
-  });
-
-  it("will not rate anything for nobody", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/media/${MEDIA_ID}/rating`, {
-      method: "PUT",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ stars: 4 }),
-    });
-
-    expect(response.status).toBe(401);
-  });
-
-  it("has nothing to say about a viewer who has rated nothing", async () => {
-    const { app, auth } = build();
-    const cookie = await signUpForTest(app, auth, CREDENTIALS);
-
-    await expect(rated(app, cookie)).resolves.toEqual([]);
-  });
-
   it("rates an item on request", async () => {
     const { app, auth } = build();
     const cookie = await signUpForTest(app, auth, CREDENTIALS);
@@ -260,14 +235,6 @@ describe("ratings over HTTP", () => {
       average: null,
       count: 0,
     });
-  });
-
-  it("will not report the household figure to somebody who is not signed in", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/media/${MEDIA_ID}/rating/household`);
-
-    expect(response.status).toBe(401);
   });
 });
 

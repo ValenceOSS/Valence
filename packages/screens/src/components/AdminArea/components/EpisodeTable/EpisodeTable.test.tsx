@@ -41,8 +41,4 @@ describe("EpisodeTable", () => {
       within(second ?? document.body).getByText("—", { selector: "span.text-xs" }),
     ).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(EpisodeTable.displayName).toBe("EpisodeTable");
-  });
 });

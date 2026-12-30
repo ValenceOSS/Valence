@@ -654,15 +654,6 @@ describe("createMediaBrowserReader, reading a server that says as little as it m
     );
   };
 
-  it("names the server for its kind and leaves its id and version empty", async () => {
-    await expect(aSparseReader().identify()).resolves.toEqual({
-      kind: "jellyfin",
-      serverId: "",
-      name: "Jellyfin",
-      version: "0",
-    });
-  });
-
   it("names people by their id, and reads a ceiling with no rating table to read it by", async () => {
     const reader = aSparseReader();
     const users = await reader.users();
@@ -677,14 +668,6 @@ describe("createMediaBrowserReader, reading a server that says as little as it m
     });
     expect(userOf(users, "other").libraryAccess).toEqual({ kind: "all" });
     expect(await reader.users()).toEqual(users);
-  });
-
-  it("names a library by its id, with no kind and nowhere on disk", async () => {
-    expect(await aSparseReader().libraries()).toEqual([
-      { id: "folder-guid", name: "folder-guid", kind: "movies", locations: [] },
-      { id: "Loose", name: "Loose", kind: null, locations: [] },
-      { id: "", name: "", kind: null, locations: [] },
-    ]);
   });
 
   it("reads items with nothing but their ids and types", async () => {

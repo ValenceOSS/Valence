@@ -42,25 +42,4 @@ describe("NotificationPicture", () => {
     expect(container.querySelector("img")).toBeNull();
     expect(container.querySelector("svg")).not.toBeNull();
   });
-
-  it("marks a notice about several things with nothing to open", () => {
-    const { container } = render(
-      <NotificationPicture
-        notification={{
-          event: "media.added",
-          title: verbatimMessage("New music"),
-          link: null,
-          picture: null,
-        }}
-        isUnread
-      />,
-    );
-
-    expect(container.querySelector("img")).toBeNull();
-    expect(container.querySelector("svg")).not.toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(NotificationPicture.displayName).toBe("NotificationPicture");
-  });
 });

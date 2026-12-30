@@ -9,8 +9,4 @@ describe("AGrabber", () => {
     expect(pill).not.toBeNull();
     expect(pill !== null && !Array.isArray(pill) ? pill.props.pointerEvents : null).toBe("none");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AGrabber.displayName).toBe("AGrabber");
-  });
 });

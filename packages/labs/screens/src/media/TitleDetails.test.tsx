@@ -6,12 +6,6 @@ import { TitleDetails } from "@ValenceLabs/screens/media/TitleDetails";
 const [film] = FILMS;
 
 describe("TitleDetails", () => {
-  it("shows what it says about the film", () => {
-    render(<TitleDetails film={film} />);
-    expect(screen.getByRole("heading", { name: film.title })).toBeInTheDocument();
-    expect(screen.getByText(film.synopsis)).toBeInTheDocument();
-  });
-
   it("offers to start again only where the film was part watched", () => {
     const { rerender } = render(<TitleDetails film={film} />);
     expect(screen.getByRole("button", { name: "Play from the beginning" })).toBeInTheDocument();

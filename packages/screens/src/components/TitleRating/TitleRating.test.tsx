@@ -35,8 +35,4 @@ describe("TitleRating", () => {
     expect(written).toHaveTextContent("12");
     expect(written).toHaveClass("ms-2");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TitleRating.displayName).toBe("TitleRating");
-  });
 });

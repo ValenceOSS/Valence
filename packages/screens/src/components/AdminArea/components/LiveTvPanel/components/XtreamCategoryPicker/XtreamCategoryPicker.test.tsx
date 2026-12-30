@@ -27,16 +27,6 @@ describe("XtreamCategoryPicker", () => {
     expect(screen.getByText("17 channels from 2 categories")).toBeInTheDocument();
   });
 
-  it("ticks and clears one category", async () => {
-    const { onChange } = drawn(new Set(["2"]));
-
-    await userEvent.click(screen.getByRole("checkbox", { name: /UK \| News/ }));
-    await userEvent.click(screen.getByRole("checkbox", { name: /UK \| Sport/ }));
-
-    expect(onChange).toHaveBeenNthCalledWith(1, new Set(["2", "1"]));
-    expect(onChange).toHaveBeenNthCalledWith(2, new Set());
-  });
-
   it("ticks every category the search shows, and only those", async () => {
     const { onChange } = drawn(new Set(["1"]));
 

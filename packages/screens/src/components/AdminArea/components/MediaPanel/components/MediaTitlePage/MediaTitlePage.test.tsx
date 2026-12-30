@@ -116,14 +116,6 @@ const drawn = (title: MediaTitle, change: Partial<Parameters<typeof MediaTitlePa
 };
 
 describe("MediaTitlePage", () => {
-  it("names the title, its library and its match", () => {
-    drawn(titleOf({ id: "film", title: "Film", year: 2020, externalId: "603" }));
-
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Film");
-    expect(screen.getAllByText("Films")).not.toHaveLength(0);
-    expect(screen.getAllByText("TMDB 603")).not.toHaveLength(0);
-  });
-
   it("says a title the catalogue never matched is unmatched", () => {
     drawn(titleOf({ id: "film", externalId: null }));
 
@@ -197,15 +189,6 @@ describe("MediaTitlePage", () => {
     expect(unmatch).toHaveBeenCalledWith("film");
   });
 
-  it("opens the refresh dialog", async () => {
-    const user = userEvent.setup();
-
-    drawn(titleOf({ id: "film", title: "Film", externalId: "603" }));
-    await user.click(screen.getByRole("button", { name: "Refresh" }));
-
-    expect(await screen.findByRole("dialog", { name: "Refresh Film" })).toBeInTheDocument();
-  });
-
   it("lists every version of a film held more than once as a file of its own", async () => {
     const user = userEvent.setup();
 
@@ -261,15 +244,6 @@ describe("MediaTitlePage", () => {
     expect(screen.getByText("HEVC")).toBeInTheDocument();
     expect(screen.queryByText("Other.mkv")).not.toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Files" })).toHaveTextContent("Film (2020)");
-  });
-
-  it("goes back to every title", async () => {
-    const user = userEvent.setup();
-    const { onBack } = drawn(titleOf({ id: "film" }));
-
-    await user.click(screen.getByRole("button", { name: "Media" }));
-
-    expect(onBack).toHaveBeenCalled();
   });
 
   it("steps to the title before and after it, by button and by J and K", async () => {
@@ -463,9 +437,5 @@ describe("MediaTitlePage", () => {
       episode: null,
       isSeasonPage: false,
     });
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MediaTitlePage.displayName).toBe("MediaTitlePage");
   });
 });

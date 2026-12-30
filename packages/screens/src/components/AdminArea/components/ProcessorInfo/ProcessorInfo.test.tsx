@@ -13,14 +13,6 @@ const machine = (change: Partial<Hardware> = {}): Hardware => ({
 });
 
 describe("ProcessorInfo", () => {
-  it("names the processor and counts its cores and threads", () => {
-    render(<ProcessorInfo hardware={machine()} percents={[]} speedsMhz={[]} />);
-
-    expect(screen.getByText("Apple M5 Pro")).toBeInTheDocument();
-    expect(screen.getByText("Cores")).toBeInTheDocument();
-    expect(screen.getByText("Threads")).toBeInTheDocument();
-  });
-
   it("gives the top speed in gigahertz", () => {
     render(<ProcessorInfo hardware={machine()} percents={[]} speedsMhz={[]} />);
 
@@ -40,13 +32,6 @@ describe("ProcessorInfo", () => {
     expect(screen.getByText("2.5 GHz")).toBeInTheDocument();
   });
 
-  it("draws the cores with how busy each is", () => {
-    render(<ProcessorInfo hardware={machine()} percents={[12, 34]} speedsMhz={[]} />);
-
-    expect(screen.getByText("12%")).toBeInTheDocument();
-    expect(screen.getByText("34%")).toBeInTheDocument();
-  });
-
   it("warns that a virtual machine shows what it was given", () => {
     render(
       <ProcessorInfo
@@ -57,9 +42,5 @@ describe("ProcessorInfo", () => {
     );
 
     expect(screen.getByText(/inside a virtual machine/u)).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ProcessorInfo.displayName).toBe("ProcessorInfo");
   });
 });

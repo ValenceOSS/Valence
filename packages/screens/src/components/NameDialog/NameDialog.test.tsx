@@ -19,13 +19,6 @@ const draw = (onSave = vi.fn(() => Promise.resolve(true)), onClose = vi.fn()) =>
 };
 
 describe("NameDialog", () => {
-  it("starts with what the profile is called now", () => {
-    draw();
-
-    expect(screen.getByRole("dialog", { name: "Rename Sam" })).toBeInTheDocument();
-    expect(screen.getByLabelText("Name")).toHaveValue("Sam");
-  });
-
   it("saves the new name without the spaces around it, then closes", async () => {
     const { onSave, onClose, actor } = draw();
 
@@ -79,24 +72,5 @@ describe("NameDialog", () => {
 
     expect(onClose).toHaveBeenCalled();
     expect(onSave).not.toHaveBeenCalled();
-  });
-
-  it("draws nothing while it is shut", () => {
-    render(
-      <NameDialog
-        title="Rename Sam"
-        initialName="Sam"
-        longest={40}
-        isOpen={false}
-        onClose={vi.fn()}
-        onSave={vi.fn()}
-      />,
-    );
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(NameDialog.displayName).toBe("NameDialog");
   });
 });

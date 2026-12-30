@@ -69,10 +69,6 @@ describe("AlbumTracks", () => {
     expect(onArtist).toHaveBeenCalledTimes(1);
   });
 
-  it("sets a display name so devtools can identify it", () => {
-    expect(AlbumTracks.displayName).toBe("AlbumTracks");
-  });
-
   it("offers a preview of each song Apple Music has one of, and none of the rest", () => {
     forgetThePreviewPlayer();
     installPlatform(

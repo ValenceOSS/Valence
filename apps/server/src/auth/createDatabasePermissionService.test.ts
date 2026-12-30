@@ -214,4 +214,101 @@ describe("createDatabasePermissionService", () => {
     },
     STARTING_POSTGRES_MS,
   );
+
+  it(
+    "adds up every role somebody holds, and follows each role as it changes, is taken away or goes",
+    async () => {
+      const { service } = await aService();
+      const plain = { position: 1, color: null };
+      const friends = await service.createRole({
+        ...plain,
+        name: "Friends",
+        permissions: ["download.media"],
+      });
+      const helpers = await service.createRole({
+        ...plain,
+        name: "Helpers",
+        permissions: ["jobs.run"],
+      });
+
+      expect([...(await service.resolve("ada"))]).toEqual([]);
+
+      await service.assignRole("ada", friends.id);
+      await service.assignRole("ada", helpers.id);
+
+      expect([...(await service.resolve("ada"))].sort()).toEqual(["download.media", "jobs.run"]);
+
+      await service.updateRole(friends.id, { permissions: ["media.override"] });
+
+      expect([...(await service.resolve("ada"))].sort()).toEqual(["jobs.run", "media.override"]);
+
+      await service.deleteRole(helpers.id);
+
+      expect([...(await service.resolve("ada"))]).toEqual(["media.override"]);
+
+      await service.removeRole("ada", friends.id);
+
+      expect([...(await service.resolve("ada"))]).toEqual([]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "lets what is set for somebody beat their role, until it is cleared",
+    async () => {
+      const { service } = await aService();
+      const made = await service.createRole({
+        name: "Friends",
+        position: 1,
+        color: null,
+        permissions: ["download.media", "jobs.run"],
+      });
+
+      await service.assignRole("ada", made.id);
+      await service.setOverride("ada", { permission: "jobs.run", effect: "deny" });
+      await service.setOverride("ada", { permission: "media.delete", effect: "allow" });
+
+      expect([...(await service.resolve("ada"))].sort()).toEqual([
+        "download.media",
+        "media.delete",
+      ]);
+
+      await service.clearOverride("ada", "jobs.run");
+      await service.clearOverride("ada", "media.delete");
+
+      expect([...(await service.resolve("ada"))].sort()).toEqual(["download.media", "jobs.run"]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "counts each administrator once, by role or by name, and nobody denied it",
+    async () => {
+      const { db, service } = await aService();
+      const made = await service.createRole({
+        name: "Owners",
+        position: 1,
+        color: null,
+        permissions: ["administrator"],
+      });
+
+      await db.insert(user).values([
+        { id: "grace", name: "Grace", email: "grace@example.com" },
+        { id: "alan", name: "Alan", email: "alan@example.com" },
+        { id: "joan", name: "Joan", email: "joan@example.com" },
+      ]);
+
+      await expect(service.countAdministrators()).resolves.toBe(0);
+
+      await service.assignRole("ada", made.id);
+      await service.setOverride("ada", { permission: "administrator", effect: "allow" });
+      await service.setOverride("grace", { permission: "administrator", effect: "allow" });
+      await service.assignRole("alan", made.id);
+      await service.setOverride("alan", { permission: "administrator", effect: "deny" });
+      await service.setOverride("joan", { permission: "jobs.run", effect: "allow" });
+
+      await expect(service.countAdministrators()).resolves.toBe(2);
+    },
+    STARTING_POSTGRES_MS,
+  );
 });

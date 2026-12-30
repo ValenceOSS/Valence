@@ -102,27 +102,4 @@ describe("PictureFramer", () => {
 
     expect(onFrame.mock.lastCall?.[0].zoom).toBe(2);
   });
-
-  it("shows the whole picture faded around the shape it is placed in", () => {
-    const { box } = aFramer();
-    const [faded, placed] = box.querySelectorAll("img");
-
-    expect(faded).toHaveClass("opacity-30");
-    expect(placed?.parentElement).toHaveClass(
-      "overflow-hidden",
-      "rounded-[50%]",
-      "[corner-shape:round]",
-    );
-  });
-
-  it("shows the shape asked for in the middle, and can be reached from the keyboard", () => {
-    const { box } = aFramer();
-
-    expect(box.querySelector('[class*="rounded-\\[50%\\]"]')).not.toBeNull();
-    expect(box).toHaveAttribute("tabindex", "0");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PictureFramer.displayName).toBe("PictureFramer");
-  });
 });

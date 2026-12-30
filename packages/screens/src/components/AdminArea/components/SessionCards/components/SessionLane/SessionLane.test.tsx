@@ -35,14 +35,6 @@ const trackOf = () => {
 };
 
 describe("SessionLane", () => {
-  it("names the panel after whose sessions they are, with their face and how many", () => {
-    drawLane();
-
-    expect(screen.getByRole("region", { name: "Dan" })).toBeInTheDocument();
-    expect(screen.getByText("Face")).toBeInTheDocument();
-    expect(screen.getByText("3 sessions")).toBeInTheDocument();
-  });
-
   it("folds the cards away under the name, and unfolds them again", async () => {
     const user = userEvent.setup();
 
@@ -107,9 +99,5 @@ describe("SessionLane", () => {
     await user.click(screen.getByRole("button", { name: "Hide the sessions of Dan" }));
 
     expect(screen.queryByRole("button", { name: /through the sessions of Dan/ })).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SessionLane.displayName).toBe("SessionLane");
   });
 });

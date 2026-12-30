@@ -19,12 +19,6 @@ afterEach(() => {
 });
 
 describe("CoverFlight", () => {
-  it("draws nothing while no cover is flying", () => {
-    const { container } = render(<CoverFlight />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
   it("draws the cover flying", () => {
     render(<CoverFlight />);
 
@@ -48,9 +42,5 @@ describe("CoverFlight", () => {
     });
 
     expect(screen.queryByText("Flying")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(CoverFlight.displayName).toBe("CoverFlight");
   });
 });

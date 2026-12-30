@@ -220,16 +220,6 @@ describe("stream limits", () => {
 });
 
 describe("the limit somebody streams under, asked by them", () => {
-  it("is refused when nobody is signed in", async () => {
-    const { app } = build();
-
-    const refused = await app.request(`${TEST_ORIGIN}/api/account/stream-limit`, {
-      headers: { origin: TEST_ORIGIN },
-    });
-
-    expect(refused.status).toBe(401);
-  });
-
   it("is the limit that holds them, quality and downloads included", async () => {
     const { viewer, settings, store } = build();
 

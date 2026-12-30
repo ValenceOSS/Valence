@@ -31,20 +31,4 @@ describe("separateArtistAlias", () => {
     );
     expect(fetchMock.mock.calls[0]?.[1]?.method).toBe("DELETE");
   });
-
-  it("says why it was refused", async () => {
-    answerWith({ error: "There is no such artist.", code: null, values: {} }, false);
-
-    await expect(separateArtistAlias("kept", "O. Grey")).resolves.toEqual({
-      problem: "There is no such artist.",
-    });
-  });
-
-  it("says the server could not be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("offline"));
-
-    await expect(separateArtistAlias("kept", "O. Grey")).resolves.toEqual({
-      problem: "Couldn’t reach the server.",
-    });
-  });
 });

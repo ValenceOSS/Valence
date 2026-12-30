@@ -1,7 +1,6 @@
-import { fireEvent, render } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { BackHandler, TVEventControl } from "react-native";
 import { BiographyReader } from "@ValenceTv/screens/PersonPage/components/BiographyReader/BiographyReader";
-import { tokens } from "@ValenceTv/theme/tokens";
 
 const BIOGRAPHY = "Born in Paris.\n\nTrained in Oxford.\n";
 
@@ -19,17 +18,6 @@ describe("BiographyReader", () => {
     expect(drawn.getAllByRole("button")).toHaveLength(2);
     expect(drawn.getByText("Born in Paris.")).toBeTruthy();
     expect(drawn.getByText("Trained in Oxford.")).toBeTruthy();
-  });
-
-  it("lights the paragraph the remote is on", async () => {
-    const drawn = await render(
-      <BiographyReader name="Emma Watson" biography={BIOGRAPHY} onClose={jest.fn()} />,
-    );
-
-    await fireEvent(drawn.getByRole("button", { name: "Trained in Oxford." }), "focus");
-
-    expect(drawn.getByText("Trained in Oxford.")).toHaveStyle({ color: tokens.colours.text });
-    expect(drawn.getByText("Born in Paris.")).toHaveStyle({ color: tokens.colours.muted });
   });
 
   it("closes with the remote’s back button", async () => {

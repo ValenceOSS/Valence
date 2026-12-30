@@ -39,8 +39,4 @@ describe("DesktopNotificationsPanel", () => {
     );
     expect(areDeviceNoticesOn()).toBe(true);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DesktopNotificationsPanel.displayName).toBe("DesktopNotificationsPanel");
-  });
 });

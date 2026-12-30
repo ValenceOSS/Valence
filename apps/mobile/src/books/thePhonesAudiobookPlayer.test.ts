@@ -32,11 +32,6 @@ beforeEach(() => {
 });
 
 describe("thePhonesAudiobookPlayer", () => {
-  it("is the client’s own player", () => {
-    expect(thePhonesAudiobookPlayer()).toBe(mockFake.player);
-    expect(thePhonesAudiobookPlayer()).toBe(thePhonesAudiobookPlayer());
-  });
-
   it("puts the chapter playing on the lock screen as though it were the whole of what plays", () => {
     thePhonesAudiobookPlayer();
     openTheBook();

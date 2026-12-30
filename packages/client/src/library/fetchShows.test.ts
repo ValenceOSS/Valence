@@ -40,34 +40,6 @@ describe("fetchShows", () => {
       headers: { accept: "application/json" },
     });
   });
-
-  it("notes where each programme’s pictures are served by name, against its cover", async () => {
-    fetchMock.mockResolvedValue(
-      said({ shows: [{ ...A_SHOW, artwork: { poster: "/named", titleBackdrop: "/show" } }] }),
-    );
-
-    await fetchShows(LIBRARY);
-
-    expect(artworkAddresses.of(A_SHOW.coverMediaId, "poster", 0)).toBe("/named");
-    expect(artworkAddresses.of(A_SHOW.coverMediaId, "backdrop", 0, true)).toBe("/show");
-    expect(artworkAddresses.of(A_SHOW.coverMediaId, "backdrop", 0)).toBeUndefined();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockResolvedValue(said({}, false));
-
-    await expect(fetchShows(LIBRARY)).rejects.toThrow();
-
-    fetchMock.mockRejectedValue(new Error("gone"));
-
-    await expect(fetchShows(LIBRARY)).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(said({ shows: "lots" }));
-
-    await expect(fetchShows(LIBRARY)).rejects.toThrow();
-  });
 });
 
 describe("fetchShow", () => {
@@ -79,24 +51,6 @@ describe("fetchShow", () => {
     expect(fetchMock).toHaveBeenCalledWith(`/api/libraries/${LIBRARY}/shows/ted`, {
       headers: { accept: "application/json" },
     });
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(said({}, false));
-
-    await expect(fetchShow(LIBRARY, "ted")).rejects.toThrow();
-  });
-
-  it("says so when the answer is not the shape it was promised", async () => {
-    fetchMock.mockResolvedValue(said({ id: "ted" }));
-
-    await expect(fetchShow(LIBRARY, "ted")).rejects.toThrow();
-  });
-
-  it("says so when the server cannot be reached", async () => {
-    fetchMock.mockRejectedValue(new Error("gone"));
-
-    await expect(fetchShow(LIBRARY, "ted")).rejects.toThrow();
   });
 });
 

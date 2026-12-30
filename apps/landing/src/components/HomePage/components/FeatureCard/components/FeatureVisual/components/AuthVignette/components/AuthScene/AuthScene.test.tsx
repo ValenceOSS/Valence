@@ -22,18 +22,8 @@ const atFrame = (frame: number) =>
   );
 
 describe("AuthScene", () => {
-  it("rests until the pointer acts it out", () => {
-    const { container } = atFrame(0);
-
-    expect(container.querySelector("[data-acted]")).toBeNull();
-  });
-
   it("is acted out once the pointer has done its part, and only until it lets go", () => {
     expect(atFrame(68).container.querySelector("[data-acted]")).not.toBeNull();
     expect(atFrame(182).container.querySelector("[data-acted]")).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AuthScene.displayName).toBe("AuthScene");
   });
 });

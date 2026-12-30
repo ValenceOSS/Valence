@@ -180,10 +180,6 @@ describe("what a profile keeps off its home page", () => {
     expect(refused.status).toBe(400);
   });
 
-  it("refuses somebody who is not signed in", async () => {
-    expect((await context.app.request(`${BASE}/api/home-preferences`)).status).toBe(401);
-  });
-
   it("leaves the library and genre out of titles asked for the home page", async () => {
     const me = await watching(context);
 

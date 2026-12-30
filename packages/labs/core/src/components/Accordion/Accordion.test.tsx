@@ -34,12 +34,4 @@ describe("Accordion", () => {
     );
     expect(screen.getByText("Nothing.")).toBeInTheDocument();
   });
-
-  it("starts closed", () => {
-    render(<Accordion items={items} />);
-    expect(screen.getByRole("button", { name: "What is Valence?" })).toHaveAttribute(
-      "aria-expanded",
-      "false",
-    );
-  });
 });

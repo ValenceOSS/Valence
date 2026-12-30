@@ -5,47 +5,6 @@ import { LetterStudio } from "./LetterStudio";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 describe("LetterStudio", () => {
-  it("shows every font setting the first letter of the name, marking the one in use", () => {
-    render(
-      <LetterStudio
-        step="picture"
-        name="marques"
-        colour="#3a8ee8"
-        font={PLUS_JAKARTA_SANS_AS_STORED}
-        colourTo={null}
-        onGradient={vi.fn()}
-        onColour={vi.fn()}
-        onFont={vi.fn()}
-      />,
-    );
-
-    const current = screen.getByRole("radio", { name: "Plus Jakarta Sans" });
-
-    expect(current).toBeChecked();
-    expect(screen.getAllByText("M").length).toBeGreaterThan(1);
-  });
-
-  it("says which font was chosen", async () => {
-    const onFont = vi.fn();
-
-    render(
-      <LetterStudio
-        step="picture"
-        name="Marques"
-        colour="#3a8ee8"
-        font={PLUS_JAKARTA_SANS_AS_STORED}
-        colourTo={null}
-        onGradient={vi.fn()}
-        onColour={vi.fn()}
-        onFont={onFont}
-      />,
-    );
-
-    await userEvent.click(screen.getByRole("radio", { name: "Manrope" }));
-
-    expect(onFont).toHaveBeenCalledWith("manrope");
-  });
-
   it("offers the colours and the gradients, marking a gradient in use", async () => {
     const onGradient = vi.fn();
 

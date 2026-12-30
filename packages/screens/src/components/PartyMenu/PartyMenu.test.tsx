@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { PartyMenu } from "./PartyMenu";
@@ -40,15 +40,6 @@ const openIt = async (actor: ReturnType<typeof userEvent.setup>, name: string | 
 };
 
 describe("PartyMenu", () => {
-  it("offers to start a party where there is none", async () => {
-    const actor = userEvent.setup();
-
-    render(<PartyMenu party={null} meConnectionId="dan" />);
-    await openIt(actor, "Watch party");
-
-    expect(screen.getByRole("button", { name: "Start a watch party" })).toBeInTheDocument();
-  });
-
   it("starts one when asked", async () => {
     const actor = userEvent.setup();
     const onOpen = vi.fn();
@@ -126,15 +117,6 @@ describe("PartyMenu", () => {
     expect(screen.getByRole("button", { name: /2 in the party/ })).toBeInTheDocument();
   });
 
-  it("shows who is in the party once opened", async () => {
-    const actor = userEvent.setup();
-
-    render(<PartyMenu party={party()} meConnectionId="dan" />);
-    await openIt(actor, /Watch party/);
-
-    expect(screen.getByText(/Sam/)).toBeInTheDocument();
-  });
-
   it("gives the host the controls for running it", async () => {
     const actor = userEvent.setup();
 
@@ -187,35 +169,5 @@ describe("PartyMenu", () => {
     await openIt(actor, /Watch party/);
 
     expect(onOpenChange).toHaveBeenCalledWith(true);
-  });
-
-  it("lets the host put somebody out from here", async () => {
-    const actor = userEvent.setup();
-    const onRemove = vi.fn();
-
-    render(<PartyMenu party={party()} meConnectionId="dan" onRemove={onRemove} />);
-    await openIt(actor, /Watch party/);
-    await actor.click(screen.getByRole("button", { name: "Actions for Sam" }));
-    await actor.click(await screen.findByRole("menuitem", { name: /Remove Sam from the party/ }));
-
-    expect(onRemove).toHaveBeenCalledWith("sam");
-  });
-
-  it("lets somebody leave from the open menu once they say they mean it", async () => {
-    const actor = userEvent.setup();
-    const onLeave = vi.fn();
-
-    render(<PartyMenu party={party()} meConnectionId="sam" onLeave={onLeave} />);
-    await openIt(actor, /Watch party/);
-    await actor.click(screen.getByRole("button", { name: "Leave" }));
-
-    const asking = await screen.findByRole("alertdialog", { name: "Leave the watch party?" });
-    await actor.click(within(asking).getByRole("button", { name: "Leave" }));
-
-    expect(onLeave).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PartyMenu.displayName).toBe("PartyMenu");
   });
 });

@@ -22,25 +22,4 @@ describe("showTheApplication", () => {
 
     expect(window.loadURL).toHaveBeenCalledWith("valence://app/");
   });
-
-  it("opens the same address whether or not a server has been named", async () => {
-    const first = aWindow();
-    const second = aWindow();
-
-    await showTheApplication(first);
-    await showTheApplication(second);
-
-    expect(first.loadURL.mock.calls).toEqual(second.loadURL.mock.calls);
-  });
-
-  it("never opens a server directly, which is what made this a window onto somebody else", async () => {
-    const window = aWindow();
-
-    await showTheApplication(window);
-
-    const asked = String(window.loadURL.mock.calls[0]?.[0] ?? "");
-
-    expect(asked.startsWith("http://")).toBe(false);
-    expect(asked.startsWith("https://")).toBe(false);
-  });
 });

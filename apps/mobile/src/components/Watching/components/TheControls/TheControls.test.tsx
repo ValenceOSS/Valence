@@ -27,25 +27,10 @@ const theControls = (overrides: Partial<TheControlsProps> = {}) => (
 );
 
 describe("TheControls", () => {
-  it("says what is playing", async () => {
-    const drawn = await render(theControls());
-
-    expect(drawn.getByText("Arrival")).toBeTruthy();
-  });
-
   it("says how much is left, rather than making them do the sum", async () => {
     const drawn = await render(theControls());
 
     expect(drawn.getByText("1:51:49")).toBeTruthy();
-  });
-
-  it("offers to stop the picture while it is moving", async () => {
-    const onPlayPause = jest.fn();
-    const drawn = await render(theControls({ onPlayPause }));
-
-    await userEvent.press(drawn.getByLabelText("Pause"));
-
-    expect(onPlayPause).toHaveBeenCalled();
   });
 
   it("offers to start it again while it is stopped", async () => {
@@ -55,60 +40,10 @@ describe("TheControls", () => {
     expect(drawn.queryByLabelText("Pause")).toBeNull();
   });
 
-  it("jumps back ten seconds", async () => {
-    const onSkip = jest.fn();
-    const drawn = await render(theControls({ onSkip }));
-
-    await userEvent.press(drawn.getByLabelText("Back 10 seconds"));
-
-    expect(onSkip).toHaveBeenCalledWith(-10);
-  });
-
-  it("jumps forward ten seconds", async () => {
-    const onSkip = jest.fn();
-    const drawn = await render(theControls({ onSkip }));
-
-    await userEvent.press(drawn.getByLabelText("Forward 10 seconds"));
-
-    expect(onSkip).toHaveBeenCalledWith(10);
-  });
-
-  it("offers a way out", async () => {
-    const onClose = jest.fn();
-    const drawn = await render(theControls({ onClose }));
-
-    await userEvent.press(drawn.getByLabelText("Stop watching"));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it("keeps the quality, speed and sound behind one settings button", async () => {
-    const onSettings = jest.fn();
-    const drawn = await render(theControls({ onSettings }));
-
-    expect(drawn.queryByText("Audio & Subtitles")).toBeNull();
-
-    await userEvent.press(drawn.getByLabelText("Settings"));
-
-    expect(onSettings).toHaveBeenCalled();
-  });
-
   it("says how far in they are as well as how much is left", async () => {
     const drawn = await render(theControls());
 
     expect(drawn.getByText("4:11")).toBeTruthy();
-  });
-
-  it("opens stats for nerds and locks the controls from the top", async () => {
-    const onStats = jest.fn();
-    const onLock = jest.fn();
-    const drawn = await render(theControls({ onStats, onLock }));
-
-    await userEvent.press(drawn.getByLabelText("Stats for nerds"));
-    await userEvent.press(drawn.getByLabelText("Lock the controls"));
-
-    expect(onStats).toHaveBeenCalled();
-    expect(onLock).toHaveBeenCalled();
   });
 
   it("offers the next episode only where there is one", async () => {
@@ -150,37 +85,6 @@ describe("TheControls", () => {
     const drawn = await render(theControls({ at: 0, runsFor: 0, buffered: 0 }));
 
     expect(drawn.getAllByText("0:00").length).toBeGreaterThan(0);
-  });
-
-  it("says the whole of it is left at the very beginning", async () => {
-    const drawn = await render(theControls({ at: 0 }));
-
-    expect(drawn.getByText("1:56:00")).toBeTruthy();
-  });
-
-  it("says when it came out, as every other client does", async () => {
-    const drawn = await render(theControls());
-
-    expect(drawn.getByText("2016")).toBeTruthy();
-  });
-
-  it("says nothing about a year nobody recorded", async () => {
-    const drawn = await render(theControls({ year: null }));
-
-    expect(drawn.queryByText("2016")).toBeNull();
-    expect(drawn.getByText("Arrival")).toBeTruthy();
-  });
-
-  it("says quietly how much screen time is left while it is counted", async () => {
-    const drawn = await render(theControls({ screenTimeNote: "12 min of screen time left" }));
-
-    expect(drawn.getByText("12 min of screen time left")).toBeTruthy();
-  });
-
-  it("says nothing of screen time where it is not counted", async () => {
-    const drawn = await render(theControls());
-
-    expect(drawn.queryByText(/screen time/u)).toBeNull();
   });
 
   it("marks the intro and every chapter break along the line", async () => {

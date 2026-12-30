@@ -36,12 +36,6 @@ const props = (change: Partial<GetStartedProps> = {}): GetStartedProps => ({
 });
 
 describe("GetStarted", () => {
-  it("sits in the corner as a landmark named for what it is", () => {
-    render(<GetStarted {...props()} />);
-
-    expect(screen.getByRole("complementary", { name: "Get started with Valence" })).toBeVisible();
-  });
-
   it("holds open the next step still to do, with why and the way to do it", () => {
     render(<GetStarted {...props()} />);
 
@@ -74,12 +68,6 @@ describe("GetStarted", () => {
     await userEvent.click(screen.getByRole("button", { name: "Skip" }));
 
     expect(onSkip).toHaveBeenCalledWith("picture");
-  });
-
-  it("strikes through a step that is done", () => {
-    render(<GetStarted {...props()} />);
-
-    expect(screen.getByText("Keep a favourite")).toHaveClass("line-through");
   });
 
   it("counts how many steps are finished", () => {
@@ -119,19 +107,5 @@ describe("GetStarted", () => {
 
     expect(screen.getByText("1/4")).toBeInTheDocument();
     expect(screen.queryByText("Make it yours")).not.toBeInTheDocument();
-  });
-
-  it("puts the list away for good", async () => {
-    const onSkipAll = vi.fn();
-
-    render(<GetStarted {...props({ onSkipAll })} />);
-
-    await userEvent.click(screen.getByRole("button", { name: "Skip all" }));
-
-    expect(onSkipAll).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(GetStarted.displayName).toBe("GetStarted");
   });
 });

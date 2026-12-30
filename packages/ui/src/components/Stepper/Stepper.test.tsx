@@ -26,24 +26,6 @@ afterEach(() => {
 });
 
 describe("Stepper", () => {
-  it("is a navigation landmark named for the flow", () => {
-    render(<Stepper label="Setting up" steps={STEPS} current="account" />);
-
-    expect(screen.getByRole("navigation", { name: "Setting up" })).toBeInTheDocument();
-  });
-
-  it("lists every step in order, with the detail of one that has it", () => {
-    render(<Stepper label="Setting up" steps={STEPS} current="account" />);
-
-    const items = within(screen.getByRole("list")).getAllByRole("listitem");
-
-    expect(items).toHaveLength(3);
-    expect(items[0]).toHaveTextContent("Welcome");
-    expect(items[1]).toHaveTextContent("Your account");
-    expect(items[1]).toHaveTextContent("Who runs this server");
-    expect(items[2]).toHaveTextContent("Finish");
-  });
-
   it("marks the step being shown as the current one, and only that one", () => {
     render(<Stepper label="Setting up" steps={STEPS} current="account" />);
 
@@ -82,27 +64,6 @@ describe("Stepper", () => {
       "aria-current",
       "step",
     );
-  });
-
-  it("hides the folded bar when told to list the steps", () => {
-    render(<Stepper label="Setting up" steps={STEPS} current="account" shape="list" />);
-
-    expect(screen.getByRole("list")).toHaveClass("flex");
-    expect(screen.getByText("Step 2 of 3").closest(".flex-col")).toHaveClass("hidden");
-  });
-
-  it("hides the list when told to fold into a bar", () => {
-    render(<Stepper label="Setting up" steps={STEPS} current="account" shape="bar" />);
-
-    expect(screen.getByRole("list", { hidden: true })).toHaveClass("hidden");
-    expect(screen.getByText("Step 2 of 3").closest(".flex-col")).toHaveClass("flex");
-  });
-
-  it("lists the steps only where there is room by default", () => {
-    render(<Stepper label="Setting up" steps={STEPS} current="account" className="w-64" />);
-
-    expect(screen.getByRole("list")).toHaveClass("lg:flex");
-    expect(screen.getByRole("navigation")).toHaveClass("w-64");
   });
 
   it("still shows every step when motion is reduced", () => {

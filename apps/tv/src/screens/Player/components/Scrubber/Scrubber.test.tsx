@@ -1,4 +1,4 @@
-import { fireEvent, render, userEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { Scrubber } from "@ValenceTv/screens/Player/components/Scrubber/Scrubber";
 import type { Trickplay } from "@ValenceClient/playback/fetchTrickplay";
 import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
@@ -94,39 +94,6 @@ describe("Scrubber", () => {
 
     expect(drawn.getAllByText("1:00")).toHaveLength(1);
     expect(picturesIn(drawn)).toHaveLength(0);
-  });
-
-  it("says when the remote lands on it and leaves it, and when it is pressed", async () => {
-    const onFocus = jest.fn();
-    const onBlur = jest.fn();
-    const onPress = jest.fn();
-    const drawn = await draw({ onFocus, onBlur, onPress });
-    const bar = drawn.getByRole("button", { name: "Seek" });
-
-    await fireEvent(bar, "focus");
-    await fireEvent(bar, "blur");
-    await userEvent.press(bar);
-
-    expect(onFocus).toHaveBeenCalledTimes(1);
-    expect(onBlur).toHaveBeenCalledTimes(1);
-    expect(onPress).toHaveBeenCalledTimes(1);
-  });
-
-  it("thickens the bar while the remote is on it", async () => {
-    const drawn = await draw();
-
-    expect(trackIn(drawn)).toHaveStyle({ height: 8 });
-
-    await fireEvent(drawn.getByRole("button", { name: "Seek" }), "focus");
-
-    expect(trackIn(drawn)).toHaveStyle({ height: 14 });
-  });
-
-  it("fills the bar as far as playing has reached", async () => {
-    const drawn = await draw({ position: 150, duration: 600 });
-    const [gone] = trackIn(drawn)?.children ?? [];
-
-    expect(gone).toHaveStyle({ flex: 0.25 });
   });
 
   it("fills a lighter stretch from where playing is to the cursor ahead of it", async () => {

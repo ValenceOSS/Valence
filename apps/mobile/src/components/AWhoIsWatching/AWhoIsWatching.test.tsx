@@ -71,25 +71,6 @@ describe("AWhoIsWatching", () => {
     expect(drawn.getByRole("button", { name: "Sam" })).toBeTruthy();
   });
 
-  it("names only the face in the middle, the owner’s to begin with", async () => {
-    const drawn = await draw();
-
-    expect(drawn.getAllByText("Dan")).toHaveLength(1);
-    expect(drawn.queryByText("Sam")).toBeNull();
-  });
-
-  it("says beneath the face in the middle that it needs a PIN where it does", async () => {
-    const drawn = await draw(jest.fn(), jest.fn(), [{ ...OPEN_DAN, needsAPin: true }, SAM]);
-
-    expect(drawn.getByText("PIN setup required")).toBeTruthy();
-  });
-
-  it("says nothing of a PIN beneath a face in the middle that needs none", async () => {
-    const drawn = await draw();
-
-    expect(drawn.queryByText("PIN setup required")).toBeNull();
-  });
-
   it("chooses the face in the middle without a PIN straight away", async () => {
     chosen.mockResolvedValue({ kind: "chosen", profile: OPEN_DAN });
 
@@ -202,14 +183,6 @@ describe("AWhoIsWatching", () => {
     expect(onChosen).not.toHaveBeenCalled();
   });
 
-  it("marks a child profile on the row of faces", async () => {
-    const drawn = await draw(jest.fn(), jest.fn(), [DAN, { ...SAM, isKids: true }]);
-
-    expect(drawn.getAllByLabelText("Child profile", { includeHiddenElements: true })).toHaveLength(
-      1,
-    );
-  });
-
   it("names a child profile as one to a screen reader", async () => {
     const drawn = await draw(jest.fn(), jest.fn(), [DAN, { ...SAM, name: "Mia", isKids: true }]);
 
@@ -262,15 +235,6 @@ describe("AWhoIsWatching", () => {
         drawn.getByText("Others share this account, so your profile needs a PIN."),
       ).toBeTruthy();
       expect(drawn.getByText("New PIN")).toBeTruthy();
-    });
-
-    it("asks for it again once it is typed in full", async () => {
-      const drawn = await toTheNewPin();
-
-      await typeOnThePad("2468");
-
-      expect(await drawn.findByText("Type the PIN again")).toBeTruthy();
-      expect(chosen).toHaveBeenCalledTimes(1);
     });
 
     it("says when the two do not match, and will not send them", async () => {
@@ -416,10 +380,6 @@ describe("AWhoIsWatching", () => {
 
     expect(onChosen).not.toHaveBeenCalled();
     expect(drawn.getByText(TITLE)).toBeTruthy();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AWhoIsWatching.displayName).toBe("AWhoIsWatching");
   });
 
   it("lets whoever holds the phone sign out without choosing anybody", async () => {

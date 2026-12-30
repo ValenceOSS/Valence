@@ -9,35 +9,6 @@ const slices = [
 ];
 
 describe("ShareChart", () => {
-  it("reads out what the ring shows", () => {
-    render(
-      <ShareChart
-        label="How the libraries share the disk"
-        slices={slices}
-        total="100 GB"
-        totalLabel="in libraries"
-        emptyMessage="No libraries yet"
-      />,
-    );
-
-    expect(screen.getByRole("img", { name: "How the libraries share the disk" })).toBeVisible();
-  });
-
-  it("writes the whole in the middle of the ring", () => {
-    render(
-      <ShareChart
-        label="Disk"
-        slices={slices}
-        total="100 GB"
-        totalLabel="in libraries"
-        emptyMessage="No libraries yet"
-      />,
-    );
-
-    expect(screen.getByText("100 GB")).toBeInTheDocument();
-    expect(screen.getByText("in libraries")).toBeInTheDocument();
-  });
-
   it("names each part with what it comes to and its share, empty ones included", () => {
     render(
       <ShareChart
@@ -69,23 +40,5 @@ describe("ShareChart", () => {
 
     expect(screen.getByText("No libraries yet")).toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ShareChart.displayName).toBe("ShareChart");
-  });
-
-  it("scrolls a long key in a box that fades where there is more", () => {
-    render(
-      <ShareChart
-        label="Disk"
-        slices={slices}
-        total="100 GB"
-        totalLabel="in libraries"
-        emptyMessage="No libraries yet"
-      />,
-    );
-
-    expect(screen.getByText("Films").closest('[data-slot="scroll-fade"]')).toHaveClass("max-h-40");
   });
 });

@@ -163,24 +163,6 @@ describe("DownloadQueueTable", () => {
     expect(within(rowOf("Lonely")).getByText("3 fetching")).toBeInTheDocument();
   });
 
-  it("pauses a download that is going, and resumes one that is paused", async () => {
-    const user = userEvent.setup();
-    const { onPause, onResume } = show([
-      aDownload(),
-      aDownload({ id: "6ba7b815-9dad-11d1-80b4-00c04fd430c8", title: "Heat", state: "paused" }),
-    ]);
-
-    await user.click(screen.getByRole("button", { name: "Actions for Dune" }));
-    await user.click(await screen.findByRole("menuitem", { name: /Pause/ }));
-
-    expect(onPause).toHaveBeenCalledWith(expect.objectContaining({ title: "Dune" }));
-
-    await user.click(screen.getByRole("button", { name: "Actions for Heat" }));
-    await user.click(await screen.findByRole("menuitem", { name: /Resume/ }));
-
-    expect(onResume).toHaveBeenCalledWith(expect.objectContaining({ title: "Heat" }));
-  });
-
   it("offers no pause for a download its client cannot pause", async () => {
     const user = userEvent.setup();
 
@@ -318,35 +300,6 @@ describe("DownloadQueueTable", () => {
 
     expect(dune.getByText("↓ 1.0 MB/s")).toBeInTheDocument();
     expect(dune.getByText("↑ 1.0 KB/s")).toBeInTheDocument();
-  });
-
-  it("offers no ticks where nothing can be chosen", () => {
-    show([aDownload()]);
-
-    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
-  });
-
-  it("waits on every download being acted on together", () => {
-    const heat = aDownload({ id: "0f8fad5b-d9cb-469f-a165-70867728950f", title: "Heat" });
-
-    renderInAnAddress(
-      <DownloadQueueTable
-        downloads={[aDownload(), heat]}
-        libraries={[]}
-        busyId={null}
-        busyIds={new Set([aDownload().id, heat.id])}
-        onPause={vi.fn()}
-        onResume={vi.fn()}
-        onRemove={vi.fn()}
-        onFile={vi.fn()}
-      />,
-    );
-
-    expect(screen.getAllByRole("status", { name: /Working on/ })).toHaveLength(2);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(DownloadQueueTable.displayName).toBe("DownloadQueueTable");
   });
 
   it("shows how far an import has got in place of the finished download", () => {

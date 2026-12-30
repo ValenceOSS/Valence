@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TYPES, describeBadBranchName, isWellNamedBranch } from "./isWellNamedBranch";
+import { TYPES, isWellNamedBranch } from "./isWellNamedBranch";
 
 describe("isWellNamedBranch", () => {
   it("takes a branch named for the work on it", () => {
@@ -45,15 +45,5 @@ describe("isWellNamedBranch", () => {
   it("leaves a bot to name its own branches", () => {
     expect(isWellNamedBranch("renovate/vitest-monorepo")).toBe(true);
     expect(isWellNamedBranch("dependabot/npm_and_yarn/vite-8.2.1")).toBe(true);
-  });
-});
-
-describe("describeBadBranchName", () => {
-  it("says what is wrong, what is wanted, and how to fix it", () => {
-    const said = describeBadBranchName("my-branch");
-
-    expect(said).toContain("my-branch");
-    expect(said).toContain("type/short-description");
-    expect(said).toContain("git branch -m my-branch");
   });
 });

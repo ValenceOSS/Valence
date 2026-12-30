@@ -127,8 +127,4 @@ describe("GrowsWhenLeftAlone", () => {
 
     expect(sizeNow()).toBe(1);
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(GrowsWhenLeftAlone.displayName).toBe("GrowsWhenLeftAlone");
-  });
 });

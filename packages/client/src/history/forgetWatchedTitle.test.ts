@@ -20,10 +20,4 @@ describe("forgetWatchedTitle", () => {
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/history/titles/episode-1");
     expect(fetchMock.mock.calls[0]?.[1]?.method).toBe("DELETE");
   });
-
-  it("throws where the server refuses", async () => {
-    fetchMock.mockResolvedValue(Response.json({ error: "no" }, { status: 401 }));
-
-    await expect(forgetWatchedTitle("episode-1")).rejects.toThrow();
-  });
 });

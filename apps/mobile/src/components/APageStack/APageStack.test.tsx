@@ -265,12 +265,6 @@ describe("APageStack", () => {
     );
   });
 
-  it("stops a card just short of the status bar", async () => {
-    await render(<APageStack pages={[aPage("Home"), aCard("Arrival")]} onBack={jest.fn()} />);
-
-    expect(thePageHolding("Arrival on top")).toHaveStyle({ top: 69 });
-  });
-
   it("keeps a card below the clock where the screen keeps no room at its top for it", async () => {
     jest.mocked(useSafeAreaInsets).mockReturnValue({ top: 0, bottom: 20, left: 0, right: 84 });
 

@@ -25,8 +25,4 @@ describe("audioKbpsOf", () => {
   it("gives an unusually wide compressed track more than a 5.1 one", () => {
     expect(audioKbpsOf(track("eac3", 8))).toBeGreaterThan(audioKbpsOf(track("eac3", 6)));
   });
-
-  it("puts a lossless track well above a compressed one of the same width", () => {
-    expect(audioKbpsOf(track("dtshd", 6))).toBeGreaterThan(audioKbpsOf(track("ac3", 6)));
-  });
 });

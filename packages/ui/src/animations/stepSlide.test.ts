@@ -22,12 +22,4 @@ describe("stepSlide", () => {
     expect(typeof exit === "function" ? exit(1, {}, {}) : exit).toMatchObject({ y: -56 });
     expect(variants.center).toMatchObject({ y: 0 });
   });
-
-  it("only fades for somebody who asked for less movement", () => {
-    expect(stepSlide(true)).toStrictEqual({
-      enter: { opacity: 0 },
-      center: { opacity: 1 },
-      exit: { opacity: 0 },
-    });
-  });
 });

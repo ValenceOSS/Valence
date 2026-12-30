@@ -2,12 +2,6 @@ import { describe, expect, it } from "vitest";
 import { drawAvatar, isAvatarStyle, AVATAR_STYLES } from "./drawAvatar";
 
 describe("isAvatarStyle", () => {
-  it("recognises every style on offer", () => {
-    for (const style of Object.keys(AVATAR_STYLES)) {
-      expect(isAvatarStyle(style)).toBe(true);
-    }
-  });
-
   it("does not recognise a style nothing can draw", () => {
     expect(isAvatarStyle("oil-painting")).toBe(false);
   });

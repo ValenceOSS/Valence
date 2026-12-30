@@ -4,7 +4,16 @@ import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { createDatabase } from "#dialect/createDatabase";
 import { NOWHERE } from "#dialect/NOWHERE";
 import { sqlAsPostgresQuotes } from "@ValenceServer/testing/sqlAsPostgresQuotes";
-import { book, library, mediaItem, series, share, shareVisit, user } from "#dialect/Schema";
+import {
+  book,
+  library,
+  mediaItem,
+  series,
+  share,
+  shareVisit,
+  user,
+  viewerProfile,
+} from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { columnsFor, createDatabaseShareService } from "./createDatabaseShareService";
 
@@ -95,20 +104,9 @@ describe("counting how far a link has been used", () => {
     expect(mine).not.toMatch(/where "shareId" = "id"/);
     expect(everybody).not.toMatch(/where "shareId" = "id"/);
   });
-
-  it("reads the visits rather than any other table", () => {
-    expect(asked().mine).toContain('"share_visit"');
-  });
 });
 
 describe("reading what a link points at", () => {
-  it("joins the title rather than asking once per link", () => {
-    const { mine } = asked();
-
-    expect(mine).toContain('"media_item"."title"');
-    expect(mine).toContain('"series"."title"');
-  });
-
   it("reaches every kind of subject from one query, since a listing holds any of them", () => {
     const { mine } = asked();
 
@@ -158,7 +156,7 @@ describe("the poster a link is shown with", () => {
 
 describe("ending a link", () => {
   it(
-    "ends a link of one’s own once, and not somebody else’s",
+    "ends a link of one’s own, and not somebody else’s",
     async () => {
       const { service, shareId } = await aSharedFilm();
 
@@ -215,6 +213,112 @@ describe("joining through a link", () => {
 
       expect(answers.filter((admitted) => admitted)).toHaveLength(1);
       await expect(service.join(shareId, "a", 1)).resolves.toBe(true);
+    },
+    STARTING_POSTGRES_MS,
+  );
+});
+
+describe("the token a link travels as", () => {
+  it(
+    "opens the link, but is stored only as a hash and shown in no listing",
+    async () => {
+      const { db, service } = await aSharedFilm();
+      const made = await service.create("ada", { kind: "item", mediaId: "film" }, null);
+      const token = made?.token ?? "";
+      const kept = JSON.stringify([
+        await db.select().from(share),
+        await service.list("ada", null),
+        await service.listEverybody(),
+      ]);
+
+      expect(token).not.toBe("");
+      expect(kept).not.toContain(token);
+      await expect(service.resolve(token)).resolves.toMatchObject({
+        id: made?.id,
+        createdByName: "Ada",
+        mediaId: "film",
+        title: "The Film",
+      });
+      await expect(service.resolve("not-a-real-token")).resolves.toBeNull();
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "is made for nothing that is not there, whether a film, a programme or a book",
+    async () => {
+      const { db, service } = await aSharedFilm();
+
+      await expect(
+        service.create("ada", { kind: "item", mediaId: "missing" }, null),
+      ).resolves.toBeNull();
+      await expect(
+        service.create("ada", { kind: "series", seriesId: "missing" }, null),
+      ).resolves.toBeNull();
+      await expect(
+        service.create("ada", { kind: "book", bookId: "missing" }, null),
+      ).resolves.toBeNull();
+      expect(await db.select().from(share)).toHaveLength(1);
+    },
+    STARTING_POSTGRES_MS,
+  );
+});
+
+describe("listing the links somebody handed out", () => {
+  it(
+    "keeps to their own, and to one profile’s where asked to, when listing and when ending",
+    async () => {
+      const { db, service, shareId } = await aSharedFilm();
+      const film = { kind: "item", mediaId: "film" } as const;
+
+      await db.insert(user).values({ id: "grace", name: "Grace", email: "grace@example.com" });
+      await db.insert(viewerProfile).values([
+        { id: "child", userId: "ada", name: "Child", colour: "pink" },
+        { id: "owner", userId: "ada", name: "Ada", colour: "blue" },
+      ]);
+
+      const theirs = await service.create("grace", film, null);
+      const childs = await service.create("ada", film, "child");
+      const owners = await service.create("ada", film, "owner");
+
+      expect((await service.list("grace", null)).map((one) => one.id)).toEqual([theirs?.id]);
+      expect((await service.list("ada", null)).map((one) => one.id).sort()).toEqual(
+        [shareId, childs?.id, owners?.id].sort(),
+      );
+      expect((await service.list("ada", "child")).map((one) => one.id)).toEqual([childs?.id]);
+
+      await expect(service.revoke("ada", owners?.id ?? "", "child")).resolves.toBe(false);
+      await expect(service.revoke("ada", childs?.id ?? "", "child")).resolves.toBe(true);
+      expect(
+        (await service.list("ada", null)).filter((one) => one.isRevoked).map((one) => one.id),
+      ).toEqual([childs?.id]);
+    },
+    STARTING_POSTGRES_MS,
+  );
+
+  it(
+    "says a link is spent once it has expired or its views are used up, and not before",
+    async () => {
+      const { service, shareId } = await aSharedFilm();
+      const film = { kind: "item", mediaId: "film" } as const;
+      const expired = await service.create(
+        "ada",
+        { ...film, expiresAt: "2020-01-01T00:00:00.000Z" },
+        null,
+      );
+      const capped = await service.create("ada", { ...film, viewCap: 2 }, null);
+
+      await service.join(shareId, "grace");
+      await service.join(capped?.id ?? "", "grace");
+
+      const spent = async () =>
+        (await service.list("ada", null)).filter((one) => one.isSpent).map((one) => one.id);
+
+      expect(await spent()).toEqual([expired?.id]);
+
+      await service.join(capped?.id ?? "", "alan");
+
+      expect((await spent()).sort()).toEqual([expired?.id, capped?.id].sort());
     },
     STARTING_POSTGRES_MS,
   );

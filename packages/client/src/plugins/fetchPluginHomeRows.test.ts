@@ -41,10 +41,4 @@ describe("fetchPluginHomeRows", () => {
     expect(rows.map((row) => row.title)).toEqual(["Trending"]);
     expect(artworkAddresses.of(A_FILM.id, "backdrop", 0)).toBe("/api/artwork/two");
   });
-
-  it("fails where the server would not answer", async () => {
-    fetchMock.mockResolvedValue({ ok: false, json: () => Promise.resolve({}) });
-
-    await expect(fetchPluginHomeRows()).rejects.toThrow();
-  });
 });

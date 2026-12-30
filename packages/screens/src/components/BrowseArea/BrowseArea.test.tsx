@@ -342,12 +342,6 @@ describe("BrowseArea", () => {
     expect(screen.queryByText("Arrival")).not.toBeInTheDocument();
   });
 
-  it("shows what it found", async () => {
-    renderInAnAddress(<BrowseArea kind="films" onPlay={vi.fn()} onInspect={vi.fn()} />);
-
-    expect(await screen.findByRole("button", { name: /Arrival/ })).toBeInTheDocument();
-  });
-
   it("says what is missing in one line, rather than a line and an explanation of it", async () => {
     fetchLibraryItems.mockResolvedValue({ items: [], total: 0 });
 
@@ -390,10 +384,6 @@ describe("BrowseArea", () => {
     renderInAnAddress(<BrowseArea kind="films" onPlay={vi.fn()} onInspect={vi.fn()} />);
 
     expect(await screen.findByRole("button", { name: "Try again" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BrowseArea.displayName).toBe("BrowseArea");
   });
 
   it("says nothing about libraries on the page that is not about them", async () => {
@@ -511,47 +501,6 @@ describe("how a page of the library is laid out", () => {
     await screen.findByRole("button", { name: /Arrival/ });
 
     expect(screen.queryByRole("button", { name: /Filter/ })).not.toBeInTheDocument();
-  });
-
-  it("names the page at its top, without a banner saying it again", async () => {
-    renderInAnAddress(<BrowseArea kind="films" onPlay={vi.fn()} onInspect={vi.fn()} />);
-
-    expect(await screen.findByRole("heading", { level: 1, name: "Films" })).not.toHaveClass(
-      "sr-only",
-    );
-    expect(screen.queryByText("Everything that stands on its own.")).not.toBeInTheDocument();
-  });
-
-  it.each(["films", "shows"] as const)("stands the %s page upright, on posters", async (kind) => {
-    fetchLibraries.mockResolvedValue([
-      { id: "library-1", kind: kind === "films" ? "movies" : "shows" },
-    ]);
-
-    const { container } = renderInAnAddress(
-      <BrowseArea kind={kind} onPlay={vi.fn()} onInspect={vi.fn()} />,
-    );
-
-    await screen.findByRole("button", { name: /Arrival/ });
-
-    expect(container.querySelector(".aspect-\\[2\\/3\\]")).not.toBeNull();
-    expect(container.querySelector(".aspect-video")).toBeNull();
-  });
-
-  it("lays the new page flat, on backdrops", async () => {
-    const { container } = renderInAnAddress(
-      <BrowseArea kind="new" onPlay={vi.fn()} onInspect={vi.fn()} />,
-    );
-
-    await screen.findByRole("button", { name: /Arrival/ });
-
-    expect(container.querySelector(".aspect-video")).not.toBeNull();
-    expect(container.querySelector(".aspect-\\[2\\/3\\]")).toBeNull();
-  });
-
-  it("still offers a choice of how large the cards are", async () => {
-    renderInAnAddress(<BrowseArea kind="films" onPlay={vi.fn()} onInspect={vi.fn()} />);
-
-    expect(await screen.findByRole("group", { name: "Card size" })).toBeInTheDocument();
   });
 
   it("shows the books this viewer kept beside everything else they kept", async () => {

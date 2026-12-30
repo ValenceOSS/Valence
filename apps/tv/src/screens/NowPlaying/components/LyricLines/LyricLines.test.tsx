@@ -77,13 +77,6 @@ describe("LyricLines", () => {
     expect(drawn.getByText("Fourth wall")).toHaveStyle({ opacity: 0.42 });
   });
 
-  it("moves the light on to the next line once its time comes", async () => {
-    const drawn = await drawAt(24_500);
-
-    expect(drawn.getByText("Third time")).toHaveStyle({ opacity: 1 });
-    expect(drawn.getByText("Second wind")).toHaveStyle({ opacity: 0.30000000000000004 });
-  });
-
   it("fills the dots of the gap being waited through and quietens the others", async () => {
     const drawn = await drawAt(16_000);
     const [before, during] = gapsIn(drawn);
@@ -92,14 +85,6 @@ describe("LyricLines", () => {
     expect(during).not.toHaveStyle({ opacity: 0.4 });
 
     const [, , , first, second] = dotsIn(drawn);
-
-    expect(first).toHaveStyle({ opacity: 1 });
-    expect(second).toHaveStyle({ opacity: 0.3 });
-  });
-
-  it("fills the opening dots as the song reaches its first line", async () => {
-    const drawn = await drawAt(2000);
-    const [first, second] = dotsIn(drawn);
 
     expect(first).toHaveStyle({ opacity: 1 });
     expect(second).toHaveStyle({ opacity: 0.3 });
@@ -116,15 +101,6 @@ describe("LyricLines", () => {
 
     expect(drawn.getByText("Loose words")).toHaveStyle({ opacity: 1 });
     expect(drawn.getByText("Without a clock")).toHaveStyle({ opacity: 1 });
-  });
-
-  it("goes to where a line is sung when it is pressed", async () => {
-    const onSeek = jest.fn();
-    const drawn = await drawAt(0, SONG, onSeek);
-
-    await userEvent.press(drawn.getByRole("button", { name: "Third time" }));
-
-    expect(onSeek).toHaveBeenCalledWith(24);
   });
 
   it("does not seek when an untimed line is pressed", async () => {

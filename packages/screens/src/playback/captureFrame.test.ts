@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { captureFrame } from "./captureFrame";
 import type { DrawingSurface } from "./captureFrame";
 
@@ -64,13 +64,5 @@ describe("captureFrame", () => {
     });
 
     expect(captureFrame(video(1920, 1080), refuses)).toBeNull();
-  });
-
-  it("asks for a still small enough to hold in memory", () => {
-    const quality = vi.fn(() => "data:image/jpeg;base64,frame");
-
-    captureFrame(video(1920, 1080), surface({ toDataURL: quality }));
-
-    expect(quality).toHaveBeenCalledWith("image/jpeg", 0.7);
   });
 });

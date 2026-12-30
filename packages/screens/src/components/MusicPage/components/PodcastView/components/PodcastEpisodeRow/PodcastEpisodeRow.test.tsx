@@ -54,8 +54,4 @@ describe("PodcastEpisodeRow", () => {
     expect(screen.getByRole("button", { name: "Pause An Episode" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Playing" })).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PodcastEpisodeRow.displayName).toBe("PodcastEpisodeRow");
-  });
 });

@@ -36,10 +36,6 @@ describe("describeAcceleration", () => {
     expect(describeAcceleration("", []).tone).toBe("quiet");
   });
 
-  it("explains even a setting that is working, which is the one nobody understands", () => {
-    expect(describeAcceleration("", ["videotoolbox"]).detail).toContain("whichever backend");
-  });
-
   it("does not mark a forced backend the machine did verify", () => {
     expect(describeAcceleration("vaapi", ["vaapi", "qsv"]).tone).toBe("quiet");
   });

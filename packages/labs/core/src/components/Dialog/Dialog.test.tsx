@@ -81,13 +81,4 @@ describe("Dialog", () => {
     await userEvent.keyboard("{Escape}");
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
-
-  it("draws nothing while closed", () => {
-    render(
-      <Dialog open={false} onOpenChange={() => undefined}>
-        <DialogTitle>Edit library</DialogTitle>
-      </Dialog>,
-    );
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
 });

@@ -7,12 +7,6 @@ const nested = (depth: number): SurfaceBlock =>
   depth === 0 ? { type: "divider" } : { type: "section", children: [nested(depth - 1)] };
 
 describe("SurfaceSchema", () => {
-  it("accepts a small surface", () => {
-    expect(
-      SurfaceSchema.parse({ title: "Tracking", blocks: [{ type: "divider" }] }).blocks,
-    ).toHaveLength(1);
-  });
-
   it("takes a redraw within the soonest and latest a page may ask for", () => {
     expect(SurfaceSchema.parse({ blocks: [], redrawAfterSeconds: 10 }).redrawAfterSeconds).toBe(10);
 

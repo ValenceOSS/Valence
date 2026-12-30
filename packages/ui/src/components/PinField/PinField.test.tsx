@@ -23,28 +23,12 @@ const Typed = ({ onValueChange }: { onValueChange?: (value: string) => void }) =
 };
 
 describe("PinField", () => {
-  it("shows four boxes before anything is typed", () => {
-    const { container } = render(
-      <PinField label="PIN" digits={4} value="" onValueChange={vi.fn()} />,
-    );
-
-    expect(boxes(container)).toHaveLength(4);
-  });
-
   it("keeps four boxes for a four digit PIN, with no fifth waiting", () => {
     const { container } = render(
       <PinField label="PIN" digits={4} value="1234" onValueChange={vi.fn()} />,
     );
 
     expect(boxes(container)).toHaveLength(4);
-  });
-
-  it("draws a box for each digit it asks for", () => {
-    const { container } = render(
-      <PinField label="PIN" digits={6} value="12" onValueChange={vi.fn()} />,
-    );
-
-    expect(boxes(container)).toHaveLength(6);
   });
 
   it("takes only digits, and no more than it has boxes for", async () => {
@@ -106,9 +90,5 @@ describe("PinField", () => {
 
     expect(screen.getByRole("alert")).toHaveTextContent("That PIN is wrong.");
     expect(screen.getAllByText("That PIN is wrong.")).toHaveLength(1);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PinField.displayName).toBe("PinField");
   });
 });

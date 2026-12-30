@@ -9,10 +9,4 @@ describe("GenreChips", () => {
     expect(drawn.getByText("History")).toBeTruthy();
     expect(drawn.queryByText("War")).toBeNull();
   });
-
-  it("draws nothing where there are no genres", async () => {
-    const drawn = await render(<GenreChips genres={[]} />);
-
-    expect(drawn.toJSON()).toBeNull();
-  });
 });

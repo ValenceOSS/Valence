@@ -66,8 +66,4 @@ describe("StorageInfo", () => {
 
     expect(await screen.findByText("8.0 MB")).toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(StorageInfo.displayName).toBe("StorageInfo");
-  });
 });

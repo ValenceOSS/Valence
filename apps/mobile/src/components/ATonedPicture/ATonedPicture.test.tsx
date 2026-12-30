@@ -49,8 +49,4 @@ describe("ATonedPicture", () => {
     });
     expect(screen.getByTestId("skia-layer")).toHaveProp("accessibilityHint", "softLight");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ATonedPicture.displayName).toBe("ATonedPicture");
-  });
 });

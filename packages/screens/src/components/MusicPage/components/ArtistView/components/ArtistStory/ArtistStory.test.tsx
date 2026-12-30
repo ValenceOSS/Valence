@@ -49,14 +49,6 @@ describe("ArtistStory", () => {
     expect(screen.queryByRole("button", { name: "Read more" })).not.toBeInTheDocument();
   });
 
-  it("spins while it is being found", () => {
-    answer({ bio: "A masked band from London.", sourceUrl: null, missing: [] });
-
-    renderInAnAddress(<ArtistStory artistId={ARTIST_ID} name="Sleep Token" />);
-
-    expect(screen.getByRole("status", { name: "About Sleep Token" })).toBeInTheDocument();
-  });
-
   it("draws nothing where nothing is known", async () => {
     const requests = answerMusicRequests();
 

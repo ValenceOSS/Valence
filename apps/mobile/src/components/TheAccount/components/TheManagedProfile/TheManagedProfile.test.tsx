@@ -367,8 +367,4 @@ describe("TheManagedProfile", () => {
     expect(await screen.findByText("Valence could not be reached.")).toBeTruthy();
     expect(onGone).not.toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheManagedProfile.displayName).toBe("TheManagedProfile");
-  });
 });

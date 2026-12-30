@@ -29,12 +29,6 @@ const SET: Readonly<Record<IconGlyphName, string>> = {
 };
 
 describe("glyphFor", () => {
-  it("draws each icon name as its Keyline icon", () => {
-    expect(glyphFor(SET, "alert")).toBe("CircleAlert");
-    expect(glyphFor(SET, "trash")).toBe("Bin");
-    expect(glyphFor(SET, "user")).toBe("CircleUser");
-  });
-
   it("has a picture for every icon a plugin may ask for", () => {
     expect(ICON_NAMES.map((name) => glyphFor(SET, name)).every((drawn) => drawn !== "")).toBe(true);
   });

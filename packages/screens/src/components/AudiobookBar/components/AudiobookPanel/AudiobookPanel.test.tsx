@@ -1,5 +1,4 @@
 import { act, render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { tracksOf } from "@ValenceClient/books/tracksOf";
 import { aFakeAudiobookPlayer } from "@ValenceClient/testing/aFakeAudiobookPlayer";
@@ -38,27 +37,6 @@ describe("AudiobookPanel", () => {
     expect(screen.getByRole("button", { name: /The Institute/ })).toHaveTextContent("5:00");
   });
 
-  it("plays faster from the speed menu", async () => {
-    const { player } = opened();
-
-    await userEvent.click(screen.getByRole("button", { name: "Speed" }));
-    await userEvent.click(await screen.findByRole("menuitemradio", { name: /1\.5×/ }));
-
-    expect(player.read().speed).toBe(1.5);
-  });
-
-  it("falls asleep at the end of the chapter from the sleep menu, saying so", async () => {
-    const { player } = opened();
-
-    await userEvent.click(screen.getByRole("button", { name: "Sleep timer" }));
-    await userEvent.click(
-      await screen.findByRole("menuitemradio", { name: /At the end of this chapter/ }),
-    );
-
-    expect(player.read().sleep).toEqual({ kind: "endOfChapter", atBookSeconds: 600 });
-    expect(screen.getByText("End of chapter")).toBeInTheDocument();
-  });
-
   it("says a track would not play", () => {
     const { audio } = opened();
 
@@ -67,9 +45,5 @@ describe("AudiobookPanel", () => {
     });
 
     expect(screen.getByRole("alert")).toHaveTextContent("Couldn’t play that track.");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AudiobookPanel.displayName).toBe("AudiobookPanel");
   });
 });

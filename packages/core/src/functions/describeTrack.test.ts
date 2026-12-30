@@ -37,11 +37,6 @@ describe("readLanguage", () => {
     }
   });
 
-  it("treats an absent tag as nothing", () => {
-    expect(readLanguage(null)).toBeNull();
-    expect(readLanguage(undefined)).toBeNull();
-  });
-
   it("carries an unrecognised code through rather than guessing", () => {
     expect(readLanguage("tlh")).toBe("tlh");
   });
@@ -84,10 +79,6 @@ describe("describeAudioTrack", () => {
 
   it("uses the position rather than calling a track Unknown", () => {
     expect(describeAudioTrack(track({ language: null }), 2)).toBe("Track 2 · Stereo · AAC");
-  });
-
-  it("counts tracks the way a viewer does, not the way a container does", () => {
-    expect(describeAudioTrack(track({ index: 3, language: "und" }), 2)).toContain("Track 2");
   });
 
   it("uses what a file calls a track when it says nothing else", () => {

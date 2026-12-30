@@ -18,16 +18,8 @@ afterAll(async () => {
 });
 
 describe("bookFormatOf", () => {
-  it("knows a comic archive", () => {
-    expect(bookFormatOf("Rent-A-Girlfriend v05.cbz")).toBe("cbz");
-  });
-
   it("knows the older kind of comic archive", () => {
     expect(bookFormatOf("something.cbr")).toBe("cbr");
-  });
-
-  it("knows a book that reflows", () => {
-    expect(bookFormatOf("Dune.epub")).toBe("epub");
   });
 
   it("takes a plain zip as a comic archive, which is what it usually is", () => {

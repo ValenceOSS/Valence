@@ -50,16 +50,6 @@ describe("reading what makes a title like another", () => {
     ).toEqual([5]);
   });
 
-  it("reads a record that appended nothing as alike to nothing", () => {
-    expect(likenessIn({ id: 1 })).toEqual({
-      genres: [],
-      keywords: [],
-      cast: [],
-      crew: [],
-      recommendations: [],
-    });
-  });
-
   it("reads a part that is not shaped as expected as empty rather than failing", () => {
     expect(likenessIn({ keywords: "none", recommendations: { results: "none" } })).toEqual({
       genres: [],

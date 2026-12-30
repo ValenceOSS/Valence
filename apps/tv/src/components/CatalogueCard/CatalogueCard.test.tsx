@@ -1,4 +1,4 @@
-import { fireEvent, render as drawIt, userEvent } from "@testing-library/react-native";
+import { fireEvent, render as drawIt } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import type { ReactElement } from "react";
@@ -48,15 +48,6 @@ const render = (element: ReactElement, progress: WatchProgress[] = []) => {
 };
 
 describe("CatalogueCard", () => {
-  it("opens the title it shows", async () => {
-    const onPress = jest.fn();
-    const drawn = await render(<CatalogueCard title={DUNE} onPress={onPress} />);
-
-    await userEvent.press(drawn.getByRole("button", { name: "Dune" }));
-
-    expect(onPress).toHaveBeenCalledWith(DUNE);
-  });
-
   it("says where a title that has been asked for stands", async () => {
     const drawn = await render(<CatalogueCard title={REQUESTED} onPress={jest.fn()} />);
 

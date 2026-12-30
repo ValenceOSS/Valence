@@ -335,8 +335,4 @@ describe("AudiobookAutoMatchDialog", () => {
     expect(screen.getByRole("button", { name: "Match 3 audiobooks" })).toBeInTheDocument();
     expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AudiobookAutoMatchDialog.displayName).toBe("AudiobookAutoMatchDialog");
-  });
 });

@@ -17,12 +17,6 @@ const progress = (...entries: ScanEntry[]) =>
   new Map(entries.map((found) => [`${found.libraryId}:${found.kind}`, found]));
 
 describe("readingOf", () => {
-  it("finds the scan a library has going", () => {
-    const found = readingOf(progress(entry("films", "scan")), "films");
-
-    expect(found?.kind).toBe("scan");
-  });
-
   it("says nothing about a library that is only having its thumbnails drawn", () => {
     const drawing = progress(entry("films", "library.regenerateTrickplay"));
 

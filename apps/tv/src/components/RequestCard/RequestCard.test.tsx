@@ -1,5 +1,5 @@
 import { toMessage } from "@ValenceI18n/toMessage";
-import { render, userEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { RequestCard } from "@ValenceTv/components/RequestCard/RequestCard";
 import type { RequestProgress } from "@ValenceContracts/schemas/CatalogueTitle";
@@ -70,17 +70,5 @@ describe("RequestCard", () => {
     );
 
     expect(drawn.getByText("Files missing")).toBeTruthy();
-  });
-
-  it("hands over the request it stands for when chosen", async () => {
-    const onPress = jest.fn();
-    const request = aMediaRequest();
-    const drawn = await render(
-      <RequestCard request={request} going={null} onPress={onPress} onFocus={jest.fn()} />,
-    );
-
-    await userEvent.press(drawn.getByRole("button", { name: "Dune, Missing" }));
-
-    expect(onPress).toHaveBeenCalledWith(request);
   });
 });

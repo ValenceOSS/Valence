@@ -55,12 +55,6 @@ describe("PhotoGrid", () => {
     vi.restoreAllMocks();
   });
 
-  it("names the library it scrolls through", () => {
-    render(<PhotoGrid groups={GROUPS} label="Library" />);
-    expect(screen.getByRole("region", { name: "Library" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Select every/u })).not.toBeInTheDocument();
-  });
-
   it("ticks photos one by one, a run with shift, and clears them", () => {
     render(<Library />);
     fireEvent.click(screen.getByRole("button", { name: "Select a photo 0" }));

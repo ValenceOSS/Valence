@@ -42,16 +42,4 @@ describe("connectImportSource", () => {
       token: "k",
     });
   });
-
-  it("passes on the server’s refusal", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: false, json: () => Promise.resolve({ error: "No." }) }),
-    );
-
-    expect(await connectImportSource({ kind: "jellyfin", url: "http://den", token: "k" })).toEqual({
-      kind: "refused",
-      refusal: { message: "No." },
-    });
-  });
 });

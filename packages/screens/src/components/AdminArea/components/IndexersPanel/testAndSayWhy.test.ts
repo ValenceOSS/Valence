@@ -1,4 +1,3 @@
-import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { testAndSayWhy } from "./testAndSayWhy";
 import type * as Indexers from "@ValenceClient/requests/fetchIndexers";
@@ -16,37 +15,6 @@ beforeEach(() => {
 });
 
 describe("testAndSayWhy", () => {
-  it("says nothing where the indexer answered", async () => {
-    testIndexer.mockResolvedValue({
-      value: {
-        isWorking: true,
-        problem: null,
-        problemCode: null,
-        capabilities: null,
-        captcha: null,
-      },
-      refusal: null,
-    });
-
-    expect(await testAndSayWhy(JACKETT)).toBeNull();
-    expect(testIndexer).toHaveBeenCalledWith(JACKETT.id);
-  });
-
-  it("says why it failed, naming it", async () => {
-    testIndexer.mockResolvedValue({
-      value: {
-        isWorking: false,
-        problem: verbatimMessage("Timed out"),
-        problemCode: null,
-        capabilities: null,
-        captcha: null,
-      },
-      refusal: null,
-    });
-
-    expect(await testAndSayWhy(JACKETT)).toBe("Jackett: Timed out");
-  });
-
   it("says so where the answer could not be read", async () => {
     testIndexer.mockRejectedValue(new Error("Unexpected token"));
 

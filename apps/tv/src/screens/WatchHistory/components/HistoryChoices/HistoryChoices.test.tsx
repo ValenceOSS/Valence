@@ -199,8 +199,4 @@ describe("HistoryChoices", () => {
 
     expect(props.onClose).toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(HistoryChoices.displayName).toBe("HistoryChoices");
-  });
 });

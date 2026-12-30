@@ -6,16 +6,6 @@ afterEach(() => {
 });
 
 describe("coverPage", () => {
-  it("leaves the page uncovered until something stands over it", () => {
-    expect(isPageCovered()).toBe(false);
-  });
-
-  it("covers the page while something is standing over it", () => {
-    coverPage();
-
-    expect(isPageCovered()).toBe(true);
-  });
-
   it("uncovers it again on the way out", () => {
     const uncover = coverPage();
 

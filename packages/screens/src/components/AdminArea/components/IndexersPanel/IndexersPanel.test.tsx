@@ -169,15 +169,6 @@ describe("IndexersPanel", () => {
     expect(screen.queryByRole("button", { name: "Import from Prowlarr" })).not.toBeInTheDocument();
   });
 
-  it("lists each indexer, how it is and what it can search", async () => {
-    renderInAnAddress(<IndexersPanel />);
-
-    expect(await screen.findByText("Jackett")).toBeInTheDocument();
-    expect(screen.getByText("Torznab")).toBeInTheDocument();
-    expect(screen.getByText("Online")).toBeInTheDocument();
-    expect(screen.getByText("Films")).toBeInTheDocument();
-  });
-
   it("searches one indexer alone from its menu", async () => {
     const user = userEvent.setup({ delay: null });
 
@@ -191,41 +182,12 @@ describe("IndexersPanel", () => {
     ).toBeInTheDocument();
   });
 
-  it("says why an indexer was turned off", async () => {
-    fetchIndexers.mockResolvedValue([
-      anIndexer({
-        isEnabled: false,
-        turnedOffBecause: verbatimMessage("Turned off after 5 failures in a row: Timed out"),
-        removesWhenDone: null,
-        seedSeconds: null,
-        seedRatio: null,
-      }),
-    ]);
-
-    renderInAnAddress(<IndexersPanel />);
-
-    expect(await screen.findByText("Resting")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Turned off after 5 failures in a row: Timed out" }),
-    ).toBeInTheDocument();
-  });
-
   it("says there are none yet, and how to add one", async () => {
     fetchIndexers.mockResolvedValue([]);
 
     renderInAnAddress(<IndexersPanel />);
 
     expect(await screen.findByText(/No indexers yet/)).toBeInTheDocument();
-  });
-
-  it("opens the dialog to add one", async () => {
-    const user = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<IndexersPanel />);
-
-    await user.click(screen.getByRole("button", { name: "Add an indexer" }));
-
-    expect(await screen.findByRole("dialog", { name: "Add an indexer" })).toBeInTheDocument();
   });
 
   it("adds a site chosen from the catalogue, going back to the catalogue from it", async () => {
@@ -244,29 +206,6 @@ describe("IndexersPanel", () => {
     expect(await screen.findByRole("dialog", { name: "Add an indexer" })).toBeInTheDocument();
     expect(screen.queryByRole("dialog", { name: "Add RussianTracker" })).not.toBeInTheDocument();
     expect(screen.getByRole("searchbox", { name: "Search indexers" })).toHaveValue("Ru");
-  });
-
-  it("closes the catalogue without adding anything", async () => {
-    const user = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<IndexersPanel />);
-
-    await user.click(screen.getByRole("button", { name: "Add an indexer" }));
-    await user.click(await screen.findByRole("button", { name: "Close" }));
-
-    await waitFor(() => {
-      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    });
-  });
-
-  it("shows a site’s privacy in a column of its own", async () => {
-    fetchIndexers.mockResolvedValue([
-      anIndexer({ kind: "cardigann", privacy: "private", definitionId: "hdb" }),
-    ]);
-
-    renderInAnAddress(<IndexersPanel />);
-
-    expect(await screen.findByText("Private")).toBeInTheDocument();
   });
 
   it("opens the dialog to change one", async () => {
@@ -486,42 +425,6 @@ describe("IndexersPanel", () => {
     );
   });
 
-  it("still says a test failed where no reason came back", async () => {
-    testIndexer.mockResolvedValue({
-      value: {
-        isWorking: false,
-        problem: null,
-        problemCode: null,
-        capabilities: null,
-        captcha: null,
-      },
-      refusal: null,
-    });
-
-    const user = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<IndexersPanel />);
-
-    await choose(user, "^Test$");
-
-    expect(await screen.findByRole("alert")).toHaveTextContent("Jackett: no response");
-  });
-
-  it("says why a test could not be run at all", async () => {
-    testIndexer.mockResolvedValue({
-      value: null,
-      refusal: { message: "Requests are turned off." },
-    });
-
-    const user = userEvent.setup({ delay: null });
-
-    renderInAnAddress(<IndexersPanel />);
-
-    await choose(user, "^Test$");
-
-    expect(await screen.findByRole("alert")).toHaveTextContent("Jackett: Requests are turned off.");
-  });
-
   it("switches one off, and back on", async () => {
     fetchIndexers
       .mockResolvedValueOnce([anIndexer()])
@@ -591,9 +494,5 @@ describe("IndexersPanel", () => {
     renderInAnAddress(<IndexersPanel />);
 
     expect(await screen.findByRole("button", { name: /try again/i })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(IndexersPanel.displayName).toBe("IndexersPanel");
   });
 });

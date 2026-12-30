@@ -493,10 +493,6 @@ describe("IndexerDialog", () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 
-  it("sets a display name so devtools can identify it", () => {
-    expect(IndexerDialog.displayName).toBe("IndexerDialog");
-  });
-
   describe("a site from the catalogue", () => {
     /**
      * Opens the dialog on a site chosen from the catalogue, or on a kept one.
@@ -713,14 +709,6 @@ describe("IndexerDialog", () => {
         await screen.findByText("This indexer’s definition is no longer in the catalogue."),
       ).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
-    });
-
-    it("says what the dialog is for while the definition is read", () => {
-      fetchDefinition.mockReturnValue(new Promise(() => undefined));
-
-      openSite();
-
-      expect(screen.getByText("Loading indexer settings…")).toBeInTheDocument();
     });
   });
 

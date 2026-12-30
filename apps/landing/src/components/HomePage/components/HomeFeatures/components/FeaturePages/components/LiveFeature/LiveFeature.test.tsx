@@ -41,8 +41,4 @@ describe("LiveFeature", () => {
 
     expect(heard).not.toHaveBeenCalled();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LiveFeature.displayName).toBe("LiveFeature");
-  });
 });

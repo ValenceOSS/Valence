@@ -224,8 +224,4 @@ describe("twoDeckAudio", () => {
     expect(second.muted).toBe(true);
     expect(audio.muted).toBe(true);
   });
-
-  it("can play a kind of file the elements say they might", () => {
-    expect(decksOf().canPlay("audio/flac")).toBe(true);
-  });
 });

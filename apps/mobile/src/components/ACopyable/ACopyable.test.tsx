@@ -13,8 +13,4 @@ describe("ACopyable", () => {
     expect(setStringAsync).toHaveBeenCalledWith("https://valence.example.com");
     expect(await drawn.findByText("Copied")).toBeTruthy();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ACopyable.displayName).toBe("ACopyable");
-  });
 });

@@ -1,7 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { FaceStage } from "./FaceStage";
-import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, get: () => 400 });
 Object.defineProperty(HTMLElement.prototype, "clientHeight", {
@@ -17,19 +16,6 @@ const FACE = {
 } as const;
 
 describe("FaceStage", () => {
-  it("draws the face itself where no photograph is being placed", () => {
-    render(
-      <FaceStage
-        {...FACE}
-        avatar={{ kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED }}
-        framing={null}
-      />,
-    );
-
-    expect(screen.getByText("D")).toBeInTheDocument();
-    expect(screen.queryByRole("group")).not.toBeInTheDocument();
-  });
-
   it("lets a photograph be dragged into its circle, the whole of it in view", () => {
     render(
       <FaceStage
@@ -50,9 +36,5 @@ describe("FaceStage", () => {
     expect(stage.querySelectorAll("img")[1]?.style.filter).toBe("saturate(0)");
     expect(screen.getByText(/Drag the picture to move it/u)).toBeInTheDocument();
     expect(stage.querySelector("img")).toHaveAttribute("src", "blob:chosen");
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FaceStage.displayName).toBe("FaceStage");
   });
 });

@@ -50,23 +50,6 @@ beforeEach(() => {
 });
 
 describe("KeptListeningList", () => {
-  it("draws nothing where nothing is kept", () => {
-    renderInAnAddress(<KeptListeningList />);
-
-    expect(screen.queryByRole("heading", { name: "Music and audiobooks" })).not.toBeInTheDocument();
-  });
-
-  it("lists each album and audiobook kept under its own heading", async () => {
-    await theKeptListening().keep(ALBUM);
-    await theKeptListening().keep(keptListeningOf({ kind: "audiobook", detail: anAudiobook() }));
-
-    renderInAnAddress(<KeptListeningList />);
-
-    expect(screen.getByRole("heading", { name: "Music and audiobooks" })).toBeInTheDocument();
-    expect(screen.getByText("Even In Arcadia")).toBeInTheDocument();
-    expect(screen.getByText("Red Rising")).toBeInTheDocument();
-  });
-
   it("says how far a download has got, with a bar, and offers nothing to play yet", async () => {
     await theKeptListening().keep(ALBUM);
 
@@ -153,9 +136,5 @@ describe("KeptListeningList", () => {
       expect(screen.queryByText("Even In Arcadia")).not.toBeInTheDocument();
     });
     expect(fake.dropped).toHaveLength(3);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(KeptListeningList.displayName).toBe("KeptListeningList");
   });
 });

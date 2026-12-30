@@ -1617,12 +1617,6 @@ describe("Player", () => {
       );
     });
 
-    it("ask to hear the language the sender was hearing", async () => {
-      await draw({ audioLanguage: "fra" });
-
-      expect(mockSession.asked.at(-1)).toMatchObject({ audio: undefined, heardIn: "fr" });
-    });
-
     it("ask to hear the language the sender was hearing where it is the default one", async () => {
       await draw({ audioLanguage: "eng" });
 

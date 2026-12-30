@@ -58,4 +58,31 @@ describe("createDatabaseFavouriteService", { timeout: STARTING_POSTGRES_MS }, ()
     expect(books.map((one) => one.bookId)).toEqual(["book"]);
     await expect(favourites.list("pat")).resolves.toHaveLength(1);
   });
+
+  it("stops keeping a film or a book for the profile that asked, and no other", async () => {
+    const { db } = await aHousehold();
+    const favourites = createDatabaseFavouriteService(db);
+
+    await db.insert(book).values({
+      id: "book",
+      libraryId: "films",
+      path: "/films/book.epub",
+      title: "A Book",
+      layout: "reflow",
+      direction: "leftToRight",
+    });
+
+    for (const profileId of ["pat", "sam"]) {
+      await favourites.keep(profileId, "film");
+      await favourites.keepBook(profileId, "book");
+    }
+
+    await favourites.drop("pat", "film");
+    await favourites.dropBook("pat", "book");
+
+    await expect(favourites.list("pat")).resolves.toEqual([]);
+    await expect(favourites.listBooks("pat")).resolves.toEqual([]);
+    expect((await favourites.list("sam")).map((one) => one.mediaId)).toEqual(["film"]);
+    expect((await favourites.listBooks("sam")).map((one) => one.bookId)).toEqual(["book"]);
+  });
 });

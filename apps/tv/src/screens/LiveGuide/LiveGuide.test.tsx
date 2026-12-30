@@ -144,12 +144,6 @@ describe("LiveGuide", () => {
     expect(drawn.onWatch).toHaveBeenCalledWith(FILMS.id);
   });
 
-  it("says a channel is live with no guide where the guide has nothing for it", async () => {
-    const drawn = await drawGuide();
-
-    expect(drawn.getByText("Live now · no guide")).toBeOnTheScreen();
-  });
-
   it("adds a channel to favourites when a programme on it is held", async () => {
     const drawn = await drawGuide();
 

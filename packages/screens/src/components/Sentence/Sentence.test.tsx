@@ -28,8 +28,4 @@ describe("Sentence", () => {
     expect(container).toHaveTextContent("12 songs");
     expect(screen.getByText("12").tagName).toBe("B");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(Sentence.displayName).toBe("Sentence");
-  });
 });

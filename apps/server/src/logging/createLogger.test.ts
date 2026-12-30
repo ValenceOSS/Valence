@@ -98,16 +98,6 @@ const createWorld = (options?: {
 };
 
 describe("createLogger", () => {
-  it("stores what it was told", async () => {
-    const world = createWorld();
-
-    world.logger.error("scanner", "could not read the file");
-    await world.logger.flush();
-
-    expect(world.saved).toHaveLength(1);
-    expect(world.saved[0]?.message).toBe("could not read the file");
-  });
-
   it("writes to stderr at once, since that is all there is when the process dies", () => {
     const world = createWorld();
 

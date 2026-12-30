@@ -154,27 +154,6 @@ describe("regeneratePreviews", () => {
     expect(previewRequests).toEqual([]);
   });
 
-  it("re-requests a preview for every stored item", async () => {
-    const { store, transcoder, previewRequests } = harness([
-      { path: "/media/a.mkv", audioStreams: multilingual },
-      { path: "/media/b.mkv", audioStreams: multilingual },
-    ]);
-
-    await regeneratePreviews({
-      libraryId: LIBRARY_ID,
-      generation: 0,
-      store,
-      transcoder,
-      defaultAudioLanguage: "en",
-      quality: "high",
-    });
-
-    expect(previewRequests).toMatchObject([
-      { inputPath: "/media/a.mkv", audioStreamIndex: 2 },
-      { inputPath: "/media/b.mkv", audioStreamIndex: 2 },
-    ]);
-  });
-
   it("leaves the request untouched when no language is forced", async () => {
     const { store, transcoder, previewRequests } = harness([
       { path: "/media/a.mkv", audioStreams: multilingual },
@@ -366,31 +345,6 @@ describe("regeneratePreviews", () => {
     });
 
     expect(asked[0]?.hardwareAccel).toBe("vaapi");
-  });
-
-  it("says nothing about a backend where none was chosen", async () => {
-    const asked: { hardwareAccel?: string }[] = [];
-    const transcoder = stubTranscoder((request) => {
-      asked.push(request);
-
-      return Promise.resolve({ id: "clip", url: "/previews/clip", isReady: true });
-    });
-
-    await regeneratePreviews({
-      libraryId: LIBRARY_ID,
-      generation: 0,
-      store: {
-        listOutstanding: () =>
-          Promise.resolve([{ id: "item-0", path: "/media/a.mkv", audioStreams: multilingual }]),
-        markComplete: () => Promise.resolve(),
-      },
-      transcoder,
-      defaultAudioLanguage: null,
-      quality: "high",
-      hardwareAccel: "",
-    });
-
-    expect(asked[0]).not.toHaveProperty("hardwareAccel");
   });
   it("says nothing is wrong with a file whose render was refused because the job was stopped", async () => {
     let stopped = false;

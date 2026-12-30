@@ -35,13 +35,6 @@ beforeEach(() => {
 });
 
 describe("AccountHead", () => {
-  it("names the profile watching, with the marks beside it", async () => {
-    draw();
-
-    expect(await screen.findByText("Marques")).toBeInTheDocument();
-    expect(screen.getByText("Admin")).toBeInTheDocument();
-  });
-
   it("says since when the profile has been watching", async () => {
     draw();
 
@@ -89,9 +82,5 @@ describe("AccountHead", () => {
 
     expect(await screen.findByText("Marques")).toHaveStyle({ color: "#ff0000" });
     expect(container.querySelector('[data-border="glow"]')).not.toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(AccountHead.displayName).toBe("AccountHead");
   });
 });

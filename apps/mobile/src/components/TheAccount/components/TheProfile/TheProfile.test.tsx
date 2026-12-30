@@ -143,17 +143,4 @@ describe("TheProfile", () => {
     expect(await drawn.findByText("That photo is too large.")).toBeTruthy();
     expect(change).not.toHaveBeenCalled();
   });
-
-  it("holds who the profile is and nothing about playback or the home page", async () => {
-    const drawn = await render(<TheProfile />, { wrapper: CacheScope });
-
-    await drawn.findByLabelText("Name");
-
-    expect(drawn.queryByText("Playback")).toBeNull();
-    expect(drawn.queryByLabelText("Seasonal rows")).toBeNull();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(TheProfile.displayName).toBe("TheProfile");
-  });
 });

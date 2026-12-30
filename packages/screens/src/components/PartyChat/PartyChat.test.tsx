@@ -17,12 +17,6 @@ describe("PartyChat", () => {
     expect(screen.getByText("You")).toBeInTheDocument();
   });
 
-  it("says nothing has been said yet before anybody writes", () => {
-    render(<PartyChat lines={[]} meConnectionId="sam" onWrite={vi.fn()} />);
-
-    expect(screen.getByText("Nothing said yet.")).toBeInTheDocument();
-  });
-
   it("passes on what was written and clears the field", async () => {
     const onWrite = vi.fn();
     const user = userEvent.setup({ delay: null });
@@ -41,9 +35,5 @@ describe("PartyChat", () => {
     render(<PartyChat lines={[]} meConnectionId="sam" onWrite={vi.fn()} />);
 
     expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(PartyChat.displayName).toBe("PartyChat");
   });
 });

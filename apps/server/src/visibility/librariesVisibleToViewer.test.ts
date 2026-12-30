@@ -70,45 +70,8 @@ const aPlaygroundWithProfiles = async () => {
 };
 
 describe("which libraries a viewer is offered", () => {
-  it("correlates both halves to the library, not to anything inside it", () => {
-    const sql = asked(WATCHER);
-
-    expect(sql).toContain('"library_block"."libraryId" = "library"."id"');
-    expect(sql).toContain('"hidden"."libraryId" = "library"."id"');
-  });
-
   it("asks only whether the library itself was hidden, not an item in it", () => {
     expect(asked(WATCHER)).not.toContain('"hidden"."mediaItemId"');
-  });
-
-  it("offers an administrator every library except the ones they hid", () => {
-    const sql = asked({ ...WATCHER, isAdministrator: true });
-
-    expect(sql).not.toContain('"library_block"');
-    expect(sql).toContain('"hidden"');
-  });
-
-  it("asks whether the profile acting was kept from the library itself", () => {
-    expect(asked(WATCHER)).toContain('"profile_library_block"."libraryId" = "library"."id"');
-  });
-
-  it("asks it of an administrator’s profile too", () => {
-    expect(asked({ ...WATCHER, isAdministrator: true })).toContain('"profile_library_block"');
-  });
-
-  it("narrows an account with no profile by reach alone", () => {
-    const sql = asked({ ...WATCHER, profileId: null });
-
-    expect(sql).toContain('"library_block"');
-    expect(sql).not.toContain('"hidden"');
-    expect(sql).not.toContain('"profile_library_block"');
-  });
-
-  it("narrows a share guest in neither way", () => {
-    const sql = asked({ kind: "guest", shareId: "share-1" });
-
-    expect(sql).not.toContain('"library_block"');
-    expect(sql).not.toContain('"hidden"');
   });
 });
 

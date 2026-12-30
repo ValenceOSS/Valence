@@ -72,13 +72,6 @@ const onceItHasAsked = async () => {
 };
 
 describe("thePhonesSocket", () => {
-  it("opens against the server this phone watches", async () => {
-    thePhonesSocket(aStore("http://192.168.1.36:8420"))(handlers);
-    await onceItHasAsked();
-
-    expect(opened[0]).toBe("ws://192.168.1.36:8420/api/realtime");
-  });
-
   it("turns a secure address into a secure socket, which a server behind tls insists on", async () => {
     thePhonesSocket(aStore("https://valence.example"))(handlers);
     await onceItHasAsked();

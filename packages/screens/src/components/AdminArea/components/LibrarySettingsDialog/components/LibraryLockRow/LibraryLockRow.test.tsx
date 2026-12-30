@@ -58,15 +58,4 @@ describe("LibraryLockRow", () => {
     expect(screen.queryByLabelText("New password or PIN")).not.toBeInTheDocument();
     expect(saveLibraryLock).not.toHaveBeenCalled();
   });
-
-  it("shows a library is locked, offering to change the lock", () => {
-    renderInAnAddress(<LibraryLockRow libraryId="kids" hasLock />);
-
-    expect(screen.getByRole("button", { name: "Change" })).toBeInTheDocument();
-    expect(screen.getByRole("switch", { name: "Lock" })).toBeChecked();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LibraryLockRow.displayName).toBe("LibraryLockRow");
-  });
 });

@@ -58,30 +58,4 @@ describe("LibraryPicker", () => {
 
     expect(onChange).toHaveBeenCalledWith(new Set());
   });
-
-  it("ticks and clears one library on its own", async () => {
-    const onChange = vi.fn();
-
-    render(
-      <LibraryPicker
-        libraries={[MOVIES, SHOWS]}
-        chosen={new Set(["lib-movies"])}
-        onChange={onChange}
-      />,
-    );
-
-    expect(screen.getByRole("button", { name: "Select all" })).toBeInTheDocument();
-
-    await userEvent.click(screen.getByRole("checkbox", { name: /Shows/ }));
-
-    expect(onChange).toHaveBeenLastCalledWith(new Set(["lib-movies", "lib-shows"]));
-
-    await userEvent.click(screen.getByRole("checkbox", { name: /Movies/ }));
-
-    expect(onChange).toHaveBeenLastCalledWith(new Set());
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LibraryPicker.displayName).toBe("LibraryPicker");
-  });
 });

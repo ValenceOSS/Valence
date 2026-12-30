@@ -128,8 +128,4 @@ describe("FeatureVisual", () => {
 
     expect(container.firstElementChild?.textContent).toBe("");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(FeatureVisual.displayName).toBe("FeatureVisual");
-  });
 });

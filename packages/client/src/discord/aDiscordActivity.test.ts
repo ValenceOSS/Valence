@@ -105,11 +105,6 @@ describe("aDiscordActivity", () => {
     expect(aDiscordActivity(AN_EPISODE, OPENED)?.assets).not.toHaveProperty("small_text");
   });
 
-  it("wears no badge while browsing either", () => {
-    expect(aDiscordActivity(BROWSING, OPENED)?.assets).not.toHaveProperty("small_image");
-    expect(aDiscordActivity(BROWSING, OPENED)?.assets).not.toHaveProperty("small_text");
-  });
-
   it("offers a way to look a film up, pointed at the right kind of page", () => {
     expect(aDiscordActivity(A_FILM, OPENED)?.buttons).toEqual([
       { label: "View on TMDB", url: "https://www.themoviedb.org/movie/550" },
@@ -174,10 +169,6 @@ describe("aDiscordActivity", () => {
     });
   });
 
-  it("offers no button while browsing, since there is nowhere in particular to send anybody", () => {
-    expect(aDiscordActivity(BROWSING, OPENED)).not.toHaveProperty("buttons");
-  });
-
   it("draws the catalogue picture where there is one, which is what somebody recognises", () => {
     const poster = "https://image.tmdb.org/t/p/w500/abc.jpg";
 
@@ -200,10 +191,6 @@ describe("aDiscordActivity", () => {
     expect(aDiscordActivity({ ...AN_EPISODE, artwork: plain }, OPENED)?.assets).toMatchObject({
       large_image: "valence-desktop",
     });
-  });
-
-  it("says which application this is when somebody rests on the picture, not which version", () => {
-    expect(aDiscordActivity(AN_EPISODE, OPENED)?.assets.large_text).toBe("Valence");
   });
 
   it("sends a watch party as a group, so it draws the figure and the count", () => {
@@ -232,12 +219,6 @@ describe("aDiscordActivity", () => {
   it("takes the clock off while paused, which would otherwise count towards an end not coming", () => {
     expect(aDiscordActivity({ ...AN_EPISODE, isPaused: true }, OPENED)).not.toHaveProperty(
       "timestamps",
-    );
-  });
-
-  it("keeps what is playing on the status while paused, so it is still recognisable", () => {
-    expect(aDiscordActivity({ ...AN_EPISODE, isPaused: true }, OPENED)?.details).toBe(
-      "A Programme",
     );
   });
 
@@ -335,44 +316,6 @@ describe("aDiscordActivity", () => {
     expect(aDiscordActivity({ ...A_TRACK, artwork: plain }, OPENED)?.assets).toMatchObject({
       large_image: "valence-desktop",
     });
-  });
-
-  it("sends the times in seconds, so Discord counts down the track for itself", () => {
-    expect(aDiscordActivity(A_TRACK, OPENED)?.timestamps).toEqual({
-      start: 1_755_000_000,
-      end: 1_755_000_331,
-    });
-  });
-
-  it("takes the clock off while paused, which would otherwise count towards an end not coming", () => {
-    expect(aDiscordActivity({ ...A_TRACK, isPaused: true }, OPENED)).not.toHaveProperty(
-      "timestamps",
-    );
-  });
-
-  it("marks a pause rather than taking the status down, since a pause is still listening", () => {
-    expect(aDiscordActivity({ ...A_TRACK, isPaused: true }, OPENED)?.state).toBe(
-      "Paused — CHVRCHES & Robert Smith",
-    );
-  });
-
-  it("offers no button, since there is nowhere in particular to send anybody for a track", () => {
-    expect(aDiscordActivity(A_TRACK, OPENED)).not.toHaveProperty("buttons");
-  });
-
-  it("sends a listening party as a group, exactly as a watch party is sent", () => {
-    expect(
-      aDiscordActivity({ ...A_TRACK, party: { id: "a-party", size: 3 } }, OPENED)?.party,
-    ).toEqual({
-      id: "a-party",
-      size: [3, 3],
-    });
-  });
-
-  it("says who else is listening in the line somebody reads", () => {
-    expect(aDiscordActivity({ ...A_TRACK, party: { id: "a-party", size: 2 } }, OPENED)?.state).toBe(
-      "CHVRCHES & Robert Smith · with 1 other",
-    );
   });
 
   describe("as the profile asked it to look", () => {

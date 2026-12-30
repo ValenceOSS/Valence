@@ -1,4 +1,4 @@
-import { fireEvent, render, userEvent } from "@testing-library/react-native";
+import { render, userEvent } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import { YourHistory } from "@ValenceTv/screens/Account/components/YourHistory/YourHistory";
@@ -101,18 +101,5 @@ describe("YourHistory", () => {
     expect(drawn.getAllByText("Severance")).toHaveLength(1);
     expect(drawn.getByText(/Hide and Seek · /u)).toBeTruthy();
     expect(drawn.queryByText(/Half Loop · /u)).toBeNull();
-  });
-
-  it("says when the remote comes onto the list", async () => {
-    const onFocus = jest.fn();
-    const drawn = await drawWith([aViewing("2", "Half Loop", "Severance")], jest.fn(), onFocus);
-
-    await fireEvent(drawn.getByLabelText(/Severance, /u), "focus");
-
-    expect(onFocus).toHaveBeenCalled();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(YourHistory.displayName).toBe("YourHistory");
   });
 });

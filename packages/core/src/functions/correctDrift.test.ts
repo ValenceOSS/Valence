@@ -8,10 +8,6 @@ describe("correctDrift", () => {
     expect(correctDrift({ ...steady, behindByMs: 100 })).toStrictEqual({ kind: "leave alone" });
   });
 
-  it("leaves a picture alone when it is exactly on time", () => {
-    expect(correctDrift({ ...steady, behindByMs: 0 })).toStrictEqual({ kind: "leave alone" });
-  });
-
   it("nudges the rate up for a picture that has fallen behind", () => {
     const corrected = correctDrift({ ...steady, behindByMs: 500 });
 
@@ -78,10 +74,6 @@ describe("correctDrift", () => {
 });
 
 describe("deadBandFor", () => {
-  it("is generous enough on a steady connection to not hunt", () => {
-    expect(deadBandFor(0)).toBeGreaterThan(0);
-  });
-
   it("widens as the measurements get less steady", () => {
     expect(deadBandFor(400)).toBeGreaterThan(deadBandFor(0));
   });

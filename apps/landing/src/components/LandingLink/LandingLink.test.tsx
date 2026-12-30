@@ -25,8 +25,4 @@ describe("LandingLink", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(router.state.location.pathname).toBe("/features");
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(LandingLink.displayName).toBe("LandingLink");
-  });
 });

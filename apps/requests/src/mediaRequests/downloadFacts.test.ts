@@ -15,17 +15,6 @@ describe("downloadFacts", () => {
     ).toEqual({ downloadedBytes: 2_000_000_000, downloadSeconds: 1200 });
   });
 
-  it("counts the wait from when it was sent, queueing and all", () => {
-    expect(
-      downloadFacts({
-        sizeBytes: null,
-        doneBytes: 1,
-        sentAt: SENT,
-        finishedAt: "2026-09-21T02:00:00.000Z",
-      }).downloadSeconds,
-    ).toBe(7200);
-  });
-
   it("takes what the client says arrived over what the release claimed", () => {
     expect(
       downloadFacts({

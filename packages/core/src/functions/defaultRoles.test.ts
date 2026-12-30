@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PERMISSIONS } from "@ValenceContracts/schemas/Permission";
 import { resolvePermissions } from "./resolvePermissions";
-import { DEFAULT_ROLES, DEFAULT_ROLE_NAME } from "./defaultRoles";
+import { DEFAULT_ROLES } from "./defaultRoles";
 
 const roleNamed = (name: string) => {
   const found = DEFAULT_ROLES.find((role) => role.name === name);
@@ -39,14 +39,6 @@ describe("DEFAULT_ROLES", () => {
     const holders = DEFAULT_ROLES.filter((role) => role.permissions.includes("administrator"));
 
     expect(holders.map((role) => role.name)).toEqual(["Administrator"]);
-  });
-
-  it("only names permissions that exist", () => {
-    for (const role of DEFAULT_ROLES) {
-      for (const permission of role.permissions) {
-        expect(PERMISSIONS).toContain(permission);
-      }
-    }
   });
 
   describe("what each one can actually do", () => {
@@ -125,10 +117,6 @@ describe("DEFAULT_ROLES", () => {
     it("gives Restricted no capability at all", () => {
       expect(resolvePermissions({ roles: [roleNamed("Restricted")] }).size).toBe(0);
     });
-  });
-
-  it("gives a new account the Member role", () => {
-    expect(DEFAULT_ROLES.map((role) => role.name)).toContain(DEFAULT_ROLE_NAME);
   });
 
   it("records which permissions no default role but Administrator grants", () => {

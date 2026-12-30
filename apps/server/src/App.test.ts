@@ -108,14 +108,6 @@ describe("createApp", () => {
     expect(await answer.json()).toHaveProperty("version");
   });
 
-  it("serves an OpenAPI 3.1 document", async () => {
-    const response = await app.request("/api/openapi.json");
-    const body = await response.json();
-
-    expect(response.status).toBe(200);
-    expect(body).toMatchObject({ openapi: "3.1.0", info: { title: "Valence API" } });
-  });
-
   it("documents the playback endpoints in the specification", async () => {
     const response = await app.request("/api/openapi.json");
     const body = await response.json();
@@ -219,56 +211,65 @@ describe("what the server says it is working on", () => {
   });
 });
 
-describe("the session gate standing in front of every private route", () => {
-  const anonymous = () => {
-    const { auth, settings } = createMemoryAuth();
+describe("the session gate standing in front of every route", () => {
+  const OPEN = [
+    "GET /api/about",
+    "GET /api/artwork/{file}",
+    "GET /api/calendar/feed/{file}",
+    "GET /api/federation/v1/pair/{pairingId}",
+    "GET /api/federation/v1/server",
+    "GET /api/health",
+    "GET /api/playback/cast/{ticket}/{name}",
+    "GET /api/plugins/oauth/callback",
+    "GET /api/plugins/{id}/accounts/{provider}/connect",
+    "GET /api/setup-links/{token}",
+    "GET /api/setup/status",
+    "GET /api/share/{token}",
+    "POST /api/federation/v1/pair",
+    "POST /api/federation/v1/unlink",
+    "POST /api/password-reset",
+    "POST /api/phone/exchange",
+    "POST /api/plugins/{id}/hooks/{hook}/{secret}",
+    "POST /api/setup",
+    "POST /api/setup-links/{token}",
+  ];
 
-    return createApp({
-      auth,
-      settings,
-      countUsers: () => Promise.resolve(1),
-      promoteToAdmin: () => Promise.resolve(null),
-      library: createMemoryLibraryService(),
-      subtitles: createMemorySubtitleService(),
-      segments: createMemorySegmentService(),
-      progress: createMemoryWatchProgressService(),
-      favourites: createMemoryFavouriteService(),
-      ratings: createMemoryRatingService(),
-      playback: createMemoryPlaybackService(),
-      permissions: createMemoryPermissionService(),
-    });
+  const A_TICKET = "t".repeat(43);
+
+  const WELL_FORMED: Readonly<Record<string, string>> = {
+    "/api/artwork/{file}": `/api/artwork/${"a".repeat(32)}-w300.webp`,
+    "/api/calendar/feed/{file}": `/api/calendar/feed/${A_TICKET}.ics`,
+    "/api/playback/cast/{ticket}/{name}": `/api/playback/cast/${A_TICKET}/index.m3u8`,
+    "/api/plugins/{id}/accounts/{provider}/connect": "/api/plugins/a-plugin/accounts/trakt/connect",
+    "/api/plugins/{id}/hooks/{hook}/{secret}": `/api/plugins/a-plugin/hooks/a-hook/${A_TICKET}`,
   };
 
-  const GUARDED = [
-    ["GET", "/api/keys"],
-    ["POST", "/api/keys"],
-    ["PATCH", "/api/keys/abc"],
-    ["DELETE", "/api/keys/abc"],
-    ["GET", "/api/notifications"],
-    ["POST", "/api/notifications/read"],
-    ["GET", "/api/notifications/preferences"],
-    ["PUT", "/api/notifications/preferences"],
-    ["POST", "/api/notifications/push"],
-    ["DELETE", "/api/notifications/push"],
-    ["GET", "/api/account/devices"],
-    ["DELETE", "/api/account/devices/abc"],
-    ["POST", "/api/account/devices/end-others"],
-    ["GET", "/api/shares"],
-    ["POST", "/api/shares"],
-    ["DELETE", "/api/shares/abc"],
-    ["GET", "/api/admin/shares"],
-    ["DELETE", "/api/admin/shares/abc"],
-    ["DELETE", "/api/admin/jobs/library.scan/triggers/abc"],
-  ] as const;
+  it("answers 401 to somebody signed out everywhere but the routes that must be open", async () => {
+    const document = z
+      .object({ paths: z.record(z.string(), z.record(z.string(), z.json())) })
+      .parse(await (await app.request("/api/openapi.json")).json());
+    const routes = Object.entries(document.paths).flatMap(([path, methods]) =>
+      Object.keys(methods).map((method) => ({ method: method.toUpperCase(), path })),
+    );
+    const open: string[] = [];
 
-  it.each(GUARDED)("answers 401 to %s %s", async (method, path) => {
-    const response = await anonymous().request(`${TEST_ORIGIN}${path}`, {
-      method,
-      headers: { "content-type": "application/json", origin: TEST_ORIGIN },
-      ...(method === "GET" || method === "DELETE" ? {} : { body: JSON.stringify({}) }),
-    });
+    for (const { method, path } of routes) {
+      const response = await app.request(
+        `${TEST_ORIGIN}${WELL_FORMED[path] ?? path.replace(/\{[^}]+\}/gu, "00000000-0000-4000-8000-000000000001")}`,
+        {
+          method,
+          headers: { origin: TEST_ORIGIN, "content-type": "application/json" },
+          ...(method === "GET" ? {} : { body: "{}" }),
+        },
+      );
 
-    expect(response.status).toBe(401);
+      if (response.status !== 401) {
+        open.push(`${method} ${path}`);
+      }
+    }
+
+    expect(routes.length).toBeGreaterThan(300);
+    expect(open.sort()).toEqual(OPEN);
   });
 });
 

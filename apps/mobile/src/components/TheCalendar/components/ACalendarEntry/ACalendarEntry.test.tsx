@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { render, userEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aCalendarEntry } from "@ValenceClient/testing/aCalendarEntry";
@@ -89,15 +89,5 @@ describe("ACalendarEntry", () => {
     );
 
     expect(mockPicture).not.toHaveBeenCalled();
-  });
-
-  it("hands over the entry when pressed", async () => {
-    const onOpen = jest.fn();
-    const entry = aCalendarEntry();
-    const drawn = await draw(<ACalendarEntry entry={entry} onOpen={onOpen} />);
-
-    await userEvent.press(drawn.getByRole("button", { name: "A Show, S2 E5 · Fifth" }));
-
-    expect(onOpen).toHaveBeenCalledWith(entry);
   });
 });

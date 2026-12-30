@@ -9,14 +9,6 @@ const steps = [
 ];
 
 describe("Stepper", () => {
-  it("lists the steps and marks the one you are on", () => {
-    render(<Stepper label="Add a library" steps={steps} current="folders" shape="list" />);
-    expect(screen.getByText("Folders").closest("[aria-current]")).toHaveAttribute(
-      "aria-current",
-      "step",
-    );
-  });
-
   it("says how far along you are as a bar", () => {
     render(
       <Stepper

@@ -19,28 +19,6 @@ beforeEach(() => {
 });
 
 describe("MixArtwork", () => {
-  it("draws the mix under its title", () => {
-    renderInAnAddress(<MixArtwork mix={MIX} />);
-
-    expect(screen.getByRole("img", { name: "Indie Mix" })).toBeInTheDocument();
-  });
-
-  it("marks a mix that reaches beyond the library with one more glyph than one that does not", () => {
-    const { container: kept } = renderInAnAddress(<MixArtwork mix={MIX} />);
-    const { container: beyond } = renderInAnAddress(<MixArtwork mix={MIX} reachesBeyond />);
-
-    expect(beyond.querySelectorAll(".valence-icon")).toHaveLength(
-      kept.querySelectorAll(".valence-icon").length + 1,
-    );
-  });
-
-  it("says mix in the top corner of a mix that is not a station", () => {
-    renderInAnAddress(<MixArtwork mix={MIX} />);
-
-    expect(screen.getByText("Mix")).toBeInTheDocument();
-    expect(screen.queryByText("Radio")).not.toBeInTheDocument();
-  });
-
   it("leaves the word mix off the end of its name, since its corner says it", () => {
     renderInAnAddress(<MixArtwork mix={{ ...MIX, title: "Hip-Hop Mix" }} />);
 
@@ -70,9 +48,5 @@ describe("MixArtwork", () => {
     expect(screen.queryByText("Taylor Swift Radio")).not.toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Paramore" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Radiohead" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MixArtwork.displayName).toBe("MixArtwork");
   });
 });

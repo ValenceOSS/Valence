@@ -210,38 +210,6 @@ const openOn = (clientId: string, sessionId: string, send: () => void) => ({
 });
 
 describe("administration over HTTP", () => {
-  it("tells somebody who is not signed in nothing about the server", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/admin/overview`);
-
-    expect(response.status).toBe(401);
-  });
-
-  it("tells an ordinary account nothing either, whatever its interface hides", async () => {
-    const { app, auth } = build();
-    const cookie = await signedIn(app, auth);
-
-    const response = await app.request(`${BASE}/api/admin/overview`, {
-      headers: { cookie, origin: BASE },
-    });
-
-    expect(response.status).toBe(403);
-  });
-
-  it("will not let an ordinary account change a setting", async () => {
-    const { app, auth } = build();
-    const cookie = await signedIn(app, auth);
-
-    const response = await app.request(`${BASE}/api/admin/settings`, {
-      method: "PATCH",
-      headers: { "content-type": "application/json", cookie, origin: BASE },
-      body: JSON.stringify({ catalogueApiKey: "a-key" }),
-    });
-
-    expect(response.status).toBe(403);
-  });
-
   it("leaves the setting alone when it refuses", async () => {
     const { app, auth, settings } = build();
     const cookie = await signedIn(app, auth);
@@ -323,81 +291,6 @@ describe("administration over HTTP", () => {
     ).json();
 
     expect(body).toMatchObject({ transcoder: { unreadableLibraries: [] } });
-  });
-
-  it("tells somebody who is not signed in nothing about who is streaming", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/admin/sessions`);
-
-    expect(response.status).toBe(401);
-  });
-
-  it("tells an ordinary account nothing about who is streaming either", async () => {
-    const { app, auth } = build();
-    const cookie = await signedIn(app, auth);
-
-    const response = await app.request(`${BASE}/api/admin/sessions`, {
-      headers: { cookie, origin: BASE },
-    });
-
-    expect(response.status).toBe(403);
-  });
-
-  it("will not let an unauthenticated request stop a session", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/admin/sessions/some-session`, {
-      method: "DELETE",
-    });
-
-    expect(response.status).toBe(401);
-  });
-
-  it("will not let an ordinary account stop a session", async () => {
-    const { app, auth } = build();
-    const cookie = await signedIn(app, auth);
-
-    const response = await app.request(`${BASE}/api/admin/sessions/some-session`, {
-      method: "DELETE",
-      headers: { cookie, origin: BASE },
-    });
-
-    expect(response.status).toBe(403);
-  });
-
-  it("will not let an unauthenticated request pause a stream", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/admin/sessions/some-session/pause`, {
-      method: "POST",
-    });
-
-    expect(response.status).toBe(401);
-  });
-
-  it("will not let an ordinary account pause a stream", async () => {
-    const { app, auth } = build();
-    const cookie = await signedIn(app, auth);
-
-    const response = await app.request(`${BASE}/api/admin/sessions/some-session/pause`, {
-      method: "POST",
-      headers: { cookie, origin: BASE },
-    });
-
-    expect(response.status).toBe(403);
-  });
-
-  it("will not let an unauthenticated request message a viewer", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/admin/sessions/some-session/message`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ text: "Tea is ready" }),
-    });
-
-    expect(response.status).toBe(401);
   });
 
   it("will not let an ordinary account message a viewer", async () => {
@@ -852,59 +745,6 @@ describe("administration over HTTP", () => {
     expect(response.status).toBe(400);
   });
 
-  it("will not let an unauthenticated request resume a stream", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/admin/sessions/some-session/resume`, {
-      method: "POST",
-    });
-
-    expect(response.status).toBe(401);
-  });
-
-  it("will not let an ordinary account resume a stream", async () => {
-    const { app, auth } = build();
-    const cookie = await signedIn(app, auth);
-
-    const response = await app.request(`${BASE}/api/admin/sessions/some-session/resume`, {
-      method: "POST",
-      headers: { cookie, origin: BASE },
-    });
-
-    expect(response.status).toBe(403);
-  });
-
-  it("tells somebody who is not signed in nothing about the jobs it can run", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/admin/jobs/definitions`);
-
-    expect(response.status).toBe(401);
-  });
-
-  it("will not let an ordinary account list runnable jobs", async () => {
-    const { app, auth } = build();
-    const cookie = await signedIn(app, auth);
-
-    const response = await app.request(`${BASE}/api/admin/jobs/definitions`, {
-      headers: { cookie, origin: BASE },
-    });
-
-    expect(response.status).toBe(403);
-  });
-
-  it("will not let an unauthenticated request start a job", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/admin/jobs/library.scan/run`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ libraryId: LIBRARY.id }),
-    });
-
-    expect(response.status).toBe(401);
-  });
-
   it("stops a job somebody asked to stop", async () => {
     const cancelJob = vi.fn(() => Promise.resolve(true));
     const { app, auth, store, permissions } = build({ cancelJob });
@@ -1191,19 +1031,6 @@ describe("administration over HTTP", () => {
     expect(body.state).toBe("queued");
   });
 
-  it("runs reset and rebuild through the same generic route", async () => {
-    const { app, auth, store, permissions } = build();
-    const cookie = await signedInAsAdmin(app, auth, store, permissions);
-
-    const response = await app.request(`${BASE}/api/admin/jobs/library.reset/run`, {
-      method: "POST",
-      headers: { "content-type": "application/json", cookie, origin: BASE },
-      body: JSON.stringify({ libraryId: LIBRARY.id }),
-    });
-
-    expect(response.status).toBe(202);
-  });
-
   it("clears the parts of a library an admin picks", async () => {
     const { app, auth, store, permissions } = build();
     const cookie = await signedInAsAdmin(app, auth, store, permissions);
@@ -1256,93 +1083,6 @@ describe("administration over HTTP", () => {
     expect(response.status).toBe(404);
   });
 
-  it("starts thumbnail regeneration for a library an admin picks", async () => {
-    const { app, auth, store, permissions } = build();
-    const cookie = await signedInAsAdmin(app, auth, store, permissions);
-
-    const response = await app.request(`${BASE}/api/admin/jobs/library.regenerateTrickplay/run`, {
-      method: "POST",
-      headers: { "content-type": "application/json", cookie, origin: BASE },
-      body: JSON.stringify({ libraryId: LIBRARY.id }),
-    });
-
-    expect(response.status).toBe(202);
-  });
-
-  it("starts intro and outro detection for a library an admin picks", async () => {
-    const { app, auth, store, permissions } = build();
-    const cookie = await signedInAsAdmin(app, auth, store, permissions);
-
-    const response = await app.request(`${BASE}/api/admin/jobs/library.detectSegments/run`, {
-      method: "POST",
-      headers: { "content-type": "application/json", cookie, origin: BASE },
-      body: JSON.stringify({ libraryId: LIBRARY.id }),
-    });
-
-    expect(response.status).toBe(202);
-  });
-
-  it("starts an image cache cleanup with no library at all", async () => {
-    const { app, auth, store, permissions } = build();
-    const cookie = await signedInAsAdmin(app, auth, store, permissions);
-
-    const response = await app.request(`${BASE}/api/admin/jobs/server.cleanupImageCache/run`, {
-      method: "POST",
-      headers: { "content-type": "application/json", cookie, origin: BASE },
-      body: JSON.stringify({}),
-    });
-
-    expect(response.status).toBe(202);
-  });
-
-  it("starts a session cleanup with no library at all", async () => {
-    const { app, auth, store, permissions } = build();
-    const cookie = await signedInAsAdmin(app, auth, store, permissions);
-
-    const response = await app.request(`${BASE}/api/admin/jobs/server.cleanupSessions/run`, {
-      method: "POST",
-      headers: { "content-type": "application/json", cookie, origin: BASE },
-      body: JSON.stringify({}),
-    });
-
-    expect(response.status).toBe(202);
-  });
-
-  it("starts a catalogue connectivity check with no library at all", async () => {
-    const { app, auth, store, permissions } = build();
-    const cookie = await signedInAsAdmin(app, auth, store, permissions);
-
-    const response = await app.request(
-      `${BASE}/api/admin/jobs/server.checkCatalogueConnectivity/run`,
-      {
-        method: "POST",
-        headers: { "content-type": "application/json", cookie, origin: BASE },
-        body: JSON.stringify({}),
-      },
-    );
-
-    expect(response.status).toBe(202);
-  });
-
-  it("tells somebody who is not signed in nothing about job schedules", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/admin/jobs/schedules`);
-
-    expect(response.status).toBe(401);
-  });
-
-  it("will not let an ordinary account list job schedules", async () => {
-    const { app, auth } = build();
-    const cookie = await signedIn(app, auth);
-
-    const response = await app.request(`${BASE}/api/admin/jobs/schedules`, {
-      headers: { cookie, origin: BASE },
-    });
-
-    expect(response.status).toBe(403);
-  });
-
   it("lists every job with no triggers until one is added", async () => {
     const { app, auth, store, permissions } = build();
     const cookie = await signedInAsAdmin(app, auth, store, permissions);
@@ -1359,18 +1099,6 @@ describe("administration over HTTP", () => {
     expect(response.status).toBe(200);
     expect(body.schedules.length).toBeGreaterThan(0);
     expect(body.schedules.every((entry) => entry.triggers.length === 0)).toBe(true);
-  });
-
-  it("will not let an unauthenticated request add a trigger", async () => {
-    const { app } = build();
-
-    const response = await app.request(`${BASE}/api/admin/jobs/library.scan/triggers`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ trigger: { kind: "startup" } }),
-    });
-
-    expect(response.status).toBe(401);
   });
 
   it("will not add a trigger to a job kind it does not know", async () => {

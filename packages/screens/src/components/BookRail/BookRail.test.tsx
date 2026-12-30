@@ -138,8 +138,4 @@ describe("BookRail", () => {
     );
     expect(screen.queryByText("Books")).not.toBeInTheDocument();
   });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(BookRail.displayName).toBe("BookRail");
-  });
 });

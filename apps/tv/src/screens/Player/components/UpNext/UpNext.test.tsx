@@ -80,23 +80,6 @@ describe("UpNext", () => {
     expect(drawn.getByText("Fifth Episode")).toBeTruthy();
   });
 
-  it("starts it at once when Play Next is pressed", async () => {
-    const onPlay = jest.fn();
-    const drawn = await render(
-      <UpNext
-        episode={EPISODE}
-        isAsking={false}
-        offer={OFFER}
-        onPlay={onPlay}
-        onStay={jest.fn()}
-      />,
-    );
-
-    await userEvent.press(drawn.getByRole("button", { name: "Play Next" }));
-
-    expect(onPlay).toHaveBeenCalledTimes(1);
-  });
-
   it("writes out the seconds left for somebody who asked for less motion", async () => {
     jest.spyOn(AccessibilityInfo, "isReduceMotionEnabled").mockResolvedValue(true);
 
@@ -128,23 +111,6 @@ describe("UpNext", () => {
     await userEvent.press(drawn.getByRole("button", { name: "Keep watching" }));
 
     expect(onPlay).toHaveBeenCalledTimes(1);
-  });
-
-  it("puts itself away and stays with the credits when asked to", async () => {
-    const onStay = jest.fn();
-    const drawn = await render(
-      <UpNext
-        episode={EPISODE}
-        isAsking={false}
-        offer={OFFER}
-        onPlay={jest.fn()}
-        onStay={onStay}
-      />,
-    );
-
-    await userEvent.press(drawn.getByRole("button", { name: "Watch Credits" }));
-
-    expect(onStay).toHaveBeenCalledTimes(1);
   });
 
   describe("holding the remote", () => {

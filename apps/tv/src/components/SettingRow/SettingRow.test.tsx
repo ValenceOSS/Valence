@@ -1,9 +1,8 @@
 import { Clock } from "@keyline-icons/react-native";
-import { fireEvent, render, userEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import type { RenderResult } from "@testing-library/react-native";
 import { SettingRow } from "@ValenceTv/components/SettingRow/SettingRow";
 import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
-import { tokens } from "@ValenceTv/theme/tokens";
 
 const rowOf = (drawn: RenderResult, label: string) => drawn.getByText(label).parent?.parent;
 
@@ -30,14 +29,6 @@ describe("SettingRow", () => {
     expect(drawn.getByRole("button", { name: "Sign out" })).toBeTruthy();
   });
 
-  it("says how it stands more strongly where it is set", async () => {
-    const drawn = await render(
-      <SettingRow label="Skip intros" detail="On" isSet onPress={jest.fn()} />,
-    );
-
-    expect(drawn.getByText("On")).toHaveStyle({ color: tokens.colours.text });
-  });
-
   it("counts what is waiting in what it opens, and nothing when nothing is", async () => {
     const waiting = await render(<SettingRow label="Requests" count={3} onPress={jest.fn()} />);
 
@@ -54,45 +45,5 @@ describe("SettingRow", () => {
 
     expect(rowOf(opens, "Theme")?.children).toHaveLength(2);
     expect(rowOf(changes, "Theme")?.children).toHaveLength(1);
-  });
-
-  it("writes a row that cannot be taken back in red", async () => {
-    const drawn = await render(<SettingRow label="Sign out" isDanger onPress={jest.fn()} />);
-
-    expect(drawn.getByText("Sign out")).toHaveStyle({ color: tokens.colours.danger });
-  });
-
-  it("turns white with dark words where the remote is on it", async () => {
-    const drawn = await render(
-      <SettingRow label="Sign out" detail="Jo" isDanger onPress={jest.fn()} />,
-    );
-
-    await fireEvent(drawn.getByRole("button", { name: "Sign out, Jo" }), "focus");
-
-    expect(rowOf(drawn, "Sign out")).toHaveStyle({ backgroundColor: "#ffffff" });
-    expect(drawn.getByText("Sign out")).toHaveStyle({ color: tokens.colours.onWhite });
-    expect(drawn.getByText("Jo")).toHaveStyle({ color: tokens.colours.onWhite });
-  });
-
-  it("keeps a softer fill while its page is showing", async () => {
-    const drawn = await render(<SettingRow label="Theme" isMarked onPress={jest.fn()} />);
-
-    expect(rowOf(drawn, "Theme")).toHaveStyle({ backgroundColor: "rgba(255,255,255,0.12)" });
-  });
-
-  it("says when it is pressed and when the remote lands on it", async () => {
-    const onPress = jest.fn();
-    const onFocus = jest.fn();
-    const drawn = await render(<SettingRow label="Theme" onPress={onPress} onFocus={onFocus} />);
-
-    await fireEvent(drawn.getByRole("button", { name: "Theme" }), "focus");
-    await userEvent.press(drawn.getByRole("button", { name: "Theme" }));
-
-    expect(onFocus).toHaveBeenCalledTimes(1);
-    expect(onPress).toHaveBeenCalledTimes(1);
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(SettingRow.displayName).toBe("SettingRow");
   });
 });

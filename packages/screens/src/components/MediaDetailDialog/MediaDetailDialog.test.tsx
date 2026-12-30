@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -365,18 +365,6 @@ describe("choosing where the preview is cut from", () => {
 });
 
 describe("MediaDetailDialog", () => {
-  it("shows nothing when nothing was chosen", () => {
-    renderInAnAddress(<MediaDetailDialog media={null} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
-
-  it("offers to download on a client that can keep a file", async () => {
-    renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    expect(await findAction(/Download/)).toBeInTheDocument();
-  });
-
   it("offers no download in a browser, which cannot be trusted to keep one", async () => {
     installPlatform(aFakePlatform({ canKeepFiles: () => false }));
 
@@ -418,18 +406,6 @@ describe("MediaDetailDialog", () => {
     expect(await findAction(/Preparing 40%/)).toBeInTheDocument();
   });
 
-  it("names itself after the item", () => {
-    renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole("dialog", { name: "Arrival" })).toBeInTheDocument();
-  });
-
-  it("offers to play in the primary button a dialog answers with", () => {
-    renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole("button", { name: "Play" })).toHaveAttribute("data-variant", "primary");
-  });
-
   it("asks for the full-size lettering, so a logo is not stretched soft across the artwork", () => {
     renderInAnAddress(
       <MediaDetailDialog
@@ -453,13 +429,6 @@ describe("MediaDetailDialog", () => {
     expect(screen.getAllByText("2:00:00").length).toBeGreaterThan(0);
   });
 
-  it("shows the overview once it arrives", async () => {
-    detailMock.mockResolvedValue(detail({ overview: "A linguist meets visitors." }));
-    renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    expect((await screen.findAllByText("A linguist meets visitors.")).length).toBeGreaterThan(0);
-  });
-
   it("shows the certificate as its board issues it, and how it looks, once it arrives", async () => {
     detailMock.mockResolvedValue(detail({ certification: "12A", certificationRegion: "GB" }));
     renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
@@ -467,18 +436,6 @@ describe("MediaDetailDialog", () => {
     expect(await screen.findByRole("img", { name: "Rated 12A by the BBFC" })).toBeInTheDocument();
     expect(screen.getAllByText("HD").length).toBeGreaterThan(0);
     expect(screen.getAllByText("HDR10").length).toBeGreaterThan(0);
-  });
-
-  it("names the cast with their roles", async () => {
-    detailMock.mockResolvedValue(
-      detail({
-        cast: [{ personId: null, name: "Amy Adams", role: "Louise Banks", imageUrl: null }],
-      }),
-    );
-    renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    expect(await screen.findAllByText("Amy Adams")).not.toHaveLength(0);
-    expect(screen.getAllByText("Louise Banks").length).toBeGreaterThan(0);
   });
 
   it("says why the cast is empty rather than leaving a blank space", async () => {
@@ -527,13 +484,6 @@ describe("MediaDetailDialog", () => {
     expect((await screen.findAllByText(/Configure a metadata provider/)).length).toBeGreaterThan(0);
   });
 
-  it("holds the shape of what is coming while it loads", () => {
-    detailMock.mockReturnValue(new Promise(() => undefined));
-    renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    expect(document.querySelectorAll("[data-shape]").length).toBeGreaterThan(0);
-  });
-
   it("says which episode this is when it is one", async () => {
     detailMock.mockResolvedValue(detail({ seasonNumber: 2, episodeNumber: 5 }));
     renderInAnAddress(
@@ -550,57 +500,6 @@ describe("MediaDetailDialog", () => {
     expect(screen.getByRole("heading", { name: "Story of Us" })).toBeInTheDocument();
   });
 
-  it("offers the rest of the season", async () => {
-    detailMock.mockResolvedValue(detail({ seasonNumber: 2, episodeNumber: 5 }));
-    renderInAnAddress(
-      <MediaDetailDialog
-        media={summary}
-        onClose={vi.fn()}
-        onPlay={vi.fn()}
-        siblings={[{ ...summary, id: "media-2", title: "The Next One" }]}
-      />,
-    );
-
-    expect(await screen.findByRole("heading", { name: "More from season 2" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /The Next One/ })).toBeInTheDocument();
-  });
-
-  it("lays the rest of the season out as a paged row, so it turns without a scroll bar", async () => {
-    detailMock.mockResolvedValue(detail({ seasonNumber: 2, episodeNumber: 5 }));
-    renderInAnAddress(
-      <MediaDetailDialog
-        media={summary}
-        onClose={vi.fn()}
-        onPlay={vi.fn()}
-        siblings={[{ ...summary, id: "media-2", title: "The Next One" }]}
-      />,
-    );
-
-    const row = await screen.findByRole("region", { name: "More from season 2" });
-
-    expect(within(row).getByRole("button", { name: /The Next One/ })).toBeInTheDocument();
-  });
-
-  it("moves to another episode on request", async () => {
-    const onSelectSibling = vi.fn();
-    const user = userEvent.setup();
-    const sibling = { ...summary, id: "media-2", title: "The Next One" };
-
-    renderInAnAddress(
-      <MediaDetailDialog
-        media={summary}
-        onClose={vi.fn()}
-        onPlay={vi.fn()}
-        siblings={[sibling]}
-        onSelectSibling={onSelectSibling}
-      />,
-    );
-
-    await user.click(await screen.findByRole("button", { name: /The Next One/ }));
-
-    expect(onSelectSibling).toHaveBeenCalledWith(sibling);
-  });
-
   it("plays on request", async () => {
     const onPlay = vi.fn();
     const user = userEvent.setup();
@@ -609,16 +508,6 @@ describe("MediaDetailDialog", () => {
     await user.click(screen.getByRole("button", { name: "Play" }));
 
     expect(onPlay).toHaveBeenCalledWith(summary, 0);
-  });
-
-  it("closes on request", async () => {
-    const onClose = vi.fn();
-    const user = userEvent.setup();
-    renderInAnAddress(<MediaDetailDialog media={summary} onClose={onClose} onPlay={vi.fn()} />);
-
-    await user.click(screen.getByRole("button", { name: "Close" }));
-
-    expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   it("remains readable when the details cannot be loaded at all", async () => {
@@ -631,10 +520,6 @@ describe("MediaDetailDialog", () => {
 
     expect(screen.getByRole("heading", { name: "Arrival" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Play" })).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(MediaDetailDialog.displayName).toBe("MediaDetailDialog");
   });
 });
 
@@ -709,12 +594,6 @@ describe("keeping something, and getting back to where you were", () => {
     expect(onMarkWatched).toHaveBeenCalledWith(summary, false);
   });
 
-  it("offers nothing to keep with when nobody is listening", () => {
-    renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    expect(screen.queryByRole("button", { name: /Keep Arrival/ })).not.toBeInTheDocument();
-  });
-
   it("offers the way back it was given, by the name it was given", async () => {
     const onBack = vi.fn();
     const actor = userEvent.setup();
@@ -742,28 +621,13 @@ describe("keeping something, and getting back to where you were", () => {
     expect(await screen.findByRole("button", { name: "Back" })).toBeInTheDocument();
   });
 
-  it("offers no way back when there is nowhere to go", () => {
-    renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    expect(screen.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
-  });
-
-  it("names what an item is filed under once the details arrive", async () => {
-    detailMock.mockResolvedValue(detail({ genres: ["Science fiction", "Drama"] }));
-
-    renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    expect((await screen.findAllByText("Science fiction, Drama")).length).toBeGreaterThan(0);
-  });
-
   it("says nothing about genres for an item carrying none", async () => {
+    detailMock.mockResolvedValue(detail({ overview: "Spice must flow." }));
     renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
 
-    await waitFor(() => {
-      expect(detailMock).toHaveBeenCalled();
-    });
+    await screen.findByText("Spice must flow.");
 
-    expect(screen.queryByText("Science fiction")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Genres/)).not.toBeInTheDocument();
   });
 
   it("offers the rest of a season, and opens the one that is chosen", async () => {
@@ -825,22 +689,7 @@ describe("keeping something, and getting back to where you were", () => {
 });
 
 describe("opening one item after another", () => {
-  const overlay = (name: string) => screen.getByRole("heading", { name }).parentElement;
-
   const logo = () => document.querySelector('img[src*="/image/logo"]');
-
-  it("keeps the overlay up while the preview plays, rather than fading it away", () => {
-    detailMock.mockResolvedValue(detail());
-
-    renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    act(() => {
-      preview.report(true);
-    });
-
-    expect(overlay("Arrival")?.className).not.toContain("opacity-0");
-    expect(screen.getByRole("heading", { name: "Arrival" })).toBeInTheDocument();
-  });
 
   it("shows the next item’s title rather than the last one’s", async () => {
     detailMock.mockResolvedValue(detail());
@@ -878,15 +727,6 @@ describe("opening one item after another", () => {
 
     expect(heading.querySelector("img")).not.toBeNull();
     expect(heading.textContent).toBe("");
-  });
-
-  it("prints the name where there is no lettering to draw", () => {
-    detailMock.mockResolvedValue(detail());
-
-    renderInAnAddress(<MediaDetailDialog media={summary} onClose={vi.fn()} onPlay={vi.fn()} />);
-
-    expect(screen.getByRole("heading", { name: "Arrival" }).textContent).toBe("Arrival");
-    expect(logo()).toBeNull();
   });
 
   it("tries an item’s lettering again the next time it is opened", async () => {

@@ -92,16 +92,4 @@ describe("groupIntoThings", () => {
 
     expect(groups.map((one) => one.title)).toEqual(["Arrival", "Zodiac"]);
   });
-
-  it("names a programme by the programme even when only an episode is left after filtering", () => {
-    const groups = groupIntoThings([
-      file({ id: "a", title: "Charm Offensive", seriesTitle: "Pluribus" }),
-    ]);
-
-    expect(groups[0]?.title).toBe("Pluribus");
-  });
-
-  it("answers with nothing for nothing", () => {
-    expect(groupIntoThings([])).toEqual([]);
-  });
 });

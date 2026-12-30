@@ -137,18 +137,6 @@ describe("fetchLogos", () => {
 
     expect(onProblem).toHaveBeenCalledWith("a", "The metadata catalogue didn’t respond.");
   });
-
-  it("does not insist on being told about problems at all", async () => {
-    const store = storeOf([item("a")]);
-
-    const result = await fetchLogos({
-      libraryId: "lib",
-      store,
-      readLogoUrl: () => Promise.reject(new Error("nope")),
-    });
-
-    expect(result).toEqual({ found: 0, missing: 1 });
-  });
 });
 
 describe("fetchLogos, a series of many episodes", () => {

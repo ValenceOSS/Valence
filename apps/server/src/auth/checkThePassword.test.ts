@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { createMemoryAuth } from "./createMemoryAuth";
-import { checkThePassword } from "./checkThePassword";
 import { signUpForTest, TEST_ORIGIN } from "./signUpForTest";
 
 const PASSWORD = "a-long-enough-password";
@@ -80,9 +79,5 @@ describe("checkThePassword", () => {
     await expect(
       auth.api.checkThePassword({ body: { userId: accountId, password: "" } }),
     ).rejects.toThrow();
-  });
-
-  it("is a plugin with one endpoint", () => {
-    expect(Object.keys(checkThePassword().endpoints)).toEqual(["checkThePassword"]);
   });
 });

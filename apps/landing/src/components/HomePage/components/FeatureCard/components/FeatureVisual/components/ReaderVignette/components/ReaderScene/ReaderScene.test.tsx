@@ -31,20 +31,4 @@ describe("ReaderScene", () => {
     expect(screen.getByText("“Nothing!” Scrooge replied.")).toBeInTheDocument();
     expect(screen.getByText("9%")).toBeInTheDocument();
   });
-
-  it("turns once more to the spread after", () => {
-    atFrame(180);
-
-    expect(screen.getByText(/Meanwhile the fog and darkness thickened/u)).toBeInTheDocument();
-  });
-
-  it("is back on the first spread by the end, where it began", () => {
-    atFrame(239);
-
-    expect(screen.getByText("“And a happy new year!”")).toBeInTheDocument();
-  });
-
-  it("sets a display name so devtools can identify it", () => {
-    expect(ReaderScene.displayName).toBe("ReaderScene");
-  });
 });
