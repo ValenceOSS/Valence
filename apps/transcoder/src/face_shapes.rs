@@ -169,7 +169,7 @@ impl Alignment {
             spread += x.mul_add(x, y * y);
         }
 
-        (spread > f32::EPSILON && across.hypot(down) > f32::EPSILON).then(|| Self {
+        (spread > f32::EPSILON && across.hypot(down) > f32::EPSILON).then_some(Self {
             across: across / spread,
             down: down / spread,
             from,
