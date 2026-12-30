@@ -576,9 +576,9 @@ const JOB_DEFINITIONS: JobDefinition[] = [
   },
   {
     kind: FIND_ON_SCREEN_JOB,
-    label: saying('server.jobs.jobDefinitions.findWhoIsOnScreen'),
+    label: toMessage('server.jobs.jobDefinitions.findWhoIsOnScreen'),
     group: 'library',
-    description: saying('server.jobs.jobDefinitions.looksThroughEachFilmForItsCast'),
+    description: toMessage('server.jobs.jobDefinitions.looksThroughEachFilmForItsCast'),
     needsLibrary: false,
     destructive: false,
     takesParts: false,

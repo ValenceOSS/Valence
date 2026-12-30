@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { saveOnScreenFinding } from '@ValenceClient/admin/fetchAdmin';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { failureOfAnswer } from '@ValenceScreens/admin/failureOf';
@@ -33,29 +33,26 @@ const OnScreenCard = () => {
   const [saving, setSaving] = useState<Partial<Record<'findsFaces' | 'findsSongs', boolean>>>({});
 
   return (
-    <PanelCard title={t('common.whosOnScreen')} isFlush>
-      <SettingList isInset>
+    <Card title={t('common.whosOnScreen')}>
+      <List>
         {SWITCHES.map(({ id, title, description }) => {
           const isOn = saving[id] ?? admin.data?.settings[id] ?? false;
 
           return (
-            <SettingRow key={id} title={title} description={description}>
+            <ListRow key={id} title={title} description={description}>
               <Switch
                 label={title}
-                isLabelHidden
-                isOn={isOn}
+                hideLabel
+                checked={isOn}
                 disabled={admin.data === undefined || saving[id] !== undefined}
-                onToggle={() => {
+                onCheckedChange={() => {
                   setSaving((was) => ({ ...was, [id]: !isOn }));
 
                   void saveOnScreenFinding({ [id]: !isOn })
                     .then((saved) => {
                       tellOutcome(
                         t('screens.adminArea.onScreenCard.saved'),
-                        failureOfAnswer(
-                          saved,
-                          t('screens.adminArea.onScreenCard.couldNotBeSaved'),
-                        ),
+                        failureOfAnswer(saved, t('screens.adminArea.onScreenCard.couldNotBeSaved')),
                       );
 
                       return saved
@@ -67,11 +64,11 @@ const OnScreenCard = () => {
                     });
                 }}
               />
-            </SettingRow>
+            </ListRow>
           );
         })}
-      </SettingList>
-    </PanelCard>
+      </List>
+    </Card>
   );
 };
 

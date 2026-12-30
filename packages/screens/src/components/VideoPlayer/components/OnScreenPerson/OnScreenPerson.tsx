@@ -1,10 +1,9 @@
-import { User as UserIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
+import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
 import type { OnScreenPersonProps } from './OnScreenPerson.types';
 
 /**
- * Somebody in the scene, over the film: their photo, their name and who they play, opening their
+ * Somebody in the scene, over the film: their face, their name and who they play, opening their
  * own page.
  *
  * @param person - Who they are.
@@ -12,27 +11,19 @@ import type { OnScreenPersonProps } from './OnScreenPerson.types';
  */
 const OnScreenPerson = ({ person, onOpen }: OnScreenPersonProps) => (
   <Button
-    variant="bare"
-    size="none"
-    hasTooltip={false}
-    data-highlight={person.personId.toString()}
+    variant="ghost"
+    tooltip={false}
     onClick={() => {
       onOpen(person.personId);
     }}
-    className="flex w-full min-w-0 items-center gap-3 rounded-lg p-1.5 text-start outline-none focus-visible:focus-ring"
+    className="flex h-auto w-full min-w-0 items-center justify-start gap-3 p-1.5 text-start"
   >
-    <span className="grid h-14 w-10 shrink-0 place-items-center overflow-hidden rounded-md bg-surface-raised ring-1 ring-line">
-      {person.imageUrl === null ? (
-        <Icon of={UserIcon} size={20} tone="muted" />
-      ) : (
-        <img src={person.imageUrl} alt="" className="h-full w-full object-cover" />
-      )}
-    </span>
+    <Avatar name={person.name} src={person.imageUrl} size="md" shape="squircle" tooltip={false} />
 
     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-      <span className="truncate text-sm font-medium text-text">{person.name}</span>
+      <span className="truncate text-sm font-medium">{person.name}</span>
       {person.role === '' ? null : (
-        <span className="truncate text-xs text-text-muted">{person.role}</span>
+        <span className="truncate text-xs text-muted">{person.role}</span>
       )}
     </span>
   </Button>

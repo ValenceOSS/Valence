@@ -165,7 +165,7 @@ const PlayerControls = ({
 
         {onScreen === null ? null : (
           <Button
-            label={say('common.whosOnScreen')}
+            label={t('common.whosOnScreen')}
             icon={UserSearch}
             variant="overlay"
             size="md"

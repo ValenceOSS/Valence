@@ -468,13 +468,13 @@ const TheControls = ({
             contentContainerStyle={styles.actions}
           >
             {onEpisodes === undefined ? null : (
-              <APlayerAction icon={ListVideo} label={say('common.episodes')} onPress={onEpisodes} />
+              <APlayerAction icon={ListVideo} label={t('common.episodes')} onPress={onEpisodes} />
             )}
 
             {shuffle === undefined ? null : (
               <APlayerAction
                 icon={Shuffle}
-                label={shuffle.isOn ? say('common.stopShuffling') : say('common.shuffleEpisodes')}
+                label={shuffle.isOn ? t('common.stopShuffling') : t('common.shuffleEpisodes')}
                 isChosen={shuffle.isOn}
                 onPress={shuffle.onToggle}
               />
@@ -483,17 +483,13 @@ const TheControls = ({
             {onOnScreen === undefined ? null : (
               <APlayerAction
                 icon={UserSearch}
-                label={say('common.whosOnScreen')}
+                label={t('common.whosOnScreen')}
                 onPress={onOnScreen}
               />
             )}
 
             {onNext === undefined ? null : (
-              <APlayerAction
-                icon={SkipForward}
-                label={say('common.nextEpisode')}
-                onPress={onNext}
-              />
+              <APlayerAction icon={SkipForward} label={t('common.nextEpisode')} onPress={onNext} />
             )}
           </ScrollView>
         </View>

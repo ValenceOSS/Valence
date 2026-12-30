@@ -128,9 +128,9 @@ const PlaybackPage = ({ onTop, onBelow }: PlaybackPageProps) => {
 
         {canShowOnScreen ? (
           <SettingRow
-            label={say('common.whosOnScreen')}
-            hint={say('common.whosOnScreen.showWhenPaused')}
-            detail={profile.showsOnScreen ? say('common.on') : say('common.off')}
+            label={t('common.whosOnScreen')}
+            hint={t('common.whosOnScreen.showWhenPaused')}
+            detail={profile.showsOnScreen ? t('common.on') : t('common.off')}
             isSet={profile.showsOnScreen}
             onFocus={onBelow}
             onPress={() => {

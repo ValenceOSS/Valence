@@ -30,11 +30,11 @@ const playlistGroupFor = (
   open: (view: MusicView) => void,
   where?: string,
 ): MenuGroup => {
-  const told = where === undefined ? undefined : { where };
+  const told = where === undefined ? [] : [{ where }];
   const withSongs = (then: (ids: string[]) => void) => {
     void songIds().then((ids) => {
       if (ids.length === 0) {
-        failed(t('common.thereIsNothingInNameTo', { name }), told);
+        failed(t('common.thereIsNothingInNameTo', { name }), ...told);
 
         return;
       }
@@ -56,7 +56,7 @@ const playlistGroupFor = (
               playlists.changed();
 
               if (made === null) {
-                failed(t('common.thatPlaylistCouldNotBeMade'), told);
+                failed(t('common.thatPlaylistCouldNotBeMade'), ...told);
 
                 return;
               }
@@ -78,10 +78,10 @@ const playlistGroupFor = (
               if (isAdded) {
                 worked(
                   t('screens.music.playlistGroupFor.addedToName', { name: playlist.name }),
-                  told,
+                  ...told,
                 );
               } else {
-                failed(t('common.thatCouldNotBeAddedTo', { name: playlist.name }), told);
+                failed(t('common.thatCouldNotBeAddedTo', { name: playlist.name }), ...told);
               }
             });
           });

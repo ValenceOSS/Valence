@@ -10,7 +10,8 @@ const ARRIVES = { duration: 0.35, ease: [0.23, 1, 0.32, 1] } as const;
 
 const LEAVES = { duration: 0.16, ease: [0.23, 1, 0.32, 1] } as const;
 
-const CARD = 'valence-solid w-48 shrink-0 rounded-xl';
+const CARD =
+  'w-48 shrink-0 rounded-2xl border border-(--glass-edge) bg-(--glass-fill) text-(--player-ink) backdrop-blur-[18px] backdrop-saturate-160 [box-shadow:var(--glass-shadow)]';
 
 /**
  * Who is in the scene a film was paused on and which song was playing, as a row of cards above the

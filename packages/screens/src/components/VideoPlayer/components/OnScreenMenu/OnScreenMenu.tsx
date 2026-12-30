@@ -1,11 +1,10 @@
 import { useEffect, useEffectEvent, useState } from 'react';
-import { UserSearch as UserSearchIcon } from '@keyline-icons/react';
-import { UserSearch as UserSearchFilledIcon } from '@keyline-icons/react/fill';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { Icon } from '@ValenceUI/Icon';
-import { PopoverPanel } from '@ValenceUI/PopoverPanel';
-import { ScrollFade } from '@ValenceUI/ScrollFade';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
+import { UserSearch } from '@keyline-icons/react';
+import { UserSearch as UserSearchFilled } from '@keyline-icons/react/fill';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
+import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
+import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
 import { PLAYER_MENU_OFFSET } from '@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET';
 import { OnScreenPerson } from '@ValenceScreens/components/VideoPlayer/components/OnScreenPerson/OnScreenPerson';
 import { OnScreenSong } from '@ValenceScreens/components/VideoPlayer/components/OnScreenSong/OnScreenSong';
@@ -39,7 +38,6 @@ const OnScreenMenu = ({
       onOpenChange?.(false);
     }
   });
-  const { containerRef, rect, follow, clear } = useSlidingHighlight();
 
   useEffect(
     () => () => {
@@ -50,53 +48,54 @@ const OnScreenMenu = ({
 
   return (
     <div className="max-sm:hidden">
-      <PopoverPanel
-        tone="default"
-        isPill
-        offset={PLAYER_MENU_OFFSET}
+      <Popover
         label={t('common.whosOnScreen')}
-        isDisabled={isDisabled}
-        isOpen={isOpen}
+        title={t('common.whosOnScreen')}
+        open={isOpen}
         onOpenChange={(next) => {
           setHeld(next ? now : null);
           onOpenChange?.(next);
         }}
-        trigger={<Icon of={isOpen ? UserSearchFilledIcon : UserSearchIcon} size={20} />}
-        className="w-[min(20rem,calc(100vw-1.5rem))] p-1.5"
+        side="top"
+        offset={PLAYER_MENU_OFFSET}
+        padding="none"
+        className="w-[min(20rem,calc(100vw-1.5rem))]"
+        trigger={
+          <Button
+            variant="ghost"
+            size="lg"
+            shape="pill"
+            icon={isOpen ? UserSearchFilled : UserSearch}
+            label={t('common.whosOnScreen')}
+            pressed={isOpen}
+            disabled={isDisabled}
+          />
+        }
       >
         {people.length === 0 && song === null ? (
-          <p className="px-2 py-3 text-sm text-text-muted">
-            {t('common.whosOnScreen.nobodyInThisScene')}
-          </p>
+          <EmptyState
+            icon={UserSearch}
+            title={t('common.whosOnScreen.nobodyInThisScene')}
+            size="section"
+          />
         ) : (
-          <ScrollFade className="max-h-[min(30rem,60vh)] pe-1">
-            <div
-              ref={containerRef}
-              onPointerMove={follow}
-              onPointerLeave={clear}
-              onFocusCapture={follow}
-              onBlurCapture={clear}
-              className="relative"
-            >
-              <HoverHighlight rect={rect} radius="nested" />
+          <ScrollArea maxHeight="min(30rem, 60vh)" contentClassName="p-1.5">
+            <ul className="flex flex-col gap-0.5">
+              {song === null ? null : (
+                <li>
+                  <OnScreenSong song={song} onOpenAlbum={onOpenAlbum} hasMenu />
+                </li>
+              )}
 
-              <ul className="relative flex flex-col gap-0.5">
-                {song === null ? null : (
-                  <li>
-                    <OnScreenSong song={song} onOpenAlbum={onOpenAlbum} hasMenu />
-                  </li>
-                )}
-
-                {people.map((person) => (
-                  <li key={person.personId}>
-                    <OnScreenPerson person={person} onOpen={onOpenPerson} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </ScrollFade>
+              {people.map((person) => (
+                <li key={person.personId}>
+                  <OnScreenPerson person={person} onOpen={onOpenPerson} />
+                </li>
+              ))}
+            </ul>
+          </ScrollArea>
         )}
-      </PopoverPanel>
+      </Popover>
     </div>
   );
 };

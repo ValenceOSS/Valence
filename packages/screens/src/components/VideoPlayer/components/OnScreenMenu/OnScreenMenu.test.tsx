@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { fireEvent, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { aPersonOnScreen } from '@ValenceClient/testing/aPersonOnScreen';
 import { describe, expect, it, vi } from 'vitest';
@@ -50,40 +49,23 @@ describe('OnScreenMenu', () => {
 
   it('keeps who was there as it opened, and lets the bar go when it is taken away', async () => {
     const onOpenChange = vi.fn();
-    const Playing = () => {
-      const [stage, setStage] = useState(0);
+    const menu = (people: (typeof PERSON)[]) => (
+      <OnScreenMenu
+        now={{ people, song: null }}
+        onOpenPerson={vi.fn()}
+        onOpenAlbum={vi.fn()}
+        onOpenChange={onOpenChange}
+      />
+    );
 
-      return (
-        <>
-          <button
-            type="button"
-            onClick={() => {
-              setStage(stage + 1);
-            }}
-          >
-            On
-          </button>
-          {stage === 2 ? null : (
-            <OnScreenMenu
-              now={{ people: stage === 0 ? [PERSON] : [], song: null }}
-              onOpenPerson={vi.fn()}
-              onOpenAlbum={vi.fn()}
-              onOpenChange={onOpenChange}
-            />
-          )}
-        </>
-      );
-    };
-
-    renderInAnAddress(<Playing />);
+    const { rerender, unmount } = renderInAnAddress(menu([PERSON]));
     await userEvent.click(await screen.findByRole('button', { name: 'Who’s on screen' }));
+    expect(await screen.findByText('Mara Quill')).toBeInTheDocument();
 
-    const on = screen.getByText('On');
-
-    fireEvent.click(on);
+    rerender(menu([]));
     expect(screen.getByText('Mara Quill')).toBeInTheDocument();
 
-    fireEvent.click(on);
+    unmount();
     expect(onOpenChange).toHaveBeenLastCalledWith(false);
   });
 });

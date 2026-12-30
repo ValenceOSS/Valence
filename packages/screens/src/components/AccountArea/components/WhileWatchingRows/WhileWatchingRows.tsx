@@ -86,20 +86,20 @@ const WhileWatchingRows = () => {
       ) : null}
 
       {canShowOnScreen ? (
-        <SettingRow
-          title={say('common.whosOnScreen')}
-          description={say('common.whosOnScreen.showWhenPaused')}
+        <ListRow
+          title={t('common.whosOnScreen')}
+          description={t('common.whosOnScreen.showWhenPaused')}
         >
           <Switch
-            label={say('common.whosOnScreen')}
-            isLabelHidden
-            isOn={profile?.showsOnScreen ?? true}
+            label={t('common.whosOnScreen')}
+            hideLabel
+            checked={profile?.showsOnScreen ?? true}
             disabled={profile === null}
-            onToggle={() => {
+            onCheckedChange={() => {
               keep({ showsOnScreen: !(profile?.showsOnScreen ?? true) });
             }}
           />
-        </SettingRow>
+        </ListRow>
       ) : null}
     </>
   );

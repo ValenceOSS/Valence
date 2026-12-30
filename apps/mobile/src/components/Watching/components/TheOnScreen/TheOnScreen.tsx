@@ -85,9 +85,7 @@ const TheOnScreen = ({
         <Text style={PLAYER_LOOK.styles.heading}>{t('common.whosOnScreen')}</Text>
 
         {people.length === 0 && song === null ? (
-          <Text style={PLAYER_LOOK.styles.label}>
-            {t('common.whosOnScreen.nobodyInThisScene')}
-          </Text>
+          <Text style={PLAYER_LOOK.styles.label}>{t('common.whosOnScreen.nobodyInThisScene')}</Text>
         ) : null}
 
         {song === null ? null : track === null ? (

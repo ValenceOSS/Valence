@@ -1,8 +1,7 @@
 import { Plus as PlusIcon } from '@keyline-icons/react';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { notify } from '@ValenceUI/notify';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
 import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
 import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
 import { PLAYER_TOASTS } from '@ValenceScreens/components/VideoPlayer/PLAYER_TOASTS';
@@ -26,8 +25,8 @@ const OnScreenSong = ({ song, onOpenAlbum, hasMenu = false }: OnScreenSongProps)
       <MusicArtwork src={song.coverUrl} label="" shape="row" className="h-10 w-10 shrink-0" />
 
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="truncate text-sm font-medium text-text">{song.title}</span>
-        <span className="truncate text-xs text-text-muted">{song.artist}</span>
+        <span className="truncate text-sm font-medium">{song.title}</span>
+        <span className="truncate text-xs text-muted">{song.artist}</span>
       </span>
     </>
   );
@@ -39,34 +38,32 @@ const OnScreenSong = ({ song, onOpenAlbum, hasMenu = false }: OnScreenSongProps)
   return (
     <div className="flex min-w-0 items-center gap-1">
       <Button
-        variant="bare"
-        size="none"
-        hasTooltip={false}
-        data-highlight="song"
+        variant="ghost"
+        tooltip={false}
         onClick={() => {
           onOpenAlbum(track.album.id);
         }}
-        className="flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1.5 text-start outline-none focus-visible:focus-ring"
+        className="flex h-auto min-w-0 flex-1 items-center justify-start gap-3 p-1.5 text-start"
       >
         {face}
       </Button>
 
       {hasMenu ? (
-        <ActionMenu
+        <GroupedMenu
           label={t('common.addToPlaylist')}
-          align="end"
+          icon={PlusIcon}
+          variant="ghost"
           size="sm"
-          trigger={<Icon of={PlusIcon} size={18} />}
+          align="end"
           groups={[
             playlistGroupFor(
               track.title,
               () => Promise.resolve([track.id]),
               playlists,
               () => {
-                notify.worked(
-                  t('screens.music.playlistGroupFor.addedToName', { name: track.title }),
-                  { where: PLAYER_TOASTS },
-                );
+                worked(t('screens.music.playlistGroupFor.addedToName', { name: track.title }), {
+                  where: PLAYER_TOASTS,
+                });
               },
               PLAYER_TOASTS,
             ),

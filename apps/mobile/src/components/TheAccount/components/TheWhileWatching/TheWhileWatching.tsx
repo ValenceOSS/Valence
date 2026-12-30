@@ -113,9 +113,9 @@ const TheWhileWatching = () => {
 
         {canShowOnScreen ? (
           <AControlRow
-            title={say('common.whosOnScreen')}
-            detail={say('common.whosOnScreen.showWhenPaused')}
-            label={say('common.whosOnScreen')}
+            title={t('common.whosOnScreen')}
+            detail={t('common.whosOnScreen.showWhenPaused')}
+            label={t('common.whosOnScreen')}
             isOn={profile.showsOnScreen}
             onToggle={(isOn) => {
               keep({ showsOnScreen: isOn });
